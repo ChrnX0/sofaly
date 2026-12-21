@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.mcp
 
+import br.paulo.tvlauncher.ErroMotivo
+import br.paulo.tvlauncher.takeSafe
 import br.paulo.tvlauncher.DeviceName
 import br.paulo.tvlauncher.mcp.McpSchema.enumS
 import br.paulo.tvlauncher.mcp.McpSchema.s
@@ -74,16 +76,18 @@ object McpPoder {
             "Com pacote E link, o link abre naquele app.",
             JSONObject().put("pacote", s("ex.: com.netflix.ninja")).put("link", s("https://... ou esquema do app"))),
         ferramenta("apps_instalados", "Todos os apps instalados na TV (pacote, nome, versão, sistema, oculto, se abre).", leitura = true),
-        ferramenta("instalar_apk", "Baixa um APK por HTTPS e instala em silêncio (Device Owner). Para atualizar o próprio launcher, " +
+        ferramenta("instalar_apk", "Baixa um APK por HTTPS e instala em silêncio (Device Owner). Para atualizar o próprio Sofaly, " +
             "use atualizar_launcher. APK de várias partes (.apks/.xapk) não serve.",
             JSONObject().put("url", s("https://... direto para o .apk"))
                 .put("sha256", s("opcional: confere o arquivo antes de instalar")),
             listOf("url")),
-        ferramenta("desinstalar_app", "Desinstala um app que o usuário instalou (apps do sistema e o launcher são recusados).",
+        ferramenta("desinstalar_app", "Desinstala um app que o usuário instalou (apps do sistema e o Sofaly são recusados).",
             JSONObject().put("pacote", s("pacote do app")), listOf("pacote"), destrutiva = true),
-        ferramenta("atualizar_launcher", "Procura a versão nova do launcher nos Releases do GitHub. Com instalar=true, instala " +
-            "(o launcher reinicia e o MCP fica fora ~1 min).",
-            JSONObject().put("instalar", JSONObject().put("type", "boolean"))),
+        ferramenta("atualizar_launcher", "Procura a versão nova do Sofaly nos Releases do GitHub. Com instalar=true, instala " +
+            "(o Sofaly reinicia e o MCP fica fora ~1 min). Com vídeo ou música tocando, recusa (cortaria quem está vendo), " +
+            "salvo forcar=true.",
+            JSONObject().put("instalar", JSONObject().put("type", "boolean"))
+                .put("forcar", JSONObject().put("type", "boolean").put("description", "instala mesmo com a TV em uso"))),
         ferramenta("aviso_na_tv", "Mostra um aviso por cima de qualquer tela da TV (ex.: \"O jantar está pronto!\").",
             JSONObject().put("texto", s("até ${Recado.MAX_CARACTERES} caracteres, até 3 linhas")).put("titulo", s("opcional"))
                 .put("segundos", JSONObject().put("type", "integer").put("minimum", 5).put("maximum", 300))
@@ -102,7 +106,7 @@ object McpPoder {
                 .put("caminho", s("relativo à memória interna, ex.: Download/notas.txt; vazio = raiz"))
                 .put("conteudo", s("texto para escrever")),
             listOf("acao")),
-        ferramenta("sistema", "Resumo da TV: modelo, Android, versão do launcher, memória, disco, tempo ligada, Device Owner, " +
+        ferramenta("sistema", "Resumo da TV: modelo, Android, versão do Sofaly, memória, disco, tempo ligada, Device Owner, " +
             "shell próprio, túnel e acesso pela IA.", leitura = true),
         ferramenta("energia", "Acorda ou põe a TV para dormir, ou reinicia a TV inteira (a família perde o que estava vendo).",
             JSONObject().put("acao", enumS("acordar", "dormir", "reiniciar")), listOf("acao"), destrutiva = true),
@@ -195,7 +199,7 @@ object McpPoder {
         } else texto
         if (ascii != null) {
             val arg = McpPoderRegras.textoParaInput(ascii) ?: throw McpProtocolo.ErroFerramenta("nada para digitar sem acento")
-            TvShell.run(app, "input text '$arg'") ?: throw McpProtocolo.ErroFerramenta("o shell do launcher não respondeu")
+            TvShell.run(app, "input text '$arg'") ?: throw McpProtocolo.ErroFerramenta("o shell do Sofaly não respondeu")
         }
         if (a.optBoolean("enviar")) PainelControle.tecla(app, "entrar", pelaIa = true)
         return "ok$aviso"
@@ -214,7 +218,7 @@ object McpPoder {
         if (pacote != null) i.setPackage(pacote)
         return try { app.startActivity(i); "aberto: ${link.take(100)}" }
         catch (e: android.content.ActivityNotFoundException) { throw McpProtocolo.ErroFerramenta("nenhum app da TV abre este link" + (pacote?.let { " ($it)" } ?: "")) }
-        catch (e: Exception) { throw McpProtocolo.ErroFerramenta("o Android não deixou abrir: ${e.javaClass.simpleName}") }
+        catch (e: Exception) { throw McpProtocolo.ErroFerramenta("o Android não deixou abrir: ${ErroMotivo.fraseEmPt(e)}") }
     }
 
     // ---------------------------------------------------------------- apps
@@ -276,7 +280,7 @@ object McpPoder {
     private fun desinstalar(app: Context, a: JSONObject): String {
         val p = a.optString("pacote").trim()
         if (!ChecagensPainel.pacoteValido(p)) throw McpProtocolo.ErroFerramenta("pacote inválido")
-        if (p == app.packageName) throw McpProtocolo.ErroFerramenta("o launcher não se desinstala (perderia o Device Owner)")
+        if (p == app.packageName) throw McpProtocolo.ErroFerramenta("o Sofaly não se desinstala (perderia o Device Owner)")
         exigir(app, Confirmacoes.Acao.REMOVER, txt(R.string.cf_desinstalar, p))
         val motivo = PainelApps.desinstalar(app, p)
         registrar(app, "desinstalar (MCP)", "$p: ${motivo ?: "ok"}")
@@ -286,10 +290,15 @@ object McpPoder {
     private fun atualizar(app: Context, a: JSONObject): String {
         val instalar = a.optBoolean("instalar")
         if (instalar) {
+            val juiz = br.paulo.tvlauncher.observer.SofyJudgeTv.mayRun(app, br.paulo.tvlauncher.observer.SofyJudge.Task.UPDATE)
+            McpPoderRegras.recusaAtualizarEmUso(a.optBoolean("forcar"), juiz.go, juiz.why)?.let {
+                registrar(app, "atualizar Sofaly (MCP)", "recusado: ${juiz.why}")
+                return it
+            }
             exigir(app, Confirmacoes.Acao.MCP_ACOES, txt(R.string.cf_atualizar))
-            registrar(app, "atualizar launcher (MCP)", "pedido")
+            registrar(app, "atualizar Sofaly (MCP)", "pedido")
             Atualizador.verificar(app, instalar = true)
-            return "procurando e, se houver versão nova, instalando. O launcher reinicia e o MCP volta em ~1 min; depois confira com sistema."
+            return "procurando e, se houver versão nova, instalando. O Sofaly reinicia e o MCP volta em ~1 min; depois confira com sistema."
         }
         val pronto = CountDownLatch(1)
         // 25 s, não mais: o cliente MCP desiste em 60 s, e a 1ª consulta ao GitHub já passou disso no teste (10/11/2026).
@@ -306,7 +315,7 @@ object McpPoder {
     private fun aviso(app: Context, a: JSONObject): String {
         val texto = Recado.limpar(a.optString("texto")) ?: throw McpProtocolo.ErroFerramenta("texto vazio ou com mais de ${Recado.MAX_CARACTERES} caracteres")
         val titulo = Recado.limpar(a.optString("titulo"))?.take(40) ?: app.getString(br.paulo.tvlauncher.resources.R.string.pg_recado)
-        exigir(app, Confirmacoes.Acao.MCP_ACOES, txt(R.string.cf_aviso, texto.take(60)))
+        exigir(app, Confirmacoes.Acao.MCP_ACOES, txt(R.string.cf_aviso, texto.takeSafe(60)))
         val r = TvNotice.show(app, titulo, texto, a.optInt("segundos", 30).coerceIn(5, 300), a.optBoolean("som"), keepIfScreenOff = true)
         registrar(app, "aviso (MCP)", texto)
         return when (r) {
@@ -315,7 +324,7 @@ object McpPoder {
             TvNotice.Result.HELD -> "o Não perturbe segurou o aviso: ele aparece num resumo quando o Não perturbe acabar (já está na central de avisos)"
             // Com keepIfScreenOff = true, só o modo jogo descarta (o aviso fica só na central de avisos).
             TvNotice.Result.DROPPED -> "o modo jogo está ligado: o aviso ficou só na central de avisos, sem aparecer por cima"
-            TvNotice.Result.NO_ACCESSIBILITY -> throw McpProtocolo.ErroFerramenta("o serviço de acessibilidade do launcher está desligado")
+            TvNotice.Result.NO_ACCESSIBILITY -> throw McpProtocolo.ErroFerramenta("o serviço de acessibilidade do Sofaly está desligado")
         }
     }
 
@@ -355,7 +364,7 @@ object McpPoder {
     // ---------------------------------------------------------------- arquivos
 
     private fun arquivos(app: Context, a: JSONObject): String {
-        if (!PainelArquivos.garantirAcesso(app)) throw McpProtocolo.ErroFerramenta("o launcher não tem acesso aos arquivos (o shell próprio precisa estar pareado)")
+        if (!PainelArquivos.garantirAcesso(app)) throw McpProtocolo.ErroFerramenta(if (br.paulo.tvlauncher.BuildConfig.PLAY) PainelArquivos.FALTA_NA_PLAY else "o Sofaly não tem acesso aos arquivos (o shell próprio precisa estar pareado)")
         val caminho = a.optString("caminho").trim()
         try {
             return when (a.optString("acao")) {
@@ -422,7 +431,7 @@ object McpPoder {
         "reiniciar" -> {
             exigir(app, Confirmacoes.Acao.REMOVER, txt(R.string.cf_reiniciar))
             registrar(app, "reiniciar TV (MCP)", "pedido")
-            if (!TvOwner.isOwner(app)) throw McpProtocolo.ErroFerramenta("o launcher não é mais o dono do aparelho (Device Owner)")
+            if (!TvOwner.isOwner(app)) throw McpProtocolo.ErroFerramenta("o Sofaly não é mais o dono do aparelho (Device Owner)")
             // Reinicia 2 s DEPOIS de responder: no teste de 10/11/2026 o túnel caía antes da resposta e o cliente via
             // "Bad Gateway" com a TV reiniciando normalmente.
             Fundo.rodar { Thread.sleep(2000); TvOwner.reboot(app)?.let { android.util.Log.w("TvLauncher.Mcp", "reiniciar: $it") } }

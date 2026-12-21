@@ -2,7 +2,7 @@
 <resources>
     <string name="fc_titulo">Font</string>
     <string name="fc_baixando">se descarcă…</string>
-    <string name="fc_falhou">Nu s-a putut descărca. Verificați internetul</string>
+    <string name="fc_falhou">Nu s-a putut descărca. Verifică internetul și încearcă din nou.</string>
     <string name="ck_formato">Formatul orei</string>
     <string name="ck_auto">Automat</string>
     <string name="ck_24">24 h (15:40)</string>

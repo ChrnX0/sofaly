@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Tradução (ja) de values/strings.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
-    <string name="descricao_autoriza_shizuku">ランチャーのリモコンキー（Netflix/YouTube ボタンの割り当て変更）と PC 不要のペアリング画面。</string>
+    <string name="descricao_autoriza_shizuku">リモコンのキー（HOMEと割り当て変更できるボタン）、どのアプリが手前にあるか（名前のみ。Sofalyをホームに保ち、PINロック・就寝時刻・子ども向け制限を適用するため）、HOME・戻る・画面ロール。ご自身または接続したアシスタントが依頼したときだけ、スクリーンショット、画面の文字、タップと入力。PCなしのペアリング中にペアリングコードを読み取ります。</string>
     <string name="cfg_vpn_conectada">接続済み</string>
     <string name="cfg_vpn_desconectada">切断</string>
     <string name="cfg_titulo">設定</string>
     <string name="cfg_diag">TV を診断</string>
-    <string name="cfg_diag_det">インターネット、DNS、VPN、アプリが止まった理由を一度に</string>
+    <string name="cfg_diag_det">インターネット、VPN、アプリが止まった理由を一度に確認</string>
     <string name="cfg_tema_det">次の外観に切り替えます</string>
     <string name="cfg_nunca">しない</string>
     <string name="cfg_min">%1$d 分</string>
@@ -18,32 +18,32 @@
     <string name="cfg_atualizar_det">バージョン %1$s · %2$s</string>
     <string name="cfg_procurando">GitHub を確認中…</string>
     <string name="cfg_instalar">バージョン %1$d を今すぐインストール</string>
-    <string name="cfg_instalar_det">ランチャーが閉じて数秒で自動的に戻ります</string>
+    <string name="cfg_instalar_det">Sofaly が閉じて数秒で自動的に戻ります</string>
     <string name="cfg_instalando">ダウンロードして確認中…</string>
     <string name="cfg_sec_rede">ネットワーク</string>
     <string name="cfg_dns">プライベート DNS</string>
-    <string name="cfg_dns_caiu">" · %1$s が応答しなかったため自動に戻しました"</string>
+    <string name="cfg_dns_reserva">" · %1$s が応答しません。使用中: %2$s（復旧まで）"</string>
     <string name="cfg_velocidade">インターネット速度を測定</string>
     <string name="cfg_velocidade_det">25 MB をダウンロードして測定します</string>
     <string name="cfg_testando">測定中…</string>
     <string name="cfg_nao_mudou_do">変更できませんでした（デバイスオーナーが無効？）</string>
     <string name="cfg_sec_ligado">オンになっている機能 — %1$s</string>
     <string name="cfg_ligado">オン</string>
-    <string name="cfg_so_pc">" · パソコン（adb）が必要"</string>
+    <string name="cfg_so_pc">" · パソコンが必要"</string>
     <string name="cfg_perm_fixas">固定権限を付与済み</string>
-    <string name="cfg_shell_estado">専用シェル</string>
-    <string name="cfg_shell_pareado">ペアリング済み: ランチャーがワイヤレスデバッグで自動的に再接続します</string>
+    <string name="cfg_shell_estado">高度なアクセス</string>
+    <string name="cfg_shell_pareado">ペアリング済み: Sofaly がワイヤレスデバッグで自動的に再接続します</string>
     <string name="cfg_shell_nunca">まだペアリングされていません: 下の「PC なしでペアリング」を使ってください</string>
-    <string name="cfg_sec_shizuku">ランチャーのシェル（Wi-Fi ADB）</string>
+    <string name="cfg_sec_shizuku">Sofalyの高度なアクセス（Wi-Fi ADB）</string>
     <string name="cfg_parear">PC なしでペアリング</string>
-    <string name="cfg_parear_det">Android のペアリング画面を開き、上にランチャーのキーパッドを表示します</string>
-    <string name="cfg_acess_off">ランチャーのユーザー補助サービスがオフです</string>
-    <string name="cfg_versao">ランチャーのバージョン</string>
+    <string name="cfg_parear_det">Android のペアリング画面を開き、上に Sofaly のキーパッドを表示します</string>
+    <string name="cfg_acess_off">Sofalyのユーザー補助サービスがオフです</string>
+    <string name="cfg_versao">Sofaly のバージョン</string>
     <string name="cfg_desconhecida">不明</string>
     <string name="cfg_depuracao">ワイヤレスデバッグ</string>
-    <string name="cfg_depuracao_on">ランチャーがオンに保持</string>
+    <string name="cfg_depuracao_on">Sofaly がオンに保持</string>
     <string name="cfg_depuracao_android">Android の設定のまま</string>
-    <string name="cfg_chave">専用シェルの鍵</string>
+    <string name="cfg_chave">高度なアクセスのキー</string>
     <string name="cfg_calculando">計算中…</string>
     <string name="cfg_erro">エラー: %1$s</string>
     <string name="cfg_licencas">ライセンスとクレジット</string>
@@ -60,15 +60,15 @@
     <string name="rec_sobre">他のアプリの上に表示</string>
     <string name="rec_sobre_sem">これがないと: メモや PC なしのペアリングがアプリの上に表示されません</string>
     <string name="rec_seguras">セキュア設定</string>
-    <string name="rec_seguras_sem">これがないと: DNS の変更や、キーサービスとワイヤレスデバッグの自動再起動ができません（PC かランチャーのシェルが必要）</string>
+    <string name="rec_seguras_sem">これがないと、インターネットサーバーを変更できず、キーサービスとワイヤレスデバッグも自動で再起動しません（パソコンか Sofaly の高度なアクセスが必要）</string>
     <string name="rec_teclas">キーサービス</string>
     <string name="rec_teclas_sem">これがないと: HOME で Google のランチャーが開くことがあり、Netflix/YouTube キーが割り当て変更されません</string>
-    <string name="rec_tudo">すべてオン</string>
+    <string name="rec_tudo">不足なし</string>
     <string name="rec_faltam">%2$d 個中 %1$d 個の機能がオフです</string>
     <string name="bv_titulo">ようこそ</string>
     <string name="bv_texto">ホーム画面、時計、天気、アラーム、スクリーンセーバーはすでに使えます。必要ならその他の機能をここでオンにしてください（%1$s）。</string>
     <string name="bv_comecar">始める</string>
-    <string name="bv_comecar_det">ホーム画面へ移動します</string>
+    <string name="bv_comecar_det">残りは設定にあります</string>
     <string name="bv_perm">カレンダー、位置情報、アカウントをオン</string>
     <string name="bv_perm_det">カレンダーの予定、お住まいの都市の天気、プロフィールのアカウント頭文字</string>
     <string name="bv_teclas">キーサービスをオン</string>
@@ -242,26 +242,26 @@
     <string name="som_rampa1">1.5 分かけて大きく</string>
     <string name="som_rampa2">2 分かけて大きく</string>
     <string name="vel_resultado">インターネット: %1$.0f Mbps（%2$.0f MB を %3$.1f 秒でダウンロード）</string>
-    <string name="vel_falhou">測定に失敗しました（インターネットがないか、サーバーが停止中）</string>
+    <string name="vel_falhou">速度テストが完了しませんでした。インターネットを確認して、もう一度お試しください。</string>
     <string name="esc_atual">"  ·  現在"</string>
     <string name="esc_botao">%1$s ボタンで開くもの:</string>
     <string name="fd_nascer">日の出 %1$s</string>
     <string name="fd_por">日の入り %1$s</string>
     <string name="dns_auto">自動</string>
-    <string name="dns_auto_det">ルーターの DNS を使い、対応していれば暗号化します（Android の標準）</string>
+    <string name="dns_auto_det">ルーターのサーバーを使い、対応していれば接続を保護します（Android の標準）</string>
     <string name="dns_desl">オフ</string>
-    <string name="dns_desl_det">通常の DNS、暗号化なし</string>
+    <string name="dns_desl_det">通常のサーバー（保護なし）</string>
     <string name="dns_publicos">公開サーバー</string>
     <string name="dns_meus">自分のサーバー</string>
     <string name="dns_adicionar">+  サーバーを追加</string>
-    <string name="dns_adicionar_det">DNS-over-TLS のアドレス（例: dns.example.com）</string>
-    <string name="dns_sem_permissao">"DNS を変更する権限がありません。パソコンで: "</string>
+    <string name="dns_adicionar_det">保護されたサーバーのアドレス（例: dns.example.com）</string>
+    <string name="dns_sem_permissao">インターネットサーバーを変更する権限がありません。Web パネルはまだこの権限を付与できません。設定 › システム › 詳細設定 で Sofaly の高度なアクセスをオンにしてください。</string>
     <string name="dns_troque_antes">削除する前に別のサーバーに切り替えてください</string>
     <string name="dns_remover_q">%1$s を削除しますか？</string>
     <string name="dns_remover">削除</string>
     <string name="dns_nome_opc">名前（任意）</string>
     <string name="dns_endereco_ex">アドレス（例: dns.example.com）</string>
-    <string name="dns_adicionar_tit">DNS サーバーを追加</string>
+    <string name="dns_adicionar_tit">インターネットサーバーを追加</string>
     <string name="dns_salvar_usar">保存して使用</string>
     <string name="dns_invalido">無効なアドレスです。dns.example.com のような名前を使ってください（Android は IP アドレスを受け付けません）。</string>
     <string name="dns_em_uso">使用中: %1$s</string>
@@ -290,26 +290,26 @@
     <string name="diag_sem_cripto">暗号化は無効</string>
     <string name="diag_resolve">名前を解決できます（%1$d ms）</string>
     <string name="diag_nao_resolve">名前を解決できません</string>
-    <string name="diag_caiu">%1$s が先ほど失敗したため自動に戻しました</string>
+    <string name="diag_reserva">%1$s が停止しました。使用中: %2$s（復旧まで）</string>
     <string name="diag_nenhum_app">アプリなし</string>
     <string name="diag_vpn_nada">固定または有効な VPN はありません</string>
     <string name="diag_vpn_desc">%1$s を固定していますが切断中です（VPN なしでもインターネットは使えます）</string>
     <string name="diag_vpn_nao_validada">%1$s は接続済みですが、Android がトンネルを検証しませんでした</string>
     <string name="diag_vpn_ok">%1$s は接続済みで正常です</string>
-    <string name="diag_sofaly_ok">api.sofaly.tv は応答中:天気、ポッドキャスト、文字起こしなどは動作しています</string>
-    <string name="diag_sofaly_sem">api.sofaly.tv が応答しません。家の中の機能はそのまま使えます。天気、ポッドキャスト検索、プラグインは待機します</string>
-    <string name="diag_sofaly_desligado">api.sofaly.tv はメンテナンス中です。家の中の機能はそのまま使えます</string>
-    <string name="diag_sofaly_falta">api.sofaly.tv は応答していますが、この部分が停止しています:%1$s</string>
+    <string name="diag_sofaly_ok">Sofaly online は応答中:天気、ポッドキャスト、文字起こしなどは動作しています</string>
+    <string name="diag_sofaly_sem">Sofaly online が応答しません。家の中の機能はそのまま使えます。天気、ポッドキャスト検索、プラグインは待機します</string>
+    <string name="diag_sofaly_desligado">Sofaly online はメンテナンス中です。家の中の機能はそのまま使えます</string>
+    <string name="diag_sofaly_falta">Sofaly online は応答していますが、この部分が停止しています:%1$s</string>
     <string name="diag_sofaly_clima">天気</string>
     <string name="diag_sofaly_podcasts">ポッドキャスト検索</string>
     <string name="diag_sofaly_ia">文字起こしと要約</string>
     <string name="diag_sofaly_comunidade">ほかの家を手伝う</string>
     <string name="diag_sofaly_celular">外出先のスマホ</string>
     <string name="diag_r_sem_wifi">TV が Wi-Fi に接続されていません</string>
-    <string name="diag_r_dns_fora">DNS が応答しません: インターネットが停止しているようです</string>
+    <string name="diag_r_dns_fora">アドレスの検索が応答しません。インターネットが切れているようです</string>
     <string name="diag_r_net_fora">インターネットに通じていません（ルーターまたはプロバイダー）</string>
-    <string name="diag_r_dns">DNS が名前を解決できません: アプリがサーバーを見つけられません</string>
-    <string name="diag_r_net">DNS は動作していますが、インターネットが応答しません</string>
+    <string name="diag_r_dns">アドレスの検索に失敗しています。アプリが自分のサーバーを見つけられません</string>
+    <string name="diag_r_net">アドレスの検索は動いていますが、インターネットが応答しません</string>
     <string name="diag_r_vpn">ネットワークは正常。VPN だけが停止中です（アプリは VPN なしで動作します）</string>
     <string name="diag_r_atencao">ネットワークは動作中。下に注意点があります</string>
     <string name="diag_r_ok">ネットワークは正常です。アプリが止まった場合は、下で原因を確認してください</string>
@@ -336,39 +336,40 @@
     <string name="diag_apps">アプリ（過去 7 日間）</string>
     <string name="diag_lendo">アプリの履歴を読み込み中</string>
     <string name="diag_sem_perm">他のアプリのクラッシュを読む権限がありません</string>
-    <string name="diag_sem_perm_det">ランチャーは専用シェルで READ_LOGS と DUMP を自分に付与します。数分待つか、TV を再起動してください</string>
+    <string name="diag_sem_perm_det">Sofalyは高度なアクセスを通じて、テレビのログを読む権限を自分に付与します。数分待つか、テレビを再起動してください</string>
     <string name="diag_nada">記録なし</string>
-    <string name="diag_erros">ランチャーのエラー（ランチャーが記録）</string>
+    <string name="diag_erros">Sofaly のエラー（Sofaly が記録）</string>
     <string name="diag_sem_erros">記録されたエラーはありません</string>
-    <string name="diag_sem_erros_det">ランチャーは直近 %1$d 件のクラッシュをここに保存します</string>
-    <string name="diag_erro">ランチャーのエラー</string>
+    <string name="diag_sem_erros_det">Sofaly は直近 %1$d 件のクラッシュをここに保存します</string>
+    <string name="diag_erro">Sofaly のエラー</string>
     <string name="diag_apagar">記録されたエラーを削除</string>
     <string name="diag_apagar_det">上のリストを消去します（他には何も触れません）</string>
     <string name="diag_app_ok">過去 7 日間にクラッシュ、フリーズ、異常終了はありません。\n\nアプリが開いても何も読み込まない場合、原因はたいていネットワークです。前の画面の「ネットワーク」を確認してください。</string>
     <string name="atu_nunca">まだ確認していません</string>
     <string name="atu_android9">Android 9 以降が必要です</string>
     <string name="atu_ocupado">確認中です</string>
-    <string name="atu_erro">エラー: %1$s %2$s</string>
+    <string name="atu_erro">アップデートを確認できませんでした: %1$s</string>
     <string name="atu_em_dia">最新です（インストール済み %1$d、最新 %2$d）</string>
     <string name="atu_sem_tag">最新リリースのタグにバージョンがありません</string>
-    <string name="atu_sem_apk">リリース %1$d に APK または SHA-256 がありません</string>
+    <string name="atu_sem_apk">Release %1$d：アプリのファイルまたは検証コードがありません</string>
     <string name="atu_sha">リリース %1$d: SHA-256 が一致しないため、インストールしませんでした</string>
-    <string name="atu_ilegivel">リリース %1$d: APK を読み取れません</string>
+    <string name="atu_ilegivel">Release %1$d：アプリのファイルを読み取れません</string>
     <string name="atu_pacote">リリース %1$d: パッケージが異なります（%2$s）</string>
-    <string name="atu_versao">リリース %1$d: APK のバージョン（%2$d）がタグと一致しません</string>
+    <string name="atu_versao">Release %1$d：ファイルのバージョン（%2$d）がタグと一致しません</string>
     <string name="atu_chave">GitHub にバージョン %1$d がありますが、この TV が受け付けない別の鍵で署名されています。この TV は PC からアップデートします</string>
     <string name="atu_disponivel">バージョン %1$d をインストールできます（インストール済み %2$d）</string>
     <string name="atu_trocou">前回の確認からバージョンが変わりました</string>
     <string name="atu_instalando">%1$d をインストール中（インストール済み %2$d）</string>
     <string name="atu_ok">アップデート完了</string>
-    <string name="atu_falhou">インストールに失敗しました（%1$d）: %2$s</string>
+    <string name="atu_falhou">アップデートをインストールできませんでした（コード %1$d）: %2$s</string>
+    <string name="atu_falhou_vezes">バージョン %2$s のインストールが %1$d 回失敗したため、Sofalyは新しいバージョンを待ちます。</string>
     <string name="atu_ruim">バージョン %1$d はインストール直後にこの TV でクラッシュしました。再度インストールしません</string>
     <string name="atu_segurada">バージョン %1$d は保留中です(他のテレビで問題が発生):次を待ちます</string>
     <string name="atu_sem_espaco">%1$d をインストールする空き容量がありません:%2$s 必要、空きは %3$s</string>
     <string name="vig_aviso_titulo">アップデートを一時停止</string>
     <string name="vig_pausada">バージョン %1$d がインストール直後に 2 回クラッシュしました · 自動アップデートは次のバージョンを待ちます</string>
     <string name="vig_pausada_tela">バージョン %1$d がインストール直後に 2 回クラッシュしました · 「%2$s」は次のバージョンまでオフです</string>
-    <string name="vig_tela_bloqueada">この画面は次のアップデートまでオフです（ランチャーをクラッシュさせました）</string>
+    <string name="vig_tela_bloqueada">この画面は次のアップデートまでオフです（Sofaly をクラッシュさせました）</string>
     <string name="cfg_vig_liberar">セーフモード</string>
     <string name="home_voz_indisponivel">この TV では音声検索が開きませんでした</string>
     <string name="home_alarme_hoje">今日</string>
@@ -578,7 +579,7 @@
     <string name="pr_dispensar">閉じる</string>
     <string name="pr_ontem">昨日</string>
     <string name="pr_agora">今</string>
-    <string name="pr_configuracoes">ランチャーの設定</string>
+    <string name="pr_configuracoes">Sofaly の設定</string>
     <string name="pr_tocar_pausar">再生/一時停止</string>
     <string name="pr_proxima">次へ</string>
     <string name="pr_tocando">再生中</string>
@@ -624,6 +625,8 @@
     <string name="idioma_original">字幕付きオリジナル</string>
     <string name="idioma_dublado">吹き替え</string>
     <string name="idioma_legendado">字幕</string>
+    <string name="player_canal_favorito">お気に入り</string>
+    <string name="filmes_na_lista">ウォッチリストに追加済み</string>
     <string name="idioma_dublado_curto">吹替</string>
     <string name="idioma_versao_legendada">字幕版</string>
     <string name="idioma_versao_dublada">吹き替え版</string>
@@ -633,7 +636,7 @@
     <string name="legenda_acertada">字幕をせりふに合わせました · %1$s</string>
     <string name="legenda_pronta">字幕の準備ができました</string>
     <string name="legenda_nenhuma">この動画には TV の言語の字幕がありません</string>
-    <string name="legenda_erro">字幕を検索できませんでした</string>
+    <string name="legenda_erro">字幕を検索できませんでした。インターネットを確認して、もう一度お試しください。</string>
     <string name="legenda_invalida">ダウンロードしたファイルは字幕ではありません</string>
     <string name="legenda_sem_conta">設定 › TV と映画 › 映画とシリーズ で OpenSubtitles のキーを追加してください</string>
     <string name="legenda_escolher">「%1$s」の字幕</string>
@@ -768,12 +771,12 @@
     <string name="home_instalado_externo">%1$s は外部ストレージに移りました。</string>
     <string name="home_instalado_dispositivo">%1$s は本体に戻りました。</string>
     <string name="home_instalar_lugar_falhou">%1$s を移動できませんでした: %2$s</string>
-    <string name="home_instalar_lugar_sem_shell">TV 内蔵のシェルが動いていません</string>
+    <string name="home_instalar_lugar_sem_shell">テレビの高度なアクセスがオンになっていません</string>
     <string name="home_instalar_lugar_sem_pendrive">TV のストレージとして設定された USB メモリがありません</string>
     <string name="st_titulo">USB メモリとストレージ</string>
     <string name="st_explica">TV で USB メモリをどう使うか選びます。容量不足なら、重いアプリ用の TV ストレージにできます。</string>
     <string name="st_linha_det">USB メモリを TV のストレージにする</string>
-    <string name="st_sem_shell">TV 内蔵のシェルが必要です（設定 › システム › 詳細）。</string>
+    <string name="st_sem_shell">テレビの高度なアクセスが必要です（設定 › システム › 詳細設定）。</string>
     <string name="st_sem_pen">USB メモリがありません。</string>
     <string name="st_tv_livre">TV のストレージ: %2$s 中 %1$s 空き</string>
     <string name="st_pen">USB メモリ · %1$s · %2$s</string>
@@ -807,6 +810,10 @@
     <string name="st_formatando">フォーマット中… 数分かかることがあります。</string>
     <string name="st_pronto">完了しました。</string>
     <string name="st_falhou">できませんでした: %1$s</string>
+    <string name="st_f_sem_espaco">空き容量が足りません</string>
+    <string name="st_f_ilegivel">読み取れないフォルダがありました</string>
+    <string name="st_f_medir">速度を測定できませんでした</string>
+    <string name="st_f_generico">予期しないエラー（詳細はログ）</string>
     <string name="st_depois">USB メモリに移すアプリを選んでください。</string>
     <string name="st_pin">USB メモリを変更するためのパネル PIN</string>
     <string name="st_copiar_titulo">先に中身をコピーしますか？（%1$s）</string>
@@ -850,7 +857,7 @@
     <string name="ver_nao">いいえ</string>
     <string name="ver_respondido_sim">「はい」と回答</string>
     <string name="ver_respondido_nao">「いいえ」と回答</string>
-    <string name="atu_migracao_disponivel">バージョン %1$d: このテレビを新しいアプリ (tv.sofaly.launcher) に移行する準備ができました</string>
+    <string name="atu_migracao_disponivel">バージョン %1$d: このテレビを新しいアプリに移行する準備ができました</string>
     <string name="atu_migracao_instalando">新しいアプリをインストール中 (%1$d)。その後、すべての設定とともにこのテレビを引き継ぎます</string>
     <string name="dns_nota_familia">ファミリー、成人向けサイトをブロック</string>
     <string name="dns_nota_malware">マルウェアをブロック</string>
@@ -867,9 +874,9 @@
     <string name="ief_roteador_travado" formatted="true">テレビは Wi-Fi にいますが、ルーターもインターネットも応答しません%1$s。ルーターが固まっているかもしれません。ルーターの電源を入れ直すと、たいてい直ります。</string>
     <string name="ief_sem_internet" formatted="true">Wi-Fi は正常ですが、インターネットが届きません%1$s。プロバイダーかルーターが原因と思われます%2$s</string>
     <string name="ief_vpn_culpada" formatted="true">（オンになっている VPN が原因の可能性もあります）。</string>
-    <string name="ief_dns" formatted="true">インターネットは届いていますが、DNS%1$s が応答しません%2$s。アプリがサーバーを見つけられません。DNS を自動にすると直ります。</string>
+    <string name="ief_dns" formatted="true">インターネットは動いていますが、アドレスの検索%1$sが応答しません%2$s。アプリが自分のサーバーを見つけられません。インターネットサーバーを「自動」にすると直ります。</string>
     <string name="ief_entre_parenteses" formatted="true">（%1$s）</string>
-    <string name="ief_bloqueio" formatted="true">インターネットと DNS は応答していますが、Google のテストページが%1$s。途中の何か（VPN、DNS ブロック、ログインを求めるネットワーク）が妨げています。</string>
+    <string name="ief_bloqueio" formatted="true">インターネットとアドレスの検索は応答していますが、Google のテストページ%1$s。経路上の何か（VPN、アドレスのブロック、ログインを求めるネットワークなど）が妨げています。</string>
     <string name="ief_nao_abriu" formatted="true">開きませんでした</string>
     <string name="ief_codigo_diferente" formatted="true">異なる応答を返しました（コード %1$d）</string>
     <string name="ief_vpn_desligada" formatted="true">インターネットは正常です。VPN だけがオフです（アプリは VPN なしでも動きます）。%1$s</string>
@@ -879,11 +886,11 @@
     <string name="ief_lenta_roteador_igual" formatted="true">。ルーターも同じなので、プロバイダーが原因です</string>
     <string name="ief_lenta_http" formatted="true">テストページが開くまで %1$.1f 秒かかりました</string>
     <string name="ief_queda_recente" formatted="true">インターネットは今は正常です。%1$s。</string>
-    <string name="ief_tudo_ok" formatted="true">すべて正常です：Wi-Fi、インターネット、DNS が応答しています。%1$s%2$s</string>
+    <string name="ief_tudo_ok" formatted="true">問題ありません。Wi-Fi、インターネット、アドレスの検索が応答しています。%1$s%2$s</string>
     <string name="ief_sem_quedas_24h" formatted="true">過去 24 時間に切断はありません。</string>
     <string name="ief_sem_quedas_parcial" formatted="true">記録された切断はありません（テレビは過去 24 時間の一部しか測定していません）。</string>
     <string name="ief_roteador_avisa" formatted="true">（ルーターはインターネットの問題を報告していますが、テレビは普通に使えています。）</string>
-    <string name="ief_caiu_dns" formatted="true">DNS が失敗しました</string>
+    <string name="ief_caiu_dns" formatted="true">アドレスの検索に失敗しました</string>
     <string name="ief_caiu_internet" formatted="true">インターネットが切れました</string>
     <string name="ief_queda_sem_medir" formatted="true">%2$sに%1$s（その後テレビが測定をやめたため、いつ戻ったかは不明です）</string>
     <string name="ief_quedas_n" formatted="true">。24 時間で %1$d 回切断</string>
@@ -903,8 +910,8 @@
     <string name="ief_s_wifi_desconectado" formatted="true">Wi-Fi：未接続</string>
     <string name="ief_s_wifi_dbm" formatted="true">Wi-Fi：%1$d dBm</string>
     <string name="ief_s_rede_conectada" formatted="true">ネットワーク：接続中</string>
-    <string name="ief_s_internet" formatted="true">DNS なしのインターネット：%1$s</string>
-    <string name="ief_s_dns" formatted="true">キャッシュなしの DNS：%1$s%2$s</string>
+    <string name="ief_s_internet" formatted="true">アドレスの検索がないインターネット: %1$s</string>
+    <string name="ief_s_dns" formatted="true">キャッシュなしのアドレスの検索: %1$s%2$s</string>
     <string name="ief_s_ms" formatted="true">%1$d ms</string>
     <string name="ief_s_falhou" formatted="true">失敗</string>
     <string name="ief_s_pagina" formatted="true">テストページ：%1$s</string>

@@ -16,6 +16,14 @@
     <string name="cruz_jogo">Hra</string>
     <string name="cruz_icones">Ikony domovské obrazovky</string>
     <string name="cruz_icones_det">Styl kresby ikon kategorií a položek</string>
+    <string name="cruz_cores">Barvy ikon</string>
+    <string name="cruz_cores_det">Každý svět ve své barvě, nebo jedna barva pro vše</string>
+    <string name="cruz_cores_sofaly">Barvy Sofaly</string>
+    <string name="cruz_cor_ambar">Jantar</string>
+    <string name="cruz_cor_turquesa">Tyrkys</string>
+    <string name="cruz_cor_violeta">Fialová</string>
+    <string name="cruz_cor_verde">Zelená</string>
+    <string name="cruz_cor_gelo">Led</string>
     <string name="cruz_objeto">Předmět</string>
     <string name="cruz_simbolo">Symbol</string>
     <string name="cruz_duotom">Dvoubarevný</string>
@@ -31,7 +39,6 @@
     <string name="cruz_soltar">Odepnout shora</string>
     <string name="cruz_tocando">Přehrává se: %1$s</string>
     <string name="cruz_precisa_internet">Vyžaduje internet</string>
-    <string name="cruz_ambiente">Spořič obrazovky</string>
     <string name="cruz_paralaxe">Pohyblivý obrázek</string>
     <string name="cruz_paralaxe_det">Obrázek se při pohybu mírně posouvá</string>
     <string name="cruz_paralaxe_so_tema">Jen s pozadím „%1$s“</string>
@@ -87,4 +94,11 @@
     <string name="cruz_icone_seguir">Podle sady (%1$s)</string>
     <string name="cruz_icone_de">Ikona: %1$s</string>
     <string name="strip_selo_ao_vivo">ŽIVĚ</string>
+    <string name="cruz_paraver">K zhlédnutí</string>
+    <string name="cruz_paraver_n">%1$d k zhlédnutí</string>
+    <string name="cruz_paraver_cfg">Karta K zhlédnutí</string>
+    <string name="cruz_paraver_cfg_det">Ukáže poslední titul, který jste si uložili ke zhlédnutí, v části Sledovat</string>
+    <string name="cruz_outros_cfg">Pokračování z jiných aplikací</string>
+    <string name="cruz_outros_cfg_det">V části Sledovat ukáže, co jste rozkoukali v jiných aplikacích</string>
+    <string name="ra_zapear">Stanice: %1$s</string>
 </resources>

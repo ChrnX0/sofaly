@@ -180,9 +180,9 @@ class LocalProfilesTest {
     private fun chaves(prefs: String) =
         plano().filterIsInstance<LocalProfiles.Target.RemoveKey>().filter { it.prefs == prefs }.map { it.key }.toSet()
 
-    @Test fun apagarCobreOsCincoArquivosDoPerfil() {
+    @Test fun apagarCobreOsArquivosDoPerfil() {
         assertEquals(PerfilDados.ARQUIVOS_POR_PERFIL.map { PerfilDados.nomeArquivo(it, id) }.toSet(), arquivos(LocalProfiles.Place.PLAYER_FILES).toSet())
-        assertEquals(5, arquivos(LocalProfiles.Place.PLAYER_FILES).size)
+        assertEquals(7, arquivos(LocalProfiles.Place.PLAYER_FILES).size)   // + historico_estavel e series_tirados (07/12/2026)
         assertTrue(arquivos(LocalProfiles.Place.PLAYER_FILES).all { PerfilDados.ehCopiaDePerfil(it) })
     }
 

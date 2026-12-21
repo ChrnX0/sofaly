@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="live_tv_title">TV langsung resmi</string>
+    <string name="live_tv_title">Saluran gratis</string>
     <string name="live_tv_sub">Siaran yang dipublikasikan sendiri oleh stasiun</string>
     <string name="live_now">Siaran langsung sekarang</string>
     <string name="live_off">Sedang tidak mengudara</string>
     <string name="live_checking">Memeriksa…</string>
     <string name="live_via_youtube">Siaran langsung resmi di YouTube</string>
-    <string name="live_via_direct">Sinyal resmi</string>
-    <string name="live_via_youtube_app">Opens in the YouTube app</string>
+    <string name="live_via_youtube_app">Dibuka di aplikasi YouTube</string>
     <string name="live_country">Negara</string>
     <string name="live_country_all">Semua negara</string>
     <string name="live_country_intl">Internasional</string>

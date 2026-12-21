@@ -6,6 +6,19 @@
 const $ = (id) => document.getElementById(id);
 let apps = [];
 
+/**
+ * Sinal que cancela um pedido depois de `ms` (09/12/2026). Sem ele, um pedido de fundo (foto da tela, poderes, a volta
+ * depois do restaurar) ficava pendurado para sempre quando a TV aceitava a conexão e parava de mandar a resposta no
+ * meio: a próxima rodada nunca começava, ou os pedidos se acumulavam e ocupavam as poucas conexões do navegador.
+ */
+function prazo(ms) {
+  if (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) return AbortSignal.timeout(ms);
+  if (typeof AbortController === 'undefined') return undefined;   // navegador antigo: segue sem prazo, como antes
+  const c = new AbortController();
+  setTimeout(() => c.abort(), ms);
+  return c.signal;
+}
+
 // ---------- chamadas ao launcher ----------
 
 /** Erro que pede o PIN de novo (ação sem volta). */
@@ -32,7 +45,6 @@ async function chamar(metodo, caminho, corpo, corpoCru) {
   opcoes.signal = corte.signal;
   try {
     resp = await fetch(caminho, opcoes);
-    clearTimeout(relogio);
     tvRespondeu();
   } catch (e) {
     clearTimeout(relogio);
@@ -49,7 +61,16 @@ async function chamar(metodo, caminho, corpo, corpoCru) {
     fim();
     throw new Error(MSG_RESPOSTA_INESPERADA);
   }
-  const dados = await resp.json().catch(() => ({}));
+  // O prazo também cobre o CORPO (09/12/2026): a TV que manda o cabeçalho e trava no meio deixava a barra de
+  // carregando girando para sempre, porque o relógio era desligado assim que chegava o cabeçalho.
+  let dados;
+  try {
+    dados = (await resp.json()) || {};   // corpo null (TV em outra versão): trata como {}
+  } catch (e) {
+    if (corte.signal.aborted) { fim(); throw new Error('pedido demorou demais'); }
+    dados = {};   // corpo vazio ou que não é JSON
+  }
+  clearTimeout(relogio);
   fim();
   // 401 em /api/entrar e /api/confirmar é "PIN errado" (a sessão continua), e em /api/convite/entrar é convite
   // inválido ou vencido (ainda não havia sessão); nas outras rotas é sessão expirada.
@@ -71,6 +92,8 @@ let relogioSemTv = null;
 function tvRespondeu() {
   falhasSeguidas = 0;
   const f = $('faixaSemTv');
+  // Leitor de tela: o sumiço é falado (a faixa é role=alert); a volta também, mas só se a faixa chegou a aparecer.
+  if (f && !f.hidden) falarNaRegiao('A TV voltou');
   if (f) f.hidden = true;
   clearInterval(relogioSemTv); relogioSemTv = null;
 }
@@ -134,9 +157,15 @@ function erroAmigavel(status, texto) {
  * programação do painel (TypeError: "Cannot read properties of undefined") vira uma frase com o que fazer,
  * e o detalhe vai para o console de quem quiser investigar.
  */
+/** A TV respondeu, mas sem uma lista que a tela precisa (versão diferente, corpo vazio): a tela mostra o aviso padrão em vez de quebrar. */
+function faltaLista(r, ...campos) { return !r || campos.some((c) => !Array.isArray(r[c])); }
+const RESPOSTA_INCOMPLETA = () => new TypeError('resposta sem os campos esperados');
+
 function textoErro(e) {
   if (!e) return 'Algo deu errado.';
   // fetch() que não chegou à TV também é TypeError ("Failed to fetch", "Load failed", "NetworkError").
+  // Prazo esgotado de um pedido de fundo (prazo()): o navegador diz "signal timed out" em inglês.
+  if (e.name === 'TimeoutError' || e.name === 'AbortError') return 'pedido demorou demais';
   if (e instanceof TypeError && /fetch|load failed|network/i.test(e.message || ''))
     return 'Não consegui falar com a TV. Confira se ela está ligada e na mesma rede.';
   if (e instanceof TypeError || e instanceof ReferenceError || e instanceof SyntaxError || e instanceof RangeError) {
@@ -147,7 +176,7 @@ function textoErro(e) {
 }
 
 const MSG_RESPOSTA_INESPERADA = 'A TV respondeu de um jeito que esta tela não esperava. Recarregue a página; se continuar, '
-  + 'o launcher da TV e o painel podem estar em versões diferentes.';
+  + 'o Sofaly da TV e o painel podem estar em versões diferentes.';
 
 /**
  * Erro de script sem dono (caça 04/12/2026): a resposta da TV veio sem um campo que a página usa (TV de outra versão, ou
@@ -169,7 +198,27 @@ document.addEventListener('DOMContentLoaded', () => {
   if (b) b.addEventListener('click', () => { $('faixaErroTela').hidden = true; });
 });
 
-function mostrar(el, texto) { el.textContent = texto; el.hidden = !texto; }
+function mostrar(el, texto) { el.textContent = texto; el.hidden = !texto; falarResultado(el, texto); }
+
+/**
+ * Leitor de tela (08/12/2026): os 73 "status…" do painel aparecem trocando `hidden` e o texto, e isso o leitor não fala
+ * (uma região viva precisa já existir na página antes do texto entrar). O resultado de uma ação ("Salvo", erro) ia só
+ * para os olhos. Uma região viva única e escondida (#falaPainel) repete o texto, já na língua do painel. Só `status…`
+ * (resposta a um clique): descrições que carregam com a aba não são faladas, e quem já é região viva não fala duas vezes.
+ */
+function falarResultado(el, texto) {
+  if (!texto || !/^status/.test(el.id || '') || el.closest('[aria-live],[role="alert"],[role="status"]')) return;
+  falarNaRegiao(texto);
+}
+
+/** Fala um texto (na língua do painel) pela região viva única #falaPainel; para estados que mudam sozinhos, sem elemento próprio. */
+function falarNaRegiao(texto) {
+  const regiao = document.getElementById('falaPainel');
+  if (!regiao || !texto) return;
+  const fala = (window.traduzirPainel && window.traduzirPainel(String(texto))) || String(texto);
+  regiao.textContent = '';   // limpa antes: o mesmo texto de novo ("Salvo" duas vezes) também precisa ser falado
+  setTimeout(() => { regiao.textContent = fala; }, 60);
+}
 
 /**
  * Quem pediu por último vence (Sala 03/12/2026, item 379): abrir Sistema duas vezes rápido rodava duas cargas ao mesmo
@@ -363,7 +412,7 @@ const AO_ABRIR = {
   fotos: () => { carregarFotos(); carregarVideos(); carregarPerfis(); },
   rede: () => carregarRede(),
   claude: () => carregarMcp(),
-  roteador: () => { carregarRoteador(); carregarAdGuard(); },
+  roteador: () => { carregarRoteador(); carregarDns(); carregarAdGuard(); },
   registro: () => { carregarRegistro(); if (typeof carregarChaves === 'function') carregarChaves(); },   // + digital (chave.js)
   backup: () => { carregarCopias(); carregarNoturno(); acompanharDrive(); },
   config: () => carregarConfig(),
@@ -439,6 +488,8 @@ function mudarAba(nome, historico = true) {
     // Seção (Início, Controle, Na TV, Configurações) acende pelo grupo; página da coluna do computador, só ela.
     const ativa = b.dataset.aba === (b.classList.contains('sub') ? nome : secao);
     b.classList.toggle('ativa', ativa);
+    // Rodada v14 (viés #14, Hick): as páginas de Na TV e Configurações só aparecem na coluna quando a pessoa está naquela seção.
+    if (b.classList.contains('sub')) b.classList.toggle('recolhida', (PAGINAS[b.dataset.aba] || {}).grupo !== secao);
     if (ativa) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
   }
   for (const s of document.querySelectorAll('.painel-aba')) s.hidden = s.id !== idDaAba(nome);
@@ -460,7 +511,13 @@ function mudarAba(nome, historico = true) {
 // Um ouvinte só, no documento: vale também para os botões criados depois (a tela "Mais", os atalhos do Início).
 document.addEventListener('click', (ev) => {
   const b = ev.target.closest('[data-aba]');
-  if (b && !$('telaPainel').hidden) { ev.preventDefault(); mudarAba(b.dataset.aba); }
+  if (b && !$('telaPainel').hidden) {
+    ev.preventDefault();
+    // Porta com prateleira (Jogar → Jogos, vieses rodada 4): a lista de Apps abre já na prateleira, sem busca por cima.
+    if (b.dataset.prateleira) { prateleiraPendente = b.dataset.prateleira; $('busca').value = ''; }
+    mudarAba(b.dataset.aba);
+    if (b.dataset.prateleira) irAPrateleira();
+  }
 });
 // Toque num aviso do celular com o painel já aberto (sw.js, ideia 38): vai para a aba que resolve o aviso.
 if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', (ev) => {
@@ -483,6 +540,7 @@ let modalAtual = 0;   // cada confirmar() ganha um número: resposta atrasada de
 function confirmar(titulo, texto, rotuloOk, fazer, perigo = true) {
   fecharModalAberto();
   const meu = ++modalAtual;
+  const origem = document.activeElement;   // para devolver o foco a quem abriu (WCAG 2.4.3)
   return new Promise((resolve) => {
     $('tituloModal').textContent = titulo;
     $('textoModal').textContent = texto;
@@ -504,10 +562,27 @@ function confirmar(titulo, texto, rotuloOk, fazer, perigo = true) {
       $('modal').hidden = true;
       $('formModal').onsubmit = null;
       $('btnCancelarModal').onclick = null;
+      $('modal').onkeydown = null;
+      if (origem && origem.isConnected && typeof origem.focus === 'function') origem.focus();
       resolve(resultado);
     };
     fecharModalAberto = () => fechar(null);
     $('btnCancelarModal').onclick = () => fechar(null);
+    // Teclado: Esc cancela (menos com o pedido em andamento) e o Tab fica preso no quadro (aria-modal não prende sozinho).
+    $('modal').onkeydown = (ev) => {
+      if (ev.key === 'Escape') {
+        if (!$('btnCancelarModal').disabled) { ev.preventDefault(); fechar(null); }
+        return;
+      }
+      if (ev.key !== 'Tab') return;
+      const itens = [...$('formModal').querySelectorAll('input, button')]
+        .filter((e) => !e.disabled && !e.hidden && e.offsetParent !== null);
+      if (!itens.length) { ev.preventDefault(); return; }
+      const primeiro = itens[0], ultimo = itens[itens.length - 1];
+      if (!$('modal').contains(document.activeElement)) { ev.preventDefault(); primeiro.focus(); }
+      else if (ev.shiftKey && document.activeElement === primeiro) { ev.preventDefault(); ultimo.focus(); }
+      else if (!ev.shiftKey && document.activeElement === ultimo) { ev.preventDefault(); primeiro.focus(); }
+    };
     $('formModal').onsubmit = async (ev) => {
       ev.preventDefault();
       if (meu !== modalAtual) return;
@@ -567,22 +642,84 @@ const PRATELEIRAS = new Map([
   ['system', 'Sistema'], ['other', 'Outros'],
 ]);
 
+/** Estado vazio/erro da aba Apps: o aviso vira cartão centralizado e aparece o botão "Tentar de novo" (alvo grande, Fitts). */
+function estadoApps(ligado) {
+  $('statusApps').classList.toggle('estado-vazio', ligado);
+  $('btnAppsTentar').hidden = !ligado;
+}
+$('btnAppsTentar').addEventListener('click', () => carregarApps());
+
 let usoHoje = {};
 async function carregarApps() {
+  estadoApps(false);
   mostrar($('statusApps'), 'Carregando…');
   try {
     chamar('GET', '/api/uso').then((u) => { usoHoje = u.minutos || {}; desenharApps(); }).catch(() => {});
     const r = await chamar('GET', '/api/apps');
     apps = r.apps.sort((a, b) => a.nome.localeCompare(b.nome, localPainel()));
     desenharApps();
+    irAPrateleira();   // veio pela porta Jogar do Início: rola até a prateleira Jogos
   } catch (e) {
     mostrar($('statusApps'), 'Não consegui listar: ' + textoErro(e));
+    estadoApps(true);   // erro: cartão centralizado com o botão de tentar de novo (em vez de só uma linha cinza)
   }
 }
 
+
+/**
+ * Na TV (v11): o estado de agora em cada porta, com as MESMAS frases que a página de dentro já mostra (e que já estão
+ * nas 26 línguas): a contagem de apps (contagemApps) e o espaço livre (espacoArquivos). Falhou = a linha fica vazia e some.
+ */
+/** Prévia visual nas portas da Na TV (v12, só tela alta; zero texto novo): até 8 ícones dos apps que a pessoa instalou e a barra de espaço livre (a mesma conta do texto ao lado). */
+function desenharPreviaApps(lista) {
+  const alvo = $('previaNatvApps');
+  if (!alvo) return;
+  alvo.replaceChildren(...lista.filter((a) => !a.sistema).slice(0, 8).map((a) => {
+    const img = document.createElement('img');
+    img.alt = ''; img.loading = 'lazy'; img.src = '/api/apps/' + encodeURIComponent(a.pacote) + '/icone';
+    img.onerror = () => { img.style.visibility = 'hidden'; };
+    return img;
+  }));
+}
+function desenharPreviaEspaco(livre, total) {
+  const usado = $('previaNatvArquivosUsado');
+  if (!usado || !total) return;
+  usado.style.width = Math.max(2, Math.min(100, Math.round(100 * livre / total))) + '%';
+}
+let estadoNatvEm = 0;
+function carregarEstadoNaTv() {
+  if (Date.now() - estadoNatvEm < 30000) return;
+  estadoNatvEm = Date.now();
+  desenharUso('natvUso');
+  chamar('GET', '/api/apps').then((r) => {
+    const sistema = r.apps.filter((a) => a.sistema).length;
+    // Mesmo critério da lista de Apps com "mostrar sistema" desligado (visivelNaLista): o primeiro número é o que a lista mostra.
+    const mostrados = r.apps.filter((a) => !a.sistema || a.abrivel || a.oculto).length;
+    desenharPreviaApps(r.apps);
+    estadoDaPorta('estadoNatvApps', [`${mostrados} de ${r.apps.length} apps na TV (${r.apps.length - sistema} instalados por você, ${sistema} do sistema)`], 'ok');
+  }).catch(() => {});
+  chamar('GET', '/api/arquivos?caminho=').then((r) => {
+    // Sem os dois números a linha ficaria "— de —": melhor nenhuma linha do que uma sem dado.
+    if (!Number.isFinite(r.livre) || !Number.isFinite(r.total) || !(r.total > 0)) return;
+    desenharPreviaEspaco(r.livre, r.total);
+    estadoDaPorta('estadoNatvArquivos', [`Livre na TV: ${tamanhoLegivel(r.livre)} de ${tamanhoLegivel(r.total)}`], 'ok');
+  }).catch(() => {});
+  // Prévia da loja curada (v10): os nomes dos primeiros apps (dados, sem texto novo) mostram o que a porta guarda.
+  chamar('GET', '/api/extras/loja').then((r) => {
+    const alvo = $('previaNatvLoja');
+    if (!alvo || !Array.isArray(r.apps)) return;
+    alvo.replaceChildren(...r.apps.slice(0, 4).map((a) => {
+      const c = document.createElement('span'); c.textContent = a.nome; return c;
+    }));
+  }).catch(() => {});
+}
+document.addEventListener('aba', () => { if (paginaAtual === 'natv') carregarEstadoNaTv(); });
+
 $('busca').addEventListener('input', desenharApps);
-// "apps do sistema" vem marcado (todos os apps) e o navegador lembra a escolha.
-try { if (localStorage.getItem('mostrarSistema') === '0') $('mostrarSistema').checked = false; } catch (e) { /* sem armazenamento */ }
+// "apps do sistema" vem DESMARCADO (vieses rodada 4, 15/12/2026: padrão marcado enchia a lista de pacotes do sistema que
+// ninguém abre; os do sistema que abrem e os ocultos continuam na lista) e o navegador lembra a escolha da pessoa.
+$('mostrarSistema').checked = false;
+try { if (localStorage.getItem('mostrarSistema') === '1') $('mostrarSistema').checked = true; } catch (e) { /* sem armazenamento */ }
 $('mostrarSistema').addEventListener('change', () => {
   try { localStorage.setItem('mostrarSistema', $('mostrarSistema').checked ? '1' : '0'); } catch (e) { /* tanto faz */ }
   desenharApps();
@@ -608,6 +745,7 @@ function desenharApps() {
   const filtrados = apps.filter((a) => visivelNaLista(a) &&
     (!termo || a.nome.toLowerCase().includes(termo) || a.pacote.toLowerCase().includes(termo)));
   mostrar($('statusApps'), filtrados.length ? '' : 'Nenhum app.');
+  estadoApps(!filtrados.length && !apps.length);   // lista vazia de verdade (a TV não devolveu app): mesmo cartão com o botão
   const sistema = apps.filter((a) => a.sistema).length;
   $('contagemApps').textContent = `${filtrados.length} de ${apps.length} apps na TV (${apps.length - sistema} instalados por você, ${sistema} do sistema)`;
   // Estudo do painel (PR 5): como na TV, os escondidos ficam numa prateleira à parte que só abre com o PIN, e os
@@ -623,7 +761,7 @@ function desenharApps() {
     for (const [id, nome] of PRATELEIRAS) {
       const doGrupo = resto.filter((a) => (PRATELEIRAS.has(a.categoria) ? a.categoria : 'other') === id);
       if (!doGrupo.length) continue;
-      lista.appendChild(tituloPrateleira(nome));
+      lista.appendChild(tituloPrateleira(nome, id));
       for (const a of doGrupo) lista.appendChild(linhaApp(a));
     }
     if (congelados.length) {
@@ -648,11 +786,26 @@ function desenharApps() {
 }
 
 let escondidosAbertos = false;
-function tituloPrateleira(nome) {
+function tituloPrateleira(nome, id) {
   const t = document.createElement('h3');
   t.className = 'titulo-prateleira';
   t.textContent = nome;
+  if (id) t.id = 'prateleira-' + id;
   return t;
+}
+
+/** Prateleira que uma porta pediu (ex.: Jogar → 'games'); a lista pode chegar depois do clique, então carregarApps tenta de novo. */
+let prateleiraPendente = '';
+function irAPrateleira() {
+  if (!prateleiraPendente) return;
+  const alvo = $('prateleira-' + prateleiraPendente);
+  if (!alvo) {
+    // Lista já carregada e sem essa prateleira: diz o porquê em vez de parar no topo calado.
+    if (apps.length) { mostrar($('statusApps'), 'Nenhum jogo instalado na TV.'); prateleiraPendente = ''; }
+    return;
+  }
+  prateleiraPendente = '';
+  setTimeout(() => manterNaVista(alvo), 150);
 }
 
 
@@ -676,7 +829,10 @@ function linhaApp(a) {
   const img = document.createElement('img');
   img.loading = 'lazy';
   img.alt = '';
-  img.onerror = () => { img.style.visibility = 'hidden'; };   // sem ícone: quadrado vazio, sem o símbolo de imagem quebrada
+  // A TV entrega um ícone por vez (~60 ms cada): até chegar, o quadrado pulsa em vez de parecer vazio (painel real 10/12/2026).
+  img.classList.add('carregando');
+  img.onload = () => img.classList.remove('carregando');
+  img.onerror = () => { img.classList.remove('carregando'); img.style.visibility = 'hidden'; };   // sem ícone: quadrado vazio, sem o símbolo de imagem quebrada
   img.src = '/api/apps/' + encodeURIComponent(a.pacote) + '/icone';
   linha.appendChild(img);
 
@@ -693,7 +849,7 @@ function linhaApp(a) {
   if (a.oculto) selos.appendChild(selo('escondido', 'oculto'));
   if (a.desativado) selos.appendChild(selo('desativado'));
   if (a.sistema) selos.appendChild(selo('sistema'));
-  if (a.ocultoPeloLauncher) selos.appendChild(selo('o launcher esconde sozinho'));
+  if (a.ocultoPeloLauncher) selos.appendChild(selo('o Sofaly esconde sozinho'));
   if (a.risco) selos.appendChild(selo(a.risco, 'risco-' + a.risco.replace(/\s+/g, '-')));
   info.append(nome, pacote, selos);
   linha.appendChild(info);
@@ -902,34 +1058,36 @@ $('arquivoBackup').addEventListener('change', async (ev) => {
     if (!senha) { mostrar(status, 'Esse é um backup completo: escreva a senha dele no campo abaixo e escolha o arquivo de novo.'); return; }
     const rc = await confirmar('Restaurar backup completo?',
       `Substitui as configurações, as contas de TV ao vivo, o PIN, o Tailscale e os logins do conector pelos de "${arquivo.name}" ` +
-      'e reinicia o launcher na TV.' + (emUso ? ` Atenção: a TV está em uso agora (${emUso}).` : ''),
+      'e reinicia o Sofaly na TV.' + (emUso ? ` Atenção: a TV está em uso agora (${emUso}).` : ''),
       'Restaurar', () => chamar('POST', '/api/backup/completo/restaurar', { senha, arquivo: texto }));
     $('senhaRestaurar').value = '';
     if (!rc) return;
-    mostrar(status, `Restaurado (${rc.chaves} configurações). O launcher está reiniciando…`);
+    mostrar(status, `Restaurado (${rc.chaves} configurações). O Sofaly está reiniciando…`);
     esperarVoltar(status);
     return;
   }
   const r = await confirmar('Restaurar backup?',
-    `Substitui as configurações do launcher pelas de "${arquivo.name}" e reinicia o launcher na TV (a tela pisca).` +
+    `Substitui as configurações do Sofaly pelas de "${arquivo.name}" e reinicia o Sofaly na TV (a tela pisca).` +
     (emUso ? ` Atenção: a TV está em uso agora (${emUso}).` : ''),
     'Restaurar', () => chamar('POST', '/api/backup/restaurar', undefined, texto));
   if (!r) return;
-  mostrar(status, `Restaurado (${r.chaves} configurações). O launcher está reiniciando…`);
+  mostrar(status, `Restaurado (${r.chaves} configurações). O Sofaly está reiniciando…`);
   esperarVoltar(status);
 });
 
 /** Depois de restaurar, o launcher reinicia: espera o painel responder de novo e pede o PIN (as sessões caem). */
 function esperarVoltar(status) {
-  let tentativas = 0;
+  let tentativas = 0, acabou = false;
   const t = setInterval(async () => {
-    tentativas++;
+    if (acabou) return;
+    const minha = ++tentativas;
     try {
-      const r = await fetch('/api/estado', { cache: 'no-store' });
-      if (r.ok) { clearInterval(t); mostrarEntrar('Backup restaurado e launcher reiniciado. Entre de novo com o PIN.'); }
-    } catch (e) {
-      if (tentativas > 30) { clearInterval(t); mostrar(status, 'O launcher não voltou em 1 min. Confira a TV.'); }
-    }
+      // Prazo menor que o intervalo: com a TV meio de pé (aceita a conexão e não responde), os pedidos não se acumulam.
+      const r = await fetch('/api/estado', { cache: 'no-store', signal: prazo(1900) });
+      if (r.ok && !acabou) { acabou = true; clearInterval(t); mostrarEntrar('Backup restaurado e Sofaly reiniciado. Entre de novo com o PIN.'); return; }
+    } catch (e) { /* ainda reiniciando */ }
+    // Conta também resposta de erro (ex.: 503 enquanto sobe), não só a falta de resposta: senão esperava para sempre.
+    if (minha > 30 && !acabou) { acabou = true; clearInterval(t); mostrar(status, 'O Sofaly não voltou em 1 min. Confira a TV.'); }
   }, 2000);
 }
 
@@ -1207,7 +1365,7 @@ async function carregarCopias() {
   let r;
   try { r = await chamar('GET', '/api/backup/automaticos'); } catch (e) { if (atual()) { lista.replaceChildren(); mostrar(status, textoErro(e)); } return; }
   if (!atual()) return;   // outra carga começou depois desta: a dela vale (item 379, linhas dobradas)
-  r.copias = Array.isArray(r.copias) ? r.copias : [];   // TV de outra versão ou resposta vazia: lista vazia, não erro
+  if (faltaLista(r, 'copias')) { lista.replaceChildren(); mostrar(status, textoErro(RESPOSTA_INCOMPLETA())); return; }
   mostrar(status, '');
   const linhas = [];
   if (!r.copias.length) mostrar(status, 'Nenhuma cópia ainda: a primeira sai quando a HOME abrir.');
@@ -1225,11 +1383,11 @@ async function carregarCopias() {
     voltarBtn.addEventListener('click', async () => {
       const emUso = await tvEmUso();
       const ok = await confirmar('Voltar as configurações?',
-        `Substitui as configurações do launcher pelas de ${diaDaCopia(c.nome)} e reinicia o launcher na TV (a tela pisca).` +
+        `Substitui as configurações do Sofaly pelas de ${diaDaCopia(c.nome)} e reinicia o Sofaly na TV (a tela pisca).` +
         (emUso ? ` Atenção: a TV está em uso agora (${emUso}).` : ''),
         'Voltar', () => chamar('POST', `/api/backup/automatico/restaurar?nome=${encodeURIComponent(c.nome)}`));
       if (!ok) return;
-      mostrar(status, `Restaurado (${ok.chaves} configurações). O launcher está reiniciando…`);
+      mostrar(status, `Restaurado (${ok.chaves} configurações). O Sofaly está reiniciando…`);
       esperarVoltar(status);
     });
     linha.append(dia, ' ', baixarBtn, ' · ', voltarBtn);
@@ -1331,12 +1489,12 @@ async function restaurarCopiaNoturna(c) {
   if (senha.length < 8) { mostrar(status, 'Digite a senha do backup noturno (8 ou mais caracteres).'); campo.focus(); return; }
   const emUso = await tvEmUso();
   const ok = await confirmar('Restaurar uma cópia desta TV?',
-    `Substitui as configurações do launcher pelas da cópia de ${diaDaCopiaNoturna(c.nome)} e reinicia o launcher na TV (a tela pisca).` +
+    `Substitui as configurações do Sofaly pelas da cópia de ${diaDaCopiaNoturna(c.nome)} e reinicia o Sofaly na TV (a tela pisca).` +
     (emUso ? ` Atenção: a TV está em uso agora (${emUso}).` : ''),
     'Restaurar', () => chamar('POST', '/api/backup/noturno/restaurar', { nome: c.nome, senha }));
   if (!ok) return;
   campo.value = '';
-  mostrar(status, `Restaurado (${ok.chaves} configurações). O launcher está reiniciando…`);
+  mostrar(status, `Restaurado (${ok.chaves} configurações). O Sofaly está reiniciando…`);
   esperarVoltar(status);
 }
 
@@ -1473,12 +1631,12 @@ $('btnDriveListar').addEventListener('click', async () => {
       if (senha.length < 8) { mostrar(status, 'Digite a senha do backup noturno (8 ou mais caracteres).'); $('senhaDrive').focus(); return; }
       const emUso = await tvEmUso();
       const ok = await confirmar('Restaurar do Google Drive?',
-        `Substitui as configurações do launcher pelas da cópia de ${diaDaCopiaNoturna(c.nome)} e reinicia o launcher na TV (a tela pisca).` +
+        `Substitui as configurações do Sofaly pelas da cópia de ${diaDaCopiaNoturna(c.nome)} e reinicia o Sofaly na TV (a tela pisca).` +
         (emUso ? ` Atenção: a TV está em uso agora (${emUso}).` : ''),
         'Restaurar', () => chamar('POST', '/api/backup/drive/restaurar', { id: c.id, senha }));
       if (!ok) return;
       $('senhaDrive').value = '';
-      mostrar(status, `Restaurado (${ok.chaves} configurações). O launcher está reiniciando…`);
+      mostrar(status, `Restaurado (${ok.chaves} configurações). O Sofaly está reiniciando…`);
       esperarVoltar(status);
     });
     linha.append(q, ' ', voltar);
@@ -1502,6 +1660,21 @@ function desenharConfig(r) {
   $('cfgTemperatura').checked = r.avisoTemperatura !== false;
   $('cfgAudio').value = r.audio;
   $('cfgQuadros').checked = r.taxaQuadros !== false;
+  $('cfgOficial').checked = !!r.avisoOficial;
+  $('cfgSonsCruz').checked = !!r.sonsCruz;
+  $('cfgArteFoco').checked = !!r.arteFoco;
+  $('cfgIlhaPlayer').checked = !!r.ilhaPlayer;
+  $('cfgCruzQuem').checked = !!r.cruzQuem;
+  $('cfgCruzParaVer').checked = !!r.cruzParaVer;
+  $('cfgCruzOutros').checked = !!r.cruzOutros;
+  $('cfgVoltar2').checked = !!r.voltar2;
+  $('cfgLogoAoLigar').checked = r.logoAoLigar !== false;
+  $('cfgHospedeTotal').checked = !!r.hospedeTotal;
+  $('cfgHospedeRegras').value = r.hospedeRegras || '';
+  $('cfgLegFundo').checked = !!r.legendaFundo;
+  $('cfgLegAmarela').checked = !!r.legendaAmarela;
+  $('cfgVolIgual').checked = !!r.volumeIgual;
+  $('cfgVozClara').checked = !!r.vozClara;
   $('cfgProtetor').value = String(r.protetorMs);
   $('cfgVidro').value = r.vidroDescanso ? '1' : '0';
   $('cfgHoraDescanso').value = r.horaDescanso || 'thin';
@@ -1512,6 +1685,10 @@ function desenharConfig(r) {
   $('cfgIlhaClima').checked = !!r.ilhaClima;
   $('cfgIlhaContagem').checked = !!r.ilhaContagem;
   $('cfgIlhaAmanha').checked = !!r.ilhaAmanha;
+  $('cfgRodarFaixa').value = String(r.rodarFaixa ?? 15);
+  $('cfgSomDormir').value = String(r.somDormir ?? 0);
+  $('cfgEnergiaWatts').value = String(r.energiaWatts ?? 0);
+  $('cfgEnergiaCentavos').value = String(r.energiaCentavos ?? 0);
   soClassicoDescanso();
   $('cfgLugarDescanso').value = r.lugarDescanso || 'top_start';
   $('cfgParental').checked = r.parental;
@@ -1576,9 +1753,15 @@ async function gravarConfig(corpo, ok, titulo = 'Confirme o PIN', status = null)
   mostrar($('statusConfig'), '');
   if (status) mostrar(status, '');
   // Estudo do painel (PR 4): opção de liga/desliga ganha "Desfazer" no aviso; as outras seguem com o aviso simples.
+  // Rodada v14 (viés #15): escolhas de lista (tema, tamanho do texto, tempo do protetor...) também voltam ao valor de antes.
+  // O valor de antes vem do estado já gravado (as chaves têm o mesmo nome do campo); PIN e "esquecer" nunca voltam.
+  const SEM_VOLTA = ['atalhos', 'pinFamilia', 'pinPainel', 'mtpEsquecer'];
+  const antes = estadoConfig ? estadoConfig[corpo.campo] : undefined;
+  const volta = typeof corpo.valor === 'boolean' ? !corpo.valor
+    : ((typeof corpo.valor === 'string' || typeof corpo.valor === 'number') && typeof antes === typeof corpo.valor && antes !== corpo.valor ? antes : undefined);
   const feito = () => {
-    if (typeof corpo.valor === 'boolean' && corpo.campo !== 'atalhos' && typeof avisoDesfazer === 'function') {
-      avisoDesfazer(ok, null, () => gravarConfig({ ...corpo, valor: !corpo.valor }, ok, titulo));
+    if (volta !== undefined && !SEM_VOLTA.includes(corpo.campo) && typeof avisoDesfazer === 'function') {
+      avisoDesfazer(ok, null, () => gravarConfig({ ...corpo, valor: volta }, ok, titulo));
     } else aviso(ok, 'ok');
     if (typeof desenharAtalhos === 'function' && corpo.campo !== 'atalhos') desenharAtalhos();
   };
@@ -1599,11 +1782,30 @@ $('cfgAnimMundo').addEventListener('change', (e) => gravarConfig({ campo: 'anima
 $('cfgTamanho').addEventListener('change', (e) => gravarConfig({ campo: 'tamanhoTexto', valor: Number(e.target.value) }, 'Tamanho do texto gravado (vale ao abrir cada tela).'));
 $('cfgChuva').addEventListener('change', (e) => gravarConfig({ campo: 'avisoChuva', valor: e.target.checked }, e.target.checked ? 'Aviso de chuva ligado.' : 'Aviso de chuva desligado.'));
 $('cfgQuadros').addEventListener('change', (e) => gravarConfig({ campo: 'taxaQuadros', valor: e.target.checked }, e.target.checked ? 'Taxa de quadros do filme ligada.' : 'Taxa de quadros do filme desligada.'));
+$('cfgOficial').addEventListener('change', (e) => gravarConfig({ campo: 'avisoOficial', valor: e.target.checked }, 'Alertas oficiais de tempo: ' + (e.target.checked ? 'ligado.' : 'desligado.')));
+$('cfgSonsCruz').addEventListener('change', (e) => gravarConfig({ campo: 'sonsCruz', valor: e.target.checked }, 'Sons ao navegar: ' + (e.target.checked ? 'ligado.' : 'desligado.')));
+$('cfgArteFoco').addEventListener('change', (e) => gravarConfig({ campo: 'arteFoco', valor: e.target.checked }, 'Arte do item em foco: ' + (e.target.checked ? 'ligado.' : 'desligado.')));
+$('cfgIlhaPlayer').addEventListener('change', (e) => gravarConfig({ campo: 'ilhaPlayer', valor: e.target.checked }, 'Ilha nos vídeos e no rádio: ' + (e.target.checked ? 'ligado.' : 'desligado.')));
+$('cfgCruzQuem').addEventListener('change', (e) => gravarConfig({ campo: 'cruzQuem', valor: e.target.checked }, 'Quem está vendo?: ' + (e.target.checked ? 'ligado.' : 'desligado.')));
+$('cfgCruzParaVer').addEventListener('change', (e) => gravarConfig({ campo: 'cruzParaVer', valor: e.target.checked }, 'Cartão Para ver: ' + (e.target.checked ? 'ligado.' : 'desligado.')));
+$('cfgCruzOutros').addEventListener('change', (e) => gravarConfig({ campo: 'cruzOutros', valor: e.target.checked }, 'Continuar de outros apps: ' + (e.target.checked ? 'ligado.' : 'desligado.')));
+$('cfgVoltar2').addEventListener('change', (e) => gravarConfig({ campo: 'voltar2', valor: e.target.checked }, 'Voltar 2 vezes abre o protetor de tela: ' + (e.target.checked ? 'ligado.' : 'desligado.')));
+$('cfgLogoAoLigar').addEventListener('change', (e) => gravarConfig({ campo: 'logoAoLigar', valor: e.target.checked }, 'Logo ao ligar a TV: ' + (e.target.checked ? 'ligado.' : 'desligado.')));
+$('cfgHospedeTotal').addEventListener('change', (e) => gravarConfig({ campo: 'hospedeTotal', valor: e.target.checked }, 'Limpeza total: ' + (e.target.checked ? 'ligada.' : 'desligada.')));
+$('cfgHospedeRegras').addEventListener('change', (e) => gravarConfig({ campo: 'hospedeRegras', valor: e.target.value }, 'Regras da casa gravadas.'));
+$('cfgLegFundo').addEventListener('change', (e) => gravarConfig({ campo: 'legendaFundo', valor: e.target.checked }, 'Legenda com fundo preto: ' + (e.target.checked ? 'ligado.' : 'desligado.')));
+$('cfgLegAmarela').addEventListener('change', (e) => gravarConfig({ campo: 'legendaAmarela', valor: e.target.checked }, 'Legenda amarela: ' + (e.target.checked ? 'ligado.' : 'desligado.')));
+$('cfgVolIgual').addEventListener('change', (e) => gravarConfig({ campo: 'volumeIgual', valor: e.target.checked }, 'Volume parecido entre canais: ' + (e.target.checked ? 'ligado.' : 'desligado.')));
+$('cfgVozClara').addEventListener('change', (e) => gravarConfig({ campo: 'vozClara', valor: e.target.checked }, 'Voz mais clara: ' + (e.target.checked ? 'ligado.' : 'desligado.')));
 $('cfgTemperatura').addEventListener('change', (e) => gravarConfig({ campo: 'avisoTemperatura', valor: e.target.checked }, e.target.checked ? 'Aviso de calor e frio ligado.' : 'Aviso de calor e frio desligado.'));
 $('cfgAudio').addEventListener('change', (e) => gravarConfig({ campo: 'audio', valor: e.target.value }, 'Áudio preferido gravado.'));
 $('cfgProtetor').addEventListener('change', (e) => gravarConfig({ campo: 'protetorMs', valor: Number(e.target.value) }, 'Tempo do protetor gravado.'));
 $('cfgVidro').addEventListener('change', (e) => gravarConfig({ campo: 'vidroDescanso', valor: e.target.value === '1' }, 'Gravado.'));
 $('cfgHoraDescanso').addEventListener('change', (e) => gravarConfig({ campo: 'horaDescanso', valor: e.target.value }, 'Gravado.'));
+$('cfgRodarFaixa').addEventListener('change', (e) => gravarConfig({ campo: 'rodarFaixa', valor: Number(e.target.value) }, 'Gravado.'));
+$('cfgSomDormir').addEventListener('change', (e) => gravarConfig({ campo: 'somDormir', valor: Number(e.target.value) }, 'Gravado.'));
+$('cfgEnergiaWatts').addEventListener('change', (e) => gravarConfig({ campo: 'energiaWatts', valor: Number(e.target.value) || 0 }, 'Consumo da TV gravado.'));
+$('cfgEnergiaCentavos').addEventListener('change', (e) => gravarConfig({ campo: 'energiaCentavos', valor: Number(e.target.value) || 0 }, 'Preço da energia gravado.'));
 $('cfgCartaoDescanso').addEventListener('change', (e) => gravarConfig({ campo: 'cartaoDescanso', valor: e.target.value }, 'Gravado.'));
 // Hora, faixa de baixo e lugar só valem no descanso Clássico: nos jeitos da Ilha as linhas somem (como na TV).
 // Como na TV (03/12/2026): na home que escurece vale o "Começar depois de"; no descanso do Android, o tempo do protetor.
@@ -1656,7 +1858,7 @@ function desenharServicos(r) {
   const caixa = $('cfgServicos');
   caixa.replaceChildren();
   $('cfgServicosTmdb').textContent = r.servicos.some((s) => s.id === 'tmdb') ? r.atribuicaoTmdb : '';
-  if (r.semChaves) { mostrar($('statusServicos'), 'Esta versão do launcher ainda não tem as chaves destes serviços. Eles aparecem depois da próxima atualização.'); return; }
+  if (r.semChaves) { mostrar($('statusServicos'), 'Esta versão do Sofaly ainda não tem as chaves destes serviços. Eles aparecem depois da próxima atualização.'); return; }
   let esperando = false;
   for (const s of r.servicos) {
     const bloco = document.createElement('div');
@@ -1862,14 +2064,14 @@ function desenharNumeros(s, caixa = $('numerosSaude')) {
 }
 
 /** Nome de cada passo da manutenção da noite (ManutencaoNoturna.kt) e do resultado, em português simples. */
-const PASSOS_MANUTENCAO = { acesso: 'acesso (shell e túnel)', permissoes: 'permissões', limpeza: 'limpeza', agendamentos: 'despertadores e agendamentos', espaco: 'espaço livre' };
+const PASSOS_MANUTENCAO = { acesso: 'acesso (avançado e túnel)', permissoes: 'permissões', limpeza: 'limpeza', agendamentos: 'despertadores e agendamentos', espaco: 'espaço livre' };
 const RESULTADOS_MANUTENCAO = { ok: 'ok', consertado: 'consertado', falhou: 'falhou', pulado: 'pulado' };
 
 /** Cartão "Acesso remoto": shell próprio, túnel do Claude e a última manutenção (SaudeAcesso.kt). */
 function desenharAcesso(a) {
   const caixa = $('numerosAcesso');
   caixa.replaceChildren();
-  if (!a) { mostrar($('acaoAcesso'), 'Esta versão do launcher ainda não mostra o acesso remoto.'); return; }
+  if (!a) { mostrar($('acaoAcesso'), 'Esta versão do Sofaly ainda não mostra o acesso remoto.'); return; }
   const item = (rotulo, valor, ruim) => {
     const d = document.createElement('div');
     d.className = 'numero' + (ruim ? ' ruim' : '');
@@ -1879,7 +2081,7 @@ function desenharAcesso(a) {
   };
   const estado = (x, desligado) => (x.estado === 'ok' ? 'no ar'
     : x.estado === 'fora' ? `fora há ${duracao((x.foraHaMin || 0) * 60000)}` : desligado);
-  item('shell do launcher', estado(a.shell, 'sem leitura ainda'), a.shell.estado === 'fora');
+  item('acesso avançado do Sofaly', estado(a.shell, 'sem leitura ainda'), a.shell.estado === 'fora');
   item('túnel do Claude', a.tunel.faltaLogin ? 'falta entrar no Tailscale' : estado(a.tunel, 'desligado'),
     a.tunel.estado === 'fora' || !!a.tunel.faltaLogin);
   const m = a.manutencao || {};
@@ -1947,7 +2149,7 @@ async function carregarObservador() {
   let o;
   try { o = await chamar('GET', '/api/observer'); } catch (e) {
     caixa.replaceChildren(); lista.replaceChildren();
-    agora.textContent = e && e.status === 404 ? 'Esta versão do launcher ainda não tem o Observador.' : textoErro(e);
+    agora.textContent = e && e.status === 404 ? 'Esta versão do Sofaly ainda não tem o Observador.' : textoErro(e);
     return;
   }
   const atuais = new Set((o.now || []).map((f) => f.kind));
@@ -2006,15 +2208,41 @@ async function desenharSofy(agora) {
   // Ideia 41: "Ajudar outras casas" (fichas comunitárias), desligado de fábrica.
   const ajudar = $('sofyAjudarCasas');
   if (ajudar) {
-    // #541: quando o "Sim" foi dado na tela da TV, vai também o relato dos consertos; o aviso de baixo diz isso.
-    const rede = $('sofyAjudarRede');
-    const mostrar = (r) => { ajudar.checked = !!r.community_share; if (rede) rede.hidden = !r.fleet_consent; };
+    // 2º consentimento (#541): o relato dos consertos tem a sua própria caixinha e só liga depois de mostrar o que vai.
+    const consertos = $('sofyAjudarConsertos');
+    const falhas = $('sofyRelatoriosFalhas');
+    const mostrar = (r) => {
+      ajudar.checked = !!r.community_share; consertos.checked = !!r.fleet_consent; consertos.disabled = !r.community_share;
+      // Relatórios de falhas: independente de "Ajudar outras casas" (como na TV); some se o build não tem o serviço.
+      if ('sentry_on' in r) { $('blocoSentry').hidden = !r.sentry_available; falhas.checked = !!r.sentry_on; }
+    };
     try { mostrar(await chamar('GET', '/api/sofy')); } catch (e) { /* fica como está */ }
     if (!ajudar.dataset.ligada) {
       ajudar.dataset.ligada = '1';
       ajudar.addEventListener('change', async () => {
         try { mostrar(await chamar('POST', '/api/sofy', { community_share: ajudar.checked })); }
         catch (e) { ajudar.checked = !ajudar.checked; }
+      });
+      falhas.addEventListener('change', async () => {
+        const ligar = falhas.checked;
+        try {
+          const r = ligar
+            ? await confirmar('Enviar relatórios de falhas', falhas.closest('div').querySelector('.aviso-curto').textContent,
+              'Enviar relatórios de falhas', () => chamar('POST', '/api/sofy', { sentry_report: true }), false)
+            : await chamar('POST', '/api/sofy', { sentry_report: false });
+          if (r) mostrar(r); else falhas.checked = false;   // fechou o quadro sem confirmar: nada mudou
+        } catch (e) { falhas.checked = !ligar; }
+      });
+      consertos.addEventListener('change', async () => {
+        const ligar = consertos.checked;
+        try {
+          const r = ligar
+            ? await confirmar('Contar também como foram os consertos?',
+              'Uma vez por dia, sem dizer de qual casa: o modelo da TV, o que quebrou e o que consertou. O que nunca sai está em "Como funciona", nesta mesma página.',
+              'Sim, contar', () => chamar('POST', '/api/sofy', { fleet_consent: true }), false)
+            : await chamar('POST', '/api/sofy', { fleet_consent: false });
+          if (r) mostrar(r); else consertos.checked = false;   // fechou o quadro sem confirmar: nada mudou
+        } catch (e) { consertos.checked = !ligar; }
       });
     }
   }
@@ -2027,6 +2255,42 @@ async function desenharSofy(agora) {
     });
   }
 }
+
+// ---------- "Ajudar outras casas": como funciona e o que vai hoje (PanelHelpHomes.kt) ----------
+// As listas são as mesmas da tela da TV (hoh_goes_list / hoh_never_list), traduzidas pelo dicionário do painel.
+const AJUDA_VAI = ['O modelo da TV e a versão da Sofaly', 'O que quebrou, em categorias', 'Nome e versão dos apps que travaram ou ficaram lentos',
+  'O que consertou e se deu certo', 'Memória e rede em faixas (boa ou fraca)'];
+const AJUDA_NUNCA = ['Seu nome e o nome da sua rede', 'O que você assiste e quando', 'A lista dos seus apps e o que você digita',
+  'Fotos, voz e endereço (o IP não fica guardado)'];
+
+function desenharAjudaCasas(r) {
+  const lista = (el, itens) => el.replaceChildren(...itens.map((t) => Object.assign(document.createElement('li'), { textContent: t })));
+  lista($('ajudaVai'), AJUDA_VAI);
+  lista($('ajudaNunca'), AJUDA_NUNCA);
+  $('ajudaEstado').textContent = r.fleet_consent ? 'Ligado: uma vez por dia esta TV conta como foram os consertos'
+    : r.community_share ? 'Ligado pelo painel: só os apps que travaram ou ficaram lentos e as regras de conferir telas'
+    : 'Desligado: nada desta TV é compartilhado';
+  const naoVai = 'Não vai: desligado nesta TV';
+  const pacote = {};
+  pacote[r.url_cases] = r.today_cases || naoVai;
+  pacote[r.url_lessons] = r.today_lessons || naoVai;
+  // Relatórios de falhas (Sentry): o envelope de hoje e, fora do pacote, qual trava segurou o envio (como na tela da TV).
+  if (r.sentry_available && r.url_sentry) pacote[r.url_sentry] = r.today_sentry || naoVai;
+  if (r.sentry_state) pacote['sentry_state (not sent)'] = r.sentry_state;
+  $('ajudaPacote').textContent = JSON.stringify(pacote, null, 2);
+}
+
+async function carregarAjudaCasas() {
+  try { desenharAjudaCasas(await chamar('GET', '/api/help-homes')); }
+  catch (e) { mostrar($('statusAjuda'), textoErro(e)); }
+}
+
+$('detAjudaCasas').addEventListener('toggle', () => { if ($('detAjudaCasas').open) carregarAjudaCasas(); });
+$('btnEsquecerAjuda').addEventListener('click', async () => {
+  const r = await confirmar('Esquecer o que já mandei', 'Troca o código desta TV. O que já foi não tem mais como ser ligado a ela e some em até 30 dias.',
+    'Esquecer o que já mandei', () => chamar('POST', '/api/help-homes/forget'));
+  if (r) { desenharAjudaCasas(r); mostrar($('statusAjuda'), 'Pronto. Código novo daqui em diante; o que já foi some em até 30 dias.'); }
+});
 
 /** Linhas do registro que não são achados: a sonda da madrugada e a prova de congelamento (fase 3). */
 const EVENTOS_OBSERVADOR = {
@@ -2046,26 +2310,33 @@ async function carregarSaude() {
     const rapido = await chamar('GET', '/api/saude?rapido=1');   // os números na hora; a lista leva uns segundos
     desenharNumeros(rapido);
     desenharAcesso(rapido.acesso);
-    lista.replaceChildren(Object.assign(document.createElement('p'), { className: 'aviso', textContent: 'Lendo…' }));
+    // A última lista lida aparece na hora (a nova leva ~4 s com a TV dormindo) e é trocada quando chega.
+    if (rapido.apps && rapido.apps.length) desenharPesados(lista, rapido.apps);
+    else lista.replaceChildren(Object.assign(document.createElement('p'), { className: 'aviso', textContent: 'Lendo…' }));
     const s = await chamar('GET', '/api/saude');
     desenharNumeros(s);
-    lista.replaceChildren();
-    if (s.semShell) { mostrar(status, 'O shell do launcher não respondeu: sem a lista de memória e sem liberar (a depuração sem fio está ligada?).'); return; }
-    for (const a of s.apps || []) {
-      const linha = document.createElement('div');
-      linha.className = 'linha-registro';
-      const q = document.createElement('span'); q.className = 'quando'; q.textContent = mb(a.kb * 1024);
-      linha.append(q, ' ', a.nome);
-      // Quem está pesando (estudo do Tellyscope, 22/11/2026): processador no último minuto e internet de hoje.
-      if (a.cpu >= 1 || a.rede > 0) {
-        const x = document.createElement('span'); x.className = 'aviso-curto';
-        x.textContent = [a.cpu >= 1 ? ` · CPU ${Math.round(a.cpu)}%` : '', a.rede > 0 ? ` · ↓↑ ${mb(a.rede)}` : ''].join('');
-        linha.appendChild(x);
-      }
-      if (a.nome !== a.processo) { const p = document.createElement('span'); p.className = 'aviso-curto'; p.textContent = ` ${a.processo}`; linha.appendChild(p); }
-      lista.appendChild(linha);
-    }
+    if (s.semShell) { lista.replaceChildren(); mostrar(status, 'O acesso avançado do Sofaly não respondeu: sem a lista de memória e sem liberar (a depuração sem fio está ligada?).'); return; }
+    desenharPesados(lista, s.apps || []);
   } catch (e) { mostrar(status, textoErro(e)); }
+}
+
+/** Quem mais segura memória (lista da aba Saúde): a guardada no ?rapido=1 e a nova usam o mesmo desenho. */
+function desenharPesados(lista, apps) {
+  lista.replaceChildren();
+  for (const a of apps) {
+    const linha = document.createElement('div');
+    linha.className = 'linha-registro';
+    const q = document.createElement('span'); q.className = 'quando'; q.textContent = mb(a.kb * 1024);
+    linha.append(q, ' ', a.nome);
+    // Quem está pesando (estudo do Tellyscope, 22/11/2026): processador no último minuto e internet de hoje.
+    if (a.cpu >= 1 || a.rede > 0) {
+      const x = document.createElement('span'); x.className = 'aviso-curto';
+      x.textContent = [a.cpu >= 1 ? ` · CPU ${Math.round(a.cpu)}%` : '', a.rede > 0 ? ` · ↓↑ ${mb(a.rede)}` : ''].join('');
+      linha.appendChild(x);
+    }
+    if (a.nome !== a.processo) { const p = document.createElement('span'); p.className = 'aviso-curto'; p.textContent = ` ${a.processo}`; linha.appendChild(p); }
+    lista.appendChild(linha);
+  }
 }
 
 $('btnLiberar').addEventListener('click', async () => {
@@ -2105,8 +2376,8 @@ async function carregarFotos() {
   let r;
   try { r = await chamar('GET', '/api/fotos'); } catch (e) { if (atual()) { grade.replaceChildren(); mostrar($('statusFotos'), textoErro(e)); } return; }
   if (!atual()) return;
-  r.fotos = Array.isArray(r.fotos) ? r.fotos : [];   // TV de outra versão ou resposta vazia: lista vazia, não erro
   grade.replaceChildren();
+  if (faltaLista(r, 'fotos')) { mostrar($('statusFotos'), textoErro(RESPOSTA_INCOMPLETA())); return; }
   avisarModoEscurece(r);
   if (!r.fotos.length) { mostrar($('statusFotos'), 'Nenhuma foto ainda.'); return; }
   mostrar($('statusFotos'), `${r.fotos.length} foto(s) na TV.`);
@@ -2123,7 +2394,12 @@ async function carregarFotos() {
       try { await chamar('POST', `/api/fotos/apagar?nome=${encodeURIComponent(f.nome)}`); carregarFotos(); }
       catch (e) { mostrar($('statusFotos'), textoErro(e)); }
     });
-    legenda.append(f.nome, ' · ', botaoTransmitir('foto', f.nome, $('statusFotos')), ' · ', apagar);
+    const nomeFoto = document.createElement('span');
+    nomeFoto.id = 'foto-' + r.fotos.indexOf(f); nomeFoto.textContent = f.nome;
+    const transmitirFoto = botaoTransmitir('foto', f.nome, $('statusFotos'));
+    // Leitor de tela: "apagar" e "transmitir" de qual foto (aria-labelledby = o rótulo do botão + o nome da foto).
+    for (const b of [transmitirFoto, apagar]) { b.id = nomeFoto.id + '-' + (b === apagar ? 'a' : 't'); b.setAttribute('aria-labelledby', b.id + ' ' + nomeFoto.id); }
+    legenda.append(nomeFoto, ' · ', transmitirFoto, ' · ', apagar);
     caixa.append(img, legenda);
     grade.appendChild(caixa);
   }
@@ -2146,6 +2422,33 @@ $('arquivoFotos').addEventListener('change', async (ev) => {
 
 // ---------- transmitir foto/vídeo para outra TV (PanelCast.kt, 03/12/2026) ----------
 
+/**
+ * Depois de mandar, a TV conta como foi (GET /api/cast/estado): o envio é assíncrono e antes o painel ficava em "Enviando…"
+ * para sempre, até quando falhava. Pergunta a cada 2 s por até 40 s e mostra o motivo; o texto de cada situação é fixo (sem o
+ * nome da TV) para o painel traduzir. "falhou" é também o que um painel antigo recebe: mostra o texto genérico.
+ */
+const TEXTO_CAST = {
+  tocando: 'Tocando na outra TV.',
+  acabou: 'A transmissão acabou.',
+  falhou: 'Não consegui enviar. A outra TV está ligada e na mesma rede?',
+  nao_tocou: 'A outra TV não conseguiu tocar isto. Tente de novo ou escolha outra coisa.',
+  perdeu: 'A conexão com a outra TV caiu.',
+  sem_rede: 'Esta TV não está na rede da casa, então não consegue enviar.',
+  identidade: 'A outra TV mudou de identidade. Aprove primeiro na própria TV.',
+};
+async function acompanharEnvio(status) {
+  const atual = novoPedido('castEstado');   // um envio novo cancela o acompanhamento do anterior
+  for (let i = 0; i < 20; i++) {
+    await new Promise(ok => setTimeout(ok, 2000));
+    if (!atual()) return;
+    let r;
+    try { r = await chamar('GET', '/api/cast/estado'); } catch (e) { continue; }
+    if (!atual()) return;
+    const t = TEXTO_CAST[r.situacao];
+    if (t) { mostrar(status, t); if (r.situacao !== 'tocando' || i >= 3) return; }
+  }
+}
+
 /** Procura as TVs com Chromecast, mostra uma lista ao lado do item e manda o arquivo. [de] = "foto" ou "video". */
 async function transmitirPara(de, nome, ancora, status) {
   const antiga = ancora.parentElement.querySelector('.cast-escolha');
@@ -2164,6 +2467,7 @@ async function transmitirPara(de, nome, ancora, status) {
       try {
         await chamar('POST', `/api/cast/enviar?de=${de}&nome=${encodeURIComponent(nome)}&aparelho=${encodeURIComponent(a.id)}`);
         mostrar(status, `Enviando para ${a.nome}…`);
+        acompanharEnvio(status);
       } catch (e) { mostrar(status, textoErro(e)); }
     });
     lista.append(' ', b);
@@ -2205,6 +2509,7 @@ $('btnCastAgora').addEventListener('click', async () => {
       try {
         await chamar('POST', `/api/cast/enviar?de=agora&aparelho=${encodeURIComponent(a.id)}`);
         mostrar(status, `Enviando para ${a.nome}…`);
+        acompanharEnvio(status);
       } catch (e) { mostrar(status, textoErro(e)); }
     });
     lista.append(' ', b);
@@ -2235,8 +2540,8 @@ async function carregarVideos() {
   let r;
   try { r = await chamar('GET', '/api/videos'); } catch (e) { if (atual()) { lista.replaceChildren(); mostrar($('statusVideos'), textoErro(e)); } return; }
   if (!atual()) return;
-  r.videos = Array.isArray(r.videos) ? r.videos : [];   // TV de outra versão ou resposta vazia: lista vazia, não erro
   lista.replaceChildren();
+  if (faltaLista(r, 'videos')) { mostrar($('statusVideos'), textoErro(RESPOSTA_INCOMPLETA())); return; }
   avisarModoEscurece(r);
   if (!r.videos.length) { mostrar($('statusVideos'), 'Nenhum vídeo ainda.'); return; }
   mostrar($('statusVideos'), `${r.videos.length} vídeo(s) na TV.`);
@@ -2249,7 +2554,11 @@ async function carregarVideos() {
       try { await chamar('POST', `/api/videos/apagar?nome=${encodeURIComponent(v.nome)}`); carregarVideos(); }
       catch (e) { mostrar($('statusVideos'), textoErro(e)); }
     });
-    linha.append(v.nome, ' · ', tamanhoLegivel(v.tamanho), ' · ', botaoTransmitir('video', v.nome, $('statusVideos')), ' · ', apagar);
+    const nomeVideo = document.createElement('span');
+    nomeVideo.id = 'video-' + r.videos.indexOf(v); nomeVideo.textContent = v.nome;
+    const transmitirVideo = botaoTransmitir('video', v.nome, $('statusVideos'));
+    for (const b of [transmitirVideo, apagar]) { b.id = nomeVideo.id + '-' + (b === apagar ? 'a' : 't'); b.setAttribute('aria-labelledby', b.id + ' ' + nomeVideo.id); }
+    linha.append(nomeVideo, ' · ', tamanhoLegivel(v.tamanho), ' · ', transmitirVideo, ' · ', apagar);
     lista.appendChild(linha);
   }
 }
@@ -2276,10 +2585,11 @@ async function carregarPerfis() {
   let r;
   try { r = await chamar('GET', '/api/perfil'); } catch (e) { mostrar($('statusPerfil'), textoErro(e)); return; }
   lista.replaceChildren();
+  if (faltaLista(r, 'contas')) { mostrar($('statusPerfil'), textoErro(RESPOSTA_INCOMPLETA())); return; }
   $('dicaPerfilGoogle').hidden = !r.google;
   // Adicionar pessoa: some em modo visita e quando a TV já tem o máximo de perfis (LocalProfiles.canCreate).
   $('formPerfilLocal').hidden = !r.podeCriar;
-  if (!r.contas.length) { mostrar($('statusPerfil'), 'A TV está sem conta Google (ou o launcher está sem a permissão de ver as contas).'); return; }
+  if (!r.contas.length) { mostrar($('statusPerfil'), 'A TV está sem conta Google (ou o Sofaly está sem a permissão de ver as contas).'); return; }
   for (const c of r.contas) {
     const q = `conta=${encodeURIComponent(c.conta)}`;
     const linha = document.createElement('div');
@@ -2505,8 +2815,8 @@ function desenharAdGuard(r) {
     : !r.ligada ? 'Chave guardada. Falta ligar a TV.'
     : pausado && r.pausaAte <= Date.now() ? 'O bloqueio ainda não voltou: a TV segue tentando sozinha.'
     : pausado ? `Bloqueio pausado até ${new Date(r.pausaAte).toLocaleTimeString(localPainel(), { hour: '2-digit', minute: '2-digit' })}.`
-    : r.dnsAtivo ? 'Ligada: o DNS da TV passa pelo AdGuard.'
-    : 'Ligada à conta, mas o DNS da TV não está no AdGuard agora.';
+    : r.dnsAtivo ? 'Ligada: a internet da TV passa pelo AdGuard.'
+    : 'Ligada à conta, mas a internet da TV não passa pelo AdGuard agora.';
   const f = r.familia;
   $('chkAdgFamilia').checked = f.ligada;
   $('chkAdgYoutube').checked = f.youtubeSeguro;
@@ -2554,7 +2864,7 @@ $('btnLigarAdGuard').addEventListener('click', async () => {
   try {
     const r = await chamar('POST', '/api/adguard/connect');
     desenharAdGuard(r);
-    mostrar($('statusAdGuard'), r.resolveu ? 'Salvo.' : 'O DNS do AdGuard não respondeu; a TV voltou ao DNS de antes.');
+    mostrar($('statusAdGuard'), r.resolveu ? 'Salvo.' : 'O AdGuard não respondeu; a TV voltou ao servidor de internet de antes.');
     if (r.ligada) carregarResumoAdGuard();
   } catch (e) { mostrar($('statusAdGuard'), textoErro(e)); }
 });
@@ -2598,9 +2908,177 @@ $('btnSalvarFamiliaAdGuard').addEventListener('click', () => confirmar('Salvar o
 
 $('btnEsquecerAdGuard').addEventListener('click', async () => {
   const r = await confirmar('Desligar o AdGuard na TV?',
-    'O DNS da TV volta ao de antes e a chave é apagada da TV. Na sua conta AdGuard nada muda: apague o servidor "Sofaly · …" no site, se quiser.',
+    'O servidor de internet da TV volta ao de antes e a chave é apagada da TV. Na sua conta AdGuard nada muda: apague o servidor "Sofaly · …" no site, se quiser.',
     'Desligar', () => chamar('POST', '/api/adguard/forget'));
   if (r) { desenharAdGuard(r); $('resumoAdGuard').textContent = ''; $('dominiosAdGuard').replaceChildren(); }
+});
+
+// ---------- controle parental: escolher categorias e canais bloqueados, categorias infantis (PanelParental.kt) ----------
+
+let bloqueioCarregado = false;
+
+// Um item que liga e desliga: botão com aria-pressed + o estado em texto (cor sozinha não basta).
+function itemAlternavel(nome, contagem, marcado, rotuloEstado, aoClicar) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'botao-secundario alternar';
+  b.setAttribute('aria-pressed', String(!!marcado));
+  const n = document.createElement('span'); n.className = 'alternar-nome'; n.textContent = contagem == null ? nome : `${nome} (${contagem})`;
+  b.append(n);
+  if (marcado && rotuloEstado) { const s = document.createElement('span'); s.className = 'aviso-curto'; s.textContent = rotuloEstado; b.append(s); }
+  b.addEventListener('click', aoClicar);
+  return b;
+}
+
+// Grava com o PIN: tenta direto (a sessão pode já estar liberada) e, se pedir, abre a confirmação do PIN uma vez.
+async function alternarParental(corpo) {
+  mostrar($('statusBloqueio'), '');
+  try { return await chamar('POST', '/api/parental/toggle', corpo); }
+  catch (e) {
+    if (!(e instanceof PrecisaPin)) { mostrar($('statusBloqueio'), textoErro(e)); return null; }
+    return await confirmar('Confirme o PIN', 'Esta opção pede o PIN do painel.', 'Confirmar', () => chamar('POST', '/api/parental/toggle', corpo), false);
+  }
+}
+
+function desenharBloqueio(r) {
+  if (r.vazio) { mostrar($('statusBloqueio'), 'nenhum canal: cadastre uma conta em Configurações › TV e filmes e use "Testar e recarregar canais"'); }
+  const linhas = r.categorias.map((c) => {
+    const bloco = document.createElement('div');
+    bloco.className = 'linha-canal';
+    const b = itemAlternavel(c.nome, c.canais, c.bloqueada, 'bloqueada', async () => {
+      const x = await alternarParental({ tipo: 'grupo', valor: c.nome });
+      if (!x) return;
+      if (x.limite) { mostrar($('statusBloqueio'), 'limite de bloqueios atingido'); return; }
+      carregarBloqueio();
+    });
+    const ver = document.createElement('button');
+    ver.type = 'button'; ver.className = 'link'; ver.textContent = 'Canais';
+    ver.setAttribute('aria-expanded', 'false');
+    const lista = document.createElement('div');
+    lista.className = 'canais-da-categoria'; lista.hidden = true;
+    ver.addEventListener('click', async () => {
+      const abrir = lista.hidden;
+      lista.hidden = !abrir; ver.setAttribute('aria-expanded', String(abrir));
+      if (abrir) await carregarCanaisDaCategoria(c.nome, lista);
+    });
+    bloco.append(b, ver, lista);
+    return bloco;
+  });
+  $('listaBloqueio').replaceChildren(...linhas);
+  $('listaInfantis').replaceChildren(...r.infantis.map((c) => itemAlternavel(c.nome, c.tv + c.filmes + c.series, c.marcada, null, async () => {
+    const x = await alternarParental({ tipo: 'infantil', valor: c.nome });
+    if (!x) return;
+    if (x.limite) { mostrar($('statusBloqueio'), 'categoria adulta não pode ser infantil'); return; }
+    carregarBloqueio();
+  })));
+}
+
+// "Ver mais" (14/12/2026): a resposta vem em páginas de 300 (PanelParental.kt); a caixa lembra quantos já mostra
+// (data-ate), e marcar um canal recarrega a mesma quantidade. Antes o painel parava nos 300 primeiros.
+const CANAIS_POR_PAGINA = 300;
+async function carregarCanaisDaCategoria(grupo, caixa) {
+  try {
+    const ate = Number(caixa.dataset.ate) || CANAIS_POR_PAGINA;
+    const r = await chamar('GET', '/api/parental/channels?grupo=' + encodeURIComponent(grupo) + '&ate=' + ate);
+    const itens = r.canais.map((c) => itemAlternavel(c.nome, null, c.bloqueado || r.bloqueadaInteira,
+      r.bloqueadaInteira ? 'bloqueado pela categoria' : 'bloqueado', async () => {
+        if (r.bloqueadaInteira) { mostrar($('statusBloqueio'), 'a categoria inteira está bloqueada'); return; }
+        const x = await alternarParental({ tipo: 'canal', valor: c.id });
+        if (!x) return;
+        if (x.limite) { mostrar($('statusBloqueio'), 'limite de bloqueios atingido'); return; }
+        await carregarCanaisDaCategoria(grupo, caixa);
+      }));
+    if (r.total > r.canais.length && r.canais.length >= ate) {
+      const mais = document.createElement('button');
+      mais.type = 'button'; mais.className = 'link'; mais.textContent = 'Ver mais';
+      mais.addEventListener('click', async () => {
+        caixa.dataset.ate = String(ate + CANAIS_POR_PAGINA);
+        await carregarCanaisDaCategoria(grupo, caixa);
+      });
+      itens.push(mais);
+    }
+    caixa.replaceChildren(...itens);
+  } catch (e) { mostrar($('statusBloqueio'), textoErro(e)); }
+}
+
+async function carregarBloqueio() {
+  try { desenharBloqueio(await chamar('GET', '/api/parental/categories')); bloqueioCarregado = true; }
+  catch (e) { mostrar($('statusBloqueio'), textoErro(e)); }
+}
+
+$('detBloqueio').addEventListener('toggle', () => { if ($('detBloqueio').open && !bloqueioCarregado) { mostrar($('statusBloqueio'), 'carregando os canais…'); carregarBloqueio().then(() => { if ($('statusBloqueio').textContent === 'carregando os canais…') mostrar($('statusBloqueio'), ''); }); } });
+// ---------- DNS privado da TV (PanelDns.kt; mesma função da tela DnsActivity) ----------
+
+function desenharDns(r) {
+  $('estadoDns').textContent = r.rotulo;
+  const linhas = [];
+  const opcao = (nome, host, ativo, escolher, remover) => {
+    const l = document.createElement('div');
+    l.className = 'linha-dns';
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = ativo ? 'botao-primario' : 'botao-secundario';
+    b.textContent = host ? `${nome}: ${host}` : nome;
+    b.disabled = ativo;
+    b.addEventListener('click', escolher);
+    l.append(b);
+    if (remover) {
+      const x = document.createElement('button');
+      x.type = 'button'; x.className = 'link'; x.textContent = 'Remover';
+      x.addEventListener('click', remover);
+      l.append(x);
+    }
+    return l;
+  };
+  const usa = (h) => r.modo === 'host' && String(r.host).toLowerCase() === h.toLowerCase();
+  linhas.push(opcao('Automático', '', r.modo === 'auto', () => escolherDns({ modo: 'auto' })));
+  linhas.push(opcao('Desligado', '', r.modo === 'off', () => escolherDns({ modo: 'off' })));
+  for (const s of r.publicos) linhas.push(opcao(s.nome, s.host, usa(s.host), () => escolherDns({ modo: 'host', host: s.host })));
+  for (const s of r.meus) {
+    linhas.push(opcao(s.nome, s.host, usa(s.host), () => escolherDns({ modo: 'host', host: s.host }),
+      usa(s.host) ? null : () => removerDns(s.host)));
+  }
+  $('listaDns').replaceChildren(...linhas);
+}
+
+async function carregarDns() {
+  try { desenharDns(await chamar('GET', '/api/dns')); } catch (e) { mostrar($('statusDns'), textoErro(e)); }
+}
+
+async function escolherDns(corpo) {
+  mostrar($('statusDns'), '');
+  const r = await confirmar('DNS privado', '',
+    'Trocar', () => chamar('POST', '/api/dns', corpo), false);
+  if (!r) return;
+  desenharDns(r);
+  mostrar($('statusDns'), r.voltou ? 'O novo servidor não respondeu. Voltei para o anterior.' : 'Pronto.');
+}
+
+async function removerDns(host) {
+  const r = await confirmar('Remover', host, 'Remover', () => chamar('POST', '/api/dns/remove', { host }));
+  if (r) desenharDns(r);
+}
+
+// Resolve um nome de verdade pela rede da TV (mesmo teste da tela da TV). Pode levar até ~9 s; por isso POST (prazo maior).
+$('btnTestarDns').addEventListener('click', async () => {
+  const b = $('btnTestarDns');
+  b.disabled = true;
+  mostrar($('statusDns'), 'Testando…');
+  try {
+    const r = await chamar('POST', '/api/dns/test', {});
+    mostrar($('statusDns'), r.ms == null
+      ? 'Nenhum nome resolveu. Escolha outro servidor ou Automático.'
+      : `Resolveu em ${r.ms} ms, ${!r.cripto ? 'sem criptografia' : r.tls ? 'TLS ativo' : 'sem TLS no momento'}`);
+  } catch (e) { mostrar($('statusDns'), textoErro(e)); }
+  b.disabled = false;
+});
+
+$('formDns').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const host = $('campoEnderecoDns').value.trim();
+  if (!host) return;
+  await escolherDns({ modo: 'host', host, nome: $('campoNomeDns').value.trim() });
+  $('campoEnderecoDns').value = ''; $('campoNomeDns').value = '';
 });
 
 // ---------- roteador UniFi (só leitura; UnifiCliente.kt) ----------
@@ -2842,8 +3320,7 @@ $('formMcp').addEventListener('submit', async (ev) => {
   // Guardar a chave pede o PIN de novo (como instalar e desinstalar).
   const r = await confirmar('Guardar a chave do Tailscale?', 'A TV entra na sua rede Tailscale e publica só o MCP na internet.',
     'Guardar', () => chamar('POST', '/api/mcp/config', { chave }));
-  $('campoChaveMcp').value = '';
-  if (r) { desenharMcp(r); mostrar($('statusMcp'), 'Chave guardada. O túnel sobe em alguns segundos.'); setTimeout(carregarMcp, 8000); }
+  if (r) { $('campoChaveMcp').value = ''; desenharMcp(r); mostrar($('statusMcp'), 'Chave guardada. O túnel sobe em alguns segundos.'); setTimeout(carregarMcp, 8000); }
 });
 $('formGoogle').addEventListener('submit', async (ev) => {
   ev.preventDefault();
@@ -2852,8 +3329,7 @@ $('formGoogle').addEventListener('submit', async (ev) => {
   const r = await confirmar(id ? 'Ligar o login pela conta Google?' : 'Voltar ao login com PIN?',
     id ? 'Os logins atuais são revogados: cada app entra de novo, agora com a conta Google.' : 'O login volta a pedir o PIN do painel.',
     'Salvar', () => chamar('POST', '/api/mcp/config', { google_id: id, google_segredo: segredo }));
-  $('campoGoogleSegredo').value = '';
-  if (r) desenharMcp(r);
+  if (r) { $('campoGoogleSegredo').value = ''; desenharMcp(r); }
 });
 $('btnRevogarMcp').addEventListener('click', () => salvarMcp({ revogar: true }, 'Logins revogados: o Claude pede o PIN de novo.'));
 $('btnEsquecerMcp').addEventListener('click', async () => {
@@ -2874,7 +3350,16 @@ function enviarComProgresso(url, arquivo, aoProgresso) {
     x.open('POST', url);
     x.setRequestHeader('X-Painel', '1');
     x.setRequestHeader('Content-Type', 'application/octet-stream');
-    x.upload.onprogress = (ev) => { if (ev.lengthComputable && aoProgresso) aoProgresso(ev.loaded / ev.total); };
+    // Caça 10/12/2026: rede que trava sem cair deixava o envio em "Enviando…" até o navegador desistir (minutos).
+    // Sem nenhum byte novo por 60 s, aborta com a mesma mensagem da conexão caída. Para quando o envio termina:
+    // dali em diante quem demora é a TV (instalando, gravando), e isso não é rede parada.
+    const CAIU = 'A conexão com a TV caiu no meio do envio (rede, ou a TV recusou o arquivo).';
+    let parado = null;
+    const vigiar = () => { clearTimeout(parado); parado = setTimeout(() => { x.abort(); reject(new Error(CAIU)); }, 60000); };
+    x.upload.onprogress = (ev) => { vigiar(); if (ev.lengthComputable && aoProgresso) aoProgresso(ev.loaded / ev.total); };
+    x.upload.onload = () => clearTimeout(parado);
+    x.onloadend = () => clearTimeout(parado);
+    vigiar();
     x.onload = () => {
       let dados = {};
       try { dados = JSON.parse(x.responseText); } catch (e) { /* sem corpo */ }
@@ -2884,7 +3369,7 @@ function enviarComProgresso(url, arquivo, aoProgresso) {
       resolve(dados);
     };
     // A TV fecha a conexão quando recusa no meio (sem espaço, nome repetido) ou quando a rede cai.
-    x.onerror = () => reject(new Error('A conexão com a TV caiu no meio do envio (rede, ou a TV recusou o arquivo).'));
+    x.onerror = () => reject(new Error(CAIU));
     x.send(arquivo);
   });
 }
@@ -2914,7 +3399,7 @@ $('arquivoApk').addEventListener('change', async (ev) => {
   const emUso = await tvEmUso();
   const r = await confirmar('Instalar ' + arquivo.name + '?',
     `Instala (ou atualiza) o app na TV, sem pedir confirmação lá (${tamanhoLegivel(arquivo.size)}). ` +
-    'Só instale APK de fonte confiável: o app pode pedir permissões.' +
+    'Só instale apps de fonte confiável: eles podem pedir permissões.' +
     (emUso ? ` Atenção: a TV está em uso agora (${emUso}); atualizar um app que está aberto fecha ele.` : ''),
     'Instalar', async () => {
       await exigirPinRecente();
@@ -2922,6 +3407,8 @@ $('arquivoApk').addEventListener('change', async (ev) => {
         mostrar($('progressoModal'), f < 1 ? `Enviando… ${Math.round(f * 100)}%` : 'Instalando na TV…'));
     });
   if (!r) return;
+  // Caça 10/12/2026: resposta cortada pela rede (200 sem o JSON inteiro) virava "undefined undefined instalado.".
+  if (!r.nome) { mostrar($('statusApps'), textoErro(RESPOSTA_INCOMPLETA())); carregarApps(); return; }
   mostrar($('statusApps'), `${r.nome} ${r.versao} instalado.`);
   carregarApps().then(() => mostrar($('statusApps'), `${r.nome} ${r.versao} instalado.`));
 });
@@ -3039,7 +3526,7 @@ function desenharPermissoes(a, p) {
   const base = '/api/apps/' + encodeURIComponent(a.pacote);
   $('avisoPerm').textContent = p.podeMudar
     ? 'Negar uma permissão fecha o app se ele estiver aberto. "O app pede" devolve a decisão para quem estiver na TV.'
-    : 'Este app é protegido: o sistema ou o launcher dependem dele. As permissões aparecem só para consulta.';
+    : 'Este app é protegido: o sistema ou o Sofaly dependem dele. As permissões aparecem só para consulta.';
 
   const titulo = (t) => { const h = document.createElement('h3'); h.textContent = t; lista.appendChild(h); };
 
@@ -3145,6 +3632,9 @@ function desenharArquivos(r) {
   const lista = $('listaArquivos');
   lista.replaceChildren();
   $('espacoArquivos').textContent = `Livre na TV: ${tamanhoLegivel(r.livre)} de ${tamanhoLegivel(r.total)}`;
+  // Barra de espaço usado (v9): só a largura vai por propriedade CSS (a CSP não aceita style="" no HTML).
+  const usado = r.total > 0 ? Math.min(100, Math.max(0, Math.round((1 - r.livre / r.total) * 100))) : 0;
+  $('espacoArquivos').style.setProperty('--usado', usado + '%');
   mostrar($('statusArquivos'), !r.itens.length ? 'Pasta vazia.' : (r.cortado ? 'Pasta grande: mostrando os 2000 primeiros.' : ''));
   for (const it of r.itens) {
     const linha = document.createElement('div');
@@ -3159,6 +3649,7 @@ function desenharArquivos(r) {
     nome.type = 'button';
     nome.className = 'nome nome-arquivo' + (it.pasta ? ' pasta' : '') + (tp ? ' com-previa' : '');
     nome.textContent = it.nome;
+    nome.id = 'arq-' + (++contaArquivos);
     nome.title = it.pasta ? 'Abrir a pasta' : tp ? 'Ver aqui' : 'Baixar';
     nome.addEventListener('click', () => {
       if (it.pasta) abrirPasta(juntar(pastaAtual, it.nome));
@@ -3181,6 +3672,7 @@ function desenharArquivos(r) {
     if (tp === 'video' || tp === 'audio') {
       const ver = document.createElement('button');
       ver.type = 'button'; ver.className = 'botao-secundario'; ver.textContent = 'Ver na TV';
+      nomearComItem(ver, nome);
       ver.addEventListener('click', async () => {
         try { await chamar('POST', '/api/arquivos/tocar', { caminho: juntar(pastaAtual, it.nome) }); aviso('Tocando na TV.', 'ok'); }
         catch (e) { aviso(textoErro(e), 'erro'); }
@@ -3194,17 +3686,27 @@ function desenharArquivos(r) {
       a.textContent = 'Baixar';
       a.href = '/api/arquivos/baixar?caminho=' + encodeURIComponent(juntar(pastaAtual, it.nome));
       a.setAttribute('download', it.nome);
+      nomearComItem(a, nome);
       acoes.appendChild(a);
     }
     const mais = document.createElement('button');
     mais.className = 'botao-secundario';
     mais.textContent = 'Organizar';
     mais.title = 'Renomear, mover ou apagar';
+    nomearComItem(mais, nome);
     mais.addEventListener('click', () => organizarItem(it));   // arquivos.js
     acoes.appendChild(mais);
     linha.append(tipo, info, acoes);
     lista.appendChild(linha);
   }
+}
+
+// Leitor de tela: "Organizar" ou "Baixar" repetido em toda linha não diz de qual arquivo. O nome do botão passa a ser o
+// texto dele (já traduzido) mais o nome do arquivo (aria-labelledby: sem texto novo para traduzir).
+let contaArquivos = 0;
+function nomearComItem(botao, nomeEl) {
+  botao.id = nomeEl.id + '-b' + (++contaArquivos);
+  botao.setAttribute('aria-labelledby', botao.id + ' ' + nomeEl.id);
 }
 
 async function apagarItem(it) {
@@ -3399,7 +3901,8 @@ async function atualizarFoto() {
   if (document.visibilityState === 'visible' && !fotoPedindo) {
     fotoPedindo = true;
     try {
-      const r = await fetch('/api/tela/foto', { credentials: 'same-origin', cache: 'no-store' });
+      // Prazo (09/12/2026): sem ele, uma foto que travou no meio deixava fotoPedindo ligado e a tela parava de atualizar.
+      const r = await fetch('/api/tela/foto', { credentials: 'same-origin', cache: 'no-store', signal: prazo(8000) });
       if (r.status === 401) { mostrarEntrar('Sessão expirada: entre de novo.'); return; }
       if (!r.ok) { const d = await r.json().catch(() => ({})); throw new Error(erroAmigavel(r.status, d.erro)); }
       const url = URL.createObjectURL(await r.blob());
@@ -3626,8 +4129,12 @@ async function carregarRede() {
   mostrar($('statusRede'), 'Carregando…');
   let r;
   try { r = await chamar('GET', '/api/rede/historico?horas=' + horasRede); } catch (e) { mostrar($('statusRede'), textoErro(e)); return; }
+  // Resposta sem o formato esperado (TV em versão diferente, corpo vazio): mesma mensagem dos outros erros.
+  if (!r || !Array.isArray(r.amostras) || !r.resumo || !Array.isArray(r.quedas)) {
+    mostrar($('statusRede'), textoErro(new TypeError('resposta sem amostras'))); return;
+  }
   mostrar($('statusRede'), r.amostras.length ? '' :
-    'Ainda sem medições: o launcher mede a cada ' + r.intervaloMin + ' min. Volte daqui a pouco.');
+    'Ainda sem medições: o Sofaly mede a cada ' + r.intervaloMin + ' min. Volte daqui a pouco.');
   const s = r.resumo;
   const cob = Math.max(s.coberturaMs, 1);
   const pct = s.coberturaMs ? Math.max(0, 100 * (1 - s.foraMs / cob)) : null;
@@ -3635,7 +4142,7 @@ async function carregarRede() {
   res.replaceChildren(
     bloco('internet no ar (no tempo medido)', pct === null ? '—' : pct.toFixed(pct >= 99.95 || pct < 10 ? 0 : 1) + '%', pct !== null && pct < 99 ? 'ruim' : ''),
     bloco('quedas de internet', String(s.quedasInternet), s.quedasInternet ? 'ruim' : ''),
-    bloco('quedas só de DNS', String(s.quedasDns), s.quedasDns ? 'ruim' : ''),
+    bloco('quedas só da busca de endereços', String(s.quedasDns), s.quedasDns ? 'ruim' : ''),
     bloco('maior queda', s.maiorQuedaMs ? duracaoLegivel(s.maiorQuedaMs) : '—'),
     bloco('demora média (95% abaixo de)', s.latMedia === null ? '—' : `${s.latMedia} ms (${s.latP95} ms)`),
     bloco('sinal médio do Wi-Fi', s.dbmMedio === null ? '—' : `${s.dbmMedio} dBm`),
@@ -3646,7 +4153,7 @@ async function carregarRede() {
   const lq = $('listaQuedas'); lq.replaceChildren();
   if (!r.quedas.length) vazio(lq, 'Nenhuma queda no período.');
   for (const q of r.quedas.slice().reverse()) {
-    const tipo = q.tipo === 'dns' ? 'DNS não resolvia nomes (internet ok)' : 'sem internet';
+    const tipo = q.tipo === 'dns' ? 'Busca de endereços falhava (internet ok)' : 'sem internet';
     const fim = q.aberta ? 'ainda agora' : new Date(q.fim).toLocaleTimeString(localPainel());
     lq.appendChild(linhaSimples(new Date(q.inicio).toLocaleString(localPainel()) + ' até ' + fim,
       `${tipo} · ${q.aberta ? 'em andamento' : duracaoLegivel(q.fim - q.inicio)}`));
@@ -3659,7 +4166,7 @@ async function carregarRede() {
     const nome = new Date(ano, mes - 1, 1).toLocaleDateString(localPainel(), { month: 'long', year: 'numeric' });
     const medido = m.coberturaMs ? ` · medido ${duracaoLegivel(m.coberturaMs)} em ${m.dias} dia${m.dias === 1 ? '' : 's'}` : '';
     lm.appendChild(linhaSimples(nome, `${m.quedas} queda${m.quedas === 1 ? '' : 's'} de internet, ${m.foraMs ? duracaoLegivel(m.foraMs) : '0 min'} fora` +
-      (m.quedasDns ? `, ${m.quedasDns} só de DNS` : '') + medido));
+      (m.quedasDns ? `, ${m.quedasDns} só da busca de endereços` : '') + medido));
   }
   const le = $('listaEventosRede'); le.replaceChildren();
   if (!r.eventos.length) vazio(le, 'Nenhum aviso no período.');
@@ -3739,6 +4246,8 @@ function irPara(ir) {
   const pagina = alvo && alvo.closest('.painel-aba');
   mudarAba(pagina ? pagina.id.slice(3).charAt(0).toLowerCase() + pagina.id.slice(4) : aba);
   if (!alvo) return;
+  // Um <details> como destino (14/12/2026, "Escolher canais bloqueados"): o QR promete a lista, então ela já abre.
+  if (alvo.tagName === 'DETAILS') alvo.open = true;
   setTimeout(() => manterNaVista(alvo), 150);
 }
 
@@ -3771,7 +4280,8 @@ function manterNaVista(alvo, ms = 3000) {
   };
   manterNaVista.parar = parar;
   for (const s of SINAIS) window.addEventListener(s, parar, true);
-  alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  // Com "reduzir movimento" a rolagem é instantânea (WCAG 2.3.3), igual à de navigation.js.
+  alvo.scrollIntoView({ behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   realcar();
   let antes = noDocumento();
   const passo = () => {
@@ -3860,11 +4370,16 @@ async function sofyIa() {
       $('sofyIaModeloRevisao').value = d.model_review || '';
       const b = d.backup || {};
       $('sofyIa2Provedor').value = b.provider || ''; $('sofyIa2Base').value = b.base || ''; $('sofyIa2Modelo').value = b.model || '';
-      // Gasto do mês na chave do dono (tokens contados pela própria resposta da IA) e o teto que ele escolheu.
-      const mil = (n) => Math.round((n || 0) / 1000);
-      $('sofyIaTeto').value = String(mil(d.budget_tokens));
-      $('sofyIaUso').textContent = mil(d.month_tokens) + ' / ' + (d.budget_tokens ? mil(d.budget_tokens) : '∞');
+      // Gasto do mês na chave do dono (em dólares: tokens da resposta da IA vezes o preço do modelo) e o teto que ele escolheu.
+      const usd = (n) => 'US$ ' + (n || 0).toFixed(2);
+      $('sofyIaTeto').value = String(d.budget_usd == null ? 20 : d.budget_usd);
+      $('sofyIaUso').textContent = usd(d.month_usd) + ' / ' + (d.budget_usd ? usd(d.budget_usd) : '∞');
       $('sofyIaUsoLinha').hidden = !d.provider;
+      // Aos 80% a Sofy usa só o modelo barato; aos 100% ela para até o dia 1.
+      const modo = $('sofyIaModo');
+      modo.textContent = d.mode === 'stopped' ? 'Teto do mês atingido: a Sofy parou de perguntar à IA até o dia 1.'
+        : d.mode === 'cheap' ? 'Já gasto 80% do teto: a Sofy usa só o modelo barato até o dia 1.' : '';
+      modo.hidden = !modo.textContent;
     } catch (e) { $('cartaoSofyIa').hidden = true; return; }
     mostrar();
     prov.addEventListener('change', mostrar);
@@ -3877,22 +4392,25 @@ async function sofyIa() {
     $('sofyIa2Salvar').addEventListener('click', async () => {
       const corpo = { backup: true, provider: prov2.value, base: $('sofyIa2Base').value, model: $('sofyIa2Modelo').value };
       if ($('sofyIa2Chave').value) corpo.key = $('sofyIa2Chave').value;
-      try { await chamar('POST', '/api/sofy/ai', corpo); $('sofyIa2Chave').value = ''; dizer2('Salvo.'); } catch (e) { dizer2(e.message); }
+      try { await chamar('POST', '/api/sofy/ai', corpo); $('sofyIa2Chave').value = ''; dizer2('Salvo.'); } catch (e) { dizer2(textoErro(e)); }
     });
     $('sofyIa2Testar').addEventListener('click', async () => {
       dizer2('');
       try { const r = await chamar('POST', '/api/sofy/ai', { test: true, backup: true }); dizer2(r.ok ? 'A IA respondeu.' : 'A IA não respondeu. Confira a chave, o endereço e o modelo.'); }
-      catch (e) { dizer2(e.message); }
+      catch (e) { dizer2(textoErro(e)); }
     });
     $('sofyIaSalvar').addEventListener('click', async () => {
-      const corpo = { provider: prov.value, base: base.value, model: modelo.value, model_review: $('sofyIaModeloRevisao').value, budget_tokens: Math.max(0, parseInt($('sofyIaTeto').value || '0', 10) || 0) * 1000 };
+      const corpo = { provider: prov.value, base: base.value, model: modelo.value, model_review: $('sofyIaModeloRevisao').value };
+      // Campo vazio = manter o teto de agora (não vale como "sem teto"; para isso, escreva 0).
+      const teto = $('sofyIaTeto').value.trim().replace(',', '.');
+      if (teto !== '') corpo.budget_usd = Math.max(0, parseFloat(teto) || 0);
       if (chave.value) corpo.key = chave.value;
-      try { await chamar('POST', '/api/sofy/ai', corpo); chave.value = ''; dizer('Salvo.'); } catch (e) { dizer(e.message); }
+      try { await chamar('POST', '/api/sofy/ai', corpo); chave.value = ''; dizer('Salvo.'); } catch (e) { dizer(textoErro(e)); }
     });
     $('sofyIaTestar').addEventListener('click', async () => {
       dizer('');
       try { const r = await chamar('POST', '/api/sofy/ai', { test: true }); dizer(r.ok ? 'A IA respondeu.' : 'A IA não respondeu. Confira a chave, o endereço e o modelo.'); }
-      catch (e) { dizer(e.message); }
+      catch (e) { dizer(textoErro(e)); }
     });
   }
   try {
@@ -3923,3 +4441,56 @@ document.addEventListener('DOMContentLoaded', () => {
     try { localStorage.setItem('cartaoAppFora', '1'); } catch (e) { /* tanto faz */ }
   });
 });
+
+// Leitor de tela: controles com o mesmo nome (vários "Adicionar", "Revogar", "Nome"...) viram "Adicionar – Aniversários" etc.
+// O contexto vem do próprio painel (título do cartão ou texto da linha), então não há texto novo para traduzir nas 26 línguas.
+// Roda de novo quando a página muda (linhas criadas depois) e é idempotente: o nome original fica em data-nome-base.
+function desambiguarNomes() {
+  const nomeBase = (el) => el.dataset.nomeBase
+    || el.getAttribute('aria-label')
+    || (el.textContent || '').replace(/\s+/g, ' ').trim()
+    || el.getAttribute('placeholder') || el.getAttribute('title') || '';
+  const contexto = (el) => {
+    const linha = el.closest('li, tr, .linha-registro');
+    // O nome do item da linha (app, aparelho) diz mais que o começo do texto corrido dela.
+    const titulo = linha && linha.querySelector('.nome, strong');
+    const t = linha && ((titulo || linha).textContent || '').replace(/\s+/g, ' ').trim();
+    if (t) return t.slice(0, 40);
+    // Sem linha: o título mais próximo ANTES do controle (um cartão pode ter vários, ex.: "IA da Sofy" e "IA reserva").
+    const cartao = el.closest('.cartao, section, fieldset') || document.body;
+    let h = null;
+    for (const c of cartao.querySelectorAll('h2, h3, h4, legend')) {
+      if (c.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) h = c; else break;
+    }
+    return h ? (h.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40) : '';
+  };
+  const grupos = new Map();
+  for (const el of document.querySelectorAll('button, input:not([type=hidden]), select, textarea')) {
+    if (el.hasAttribute('aria-labelledby') || el.hasAttribute('aria-describedby')) continue;
+    const n = nomeBase(el).toLowerCase();
+    if (!n) continue;
+    if (!grupos.has(n)) grupos.set(n, []);
+    grupos.get(n).push(el);
+  }
+  for (const els of grupos.values()) {
+    if (els.length < 2) continue;
+    const ctxs = els.map(contexto);
+    const distintos = new Set(ctxs).size === els.length;
+    els.forEach((el, i) => {
+      const base = nomeBase(el);
+      // Mesmo contexto em todos (dois "Voltar" no mesmo cartão): só o número os separa.
+      const ctx = distintos ? ctxs[i] : (ctxs[i] ? ctxs[i] + ' ' : '') + (i + 1);
+      if (!ctx || ctx.toLowerCase() === base.toLowerCase()) return;
+      el.dataset.nomeBase = base;
+      el.setAttribute('aria-label', base + ' – ' + ctx);
+    });
+  }
+}
+{
+  let agendado = 0;
+  const agendar = () => { clearTimeout(agendado); agendado = setTimeout(desambiguarNomes, 150); };
+  document.addEventListener('DOMContentLoaded', () => {
+    agendar();
+    new MutationObserver(agendar).observe(document.body, { childList: true, subtree: true });
+  });
+}

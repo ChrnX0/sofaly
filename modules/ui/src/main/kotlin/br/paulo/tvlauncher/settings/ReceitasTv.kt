@@ -67,10 +67,14 @@ object ReceitasTv {
 
     /** A receita aplicada por último (para o "Desfazer"), ou null. */
     fun ativa(ctx: Context): Receitas.Receita? = Receitas.dePalavra(prefs(ctx).getString(ATIVA, null))
-    fun temDesfazer(ctx: Context) = Receitas.desfazer(prefs(ctx).getString(FOTO, null), ler(ctx)).isNotEmpty()
+    fun temDesfazer(ctx: Context) = temDesfazer(ctx, ler(ctx))
+    /** O mesmo com os valores [agora] já lidos (a tela lê no fundo: [ler] abre o parental.json, 09/12/2026). */
+    fun temDesfazer(ctx: Context, agora: Map<Receitas.Ajuste, Int>) =
+        Receitas.desfazer(prefs(ctx).getString(FOTO, null), agora).isNotEmpty()
 
     /** O que aplicar [r] mudaria agora. */
-    fun mudancas(ctx: Context, r: Receitas.Receita) = Receitas.mudancas(r, ler(ctx), permite(ctx))
+    fun mudancas(ctx: Context, r: Receitas.Receita) = mudancas(ctx, r, ler(ctx))
+    fun mudancas(ctx: Context, r: Receitas.Receita, agora: Map<Receitas.Ajuste, Int>) = Receitas.mudancas(r, agora, permite(ctx))
 
     /** Aplica [r] (quem chama já mostrou os avisos e, se preciso, pediu o PIN). Devolve o que mudou. */
     @Synchronized fun aplicar(ctx: Context, r: Receitas.Receita): List<Pair<Receitas.Ajuste, Int>> {

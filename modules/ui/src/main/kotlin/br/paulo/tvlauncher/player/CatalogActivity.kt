@@ -18,6 +18,9 @@ import android.widget.GridView
 import android.widget.LinearLayout
 import android.widget.TextView
 import br.paulo.tvlauncher.CaixaTv
+import br.paulo.tvlauncher.PosterName
+import br.paulo.tvlauncher.home.CapaCartao
+import br.paulo.tvlauncher.home.TituloCard
 import br.paulo.tvlauncher.CalculoTela
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.Fundo
@@ -40,7 +43,7 @@ import br.paulo.tvlauncher.settings.Fontes
 abstract class CatalogActivity<T>(protected val kind: String, protected val isSeries: Boolean) : Activity() {
     /** No :player, ajustes pelo dono do processo principal (CrossProcessPrefs.kt). */
     override fun attachBaseContext(base: android.content.Context) = super.attachBaseContext(br.paulo.tvlauncher.CrossProcessPrefs.wrap(base))
-    protected companion object {
+    internal companion object {
         const val MIN_PULAR = 30   // grade menor que isso se anda no controle mesmo
         const val ESPERA_EXTERNO_MS = 400L   // quanto a ficha do servidor espera pela de fora (com MDBList/Simkl ligados ela vem 150-400 ms depois, medido 16/11)
         const val BUSCAR = "*buscar"
@@ -58,6 +61,25 @@ abstract class CatalogActivity<T>(protected val kind: String, protected val isSe
     internal enum class ModoGrade { NOVA, MANTER_LUGAR, IGUAL }
 
     internal val tela = android.os.Handler(android.os.Looper.getMainLooper())
+
+    /** Faixa "o servidor da sua lista não responde" (07/12/2026), na coluna da direita, acima da grade. */
+    private var faixaServidor: LinearLayout? = null
+
+    /** Cria a faixa (escondida) e a põe em [coluna] na posição [indice]. */
+    protected fun montarFaixaServidor(coluna: LinearLayout, indice: Int) {
+        val f = FaixaServidorFora.nova(this)
+        faixaServidor = f
+        coluna.addView(f, indice, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = Estilo.dp(this@CatalogActivity, 10) })
+    }
+
+    /** Lê o estado guardado (fora da thread da tela) e mostra ou esconde a faixa. Seguro de chamar de qualquer thread. */
+    internal fun conferirServidor() {
+        if (faixaServidor == null) return
+        Fundo.rodar {
+            val avisos = runCatching { ServidorSaude.avisos(this) }.getOrDefault(emptyList())
+            tela.post { if (!isDestroyed) faixaServidor?.let { FaixaServidorFora.mostrar(it, avisos) } }
+        }
+    }
     internal val papel = Estilo.TEXTO       // cores do sistema de design (Estilo)
     internal val suave = Estilo.TEXTO_2
     internal val apagado = Estilo.TEXTO_3
@@ -66,13 +88,13 @@ abstract class CatalogActivity<T>(protected val kind: String, protected val isSe
     protected val corConcluida = (br.paulo.tvlauncher.settings.BackgroundStyle.escurecer(Estilo.ACENTO, 0.7f) and 0x00FFFFFF) or (0xE6 shl 24)
     internal val fonteMedia = Fontes.nunito(500)
 
-    protected var catalogo: List<T> = emptyList()      // o catálogo inteiro, como veio do servidor
+    internal var catalogo: List<T> = emptyList()      // o catálogo inteiro, como veio do servidor
     /** Listas de fora escolhidas (Trakt, MDBList) com os itens: viram categorias em LISTAS (fatia 3). */
     @Volatile protected var listasFora: List<Pair<SincronizarFilmes.ListaFora, List<SincronizarFilmes.Item>>> = emptyList()
-    protected var ocultas: Set<String> = emptySet()      // categorias escondidas (adultas, escondidas, controle parental)
-    @Volatile protected var porIdade: IdadesTmdb.Filtro? = null   // ideia 91: modo infantil com idade máxima
+    internal var ocultas: Set<String> = emptySet()      // categorias escondidas (adultas, escondidas, controle parental)
+    @Volatile internal var porIdade: IdadesTmdb.Filtro? = null   // ideia 91: modo infantil com idade máxima
     protected var mostrarOcultas = false                 // true só depois do PIN, como no player da TV ao vivo
-    protected var indoAoVideo = false                    // saiu para a VodActivity: o PIN continua valendo na volta
+    internal var indoAoVideo = false                    // saiu para a VodActivity: o PIN continua valendo na volta
     protected val janelas by lazy { PlayerJanelas(this) }
     internal var posicoes: Map<String, Posicao> = emptyMap()
     internal var interesses: Set<String> = emptySet()
@@ -80,24 +102,24 @@ abstract class CatalogActivity<T>(protected val kind: String, protected val isSe
     protected var perfilCarregado = ""
     protected val segurar = SegurarOk()
     protected var ordem = Vod.Ordem.RECENTES
-    protected var itens: List<ColunaCategorias.Linha> = emptyList()   // as três partes da coluna, juntas (para achar o nome)
+    internal var itens: List<ColunaCategorias.Linha> = emptyList()   // as três partes da coluna, juntas (para achar o nome)
     /** "N novos" por categoria (14/11/2026): o item mais novo que a pessoa já tinha visto no catálogo, da visita anterior. */
-    protected var marcoNovos = 0L
+    internal var marcoNovos = 0L
     /** A última categoria aberta (por perfil), lida no carregar: a tela volta nela (acréscimo aprovado, 14/11/2026). */
-    protected var ultimaSalva: String? = null
-    protected var chave = TODOS
-    protected var termo = ""
+    internal var ultimaSalva: String? = null
+    internal var chave = TODOS
+    internal var termo = ""
     protected var resultados: List<T> = emptyList()
-    protected var naGrade: List<T> = emptyList()
+    internal var naGrade: List<T> = emptyList()
     // Dublado x legendado (Idioma, 11/11/2026): o mesmo título nas duas versões do catálogo, e o que a pessoa prefere.
-    protected var indiceVersoes: Map<String, List<T>> = emptyMap()
-    protected var prefsIdioma = Idioma.Prefs()
+    internal var indiceVersoes: Map<String, List<T>> = emptyMap()
+    internal var prefsIdioma = Idioma.Prefs()
 
-    protected lateinit var coluna: ColunaCategorias
+    internal lateinit var coluna: ColunaCategorias
     /** Modo simples da HOME (ModoSimples): o player segue, com menos linhas, letra maior e entrada no Continuar. */
     protected val simples by lazy { ModoSimples.ligado(this) }
-    protected lateinit var grade: GridView
-    protected lateinit var aviso: TextView
+    internal lateinit var grade: GridView
+    internal lateinit var aviso: TextView
     /** A grade e a coluna, atrás da ficha. Escondidas enquanto a ficha está aberta: a ficha cobre a tela toda e,
      *  visíveis, eram desenhadas de novo a cada quadro (fundo, 10 pôsteres, a coluna), o que pesava ao abrir (15/11/2026). */
     internal lateinit var telaDeTras: View
@@ -133,8 +155,14 @@ abstract class CatalogActivity<T>(protected val kind: String, protected val isSe
         val fora: Map<String, Pair<List<String>, Int>>,
     )
 
+    /**
+     * false = os números das categorias ainda não são os finais e ficam escondidos (#1598: em Filmes a grade abre com o
+     * catálogo cru e o índice das versões, que junta dublado e legendado, chega segundos depois; o número mudava sozinho).
+     */
+    @Volatile protected open var contagemConfiavel: Boolean = true
+
     protected fun linha(c: String, n: String, q: Int, i: Any?, nv: Int, d: Boolean, det: String, et: String = "") =
-        ColunaCategorias.Linha(c, n, q, i, nv, d, det, et)
+        ColunaCategorias.Linha(c, n, if (contagemConfiavel) q else -1, i, nv, d, det, et)
 
     /**
      * A coluna comum de Filmes e Séries (refatoração G, 02/12/2026; antes cada tela tinha a sua cópia): Buscar e Filtro
@@ -183,10 +211,10 @@ abstract class CatalogActivity<T>(protected val kind: String, protected val isSe
     }
 
     // Desenho da ficha juntado: vários dados chegando em sequência (servidor, fora, coleção) viram um desenho só.
-    protected var desenhoMarcado = false
+    internal var desenhoMarcado = false
     private val desenhoPendente = Runnable { desenhoMarcado = false; if (!isDestroyed) redesenharFicha() }
-    protected fun pedirDesenho(espera: Long = 0) { desenhoMarcado = true; tela.removeCallbacks(desenhoPendente); tela.postDelayed(desenhoPendente, espera) }
-    protected fun cancelarDesenho() { tela.removeCallbacks(desenhoPendente); desenhoMarcado = false }
+    internal fun pedirDesenho(espera: Long = 0) { desenhoMarcado = true; tela.removeCallbacks(desenhoPendente); tela.postDelayed(desenhoPendente, espera) }
+    internal fun cancelarDesenho() { tela.removeCallbacks(desenhoPendente); desenhoMarcado = false }
 
     /** Põe ou tira dos Interesses (OK segurado no pôster); o disco fica fora da thread da tela. */
     internal fun alternarInteresse(t: T) {
@@ -220,7 +248,7 @@ abstract class CatalogActivity<T>(protected val kind: String, protected val isSe
 
     // Preferências por perfil (ideia 11): a última categoria e o marco dos "novos" são de cada pessoa.
     internal fun prefsPlayer() = getSharedPreferences(Prefs.PLAYER, MODE_PRIVATE)
-    protected fun chavePref(nome: String) = "${nome}_${kind}_" + Perfil.chaveDados(this)
+    internal fun chavePref(nome: String) = "${nome}_${kind}_" + Perfil.chaveDados(this)
     private fun guardarOrdem() = prefsPlayer().edit().putString("ordem_$kind", ordem.name).apply()
 
     /** Guarda o marco dos "novos": na próxima visita, conta o que entrou depois de agora. */
@@ -254,7 +282,7 @@ abstract class CatalogActivity<T>(protected val kind: String, protected val isSe
      * Ao abrir: as listas escolhidas (do disco já; da rede se venceram) e a sincronização com Trakt/Simkl (no máximo a
      * cada 20 min). Mudou algo aqui: relê Interesses e posições e refaz a coluna sem perder o lugar.
      */
-    protected fun sincronizarFora(lista: List<T>, forcar: Boolean) {
+    internal fun sincronizarFora(lista: List<T>, forcar: Boolean) {
         Fundo.rodar("$kind-fora") {
             // As listas escolhidas e as contas (cifradas) são lidas aqui, não na thread da tela (caça 03/12/2026).
             val escolhidas = ServicosSync.catalogLists(this)
@@ -281,7 +309,7 @@ abstract class CatalogActivity<T>(protected val kind: String, protected val isSe
     }
 
     /** Ideia 91: com idade máxima, pergunta ao TMDB a classificação dos que faltam (infantis primeiro) e refaz a grade. */
-    protected fun classificarIdades(lista: List<T>) {
+    internal fun classificarIdades(lista: List<T>) {
         val fi = porIdade ?: return
         Fundo.rodar("$kind-idades") {
             val ids = lista.filter { groupOf(it).trim() !in fi.duras }.sortedBy { if (groupOf(it).trim() in fi.infantis) 0 else 1 }.mapNotNull { tmdbOf(it) }
@@ -442,8 +470,87 @@ abstract class CatalogActivity<T>(protected val kind: String, protected val isSe
         if (l is ListView) l.divider = null
     }
 
+    // ---------------------------------------------------------------- card do pôster (Filmes e Séries)
+
+    /** Peças de um card da grade de pôsteres; o mesmo em Filmes e Séries (04/12/2026, antes copiado nas duas). */
+    protected class PosterCard(val capa: android.widget.ImageView, val nome: TextView, val barra: BarraTempo.Barra,
+                               val etiqueta: TextView, val estrela: TextView, val moldura: View, val selo: TextView)
+
+    /**
+     * Card novo da grade: capa 2:3 com a etiqueta (embaixo, à esquerda), a estrela dos interesses (em cima, à direita), o
+     * selo LEG (em cima, à esquerda) e o nome por cima do cinza de espera; a barra de progresso fica embaixo do pôster.
+     */
+    protected fun novoPosterCard(): View {
+        val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPaddingRelative(dp(4), dp(4), dp(4), dp(6)) }
+        val capa = CapaCartao(this, dp(8).toFloat())   // cinza só enquanto o pôster não chega (CapaCartao.kt)
+        // Largura da coluna / altura 2:3 (pôster de cinema). A largura real vem do GridView; aqui uma altura fixa basta.
+        val moldura = FrameLayout(this)
+        moldura.addView(capa, FrameLayout.LayoutParams(-1, -1))
+        val etiqueta = TextView(this).apply {
+            textSize = Estilo.Leitura.DICA; typeface = fonteMedia; setTextColor(papel); setPaddingRelative(dp(7), dp(2), dp(7), dp(2))
+            background = vidro(Estilo.RAIO_PEQUENO)
+            maxLines = 1; ellipsize = TextUtils.TruncateAt.END   // selo de uma linha: nunca cobre metade do pôster
+        }
+        moldura.addView(etiqueta, FrameLayout.LayoutParams(-2, -2, android.view.Gravity.BOTTOM or android.view.Gravity.START).apply { setMargins(dp(5), 0, 0, dp(5)) })
+        val estrela = TextView(this).apply {
+            text = "★"; textSize = 18f; setTextColor(ambar); setPaddingRelative(dp(6), dp(1), dp(6), dp(2))
+            background = vidro(Estilo.RAIO_PEQUENO)
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO   // a ★ é lida no nome do pôster (PosterName)
+        }
+        moldura.addView(estrela, FrameLayout.LayoutParams(-2, -2, android.view.Gravity.TOP or android.view.Gravity.END).apply { setMargins(0, dp(5), dp(5), 0) })
+        // 19/11/2026: o nome saiu de cima do pôster (repetia o título da arte e gastava 48 dp por fileira). Fica POR CIMA
+        // do cinza de espera, centrado, e some quando o pôster chega; o título em foco aparece grande no topo.
+        val nome = TituloCard(this, Estilo.Leitura.CARD).apply {
+            setTextColor(papel); maxLines = 4; ellipsize = TextUtils.TruncateAt.END; gravity = android.view.Gravity.CENTER
+            setPaddingRelative(dp(6), dp(6), dp(6), dp(6))
+        }
+        moldura.addView(nome, 1, FrameLayout.LayoutParams(-1, -2, android.view.Gravity.CENTER))
+        capa.aoTrocar = { tem -> nome.visibility = if (tem) View.INVISIBLE else View.VISIBLE }
+        // Selo LEG (em cima, à esquerda; a estrela fica à direita): no lugar do "Leg" que vinha colado no nome.
+        val selo = TextView(this).apply {
+            text = getString(R.string.filmes_selo_leg); textSize = Estilo.Leitura.DICA; typeface = fonteMedia; setTextColor(papel)
+            setPaddingRelative(dp(6), dp(1), dp(6), dp(2)); visibility = View.GONE
+            background = vidro(Estilo.RAIO_PEQUENO)
+        }
+        moldura.addView(selo, FrameLayout.LayoutParams(-2, -2, android.view.Gravity.TOP or android.view.Gravity.START).apply { setMargins(dp(5), dp(5), 0, 0) })
+        col.addView(moldura, LinearLayout.LayoutParams(-1, dp(medidaGrade.alturaPoster)))
+        val barra = BarraTempo.Barra(this)
+        col.addView(barra, LinearLayout.LayoutParams(-1, dp(BarraTempo.ESPESSURA_DP)).apply { topMargin = dp(5) })
+        // 4 + pôster + barra (5 + 5) + 6 = PosterGridSize.EXTRA_CARD
+        col.layoutParams = AbsListView.LayoutParams(-1, dp(medidaGrade.alturaCard))
+        col.tag = PosterCard(capa, nome, barra, etiqueta, estrela, moldura, selo)
+        return col
+    }
+
+    /** O card de [reuso] (ou um novo), com a altura acertada se a grade mudou de tamanho depois que ele foi feito. */
+    protected fun posterCard(reuso: View?): Pair<View, PosterCard> {
+        val v = reuso ?: novoPosterCard()
+        val c = v.tag as PosterCard
+        val alturaCard = dp(medidaGrade.alturaCard)
+        if (v.layoutParams.height != alturaCard) {
+            v.layoutParams.height = alturaCard
+            c.moldura.layoutParams.height = dp(medidaGrade.alturaPoster)
+        }
+        return v to c
+    }
+
+    /**
+     * O que é igual nos dois catálogos: nome (só aparece enquanto o pôster não chega, CapaCartao.aoTrocar), selo LEG,
+     * estrela dos interesses e o pôster. A etiqueta e a barra a tela acerta antes, cada uma com a sua regra.
+     */
+    protected fun preencherPosterCard(v: View, c: PosterCard, nome: String, ano: Int?, soLegendado: Boolean, interesse: Boolean, capa: String) {
+        c.nome.text = Vod.nomeTela(Idioma.semMarca(nome), ano)
+        c.selo.visibility = if (soLegendado) View.VISIBLE else View.GONE
+        c.estrela.visibility = if (interesse) View.VISIBLE else View.GONE
+        (c.capa as? CapaCartao)?.semente = Idioma.semMarca(nome)   // capa gerada quando não há pôster (ideia 8)
+        PlayerLogos.carregar(this, capa, c.capa, lado = 360)
+        // Nome do pôster para o leitor de tela: título, legendado e etiqueta. O nome escrito some quando o pôster
+        // chega, e o item da grade ficava sem nome no nó (árvore de acessibilidade da Sala, 03/12/2026).
+        v.contentDescription = PosterName.of(c.nome, c.selo, c.etiqueta, naLista = interesse)
+    }
+
     /** Vidro escuro dos selos do pôster e do aviso de carregando. */
     protected fun vidro(raio: Int) = GradientDrawable().apply { cornerRadius = dp(raio).toFloat(); setColor(VIDRO) }
 
-    internal fun dp(v: Int) = (v * resources.displayMetrics.density + 0.5f).toInt()
+    internal fun dp(v: Int) = Estilo.dp(this, v)
 }

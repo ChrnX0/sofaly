@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_fora_dns">在互联网上找不到“%1$s”的服务器地址（自 %2$s 起无响应）。请向服务商索取新地址。</string>
+    <string name="iptv_fora_sem_resposta">“%1$s”的服务器自 %2$s 起无响应。请向服务商索取新地址。</string>
+    <string name="iptv_fora_reservas_nenhum">提示：给账户添加备用服务器，电视会自动切换。</string>
+    <string name="iptv_fora_reservas_sim">备用服务器也没有响应。</string>
+</resources>

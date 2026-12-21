@@ -61,7 +61,11 @@ class QuemEstaVendoTest {
         app.sendBroadcast(Intent(Intent.ACTION_SCREEN_OFF)); ShadowLooper.idleMainLooper()
         ShadowSystemClock.advanceBy(dormiu)
         app.sendBroadcast(Intent(Intent.ACTION_SCREEN_ON))
-        ShadowLooper.idleMainLooper(2, TimeUnit.SECONDS)
+        // A pergunta sai 1,5 s depois de o aviso de tela acesa chegar à HOME, e esse aviso nem sempre chega no começo do
+        // idle: na CI (#1420 e #1438, 04/12/2026) chegou ~1 s depois, e 2 s de espera deixavam a pergunta a 0,5 s de sair
+        // (acendeu=3721360, agora=3722380). Espera 4 s em passos, com folga para os avisos atrasados; a janela da
+        // pergunta é de 5 min, então os testes que esperam "não pergunta" não mudam.
+        repeat(8) { Thread.sleep(20); ShadowLooper.idleMainLooper(500, TimeUnit.MILLISECONDS) }
     }
 
     private fun textos(v: View): List<String> = when (v) {
@@ -89,14 +93,23 @@ class QuemEstaVendoTest {
         Perfil.definirAtiva(app, ana)
         val a = home()
         dormirEAcordar(Duration.ofMinutes(61))
+        // A pergunta sai 1,5 s depois do SCREEN_ON. Na CI o aviso às vezes chega à HOME já dentro dos 2 s de fila (#1447,
+        // 04/12/2026: agora - acendeu = 1020 ms, todos os freios abertos, a tarefa ainda não tinha rodado): anda a fila
+        // até a janela abrir, com teto de tempo real.
+        val ateMenu = System.currentTimeMillis() + 10_000
+        while (a.menuAberto == null && System.currentTimeMillis() < ateMenu) ShadowLooper.idleMainLooper(250, TimeUnit.MILLISECONDS)
         val d = a.menuAberto
-        assertNotNull("a pergunta abriu", d)
+        // A mensagem diz qual freio de talvezPerguntarQuemVe barrou (HOME recriada, fora da frente, perfis...).
+        assertNotNull("a pergunta abriu: frente=${a.homeNaFrente} destruida=${a.isDestroyed} dormiu=${a.telaEstado.dormiuMs} acendeu=${a.telaEstado.acendeuEm} agora=${android.os.SystemClock.elapsedRealtime()} perguntou=${a.telaEstado.perguntouNestaVez} perfis=${Perfil.perfis(a).size} quem=${CruzOnda3.ligado(app, CruzOnda3.CHAVE_QUEM)} visita=${br.paulo.tvlauncher.family.ModoVisita.ativo(a)}", d)
         assertTrue(d!!.isShowing)
         val t = textos(d.window!!.decorView)
         assertTrue("título: $t", app.getString(br.paulo.tvlauncher.resources.R.string.cruz_quem_titulo) in t)
         assertTrue("os dois perfis: $t", t.any { it.startsWith("Ana") } && t.any { it.startsWith("Bia") })
         assertTrue(clicar(d.window!!.decorView, "Bia"))
-        ShadowLooper.idleMainLooper(1, TimeUnit.SECONDS)
+        // A troca grava no fundo (Fundo.rodar "perfil-trocar"): espera em tempo real, não só a fila da tela. Com 1 s de
+        // fila o CI às vezes olhava antes da gravação (#1384, 04/12/2026: "p-ana" no lugar de "p-bia").
+        val ate = System.currentTimeMillis() + 15_000
+        while (Perfil.ativa(app) != bia && System.currentTimeMillis() < ate) { Thread.sleep(50); ShadowLooper.idleMainLooper(100, TimeUnit.MILLISECONDS) }
         assertEquals("escolher troca o perfil", bia, Perfil.ativa(app))
     }
 

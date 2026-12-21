@@ -63,6 +63,11 @@ class TodoBotaoFazAlgoTest {
             if (v is TextView) sb.append(v.text).append('|')
             if (v is android.widget.Checkable) sb.append(if (v.isChecked) "[x]" else "[ ]")
             if (v.isActivated) sb.append("A"); if (v.isSelected) sb.append("S")
+            // A chave da linha de configuração é desenhada (trilho + bolinha, não Checkable): o estado dela está no
+            // contentDescription ("<título>: ligado"). E o foco que vai para outro item também é resposta ao OK
+            // (o grupo das Configurações em duas colunas leva o foco para as linhas dele).
+            v.contentDescription?.let { sb.append('{').append(it).append('}') }
+            if (v.isFocused) sb.append("F")
             if (v is ViewGroup) for (k in 0 until v.childCount) andar(v.getChildAt(k))
         }
         andar(raiz)
@@ -204,17 +209,17 @@ class TodoBotaoFazAlgoTest {
                 if (!v.isFocused && !v.isAttachedToWindow) { runCatching { ctl.pause().stop().destroy() }; continue }   // sumiu de vez
                 // A pílula da Ilha só é focável com algum item vivo e a gaveta fechada ([atualizarFocoDaIlha], a cada tique): sem
                 // item (ou no meio de abrir/fechar) ela deixa de ser focável de propósito. Não é botão mudo: some da lista como um item que sumiu.
-                if (!v.isFocused && v === (a as? br.paulo.tvlauncher.MainActivity)?.ilhaPilula && !v.isFocusable) { runCatching { ctl.pause().stop().destroy() }; continue }
+                if (!v.isFocused && v === (a as? br.paulo.tvlauncher.MainActivity)?.ilha?.pilula && !v.isFocusable) { runCatching { ctl.pause().stop().destroy() }; continue }
                 // A ilha troca o focável a cada tique (pílula só com item vivo e gaveta fechada; chip só com a gaveta aberta) e a
                 // pílula entrega o foco ao 1º chip de propósito ([abrirGaveta]). Um tique entre o requestFocus e a conferência
                 // fechava a gaveta e devolvia o focável à pílula: falha que ia e voltava no CI ("home › X", "home › Quinta-feira
                 // / 1 de janeiro / 1", caça 02/12/2026). Tenta de novo; foco dentro da ilha é o comportamento certo.
                 val home = a as? br.paulo.tvlauncher.MainActivity
-                val naIlha = home != null && (v === home.ilhaPilula || generateSequence(v.parent) { it.parent }.any { it === home.ilhaGaveta })
+                val naIlha = home != null && (v === home.ilha.pilula || generateSequence(v.parent) { it.parent }.any { it === home.ilha.gaveta })
                 if (!v.isFocused && naIlha) {
                     var tentativas = 0
                     while (!v.isFocused && v.isFocusable && tentativas++ < 3) { v.requestFocus(); esperar(150) }
-                    val ilhaComFoco = home!!.ilhaPilula?.hasFocus() == true || home.ilhaGaveta?.hasFocus() == true
+                    val ilhaComFoco = home!!.ilha.pilula?.hasFocus() == true || home.ilha.gaveta?.hasFocus() == true
                     if (!v.isFocused && (ilhaComFoco || !v.isFocusable || !v.isShown)) { runCatching { ctl.pause().stop().destroy() }; continue }
                 }
                 if (!v.isFocused) {

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.DeviceName
 import android.content.Context
 import android.util.Log
@@ -103,7 +104,7 @@ object PainelTls {
     private const val SEMANA_MS = 7 * 86_400_000L
     fun diasAteVencer(fim: Long, agora: Long): Long = (fim - agora) / 86_400_000L
     /** Pura: avisa com [AVISO_DIAS] dias ou menos, no máximo uma vez a cada 7 dias. */
-    fun deveAvisar(dias: Long, ultimo: Long, agora: Long): Boolean = dias in 0..AVISO_DIAS && agora - ultimo >= SEMANA_MS
+    fun deveAvisar(dias: Long, ultimo: Long, agora: Long): Boolean = dias in 0..AVISO_DIAS && ClockAge.of(ultimo, agora) >= SEMANA_MS
 
     /** Emite um certificado novo (CA nova): os aparelhos que já tinham o antigo precisam instalar o novo. */
     @Synchronized fun emitir(ctx: Context, ip: String?, prefixo: Int): CertificadoX509.Emissao? = try {

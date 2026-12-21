@@ -58,7 +58,7 @@ class TrimCachesTest {
 
     @Test fun soltarSoEsqueceAReferenciaNuncaRecicla() {
         val corpos = mapOf(
-            "GlassBackground" to corpoSoltar("StripBackground.kt", "GlassBackground"),
+            "GlassBackground" to corpoSoltar("GlassBackground.kt", "GlassBackground"),
             "FundoEscuroPronto" to corpoSoltar("Fundos.kt", "FundoEscuroPronto"),
             "PerfilAvatar" to corpoSoltar("PerfilAvatar.kt", "PerfilAvatar"),
         )
@@ -72,12 +72,16 @@ class TrimCachesTest {
     }
 
     @Test fun mapasDaHomeNaReguaSemPrenderATela() {
-        val s = CodeSource.file("MainActivity.kt").readText()
-        val regs = Regex("""ImageLedger\.registerCache\("MainActivity\.(\w+)", this\) \{ a -> ImageLedger\.sizeOf\(a\.(\w+)\.values\) \}""")
+        val s = CodeSource.file("HomeCreate.kt").readText()   // régua e onCreate moram em HomeCreate desde 08/12/2026
+        val regs = Regex("""ImageLedger\.registerCache\("MainActivity\.(\w+)", this\) \{ a -> ImageLedger\.sizeOf\(a\.([\w.]+)\.values\) \}""")
             .findAll(s).map { it.groupValues[1] to it.groupValues[2] }.toList()
         // A medida usa só o parâmetro (a.mapa): sem capturar a Activity, a referência fraca do livro vale.
         assertEquals(listOf("capas", "iconeCruzApp", "bannersTodos", "arteAtalho", "imagensPlugin"), regs.map { it.first })
-        for ((nome, mapa) in regs) assertEquals(nome, mapa)
-        assertTrue("mapasNaRegua() não é chamada no onCreate", Regex("""\n\s+mapasNaRegua\(\)\n""").containsMatchIn(s))
+        // Capas, arte e ícones da cruz moram em HomeCoverState / HomeCrossIconCache desde 07/12/2026, e as imagens dos
+        // plugins em HomeOutsideCards desde 08/12/2026; o nome no livro ficou o mesmo.
+        val ondeMora = mapOf("capas" to "capasDaHome.porPacote", "iconeCruzApp" to "iconesDaCruz.bitmapApp", "arteAtalho" to "capasDaHome.arteAtalho",
+            "imagensPlugin" to "deFora.imagensPlugin")
+        for ((nome, mapa) in regs) assertEquals(ondeMora[nome] ?: nome, mapa)
+        assertTrue("mapasNaRegua() não é chamada no onCreate (montarHome)", Regex("""\n\s+mapasNaRegua\(\)\n""").containsMatchIn(s))
     }
 }

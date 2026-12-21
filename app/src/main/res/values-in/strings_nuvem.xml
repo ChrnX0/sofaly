@@ -30,7 +30,7 @@
     <string name="rede_volta_porta">Port %1$d di TV sedang dipakai. Tutup aplikasi lain lalu coba lagi.</string>
     <string name="rede_gd_explica">Sekali saja, di komputer, di proyek Google Cloud Anda (console.cloud.google.com): APIs &amp; Services › Library › aktifkan “Google Drive API”. Di Google Auth Platform › Data Access, tambahkan scope …/auth/drive.readonly. Di Clients › Create client › Web application, pada Authorized redirect URIs isi %1$s. Salin Client ID dan Client secret ke sini.</string>
     <string name="rede_gd_id">Client ID (…apps.googleusercontent.com)</string>
-    <string name="rede_gd_segredo">Client secret</string>
+    <string name="rede_gd_segredo">Rahasia klien</string>
     <string name="rede_gd_erro">Salin keduanya dari halaman klien: ID berakhir dengan .apps.googleusercontent.com dan secret biasanya diawali GOCSPX-.</string>
     <string name="rede_gd_aviso">Jika Google bilang aplikasi belum diverifikasi, ketuk Advanced › Go to (itu aplikasi Anda sendiri).</string>
 </resources>

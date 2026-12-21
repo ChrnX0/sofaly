@@ -138,7 +138,7 @@ object ManutencaoNoturna {
                 }
             } catch (e: Exception) {
                 Log.w(TAG, "manutenção falhou", e); agendar(app)
-            } finally { try { trava?.release() } catch (_: Exception) {} }
+            } finally { try { trava?.release() } catch (_: Exception) {} }   // limpeza: se já estava fechado/solto, não muda nada
         }
     }
 
@@ -182,7 +182,10 @@ object ManutencaoNoturna {
             runCatching { InfoExternaCache.noturnoSimkl(app) }
             // Podcasts seguidos (Ouvir, 17/11/2026): episódios novos de madrugada, com pedido condicional (304 = nada novo).
             runCatching { Podcasts.atualizar(app, intervaloMs = 0) }
-        } finally { try { trava?.release() } catch (_: Exception) {} }
+            // Guia de programação das contas de TV (07/12/2026): sem isto só o player o baixava, e com a TV parada na HOME o
+            // "Hoje na TV", o "Meu time" e o "Próximo jogo" ficavam sem nada. Fora do relatório, como as outras redes.
+            runCatching { br.paulo.tvlauncher.player.PlayerCarga.guiaEmSegundoPlano(app) }
+        } finally { try { trava?.release() } catch (_: Exception) {} }   // limpeza: se já estava fechado/solto, não muda nada
         idades(app)
     }
 
@@ -196,7 +199,7 @@ object ManutencaoNoturna {
                 .apply { acquire(IdadesTmdb.PRAZO_MS + 60_000L) }
         } catch (e: Exception) { null }
         try { runCatching { IdadesTmdb.catalogo(app) { telaAcesa(app) } } }
-        finally { try { trava?.release() } catch (_: Exception) {} }
+        finally { try { trava?.release() } catch (_: Exception) {} }   // limpeza: se já estava fechado/solto, não muda nada
     }
 
     private fun passo(nome: String, corpo: () -> Pair<ManutencaoRegras.Resultado, String>): ManutencaoRegras.Passo = try {

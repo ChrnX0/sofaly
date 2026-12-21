@@ -23,7 +23,7 @@
     <string name="dormir_proprio">horario propio</string>
     <string name="dormir_segue">sigue el estándar</string>
     <string name="dormir_voltar_padrao">Volver este día al estándar</string>
-    <string name="extras_VER_TELA">Dejar que Claude vea la pantalla (MCP ver_tela; la TV muestra un aviso)</string>
+    <string name="extras_VER_TELA">Dejar que Claude vea la pantalla (la TV muestra un aviso)</string>
     <string name="casa_titulo">Casa</string>
     <string name="casa_sem_config">Configura Home Assistant en el panel del teléfono: Ajustes › Casa y automatizaciones, tarjeta Casa (Home Assistant).</string>
     <string name="casa_carregando">Cargando dispositivos…</string>
@@ -50,8 +50,8 @@
     <string name="casa_dica_brilho">brillo</string>
     <string name="casa_tecla_segurar_ok">MANTÉN OK</string>
     <string name="ca_liberado">Se liberaron %1$s. Libre ahora: %2$s.</string>
-    <string name="ca_sem_shell">El shell propio está apagado, así que no se limpió la caché.</string>
-    <string name="ca_falhou">No se pudo limpiar la caché: %1$s</string>
+    <string name="ca_sem_shell">El acceso avanzado de Sofaly está desactivado, así que no se pudieron borrar los archivos temporales.</string>
+    <string name="ca_falhou">No se pudieron borrar los archivos temporales: %1$s</string>
     <string name="ta_desligado">Apagado. Activa «%1$s» en %2$s.</string>
     <string name="ta_nada">No se está reproduciendo nada.</string>
     <string name="ta_sem_acesso">Sin acceso a lo que se reproduce (el acceso a notificaciones está apagado).</string>
@@ -61,6 +61,6 @@
     <string name="cr_ponto">Punto de acceso</string>
     <string name="cr_servico">Sistema Android (servicio %1$d)</string>
     <string name="cr_nada">Aún no hay nada medido.</string>
-    <string name="cr_sem_acesso">Sin acceso al uso de apps. La autorreparación del shell lo concede.</string>
+    <string name="cr_sem_acesso">Sin acceso al uso de las apps. El acceso avanzado de Sofaly lo arregla solo.</string>
     <string name="noite_teto_casa">Límite de volumen por la noche, para todos</string>
 </resources>

@@ -3,4 +3,8 @@
 <resources>
     <!-- A label and its value in one accessibility name, e.g. "Works with: Confirmations". Only the punctuation changes per language. -->
     <string name="a11y_label_value">%1$s：%2$s</string>
+    <string name="anuncio_pronto">準備完了</string>
+    <string name="anuncio_pausado">一時停止中</string>
+    <string name="anuncio_tocando">再生中</string>
+    <string name="anuncio_canal">チャンネル %1$d、%2$s</string>
 </resources>

@@ -6,9 +6,9 @@
     <!-- Ideia 43: QR that opens the right page of the web panel -->
     <string name="qrd_fotos">Фото для заставки з телефона</string>
     <string name="qrd_fotos_det">Показує код: телефон відкриває панель одразу на сторінці фото</string>
+    <string name="cfg_no_celular_det">Показує код: телефон відкриває панель одразу на цьому екрані</string>
     <string name="qrd_mural">Сімейна дошка з телефона</string>
     <string name="qrd_mural_det">Список покупок і закріплені нотатки</string>
-    <string name="qrd_cenas">Сцени з телефона</string>
     <string name="qrd_cenas_det">Створюйте й перевіряйте сцени у вебпанелі</string>
     <string name="qrd_casa">Home Assistant з телефона</string>
     <string name="qrd_casa_det">Адреса й токен вашого Home Assistant, у вебпанелі</string>
@@ -37,9 +37,9 @@
     <string name="cfg2_aba_avancado">Додатково</string>
     <string name="cfg2_aba_avancado_det">Мережа, інструменти, заводські застосунки, дозволи й оболонка. Потрібно рідко.</string>
     <string name="cfg2_sec_visitas">Гості</string>
-    <string name="cfg2_sec_celular">З телефона</string>
+    <string name="cfg_no_celular">Налаштувати на телефоні</string>
     <string name="cfg2_sec_ferramentas">Інструменти</string>
-    <string name="cfg2_sec_ocultos_sistema">Системні застосунки, приховані лаунчером</string>
+    <string name="cfg2_sec_ocultos_sistema">Системні застосунки, приховані Sofaly</string>
     <string name="cfg2_apps_visita_det">Виберіть, які застосунки зникають, поки ввімкнено гостьовий режим</string>
     <string name="cfg2_apps_visita_sub">ці зникають, поки ввімкнено гостьовий режим</string>
     <string name="cfg2_some_visita">приховано для гостей</string>
@@ -53,7 +53,7 @@
     <string name="oc_aparece">на головному екрані</string>
     <string name="oc_aviso_titulo">Застосунок приховано</string>
     <string name="oc_aviso">Щоб показати знову: Налаштування › Головний екран › Приховані застосунки</string>
-    <string name="extras_LER_FOCO">Читати вголос те, що у фокусі, на кожному екрані лаунчера</string>
+    <string name="extras_LER_FOCO">Читати вголос те, що у фокусі, на кожному екрані Sofaly</string>
     <!-- Ideia 44: sugestões -->
     <string name="sug_desligar_titulo">Вимикати телевізор самостійно?</string>
     <string name="sug_desligar">Цього тижня телевізор був увімкнений після півночі %1$d ночей. Вимикати його через 2 години, якщо ніхто не користується пультом? (Попереджає за 60 секунд.)</string>
@@ -66,7 +66,7 @@
     <string name="sug_feito">Щоб змінити пізніше: Налаштування › Екран і живлення</string>
     <!-- Ideia 47: tamanho do texto -->
     <string name="tt_titulo">Розмір тексту</string>
-    <string name="tt_det">На кожному екрані лаунчера. Фільми, серіали й ТБ наживо вже були більшими й зростають разом</string>
+    <string name="tt_det">На кожному екрані Sofaly. Фільми, серіали й ТБ наживо вже були більшими й зростають разом</string>
     <string name="tt_normal">Звичайний</string>
     <string name="tt_grande">Великий</string>
     <string name="tt_maior">Більший</string>
@@ -99,14 +99,14 @@
     <string name="vq_texto">Відскануйте його телефоном, щоб зберегти або надіслати комусь із Sofaly.</string>
     <string name="vq_fechar">Закрити</string>
     <string name="pl_titulo">Плани</string>
-    <string name="pl_texto">Наразі все безкоштовно.</string>
+    <string name="pl_texto">Те, що безкоштовне, залишиться безкоштовним.</string>
     <string name="pl_basico">Basic</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
     <string name="pl_basico_itens">• Головний екран, заставка\n• Будильник, простий екран\n• Плеєр і радіо\n• 1 список IPTV\n• 3 теми і власне фото</string>
     <string name="pl_pro_itens">• Усе з Basic\n• Багато списків IPTV, запис\n• Повна вебпанель\n• Claude, розклади, Home Assistant\n• Усі теми, копія в хмарі</string>
     <string name="pl_ultra_itens">• Усе з Pro\n• Краща погода (3 моделі)\n• Турбота на відстані\n• Автоматичні субтитри\n• До 3 телевізорів</string>
-    <string name="pl_qr">Відскануйте телефоном, щоб побачити ціни й купити.</string>
+    <string name="pl_qr">Відскануйте телефоном, щоб дізнатися більше.</string>
     <string name="pl_assinar">Підписатися</string>
     <string name="pl_assinar_preco">Підписатися · %1$s</string>
     <string name="pl_seu_plano">Ваш план</string>
@@ -116,6 +116,4 @@
     <string name="cfg_sec_tema">Тема і фон</string>
     <string name="cfg_sec_leitura">Читання</string>
     <string name="cfg_sec_inicio">Головний екран</string>
-    <string name="cl_calibrar">Калібрування зображення</string>
-    <string name="cl_calibrar_det">Тестові шаблони: сірий, майже чорний і майже білий, краї, кольори та лінії</string>
 </resources>

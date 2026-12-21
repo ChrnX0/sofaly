@@ -16,6 +16,7 @@
     <string name="filmes_filtro_nao_vistos_curto">未看</string>
     <string name="filmes_filtro_sem_genero">此列表的类别中没有类型名称</string>
     <string name="filmes_filtro_vazio">此类别中没有符合该筛选的电影</string>
+    <string name="series_filtro_vazio">此类别中没有符合该筛选的剧集</string>
     <string name="filmes_sorteio_vazio">这里没有可选的电影</string>
     <string name="filmes_colecao">本片系列</string>
     <string name="filmes_colecao_cat">系列：%1$s</string>

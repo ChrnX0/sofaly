@@ -26,6 +26,7 @@
     <string name="st_redondos">Yuvarlak</string>
     <string name="st_placa">Arkada cam plaka</string>
     <string name="st_nome">Seçili kartta ad</string>
+    <string name="st_esconder_nomes">Uygulama adlarını gizle</string>
     <string name="st_sem">Kapalı</string>
     <string name="st_com">Açık</string>
     <string name="st_fundo">Arka plan</string>

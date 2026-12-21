@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lista "Escolher a versão do arquivo" do Plex e do Jellyfin/Emby (VersoesArquivo). -->
+<resources>
+    <string name="ver_titulo">Vyberte verzi</string>
+</resources>

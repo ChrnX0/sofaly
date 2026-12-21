@@ -1,5 +1,8 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.ErroMotivo
+
+import br.paulo.tvlauncher.ClockAge
 import android.accessibilityservice.AccessibilityService
 import android.app.usage.StorageStatsManager
 import android.app.usage.UsageStatsManager
@@ -58,9 +61,9 @@ object PainelControle {
      */
     fun foto(): Pair<ByteArray?, String?> {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return null to "Android antigo demais para foto da tela"
-        val servico = TvAccessibility.service ?: return null to "o serviço de acessibilidade do launcher está desligado"
+        val servico = TvAccessibility.service ?: return null to "o serviço de acessibilidade do Sofaly está desligado"
         synchronized(trava) {
-            ultimaFoto?.let { (quando, jpg) -> if (System.currentTimeMillis() - quando < 700) return jpg to null }
+            ultimaFoto?.let { (quando, jpg) -> if (ClockAge.of(quando) < 700) return jpg to null }
             val pronto = CountDownLatch(1)
             var jpg: ByteArray? = null
             var erro: String? = null
@@ -77,7 +80,7 @@ object PainelControle {
                         if (menor !== sw) sw.recycle()
                         jpg = ByteArrayOutputStream().use { menor.compress(Bitmap.CompressFormat.JPEG, 70, it); it.toByteArray() }
                         menor.recycle()
-                    } catch (e: Exception) { erro = "erro ao converter: ${e.javaClass.simpleName}" } finally { pronto.countDown() }
+                    } catch (e: Exception) { erro = "erro ao converter: ${ErroMotivo.fraseEmPt(e)}" } finally { pronto.countDown() }
                 }
                 override fun onFailure(codigo: Int) {
                     // Código 3 = pediu de novo antes de 333 ms; 1 = o serviço não declarou canTakeScreenshot.
@@ -98,6 +101,8 @@ object PainelControle {
         "voltar" to 4, "inicio" to 3, "menu" to 82, "play" to 85, "avancar" to 90, "retroceder" to 89,
         "volume+" to 24, "volume-" to 25, "mudo" to 164, "ligar" to 224, "apagar" to 223,
         "apagar_letra" to 67, "entrar" to 66,
+        // Celular, folha "Mais" (15/12/2026): canal e entrada da TV, as teclas raras que o controle do celular agrupa.
+        "canal+" to 166, "canal-" to 167, "entrada" to 178,
     )
 
     /** Teclas de volume que vão direto para a LG pela rede quando ela está pareada ([VolumeLg]). */
@@ -138,7 +143,7 @@ object PainelControle {
 
     /** Roda um comando montado aqui no nosso shell. null = rodou; senão o motivo (sem resposta do shell). */
     private fun shell(ctx: Context, cmd: String): String? =
-        if (TvShell.run(ctx, cmd) == null) "o shell do launcher não respondeu (a depuração sem fio está ligada?)" else null
+        if (TvShell.run(ctx, cmd) == null) "o acesso avançado do Sofaly não respondeu (a depuração sem fio está ligada?)" else null
 
     /** Texto aceito: o ASCII de ChecagensPainel.textoTvValido ou, com acento, TextoNaTv.validoPainel (ideia 56). */
     fun textoValido(t: String) = ChecagensPainel.textoTvValido(t) || TextoNaTv.validoPainel(t)
@@ -196,7 +201,7 @@ object PainelControle {
             ctx.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(link))
                 .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)); null
         } catch (e: android.content.ActivityNotFoundException) { "nenhum app da TV abre este link" }
-        catch (e: Exception) { "o Android não deixou abrir (${e.javaClass.simpleName})" }
+        catch (e: Exception) { "o Android não deixou abrir (${ErroMotivo.fraseEmPt(e)})" }
     }
 
     /**
@@ -211,7 +216,7 @@ object PainelControle {
             ctx.startActivity(android.content.Intent(ctx, br.paulo.tvlauncher.BrowserActivity::class.java)
                 .putExtra(br.paulo.tvlauncher.BrowserActivity.EXTRA_URL, link)
                 .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)); null
-        } catch (e: Exception) { "o Android não deixou abrir (${e.javaClass.simpleName})" }
+        } catch (e: Exception) { "o Android não deixou abrir (${ErroMotivo.fraseEmPt(e)})" }
     }
 
     // ---------------------------------------------------------------- apps: abrir, parar, limpar dados
@@ -223,12 +228,12 @@ object PainelControle {
         return try {
             // Abrir tela vindo de segundo plano: liberado porque o launcher tem a permissão de sobreposição.
             ctx.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); null
-        } catch (e: Exception) { "o Android não deixou abrir: ${e.javaClass.simpleName}" }
+        } catch (e: Exception) { "o Android não deixou abrir: ${ErroMotivo.fraseEmPt(e)}" }
     }
 
     /** Força a parada (como "Forçar parada" nas Configurações). O app volta a funcionar ao ser aberto de novo. */
     fun parar(ctx: Context, pacote: String): String? {
-        if (PainelApps.protegido(ctx, pacote)) return "este app não se para pelo painel (o sistema ou o launcher dependem dele)"
+        if (PainelApps.protegido(ctx, pacote)) return "este app não se para pelo painel (o sistema ou o Sofaly dependem dele)"
         if (!ChecagensPainel.pacoteValido(pacote)) return "pacote inválido"
         return shell(ctx, "am force-stop $pacote")
     }

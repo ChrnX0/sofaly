@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Os 3 blocos e os 7 grupos das Configurações por tarefa (15/12/2026, ConfigGroups.kt). -->
+<resources>
+    <string name="cfgg_bloco_dia">매일</string>
+    <string name="cfgg_bloco_casa">집</string>
+    <string name="cfgg_bloco_manut">관리</string>
+    <string name="cfgg_g1">홈 화면과 모양</string>
+    <string name="cfgg_g2">시청</string>
+    <string name="cfgg_g3">가족과 방문객</string>
+    <string name="cfgg_g4">낮, 밤과 알림</string>
+    <string name="cfgg_g5">집과 휴대폰</string>
+    <string name="cfgg_g6">시스템 및 고급</string>
+    <string name="cfgg_g7">도움말</string>
+    <string name="cfgg_g1_det">테마, 배경, 카드, 소리</string>
+    <string name="cfgg_g2_det">오디오, 자막, TV와 영화</string>
+    <string name="cfgg_g3_det">PIN, 어린이 모드, 취침 시간, 손님</string>
+    <string name="cfgg_g4_det">화면 보호기, 자동 꺼짐, 날씨, 초인종</string>
+    <string name="cfgg_g5_det">장면, 리모컨, 네트워크, 패널, 휴대폰</string>
+    <string name="cfgg_g6_det">언어, 백업, 업데이트, 추가 기능</string>
+    <string name="cfgg_g7_det">설명서, 진단, 문제 신고</string>
+    <string name="cfgg_cartoes">홈 화면 카드 · %2$d개 중 %1$d개 켜짐</string>
+</resources>

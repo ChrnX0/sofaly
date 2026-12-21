@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cl_trocar_endereco">सर्वर का पता बदलें</string>
+    <string name="cl_trocar_endereco_det">पसंदीदा, देखना जारी रखें और क्रम बने रहते हैं। उपयोगकर्ता नाम और पासवर्ड नहीं बदलते।</string>
+    <string name="cl_trocar_endereco_titulo">“%1$s” का नया पता</string>
+    <string name="cl_trocar_endereco_ok">बदलें</string>
+    <string name="cl_trocar_endereco_erro">पता नहीं बदला: %1$s</string>
+</resources>

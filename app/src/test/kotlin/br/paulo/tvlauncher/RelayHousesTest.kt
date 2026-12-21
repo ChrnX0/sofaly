@@ -115,4 +115,23 @@ class RelayHousesTest {
         assertNull(H.lerJunto(m))
         assertNull(H.lerCasa(H.junto("/junto/convite", null, 5)!!))
     }
+
+    /**
+     * Assistir junto, digitar o código (04/12/2026): sem rede, ou com o api.sofaly.tv fora, a tela dizia "Esse código não
+     * funcionou". Agora só o código ruim é ERRADO; sem resposta, 5xx, 408 e 429 são SEM_REDE (mensagem "o serviço não
+     * respondeu, confira a internet").
+     */
+    @Test fun semRedeNaoEhCodigoErrado() {
+        val uso = br.paulo.tvlauncher.relay.RelayCasas::usoDe
+        val tv = "a".repeat(20); val eu = "b".repeat(20)
+        val S = br.paulo.tvlauncher.relay.RelayCasas.Uso.SEM_REDE
+        val E = br.paulo.tvlauncher.relay.RelayCasas.Uso.ERRADO
+        assertEquals(S, uso(null, null, eu))            // nem chegou (sem internet, DNS, tempo esgotado)
+        assertEquals(S, uso(503, null, eu)); assertEquals(S, uso(500, null, eu)); assertEquals(S, uso(429, null, eu)); assertEquals(S, uso(408, null, eu))
+        assertEquals(E, uso(404, null, eu)); assertEquals(E, uso(410, null, eu))   // código que não existe ou venceu
+        assertEquals(E, uso(200, "lixo", eu)); assertEquals(E, uso(200, eu, eu))   // id inválido; o código da própria TV
+        assertEquals(br.paulo.tvlauncher.relay.RelayCasas.Uso.OK, uso(200, tv, eu))
+        val tela = CodeSource.file("CasasActivity.kt").readText()
+        assertTrue("a tela mostra a falta de rede como falta de rede", tela.contains("RelayCasas.Uso.SEM_REDE -> estado.text = getString(R.string.casas_sem_rede)"))
+    }
 }

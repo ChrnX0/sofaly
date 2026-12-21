@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.weather.ApiJson
 import java.net.URLEncoder
 import java.util.Locale
@@ -251,7 +252,7 @@ object InfoExterna {
 
     /** Pede de novo? Sem data = nunca pediu. Série no ar vence mais cedo (a data do próximo episódio muda). */
     fun vencido(quando: Long, agora: Long, noAr: Boolean = false): Boolean =
-        quando <= 0 || agora - quando > (if (noAr) VALIDADE_SERIE_NO_AR_MS else VALIDADE_MS) || agora < quando
+        quando <= 0 || ClockAge.of(quando, agora) > (if (noAr) VALIDADE_SERIE_NO_AR_MS else VALIDADE_MS) || agora < quando
 
     /** O que fica guardado por título (chave do catálogo: "fonte:f123" / "fonte:s45"). */
     data class Guardado(

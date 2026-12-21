@@ -10,4 +10,7 @@
     <string name="sh_em_min">sau %1$d phút</string>
     <string name="sh_chuva_as">Mưa khoảng %1$s</string>
     <string name="sh_chuva_para">Mưa tạnh khoảng %1$s</string>
+    <string name="ilha_voltar_canal">Quay lại %1$s</string>
+    <string name="ilha_voltar_canal_prog">Quay lại %1$s · %2$s</string>
+    <string name="ilha_comeca">Bắt đầu sau %1$d phút · %2$s · %3$s</string>
 </resources>

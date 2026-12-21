@@ -12,4 +12,46 @@
     <string name="ver_nao">Không</string>
     <string name="ver_respondido_sim">đã trả lời “có”</string>
     <string name="ver_respondido_nao">đã trả lời “không”</string>
+    <string-array name="novidades">
+        <item>Ứng dụng điện thoại: hỏi quyền máy ảnh trước khi mở trình quét QR; nếu từ chối, sẽ gợi ý Thử lại hoặc mở cài đặt điện thoại theo ngôn ngữ của máy</item>
+        <item>Giúp các nhà khác: “Xem nội dung gửi hôm nay” hiển thị từng địa chỉ máy chủ đúng như cách đọc, không có dấu gạch chéo ngược</item>
+        <item>Bảng điều khiển: tắt micrô hoặc máy ảnh trên điện thoại cũng gỡ luôn thông báo “Micrô đang bật” hoặc “Phát trực tiếp trên TV”</item>
+        <item>Chất lượng không khí: mức “Nguy hiểm” hiển thị màu đỏ cảnh báo</item>
+        <item>Kênh thử nghiệm: bản cập nhật tải theo từng phần để TV tải ít hơn, và màn hình chính giải phóng bộ nhớ đồ họa khi mở ứng dụng khác hoặc khi tắt màn hình</item>
+        <item>AdGuard DNS: trong bảng điều khiển (Bộ định tuyến), dán khóa AdGuard để TV có máy chủ riêng “Sofaly · tên TV”, DNS riêng tư và kiểm soát phụ huynh (giờ ngủ, dịch vụ bị chặn, YouTube và tìm kiếm an toàn); 24 giờ gần nhất hiển thị trong bảng và mục Chẩn đoán</item>
+        <item>Tự động hóa: mỗi sự kiện hiển thị giá trị ngay dưới tên và các thẻ cài đặt mờ dần ở mép</item>
+        <item>Ứng dụng điện thoại: TV ngoại tuyến hiển thị thông báo rõ ràng ngay trong ứng dụng thay vì trang lỗi trình duyệt</item>
+        <item>Trợ lý: khi một thao tác bị chặn, trợ lý chỉ dẫn tới Hệ thống › Nâng cao › Xác nhận</item>
+        <item>Phim: trang phim đã có “Xóa khỏi Tiếp tục xem”, và trợ lý cũng có thể xóa theo tên phim; phim đã xóa cũng rời khỏi mục nổi bật trên màn hình chính</item>
+        <item>Cài đặt mở thẳng tới thẻ được yêu cầu; các thẻ, Trang chủ và Trò chơi không còn bị cắt chữ</item>
+        <item>Tên không còn bị ngắt giữa chừng; vai diễn và chi tiết trong mục Diễn viên hiển thị đầy đủ</item>
+        <item>Màn hình chính: hàng cuộn lên không còn cảm giác trượt xuống dưới phần tóm tắt</item>
+        <item>Trò chơi và Nghe dùng chung màu than chì như các màn hình khác</item>
+        <item>Bộ lọc ban đêm: khi TV tắt, lớp màu hổ phách tạm ẩn để giải phóng bộ nhớ và trở lại ngay khi màn hình bật sáng</item>
+        <item>Chủ đề: chọn diện mạo cho toàn hệ thống trong Tinh chỉnh › Chủ đề. Kính màu mới là mặc định (ô kính, mỗi biểu tượng một màu riêng); ngoài ra còn có Ấm cúng, Ô vuông và Kính. Áp dụng cho TV, Cài đặt, bảng web và điện thoại</item>
+        <item>Cài đặt: các thẻ hiển thị trọn vẹn tên mà không ngắt từ; khi thiếu chỗ sẽ ẩn biểu tượng</item>
+        <item>AdGuard DNS: kiểm soát phụ huynh áp dụng cả ngày; giờ ngủ chỉ giữ lại trên TV</item>
+    </string-array>
+    <string-array name="roteiro_titulos">
+        <item>Máy ảnh điện thoại</item>
+        <item>Địa chỉ</item>
+        <item>Micrô bảng điều khiển</item>
+        <item>Phụ đề và cài đặt</item>
+        <item>AdGuard DNS</item>
+        <item>Xóa khỏi Tiếp tục xem</item>
+        <item>Bộ lọc ban đêm</item>
+        <item>Chủ đề</item>
+        <item>Thẻ Hệ thống</item>
+    </string-array>
+    <string-array name="roteiro_perguntas">
+        <item>Trong ứng dụng điện thoại, chạm Quét mã QR của TV và chọn Không cho phép khi hỏi quyền máy ảnh: ứng dụng có gợi ý Thử lại bằng ngôn ngữ của điện thoại không?</item>
+        <item>Mở Giúp các nhà khác › Xem nội dung gửi hôm nay: các địa chỉ có hiển thị dạng https://api.sofaly.tv/v1/… mà không có gạch chéo ngược không?</item>
+        <item>Trong bảng điều khiển trên điện thoại, bật rồi tắt micrô: thông báo “Micrô đang bật” có biến mất không?</item>
+        <item>Khi đang mở một bộ phim, bật phụ đề, đổi độ trễ phụ đề và đổi một tùy chọn trình phát trong Cài đặt; mở lại phim: cả hai thay đổi có còn giữ nguyên không?</item>
+        <item>Trong bảng điều khiển, mở Bộ định tuyến › AdGuard DNS, dán khóa và chạm Kết nối TV với AdGuard: mục Cài đặt › Mạng › DNS riêng tư có hiện “AdGuard (cá nhân)” và Chẩn đoán có dòng AdGuard không?</item>
+        <item>Trong Phim › Tiếp tục xem, mở trang một phim và chạm Xóa khỏi Tiếp tục xem: phim có biến mất khỏi hàng Tiếp tục xem và mục nổi bật Phim trên màn hình chính không?</item>
+        <item>Vào buổi tối khi bộ lọc ban đêm đang bật, tắt rồi bật lại TV: lớp màu hổ phách có trở lại ngay không?</item>
+        <item>Màn hình chính và Cài đặt có đang dùng Kính màu không (ô kính, mỗi biểu tượng một màu khác nhau)? Đổi chủ đề trong Tinh chỉnh › Chủ đề có thay đổi tất cả ngay lập tức không?</item>
+        <item>Trong Cài đặt › Hệ thống, các thẻ Hệ thống, Trợ giúp và Nâng cao có hiển thị nguyên tên mà không bị ngắt từ không?</item>
+    </string-array>
 </resources>

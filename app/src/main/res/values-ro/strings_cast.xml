@@ -12,4 +12,7 @@
     <string name="cast_falhou">Nu s-a putut trimite către %1$s. Este pornit și în aceeași rețea?</string>
     <string name="cast_identidade">%1$s s-a schimbat de data trecută. Din motive de siguranță, nu s-a trimis nimic.</string>
     <string name="cast_nao_da">Acest canal nu poate fi transmis de aici.</string>
+    <string name="cast_sem_rede">Acest televizor nu este în rețeaua de acasă, deci nu poate trimite.</string>
+    <string name="cast_nao_tocou">%1$s nu a putut reda asta. Încearcă din nou sau alege altceva.</string>
+    <string name="cast_perdeu">S-a pierdut conexiunea cu %1$s.</string>
 </resources>

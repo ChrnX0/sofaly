@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso (TvNotice e painel web) de que falta o acesso a todos os arquivos na Play; ver PainelArquivos.avisarFalta. -->
+<resources>
+    <string name="arq_falta">У Sofaly пока нет доступа ко всем файлам. На телевизоре откройте Настройки › USB-накопитель и память и разрешите доступ.</string>
+</resources>

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.BuildConfig
 import android.app.ActivityManager
 import android.content.BroadcastReceiver
@@ -43,7 +44,10 @@ object CompatibilidadeTv {
         ouvindo = true
         val app = ctx.applicationContext
         val r = object : BroadcastReceiver() {
-            override fun onReceive(c: Context, i: Intent) { acendeuEm = SystemClock.uptimeMillis() }
+            override fun onReceive(c: Context, i: Intent) {
+                acendeuEm = SystemClock.uptimeMillis()
+                runCatching { WakeTrace.acendeu(c) }   // o que pesa na thread da tela ao acordar (EXTRAS acordar)
+            }
         }
         val f = IntentFilter(Intent.ACTION_SCREEN_ON)
         if (Build.VERSION.SDK_INT >= 33) app.registerReceiver(r, f, Context.RECEIVER_NOT_EXPORTED) else app.registerReceiver(r, f)
@@ -55,6 +59,7 @@ object CompatibilidadeTv {
         if (t0 == 0L) return
         acendeuEm = 0L
         val ms = (SystemClock.uptimeMillis() - t0).toInt()
+        WakeTrace.quadro(ms.toLong())
         if (ms > JANELA_MS) return
         val app = ctx.applicationContext
         Fundo.rodar("compat-acordar") { runCatching { anotar(app, ms) } }
@@ -83,7 +88,7 @@ object CompatibilidadeTv {
         }.getOrDefault(false)
         val googleTv = runCatching { pm.getPackageInfo(br.paulo.tvlauncher.observer.GoogleHomeTrim.PACKAGE, 0); true }.getOrDefault(false)
         val agora = System.currentTimeMillis()
-        val quedas = runCatching { RegistroErros.listar(ctx).count { agora - it.quando < 24 * 3_600_000L && it.queda && it.daVersao(BuildConfig.VERSION_CODE.toLong()) } }.getOrDefault(0)
+        val quedas = runCatching { RegistroErros.listar(ctx).count { ClockAge.of(it.quando, agora) < 24 * 3_600_000L && it.queda && it.daVersao(BuildConfig.VERSION_CODE.toLong()) } }.getOrDefault(0)
         return Compatibilidade.Fatos(
             fabricante = Build.MANUFACTURER ?: "?",
             modelo = Build.MODEL ?: "?",

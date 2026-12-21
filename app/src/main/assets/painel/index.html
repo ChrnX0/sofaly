@@ -60,7 +60,7 @@
   <!-- Painel servido pelo próprio launcher (PainelWeb.kt). Sem script inline: a CSP do servidor proíbe. -->
 
   <!-- Entrar com o PIN -->
-  <section id="telaEntrar" class="entrar" hidden>
+  <section id="telaEntrar" class="entrar" role="main" hidden>
     <form id="formEntrar" class="cartao-entrar" autocomplete="off">
       <img class="logo-entrar" src="icone-192.png" alt="" width="64" height="64">
       <h1 class="nome-marca">Sofa<span class="ly">ly</span></h1>
@@ -75,7 +75,7 @@
   </section>
 
   <!-- Primeira configuração pelo celular (ideia 97, primeira.js): aberto pelo QR da TV sem PIN, "#primeira=<código>". -->
-  <section id="telaPrimeira" class="entrar" hidden>
+  <section id="telaPrimeira" class="entrar" role="main" hidden>
     <form id="formPrimeira" class="cartao-entrar cartao-primeira" autocomplete="off" novalidate>
       <img class="logo-entrar" src="icone-192.png" alt="" width="64" height="64">
       <p class="passos-primeira" id="passoPrimeira" aria-live="polite"></p>
@@ -137,6 +137,8 @@
 
   <!-- Painel -->
   <div id="telaPainel" hidden>
+    <!-- WCAG 2.4.1: pula as ~20 abas da barra lateral. Sem href de hash: o hash do painel é a rota das abas (navigation.js trata o clique). -->
+    <a href="#conteudoPrincipal" class="pular-conteudo" id="pularConteudo">Pular para o conteúdo</a>
     <header class="topo">
       <div class="marca">
         <svg class="logo-marca" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 14 20 6M40 14l6-9"/><rect x="8" y="14" width="48" height="34" rx="7"/><path d="M8 30H4v14h4M56 30h4v14h-4M16 48l-3 10M48 48l3 10M16 27q0-6 6-6"/></svg>
@@ -162,7 +164,7 @@
       <button class="aba ativa" data-aba="inicio"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-inicio"/></svg></span><span>Início</span></button>
       <button class="aba" data-aba="controle"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-controle"/></svg></span><span>Controle</span></button>
       <!-- Aba Sofy (estudo do painel, PR 5): os recados dela, o porquê e o Desfazer. O número = recados de agora. -->
-      <button class="aba aba-sofy" data-aba="sofy"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-sofy"/></svg><span class="conta-sofy" hidden></span></span><span>Sofy</span></button>
+      <button class="aba aba-sofy" data-aba="sofy"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-sofy"/></svg><span class="conta-sofy" hidden aria-hidden="true"></span></span><span>Sofy</span></button>
       <!-- Celular (20/11/2026, estudo do painel): a barra de baixo é Início · Controle · Apps · Tudo; "Na TV" e
            "Configurações" moram dentro de Tudo. No computador estes dois botões somem e a coluna mostra tudo. -->
       <button class="aba so-celular" data-aba="apps"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-apps"/></svg></span><span>Apps</span></button>
@@ -175,15 +177,15 @@
       <button class="aba sub" data-aba="telainicial"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-paleta"/></svg></span><span>Tela inicial</span></button>
       <button class="aba sub" data-aba="tvfilmes"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-filme"/></svg></span><span>TV e filmes</span></button>
       <button class="aba sub" data-aba="familia"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-familia"/></svg></span><span>Família</span></button>
-      <button class="aba sub" data-aba="energia"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-energia"/></svg></span><span>Tela e energia</span></button>
+      <button class="aba sub corte" data-aba="energia"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-energia"/></svg></span><span>Tela e energia</span></button>
       <button class="aba sub" data-aba="celular"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-celular"/></svg></span><span>Celular e TV</span></button>
       <button class="aba sub" data-aba="casa"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-casa"/></svg></span><span>Casa e automações</span></button>
-      <button class="aba sub" data-aba="remoto"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-acessos"/></svg></span><span>Acesso remoto</span></button>
+      <button class="aba sub corte" data-aba="remoto"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-acessos"/></svg></span><span>Acesso remoto</span></button>
       <button class="aba sub" data-aba="sistema"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-saude"/></svg></span><span>Sistema</span></button>
       <button class="aba sub" data-aba="avancado"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-extras"/></svg></span><span>Avançado</span></button>
     </nav>
 
-    <main class="conteudo">
+    <main class="conteudo" id="conteudoPrincipal" tabindex="-1">
     <section id="abaInicio" class="painel-aba">
       <!-- Início (estudo do painel 20/11/2026, PR 3): o que acontece, o que a TV pode e as portas da cruz. Nada saiu:
            "Como a TV está" mora em Sistema (a linha "Controle total" leva lá) e o Controle rápido entrou no "Agora na TV". -->
@@ -203,7 +205,7 @@
         </div>
       </div>
       <div class="cartao heroi">
-        <button type="button" class="miniatura" data-aba="controle" aria-label="Abrir o controle e a tela ao vivo"><img id="inicioMiniatura" alt="" hidden></button>
+        <button type="button" class="miniatura" data-aba="controle" aria-label="Abrir o controle e a tela ao vivo"><img id="inicioMiniatura" alt="" hidden><span class="miniatura-vazia" aria-hidden="true"><svg class="i"><use href="#i-tv"/></svg><span>Abrir o controle e a tela ao vivo</span></span></button>
         <div class="heroi-texto">
           <p class="rotulo">Agora na TV</p>
           <p id="inicioNaTela" class="grande">…</p>
@@ -223,21 +225,8 @@
         </div>
         <button type="button" class="link" data-aba="controle">Abrir o controle completo e a tela ao vivo →</button>
       </div>
-      <!-- Os mundos da cruz como PORTAS (regra 3): levam à página que já existe, não copiam ajuste. Cor = a do mundo. -->
-      <nav class="portas" aria-label="Categorias da tela inicial">
-        <button type="button" class="porta mundo-watch" data-aba="tvfilmes"><span class="ponto" aria-hidden="true"></span><span class="t">Assistir</span><span class="s">TV e filmes</span></button>
-        <button type="button" class="porta mundo-listen" data-ir="tvfilmes.cartaoRadios"><span class="ponto" aria-hidden="true"></span><span class="t">Ouvir</span><span class="s">Rádios e podcasts</span></button>
-        <button type="button" class="porta mundo-play" data-aba="apps"><span class="ponto" aria-hidden="true"></span><span class="t">Jogar</span><span class="s">Jogos</span></button>
-        <button type="button" class="porta mundo-apps" data-aba="apps"><span class="ponto" aria-hidden="true"></span><span class="t">Apps</span><span class="s">Todos os apps</span></button>
-      </nav>
-      <!-- Seus atalhos (estudo do painel, regra 6): a estrela de qualquer bloco ou chave fixa aqui, com o interruptor. -->
-      <div id="cartaoSeusAtalhos" class="cartao atalhos">
-        <h2>Seus atalhos</h2>
-        <div id="listaAtalhos" class="lista-chaves"></div>
-        <p id="vazioAtalhos" class="aviso-curto" hidden>Nenhum atalho fixado.</p>
-        <p class="aviso-curto">Toque na estrela de qualquer ajuste para fixar aqui.</p>
-      </div>
-      <div class="cartao">
+      <!-- Pedir à TV vem depois do "Agora na TV" (vieses rodada 4, F4): estado antes da ação. -->
+      <div class="cartao" id="bloco-inicio-1">
         <h2>Pedir à TV</h2>
         <form id="formComando" class="form-pasta" autocomplete="off">
           <input id="campoComando" type="text" maxlength="200" enterkeyhint="send" placeholder="coloca na Globo, abre o YouTube…" aria-label="O que a TV deve fazer">
@@ -247,15 +236,48 @@
         <p id="statusComando" class="aviso" hidden></p>
         <ul id="exemplosComando" hidden></ul>
       </div>
-      <div class="cartao">
+      <!-- Seus atalhos (estudo do painel, regra 6): a estrela de qualquer bloco ou chave fixa aqui, com o interruptor. -->
+      <div id="cartaoSeusAtalhos" class="cartao atalhos">
+        <h2>Seus atalhos</h2>
+        <div id="listaAtalhos" class="lista-chaves"></div>
+        <p id="vazioAtalhos" class="aviso-curto" hidden>Nenhum atalho fixado.</p>
+        <p class="aviso-curto">Toque na estrela de qualquer ajuste para fixar aqui.</p>
+      </div>
+      <div class="cartao" id="bloco-inicio-2">
         <h2>Mais usados hoje</h2>
         <div id="inicioUso" class="lista-uso"><p class="aviso">Lendo…</p></div>
         <button type="button" class="link" data-aba="apps">Todos os apps →</button>
       </div>
-    </section>
+          <!-- Os mundos da cruz como PORTAS (regra 3): levam à página que já existe, não copiam ajuste. Cor = a do mundo. -->
+      <nav class="portas" aria-label="Categorias da tela inicial">
+        <button type="button" class="porta mundo-watch" data-aba="tvfilmes"><span class="ponto" aria-hidden="true"></span><span class="t">Assistir</span><span class="s">TV e filmes</span></button>
+        <button type="button" class="porta mundo-listen" data-ir="tvfilmes.cartaoRadios"><span class="ponto" aria-hidden="true"></span><span class="t">Ouvir</span><span class="s">Rádios e podcasts</span></button>
+        <button type="button" class="porta mundo-play" data-aba="apps" data-prateleira="games"><span class="ponto" aria-hidden="true"></span><span class="t">Jogar</span><span class="s">Jogos</span></button>
+        <button type="button" class="porta mundo-apps" data-aba="apps"><span class="ponto" aria-hidden="true"></span><span class="t">Apps</span><span class="s">Todos os apps</span></button>
+      </nav>
+</section>
 
     <section id="abaControle" class="painel-aba" hidden>
       <h1 class="titulo-pagina">Controle</h1>
+      <div class="controle">
+        <div class="dpad">
+          <span></span><button data-tecla="cima" aria-label="Cima">▲</button><span></span>
+          <button data-tecla="esquerda" aria-label="Esquerda">◀</button><button data-tecla="ok" class="ok">OK</button><button data-tecla="direita" aria-label="Direita">▶</button>
+          <span></span><button data-tecla="baixo" aria-label="Baixo">▼</button><span></span>
+        </div>
+        <div id="touchpad" class="touchpad" role="application" aria-label="Touchpad: arraste para mover, toque para OK">
+          <span>Arraste para mover · toque = OK · segure = voltar</span>
+        </div>
+        <div class="teclas">
+          <button data-tecla="voltar">Voltar</button><button data-tecla="inicio">Início</button><button data-tecla="menu">Menu</button>
+          <button data-tecla="retroceder" aria-label="Retroceder"><svg class="i" aria-hidden="true"><use href="#i-retroceder"/></svg></button><button data-tecla="play" aria-label="Tocar ou pausar"><svg class="i" aria-hidden="true"><use href="#i-tocar"/></svg></button><button data-tecla="avancar" aria-label="Avançar"><svg class="i" aria-hidden="true"><use href="#i-avancar"/></svg></button>
+          <button data-tecla="volume-">Vol −</button><button data-tecla="volume+">Vol +</button><button data-tecla="mudo">Mudo</button>
+          <button data-tecla="ligar">Acordar</button><button data-tecla="apagar">Dormir</button>
+        </div>
+        <p id="statusControle" class="aviso" hidden></p>
+      </div>
+      <!-- Estudo global 20/11/2026 (ideia 11): por quê, a página tinha 4 telas de altura e a cruz sumia ao rolar; para quê,
+           controlar sem procurar; como, o controle fica em cima e o resto vira abas, uma de cada vez. -->
       <!-- Ideia 17 (estudo global 20/11): só no computador (ponteiro fino), onde dá para arrastar arquivos. -->
       <p id="dicaArrastar" class="aviso so-ponteiro-fino">Arraste um vídeo, música ou foto para esta página e veja na TV.</p>
       <!-- Item 20 (Brainstorm 26/11): no navegador do celular Android oferece o app (some dentro do app e depois de "Agora não"). -->
@@ -288,25 +310,6 @@
           <button id="btnPararVideoControle" type="button" class="botao-secundario botao-pequeno" hidden>Voltar à foto</button>
         </div>
       </div>
-      <div class="controle">
-        <div class="dpad">
-          <span></span><button data-tecla="cima" aria-label="Cima">▲</button><span></span>
-          <button data-tecla="esquerda" aria-label="Esquerda">◀</button><button data-tecla="ok" class="ok">OK</button><button data-tecla="direita" aria-label="Direita">▶</button>
-          <span></span><button data-tecla="baixo" aria-label="Baixo">▼</button><span></span>
-        </div>
-        <div id="touchpad" class="touchpad" role="application" aria-label="Touchpad: arraste para mover, toque para OK">
-          <span>Arraste para mover · toque = OK · segure = voltar</span>
-        </div>
-        <div class="teclas">
-          <button data-tecla="voltar">Voltar</button><button data-tecla="inicio">Início</button><button data-tecla="menu">Menu</button>
-          <button data-tecla="retroceder" aria-label="Retroceder"><svg class="i" aria-hidden="true"><use href="#i-retroceder"/></svg></button><button data-tecla="play" aria-label="Tocar ou pausar"><svg class="i" aria-hidden="true"><use href="#i-tocar"/></svg></button><button data-tecla="avancar" aria-label="Avançar"><svg class="i" aria-hidden="true"><use href="#i-avancar"/></svg></button>
-          <button data-tecla="volume-">Vol −</button><button data-tecla="volume+">Vol +</button><button data-tecla="mudo">Mudo</button>
-          <button data-tecla="ligar">Acordar</button><button data-tecla="apagar">Dormir</button>
-        </div>
-        <p id="statusControle" class="aviso" hidden></p>
-      </div>
-      <!-- Estudo global 20/11/2026 (ideia 11): por quê, a página tinha 4 telas de altura e a cruz sumia ao rolar; para quê,
-           controlar sem procurar; como, o controle fica em cima e o resto vira abas, uma de cada vez. -->
       <div class="abas-controle" role="tablist" aria-label="Mais do controle">
         <button type="button" role="tab" data-painel="pcTeclado" aria-selected="true">Teclado</button>
         <button type="button" role="tab" data-painel="cartaoRecado" aria-selected="false">Recado</button>
@@ -378,9 +381,14 @@
     <section id="abaNatv" class="painel-aba hub" hidden>
       <h1 class="titulo-pagina">Na TV</h1>
       <div class="lista-hub">
-        <button type="button" class="linha-hub" data-aba="apps"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-apps"/></svg></span><span class="txt"><span class="t">Apps</span><span class="s">Abrir, esconder, parar e desinstalar</span></span><svg class="i seta" aria-hidden="true"><use href="#i-seguinte"/></svg></button>
-        <button type="button" class="linha-hub" data-aba="loja"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-loja"/></svg></span><span class="txt"><span class="t">Instalar apps</span><span class="s">APK do computador, loja curada e projetos do GitHub</span></span><svg class="i seta" aria-hidden="true"><use href="#i-seguinte"/></svg></button>
-        <button type="button" class="linha-hub" data-aba="arquivos"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-arquivos"/></svg></span><span class="txt"><span class="t">Arquivos</span><span class="s">Pastas da TV, pendrive, enviar e baixar</span></span><svg class="i seta" aria-hidden="true"><use href="#i-seguinte"/></svg></button>
+        <button type="button" class="linha-hub" data-aba="apps"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-apps"/></svg></span><span class="txt"><span class="t">Apps</span><span class="s">Abrir, esconder, parar e desinstalar</span><span class="porta-estado" id="estadoNatvApps" aria-live="polite"></span><span class="previa-icones" id="previaNatvApps" aria-hidden="true"></span></span><svg class="i seta" aria-hidden="true"><use href="#i-seguinte"/></svg></button>
+        <button type="button" class="linha-hub" data-aba="loja"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-loja"/></svg></span><span class="txt"><span class="t">Instalar apps</span><span class="s">App do computador, loja curada e projetos do GitHub</span><span class="previa-chips" id="previaNatvLoja" aria-hidden="true"></span></span><svg class="i seta" aria-hidden="true"><use href="#i-seguinte"/></svg></button>
+        <button type="button" class="linha-hub" data-aba="arquivos"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-arquivos"/></svg></span><span class="txt"><span class="t">Arquivos</span><span class="s">Pastas da TV, pendrive, enviar e baixar</span><span class="porta-estado" id="estadoNatvArquivos" aria-live="polite"></span><span class="previa-barra" id="previaNatvArquivos" aria-hidden="true"><span id="previaNatvArquivosUsado"></span></span></span><svg class="i seta" aria-hidden="true"><use href="#i-seguinte"/></svg></button>
+      </div>
+      <div class="cartao cartao-uso-natv">
+        <h2>Mais usados hoje</h2>
+        <div id="natvUso" class="lista-uso"><p class="aviso">Lendo…</p></div>
+        <button type="button" class="link" data-aba="apps">Todos os apps →</button>
       </div>
     </section>
 
@@ -401,16 +409,30 @@
         <h2 id="tituloSofyHoje"></h2>
         <ul id="listaSofyHoje" class="lista-simples"></ul>
       </div>
+      <div id="cartaoMemoriaSofy" class="cartao">
+        <h2>O que a Sofy sabe</h2>
+        <p class="aviso">O que ela aprendeu sobre esta casa.</p>
+        <div id="listaMemoriaSofy" class="lista-registro"></div>
+        <details class="mais-opcoes">
+          <summary>Mais opções</summary>
+          <div class="barra-acoes"><button type="button" id="btnEsquecerTudoSofy" class="botao-secundario">Esquecer tudo</button></div>
+        </details>
+        <p id="statusMemoriaSofy" class="aviso" role="status" hidden></p>
+      </div>
       <div id="cartaoEmProva" class="cartao" hidden>
         <h2>Congelados em prova</h2>
         <p class="aviso">A TV congelou estes apps e confere em 10 minutos se algo parou. Se parou, ela mesma desfaz; você também pode.</p>
         <div id="listaProvas"></div>
       </div>
       <nav class="portas portas-sofy" aria-label="Ver mais">
-        <button type="button" class="porta neutra" data-ir="sistema.cartaoDiarioDaTV"><span class="ponto" aria-hidden="true"></span><span class="t">Diário da TV</span><span class="s">O que aconteceu, hora a hora</span></button>
-        <button type="button" class="porta neutra" data-ir="sistema.cartaoObservador"><span class="ponto" aria-hidden="true"></span><span class="t">Observador</span><span class="s">O que ela vigia e o normal da casa</span></button>
-        <button type="button" class="porta neutra" data-ir="avancado.cartaoConfirmacoes"><span class="ponto" aria-hidden="true"></span><span class="t">Confirmações</span><span class="s">O que ela faz sem perguntar</span></button>
+        <button type="button" class="porta neutra" data-ir="sistema.cartaoDiarioDaTV"><span class="porta-icone" aria-hidden="true"><svg class="i"><use href="#i-tv"/></svg></span><span class="porta-estado" id="estadoPortaDiario" aria-live="polite"></span><span class="t">Diário da TV</span><span class="s">O que aconteceu, hora a hora</span><span class="porta-seta" aria-hidden="true"><svg class="i"><use href="#i-seguinte"/></svg></span></button>
+        <button type="button" class="porta neutra" data-ir="sistema.cartaoObservador"><span class="porta-icone" aria-hidden="true"><svg class="i"><use href="#i-saude"/></svg></span><span class="porta-estado" id="estadoPortaObservador" aria-live="polite"></span><span class="t">Observador</span><span class="s">O que ela vigia e o normal da casa</span><span class="porta-seta" aria-hidden="true"><svg class="i"><use href="#i-seguinte"/></svg></span></button>
+        <button type="button" class="porta neutra" data-ir="avancado.cartaoConfirmacoes"><span class="porta-icone" aria-hidden="true"><svg class="i"><use href="#i-acessos"/></svg></span><span class="porta-estado" id="estadoPortaConfirmacoes" aria-live="polite"></span><span class="t">Confirmações</span><span class="s">O que ela faz sem perguntar</span><span class="porta-seta" aria-hidden="true"><svg class="i"><use href="#i-seguinte"/></svg></span></button>
       </nav>
+      <div id="cartaoDiarioRecente" class="cartao" hidden>
+        <h2><button type="button" class="titulo-link" data-ir="sistema.cartaoDiarioDaTV">Diário da TV<svg class="i" aria-hidden="true"><use href="#i-seguinte"/></svg></button></h2>
+        <ul id="listaDiarioRecente" class="lista-diario"></ul>
+      </div>
     </section>
 
     <section id="abaApps" class="painel-aba" hidden>
@@ -422,12 +444,24 @@
         <input id="busca" type="search" placeholder="Procurar app" aria-label="Procurar app">
         <label class="marcar"><input id="mostrarSistema" type="checkbox" checked> apps do sistema</label>
         <button id="btnSelecionar" type="button" class="botao-secundario">Selecionar vários</button>
-        <label class="botao-primario" for="arquivoApk">Instalar APK…</label>
+        <label class="botao-primario" for="arquivoApk">Instalar app…</label>
         <input type="file" id="arquivoApk" accept=".apk,.apks,.xapk,application/vnd.android.package-archive" hidden>
       </div>
       <p id="contagemApps" class="aviso-curto"></p>
       <p id="statusApps" class="aviso" hidden></p>
+      <button type="button" id="btnAppsTentar" class="botao-secundario" hidden>Tentar de novo</button>
       <div id="listaApps" class="lista-apps"></div>
+      <div id="cartaoAppsEscolha" class="cartao appc-cartao">
+        <h2>Listas de apps da TV</h2>
+        <p class="aviso">Escolha quais apps ficam escondidos na tela inicial, somem no modo visita, moram em Jogar, são limpos no modo hóspede ou recebem escopos do Device Owner.</p>
+        <div id="appcModos" class="rotina-chips" role="group" aria-label="Listas de apps da TV"></div>
+        <p id="appcDesc" class="aviso-curto"></p>
+        <div class="appc-filtro">
+          <input id="appcBusca" type="search" placeholder="Filtrar nesta lista" aria-label="Filtrar nesta lista">
+        </div>
+        <p id="statusAppc" class="aviso" hidden></p>
+        <div id="listaAppc" class="lista-registro appc-lista"></div>
+      </div>
       <div id="barraLote" class="barra-lote" hidden>
         <span id="contagemLote">0 selecionados</span>
         <button type="button" data-lote="ocultar" class="botao-secundario">Esconder</button>
@@ -445,14 +479,14 @@
       </div>
       <div id="cartaoLojaCurada" class="cartao">
         <h2>Loja curada</h2>
+        <div id="listaLoja" class="lista-registro lista-loja"></div>
         <p class="aviso">Apps abertos, baixados do GitHub oficial de cada projeto. Na 1ª instalação a TV guarda quem assinou; depois
           só aceita a mesma assinatura. Pede o PIN.</p>
-        <div id="listaLoja" class="lista-registro"></div>
         <form id="formRepoLoja" class="form-pasta" autocomplete="off">
           <input id="repoLoja" type="text" placeholder="dono/nome ou link do GitHub" aria-label="Repositório do GitHub" autocomplete="off" spellcheck="false">
           <button type="submit" class="botao-secundario">Somar repositório</button>
         </form>
-        <p class="aviso">Qualquer projeto que publique o APK no GitHub Releases. A TV escolhe o arquivo da arquitetura dela.</p>
+        <p class="aviso">Qualquer projeto que publique o app no GitHub Releases. A TV escolhe o arquivo certo para ela.</p>
         <p id="statusLoja" class="aviso" hidden></p>
       </div>
     </section>
@@ -462,18 +496,20 @@
         <button type="button" class="voltar-pagina" data-aba="natv"><svg class="i" aria-hidden="true"><use href="#i-anterior"/></svg><span>Na TV</span></button>
         <h1 class="titulo-pagina">Arquivos</h1>
       </div>
-      <div class="barra-acoes">
-        <nav id="trilha" class="trilha" aria-label="Pasta atual"></nav>
+      <div class="cartao barra-arquivos">
+        <div class="barra-acoes">
+          <nav id="trilha" class="trilha" aria-label="Pasta atual"></nav>
+        </div>
+        <div class="barra-acoes">
+          <label class="botao-primario" for="arquivosEnviar">Enviar arquivos…</label>
+          <input type="file" id="arquivosEnviar" multiple hidden>
+          <form id="formPasta" class="form-pasta" autocomplete="off">
+            <input id="nomePasta" type="text" maxlength="200" placeholder="Nova pasta" aria-label="Nome da nova pasta">
+            <button type="submit" class="botao-secundario">Criar</button>
+          </form>
+        </div>
+        <p id="espacoArquivos" class="aviso-curto"></p>
       </div>
-      <div class="barra-acoes">
-        <label class="botao-primario" for="arquivosEnviar">Enviar arquivos…</label>
-        <input type="file" id="arquivosEnviar" multiple hidden>
-        <form id="formPasta" class="form-pasta" autocomplete="off">
-          <input id="nomePasta" type="text" maxlength="200" placeholder="Nova pasta" aria-label="Nome da nova pasta">
-          <button type="submit" class="botao-secundario">Criar</button>
-        </form>
-      </div>
-      <p id="espacoArquivos" class="aviso-curto"></p>
       <p id="statusArquivos" class="aviso" hidden></p>
       <div id="listaArquivos" class="lista-apps"></div>
     </section>
@@ -481,6 +517,7 @@
     <section id="abaAjustes" class="painel-aba hub" hidden>
       <h1 class="titulo-pagina">Configurações</h1>
       <p class="explica-pagina">As mesmas opções das Configurações da TV (agrupadas em abas): o que mudar aqui aparece lá, e o contrário também.</p>
+      <h2 class="titulo-grupo">Dia a dia</h2>
       <div class="lista-hub">
         <button type="button" class="linha-hub" data-aba="telainicial"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-paleta"/></svg></span><span class="txt"><span class="t">Tela inicial</span><span class="s">Tema, tamanho da letra, previsão do tempo e o que aparece na tela inicial</span></span><svg class="i seta" aria-hidden="true"><use href="#i-seguinte"/></svg></button>
         <button type="button" class="linha-hub" data-aba="tvfilmes"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-filme"/></svg></span><span class="txt"><span class="t">TV e filmes</span><span class="s">Contas de canais, áudio, legendas, serviços de filmes e addons</span></span><svg class="i seta" aria-hidden="true"><use href="#i-seguinte"/></svg></button>
@@ -489,8 +526,11 @@
         <button type="button" class="linha-hub" data-aba="celular"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-celular"/></svg></span><span class="txt"><span class="t">Celular e TV</span><span class="s">Calibrar a imagem e o som pelo celular, achar o controle, microfone e câmera</span></span><svg class="i seta" aria-hidden="true"><use href="#i-seguinte"/></svg></button>
         <button type="button" class="linha-hub" data-aba="casa"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-casa"/></svg></span><span class="txt"><span class="t">Casa e automações</span><span class="s">Automações, casa conectada e o que se configura pelo celular</span></span><svg class="i seta" aria-hidden="true"><use href="#i-seguinte"/></svg></button>
         <button type="button" class="linha-hub" data-aba="remoto"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-acessos"/></svg></span><span class="txt"><span class="t">Acesso remoto</span><span class="s">Painel no navegador, PIN, unidade de rede e o Claude pela internet</span></span><svg class="i seta" aria-hidden="true"><use href="#i-seguinte"/></svg></button>
+      </div>
+      <h2 class="titulo-grupo">Sistema e avançado</h2>
+      <div class="lista-hub">
         <button type="button" class="linha-hub" data-aba="sistema"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-saude"/></svg></span><span class="txt"><span class="t">Sistema</span><span class="s">Diagnóstico, backup e diário da TV</span></span><svg class="i seta" aria-hidden="true"><use href="#i-seguinte"/></svg></button>
-        <button type="button" class="linha-hub" data-aba="avancado"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-extras"/></svg></span><span class="txt"><span class="t">Avançado</span><span class="s">Rede, ferramentas, recursos e shell. Raramente precisa</span></span><svg class="i seta" aria-hidden="true"><use href="#i-seguinte"/></svg></button>
+        <button type="button" class="linha-hub" data-aba="avancado"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-extras"/></svg></span><span class="txt"><span class="t">Avançado</span><span class="s">Rede, ferramentas e recursos técnicos. Raramente precisa</span></span><svg class="i seta" aria-hidden="true"><use href="#i-seguinte"/></svg></button>
       </div>
     </section>
 
@@ -517,6 +557,18 @@
         <label data-atalho="config:altoContraste"><input id="cfgAltoContraste" type="checkbox"> Alto contraste (letras e bordas mais fortes, na TV e aqui)</label>
         <label data-atalho="config:avisoChuva"><input id="cfgChuva" type="checkbox"> Aviso de chuva por cima de qualquer app</label>
         <label data-atalho="config:avisoTemperatura"><input id="cfgTemperatura" type="checkbox"> Aviso de calor ou frio forte (“Beba água”)</label>
+        <label data-atalho="config:avisoOficial"><input id="cfgOficial" type="checkbox"> Alertas oficiais de tempo</label>
+        <label data-atalho="config:sonsCruz"><input id="cfgSonsCruz" type="checkbox"> Sons ao navegar</label>
+        <details class="mais-opcoes">
+          <summary>Mais opções</summary>
+          <label data-atalho="config:arteFoco"><input id="cfgArteFoco" type="checkbox"> Arte do item em foco</label>
+          <label data-atalho="config:ilhaPlayer"><input id="cfgIlhaPlayer" type="checkbox"> Ilha nos vídeos e no rádio</label>
+          <label data-atalho="config:cruzQuem"><input id="cfgCruzQuem" type="checkbox"> Quem está vendo?</label>
+          <label data-atalho="config:cruzParaVer"><input id="cfgCruzParaVer" type="checkbox"> Cartão Para ver</label>
+          <label data-atalho="config:cruzOutros"><input id="cfgCruzOutros" type="checkbox"> Continuar de outros apps</label>
+          <label data-atalho="config:voltar2"><input id="cfgVoltar2" type="checkbox"> Voltar 2 vezes abre o protetor de tela</label>
+          <label><input id="cfgLogoAoLigar" type="checkbox"> Logo ao ligar a TV</label>
+        </details>
       </div>
       <div id="cartaoIcones" class="cartao">
         <h2>Ícones da tela inicial</h2>
@@ -591,7 +643,7 @@
     <section id="abaTvfilmes" class="painel-aba pagina-ajustes" hidden>
       <div class="cabeca-pagina">
         <button type="button" class="voltar-pagina" data-aba="ajustes"><svg class="i" aria-hidden="true"><use href="#i-anterior"/></svg><span>Configurações</span></button>
-        <h1 class="titulo-pagina">TV e filmes</h1>
+        <h1 class="titulo-pagina marca-mundo mundo-watch"><span class="marca-icone" aria-hidden="true"><svg class="i"><use href="#i-tv"/></svg></span><span>TV e filmes</span></h1>
         <p class="explica-pagina">Contas de canais, áudio, legendas, serviços de filmes e addons</p>
       </div>
       <div class="cartao">
@@ -627,6 +679,10 @@
         <label class="linha-valor"><span class="nome">Áudio preferido em filmes e séries</span><select id="cfgAudio" aria-label="Áudio preferido">
           <option value="dublado">Dublado</option><option value="original">Original</option></select></label>
         <label data-atalho="config:taxaQuadros"><input id="cfgQuadros" type="checkbox"> Filme na taxa de quadros dele (24 Hz, sem tremer no movimento)</label>
+        <label data-atalho="config:legendaFundo"><input id="cfgLegFundo" type="checkbox"> Legenda com fundo preto</label>
+        <label data-atalho="config:legendaAmarela"><input id="cfgLegAmarela" type="checkbox"> Legenda amarela</label>
+        <label data-atalho="config:volumeIgual"><input id="cfgVolIgual" type="checkbox"> Volume parecido entre canais</label>
+        <label data-atalho="config:vozClara"><input id="cfgVozClara" type="checkbox"> Voz mais clara</label>
       </div>
       <div class="cartao" id="cartaoServicos">
         <h2>Serviços de filmes e séries</h2>
@@ -713,13 +769,22 @@
       </div>
       <div id="cartaoFamilia" class="cartao">
         <h2>Família</h2>
-        <p class="aviso">Ligar ou desligar estas opções pede o PIN. Os canais e as categorias se escolhem na TV
-          (Configurações &gt; Família).</p>
+        <p class="aviso">Ligar ou desligar estas opções pede o PIN.</p>
         <label><input id="cfgParental" type="checkbox"> Controle parental <span id="cfgParentalDet" class="aviso-curto"></span></label>
         <label><input id="cfgInfantil" type="checkbox"> Modo infantil <span id="cfgInfantilDet" class="aviso-curto"></span></label>
         <label class="linha-valor"><span class="nome">No modo infantil, filmes e séries até</span><select id="cfgIdadeInfantil" aria-label="Idade máxima no modo infantil">
           <option value="-1">só as categorias infantis</option><option value="0">Livre</option><option value="10">10 anos</option>
           <option value="12">12 anos</option><option value="14">14 anos</option><option value="16">16 anos</option></select></label>
+        <details class="mais-opcoes" id="detBloqueio">
+          <summary>Escolher canais bloqueados</summary>
+          <p class="aviso">Por canal ou por categoria inteira</p>
+          <h3>Categorias</h3>
+          <div id="listaBloqueio" class="lista-registro lista-canais"></div>
+          <h3>Categorias infantis</h3>
+          <p class="aviso">Valem para TV ao vivo, Filmes e Séries</p>
+          <div id="listaInfantis" class="lista-registro lista-canais"></div>
+          <p id="statusBloqueio" class="aviso" hidden></p>
+        </details>
         <label data-atalho="config:visita"><input id="cfgVisita" type="checkbox"> Modo visita (esconde perfil, agenda e os apps marcados)</label>
         <p class="aviso">PIN das crianças: <strong id="cfgPinFamiliaEstado"></strong>
           <button type="button" class="link" id="btnApagarPinFamilia" hidden>apagar</button></p>
@@ -727,6 +792,12 @@
                placeholder="PIN novo das crianças (6 a 12 números)" aria-label="PIN novo das crianças">
         <button type="button" class="botao-secundario" id="btnPinFamilia">Gravar PIN das crianças</button>
         <p id="statusPinFamilia" class="aviso" hidden></p>
+        <details class="mais-opcoes">
+          <summary>Mais opções</summary>
+          <label><input id="cfgHospedeTotal" type="checkbox"> Limpeza total</label>
+          <label class="linha-valor"><span class="nome">Regras da casa</span><input id="cfgHospedeRegras" type="text" maxlength="600" autocomplete="off"
+            placeholder="Ex.: Silêncio depois das 22 h. Saída às 11 h." aria-label="Regras da casa"></label>
+        </details>
       </div>
       <div id="cartaoHoraDeDormir" class="cartao">
         <h2>Hora de dormir</h2>
@@ -740,6 +811,19 @@
         <input id="dormirApps" type="text" placeholder="Apps liberados (pacotes separados por vírgula)" aria-label="Apps liberados">
         <button type="button" class="botao-secundario" id="btnDormir">Salvar</button>
         <p id="statusDormir" class="aviso" hidden></p>
+      </div>
+      <div class="cartao" id="cartaoAgendaFamilia">
+        <h2>Agenda da família</h2>
+        <p class="aviso">No horário marcado, a TV troca sozinha para o perfil. Perfil de criança liga o modo infantil e a hora de dormir.</p>
+        <div id="listaAgendaFamilia" class="lista-registro"></div>
+        <form id="formAgendaFamilia" class="barra-acoes agenda-form">
+          <select id="agendaConta" aria-label="Trocar para o perfil de quem?"></select>
+          <select id="agendaDias" aria-label="Quais dias?">
+            <option value="127">Todos os dias</option><option value="62">Segunda a sexta</option><option value="65">Sábado e domingo</option></select>
+          <select id="agendaHora" aria-label="Que horas?"></select>
+          <button type="submit" class="botao-secundario">Adicionar troca</button>
+        </form>
+        <p id="statusAgendaFamilia" class="aviso" hidden></p>
       </div>
       <div class="cartao" id="cartaoAniversarios">
         <h2>Aniversários</h2>
@@ -786,9 +870,7 @@
       </div>
       <div class="cartao" id="cartaoCuidar">
         <h2>Cuidar de longe</h2>
-        <p class="aviso">Avisos no celular de quem cuida de quem mora com esta TV: pedido de ajuda (segurar uma tecla 3 s, com a foto da tela),
-          lembrete não confirmado e TV que não ligou até a hora de costume. Desligado de fábrica: só liga quando quem mora aí aceitar na própria TV,
-          pelo controle. Antes, instale o painel no celular de quem cuida e ligue "Receber avisos aqui" (cartão mais abaixo, nesta aba).</p>
+        <p class="aviso">Avisos no celular de quem cuida de quem mora com esta TV: pedido de ajuda (segurar uma tecla 3 s, com a foto da tela), lembrete não confirmado e TV que não ligou até a hora de costume. Desligado de fábrica: só liga quando quem mora aí aceitar na própria TV, pelo controle.</p>
         <p id="estadoCuidar" class="aviso-curto"></p>
         <div class="barra-acoes">
           <input id="nomeCuidar" type="text" maxlength="30" placeholder="Nome de quem recebe (ex.: Ana)" aria-label="Nome de quem recebe">
@@ -820,8 +902,7 @@
       </div>
       <div id="cartaoAvisosNoCelular" class="cartao">
         <h2>Avisos no celular</h2>
-        <p class="aviso">A TV avisa no celular: lembrete de jogo, alarme perdido, TV ligada de madrugada, erro, pedido de ajuda. Funciona com o
-          painel aberto pelo endereço https (Tailscale, porta 8443) e o Chrome do Android. O aviso sai cifrado da TV.</p>
+        <p class="aviso">A TV avisa no celular: lembrete de jogo, alarme perdido, TV ligada de madrugada, erro, pedido de ajuda. Funciona com o painel aberto pelo endereço https (Tailscale, porta 8443) e o Chrome do Android.</p>
         <div class="barra-acoes">
           <input id="nomeAvisos" type="text" maxlength="40" placeholder="Nome deste celular" aria-label="Nome deste celular">
           <button type="button" class="botao-primario" id="btnAvisosInscrever">Receber avisos aqui</button>
@@ -834,6 +915,75 @@
       <div class="cartao chaves-pagina" data-chaves="PARENTAL VISITAS" hidden>
         <h2>Ligar e desligar</h2>
         <div class="lista-chaves"></div>
+      </div>
+      <div class="cartao" id="cartaoFamiliaConectada">
+        <h2>Família conectada</h2>
+        <p class="aviso">Parentes que moram longe mandam fotos e recados para esta TV por um link, sem conta e sem app. De 23h às 7h chega em silêncio e sem acender a tela.</p>
+        <p id="famcSemPlano" class="aviso" hidden>Disponível no plano Pro.</p>
+        <p id="famcEstado" class="aviso-curto"></p>
+        <div class="barra-acoes">
+          <button type="button" class="botao-primario" id="btnFamcLigar" hidden>Ligar link</button>
+        </div>
+        <div id="famcCaixaLink" class="famc-caixa" hidden>
+          <div class="famc-link-bloco">
+            <img id="famcQr" class="famc-qr" alt="Código QR do link da família" hidden>
+            <div class="famc-link-lado">
+              <p id="famcLink" class="famc-link-texto" hidden></p>
+              <div class="barra-acoes">
+                <button type="button" class="botao-primario" id="btnFamcCopiar" hidden>Copiar link</button>
+                <button type="button" class="botao-secundario" id="btnFamcTrocar">Trocar link</button>
+                <button type="button" class="botao-perigo" id="btnFamcDesligar">Desligar link</button>
+              </div>
+            </div>
+          </div>
+          <div class="famc-validade">
+            <span class="rotulo-campo">Validade do link</span>
+            <div id="famcValidade" class="rotina-chips" role="group" aria-label="Validade do link"></div>
+          </div>
+        </div>
+        <div class="famc-opcoes">
+          <label class="famc-opcao">
+            <input id="famcAceitarVideos" type="checkbox">
+            <span class="famc-opcao-texto">
+              <span>Aceitar recados em vídeo</span>
+              <span class="famc-opcao-det">Vídeos curtos (até 30 s) pelo mesmo link. Nunca tocam sozinhos.</span>
+            </span>
+          </label>
+          <label class="famc-opcao">
+            <input id="famcTvs" type="checkbox">
+            <span class="famc-opcao-texto">
+              <span>TVs da família</span>
+              <span class="famc-opcao-det">Continuar em outra TV e assistir junto entre TVs da mesma conta.</span>
+            </span>
+          </label>
+        </div>
+        <h3>Vídeos da família</h3>
+        <p id="famcVideosVazio" class="aviso-curto">Nenhum vídeo recebido ainda.</p>
+        <div id="listaFamcVideos" class="lista-registro"></div>
+        <p id="statusFamiliaConectada" class="aviso" hidden></p>
+      </div>
+      <div class="cartao" id="cartaoCasas">
+        <h2>Outras casas</h2>
+        <p class="aviso">Ligue esta TV à TV de um parente para assistir junto, mesmo longe. Só vão play, pausa e reações, tudo cifrado. Ninguém precisa criar conta.</p>
+        <div id="listaCasas" class="lista-registro"></div>
+        <div class="barra-acoes casas-acoes">
+          <button type="button" class="botao-secundario" id="btnCasasMostrar">Mostrar um código</button>
+          <form id="formCasasDigitar" class="casas-digitar">
+            <input id="codigoCasas" type="text" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD EFGH" aria-label="Digitar um código">
+            <button type="submit" class="botao-secundario">Digitar um código</button>
+          </form>
+        </div>
+        <div id="estadoCasas" class="casas-estado" role="status" hidden>
+          <p id="tituloEstadoCasas" class="casas-titulo"></p>
+          <p id="codigoGrandeCasas" class="casas-codigo" hidden></p>
+          <p id="textoEstadoCasas" class="aviso"></p>
+          <p id="textoConfereCasas" class="aviso" hidden><span>Confira pelo telefone se a outra TV mostra os mesmos números</span>: <strong id="numerosCasas" class="casas-numeros"></strong> <span>Se forem diferentes, cancele</span>.</p>
+          <div id="botoesCasas" class="barra-acoes" hidden>
+            <button type="button" class="botao-primario" id="btnCasasLigar">Ligar</button>
+            <button type="button" class="botao-secundario" id="btnCasasCancelar">Cancelar</button>
+          </div>
+        </div>
+        <p id="statusCasas" class="aviso" hidden></p>
       </div>
       <div class="cartao" id="cartaoMural">
         <h2>Mural da família</h2>
@@ -883,6 +1033,13 @@
         <label><input id="cfgIlhaClima" type="checkbox"> Mudança do tempo no descanso (chuva começando ou parando nas próximas 3 horas)</label>
         <label><input id="cfgIlhaContagem" type="checkbox"> Quanto falta no descanso (“em 25 min” na última hora antes de um compromisso)</label>
         <label><input id="cfgIlhaAmanha" type="checkbox"> Compromisso de amanhã no descanso (à noite, a partir das 18h)</label>
+        <details class="mais-opcoes">
+          <summary>Mais opções</summary>
+          <label class="linha-valor"><span class="nome">Rodar a faixa de baixo</span><select id="cfgRodarFaixa" aria-label="Rodar a faixa de baixo">
+            <option value="0">Desligado</option><option value="15">15 s</option><option value="30">30 s</option><option value="60">1 min</option></select></label>
+          <label class="linha-valor"><span class="nome">Som para dormir</span><select id="cfgSomDormir" aria-label="Som para dormir">
+            <option value="0">Desligado</option><option value="1">Ruído branco</option><option value="2">Ruído rosa</option><option value="3">Ruído marrom</option></select></label>
+        </details>
       </div>
       <div id="cartaoDesligar" class="cartao">
                 <h2>Desligar sozinha</h2>
@@ -892,6 +1049,11 @@
                   <select id="autoDesligar" aria-label="Desligar sozinha depois de"></select>
                 </div>
                 <p id="statusDesligar" class="aviso-curto"></p>
+                <details class="mais-opcoes">
+                  <summary>Mais opções</summary>
+                  <label class="linha-valor"><span class="nome">Consumo da TV</span><span><input id="cfgEnergiaWatts" type="number" min="0" max="2000" step="1" aria-label="Consumo da TV"> W</span></label>
+                  <label class="linha-valor"><span class="nome">Preço da energia</span><span><input id="cfgEnergiaCentavos" type="number" min="0" max="9999" step="1" aria-label="Preço da energia"> ¢/kWh</span></label>
+                </details>
               </div>
       <!-- Noite da casa (caça 03/12/2026): a rota /api/extras/noite existia sem campo no painel. -->
       <div id="cartaoNoiteCasa" class="cartao">
@@ -912,7 +1074,7 @@
       <div id="cartaoFotosDoProtetorDeTela" class="cartao">
         <h2>Fotos do protetor de tela</h2>
         <p class="aviso">Com o Fundo do protetor em “Fotos e vídeos passando” (na TV: Configurações › Tela e energia), o protetor mostra estas fotos por trás do relógio.
-          Ficam só na TV, numa pasta do launcher. JPG, PNG ou WebP, até 15 MB cada.</p>
+          Ficam só na TV, numa pasta do Sofaly. JPG, PNG ou WebP, até 15 MB cada.</p>
         <label class="botao-primario" for="arquivoFotos">Enviar fotos…</label>
         <input type="file" id="arquivoFotos" accept="image/jpeg,image/png,image/webp" multiple hidden>
         <p id="statusFotos" class="aviso" hidden></p>
@@ -990,7 +1152,7 @@
       </div>
       <div id="cartaoCelularMic" class="cartao">
         <h2>Microfone na TV</h2>
-        <p class="aviso">Sua voz sai no som da TV, por cima do que estiver tocando: para dar um recado, ler em voz alta ou cantar junto. Fale com o celular perto da boca e deixe o volume da TV moderado. Se assobiar ou tiver eco, baixe o Volume da voz.</p>
+        <p class="aviso">Sua voz sai no som da TV, por cima do que estiver tocando: para dar um recado, ler em voz alta ou cantar junto. Fale com o celular perto da boca e deixe o volume da TV moderado.</p>
         <label class="aviso-curto" for="micGanho">Volume da voz</label>
         <input id="micGanho" type="range" min="0.5" max="2.5" step="0.1" value="1.2">
         <div class="barra-acoes">
@@ -1018,12 +1180,11 @@
       </div>
       <div class="cartao" id="cartaoCasa">
         <h2>Casa (Home Assistant)</h2>
-        <p class="aviso">A TV fala direto com o Home Assistant da casa (sem nuvem): luzes e cenas aqui e na TV (Configurações › Casa e acesso remoto) e pelo
-          Claude. Ela também aparece lá como sensor (ligada/dormindo, app aberto). O token fica cifrado na TV. Configurar pede o PIN.</p>
+        <p class="aviso">A TV fala direto com o Home Assistant da casa (sem nuvem): luzes e cenas aqui e na TV (Configurações › Casa e acesso remoto) e pelo Claude. A chave de acesso fica cifrada na TV. Configurar pede o PIN.</p>
         <div id="listaCasa" class="lista-registro"></div>
         <form id="formCasa" autocomplete="off">
           <input id="casaEndereco" type="text" maxlength="300" placeholder="Endereço (ex.: http://192.168.1.10:8123)" aria-label="Endereço do Home Assistant">
-          <input id="casaToken" type="password" maxlength="1000" autocomplete="new-password" placeholder="Token de longa duração" aria-label="Token">
+          <input id="casaToken" type="password" maxlength="1000" autocomplete="new-password" placeholder="Chave de acesso de longa duração" aria-label="Chave de acesso">
           <button type="submit" class="botao-secundario">Salvar</button>
           <button type="button" class="botao-secundario" id="btnCasaEsquecer">Esquecer</button>
         </form>
@@ -1032,7 +1193,60 @@
           <input id="casaCamera" type="text" maxlength="120" placeholder="Câmera (ex.: camera.porta)" aria-label="Câmera">
           <button type="submit" class="botao-secundario">Salvar campainha</button>
         </form>
+        <form id="formAvisos" autocomplete="off">
+          <input id="casaPessoa" type="text" maxlength="120" placeholder="Sensor de pessoa desconhecida (ex.: binary_sensor.porta_pessoa)" aria-label="Sensor de pessoa desconhecida (ex.: binary_sensor.porta_pessoa)">
+          <input id="casaAlarme" type="text" maxlength="120" placeholder="Alarme da casa (ex.: alarm_control_panel.casa)" aria-label="Alarme da casa (ex.: alarm_control_panel.casa)">
+          <button type="submit" class="botao-secundario">Salvar avisos de segurança</button>
+        </form>
         <p id="statusCasa" class="aviso" hidden></p>
+      </div>
+      <div class="cartao" id="cartaoRotinas">
+        <h2>Rotinas</h2>
+        <p class="aviso">Liga a TV, abre um app, roda uma cena ou desliga a TV num horário. Criar, mudar e apagar pedem o PIN.</p>
+        <div id="listaRotinas" class="lista-registro"></div>
+        <p id="rotinasVazio" class="aviso" hidden>Nenhuma rotina ainda.</p>
+        <button type="button" id="btnNovaRotina" class="botao-secundario">Nova rotina</button>
+        <form id="formRotina" class="form-rotina" autocomplete="off" hidden>
+          <div class="rotina-campo"><label for="rotHora">Hora</label><input id="rotHora" type="time" required></div>
+          <div class="rotina-campo"><span class="rotulo-campo" id="rotDiasRotulo">Dias</span>
+            <div id="rotDias" class="rotina-chips" role="group" aria-labelledby="rotDiasRotulo"></div>
+            <div id="rotAtalhos" class="rotina-chips"></div></div>
+          <div class="rotina-campo"><label for="rotAcao">Ação</label><select id="rotAcao"></select></div>
+          <div class="rotina-campo" id="rotCampoApp" hidden><label for="rotApp">App</label><select id="rotApp"></select></div>
+          <div class="rotina-campo" id="rotCampoCena" hidden><label for="rotCena">Cena</label><select id="rotCena"></select></div>
+          <div class="rotina-campo" id="rotCampoOcioso" hidden><label for="rotOcioso">Desligar</label><select id="rotOcioso"></select></div>
+          <label class="rotina-ativa"><input id="rotAtiva" type="checkbox" checked> Ativa</label>
+          <div class="cena-linha">
+            <button type="submit" class="botao-primario">Salvar</button>
+            <button type="button" id="btnCancelarRotina" class="botao-secundario">Cancelar</button>
+          </div>
+          <p id="statusRotinaForm" class="aviso" hidden></p>
+        </form>
+        <p id="statusRotinas" class="aviso" hidden></p>
+      </div>
+      <div class="cartao" id="cartaoAlarmes">
+        <h2>Despertador</h2>
+        <p class="aviso">Acorda você na TV com subida lenta de volume, fala de bom dia e cena opcional. Criar, mudar e apagar pedem o PIN.</p>
+        <div id="listaAlarmes" class="lista-registro"></div>
+        <p id="alarmesVazio" class="aviso" hidden>Nenhum alarme ainda.</p>
+        <button type="button" id="btnNovoAlarme" class="botao-secundario">Novo alarme</button>
+        <form id="editorAlarme" class="form-rotina" autocomplete="off" hidden>
+          <div class="rotina-campo"><label for="almHora">Hora</label><input id="almHora" type="time" required></div>
+          <div class="rotina-campo"><label for="almNome">Nome</label><input id="almNome" type="text" maxlength="40" placeholder="Ex.: Acordar" aria-label="Nome do alarme"></div>
+          <div class="rotina-campo"><span class="rotulo-campo" id="almDiasRotulo">Dias</span>
+            <div id="almDias" class="rotina-chips" role="group" aria-labelledby="almDiasRotulo"></div>
+            <div id="almAtalhosDias" class="rotina-chips"></div></div>
+          <div class="rotina-campo"><label for="almSom">Som</label><select id="almSom"></select></div>
+          <div class="rotina-campo"><label for="almRampa">Subida do volume</label><select id="almRampa"></select></div>
+          <label class="rotina-ativa"><input id="almBomDia" type="checkbox" checked> Falar bom dia e previsão ao parar</label>
+          <div class="rotina-campo"><label for="almCena">Cena ao parar</label><select id="almCena"></select></div>
+          <div class="cena-linha">
+            <button type="submit" id="almSalvar" class="botao-primario">Salvar</button>
+            <button type="button" id="almCancelar" class="botao-secundario">Cancelar</button>
+          </div>
+          <p id="statusAlarmeForm" class="aviso" hidden></p>
+        </form>
+        <p id="statusAlarmes" class="aviso" hidden></p>
       </div>
       <div class="cartao" id="cartaoCenas">
         <h2>Cenas por link</h2>
@@ -1065,10 +1279,36 @@
         </form>
         <p id="statusCena" class="aviso" hidden></p>
       </div>
+      <div class="cartao" id="cartaoBotoesControle">
+        <h2>Botões do controle</h2>
+        <p class="aviso">Escolher o que cada botão faz ao tocar, segurar, dar toque duplo ou triplo. Configurar pede o PIN.</p>
+        <div id="listaBotoesControle" class="lista-registro"></div>
+        <p id="botoesControleVazio" class="aviso" hidden>Nenhum botão configurado ainda.</p>
+        <div class="rotina-campo">
+          <label for="tecBotaoSelect">Botão</label>
+          <div class="cena-linha">
+            <select id="tecBotaoSelect"></select>
+            <button type="button" id="btnConfigurarTecla" class="botao-secundario">Configurar botão</button>
+          </div>
+        </div>
+        <form id="editorBotaoControle" class="form-rotina" autocomplete="off" hidden>
+          <p id="tecEscopo" class="aviso"></p>
+          <div class="rotina-campo"><label for="tecToque">Toque</label><select id="tecToque"></select></div>
+          <div class="rotina-campo"><label for="tecSegurar">Segurar</label><select id="tecSegurar"></select></div>
+          <div class="rotina-campo"><label for="tecDuplo">Toque duplo</label><select id="tecDuplo"></select></div>
+          <div class="rotina-campo"><label for="tecTriplo">Toque triplo</label><select id="tecTriplo"></select></div>
+          <div class="cena-linha">
+            <button type="submit" id="tecSalvar" class="botao-primario">Salvar</button>
+            <button type="button" id="tecLimpar" class="botao-secundario">Limpar</button>
+            <button type="button" id="tecCancelar" class="botao-secundario">Cancelar</button>
+          </div>
+          <p id="statusBotaoForm" class="aviso" hidden></p>
+        </form>
+        <p id="statusBotoesControle" class="aviso" hidden></p>
+      </div>
       <div class="cartao" id="cartaoTime">
         <h2>Meu time e lembretes</h2>
-        <p class="aviso">Palavras separadas por vírgula ("Flamengo, Fórmula 1"). Todo programa do guia com uma delas no título vira lembrete:
-          a TV avisa 2 min antes. No guia em grade da TV, OK num programa futuro abre o menu: Lembrar, Ligar sozinho ou Gravar.</p>
+        <p class="aviso">Palavras separadas por vírgula ("Flamengo, Fórmula 1"). Todo programa do guia com uma delas no título vira lembrete: a TV avisa 2 min antes.</p>
         <div class="barra-acoes">
           <input id="palavrasMeuTime" type="text" maxlength="400" placeholder="Flamengo, Fórmula 1" aria-label="Palavras do Meu time">
           <button type="button" class="botao-secundario" id="btnPalavrasMeuTime">Salvar</button>
@@ -1120,9 +1360,7 @@
       </div>
       <div id="cartaoOutrasPessoas" class="cartao">
         <h2>Acesso de outras pessoas</h2>
-        <p class="aviso">Mande um convite em vez do PIN. Família: controle remoto, abrir apps, recados e fotos, até você revogar.
-          Visita de um dia: só o controle remoto e abrir apps, e o convite vence em 24 horas. Nenhum dos dois mexe em
-          configurações, backup ou apps instalados.</p>
+        <p class="aviso">Família: controle remoto, abrir apps, recados e fotos, até você revogar. Visita de um dia: só o controle remoto e abrir apps, e o convite vence em 24 horas. Nenhum dos dois mexe em configurações, backup ou apps instalados.</p>
         <div class="barra-acoes">
           <button type="button" class="botao-secundario" id="btnConviteFamilia">Convite para a família</button>
           <button type="button" class="botao-secundario" id="btnConviteVisita">Convite de um dia (visita)</button>
@@ -1171,8 +1409,7 @@
       </div>
       <div id="cartaoClaudePelaInternetMCP" class="cartao">
         <h2>Claude pela internet (MCP)</h2>
-        <p class="aviso">Claude, ChatGPT e outras IAs controlam a TV: controle remoto, abrir apps e links, instalar APK,
-          despertadores, avisos, arquivos e shell. O que pede OK no controle segue as Confirmações. O login é este mesmo PIN, ou a conta Google, se ligada abaixo. O painel não fica na internet: só o MCP.</p>
+        <p class="aviso">MCP é o jeito de uma IA conversar com a TV. Claude, ChatGPT e outras IAs controlam a TV: controle remoto, abrir apps e links, instalar apps, despertadores, avisos, arquivos e comandos avançados. O que pede OK no controle segue as Confirmações. O login é este mesmo PIN, ou a conta Google, se ligada abaixo.</p>
         <p id="estadoMcp" class="aviso"></p>
         <label><input id="chkMcpLigado" type="checkbox"> Ligar o acesso pelo Claude</label>
       </div>
@@ -1198,11 +1435,11 @@
       </div>
       <div class="cartao">
         <details>
-          <summary>Prefere usar uma chave do Tailscale?</summary>
+          <summary id="rotuloChaveTailscale">Prefere usar uma chave do Tailscale?</summary>
           <p class="aviso">Console do Tailscale: Settings → Keys → Generate auth key. A chave fica cifrada na TV e é apagada
             depois do primeiro login.</p>
           <form id="formMcp" autocomplete="off">
-            <input id="campoChaveMcp" type="password" maxlength="200" autocomplete="off" placeholder="tskey-auth-...">
+            <input id="campoChaveMcp" aria-labelledby="rotuloChaveTailscale" type="password" maxlength="200" autocomplete="off" placeholder="tskey-auth-...">
             <button type="submit" class="botao-primario">Salvar</button>
           </form>
         </details>
@@ -1215,8 +1452,8 @@
           que esteja em algum perfil desta TV. Crie no Google Cloud um cliente OAuth do tipo "TVs e dispositivos de entrada
           limitada" e cole o id e o segredo aqui. Deixe o id vazio e salve para voltar ao PIN.</p>
         <form id="formGoogle" autocomplete="off">
-          <input id="campoGoogleId" type="text" maxlength="200" autocomplete="off" placeholder="....apps.googleusercontent.com">
-          <input id="campoGoogleSegredo" type="password" maxlength="100" autocomplete="off" placeholder="segredo do cliente">
+          <input id="campoGoogleId" aria-label="Login pela conta Google" type="text" maxlength="200" autocomplete="off" placeholder="....apps.googleusercontent.com">
+          <input id="campoGoogleSegredo" aria-label="segredo do cliente" type="password" maxlength="100" autocomplete="off" placeholder="segredo do cliente">
           <button type="submit" class="botao-secundario">Salvar</button>
         </form>
       </div>
@@ -1255,8 +1492,7 @@
       </div>
       <div id="cartaoRecadoPorLink" class="cartao">
         <h2>Recado por link</h2>
-        <p class="aviso">Com a chave ligada, um link secreto recebe recados (POST com JSON) do Home Assistant, dos Atalhos do iPhone ou de
-          apps feitos para o TvOverlay. Gerar um link novo invalida o anterior e pede o PIN. O link só aparece agora: guarde-o.</p>
+        <p class="aviso">Com a chave ligada, um link secreto recebe recados (POST com JSON) do Home Assistant, dos Atalhos do iPhone ou de apps feitos para o TvOverlay. O link só aparece agora: guarde-o.</p>
         <button type="button" class="botao-secundario" id="btnRecadoLink">Gerar link novo</button>
         <pre id="saidaRecadoLink" class="saida-extras" hidden></pre>
       </div>
@@ -1309,7 +1545,27 @@
             <p class="aviso-curto">Ela lê o que mostra na TV. Com o TalkBack ligado, quem lê é ele.</p>
             <label class="marcar"><input id="sofyAjudarCasas" type="checkbox"> Ajudar outras casas</label>
             <p class="aviso-curto">Uma vez por dia, só o nome e a versão dos apps que travaram ou ficaram lentos aqui e as regras que o Sofaly usa para conferir as telas, sem dizer de qual casa. Receber o que outras casas viram fica sempre ligado.</p>
-            <p class="aviso-curto" id="sofyAjudarRede" hidden>Na própria TV, também foi aceito contar como foram os consertos: o modelo da TV, o que quebrou e o que consertou, sem dizer de qual casa. Tudo o que vai hoje aparece na TV, em Configurações › Sistema › O que a Sofy sabe › Ajudar outras casas.</p>
+            <label class="marcar"><input id="sofyAjudarConsertos" type="checkbox" disabled> Contar também como foram os consertos</label>
+            <p class="aviso-curto">Só o modelo da TV, o que quebrou e o que consertou, sem dizer de qual casa. Pede a sua confirmação, com a lista do que vai.</p>
+            <!-- Relatórios de falhas (Sentry, 14/12/2026): a mesma chave da tela da TV, desligada de fábrica; some quando o build não tem o serviço. -->
+            <div id="blocoSentry" hidden>
+              <label class="marcar"><input id="sofyRelatoriosFalhas" type="checkbox"> Enviar relatórios de falhas</label>
+              <p class="aviso-curto">Opcional. Se a Sofaly travar ou congelar, manda um rastro técnico para o Sentry, um serviço dos EUA: linhas de código, versão da Sofaly, modelo da TV, versão do Android e, se uma atualização a deixou mais lenta, dois números de velocidade. Nunca mensagens, nomes, apps ou o que você digitou. Desligado até você escolher.</p>
+            </div>
+            <details class="mais-opcoes" id="detAjudaCasas">
+              <summary>Como funciona</summary>
+              <p class="aviso-curto" id="ajudaEstado"></p>
+              <h3 class="titulo-ajuda">O que vai</h3>
+              <ul class="lista-simples" id="ajudaVai"></ul>
+              <h3 class="titulo-ajuda">O que nunca sai</h3>
+              <ul class="lista-simples" id="ajudaNunca"></ul>
+              <h3 class="titulo-ajuda">Ver o que vai hoje</h3>
+              <p class="aviso-curto">Exatamente o que vai ao servidor. O código da casa troca todo dia.</p>
+              <pre class="pacote-hoje" id="ajudaPacote" tabindex="0" role="region" aria-label="Ver o que vai hoje"></pre>
+              <p class="aviso-curto">Troca o código desta TV. O que já foi não tem mais como ser ligado a ela e some em até 30 dias.</p>
+              <button class="botao-secundario" id="btnEsquecerAjuda" type="button">Esquecer o que já mandei</button>
+              <p id="statusAjuda" class="aviso" hidden></p>
+            </details>
           </div>
         </div>
         <div id="numerosObservador" class="numeros-saude"></div>
@@ -1333,9 +1589,10 @@
         <p class="aviso" id="sofyIaLinhaBase" hidden><input id="sofyIaBase" type="url" maxlength="200" autocomplete="off" spellcheck="false" placeholder="Endereço da IA, por exemplo http://192.168.1.50:11434/v1" aria-label="Endereço da IA, por exemplo http://192.168.1.50:11434/v1"></p>
         <p class="aviso"><input id="sofyIaModelo" type="text" maxlength="80" autocomplete="off" spellcheck="false" placeholder="Modelo (em branco = o padrão)" aria-label="Modelo (em branco = o padrão)"></p>
         <p class="aviso"><input id="sofyIaModeloRevisao" type="text" maxlength="80" autocomplete="off" spellcheck="false" placeholder="Modelo para revisar as telas (em branco = um mais forte)" aria-label="Modelo para revisar as telas (em branco = um mais forte)"></p>
-        <p class="aviso"><input id="sofyIaChave" type="password" maxlength="300" autocomplete="off" placeholder="Chave da API (em branco = manter a atual)" aria-label="Chave da API (em branco = manter a atual)"></p>
-        <p class="aviso"><input id="sofyIaTeto" type="number" min="0" max="100000" step="1" placeholder="Teto por mês em mil tokens (0 = sem teto)" aria-label="Teto por mês em mil tokens (0 = sem teto)"></p>
-        <p class="aviso" id="sofyIaUsoLinha" hidden><span>Uso da IA neste mês, em mil tokens (usado / teto):</span> <strong id="sofyIaUso"></strong></p>
+        <p class="aviso"><input id="sofyIaChave" type="password" maxlength="300" autocomplete="off" placeholder="Chave de API (em branco = manter a atual)" aria-label="Chave de API (em branco = manter a atual)"></p>
+        <p class="aviso"><input id="sofyIaTeto" type="number" min="0" max="100000" step="0.01" placeholder="Teto por mês em dólares (US$, 0 = sem teto)" aria-label="Teto por mês em dólares (US$, 0 = sem teto)"></p>
+        <p class="aviso" id="sofyIaUsoLinha" hidden><span>Gasto da IA neste mês, em dólares (gasto / teto):</span> <strong id="sofyIaUso"></strong></p>
+        <p class="aviso" id="sofyIaModo" hidden></p>
         <p><button id="sofyIaSalvar" class="botao-secundario" type="button">Salvar</button> <button id="sofyIaTestar" class="botao-secundario" type="button">Testar</button></p>
         <p class="aviso" id="sofyIaEstado" hidden></p>
         <!-- IA reserva (25/11/2026, Paulo): pergunta quando a primeira falha e dá a segunda opinião sobre regra nova. -->
@@ -1353,7 +1610,7 @@
         </select></p>
         <p class="aviso" id="sofyIa2LinhaBase" hidden><input id="sofyIa2Base" type="url" maxlength="200" autocomplete="off" spellcheck="false" placeholder="Endereço da IA, por exemplo http://192.168.1.50:11434/v1" aria-label="Endereço da IA, por exemplo http://192.168.1.50:11434/v1"></p>
         <p class="aviso"><input id="sofyIa2Modelo" type="text" maxlength="80" autocomplete="off" spellcheck="false" placeholder="Modelo (em branco = o padrão)" aria-label="Modelo (em branco = o padrão)"></p>
-        <p class="aviso"><input id="sofyIa2Chave" type="password" maxlength="300" autocomplete="off" placeholder="Chave da API (em branco = manter a atual)" aria-label="Chave da API (em branco = manter a atual)"></p>
+        <p class="aviso"><input id="sofyIa2Chave" type="password" maxlength="300" autocomplete="off" placeholder="Chave de API (em branco = manter a atual)" aria-label="Chave de API (em branco = manter a atual)"></p>
         <p><button id="sofyIa2Salvar" class="botao-secundario" type="button">Salvar</button> <button id="sofyIa2Testar" class="botao-secundario" type="button">Testar</button></p>
         <p class="aviso" id="sofyIa2Estado" hidden></p>
         <div id="sofyConsertos" hidden>
@@ -1363,14 +1620,13 @@
       </div>
       <div id="cartaoAcessoRemoto" class="cartao">
         <h2>Acesso remoto</h2>
-        <p class="aviso">O shell do launcher (teclas do painel, comandos do Claude, autocura) e o túnel do Claude pela
-          internet às vezes param sem avisar. Aqui aparece se estão no ar, e o que a TV fez na manutenção da noite.</p>
+        <p class="aviso">O acesso avançado do Sofaly (teclas do painel, comandos do Claude, autocura) e o túnel do Claude pela internet às vezes param sem avisar. Aqui aparece se estão no ar, e o que a TV fez na manutenção da noite.</p>
         <div id="numerosAcesso" class="numeros-saude"></div>
         <p id="acaoAcesso" class="aviso" hidden></p>
         <div id="listaManutencao" class="lista-registro"></div>
       </div>
       <div id="cartaoErrosDoLauncher" class="cartao">
-        <h2>Erros do launcher</h2>
+        <h2>Erros do Sofaly</h2>
         <p id="resumoErros" class="aviso">Lendo…</p>
         <p><button type="button" id="btnRelatarErros" class="botao-secundario" hidden>Enviar para a Sofaly</button></p>
         <p id="statusRelatar" class="aviso" hidden></p>
@@ -1382,7 +1638,7 @@
       </div>
       <div id="cartaoDiarioDaTV" class="cartao">
         <h2>Diário da TV</h2>
-        <p class="aviso">O que mexeu na TV nos últimos 7 dias: painel, Claude, adb e a própria TV. O Claude lê o mesmo diário
+        <p class="aviso">O que mexeu na TV nos últimos 7 dias: painel, Claude, comandos do computador e a própria TV. O Claude lê o mesmo diário
           (ferramenta diario_tv).</p>
         <button type="button" class="botao-secundario" id="btnDiario">Ver o diário</button>
         <pre id="saidaDiario" class="saida-extras" hidden></pre>
@@ -1412,17 +1668,14 @@
       <h2 class="titulo-grupo">Backup</h2>
       <div id="cartaoBaixarBackup" class="cartao">
         <h2>Baixar backup</h2>
-        <p class="aviso">Ordem dos apps, tema, alarmes, DNS e as demais configurações do launcher, num arquivo JSON. O PIN não vai junto.</p>
+        <p class="aviso">Ordem dos apps, tema, alarmes, servidor de internet e as demais configurações do Sofaly, num arquivo JSON. O PIN não vai junto.</p>
         <button type="button" class="botao-primario" id="btnBaixar">Baixar agora</button>
         <p id="statusBaixar" class="aviso" hidden></p>
       </div>
       <div id="cartaoBackupCompletoCifrado" class="cartao">
         <h2>Backup completo (cifrado)</h2>
-        <p class="aviso">Tudo o que o backup acima leva e mais: contas de TV ao vivo, chave do UniFi, PIN do painel, controle
-          parental, o Tailscale (a TV volta com o mesmo endereço) e os logins do Claude e dos outros apps no conector. Sai
-          trancado com a senha abaixo: guarde-a, porque sem ela o arquivo não abre. Contas Google, Wi-Fi e logins de outros
-          apps (Netflix, YouTube) o Android não deixa copiar.</p>
-        <input id="senhaBackupCompleto" type="password" minlength="12" maxlength="128" autocomplete="new-password"
+        <p class="aviso">Tudo o que o backup acima leva e mais: contas de TV ao vivo, chave do UniFi, PIN do painel, controle parental, o Tailscale (a TV volta com o mesmo endereço) e os logins do Claude e dos outros apps no conector. Sai trancado com a senha abaixo: guarde-a, porque sem ela o arquivo não abre.</p>
+        <input id="senhaBackupCompleto" aria-label="senha do backup (12 ou mais caracteres)" type="password" minlength="12" maxlength="128" autocomplete="new-password"
                placeholder="senha do backup (12 ou mais caracteres)">
         <button type="button" class="botao-primario" id="btnBaixarCompleto">Baixar backup completo</button>
         <p id="statusBaixarCompleto" class="aviso" hidden></p>
@@ -1471,9 +1724,7 @@
       </div>
       <div id="cartaoBackupNoturnoCifrado" class="cartao">
         <h2>Backup noturno cifrado</h2>
-        <p class="aviso">Toda noite, com a TV parada, ela guarda um backup completo trancado com a senha abaixo (ficam as 7
-          últimas cópias) e, se quiser, uma cópia extra no pendrive ou numa pasta da rede. Anote a senha: sem ela as cópias
-          não abrem. Trocar a senha ou a cópia extra pede o PIN de novo.</p>
+        <p class="aviso">Toda noite, com a TV parada, ela guarda um backup completo trancado com a senha abaixo (ficam as 7 últimas cópias) e, se quiser, uma cópia extra no pendrive ou numa pasta da rede. Anote a senha: sem ela as cópias não abrem.</p>
         <p id="estadoNoturno" class="aviso-curto"></p>
         <label><input id="chkNoturnoLigado" type="checkbox"> Fazer o backup toda noite</label>
         <p class="aviso">Horário: <input id="horaNoturno" type="time" aria-label="Horário do backup noturno"></p>
@@ -1488,7 +1739,7 @@
           <p class="aviso"><button type="button" class="link" id="btnDriveCancelar">cancelar</button></p>
         </div>
         <label class="linha-valor"><span class="nome">Cópia extra</span><select id="destinoNoturno" aria-label="Cópia extra do backup noturno"></select></label>
-        <input id="senhaNoturno" type="password" minlength="12" maxlength="128" autocomplete="new-password"
+        <input id="senhaNoturno" aria-label="senha nova do backup noturno (12 ou mais caracteres)" type="password" minlength="12" maxlength="128" autocomplete="new-password"
                placeholder="senha nova do backup noturno (12 ou mais caracteres)">
         <div class="barra-acoes">
           <button type="button" class="botao-secundario" id="btnSenhaNoturno">Guardar senha</button>
@@ -1502,7 +1753,7 @@
       <div class="cartao" id="cartaoDriveRestaurar" hidden>
         <h2>Restaurar do Google Drive</h2>
         <p class="aviso">As cópias noturnas que estão no Drive. Restaurar pede a senha do backup e o PIN, substitui as
-          configurações da TV e reinicia o launcher.</p>
+          configurações da TV e reinicia o Sofaly.</p>
         <input id="senhaDrive" type="password" maxlength="128" autocomplete="off"
                placeholder="senha do backup noturno" aria-label="Senha do backup noturno">
         <button type="button" class="botao-secundario" id="btnDriveListar">Ver cópias do Drive</button>
@@ -1511,11 +1762,11 @@
       </div>
       <div id="cartaoRestaurar" class="cartao">
         <h2>Restaurar</h2>
-        <p class="aviso">Substitui as configurações da TV pelas do arquivo e reinicia o launcher. O estado de antes fica guardado:
+        <p class="aviso">Substitui as configurações da TV pelas do arquivo e reinicia o Sofaly. O estado de antes fica guardado:
           <button type="button" class="link" id="btnBaixarAnterior">baixar o de antes da última restauração</button>.</p>
         <label class="botao-secundario" for="arquivoBackup">Escolher arquivo…</label>
         <input type="file" id="arquivoBackup" accept=".json,application/json" hidden>
-        <input id="senhaRestaurar" type="password" maxlength="128" autocomplete="off"
+        <input id="senhaRestaurar" aria-label="senha ou chave de recuperação (só para o backup completo)" type="password" maxlength="128" autocomplete="off"
                placeholder="senha ou chave de recuperação (só para o backup completo)">
         <button type="button" class="botao-secundario" id="btnLerRecuperacao">Ler chave de recuperação (QR)</button>
         <div id="qrRestaurar" class="qr-camera" hidden>
@@ -1530,7 +1781,7 @@
       <div class="cabeca-pagina">
         <button type="button" class="voltar-pagina" data-aba="ajustes"><svg class="i" aria-hidden="true"><use href="#i-anterior"/></svg><span>Configurações</span></button>
         <h1 class="titulo-pagina">Avançado</h1>
-        <p class="explica-pagina">Rede, ferramentas, recursos e shell. Raramente precisa</p>
+        <p class="explica-pagina">Rede, ferramentas e recursos técnicos. Raramente precisa</p>
       </div>
       <h2 class="titulo-grupo">Rede</h2>
       <div class="barra-acoes">
@@ -1543,7 +1794,7 @@
       <div class="cartao">
         <canvas id="graficoRede" class="grafico-rede" height="160" aria-label="Gráfico de latência e quedas"></canvas>
         <p class="aviso-curto legenda"><span class="cor ok"></span>internet ok (altura = demora, até 300 ms)
-          <span class="cor dns"></span>DNS falhou <span class="cor fora"></span>sem internet <span class="cor vazio"></span>sem dados (TV desligada)</p>
+          <span class="cor dns"></span>Busca de endereços falhou <span class="cor fora"></span>sem internet <span class="cor vazio"></span>sem dados (TV desligada)</p>
       </div>
       <h2>Quedas</h2>
       <div id="listaQuedas" class="lista-registro"></div>
@@ -1584,6 +1835,24 @@
         <p id="infoConhecidos" class="aviso-curto"></p>
         <button type="button" class="link" id="btnEsquecerRoteador">Esquecer o roteador (apaga endereço, chave e lista)</button>
       </div>
+      <div id="cartaoDns" class="cartao">
+        <h2>DNS privado</h2>
+        <p class="aviso">Aqui você só escolhe qual servidor a TV consulta para achar endereços de sites. Quem filtra é o servidor que você escolher (por exemplo o AdGuard, que filtra rastreadores e malware). O Sofaly só liga a opção e não vê os sites que você visita. Se o servidor parar de responder, a TV volta para Automático.</p>
+        <p class="aviso"><span>Em uso</span>: <span id="estadoDns"></span></p>
+        <div id="listaDns" class="lista-registro"></div>
+        <button type="button" class="botao-secundario" id="btnTestarDns">Testar agora</button>
+        <details class="mais-opcoes">
+          <summary>Mais opções</summary>
+          <form id="formDns" class="form-roteador" autocomplete="off">
+            <label for="campoNomeDns">Nome (opcional)</label>
+            <input id="campoNomeDns" type="text" maxlength="40" autocomplete="off">
+            <label for="campoEnderecoDns">Endereço, ex.: dns.exemplo.com</label>
+            <input id="campoEnderecoDns" type="text" maxlength="253" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="submit" class="botao-primario">Salvar e usar</button>
+          </form>
+        </details>
+        <p id="statusDns" class="aviso" hidden></p>
+      </div>
       <div id="cartaoAdGuard" class="cartao">
         <h2>AdGuard DNS</h2>
         <p class="aviso">Bloqueio de anúncios e controle dos pais na TV, pela sua conta AdGuard DNS. A TV cria um servidor só dela
@@ -1601,7 +1870,7 @@
         <p id="resumoAdGuard" class="aviso-curto"></p>
         <ul id="dominiosAdGuard" class="dicas"></ul>
         <div id="familiaAdGuard" hidden>
-          <h3>Controle dos pais no DNS</h3>
+          <h3>Controle dos pais no AdGuard</h3>
           <label><input id="chkAdgFamilia" type="checkbox"> Ligado</label><br>
           <label><input id="chkAdgYoutube" type="checkbox"> YouTube seguro</label><br>
           <label><input id="chkAdgBusca" type="checkbox"> Busca segura</label><br>
@@ -1612,7 +1881,7 @@
           <button type="button" class="botao-primario" id="btnSalvarFamiliaAdGuard">Salvar o controle dos pais</button>
         </div>
         <p id="statusAdGuard" class="aviso" hidden></p>
-        <button type="button" class="link" id="btnEsquecerAdGuard" hidden>Desligar o AdGuard na TV (o DNS volta ao de antes)</button>
+        <button type="button" class="link" id="btnEsquecerAdGuard" hidden>Desligar o AdGuard na TV (o servidor de internet volta ao de antes)</button>
       </div>
       <div id="cartaoWiFiDaTV" class="cartao">
         <div class="cabeca-modal">
@@ -1661,25 +1930,25 @@
         <p id="statusExtras" class="aviso" hidden></p>
       </div>
       <div id="cartaoShellEmprestadoShizuku" class="cartao">
-        <h2>Shell emprestado (Shizuku)</h2>
-        <p class="aviso">Apps feitos para o Shizuku usam o shell do launcher sem instalar o Shizuku. Cada app pede na TV, com o PIN.</p>
+        <h2>Acesso avançado emprestado (Shizuku)</h2>
+        <p class="aviso">Apps feitos para o Shizuku (um serviço que dá acesso avançado a outros apps) usam o acesso avançado do Sofaly sem instalar o Shizuku. Cada app pede na TV, com o PIN.</p>
         <p id="estadoEmprestimo" class="aviso"></p>
         <div id="listaEmprestimo" class="lista-registro"></div>
         <p id="statusEmprestimo" class="aviso" hidden></p>
       </div>
       <div id="cartaoControleDeDonoEmprestadoDhizuku" class="cartao">
         <h2>Controle de dono emprestado (Dhizuku)</h2>
-        <p class="aviso">Apps feitos para o Dhizuku usam o controle de dono do launcher. Cada app pede na TV, com o PIN. Nenhum consegue tirar o dono do launcher nem apagar a TV. Poder total deixa o app rodar como o launcher e ler os dados dele.</p>
+        <p class="aviso">Apps feitos para o Dhizuku usam o controle de dono do Sofaly. Cada app pede na TV, com o PIN. Nenhum consegue tirar o dono do Sofaly nem apagar a TV. Poder total deixa o app rodar como o Sofaly e ler os dados dele.</p>
         <p id="estadoDono" class="aviso"></p>
         <div id="listaDono" class="lista-registro"></div>
         <p id="statusDono" class="aviso" hidden></p>
       </div>
       <div id="cartaoTestadorDeTeclasEDiarioDeDNS" class="cartao">
-        <h2>Testador de teclas e diário de DNS</h2>
+        <h2>Testador de teclas e diário de acessos</h2>
         <div class="barra-acoes">
           <button type="button" class="botao-secundario" id="btnTeclas">Armar teclas (2 min)</button>
-          <button type="button" class="botao-secundario" id="btnDiarioDns">Ver diário de DNS de hoje</button>
-          <select id="diaDiarioDns" aria-label="Dia do diário de DNS" hidden></select>
+          <button type="button" class="botao-secundario" id="btnDiarioDns">Ver diário de acessos de hoje</button>
+          <select id="diaDiarioDns" aria-label="Dia do diário de acessos" hidden></select>
           <button type="button" class="botao-secundario" id="btnApagarDiario">Apagar diário</button>
         </div>
         <pre id="saidaTeclas" class="saida-extras" hidden></pre>
@@ -1708,11 +1977,13 @@
   </div>
 
   <!-- Avisos curtos ("Pronto", erros de teclas): somem sozinhos. ui.js -->
-  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+  <div id="toasts" class="toasts"></div>   <!-- sem região viva aqui: cada aviso leva o seu role (status ou alert), senão o leitor lê em dobro -->
+  <!-- Fala o resultado dos botões (status…) para o leitor de tela: app.js, falarResultado -->
+  <div id="falaPainel" class="so-leitor" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <!-- Confirmar uma ação sem volta: texto + (se preciso) o PIN de novo -->
   <dialog id="caixaBusca" class="busca" aria-label="Busca rápida">
-    <input id="campoBusca" type="search" placeholder="Buscar app ou função…" autocomplete="off" spellcheck="false"
+    <input id="campoBusca" type="search" aria-label="Busca rápida" placeholder="Buscar app ou função…" autocomplete="off" spellcheck="false"
       role="combobox" aria-controls="resultadosBusca" aria-expanded="true">
     <ul id="resultadosBusca" role="listbox"></ul>
   </dialog>
@@ -1754,7 +2025,7 @@
     </form>
   </dialog>
 
-  <div id="modal" class="modal" hidden>
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="tituloModal" hidden>
     <form id="formModal" class="modal-conteudo" autocomplete="off">
       <h2 id="tituloModal"></h2>
       <p id="textoModal" class="aviso"></p>
@@ -1771,7 +2042,7 @@
 
   <!-- Permissões de um app -->
   <div id="modalPerm" class="modal" hidden>
-    <div class="modal-conteudo modal-largo">
+    <div class="modal-conteudo modal-largo" role="dialog" aria-modal="true" aria-labelledby="tituloPerm">
       <div class="cabeca-modal">
         <h2 id="tituloPerm"></h2>
         <button type="button" id="btnFecharPerm" class="botao-secundario">Fechar</button>
@@ -1801,28 +2072,33 @@
   </div>
   <script src="i18n.js"></script>   <!-- ideia 76: inglês quando o navegador não está em português -->
   <script src="cadeado.js"></script>   <!-- 16/11/2026: no http, leva ao https se este aparelho já confia no certificado -->
-  <script src="sofy.js"></script>   <!-- 20/11/2026: a Sofy desenhada (mesmos movimentos da TV, via /api/sofy) -->
-  <script src="app.js"></script>
-  <script src="jmuxer.min.js"></script>
-  <script src="extras.js"></script>
-  <script src="ideias.js"></script>
-  <script src="cuidar.js"></script>
-  <script src="ia.js"></script>
-  <script src="ui.js"></script>
-  <script src="busca.js"></script>
-  <script src="patterns.js"></script>   <!-- 25/11/2026: visuais prontos, objetivos e pedido em frase, como na TV -->
-  <script src="shortcuts.js"></script>   <!-- Seus atalhos, "Conversa com" e Desfazer (20/11/2026) -->
-  <script src="sofy-page.js"></script>   <!-- aba Sofy (20/11/2026) -->
-  <script src="navigation.js"></script>   <!-- índice da página, rótulo da cruz e aba Tudo (20/11/2026) -->
-  <script src="arquivos.js"></script>
-  <script src="controle.js"></script>
-  <script src="companion.js"></script>   <!-- celular como parceiro: calibrar, som, achar o controle, microfone e câmera -->
-  <script src="certificado.js"></script>
-  <script src="primeira.js"></script>
-  <script src="addons.js"></script>
-  <script src="plugins.js"></script>   <!-- plugins de terceiros (PanelPlugins.kt) -->
-  <script src="storage.js"></script>   <!-- pendrive e armazenamento (PainelStorage.kt) -->   <!-- addons no formato do Stremio, só HTTP -->
-  <script src="emprestimo.js"></script>   <!-- shell (Shizuku) e dono (Dhizuku) emprestados -->
-  <script src="chave.js"></script>   <!-- ideia 99: entrar com a digital (passkey) -->   <!-- ideia 97: assistente da primeira configuração -->
+  <script defer src="sofy.js"></script>   <!-- 20/11/2026: a Sofy desenhada (mesmos movimentos da TV, via /api/sofy) -->
+  <script defer src="app.js"></script>
+  <script defer src="jmuxer.min.js"></script>
+  <script defer src="extras.js"></script>
+  <script defer src="ideias.js"></script>
+  <script defer src="cuidar.js"></script>
+  <script defer src="rotinas.js"></script>
+  <script defer src="alarms.js"></script>
+  <script defer src="remote-keys.js"></script>
+  <script defer src="connected-family.js"></script>
+  <script defer src="app-choices.js"></script>
+  <script defer src="ia.js"></script>
+  <script defer src="ui.js"></script>
+  <script defer src="busca.js"></script>
+  <script defer src="patterns.js"></script>   <!-- 25/11/2026: visuais prontos, objetivos e pedido em frase, como na TV -->
+  <script defer src="shortcuts.js"></script>   <!-- Seus atalhos, "Conversa com" e Desfazer (20/11/2026) -->
+  <script defer src="sofy-page.js"></script>   <!-- aba Sofy (20/11/2026) -->
+  <script defer src="navigation.js"></script>   <!-- índice da página, rótulo da cruz e aba Tudo (20/11/2026) -->
+  <script defer src="arquivos.js"></script>
+  <script defer src="controle.js"></script>
+  <script defer src="companion.js"></script>   <!-- celular como parceiro: calibrar, som, achar o controle, microfone e câmera -->
+  <script defer src="certificado.js"></script>
+  <script defer src="primeira.js"></script>
+  <script defer src="addons.js"></script>
+  <script defer src="plugins.js"></script>   <!-- plugins de terceiros (PanelPlugins.kt) -->
+  <script defer src="storage.js"></script>   <!-- pendrive e armazenamento (PainelStorage.kt) -->   <!-- addons no formato do Stremio, só HTTP -->
+  <script defer src="emprestimo.js"></script>   <!-- shell (Shizuku) e dono (Dhizuku) emprestados -->
+  <script defer src="chave.js"></script>   <!-- ideia 99: entrar com a digital (passkey) -->   <!-- ideia 97: assistente da primeira configuração -->
 </body>
 </html>

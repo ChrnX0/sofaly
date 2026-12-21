@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vod_vazio_servidor_fora">Máy chủ của danh sách không phản hồi nên chưa có gì để hiển thị. Hãy đổi địa chỉ hoặc thử lại sau.</string>
+</resources>

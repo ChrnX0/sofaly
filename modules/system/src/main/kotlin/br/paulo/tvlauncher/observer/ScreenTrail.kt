@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.ClockAge
 import android.app.Activity
 import android.app.Application
 import android.os.Bundle
@@ -52,7 +53,7 @@ object ScreenTrail {
     @Synchronized
     fun presas(agora: Long = SystemClock.uptimeMillis()): Map<String, Int> {
         destruidas.removeAll { it.ref.get() == null }
-        return destruidas.filter { agora - it.em >= IDADE_MIN_MS }.groupingBy { it.nome }.eachCount()
+        return destruidas.filter { ClockAge.of(it.em, agora) >= IDADE_MIN_MS }.groupingBy { it.nome }.eachCount()
     }
 
     @Synchronized

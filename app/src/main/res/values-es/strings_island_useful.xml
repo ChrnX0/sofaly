@@ -10,4 +10,7 @@
     <string name="sh_em_min">en %1$d min</string>
     <string name="sh_chuva_as">Lluvia hacia las %1$s</string>
     <string name="sh_chuva_para">La lluvia para hacia las %1$s</string>
+    <string name="ilha_voltar_canal">Volver a %1$s</string>
+    <string name="ilha_voltar_canal_prog">Volver a %1$s · %2$s</string>
+    <string name="ilha_comeca">Empieza en %1$d min · %2$s · %3$s</string>
 </resources>

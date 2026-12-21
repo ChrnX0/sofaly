@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vod_vazio_servidor_fora">A listád szervere nem válaszol, ezért még nincs mit megjeleníteni. Cseréld ki a címét, vagy próbáld újra később.</string>
+</resources>

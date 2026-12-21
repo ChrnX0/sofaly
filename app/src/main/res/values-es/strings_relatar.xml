@@ -2,7 +2,6 @@
 <!-- Relatar um problema pelo celular (degrau 3, RelatarProblema.kt). -->
 <resources>
     <string name="rel_titulo">Informar de un problema</string>
-    <string name="rel_linha_det">Escribe qué pasó y envíalo en privado a Sofaly</string>
     <string name="rel_texto">Escribe qué pasó (el micrófono del teclado también sirve) y envía. Va en privado a Sofaly, nunca a una página pública. Tu nombre, cuenta, red y ciudad no se incluyen.</string>
     <string name="rel_vai_junto">Lo que se incluye</string>
     <string name="rel_l_oque">Qué pasó</string>

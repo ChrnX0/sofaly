@@ -28,7 +28,7 @@ object AddonsProtocolo {
     const val MAX_ITENS_CATALOGO = 200
     const val MAX_FONTES = 60
 
-    /** Os recursos que a Sofaly usa. Na versão da Play não entra `stream` (PlayPolicy.Power.ADDON_STREAMS). */
+    /** Os recursos que a Sofaly usa. Na Play `stream` entra (PlayPolicy.Power.ADDON_STREAMS), menos na versão reserva. */
     fun recursosUteis(play: Boolean): List<String> =
         listOf("catalog", "meta", "stream", "subtitles").filter { it != "stream" || PlayPolicy.allowed(PlayPolicy.Power.ADDON_STREAMS, play) }
 
@@ -147,7 +147,7 @@ object AddonsProtocolo {
         val m = Manifesto(id, o.version.orEmpty(), nome, o.description.orEmpty(), o.logo.orEmpty(), tipos, prefixos,
             recursos, catalogos, p2p = false, adulto = false, configuracaoObrigatoria = false)
         // Só eventos (player/library) ou nada que a Sofaly use: não instala.
-        // Na versão da Play (PlayPolicy.Power.ADDON_STREAMS) um add-on só de `stream` também não tem o que fazer.
+        // Na reserva da Play (PlayPolicy.Power.ADDON_STREAMS) um add-on só de `stream` também não tem o que fazer.
         if (recursosUteis(BuildConfig.PLAY).none { m.tem(it) }) return Leitura.Recusado(Motivo.SEM_RECURSO_UTIL)
         return Leitura.Ok(m)
     }
@@ -220,7 +220,7 @@ object AddonsProtocolo {
             if ("infoHash" in obj || "nzbUrl" in obj) continue   // presente, até null: é torrent/usenet
             val s = AddonJson.objeto(obj, AddonStream.serializer()) ?: continue
             val u = s.url.orEmpty()
-            if (!(u.startsWith("https://") || u.startsWith("http://"))) continue
+            if (!urlDeMidiaPermitida(u)) continue
             val bh = s.behaviorHints
             val req = AddonJson.eObjeto(bh?.proxyHeaders?.request)
             val cab = HashMap<String, String>()
@@ -231,6 +231,30 @@ object AddonsProtocolo {
             if (saida.size >= MAX_FONTES) break
         }
         return saida.distinctBy { it.url }
+    }
+
+    /**
+     * URL de stream ou legenda que um add-on manda tocar (segurança, 08/12/2026): só `http://` e `https://` (nada de
+     * file:, content:, intent:, javascript:) e nunca um host local ou da rede da casa (roteador, câmera, painel de outra
+     * TV, o próprio aparelho): um add-on de fora não pode mandar a TV buscar coisa de dentro de casa. Não resolve nome
+     * (um nome público que aponte para IP de casa não é pego: rebinding de DNS, limite conhecido). Pura.
+     */
+    fun urlDeMidiaPermitida(u: String): Boolean {
+        if (!(u.startsWith("https://") || u.startsWith("http://"))) return false
+        val minusculo = u.lowercase()
+        return !br.paulo.tvlauncher.cast.CastCompat.isPrivateHost(minusculo) && !emCgnat(minusculo)
+    }
+
+    /**
+     * 100.64.0.0/10 (CGNAT, RFC 6598): é onde moram os endereços do Tailscale, que a própria TV usa no túnel do MCP; um
+     * add-on não pode mandar a TV buscar coisa dos outros aparelhos da tailnet do dono. `CastCompat.isPrivateHost` não
+     * cobre esta faixa (o Cast a trata como internet), por isso a checagem fica aqui. Aceita as formas curtas e em
+     * hexa/octal que `CastCompat.ipv4Valor` entende. Pura.
+     */
+    fun emCgnat(urlMinuscula: String): Boolean {
+        val host = br.paulo.tvlauncher.cast.CastCompat.hostOf(urlMinuscula) ?: return false
+        val n = br.paulo.tvlauncher.cast.CastCompat.ipv4Valor(host) ?: return false
+        return (n ushr 22) == 0x191L   // 100.64.0.0/10 = 0x64400000..0x647FFFFF
     }
 
     /** Cabeçalhos que um addon pode pedir: nunca os que mexem com sessão ou destino (Cookie, Host, Authorization...). */
@@ -250,7 +274,7 @@ object AddonsProtocolo {
         val a = TmdbJson.top(texto, AddonSubtitlesReply.serializer())?.subtitles ?: return emptyList()
         return a.mapNotNull { s ->
             s ?: return@mapNotNull null
-            val u = s.url?.takeIf { it.startsWith("https://") || it.startsWith("http://") } ?: return@mapNotNull null
+            val u = s.url?.takeIf { urlDeMidiaPermitida(it) } ?: return@mapNotNull null
             Legenda(u, s.lang.orEmpty(), s.id.orEmpty())
         }.distinctBy { it.url }
     }

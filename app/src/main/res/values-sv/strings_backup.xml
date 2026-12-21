@@ -13,7 +13,7 @@
     <string name="bkn_senha_curta">Lösenordet behöver 12 till 128 tecken.</string>
     <string name="bkn_senha_diferente">De två lösenorden stämde inte överens.</string>
     <string name="bkn_senha_gravada">Lösenordet sparat. Förvara det på ett säkert ställe.</string>
-    <string name="bkn_senha_erro">Kunde inte spara lösenordet.</string>
+    <string name="bkn_senha_erro">Det gick inte att spara lösenordet. Försök igen.</string>
     <string name="bkn_horario">Tid</string>
     <string name="bkn_extra">Extra kopia</string>
     <string name="bkn_destino_tv">Bara tv:n</string>

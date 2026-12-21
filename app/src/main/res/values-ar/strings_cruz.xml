@@ -16,6 +16,14 @@
     <string name="cruz_jogo">لعبة</string>
     <string name="cruz_icones">أيقونات الشاشة الرئيسية</string>
     <string name="cruz_icones_det">رسم أيقونات الفئات والعناصر</string>
+    <string name="cruz_cores">ألوان الأيقونات</string>
+    <string name="cruz_cores_det">لكل عالم لونه، أو لون واحد للكل</string>
+    <string name="cruz_cores_sofaly">ألوان Sofaly</string>
+    <string name="cruz_cor_ambar">كهرماني</string>
+    <string name="cruz_cor_turquesa">فيروزي</string>
+    <string name="cruz_cor_violeta">بنفسجي</string>
+    <string name="cruz_cor_verde">أخضر</string>
+    <string name="cruz_cor_gelo">ثلجي</string>
     <string name="cruz_objeto">شيء</string>
     <string name="cruz_simbolo">رمز</string>
     <string name="cruz_duotom">لونان</string>
@@ -31,7 +39,6 @@
     <string name="cruz_soltar">إلغاء التثبيت</string>
     <string name="cruz_tocando">قيد التشغيل: %1$s</string>
     <string name="cruz_precisa_internet">يحتاج إلى الإنترنت</string>
-    <string name="cruz_ambiente">شاشة التوقف</string>
     <string name="cruz_paralaxe">حركة الصورة</string>
     <string name="cruz_paralaxe_det">تنزلق الصورة قليلًا أثناء التنقل</string>
     <string name="cruz_paralaxe_so_tema">فقط مع خلفية «%1$s»</string>
@@ -87,4 +94,11 @@
     <string name="cruz_icone_seguir">اتباع المجموعة (%1$s)</string>
     <string name="cruz_icone_de">الأيقونة: %1$s</string>
     <string name="strip_selo_ao_vivo">مباشر</string>
+    <string name="cruz_paraver">للمشاهدة لاحقًا</string>
+    <string name="cruz_paraver_n">%1$d للمشاهدة</string>
+    <string name="cruz_paraver_cfg">بطاقة للمشاهدة لاحقًا</string>
+    <string name="cruz_paraver_cfg_det">يعرض آخر عنوان حفظته للمشاهدة في قسم المشاهدة</string>
+    <string name="cruz_outros_cfg">المتابعة من تطبيقات أخرى</string>
+    <string name="cruz_outros_cfg_det">يعرض ما توقفت عنده في تطبيقات أخرى ضمن قسم المشاهدة</string>
+    <string name="ra_zapear">المحطة: %1$s</string>
 </resources>

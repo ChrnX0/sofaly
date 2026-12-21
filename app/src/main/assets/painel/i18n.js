@@ -43,6 +43,12 @@
     // português ("(.+) de (.+)") casaria com a frase já em espanhol ou francês e a estragaria. Guardar por nó (e não
     // por texto) evita outra armadilha: "Apagar" em espanhol é "Desligar", e em português é "Excluir".
     const escrito = new WeakMap();
+    // "$T1" na troca = a parte capturada, traduzida pelo T quando ela for uma frase conhecida (o motivo do erro:
+    // "erro na TV: sem espaço livre"). "$1" continua cru: um nome de app que é chave de T não pode mudar de língua.
+    function trocarPadrao(t, rx, e) {
+      if (!/\$T\d/.test(e)) return t.replace(rx, e);
+      return t.replace(rx, (...a) => e.replace(/\$(T?)(\d)/g, (_, tr, n) => { const g = a[+n] == null ? '' : String(a[+n]); return tr ? (dono(g) ?? g) : g; }));
+    }
     function traduzir(bruto) {
       const t = bruto.replace(/\s+/g, ' ').trim();
       if (!t || !/[A-Za-zÀ-ú]/.test(t)) return null;
@@ -50,7 +56,7 @@
       let r = dono(t);
       // Um texto só muda pela 1ª letra ("o adb está ocupado" no diário, "O adb está ocupado" no erro): mesma chave.
       if (!r && t[0] !== t[0].toLowerCase()) { const k = dono(t[0].toLowerCase() + t.slice(1)); if (k) r = k[0].toUpperCase() + k.slice(1); }
-      if (!r) for (const [rx, e] of P) { if (rx.test(t)) { r = t.replace(rx, e); break; } }
+      if (!r) for (const [rx, e] of P) { if (rx.test(t)) { r = trocarPadrao(t, rx, e); break; } }
       if (!r) {
         let s = t;
         for (const k of PEDACOS) if (s.includes(k)) s = s.split(k).join(T[k]);
@@ -100,8 +106,9 @@
     window.traduzirPainel = traduzir;   // para os testes e para o console
   };
 
-  // Carrega a língua já, antes do app.js (que vem logo depois no index.html): o document.write de um <script src>
-  // durante a leitura da página faz o navegador esperar por ele, então o painel não pisca em português.
-  // A CSP aceita, porque o arquivo vem do próprio painel (script-src 'self').
-  document.write('<script src="i18n-' + lingua + '.js"><\/script>');
+  // Carrega a língua antes do app.js sem travar a leitura da página (04/12/2026): os scripts do index.html são
+  // "defer" e este document.write, feito enquanto a página ainda é lida, entra na MESMA fila (na ordem do index.html,
+  // antes do app.js), então o painel continua sem piscar em português e o navegador não espera mais pelo arquivo
+  // (115 a 380 KB) para desenhar. A CSP aceita, porque o arquivo vem do próprio painel (script-src 'self').
+  document.write('<script defer src="i18n-' + lingua + '.js"><\/script>');
 })();

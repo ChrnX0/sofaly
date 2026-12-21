@@ -54,7 +54,7 @@
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <!-- Atualizador.kt: instalar a versão nova do próprio launcher (Device Owner instala sem perguntar). -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
-    <!-- Só declarada: permite que o app abra outro app a partir do receiver de boot (ver BootReceiver) -->
+    <!-- Cortina do boot (BootCurtain), janela flutuante do pareamento sem PC (PareamentoNaTv) e abrir um app a partir do receiver de boot (BootReceiver) -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
 
     <!-- DNS privado: o launcher grava Settings.Global (tela de DNS). Liberada uma vez por adb: pm grant ... WRITE_SECURE_SETTINGS -->
@@ -69,9 +69,10 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
     <!-- Ouvir (17/11/2026): a rádio segue tocando fora da tela num serviço "mediaPlayback" (OuvirServico). -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
-    <!-- Agenda: ler os eventos (dada uma vez por adb: pm grant ... READ_CALENDAR) e ligar a sincronização da agenda Google -->
+    <!-- Agenda: ler os eventos (dada uma vez por adb: pm grant ... READ_CALENDAR) e ligar a sincronização da agenda Google
+         (CalendarioActivity só chama setSyncAutomatically, que pede WRITE_SYNC_SETTINGS; ninguém lê o estado, então
+         READ_SYNC_SETTINGS saiu em 09/12/2026) -->
     <uses-permission android:name="android.permission.READ_CALENDAR" />
-    <uses-permission android:name="android.permission.READ_SYNC_SETTINGS" />
     <uses-permission android:name="android.permission.WRITE_SYNC_SETTINGS" />
 
     <!-- Painel no navegador (PainelWeb.kt, 04/11/2026). REQUEST_DELETE_PACKAGES: exigida pelo PackageInstaller.uninstall;
@@ -141,6 +142,7 @@
         android:name=".LauncherApp"
         android:supportsRtl="true"
         android:allowBackup="false"
+        android:dataExtractionRules="@xml/extracao"
         android:networkSecurityConfig="@xml/rede"
         android:icon="@mipmap/ic_onetv"
         android:banner="@drawable/banner_onetv"
@@ -1055,6 +1057,9 @@
             android:theme="@style/One.Tela" />
         <!-- Backup noturno cifrado (BackupNoturno.kt): a tela de opções e o alarme da noite (não exportados). -->
         <activity android:name=".BackupNoturnoActivity" android:exported="false" android:excludeFromRecents="true" />
+        <!-- Cofre na nuvem (VaultTv.kt): cópia cifrada na TV, guardada no api.sofaly.tv; desligado por padrão. -->
+        <activity android:name=".VaultActivity" android:exported="false" android:excludeFromRecents="true" />
+        <activity android:name=".LembretesPushActivity" android:exported="false" android:excludeFromRecents="true" />
         <activity android:name=".StorageActivity" android:exported="false" android:excludeFromRecents="true" />
         <receiver android:name=".BackupNoturnoReceiver" android:exported="false" />
         <!-- "Tocando agora" (10/11/2026): ler as sessões de mídia exige ser ouvinte de notificações. Só o sistema liga
@@ -1078,8 +1083,14 @@
         <!-- Aviso com "Concordo" antes de abrir as configurações de Acessibilidade (AcessibilidadeAvisoActivity). -->
         <activity android:name=".AcessibilidadeAvisoActivity" android:exported="false" android:excludeFromRecents="true"
             android:taskAffinity="" android:noHistory="true" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <!-- Aviso com "Concordo" antes da tela do Android "acesso a todos os arquivos", só na Play (ArquivosAvisoActivity). -->
+        <activity android:name=".ArquivosAvisoActivity" android:exported="false" android:excludeFromRecents="true"
+            android:taskAffinity="" android:noHistory="true" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
         <!-- Aviso com "Concordo" antes de ligar o ouvinte de notificações na versão da Play (NotificacaoAvisoActivity). -->
         <activity android:name=".NotificacaoAvisoActivity" android:exported="false" android:excludeFromRecents="true"
+            android:taskAffinity="" android:noHistory="true" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <!-- Termos com "Concordo" antes de cadastrar uma lista de canais (ListasTermosActivity, Play completa). -->
+        <activity android:name=".ListasTermosActivity" android:exported="false" android:excludeFromRecents="true"
             android:taskAffinity="" android:noHistory="true" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
         <activity android:name=".SaudeAvisoActivity" android:exported="false" android:excludeFromRecents="true"
             android:taskAffinity="" android:noHistory="true" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
@@ -1098,6 +1109,17 @@
                 <action android:name="android.app.action.TRANSFER_OWNERSHIP_COMPLETE" />
             </intent-filter>
         </receiver>
+        <!-- Âncora do boot (OwnerAdminService.kt, 08/12/2026): enquanto somos Device Owner o sistema se liga a este serviço
+             quando o usuário destrava, ~1,6 s antes de abrir a HOME do Google, e o nosso processo nasce primeiro.
+             Só o sistema tem BIND_DEVICE_ADMIN. Sem directBootAware: trancado, o app não lê as preferências. -->
+        <service
+            android:name=".OwnerAdminService"
+            android:exported="true"
+            android:permission="android.permission.BIND_DEVICE_ADMIN">
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_SERVICE" />
+            </intent-filter>
+        </service>
         <!-- Troca de pacote (PackageMigration.kt): processo próprio (nada do launcher sobe nele) e permissão de assinatura. -->
         <provider
             android:name=".MigrationProvider"
@@ -1133,6 +1155,8 @@
         <service android:name=".GravacaoServico" android:exported="false" android:process=":player"
             android:foregroundServiceType="dataSync" />
         <receiver android:name=".GravacaoReceiver" android:exported="false" android:process=":player" />
+        <!-- Vazamentos e retrato da memória do :player, pedidos pelo EXTRAS (PlayerDiagReceiver.kt). -->
+        <receiver android:name=".PlayerDiagReceiver" android:exported="false" android:process=":player" />
         <!-- Ideia 87: rádios (catálogo mundial radio-browser.info). No processo do player: o som é dele. -->
         <activity android:name=".RadioActivity" android:exported="false" android:process=":player"
             android:excludeFromRecents="true" android:launchMode="singleTask"
@@ -1144,6 +1168,8 @@
         <receiver android:name=".OuvirComandoReceiver" android:exported="false" android:process=":player" />
         <!-- Transmitir o que toca para outra TV, pedido pelo painel (processo principal): CastComandoReceiver.kt, CastAgora.kt. -->
         <receiver android:name=".CastComandoReceiver" android:exported="false" android:process=":player" />
+        <!-- O :player avisa o processo principal para parar a transmissão do painel quando começa outra: CastPrincipalReceiver.kt, CastOutroProcesso.kt. -->
+        <receiver android:name=".CastPrincipalReceiver" android:exported="false" />
         <service android:name=".CastServico" android:exported="false" android:process=":player"
             android:foregroundServiceType="mediaPlayback" />
         <!-- Ouvir parte 2 (17/11/2026): podcasts (prévia, aberta pela tela de Rádios). Junto do serviço que toca. -->

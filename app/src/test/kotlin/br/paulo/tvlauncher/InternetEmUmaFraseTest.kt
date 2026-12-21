@@ -130,7 +130,7 @@ class InternetEmUmaFraseTest {
         val h = listOf(ok(t(18, 0)), semDns(t(18, 5)), semDns(t(18, 10)), semDns(t(18, 15)))
         val r = explicar(med(dns = null, dnsNome = "AdGuard", hist = h))
         assertEquals(InternetEmUmaFrase.Causa.DNS, r.causa)
-        assertTrue(r.frase, r.frase.contains("o DNS (AdGuard) não responde desde as 18:05"))
+        assertTrue(r.frase, r.frase.contains("a busca de endereços (AdGuard) não responde desde as 18:05"))
     }
 
     @Test fun paginaDeTesteBarrada() {

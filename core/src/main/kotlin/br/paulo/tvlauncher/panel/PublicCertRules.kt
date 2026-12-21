@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.ClockAge
 import java.net.Socket
 import java.security.Principal
 import java.security.PrivateKey
@@ -75,7 +76,7 @@ object PublicCertRules {
      * espera [espera] desde a última tentativa.
      */
     fun deveTentar(inicio: Long?, fim: Long?, agora: Long, falhas: Int, ultimaTentativa: Long): Boolean {
-        if (agora - ultimaTentativa < espera(falhas)) return false
+        if (ClockAge.of(ultimaTentativa, agora) < espera(falhas)) return false
         if (inicio == null || fim == null || fim <= agora) return true
         return fim - agora <= (fim - inicio) / 3
     }

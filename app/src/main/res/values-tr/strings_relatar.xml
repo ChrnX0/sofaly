@@ -2,7 +2,6 @@
 <!-- Relatar um problema pelo celular (degrau 3, RelatarProblema.kt). -->
 <resources>
     <string name="rel_titulo">Sorun bildir</string>
-    <string name="rel_linha_det">Ne olduğunu yazın ve Sofaly\'ye özel olarak gönderin</string>
     <string name="rel_texto">Ne olduğunu yazın (klavyenin mikrofonu da çalışır) ve gönderin. Sofaly\'ye özel olarak gider, asla herkese açık bir sayfaya gitmez. Adınız, hesabınız, ağınız ve şehriniz eklenmez.</string>
     <string name="rel_vai_junto">Neler eklenir</string>
     <string name="rel_l_oque">Ne oldu</string>

@@ -1,173 +1,64 @@
 package br.paulo.tvlauncher
 
 import br.paulo.tvlauncher.resources.R
-import br.paulo.tvlauncher.home.AppsEmDisco
 import android.app.Activity
-import android.app.AlertDialog
 import android.app.Dialog
 import android.content.Intent
-import android.content.pm.ApplicationInfo
-import android.graphics.Bitmap
-import android.graphics.Canvas
-import android.graphics.Color
-import android.graphics.Outline
 import android.graphics.Typeface
 import android.graphics.drawable.Drawable
-import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import android.text.TextUtils
-import android.text.format.Formatter
 import android.util.Log
 import android.util.TypedValue
-import android.view.Gravity
 import android.view.KeyEvent
 import android.view.View
 import android.view.ViewGroup
-import android.view.ViewOutlineProvider
 import android.widget.FrameLayout
 import android.widget.ImageView
-import android.widget.LinearLayout
 import android.widget.TextView
-import br.paulo.tvlauncher.alarm.Aniversarios
-import br.paulo.tvlauncher.alarm.AutoDesligar
-import br.paulo.tvlauncher.alarm.Despertador
-import br.paulo.tvlauncher.backup.BackupAutomatico
-import br.paulo.tvlauncher.backup.MudarDeTv
-import br.paulo.tvlauncher.backup.StorageMode
-import br.paulo.tvlauncher.family.ModoVisita
-import br.paulo.tvlauncher.family.Perfil
-import br.paulo.tvlauncher.family.PerfilAvatar
-import br.paulo.tvlauncher.family.Uso
 import br.paulo.tvlauncher.games.Jogos
-import br.paulo.tvlauncher.games.JogosTv
-import br.paulo.tvlauncher.games.TurmaDiscordTv
 import br.paulo.tvlauncher.home.AllAppsScreen
 import br.paulo.tvlauncher.home.AppShelf
-import br.paulo.tvlauncher.home.AppStorage
 import br.paulo.tvlauncher.home.BarraIlha
+import br.paulo.tvlauncher.home.IslandState
 import br.paulo.tvlauncher.home.CapaFoco
 import br.paulo.tvlauncher.home.CategoriaApps
 import br.paulo.tvlauncher.home.CruzLogica
-import br.paulo.tvlauncher.home.CustomIcons
-import br.paulo.tvlauncher.home.DesenhoHome
 import br.paulo.tvlauncher.home.EstadoCeu
 import br.paulo.tvlauncher.home.FrasesApps
 import br.paulo.tvlauncher.home.FundoMeuDados
 import br.paulo.tvlauncher.home.FundoVivo
-import br.paulo.tvlauncher.home.Grade
-import br.paulo.tvlauncher.home.HomeCardsTv
 import br.paulo.tvlauncher.home.HomeCruz
-import br.paulo.tvlauncher.home.HomeAppArt
 import br.paulo.tvlauncher.home.HomeAppLoader
 import br.paulo.tvlauncher.home.HomeAppLoader.Item
-import br.paulo.tvlauncher.home.IconeApp
-import br.paulo.tvlauncher.home.IconeCruz
-import br.paulo.tvlauncher.home.IconeLinha
-import br.paulo.tvlauncher.home.LayoutHome
 import br.paulo.tvlauncher.home.MidiaRecente
 import br.paulo.tvlauncher.home.Organizacao
-import br.paulo.tvlauncher.home.PacoteIcones
-import br.paulo.tvlauncher.home.SonsCruz
 import br.paulo.tvlauncher.home.SplashOverlay
 import br.paulo.tvlauncher.home.SplashRules
 import br.paulo.tvlauncher.home.abrir
-import br.paulo.tvlauncher.home.abrirCongelado
-import br.paulo.tvlauncher.home.abrirPasta
-import br.paulo.tvlauncher.home.novaPasta
-import br.paulo.tvlauncher.home.menuPasta
-import br.paulo.tvlauncher.home.montarTodos
-import br.paulo.tvlauncher.home.trancarEscondidos
-import br.paulo.tvlauncher.home.aplicarIlha
-import br.paulo.tvlauncher.home.arteDoItem
-import br.paulo.tvlauncher.home.vitrineDoItem
-import br.paulo.tvlauncher.home.atualizarCruz
-import br.paulo.tvlauncher.home.conferirDormirNaCruz
-import br.paulo.tvlauncher.home.anunciarIlhaPendente
-import br.paulo.tvlauncher.home.atualizarIlha
-import br.paulo.tvlauncher.home.focarBotaoDaIlha
-import br.paulo.tvlauncher.home.naGaveta
-import br.paulo.tvlauncher.home.bannerTodos
-import br.paulo.tvlauncher.home.pacoteDoItem
-import br.paulo.tvlauncher.home.botaoDoEvento
-import br.paulo.tvlauncher.home.crescerIlhaTexto
-import br.paulo.tvlauncher.home.criarFundo
-import br.paulo.tvlauncher.home.deslizarArte
-import br.paulo.tvlauncher.home.entrarAmbiente
-import br.paulo.tvlauncher.home.espelho
-import br.paulo.tvlauncher.home.fecharTodos
-import br.paulo.tvlauncher.home.infoTodos
-import br.paulo.tvlauncher.home.lerFontesIlha
-import br.paulo.tvlauncher.home.liberarEscondidos
-import br.paulo.tvlauncher.home.ligarMovimento
-import br.paulo.tvlauncher.home.menuTodos
-import br.paulo.tvlauncher.home.montarIlha
-import br.paulo.tvlauncher.home.ilhaNoCanto
-import br.paulo.tvlauncher.home.asaDeslize
-import br.paulo.tvlauncher.home.prateleirasManuais
-import br.paulo.tvlauncher.home.prefsApps
-import br.paulo.tvlauncher.home.reagendarAmbiente
-import br.paulo.tvlauncher.home.recongelarPendentes
-import br.paulo.tvlauncher.home.sairAmbiente
+import br.paulo.tvlauncher.home.servicosAoAbrir
 import br.paulo.tvlauncher.home.talvezPerguntarQuemVe
-import br.paulo.tvlauncher.home.teclaDoAmbiente
-import br.paulo.tvlauncher.home.voltarDuplo
-import br.paulo.tvlauncher.home.descansarAgora
-import br.paulo.tvlauncher.home.EXTRA_DESCANSAR
-import br.paulo.tvlauncher.home.vigiarTela
-import br.paulo.tvlauncher.listen.BarrasSom
-import br.paulo.tvlauncher.listen.OuvirEstado
-import br.paulo.tvlauncher.listen.Podcasts
-import br.paulo.tvlauncher.listen.Radios
-import br.paulo.tvlauncher.network.AcordarComLg
-import br.paulo.tvlauncher.network.CasaHA
-import br.paulo.tvlauncher.network.Dns
-import br.paulo.tvlauncher.network.HistoricoRede
+import br.paulo.tvlauncher.home.teclaDaHome
+import br.paulo.tvlauncher.home.pedidoDoIntent
 import br.paulo.tvlauncher.network.SemInternet
 import br.paulo.tvlauncher.observer.DesempenhoTv
-import br.paulo.tvlauncher.observer.LevezaTv
-import br.paulo.tvlauncher.observer.MedidasTv
-import br.paulo.tvlauncher.observer.Placar
-import br.paulo.tvlauncher.panel.PainelPermissoes
-import br.paulo.tvlauncher.panel.PainelWeb
-import br.paulo.tvlauncher.player.BarraTempo
-import br.paulo.tvlauncher.player.ContaIptv
-import br.paulo.tvlauncher.player.GravacaoDestino
-import br.paulo.tvlauncher.player.MidiaArmazem
-import br.paulo.tvlauncher.player.PlayerArmazem
-import br.paulo.tvlauncher.player.PlayerCarga
-import br.paulo.tvlauncher.player.PlayerFiltro
-import br.paulo.tvlauncher.player.PlayerLogos
-import br.paulo.tvlauncher.player.Posicao
-import br.paulo.tvlauncher.privilege.GuardiaoShizuku
-import br.paulo.tvlauncher.privilege.Privilegio
-import br.paulo.tvlauncher.privilege.PrivilegioDO
-import br.paulo.tvlauncher.privilege.ShellProprio
-import br.paulo.tvlauncher.screensaver.PluginCartao
-import br.paulo.tvlauncher.screensaver.RelogioTela
 import br.paulo.tvlauncher.screensaver.WallpaperPlugins
-import br.paulo.tvlauncher.settings.AltoContraste
 import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.settings.Fontes
-import br.paulo.tvlauncher.settings.Planos
-import br.paulo.tvlauncher.settings.TamanhoTexto
 import br.paulo.tvlauncher.settings.Tema
-import br.paulo.tvlauncher.weather.Astronomia
-import br.paulo.tvlauncher.weather.ClimaFontes
 import br.paulo.tvlauncher.weather.Eclipse
 import br.paulo.tvlauncher.weather.IconeEclipse
-import br.paulo.tvlauncher.weather.IconesClima
-import br.paulo.tvlauncher.weather.LocalClima
-import br.paulo.tvlauncher.weather.Localizacao
-import java.util.Locale
 import java.util.concurrent.Executors
 import br.paulo.tvlauncher.image.ImageLedger
-import br.paulo.tvlauncher.image.Images
-import br.paulo.tvlauncher.family.AgendaPerfisTv
-import br.paulo.tvlauncher.family.ModoHospede
-import br.paulo.tvlauncher.listen.TocandoAgoraTv
 import br.paulo.tvlauncher.settings.VigiaDesfazer
+import br.paulo.tvlauncher.home.preencherContinuar
+import br.paulo.tvlauncher.home.voltarAFrente
+import br.paulo.tvlauncher.home.sairDaFrente
+import br.paulo.tvlauncher.home.sairDeVista
+import br.paulo.tvlauncher.home.desmontar
+import br.paulo.tvlauncher.home.montarHome
+import br.paulo.tvlauncher.home.recriar
 
 private const val WRAP = ViewGroup.LayoutParams.WRAP_CONTENT
 private const val MATCH = ViewGroup.LayoutParams.MATCH_PARENT
@@ -197,52 +88,15 @@ class MainActivity : Activity() {
     internal val textoClaro = 0xFFE8EEEA.toInt()
     // O visual escolhido no menu do perfil (Tema.kt). Lido no onCreate; trocar de tema recria a tela.
     internal var tema = Tema.ESCURO
-    private var desviadaParaSegura = false   // modo de segurança: o onCreate parou cedo (nada foi montado)
-    internal var assinaturaFundo = ""   // "Meu fundo": arquivo|brilho|contraste quando a tela foi montada
-    internal var idiomaMontado = ""     // idioma em que a tela foi montada (locale está em configChanges: não recria sozinha)
-    internal var assinaturaLayout = ""  // ajustes da cruz, alto contraste e letra quando a tela foi montada (assinaturaDoLayout)
+    internal var desviadaParaSegura = false   // modo de segurança: o onCreate parou cedo (nada foi montado)
+    internal val aparencia = br.paulo.tvlauncher.home.HomeAppearanceState()   // ver HomeAppearanceState
     internal val fonteUi by lazy { Fontes.ui(this, tema) }
 
     internal var fundo: View? = null                 // o fundo vivo do tema (céu, pintura, mostrador)
-    @Volatile internal var pontoAtual: Localizacao.Ponto? = null
-    internal var ultimoCodigo = -1
-    internal var ultimoChovendo = false
-    internal var ultimoChuvaAgora = false   // chuva provável agora: só o ícone (o fundo segue a chuva de verdade)
-
-    internal lateinit var txtIcone: TextView   // so para o texto de reserva
-    internal lateinit var imgIcone: ImageView   // o icone do clima (imagem de assets/clima/)
-    internal lateinit var txtTemp: TextView
-    internal lateinit var txtChuva: TextView   // a linha informativa embaixo da temperatura: chuva prevista ou a condicao de agora
-    internal lateinit var linhaChuva: LinearLayout
-    // Chance de chuva curta na linha do clima (Paulo, 30/11/2026: "trocar o Chuva por um ícone de guarda-chuva e a
-    // porcentagem"): guarda-chuva + "61%". A frase inteira ("Chuva 61% em 3 h") segue em txtChuva, escondida, e é o que a
-    // Ilha mostra com o foco no clima (detalheDoFoco) e o que as outras cópias da linha leem.
-    internal lateinit var iconeChance: ImageView
-    internal lateinit var txtChance: TextView
-    /** Asas da barra única: a linha do clima só aparece na forma curta (guarda-chuva + %); a frase fica para a Ilha. */
-    internal var chuvaSoCurta = false
-    internal var ultimaChance = -1   // a última chance passada a mostrarChance
-    internal lateinit var txtMax: TextView   // "↑ 32°" ao lado da temperatura
-    internal lateinit var txtMin: TextView   // "↓ 18°"
-    internal lateinit var iconeEclipse: IconeEclipse   // sol parcialmente coberto pela lua, desenhado em codigo
-    // Lugar do clima trocado no painel (LocalClima.kt; o painel roda neste mesmo processo): busca o clima na hora.
-    // Campo (e não lambda solta): o SharedPreferences guarda o ouvinte por referência fraca.
-    private val ouvinteLocal = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, chave ->
-        if (chave == LocalClima.CHAVE_LAT || chave == LocalClima.CHAVE_LON) { ui.removeCallbacks(buscaPorLugar); ui.postDelayed(buscaPorLugar, 300) }
-    }
-    // Busca forçada: a tarefaClima só olha a idade do clima salvo (< 5 min = espera) e o buscarClima tem a trava de
-    // 2 min, e a cidade antiga ficava na tela até 5 min (caça r26, home_split-4). Os 300 ms juntam lat e lon.
-    private val buscaPorLugar = Runnable { if (!isDestroyed) { ultimaBuscaClimaMs = 0L; buscarClima() } }
-    /**
-     * Despertador ou timer criado ou apagado de fora (MCP, painel, celular) com a HOME na tela: a pílula só mudava na
-     * próxima volta à HOME (teste na Sala, 15/11/2026: alarme apagado e timer criado pelo MCP não apareciam).
-     */
-    private val ouvinteAlarmes = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
-        ui.post { runCatching { atualizarPilulaAlarme() } }
-    }
-    private val ouvinteTimer = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
-        ui.post { ui.removeCallbacks(tarefaTimer); ui.post(tarefaTimer) }
-    }
+    internal val climaEstado = br.paulo.tvlauncher.home.HomeWeatherState()   // ver HomeWeatherState
+    internal val climaViews = br.paulo.tvlauncher.home.HomeWeatherViews()   // ver HomeWeatherViews
+    /** As tarefas do clima (busca por lugar, ciclo do clima, eclipse e céu), ver HomeWeatherTasks. */
+    internal val tarefasClima = br.paulo.tvlauncher.home.HomeWeatherTasks(this)
     internal lateinit var fotoPerfil: ImageView        // a bolinha do perfil, no canto superior direito
     internal var bolinhaPerfil: View? = null            // o botão em volta da foto (o que recebe o foco)
     // Abriu o popup do perfil: ao voltar de uma tela aberta por ele (Configurações, Wi-Fi...), o foco volta para a bolinha,
@@ -251,73 +105,20 @@ class MainActivity : Activity() {
     // Passada na TV (12/11/2026): voltar da previsão (pílula do clima) ou do calendário (data) jogava o foco no 1º app ou no
     // último. Quem abriu uma tela pelo topo recebe o foco de volta, como a bolinha do perfil já fazia.
     internal var topoRaiz: View? = null
-    private var focoTopo: View? = null
+    internal var focoTopo: View? = null
     // HOME recomendada (06/11/2026): capa de quem está em foco e a linha "Continuar" embaixo dos apps.
     internal val capaPronta get() = ::capa.isInitialized
     internal lateinit var capa: CapaFoco
     internal lateinit var conteudo: FrameLayout          // tudo menos o fundo e a capa: sobe quando o foco vai para o Continuar
-    // Banner (ou cor) por pacote, lido uma vez e FORA da thread da tela (06/11: ler na hora do foco engasgava a HOME).
-    internal val capas = java.util.concurrent.ConcurrentHashMap<String, Pair<Bitmap?, IntArray>>()
-    // Arte do último filme e da última série no fundo (12/11/2026): endereço -> imagem, para não baixar/decodificar de novo
-    // a cada volta à HOME. E a ficha curta deles, para o destaque (lidas em preencherContinuar, fora da tela).
-    internal val arteAtalho = java.util.concurrent.ConcurrentHashMap<IconeApp.Tipo, Pair<String, Bitmap>>()
-    // Régua (`EXTRAS --es o leveza`, imagens.caches; refatoração G etapa 5, 02/12/2026): quanto cada mapa de imagens da HOME
-    // segura. O livro guarda esta tela numa referência fraca e as medidas não a capturam (usam o parâmetro): não prende a tela.
-    private fun mapasNaRegua() {
-        ImageLedger.registerCache("MainActivity.capas", this) { a -> ImageLedger.sizeOf(a.capas.values) }
-        ImageLedger.registerCache("MainActivity.iconeCruzApp", this) { a -> ImageLedger.sizeOf(a.iconeCruzApp.values) }
-        ImageLedger.registerCache("MainActivity.bannersTodos", this) { a -> ImageLedger.sizeOf(a.bannersTodos.values) }
-        ImageLedger.registerCache("MainActivity.arteAtalho", this) { a -> ImageLedger.sizeOf(a.arteAtalho.values) }
-        ImageLedger.registerCache("MainActivity.imagensPlugin", this) { a -> ImageLedger.sizeOf(a.imagensPlugin.values) }
-    }
-    @Volatile internal var fichaFilme: PlayerArmazem.FichaHome? = null
-    @Volatile internal var fichaSerie: PlayerArmazem.FichaHome? = null
-    @Volatile internal var posicoesHome: Map<String, Posicao> = emptyMap()
-    internal var capaPedida: String? = null   // o pacote cuja capa a tela espera (se o foco andar, a que chegar atrasada não aparece)
+    /** As capas, a arte do último filme/série e as fichas deles. Ver [br.paulo.tvlauncher.home.HomeCoverState]. */
+    internal val capasDaHome = br.paulo.tvlauncher.home.HomeCoverState()
     internal var instalados: List<Item> = emptyList()          // todos os apps de TV instalados (inclui os ocultos)
     internal var visiveis: List<Item> = emptyList()            // os que a cruz mostra, em ordem (HomeAppLoader.visible)
-    internal var iconeClima: String? = null        // icone que o CLIMA mandou na ultima busca (o eclipse so o substitui enquanto dura)
-    internal var ceuCoberto = false                // nuvens ou chuva (codigo > 2): o eclipse nao seria visto, entao fica o icone do clima
-    internal var eclipseAgora: Eclipse.Estado? = null   // null = nao ha eclipse neste minuto
 
-    // Tarefas que se repetem enquanto a tela está visível (e param em onPause, para não gastar rede à toa).
-    private val tarefaClima = object : Runnable {
-        override fun run() {
-            // Clima instantâneo (auditoria 10/11/2026): o salvo já está na tela (mostrarClimaSalvo, no onResume). Só busca
-            // se ele tem mais de CLIMA_A_CADA_MIN; senão espera o que falta. Antes buscava a cada volta à HOME.
-            val ciclo = Config.CLIMA_A_CADA_MIN * 60_000L
-            val idade = System.currentTimeMillis() - br.paulo.tvlauncher.weather.SavedWeather.savedAt(this@MainActivity)
-            // A linha salva vem pronta no idioma da busca: trocou o idioma, busca já (senão ficava no antigo até o ciclo).
-            // Trocou o lugar depois do clima salvo (com a HOME pausada o ouvinteLocal não ouve): busca já, sem a trava de
-            // 2 min (caça r29; a troca com a HOME na frente é o buscaPorLugar).
-            val lugarNovo = LocalClima.climaDeAntes(LocalClima.alteradoEm(this@MainActivity),
-                br.paulo.tvlauncher.weather.SavedWeather.savedAt(this@MainActivity))
-            if (idade in 0 until ciclo && !lugarNovo && br.paulo.tvlauncher.weather.SavedWeather.language(this@MainActivity) == idiomaAtual()) { ui.postDelayed(this, ciclo - idade); return }
-            if (lugarNovo) ultimaBuscaClimaMs = 0L
-            buscarClima()
-            ui.postDelayed(this, ciclo)
-        }
-    }
-    private val tarefaEclipse = object : Runnable {
-        override fun run() {
-            recalcularDiaNoite()
-            atualizarEclipse()
-            atualizarFundo()   // o céu e o mostrador andam com o relógio
-            ui.postDelayed(this, Config.ECLIPSE_A_CADA_SEG * 1000L)
-        }
-    }
-
-    // Portao de rede: no boot, a TV demora a conectar e o primeiro buscarClima() falha calado -> o widget ficaria
-    // ate 5 min mostrando nada/velho. Este observador dispara uma busca ASSIM QUE a rede sobe, se o clima estiver velho.
-    internal var vigiaRede: android.net.ConnectivityManager.NetworkCallback? = null
+    internal val semRede = br.paulo.tvlauncher.home.HomeOfflineState()   // ver HomeOfflineState
 
     // ---- Ideia 88 (14/11/2026): sem internet, a HOME diz em uma linha o que continua funcionando (SemInternet.kt).
-    internal lateinit var pilulaSemInternet: LinearLayout
-    internal val semInternetPronta get() = ::pilulaSemInternet.isInitialized
-    internal lateinit var txtSemInternet: TextView
-    internal var semInternetDesde = 0L
-    /** Sem internet confirmada (a pílula está à vista): na cruz, o que depende dela diz "Precisa de internet". */
-    internal var semInternetCruz = false
+    // A pílula e o texto moram em semRede (HomeOfflineState); a tarefa que reavalia fica aqui.
     internal val tarefaSemInternet = Runnable { avaliarSemInternet() }
 
     /** Uma pílula do topo vai sumir com o foco nela: o foco vai para a cruz (não pode ficar num texto invisível). */
@@ -340,266 +141,38 @@ class MainActivity : Activity() {
         retomarSeAbertoPeloIcone(intent)
         // Modo de segurança (degrau 2): a HOME caiu 3 vezes seguidas nesta versão -> HOME mínima no lugar desta.
         if (ModoSeguro.desviar(this)) { desviadaParaSegura = true; return }
-        // Elevação 2.11: só a organização (ordem, pilhas, ocultos); o resto que a HOME grava é estado da tela.
-        VigiaDesfazer.ligar(this, getString(R.string.desf_rot_organizar), setOf(DesfazerRegras.Categoria.ORGANIZACAO))
-        DesempenhoTv.criou()   // guarda de desempenho (12/11/2026): o 1º quadro depois disto dá o tempo de abertura
-        mapasNaRegua()
-        tema = Tema.atual(this)
-        assinaturaFundo = FundoMeuDados.assinatura(this) + "|" + WallpaperPlugins.escolhidoId(this)
-        idiomaMontado = idiomaAtual()
-        assinaturaLayout = assinaturaDoLayout()
-        br.paulo.tvlauncher.settings.Extras.ouvir(this, ouvinteAjuste)   // prévia ao vivo do Ajuste fino (FineTuneActivity)
-        br.paulo.tvlauncher.observer.StartupTrace.marcar("home_antes_da_tela")
-        setContentView(montarTela())
-        br.paulo.tvlauncher.observer.StartupTrace.marcar("home_tela_montada")
-        // Logo Sofaly ao ligar (18/11/2026): no boot, uma vez por processo, por cima da HOME já montada (SplashRules).
-        if (!splashBootDecidido) {
-            splashBootDecidido = true
-            if (SplashRules.onBoot(SplashOverlay.enabled(this), android.os.SystemClock.elapsedRealtime())) SplashOverlay.show(this)
-        }
-        window.decorView.viewTreeObserver.addOnGlobalFocusChangeListener { _, novo ->
-            if (novo != null && novo !== bolinhaPerfil) voltarAoPerfil = false
-        }
-        // Medição da HOME (EXTRAS home_pecas, 03/12/2026): desliga peças do desenho ou liga reduções para medir uma por vez
-        // na Sala. Antes de cada quadro, porque o foco troca a sombra dos cards sem novo layout. Com as listas vazias (o
-        // normal) o aplicar volta na hora, sem percorrer nada.
-        window.decorView.viewTreeObserver.addOnPreDrawListener { br.paulo.tvlauncher.home.HomeDrawDebug.aplicar(window.decorView); true }
-        val eu = java.lang.ref.WeakReference(this)   // fraca: a HOME recriada põe a dela, a velha não fica presa aqui
-        br.paulo.tvlauncher.home.HomeDrawDebug.aoMudar = { eu.get()?.let { a -> a.runOnUiThread { a.recriar("home_pecas") } } }
-        TesteHome.aplicar = aplicarTesteHome
-        aplicarTeste()
-        // Foco no topo (hora, pílulas, perfil): a capa fica com o último card em foco, para o meio da tela
-        // não ficar vazio (visto na Sala, 06/11); a legenda apaga (ver posicionarDestaque). Só o card "Ocultos" os apaga (ver mostrarCapa).
-        window.setBackgroundDrawable(null)   // a janela não pinta o fundo padrão do tema por baixo de tudo (ver montarTela)
-        Privilegio.religarAcessibilidade(this)   // religa o serviço de teclas do controle se o Android o desligou
-        Privilegio.vigiarDepuracaoSemFio(this)   // religa a Depuração sem fio sempre que o Android a desligar
-        PrivilegioDO.aplicar(this)   // Device Owner: fixa o nosso protetor e oculta apps substituidos (ver PrivilegioDO.kt)
-        PainelWeb.ajustar(this)   // painel no navegador: só abre a porta se estiver ligado e com PIN (ver PainelWeb.kt)
-        br.paulo.tvlauncher.relay.RelayTv.ajustar(this)   // relay: escuta os comandos de fora de casa (só com celular pareado)
-        HistoricoRede.iniciar(this)   // histórico de rede (ver HistoricoRede.kt); idempotente
-        AutoDesligar.iniciar(this)   // desligar sozinha depois de X min sem controle (ver AutoDesligar.kt)
-        AcordarComLg.iniciar(this)   // LG ligou pelo controle dela na entrada do Chromecast: acorda o Chromecast
-        if (Config.SHELL_PROPRIO_DIAG) ShellProprio.diagnosticar(this)   // MARCO 1 do shell proprio: loga chave + porta adb (ver ShellProprio.kt)
-        // Shell próprio: liga o vigia (Wi-Fi, 10 min) e roda a autocura se faltar alguma permissão (GuardiaoShizuku).
-        GuardiaoShizuku.vigiar(this)
-        GuardiaoShizuku.garantir(this, "launcher abriu")
-        BoasVindasActivity.talvezMostrar(this)   // 1ª abertura sem Device Owner: assistente (nunca na TV com DO)
-        VindoDoProjectivyActivity.talvezMostrar(this)   // Projectivy no aparelho: migração guiada, uma vez
-        br.paulo.tvlauncher.observer.StartupTrace.marcar("home_onCreate_fim")
+        montarHome()   // tudo o que a HOME liga e desenha ao ser criada (HomeCreate)
     }
 
     override fun onConfigurationChanged(novo: android.content.res.Configuration) {
         super.onConfigurationChanged(novo)
         // Idioma trocado com a HOME na frente: remonta já, sem esperar a próxima volta.
-        if (idiomaMontado.isNotEmpty() && idiomaAtual() != idiomaMontado) recriar("idioma_config")
+        if (aparencia.idiomaMontado.isNotEmpty() && idiomaAtual() != aparencia.idiomaMontado) recriar("idioma_config")
     }
 
     /** Quando a HOME saiu da frente (para a volta decidir onde pôr o foco). */
-    private var pausadaEm = 0L
-
-    /** O que, mudando em Configurações, faz a HOME se refazer ao voltar (cartões, cruz, alto contraste 16.3, letra). */
-    internal fun assinaturaDoLayout() = "${LayoutHome.iconesCruz(this)}|${LayoutHome.arteCruz(this)}|" +
-        "${AltoContraste.ligado(this)}|${TamanhoTexto.atual(this)}|${PacoteIcones.versao(this)}|${LayoutHome.iconesTrocados(this)}|" +
-        "${br.paulo.tvlauncher.settings.FontChoice.currentId(this)}|${br.paulo.tvlauncher.settings.ClockStyle.format(this)}|${br.paulo.tvlauncher.settings.ClockStyle.color(this)}|" +
-        "${br.paulo.tvlauncher.settings.CardStyle.assinatura(this)}|${br.paulo.tvlauncher.settings.BackgroundStyle.assinatura(this)}|" +
-        "${br.paulo.tvlauncher.home.AppChannels.mode(this)}|" +   // sem o ritmo da cruz: a barra única não o usa (03/12/2026)
-        "${br.paulo.tvlauncher.home.AllAppsLayout.mode(this)}|${br.paulo.tvlauncher.home.ContinueOption.on(this)}|" +
-        "${br.paulo.tvlauncher.home.WorldOptions.signature(this)}|" +
-        br.paulo.tvlauncher.home.StripHome.options(this).signature() + "|" + br.paulo.tvlauncher.home.StripBackground.choice(this)   // ajuste fino (21/11/2026); Continuar e só ícone (23/11)
+    internal var pausadaEm = 0L
 
     override fun onResume() {
         br.paulo.tvlauncher.observer.StartupTrace.marcar("home_onResume")
         super.onResume()
-        parada = false
-        // "Descansar a tela" (sons para dormir) com a HOME ainda fechada: o pedido chega no onCreate, não no
-        // onNewIntent; vale aqui, com a HOME já na frente (revisão de 01/12/2026).
-        if (intent?.getBooleanExtra(EXTRA_DESCANSAR, false) == true) {
-            intent.removeExtra(EXTRA_DESCANSAR); window.decorView.postDelayed({ if (!isFinishing) descansarAgora() }, 800)
-        }
-        // Troca que chegou com a HOME parada (#712): vale agora, com a HOME na frente e acesa.
-        recriarPendente?.let { m -> recriarPendente = null; recriar("pendente_$m"); if (recriando) return }
-        desligarPrevia()   // na frente de novo: o onResume abaixo já confere a aparência
-        homeNaFrente = true
-        // A fila da Ilha que chegou com outro app na frente: dita na volta, depois que a janela já está à vista (no
-        // próprio onResume o ViewRootImpl ainda pode estar parado e descartar o anúncio).
-        ui.postDelayed({ if (!isDestroyed && homeNaFrente) anunciarIlhaPendente() }, 600)
-        dimmer.resume()   // a home que vai escurecendo no lugar do descanso (28/11/2026)
-        ui.removeCallbacks(tarefaProgresso); ui.postDelayed(tarefaProgresso, ateAViradaDoMinuto())
-        // A HOME foi recriada (pouca memória) e o pedido de PIN de um app travado veio no Intent do onCreate.
-        br.paulo.tvlauncher.home.TravaCartaoTv.doIntent(intent)?.let { abrir(it) }
-        // "Abrir ao ligar" do menu do card é a escolha de "Ao ligar a TV" (StartupApp): quem abre é o BootReceiver e, ao
-        // acordar, o ouvinte do StartupApp (caça 03/12/2026: antes eram dois sistemas e este abria só no boot, após 1 s).
-        // #541: "Ajudar outras casas" aceito sob um texto mais velho já parou de mandar; pergunta de novo, uma vez, só com a
-        // HOME na frente (nunca por cima de quem está assistindo).
-        ui.postDelayed({ if (!isDestroyed && homeNaFrente) HelpOtherHomesActivity.reaskIfChanged(this) }, 2_000)
-        // O host guarda UMA view por widget: só depois da tela de edição (que cria as dela) a HOME recria as suas.
-        br.paulo.tvlauncher.home.PluginWidgetsTv.ouvir(this)
-        camadaWidgets?.let { if (br.paulo.tvlauncher.home.PluginWidgetsTv.editou) { br.paulo.tvlauncher.home.PluginWidgetsTv.editou = false; it.recriar() } else it.atualizar() }
-        recongelarPendentes()   // "congelar de novo ao voltar" (Todos os apps, 20/11/2026)
-        // Pen drive com apps foi tirado (AppStorage): diz quais sumiram até ele voltar.
-        AppStorage.ausentes(this).takeIf { it.isNotEmpty() }?.let { f ->
-            mostrarAviso(getString(R.string.st_sumiram, f.joinToString(", ")))
-        }
-        // Memória quase cheia e pen drive como memória da TV: a Sofy sugere o maior app para mover (1x por dia).
-        Fundo.rodar("StorageAdvice") {
-            val s = runCatching { StorageMode.sugestao(applicationContext) }.getOrNull() ?: return@rodar
-            runOnUiThread {
-                if (!isDestroyed) mostrarAviso(getString(R.string.st_sugestao, s.first,
-                    android.text.format.Formatter.formatShortFileSize(this, s.second)))
-            }
-        }
-        SonsCruz.naFrente = true
-        conferirDormirNaCruz()   // o timer de sono pode ter mudado no painel rápido
-        // A campainha entra na Ilha na hora e, se pedido no Ajuste fino, a câmera dela vira o fundo por 2 min.
-        CasaHA.aoTocarCampainha = { ui.post { if (ilhaPilula != null) atualizarIlha(); fundoDaCampainha() } }
-        if (ilhaPilula != null) {
-            ui.removeCallbacks(tarefaIlhaTique); ui.post(tarefaIlhaTique)
-            ui.removeCallbacks(tarefaIlhaGira); if (ilhaFila.size > 1) ui.postDelayed(tarefaIlhaGira, BarraIlha.RODIZIO_MS)
-        }
-        // A tela acendeu com a HOME ainda pausada (o Android retoma a HOME logo depois do SCREEN_ON): a logo entra agora.
-        if (splashPendenteAte > 0L) {
-            if (android.os.SystemClock.elapsedRealtime() <= splashPendenteAte) SplashOverlay.show(this)
-            splashPendenteAte = 0L
-        }
-        if (desviadaParaSegura) return
-        ModoSeguro.aoRetomarHome(this)   // 30 s de pé = a HOME firmou (zera a conta de quedas seguidas)
-        ModoHospede.talvezBoasVindas(this)   // modo hóspede: boas-vindas uma vez por estadia
-        ModoHospede.conferirSaida(this)      // e a saída que passou com a TV fora da tomada
-        MudarDeTv.abrirFilaSePendente(this)  // elevação 19.7: veio tudo de outra TV; a fila dos apps abre uma vez
-        // Agenda da família (degrau 2): a troca de perfil que passou com a TV desligada (o alarme não veio).
-        Fundo.rodar("agenda-perfis") {
-            if (AgendaPerfisTv.conferir(applicationContext)) runOnUiThread { if (!isDestroyed) { atualizarFotoPerfil(); reorganizar() } }
-        }
-        // O tema agora só troca na tela separada de Configurações do launcher (ConfigLauncherActivity), que não
-        // tem como chamar recreate() nesta Activity diretamente — então aqui a gente mesmo percebe a troca ao voltar.
-        if (Tema.atual(this) != tema) { recriar("tema"); return }
-        // Trocou o idioma (do sistema ou só do launcher): textos já montados (data, destaque) ficavam no antigo.
-        if (idiomaAtual() != idiomaMontado) { recriar("idioma"); return }
-        if ((tema == Tema.MEU || tema == Tema.PLUGIN) && FundoMeuDados.assinatura(this) + "|" + WallpaperPlugins.escolhidoId(this) != assinaturaFundo) { recriar("fundo"); return }   // outro arquivo/brilho/plugin
-        if (assinaturaDoLayout() != assinaturaLayout) { recriar("layout"); return }   // cartões, cruz, alto contraste (16.3) ou letra mudaram
-        // Modo simples (12/11/2026, ideia 10; desligado por padrão): a HOME vira a tela de cards grandes.
-        if (ModoSimples.ligado(this)) {
-            try { startActivity(Intent(this, ModoSimplesActivity::class.java)); return } catch (_: Exception) {}
-        }
-        DesempenhoTv.ligar(this)   // conta o tempo de cada quadro da HOME, numa thread própria (DesempenhoTv)
-        ligarMovimento()
-        preencherApps()
-        preencherContinuar()
-        reagendarAmbiente()
-        talvezPerguntarQuemVe()
-        // Foco na barra de cima ao sair: volta nela só se foi um passeio curto (Configurações, perfil). Depois de muito tempo
-        // fora (descanso de tela, um filme inteiro) quem volta quer o conteúdo: a cruz (Sala, 18/11/2026: acordou do
-        // descanso com o foco na bolinha do perfil, e a 1ª seta andava na barra).
-        if (focoTopo != null && pausadaEm > 0L && android.os.SystemClock.elapsedRealtime() - pausadaEm > FOCO_TOPO_VALE_MS) {
-            focoTopo = null
-            cruz?.requestFocus()
-        }
-        if (voltarAoPerfil) bolinhaPerfil?.requestFocus()
-        else if (focoTopo?.isShown == true) focoTopo?.requestFocus()
-        mostrarClimaSalvo()   // na hora, antes de qualquer rede
-        ui.post(tarefaClima)
-        ui.post(tarefaEclipse)
-        ui.post(tarefaTimer)
-        vigiaTocando.ligar()   // ideia 75: pílula Tocando agora, por aviso das sessões de mídia
-        atualizarPilulaAlarme()   // o alarme pode ter mudado na tela do despertador
-        atualizarPilulaVencimento()
-        atualizarPilulaJogo()
-        atualizarPilulaAniversario()
-        atualizarPilulasCartoes(buscar = true)
-        getSharedPreferences(Prefs.LAUNCHER, MODE_PRIVATE).registerOnSharedPreferenceChangeListener(ouvinteLocal)
-        getSharedPreferences(Prefs.DESPERTADOR, MODE_PRIVATE).registerOnSharedPreferenceChangeListener(ouvinteAlarmes)
-        getSharedPreferences(Prefs.TIMER, MODE_PRIVATE).registerOnSharedPreferenceChangeListener(ouvinteTimer)
-        vigiarRedeParaClima()   // busca o clima assim que a rede subir no boot, sem esperar o ciclo de 5 min
-        avaliarSemInternet()    // ideia 88
-        Privilegio.religarAcessibilidade(this)
-        Privilegio.religarDepuracaoSemFio(this)   // o Android pode ter desligado a Depuração sem fio no reinício
-        // Fora da thread da tela (13/11/2026): a foto da conta (AccountManager + arquivos) e os agendamentos do despertador
-        // e das rotinas (AlarmManager, PendingIntent) eram 5 a 7 chamadas ao sistema a cada volta à HOME, na mesma thread
-        // que atende o controle. A filaApps é uma thread só, então os agendamentos continuam um depois do outro.
-        filaApps.execute {
-            val foto = runCatching { avatarDaBolinha() }.getOrNull()   // a conta ativa ou uma foto pode ter mudado
-            if (foto != null) ui.post { if (!isDestroyed) fotoPerfil.setImageBitmap(foto) }
-            runCatching { Despertador.agendar(this) }   // garante o proximo alarme agendado
-            runCatching { Rotinas.agendar(this) }       // idem para as rotinas por horário
-            if (fichasHome == null || catsFicha == null) {   // frase do destaque dos apps (ideia 13): fora da tela
-                val json = runCatching { ComunidadeApps.fichasJuntas(this) }.getOrNull()   // ideia 70: APK + comunidade
-                fichasHome = runCatching { FrasesApps.ler(json ?: "{}") }.getOrDefault(emptyMap())
-                catsFicha = AppShelf.sheetCategories(json)   // AppShelf (20/11/2026): categoria da Play pela ficha
-            }
-            // O menu do segurar OK (HomeAllApps.menuAppCruz) pergunta o risco do app na thread da tela: a tabela das
-            // fichas (disco + JSON, uma vez por processo) já fica lida aqui.
-            runCatching { br.paulo.tvlauncher.panel.PainelFicha.aquecer(this) }
-            ComunidadeApps.talvezAtualizar(this)   // ideia 70: no máximo 1x por semana, numa thread
-        }
-        BackupAutomatico.talvezGravar(this)   // cópia diária das configurações (numa thread; no máximo 1x por dia)
-        // DNS fixo que parou de responder deixa a TV "sem internet": confere ao voltar à HOME (fora da thread; só testa
-        // a rede de verdade se o modo é fixo E a rede perdeu a validação — no caso normal custa quase nada).
-        rede.execute { Dns.voltarAoAutomaticoSeQuebrado(this) }
+        voltarAFrente()   // o resto da volta à HOME (HomeResumePause)
     }
 
     // ------------------------------------------------------------ prévia ao vivo (painel ao lado, 25/11/2026)
-    /**
-     * Com as Configurações no painel ao lado (ScreenStyle.PANEL) a HOME fica pausada mas à vista. Porquê: a proposta B
-     * pede que a pessoa veja a HOME mudar enquanto mexe na aparência. Como: entre o onPause e o onStop, a HOME ouve as
-     * mesmas preferências que o Desfazer vigia; se a aparência mudou (as mesmas assinaturas do onResume), ela se refaz
-     * ali mesmo. Atrás de uma tela opaca o onStop chega logo e desliga o ouvinte (nada roda à toa).
-     */
-    /** As do Desfazer e mais "extras", onde ficam as opções da barra única e os visuais prontos (só para a prévia). */
-    internal val PREFS_PREVIA = DesfazerRegras.PREFS_VIGIADAS + "extras"
-    internal var previaLigada = false
-    internal val tarefaPrevia = Runnable { if (previaLigada && !isFinishing && !isDestroyed && aparenciaMudou()) { descongelar(); recriar("previa") } }
-    internal val ouvintePrevia = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
-        ui.removeCallbacks(tarefaPrevia); ui.postDelayed(tarefaPrevia, PREVIA_ESPERA_MS)
-    }
-    /**
-     * HOME congelada atrás do painel (medido na Sala, 25/11/2026: parada, a HOME desenha ~31 quadros/s com as animações;
-     * com o vidro borrado por cima, o sistema refaz o borrão a cada quadro e 96% deles atrasavam). Como: uma foto exata da
-     * janela (PixelCopy, que pega até o vídeo de fundo numa TextureView) fica por cima e a HOME de verdade fica invisível,
-     * então nada se mexe atrás do vidro e o borrão é feito uma vez. A prévia continua: mudar a aparência refaz a HOME, que
-     * mostra a mudança e congela de novo. Com SurfaceView (camada à parte, fora da foto) não congela.
-     */
-    internal var congelada: ImageView? = null
-    internal val congelar = Runnable { congelarAtras() }
+    /** As tarefas e ouvintes da prévia ao vivo (painel ao lado e Ajuste fino), ver HomePreviewTasks. */
+    internal val tarefasPrevia = br.paulo.tvlauncher.home.HomePreviewTasks(this)
 
     override fun onPause() {
         super.onPause()
-        ligarPrevia()
-        homeNaFrente = false
-        dimmer.pause()
-        br.paulo.tvlauncher.home.PluginWidgetsTv.parar()
-        SonsCruz.naFrente = false
-        ui.removeCallbacks(tarefaIlhaTique); ui.removeCallbacks(tarefaIlhaGira); ui.removeCallbacks(tarefaProgresso)
-        CasaHA.aoTocarCampainha = null
-        ModoSeguro.aoPausarHome()
-        ui.removeCallbacks(tarefaAmbiente); ui.removeCallbacks(tarefaQuemVe)
-        sairAmbiente(animar = false)
-        if (desviadaParaSegura) return
-        // Os chips da ilha moram na gaveta (fora da barra de cima), mas contam como topo: a volta depois de muito tempo
-        // fora devolve o foco à cruz e a gaveta fecha (Revisão do #829).
-        focoTopo = currentFocus?.takeIf { f -> generateSequence(f.parent) { it.parent }.any { it === topoRaiz } || naGaveta(f) }
-        pausadaEm = android.os.SystemClock.elapsedRealtime()
-        DesempenhoTv.aoPesado = null
-        DesempenhoTv.desligar(this)
-        if (::capa.isInitialized) capa.parar()   // zoom da cena: não fica pedindo quadro com a HOME por trás de um app
-        ui.removeCallbacks(tarefaClima)
-        ui.removeCallbacks(buscaPorLugar)
-        ui.removeCallbacks(tarefaEclipse)
-        ui.removeCallbacks(tarefaTimer)
-        ui.removeCallbacks(tarefaTocando)
-        vigiaTocando.desligar()
-        getSharedPreferences(Prefs.LAUNCHER, MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(ouvinteLocal)
-        getSharedPreferences(Prefs.DESPERTADOR, MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(ouvinteAlarmes)
-        getSharedPreferences(Prefs.TIMER, MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(ouvinteTimer)
-        pararVigiaRede()
-        ui.removeCallbacks(tarefaSemInternet)
-        menuAberto?.dismiss()
+        sairDaFrente()   // o par do voltarAFrente (HomeResumePause)
     }
 
     /** HOME escondida e memória apertada: solta as capas dos apps (são refeitas na volta, fora da thread da tela). */
     override fun onTrimMemory(level: Int) {
         super.onTrimMemory(level)
         // Banners da lista de apps e ícones prontos também soltam (caça 02/12): só cresciam, um por app já visto.
-        if (Memoria.soltarCapasDaHome(level, hasWindowFocus())) { capas.clear(); arteAtalho.clear(); bannersTodos.clear(); iconeCruzApp.clear() }
+        if (Memoria.soltarCapasDaHome(level, hasWindowFocus())) { capasDaHome.porPacote.clear(); capasDaHome.arteAtalho.clear(); bannersTodos.clear(); iconesDaCruz.bitmapApp.clear() }
     }
 
     /**
@@ -610,62 +183,28 @@ class MainActivity : Activity() {
      * recreate() uma vez só: duas seguidas (prévia do Ajuste fino + volta à HOME) enfileiram dois relaunch locais e o
      * segundo derruba o app em removeViewImmediate (IllegalArgumentException "not attached", Sala v471041, 23/11/2026).
      */
-    private var recriando = false
+    internal var recriando = false
     /**
      * Só recria a HOME vista e acesa (#712, 29/11/2026). Na Sala, às 7:21, a HOME foi recriada duas vezes em 5 s sem estar na
      * frente (só "started", tela acendendo) e caiu em removeViewImmediate no relaunch seguinte, que veio no meio de um
      * onResume. Agora: parada ou com a tela apagada, a troca fica guardada e vale no próximo onResume; na frente, o
      * recreate vai num post, depois que o onResume terminou e a janela já entrou. O motivo vai ao log e à trilha de telas.
      */
-    private var recriarPendente: String? = null
-    private var parada = false
-    internal fun recriar(motivo: String) {
-        if (recriando || isFinishing || isDestroyed) return
-        val acesa = runCatching { getSystemService(android.os.PowerManager::class.java)?.isInteractive }.getOrNull() != false
-        if (!SafeRecreate.homeAgora(parada, acesa)) {
-            if (recriarPendente == null) android.util.Log.i("TvLauncher.Home", "recriar adiado ($motivo): HOME parada ou tela apagada")
-            recriarPendente = motivo
-            return
-        }
-        recriando = true
-        android.util.Log.i("TvLauncher.Home", "recriar: $motivo")
-        br.paulo.tvlauncher.observer.ScreenTrail.marcar("recriar_$motivo", "MainActivity")
-        ui.post { if (!isFinishing && !isDestroyed) recreateOnce() }
-    }
-
-    private val refazerAjuste = Runnable { if (!isDestroyed && assinaturaDoLayout() != assinaturaLayout) recriar("ajuste") }
-    private val ouvinteAjuste = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
-        window?.decorView?.let { it.removeCallbacks(refazerAjuste); it.postDelayed(refazerAjuste, 120) }
-    }
-
+    internal var recriarPendente: String? = null
+    internal var parada = false
     override fun onStop() {
         super.onStop()
-        parada = true
-        desligarPrevia()   // coberta por uma tela opaca: a prévia não serve, o onResume confere na volta
-        // Escondidos liberados pelo PIN trancam ao sair da HOME (no onStop, não no onPause: a caixa do PIN não tranca) (caça 02/12/2026).
-        trancarEscondidos()
-        // HOME fora da tela: o aviso UI_HIDDEN que o Android nunca manda a este processo (GpuTrim, etapa 4b da G).
-        if (!isChangingConfigurations) br.paulo.tvlauncher.home.GpuTrim.soltar(Memoria.GPU_HOME_ESCONDIDA, "home parada")
+        sairDeVista()   // HOME coberta por outra tela (HomeStopDestroy)
     }
 
+    /** Ouvintes do observador da janela, soltos no onDestroy: a janela sobrevive ao recreate() (WindowListeners). */
+    internal val ouvintesJanela = br.paulo.tvlauncher.home.WindowListeners { window?.decorView }
+
     /** O gancho do adb (TesteHome). Guardado para soltar no onDestroy: senão segura a HOME destruída na memória (#560). */
-    private val aplicarTesteHome: () -> Unit = { ui.post { if (!isDestroyed) aplicarTeste() } }
+    internal val aplicarTesteHome: () -> Unit = { ui.post { if (!isDestroyed) aplicarTeste() } }
 
     override fun onDestroy() {
-        if (TesteHome.aplicar === aplicarTesteHome) TesteHome.aplicar = null
-        br.paulo.tvlauncher.home.PluginWidgetsTv.esquecer()
-        desligarPrevia()
-        br.paulo.tvlauncher.settings.Extras.parar(this, ouvinteAjuste)
-        br.paulo.tvlauncher.settings.BackgroundStyle.proximoFundo = null
-        vigiaTela?.let { runCatching { unregisterReceiver(it) } }; vigiaTela = null
-        rede.shutdownNow()
-        ui.removeCallbacks(tarefaTocando)   // a pílula Tocando agora não confere mais nada numa Activity morta
-        // Cada recriar() deixa uma Activity velha: o que ainda esperava na fila dela (encolher a dica da ilha, prévia do tema,
-        // congelar atrás, religar a ilha) não pode rodar nem segurá-la na memória depois de morta.
-        ui.removeCallbacksAndMessages(null)
-        // Cada recriar() (troca de tema) cria uma Activity nova com a sua própria fila: sem isto a thread "Apps"
-        // da Activity velha ficava viva para sempre. shutdown (não Now): deixa terminar uma carga em curso.
-        filaApps.shutdown()
+        desmontar()   // solta tudo o que a HOME ligou (HomeStopDestroy)
         super.onDestroy()
     }
 
@@ -673,20 +212,7 @@ class MainActivity : Activity() {
     override fun onNewIntent(intent: Intent?) {
         super.onNewIntent(intent)
         retomarSeAbertoPeloIcone(intent)
-        // App travado por PIN aberto por outro caminho (busca, botão do controle, modo simples): pede o PIN aqui.
-        br.paulo.tvlauncher.home.TravaCartaoTv.doIntent(intent)?.let { abrir(it); return }
-        // "Descansar a tela" do ruído para dormir (Rádio, no :player): protetor de tela agora, o som segue.
-        if (intent?.getBooleanExtra(EXTRA_DESCANSAR, false) == true) { intent.removeExtra(EXTRA_DESCANSAR); descansarAgora(); return }
-        if (intent?.hasCategory(Intent.CATEGORY_HOME) == true) {
-            sairAmbiente(animar = false)
-            dimmer.acordarPedido()   // HOME desfaz o "Descansar a tela" pedido (a tecla vem pela acessibilidade)
-            focoTopo = null
-            voltarAoPerfil = false   // HOME de novo depois de bolinha > Configurações: o foco vai ao 1º app (home-12)
-            // Cruz: HOME vai para Assistir; HOME de novo, para a TV (CruzLogica). Fecha o "Todos os apps".
-            // Só o 2º passo (Assistir -> TV) com a HOME já na frente. Voltando de um app, o foco vai ao item que o abriu
-            // (HomeCruz.voltarDoApp; dono, 18/11/2026: "deveria voltar no último app aberto").
-            cruz?.let { c -> if (todosAbertos) fecharTodos(); if (homeNaFrente) c.home() else c.voltarDoApp(); c.requestFocus() }
-        }
+        pedidoDoIntent(intent)   // PIN, "Descansar a tela" e HOME de novo (HomeIntents)
     }
 
     // Uma tela inicial não "fecha" com o botão Voltar.
@@ -697,116 +223,26 @@ class MainActivity : Activity() {
 
     /** Passa ao fundo vivo a hora, o lugar e o clima de agora (ver Fundos.kt). */
     internal fun atualizarFundo() {
-        val p = pontoAtual
+        val p = climaEstado.pontoAtual
         // Antes da primeira busca, o lugar salvo com o clima (como recalcularDiaNoite): sem ele o fundo calculava o sol
         // em 0°/0° e "Com o tempo" trocava para a Noite numa tarde de sol (revisão do #825).
         val (lat, lon) = if (p != null) p.lat to p.lon else br.paulo.tvlauncher.weather.SavedWeather.place(this)
-        (fundo as? FundoVivo)?.atualizar(EstadoCeu(System.currentTimeMillis(), lat, lon, ultimoCodigo, ultimoChovendo))
+        (fundo as? FundoVivo)?.atualizar(EstadoCeu(System.currentTimeMillis(), lat, lon, climaEstado.ultimoCodigo, climaEstado.ultimoChovendo))
     }
 
-    internal lateinit var txtAlarme: TextView          // "⏰ amanhã 6:30" na pílula do despertador
-    internal lateinit var pilulaAlarme: LinearLayout
-    @Volatile internal var gravandoTv: String? = null   // "Globo até 22:05" enquanto grava (Gravacoes.resumoParaHome)
-    internal var ultimoTvEm = 0L
-    /** Cartões que os outros apps publicam (AppChannels), lidos com o Continuar; e a vitrine da proposta B. */
-    @Volatile internal var cartoesApps: List<br.paulo.tvlauncher.home.AppChannels.Card> = emptyList()
-    internal var vitrine: br.paulo.tvlauncher.home.AppShowcase? = null
-    internal var ultimoTv: PlayerArmazem.Ultimo? = null   // último canal + programas (lido no onResume, em preencherContinuar)
-    internal lateinit var txtTimer: TextView   // "4:32" na pílula do timer enquanto um timer corre (ver Timer.kt)
-    internal lateinit var pilulaTimer: LinearLayout
+    internal val pilulas = br.paulo.tvlauncher.home.HomePillViews()   // as pílulas do topo, ver HomePillViews
+    internal val extrasCruz = br.paulo.tvlauncher.home.HomeCrossExtras()   // gravando, jogo do time, guia e último jogo, ver HomeCrossExtras
+    /** Cartões dos apps, vitrine, widgets e cartões dos plugins (o que outros apps põem na HOME), ver HomeOutsideCards. */
+    internal val deFora = br.paulo.tvlauncher.home.HomeOutsideCards()
 
-    /** Atualiza o "⏱ 4:32" a cada segundo enquanto a HOME está na frente e há timer; some quando não há. */
-    internal val tarefaTimer = object : Runnable {
-        override fun run() {
-            val t = Timer.pilula(this@MainActivity)   // o próximo timer, "+N" e o cronômetro (ideia 31)
-            if (t == null) {
-                if (pilulaTimer.hasFocus()) focoPadrao()   // o foco não pode ficar num texto invisível
-                pilulaTimer.visibility = View.GONE
-                atualizarAvisos()
-                return
-            }
-            txtTimer.text = t
-            // Com as asas o texto fica escondido (só o ícone): o leitor de tela lê o tempo por aqui (Revisão, v481261:
-            // ficava "1:00:00 · teste" parado).
-            pilulaTimer.contentDescription = t
-            pilulaTimer.visibility = View.VISIBLE
-            atualizarAvisos()
-            // Na volta do segundo: o texto anda junto com o relógio, sem pular números.
-            ui.postDelayed(this, 1000 - (System.currentTimeMillis() % 1000) + 20)
-        }
-    }
+    /** As tarefas e ouvintes das pílulas do topo (timer, despertador e Tocando agora), ver HomePillTasks. */
+    internal val tarefasPilulas = br.paulo.tvlauncher.home.HomePillTasks(this)
 
-    internal var ultimaTemp: Int? = null   // a temperatura mostrada no topo (para a linha "Hoje" da previsao bater com ela)
 
-    /** ▲ que saiu da cruz para a barra (Ilha); se ele for SEGURADO, abre a Central em vez de ficar na barra. */
-    internal var ilhaCimaDaCruz = false
-    internal var ilhaCentralAberta = false
 
     // ---------------------------------------------------------------- apps, pilhas e ocultos
 
     /** pacote -> (APK|activity, Item). Vive enquanto o processo da HOME viver (sobrevive à troca de tema). */
-    companion object {
-        /** De quanto em quanto a barra de progresso da barra única anda (a TV ao vivo). */
-        const val PROGRESSO_MS = 60_000L
-        /**
-         * Até a próxima virada do minuto do relógio, mais 200 ms de folga: o tique da barra anda junto com a hora da tela
-         * (Revisão na Sala, 01/12/2026: com 60 s contados do onResume, "falta 1 min" ainda aparecia com o relógio já na hora seguinte).
-         */
-        fun ateAViradaDoMinuto(agora: Long = System.currentTimeMillis()): Long = PROGRESSO_MS - agora % PROGRESSO_MS + 200
-        /** Quanto tempo a câmera da campainha fica no fundo da tela inicial (fundoDaCampainha). */
-        const val CAMPAINHA_FUNDO_MS = 120_000L
-        @Volatile var homeFriaMedida = false   // placar (elevação 2.1): a HOME "fria" é medida uma vez por processo
-        /** A abertura com a logo do boot já foi decidida neste processo (recriar a HOME não mostra de novo). */
-        @Volatile var splashBootDecidido = false
-        /** Último veredito de [ultimoLiberado] (#554): chave (canal + arquivos do player) -> pode aparecer. */
-        @Volatile internal var liberadoMemo: Pair<String, Boolean>? = null
-        // Concorrente: cada MainActivity tem a sua filaApps, e depois de um recriar() a fila da velha ainda termina a
-        // carga em curso enquanto a da nova já lê/grava aqui (caçada 27/11/2026).
-        internal val cacheApps get() = HomeAppLoader.cache   // HomeAppLoader (HOME passo 1 da G)
-        /** Apps cujo ícone veio de um pacote de ícones (ou foi trocado à mão): no modo banner da cruz, o ícone vence o banner. */
-        val iconeDePacote: MutableSet<String> get() = HomeAppLoader.fromIconPack
-        // Topo C3 (12/11/2026): cápsulas de 52 dp em 24 (até 76). Ordem pedida pelo dono (12/11 tarde): nome do card em foco
-        // (36 sp) e a descrição na mesma linha em 222 (até ~266), "ASSISTIR" em 290 e os cards (do tamanho dos apps) em 316
-        // (até 379), "APPS" em 397 e os apps em 429 (até 492): embaixo sobra a mesma margem das laterais (48 dp).
-        const val TOPO_PALCO = 28          // onde começa a barra do topo (estilo Google TV, 12/11/2026)
-        const val ILHA_VERMELHO = 0xFFFF5A4F.toInt()   // ponto e "gravando" da Ilha (alerta)
-        const val ILHA_PONTO_CALMO = 0x99FFF3E6.toInt()   // ponto da Ilha sem nada a avisar: branco apagado (laranja = foco)
-        const val ILHA_TEXTO_MAX = 240     // texto do evento na pílula da Ilha (a pílula não chega no canto)
-        const val ALTURA_TOPO = 48         // altura das cápsulas (pílulas de 32 dp com 8 de folga em cima e embaixo)
-        const val PREFS_CRUZ_APPS = "cruz_apps"   // aberturas por app (meia-vida 7 dias) e fixados no topo de Aplicativos
-        const val PREFS_CRUZ = "cruz"   // cruz: o último item escolhido em cada categoria (id da categoria -> id do item)
-        const val CONTINUAR_MAX = 9          // itens do Continuar da cruz (o 10º seria o "Dormir em 30 min")
-        /** Foco na barra de cima vale por isto fora da HOME; depois, a volta cai na cruz. */
-        const val FOCO_TOPO_VALE_MS = 5 * 60_000L
-        /** Prévia ao vivo: espera as gravações de uma opção terminarem antes de refazer a HOME. */
-        const val PREVIA_ESPERA_MS = 350L
-        /** Quanto a HOME pausada e à vista anima antes de congelar atrás do painel (o painel entra em 250 ms). */
-        const val CONGELAR_APOS_MS = 600L
-        /** Prefs "cruz": o último item aberto na cruz ("categoria|item") e quando; vale [ULTIMO_ABERTO_VALE_MS] na HOME refeita. */
-        const val ULTIMO_ABERTO = "ultimo_aberto"
-        const val ULTIMO_ABERTO_EM = "ultimo_aberto_em"
-        const val ULTIMO_ABERTO_VALE_MS = 6L * 3600 * 1000
-        const val MIDIA_NO_CONTINUAR = 4     // apps de mídia (MidiaRecente) no Continuar
-        const val JOGOS_NO_CONTINUAR = 3     // jogos recentes no Continuar
-        const val LARGURA_ARTE = 640   // px da arte de filme/série no fundo (ver carregarArte)
-        /** Frase curta embaixo do nome de cada app da HOME. Pacote novo na TV: acrescentar aqui (e nas strings). */
-        val DESCRICAO_APPS = mapOf(
-            "com.google.android.youtube.tv" to R.string.app_sub_youtube,
-            "com.netflix.ninja" to R.string.app_sub_netflix,
-            "com.amazon.amazonvideo.livingroom" to R.string.app_sub_prime,
-            "com.wbd.stream" to R.string.app_sub_max,
-            "com.android.vending" to R.string.app_sub_play_store,
-            "com.google.android.play.games" to R.string.app_sub_play_games,
-            "com.google.android.videos" to R.string.app_sub_google_tv,
-            "com.android.tv.settings" to R.string.app_sub_config,
-        )
-        /** As fichas de fichas-apps.json para a frase do destaque (ideia 13). Lidas uma vez, na filaApps; null até lá. */
-        @Volatile var fichasHome: Map<String, FrasesApps.Ficha>? = null
-        const val CARTAO_TRANCA = "aa:lock"            // o cartão "N escondidos · PIN" (nenhum pacote tem esse nome)
-        val COR_CONGELADOS: Int get() = Estilo.TEXTO_2   // neutro (era azul-gelo; 27/11/2026 só a paleta)
-        const val COR_ESCONDIDOS = 0xFF9A9AA6.toInt()  // neutro: não é mundo nenhum
-        const val DIAS_PARADO = 60                      // dica do Observador: sem abrir há 60 dias
-    }
 
     /** Categoria que o app declara (-1 = nenhuma): HomeAppLoader guarda (home-9). */
     internal fun categoria(pacote: String): Int = HomeAppLoader.category(this, pacote)
@@ -815,96 +251,28 @@ class MainActivity : Activity() {
     @Volatile internal var assinaturaDisco: String? = null
 
     internal val filaApps = java.util.concurrent.Executors.newSingleThreadExecutor { r -> Thread(r, "Apps") }
+    /**
+     * Fila própria do Continuar ([preencherContinuar]): na fila dos apps ele esperava a lista inteira carregar, e a cruz só
+     * ganha rótulo (e voz) depois do Continuar lido (boot na Sala, 11/12/2026: 1º rótulo 3,9 s depois do 1º foco).
+     */
+    internal val filaContinuar = java.util.concurrent.Executors.newSingleThreadExecutor { r -> Thread(r, "Continuar") }
     /** pacote -> último uso (ms), lido por preencherApps na filaApps. Só lido/escrito na thread da tela. */
     internal var ultimoUso: Map<String, Long> = emptyMap()
 
     // ---------------------------------------------------------------- HOME recomendada: capa do foco e Continuar
 
-    internal lateinit var pilulaVencimento: LinearLayout
-    internal lateinit var avisos: LinearLayout   // 2ª cápsula do topo: despertador, timer e lista vencendo
 
-    internal lateinit var txtVencimento: TextView
-
-    internal lateinit var txtJogo: TextView
-    // Cartões próprios da tela inicial (HomeCards, 18/11/2026)
-    internal lateinit var pilulaCotacao: LinearLayout
-    internal lateinit var txtCotacao: TextView
-    internal lateinit var pilulaLembreteCasa: LinearLayout
-    internal lateinit var txtLembreteCasa: TextView
-    internal lateinit var pilulaContagem: LinearLayout
-    /** Cartões tirados da barra aberta por falta de espaço (ver o ajuste da esquerda); a Ilha ainda os mostra. */
-    internal val cortadas = mutableSetOf<View>()
-    internal lateinit var txtContagem: TextView
-    internal lateinit var pilulaServico: LinearLayout
-    internal lateinit var txtServico: TextView
-    /** Próximo jogo do "Meu time" para a linha do item TV da cruz (HomeCards, chave CARTAO_PLACAR). */
-    @Volatile internal var jogoCruz: String? = null
-
-    internal lateinit var pilulaAniversario: LinearLayout
-    internal lateinit var txtAniversario: TextView
-    internal lateinit var pilulaJogo: LinearLayout
 
     // ---- Tocando agora (ideia 75)
-    internal val capsulaPronta get() = ::capsulaTocando.isInitialized
-    internal lateinit var capsulaTocando: LinearLayout
-    internal lateinit var pilulaTocando: LinearLayout
-    internal lateinit var capaTocando: ImageView
-    internal lateinit var barrasTocando: BarrasSom
-    internal lateinit var txtTocandoTitulo: TextView
-    internal lateinit var txtTocandoSub: TextView
-    internal var pacoteTocando: String? = null
-    internal var tocandoNosso = false   // a pílula é a nossa rádio (OuvirServico), não outro app
-    internal var tipoNosso = ""          // "radio" ou "podcast"
-    internal var capaTocandoDe: String? = null   // pacote + título da capa na tela (não redesenha a mesma)
-    private val vigiaTocando by lazy { TocandoAgoraTv.Vigia(this) { ui.removeCallbacks(tarefaTocando); ui.post(tarefaTocando) } }
+    internal val tocando = br.paulo.tvlauncher.home.HomeNowPlayingState()   // ver HomeNowPlayingState
 
-    /** Lê o que toca fora da thread da tela e mostra ou esconde a pílula. Pausada e visível: confere de novo em 1 min. */
-    internal val tarefaTocando = Runnable {
-        // Só com a HOME na frente (o vigia religa no onResume): a volta de 1 min seguia com a HOME por trás de um app e,
-        // depois do onDestroy, o execute() na fila fechada derrubava o processo (caça r26, home_split-2).
-        if (isDestroyed || !homeNaFrente) return@Runnable
-        filaApps.execute {
-            val p = runCatching { TocandoAgoraTv.paraHome(this) }.getOrNull()
-            val icone = if (p != null && p.capa == null) runCatching { Images.systemIcon("MainActivity", packageManager, p.pacote) }.getOrNull() else null
-            ui.post { if (!isDestroyed) mostrarTocando(p, icone) }
-        }
-    }
-
-    /** O que o NOSSO som toca agora (tipo "radio"/"podcast" -> título): a linha de baixo de Rádio/Podcasts na cruz diz. */
-    internal var ouvindoCruz: Pair<String, String>? = null
-
-    private fun aplicarTeste() {
+    internal fun aplicarTeste() {
         capa.visibility = if (TesteHome.capa) View.VISIBLE else View.GONE
         fundo?.visibility = if (TesteHome.fundo) View.VISIBLE else View.INVISIBLE
         capa.setLayerType(if (TesteHome.capaCamada) View.LAYER_TYPE_HARDWARE else View.LAYER_TYPE_NONE, null)
     }
 
-    @Volatile internal var guiaPedidoEm = 0L
-    @Volatile internal var guiaIdAchado: Pair<String, String>? = null   // canal -> guiaId (só para ultimo.json antigo)
 
-    /** Cartões dos plugins permitidos (PluginsTv), da última leitura na filaApps. */
-    /** A camada dos widgets de outros apps na HOME (PluginWidgetsTv.Camada). */
-    internal var camadaWidgets: br.paulo.tvlauncher.home.PluginWidgetsTv.Camada? = null
-    @Volatile internal var cartoesPlugin: List<PluginCartao.Cartao> = emptyList()
-    /** Imagens dos cartões de plugin (v2), por "pacote|uri". Trocadas junto com [cartoesPlugin]. */
-    @Volatile internal var imagensPlugin: Map<String, Drawable> = emptyMap()
-
-    /** Quantos apps de jogo a TV tem (lido em preencherApps, fora da tela). */
-    @Volatile internal var jogosNaTv = 0
-    /** pacote e nome do jogo usado por último (UsageStats), ou null. Lido em preencherApps. */
-    @Volatile internal var ultimoJogo: Pair<String, String>? = null
-
-    /** Linha de baixo do item "Sofá": a turma do Discord (última vista na tela Jogos) ou os controles ligados. */
-    internal fun resumoSofa(): String {
-        val t = (TurmaDiscordTv.guardado(this) as? TurmaDiscordTv.Estado.Pronta)?.turma
-        if (t != null) {
-            val sala = t.salas.firstOrNull()
-            return if (sala != null) getString(R.string.cruz_sofa_voz, sala.membros.size, sala.nome)
-                else listOf(t.servidor, getString(R.string.turma_online, t.online)).filter { it.isNotEmpty() }.joinToString(" · ")
-        }
-        val controles = runCatching { JogosTv.controles().size }.getOrDefault(0)
-        return if (controles > 0) resources.getQuantityString(R.plurals.jogos_controles, controles, controles) else getString(R.string.cruz_sofa_sub)
-    }
 
     /** true até o 1º desenho do Continuar nesta abertura da HOME (ver desenharContinuar). */
     internal var focoInicialNaTv = true
@@ -931,25 +299,10 @@ class MainActivity : Activity() {
             // O jeito do descanso escolhido (ilha, AC2 de padrão) também na home que escurece, que é o descanso de verdade.
             ilha = { br.paulo.tvlauncher.screensaver.SleepingHome(this).let { s -> s.montarIlhaSobreHome()?.let { it to { s.soltar() } } } })
     }
-    internal var cruzTemTv = false
-    internal var cruzTemVod = false
-    /** Modo infantil (lido fora da tela no preencherContinuar): o card da TV ao vivo oficial some (caça 02/12/2026). */
-    @Volatile internal var cruzInfantil = false
-    /** A 1ª leitura do player chegou (sem ela a cruz montaria sem a TV e pularia de lugar logo depois). */
-    internal var cruzContinuarLido = false
-    internal val estiloCruz by lazy { LayoutHome.iconesCruz(this) }
-    /** Um desenho por lugar (id): a mesma instância volta a cada atualização (HomeCruz só troca o que mudou). */
-    internal val iconesCruz = HashMap<String, android.graphics.drawable.Drawable>()
-    /** Cópia do ícone de um app para a cruz: um Drawable não pode estar em duas views (o card da grade usa o original). */
-    internal val iconesAppCruz = java.util.WeakHashMap<Item, android.graphics.drawable.Drawable>()
-
-    /** Os tipos com desenho trocado à mão (Trocar ícone): vencem o conjunto de Aparência. */
-    internal val iconesTrocados by lazy { LayoutHome.iconesTrocados(this) }
-
-    /** Como os apps aparecem na cruz (LayoutHome.IconeAppCruz), lido uma vez por abertura da HOME. */
-    internal val estiloAppCruz by lazy { LayoutHome.iconeAppCruz(this) }
-    /** Ícone de cada app no estilo da cruz, feito na fila dos apps (fora da tela): pacote -> (estilo, bitmap). */
-    internal val iconeCruzApp = java.util.concurrent.ConcurrentHashMap<String, Pair<LayoutHome.IconeAppCruz, Bitmap>>()
+    /** O que o Continuar da cruz leu (TV, VOD, rádio, podcast, mídia). Ver [br.paulo.tvlauncher.home.HomeCrossContinue]. */
+    internal val continuarCruz = br.paulo.tvlauncher.home.HomeCrossContinue()
+    /** Os ícones da cruz já feitos (conjunto, por lugar, por app). Ver [br.paulo.tvlauncher.home.HomeCrossIconCache]. */
+    internal val iconesDaCruz = br.paulo.tvlauncher.home.HomeCrossIconCache(this)
 
     // ------------------------------------------------------------------ barra de cima e arte do item, na cruz
 
@@ -957,141 +310,26 @@ class MainActivity : Activity() {
 
     // ------------------------------------------------------------------ barra Ilha (A+B+D, 18/11/2026; ver BarraIlha)
 
-    internal var ilhaPilula: LinearLayout? = null
-    internal var ilhaExtra: LinearLayout? = null
-    internal var ilhaIcone: ImageView? = null
-    internal var ilhaBarras: BarrasSom? = null
-    internal var ilhaTexto: TextView? = null
-    internal var ilhaTemp: TextView? = null
-    internal var ilhaVeu: View? = null
-    internal var ilhaEvento: BarraIlha.Evento? = null
-    internal var ilhaFila: List<BarraIlha.Evento> = emptyList()
-    /** A última fila da Ilha dita ao leitor de tela ([anunciarIlha]); null = fila vazia. */
-    internal var ilhaAnunciada: String? = null
-    internal var ilhaPasso = 0
-    internal var ilhaPontoView: View? = null
-    // Ilha com as asas só de ícones (barra única, 30/11/2026): o grupo do evento e o detalhe do item em foco.
-    internal var ilhaEventoGrupo: View? = null
-    internal var ilhaNaFaixa = false        // foco na faixa de cima: a ilha mostra o detalhe do foco
-    internal var ilhaSemEvento = false      // nada a dizer (sem evento, ponto calmo): a ilha fica só com a hora
-    internal var ilhaFocoFio: View? = null
-    internal var ilhaFocoTexto: TextView? = null
-    internal var ilhaTrilho: LinearLayout? = null
-    internal var ilhaContador: TextView? = null
-    internal var ilhaHora: TextView? = null
-    /** Lidos a cada minuto fora da thread da tela ([tarefaIlhaTique]): (texto, quando começa). */
-    @Volatile internal var ilhaLembrete: Pair<String, Long>? = null
-    @Volatile internal var ilhaAgenda: Pair<String, Long>? = null
-    /** UV muito alto agora (SunAlert) e quando o clima o mediu; a Ilha ignora depois de 90 min. */
-    @Volatile internal var ilhaUv: Pair<Int, Long>? = null
-    @Volatile internal var ilhaCeu: Pair<String, br.paulo.tvlauncher.weather.NightSky.Kind>? = null
-    /** Recado da Sofy na Ilha e o resumo da manhã dela (lidos fora da tela em [lerFontesIlha]). */
-    @Volatile internal var ilhaSofy: br.paulo.tvlauncher.observer.SofyTv.IslandLine? = null
-    /** Recado não lido do mural para a Ilha (Brainstorm item 10). */
-    @Volatile internal var ilhaRecado: String? = null
-    /** Retrospectiva da semana para a Ilha (SleepingIsland.resumo, lido em [lerFontesIlha]; o ano só no descanso). */
-    @Volatile internal var ilhaResumo: String? = null
-    @Volatile internal var ilhaSofyManha: br.paulo.tvlauncher.observer.SofyTv.IslandLine? = null
-    @Volatile internal var ilhaIndicadores: Set<BarraIlha.Indicador> = emptySet()
-    internal var ilhaTrilhoMostrado: BarraIlha.Trilho? = null
-    /** Ilha que cresce: a faixa de baixo com o evento que chegou (sem dica de teclas); some em [BarraIlha.CRESCER_MS]. */
-    internal var ilhaDica: TextView? = null
-    /** Gaveta da ilha selecionável (HomeIsland.montarGaveta): data + os itens vivos, aberta com o foco na ilha. */
-    internal var ilhaGaveta: LinearLayout? = null
-    internal val tarefaIlhaEncolhe = Runnable { ilhaDica?.animate()?.alpha(0f)?.translationY(-dp(6).toFloat())?.setDuration(br.paulo.tvlauncher.DesignTokens.MS_FAST)?.start() }
-    /** Rodízio da fila: troca o evento da vez a cada [BarraIlha.RODIZIO_MS], só com a barra recolhida e a HOME na frente. */
-    internal val tarefaIlhaGira = object : Runnable {
-        override fun run() {
-            if (ilhaFila.size < 2 || !homeNaFrente) return
-            if (barraRecolhida) { ilhaPasso++; aplicarIlha() }
-            ui.postDelayed(this, BarraIlha.RODIZIO_MS)
-        }
-    }
-    /**
-     * A barra de progresso anda sozinha (Paulo, 30/11/2026: "a TV tem que ir carregando com o programa ao vivo"): refaz os
-     * dados da cruz a cada minuto. Ids iguais = só atualiza no lugar (barra e textos). Vale na barra única e na cruz.
-     */
-    private val tarefaProgresso = object : Runnable {
-        override fun run() {
-            ui.removeCallbacks(this)
-            if (!homeNaFrente || isDestroyed) return
-            cruz?.silencioso = true
-            try { atualizarCruz() } finally { cruz?.silencioso = false }
-            ui.postDelayed(this, ateAViradaDoMinuto())
-        }
-    }
-
-    /** O dia (epochDay) em que as pílulas de jogo e despertador foram lidas pela última vez no [tarefaIlhaTique]. */
-    private var diaDasPilulas = 0L
-    /** A cada minuto: lembrete do guia, agenda de hoje e o trilho de estado (nada disso muda a arrumação da tela sozinho). */
-    internal val tarefaIlhaTique = object : Runnable {
-        override fun run() {
-            if (!homeNaFrente || ilhaPilula == null) return
-            conferirDormirNaCruz()
-            // Virada do dia com a HOME na frente: o "amanhã 15:00" do jogo e o "hoje/amanhã" do despertador mudam à
-            // meia-noite, e as pílulas só eram relidas no onResume (a Ilha lê o jogo da pílula).
-            val dia = java.time.LocalDate.now().toEpochDay()
-            if (diaDasPilulas != dia) {
-                if (diaDasPilulas != 0L) { atualizarPilulaJogo(); atualizarPilulaAlarme() }
-                diaDasPilulas = dia
-            }
-            filaApps.execute { runCatching { lerFontesIlha() }; ui.post { atualizarIlha() } }
-            // Cartões (visto na Sala 19/11/2026): o serviço só era testado ao voltar à HOME, então com a TV parada na
-            // tela inicial o "fora do ar" nunca aparecia. Aqui ele e a cotação seguem o próprio intervalo (5 min e 3 h).
-            Fundo.rodar("cartoes-tique") {
-                val mudou = runCatching { HomeCardsTv.testarServicos(this@MainActivity) }.getOrDefault(false) or
-                    runCatching { HomeCardsTv.atualizarCotacoes(this@MainActivity) }.getOrDefault(false)
-                if (mudou) ui.post { if (!isDestroyed) atualizarPilulasCartoes() }
-            }
-            ui.postDelayed(this, 60_000L)
-        }
-    }
+    /** O estado da Ilha (vistas, fila e o que é lido fora da tela), usado pela HomeIsland. Ver [IslandState]. */
+    internal val ilha = IslandState()
+    /** As tarefas da Ilha e da barra (encolher, rodízio, tique, progresso, acordou), ver HomeIslandTasks. */
+    internal val tarefasIlha = br.paulo.tvlauncher.home.HomeIslandTasks(this)
     /** Quando toca o próximo despertador (ms), para a pílula só mostrá-lo nas últimas 12 h. */
     internal var alarmeEm: Long? = null
-    internal val tarefaIlhaAcordou = Runnable {
-        if (cruz?.hasFocus() != true) return@Runnable
-        recolherBarra(true)
-        // Manhã: o resumo da Sofy ("enquanto você dormia") vem antes do resumo de chegada; mostrado = visto.
-        val manha = ilhaSofyManha
-        if (manha != null) {
-            ilhaSofyManha = null
-            crescerIlhaTexto(manha.text, false)
-            Fundo.rodar("sofy-manha") { runCatching { br.paulo.tvlauncher.observer.SofyTv.shown(this@MainActivity, manha) } }
-        } else BarraIlha.resumoChegada(ilhaFila)?.let { crescerIlhaTexto(it, ilhaFila.any { e -> e.atencao }) }   // resumo de chegada
-    }
 
     // ------------------------------------------------------------------ movimento dos ícones (MovimentoAdaptativo)
 
     // ------------------------------------------------------------------ Continuar e Jogar da cruz (18/11/2026)
 
-    @Volatile internal var radioCruz: Pair<Radios.Radio, Long>? = null
-    @Volatile internal var podcastCruz: Podcasts.Posicao? = null
-    @Volatile internal var midiaCruz: List<br.paulo.tvlauncher.home.HomeContinue.Media> = emptyList()
-    /** O último título de cada app de mídia (para a linha de baixo do app na cruz) e quantos podcasts você segue. */
-    @Volatile internal var midiaPorApp: Map<String, MidiaRecente.Registro> = emptyMap()
-    @Volatile internal var assinadosCruz = 0
 
     // ---- linhas de informação da cruz (dono, 18/11/2026: "a regra da TV em toda a HOME"; CruzLogica.linhas)
 
-    // ------------------------------------------------------------------ onda 3 (CruzOnda3): ambiente, paralaxe, quem vê
+    // ------------------------------------------------------------------ onda 3 (CruzOnda3): paralaxe, quem vê
 
     internal var raizCruz: FrameLayout? = null
-    internal var ambiente = false
-    internal var relogioAmbiente: View? = null
-    /** Tecla que tirou do modo ambiente: o "soltar" dela também é engolido (senão o OK abriria o item). */
-    internal var engolirTecla = -1
-    internal val tarefaAmbiente = Runnable { entrarAmbiente() }
+    internal val telaEstado = br.paulo.tvlauncher.home.HomeWakeState()   // ver HomeWakeState
 
     // ---- "Quem está vendo?" ao ligar a TV
-    internal var vigiaTela: android.content.BroadcastReceiver? = null
-    /** Quando foi o último Voltar na HOME (Voltar duplo = protetor de tela). */
-    internal var ultimoVoltar = 0L
-    internal var apagouEm = 0L
-    internal var acendeuEm = 0L
-    internal var dormiuMs = 0L
-    internal var perguntouNestaVez = true   // começa true: abrir o launcher não é "ligar a TV"
-    /** Até quando (elapsedRealtime) a logo ainda entra no onResume depois de a tela acender; 0 = nada pendente. */
-    internal var splashPendenteAte = 0L
     internal val tarefaQuemVe = Runnable { talvezPerguntarQuemVe() }
 
     // ---- "Dormir em 30 min" (Continuar, à noite)
@@ -1105,90 +343,13 @@ class MainActivity : Activity() {
     internal var catsFicha: Map<String, String>?
         get() = AppShelf.sheetCats
         set(v) { AppShelf.sheetCats = v }
-    /** Os escondidos aparecem nesta abertura da tela (o PIN foi certo). Fechar a tela tranca de novo. */
-    internal var escondidosLiberados = false
-    /** "Todos os apps": a pasta aberta (id de AppFolders; null = nenhuma) e o filtro da Biblioteca (AllAppsLayout). */
-    internal var pastaAberta: String? = null
-    internal var filtroTodos = br.paulo.tvlauncher.home.AllAppsLayout.Filter.ALL
-    /** O que custa disco/IPC, lido fora da tela a cada abertura: categoria das fichas, apps de sistema e congelados. */
-    internal class DadosTodos(val sistema: Set<String>, val congelados: List<Item>)
-    @Volatile internal var dadosTodos: DadosTodos? = null
+    internal val todosEstado = br.paulo.tvlauncher.home.AllAppsState()   // ver AllAppsState
     internal val bannersTodos = java.util.concurrent.ConcurrentHashMap<String, Drawable>()
 
-    internal val hostTodos = object : AllAppsScreen.Host {
-        override fun open(card: AllAppsScreen.Card) = when (card.kind) {
-            AllAppsScreen.Kind.LOCK -> liberarEscondidos()
-            AllAppsScreen.Kind.FROZEN -> abrirCongelado(card)
-            AllAppsScreen.Kind.FOLDER -> abrirPasta(card.pkg)
-            AllAppsScreen.Kind.NEW_FOLDER -> novaPasta(null)
-            else -> abrir(card.pkg)
-        }
+    internal val hostTodos: AllAppsScreen.Host = br.paulo.tvlauncher.home.novoHostTodos(this)   // ver HomeAllApps
 
-        override fun hold(card: AllAppsScreen.Card) = when (card.kind) {
-            AllAppsScreen.Kind.LOCK -> liberarEscondidos()
-            AllAppsScreen.Kind.FROZEN -> abrirCongelado(card)
-            AllAppsScreen.Kind.FOLDER -> menuPasta(card.pkg)
-            AllAppsScreen.Kind.NEW_FOLDER -> novaPasta(null)
-            else -> menuTodos(card)
-        }
-
-        override fun filter(f: br.paulo.tvlauncher.home.AllAppsLayout.Filter) {
-            if (f == br.paulo.tvlauncher.home.AllAppsLayout.Filter.HIDDEN && !escondidosLiberados) { filtroTodos = f; liberarEscondidos(); return }
-            filtroTodos = f; pastaAberta = null; montarTodos(null)
-        }
-
-        override fun focused(card: AllAppsScreen.Card) {
-            if (card.kind == AllAppsScreen.Kind.LOCK) {
-                telaTodos?.showInfo(card, AllAppsScreen.Info(card.name, emptyList(), null, ""))
-                return
-            }
-            if (card.kind == AllAppsScreen.Kind.FOLDER || card.kind == AllAppsScreen.Kind.NEW_FOLDER) {
-                val n = br.paulo.tvlauncher.home.AppFolders.all(this@MainActivity).firstOrNull { it.id == card.pkg }?.apps?.size
-                telaTodos?.showInfo(card, AllAppsScreen.Info(card.name, listOfNotNull(n?.let { getString(R.string.cruz_apps_n, it) }), null, ""))
-                return
-            }
-            Fundo.rodar("TodosInfo") {
-                val info = runCatching { infoTodos(card) }.getOrNull() ?: return@rodar
-                ui.post { if (!isDestroyed) telaTodos?.showInfo(card, info) }
-            }
-        }
-
-        override fun loadBanner(card: AllAppsScreen.Card, done: (Drawable?) -> Unit) {
-            bannersTodos[card.pkg]?.let { done(it); return }
-            capas[card.pkg]?.first?.let { b -> android.graphics.drawable.BitmapDrawable(resources, b).also { bannersTodos[card.pkg] = it; done(it) }; return }
-            Fundo.rodar("TodosBanner") {
-                val d = runCatching { bannerTodos(card.pkg) }.getOrNull()
-                if (d != null) bannersTodos[card.pkg] = d
-                ui.post { if (!isDestroyed) done(d) }
-            }
-        }
-    }
-
-    /** Teclas da HOME: o ambiente, o "Todos os apps" (Voltar fecha, OK segurado = opções) e ▲ segurado na cruz. */
-    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
-        if (dimmer.key(event)) return true   // home escurecida: a 1ª tecla só acorda
-        // Tecla durante a abertura com a logo: a logo sai na hora e a tecla segue para a HOME.
-        if (event.action == KeyEvent.ACTION_DOWN && SplashOverlay.showing(this)) SplashOverlay.dismiss(this)
-        // Quem já apertou uma tecla escolheu onde está: o foco inicial na cruz (1º desenho, que chega depois dos apps)
-        // não tira o foco de onde a pessoa foi (25/11/2026, TodoBotaoFazAlgoTest: "Buscar" perdia o foco para a cruz).
-        if (event.action == KeyEvent.ACTION_DOWN) focoInicialNaTv = false
-        if (teclaDoAmbiente(event)) return true
-        if (voltarDuplo(event)) return true   // Voltar duas vezes = protetor de tela (bloco 7 do clone)
-        // Voltar no "Todos os apps" volta para a cruz (na cruz, Voltar não faz nada).
-        // Com uma pasta aberta, Voltar fecha só a pasta (as prateleiras voltam com o foco nela).
-        if (todosAbertos && event.keyCode == KeyEvent.KEYCODE_BACK) {
-            if (event.action == KeyEvent.ACTION_UP) pastaAberta?.let { id -> pastaAberta = null; montarTodos(id) } ?: fecharTodos()
-            return true
-        }
-        if (todosAbertos && telaTodos?.key(event) == true) return true   // OK curto abre, OK segurado = opções
-        if (centralAoSegurarCima(event)) return true
-        // Guiado (molde do Projectivy, 26/11/2026): a tecla MENU do controle abre as Configurações, como no dele.
-        if (event.keyCode == KeyEvent.KEYCODE_MENU && br.paulo.tvlauncher.home.ScreenStyle.guided(this)) {
-            if (event.action == KeyEvent.ACTION_UP) startActivity(Intent(this, ConfigLauncherActivity::class.java))
-            return true
-        }
-        return super.dispatchKeyEvent(event)
-    }
+    /** Teclas da HOME: o "Todos os apps" (Voltar fecha, OK segurado = opções) e ▲ segurado na cruz (HomeKeys). */
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean = teclaDaHome(event) || super.dispatchKeyEvent(event)
 
     // ---- Aplicativos da cruz: quantas vezes cada app foi aberto pela HOME (meia-vida de 7 dias) e os fixados no topo.
     // Fica nas preferências "cruz_apps": "f:<pacote>" = "pontos;quando" e "fixados" = pacotes separados por vírgula.
@@ -1198,15 +359,9 @@ class MainActivity : Activity() {
     /** Quando a última busca começou (thread da tela). O onAvailable da rede chega logo depois do onResume. */
     internal var ultimaBuscaClimaMs = 0L
 
-    /**
-     * Dia/noite andando com o relógio, sem rede (auditoria 10/11/2026, home-3): antes só mudava numa busca de clima que deu
-     * certo, e sem internet o sol ficava depois do pôr. Chamado pela tarefaEclipse.
-     */
-    internal var ultimoEDia: Boolean? = null
-
     // ---------------------------------------------------------------- utilidades
 
-    internal fun dp(valor: Int): Int = (valor * resources.displayMetrics.density + 0.5f).toInt()
+    internal fun dp(valor: Int): Int = Estilo.dp(this, valor)
 
     internal fun texto(sp: Float, cor: Int, fonte: Typeface? = null): TextView = TextView(this).apply {
         setTextSize(TypedValue.COMPLEX_UNIT_SP, sp)

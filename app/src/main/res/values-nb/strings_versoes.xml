@@ -12,4 +12,46 @@
     <string name="ver_nao">Nei</string>
     <string name="ver_respondido_sim">svarte «ja»</string>
     <string name="ver_respondido_nao">svarte «nei»</string>
+    <string-array name="novidades">
+        <item>Mobilapp: spør om kamera før QR-leseren åpnes; hvis du sier nei, tilbyr den Prøv igjen eller telefonens innstillinger på telefonens språk</item>
+        <item>Hjelp andre hjem: «Se hva som sendes i dag» viser hver serveradresse slik den leses, uten omvendte skråstreker</item>
+        <item>Panel: å slå av mikrofonen eller kameraet på telefonen fjerner også varselet «Mikrofon på» eller «Direkte på TV-en»</item>
+        <item>Luftkvalitet: «Farlig» vises i varselrødt</item>
+        <item>Testkanal: oppdateringer kommer i deler så TV-en laster ned mindre, og startskjermen frigjør grafikkminne når en annen app er åpen eller skjermen er av</item>
+        <item>AdGuard DNS: lim inn AdGuard-nøkkelen din i panelet (Ruter), så får TV-en sin egen server «Sofaly · TV-navn», privat DNS og foreldrekontroll (leggetid, blokkerte tjenester, trygg YouTube og søk); de siste 24 timene vises i panelet og Diagnostikk</item>
+        <item>Automatiseringer: hver hendelse viser verdien sin under navnet, og innstillingsfanene toner ut i kanten</item>
+        <item>Mobilapp: en TV som er frakoblet viser et tydelig varsel i appen i stedet for nettleserens feilside</item>
+        <item>Assistent: når en handling blokkeres, peker den til System › Avansert › Bekreftelser</item>
+        <item>Filmer: filmsiden har nå «Fjern fra Fortsett å se», og assistenten kan også fjerne en tittel ved navn; den fjernede filmen forsvinner også fra startskjermens fremheving</item>
+        <item>Innstillinger åpner rett på den ønskede fanen; fanene, Hjem og Spill kutter ikke lenger tekst</item>
+        <item>Navn deles ikke lenger midt i et ord; rolle og detaljer i Rolleliste vises helt ut</item>
+        <item>Startskjerm: raden som ruller opp ser ikke lenger ut til å gli under sammendraget</item>
+        <item>Spill og Lytt bruker samme grafittfarge som de andre skjermene</item>
+        <item>Nattfilter: mens TV-en er av, forsvinner det ravgule laget og frigjør minne; det kommer tilbake så fort skjermen slås på</item>
+        <item>Temaer: velg utseendet til hele systemet under Finjustering › Tema. Det nye Farget glass er standard (glassruter, hvert ikon i sin egen farge); Koselig, Fliser og Glass er også der. Gjelder TV-en, Innstillinger, nettpanelet og mobilen</item>
+        <item>Innstillinger: faner viser hele navnet sitt uten å dele ord; uten plass skjuler de ikonet</item>
+        <item>AdGuard DNS: foreldrekontroll gjelder hele dagen; leggetid blir værende på TV-en</item>
+    </string-array>
+    <string-array name="roteiro_titulos">
+        <item>Mobilkamera</item>
+        <item>Adresser</item>
+        <item>Panelmikrofon</item>
+        <item>Undertekster og innstillinger</item>
+        <item>AdGuard DNS</item>
+        <item>Fjern fra Fortsett</item>
+        <item>Nattfilter</item>
+        <item>Tema</item>
+        <item>Systemfaner</item>
+    </string-array>
+    <string-array name="roteiro_perguntas">
+        <item>Trykk på Les TV-ens QR-kode i mobilappen og svar Ikke tillat på kameraspørsmålet: tilbyr appen Prøv igjen på telefonens språk?</item>
+        <item>Åpne Hjelp andre hjem › Se hva som sendes i dag: vises adressene som https://api.sofaly.tv/v1/… uten omvendte skråstreker?</item>
+        <item>Slå mikrofonen på og deretter av i panelet på mobilen: forsvinner varselet «Mikrofon på»?</item>
+        <item>Med en film åpen, slå på undertekster, endre undertekstforsinkelsen og én spillerinnstilling i Innstillinger; åpne filmen på nytt: ble begge værende?</item>
+        <item>Åpne Ruter › AdGuard DNS i panelet, lim inn nøkkelen og trykk Koble TV-en til AdGuard: viser Innstillinger › Nettverk › Privat DNS «AdGuard (personlig)» og Diagnostikk AdGuard-linjen?</item>
+        <item>Åpne en filmside i Filmer › Fortsett å se og trykk Fjern fra Fortsett å se: forsvinner den fra Fortsett-raden og Film-fremhevingen på startskjermen?</item>
+        <item>Om kvelden med nattfilteret på, slå TV-en av og på igjen: kommer det ravgule skjæret tilbake med én gang?</item>
+        <item>Er startskjermen og Innstillinger i Farget glass (glassruter, hvert ikon i ulik farge)? Endrer bytte av tema under Finjustering › Tema alt med én gang?</item>
+        <item>Under Innstillinger › System, viser fanene System, Hjelp og Avansert hele navnet sitt uten å dele ordet?</item>
+    </string-array>
 </resources>

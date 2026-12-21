@@ -12,4 +12,46 @@
     <string name="ver_nao">Nej</string>
     <string name="ver_respondido_sim">svarade ”ja”</string>
     <string name="ver_respondido_nao">svarade ”nej”</string>
+    <string-array name="novidades">
+        <item>Mobilapp: frågar om kameran innan QR-läsaren öppnas; säger du nej erbjuder den Försök igen eller mobilens inställningar på telefonens språk</item>
+        <item>Hjälp andra hem: ”Se vad som skickas i dag” visar varje serveradress som den läses, utan omvända snedstreck</item>
+        <item>Panel: att stänga av mobilens mikrofon eller kamera tar också bort meddelandet ”Mikrofon på” eller ”Live på TV:n”</item>
+        <item>Luftkvalitet: ”Farlig” visas i varningsrött</item>
+        <item>Testkanal: uppdateringar kommer i delar så TV:n laddar ner mindre, och startskärmen frigör grafikminne när en annan app är öppen eller skärmen är av</item>
+        <item>AdGuard DNS: klistra in din AdGuard-nyckel i panelen (Router) så får TV:n en egen server ”Sofaly · TV-namn”, privat DNS och föräldrakontroll (läggdags, blockerade tjänster, säker YouTube och sökning); de senaste 24 timmarna syns i panelen och Diagnostik</item>
+        <item>Automatiseringar: varje händelse visar sitt värde under namnet, och inställningsflikar tonas ut vid kanten</item>
+        <item>Mobilapp: en offline-TV visar ett tydligt meddelande i appen i stället för webbläsarens felsida</item>
+        <item>Assistent: när en åtgärd blockeras pekar den till System › Avancerat › Bekräftelser</item>
+        <item>Filmer: filmsidan har nu ”Ta bort från Fortsätt titta”, och assistenten kan också ta bort en titel med namn; den borttagna filmen lämnar även startskärmens höjdpunkt</item>
+        <item>Inställningar öppnar direkt på önskad flik; flikarna, Hem och Spel klipper inte längre text</item>
+        <item>Namn bryts inte längre mitt i ett ord; rollfigur och detaljer i Rollbesättning visas i sin helhet</item>
+        <item>Startskärm: raden som rullar uppåt ser inte längre ut att glida under sammanfattningen</item>
+        <item>Spel och Lyssna använder samma grafit som de andra skärmarna</item>
+        <item>Nattfilter: när TV:n är av försvinner det bärnstensfärgade lagret och frigör minne; det kommer tillbaka så fort skärmen tänds</item>
+        <item>Teman: välj utseende för hela systemet under Finjustering › Tema. Det nya Färgat glas är standard (glasrutor, varje ikon i sin egen färg); Mysig, Plattor och Glas finns också. Gäller TV, Inställningar, webbpanelen och mobilen</item>
+        <item>Inställningar: flikar visar hela sitt namn utan avstavning; vid platsbrist döljer de ikonen</item>
+        <item>AdGuard DNS: föräldrakontroll gäller hela dagen; läggdags stannar på TV:n</item>
+    </string-array>
+    <string-array name="roteiro_titulos">
+        <item>Mobilkamera</item>
+        <item>Adresser</item>
+        <item>Panelens mikrofon</item>
+        <item>Undertexter och inställningar</item>
+        <item>AdGuard DNS</item>
+        <item>Ta bort från Fortsätt</item>
+        <item>Nattfilter</item>
+        <item>Tema</item>
+        <item>Systemflikar</item>
+    </string-array>
+    <string-array name="roteiro_perguntas">
+        <item>Tryck på Läs TV:ns QR-kod i mobilappen och svara Tillåt inte på kamerafrågan: erbjuder appen Försök igen på telefonens språk?</item>
+        <item>Öppna Hjälp andra hem › Se vad som skickas i dag: visas adresserna som https://api.sofaly.tv/v1/… utan omvända snedstreck?</item>
+        <item>Slå på och sedan av mikrofonen i panelen på mobilen: försvinner aviseringen ”Mikrofon på”?</item>
+        <item>Med en film öppen, slå på undertexter, ändra undertextfördröjningen och en spelarinställning under Inställningar; öppna filmen igen: låg båda kvar?</item>
+        <item>Öppna Router › AdGuard DNS i panelen, klistra in nyckeln och tryck på Anslut TV:n till AdGuard: visar Inställningar › Nätverk › Privat DNS ”AdGuard (personlig)” och Diagnostik AdGuard-raden?</item>
+        <item>Öppna en filmsida i Filmer › Fortsätt titta och tryck på Ta bort från Fortsätt titta: försvinner den från Fortsätt-raden och Film-höjdpunkten på startskärmen?</item>
+        <item>På kvällen med nattfiltret på, stäng av och slå på TV:n igen: kommer den bärnstensfärgade tonen tillbaka direkt?</item>
+        <item>Är startskärmen och Inställningar i Färgat glas (glasrutor, varje ikon i en egen färg)? Ändrar byte av tema i Finjustering › Tema allt direkt?</item>
+        <item>Visar flikarna System, Hjälp och Avancerat under Inställningar › System hela sina namn utan att dela ordet?</item>
+    </string-array>
 </resources>

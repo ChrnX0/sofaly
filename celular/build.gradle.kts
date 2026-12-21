@@ -44,9 +44,21 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.getByName(if (keystoreDoAmbiente != null) "release" else "debug")
         }
+    }
+    // Tamanho do APK (07/12/2026; antes 854.315 bytes): só os idiomas do app (o zxing/androidx traziam ~80 locales de
+    // textos que nenhuma tela usa), recursos sem uso fora (shrinkResources abaixo) e arquivos de dados que o código
+    // nunca lê (mensagens do validador X.509 do bcprov e os .kotlin_builtins da reflexão, que o app não usa).
+    androidResources {
+        localeFilters += listOf("en", "pt", "pt-rPT", "ar", "cs", "da", "de", "el", "es", "fi", "fr", "hi", "hu", "in", "it", "ja",
+            "ko", "nb", "nl", "pl", "ro", "ru", "sv", "th", "tr", "uk", "vi", "zh-rCN")
+    }
+    packaging {
+        resources.excludes += listOf("org/bouncycastle/x509/CertPathReviewerMessages*.properties", "kotlin/**/*.kotlin_builtins",
+            "META-INF/versions/**", "META-INF/*.version", "DebugProbesKt.bin", "kotlin-tooling-metadata.json")
     }
     // BuildConfig.DEBUG (03/12/2026): liga o StrictMode só no APK de depuração (DebugStrictMode.kt).
     buildFeatures { buildConfig = true }
@@ -70,7 +82,7 @@ dependencies {
     // Relay do api.sofaly.tv (26/11/2026): Ed25519/X25519/HKDF da relay-core (mesma versão do app da TV).
     implementation("org.bouncycastle:bcprov-jdk15to18:1.87")
     testImplementation("junit:junit:4.13.2")
-    testImplementation("org.json:json:20260814")
+    testImplementation(project(":android-json"))
     // Teste de telas do celular (02/12/2026): o Robolectric desenha as telas (gráficos nativos), como no app da TV.
     // Com o conscrypt do Robolectric: o celular não tem a ponte org/conscrypt do app, e sem ele o Robolectric não sobe.
     testImplementation("org.robolectric:robolectric:4.18.1")
@@ -81,6 +93,8 @@ tasks.withType<Test>().configureEach {
     // O HttpURLConnection do Java descarta em silêncio o cabeçalho Origin (lista de "restritos"); o do Android (OkHttp)
     // manda. Sem isto, os testes de fluxo (fluxos/) não veriam o Origin que o painel da TV exige num POST (03/12/2026).
     systemProperty("sun.net.http.allowRestrictedHeaders", "true")
+    // Pilha inteira de quem falha, sempre: a curta do CI escondia a origem do NPE do FullPanelTest (07/12/2026).
+    testLogging { events("failed"); exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL }
     if (!project.hasProperty("telas")) exclude("br/paulo/onetv/celular/telas/**")
     else {
         filter { includeTestsMatching("br.paulo.onetv.celular.telas.*") }

@@ -12,4 +12,7 @@
     <string name="cast_falhou">Não foi possível enviar para %1$s. Está ligada e na mesma rede?</string>
     <string name="cast_identidade">%1$s mudou desde a última vez. Por segurança, nada foi enviado.</string>
     <string name="cast_nao_da">Este canal não pode ser transmitido a partir daqui.</string>
+    <string name="cast_sem_rede">Esta TV está sem rede de casa e não consegue enviar.</string>
+    <string name="cast_nao_tocou">%1$s não conseguiu reproduzir isto. Tenta de novo ou escolhe outra coisa.</string>
+    <string name="cast_perdeu">Perdeu-se a ligação a %1$s.</string>
 </resources>

@@ -17,5 +17,5 @@
     <string name="drv_escolha">Hvilken kopi?</string>
     <string name="drv_senha">Sikkerhedskopiens adgangskode</string>
     <string name="drv_senha_errada">Forkert adgangskode til sikkerhedskopien (eller filen er ændret). Intet blev gendannet.</string>
-    <string name="drv_restaurado">Gendannet. Launcheren genstarter om et øjeblik.</string>
+    <string name="drv_restaurado">Gendannet. Sofaly genstarter om et øjeblik.</string>
 </resources>

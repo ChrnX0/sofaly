@@ -2,56 +2,33 @@ package br.paulo.tvlauncher
 
 import br.paulo.tvlauncher.image.Images
 import br.paulo.tvlauncher.resources.R
-import br.paulo.tvlauncher.settings.SettingsHost
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.graphics.Color
 import android.graphics.Outline
 import android.graphics.drawable.GradientDrawable
-import android.media.AudioDeviceInfo
-import android.media.AudioManager
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
-import android.text.TextUtils
 import android.text.format.DateFormat
-import android.text.format.DateUtils
 import android.view.Gravity
-import android.view.InputDevice
 import android.view.View
-import android.view.ViewGroup
 import android.view.ViewOutlineProvider
 import android.view.WindowManager
 import android.widget.FrameLayout
-import android.widget.HorizontalScrollView
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import br.paulo.tvlauncher.alarm.Despertador
-import br.paulo.tvlauncher.family.LocalProfileMenu
 import br.paulo.tvlauncher.family.ModoVisita
 import br.paulo.tvlauncher.family.Perfil
-import br.paulo.tvlauncher.family.PerfilAvatar
-import br.paulo.tvlauncher.family.PerfilCriancaTv
 import br.paulo.tvlauncher.home.IconeCard
-import br.paulo.tvlauncher.network.CasaHA
-import br.paulo.tvlauncher.network.Dns
 import br.paulo.tvlauncher.network.Rede
-import br.paulo.tvlauncher.network.WifiVisita
-import br.paulo.tvlauncher.panel.PainelBlocos
-import br.paulo.tvlauncher.panel.PainelBlocosTv
-import br.paulo.tvlauncher.settings.Extras
-import br.paulo.tvlauncher.settings.FiltroNoturno
-import br.paulo.tvlauncher.weather.Astronomia
-import br.paulo.tvlauncher.weather.IconesClima
 import java.util.Date
 import java.util.concurrent.Executors
-import br.paulo.tvlauncher.alarm.Desligamento
-import br.paulo.tvlauncher.family.ModoHospede
-import br.paulo.tvlauncher.home.PluginTilesTv
 import br.paulo.tvlauncher.listen.TocandoAgoraTv
 import br.paulo.tvlauncher.panel.icone
 
@@ -129,18 +106,21 @@ class PainelRapidoActivity : Activity() {
         /** Raio do painel (o do Google é bem arredondado). */
         private const val RAIO_PAINEL_DP = 24
         /** Hora: informação, não o assunto (o DISPLAY da HOME é 56 sp). */
-        private const val HORA_SP = 28f
+        internal const val HORA_SP = 28f
         /** Tile: altura fixa e tamanhos do nome e do detalhe. */
         // Brainstorm 26/11 (item 3, letras grandes para idosos): uma coluna, nome 18 sp e detalhe 16 sp. Em duas colunas
         // sobravam ~74 dp por nome e a 18 sp "Bluetooth" já não cabia.
         // Grade de 3 cartões (prévia aprovada 26/11/2026): a caixa do ícone tem 48 dp; nome e estado ficam embaixo dela.
-        private const val TILE_DP = 48
-        private const val TILE_SP = 18f
-        private const val DETALHE_SP = 16f
+        internal const val TILE_DP = 48
+        internal const val TILE_SP = 18f
+        internal const val DETALHE_SP = 16f
         /** Botões redondos do cabeçalho e do Tocando agora. */
-        private const val BOTAO_DP = 34
+        internal const val BOTAO_DP = 34
+        /** Área de toque e de foco dos botões redondos (48 dp); o círculo continua com [BOTAO_DP] e a folga fica transparente. */
+        internal const val ALVO_DP = 48
+        internal const val FOLGA_ANEL_DP = (ALVO_DP - BOTAO_DP) / 2
         /** A tag da bolinha "+" (um id de perfil nunca é "+"): o foco volta para ela depois de apagar o último perfil. */
-        private const val TAG_MAIS = "+"
+        internal const val TAG_MAIS = "+"
         /** Fundo do painel: azul-ardósia escuro e opaco, como o do Google (e próximo do FUNDO do launcher). */
         private const val FUNDO_PAINEL = DesignTokens.SURFACE
         /** Ícone de tile desligado: o texto do sistema a 85%. */
@@ -195,32 +175,32 @@ class PainelRapidoActivity : Activity() {
 
     internal val ui = Handler(Looper.getMainLooper())
     internal val fundo = Executors.newSingleThreadExecutor()
-    private lateinit var txtData: TextView
-    private lateinit var txtHora: TextView
-    private lateinit var txtClima: TextView
-    private lateinit var imgClima: ImageView
-    private lateinit var sepClima: TextView
+    internal lateinit var txtData: TextView
+    internal lateinit var txtHora: TextView
+    internal lateinit var txtClima: TextView
+    internal lateinit var imgClima: ImageView
+    internal lateinit var sepClima: TextView
     internal lateinit var limpar: TextView
-    private lateinit var fotoPerfil: ImageView
-    private lateinit var linhaPerfis: View
-    private lateinit var cartaoMidia: LinearLayout
-    private lateinit var txtMidiaApp: TextView
-    private lateinit var txtMidiaTitulo: TextView
-    private lateinit var imgMidiaApp: ImageView
-    private lateinit var iconeTocar: IconeCard
+    internal lateinit var fotoPerfil: ImageView
+    internal lateinit var linhaPerfis: View
+    internal lateinit var cartaoMidia: LinearLayout
+    internal lateinit var txtMidiaApp: TextView
+    internal lateinit var txtMidiaTitulo: TextView
+    internal lateinit var imgMidiaApp: ImageView
+    internal lateinit var iconeTocar: IconeCard
     internal lateinit var linhaSecao: LinearLayout
     internal lateinit var txtSecao: TextView
     internal lateinit var listaAvisos: LinearLayout
-    private lateinit var tWifi: Tile
-    private lateinit var tBluetooth: Tile
-    private lateinit var tTimer: Tile
-    private lateinit var tAudio: Tile
-    private lateinit var tDespertador: Tile
+    internal lateinit var tWifi: Tile
+    internal lateinit var tBluetooth: Tile
+    internal lateinit var tTimer: Tile
+    internal lateinit var tAudio: Tile
+    internal lateinit var tDespertador: Tile
     internal lateinit var tVisita: Tile
-    private lateinit var tFiltro: Tile
+    internal lateinit var tFiltro: Tile
     /** Os blocos que entraram na tela, na ordem (ideia 42): o foco começa no 1º. */
     internal val blocosNaTela = ArrayList<View>()
-    private val visita by lazy { ModoVisita.ativo(this) }
+    internal val visita by lazy { ModoVisita.ativo(this) }
 
     private val relogio = object : Runnable {
         override fun run() {
@@ -234,7 +214,7 @@ class PainelRapidoActivity : Activity() {
     }
 
     /** A cada 3 s com o painel aberto: rede (fora da tela), mídia e Bluetooth (baratos). */
-    private val medir = object : Runnable {
+    internal val medir = object : Runnable {
         override fun run() {
             fundo.execute {
                 val r = try { Rede.medir(this@PainelRapidoActivity) } catch (_: Exception) { null }
@@ -340,633 +320,42 @@ class PainelRapidoActivity : Activity() {
 
     // ---------------------------------------------------------------- cabeçalho e perfis
 
-    private fun cabecalho(): View {
-        // Hora num peso só (o desenho forte/fino da HOME fica estranho pequeno). TextClock: atualiza sozinho.
-        txtHora = android.widget.TextClock(this).apply {
-            // O mesmo formato da hora da barra (Aparência > ClockStyle; caça 02/12/2026: era sempre 24 h).
-            val f = br.paulo.tvlauncher.settings.ClockStyle.pattern(this@PainelRapidoActivity)
-            format12Hour = f; format24Hour = f
-            textSize = HORA_SP
-            typeface = Estilo.fonte(600)
-            setTextColor(Estilo.TEXTO)
-            fontFeatureSettings = "tnum"
-            letterSpacing = -0.01f
-            includeFontPadding = false
-        }
-        // Data e clima numa linha, embaixo da hora (dono, 13/11: "hora acima da data", para os 3 botões caberem).
-        txtData = Estilo.texto(this, Estilo.Papel.LEGENDA).apply { maxLines = 1; typeface = Estilo.fonte(500) }
-        // O "·" e o ícone do tempo são só visuais: o leitor de tela lê a data e o tempo, não "ponto" (Revisão, 02/12/2026).
-        sepClima = Estilo.texto(this, Estilo.Papel.LEGENDA, QuickPanelSpeech.DOT).apply {
-            typeface = Estilo.fonte(500); importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-        }
-        imgClima = ImageView(this).apply { importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO }
-        txtClima = Estilo.texto(this, Estilo.Papel.LEGENDA).apply { maxLines = 1; ellipsize = TextUtils.TruncateAt.END; typeface = Estilo.fonte(500) }
-        val linhaInfo = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            setPaddingRelative(dp(6), dp(4), dp(6), 0)
-            addView(txtData)
-            addView(sepClima)
-            addView(imgClima, LinearLayout.LayoutParams(dp(16), dp(16)).apply { marginEnd = dp(4) })
-            addView(txtClima, LinearLayout.LayoutParams(0, -2, 1f))
-        }
-        // Dois botões de configurações ao lado do perfil (12/11/2026, dono): o ícone do launcher abre as nossas
-        // Configurações; a engrenagem abre as do Android (o app de Configurações fica fora da linha de apps).
-        val configLauncher = botaoRedondo(IconeCard(this, "launcher"), getString(R.string.pr_configuracoes)) {
-            abrirEFechar(TvScreens.intent(this, TvScreens.CONFIG))
-        }
-        val configTv = botaoRedondo(IconeCard(this, "sistema"), getString(R.string.pr_config_tv)) {
-            abrirEFechar(Intent(Settings.ACTION_SETTINGS))
-        }
-        fotoPerfil = ImageView(this).apply {
-            scaleType = ImageView.ScaleType.CENTER_CROP
-            clipToOutline = true
-            outlineProvider = circulo()
-            setImageBitmap(PerfilAvatar.avatar(this@PainelRapidoActivity, dp(BOTAO_DP), conta = if (visita) null else Perfil.ativa(this@PainelRapidoActivity)))
-        }
-        val perfil = botaoRedondo(fotoPerfil, getString(R.string.pr_perfis)) {
-            linhaPerfis.visibility = if (linhaPerfis.visibility == View.VISIBLE) View.GONE else View.VISIBLE
-        }
-        val topo = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            clipChildren = false
-            setPaddingRelative(dp(6), 0, dp(4), 0)
-            addView(txtHora, LinearLayout.LayoutParams(0, -2, 1f))
-            // Modo visita: nada de Configurações nem de trocar perfil.
-            if (!visita) {
-                addView(configLauncher, LinearLayout.LayoutParams(dp(BOTAO_DP), dp(BOTAO_DP)).apply { marginEnd = dp(Estilo.E1) })
-                addView(configTv, LinearLayout.LayoutParams(dp(BOTAO_DP), dp(BOTAO_DP)).apply { marginEnd = dp(Estilo.E1) })
-                addView(perfil, LinearLayout.LayoutParams(dp(BOTAO_DP), dp(BOTAO_DP)))
-            }
-        }
-        return LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            clipChildren = false
-            addView(topo)
-            addView(linhaInfo, LinearLayout.LayoutParams(-1, -2))
-        }
-    }
-
-    /** O clima que a HOME guardou (prefs "clima"): ícone, temperatura e condição. Velho (> 3 h) some. */
-    private fun mostrarClima() {
-        val c = br.paulo.tvlauncher.weather.SavedWeather.now(this)
-        val codigo = c?.codigo ?: -1
-        if (c == null || codigo < 0 || System.currentTimeMillis() - c.em > 3 * 3600_000L) {
-            sepClima.visibility = View.GONE; imgClima.visibility = View.GONE; txtClima.visibility = View.GONE; return
-        }
-        val chovendo = c.chovendo
-        val (lat, lon) = br.paulo.tvlauncher.weather.SavedWeather.place(this)
-        val eDia = Astronomia.eDia(System.currentTimeMillis(), lat, lon, c.eDia)
-        val chave = IconesClima.comFaseDaLua(IconesClima.chave(codigo, eDia, chovendo || c.chuvaAgora), lat)   // A+C, 25/11/2026; lua de hoje (item 20)
-        val bmp = IconesClima.bitmap(this, chave)
-        imgClima.visibility = if (bmp != null) View.VISIBLE else View.GONE
-        if (bmp != null) imgClima.setImageBitmap(bmp)
-        val temp = "${c.temp ?: 0}°"
-        txtClima.text = "$temp ${IconesClima.texto(codigo, chovendo)}"
-        txtClima.visibility = View.VISIBLE
-        // Sem "25° Pou...": se a condição não cabe inteira ao lado da data, fica só a temperatura (o ícone já diz o tempo).
-        txtClima.post { if ((txtClima.layout?.getEllipsisCount(0) ?: 0) > 0) txtClima.text = temp }
-        sepClima.visibility = View.VISIBLE
-    }
+    // cabecalho() e mostrarClima(): QuickPanelHeader.kt (Refatoração G, fase 5).
 
     /** Botão redondo do cabeçalho: vidro claro em repouso, branco e cresce com o foco. */
-    internal fun botaoRedondo(dentro: View, descricao: String, aoClicar: () -> Unit): FrameLayout = FrameLayout(this).apply {
+    internal fun botaoRedondo(dentro: View, descricao: String, folgaAnel: Int = 0, aoClicar: () -> Unit): FrameLayout = FrameLayout(this).apply {
         isFocusable = true
         isClickable = true
+        Estilo.comoBotao(this)
         contentDescription = descricao
-        background = if (dentro is ImageView) null else anel(false)
+        background = if (dentro is ImageView) null else anel(false, folgaAnel)
         val lado = if (dentro is ImageView) dp(BOTAO_DP - 4) else dp(16)
         addView(dentro, FrameLayout.LayoutParams(lado, lado, Gravity.CENTER))
         setOnClickListener { aoClicar() }
         setOnFocusChangeListener { v, foco ->
-            v.background = if (dentro is ImageView && !foco) null else anel(foco)
+            v.background = if (dentro is ImageView && !foco) null else anel(foco, folgaAnel)
             (dentro as? IconeCard)?.let { it.definirCor(if (foco) Estilo.corIconeNoFoco(this@PainelRapidoActivity) else Estilo.corEmRepouso(it.tipo, Estilo.TEXTO)) }
             v.animate().scaleX(if (foco) 1.1f else 1f).scaleY(if (foco) 1.1f else 1f).setDuration(Estilo.FOCO_MS).start()
         }
     }
 
-    private fun anel(foco: Boolean) = GradientDrawable().apply {
+    /** O círculo; com [folga] > 0 ele fica encolhido dentro da área maior (a folga não desenha nem muda o visual). */
+    private fun anel(foco: Boolean, folga: Int = 0): android.graphics.drawable.Drawable = android.graphics.drawable.InsetDrawable(circulo(foco), dp(folga))
+
+    private fun circulo(foco: Boolean) = GradientDrawable().apply {
         shape = GradientDrawable.OVAL
         // o foco de todo o sistema (26/11/2026): círculo mais claro com a borda creme; parado, a caixa sem contorno
         setColor(if (foco) Estilo.FOCO_CARTAO else Estilo.CAIXA)
         if (foco) setStroke(dp(Estilo.ANEL_DP), Estilo.TEXTO)
     }
 
-    /**
-     * Os perfis da TV como bolinhas (OK troca o perfil ativo) e o "+". Desde 01/12/2026 são as contas Google e depois os
-     * perfis locais (Perfil.perfis): com a lista só das contas, o ativa() derrubaria um perfil local ativo para a primeira
-     * conta Google. O "+" pergunta "Adicionar pessoa" ou "Adicionar conta Google" (LocalProfileMenu); um perfil local se
-     * edita (renomear, apagar) pelo OK longo na bolinha ou pela linha "Editar perfil" embaixo, que fica à vista porque o
-     * controle do Chromecast não tem tecla Menu.
-     */
-    private fun perfis(): View {
-        val contas = Perfil.perfis(this)
-        val ativa = Perfil.ativa(this, contas)
-        val legenda = Estilo.texto(this, Estilo.Papel.LEGENDA, ativa?.let { Perfil.nome(this, it) } ?: getString(R.string.pp_sem_conta))
-        val bolinhas = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; clipChildren = false }
-        for (conta in contas) {
-            val eAtiva = conta == ativa
-            val foto = ImageView(this).apply {
-                setImageBitmap(PerfilAvatar.avatar(this@PainelRapidoActivity, dp(48), conta, contas))
-                scaleType = ImageView.ScaleType.CENTER_CROP
-                clipToOutline = true
-                outlineProvider = circulo()
-            }
-            val b = bolinhaPerfil(foto, eAtiva) {
-                // Ideia 11: a troca leva favoritos, "continuar" e ordem dos apps do perfil; sair de um perfil de criança
-                // pede o PIN dos pais (sem PIN certo, fica onde está). A HOME redesenha a bolinha no onResume.
-                if (eAtiva) finish() else PerfilCriancaTv.trocar(this, ativa, conta) { trocou -> if (trocou) finish() }
-            }
-            b.tag = conta
-            b.contentDescription = Perfil.nome(this, conta)
-            if (Perfil.ehLocal(conta)) b.setOnLongClickListener { LocalProfileMenu.editar(this, conta) { refazerPerfis(it) }; true }
-            b.setOnFocusChangeListener { v, foco ->
-                v.background = anelPerfil(foco, eAtiva)
-                v.animate().scaleX(if (foco) 1.1f else 1f).scaleY(if (foco) 1.1f else 1f).setDuration(Estilo.FOCO_MS).start()
-                if (foco) {
-                    legenda.text = Perfil.nome(this, conta) + if (eAtiva) getString(R.string.pp_ativo) else ""
-                    alvoCrianca = conta; mostrarCrianca()
-                }
-            }
-            bolinhas.addView(b, LinearLayout.LayoutParams(dp(56), dp(56)).apply { marginEnd = dp(Estilo.E1) })
-        }
-        val mais = Estilo.texto(this, Estilo.Papel.TITULO, "+").apply {
-            gravity = Gravity.CENTER
-            typeface = Estilo.fonte(200)
-            includeFontPadding = false
-            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO   // a bolinha diz "Adicionar", não "mais"
-        }
-        val b = bolinhaPerfil(mais, false) {
-            LocalProfileMenu.mais(this, contaGoogle = { abrirEFechar(Intent(Settings.ACTION_SETTINGS)) }) { novo -> refazerPerfis(novo) }
-        }
-        b.tag = TAG_MAIS
-        b.contentDescription = getString(R.string.pp_adicionar)
-        b.setOnFocusChangeListener { v, foco ->
-            v.background = anelPerfil(foco, false)
-            v.animate().scaleX(if (foco) 1.1f else 1f).scaleY(if (foco) 1.1f else 1f).setDuration(Estilo.FOCO_MS).start()
-            if (foco) legenda.text = getString(R.string.pp_adicionar)
-        }
-        bolinhas.addView(b, LinearLayout.LayoutParams(dp(56), dp(56)))
-        val rolagem = HorizontalScrollView(this).apply {
-            isHorizontalScrollBarEnabled = false
-            clipChildren = false
-            clipToPadding = false
-            setPaddingRelative(dp(4), dp(4), dp(4), dp(4))
-            addView(bolinhas)
-        }
-        // "Perfil de criança" (ideia 11): vale para a última bolinha com foco (de início, a ativa). Mudar pede o PIN dos pais.
-        alvoCrianca = ativa
-        txtCrianca = linhaPerfilCaixa().apply {
-            setOnClickListener {
-                val conta = alvoCrianca ?: return@setOnClickListener
-                PerfilCriancaTv.alternarMarca(this@PainelRapidoActivity, conta, ativa) { mostrarCrianca() }
-            }
-            visibility = if (contas.isEmpty()) View.GONE else View.VISIBLE   // contas = perfis(): um perfil local também marca
-        }
-        // "Editar perfil · Ana" (01/12/2026): só para um perfil local (uma conta Google se edita no Android). Fica à vista
-        // porque o controle do Chromecast não tem tecla Menu; o OK longo na bolinha faz o mesmo.
-        txtEditar = linhaPerfilCaixa().apply {
-            setOnClickListener {
-                val conta = alvoCrianca ?: return@setOnClickListener
-                LocalProfileMenu.editar(this@PainelRapidoActivity, conta) { refazerPerfis(it) }
-            }
-        }
-        mostrarCrianca()
-        return LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            clipChildren = false
-            addView(rolagem)
-            addView(legenda, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(4) })
-            addView(txtCrianca, LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(Estilo.E1) })
-            addView(txtEditar, LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(Estilo.E1) })
-        }
-    }
+    internal var alvoCrianca: String? = null
+    internal var txtCrianca: TextView? = null
+    internal var txtEditar: TextView? = null
 
-    private var alvoCrianca: String? = null
-    private var txtCrianca: TextView? = null
-    private var txtEditar: TextView? = null
+    // ---------------------------------------------------------------- tiles: QuickPanelGrid.kt
 
-    /** Uma linha-botão da caixa de perfis ("Perfil de criança", "Editar perfil"): a mesma caixa e o mesmo foco. */
-    private fun linhaPerfilCaixa() = Estilo.texto(this, Estilo.Papel.LEGENDA, "").apply {
-        isFocusable = true
-        isClickable = true
-        maxLines = 1
-        ellipsize = TextUtils.TruncateAt.END
-        typeface = Estilo.fonte(500)
-        setPaddingRelative(dp(Estilo.E2 - 4), dp(7), dp(Estilo.E2 - 4), dp(7))
-        background = Estilo.caixa(this@PainelRapidoActivity)
-        setOnFocusChangeListener { v, foco ->
-            // Foco do padrão único (26/11/2026): o jeito escolhido (Anel por padrão), não um branco próprio.
-            v.background = if (foco) Estilo.fundoFocado(this@PainelRapidoActivity, Estilo.RAIO, Estilo.caixa(this@PainelRapidoActivity)) else Estilo.caixa(this@PainelRapidoActivity)
-            (v as TextView).setTextColor(when { !foco -> Estilo.TEXTO_2; Estilo.focoEscurece(this@PainelRapidoActivity) -> Estilo.TEXTO_NO_FOCO; else -> Estilo.TEXTO })
-        }
-    }
-
-    /**
-     * Refaz a linha de perfis depois de criar, renomear ou apagar um perfil local, no mesmo lugar e aberta, com o foco
-     * na bolinha de [focar] (null = na do perfil ativo; sem nenhuma, no "+"). A bolinha do topo também (o ativo pode
-     * ter mudado ao apagar).
-     */
-    private fun refazerPerfis(focar: String?) {
-        if (isFinishing) return
-        val pai = linhaPerfis.parent as? ViewGroup ?: return
-        val i = pai.indexOfChild(linhaPerfis)
-        val lp = linhaPerfis.layoutParams
-        pai.removeView(linhaPerfis)
-        linhaPerfis = perfis()
-        pai.addView(linhaPerfis, i, lp)
-        val ativa = Perfil.ativa(this)
-        fotoPerfil.setImageBitmap(PerfilAvatar.avatar(this, dp(BOTAO_DP), conta = if (visita) null else ativa))
-        val alvo = linhaPerfis.findViewWithTag<View>(focar ?: ativa) ?: linhaPerfis.findViewWithTag<View>(TAG_MAIS)
-        alvo?.requestFocus()
-    }
-
-    /** "Perfil de criança · ana: sim/não" para a conta [alvoCrianca] (e "Editar perfil · ana" se ela é um perfil local). */
-    private fun mostrarCrianca() {
-        val conta = alvoCrianca
-        txtEditar?.let { e ->
-            val local = conta != null && Perfil.ehLocal(conta)
-            e.visibility = if (local && !visita) View.VISIBLE else View.GONE
-            if (local) e.text = getString(R.string.pp_editar_linha, Perfil.nome(this, conta!!))
-        }
-        val t = txtCrianca ?: return
-        conta ?: return
-        t.text = getString(R.string.perfil_crianca_linha, Perfil.nome(this, conta),
-            getString(if (PerfilCriancaTv.eCrianca(this, conta)) R.string.pr_ligado else R.string.perfil_crianca_nao))
-    }
-
-    private fun bolinhaPerfil(dentro: View, eAtiva: Boolean, aoClicar: () -> Unit) = FrameLayout(this).apply {
-        isFocusable = true
-        isClickable = true
-        setPaddingRelative(dp(4), dp(4), dp(4), dp(4))
-        background = anelPerfil(false, eAtiva)
-        addView(dentro, FrameLayout.LayoutParams(-1, -1))
-        setOnClickListener { aoClicar() }
-    }
-
-    private fun anelPerfil(foco: Boolean, eAtiva: Boolean) = GradientDrawable().apply {
-        shape = GradientDrawable.OVAL
-        setColor(Color.TRANSPARENT)
-        // foco = a borda creme do sistema; o perfil ativo, o laranja; os outros, sem contorno (26/11/2026)
-        when { foco -> setStroke(dp(Estilo.ANEL_DP), Estilo.TEXTO); eAtiva -> setStroke(dp(Estilo.ANEL_DP), Estilo.ACENTO) }
-    }
-
-    // ---------------------------------------------------------------- tocando agora
-
-    private fun midia(): View {
-        imgMidiaApp = ImageView(this).apply {
-            scaleType = ImageView.ScaleType.CENTER_CROP
-            clipToOutline = true
-            outlineProvider = object : ViewOutlineProvider() {
-                override fun getOutline(view: View, outline: Outline) =
-                    outline.setRoundRect(0, 0, view.width, view.height, dp(Estilo.RAIO_PEQUENO).toFloat())
-            }
-        }
-        txtMidiaApp = Estilo.texto(this, Estilo.Papel.LEGENDA).apply { maxLines = 1; ellipsize = TextUtils.TruncateAt.END }
-        txtMidiaTitulo = Estilo.texto(this, Estilo.Papel.CORPO).apply { maxLines = 1; ellipsize = TextUtils.TruncateAt.END }
-        val textos = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            addView(txtMidiaApp)
-            addView(txtMidiaTitulo)
-        }
-        iconeTocar = IconeCard(this, "pausar")
-        val tocar = botaoRedondo(iconeTocar, getString(R.string.pr_tocar_pausar)) {
-            fundo.execute { TocandoAgoraTv.controlar(applicationContext, "alternar") }
-            ui.removeCallbacks(medir); ui.postDelayed(medir, 400)   // sem tirar o agendado, cada OK criava outro ciclo de 3 s
-        }
-        val proxima = botaoRedondo(IconeCard(this, "proxima"), getString(R.string.pr_proxima)) {
-            fundo.execute { TocandoAgoraTv.controlar(applicationContext, "proxima") }
-            ui.removeCallbacks(medir); ui.postDelayed(medir, 600)   // sem tirar o agendado, cada OK criava outro ciclo de 3 s
-        }
-        cartaoMidia = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            clipChildren = false
-            visibility = View.GONE
-            setPaddingRelative(dp(Estilo.E2 - 4), dp(Estilo.E2 - 4), dp(Estilo.E2 - 4), dp(Estilo.E2 - 4))
-            background = Estilo.superficie(this@PainelRapidoActivity, false)
-            addView(imgMidiaApp, LinearLayout.LayoutParams(dp(40), dp(40)).apply { marginEnd = dp(Estilo.E2 - 4) })
-            addView(textos, LinearLayout.LayoutParams(0, -2, 1f))
-            addView(tocar, LinearLayout.LayoutParams(dp(BOTAO_DP), dp(BOTAO_DP)).apply { marginStart = dp(Estilo.E1) })
-            addView(proxima, LinearLayout.LayoutParams(dp(BOTAO_DP), dp(BOTAO_DP)).apply { marginStart = dp(Estilo.E1) })
-        }
-        return cartaoMidia
-    }
-
-    private fun mostrarMidia(m: org.json.JSONObject?) {
-        if (m == null) { if (!cartaoMidia.hasFocus()) cartaoMidia.visibility = View.GONE; return }
-        val tocando = m.optBoolean("tocando")
-        val estadoMidia = getString(if (tocando) R.string.pr_tocando else R.string.pr_pausado)
-        txtMidiaApp.text = m.optString("app") + QuickPanelSpeech.DOT + estadoMidia
-        txtMidiaApp.contentDescription = QuickPanelSpeech.phrase(m.optString("app"), estadoMidia)
-        val artista = m.optString("artista")
-        txtMidiaTitulo.text = if (artista.isNotBlank()) "${m.optString("titulo")} — $artista" else m.optString("titulo")
-        if (imgMidiaApp.tag != m.optString("pacote")) {
-            imgMidiaApp.tag = m.optString("pacote")
-            imgMidiaApp.setImageDrawable(try { Images.systemIcon("PainelRapidoActivity", packageManager, m.optString("pacote")) } catch (_: Exception) { null })
-        }
-        val novo = if (tocando) "pausar" else "tocar"
-        if (iconeTocar.tag != novo) {
-            // O ícone é desenhado pelo tipo: troca a view inteira dentro do botão, mantendo a cor do foco.
-            iconeTocar.tag = novo
-            val pai = iconeTocar.parent as FrameLayout
-            val focado = pai.isFocused
-            pai.removeView(iconeTocar)
-            iconeTocar = IconeCard(this, novo).also { it.tag = novo; it.definirCor(if (focado) Estilo.TEXTO_NO_FOCO else Estilo.TEXTO) }
-            pai.addView(iconeTocar, FrameLayout.LayoutParams(dp(18), dp(18), Gravity.CENTER))
-        }
-        cartaoMidia.visibility = View.VISIBLE
-    }
-
-    // ---------------------------------------------------------------- tiles
-
-    private fun tiles(): View {
-        tWifi = tile("wifi", "Wi-Fi") {
-            // Ideia 54: com visita em casa e o Wi-Fi das visitas gravado, o OK mostra o QR (visita não mexe na rede da TV).
-            if (ModoVisita.ativo(this) && WifiVisita.configurado(this)) WifiVisita.mostrarQr(this)
-            else abrirEFechar(Intent(Settings.ACTION_WIFI_SETTINGS))
-        }
-        // Fones e caixas em um clique (BluetoothAudioActivity, 01/12/2026); parear um novo fica lá dentro.
-        tBluetooth = tile("bluetooth", "Bluetooth") { abrirEFechar(Intent(this, BluetoothAudioActivity::class.java)) }
-        tTimer = tile("timer", getString(R.string.pr_timer)) { trocarTimer() }
-        val dormir = tile("dormir", getString(R.string.pr_dormir)) {
-            val app = applicationContext
-            finish()
-            ui.postDelayed({ Desligamento.apagarTela(app) }, 300)
-            // Sofy: em 8 s a tela tem que estar apagada.
-            br.paulo.tvlauncher.observer.SofyRepairTv.expect(app, "tile:sleep", afterMs = 8_000) {
-                app.getSystemService(android.os.PowerManager::class.java)?.isInteractive == false
-            }
-        }
-        val protetor = tile("protetor", getString(R.string.pr_protetor)) { ligarProtetor() }
-        // Áudio (17/11/2026): a "Saída de áudio" do sistema (a mesma do painel do Google: TV, fone, caixa Bluetooth).
-        // Antes abria Tela e som, que começa em HDMI-CEC e deixa o som lá embaixo. Sem esse diálogo (ou sem permissão
-        // para abri-lo), volta para Tela e som.
-        tAudio = tile("audio", getString(R.string.pp_audio)) {
-            try { startActivity(Intent(SAIDA_AUDIO).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); finish() }
-            catch (_: Exception) { abrirEFechar(Intent(Settings.ACTION_SOUND_SETTINGS)) }
-        }
-        tDespertador = tile("despertador", getString(R.string.pr_despertador)) {
-            abrirEFechar(TvScreens.intent(this, TvScreens.ALARMS))
-        }
-        tVisita = tile("visita", getString(R.string.pr_visita)) {
-            // Modo hóspede (degrau 2): a visita só sai com o PIN, e sai junto com o hóspede.
-            if (ModoHospede.ativo(this)) ModoHospede.desligarComPin(this) { mostrarVisita() }
-            else { ModoVisita.definir(this, !ModoVisita.ativo(this)); mostrarVisita() }
-        }
-        tVisita.alterna = true
-        mostrarVisita()
-        // Casa (13/11/2026): as luzes e cenas do Home Assistant (CasaActivity), no lugar do "Google Home" do painel
-        // do Google (a tela da casa do Google não tem intent público; ver Home.abrirGoogleHome).
-        val casa = tile("casa", getString(R.string.pr_casa)) { abrirEFechar(Intent(this, CasaActivity::class.java)) }
-        // Cenas (14/11/2026, ideia 4; degrau 3: sempre, com as cenas prontas Dormir, Novela e Jogo).
-        val cenas = tile("cena", getString(R.string.pr_cenas)) { abrirEFechar(Intent(this, CenasActivity::class.java)) }
-        // Ideia 42 (14/11/2026): filtro noturno e DNS também podem virar bloco; quais e em que ordem é escolha de
-        // quem usa (Configurações > Aparência > Blocos do painel rápido, PainelBlocos). Sem escolha = o painel de antes.
-        tFiltro = tile("filtro", getString(R.string.pb_filtro)) {
-            Extras.alternar(this, Extras.Chave.FILTRO_NOTURNO)
-            mostrarFiltro()
-        }
-        tFiltro.alterna = true
-        mostrarFiltro()
-        val dns = tile("dns", getString(R.string.pb_dns)) { abrirEFechar(Intent(this, DnsActivity::class.java)) }
-        dns.detalhe(Dns.rotulo(this))
-        val porId = mapOf("wifi" to tWifi, "bluetooth" to tBluetooth, "timer" to tTimer, "dormir" to dormir, "protetor" to protetor,
-            "audio" to tAudio, "despertador" to tDespertador, "visita" to tVisita, "casa" to casa, "cenas" to cenas,
-            "filtro" to tFiltro, "dns" to dns)
-        val visiveis = PainelBlocos.visiveis(PainelBlocosTv.escolhidos(this)) { id ->
-            when (id) {
-                "casa" -> CasaHA.configurado(this)
-                "cenas" -> true   // degrau 3: a tela Cenas oferece as prontas (Dormir, Novela, Jogo) mesmo sem nenhuma criada
-                else -> id in porId
-            }
-        }
-        // Grade de 3 cartões (prévia aprovada 26/11/2026), na ordem escolhida em Blocos do painel rápido.
-        val grade = android.widget.GridLayout(this).apply { columnCount = 3; clipChildren = false; clipToPadding = false }
-        for (id in PainelBlocos.linhas(visiveis).flatten()) noGrid(grade, porId.getValue(id).casca.also { blocosNaTela += it })
-        botoesDePlugins(grade)
-        return grade
-    }
-
-    /**
-     * Botões de outros apps (PluginTile, 24/11/2026): lidos fora da thread da tela e postos numa linha a mais no fim da
-     * grade, só se houver algum ligado. O OK pede ao app a ação dele e redesenha com a resposta (ligado/desligado).
-     */
-    /** Um cartão na grade de 3, a coluna esticada por igual (a grade se arruma sozinha linha a linha). */
-    private fun noGrid(grade: android.widget.GridLayout, v: View) {
-        grade.addView(v, android.widget.GridLayout.LayoutParams(android.widget.GridLayout.spec(android.widget.GridLayout.UNDEFINED),
-            android.widget.GridLayout.spec(android.widget.GridLayout.UNDEFINED, 1f)).apply {
-            width = 0; setMargins(dp(5), dp(4), dp(5), dp(6))
-        })
-    }
-
-    private fun botoesDePlugins(grade: android.widget.GridLayout) {
-        val app = applicationContext
-        fundo.execute {
-            val lista = runCatching { PluginTilesTv.botoes(app) }.getOrDefault(emptyList())
-            if (lista.isEmpty()) return@execute
-            ui.post {
-                if (isFinishing || isDestroyed) return@post
-                for (par in lista) {
-                    val (instalado, b) = par
-                    lateinit var t: Tile
-                    fun aplicar(n: br.paulo.tvlauncher.screensaver.PluginTile.Botao) {
-                        t.nome(n.titulo)
-                        t.detalhe(n.detalhe)
-                        t.ligado = n.estado == br.paulo.tvlauncher.screensaver.PluginTile.Estado.LIGADO
-                    }
-                    t = tile(b.icone, b.titulo) {
-                        fundo.execute {
-                            val novo = runCatching { PluginTilesTv.clicar(app, instalado) }.getOrNull()
-                            ui.post { if (!isDestroyed && novo != null) aplicar(novo) }
-                        }
-                    }
-                    aplicar(b)
-                    blocosNaTela += t.casca
-                    noGrid(grade, t.casca)
-                }
-            }
-        }
-    }
-
-    /**
-     * Um tile no molde do Google: ícone solto (18 dp) à esquerda; nome (18 sp) e, só quando diz algo, o detalhe (16 sp).
-     * Uma coluna (Brainstorm 26/11): o texto tem a largura toda do painel, ~200 dp.
-     */
-    private fun tile(tipoIcone: String, titulo: String, aoClicar: () -> Unit): Tile {
-        val icone = IconeCard(this, tipoIcone)
-        val tit = Estilo.texto(this, Estilo.Papel.CORPO, titulo).apply {
-            // Até 2 linhas (caça 02/12/2026: "Bildschirmsch…", "Προφύλαξη οθ…"): nome longo quebra em vez de cortar; palavra
-            // única longa quebra no hífen suave da tradução (de/nl), com o hífen aparecendo só quando quebra.
-            textSize = TILE_SP; maxLines = 2; ellipsize = TextUtils.TruncateAt.END; includeFontPadding = false
-            hyphenationFrequency = android.text.Layout.HYPHENATION_FREQUENCY_NORMAL
-        }
-        val det = Estilo.texto(this, Estilo.Papel.LEGENDA, "").apply {
-            textSize = DETALHE_SP; maxLines = 1; ellipsize = TextUtils.TruncateAt.END
-            includeFontPadding = false; visibility = View.INVISIBLE
-        }
-        // O cartão das Fileiras (prévia aprovada 26/11/2026): caixa com o ícone no centro; nome e estado embaixo.
-        val caixa = FrameLayout(this).apply {
-            addView(icone, FrameLayout.LayoutParams(dp(22), dp(22), Gravity.CENTER))
-        }
-        val casca = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            clipChildren = false; clipToPadding = false
-            isFocusable = true
-            isClickable = true
-            addView(caixa, LinearLayout.LayoutParams(-1, dp(TILE_DP)))
-            addView(tit, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(6) })
-            addView(det, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(2) })
-            setOnClickListener { aoClicar() }
-        }
-        val t = Tile(casca, caixa, icone, tit, det)
-        casca.setOnFocusChangeListener { v, foco ->
-            t.pintar()
-            // Passada na TV (12/11): o tile da última linha ganhava o foco cortado pela borda do painel. Rola até caber.
-            if (foco) v.post { mostrarLinhaInteira(v) }
-            caixa.animate().scaleX(if (foco) Estilo.ESCALA_CARD else 1f).scaleY(if (foco) Estilo.ESCALA_CARD else 1f).setDuration(Estilo.FOCO_MS).start()
-        }
-        t.pintar()
-        t.falar()
-        return t
-    }
-
-    private fun mostrarRede(r: Rede.Resultado?) {
-        when {
-            r == null -> {}
-            !r.conectado -> { tWifi.ligado = false; tWifi.nome("Wi-Fi"); tWifi.detalhe(getString(R.string.pp_conectar)) }
-            else -> {
-                tWifi.ligado = true
-                tWifi.nome(r.nome)
-                val sinal = getString(when (r.nivel) { 0 -> R.string.pr_sinal_bom; 1 -> R.string.pr_sinal_medio; else -> R.string.pr_sinal_fraco })
-                tWifi.detalhe(sinal)   // "Sinal bom", não "433 Mbps" (jargão; crítica de design 19/11/2026)
-            }
-        }
-    }
-
-    /**
-     * Bluetooth sem pedir permissão de Bluetooth: o que está conectado aparece como aparelho de entrada (o controle) ou
-     * como saída de som (fone, caixa). Na Sala (dumpsys input, 11/11/2026) só o "Chromecast Remote" (bus 0x0005, Bluetooth)
-     * é externo; os de fábrica (vad_keypad, gpio_keypad, cec_input, input_btrcu) não são. O virtual-remote também é
-     * externo, por isso o filtro pelo nome. Filtrar por fabricante contava 5.
-     */
-    private fun mostrarBluetooth() {
-        val audio = try {
-            getSystemService(AudioManager::class.java)?.getDevices(AudioManager.GET_DEVICES_OUTPUTS)?.firstOrNull {
-                it.type == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP || it.type == AudioDeviceInfo.TYPE_BLE_HEADSET || it.type == AudioDeviceInfo.TYPE_BLE_SPEAKER
-            }?.productName?.toString()
-        } catch (_: Exception) { null }
-        val controles = try {
-            InputDevice.getDeviceIds().toList().mapNotNull { id -> InputDevice.getDevice(id) }
-                .filter { it.isExternal && !it.isVirtual && !it.name.startsWith("virtual", ignoreCase = true) }
-        } catch (_: Exception) { emptyList() }
-        // O controle aparece com o nome de fábrica ("Chromecast Remote"), que não cabe no tile: vira "Controle".
-        val nomes = listOfNotNull(audio) + controles.map {
-            if (it.name.contains("remote", ignoreCase = true)) getString(R.string.pr_bt_controle) else it.name
-        }
-        tBluetooth.ligado = nomes.isNotEmpty()
-        tBluetooth.detalhe(when {
-            nomes.isEmpty() -> ""
-            nomes.size == 1 -> nomes[0]
-            else -> getString(R.string.pr_bt_conectados, nomes.size)
-        })
-    }
-
-    /** Timer de suspensão (Desligamento.kt): cada OK passa para a próxima opção (15, 30, 60, 90, 120 min, desligado). */
-    private fun trocarTimer() {
-        // O que falta (arredondado para cima) só serve de base para um timer marcado antes de guardarmos o escolhido.
-        val faltam = Desligamento.marcado(this)?.let { ((it - System.currentTimeMillis() + 59_999) / 60_000).toInt() }
-        val proximo = proximoTimer(Desligamento.escolhido(this), faltam)
-        if (proximo == null) Desligamento.cancelar(this) else Desligamento.agendar(this, proximo)
-        mostrarTimer()
-    }
-
-    private fun mostrarTimer() {
-        val em = Desligamento.marcado(this)
-        tTimer.ligado = em != null
-        tTimer.detalhe(if (em == null) "" else getString(R.string.pr_timer_as, DateFormat.getTimeFormat(this).format(Date(em))))
-    }
-
-    /** O próximo alarme do despertador: "Amanhã, 6:30", "Hoje, 22:00" ou "qua., 6:30". */
-    private fun mostrarDespertador() {
-        val p = try { Despertador.proximo(this) } catch (_: Exception) { null }
-        tDespertador.ligado = p != null
-        tDespertador.detalhe(p?.let { (_, em) ->
-            val hora = DateFormat.getTimeFormat(this).format(Date(em))
-            val dia = when {
-                DateUtils.isToday(em) -> getString(R.string.pr_hoje)
-                DateUtils.isToday(em - DateUtils.DAY_IN_MILLIS) -> getString(R.string.pr_amanha)
-                else -> DateFormat.format("EEE", Date(em)).toString()
-            }
-            "$dia $hora"
-        } ?: "")
-    }
-
-    /** Filtro noturno (ideia 42): ligado = a chave; o detalhe diz o horário em que ele age. */
-    private fun mostrarFiltro() {
-        val ligado = Extras.ligado(this, Extras.Chave.FILTRO_NOTURNO)
-        tFiltro.ligado = ligado
-        tFiltro.detalhe(if (!ligado) "" else TimeText.minuteOfDay(FiltroNoturno.inicio(this)) +
-            "–" + TimeText.minuteOfDay(FiltroNoturno.fim(this)))
-    }
-
-    private fun mostrarVisita() {
-        val ativo = ModoVisita.ativo(this)
-        tVisita.ligado = ativo
-        tVisita.detalhe(if (ativo) getString(R.string.pr_ligado) else "")
-    }
-
-    /** A saída de som em uso: fone/caixa Bluetooth, receiver pelo HDMI ARC, ou a própria TV pelo HDMI. */
-    private fun mostrarAudio() {
-        val am = getSystemService(AudioManager::class.java) ?: return
-        val saidas = try { am.getDevices(AudioManager.GET_DEVICES_OUTPUTS).toList() } catch (_: Exception) { return }
-        val bt = saidas.firstOrNull { it.type == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP || it.type == AudioDeviceInfo.TYPE_BLE_HEADSET ||
-            it.type == AudioDeviceInfo.TYPE_BLE_SPEAKER }
-        // Só diz algo quando o som sai por um lugar diferente do normal (fone ou caixa Bluetooth, receiver pelo ARC).
-        tAudio.ligado = bt != null
-        tAudio.detalhe(when {
-            bt != null -> bt.productName?.toString()?.takeIf { it.isNotBlank() } ?: "Bluetooth"
-            saidas.any { it.type == AudioDeviceInfo.TYPE_HDMI_ARC || it.type == AudioDeviceInfo.TYPE_HDMI_EARC } -> getString(R.string.pr_audio_arc)
-            else -> ""
-        })
-    }
-
-    /**
-     * Liga o protetor de tela agora (o nosso, ProtetorTela). App comum não tem API para isso; o shell próprio tem a
-     * permissão WRITE_DREAM_STATE e chama IDreamManager.dream() direto (`service call dreams 1`: dream() é a 1ª função
-     * da interface do Android 10 ao 14). O `cmd dreams start-dreaming` NÃO serve: exige root (medido na Sala, 11/11/2026,
-     * "Must be root to call Dream shell commands") e o painel fechava sem ligar nada.
-     *
-     * Sem shell, ou se a chamada não respondeu: abre o aviso "Acesso remoto parado" com o botão Parear de novo
-     * (SaudeAvisoActivity). Antes abria Settings.ACTION_DREAM_SETTINGS, que NÃO existe no Google TV ("No activity
-     * found", Sala 25/11/2026): com o shell fora, o clique não fazia nada e não dizia nada.
-     */
-    private fun ligarProtetor() {
-        val app = applicationContext
-        finish()
-        // Com a home que escurece (o padrão), o descanso é o da HOME (ilha + papel de parede escurecendo): vai para ela.
-        if (SettingsHost.homeDims(app)) {
-            runCatching { startActivity(TvScreens.intent(app, TvScreens.MAIN).putExtra(TvScreens.MAIN_EXTRA_REST, true).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
-            return
-        }
-        // Ação sem efeito (Sofy, 25/11/2026): em 6 s o protetor tem que estar na tela; se não, ela vai atrás do shell.
-        br.paulo.tvlauncher.observer.SofyRepairTv.expect(app, "tile:screensaver", setOf(br.paulo.tvlauncher.observer.SofyRepair.Need.SHELL), 6_000) { TvScreensaver.isOpen() }
-        Fundo.rodar {
-            val r = shell(app, "service call dreams 1", 10_000)
-            if (!chamadaRespondeu(r)) ui.post { avisarSemShell(app) }
-        }
-    }
-
-    /** Tile que precisa do shell e ele está fora: diz isso e oferece parear de novo, em vez de não fazer nada. */
-    private fun avisarSemShell(app: android.content.Context) {
-        val ctx: android.content.Context = TvAccessibility.service ?: app   // abre tela vindo de segundo plano
-        try {
-            ctx.startActivity(TvScreens.intent(ctx, TvScreens.HEALTH_WARNING).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                .putExtra(TvScreens.HEALTH_WARNING_EXTRA_SHELL, true)
-                .putExtra(TvScreens.HEALTH_WARNING_EXTRA_MINUTES, br.paulo.tvlauncher.privilege.SaudeAcesso.minutosForaShell(app)))
-        } catch (e: Exception) { android.util.Log.w("TvLauncher.Painel", "sem shell e sem aviso: $e") }
-    }
+    // ---------------------------------------------------------------- estado dos tiles e protetor: QuickPanelTiles.kt
 
     // ---------------------------------------------------------------- notificações: QuickPanelNotices.kt
 
@@ -975,12 +364,12 @@ class PainelRapidoActivity : Activity() {
     // ---------------------------------------------------------------- utilidades
 
     /** Abre outra tela e fecha o painel (como o do Google: o painel não fica por baixo do que abriu). */
-    private fun abrirEFechar(i: Intent) {
+    internal fun abrirEFechar(i: Intent) {
         try {
             startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             br.paulo.tvlauncher.observer.SofyRepairTv.expectScreen(applicationContext, "tile:" + (i.component?.shortClassName ?: i.action ?: "tela"), i)
         }
-        catch (_: Exception) { try { startActivity(Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (_: Exception) {} }
+        catch (_: Exception) { AbrirOuAvisar.tela(this, Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
         finish()
     }
 

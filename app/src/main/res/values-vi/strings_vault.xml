@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vlt_titulo">Két đám mây</string>
+    <string name="vlt_explica">Bản sao đã mã hóa các cài đặt của TV này, lưu 90 ngày. Mặc định tắt. Chỉ tệp đã mã hóa rời khỏi TV; mật khẩu thì không bao giờ.</string>
+    <string name="vlt_ligado">bật</string>
+    <string name="vlt_desligado">tắt</string>
+    <string name="vlt_enviar">Gửi bản sao ngay</string>
+    <string name="vlt_restaurar">Khôi phục từ đám mây</string>
+    <string name="vlt_apagar">Xóa bản sao trên đám mây</string>
+    <string name="vlt_copia">Bản sao trên đám mây</string>
+    <string name="vlt_copia_nenhuma">chưa có</string>
+    <string name="vlt_copia_tem">%1$d KB · %2$s</string>
+    <string name="vlt_ligue_antes">Hãy bật két đám mây trước.</string>
+    <string name="vlt_enviado">Đã gửi bản sao lên đám mây.</string>
+    <string name="vlt_vazio">Không có bản sao trên đám mây.</string>
+    <string name="vlt_apagar_pergunta">Xóa bản sao lưu trên đám mây? TV này không thay đổi.</string>
+    <string name="vlt_apagado">Đã xóa bản sao trên đám mây.</string>
+    <string name="vlt_apagar_ok">Xóa</string>
+    <string name="vlt_erro_grande">Bản sao lưu vượt quá 1 MB, giới hạn của đám mây.</string>
+    <string name="vlt_erro_limite">Đã hết hạn mức trong ngày. Hãy thử lại vào ngày mai.</string>
+    <string name="vlt_erro_indisp">Két đám mây hiện không khả dụng.</string>
+    <string name="vlt_erro_rede">Không kết nối được máy chủ Sofaly.</string>
+    <string name="vlt_erro_recusado">Máy chủ đã từ chối yêu cầu.</string>
+</resources>

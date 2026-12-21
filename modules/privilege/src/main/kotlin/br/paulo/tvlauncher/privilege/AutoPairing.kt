@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.privilege
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.ActiveNetwork
 import br.paulo.tvlauncher.TvAccessibility
 import android.accessibilityservice.AccessibilityService
@@ -140,7 +141,7 @@ object AutoPairing {
 
     private fun tick(a: Attempt) {
         if (!running || a.pairing) return
-        if (System.currentTimeMillis() - a.startedAt > AutoPairingRules.ATTEMPT_MS) { finish(a, false, "prazo"); return }
+        if (ClockAge.of(a.startedAt) > AutoPairingRules.ATTEMPT_MS) { finish(a, false, "prazo"); return }
         val svc = TvAccessibility.service ?: run { finish(a, false, "sem acessibilidade"); return }
         val roots = roots(svc)
         val texts = roots.flatMap { texts(it) }

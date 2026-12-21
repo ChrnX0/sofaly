@@ -43,6 +43,12 @@ object RetroLibrary {
     /** Extensões que só contam com a pasta do console (sozinhas não dizem nada). */
     val GENERICAS = setOf("bin", "iso", "zip", "7z", "chd", "cue", "img")
 
+    /**
+     * Extensões exclusivas de um console que também são de outro formato comum: ".md" é Markdown (LEIAME.md, README.md).
+     * Só viram jogo com a pasta do console (Mega Drive), senão todo texto .md do pen drive aparecia como jogo.
+     */
+    private val SO_COM_PASTA = setOf("md")
+
     /** [portugues] = tradução ou versão brasileira marcada no nome ("(PT-BR)", "(BR)"): vira um selo na tela. */
     class Jogo(val caminho: String, val console: Console, val nome: String, val regiao: Int, val capa: String?,
                val portugues: Boolean = false)
@@ -57,9 +63,10 @@ object RetroLibrary {
         val ext = extensao(caminho)
         val pastas = caminho.split('/').dropLast(1).map(::normal).reversed()
         val pelaPasta = pastas.firstNotNullOfOrNull { p -> Console.values().firstOrNull { p in it.pastas } }
-        val pelaExtensao = Console.values().firstOrNull { ext in it.extensoes }
+        val pelaExtensao = Console.values().firstOrNull { ext in it.extensoes && ext !in SO_COM_PASTA }
         return when {
             pelaExtensao != null -> pelaExtensao   // .sfc é SNES mesmo numa pasta "Jogos"
+            ext in SO_COM_PASTA -> Console.values().firstOrNull { ext in it.extensoes && pelaPasta == it }
             ext in GENERICAS -> pelaPasta
             else -> null
         }
@@ -110,7 +117,8 @@ object RetroLibrary {
 
     /**
      * Monta a biblioteca a partir da saída de `find <raiz> -type f` (uma linha por arquivo; `\r` do adb ignorado).
-     * Repetidos (mesmo console e mesmo nome limpo) ficam um só, o da região preferida. Ordem: console, depois nome.
+     * Repetidos (mesmo console e mesmo nome limpo) ficam um só, o da região preferida; entre formatos do mesmo jogo
+     * o `.cue` vence (é ele que diz ao núcleo quais arquivos formam o disco; [arquivosDoCue] lista os que vão junto). Ordem: console, depois nome.
      */
     fun montar(saidaFind: String): List<Jogo> {
         val linhas = saidaFind.split(Regex("""\r?\n""")).map { it.trim() }.filter { it.startsWith('/') && !ignorar(it) }
@@ -120,8 +128,52 @@ object RetroLibrary {
             val con = console(c) ?: return@mapNotNull null
             Jogo(c, con, nomeLimpo(c), regiao(c), imagens[c.substringBeforeLast('.').lowercase()], portugues(c))
         }
-        return jogos.groupBy { it.console to it.nome.lowercase() }.values
-            .map { grupo -> grupo.minWith(compareBy<Jogo> { it.regiao }.thenBy { it.caminho }) }
+        return agrupar(jogos)
+    }
+
+    /** Repetidos (mesmo console e nome limpo) ficam um só; ordem: console, depois nome. */
+    private fun agrupar(jogos: List<Jogo>): List<Jogo> = jogos.groupBy { it.console to it.nome.lowercase() }.values
+        .map { grupo -> grupo.minWith(compareBy<Jogo> { it.regiao }.thenBy { extensao(it.caminho) != "cue" }.thenBy { it.caminho }) }
+        .sortedWith(compareBy<Jogo> { it.console.ordinal }.thenBy { it.nome.lowercase() })
+
+    // ---------------------------------------------------------------- jogos de pastas da rede ("Na rede")
+
+    /**
+     * Um jogo que mora numa pasta da rede tem o caminho `rede://<id da conta>/<caminho na conta>` (o id, nunca a senha:
+     * quem baixa busca a conta no armazém cifrado). Os que moram no pen drive continuam com o caminho de `/storage`.
+     */
+    const val PREFIXO_REDE = "rede://"
+
+    fun ehRede(caminho: String) = caminho.startsWith(PREFIXO_REDE)
+
+    fun caminhoRede(contaId: String, relativo: String) = PREFIXO_REDE + contaId + "/" + relativo
+
+    class ArquivoRede(val contaId: String, val relativo: String)
+
+    /** Separa um caminho `rede://...` em conta e caminho dentro dela; null se não for desse formato. */
+    fun lerRede(caminho: String): ArquivoRede? {
+        if (!ehRede(caminho)) return null
+        val resto = caminho.removePrefix(PREFIXO_REDE)
+        val i = resto.indexOf('/')
+        if (i <= 0 || i == resto.length - 1) return null
+        return ArquivoRede(resto.substring(0, i), resto.substring(i + 1))
+    }
+
+    /**
+     * Monta os jogos das pastas da rede a partir dos caminhos relativos de cada conta. Console, nome e região vêm do
+     * caminho DENTRO da conta (o id da conta não pode virar "pasta de console"); sem capa (não há imagem ao lado para ler).
+     */
+    fun montarRede(arquivos: List<ArquivoRede>): List<Jogo> = agrupar(arquivos.mapNotNull { a ->
+        if (ignorar("/" + a.relativo) || a.relativo.any { it == '\n' || it == '\r' }) return@mapNotNull null
+        val con = console(a.relativo) ?: return@mapNotNull null
+        Jogo(caminhoRede(a.contaId, a.relativo), con, nomeLimpo(a.relativo), regiao(a.relativo), null, portugues(a.relativo))
+    })
+
+    /** Pen drive e rede numa lista só. O mesmo jogo nos dois lugares fica com a cópia local (abre sem baixar). */
+    fun unir(locais: List<Jogo>, rede: List<Jogo>): List<Jogo> {
+        if (rede.isEmpty()) return locais
+        val tem = locais.mapTo(HashSet()) { it.console to it.nome.lowercase() }
+        return (locais + rede.filter { (it.console to it.nome.lowercase()) !in tem })
             .sortedWith(compareBy<Jogo> { it.console.ordinal }.thenBy { it.nome.lowercase() })
     }
 
@@ -155,13 +207,102 @@ object RetroLibrary {
         return "$raiz/Android/data/$pacote/files/sofaly/${caminho.substringAfterLast('/')}"
     }
 
-    private fun aspas(s: String) = "'" + s.replace("'", "'\\''") + "'"
+    fun aspas(s: String) = "'" + s.replace("'", "'\\''") + "'"
 
-    /** Comando do shell que copia o jogo para [destino] (só se ainda não estiver lá com o mesmo tamanho). */
-    fun comandoCopiar(origem: String, destino: String): String {
-        val dir = destino.substringBeforeLast('/')
-        return "mkdir -p ${aspas(dir)} && { [ -f ${aspas(destino)} ] && [ \$(stat -c %s ${aspas(destino)}) = \$(stat -c %s ${aspas(origem)}) ] || cp ${aspas(origem)} ${aspas(destino)}; } && echo ok"
+    /** Sufixo do arquivo temporário da cópia: o `find` da biblioteca não o reconhece como jogo. */
+    const val SUFIXO_TEMP = ".sofaly-part"
+
+    /** Onde o `cp` em segundo plano guarda o próprio número de processo (o shell uid 2000 escreve aqui). */
+    const val ARQ_PID = "/data/local/tmp/sofaly-retro.pid"
+
+    /**
+     * A cópia de um jogo grande não cabe no prazo de um comando do shell (o adb corta e a fila única trava). Por isso
+     * ela roda em segundo plano (`cp` com `exec`, o número do processo vai para [ARQ_PID]) e a TV pergunta a cada
+     * segundo, com comandos curtos, quanto já foi ([comandoEstado]). O `cp` escreve em `destino.sofaly-part`; só
+     * [comandoFinalizar] (tamanho conferido, `mv` no mesmo volume) dá o nome certo: corte no meio, cancelamento ou pen
+     * puxado nunca deixam um jogo pela metade com o nome do jogo.
+     */
+    fun comandoTamanhos(arquivos: List<String>) = "stat -c %s " + arquivos.joinToString(" ") { aspas(it) } + " 2>/dev/null"
+
+    /** Tamanho de [destino] se já estiver lá, ou -1. */
+    fun comandoExistente(destino: String) = "[ -f ${aspas(destino)} ] && stat -c %s ${aspas(destino)} || echo -1"
+
+    /** Cria a pasta, limpa o resto de uma cópia anterior e solta o `cp` em segundo plano; "ok" quando o processo já existe. */
+    fun comandoIniciar(origem: String, destino: String): String {
+        val tmp = aspas(destino + SUFIXO_TEMP); val pid = aspas(ARQ_PID)
+        val interno = aspas("echo \$\$ > $pid; exec cp ${aspas(origem)} $tmp")
+        return "mkdir -p ${aspas(destino.substringBeforeLast('/'))} && rm -f $tmp $pid && { " +
+            "nohup sh -c $interno >/dev/null 2>&1 & i=0; " +
+            "while [ ! -s $pid ] && [ \$i -lt 30 ]; do sleep 0.1; i=\$((i+1)); done; [ -s $pid ] && echo ok; }"
     }
+
+    /** Duas linhas: `run` ou `fim` (o `cp` ainda existe?) e os bytes já escritos no temporário. */
+    fun comandoEstado(destino: String): String {
+        val pid = aspas(ARQ_PID)
+        return "p=\$(cat $pid 2>/dev/null); ${ehOCp(destino)}if [ -n \"\$p\" ] && ehcp \"\$p\"; then echo run; else echo fim; fi; " +
+            "stat -c %s ${aspas(destino + SUFIXO_TEMP)} 2>/dev/null || echo 0"
+    }
+
+    class Estado(val rodando: Boolean, val copiado: Long)
+
+    fun lerEstado(saida: String?): Estado? {
+        val l = saida?.split(Regex("""\r?\n"""))?.map { it.trim() }?.filter { it.isNotEmpty() } ?: return null
+        if (l.size < 2 || (l[0] != "run" && l[0] != "fim")) return null
+        return Estado(l[0] == "run", l[1].toLongOrNull() ?: return null)
+    }
+
+    fun lerTamanhos(saida: String?): List<Long> =
+        saida?.split(Regex("""\r?\n"""))?.mapNotNull { it.trim().toLongOrNull() }.orEmpty()
+
+    /** Só vira [destino] se o temporário tem o tamanho da origem; senão apaga o temporário. "ok" = copiado. */
+    fun comandoFinalizar(origem: String, destino: String): String {
+        val tmp = aspas(destino + SUFIXO_TEMP)
+        fun tam(c: String) = "\$(stat -c %s $c)"
+        return "{ [ ${tam(tmp)} = ${tam(aspas(origem))} ] && mv -f $tmp ${aspas(destino)} && rm -f ${aspas(ARQ_PID)} && echo ok; } " +
+            "|| { rm -f $tmp ${aspas(ARQ_PID)}; }"
+    }
+
+    /**
+     * Jogo baixado da rede: o app grava em `Android/data/<app>/files` (só ele escreve ali) e o shell, que escreve na
+     * pasta do RetroArch, move o arquivo para lá (rename no mesmo volume; sem rename, copia). Só vira [destino] com o
+     * tamanho conferido; senão apaga o que sobrou. "ok" = pronto.
+     */
+    fun comandoMoverDoApp(origem: String, destino: String, tamanho: Long): String {
+        val o = aspas(origem); val t = aspas(destino + SUFIXO_TEMP); val d = aspas(destino)
+        return "mkdir -p ${aspas(destino.substringBeforeLast('/'))} && rm -f $t && { mv -f $o $t 2>/dev/null || { cp $o $t && rm -f $o; }; } && " +
+            "[ \"\$(stat -c %s $t)\" = $tamanho ] && mv -f $t $d && echo ok || { rm -f $t $o; }"
+    }
+
+    /** Para o `cp` e apaga o temporário. */
+    fun comandoCancelar(destino: String) =
+        "p=\$(cat ${aspas(ARQ_PID)} 2>/dev/null); ${ehOCp(destino)}ehcp \"\$p\" && kill \"\$p\" 2>/dev/null; " +
+            "rm -f ${aspas(destino + SUFIXO_TEMP)} ${aspas(ARQ_PID)}; echo ok"
+
+    /**
+     * Define no shell a função `ehcp N`: verdadeira só se o processo N é o nosso `cp` (a linha de comando dele em
+     * /proc/N/cmdline tem o temporário desta cópia como argumento). O número fica num arquivo; se o `cp` já acabou e o
+     * sistema deu o mesmo número a outro processo, nem "ainda roda" nem `kill` podem valer para ele. Número vazio ou
+     * com letra não passa (o `/proc/` + lixo nem é lido).
+     */
+    private fun ehOCp(destino: String) =
+        "ehcp() { case \"\$1\" in ''|*[!0-9]*) return 1;; esac; tr '\\0' '\\n' < /proc/\"\$1\"/cmdline 2>/dev/null | " +
+            "grep -qxF -- ${aspas(destino + SUFIXO_TEMP)}; }; "
+
+    fun percentual(copiado: Long, total: Long): Int =
+        if (total <= 0) 0 else (copiado.coerceIn(0, total) * 100 / total).toInt()
+
+    /**
+     * Arquivos que um `.cue` cita (linhas `FILE "Jogo (Track 1).bin" BINARY`), como caminhos relativos à pasta do cue:
+     * sem repetir, sem o próprio cue, e sem nada que saia da pasta (`..` ou caminho absoluto). Copiar só o `.cue`
+     * deixaria o núcleo sem os dados do disco.
+     */
+    fun arquivosDoCue(texto: String): List<String> =
+        Regex("""^\s*FILE\s+(?:"([^"]+)"|(\S+))""", setOf(RegexOption.IGNORE_CASE, RegexOption.MULTILINE))
+            .findAll(texto.removePrefix("\uFEFF"))
+            .map { (it.groupValues[1].ifEmpty { it.groupValues[2] }).trim().replace('\\', '/') }
+            .filter { it.isNotEmpty() && !it.startsWith('/') && it.split('/').none { p -> p == ".." } }
+            .filter { extensao(it) != "cue" }
+            .distinct().toList()
 
     /**
      * Extras do Intent que abre [rom] direto no RetroArch (ROM e núcleo), no formato que outros frontends usam

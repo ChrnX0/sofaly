@@ -20,7 +20,7 @@
     <string name="cc_tela_previsao">天気予報</string>
     <string name="cc_tela_agenda">カレンダー</string>
     <string name="cc_tela_despertador">アラーム</string>
-    <string name="cc_tela_configuracoes">ランチャーの設定</string>
+    <string name="cc_tela_configuracoes">Sofalyの設定</string>
     <string name="cc_tela_inicio">ホーム画面</string>
     <string name="cc_confirme_na_tv">%1$s: TV で OK を押して確認してください</string>
     <string name="cc_nao_fiz">%1$s: 実行しませんでした（%2$s）</string>

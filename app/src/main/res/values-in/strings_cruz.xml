@@ -16,6 +16,14 @@
     <string name="cruz_jogo">Game</string>
     <string name="cruz_icones">Ikon layar utama</string>
     <string name="cruz_icones_det">Gaya gambar ikon kategori dan item</string>
+    <string name="cruz_cores">Warna ikon</string>
+    <string name="cruz_cores_det">Setiap dunia dengan warnanya sendiri, atau satu warna untuk semua</string>
+    <string name="cruz_cores_sofaly">Warna Sofaly</string>
+    <string name="cruz_cor_ambar">Kuning amber</string>
+    <string name="cruz_cor_turquesa">Pirus</string>
+    <string name="cruz_cor_violeta">Ungu</string>
+    <string name="cruz_cor_verde">Hijau</string>
+    <string name="cruz_cor_gelo">Es</string>
     <string name="cruz_objeto">Objek</string>
     <string name="cruz_simbolo">Simbol</string>
     <string name="cruz_duotom">Dua warna</string>
@@ -31,7 +39,6 @@
     <string name="cruz_soltar">Lepas sematan</string>
     <string name="cruz_tocando">Diputar: %1$s</string>
     <string name="cruz_precisa_internet">Perlu internet</string>
-    <string name="cruz_ambiente">Screensaver</string>
     <string name="cruz_paralaxe">Gambar bergerak</string>
     <string name="cruz_paralaxe_det">Gambar bergeser sedikit saat berpindah</string>
     <string name="cruz_paralaxe_so_tema">Hanya dengan latar “%1$s”</string>
@@ -87,4 +94,11 @@
     <string name="cruz_icone_seguir">Ikuti set (%1$s)</string>
     <string name="cruz_icone_de">Ikon: %1$s</string>
     <string name="strip_selo_ao_vivo">LANGSUNG</string>
+    <string name="cruz_paraver">Untuk ditonton</string>
+    <string name="cruz_paraver_n">%1$d untuk ditonton</string>
+    <string name="cruz_paraver_cfg">Kartu Daftar tonton</string>
+    <string name="cruz_paraver_cfg_det">Menampilkan judul terakhir yang Anda simpan untuk ditonton di baris Tonton</string>
+    <string name="cruz_outros_cfg">Lanjutkan dari aplikasi lain</string>
+    <string name="cruz_outros_cfg_det">Menampilkan di baris Tonton tontonan yang belum selesai di aplikasi lain</string>
+    <string name="ra_zapear">Stasiun: %1$s</string>
 </resources>

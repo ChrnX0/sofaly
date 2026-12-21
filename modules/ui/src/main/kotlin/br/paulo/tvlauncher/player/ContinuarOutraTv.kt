@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.settings.Planos
@@ -49,7 +50,7 @@ object ContinuarOutraTv {
             val c = JuntoRegras.Continuar(titulo, chave, pos, if (pelaInternet) null else url, eu, br.paulo.tvlauncher.network.Cenas.gerarToken())
             synchronized(enviados) {
                 val agora = System.currentTimeMillis()
-                enviados.entries.removeAll { agora - it.value > 5 * 60_000L }
+                enviados.entries.removeAll { ClockAge.of(it.value, agora) > 5 * 60_000L }
                 enviados[c.token] = agora
             }
             val r = EntreTvs.chamar(app, host, "/continuar", JuntoRegras.continuarParaJson(c))
@@ -103,13 +104,13 @@ object ContinuarOutraTv {
         val ok = synchronized(enviados) {
             val k = enviados.keys.firstOrNull { java.security.MessageDigest.isEqual(it.toByteArray(), token.toByteArray()) }
             val t = k?.let { enviados.remove(it) }
-            t != null && agora - t <= 5 * 60_000L
+            t != null && ClockAge.of(t, agora) <= 5 * 60_000L
         }
         return if (ok) 200 to JSONObject().put("ok", true) else 404 to JSONObject().put("erro", "não existe")
     }
 
     /** O pedido vale 30 min (depois disso o cartão não abre mais). */
-    fun pendente(): JuntoRegras.Continuar? = pendente?.takeIf { System.currentTimeMillis() - it.second < 30 * 60_000L }?.first
+    fun pendente(): JuntoRegras.Continuar? = pendente?.takeIf { ClockAge.of(it.second) < 30 * 60_000L }?.first
     fun esquecer() { pendente = null }
     @androidx.annotation.VisibleForTesting
     fun paraTeste(c: JuntoRegras.Continuar?) { pendente = c?.let { it to System.currentTimeMillis() } }

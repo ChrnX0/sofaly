@@ -1,21 +1,19 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.ErroClaro
+import br.paulo.tvlauncher.takeSafe
+import br.paulo.tvlauncher.ShortText
 import br.paulo.tvlauncher.Http
-import br.paulo.tvlauncher.DeviceName
 import br.paulo.tvlauncher.KeystoreAes
 import br.paulo.tvlauncher.TvNotice
 import android.content.Context
-import android.os.Handler
-import android.os.Looper
-import android.os.PowerManager
 import android.util.Log
-import br.paulo.tvlauncher.Gatilhos
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.listen.TocandoAgoraTv
 import br.paulo.tvlauncher.alarm.NaoPerturbe
+import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.family.RecadoImagem
 import br.paulo.tvlauncher.home.IconeCard
-import br.paulo.tvlauncher.privilege.JanelaNaFrente
 import br.paulo.tvlauncher.txt
 import java.net.URL
 import org.json.JSONArray
@@ -65,7 +63,7 @@ object CasaHA {
      */
     class Entidade(val id: String, val nome: String, val estado: String,
                    val regulavel: Boolean = false, val brilho: Int? = null,
-                   val cores: List<CorLuz> = emptyList(),   // ideia 50: temperatura e cores que a luz aceita
+                   val cores: List<HomeAssistantLight.Tone> = emptyList(),   // ideia 50: temperatura e cores que a luz aceita
                    val classe: String? = null, val valor: String? = null,   // ideia 51: sensor (classe e "23,5 °C")
                    val clima: Clima? = null) {   // ideia 51: ar-condicionado
         val dominio get() = id.substringBefore('.')
@@ -148,7 +146,7 @@ object CasaHA {
             if (dominio !in DOMINIOS && !leitura && dominio != CAMERA) return@mapNotNull null
             val nome = atr?.optString("friendly_name")?.takeIf { it.isNotBlank() } ?: id
             val estado = o.optString("state")
-            Entidade(id, nome.take(60), estado, regulavel(id, atr), brilhoPct(atr), coresDisponiveis(id, atr),
+            Entidade(id, ShortText.name(nome, 60), estado, HomeAssistantLight.isDimmable(id, atr), HomeAssistantLight.brightnessPct(atr), HomeAssistantLight.tones(id, atr),
                 classe = if (leitura) classe else null,
                 valor = if (dominio == "sensor" && leitura) valorSensor(estado, atr?.optString("unit_of_measurement")) else null,
                 clima = if (dominio == "climate") lerClima(atr) else null)
@@ -199,37 +197,6 @@ object CasaHA {
         (DOMINIOS + LEITURA + "camera").sorted().joinToString(",", "[", "]") { "'$it'" } +
         " -%}{{ [s.entity_id, area_name(s.entity_id)] | tojson }}{{ ',' if not loop.last }}{%- endfor -%}]"
 
-    /** Resposta do template -> entity_id para nome do cômodo (só quem tem cômodo). Null se a resposta não for a lista. Pura. */
-    fun lerAreas(texto: String): Map<String, String>? {
-        val t = texto.trim()
-        // O HA responde o texto puro; se algum dia vier embrulhado como string JSON, desembrulha.
-        val bruto = if (t.startsWith("\"")) (try { org.json.JSONTokener(t).nextValue() as? String } catch (e: Exception) { null } ?: return null) else t
-        val a = try { JSONArray(bruto) } catch (e: Exception) { return null }
-        val m = LinkedHashMap<String, String>()
-        for (i in 0 until a.length()) {
-            val par = a.optJSONArray(i) ?: continue
-            val id = par.optString(0)
-            if (!idValido(id) || par.isNull(1)) continue
-            val area = par.optString(1).trim().take(40)
-            if (area.isNotEmpty()) m[id] = area
-        }
-        return m
-    }
-
-    /**
-     * Agrupa por cômodo: cômodos em ordem alfabética (sem ligar para acento e maiúscula), dentro de cada um os aparelhos
-     * antes das cenas e rotinas, e quem não tem cômodo por último, com nome null (a tela escreve "Sem cômodo"). Pura.
-     */
-    fun agruparPorComodo(lista: List<Entidade>, areas: Map<String, String>): List<Pair<String?, List<Entidade>>> {
-        val cena = { e: Entidade -> e.dominio == "scene" || e.dominio == "script" }
-        val ordem = java.text.Collator.getInstance(java.util.Locale.ROOT).apply { strength = java.text.Collator.PRIMARY }
-        val porArea = lista.groupBy { areas[it.id] }
-        val nomes = porArea.keys.filterNotNull().sortedWith(ordem)
-        return (nomes + listOf<String?>(null)).mapNotNull { n ->
-            porArea[n]?.let { l -> n to (l.filter { !cena(it) } + l.filter(cena)) }
-        }
-    }
-
     // Tela Casa (13/11/2026): ícone e estado de cada cartão. Puras.
     /** Domínio do Home Assistant -> ícone do [IconeCard]. */
     fun iconeDe(dominio: String) = when (dominio) {
@@ -262,79 +229,11 @@ object CasaHA {
         else -> when (estado) { "on" -> "off"; "off" -> "on"; else -> null }
     }
 
-    /**
-     * Luz com brilho: o Home Assistant lista os modos de cor; só "onoff" (ou nada) = só liga e desliga. Pura.
-     * Luz apagada não manda "brightness", por isso a decisão vem dos modos e não do brilho.
-     */
-    fun regulavel(id: String, atr: JSONObject?): Boolean {
-        if (!id.startsWith("light.") || atr == null) return false
-        val modos = atr.optJSONArray("supported_color_modes") ?: return atr.has("brightness")
-        return (0 until modos.length()).any { modos.optString(it) != "onoff" }
-    }
+    // Brilho, cor e temperatura da luz (ideias 50 e da tela Casa): lógica pura no :core, [HomeAssistantLight].
 
-    /** "brightness" do Home Assistant (0-255) em porcentagem, 1-100; null quando não vem (luz apagada). Pura. */
-    fun brilhoPct(atr: JSONObject?): Int? {
-        if (atr == null || !atr.has("brightness") || atr.isNull("brightness")) return null
-        val b = atr.optDouble("brightness", Double.NaN)
-        if (b.isNaN()) return null
-        return Math.round(b * 100 / 255).toInt().coerceIn(1, 100)
-    }
-
-    /** Próximo brilho com ◀ ▶ na tela Casa: passos de 10 %, de 0 (apagada) a 100. Pura. */
-    fun proximoBrilho(atual: Int?, passo: Int): Int {
-        val a = atual ?: 0
-        val alvo = if (passo > 0) (a / 10 + 1) * 10 else ((a + 9) / 10 - 1) * 10
-        return alvo.coerceIn(0, 100)
-    }
-
-    // ---------------------------------------------------------------- cor e temperatura (ideia 50, 14/11/2026)
-
-    /**
-     * Os tons que a tela Casa oferece com ▲ ▼ no ajuste da luz. Temperatura em kelvin (luz branca: quente, neutra,
-     * fria) ou matiz/saturação (luz colorida). Lista curta de propósito: no controle, escolher entre 10 é rápido; uma
-     * roda de cores não seria.
-     */
-    enum class CorLuz(val kelvin: Int? = null, val matiz: Int = 0, val saturacao: Int = 0) {
-        QUENTE(kelvin = 2700), NEUTRA(kelvin = 4000), FRIA(kelvin = 6500),
-        VERMELHO(matiz = 0, saturacao = 100), LARANJA(matiz = 25, saturacao = 100), AMARELO(matiz = 50, saturacao = 100),
-        VERDE(matiz = 120, saturacao = 100), AZUL(matiz = 230, saturacao = 100), ROXO(matiz = 275, saturacao = 100),
-        ROSA(matiz = 320, saturacao = 60);
-        val temperatura get() = kelvin != null
-    }
-
-    /**
-     * Pelos modos de cor que o Home Assistant lista (`supported_color_modes`): "color_temp" = só as 3 temperaturas;
-     * "hs", "xy", "rgb", "rgbw" ou "rgbww" = as temperaturas e as cores (o Home Assistant converte a temperatura em
-     * cor para quem não tem branco ajustável). "brightness", "onoff" ou nada = nenhum tom. Pura.
-     */
-    fun coresDisponiveis(id: String, atr: JSONObject?): List<CorLuz> {
-        if (!id.startsWith("light.") || atr == null) return emptyList()
-        val a = atr.optJSONArray("supported_color_modes") ?: return emptyList()
-        val modos = (0 until a.length()).map { a.optString(it) }.toSet()
-        val cor = modos.any { it in setOf("hs", "xy", "rgb", "rgbw", "rgbww") }
-        return when {
-            cor -> CorLuz.values().toList()
-            "color_temp" in modos -> CorLuz.values().filter { it.temperatura }
-            else -> emptyList()
-        }
-    }
-
-    /** Próximo tom com ▲ ▼ (dá a volta). [atual] -1 = nenhum escolhido ainda: ▼ vai ao 1º, ▲ ao último. Pura. */
-    fun proximaCor(quantas: Int, atual: Int, passo: Int): Int {
-        if (quantas <= 0) return -1
-        if (atual !in 0 until quantas) return if (passo > 0) 0 else quantas - 1
-        return Math.floorMod(atual + passo, quantas)
-    }
-
-    /** Corpo do light.turn_on para o tom (acende a luz junto). Pura. */
-    fun corpoCor(id: String, c: CorLuz): JSONObject = JSONObject().put("entity_id", id).apply {
-        if (c.kelvin != null) put("color_temp_kelvin", c.kelvin)
-        else put("hs_color", JSONArray().put(c.matiz).put(c.saturacao))
-    }
-
-    fun ajustarCor(ctx: Context, id: String, c: CorLuz) {
+    fun ajustarCor(ctx: Context, id: String, c: HomeAssistantLight.Tone) {
         if (!(idValido(id) && id.startsWith("light."))) throw Erro("cor só para luz")
-        pedir(ctx, "POST", "/api/services/light/turn_on", corpoCor(id, c).toString())
+        pedir(ctx, "POST", "/api/services/light/turn_on", HomeAssistantLight.toneBody(id, c).toString())
     }
 
     /** Brilho de uma luz, 0-100 % (0 apaga). */
@@ -395,7 +294,7 @@ object CasaHA {
             prefs(ctx).edit().putString("endereco", e).remove("ha_uuid")   // outra chave pode ser de outro HA
                 .putString("token_cifrado", s.dadosB64).putString("token_iv", s.ivB64).commit()
             null
-        } catch (ex: Exception) { txt(R.string.casa_err_keystore, ex.javaClass.simpleName) }
+        } catch (ex: Exception) { txt(R.string.casa_err_keystore, ErroClaro.texto(ctx, ex)) }
     }
 
     /**
@@ -416,6 +315,27 @@ object CasaHA {
         prefs(ctx).edit().putString(CHAVE_CAMPAINHA, sensor).putString(CHAVE_CAMERA, camera).apply()
         return null
     }
+
+    /**
+     * Avisos de segurança (HouseAlerts): o id da entidade de cada tipo ([sensores] = tipo -> id; vazio desliga o tipo).
+     * Tudo ou nada: se um id é inválido nenhum é gravado. A campainha continua em [configurarCampainha].
+     */
+    fun configurarAvisos(ctx: Context, sensores: Map<HouseAlerts.Tipo, String>, camera: String? = null): String? {
+        for ((t, id) in sensores) if (!HouseAlerts.idValido(t, id)) return txt(R.string.casa_err_sensor)
+        if (camera != null && camera.isNotEmpty() && !(idValido(camera) && camera.startsWith("camera."))) return txt(R.string.casa_err_camera)
+        prefs(ctx).edit().apply {
+            sensores.forEach { (t, id) -> putString(t.prefsChave, id) }
+            if (camera != null) putString(CHAVE_CAMERA, camera)
+        }.apply()
+        return null
+    }
+
+    /** A entidade escolhida para o [tipo] (vazio = nenhuma). */
+    fun entidadeDoAviso(ctx: Context, tipo: HouseAlerts.Tipo): String = texto(ctx, tipo.prefsChave)
+
+    /** O [tipo] pode avisar agora: interruptor ligado e entidade escolhida. */
+    fun avisoAtivo(ctx: Context, tipo: HouseAlerts.Tipo): Boolean =
+        HouseAlerts.ativo(tipo, Extras.ligado(ctx, tipo.chave), entidadeDoAviso(ctx, tipo))
 
     fun esquecer(ctx: Context) { prefs(ctx).edit().clear().commit() }
 
@@ -450,7 +370,7 @@ object CasaHA {
     /** Não chegou ao endereço salvo (nem conectou): o Home Assistant pode ter mudado de endereço na rede. */
     private class SemConexao(msg: String) : Exception(msg)
 
-    private fun pedir(ctx: Context, metodo: String, caminho: String, corpo: String? = null, limite: Int = 2 shl 20): ByteArray {
+    internal fun pedir(ctx: Context, metodo: String, caminho: String, corpo: String? = null, limite: Int = 2 shl 20): ByteArray {
         val e = endereco(ctx) ?: throw Erro("o Home Assistant não está configurado")
         val t = token(ctx) ?: throw Erro("o token do Home Assistant sumiu: configure de novo")
         return try { pedirEm(e, t, metodo, caminho, corpo, limite) } catch (ex: SemConexao) {
@@ -497,7 +417,7 @@ object CasaHA {
 
     /** Cômodo de cada aparelho (entity_id -> nome da área). Erra com [Erro] se o token não for de administrador. */
     fun areas(ctx: Context): Map<String, String> =
-        lerAreas(String(pedir(ctx, "POST", "/api/template", JSONObject().put("template", TEMPLATE_AREAS).toString(), limite = 512 * 1024)))
+        HomeAssistantRooms.readAreas(String(pedir(ctx, "POST", "/api/template", JSONObject().put("template", TEMPLATE_AREAS).toString(), limite = 512 * 1024)))
             ?: throw Erro("resposta de áreas inesperada")
 
     /** Liga, desliga ou alterna. Devolve o texto do resultado. */
@@ -526,62 +446,13 @@ object CasaHA {
     /** Ideia 52: a foto de agora da câmera, por 30 s, por cima do que estiver passando. Bloqueia (rede): fora da tela. */
     fun mostrarCamera(ctx: Context, camera: String, nome: String) {
         val foto = RecadoImagem.decodificar(fotoCamera(ctx, camera)) ?: throw Erro("a câmera não mandou foto")
-        TvNotice.show(ctx, nome.take(60), "", 30, sound = false, keepIfScreenOff = false, image = foto,
+        TvNotice.show(ctx, nome.takeSafe(60), "", 30, sound = false, keepIfScreenOff = false, image = foto,
             priority = NaoPerturbe.Tipo.CAMPAINHA)   // a pessoa pediu para ver a câmera agora
     }
 
     private fun estadoNome(ctx: Context, id: String): String? = try {
         JSONObject(String(pedir(ctx, "GET", "/api/states/$id"))).optJSONObject("attributes")?.optString("friendly_name")?.takeIf { it.isNotBlank() }
     } catch (e: Exception) { null }
-
-    // ---------------------------------------------------------------- vigia: estado da TV e campainha
-
-    private val ui by lazy { Handler(Looper.getMainLooper()) }
-    @Volatile private var rodando = false
-    private var ultimoPublicado = ""
-    private val campainha = Campainha()
-    private var ultimoEnvio = 0L
-    // Uma volta por vez, numa thread só: com o Home Assistant lento (até 15 s por pedido) as voltas não se empilham.
-    private val trabalho = java.util.concurrent.Executors.newSingleThreadExecutor()
-    private val ocupado = java.util.concurrent.atomic.AtomicBoolean(false)
-
-    private val tique = object : Runnable {
-        override fun run() {
-            val c = contexto ?: return
-            if (!rodando) return
-            // Volta anterior ainda rodando: pula esta (a próxima vem no próximo tique).
-            if (ocupado.compareAndSet(false, true)) trabalho.execute {
-                try { vigiar(c) } catch (_: Exception) {} finally { ocupado.set(false) }
-            }
-            // Campainha a cada 3 s só com a tela acesa: apagada, o aviso nem aparece (AvisoTv descarta), basta 30 s.
-            val telaAcesa = c.getSystemService(PowerManager::class.java)?.isInteractive != false
-            // Com a casa configurada e a tela acesa, 5 s: o sensor da TV avisa "pausou" a tempo de a luz acender. Cada volta
-            // só lê as sessões de mídia da própria TV; o POST ao Home Assistant sai só quando algo muda (publicarEstado).
-            ui.postDelayed(this, when {
-                !telaAcesa -> 30_000L
-                texto(c, CHAVE_CAMPAINHA).isNotEmpty() -> 3_000L
-                configurado(c) -> 5_000L
-                else -> 30_000L
-            })
-        }
-    }
-    @Volatile private var contexto: Context? = null
-
-    /** Chamado quando o serviço de acessibilidade conecta (processo vivo o tempo todo). */
-    fun iniciar(ctx: Context) {
-        contexto = ctx.applicationContext
-        if (rodando) return
-        rodando = true; ui.post(tique)
-    }
-
-    private fun vigiar(ctx: Context) {
-        if (!configurado(ctx)) return
-        try { publicarEstado(ctx) } catch (_: Exception) {}
-        val sensor = texto(ctx, CHAVE_CAMPAINHA)
-        if (sensor.isEmpty()) return
-        val estado = try { JSONObject(String(pedir(ctx, "GET", "/api/states/$sensor"))).optString("state") } catch (e: Exception) { return }
-        if (campainha.tocou(estado)) tocouCampainha(ctx)   // o estado já ficou guardado antes de buscar a foto
-    }
 
     /** Quando a campainha tocou por último (0 = nunca, desde que o processo subiu): a Ilha da home mostra por alguns minutos. */
     @Volatile var campainhaEm = 0L
@@ -606,29 +477,4 @@ object CasaHA {
     const val ARQUIVO_CAMPAINHA = "campainha_em"
     /** A home (MainActivity) escuta para a Ilha crescer na hora, sem esperar o tique de 1 min. */
     @Volatile var aoTocarCampainha: (() -> Unit)? = null
-
-    private fun tocouCampainha(ctx: Context) {
-        marcarCampainha(ctx)
-        runCatching { aoTocarCampainha?.invoke() }
-        Gatilhos.disparar(ctx, Gatilhos.Evento.CAMPAINHA)   // elevação 10.6
-        val camera = texto(ctx, CHAVE_CAMERA)
-        val foto = if (camera.isEmpty()) null else try { fotoCamera(ctx, camera) } catch (e: Exception) { null }
-        TvNotice.show(ctx, ctx.getString(R.string.casa_campainha), ctx.getString(R.string.casa_alguem_porta), 30, sound = true, keepIfScreenOff = false,
-            image = foto?.let { RecadoImagem.decodificar(it) }, priority = NaoPerturbe.Tipo.CAMPAINHA)
-    }
-
-    /** Publica sensor.tv_<nome> no Home Assistant quando muda, e de novo a cada 5 min (o HA esquece ao reiniciar). */
-    fun publicarEstado(ctx: Context) {
-        val ligada = ctx.getSystemService(PowerManager::class.java)?.isInteractive ?: true
-        val app = JanelaNaFrente.pacote ?: ""
-        val nome = DeviceName.or(ctx, "Sala")
-        val atributos = JSONObject().put("friendly_name", "TV $nome").put("app", app).put("icon", "mdi:television")
-        // Mídia (11/11/2026): "pausou o filme, acende a luz baixa" e "me avisa quando acabar" viram automações do HA.
-        val midia = try { TocandoAgoraTv.json(ctx) } catch (e: Exception) { JSONObject().put("ligado", false) }
-        atributosMidia(midia, atributos)
-        val corpo = JSONObject().put("state", if (ligada) "ligada" else "dormindo").put("attributes", atributos).toString()
-        if (corpo == ultimoPublicado && System.currentTimeMillis() - ultimoEnvio < 5 * 60_000) return
-        pedir(ctx, "POST", "/api/states/${idDaTv(nome)}", corpo)
-        ultimoPublicado = corpo; ultimoEnvio = System.currentTimeMillis()
-    }
 }

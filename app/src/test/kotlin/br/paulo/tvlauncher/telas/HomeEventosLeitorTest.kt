@@ -226,10 +226,10 @@ class HomeEventosLeitorTest {
 
         // 3) parado 65 s com o foco na cruz: atravessa a virada do minuto (relógio da Ilha, tique da cruz, a volta de 60 s
         //    do "Sem internet")
-        val horaAntes = a.ilhaHora?.text?.toString()
+        val horaAntes = a.ilha.hora?.text?.toString()
         ini = SystemClock.uptimeMillis() - t0
         passar(65_000)
-        val horaDepois = a.ilhaHora?.text?.toString()
+        val horaDepois = a.ilha.hora?.text?.toString()
         fases += Fase("parado 65s (hora $horaAntes -> $horaDepois)", ini, SystemClock.uptimeMillis() - t0, "parado")
 
         // 4) o estado do item que não cabe "anda" (StripLayer.andarTexto): texto longo forçado e 12 s parado. As condições
@@ -244,7 +244,9 @@ class HomeEventosLeitorTest {
         val desc = cruz.descricaoDoMundo()
         val strip = generateSequence(desc.parent) { it.parent }.first { it is br.paulo.tvlauncher.home.StripLayer } as br.paulo.tvlauncher.home.StripLayer
         fun campo(nome: String) = br.paulo.tvlauncher.home.StripLayer::class.java.getDeclaredField(nome).apply { isAccessible = true }
-        fun metodo(nome: String) = br.paulo.tvlauncher.home.StripLayer::class.java.getDeclaredMethod(nome).apply { isAccessible = true }
+        // rolar e sobraDoTexto são extensões em StripDescription.kt (estáticas, com a StripLayer como 1º argumento)
+        fun metodo(nome: String) = Class.forName("br.paulo.tvlauncher.home.StripDescriptionKt")
+            .getDeclaredMethod(nome, br.paulo.tvlauncher.home.StripLayer::class.java).apply { isAccessible = true }
         // Cada passo da rolagem, na hora (o Robolectric pode rodar vários quadros do animador num passo de [passar]).
         var maxScroll = 0
         var animou = false
@@ -272,12 +274,17 @@ class HomeEventosLeitorTest {
         var reescritas = 0
         while (tentativas < 3 && reescritas < 12 && maxScroll == 0) {
             tentativas++
-            desc.text = forcado
+            // Pela API do produto (StripLayer.aviso): ela marca o texto como aviso e o redesenho da barra não o troca
+            // enquanto durar (mostrar() sai cedo com avisoAte no futuro). Escrever direto em desc.text deixava o app
+            // reescrever a descrição a cada redesenho (tique, mudança de tamanho, dado novo) e o teste brigava com ele:
+            // 12 reescritas seguidas, texto nunca igual, rolagem nunca provada (instável na CI em 04/12/2026, #1315,
+            // #1343, #1360, #1386). O aviso dura mais que a fase inteira.
+            strip.aviso(forcado, 10 * 60_000L)
             passar(200)   // mede e desenha o texto novo
-            sobra = metodo("sobraDoTexto").invoke(strip) as Int
+            sobra = metodo("sobraDoTexto").invoke(null, strip) as Int
             condicoes = "escala=${android.animation.ValueAnimator.getDurationScale()} nivel=${strip.nivel} sobra=${sobra}px " +
                 "visivel=${strip.isShown && desc.isShown} largura=${desc.width}"
-            metodo("rolar").invoke(strip)
+            metodo("rolar").invoke(null, strip)
             for (i in 0 until 40) { if (maxScroll > 0 || desc.text.toString() != forcado) break; passar(100) }
             if (maxScroll > 0) viaTemporizador = true
             if (maxScroll == 0 && desc.text.toString() != forcado) { reescritas++; tentativas-- }
@@ -287,6 +294,9 @@ class HomeEventosLeitorTest {
         // falha. Um agendamento perdido é defeito do produto (StripLayer), não do teste.
         passar(maxOf(0L, 12_000 - (SystemClock.uptimeMillis() - t0 - ini)))
         desc.setOnScrollChangeListener(null)
+        // Fim do aviso de teste: a barra volta a escrever o estado de verdade (as fases seguintes dependem da descrição real).
+        campo("avisoAte").setLong(strip, 0L)
+        @Suppress("UNCHECKED_CAST") (campo("ultimo").get(strip) as? (() -> Unit))?.invoke()
         fases += Fase("texto andando (forçado, $tentativas tentativa(s), via temporizador=$viaTemporizador) $condicoes $diag animou=$animou scrollX max=$maxScroll", ini, SystemClock.uptimeMillis() - t0, "rolagem")
         val rolouDeVerdade = animou && maxScroll > 0
 

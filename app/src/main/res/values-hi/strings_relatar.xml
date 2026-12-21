@@ -2,7 +2,6 @@
 <!-- Relatar um problema pelo celular (degrau 3, RelatarProblema.kt). -->
 <resources>
     <string name="rel_titulo">समस्या बताएं</string>
-    <string name="rel_linha_det">जो हुआ वह लिखें और Sofaly को निजी रूप से भेजें</string>
     <string name="rel_texto">जो हुआ वह लिखें (कीबोर्ड का माइक भी काम करता है) और भेजें। यह निजी रूप से Sofaly को जाता है, कभी किसी सार्वजनिक पेज पर नहीं। आपका नाम, खाता, नेटवर्क और शहर साथ नहीं जाते।</string>
     <string name="rel_vai_junto">साथ में क्या जाता है</string>
     <string name="rel_l_oque">क्या हुआ</string>

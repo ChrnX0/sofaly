@@ -258,6 +258,6 @@ class FfExtrator(private val uri: Uri, private val dados: DataSource.Factory) : 
             return r
         }
 
-        fun fecharLado() { try { lado?.close() } catch (_: IOException) {}; lado = null; posLado = -1 }
+        fun fecharLado() { try { lado?.close() } catch (_: IOException) {}; lado = null; posLado = -1 }   // limpeza: se já estava fechado/solto, não muda nada
     }
 }

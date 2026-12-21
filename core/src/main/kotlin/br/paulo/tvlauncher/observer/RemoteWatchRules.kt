@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.ClockAge
+
 /**
  * Vigia do controle Bluetooth travado, em MODO SOMBRA (01/12/2026, ideia do cleanyourtv, notas do Chromecast HD).
  *
@@ -39,7 +41,7 @@ object RemoteWatchRules {
         if (estado == null) return Passo(desde, false, jaRegistrado)
         if (estado !in TRAVADOS) return Passo(null, false, false)
         val inicio = desde ?: agora
-        val passou = agora - inicio >= LIMITE_MS
+        val passou = ClockAge.of(inicio, agora) >= LIMITE_MS
         return Passo(inicio, passou && !jaRegistrado, jaRegistrado || passou)
     }
 }

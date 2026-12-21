@@ -6,9 +6,9 @@
     <!-- Ideia 43: QR that opens the right page of the web panel -->
     <string name="qrd_fotos">Screensaver photos from your phone</string>
     <string name="qrd_fotos_det">Shows a code: the phone opens the panel straight on the photos page</string>
+    <string name="cfg_no_celular_det">Shows a code: the phone opens the panel straight on this screen</string>
     <string name="qrd_mural">Family board from your phone</string>
     <string name="qrd_mural_det">Shopping list and pinned notes</string>
-    <string name="qrd_cenas">Scenes from your phone</string>
     <string name="qrd_cenas_det">Create and test scenes in the web panel</string>
     <string name="qrd_casa">Home Assistant from your phone</string>
     <string name="qrd_casa_det">Address and token of your Home Assistant, in the web panel</string>
@@ -37,9 +37,9 @@
     <string name="cfg2_aba_avancado">Advanced</string>
     <string name="cfg2_aba_avancado_det">Network, tools, factory apps, permissions and shell. Rarely needed.</string>
     <string name="cfg2_sec_visitas">Guests</string>
-    <string name="cfg2_sec_celular">From your phone</string>
+    <string name="cfg_no_celular">Set up on phone</string>
     <string name="cfg2_sec_ferramentas">Tools</string>
-    <string name="cfg2_sec_ocultos_sistema">System apps hidden by the launcher</string>
+    <string name="cfg2_sec_ocultos_sistema">System apps hidden by Sofaly</string>
     <string name="cfg2_apps_visita_det">Choose which apps disappear while guest mode is on</string>
     <string name="cfg2_apps_visita_sub">these disappear while guest mode is on</string>
     <string name="cfg2_some_visita">hidden for guests</string>
@@ -53,7 +53,7 @@
     <string name="oc_aparece">on the home screen</string>
     <string name="oc_aviso_titulo">App hidden</string>
     <string name="oc_aviso">To show it again: Settings › Home screen › Hidden apps</string>
-    <string name="extras_LER_FOCO">Read aloud what has the focus, on every launcher screen</string>
+    <string name="extras_LER_FOCO">Read aloud what has the focus, on every Sofaly screen</string>
     <!-- Ideia 44: sugestões -->
     <string name="sug_desligar_titulo">Turn the TV off by itself?</string>
     <string name="sug_desligar">The TV was on after midnight on %1$d nights this week. Turn it off after 2 hours with nobody using the remote? (It warns 60 seconds before.)</string>
@@ -66,7 +66,7 @@
     <string name="sug_feito">To change it later: Settings › Screen and power</string>
     <!-- Ideia 47: tamanho do texto -->
     <string name="tt_titulo">Text size</string>
-    <string name="tt_det">On every launcher screen. Movies, series and live TV were already larger and grow along</string>
+    <string name="tt_det">On every Sofaly screen. Movies, series and live TV were already larger and grow along</string>
     <string name="tt_normal">Normal</string>
     <string name="tt_grande">Large</string>
     <string name="tt_maior">Larger</string>
@@ -99,14 +99,14 @@
     <string name="vq_texto">Scan it with your phone to keep it or send it to someone with Sofaly.</string>
     <string name="vq_fechar">Close</string>
     <string name="pl_titulo">Plans</string>
-    <string name="pl_texto">Everything is free for now.</string>
+    <string name="pl_texto">What\'s free stays free.</string>
     <string name="pl_basico">Basic</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
     <string name="pl_basico_itens">• Home screen, screensaver\n• Alarm, easy screen\n• Player and radios\n• 1 IPTV list\n• 3 themes and your own photo</string>
     <string name="pl_pro_itens">• Everything in Basic\n• Many IPTV lists, recording\n• Full web panel\n• Claude, routines, Home Assistant\n• All themes, cloud backup</string>
     <string name="pl_ultra_itens">• Everything in Pro\n• Better weather (3 models)\n• Care from afar\n• Automatic subtitles\n• Up to 3 TVs</string>
-    <string name="pl_qr">Scan with your phone to see prices and buy.</string>
+    <string name="pl_qr">Scan with your phone to learn more.</string>
     <string name="pl_assinar">Subscribe</string>
     <string name="pl_assinar_preco">Subscribe · %1$s</string>
     <string name="pl_seu_plano">Your plan</string>
@@ -116,6 +116,4 @@
     <string name="cfg_sec_tema">Theme and background</string>
     <string name="cfg_sec_leitura">Reading</string>
     <string name="cfg_sec_inicio">Home screen</string>
-    <string name="cl_calibrar">Picture calibration</string>
-    <string name="cl_calibrar_det">Test patterns: gray, near-black and near-white, edges, colors and lines</string>
 </resources>

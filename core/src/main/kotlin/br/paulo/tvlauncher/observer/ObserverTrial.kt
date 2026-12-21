@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.ClockAge
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -41,7 +42,7 @@ object ObserverTrial {
     fun start(pkg: String, now: Long, before: Map<Check, Boolean>) = Trial(pkg, now, before)
 
     fun decide(t: Trial, now: Long, after: Map<Check, Boolean>): Verdict {
-        if (now - t.at < WAIT_MS) return Verdict.Wait
+        if (ClockAge.elapsed(t.at, now) < WAIT_MS) return Verdict.Wait
         val broke = Check.entries.filter { c ->
             c.owner != t.pkg && t.before[c] == true && after[c] == false
         }

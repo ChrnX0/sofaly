@@ -20,7 +20,7 @@
     <string name="cc_tela_previsao">předpověď</string>
     <string name="cc_tela_agenda">kalendář</string>
     <string name="cc_tela_despertador">budíky</string>
-    <string name="cc_tela_configuracoes">nastavení launcheru</string>
+    <string name="cc_tela_configuracoes">nastavení Sofaly</string>
     <string name="cc_tela_inicio">domovskou obrazovku</string>
     <string name="cc_confirme_na_tv">%1$s: potvrďte OK na televizoru</string>
     <string name="cc_nao_fiz">%1$s: neprovedeno (%2$s)</string>

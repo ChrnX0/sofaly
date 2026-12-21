@@ -1,6 +1,9 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.ClockAge
 import android.accessibilityservice.AccessibilityService
+import android.app.usage.UsageEvents
+import android.app.usage.UsageStatsManager
 import br.paulo.tvlauncher.TvAccessibility
 import android.content.Context
 import android.content.Intent
@@ -16,6 +19,7 @@ import br.paulo.tvlauncher.TvScreens
 import br.paulo.tvlauncher.Prefs
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.privilege.JanelaNaFrente
+import br.paulo.tvlauncher.observer.StartupTrace
 
 /**
  * Manter a NOSSA HOME com o launcher do Google (launcherx) ativo (04/11/2026).
@@ -43,6 +47,192 @@ object Home {
     /** Até quando, ao aparecer o painel do Google, tocamos sozinhos no tile "Google Home" dele (abrirGoogleHome). */
     @Volatile private var tocarCasaAte = 0L
     private val principal = Handler(Looper.getMainLooper())
+
+    /**
+     * elapsedRealtime até quando o religar do serviço de teclas confere quem está na frente (08/12/2026). Fora disto só
+     * os 3 primeiros minutos do boot contam (HomeDesvio.aoConectar). Quem marca: AtualizadoReceiver e o vigia do
+     * serviço (Privilegio.vigiarServicoTeclas), que o religa quando o Android o deixou na lista mas desligado.
+     */
+    @Volatile var conferirAoConectarAte = 0L
+    /** elapsedRealtime do último pedido da HOME feito por conferirFrente (0 = nenhum). */
+    @Volatile private var homePedidaEm = 0L
+
+    /**
+     * A nossa HOME (MainActivity) está retomada neste processo: marcado pelo LauncherApp (onResume/onPause). Lido pelo
+     * Atualizador logo antes do commit da instalação ([anotarAntesDeInstalar]).
+     */
+    @Volatile var nossaHomeRetomada = false
+
+    /**
+     * Logo antes do commit de uma versão nova (Atualizador.instalarApks, fora da thread da tela): se a nossa HOME está na
+     * frente com a tela acesa, grava a hora. Por quê (Sala 10/12/2026, v495212 às 18:52): a instalação mata o processo, a
+     * HOME do Google sobe, e o AtualizadoReceiver esperava a acessibilidade religar para ver quem estava na frente; o
+     * Google ficou ~10 s na tela (7 s de instalação + 3,5 s até a nossa voltar). Com a marca ele pede a nossa na hora.
+     * commit() e não apply(): o processo morre em seguida.
+     */
+    fun anotarAntesDeInstalar(ctx: Context, acesa: Boolean) {
+        val prefs = marcador(ctx.applicationContext)
+        if (acesa && nossaHomeRetomada && segurarHome(ctx))
+            prefs.edit().putLong(HomeDesvio.HOME_ANTES_DE_INSTALAR, SystemClock.elapsedRealtime()).commit()
+        else if (prefs.contains(HomeDesvio.HOME_ANTES_DE_INSTALAR))
+            prefs.edit().remove(HomeDesvio.HOME_ANTES_DE_INSTALAR).commit()
+    }
+
+    /**
+     * MY_PACKAGE_REPLACED com a tela acesa: se a marca de [anotarAntesDeInstalar] é recente, pede a nossa HOME já e conta
+     * como pedido (o religar do serviço não pede de novo por [HomeDesvio.PEDIDO_VALE_MS]). A marca é apagada de qualquer
+     * jeito: vale para uma instalação só. true = pediu.
+     */
+    fun trazerDepoisDeInstalar(ctx: Context, acesa: Boolean): Boolean {
+        val prefs = marcador(ctx.applicationContext)
+        val marca = prefs.getLong(HomeDesvio.HOME_ANTES_DE_INSTALAR, 0L)
+        if (marca != 0L) prefs.edit().remove(HomeDesvio.HOME_ANTES_DE_INSTALAR).apply()
+        val agora = SystemClock.elapsedRealtime()
+        if (!HomeDesvio.trazerJaDepoisDeInstalar(agora, marca, acesa)) return false
+        Log.i(TAG, "versão nova instalada com a nossa HOME na frente ${agora - marca} ms atrás: trazendo a nossa sem esperar o serviço")
+        homePedidaEm = agora
+        irParaHome(ctx.applicationContext)
+        return true
+    }
+
+    /**
+     * O serviço de teclas acabou de ligar (ou o boot chegou): se a HOME do launcherx está na frente, traz a nossa.
+     * Por quê (08/12/2026, Sala): no boot e depois de instalar, a HomeActivity dele abre ANTES de o serviço ligar; o vigia
+     * de janelas (janelaApareceu) só age quando uma janela NOVA aparece, então a TV ficava na tela do Google até alguém
+     * mexer. Confere por até ~8 s (a janela ativa pode demorar a existir) e só no boot ou quando [conferirAoConectarAte]
+     * foi marcado: um religar qualquer (falta de memória) não tira ninguém do Gemini ou da busca.
+     */
+    fun aoConectarServico(ctx: Context): Boolean = conferirFrente(ctx.applicationContext, 0)
+
+    /**
+     * Boot (08/12/2026): pede a nossa HOME já no onCreate do processo, sem esperar o serviço de teclas ligar. Reboots reais
+     * da Sala: o processo sobe ~0,2 s depois da HOME do launcherx, mas o serviço só liga ~2,3 s depois disso e o pedido saía
+     * a ~3,4 s, com o Google na tela esse tempo todo. Só uma vez por boot (Settings.Global.BOOT_COUNT na prefs da
+     * devolução), só com a HOME segurada e só como Device Owner (o dono pode abrir tela de fundo; sem ele o Android
+     * descartaria o pedido sem avisar e o serviço não conferiria por [HomeDesvio.PEDIDO_VALE_MS]). Roda fora da fila
+     * principal (LauncherApp). Rede de segurança: passado o prazo do pedido, confere a frente uma vez (se a HOME do Google
+     * abriu por cima da nossa, troca).
+     */
+    fun pedirCedoNoBoot(ctx: Context, desistiu: () -> Unit = {}): Boolean {
+        val app = ctx.applicationContext
+        val agora = SystemClock.elapsedRealtime()
+        if (agora >= HomeDesvio.JANELA_BOOT_MS || HomeDesvio.pediuHaPouco(agora, homePedidaEm)) return false   // o serviço foi mais rápido
+        // Reboot da v491606 (08/12/2026): a tarefa nasce em app_ganchos (~1,8 s) e home_cedo_pedida só saiu em 3,07 s.
+        // As marcas dizem onde foram os 1,2 s: fila do Fundo, prefs lidas do disco, PackageManager (launcherx) ou DPM (dono).
+        StartupTrace.marcar("home_cedo_inicio")
+        val boot = try { android.provider.Settings.Global.getInt(app.contentResolver, android.provider.Settings.Global.BOOT_COUNT, -1) }
+            catch (_: Exception) { -1 }
+        val prefs = marcador(app)
+        val ultimo = prefs.getInt(HomeDesvio.BOOT_CEDO, -1)
+        StartupTrace.marcar("home_cedo_prefs")
+        if (!HomeDesvio.pedirCedo(agora, boot, ultimo,
+                segura = { segurarHome(app).also { StartupTrace.marcar("home_cedo_segura") } },
+                dono = { br.paulo.tvlauncher.TvOwner.isOwner(app) })) {
+            // A cortina do boot (LauncherApp.attachBaseContext) já pode estar na tela: a HOME não vai ser a nossa, ela sai.
+            try { desistiu() } catch (e: Exception) { Log.w(TAG, "cortina do boot: $e") }
+            return false
+        }
+        StartupTrace.marcar("home_cedo_dono")
+        prefs.edit().putInt(HomeDesvio.BOOT_CEDO, boot).apply()
+        homePedidaEm = agora
+        Log.i(TAG, "boot: pedindo a nossa HOME antes do serviço de teclas ligar")
+        irParaHome(app)
+        StartupTrace.marcar("home_cedo_pedida")
+        principal.postDelayed({ conferirFrente(app, 1) }, HomeDesvio.PEDIDO_VALE_MS + 500)
+        return true
+    }
+
+    /** true = pediu a nossa HOME agora (o serviço adia o resto até ela desenhar). */
+    private fun conferirFrente(ctx: Context, tentativa: Int): Boolean {
+        val agora = SystemClock.elapsedRealtime()
+        // Fora do boot e sem marca a resposta é DEIXAR de qualquer jeito: decide antes de perguntar a outro processo.
+        if (!HomeDesvio.confereAoConectar(agora, conferirAoConectarAte)) return false
+        // Já pedida há pouco (o serviço pediu e agora chega o BOOT_COMPLETED): a nossa janela ainda não desenhou, o título
+        // ativo ainda é o do Google e a conferência pediria de novo, tomando a fila principal antes do 1º quadro (v491381: 0,9 s).
+        // true: a HOME está a caminho, então o serviço adia o resto até ela desenhar (pedida cedo no boot ou por ele mesmo).
+        if (HomeDesvio.pediuHaPouco(agora, homePedidaEm)) {
+            if (tentativa == 0) StartupTrace.marcar("home_ja_pedida")
+            return true
+        }
+        // Reboot da v491473: daqui até home_segura passavam 690 ms; as duas marcas dizem se é o PackageManager ou a prefs.
+        val launcherxLigado = launcherxAtivo(ctx)
+        if (tentativa == 0) StartupTrace.marcar("home_launcherx_lido")
+        if (!HomeHandoverRules.seguraHome(launcherxLigado, devolvida(ctx))) return false
+        if (tentativa == 0) StartupTrace.marcar("home_segura")
+        val servico = TvAccessibility.service
+        // Boot da Sala (08/12/2026): entre o serviço ligar e a HOME ser pedida passavam 2,0 s. rootInActiveWindow pergunta
+        // à janela do launcherx, que responde na thread de tela dele, ocupada logo depois de abrir. Os eventos de uso vêm
+        // do system_server: se dizem launcherx, troca sem perguntar à janela; qualquer outra resposta (outro app, nada,
+        // sem permissão de uso) confere pela janela como antes, então só o caso de trocar fica mais rápido.
+        // Reboot real da v491338: no boot os eventos de uso chegam ao system_server 9-13 s depois do resume, então o
+        // caminho do uso quase nunca acerta ali. O título da janela ativa (getWindows) também vem do system_server, já
+        // existe quando o serviço liga e não pergunta nada ao launcherx: se for o rótulo da HomeActivity dele, troca.
+        // Reboot da v491473: o título acertou e os eventos de uso não; o título vem primeiro e o uso (queryEvents lê
+        // arquivos do system_server) só roda quando o título não decide.
+        val peloTitulo = if (servico != null) frentePeloTitulo(ctx, servico) else null
+        if (tentativa == 0 && peloTitulo == null) StartupTrace.marcar("home_titulo_lido")
+        val peloUso = if (servico != null && peloTitulo == null) frentePeloUso(ctx) else null
+        val rapido = peloTitulo ?: peloUso?.takeIf { it == LAUNCHERX }
+        val naFrente = rapido
+            ?: servico?.let { s -> try { s.rootInActiveWindow?.packageName?.toString() } catch (_: Exception) { null } }
+        if (tentativa == 0) StartupTrace.marcar(when {
+            peloTitulo == LAUNCHERX -> if (tituloDoTopo) "home_frente_titulo_topo" else "home_frente_titulo"
+            peloUso == LAUNCHERX -> "home_frente_uso"
+            else -> "home_frente_janela"
+        })
+        when (HomeDesvio.aoConectar(agora, conferirAoConectarAte, servico != null, naFrente, tentativa)) {
+            HomeDesvio.AposAtualizar.TROCAR -> {
+                Log.i(TAG, "serviço de teclas religou com a HOME do launcherx na frente: trazendo a nossa")
+                homePedidaEm = agora
+                irParaHome(ctx)
+                return true
+            }
+            HomeDesvio.AposAtualizar.ESPERAR -> principal.postDelayed({ conferirFrente(ctx, tentativa + 1) }, HomeDesvio.ESPERA_CONFERIR_MS)
+            HomeDesvio.AposAtualizar.DEIXAR -> Unit
+        }
+        return false
+    }
+
+    /** Quem está na frente pelos eventos de uso dos últimos minutos (HomeDesvio.frenteDosEventos). null = sem permissão de uso ou sem evento. */
+    private fun frentePeloUso(ctx: Context): String? = try {
+        val (de, ate) = HomeDesvio.janelaDeUso(System.currentTimeMillis())
+        val ev = ctx.getSystemService(UsageStatsManager::class.java)?.queryEvents(de, ate)
+        if (ev == null) null else {
+            val e = UsageEvents.Event()
+            val lista = ArrayList<Pair<String, Int>>()
+            while (ev.hasNextEvent()) {
+                ev.getNextEvent(e)
+                if (e.eventType in HomeDesvio.TIPOS_DE_TELA) lista += e.packageName to e.eventType
+            }
+            HomeDesvio.frenteDosEventos(lista)
+        }
+    } catch (_: Exception) { null }
+
+    /** Rótulo da HomeActivity do launcherx na língua da TV (é o título da janela dela). Lido uma vez por processo. */
+    @Volatile private var rotuloHomeDele: String? = null
+
+    /**
+     * LAUNCHERX quando a janela de app ativa tem o título da HomeActivity dele; null em qualquer outro caso (aí confere
+     * pela janela, como antes). Só lê o que o system_server já tem: nada passa pela thread de tela do launcherx.
+     */
+    private fun frentePeloTitulo(ctx: Context, servico: AccessibilityService): String? = try {
+        val pm = ctx.packageManager
+        val rotulo = rotuloHomeDele ?: pm.getActivityInfo(android.content.ComponentName(LAUNCHERX, HOME_DELE), 0)
+            .loadLabel(pm).toString().also { rotuloHomeDele = it }
+        val janelas = servico.windows.map { w ->
+            HomeDesvio.Janela(w.isActive, w.type == android.view.accessibility.AccessibilityWindowInfo.TYPE_APPLICATION, w.title?.toString())
+        }
+        val (titulo, doTopo) = HomeDesvio.tituloDaFrente(janelas)
+        val nosso = ctx.applicationInfo.loadLabel(pm).toString()
+        HomeDesvio.frentePeloTitulo(titulo, rotulo, nosso, ctx.packageName).also { r ->
+            tituloDoTopo = r != null && doTopo
+            // Reboot da v491429 (TV dormindo antes): o título não acertou e não se sabe por quê; registra o que havia.
+            if (r == null) Log.i(TAG, "frente pelo título: nada; janelas=" + janelas.joinToString { "${if (it.ativa) "A" else "-"}${if (it.app) "app" else "outra"}:${it.titulo}" })
+        }
+    } catch (_: Exception) { null }
+
+    /** A última resposta do título veio da janela de app do topo (nenhuma ativa ainda): só para a marca da abertura. */
+    @Volatile private var tituloDoTopo = false
 
     fun launcherxAtivo(ctx: Context): Boolean = try {
         val ai = ctx.packageManager.getApplicationInfo(LAUNCHERX, 0)
@@ -204,7 +394,7 @@ object Home {
      */
     private fun desviar(ctx: Context) {
         val agora = SystemClock.elapsedRealtime()
-        while (desvios.isNotEmpty() && agora - desvios.first() > HomeDesvio.JANELA_LACO_MS) desvios.removeFirst()
+        while (desvios.isNotEmpty() && ClockAge.of(desvios.first(), agora) > HomeDesvio.JANELA_LACO_MS) desvios.removeFirst()
         when (val d = HomeDesvio.decidir(agora, desvios.lastOrNull(), desvios.size)) {
             HomeDesvio.Desvio.Agora -> {
                 desvios.addLast(agora)
@@ -231,7 +421,7 @@ object Home {
             if (agora < tocarCasaAte) principal.postDelayed({ tocarTileCasa(0) }, 300)
             return
         }
-        if (agora - ultimoDesvioPainel < 1500) return   // trava contra laço
+        if (ClockAge.of(ultimoDesvioPainel, agora) < 1500) return   // trava contra laço
         ultimoDesvioPainel = agora
         Log.i(TAG, "o painel do Google apareceu: trocando pelo nosso")
         TvAccessibility.service?.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK)
@@ -239,43 +429,4 @@ object Home {
     }
 }
 
-/** Regra pura da trava contra laço de [Home.desviar], fora do Home (que cria um Handler e não carrega na JVM dos testes). */
-object HomeDesvio {
-    const val INTERVALO_MIN_MS = 1500L
-    const val JANELA_LACO_MS = 30_000L
-    const val MAX_DESVIOS_NA_JANELA = 6
-
-    sealed class Desvio {
-        object Agora : Desvio()
-        data class Depois(val ms: Long) : Desvio()
-        object Desiste : Desvio()
-    }
-
-    /**
-     * Regra pura (HomeDesvioTest). [ultimo] = hora do último desvio (null = nenhum na janela); [naJanela] = quantos nos
-     * últimos [JANELA_LACO_MS]. Mais de [MAX_DESVIOS_NA_JANELA] = algo reabre a dele sem parar: desiste (sem laço).
-     * Desvio recente demais: não troca já (a nossa pode ainda estar subindo), confere quando passar o intervalo.
-     */
-    fun decidir(agora: Long, ultimo: Long?, naJanela: Int): Desvio = when {
-        naJanela >= MAX_DESVIOS_NA_JANELA -> Desvio.Desiste
-        ultimo != null && agora - ultimo < INTERVALO_MIN_MS -> Desvio.Depois(INTERVALO_MIN_MS - (agora - ultimo))
-        else -> Desvio.Agora
-    }
-
-    enum class AposAtualizar { TROCAR, ESPERAR, DEIXAR }
-    /** Quantas vezes o AtualizadoReceiver confere (a cada 0,7 s): ~8 s, abaixo dos 10 s do goAsync. */
-    const val TENTATIVAS_APOS_ATUALIZAR = 11
-
-    /**
-     * Regra pura (HomeDesvioTest): logo depois de instalar uma versão nova com a tela acesa, o que fazer com quem está na
-     * frente. [servicoLigado] = a acessibilidade já religou; [naFrente] = pacote da janela ativa (null = ainda sem janela).
-     * launcherx na frente = a HOME dele subiu porque a nossa morreu na instalação: troca. Outro app = alguém usando: deixa.
-     * Sem serviço ou sem janela ainda: espera, até [TENTATIVAS_APOS_ATUALIZAR].
-     */
-    fun depoisDeAtualizar(servicoLigado: Boolean, naFrente: String?, tentativa: Int): AposAtualizar = when {
-        servicoLigado && naFrente == Home.LAUNCHERX -> AposAtualizar.TROCAR
-        servicoLigado && naFrente != null -> AposAtualizar.DEIXAR
-        tentativa + 1 >= TENTATIVAS_APOS_ATUALIZAR -> AposAtualizar.DEIXAR
-        else -> AposAtualizar.ESPERAR
-    }
-}
+// HomeDesvio (regras puras da trava contra laço e da frente): HomeDesvio.kt (Refatoração G, fase 5).

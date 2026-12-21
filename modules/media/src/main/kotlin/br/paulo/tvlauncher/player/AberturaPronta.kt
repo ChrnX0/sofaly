@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.ClockAge
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonElement
@@ -52,7 +53,7 @@ object AberturaPronta {
     fun doCache(guardado: String?, agora: Long): String? {
         val em = guardado?.substringBefore('|')?.toLongOrNull() ?: return null
         val corpo = guardado.substringAfter('|', "")
-        return corpo.takeIf { it.isNotEmpty() && (it != "-" || agora - em < REPERGUNTAR_MS) }
+        return corpo.takeIf { it.isNotEmpty() && (it != "-" || ClockAge.of(em, agora) < REPERGUNTAR_MS) }
     }
 
     /** O que vai para o cache: a resposta numa linha só, ou "-" quando não há marcação. */

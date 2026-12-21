@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.PlayPolicy
 import org.json.JSONObject
 
@@ -188,7 +189,7 @@ object JuntoRegras {
     /** Sessão sem notícia da outra TV (nem evento recebido nem resposta ao nosso) há [SESSAO_PARADA_MS]: acabou.
      *  Porquê: a outra TV pode ter sido desligada da tomada sem mandar "sair"; sem isto a sessão ficava para sempre,
      *  o player mandava pulso a cada 5 s para ninguém e um título aberto horas depois entrava numa sessão morta. */
-    fun parada(ultimo: Long, agora: Long) = agora - ultimo > SESSAO_PARADA_MS
+    fun parada(ultimo: Long, agora: Long) = ClockAge.of(ultimo, agora) > SESSAO_PARADA_MS
 
     // ---------------------------------------------------------------- convite
 
@@ -210,11 +211,11 @@ object JuntoRegras {
 
     /** O convite só vale se vier de uma TV da MESMA conta (lista do túnel) e ainda não venceu. */
     fun aceitarConvite(c: Convite, tvsDaConta: List<Tv>, agora: Long): Boolean =
-        tvsDaConta.any { it.host == c.de } && agora - c.quando < CONVITE_MS
+        tvsDaConta.any { it.host == c.de } && ClockAge.of(c.quando, agora) < CONVITE_MS
 
     /** Janela de 1 h para o limite de convites: devolve (pode, lista nova de horários). */
     fun contarConvite(horarios: List<Long>, agora: Long): Pair<Boolean, List<Long>> {
-        val recentes = horarios.filter { agora - it < 3_600_000L }
+        val recentes = horarios.filter { ClockAge.of(it, agora) < 3_600_000L }
         return if (recentes.size >= MAX_CONVITES_HORA) false to recentes else true to recentes + agora
     }
 

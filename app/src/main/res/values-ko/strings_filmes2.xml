@@ -16,6 +16,7 @@
     <string name="filmes_filtro_nao_vistos_curto">안 본 것</string>
     <string name="filmes_filtro_sem_genero">이 목록의 카테고리에는 장르 이름이 없습니다</string>
     <string name="filmes_filtro_vazio">이 카테고리에 이 필터와 일치하는 영화가 없습니다</string>
+    <string name="series_filtro_vazio">이 카테고리에 이 필터와 일치하는 시리즈가 없습니다</string>
     <string name="filmes_sorteio_vazio">여기에는 고를 영화가 없습니다</string>
     <string name="filmes_colecao">이 영화의 컬렉션</string>
     <string name="filmes_colecao_cat">컬렉션: %1$s</string>

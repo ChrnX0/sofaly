@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.family
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.resources.R
 import android.app.AlarmManager
@@ -278,7 +279,7 @@ object CuidarDeLongeTv {
     fun fotoAjuda(ctx: Context): File? {
         val f = arquivoFoto(ctx)
         val em = prefs(ctx).getLong("ajuda_em", 0L)
-        if (System.currentTimeMillis() - em > FOTO_VALE_MS) { f.delete(); return null }
+        if (ClockAge.of(em) > FOTO_VALE_MS) { f.delete(); return null }
         return f.takeIf { it.isFile }
     }
 
@@ -351,7 +352,7 @@ object CuidarDeLongeTv {
                 mudarEstado(app) { CuidarDeLonge.anotarMostrado(it, a.chave, agora) }
                 principal.post { abrir(app, MODO_ESTOU_BEM, a.chave) }
             }
-            // Build da Play: o "não ligou" automático só sai quando o plugin Extras pede (rodarNaoLigou), nunca sozinho.
+            // Build da Play: o "não ligou" automático não existe (o plugin Extras não vale na Play, ExtrasPlugin.autorizado); só no APK do site.
             is CuidarDeLonge.Acao.AvisarNaoLigou -> if (permitido && (BuildConfig.CUIDAR_FAMILIA || pedidoDoExtras)) {
                 val costume = CuidarDeLonge.horaCostume(c, estado(app).ligadas, a.dia) ?: 0
                 val r = Avisos.enviarPara(app, c.aparelhos, "TV_NAO_LIGOU", app.getString(R.string.cuidar_push_nao_ligou_titulo),
@@ -443,7 +444,7 @@ object CuidarDeLongeTv {
             .put("amostras", e.ligadas.keys.count { it < hoje })
             .put("ligouHoje", e.ligadas[hoje] ?: JSONObject.NULL)
             .put("lembretesHoje", lembretesHoje)
-            .put("ajuda", if (agora - emAjuda <= FOTO_VALE_MS) JSONObject().put("em", emAjuda).put("foto", fotoAjuda(app) != null) else JSONObject.NULL)
+            .put("ajuda", if (ClockAge.of(emAjuda, agora) <= FOTO_VALE_MS) JSONObject().put("em", emAjuda).put("foto", fotoAjuda(app) != null) else JSONObject.NULL)
     }
 
     /** Para o adb (`EXTRAS --es o cuidar`). */

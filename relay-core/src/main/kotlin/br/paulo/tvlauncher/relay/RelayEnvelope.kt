@@ -98,6 +98,9 @@ object RelayEnvelope {
         return saida
     }
 
+    /** A resposta paginada (GET /v1/inbox/pending?limit=N) diz "more": true quando sobrou envelope na caixa. */
+    fun temMais(texto: String?): Boolean = runCatching { JSONObject(texto ?: return false).optBoolean("more", false) }.getOrDefault(false)
+
     /** O "from" que o servidor viu tem que bater com o remetente escrito no envelope (senão nem tenta abrir). */
     fun remetenteConfere(r: Recebido): Boolean = remetente(r.dados)?.let { it == r.de } ?: false
 

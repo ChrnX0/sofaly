@@ -70,6 +70,13 @@
     <string name="elv_aj_kw_voz">mówić,mowa,głos,czytanie na głos,narrator,czytnik ekranu,talkback,dostępność</string>
     <string name="elv_aj_kw_placar">wynik,wyniki,tablica wyników,piłka nożna,sport,mecz,liga</string>
     <string name="elv_aj_kw_botoes">przycisk aplikacji,przyciski aplikacji,skrót,skróty,klawisz,klawisze,przypisać</string>
+    <string name="elv_aj_kw_problema">problem,usterka,błąd,bug,nie działa,zawiesza się,zawieszony,wolno,wolny internet,wsparcie,reklamacja</string>
+    <string name="elv_aj_kw_automacao">automatyzacja,automatyzować,rutyna,rutyny,harmonogram,zaplanuj</string>
+    <string name="elv_aj_kw_ia">si,ai,sztuczna inteligencja,asystent,chatbot,claude,chatgpt,gemini,mcp</string>
+    <string name="elv_aj_kw_espaco">miejsce,pamięć,pamięć pełna,pełna,usb,dysk zewnętrzny,zwolnij miejsce</string>
+    <string name="elv_aj_kw_privacidade">prywatność,dane,dane osobowe,zapomnij,usuń moje dane,wspomnienia</string>
+    <string name="elv_aj_kw_cuidar">sos,nagły wypadek,lek,leki,tabletki,senior,seniorzy,babcia,dziadek,opiekun</string>
+    <string name="elv_aj_kw_imagem">kolor,kolory,jasność,kontrast,ostrość,jakość obrazu</string>
     <string name="elv_f_titulo">Wymaga uwagi</string>
     <string name="elv_f_canal_caiu_frase">Ten kanał teraz nie dociera</string>
     <string name="elv_f_canal_caiu_causa">Dostawca kanału przestał nadawać. Zwykle wraca sam.</string>

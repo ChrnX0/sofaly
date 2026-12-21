@@ -356,11 +356,11 @@ class SofyLessonsTest {
 
     @Test fun descansoContaOVideoQuandoOQuadroAparece() {
         // Caça 02/12/2026: o evento saía ao criar a camada (pelo nome do arquivo) e uma vez por vídeo, a cada minuto.
-        val src = CodeSource.file("SleepingHome.kt").readText()
+        val src = CodeSource.file("SleepingStage.kt").readText()
         val entrar = src.substringAfter("private fun entrarMidia(").substringBefore("\n    }\n")
         assertFalse("não emite direto ao criar", Regex("""if \(entra\.temVideo\) runCatching \{[^\n]*sleep_video""").containsMatchIn(entrar))
         assertTrue(entrar.contains("aoVideoTocou"))
-        assertTrue("uma vez por descanso", entrar.contains("videoContado = true") && src.substringAfter("private fun montarPalco()").substringBefore("\n    }\n").contains("videoContado = false"))
+        assertTrue("uma vez por descanso", entrar.contains("videoContado = true") && src.substringAfter("fun montarPalco()").substringBefore("\n    }\n").contains("videoContado = false"))
         assertTrue(CodeSource.file("FundoMeu.kt").readText().contains("aoPrimeiroQuadro = { aoVideoTocou?.invoke() }"))
     }
 

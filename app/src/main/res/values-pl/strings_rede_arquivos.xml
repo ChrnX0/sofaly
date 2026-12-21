@@ -12,5 +12,5 @@
     <string name="rede_erro_nfs_porta">Serwer NFS odrzucił telewizor. Na NAS zezwól na połączenia z portów nieuprzywilejowanych (Linux: opcja „insecure” w /etc/exports).</string>
     <string name="rede_erro_nfs_ip">Serwer NFS nie zezwolił temu telewizorowi. Na NAS dodaj IP telewizora (lub sieć domową) do reguły NFS tego folderu.</string>
     <string name="rede_erro_chave_mudou">Klucz tego serwera zmienił się od czasu dodania. Jeśli przeinstalowałeś serwer, usuń go tutaj i dodaj ponownie; jeśli nie, ktoś może się pod niego podszywać.</string>
-    <string name="rede_erro_usb_acesso">Telewizor nie dał launcherowi dostępu do pendrive’a. Spróbuj za chwilę.</string>
+    <string name="rede_erro_usb_acesso">Telewizor nie dał Sofaly dostępu do pendrive’a. Spróbuj za chwilę.</string>
 </resources>

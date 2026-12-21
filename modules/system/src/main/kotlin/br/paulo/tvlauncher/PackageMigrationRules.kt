@@ -14,6 +14,13 @@ object PackageMigrationRules {
     const val MAX_FILE_BYTES = 64L * 1024 * 1024
     /** O total da cópia. Passou disso, a migração para antes de transferir o dono: nada muda na TV. */
     const val MAX_TOTAL_BYTES = 512L * 1024 * 1024
+    /**
+     * Quantas entradas o zip pode ter (as puladas também contam). Só os bytes tinham teto: um zip com milhões de entradas
+     * vazias enchia os inodes da TV sem passar de 512 MB. Os dados reais do app são centenas de arquivos.
+     */
+    const val MAX_ENTRIES = 50_000
+    fun entradasDemais(contadas: Int) = contadas > MAX_ENTRIES
+
     /** Arquivos de texto maiores que isto não são reescritos (só copiados). */
     const val MAX_REWRITE_BYTES = 4L * 1024 * 1024
 

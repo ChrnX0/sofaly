@@ -2,7 +2,6 @@
 <!-- Relatar um problema pelo celular (degrau 3, RelatarProblema.kt). -->
 <resources>
     <string name="rel_titulo">报告问题</string>
-    <string name="rel_linha_det">写下发生了什么，私下发送给 Sofaly</string>
     <string name="rel_texto">写下发生了什么（也可以用键盘上的麦克风），然后发送。内容只私下发给 Sofaly，绝不会出现在公开页面。不会附带你的姓名、账号、网络和城市。</string>
     <string name="rel_vai_junto">附带的内容</string>
     <string name="rel_l_oque">发生了什么</string>

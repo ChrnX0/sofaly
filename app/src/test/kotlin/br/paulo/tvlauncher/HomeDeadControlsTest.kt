@@ -52,7 +52,7 @@ class HomeDeadControlsTest {
     @Test fun telasMostramAsOpcoesDeIconeSoQuandoValem() {
         val cfg = CodeSource.file("ConfigAppearanceTab.kt").readText()
         assertTrue("a linha 'Ícones da tela inicial' depende da pele", Regex("""if \(StripHome\.iconStyleApplies\(this\)\)\s*c\.addView\(linhaIcones""").containsMatchIn(cfg))
-        val menu = CodeSource.file("HomeMotion.kt").readText()
+        val menu = CodeSource.file("HomeCrossTools.kt").readText()
         assertTrue("'Trocar ícone' do item depende das opções do mundo dele", menu.contains(".iconStyleApplies"))
     }
 
@@ -69,14 +69,14 @@ class HomeDeadControlsTest {
         val src = CodeSource.file("HomeCrossIcons.kt").readText()
         val corpo = src.substringAfter("fun MainActivity.bannerDaFaixa(").substringAfter("{").trimStart()
         assertTrue("a 1ª coisa do bannerDaFaixa é conferir o estilo: ${corpo.take(120)}",
-            corpo.startsWith("if (estiloAppCruz != LayoutHome.IconeAppCruz.BANNER) return pronto(null)"))
+            corpo.startsWith("if (iconesDaCruz.estiloApp != LayoutHome.IconeAppCruz.BANNER) return pronto(null)"))
     }
 
     // ---- 3: "Espaçamento da tela inicial" mexia só no ritmo da cruz que saiu (e nas telas de Ouvir): sai do Ajuste fino
     @Test fun semRitmoDaCruzNoAjusteFino() {
         assertFalse(CodeSource.file("FineTuneActivity.kt").readText().contains("ac_ritmo"))
-        assertFalse("o ritmo não refaz a HOME", CodeSource.file("MainActivity.kt").readText()
-            .substringAfter("fun assinaturaDoLayout()").substringBefore("override fun").contains("CrossRhythm"))
+        assertFalse("o ritmo não refaz a HOME", CodeSource.file("HomeRecreate.kt").readText()
+            .substringAfter("fun MainActivity.assinaturaDoLayout()").substringBefore("fun MainActivity.recriar").contains("CrossRhythm"))
     }
 
     // ---- 4: na pele, o vão e os cantos são os das Fileiras (8 dp, escolha do Paulo): as linhas somem

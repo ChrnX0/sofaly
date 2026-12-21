@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import android.graphics.Bitmap
 import android.util.Log
@@ -100,7 +101,7 @@ object FotosRede {
         if (precisa(origem(ctx) != null, ultima(ctx), agora)) Fundo.rodar { sincronizar(ctx.applicationContext) }
     }
 
-    fun precisa(temOrigem: Boolean, ultima: Long, agora: Long): Boolean = temOrigem && (agora - ultima >= INTERVALO_MS || agora < ultima)
+    fun precisa(temOrigem: Boolean, ultima: Long, agora: Long): Boolean = temOrigem && (ClockAge.of(ultima, agora) >= INTERVALO_MS || agora < ultima)
 
     /** As cópias locais, para o protetor (junto das enviadas pelo painel). */
     fun listar(ctx: Context): List<File> =

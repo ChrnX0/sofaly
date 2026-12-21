@@ -108,4 +108,10 @@ class McpPerguntaShellTest {
     @Test fun versao20250326SaiuPorCausaDosLotes() {
         assertFalse("2025-03-26" in McpProtocolo.VERSOES)
     }
+    @Test fun atualizarPeloMcp_recusaComATvEmUso_salvoForcar() {
+        val r = McpPoderRegras.recusaAtualizarEmUso(forcar = false, juizDeixa = false, motivo = "vídeo ou música tocando")
+        assertTrue(r!!.contains("vídeo ou música tocando") && r.contains("forcar=true"))
+        assertNull(McpPoderRegras.recusaAtualizarEmUso(forcar = true, juizDeixa = false, motivo = "vídeo ou música tocando"))
+        assertNull(McpPoderRegras.recusaAtualizarEmUso(forcar = false, juizDeixa = true, motivo = ""))
+    }
 }

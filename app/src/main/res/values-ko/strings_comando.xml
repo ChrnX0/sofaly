@@ -20,7 +20,7 @@
     <string name="cc_tela_previsao">예보</string>
     <string name="cc_tela_agenda">캘린더</string>
     <string name="cc_tela_despertador">알람</string>
-    <string name="cc_tela_configuracoes">런처 설정</string>
+    <string name="cc_tela_configuracoes">Sofaly 설정</string>
     <string name="cc_tela_inicio">홈 화면</string>
     <string name="cc_confirme_na_tv">%1$s: TV에서 OK로 확인하세요</string>
     <string name="cc_nao_fiz">%1$s: 실행 안 함(%2$s)</string>

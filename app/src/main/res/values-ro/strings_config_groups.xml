@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Os 3 blocos e os 7 grupos das Configurações por tarefa (15/12/2026, ConfigGroups.kt). -->
+<resources>
+    <string name="cfgg_bloco_dia">Zi de zi</string>
+    <string name="cfgg_bloco_casa">Casa</string>
+    <string name="cfgg_bloco_manut">Întreținere</string>
+    <string name="cfgg_g1">Ecran de pornire și aspect</string>
+    <string name="cfgg_g2">Vizionare</string>
+    <string name="cfgg_g3">Familie și vizitatori</string>
+    <string name="cfgg_g4">Zi, noapte și alerte</string>
+    <string name="cfgg_g5">Casă și telefon</string>
+    <string name="cfgg_g6">Sistem și avansat</string>
+    <string name="cfgg_g7">Ajutor</string>
+    <string name="cfgg_g1_det">Temă, fundal, carduri, sunete</string>
+    <string name="cfgg_g2_det">Audio, subtitrări, TV și filme</string>
+    <string name="cfgg_g3_det">PIN, mod copii, ora de culcare, oaspeți</string>
+    <string name="cfgg_g4_det">Economizor ecran, oprire automată, vreme, sonerie</string>
+    <string name="cfgg_g5_det">Scene, telecomandă, rețea, panou, telefon</string>
+    <string name="cfgg_g6_det">Limbă, copie, actualizări, Extra</string>
+    <string name="cfgg_g7_det">Manual, diagnostic, raportează o problemă</string>
+    <string name="cfgg_cartoes">Carduri pe ecranul principal · %1$d din %2$d pornite</string>
+</resources>

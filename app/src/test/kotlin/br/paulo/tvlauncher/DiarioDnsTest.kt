@@ -102,4 +102,32 @@ class DiarioDnsTest {
         val noBackup = CodeSource.all().filter { it.name.startsWith("Backup") || it.name.startsWith("CofreBackup") }.any { it.readText().contains("diario_dns") }
         assertFalse("o diário não entra no backup", noBackup)
     }
+
+    @Test fun outroUsuarioNaTvPausaODiario() {
+        // AOSP android14 (DevicePolicyManagerService.maybePauseDeviceWideLoggingLocked): com usuário não afiliado o
+        // registro de rede do Device Owner fica pausado, sem lote e sem erro ao ligar. A Sala tem o usuário 11.
+        assertTrue(DiarioDns.pausadoPorUsuarios(ligado = true, outrosUsuarios = 1))
+        assertFalse(DiarioDns.pausadoPorUsuarios(ligado = true, outrosUsuarios = 0))
+        assertFalse("desligado não é pausa", DiarioDns.pausadoPorUsuarios(ligado = false, outrosUsuarios = 2))
+        val fonte = CodeSource.file("DiarioDns.kt").readText()
+        assertTrue("ajustar precisa olhar os outros usuários", fonte.contains("getSecondaryUsers"))
+        assertTrue("o motivo vai para o erro que a tela, o painel e o adb mostram", fonte.contains("R.string.extras_diario_pausado"))
+    }
+
+    @Test fun oResumoDizPorQueEstaVazio() {
+        val motivo = "SecurityException: sem dono"
+        Extras.definirTexto(ctx, "diario_dns_erro", motivo)
+        val r = DiarioDns.resumo(ctx, "2026-12-07")
+        assertTrue(r, r.startsWith("sem registros em 2026-12-07") && r.contains(motivo))
+    }
+
+    @Test fun aPausaEConferidaNaHoraNaoSoAoLigar() {
+        // Sala, 08/12/2026: removido o usuário 11, o Google TV criou outro perfil (usuário 10) minutos depois e o
+        // registro pausou de novo; o motivo guardado no ajustar dizia "nenhum".
+        val pausa = "O Android pausa este diário"
+        assertEquals("pausa nova aparece mesmo sem nada guardado", "$pausa (1)", DiarioDns.erroAtual("", pausa, ligado = true, outrosUsuarios = 1))
+        assertEquals("pausa que acabou some", "", DiarioDns.erroAtual("$pausa (1)", pausa, ligado = true, outrosUsuarios = 0))
+        assertEquals("desligado não mostra pausa", "", DiarioDns.erroAtual("$pausa (2)", pausa, ligado = false, outrosUsuarios = 2))
+        assertEquals("outro erro guardado continua", "SecurityException: x", DiarioDns.erroAtual("SecurityException: x", pausa, ligado = true, outrosUsuarios = 0))
+    }
 }

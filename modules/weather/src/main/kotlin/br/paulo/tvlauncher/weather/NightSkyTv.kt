@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.weather
 
+import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.Http
@@ -19,7 +20,7 @@ object NightSkyTv {
     @Volatile private var guardado: Pair<Long, NightSky.Event?>? = null
 
     fun hoje(ctx: Context, agora: Long = System.currentTimeMillis()): NightSky.Event? {
-        guardado?.let { (em, e) -> if (agora - em < GUARDAR_MS) return e?.takeIf { it.end > agora } }
+        guardado?.let { (em, e) -> if (ClockAge.of(em, agora) < GUARDAR_MS) return e?.takeIf { it.end > agora } }
         val c = ctx.getSharedPreferences(Prefs.CLIMA, Context.MODE_PRIVATE)
         val (lat, lon) = SavedWeather.place(ctx)
         val horas = WidgetsTempo.lerHoras(c.getString("horas", "").orEmpty())
@@ -39,7 +40,7 @@ object NightSkyTv {
      */
     fun semEsperar(ctx: Context, agora: Long = System.currentTimeMillis()): NightSky.Event? {
         val g = guardado
-        if ((g == null || agora - g.first >= GUARDAR_MS) && calculando.compareAndSet(false, true)) {
+        if ((g == null || ClockAge.of(g.first, agora) >= GUARDAR_MS) && calculando.compareAndSet(false, true)) {
             val app = ctx.applicationContext
             br.paulo.tvlauncher.Fundo.rodar("ceu-da-noite") { try { hoje(app) } finally { calculando.set(false) } }
         }
@@ -84,12 +85,12 @@ object EstacaoEspacial {
     fun proxima(ctx: Context, agora: Long, lat: Double, lon: Double): CeuNoturno.Passagem? {
         val p = ctx.getSharedPreferences("ceu", Context.MODE_PRIVATE)
         var l1 = p.getString("tle1", null); var l2 = p.getString("tle2", null)
-        if (l1 == null || agora - p.getLong("tle_em", 0) > 12 * 3_600_000L) {
+        if (l1 == null || ClockAge.of(p.getLong("tle_em", 0), agora) > 12 * 3_600_000L) {
             baixar()?.let { (a, b) -> l1 = a; l2 = b; p.edit().putString("tle1", a).putString("tle2", b).putLong("tle_em", agora).apply() }
         }
         val sat = try { Sgp4(l1 ?: return null, l2 ?: return null) } catch (e: Exception) { Log.w(TAG, "TLE: $e"); return null }
         // TLE de mais de 5 dias erra a passagem por minutos: melhor não mostrar.
-        if (agora - sat.epocaMs > 5 * 86_400_000L) return null
+        if (ClockAge.of(sat.epocaMs, agora) > 5 * 86_400_000L) return null
         return CeuNoturno.proximaPassagem(sat, agora, lat, lon, horas = 13)
     }
 

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mural e Cenas na TV (15/12/2026): o que só se fazia pelo painel web agora também pelo controle. -->
+<resources>
+    <string name="tvm_mural_titulo">Familiens opslagstavle</string>
+    <string name="tvm_mostrar">Vis på tv\'et: %1$s</string>
+    <string name="tvm_mostrar_det">Beskeder på pauseskærmen og Øen</string>
+    <string name="tvm_compras">Indkøbsliste (%1$d)</string>
+    <string name="tvm_recados">Fastgjorte beskeder (%1$d)</string>
+    <string name="tvm_adicionar">Tilføj…</string>
+    <string name="tvm_cheia">Listen er fuld: slet en først</string>
+    <string name="tvm_recado_novo_det">Op til 3; den ældste forsvinder</string>
+    <string name="tvm_item_apagar">Slet</string>
+    <string name="tvm_lido">Læst</string>
+    <string name="tvm_nao_lido">Ulæst</string>
+    <string name="tvm_marcar_lido">Markér som læst</string>
+    <string name="tvm_marcar_nao_lido">Markér som ulæst</string>
+    <string name="tvm_limpar">Ryd listen</string>
+    <string name="tvm_limpar_pergunta">Slette alle punkter på listen?</string>
+    <string name="tvm_texto_dica">Skriv her</string>
+    <string name="tvm_salvo">Gemt</string>
+    <string name="tvm_cena_secao">Dine scener</string>
+    <string name="tvm_cena_criar">Opret scene…</string>
+    <string name="tvm_cena_criar_det">Op til 5 handlinger, valgt med fjernbetjeningen</string>
+    <string name="tvm_cena_apagar">Slet en scene…</string>
+    <string name="tvm_cena_apagar_det">Spørger før sletning</string>
+    <string name="tvm_cena_apagar_sim">Slet</string>
+    <string name="tvm_cena_nome">Scenens navn</string>
+    <string name="tvm_cena_repetida">Der findes allerede en scene med det navn</string>
+    <string name="tvm_cena_nova">Ny scene: %1$s</string>
+    <string name="tvm_cena_add">Tilføj handling…</string>
+    <string name="tvm_cena_max">Op til 5 handlinger</string>
+    <string name="tvm_cena_salvar">Gem scenen</string>
+    <string name="tvm_cena_vazia">Tilføj mindst én handling</string>
+    <string name="tvm_cena_apagar_pergunta">Slette scenen \"%1$s\"?</string>
+    <string name="tvm_cena_erro">Kunne ikke gemme: %1$s</string>
+    <string name="tvm_k_app">Åbn en app</string>
+    <string name="tvm_k_tela">Åbn en skærm</string>
+    <string name="tvm_k_volume">Skift lydstyrke</string>
+    <string name="tvm_k_midia">Afspil eller sæt på pause</string>
+    <string name="tvm_k_visita">Besøgstilstand</string>
+    <string name="tvm_k_filtro">Natfilter</string>
+    <string name="tvm_k_desligar">Sluk tv\'et senere</string>
+    <string name="tvm_k_timer">Start en timer</string>
+    <string name="tvm_k_recado">Besked på skærmen</string>
+    <string name="tvm_k_canal">Tv-kanal</string>
+    <string name="tvm_k_compras">Føj til indkøbslisten</string>
+    <string name="tvm_k_titulo">Afspil film eller serie</string>
+    <string name="tvm_k_continuar">Se videre</string>
+    <string name="cenas_vazio">Ingen scener endnu. Opret en herunder.</string>
+    <string name="cenas_det">Opret og slet dem her eller på telefonen.</string>
+</resources>

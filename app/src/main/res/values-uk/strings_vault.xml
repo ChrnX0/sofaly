@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vlt_titulo">Хмарне сховище</string>
+    <string name="vlt_explica">Зашифрована копія налаштувань цього телевізора, зберігається 90 днів. За замовчуванням вимкнено. З телевізора виходить лише вже зашифрований файл; пароль — ніколи.</string>
+    <string name="vlt_ligado">увімк.</string>
+    <string name="vlt_desligado">вимк.</string>
+    <string name="vlt_enviar">Надіслати копію зараз</string>
+    <string name="vlt_restaurar">Відновити з хмари</string>
+    <string name="vlt_apagar">Видалити копію з хмари</string>
+    <string name="vlt_copia">Копія в хмарі</string>
+    <string name="vlt_copia_nenhuma">немає</string>
+    <string name="vlt_copia_tem">%1$d КБ · %2$s</string>
+    <string name="vlt_ligue_antes">Спершу ввімкніть хмарне сховище.</string>
+    <string name="vlt_enviado">Копію надіслано в хмару.</string>
+    <string name="vlt_vazio">У хмарі немає копії.</string>
+    <string name="vlt_apagar_pergunta">Видалити копію, збережену в хмарі? Цей телевізор не зміниться.</string>
+    <string name="vlt_apagado">Копію в хмарі видалено.</string>
+    <string name="vlt_apagar_ok">Видалити</string>
+    <string name="vlt_erro_grande">Копія більша за 1 МБ — це межа хмари.</string>
+    <string name="vlt_erro_limite">Денний ліміт вичерпано. Спробуйте завтра.</string>
+    <string name="vlt_erro_indisp">Хмарне сховище зараз недоступне.</string>
+    <string name="vlt_erro_rede">Немає з\'єднання із сервером Sofaly.</string>
+    <string name="vlt_erro_recusado">Сервер відхилив запит.</string>
+</resources>

@@ -12,4 +12,7 @@
     <string name="cast_falhou">Senden an %1$s nicht möglich. Ist er eingeschaltet und im selben Netzwerk?</string>
     <string name="cast_identidade">%1$s hat sich seit dem letzten Mal geändert. Aus Sicherheitsgründen wurde nichts gesendet.</string>
     <string name="cast_nao_da">Dieser Sender kann von hier aus nicht gestreamt werden.</string>
+    <string name="cast_sem_rede">Dieser Fernseher ist nicht im Heimnetzwerk und kann deshalb nicht senden.</string>
+    <string name="cast_nao_tocou">%1$s konnte das nicht abspielen. Versuche es erneut oder wähle etwas anderes.</string>
+    <string name="cast_perdeu">Die Verbindung zu %1$s wurde unterbrochen.</string>
 </resources>

@@ -16,6 +16,7 @@
     <string name="filmes_filtro_nao_vistos_curto">nezhlédnuté</string>
     <string name="filmes_filtro_sem_genero">Žádná kategorie tohoto seznamu neuvádí žánr</string>
     <string name="filmes_filtro_vazio">V této kategorii tomuto filtru neodpovídá žádný film</string>
+    <string name="series_filtro_vazio">V této kategorii tomuto filtru neodpovídá žádný seriál</string>
     <string name="filmes_sorteio_vazio">Odsud není z čeho vybrat film</string>
     <string name="filmes_colecao">Kolekce tohoto filmu</string>
     <string name="filmes_colecao_cat">Kolekce: %1$s</string>

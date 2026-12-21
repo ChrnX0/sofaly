@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ajustes que eram só do painel e agora também se fazem na TV (14/12/2026). -->
+<resources>
+    <string name="tvc_casa_det">Home Assistant のアドレスとトークン</string>
+    <string name="tvc_endereco_dica">アドレス（例: 192.168.1.10:8123）</string>
+    <string name="tvc_token_dica">長期アクセストークン</string>
+    <string name="tvc_token_manter">トークン（空欄なら保存済みを使用）</string>
+    <string name="tvc_salvo">保存しました</string>
+    <string name="tvc_time_titulo">マイチームとリマインダー</string>
+    <string name="tvc_time_dica">カンマ区切りの単語</string>
+    <string name="tvc_roteador_titulo">UniFi ルーター</string>
+    <string name="tvc_roteador_det">UniFi ルーターのアドレス、API キー、証明書</string>
+    <string name="tvc_un_endereco">ルーターのアドレス</string>
+    <string name="tvc_un_endereco_dica">ルーターの IP（例: 192.168.1.1）</string>
+    <string name="tvc_un_endereco_err">家のネットワークでのルーターの IP を使ってください（例: 192.168.1.1）</string>
+    <string name="tvc_un_chave">API キー</string>
+    <string name="tvc_un_chave_err">UniFi の API キーではないようです</string>
+    <string name="tvc_un_chave_vazia">API キー（空欄で保存済みを削除）</string>
+    <string name="tvc_un_falta_endereco">先にルーターのアドレスを設定してください</string>
+    <string name="tvc_un_cert">ルーターの証明書</string>
+    <string name="tvc_un_cert_confirmar">この証明書を信頼しますか？\n\nフィンガープリント: %1$s\n発行先: %2$s\n有効期限: %3$s</string>
+    <string name="tvc_un_cert_falha">%1$s のルーターに接続できませんでした</string>
+    <string name="tvc_un_confiar">信頼する</string>
+    <string name="tvc_un_ligado">ルーターを使う</string>
+    <string name="tvc_un_aviso">新しいデバイスを知らせる</string>
+    <string name="tvc_nao_definido">未設定</string>
+    <string name="tvc_confirmado">確認済み</string>
+</resources>

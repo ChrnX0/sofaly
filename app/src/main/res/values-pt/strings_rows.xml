@@ -4,7 +4,7 @@
     <string name="rw_abrir">Abrir</string>
     <string name="rw_atalhos">Atalhos</string>
     <string name="rw_reordenar">Reordenar</string>
-    <string name="rw_reordenar_dica">◀ ▶ levam o card · OK termina</string>
+    <string name="rw_reordenar_dica">◀ ▶ movem o card · OK termina</string>
     <string name="rw_ao_ligar">Abrir ao ligar a TV</string>
     <string name="rw_ao_ligar_tirar">Abrir ao ligar a TV ✓ (desligar)</string>
     <string name="rw_detalhes">Detalhes do app</string>

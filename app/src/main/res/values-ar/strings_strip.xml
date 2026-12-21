@@ -26,6 +26,7 @@
     <string name="st_redondos">مستديرة</string>
     <string name="st_placa">لوح زجاجي خلفها</string>
     <string name="st_nome">الاسم على البطاقة المحددة</string>
+    <string name="st_esconder_nomes">إخفاء أسماء التطبيقات</string>
     <string name="st_sem">لا</string>
     <string name="st_com">نعم</string>
     <string name="st_fundo">الخلفية</string>

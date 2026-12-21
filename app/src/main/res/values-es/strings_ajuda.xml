@@ -2,7 +2,7 @@
 <!-- Tradução (es) de values/strings_ajuda.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
     <string name="aj_aba">Ayuda</string>
-    <string name="aj_aba_det">Manual: qué hace el launcher y cómo usar y configurar cada parte</string>
+    <string name="aj_aba_det">Manual: qué hace Sofaly y cómo usar y configurar cada parte</string>
     <string name="aj_dica_assunto">otro tema</string>
     <string name="aj_dica_rolar">desplazar</string>
     <string name="aj_posicao">%1$d de %2$d</string>

@@ -2,7 +2,7 @@
 <!-- Aviso proeminente antes de abrir a Acessibilidade (política da Play): AcessibilidadeAvisoActivity. -->
 <resources>
     <string name="acc_aviso_titulo">Użyć usługi dostępności Androida?</string>
-    <string name="acc_aviso_texto">Sofaly prosi usługę dostępności o dwie rzeczy: widzieć naciśnięcia klawiszy pilota, aby HOME i klawisze przytrzymywane otwierały Sofaly zamiast launchera Google, oraz zauważać, jaka aplikacja lub ekran się otwiera (tylko nazwa). Jeśli poprosisz o to w domowym panelu WWW, może też zrobić zdjęcie ekranu telewizora i pokazać je na telefonie. Nie czyta tekstu innych aplikacji i nie zapisuje ani nie wysyła naciśniętych klawiszy. Możesz ją wyłączyć w dowolnej chwili w ustawieniach dostępności.</string>
+    <string name="acc_aviso_texto">Sofaly prosi usługę ułatwień dostępu o: widzenie przycisków pilota, aby HOME otwierał Sofaly; widzenie, jaka aplikacja jest na wierzchu (tylko nazwa), dla blokad PIN-em, pory snu i limitów dla dzieci; przejście do ekranu głównego lub wstecz i blokadę ekranu. Tylko gdy poprosisz Ty lub podłączony asystent: zrzut ekranu, odczyt tekstu, dotknięcie i wpisanie. Odczytuje też kod parowania bez komputera. Nie zapisuje ani nie wysyła naciśnięć. Możesz wyłączyć w ustawieniach ułatwień dostępu.</string>
     <string name="acc_aviso_sim">Zgadzam się</string>
     <string name="acc_aviso_nao">Nie teraz</string>
     <string name="acc_aviso_onde">Na liście, która się otworzy, przejdź w dół do „%1$s” i włącz.</string>

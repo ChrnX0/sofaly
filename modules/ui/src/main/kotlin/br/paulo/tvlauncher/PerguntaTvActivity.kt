@@ -59,6 +59,7 @@ class PerguntaTvActivity : Activity() {
     override fun onDestroy() {
         super.onDestroy()
         ui.removeCallbacksAndMessages(null)
-        if (!respondido) { respondido = true; ConfirmacoesTv.responder(pergunta, false) }
+        // Recriada (idioma, tema, tamanho da letra): a tela nova mostra a mesma pergunta; negar aqui a respondia por cima (09/12/2026).
+        if (!respondido && !isChangingConfigurations) { respondido = true; ConfirmacoesTv.responder(pergunta, false) }
     }
 }

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.takeSafe
 import br.paulo.tvlauncher.VodActivity
 import br.paulo.tvlauncher.alarm.AutoDesligar
 import br.paulo.tvlauncher.panel.PainelWeb.Resposta
@@ -10,8 +11,7 @@ import org.json.JSONObject
 /** Sem o "acesso a todos os arquivos", tenta se conceder pelo shell; se não der, a resposta de erro pronta. */
 internal fun PainelWeb.semAcesso(): Resposta? =
     if (PainelArquivos.garantirAcesso(app)) null
-    else erro(503, "o launcher ainda não tem acesso à memória interna, e o shell dele não respondeu para conceder. " +
-        "Confira se a depuração sem fio está ligada na TV e tente de novo.")
+    else erro(503, PainelArquivos.mensagemSemAcesso())
 
 internal fun PainelWeb.baixarArquivo(req: Requisicao, ip: String): Resposta {
     semAcesso()?.let { return it }
@@ -23,13 +23,13 @@ internal fun PainelWeb.baixarArquivo(req: Requisicao, ip: String): Resposta {
         // Registra a prévia como um download (é o arquivo saindo da TV), uma vez: os pedaços seguintes de um vídeo
         // (Range que não começa no 0) não enchem o registro.
         val range = req.cabecalho("range")
-        if (range == null || range.replace(" ", "").startsWith("bytes=0-")) PainelArmazem.registrar(app, ip, "ver ${f.name.take(80)}", "ok")
+        if (range == null || range.replace(" ", "").startsWith("bytes=0-")) PainelArmazem.registrar(app, ip, "ver ${f.name.takeSafe(80)}", "ok")
         return Resposta(200, tipo, ByteArray(0), mapOf(
             "Content-Disposition" to PainelHttp.nomeParaBaixar(f.name).replaceFirst("attachment", "inline"),
             "Content-Security-Policy" to "sandbox; default-src 'none'; img-src 'self'; media-src 'self'; style-src 'unsafe-inline'"),
             arquivo = f, range = range)
     }
-    PainelArmazem.registrar(app, ip, "baixar ${f.name.take(80)}", "ok")
+    PainelArmazem.registrar(app, ip, "baixar ${f.name.takeSafe(80)}", "ok")
     return Resposta(200, "application/octet-stream", ByteArray(0),
         mapOf("Content-Disposition" to PainelHttp.nomeParaBaixar(f.name)), arquivo = f)
 }
@@ -41,7 +41,7 @@ internal fun PainelWeb.enviarArquivo(req: Requisicao, token: String?, ip: String
     val nome = req.consulta["nome"]
     val f = PainelArquivos.receber(app, req.consulta["pasta"], nome, req.tamanho,
         req.consulta["substituir"] == "1", req.fluxoCorpo())
-    PainelArmazem.registrar(app, ip, "enviar ${f.name.take(80)} (${req.tamanho / 1024} KB)", "ok")
+    PainelArmazem.registrar(app, ip, "enviar ${f.name.takeSafe(80)} (${req.tamanho / 1024} KB)", "ok")
     return json(200, JSONObject().put("ok", true).put("livre", PainelArquivos.livre()))
 }
 
@@ -69,7 +69,7 @@ internal fun PainelWeb.tocarArquivo(req: Requisicao, ip: String): Resposta {
     if (!Pastas.arquivoLocalPermitido(url)) return erro(403, "esse lugar não pode ser tocado")
     AutoDesligar.atividade()
     VodActivity.abrirUrlEm(app, url, f.nameWithoutExtension, -1L)   // -1 = continua de onde parou (revisor 26/11)
-    PainelArmazem.registrar(app, ip, "tocar na TV ${f.name.take(80)}", "ok")
+    PainelArmazem.registrar(app, ip, "tocar na TV ${f.name.takeSafe(80)}", "ok")
     return json(200, JSONObject().put("ok", true))
 }
 

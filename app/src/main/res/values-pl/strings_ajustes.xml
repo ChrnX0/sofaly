@@ -4,9 +4,9 @@
     <string name="cfg_extras_secao">Więcej opcji</string>
     <string name="qrd_fotos">Zdjęcia wygaszacza z telefonu</string>
     <string name="qrd_fotos_det">Pokazuje kod: telefon otwiera panel od razu na stronie zdjęć</string>
+    <string name="cfg_no_celular_det">Pokazuje kod: telefon otwiera panel od razu na tym ekranie</string>
     <string name="qrd_mural">Tablica rodzinna z telefonu</string>
     <string name="qrd_mural_det">Lista zakupów i przypięte notatki</string>
-    <string name="qrd_cenas">Sceny z telefonu</string>
     <string name="qrd_cenas_det">Twórz i testuj sceny w panelu WWW</string>
     <string name="qrd_casa">Home Assistant z telefonu</string>
     <string name="qrd_casa_det">Adres i token Twojego Home Assistant, w panelu WWW</string>
@@ -33,9 +33,9 @@
     <string name="cfg2_aba_avancado">Zaawansowane</string>
     <string name="cfg2_aba_avancado_det">Sieć, narzędzia, aplikacje fabryczne, uprawnienia i powłoka. Rzadko potrzebne</string>
     <string name="cfg2_sec_visitas">Goście</string>
-    <string name="cfg2_sec_celular">Z telefonu</string>
+    <string name="cfg_no_celular">Ustaw w telefonie</string>
     <string name="cfg2_sec_ferramentas">Narzędzia</string>
-    <string name="cfg2_sec_ocultos_sistema">Aplikacje systemowe ukryte przez launcher</string>
+    <string name="cfg2_sec_ocultos_sistema">Aplikacje systemowe ukryte przez Sofaly</string>
     <string name="cfg2_apps_visita_det">Wybierz, które aplikacje znikają w trybie gościa</string>
     <string name="cfg2_apps_visita_sub">te znikają w trybie gościa</string>
     <string name="cfg2_some_visita">ukryta dla gości</string>
@@ -49,7 +49,7 @@
     <string name="oc_aparece">na ekranie głównym</string>
     <string name="oc_aviso_titulo">Aplikacja ukryta</string>
     <string name="oc_aviso">Aby pokazać ją ponownie: Ustawienia › Ekran główny › Ukryte aplikacje</string>
-    <string name="extras_LER_FOCO">Czytaj na głos to, co ma fokus, na każdym ekranie launchera</string>
+    <string name="extras_LER_FOCO">Czytaj na głos to, co ma fokus, na każdym ekranie Sofaly</string>
     <string name="sug_desligar_titulo">Wyłączać telewizor samoczynnie?</string>
     <string name="sug_desligar">W tym tygodniu telewizor był włączony po północy przez %1$d noce. Wyłączać go po 2 godzinach, gdy nikt nie używa pilota? (Ostrzega 60 sekund wcześniej.)</string>
     <string name="sug_filtro_titulo">Włączyć filtr nocny?</string>
@@ -60,7 +60,7 @@
     <string name="sug_feito_titulo">Gotowe</string>
     <string name="sug_feito">Aby zmienić to później: Ustawienia › Ekran i zasilanie</string>
     <string name="tt_titulo">Rozmiar tekstu</string>
-    <string name="tt_det">Na każdym ekranie launchera. Filmy, seriale i telewizja na żywo były już większe i rosną razem</string>
+    <string name="tt_det">Na każdym ekranie Sofaly. Filmy, seriale i telewizja na żywo były już większe i rosną razem</string>
     <string name="tt_normal">Normalny</string>
     <string name="tt_grande">Duży</string>
     <string name="tt_maior">Większy</string>
@@ -93,14 +93,14 @@
     <string name="vq_texto">Zeskanuj go telefonem, aby go zachować lub wysłać komuś z Sofaly.</string>
     <string name="vq_fechar">Zamknij</string>
     <string name="pl_titulo">Plany</string>
-    <string name="pl_texto">Wszystko jest na razie darmowe.</string>
+    <string name="pl_texto">To, co darmowe, pozostanie darmowe.</string>
     <string name="pl_basico">Podstawowy</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
     <string name="pl_basico_itens">• Ekran główny, wygaszacz\n• Budzik, łatwy ekran\n• Odtwarzacz i radio\n• 1 lista IPTV\n• 3 motywy i własne zdjęcie</string>
     <string name="pl_pro_itens">• Wszystko z Podstawowego\n• Wiele list IPTV, nagrywanie\n• Pełny panel WWW\n• Claude, rutyny, Home Assistant\n• Wszystkie motywy, kopia w chmurze</string>
     <string name="pl_ultra_itens">• Wszystko z Pro\n• Lepsza pogoda (3 modele)\n• Opieka na odległość\n• Automatyczne napisy\n• Do 3 telewizorów</string>
-    <string name="pl_qr">Zeskanuj telefonem, aby zobaczyć ceny i kupić.</string>
+    <string name="pl_qr">Zeskanuj telefonem, aby dowiedzieć się więcej.</string>
     <string name="pl_assinar">Subskrybuj</string>
     <string name="pl_assinar_preco">Subskrybuj · %1$s</string>
     <string name="pl_seu_plano">Twój plan</string>
@@ -110,6 +110,4 @@
     <string name="cfg_sec_tema">Motyw i tło</string>
     <string name="cfg_sec_leitura">Czytanie</string>
     <string name="cfg_sec_inicio">Ekran główny</string>
-    <string name="cl_calibrar">Kalibracja obrazu</string>
-    <string name="cl_calibrar_det">Wzorce testowe: szarość, prawie czerń i prawie biel, krawędzie, kolory i linie</string>
 </resources>

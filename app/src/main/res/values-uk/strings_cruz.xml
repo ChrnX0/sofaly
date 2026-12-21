@@ -16,6 +16,14 @@
     <string name="cruz_jogo">Гра</string>
     <string name="cruz_icones">Значки головного екрана</string>
     <string name="cruz_icones_det">Стиль малювання значків категорій і елементів</string>
+    <string name="cruz_cores">Кольори значків</string>
+    <string name="cruz_cores_det">Кожен світ у своєму кольорі або один колір для всього</string>
+    <string name="cruz_cores_sofaly">Кольори Sofaly</string>
+    <string name="cruz_cor_ambar">Бурштиновий</string>
+    <string name="cruz_cor_turquesa">Бірюзовий</string>
+    <string name="cruz_cor_violeta">Фіолетовий</string>
+    <string name="cruz_cor_verde">Зелений</string>
+    <string name="cruz_cor_gelo">Лід</string>
     <string name="cruz_objeto">Об\'єкт</string>
     <string name="cruz_simbolo">Символ</string>
     <string name="cruz_duotom">Двоколірний</string>
@@ -31,7 +39,6 @@
     <string name="cruz_soltar">Відкріпити згори</string>
     <string name="cruz_tocando">Відтворюється: %1$s</string>
     <string name="cruz_precisa_internet">Потрібен інтернет</string>
-    <string name="cruz_ambiente">Заставка</string>
     <string name="cruz_paralaxe">Рухоме зображення</string>
     <string name="cruz_paralaxe_det">Зображення трохи зсувається, коли ви переміщуєтеся</string>
     <string name="cruz_paralaxe_so_tema">Лише з тлом «%1$s»</string>
@@ -87,4 +94,11 @@
     <string name="cruz_icone_seguir">За набором (%1$s)</string>
     <string name="cruz_icone_de">Значок: %1$s</string>
     <string name="strip_selo_ao_vivo">НАЖИВО</string>
+    <string name="cruz_paraver">Подивитися пізніше</string>
+    <string name="cruz_paraver_n">%1$d у списку</string>
+    <string name="cruz_paraver_cfg">Картка «Переглянути пізніше»</string>
+    <string name="cruz_paraver_cfg_det">Показує останню збережену для перегляду назву в розділі «Дивитися»</string>
+    <string name="cruz_outros_cfg">Продовжити з інших застосунків</string>
+    <string name="cruz_outros_cfg_det">Показує в розділі «Дивитися», що ви не додивилися в інших застосунках</string>
+    <string name="ra_zapear">Станція: %1$s</string>
 </resources>

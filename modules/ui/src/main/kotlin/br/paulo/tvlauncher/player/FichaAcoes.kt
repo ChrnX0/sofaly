@@ -67,17 +67,20 @@ object FichaAcoes {
      * conectada, sem a chave do Simkl no build, com a licença no Pro ([DataSources.simklSemLogin]), em Modo visita e no perfil infantil.
      * OK abre Serviços de filmes e séries já no código do Simkl.
      */
-    fun conviteSimkl(ctx: Context, acoes: LinearLayout) {
+    fun conviteSimkl(ctx: Context, acoes: LinearLayout, chave: String) {
         val s = ServicosFilmes.Servico.SIMKL
         if (DataSources.simklSemLogin(ctx) || !ServicosContas.disponivel(s) || ServicosSync.bloqueado(ctx)) return
         if (ServicosContas.conta(ctx, s) != null) return
         // Estudo global 20/11: o convite aparecia em TODA ficha, para sempre (um passo de D-pad a mais entre "Assistir"
         // e o resto). Agora aparece nas 5 primeiras fichas abertas por dia; quem quer, acha na linha de serviços de filmes das Configurações.
+        // A conta é por TÍTULO ([ConviteSimklRegras]): a ficha se redesenha várias vezes ao abrir (carregou, trouxe a nota, marcou
+        // episódio) e antes cada redesenho gastava uma das 5 vagas, então o convite sumia no meio da própria ficha.
         val p = ctx.getSharedPreferences("convite_simkl", Context.MODE_PRIVATE)
         val hoje = java.time.LocalDate.now().toString()
-        val vezes = if (p.getString("dia", "") == hoje) p.getInt("vezes", 0) else 0
-        if (vezes >= 5) return
-        p.edit().putString("dia", hoje).putInt("vezes", vezes + 1).apply()
+        val dia = p.getString("dia", "") ?: ""
+        val fichas = p.getStringSet("fichas", emptySet()).orEmpty()
+        val novas = ConviteSimklRegras.decidir(dia, hoje, fichas, chave) ?: return
+        if (novas != fichas || dia != hoje) p.edit().putString("dia", hoje).putStringSet("fichas", novas).apply()
         adicionar(acoes, acao(ctx, ctx.getString(R.string.sv_simkl_convite), ctx.getString(R.string.sv_simkl_convite_det), marca = "simkl") {
             // Abre Serviços de filmes e séries já entrando no Simkl (o código grande + QR), pelo nome da tela.
             ctx.startActivity(TvScreens.intent(ctx, TvScreens.MOVIE_SERVICES).putExtra(TvScreens.MOVIE_SERVICES_EXTRA_SIGN_IN, s.id))
@@ -109,7 +112,7 @@ object FichaAcoes {
             orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
             minimumHeight = dp(ctx, ALTURA_DP)
             setPaddingRelative(dp(ctx, 16), dp(ctx, 6), dp(ctx, 16), dp(ctx, 6))
-            isFocusable = true; isClickable = true; tag = marca
+            isFocusable = true; isClickable = true; tag = marca; Estilo.comoBotao(this)
             background = StateListDrawable().apply {
                 addState(intArrayOf(android.R.attr.state_focused), GradientDrawable().apply { cornerRadius = dp(ctx, 24).toFloat(); setColor(Estilo.TEXTO) })
                 addState(intArrayOf(), ColorDrawable(Color.TRANSPARENT))
@@ -168,7 +171,7 @@ object FichaAcoes {
 
     /** "Sinopse inteira": o texto todo num cartão por cima, letra grande; OK ou VOLTAR fecha. */
     fun mostrarSinopse(ctx: Context, titulo: String, texto: String) {
-        val d = Dialog(ctx)
+        val d = br.paulo.tvlauncher.JanelaTv(ctx)
         val fechar = Estilo.botao(ctx, ctx.getString(R.string.fechar))
         fechar.setOnClickListener { d.dismiss() }
         Estilo.vestir(d, Estilo.dialogo(ctx, null, titulo, null, listOf(fechar), larguraDp = 820).also { tela ->
@@ -200,5 +203,21 @@ object FichaAcoes {
             if (c is ViewGroup) achar(c)?.let { return it }
         }
         return null
+    }
+}
+
+/** Quantas fichas por dia mostram o convite do Simkl, e quais (pura, com teste: um título conta uma vez só, redesenhar não gasta vaga). */
+object ConviteSimklRegras {
+    const val POR_DIA = 5
+
+    /**
+     * [dia] = o dia em que [fichas] foi guardado, [hoje] = hoje. Devolve as fichas a guardar se o convite aparece nesta ficha
+     * ([chave]), ou null se não aparece. Dia novo zera a lista. Ficha já contada hoje continua mostrando (é só um redesenho).
+     */
+    fun decidir(dia: String, hoje: String, fichas: Set<String>, chave: String): Set<String>? {
+        val de = if (dia == hoje) fichas else emptySet()
+        if (chave in de) return de
+        if (de.size >= POR_DIA) return null
+        return de + chave
     }
 }

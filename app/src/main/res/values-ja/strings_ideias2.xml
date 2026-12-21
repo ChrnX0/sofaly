@@ -23,7 +23,7 @@
     <string name="dormir_proprio">個別のスケジュール</string>
     <string name="dormir_segue">標準に従う</string>
     <string name="dormir_voltar_padrao">この曜日を標準に戻す</string>
-    <string name="extras_VER_TELA">Claude に画面を見せる（MCP ver_tela、TV にお知らせが表示されます）</string>
+    <string name="extras_VER_TELA">Claude に画面を見せる（TV にお知らせが表示されます）</string>
     <string name="casa_titulo">ホーム</string>
     <string name="casa_sem_config">スマートフォンのパネルで Home Assistant を設定してください: 設定 › ホームと自動化、家(Home Assistant)カード。</string>
     <string name="casa_carregando">デバイスを読み込み中…</string>
@@ -50,8 +50,8 @@
     <string name="casa_dica_brilho">明るさ</string>
     <string name="casa_tecla_segurar_ok">OK 長押し</string>
     <string name="ca_liberado">%1$s を解放しました。現在の空き: %2$s。</string>
-    <string name="ca_sem_shell">内蔵シェルがオフのため、キャッシュは消去されませんでした。</string>
-    <string name="ca_falhou">キャッシュを消去できませんでした: %1$s</string>
+    <string name="ca_sem_shell">Sofalyの高度なアクセスがオフのため、一時ファイルを消去できませんでした。</string>
+    <string name="ca_falhou">一時ファイルを消去できませんでした: %1$s</string>
     <string name="ta_desligado">オフです。%2$s で「%1$s」をオンにしてください。</string>
     <string name="ta_nada">何も再生されていません。</string>
     <string name="ta_sem_acesso">再生中の内容にアクセスできません(通知へのアクセスがオフ)。</string>
@@ -61,6 +61,6 @@
     <string name="cr_ponto">アクセスポイント</string>
     <string name="cr_servico">Android システム(サービス %1$d)</string>
     <string name="cr_nada">まだ何も計測していません。</string>
-    <string name="cr_sem_acesso">アプリの使用状況にアクセスできません。シェルの自己修復で許可されます。</string>
+    <string name="cr_sem_acesso">アプリの使用状況にアクセスできません。Sofalyの高度なアクセスが自動で修復します。</string>
     <string name="noite_teto_casa">夜の音量上限</string>
 </resources>

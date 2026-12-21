@@ -12,4 +12,7 @@
     <string name="cast_falhou">تعذّر الإرسال إلى %1$s. هل هو قيد التشغيل وعلى الشبكة نفسها؟</string>
     <string name="cast_identidade">تغيّر %1$s منذ المرة الأخيرة. لأسباب أمنية لم يُرسَل شيء.</string>
     <string name="cast_nao_da">لا يمكن بث هذه القناة من هنا.</string>
+    <string name="cast_sem_rede">هذا التلفزيون غير متصل بشبكة المنزل، لذا لا يمكنه الإرسال.</string>
+    <string name="cast_nao_tocou">تعذّر على %1$s تشغيل هذا. حاول مرة أخرى أو اختر شيئًا آخر.</string>
+    <string name="cast_perdeu">انقطع الاتصال بـ %1$s.</string>
 </resources>

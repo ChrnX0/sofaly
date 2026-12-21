@@ -54,7 +54,7 @@ internal fun PainelWeb.renovarCertificado(req: Requisicao, token: String?, ip: S
     if (e == null) return erro(500, "a TV não conseguiu gerar o certificado")
     val minha = synchronized(this) { geracao }
     // Fecha a porta velha (as conexões já abertas, inclusive esta, continuam até responder) e abre com o novo.
-    try { servidorTls?.close() } catch (_: IOException) {}
+    try { servidorTls?.close() } catch (_: IOException) {}   // limpeza: se já estava fechado/solto, não muda nada
     Thread({ abrirTls(minha, e) }, "Painel-https").apply { priority = Thread.MIN_PRIORITY; isDaemon = true }.start()
     return json(200, PainelTls.estado(app, ipsDaRede(), true))
 }
@@ -201,6 +201,11 @@ internal fun PainelWeb.rotear(req: Requisicao, ip: String, https: Boolean): Resp
             if (req.metodo == "POST") corpoJson(req) else null, sessoes.elevada(token), ip)
             ?.let { return json(it.first, it.second) }
     }
+    if (req.caminho == "/api/today" || req.caminho == "/api/today/open") {   // 15/12/2026: "Hoje na TV" do celular (TodayOnTv.kt)
+        TodayOnTv.rotear(app, req.metodo, req.caminho.removePrefix("/api/today"),
+            if (req.metodo == "POST") corpoJson(req) else null, papel == PapeisPainel.Papel.CONVIDADO, ip)
+            ?.let { return json(it.first, it.second) }
+    }
     if (req.caminho == "/api/addons" || req.caminho.startsWith("/api/addons/")) {   // 16/11/2026: PainelAddons.kt
         PainelAddons.rotear(app, req.metodo, req.caminho.removePrefix("/api/addons"),
             if (req.metodo == "POST") corpoJson(req) else null, sessoes.elevada(token), ip)
@@ -237,6 +242,9 @@ internal fun PainelWeb.rotear(req: Requisicao, ip: String, https: Boolean): Resp
             return Resposta(200, null, ByteArray(0), fluxo = { PainelExtras.video(app, it) })
         // Ícones da cruz (21/11/2026, PanelIcons.kt): conjunto, troca item a item e a prévia de cada desenho.
         when {
+            // Capa do que está tocando (15/12/2026): o cartão "Tocando agora" do celular; o JSON diz se há ("capa").
+            req.caminho == "/api/extras/tocando/capa" && req.metodo == "GET" ->
+                return br.paulo.tvlauncher.listen.TocandoAgoraTv.capa(app)?.let { Resposta(200, "image/jpeg", it) } ?: erro(404, "sem capa")
             req.caminho == "/api/extras/icons/image" && req.metodo == "GET" ->
                 return PanelIcons.image(app, req.consulta["style"], req.consulta["type"])
                     ?.let { Resposta(200, "image/webp", it) } ?: erro(404, "não existe")
@@ -305,6 +313,9 @@ internal fun PainelWeb.rotear(req: Requisicao, ip: String, https: Boolean): Resp
             "GET" -> return sofyAiEstado()
             "POST" -> return sofyAiMudar(req, ip)
         }
+        // O que a Sofy aprendeu da casa (as 5 memórias da tela da TV): ler e esquecer (PIN).
+        "/api/sofy/memory" -> if (req.metodo == "GET") return sofyMemoryState()
+        "/api/sofy/memory/forget" -> if (req.metodo == "POST") return sofyMemoryForget(req, token, ip)
         "/api/saude/liberar" -> if (req.metodo == "POST") return liberarMemoria(ip)
         // Fotos do protetor de tela (FotosProtetor.kt): pasta privada do launcher, só imagens.
         "/api/fotos" -> if (req.metodo == "GET") return fotosProtetor()
@@ -427,6 +438,78 @@ internal fun PainelWeb.rotear(req: Requisicao, ip: String, https: Boolean): Resp
         "/api/roteador/esquecer" -> if (req.metodo == "POST") return roteadorEsquecer(ip)
         "/api/roteador/wifi-tv" -> if (req.metodo == "GET") return roteadorWifiTv()
         "/api/roteador/reconectar" -> return if (req.metodo == "POST") roteadorReconectar(ip) else json(200, estadoReconectar())
+        "/api/parental/categories" -> if (req.metodo == "GET") return json(200, parentalCategorias())
+        "/api/parental/channels" -> if (req.metodo == "GET") return parentalCanais(req)
+        "/api/parental/toggle" -> if (req.metodo == "POST") return parentalAlternar(req, token, ip)
+        "/api/dns" -> when (req.metodo) {
+            "GET" -> return json(200, dnsEstado())
+            "POST" -> return dnsEscolher(req, token, ip)
+        }
+        "/api/dns/test" -> if (req.metodo == "POST") return dnsTestar()
+        "/api/dns/remove" -> if (req.metodo == "POST") return dnsRemover(req, token, ip)
+        "/api/routines" -> when (req.metodo) {
+            "GET" -> return json(200, rotinasEstado())
+            "POST" -> return rotinasSalvar(req, token, ip)
+        }
+        "/api/routines/delete" -> if (req.metodo == "POST") return rotinasApagar(req, token, ip)
+        "/api/alarms" -> when (req.metodo) {
+            "GET" -> return json(200, PanelAlarms.state(app))
+            "POST" -> {
+                if (!sessoes.elevada(token)) return precisaPin()
+                val o = corpoJson(req) ?: return erro(400, "JSON inválido")
+                return try {
+                    val r = PanelAlarms.save(app, o)
+                    PainelArmazem.registrar(app, ip, "alarme salvo", "ok")
+                    json(200, r)
+                } catch (e: IllegalArgumentException) {
+                    erro(400, e.message ?: "dados inválidos")
+                }
+            }
+        }
+        "/api/alarms/delete" -> if (req.metodo == "POST") {
+            if (!sessoes.elevada(token)) return precisaPin()
+            val o = corpoJson(req) ?: return erro(400, "JSON inválido")
+            return try {
+                val r = PanelAlarms.delete(app, o)
+                PainelArmazem.registrar(app, ip, "alarme apagado", "ok")
+                json(200, r)
+            } catch (e: IllegalArgumentException) {
+                erro(400, e.message ?: "dados inválidos")
+            }
+        }
+        "/api/remote-keys" -> when (req.metodo) {
+            "GET" -> return json(200, PanelRemoteKeys.state(app))
+            "POST" -> {
+                if (!sessoes.elevada(token)) return precisaPin()
+                val o = corpoJson(req) ?: return erro(400, "JSON inválido")
+                return try {
+                    val r = PanelRemoteKeys.save(app, o)
+                    PainelArmazem.registrar(app, ip, "botão do controle salvo", "ok")
+                    json(200, r)
+                } catch (e: IllegalArgumentException) {
+                    erro(400, e.message ?: "dados inválidos")
+                }
+            }
+        }
+        "/api/family-link" -> if (req.metodo == "GET") return json(200, PanelConnectedFamily.state(app))
+        "/api/family-link/qr" -> if (req.metodo == "GET") return familyLinkQr()
+        "/api/family-link/toggle" -> if (req.metodo == "POST") return PanelConnectedFamily.toggle(app, corpoJson(req), sessoes.elevada(token), ip).let { json(it.first, it.second) }
+        "/api/family-link/rotate" -> if (req.metodo == "POST") return PanelConnectedFamily.rotate(app, sessoes.elevada(token), ip).let { json(it.first, it.second) }
+        "/api/family-link/expiry" -> if (req.metodo == "POST") return PanelConnectedFamily.expiry(app, corpoJson(req), sessoes.elevada(token), ip).let { json(it.first, it.second) }
+        "/api/family-link/videos" -> if (req.metodo == "POST") return PanelConnectedFamily.acceptVideos(app, corpoJson(req), sessoes.elevada(token), ip).let { json(it.first, it.second) }
+        "/api/family-link/videos/play" -> if (req.metodo == "POST") return PanelConnectedFamily.playVideo(app, corpoJson(req), ip).let { json(it.first, it.second) }
+        "/api/family-link/videos/delete" -> if (req.metodo == "POST") return PanelConnectedFamily.deleteVideo(app, corpoJson(req), sessoes.elevada(token), ip).let { json(it.first, it.second) }
+        "/api/family-link/tvs" -> if (req.metodo == "POST") return PanelConnectedFamily.setTvs(app, corpoJson(req), sessoes.elevada(token), ip).let { json(it.first, it.second) }
+        "/api/app-choices" -> if (req.metodo == "GET") return PanelAppChoices.state(app, req.consulta["mode"]).let { json(it.first, it.second) }
+        "/api/app-choices/toggle" -> if (req.metodo == "POST") return PanelAppChoices.toggle(app, corpoJson(req), sessoes.elevada(token), ip).let { json(it.first, it.second) }
+        "/api/houses" -> if (req.metodo == "GET") return housesState()
+        "/api/houses/code" -> if (req.metodo == "POST") return housesCode(token, ip)
+        "/api/houses/use" -> if (req.metodo == "POST") return housesUse(req, token, ip)
+        "/api/houses/confirm" -> if (req.metodo == "POST") return housesConfirm(token, ip)
+        "/api/houses/refuse" -> if (req.metodo == "POST") return housesRefuse(ip)
+        "/api/houses/remove" -> if (req.metodo == "POST") return housesRemove(req, token, ip)
+        "/api/help-homes" -> if (req.metodo == "GET") return helpHomesEstado()
+        "/api/help-homes/forget" -> if (req.metodo == "POST") return helpHomesEsquecer(token, ip)
         "/api/adguard" -> if (req.metodo == "GET") return json(200, adguardEstado())
         "/api/adguard/key" -> if (req.metodo == "POST") return adguardChave(req, ip)
         "/api/adguard/connect" -> if (req.metodo == "POST") return adguardLigar(ip)
@@ -458,7 +541,7 @@ internal fun PainelWeb.rotear(req: Requisicao, ip: String, https: Boolean): Resp
             "descongelar" -> if (req.metodo == "POST") {
                 if (!sessoes.elevada(token)) return precisaPin()
                 return acaoApp(ip, "descongelar", pacote) {
-                    if (Congelar.definir(app, pacote, false)) null else "a TV não conseguiu descongelar (o shell próprio está ligado?)"
+                    if (Congelar.definir(app, pacote, false)) null else "a TV não conseguiu descongelar (o acesso avançado está ligado?)"
                 }
             }
             "parar" -> if (req.metodo == "POST") {

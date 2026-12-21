@@ -12,5 +12,5 @@
     <string name="rede_erro_nfs_porta">Az NFS-szerver elutasította a TV-t. A NAS-on engedélyezze a nem privilegizált portokról érkező kapcsolatokat (Linux: az \"insecure\" opció az /etc/exports fájlban).</string>
     <string name="rede_erro_nfs_ip">Az NFS-szerver nem engedélyezte ezt a TV-t. A NAS-on adja hozzá a TV IP-címét (vagy az otthoni hálózatát) a mappa NFS-szabályához.</string>
     <string name="rede_erro_chave_mudou">A szerver kulcsa megváltozott a hozzáadása óta. Ha újratelepítette a szervert, távolítsa el itt, és adja hozzá újra; ha nem, lehet, hogy valaki megszemélyesíti.</string>
-    <string name="rede_erro_usb_acesso">A TV nem adott hozzáférést a launchernek az USB-meghajtóhoz. Próbálja újra kicsit később.</string>
+    <string name="rede_erro_usb_acesso">A TV nem adott hozzáférést a Sofalynek az USB-meghajtóhoz. Próbálja újra kicsit később.</string>
 </resources>

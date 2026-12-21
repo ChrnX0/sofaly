@@ -18,6 +18,7 @@ import br.paulo.tvlauncher.mcp.McpServidor
 import br.paulo.tvlauncher.mcp.TunelTailscale
 import br.paulo.tvlauncher.network.AcordarComLg
 import br.paulo.tvlauncher.network.CasaHA
+import br.paulo.tvlauncher.network.iniciar
 import br.paulo.tvlauncher.network.HistoricoRede
 import br.paulo.tvlauncher.network.UnifiCliente
 import br.paulo.tvlauncher.panel.PainelWeb
@@ -40,25 +41,50 @@ class AutorizaShizukuService : AccessibilityService() {
     companion object {
         /** O serviço ligado, para quem precisa de uma janela de acessibilidade (ver PareamentoNaTv). null = desligado. */
         @Volatile var instancia: AutorizaShizukuService? = null
+        /**
+         * Teto da espera pelo 1º quadro da HOME antes de ligar painel, MCP e vigias (tela apagada: a HOME não desenha).
+         * Era 3 s; no reboot real da v491381 o 1º quadro saiu 6,3 s depois do pedido e o resto (214 ms) rodou antes dele.
+         */
+        const val ESPERA_HOME_MS = 8_000L
     }
 
     override fun onServiceConnected() {
         super.onServiceConnected(); instancia = this
         br.paulo.tvlauncher.observer.StartupTrace.marcar("a11y_inicio")   // abertura a frio: o serviço religa no mesmo fio da HOME
+        // Boot ou depois de instalar: a HOME do Google abriu antes de nós (08/12/2026). Primeiro de tudo: a nossa HOME só
+        // nasce quando esta fila esvazia, então o resto (1,2 s no boot da Sala) espera o 1º quadro dela, até ESPERA_HOME_MS.
+        // Abertura a frio com a nossa HOME já pedida (08/12/2026, medida A/B da G): ligarResto rodava aqui, ~100 ms na fila
+        // principal, às vezes antes do 1º quadro da HOME. Agora espera o quadro nos dois caminhos; HOME já desenhada = roda na hora.
+        if (Home.aoConectarServico(this)) br.paulo.tvlauncher.observer.StartupTrace.marcar("a11y_home_pedida")
+        // Leitor de foco ligado: o motor de voz abre já (só liga ao serviço do TTS; a voz carrega no processo dele), para
+        // a 1ª fala da HOME não esperar a voz carregar. Depois de pedir a HOME, para não atrasá-la.
+        br.paulo.tvlauncher.input.VozFoco.aoConectarServico(this)
+        br.paulo.tvlauncher.observer.AfterFirstFrame.run(ESPERA_HOME_MS) { if (instancia === this) ligarResto() }
+    }
+
+    /** O que o serviço liga ao conectar, menos a HOME (ver onServiceConnected). */
+    private fun ligarResto() {
         // O sistema religa este serviço sempre que o processo do launcher sobe de novo (reinício, restauração de
         // backup, falta de memória), mesmo sem a HOME na frente. Então é daqui que o painel no navegador volta.
-        PainelWeb.ajustar(this)
-        McpServidor.ajustar(this); TunelTailscale.ajustar(this)   // MCP pela internet (se ligado)
+        // Servidores e vigias que só falam com o sistema vão para o fundo (11/12/2026): no reboot este bloco roda junto
+        // com o rótulo da cruz e a 1ª fala da leitura do foco. São os mesmos que o BootReceiver e a HOME já chamam de fora
+        // da tela (@Synchronized ou idempotentes por conta própria).
+        val app = applicationContext
+        Fundo.rodar("a11y-servicos") {
+            PainelWeb.ajustar(app)
+            McpServidor.ajustar(app); TunelTailscale.ajustar(app)   // MCP pela internet (se ligado)
+            HistoricoRede.iniciar(app)   // histórico de rede (para o painel) e o "desligar sozinha": também voltam daqui
+            AutoDesligar.iniciar(app)
+            AcordarComLg.iniciar(app)   // LG ligada pelo controle dela acorda o Chromecast: volta também quando o processo renasce com a tela apagada
+            ManutencaoNoturna.agendar(app)   // o alarme da manutenção de madrugada (o vigia fica abaixo, na tela)
+        }
         AvisoChuva.vigiar(this)   // aviso de chuva por cima de qualquer tela (a cada 30 min, só com a tela acesa)
-        HistoricoRede.iniciar(this)   // histórico de rede (para o painel) e o "desligar sozinha": também voltam daqui
-        AutoDesligar.iniciar(this)
-        AcordarComLg.iniciar(this)   // LG ligada pelo controle dela acorda o Chromecast: volta também quando o processo renasce com a tela apagada
         UnifiCliente.vigiar(this) // aparelho novo no roteador UniFi (a cada 5 min, só com o aviso ligado no painel)
         FiltroNoturno.iniciar(this)   // película âmbar à noite (só com a chave ligada em Extras)
         br.paulo.tvlauncher.family.KidsBreakTv.aoConectar(this)   // pausa no modo infantil: o relógio volta com o processo (e semeia a frente)
         TempoTelaTv.aoConectar(this)   // tempo de tela por dia: também volta com o processo, sem esperar janela nova (caça 02/12/2026)
         SaudeAcesso.vigiar(this)   // aviso "acesso remoto parado" (shell próprio / túnel), ver SaudeAcesso.kt
-        ManutencaoNoturna.vigiar(this); ManutencaoNoturna.agendar(this)   // manutenção de madrugada + resumo de manhã
+        ManutencaoNoturna.vigiar(this)   // manutenção de madrugada + resumo de manhã (o alarme foi agendado no fundo, acima)
         CuidarDeLongeTv.iniciar(this)   // Cuidar de longe: lê a tecla de ajuda e agenda o próximo lembrete/aviso
         Gatilhos.iniciar(this)   // eventos como gatilho de cena (ideia 7): tela acesa e sessões de mídia
         br.paulo.tvlauncher.home.StartupApp.iniciar(this)   // "Ao ligar a TV": abre o app escolhido ao acordar do standby

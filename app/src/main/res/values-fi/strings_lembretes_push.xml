@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lpush_titulo">Muistutukset puhelimeen</string>
+    <string name="lpush_explica">Lähettää tämän television muistutukset pariliitettyyn puhelimeen, vaikka televisio olisi sammutettu. Oletuksena pois päältä. Televisiosta lähtee vain jo salattuja ilmoituksia; palvelin ei voi lukea niitä.</string>
+    <string name="lpush_celular">Pariliitetty puhelin</string>
+    <string name="lpush_celular_sim">kyllä</string>
+    <string name="lpush_celular_nao">ei mitään (liitä Ilmoituksissa)</string>
+    <string name="lpush_agendados">Pilvessä odottavat muistutukset</string>
+</resources>

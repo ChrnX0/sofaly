@@ -59,10 +59,15 @@ object MovimentoAdaptativo {
         else -> aparelho
     }
 
-    /** Descanso entre passadas do ícone escolhido (null = não anima). */
+    /**
+     * Descanso entre passadas do ícone escolhido (null = não anima). No equilibrado, o mesmo descanso dos ícones de mundo
+     * ([WorldMotion.Motion.DESCANSO_MS], "toca e descansa"): com 4 s, cada passada (1,5 s a ~30 quadros/s) redesenhava a
+     * HOME inteira e a HOME parada saía a ~9 quadros/s sem fim (Sala, 10/12/2026: 46 quadros em 5 s no equilibrado,
+     * 0 no econômico e no parado).
+     */
     fun descansoEscolhido(n: Nivel): Long? = when (n) {
         Nivel.COMPLETO -> IconeCruz.DESCANSO_ESCOLHIDO_MS
-        Nivel.EQUILIBRADO -> 4000L
+        Nivel.EQUILIBRADO -> WorldMotion.Motion.DESCANSO_MS
         Nivel.ECONOMICO -> UMA_VEZ_MS
         Nivel.PARADO -> null
     }
@@ -81,10 +86,15 @@ object MovimentoAdaptativo {
 
     private const val PREFS = "movimento"
 
-    fun doAparelho(ctx: Context): Nivel {
+    /** Memória total, núcleos e "pouca RAM" não mudam com o processo vivo: lidos uma vez só (antes, getMemoryInfo
+     *  no sistema a cada volta à HOME, atrace da Sala, 09/12/2026). */
+    @Volatile private var nivelDoAparelho: Nivel? = null
+
+    fun doAparelho(ctx: Context): Nivel = nivelDoAparelho ?: run {
         val am = ctx.getSystemService(Context.ACTIVITY_SERVICE) as? android.app.ActivityManager
         val mi = android.app.ActivityManager.MemoryInfo().also { runCatching { am?.getMemoryInfo(it) } }
-        return peloAparelho(mi.totalMem / (1024 * 1024), Runtime.getRuntime().availableProcessors(), am?.isLowRamDevice == true)
+        peloAparelho(mi.totalMem / (1024 * 1024), Runtime.getRuntime().availableProcessors(), am?.isLowRamDevice == true)
+            .also { if (mi.totalMem > 0) nivelDoAparelho = it }   // leitura que falhou não fica guardada
     }
 
     fun atual(ctx: Context, semAnimacao: Boolean): Nivel {

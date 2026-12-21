@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Motivos de erro em frase simples para a TV (09/12/2026). -->
+<resources>
+    <string name="em_chave_api">A chave da API tem só letras e números (16 a 64)</string>
+    <string name="em_falta_login">Falta usuário ou senha</string>
+    <string name="em_max_reservas">No máximo 3 servidores reserva</string>
+    <string name="em_link_http">O link precisa começar com http:// ou https://</string>
+    <string name="em_servidor_invalido">Esse endereço de servidor não é válido</string>
+    <string name="em_conta_sumiu">Essa conta não existe mais</string>
+    <string name="em_mesmo_endereco">Esse já é o endereço atual</string>
+    <string name="em_aceite_termos">Aceite os termos das listas na TV antes de cadastrar</string>
+    <string name="em_limite_contas">Você já tem 8 contas. Apague uma antes</string>
+    <string name="em_cidade_invalida">Digite um nome de cidade válido</string>
+    <string name="em_cidade_nao_achada">Cidade não encontrada</string>
+    <string name="em_cep_invalido">CEP inválido: são 8 números</string>
+    <string name="em_numero_invalido">Esse número não é válido</string>
+    <string name="em_cep_nao_achado">CEP não encontrado (ou sem internet)</string>
+    <string name="em_endereco_nao_achado">Não achei esse endereço no mapa</string>
+    <string name="pn_adb_ocupado">A conexão está ocupada. Tente de novo</string>
+    <string name="tn_login">Não deu para entrar no Tailscale. Confira a internet e tente de novo</string>
+    <string name="tn_funnel">Ligue o HTTPS e o Funnel no console do Tailscale e tente de novo</string>
+    <string name="tn_generico">O acesso de fora não conseguiu iniciar. Tente de novo em instantes</string>
+</resources>

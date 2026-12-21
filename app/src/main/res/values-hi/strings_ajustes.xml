@@ -4,9 +4,9 @@
     <string name="cfg_extras_secao">और विकल्प</string>
     <string name="qrd_fotos">फ़ोन से स्क्रीनसेवर फ़ोटो</string>
     <string name="qrd_fotos_det">कोड दिखाता है: फ़ोन पैनल सीधे फ़ोटो पेज पर खोलता है</string>
+    <string name="cfg_no_celular_det">कोड दिखाता है: फ़ोन पैनल सीधे इसी स्क्रीन पर खोलता है</string>
     <string name="qrd_mural">फ़ोन से परिवार बोर्ड</string>
     <string name="qrd_mural_det">ख़रीदारी सूची और लगे नोट</string>
-    <string name="qrd_cenas">फ़ोन से सीन</string>
     <string name="qrd_cenas_det">वेब पैनल में सीन बनाएँ और जाँचें</string>
     <string name="qrd_casa">फ़ोन से Home Assistant</string>
     <string name="qrd_casa_det">वेब पैनल में आपके Home Assistant का पता और टोकन</string>
@@ -33,9 +33,9 @@
     <string name="cfg2_aba_avancado">उन्नत</string>
     <string name="cfg2_aba_avancado_det">नेटवर्क, टूल, फ़ैक्टरी ऐप, अनुमतियाँ और शेल। शायद ही ज़रूरत पड़े</string>
     <string name="cfg2_sec_visitas">मेहमान</string>
-    <string name="cfg2_sec_celular">आपके फ़ोन से</string>
+    <string name="cfg_no_celular">फ़ोन पर सेट करें</string>
     <string name="cfg2_sec_ferramentas">टूल</string>
-    <string name="cfg2_sec_ocultos_sistema">लॉन्चर द्वारा छिपे सिस्टम ऐप</string>
+    <string name="cfg2_sec_ocultos_sistema">Sofaly द्वारा छिपे सिस्टम ऐप</string>
     <string name="cfg2_apps_visita_det">चुनें कि मेहमान मोड चालू रहने पर कौन से ऐप गायब हों</string>
     <string name="cfg2_apps_visita_sub">मेहमान मोड चालू रहने पर ये गायब होते हैं</string>
     <string name="cfg2_some_visita">मेहमानों से छिपा</string>
@@ -49,7 +49,7 @@
     <string name="oc_aparece">होम स्क्रीन पर</string>
     <string name="oc_aviso_titulo">ऐप छिपाया गया</string>
     <string name="oc_aviso">फिर दिखाने के लिए: सेटिंग्स › होम स्क्रीन › छिपे ऐप</string>
-    <string name="extras_LER_FOCO">लॉन्चर की हर स्क्रीन पर फ़ोकस वाली चीज़ ज़ोर से पढ़ें</string>
+    <string name="extras_LER_FOCO">Sofaly की हर स्क्रीन पर फ़ोकस वाली चीज़ ज़ोर से पढ़ें</string>
     <string name="sug_desligar_titulo">TV अपने-आप बंद हो?</string>
     <string name="sug_desligar">इस हफ़्ते %1$d रात TV आधी रात के बाद चालू था। 2 घंटे तक किसी के रिमोट न छूने पर इसे बंद करें? (60 सेकंड पहले चेतावनी देता है।)</string>
     <string name="sug_filtro_titulo">नाइट फ़िल्टर चालू करें?</string>
@@ -60,7 +60,7 @@
     <string name="sug_feito_titulo">हो गया</string>
     <string name="sug_feito">बाद में बदलने के लिए: सेटिंग्स › स्क्रीन और पावर</string>
     <string name="tt_titulo">टेक्स्ट आकार</string>
-    <string name="tt_det">लॉन्चर की हर स्क्रीन पर। फ़िल्में, सीरीज़ और लाइव TV पहले से बड़े थे और साथ बढ़ते हैं</string>
+    <string name="tt_det">Sofaly की हर स्क्रीन पर। फ़िल्में, सीरीज़ और लाइव TV पहले से बड़े थे और साथ बढ़ते हैं</string>
     <string name="tt_normal">सामान्य</string>
     <string name="tt_grande">बड़ा</string>
     <string name="tt_maior">और बड़ा</string>
@@ -93,14 +93,14 @@
     <string name="vq_texto">इसे रखने या Sofaly वाले किसी व्यक्ति को भेजने के लिए फ़ोन से स्कैन करें।</string>
     <string name="vq_fechar">बंद करें</string>
     <string name="pl_titulo">प्लान</string>
-    <string name="pl_texto">फ़िलहाल सब कुछ मुफ़्त है।</string>
+    <string name="pl_texto">जो मुफ़्त है, वह मुफ़्त ही रहेगा।</string>
     <string name="pl_basico">बेसिक</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
     <string name="pl_basico_itens">• होम स्क्रीन, स्क्रीनसेवर\n• अलार्म, आसान स्क्रीन\n• प्लेयर और रेडियो\n• 1 IPTV सूची\n• 3 थीम और आपकी अपनी फ़ोटो</string>
     <string name="pl_pro_itens">• बेसिक का सब कुछ\n• कई IPTV सूचियाँ, रिकॉर्डिंग\n• पूरा वेब पैनल\n• Claude, रूटीन, Home Assistant\n• सभी थीम, क्लाउड बैकअप</string>
     <string name="pl_ultra_itens">• Pro का सब कुछ\n• बेहतर मौसम (3 मॉडल)\n• दूर से देखभाल\n• अपने-आप सबटाइटल\n• 3 टीवी तक</string>
-    <string name="pl_qr">कीमतें देखने और खरीदने के लिए फ़ोन से स्कैन करें।</string>
+    <string name="pl_qr">और जानने के लिए फ़ोन से स्कैन करें।</string>
     <string name="pl_assinar">सदस्यता लें</string>
     <string name="pl_assinar_preco">सदस्यता लें · %1$s</string>
     <string name="pl_seu_plano">आपका प्लान</string>
@@ -110,6 +110,4 @@
     <string name="cfg_sec_tema">थीम और पृष्ठभूमि</string>
     <string name="cfg_sec_leitura">पढ़ना</string>
     <string name="cfg_sec_inicio">होम स्क्रीन</string>
-    <string name="cl_calibrar">तस्वीर कैलिब्रेशन</string>
-    <string name="cl_calibrar_det">टेस्ट पैटर्न: ग्रे, लगभग काला और लगभग सफ़ेद, किनारे, रंग और लाइनें</string>
 </resources>

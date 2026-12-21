@@ -10,4 +10,7 @@
     <string name="sh_em_min">σε %1$d λεπ.</string>
     <string name="sh_chuva_as">Βροχή γύρω στις %1$s</string>
     <string name="sh_chuva_para">Η βροχή σταματά γύρω στις %1$s</string>
+    <string name="ilha_voltar_canal">Επιστροφή στο %1$s</string>
+    <string name="ilha_voltar_canal_prog">Επιστροφή στο %1$s · %2$s</string>
+    <string name="ilha_comeca">Ξεκινά σε %1$d λεπ. · %2$s · %3$s</string>
 </resources>

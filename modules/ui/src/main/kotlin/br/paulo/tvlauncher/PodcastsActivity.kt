@@ -3,33 +3,24 @@ package br.paulo.tvlauncher
 import br.paulo.tvlauncher.resources.R
 import android.app.Activity
 import android.os.Bundle
-import android.text.InputType
-import android.text.format.DateUtils
 import android.view.KeyEvent
 import android.view.WindowManager
-import android.widget.EditText
 import android.widget.FrameLayout
 import br.paulo.tvlauncher.home.CruzLogica
 import br.paulo.tvlauncher.home.SonsCruz
 import br.paulo.tvlauncher.listen.CapaOuvir
 import br.paulo.tvlauncher.listen.CruzOuvir
-import br.paulo.tvlauncher.listen.EpisodeStatus
 import br.paulo.tvlauncher.listen.IconeOuvir
-import br.paulo.tvlauncher.listen.MeuJornal
 import br.paulo.tvlauncher.listen.MenuSom
 import br.paulo.tvlauncher.listen.PodcastAssuntos
 import br.paulo.tvlauncher.listen.PodcastBusca
 import br.paulo.tvlauncher.listen.PodcastFeed
 import br.paulo.tvlauncher.listen.PodcastStarter
 import br.paulo.tvlauncher.listen.Podcasts
-import br.paulo.tvlauncher.listen.Radios
-import br.paulo.tvlauncher.player.BarraTempo
+import br.paulo.tvlauncher.listen.EpisodeText
 import br.paulo.tvlauncher.player.Episodio
 import br.paulo.tvlauncher.player.Posicao
 import br.paulo.tvlauncher.settings.Fontes
-import br.paulo.tvlauncher.settings.Planos
-import java.text.DateFormat
-import java.util.Date
 import java.util.Locale
 
 /**
@@ -54,22 +45,22 @@ class PodcastsActivity : Activity() {
         const val EXTRA_FEED = TvScreens.PODCASTS_EXTRA_FEED
     }
 
-    private lateinit var cruz: CruzOuvir
-    private var assinaturas: List<Podcasts.Assinatura> = emptyList()
-    private var feeds: Map<String, PodcastFeed.Feed> = emptyMap()
-    private var posicoes: Map<String, Podcasts.Posicao> = emptyMap()
-    private var protegido = false
+    internal lateinit var cruz: CruzOuvir
+    internal var assinaturas: List<Podcasts.Assinatura> = emptyList()
+    internal var feeds: Map<String, PodcastFeed.Feed> = emptyMap()
+    internal var posicoes: Map<String, Podcasts.Posicao> = emptyMap()
+    internal var protegido = false
     private var leu = false
     /** Resultado da busca (título da prateleira, lista), só com a busca ligada ([PodcastBusca]). */
-    private var resultados: Pair<String, List<PodcastBusca.Resultado>>? = null
+    internal var resultados: Pair<String, List<PodcastBusca.Resultado>>? = null
     /** O assunto que encheu o [resultados] (Voltar nele leva de volta à prateleira Assuntos), ou null. */
-    private var deAssunto: PodcastAssuntos.Assunto? = null
+    internal var deAssunto: PodcastAssuntos.Assunto? = null
     /** Os podcasts que vêm no app, do idioma da TV ([PodcastStarter]). */
     private var sugestoes: List<PodcastStarter.Sugestao> = emptyList()
     /** O podcast aberto (episódios dele), ou null = a tela principal. */
-    private var aberto: String? = null
+    internal var aberto: String? = null
     /** Na próxima montagem, o foco vai para esta (prateleira, item). */
-    private var focarDepois: Pair<String, String?>? = null
+    internal var focarDepois: Pair<String, String?>? = null
     private val mudou: () -> Unit = { aoMudarSom() }
     private var visto: Any? = null
     private val ui = android.os.Handler(android.os.Looper.getMainLooper())
@@ -149,7 +140,7 @@ class PodcastsActivity : Activity() {
     // ---------------------------------------------------------------- dados
 
     /** Relê tudo do disco. Na fila dos podcasts: vem depois de qualquer posição que o serviço mandou gravar antes. */
-    private fun recarregar(buscarNovos: Boolean = false, inicio: Boolean = false) {
+    internal fun recarregar(buscarNovos: Boolean = false, inicio: Boolean = false) {
         val app = applicationContext
         Podcasts.naFila {
             val a = Podcasts.assinaturas(app); val f = Podcasts.feeds(app); val p = Podcasts.posicoes(app); val prot = Podcasts.protegido(app)
@@ -191,22 +182,22 @@ class PodcastsActivity : Activity() {
 
     // ---------------------------------------------------------------- tela
 
-    private fun nomeDe(feed: String) = assinaturas.firstOrNull { it.url == feed }?.titulo ?: feeds[feed]?.titulo.orEmpty()
+    internal fun nomeDe(feed: String) = assinaturas.firstOrNull { it.url == feed }?.titulo ?: feeds[feed]?.titulo.orEmpty()
     // A capa do PODCAST primeiro (a mesma em toda a lista, já baixada); a do episódio só quando o podcast não tem.
     // Na Sala (18/11/2026) a capa por episódio do Up First não chegava e a lista ficava só com as iniciais.
-    private fun capaDe(feed: String, ep: PodcastFeed.Episodio? = null) =
+    internal fun capaDe(feed: String, ep: PodcastFeed.Episodio? = null) =
         assinaturas.firstOrNull { it.url == feed }?.capa?.takeIf { it.isNotEmpty() } ?: feeds[feed]?.capa?.takeIf { it.isNotEmpty() }
             ?: ep?.capa.orEmpty()
 
-    private fun continuarLista() = Podcasts.continuar(posicoes, assinaturas.map { it.url }.toSet())
-        .mapNotNull { p -> feeds[p.feed]?.episodios?.firstOrNull { it.guid == p.guid }?.let { Triple(p.feed, it, p) } }
+    internal fun continuarLista() = Podcasts.continuar(posicoes, assinaturas.map { it.url }.toSet())
+        .mapNotNull { p -> Podcasts.episodioDe(feeds[p.feed]?.episodios, p.guid)?.let { Triple(p.feed, it, p) } }
         .filter { Podcasts.visivel(it.second, protegido) }
 
-    private fun sugestoesVisiveis() = PodcastStarter.paraMostrar(sugestoes, assinaturas.map { it.url }.toSet(), protegido)
+    internal fun sugestoesVisiveis() = PodcastStarter.paraMostrar(sugestoes, assinaturas.map { it.url }.toSet(), protegido)
 
-    private fun novosLista() = Podcasts.novos(feeds, posicoes, System.currentTimeMillis()).filter { Podcasts.visivel(it.second, protegido) }
+    internal fun novosLista() = Podcasts.novos(feeds, posicoes, System.currentTimeMillis()).filter { Podcasts.visivel(it.second, protegido) }
 
-    private fun montar() {
+    internal fun montar() {
         if (!leu) return
         val l = ArrayList<CruzOuvir.Prateleira>()
         prateleiraTocando()?.let { l += it }
@@ -302,134 +293,9 @@ class PodcastsActivity : Activity() {
         else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
     }
 
-    /**
-     * O que a linha do episódio diz ([EpisodeStatus]). O do player segue o estado real dele (caça 03/12/2026, Sala:
-     * pausado, o "Continuar" seguia "● Tocando agora"): pausado diz "Pausado" e quanto falta; o [aoMudarSom] remonta a
-     * cada pausar/continuar, e parar ou chegar ao fim solta o episódio (volta a valer o gravado).
-     */
-    private fun estadoEp(feed: String, ep: PodcastFeed.Episodio): Pair<String?, Float?> {
-        val s = OuvirServico.instancia
-        val doPlayer = s?.episodio?.let { it.feed == feed && it.ep.guid == ep.guid } == true
-        val live = if (doPlayer && s != null) EpisodeStatus.Live(s.pausado, s.posicaoMs, s.duracaoMs) else null
-        val st = EpisodeStatus.of(live, posicoes[Podcasts.chave(feed, ep.guid)])
-        val texto = when (st.kind) {
-            EpisodeStatus.Kind.PLAYING -> "● " + getString(R.string.ouv_tocando_agora)
-            EpisodeStatus.Kind.PAUSED -> CruzLogica.juntar(getString(R.string.ouv_pausado), st.remainingMs.takeIf { it > 0 }?.let { faltamJunto(it) })
-            EpisodeStatus.Kind.LISTENED -> "✓ " + getString(R.string.pod_ouvido).replaceFirstChar { it.titlecase(Locale.getDefault()) }
-            EpisodeStatus.Kind.REMAINING -> faltamJunto(st.remainingMs)
-            EpisodeStatus.Kind.DURATION -> duracaoEp(ep)
-        }
-        return texto to st.progress
-    }
+    // As prateleiras (principal e de um podcast) e a linha de cada episódio: PodcastsShelves.kt (fase 5 da G).
 
-    private fun itemEp(prefixo: String, feed: String, ep: PodcastFeed.Episodio, comPodcast: Boolean): CruzOuvir.Item {
-        val (estado, prog) = estadoEp(feed, ep)
-        val nome = nomeDe(feed)
-        return CruzOuvir.Item("$prefixo${Podcasts.chave(feed, ep.guid)}", ep.titulo,
-            CruzLogica.linhas(if (comPodcast) nome else null, CruzLogica.juntar(quando(ep.dataMs), estado, if (ep.video) getString(R.string.pod_video) else null),
-                resumo(ep.resumo)),
-            capa = capaDe(feed, ep), cor = Estilo.GRAFITE_QUADRO, monograma = CapaOuvir.iniciais(nome), cobrir = true,
-            progresso = prog, abrir = { tocar(feed, ep) }, opcoes = { menuEpisodio(feed, ep) })
-    }
-
-    /** A primeira frase (ou ~110 letras) do resumo do episódio, numa linha só. */
-    private fun resumo(t: String): String? {
-        val limpo = t.replace(Regex("\\s+"), " ").trim()
-        if (limpo.isEmpty()) return null
-        return if (limpo.length <= 110) limpo else limpo.take(110).substringBeforeLast(' ') + "…"
-    }
-
-    private fun montarPrincipal(l: MutableList<CruzOuvir.Prateleira>) {
-        // Meu jornal (21/11/2026): o episódio mais novo de cada podcast de notícias seguido, tocados em sequência.
-        val jornal = MeuJornal.montar(feeds, posicoes, System.currentTimeMillis(), protegido)
-        if (jornal.isNotEmpty()) {
-            val min = jornal.sumOf { it.second.duracaoS } / 60
-            l += CruzOuvir.Prateleira("jornal", getString(R.string.jor_titulo), IconeOuvir.Tipo.PODCAST,   // não o de Sugestões (mesmo ícone para duas coisas, Sala 24/11/2026)
-                listOf(CruzOuvir.Item("jor:tudo", getString(R.string.jor_ouvir),
-                    CruzLogica.linhas(jornal.joinToString(" · ") { nomeDe(it.first) },
-                        if (min > 0) getString(R.string.jor_min, min) else null),
-                    IconeOuvir.Tipo.CONTINUAR, abrir = { tocarJornal(jornal) })) +
-                    jornal.map { (feed, ep) -> itemEp("jor:", feed, ep, comPodcast = true) })
-        }
-        val cont = continuarLista()
-        if (cont.isNotEmpty()) l += CruzOuvir.Prateleira("continuar", getString(R.string.pod_continuar), IconeOuvir.Tipo.CONTINUAR,
-            cont.map { (feed, ep, _) -> itemEp("cont:", feed, ep, comPodcast = true) })
-        val novos = novosLista()
-        if (novos.isNotEmpty()) l += CruzOuvir.Prateleira("novos", getString(R.string.pod_novos), IconeOuvir.Tipo.NOVOS,
-            novos.map { (feed, ep) -> itemEp("novo:", feed, ep, comPodcast = true) })
-        resultados?.let { (titulo, lista) ->
-            val visiveis = lista.filter { !(protegido && it.explicito) }
-            l += CruzOuvir.Prateleira("res", titulo, if (deAssunto != null) IconeOuvir.Tipo.GENEROS else IconeOuvir.Tipo.BUSCAR,
-                if (visiveis.isEmpty()) listOf(CruzOuvir.Item("res:nada", getString(textoVazio()), "", IconeOuvir.Tipo.BUSCAR))
-                else visiveis.map { r ->
-                    val seguido = assinaturas.any { it.url == r.url }
-                    val temas = PodcastAssuntos.de(r.categorias.ifEmpty { feeds[r.url]?.categorias.orEmpty() })
-                    CruzOuvir.Item("busca:${r.url}", r.titulo,
-                        CruzLogica.linhas(linhaAssuntos(temas), CruzLogica.juntar(r.autor.ifEmpty { null }, if (seguido) "✓ " + getString(R.string.ouv_seguindo) else null)),
-                        capa = r.capa, cor = Estilo.GRAFITE_QUADRO, monograma = CapaOuvir.iniciais(r.titulo), cobrir = true,
-                        abrir = { if (seguido) abrir(r.url) else adicionar(r.url) },
-                        opcoes = temas.takeIf { it.isNotEmpty() }?.let { { menuParecidos(r.titulo, temas, seguido, r.url) } })
-                })
-        }
-        // Com o modo infantil ou o controle dos pais, podcast marcado como explícito nem aparece.
-        val meus = assinaturas.filter { !(protegido && it.explicito) }
-        l += CruzOuvir.Prateleira("meus", getString(R.string.pod_meus), IconeOuvir.Tipo.MEUS,
-            if (meus.isEmpty()) listOf(CruzOuvir.Item("meus:vazio", getString(R.string.ouv_sem_podcasts), getString(R.string.ouv_sem_podcasts_det), IconeOuvir.Tipo.MEUS,
-                abrir = { cruz.ir("adicionar") }))
-            else meus.map { a ->
-                val f = feeds[a.url]
-                val ultimo = f?.episodios?.firstOrNull()?.let { quando(it.dataMs) }?.let { getString(R.string.pod_ultimo, it) }
-                val n = f?.episodios?.count { Podcasts.visivel(it, protegido) } ?: 0
-                // O assunto vem primeiro, na linha de cima (opção C do Paulo, 21/11/2026): "Humor · Cultura".
-                CruzOuvir.Item("pod:${a.url}", a.titulo,
-                    CruzLogica.linhas(linhaAssuntos(PodcastAssuntos.de(f?.categorias.orEmpty())), a.autor.ifEmpty { f?.autor },
-                        CruzLogica.juntar(ultimo, if (n > 0) getString(R.string.ouv_n_episodios, n) else null)),
-                    capa = a.capa.ifEmpty { f?.capa.orEmpty() }, cor = Estilo.GRAFITE_QUADRO, monograma = CapaOuvir.iniciais(a.titulo),
-                    cobrir = true, abrir = { abrir(a.url) }, opcoes = { menuPodcast(a) })
-            })
-        // Os que vêm no app (18/11/2026): OK segue e abre o podcast, como um resultado de busca.
-        val sug = sugestoesVisiveis()
-        if (sug.isNotEmpty()) l += CruzOuvir.Prateleira("sugestoes", getString(R.string.pod_sugestoes), IconeOuvir.Tipo.EM_ALTA,
-            sug.map { s ->
-                CruzOuvir.Item("sug:${s.url}", s.titulo, CruzLogica.linhas(s.autor),
-                    capa = s.capa, cor = Estilo.GRAFITE_QUADRO, monograma = CapaOuvir.iniciais(s.titulo), cobrir = true,
-                    abrir = { adicionar(s.url) })
-            })
-        prateleiraAssuntos()?.let { l += it }
-        // Buscar é do Pro (Paulo, 17/11/2026); seguir pelo endereço ou pelo OPML é do Básico.
-        if (PodcastBusca.disponivel() && Planos.permite(this, Planos.Recurso.PODCAST_BUSCA)) {
-            // Busca pelo servidor nosso (Podcast Index). A atribuição vai na explicação, como os termos pedem.
-            l += CruzOuvir.Prateleira("buscar", getString(R.string.pod_procurar), IconeOuvir.Tipo.BUSCAR, listOf(
-                CruzOuvir.Item("buscar", getString(R.string.pod_buscar), getString(R.string.pod_atribuicao), IconeOuvir.Tipo.BUSCAR, abrir = { pedirBusca() }),
-                CruzOuvir.Item("em_alta", getString(R.string.pod_em_alta), getString(R.string.pod_atribuicao), IconeOuvir.Tipo.EM_ALTA, abrir = {
-                    procurar(getString(R.string.pod_em_alta)) { PodcastBusca.emAlta(Locale.getDefault().language) }
-                })))
-        }
-        l += CruzOuvir.Prateleira("adicionar", getString(R.string.pod_adicionar), IconeOuvir.Tipo.ADICIONAR, listOf(
-            CruzOuvir.Item("colar", getString(R.string.ouv_colar), getString(R.string.pod_colar_det), IconeOuvir.Tipo.ADICIONAR, abrir = { pedirEndereco() }),
-            CruzOuvir.Item("celular", getString(R.string.pod_pelo_celular), getString(R.string.pod_pelo_celular_det), IconeOuvir.Tipo.CELULAR, abrir = {
-                AvisoTv.rapido(this, getString(R.string.pod_pelo_celular), getString(R.string.pod_pelo_celular_det), 8)
-            })))
-    }
-
-    private fun montarPodcast(url: String, l: MutableList<CruzOuvir.Prateleira>) {
-        val a = assinaturas.firstOrNull { it.url == url }
-        val f = feeds[url]
-        val nome = a?.titulo ?: f?.titulo ?: url
-        val eps = f?.episodios.orEmpty().filter { Podcasts.visivel(it, protegido) }.take(100)
-        l += CruzOuvir.Prateleira("eps", nome, IconeOuvir.Tipo.EPISODIOS,
-            if (eps.isEmpty()) listOf(CruzOuvir.Item("ep:nada", getString(R.string.pod_sem_episodios), "", IconeOuvir.Tipo.EPISODIOS))
-            else eps.map { itemEp("ep:", url, it, comPodcast = false) })
-        val sobre = ArrayList<CruzOuvir.Item>()
-        val descricao = f?.descricao?.replace(Regex("\\s+"), " ")?.trim().orEmpty()
-        sobre += CruzOuvir.Item("sobre", nome, CruzLogica.linhas(a?.autor?.ifEmpty { null } ?: f?.autor, descricao.take(220)),
-            capa = a?.capa?.ifEmpty { null } ?: f?.capa.orEmpty(), cor = Estilo.GRAFITE_QUADRO, monograma = CapaOuvir.iniciais(nome), cobrir = true)
-        if (a != null) sobre += CruzOuvir.Item("remover", getString(R.string.pod_remover), getString(R.string.ouv_remover_det), IconeOuvir.Tipo.SAIR,
-            abrir = { remover(a) })
-        l += CruzOuvir.Prateleira("sobre", getString(R.string.ouv_sobre), IconeOuvir.Tipo.MEUS, sobre)
-    }
-
-    private fun abrir(url: String) {
+    internal fun abrir(url: String) {
         aberto = Podcasts.normalizar(url)
         focarDepois = "eps" to null
         montar()
@@ -437,7 +303,7 @@ class PodcastsActivity : Activity() {
 
     // ---------------------------------------------------------------- ações
 
-    private fun tocar(feed: String, ep: PodcastFeed.Episodio, doComeco: Boolean = false) {
+    internal fun tocar(feed: String, ep: PodcastFeed.Episodio, doComeco: Boolean = false) {
         val nome = nomeDe(feed)
         if (ep.video) {
             // Vídeo no feed: o player de vídeo (tela cheia, legenda, velocidade). A posição fica com ele.
@@ -445,8 +311,7 @@ class PodcastsActivity : Activity() {
             val app = applicationContext
             // O endereço vem do feed (de fora): para a própria TV ou a rede da casa, não abre (como no áudio).
             Fundo.rodar("podcast-video") {
-                val ips = runCatching { java.net.InetAddress.getAllByName(java.net.URL(ep.url).host).toList() }.getOrNull()
-                val ok = !ips.isNullOrEmpty() && ips.none { Radios.destinoDeFeedProibido(it) }
+                val ok = !EpisodeText.blockedTarget(ep.url)
                 runOnUiThread {
                     if (isDestroyed) return@runOnUiThread
                     if (ok) VodActivity.abrirUrl(this, ep.url, ep.titulo)
@@ -473,226 +338,10 @@ class PodcastsActivity : Activity() {
     }
 
     /** Toca o Meu jornal inteiro, do começo de cada episódio, e abre o player no primeiro. */
-    private fun tocarJornal(l: List<Pair<String, PodcastFeed.Episodio>>) {
+    internal fun tocarJornal(l: List<Pair<String, PodcastFeed.Episodio>>) {
         val fila = l.map { (feed, ep) -> OuvirServico.EpisodioTocando(feed, nomeDe(feed), capaDe(feed), ep) }
         OuvirServico.tocarFila(this, fila)
         PodcastPlayerActivity.abrir(this, fila.first())
-    }
-
-    private fun menuEpisodio(feed: String, ep: PodcastFeed.Episodio) {
-        val p = posicoes[Podcasts.chave(feed, ep.guid)]
-        val ouvido = p?.ouvido == true
-        val nome = nomeDe(feed)
-        val opcoes = listOf(getString(R.string.pod_do_comeco), getString(if (ouvido) R.string.pod_marcar_nao else R.string.pod_marcar_ouvido)) +
-            (if (aberto == null) listOf(getString(R.string.ouv_ver_podcast)) else emptyList())
-        Estilo.lista(this, ep.titulo, opcoes) { i ->
-            if (i == 0) { tocar(feed, ep, doComeco = true); return@lista }
-            if (i == 2) { abrir(feed); return@lista }
-            val app = applicationContext
-            val dur = ep.duracaoS * 1000L
-            // Desmarcar = começa do zero de novo (sai de "ouvido" e de "Continuar").
-            val nova = Podcasts.Posicao(feed, ep.guid, if (ouvido) 0 else maxOf(dur, 1), dur, !ouvido, System.currentTimeMillis(), ep.titulo, nome)
-            // Marcar o que está tocando: para antes (a gravação do parar entra na fila antes), senão a gravação periódica
-            // de 15 s gravava "ms > 0, não ouvido" por cima e a marca sumia.
-            OuvirServico.instancia?.let { s -> s.episodio?.let { if (it.feed == feed && it.ep.guid == ep.guid) s.parar() } }
-            Podcasts.naFila {
-                // guardar() não tira o "ouvido" sozinho: para desmarcar, grava a posição nova por cima.
-                Podcasts.editarPosicoes(app) { m -> LinkedHashMap(m).apply { this[Podcasts.chave(feed, ep.guid)] = nova } }
-                runOnUiThread { recarregar() }
-            }
-        }
-    }
-
-    private fun menuPodcast(a: Podcasts.Assinatura) {
-        // "Parecidos: Humor" abre a lista daquele assunto (opção C, 21/11/2026): descobrir a partir do que já gosta.
-        val temas = PodcastAssuntos.de(feeds[a.url]?.categorias.orEmpty()).take(2)
-        val opcoes = listOf(getString(R.string.pod_abrir)) + temas.map { getString(R.string.pod_parecidos, nomeAssunto(it)) } +
-            getString(R.string.pod_remover)
-        Estilo.lista(this, a.titulo, opcoes) { i ->
-            when {
-                i == 0 -> abrir(a.url)
-                i <= temas.size -> abrirAssunto(temas[i - 1])
-                else -> remover(a)
-            }
-        }
-    }
-
-    /** Segurar OK num resultado: abrir (ou seguir) e os parecidos pelos assuntos dele. */
-    private fun menuParecidos(titulo: String, temas: List<PodcastAssuntos.Assunto>, seguido: Boolean, url: String) {
-        val t = temas.take(2)
-        Estilo.lista(this, titulo, listOf(getString(if (seguido) R.string.pod_abrir else R.string.pod_adicionar)) +
-            t.map { getString(R.string.pod_parecidos, nomeAssunto(it)) }) { i ->
-            if (i == 0) { if (seguido) abrir(url) else adicionar(url) } else abrirAssunto(t[i - 1])
-        }
-    }
-
-    // ---------------------------------------------------------------- assuntos (21/11/2026)
-
-    /** "Humor · Cultura" (no máximo dois), ou null. */
-    private fun linhaAssuntos(temas: List<PodcastAssuntos.Assunto>): String? =
-        temas.take(2).takeIf { it.isNotEmpty() }?.joinToString(" · ") { nomeAssunto(it) }
-
-    private fun nomeAssunto(a: PodcastAssuntos.Assunto): String = getString(when (a) {
-        PodcastAssuntos.Assunto.NOTICIAS -> R.string.pod_ass_noticias
-        PodcastAssuntos.Assunto.HUMOR -> R.string.pod_ass_humor
-        PodcastAssuntos.Assunto.CIENCIA -> R.string.pod_ass_ciencia
-        PodcastAssuntos.Assunto.TECNOLOGIA -> R.string.pod_ass_tecnologia
-        PodcastAssuntos.Assunto.HISTORIA -> R.string.pod_ass_historia
-        PodcastAssuntos.Assunto.NEGOCIOS -> R.string.pod_ass_negocios
-        PodcastAssuntos.Assunto.SAUDE -> R.string.pod_ass_saude
-        PodcastAssuntos.Assunto.ESPORTES -> R.string.pod_ass_esportes
-        PodcastAssuntos.Assunto.CULTURA -> R.string.pod_ass_cultura
-        PodcastAssuntos.Assunto.CRIMES -> R.string.pod_ass_crimes
-        PodcastAssuntos.Assunto.TV_FILMES -> R.string.pod_ass_tv_filmes
-        PodcastAssuntos.Assunto.MUSICA -> R.string.pod_ass_musica
-        PodcastAssuntos.Assunto.EDUCACAO -> R.string.pod_ass_educacao
-        PodcastAssuntos.Assunto.INFANTIL -> R.string.pod_ass_infantil
-        PodcastAssuntos.Assunto.FE -> R.string.pod_ass_fe
-        PodcastAssuntos.Assunto.LAZER -> R.string.pod_ass_lazer
-    })
-
-    private fun emAltaPermitido() = PodcastBusca.disponivel() && Planos.permite(this, Planos.Recurso.PODCAST_BUSCA)
-
-    /** Os seus podcasts de cada assunto (pelo que o feed declara). */
-    private fun seguidosPorAssunto(): Map<PodcastAssuntos.Assunto, List<Podcasts.Assinatura>> =
-        assinaturas.filter { !(protegido && it.explicito) }
-            .flatMap { a -> PodcastAssuntos.de(feeds[a.url]?.categorias.orEmpty()).map { it to a } }
-            .groupBy({ it.first }, { it.second })
-
-    /**
-     * Prateleira "Assuntos": com o Em alta (Pro) aparecem todos; sem ele, só os assuntos dos podcasts que você segue
-     * (não abre lista vazia). Os que você mais segue vêm primeiro; o resto na ordem fixa. Mesmo jeito dos Gêneros da
-     * Rádio: quadrado na cor do assunto com as iniciais.
-     */
-    private fun prateleiraAssuntos(): CruzOuvir.Prateleira? {
-        val seus = seguidosPorAssunto()
-        val emAlta = emAltaPermitido()
-        val lista = PodcastAssuntos.Assunto.entries.filter { emAlta || (seus[it]?.isNotEmpty() == true) }
-            .sortedByDescending { seus[it]?.size ?: 0 }
-        if (lista.isEmpty()) return null
-        return CruzOuvir.Prateleira("assuntos", getString(R.string.pod_assuntos), IconeOuvir.Tipo.GENEROS, lista.map { a ->
-            val nome = nomeAssunto(a)
-            val n = seus[a]?.size ?: 0
-            CruzOuvir.Item("ass:${a.id}", nome,
-                CruzLogica.linhas(if (n > 0) getString(R.string.pod_ass_seus, n) else null, if (emAlta) getString(R.string.pod_ass_em_alta) else null),
-                cor = corAssunto(a), monograma = CapaOuvir.iniciais(nome), abrir = { abrirAssunto(a) })
-        })
-    }
-
-    /** Uma cor por assunto: grafite com um toque de laranja, estável pelo id (só a paleta, 27/11/2026). */
-    private fun corAssunto(a: PodcastAssuntos.Assunto): Int = Estilo.corCapa(a.name)
-
-    /**
-     * Abre a lista de um assunto na prateleira de resultados: primeiro os seus daquele tema (✓), depois o Em alta do
-     * tema no Podcast Index (Pro). Voltar retorna à prateleira Assuntos.
-     */
-    private fun abrirAssunto(a: PodcastAssuntos.Assunto) {
-        val seus = (seguidosPorAssunto()[a] ?: emptyList()).map { s ->
-            PodcastBusca.Resultado(s.url, s.titulo, s.autor, s.capa.ifEmpty { feeds[s.url]?.capa.orEmpty() }, s.explicito, feeds[s.url]?.categorias.orEmpty())
-        }
-        val emAlta = emAltaPermitido()
-        val titulo = nomeAssunto(a)
-        deAssunto = a
-        if (!emAlta) { resultados = titulo to seus; focarDepois = "res" to null; montar(); return }
-        procurar(titulo, deAssunto = a) {
-            // Só entra o que o próprio podcast declara desse assunto: um servidor antigo (sem cat=) devolveria o
-            // Em alta geral, e ele apareceria com o nome do assunto. Sem tema conhecido, fica de fora.
-            val fora = PodcastBusca.emAlta(Locale.getDefault().language, a)
-                .filter { a in PodcastAssuntos.de(it.categorias) }
-            (seus + fora).distinctBy { Podcasts.normalizar(it.url) }
-        }
-    }
-
-    private fun remover(a: Podcasts.Assinatura) {
-        val app = applicationContext
-        Fundo.rodar("podcast") {
-            Podcasts.desassinar(app, a.url)
-            runOnUiThread {
-                AvisoTv.rapido(app, a.titulo, getString(R.string.pod_removido), 3)
-                if (aberto == a.url) { aberto = null; focarDepois = "meus" to null }
-                recarregar()
-            }
-        }
-    }
-
-    private fun pedirEndereco() {
-        val campo = EditText(this).apply { inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI; isSingleLine = true; textSize = 20f; hint = "https://" }
-        val moldura = FrameLayout(this).apply { setPaddingRelative(Estilo.dp(this@PodcastsActivity, 20), Estilo.dp(this@PodcastsActivity, 8), Estilo.dp(this@PodcastsActivity, 20), 0); addView(campo) }
-        val d = CaixaTv(this, android.R.style.Theme_Material_Dialog_Alert).setTitle(getString(R.string.pod_colar)).setView(moldura)
-            .setPositiveButton(android.R.string.ok) { _, _ -> adicionar(campo.text.toString().trim()) }
-            .setNegativeButton(android.R.string.cancel, null).create()
-        CampoTv.enterConfirma(campo, d)
-        d.setOnShowListener { campo.requestFocus() }
-        d.show()
-    }
-
-    private fun pedirBusca() {
-        val campo = EditText(this).apply { inputType = InputType.TYPE_CLASS_TEXT; isSingleLine = true; textSize = 20f }
-        val moldura = FrameLayout(this).apply { setPaddingRelative(Estilo.dp(this@PodcastsActivity, 20), Estilo.dp(this@PodcastsActivity, 8), Estilo.dp(this@PodcastsActivity, 20), 0); addView(campo) }
-        val d = CaixaTv(this, android.R.style.Theme_Material_Dialog_Alert).setTitle(getString(R.string.pod_buscar)).setView(moldura)
-            .setPositiveButton(android.R.string.ok) { _, _ ->
-                val t = campo.text.toString().trim()
-                if (t.length >= 2) procurar(getString(R.string.ra_resultado, t)) { PodcastBusca.buscar(t, Locale.getDefault().language) }
-            }
-            .setNegativeButton(android.R.string.cancel, null).create()
-        CampoTv.enterConfirma(campo, d)
-        d.setOnShowListener { campo.requestFocus() }
-        d.show()
-    }
-
-    /** Lista vazia: o motivo real (cota do dia, servidor fora, sem rede) ou "nenhum podcast". */
-    private fun textoVazio(): Int = when (PodcastBusca.ultimaFalha) {
-        PodcastBusca.Falha.COTA -> R.string.pod_busca_cota
-        PodcastBusca.Falha.FORA -> R.string.pod_busca_fora
-        PodcastBusca.Falha.REDE -> R.string.pod_busca_rede
-        PodcastBusca.Falha.NENHUMA -> R.string.pod_busca_nada
-    }
-
-    private fun procurar(titulo: String, deAssunto: PodcastAssuntos.Assunto? = null, buscar: () -> List<PodcastBusca.Resultado>) {
-        this.deAssunto = deAssunto
-        val app = applicationContext
-        Fundo.rodar("podcast") {
-            val r = runCatching(buscar).getOrDefault(emptyList())
-            runOnUiThread {
-                if (isDestroyed) return@runOnUiThread
-                resultados = titulo to r
-                if (r.isEmpty()) AvisoTv.rapido(app, titulo, getString(textoVazio()), 5)
-                focarDepois = "res" to null
-                montar()
-            }
-        }
-    }
-
-    /** O motivo em português de [Podcasts.adicionar] no idioma da TV (caça 02/12/2026). */
-    private fun motivoNaTv(m: String?): String {
-        val (f, n) = Podcasts.falha(m)
-        return when (f) {
-            Podcasts.Falha.SERVIDOR -> getString(R.string.pod_e_servidor, n ?: 0)
-            Podcasts.Falha.LIMITE -> getString(R.string.pod_e_limite, n ?: Podcasts.MAX_ASSINATURAS)
-            Podcasts.Falha.NAO_E_FEED -> getString(R.string.pod_e_nao_feed)
-            Podcasts.Falha.ENDERECO -> getString(R.string.pod_e_endereco)
-            Podcasts.Falha.REDE -> getString(R.string.pod_e_rede)
-        }
-    }
-
-    private fun adicionar(url: String) {
-        if (url.length < 8) return
-        val app = applicationContext
-        AvisoTv.rapido(app, getString(R.string.pod_titulo), getString(R.string.pod_adicionando), 3)
-        Fundo.rodar("podcast") {
-            val r = Podcasts.adicionar(app, url)
-            runOnUiThread {
-                if (isDestroyed) return@runOnUiThread
-                r.onSuccess { nome ->
-                    AvisoTv.rapido(app, nome, getString(R.string.pod_adicionado), 4)
-                    // Abre o podcast recém-seguido com o foco no episódio MAIS NOVO (visto na TV 17/11/2026: o foco
-                    // ficava em "Colar o endereço", e o OK seguinte pegava o episódio mais antigo).
-                    aberto = Podcasts.normalizar(url); focarDepois = "eps" to null
-                    recarregar()
-                }
-                 .onFailure { AvisoTv.rapido(app, getString(R.string.pod_colar), getString(R.string.pod_nao_deu, motivoNaTv(it.message)), 8) }
-            }
-        }
     }
 
     // ---------------------------------------------------------------- textos
@@ -704,22 +353,5 @@ class PodcastsActivity : Activity() {
         return if (s >= 3600) String.format(Locale.ROOT, "%d:%02d:%02d", s / 3600, s / 60 % 60, s % 60) else String.format(Locale.ROOT, "%d:%02d", s / 60, s % 60)
     }
 
-    /** "58 min", "1 h 02". */
-    // O formato único do app (BarraTempo.duracao), sem quebrar no meio: "faltam 2 h 57" saía sem "min" e com o "57"
-    // sozinho na linha de baixo, e a HOME dizia "faltam 2 h 57 min" do mesmo episódio (Sala, 24/11/2026).
-    private fun duracaoCurta(ms: Long): String = BarraTempo.duracao(ms).replace(' ', '\u00A0')
-
-    /** "faltam 2 h 57 min" inteiro numa linha só: a quebra cai antes do "faltam", nunca no meio (teste 100%, #56). */
-    private fun faltamJunto(ms: Long): String = BarraTempo.faltam(this, BarraTempo.duracao(ms)).replace(' ', '\u00A0')
-
-    private fun duracaoEp(ep: PodcastFeed.Episodio): String? = if (ep.duracaoS > 0) duracaoCurta(ep.duracaoS * 1000L) else null
-
-    private fun quando(ms: Long): String? {
-        if (ms <= 0) return null
-        return when {
-            DateUtils.isToday(ms) -> getString(R.string.pod_hoje)
-            DateUtils.isToday(ms + DateUtils.DAY_IN_MILLIS) -> getString(R.string.pod_ontem)
-            else -> DateFormat.getDateInstance(DateFormat.MEDIUM, Locale.getDefault()).format(Date(ms))
-        }
-    }
+    // Duração, "faltam" e data de cada episódio: PodcastsShelves.kt.
 }

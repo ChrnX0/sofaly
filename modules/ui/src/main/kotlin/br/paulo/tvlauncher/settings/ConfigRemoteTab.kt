@@ -3,7 +3,7 @@ package br.paulo.tvlauncher.settings
 import br.paulo.tvlauncher.*
 import android.content.Intent
 import android.widget.LinearLayout
-import br.paulo.tvlauncher.ConfigLauncherActivity.LinhaCfg
+import br.paulo.tvlauncher.LinhaCfg
 import br.paulo.tvlauncher.mcp.McpServidor
 import br.paulo.tvlauncher.mcp.TunelTailscale
 import br.paulo.tvlauncher.network.HomeLan
@@ -16,6 +16,8 @@ import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.settings.ExtrasAbas
 import br.paulo.tvlauncher.settings.pedirPinParental
+import br.paulo.tvlauncher.panel.enderecoUnidade
+import br.paulo.tvlauncher.panel.unidadeRedeMudou
 
 /** Aba Acesso remoto e os QRs do painel (movido da ConfigLauncherActivity, Refatoração G, 01/12/2026). */
 
@@ -170,3 +172,14 @@ internal fun ConfigLauncherActivity.linhaQr(c: LinearLayout, destino: DestinoPai
     val t = getString(titulo)
     c.addView(linha(t, getString(detalhe), seta = true) { abrirQrPainel(destino, t) }, lp())
 }
+
+/**
+ * Linha de uma tela que também se ajusta pelo painel no celular. Regra do Paulo (14/12/2026): o celular é só um
+ * facilitador, nada que se faz nele pode faltar na TV. Por isso o OK abre sempre a tela da TV ([naTv]); [destino] é o
+ * cartão do painel equivalente, para o atalho "Fazer no celular" de dentro da tela.
+ */
+internal fun ConfigLauncherActivity.linhaCelular(titulo: String, detalhe: String, @Suppress("UNUSED_PARAMETER") destino: DestinoPainel, naTv: () -> Unit): LinhaCfg =
+    linha(titulo, detalhe, seta = true) { naTv() }
+
+/** O painel pode abrir agora: só então o QR leva a algum lugar. */
+internal fun ConfigLauncherActivity.painelNoCelular(): Boolean = PainelArmazem.podeLigar(this) && PainelWeb.ligado()

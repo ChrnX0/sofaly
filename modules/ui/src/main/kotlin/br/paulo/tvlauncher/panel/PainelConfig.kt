@@ -13,11 +13,19 @@ import br.paulo.tvlauncher.player.TaxaQuadros
 import br.paulo.tvlauncher.privilege.Confirmacoes
 import br.paulo.tvlauncher.home.HomeLooks
 import br.paulo.tvlauncher.settings.AltoContraste
+import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.settings.SettingsGoals
 import br.paulo.tvlauncher.settings.SettingsIntents
 import br.paulo.tvlauncher.settings.TamanhoTexto
 import br.paulo.tvlauncher.settings.Tema
 import br.paulo.tvlauncher.weather.AvisoChuva
+import br.paulo.tvlauncher.weather.AvisoOficial
+import br.paulo.tvlauncher.home.CruzOnda3
+import br.paulo.tvlauncher.home.LayoutHome
+import br.paulo.tvlauncher.home.SonsCruz
+import br.paulo.tvlauncher.player.PlayerIsland
+import br.paulo.tvlauncher.input.EfeitosSom
+import br.paulo.tvlauncher.player.PlayerAcessivel
 import br.paulo.tvlauncher.weather.AvisoTemperatura
 import org.json.JSONObject
 
@@ -63,6 +71,29 @@ object PainelConfig {
             .put("altoContraste", AltoContraste.ligado(app))
             .put("avisoChuva", AvisoChuva.ligado(app))
             .put("taxaQuadros", TaxaQuadros.ligada(app))
+            // Paridade TV × painel (11/12/2026): as mesmas chaves das Configurações da TV.
+            .put("avisoOficial", AvisoOficial.ligado(app))
+            .put("sonsCruz", SonsCruz.ligado(app))
+            // Rodada 2 (Aparência): os mesmos ajustes da cruz que a TV tem em Configurações > Aparência.
+            .put("arteFoco", LayoutHome.arteCruz(app))
+            .put("ilhaPlayer", PlayerIsland.ligado(app))
+            .put("cruzQuem", CruzOnda3.ligado(app, CruzOnda3.CHAVE_QUEM))
+            .put("cruzParaVer", CruzOnda3.ligado(app, CruzOnda3.CHAVE_PARAVER))
+            .put("cruzOutros", CruzOnda3.ligado(app, CruzOnda3.CHAVE_OUTROS))
+            .put("voltar2", CruzOnda3.voltar2(app))
+            // Rodada 3 (Descanso e sono): as mesmas chaves de Configurações > Tela e energia da TV.
+            // Rodada 4 (Família e abertura): as mesmas chaves de Configurações > Família e Sistema da TV.
+            .put("logoAoLigar", br.paulo.tvlauncher.home.SplashOverlay.enabled(app))
+            .put("hospedeTotal", br.paulo.tvlauncher.family.ModoHospede.total(app))
+            .put("hospedeRegras", br.paulo.tvlauncher.family.ModoHospede.regras(app))
+            .put("rodarFaixa", br.paulo.tvlauncher.screensaver.SleepingHome.rotateSeconds(app))
+            .put("somDormir", br.paulo.tvlauncher.alarm.SonsDeDormir.escolha(app))
+            .put("energiaWatts", br.paulo.tvlauncher.settings.Extras.numero(app, br.paulo.tvlauncher.settings.Extras.KEY_ENERGY_WATTS, 0))
+            .put("energiaCentavos", br.paulo.tvlauncher.settings.Extras.numero(app, br.paulo.tvlauncher.settings.Extras.KEY_ENERGY_CENTS_KWH, 0))
+            .put("legendaFundo", EfeitosSom.ligado(app, PlayerAcessivel.LEGENDA_FUNDO))
+            .put("legendaAmarela", EfeitosSom.ligado(app, PlayerAcessivel.LEGENDA_AMARELA))
+            .put("volumeIgual", EfeitosSom.ligado(app, PlayerAcessivel.VOLUME_IGUAL))
+            .put("vozClara", EfeitosSom.ligado(app, PlayerAcessivel.VOZ_CLARA))
             .put("avisoTemperatura", AvisoTemperatura.ligado(app))
             .put("audio", if (IdiomaPlayer.prefs(app).padrao == Idioma.Pref.ORIGINAL) "original" else "dublado")
             .put("protetorMs", TvOwner.screenTimeout(app).toLong())
@@ -154,6 +185,37 @@ object PainelConfig {
             // Estudo global 20/11/2026 (ideia 3): uma chave só de alto contraste; o painel e o celular seguem a da TV.
             "altoContraste" -> { val b = v as? Boolean ?: return Resultado.Erro("valor inválido"); AltoContraste.definir(app, b); registrar("alto contraste: $b") }
             "avisoChuva" -> { val b = v as? Boolean ?: return Resultado.Erro("valor inválido"); AvisoChuva.definirLigado(app, b); registrar("aviso de chuva: $b") }
+            "avisoOficial" -> { val b = v as? Boolean ?: return Resultado.Erro("valor inválido"); AvisoOficial.definirLigado(app, b); registrar("alertas oficiais de tempo: $b") }
+            "sonsCruz" -> { val b = v as? Boolean ?: return Resultado.Erro("valor inválido"); SonsCruz.definir(app, b); registrar("sons ao navegar: $b") }
+            "arteFoco" -> { val b = v as? Boolean ?: return Resultado.Erro("valor inválido"); LayoutHome.definirArteCruz(app, b); registrar("arte do item em foco: $b") }
+            "ilhaPlayer" -> { val b = v as? Boolean ?: return Resultado.Erro("valor inválido"); if (PlayerIsland.ligado(app) != b) PlayerIsland.alternar(app); registrar("ilha nos vídeos e no rádio: $b") }
+            "cruzQuem" -> { val b = v as? Boolean ?: return Resultado.Erro("valor inválido"); if (CruzOnda3.ligado(app, CruzOnda3.CHAVE_QUEM) != b) CruzOnda3.alternar(app, CruzOnda3.CHAVE_QUEM); registrar("quem está vendo: $b") }
+            "cruzParaVer" -> { val b = v as? Boolean ?: return Resultado.Erro("valor inválido"); if (CruzOnda3.ligado(app, CruzOnda3.CHAVE_PARAVER) != b) CruzOnda3.alternar(app, CruzOnda3.CHAVE_PARAVER); registrar("cartão Para ver: $b") }
+            "cruzOutros" -> { val b = v as? Boolean ?: return Resultado.Erro("valor inválido"); if (CruzOnda3.ligado(app, CruzOnda3.CHAVE_OUTROS) != b) CruzOnda3.alternar(app, CruzOnda3.CHAVE_OUTROS); registrar("continuar de outros apps: $b") }
+            "voltar2" -> { val b = v as? Boolean ?: return Resultado.Erro("valor inválido"); Extras.definirNumero(app, CruzOnda3.CHAVE_VOLTAR2, if (b) 1 else 0); registrar("voltar 2 vezes abre o protetor: $b") }
+            "logoAoLigar" -> { val b = v as? Boolean ?: return Resultado.Erro("valor inválido"); br.paulo.tvlauncher.home.SplashOverlay.setEnabled(app, b); registrar("logo ao ligar a TV: $b") }
+            "hospedeTotal" -> { val b = v as? Boolean ?: return Resultado.Erro("valor inválido"); br.paulo.tvlauncher.family.ModoHospede.definirTotal(app, b); registrar("hóspede, limpeza total: $b") }
+            "hospedeRegras" -> { val t = v as? String ?: return Resultado.Erro("valor inválido"); br.paulo.tvlauncher.family.ModoHospede.definirRegras(app, t.trim()); registrar("hóspede, regras da casa gravadas") }
+            "rodarFaixa" -> {
+                val n = (v as? Number)?.toInt()?.takeIf { it in br.paulo.tvlauncher.screensaver.SleepingHome.ROTATE_OPTIONS } ?: return Resultado.Erro("valor inválido")
+                br.paulo.tvlauncher.screensaver.SleepingHome.setRotate(app, n); registrar("descanso, faixa de baixo roda a cada $n s")
+            }
+            "somDormir" -> {
+                val n = (v as? Number)?.toInt()?.takeIf { it in 0..3 } ?: return Resultado.Erro("valor inválido")
+                br.paulo.tvlauncher.alarm.SonsDeDormir.definir(app, n); registrar("som para dormir: $n")
+            }
+            "energiaWatts" -> {
+                val n = (v as? Number)?.toInt()?.takeIf { br.paulo.tvlauncher.settings.Extras.energyWattsOk(it) } ?: return Resultado.Erro("valor inválido")
+                br.paulo.tvlauncher.settings.Extras.definirNumero(app, br.paulo.tvlauncher.settings.Extras.KEY_ENERGY_WATTS, n); registrar("consumo da TV: $n W")
+            }
+            "energiaCentavos" -> {
+                val n = (v as? Number)?.toInt()?.takeIf { br.paulo.tvlauncher.settings.Extras.energyCentsOk(it) } ?: return Resultado.Erro("valor inválido")
+                br.paulo.tvlauncher.settings.Extras.definirNumero(app, br.paulo.tvlauncher.settings.Extras.KEY_ENERGY_CENTS_KWH, n); registrar("preço da energia: $n centavos/kWh")
+            }
+            "legendaFundo" -> { val b = v as? Boolean ?: return Resultado.Erro("valor inválido"); EfeitosSom.definir(app, PlayerAcessivel.LEGENDA_FUNDO, b); registrar("legenda com fundo preto: $b") }
+            "legendaAmarela" -> { val b = v as? Boolean ?: return Resultado.Erro("valor inválido"); EfeitosSom.definir(app, PlayerAcessivel.LEGENDA_AMARELA, b); registrar("legenda amarela: $b") }
+            "volumeIgual" -> { val b = v as? Boolean ?: return Resultado.Erro("valor inválido"); EfeitosSom.definir(app, PlayerAcessivel.VOLUME_IGUAL, b); registrar("volume parecido entre canais: $b") }
+            "vozClara" -> { val b = v as? Boolean ?: return Resultado.Erro("valor inválido"); EfeitosSom.definir(app, PlayerAcessivel.VOZ_CLARA, b); registrar("voz mais clara: $b") }
             "taxaQuadros" -> { val b = v as? Boolean ?: return Resultado.Erro("valor inválido"); TaxaQuadros.definir(app, b); registrar("taxa de quadros do filme: $b") }
             "avisoTemperatura" -> { val b = v as? Boolean ?: return Resultado.Erro("valor inválido"); AvisoTemperatura.definirLigado(app, b); registrar("aviso de calor/frio: $b") }
             "audio" -> {

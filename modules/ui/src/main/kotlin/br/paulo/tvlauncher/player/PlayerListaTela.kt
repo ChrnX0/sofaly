@@ -5,7 +5,6 @@ import android.graphics.drawable.GradientDrawable
 import android.os.Handler
 import android.os.Looper
 import android.text.TextUtils
-import android.view.Gravity
 import android.view.KeyEvent
 import android.view.View
 import android.view.ViewGroup
@@ -23,7 +22,6 @@ import br.paulo.tvlauncher.Rtl
 import br.paulo.tvlauncher.home.IconeMidia
 import br.paulo.tvlauncher.settings.Fontes
 import java.text.SimpleDateFormat
-import java.util.Date
 import java.util.Locale
 import br.paulo.tvlauncher.image.BakedGradient
 
@@ -45,11 +43,8 @@ import br.paulo.tvlauncher.image.BakedGradient
  * Guia ao lado; Esportes; as categorias. Rádio saiu daqui (mora em Ouvir).
  * Filmes e Séries não aparecem aqui: abrem pelos cards da HOME (06/11/2026, pedido do dono).
  */
-/** Vermelho da etiqueta AO VIVO: branco sobre ele passa de 4,5:1 (legível de longe). */
-private const val COR_AO_VIVO = 0xFFC62828.toInt()
-
 class PlayerListaTela(
-    private val act: Activity,
+    internal val act: Activity,
     private val aoAssistir: (Canal, String) -> Unit,      // canal escolhido + categoria em que estava
     private val aoFavoritar: (Canal) -> Unit,
     private val aoBuscar: () -> Unit,
@@ -58,25 +53,29 @@ class PlayerListaTela(
     private val aoGuia: (List<Canal>, String) -> Unit,   // guia em grade dos canais da categoria + nome dela
     /** A linha "Gravações" (a tela é feita em outra frente; até lá, a PlayerActivity mostra um aviso). */
     private val aoGravacoes: () -> Unit = {},
+    /** "TV ao vivo oficial" (14/12/2026): null = a linha não aparece (Play, modo infantil). Junta as duas TVs num card só na HOME. */
+    private val aoVivoOficial: (() -> Unit)? = null,
+    /** Lido a cada abertura da lista: o controle parental pode mudar nas Configurações enquanto o player está parado. */
+    private val infantil: () -> Boolean = { false },
     /** Modo simples da HOME (ModoSimples): bloco fixo só com Buscar, Favoritos e Recentes, letra maior. */
     private val simples: Boolean = false,
 ) {
-    private val escala = PlayerAcessivel.escala(simples)
+    internal val escala = PlayerAcessivel.escala(simples)
     private val tela = Handler(Looper.getMainLooper())
-    private val papel = Estilo.TEXTO       // cores do sistema de design (Estilo), como em Filmes e no player (ideia 17)
-    private val suave = Estilo.TEXTO_2
-    private val ambar = Estilo.ATENCAO
-    private val fonteMedia = Fontes.nunito(500)
-    private val hora = SimpleDateFormat(br.paulo.tvlauncher.TimeText.pattern(), Locale.getDefault())
+    internal val papel = Estilo.TEXTO       // cores do sistema de design (Estilo), como em Filmes e no player (ideia 17)
+    internal val suave = Estilo.TEXTO_2
+    internal val ambar = Estilo.ATENCAO
+    internal val fonteMedia = Fontes.nunito(500)
+    internal val hora = SimpleDateFormat(br.paulo.tvlauncher.TimeText.pattern(), Locale.getDefault())
 
     private var canais: List<Canal> = emptyList()
-    private var guia = Guia(emptyList())
+    internal var guia = Guia(emptyList())
     private var favoritos: Set<String> = emptySet()
     private var recentes: List<String> = emptyList()
     private var grupos: List<GrupoCanais> = emptyList()   // todas as linhas da coluna (ações, fixas e categorias), para achar o nome
     private var esportes: Pair<List<Canal>, Int>? = null    // quantos canais de esporte esta lista tem (conta uma vez por lista)
     private var novos: Pair<List<Canal>, List<Canal>>? = null  // os canais novos desta lista (conta uma vez por lista)
-    private var chave = PlayerLista.TODOS              // categoria cujos canais estão na coluna do meio
+    internal var chave = PlayerLista.TODOS              // categoria cujos canais estão na coluna do meio
     private var doMeio: List<Canal> = emptyList()
     private var atualId: String? = null
     private var busca: Pair<String, List<Canal>>? = null   // termo + resultados (a categoria "Busca")
@@ -95,21 +94,25 @@ class PlayerListaTela(
         aoParar = { escolherGrupo(it) }, aoOk = { okNaColuna(it) },
         aoSegurar = { k -> if (k.startsWith("g:")) aoOcultarGrupo(k.removePrefix("g:")) }, escala = escala, compacta = true)
     private val listaCanais = lista()
+    /** "O servidor da sua lista não responde" (07/12/2026): fica acima dos canais, escondida até haver aviso. */
+    private val faixaServidor = FaixaServidorFora.nova(act)
     private val tituloMeio = rotulo()
-    private lateinit var detLogo: ImageView
-    private lateinit var detCanal: TextView
-    private lateinit var detTitulo: TextView
-    private lateinit var detHorario: TextView
-    private lateinit var detBarra: BarraTempo.Barra
-    private lateinit var detDescricao: TextView
-    private lateinit var detSeguir: RodapeFicha
+    internal lateinit var detLogo: ImageView
+    internal lateinit var detCanal: TextView
+    internal lateinit var detTitulo: TextView
+    internal lateinit var detHorario: TextView
+    internal lateinit var detBarra: BarraTempo.Barra
+    internal lateinit var detDescricao: TextView
+    internal lateinit var detSeguir: RodapeFicha
 
     val aberta: Boolean get() = raiz.visibility == View.VISIBLE
 
     init {
         val colunas = LinearLayout(act).apply { orientation = LinearLayout.HORIZONTAL; setPaddingRelative(dp(32), dp(26), dp(32), dp(22)) }
         colunas.addView(coluna.raiz, LinearLayout.LayoutParams(dp((Estilo.Leitura.COLUNA_CATEGORIAS * escala).toInt()), -1))
-        colunas.addView(coluna(tituloMeio, listaCanais), LinearLayout.LayoutParams(0, -1, 1f).apply { marginStart = dp(14); marginEnd = dp(18) })
+        val meio = coluna(tituloMeio, listaCanais)
+        meio.addView(faixaServidor, 0, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(8) })
+        colunas.addView(meio, LinearLayout.LayoutParams(0, -1, 1f).apply { marginStart = dp(14); marginEnd = dp(18) })
         colunas.addView(montarDetalhe(), LinearLayout.LayoutParams(dp(290), -1))
         raiz.addView(colunas, FrameLayout.LayoutParams(-1, -1))
 
@@ -122,6 +125,7 @@ class PlayerListaTela(
             PlayerLista.ACAO_FILTROS -> aoFiltros()
             PlayerLista.ACAO_GUIA -> grupos.firstOrNull { it.chave == chave }?.let { aoGuia(doMeio, nomeDoGrupo(it)) }
             PlayerLista.ACAO_GRAVACOES -> aoGravacoes()
+            PlayerLista.ACAO_AO_VIVO_OFICIAL -> aoVivoOficial?.invoke()
             else -> { escolherGrupo(k); if (doMeio.isNotEmpty()) listaCanais.requestFocus() }
         }
     }
@@ -144,6 +148,15 @@ class PlayerListaTela(
         preencherMeio(manterNoAtual = true)
         raiz.visibility = View.VISIBLE
         if (focarCategorias || doMeio.isEmpty()) focarGrupoAtual() else listaCanais.requestFocus()
+        conferirServidor()
+    }
+
+    /** Lê o estado guardado fora da thread da tela e mostra ou esconde a faixa do servidor. */
+    private fun conferirServidor() {
+        br.paulo.tvlauncher.Fundo.rodar {
+            val avisos = runCatching { ServidorSaude.avisos(act) }.getOrDefault(emptyList())
+            tela.post { FaixaServidorFora.mostrar(faixaServidor, avisos) }
+        }
     }
 
     /** Resultado de uma busca: vira a categoria "Busca", já escolhida, com o foco nos canais achados. */
@@ -187,8 +200,9 @@ class PlayerListaTela(
         botoes = listOf(GrupoCanais(PlayerLista.ACAO_BUSCAR, "", -1), GrupoCanais(PlayerLista.ACAO_FILTROS, resumoFiltro, -1))
             .let { b -> if (simples) b.filter { it.chave == PlayerLista.ACAO_BUSCAR } else b }   // modo simples: sem Filtro, como antes
         // Pedido do Paulo (18/11/2026): Guia sai das linhas (vai para o lado de "LISTAS") e Rádio sai da TV (está em Ouvir).
-        val acoes = listOf(porChave.getValue(PlayerLista.FAVORITOS), porChave.getValue(PlayerLista.RECENTES),
-            GrupoCanais(PlayerLista.ACAO_GRAVACOES, "", -1))
+        val acoes = listOfNotNull(porChave.getValue(PlayerLista.FAVORITOS), porChave.getValue(PlayerLista.RECENTES),
+            GrupoCanais(PlayerLista.ACAO_GRAVACOES, "", -1),
+            GrupoCanais(PlayerLista.ACAO_AO_VIVO_OFICIAL, "", -1).takeIf { PlayerLista.mostraAoVivoOficial(aoVivoOficial != null, simples, infantil()) })
             .let { a -> if (simples) PlayerAcessivel.blocoSimples(a, { it.chave }, setOf(PlayerLista.FAVORITOS, PlayerLista.RECENTES)) else a }
         botoesListas = listOf(porChave.getValue(PlayerLista.TODOS), GrupoCanais(PlayerLista.ACAO_GUIA, "", -1))
             .let { b -> if (simples) b.filter { it.chave == PlayerLista.TODOS } else b }   // modo simples: sem a grade do guia, como antes
@@ -326,6 +340,7 @@ class PlayerListaTela(
         PlayerLista.ACAO_FILTROS -> act.getString(R.string.coluna_filtro)
         PlayerLista.ACAO_GUIA -> act.getString(R.string.coluna_guia)
         PlayerLista.ACAO_GRAVACOES -> act.getString(R.string.coluna_gravacoes)
+        PlayerLista.ACAO_AO_VIVO_OFICIAL -> act.getString(R.string.live_tv_title)
         else -> PlayerLista.nomeExibido(g.nome).ifEmpty { act.getString(R.string.player_cat_outros) }
     }
 
@@ -337,6 +352,7 @@ class PlayerListaTela(
         PlayerLista.ACAO_FILTROS -> IconePlayer.Tipo.FILTROS
         PlayerLista.ACAO_GUIA -> IconePlayer.Tipo.GRADE
         PlayerLista.ACAO_GRAVACOES -> IconePlayer.Tipo.GRAVACOES
+        PlayerLista.ACAO_AO_VIVO_OFICIAL -> IconePlayer.Tipo.PLAY
         PlayerLista.TODOS -> IconePlayer.Tipo.TODOS
         PlayerLista.ESPORTES -> IconePlayer.Tipo.ESPORTE
         PlayerLista.NOVOS -> IconePlayer.Tipo.NOVO
@@ -345,16 +361,13 @@ class PlayerListaTela(
 
     // Um Drawable por ícone e cor (as linhas são recicladas; criar um a cada desenho seria lixo à toa na TV de 2 GB).
 
-    /** Peças de uma linha de canal, guardadas na tag para não procurar a cada desenho. */
-    private class Linha(val numero: TextView, val logo: ImageView, val nome: TextView, val sub: TextView, val tempo: TextView, val barra: BarraTempo.Barra, val estrela: View, val vivo: View)
-
     private val adaptadorCanais = object : BaseAdapter() {
         override fun getCount() = doMeio.size
         override fun getItem(p: Int) = doMeio[p]
         override fun getItemId(p: Int) = p.toLong()
         override fun getView(p: Int, reuso: View?, pai: ViewGroup?): View {
             val v = reuso ?: novaLinhaCanal()
-            val l = v.tag as Linha
+            val l = v.tag as LinhaCanal
             val c = doMeio[p]
             val agora = System.currentTimeMillis()
             val prog = c.guiaId.takeIf { it.isNotEmpty() }?.let { guia.agora(it, agora) }
@@ -379,136 +392,16 @@ class PlayerListaTela(
             PlayerLogos.carregar(act, c.logo, l.logo)
             // Nome para o leitor de tela e a automação, escrito aqui e não por delegate: a ListView troca o delegate das
             // linhas pelo dela (Revisão na Sala, v484635: com o delegate do #1156 a linha seguia sem texto).
-            v.contentDescription = Estilo.textosAVista(v)
+            v.contentDescription = listOfNotNull(Estilo.textosAVista(v), if (c.id in favoritos) act.getString(R.string.player_canal_favorito) else null).joinToString(", ")
             return v
         }
     }
 
-    private fun novaLinhaCanal(): View {
-        val linha = LinearLayout(act).apply {
-            orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
-            setPaddingRelative(dp(10), dp(7), dp(12), dp(7))
-            // 58 -> 70: letra maior e barra de 5 dp (13/11/2026). 24/11/2026: altura pelo conteúdo (o tempo desceu para a
-            // linha da barra), nunca menos que os 70 de antes.
-            layoutParams = AbsListView.LayoutParams(-1, -2)
-            minimumHeight = dp((70 * escala).toInt())
-        }
-        val numero = TextView(act).apply { textSize = Estilo.Leitura.ITEM * escala; typeface = Fontes.nunito(600); gravity = Gravity.CENTER }
-        linha.addView(numero, LinearLayout.LayoutParams(dp(50), -2))
-        val logo = ImageView(act).apply {
-            scaleType = ImageView.ScaleType.FIT_CENTER
-            background = GradientDrawable().apply { cornerRadius = dp(br.paulo.tvlauncher.Estilo.RAIO_PEQUENO).toFloat(); setColor(Estilo.BORDA) }
-            setPaddingRelative(dp(3), dp(3), dp(3), dp(3))
-        }
-        linha.addView(logo, LinearLayout.LayoutParams(dp(58), dp(40)).apply { marginEnd = dp(12) })
-        val col = LinearLayout(act).apply { orientation = LinearLayout.VERTICAL }
-        val nome = TextView(act).apply { textSize = Estilo.Leitura.ITEM * escala; typeface = fonteMedia; setTextColor(papel); maxLines = 1; ellipsize = TextUtils.TruncateAt.END }
-        // "AO VIVO" em vermelho forte, letra branca, ao lado do nome (Esportes; acréscimo 4 do painel, 14/11/2026).
-        val vivo = TextView(act).apply {
-            text = act.getString(R.string.coluna_ao_vivo); textSize = Estilo.Leitura.ITEM_DETALHE; typeface = Fontes.nunito(700)
-            setTextColor(0xFFFFFFFF.toInt()); setPaddingRelative(dp(8), dp(1), dp(8), dp(2)); visibility = View.GONE
-            background = GradientDrawable().apply { cornerRadius = dp(br.paulo.tvlauncher.Estilo.RAIO_PEQUENO).toFloat(); setColor(COR_AO_VIVO) }
-        }
-        val linhaNome = LinearLayout(act).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
-        linhaNome.addView(vivo, LinearLayout.LayoutParams(-2, -2).apply { marginEnd = dp(8) })
-        linhaNome.addView(nome, LinearLayout.LayoutParams(0, -2, 1f))
-        // 24/11/2026 (Sala): "falta 1 h 4 min" ao lado do programa deixava o título com 9 letras ("A Thou…"); na linha do
-        // nome, cortava o canal ("Band …"). O tempo vai para a linha da barra, à direita dela: nome e programa ficam
-        // com a largura toda, e o tempo fica junto do que ele mede (a barra).
-        val tempo = TextView(act).apply { textSize = Estilo.Leitura.ITEM_DETALHE; setTextColor(suave); maxLines = 1 }
-        val sub = TextView(act).apply { textSize = Estilo.Leitura.ITEM_DETALHE; setTextColor(suave); maxLines = 1; ellipsize = TextUtils.TruncateAt.END }
-        val linhaSub = LinearLayout(act).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
-        linhaSub.addView(sub, LinearLayout.LayoutParams(0, -2, 1f))
-        val barra = BarraTempo.Barra(act)
-        col.addView(linhaNome); col.addView(linhaSub)
-        val linhaBarra = LinearLayout(act).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
-        linhaBarra.addView(barra, LinearLayout.LayoutParams(0, dp(BarraTempo.ESPESSURA_DP), 1f))
-        linhaBarra.addView(tempo, LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(10) })
-        col.addView(linhaBarra, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(2) })
-        linha.addView(col, LinearLayout.LayoutParams(0, -2, 1f))
-        val estrela = ImageView(act).apply { setImageDrawable(IconePlayer(IconePlayer.Tipo.ESTRELA, ambar)) }
-        linha.addView(estrela, LinearLayout.LayoutParams(dp(18), dp(18)).apply { marginStart = dp(10) })
-        linha.tag = Linha(numero, logo, nome, sub, tempo, barra, estrela, vivo)
-        return linha
-    }
+    // novaLinhaCanal() e as peças da linha (LinhaCanal): PlayerListRow.kt (Refatoração G, fase 5).
 
     // ---------------------------------------------------------------- detalhe (direita)
 
-    private fun montarDetalhe(): View {
-        val col = LinearLayout(act).apply {
-            orientation = LinearLayout.VERTICAL
-            background = GradientDrawable().apply { cornerRadius = dp(br.paulo.tvlauncher.Estilo.RAIO).toFloat(); setColor(Estilo.alfa(Estilo.FUNDO, 0xCC)) }
-            setPaddingRelative(dp(18), dp(18), dp(18), dp(16))
-        }
-        detLogo = ImageView(act).apply { scaleType = ImageView.ScaleType.FIT_START }
-        col.addView(detLogo, LinearLayout.LayoutParams(dp(120), dp(64)))
-        detCanal = TextView(act).apply { textSize = Estilo.Leitura.AVISO; setTextColor(suave); maxLines = 2; ellipsize = TextUtils.TruncateAt.END }
-        col.addView(detCanal, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(10) })
-        detTitulo = TextView(act).apply { textSize = Estilo.Leitura.PROGRAMA; typeface = fonteMedia; setTextColor(papel); maxLines = 3; ellipsize = TextUtils.TruncateAt.END }
-        col.addView(detTitulo, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(6) })
-        detHorario = TextView(act).apply { textSize = Estilo.Leitura.ITEM_DETALHE; setTextColor(suave) }
-        col.addView(detHorario, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(4) })
-        detBarra = BarraTempo.Barra(act)
-        col.addView(detBarra, LinearLayout.LayoutParams(-1, dp(BarraTempo.ESPESSURA_DP)).apply { topMargin = dp(8) })
-        detDescricao = TextView(act).apply { textSize = Estilo.Leitura.ITEM_DETALHE; setTextColor(suave); maxLines = 5; ellipsize = TextUtils.TruncateAt.END; setLineSpacing(0f, 1.15f) }
-        col.addView(detDescricao, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(10) })
-        // 24/11/2026 (Paulo viu na Sala): o "DEPOIS" saía cortado ao meio. RodapeFicha mostra só o que cabe inteiro.
-        // Paulo, 26/11/2026: sem dica de teclas na ficha do canal (as teclas ficam em Configurações > Ajuda)
-        detSeguir = RodapeFicha(act)
-        col.addView(detSeguir, LinearLayout.LayoutParams(-1, 0, 1f).apply { topMargin = dp(12) })
-        return col
-    }
-
-    private fun mostrarDetalhe(c: Canal?) {
-        detSeguir.trocarTopo(emptyList())
-        if (c == null) {
-            detLogo.setImageDrawable(null); detCanal.text = ""; detHorario.text = ""; detDescricao.text = ""
-            detBarra.visibility = View.INVISIBLE
-            detTitulo.text = act.getString(if (chave == PlayerLista.FAVORITOS) R.string.player_sem_favoritos else R.string.player_categoria_vazia)
-            return
-        }
-        PlayerLogos.carregar(act, c.logo, detLogo)
-        detCanal.text = listOf(c.numero.toString(), c.nome, PlayerLista.nomeExibido(c.grupo)).filter { it.isNotEmpty() }.joinToString("  ·  ")
-        val agora = System.currentTimeMillis()
-        val prox = c.guiaId.takeIf { it.isNotEmpty() }?.let { guia.proximos(it, agora, 4) }.orEmpty()
-        val atual = prox.firstOrNull()?.takeIf { agora >= it.inicio }
-        if (atual == null) {
-            detTitulo.text = c.nome
-            detHorario.text = if (prox.isEmpty()) act.getString(R.string.player_sem_guia) else ""
-            detBarra.visibility = View.INVISIBLE
-            detDescricao.text = ""
-        } else {
-            detTitulo.text = atual.titulo
-            // Arredonda para cima, como a linha do canal (BarraTempo.duracao): antes o detalhe dizia "faltam 8 min" ao lado
-            // de "faltam 9 min" na lista (Sala, 16/11/2026). A unidade fica na frase traduzida.
-            // 18/11/2026: o tempo no formato único do app (BarraTempo.duracao): "64 min" ao lado de "1 h 04" confundia.
-            detHorario.text = hora.format(Date(atual.inicio)) + " – " + hora.format(Date(atual.fim)) + " · " +
-                // 24/11/2026 (teste 100%): "falta 1 h 37 min" como a lista ao lado (era "faltam" sempre), inteiro numa linha.
-                BarraTempo.faltam(act, BarraTempo.duracao(atual.fim - agora)).replace(' ', '\u00A0') +
-                (atual.categoria.takeIf { it.isNotEmpty() }?.let { "\u00A0· $it" } ?: "")
-            detBarra.visibility = View.VISIBLE
-            detBarra.fracao = guia.progresso(atual, agora)
-            detDescricao.text = atual.descricao
-        }
-        val depois = prox.filter { it !== atual }.take(3)
-        // Pente fino 19/11/2026 (Sala): sinopse de 5 linhas + a dica comiam o espaço e o "DEPOIS" ficava sem nenhum
-        // programa embaixo. Com programas a seguir, a sinopse cede: 3 linhas.
-        // Teste 100% (Sala, 23/11/2026): com horário em 2 linhas e a dica em 4, 3 linhas de sinopse ainda deixavam o "DEPOIS"
-        // só com meia linha cortada. Com programas a seguir, a sinopse fica em 2.
-        detDescricao.maxLines = if (depois.isNotEmpty()) 2 else 5
-        if (depois.isNotEmpty()) {
-            // Sem o recuo de 10 dp do rótulo das colunas: aqui ele alinha com a sinopse e o título (antes ficava 10 dp para dentro).
-            detSeguir.trocarTopo(listOf<View>(rotulo().apply { text = act.getString(R.string.player_depois); setPaddingRelative(0, dp(4), 0, dp(8)) }) +
-            depois.map { p ->
-                TextView(act).apply {
-                    text = "${hora.format(Date(p.inicio))}   ${p.titulo}"; textSize = Estilo.Leitura.ITEM_DETALHE; setTextColor(papel)
-                    // 24/11/2026: título longo ("Vale a Pena Ver de Novo - A Dona do Pedaço") desce para a 2ª linha em vez
-                    // de virar "…"; o pé da ficha só mostra a linha se ela couber inteira.
-                    maxLines = 2; ellipsize = TextUtils.TruncateAt.END; setPaddingRelative(0, dp(3), 0, dp(3))
-                }
-            })
-        }
-    }
+    // montarDetalhe() e mostrarDetalhe(): PlayerListDetail.kt (Refatoração G, fase 5).
 
     // ---------------------------------------------------------------- peças
 
@@ -530,12 +423,12 @@ class PlayerListaTela(
         addView(lista, LinearLayout.LayoutParams(-1, 0, 1f))
     }
 
-    private fun rotulo() = TextView(act).apply {
+    internal fun rotulo() = TextView(act).apply {
         textSize = Estilo.Leitura.ROTULO; typeface = Fontes.nunito(600); setTextColor(Estilo.TEXTO_3)
         setPaddingRelative(dp(10), dp(4), dp(10), dp(8)); maxLines = 1; ellipsize = TextUtils.TruncateAt.END
     }
 
-    private fun dp(v: Int) = (v * act.resources.displayMetrics.density + 0.5f).toInt()
+    internal fun dp(v: Int) = Estilo.dp(act, v)
 
     // Segundo init, no FIM da classe de propósito: o Kotlin inicia as propriedades na ordem em que aparecem, e os
     // adaptadores acima só existem a partir daqui (no 1º init seriam null).
@@ -548,43 +441,5 @@ class PlayerListaTela(
         // OK pelo controle não chega aqui (PlayerActivity.dispatchKeyEvent trata curto e segurado 2 s); fica o clique
         // para quem usa outro meio (mouse, toque).
         listaCanais.setOnItemClickListener { _, _, pos, _ -> doMeio.getOrNull(pos)?.let { aoAssistir(it, chave) } }
-    }
-}
-
-/**
- * O pé da ficha do canal (24/11/2026, Paulo viu na Sala o "DEPOIS" cortado ao meio): "DEPOIS" e os programas a seguir.
- * Tudo que aparece aparece inteiro: o que não cabe some em vez de sair cortado; um "DEPOIS" sem nenhum programa embaixo
- * também some. (A dica de teclas que dividia este espaço saiu em 26/11/2026; a conta dela saiu em 30/11/2026.)
- */
-class RodapeFicha(ctx: android.content.Context) : ViewGroup(ctx) {
-    private val topo = mutableListOf<View>()
-
-        fun trocarTopo(novos: List<View>) { topo.forEach { removeView(it) }; topo.clear(); novos.forEach { topo += it; addView(it) } }
-
-    override fun onMeasure(larguraSpec: Int, alturaSpec: Int) {
-        val l = View.MeasureSpec.getSize(larguraSpec)
-        val largura = View.MeasureSpec.makeMeasureSpec(l - paddingLeft - paddingRight, View.MeasureSpec.EXACTLY)
-        val livre = View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
-        for (i in 0 until childCount) getChildAt(i).measure(largura, livre)
-        val h = if (View.MeasureSpec.getMode(alturaSpec) == View.MeasureSpec.UNSPECIFIED) Int.MAX_VALUE / 4
-            else View.MeasureSpec.getSize(alturaSpec) - paddingTop - paddingBottom
-        val nTopo = RodapeConta.escolher(topo.map { it.measuredHeight }, h)
-        topo.forEachIndexed { i, v -> v.visibility = if (i < nTopo) View.VISIBLE else View.GONE }
-        setMeasuredDimension(l, View.MeasureSpec.getSize(alturaSpec))
-    }
-
-    override fun onLayout(mudou: Boolean, e: Int, t: Int, d: Int, b: Int) {
-        var y = paddingTop
-        for (v in topo) if (v.visibility == View.VISIBLE) { v.layout(paddingLeft, y, paddingLeft + v.measuredWidth, y + v.measuredHeight); y += v.measuredHeight }
-    }
-}
-
-/** A conta do [RodapeFicha], pura (teste JVM). */
-object RodapeConta {
-    /** Quantos do topo (rótulo + programas) cabem inteiros em `h` px. O rótulo sozinho não serve: 0. */
-    fun escolher(topo: List<Int>, h: Int): Int {
-        var soma = 0; var n = 0
-        for (a in topo) { if (soma + a > h) break; soma += a; n++ }
-        return if (n <= 1) 0 else n
     }
 }

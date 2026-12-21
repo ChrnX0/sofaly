@@ -9,7 +9,7 @@ import org.junit.Test
  * (o pausado do serviço, ou o estado PLAYING de [br.paulo.tvlauncher.listen.EpisodeStatus]) na mesma expressão.
  */
 class NowPlayingLabelGuardTest {
-    private val telas = listOf("PodcastsActivity.kt", "RadioActivity.kt", "PodcastPlayerActivity.kt", "CruzOuvir.kt")
+    private val telas = listOf("PodcastsActivity.kt", "PodcastsShelves.kt", "RadioActivity.kt", "RadioShelves.kt", "RadioSleepNoise.kt", "PodcastPlayerActivity.kt", "CruzOuvir.kt", "CruzOuvirNowPlaying.kt")
 
     @Test
     fun tocandoAgoraSoComAPausaConferida() {
@@ -29,5 +29,14 @@ class NowPlayingLabelGuardTest {
         val linhas = CodeSource.file("HomePills.kt").readLines().filter { "R.string.l75_pilula" in it }
         assertTrue(linhas.isNotEmpty())
         assertTrue(linhas.joinToString("\n"), linhas.all { "l75_pilula_paused" in it && "p.tocando" in it })
+    }
+
+    @Test
+    fun porUltimoDaRadioERelidoQuandoAPilulaMuda() {
+        // Defeito: o "Por último" do cartão Rádio vinha de continuarCruz.radio, lido só ao voltar à HOME; zapear pela pílula
+        // deixava a estação anterior no texto. Quando o "tocando agora" muda, a HOME relê o ultima_radio.json e redesenha.
+        val f = CodeSource.file("HomePills.kt").readText()
+        val corpo = f.substringAfter("fun MainActivity.mostrarTocando(").substringBefore("if (p == null)")
+        assertTrue("mostrarTocando relê o Continuar da cruz", "lerContinuarCruz()" in corpo && "atualizarCruz()" in corpo)
     }
 }

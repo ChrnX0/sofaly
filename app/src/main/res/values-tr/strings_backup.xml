@@ -14,7 +14,7 @@
     <string name="bkn_senha_curta">Şifre 12 ile 128 karakter arasında olmalı.</string>
     <string name="bkn_senha_diferente">İki şifre eşleşmedi.</string>
     <string name="bkn_senha_gravada">Şifre kaydedildi. Güvenli bir yerde saklayın.</string>
-    <string name="bkn_senha_erro">Şifre kaydedilemedi.</string>
+    <string name="bkn_senha_erro">Parola kaydedilemedi. Tekrar deneyin.</string>
     <string name="bkn_horario">Saat</string>
     <string name="bkn_extra">Ek kopya</string>
     <string name="bkn_destino_tv">Yalnızca TV</string>

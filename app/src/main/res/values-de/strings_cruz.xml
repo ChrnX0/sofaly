@@ -16,6 +16,14 @@
     <string name="cruz_jogo">Spiel</string>
     <string name="cruz_icones">Symbole des Startbildschirms</string>
     <string name="cruz_icones_det">Zeichenstil der Symbole von Kategorien und Einträgen</string>
+    <string name="cruz_cores">Symbolfarben</string>
+    <string name="cruz_cores_det">Jede Welt in ihrer eigenen Farbe oder eine Farbe für alles</string>
+    <string name="cruz_cores_sofaly">Sofaly-Farben</string>
+    <string name="cruz_cor_ambar">Bernstein</string>
+    <string name="cruz_cor_turquesa">Türkis</string>
+    <string name="cruz_cor_violeta">Violett</string>
+    <string name="cruz_cor_verde">Grün</string>
+    <string name="cruz_cor_gelo">Eis</string>
     <string name="cruz_objeto">Objekt</string>
     <string name="cruz_simbolo">Symbol</string>
     <string name="cruz_duotom">Zweifarbig</string>
@@ -31,7 +39,6 @@
     <string name="cruz_soltar">Nicht mehr oben anheften</string>
     <string name="cruz_tocando">Läuft: %1$s</string>
     <string name="cruz_precisa_internet">Braucht Internet</string>
-    <string name="cruz_ambiente">Bildschirmschoner</string>
     <string name="cruz_paralaxe">Bewegtes Bild</string>
     <string name="cruz_paralaxe_det">Das Bild gleitet beim Navigieren leicht mit</string>
     <string name="cruz_paralaxe_so_tema">Nur mit Hintergrund „%1$s“</string>
@@ -87,4 +94,11 @@
     <string name="cruz_icone_seguir">Dem Satz folgen (%1$s)</string>
     <string name="cruz_icone_de">Symbol: %1$s</string>
     <string name="strip_selo_ao_vivo">LIVE</string>
+    <string name="cruz_paraver">Merkliste</string>
+    <string name="cruz_paraver_n">%1$d vorgemerkt</string>
+    <string name="cruz_paraver_cfg">Karte „Merkliste“</string>
+    <string name="cruz_paraver_cfg_det">Zeigt den zuletzt gemerkten Titel im Bereich Ansehen</string>
+    <string name="cruz_outros_cfg">Weiterschauen aus anderen Apps</string>
+    <string name="cruz_outros_cfg_det">Zeigt im Bereich Ansehen, was du in anderen Apps angefangen hast</string>
+    <string name="ra_zapear">Sender: %1$s</string>
 </resources>

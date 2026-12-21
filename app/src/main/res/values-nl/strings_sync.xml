@@ -29,7 +29,7 @@
     <string name="sync_sair">Uitloggen bij %1$s</string>
     <string name="sync_bloqueado">Gepauzeerd: gastmodus of een kinderprofiel staat aan.</string>
     <string name="sync_outro_perfil">Gepauzeerd: de synchronisatie hoort bij een ander profiel.</string>
-    <string name="sync_trakt_cheia">Je Trakt-lijst is vol (gratis accounts houden er 100). De launcher gaat alleen op de tv verder.</string>
+    <string name="sync_trakt_cheia">Je Trakt-lijst is vol (gratis accounts houden er 100). Sofaly gaat alleen op de tv verder.</string>
     <string name="sync_ligado">Aan</string>
     <string name="sync_desligado">Uit</string>
     <string name="sync_fonte_trakt">Gegevens van Trakt (trakt.tv)</string>

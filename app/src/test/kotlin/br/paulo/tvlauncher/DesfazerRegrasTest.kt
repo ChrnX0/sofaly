@@ -125,4 +125,16 @@ class DesfazerRegrasTest {
         val l3 = j.record(l2, br.paulo.tvlauncher.observer.SettingsJournal.Change("launcher", "tema", "escuro", "claro", 3L))
         assertEquals(2, l3.size)   // as outras prefs continuam como antes
     }
+
+    /** A HOME (só organização) abre só a "launcher"; quem vigia tudo abre as 20 (DiscoNaTelaTest, 04/12/2026). */
+    @Test fun prefsDeCadaCategoria() {
+        assertEquals(setOf("launcher"), DesfazerRegras.prefsDe(setOf(DesfazerRegras.Categoria.ORGANIZACAO)))
+        assertEquals(DesfazerRegras.PREFS_VIGIADAS, DesfazerRegras.prefsDe(null))
+        assertEquals(DesfazerRegras.PREFS_AUTOMACAO, DesfazerRegras.prefsDe(setOf(DesfazerRegras.Categoria.AUTOMACAO)))
+        // Toda prefs que dá uma categoria está na lista da categoria (senão a tela que vigia só ela perderia mudanças).
+        for (c in DesfazerRegras.Categoria.entries) for (p in DesfazerRegras.PREFS_VIGIADAS)
+            for (k in listOf("ordem", "x_qualquer", "unidade")) if (DesfazerRegras.categoria(p, k) == c)
+                assertTrue("$p/$k é $c", p in DesfazerRegras.prefsDe(setOf(c)))
+        assertTrue("o vigia abre só as prefs das suas categorias", CodeSource.file("Desfazer.kt").readText().contains("DesfazerRegras.prefsDe(categorias)"))
+    }
 }

@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.ErroMotivo
+
 import android.content.Context
 import br.paulo.tvlauncher.player.ServicosContas
 import br.paulo.tvlauncher.player.ServicosFilmes
@@ -94,12 +96,12 @@ object PainelServicos {
         val s = Servico.de(o.optString("servico")) ?: return Resultado.Erro(400, "serviço desconhecido")
         val semPin = acao == "cancelar" || acao == "listasDisponiveis" || acao == "sincronizar" || (acao == "opcao" && !o.optBoolean("valor"))
         if (!semPin && !elevada) return Resultado.PrecisaPin
-        if (s != Servico.OPENSUBTITLES && !ServicosContas.disponivel(s)) return Resultado.Erro(400, "esta versão do launcher não tem a chave do ${s.nome}")
+        if (s != Servico.OPENSUBTITLES && !ServicosContas.disponivel(s)) return Resultado.Erro(400, "esta versão do Sofaly não tem a chave do ${s.nome}")
         when (acao) {
             "entrar" -> {
                 if (s != Servico.TRAKT && s != Servico.SIMKL) return Resultado.Erro(400, "o ${s.nome} não entra por código")
                 runCatching { ServicosContas.entrar(app, s) }.onFailure {
-                    registrar("${s.nome}: entrar", "falhou: ${it.javaClass.simpleName}")
+                    registrar("${s.nome}: entrar", "falhou: ${ErroMotivo.fraseEmPt(it)}")
                     return Resultado.Erro(502, it.message ?: "o ${s.nome} não respondeu")
                 }
                 registrar("${s.nome}: entrar", "código pedido")

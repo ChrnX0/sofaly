@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cl_trocar_endereco">Αλλαγή διεύθυνσης διακομιστή</string>
+    <string name="cl_trocar_endereco_det">Τα αγαπημένα, η «Συνέχεια» και η σειρά διατηρούνται. Το όνομα χρήστη και ο κωδικός δεν αλλάζουν.</string>
+    <string name="cl_trocar_endereco_titulo">Νέα διεύθυνση για «%1$s»</string>
+    <string name="cl_trocar_endereco_ok">Αλλαγή</string>
+    <string name="cl_trocar_endereco_erro">Η διεύθυνση δεν άλλαξε: %1$s</string>
+</resources>

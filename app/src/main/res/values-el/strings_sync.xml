@@ -29,7 +29,7 @@
     <string name="sync_sair">Αποσύνδεση από το %1$s</string>
     <string name="sync_bloqueado">Σε παύση: είναι ενεργή η λειτουργία επισκέπτη ή ένα παιδικό προφίλ.</string>
     <string name="sync_outro_perfil">Σε παύση: ο συγχρονισμός ανήκει σε άλλο προφίλ.</string>
-    <string name="sync_trakt_cheia">Η λίστα σας στο Trakt είναι γεμάτη (οι δωρεάν λογαριασμοί χωρούν 100). Ο launcher συνεχίζει μόνο στην τηλεόραση.</string>
+    <string name="sync_trakt_cheia">Η λίστα σας στο Trakt είναι γεμάτη (οι δωρεάν λογαριασμοί χωρούν 100). Η Sofaly συνεχίζει μόνο στην τηλεόραση.</string>
     <string name="sync_ligado">Ενεργό</string>
     <string name="sync_desligado">Ανενεργό</string>
     <string name="sync_fonte_trakt">Δεδομένα από το Trakt (trakt.tv)</string>

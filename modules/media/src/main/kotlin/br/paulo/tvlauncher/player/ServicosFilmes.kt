@@ -266,16 +266,18 @@ object ServicosFilmes {
 
     fun contasParaJson(contas: Map<Servico, Conta>): String = JSONObject().apply { for ((s, c) in contas) put(s.id, c.json()) }.toString()
 
+    private fun JSONObject.textoJson(k: String): String = if (isNull(k)) "" else optString(k)
+
     fun contasDeJson(json: String?): Map<Servico, Conta> {
         val o = runCatching { JSONObject(json ?: return emptyMap()) }.getOrNull() ?: return emptyMap()
         val saida = LinkedHashMap<Servico, Conta>()
         for (s in Servico.entries) {
             val c = o.optJSONObject(s.id) ?: continue
-            val acesso = c.optString("acesso")
-            val usuario = c.optString("usuario")
+            val acesso = c.textoJson("acesso")
+            val usuario = c.textoJson("usuario")
             if (acesso.isBlank() && usuario.isBlank()) continue
-            saida[s] = Conta(acesso, c.optString("renovar").takeIf { it.isNotBlank() }, c.optLong("expira", 0).takeIf { it > 0 }, usuario,
-                c.optString("senha"))
+            saida[s] = Conta(acesso, c.textoJson("renovar").takeIf { it.isNotBlank() }, c.optLong("expira", 0).takeIf { it > 0 }, usuario,
+                c.textoJson("senha"))
         }
         return saida
     }

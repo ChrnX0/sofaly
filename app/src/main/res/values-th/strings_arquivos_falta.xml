@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso (TvNotice e painel web) de que falta o acesso a todos os arquivos na Play; ver PainelArquivos.avisarFalta. -->
+<resources>
+    <string name="arq_falta">Sofaly ยังไม่มีสิทธิ์เข้าถึงไฟล์ทั้งหมด บนทีวี ให้เปิด การตั้งค่า › ไดรฟ์ USB และพื้นที่เก็บข้อมูล แล้วอนุญาต</string>
+</resources>

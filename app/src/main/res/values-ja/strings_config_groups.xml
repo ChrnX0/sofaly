@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Os 3 blocos e os 7 grupos das Configurações por tarefa (15/12/2026, ConfigGroups.kt). -->
+<resources>
+    <string name="cfgg_bloco_dia">毎日</string>
+    <string name="cfgg_bloco_casa">家</string>
+    <string name="cfgg_bloco_manut">メンテナンス</string>
+    <string name="cfgg_g1">ホーム画面と見た目</string>
+    <string name="cfgg_g2">視聴</string>
+    <string name="cfgg_g3">家族とお客さま</string>
+    <string name="cfgg_g4">昼・夜・お知らせ</string>
+    <string name="cfgg_g5">家とスマホ</string>
+    <string name="cfgg_g6">システムと詳細設定</string>
+    <string name="cfgg_g7">ヘルプ</string>
+    <string name="cfgg_g1_det">テーマ、背景、カード、サウンド</string>
+    <string name="cfgg_g2_det">音声、字幕、テレビと映画</string>
+    <string name="cfgg_g3_det">PIN、キッズモード、就寝時間、ゲスト</string>
+    <string name="cfgg_g4_det">スクリーンセーバー、自動オフ、天気、ドアベル</string>
+    <string name="cfgg_g5_det">シーン、リモコン、ネットワーク、パネル、スマホ</string>
+    <string name="cfgg_g6_det">言語、バックアップ、アップデート、エクストラ</string>
+    <string name="cfgg_g7_det">マニュアル、診断、問題を報告</string>
+    <string name="cfgg_cartoes">ホーム画面のカード · %2$d 件中 %1$d 件オン</string>
+</resources>

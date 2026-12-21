@@ -16,6 +16,14 @@
     <string name="cruz_jogo">Spel</string>
     <string name="cruz_icones">Startskärmens ikoner</string>
     <string name="cruz_icones_det">Ritstil för kategori- och objektikonerna</string>
+    <string name="cruz_cores">Ikonfärger</string>
+    <string name="cruz_cores_det">Varje värld i sin egen färg, eller en färg för allt</string>
+    <string name="cruz_cores_sofaly">Sofaly-färger</string>
+    <string name="cruz_cor_ambar">Bärnsten</string>
+    <string name="cruz_cor_turquesa">Turkos</string>
+    <string name="cruz_cor_violeta">Violett</string>
+    <string name="cruz_cor_verde">Grön</string>
+    <string name="cruz_cor_gelo">Is</string>
     <string name="cruz_objeto">Objekt</string>
     <string name="cruz_simbolo">Symbol</string>
     <string name="cruz_duotom">Duoton</string>
@@ -31,7 +39,6 @@
     <string name="cruz_soltar">Lossa från toppen</string>
     <string name="cruz_tocando">Spelas: %1$s</string>
     <string name="cruz_precisa_internet">Kräver internet</string>
-    <string name="cruz_ambiente">Skärmsläckare</string>
     <string name="cruz_paralaxe">Rörlig bild</string>
     <string name="cruz_paralaxe_det">Bilden glider lite när du flyttar</string>
     <string name="cruz_paralaxe_so_tema">Bara med bakgrunden ”%1$s”</string>
@@ -87,4 +94,11 @@
     <string name="cruz_icone_seguir">Följ uppsättningen (%1$s)</string>
     <string name="cruz_icone_de">Ikon: %1$s</string>
     <string name="strip_selo_ao_vivo">DIREKT</string>
+    <string name="cruz_paraver">Att se</string>
+    <string name="cruz_paraver_n">%1$d att se</string>
+    <string name="cruz_paraver_cfg">Kortet Att se</string>
+    <string name="cruz_paraver_cfg_det">Visar den senaste titeln du sparat för senare, under Titta</string>
+    <string name="cruz_outros_cfg">Fortsätt från andra appar</string>
+    <string name="cruz_outros_cfg_det">Visar under Titta det du slutat mitt i i andra appar</string>
+    <string name="ra_zapear">Station: %1$s</string>
 </resources>

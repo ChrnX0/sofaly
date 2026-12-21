@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.settings.Planos
 import br.paulo.tvlauncher.settings.PlanosTv
@@ -72,7 +73,7 @@ class JuntoNoPlayer(private val a: Activity, private val aplicar: (tocando: Bool
         override fun run() {
             // Pausado também pulsa, só que a cada minuto: mantém a sessão viva numa pausa longa (jantar), senão
             // ela passaria de [JuntoRegras.SESSAO_PARADA_MS] sem notícia e acabaria ao dar play de novo.
-            if (ativa && (tocandoAgora() || System.currentTimeMillis() - ultimoEnvio >= PAUSADO_MS)) enviar(tocandoAgora(), posicao(), null)
+            if (ativa && (tocandoAgora() || ClockAge.of(ultimoEnvio) >= PAUSADO_MS)) enviar(tocandoAgora(), posicao(), null)
             tela.postDelayed(this, JuntoRegras.PULSO_MS)
         }
     }
@@ -88,7 +89,7 @@ class JuntoNoPlayer(private val a: Activity, private val aplicar: (tocando: Bool
     fun desligar() {
         SomNoFone.playerFechou()   // som no fone vive enquanto há player (com folga para o próximo episódio)
         tela.removeCallbacks(pulso)
-        try { a.unregisterReceiver(receptor) } catch (_: Exception) {}
+        try { a.unregisterReceiver(receptor) } catch (_: Exception) {}   // limpeza: se já estava fechado/solto, não muda nada
     }
 
     /** O que está tocando aqui (chave de JuntoRegras.chave). Mudou para o título da sessão: entra. */

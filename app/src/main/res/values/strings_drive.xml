@@ -17,5 +17,5 @@
     <string name="drv_escolha">Which copy?</string>
     <string name="drv_senha">Password of the backup</string>
     <string name="drv_senha_errada">Wrong backup password (or the file was changed). Nothing was restored.</string>
-    <string name="drv_restaurado">Restored. The launcher restarts in a moment.</string>
+    <string name="drv_restaurado">Restored. Sofaly restarts in a moment.</string>
 </resources>

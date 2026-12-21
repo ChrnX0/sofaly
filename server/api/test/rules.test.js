@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  base32, idFromKey, ID_RE, newCode, CODE_RE, signedText, verifySignature, LIMITS,
+  base32, idFromKey, ID_RE, newCode, CODE_RE, signedText, verifySignature, LIMITS, NONCE_RE,
 } from '../src/rules.js';
 
 const b64u = (bytes) => Buffer.from(bytes).toString('base64url');
@@ -80,4 +80,30 @@ test('#607 acceptsSender: sem lista vale o de antes; com lista, estranho só at�
   assert.equal(acceptsSender({ listSet: true, known: true, strangerPending: 999 }), true);
   assert.equal(acceptsSender({ listSet: true, known: false, strangerPending: LIMITS.strangerPending - 1 }), true);
   assert.equal(acceptsSender({ listSet: true, known: false, strangerPending: LIMITS.strangerPending }), false);
+});
+
+test('nonce opcional: assinatura com nonce confere, sem nonce segue igual, nonce trocado ou inválido recusa', async () => {
+  const { par, publica } = await aparelho();
+  const body = new TextEncoder().encode('{"ids":["a"]}');
+  const assinarCom = async (nonce) => {
+    const texto = await signedText('POST', '/v1/inbox/ack', 1000, body, nonce);
+    const sig = new Uint8Array(await crypto.subtle.sign({ name: 'Ed25519' }, par.privateKey, texto));
+    const h = new Headers({ 'x-sofaly-key': b64u(publica), 'x-sofaly-time': '1000', 'x-sofaly-signature': b64u(sig) });
+    if (nonce) h.set('x-sofaly-nonce', nonce);
+    return h;
+  };
+  const base = { method: 'POST', path: '/v1/inbox/ack', body, nowSec: 1000 };
+  assert.ok(!(await verifySignature({ ...base, headers: await assinarCom('') })).error, 'sem nonce (TV antiga)');
+  assert.ok(!(await verifySignature({ ...base, headers: await assinarCom('abcDEF_-1234') })).error, 'com nonce');
+  // o nonce faz parte do que se assina: trocar o cabeçalho depois invalida
+  const h = await assinarCom('abcDEF_-1234'); h.set('x-sofaly-nonce', 'outroNonce99');
+  assert.equal((await verifySignature({ ...base, headers: h })).error, 'bad signature');
+  // tirar o nonce de uma assinatura que o tinha também invalida (não dá para "rebaixar" o pedido)
+  const h2 = await assinarCom('abcDEF_-1234'); h2.delete('x-sofaly-nonce');
+  assert.equal((await verifySignature({ ...base, headers: h2 })).error, 'bad signature');
+  const h3 = await assinarCom(''); h3.set('x-sofaly-nonce', 'curto');
+  assert.equal((await verifySignature({ ...base, headers: h3 })).error, 'invalid nonce');
+  // dois pedidos iguais no mesmo segundo, com nonces diferentes, têm assinaturas diferentes (anti-replay não confunde)
+  assert.notEqual((await assinarCom('nonce0001')).get('x-sofaly-signature'), (await assinarCom('nonce0002')).get('x-sofaly-signature'));
+  assert.match('abcDEF_-1234', NONCE_RE);
 });

@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Shown in the TV's accessibility settings. -->
-    <string name="descricao_autoriza_shizuku">Launcherin kaukosäätimen näppäimet (uudelleen määritettävät Netflix-/YouTube-painikkeet) ja ilman PC:tä tehtävän parituksen ikkuna.</string>
+    <string name="descricao_autoriza_shizuku">Kaukosäätimen näppäimet (HOME ja uudelleenmääritettävät painikkeet); mikä sovellus on edessä (vain nimi), jotta Sofaly pysyy aloitusnäkymänä ja PIN-lukot, nukkumaanmenoaika ja lapsirajat toimivat; HOME, TAKAISIN ja näytön lukitus. Vain kun sinä tai yhdistämäsi avustaja pyytää: kuvakaappaus, näytön teksti, napautus ja kirjoitus. Lukee pariliitoskoodin ilman tietokonetta tehtävässä pariliitoksessa.</string>
     <!-- ConfigLauncherActivity.kt -->
     <string name="cfg_vpn_conectada">yhdistetty</string>
     <string name="cfg_vpn_desconectada">ei yhteyttä</string>
     <string name="cfg_titulo">Asetukset</string>
     <string name="cfg_diag">Diagnosoi TV</string>
-    <string name="cfg_diag_det">Internet, DNS, VPN ja miksi sovellus pysähtyi – kaikki kerralla</string>
+    <string name="cfg_diag_det">Internet, VPN ja miksi sovellus pysähtyi — kaikki kerralla</string>
     <string name="cfg_tema_det">Vaihtaa seuraavaan ulkoasuun</string>
     <string name="cfg_nunca">Ei koskaan</string>
     <string name="cfg_min">%1$d min</string>
@@ -19,32 +19,32 @@
     <string name="cfg_atualizar_det">Versio %1$s · %2$s</string>
     <string name="cfg_procurando">tarkistetaan GitHubia…</string>
     <string name="cfg_instalar">Asenna versio %1$d nyt</string>
-    <string name="cfg_instalar_det">Launcher sulkeutuu ja palaa itsestään muutamassa sekunnissa</string>
+    <string name="cfg_instalar_det">Sofaly sulkeutuu ja palaa itsestään muutamassa sekunnissa</string>
     <string name="cfg_instalando">ladataan ja tarkistetaan…</string>
     <string name="cfg_sec_rede">Verkko</string>
     <string name="cfg_dns">Yksityinen DNS</string>
-    <string name="cfg_dns_caiu">" · %1$s ei vastannut, palattiin automaattiseen"</string>
+    <string name="cfg_dns_reserva">" · %1$s ei vastannut. Käytössä: %2$s, kunnes se palaa"</string>
     <string name="cfg_velocidade">Testaa internetin nopeus</string>
     <string name="cfg_velocidade_det">Lataa 25 Mt ja mittaa</string>
     <string name="cfg_testando">Testataan…</string>
     <string name="cfg_nao_mudou_do">ei voitu muuttaa (Device Owner ei aktiivinen?)</string>
     <string name="cfg_sec_ligado">Mitä on päällä – %1$s</string>
     <string name="cfg_ligado">päällä</string>
-    <string name="cfg_so_pc">" · vain tietokoneella (adb)"</string>
+    <string name="cfg_so_pc">" · vain tietokoneella"</string>
     <string name="cfg_perm_fixas">Kiinteät käyttöoikeudet myönnetty</string>
-    <string name="cfg_shell_estado">Oma komentotulkki</string>
-    <string name="cfg_shell_pareado">paritettu: launcher yhdistää itse uudelleen langattoman virheenkorjauksen kautta</string>
+    <string name="cfg_shell_estado">Laajennettu käyttö</string>
+    <string name="cfg_shell_pareado">paritettu: Sofaly yhdistää itse uudelleen langattoman virheenkorjauksen kautta</string>
     <string name="cfg_shell_nunca">ei vielä paritettu: käytä alta ”Parita ilman PC:tä”</string>
-    <string name="cfg_sec_shizuku">Launcherin komentotulkki (Wi-Fi ADB)</string>
+    <string name="cfg_sec_shizuku">Sofalyn laajennettu käyttöoikeus (Wi-Fi ADB)</string>
     <string name="cfg_parear">Parita ilman PC:tä</string>
-    <string name="cfg_parear_det">Avaa Androidin paritusnäytön ja sen päälle launcherin näppäimistön</string>
-    <string name="cfg_acess_off">launcherin esteettömyyspalvelu on pois päältä</string>
-    <string name="cfg_versao">Launcherin versio</string>
+    <string name="cfg_parear_det">Avaa Androidin paritusnäytön ja sen päälle Sofaly-näppäimistön</string>
+    <string name="cfg_acess_off">Sofaly-sovelluksen esteettömyyspalvelu on pois päältä</string>
+    <string name="cfg_versao">Sofalyn versio</string>
     <string name="cfg_desconhecida">tuntematon</string>
     <string name="cfg_depuracao">Langaton virheenkorjaus</string>
-    <string name="cfg_depuracao_on">launcher pitää sen päällä</string>
+    <string name="cfg_depuracao_on">Sofaly pitää sen päällä</string>
     <string name="cfg_depuracao_android">kuten Android sen jättää</string>
-    <string name="cfg_chave">Oman komentotulkin avain</string>
+    <string name="cfg_chave">Laajennetun käytön avain</string>
     <string name="cfg_calculando">lasketaan…</string>
     <string name="cfg_erro">virhe: %1$s</string>
     <string name="cfg_licencas">Lisenssit ja tekijät</string>
@@ -62,16 +62,16 @@
     <string name="rec_sobre">Päällekkäisnäyttö</string>
     <string name="rec_sobre_sem">ilman sitä: muistiinpanot ja paritus ilman PC:tä eivät näy sovellusten päällä</string>
     <string name="rec_seguras">Suojatut asetukset</string>
-    <string name="rec_seguras_sem">ilman sitä: ei DNS-muutosta eikä näppäinpalvelun ja langattoman virheenkorjauksen automaattista uudelleenkäynnistystä (vain PC:llä tai launcherin komentotulkilla)</string>
+    <string name="rec_seguras_sem">ilman sitä: internetpalvelinta ei vaihdeta eikä näppäinpalvelua ja langatonta virheenkorjausta käynnistetä itse uudelleen (vain tietokoneella tai Sofalyn lisäoikeudella)</string>
     <string name="rec_teclas">Näppäinpalvelu</string>
     <string name="rec_teclas_sem">ilman sitä: HOME voi avata Googlen launcherin eikä Netflix-/YouTube-näppäimiä määritetä uudelleen</string>
-    <string name="rec_tudo">kaikki päällä</string>
+    <string name="rec_tudo">mitään ei puutu</string>
     <string name="rec_faltam">%1$d / %2$d ominaisuutta puuttuu</string>
     <!-- BoasVindasActivity.kt -->
     <string name="bv_titulo">Tervetuloa</string>
     <string name="bv_texto">Aloitusnäyttö, kello, sää, herätys ja näytönsäästäjä toimivat jo. Kytke loput päälle täällä, jos haluat (%1$s).</string>
     <string name="bv_comecar">Aloita</string>
-    <string name="bv_comecar_det">Siirtyy aloitusnäyttöön</string>
+    <string name="bv_comecar_det">Loput löytyvät Asetuksista</string>
     <string name="bv_perm">Kytke päälle kalenteri, sijainti ja tilit</string>
     <string name="bv_perm_det">Kalenterin tapahtumat, kaupunkisi sää, tilin alkukirjain profiilissa</string>
     <string name="bv_teclas">Kytke näppäinpalvelu päälle</string>
@@ -290,7 +290,7 @@
     <string name="som_rampa2">Voimistuu 2 minuutissa</string>
     <!-- Velocidade.kt -->
     <string name="vel_resultado">Internet: %1$.0f Mbps (ladattiin %2$.0f Mt %3$.1f sekunnissa)</string>
-    <string name="vel_falhou">Testi epäonnistui (ei internetiä tai palvelin alhaalla)</string>
+    <string name="vel_falhou">Nopeustesti ei valmistunut. Tarkista internetyhteys ja yritä uudelleen.</string>
     <!-- Rede.kt -->
     <!-- EscolherAppActivity.kt -->
     <string name="esc_atual">"  ·  nykyinen"</string>
@@ -301,20 +301,20 @@
     <string name="fd_por">auringonlasku %1$s</string>
     <!-- DnsActivity.kt -->
     <string name="dns_auto">Automaattinen</string>
-    <string name="dns_auto_det">Käyttää reitittimen DNS:ää ja salaa, kun se hyväksyy (Androidin oletus)</string>
+    <string name="dns_auto_det">Käyttää reitittimen palvelinta ja suojaa yhteyden, kun se sallii (Androidin oletus)</string>
     <string name="dns_desl">Pois</string>
-    <string name="dns_desl_det">Tavallinen DNS, ei salausta</string>
+    <string name="dns_desl_det">Tavallinen palvelin, ei suojausta</string>
     <string name="dns_publicos">Julkiset palvelimet</string>
     <string name="dns_meus">Omat palvelimeni</string>
     <string name="dns_adicionar">+  Lisää palvelin</string>
-    <string name="dns_adicionar_det">DNS-over-TLS-osoite, kuten dns.example.com</string>
-    <string name="dns_sem_permissao">"Ei oikeutta muuttaa DNS:ää. Tietokoneella: "</string>
+    <string name="dns_adicionar_det">Suojatun palvelimen osoite, esim. dns.esimerkki.com</string>
+    <string name="dns_sem_permissao">Ei lupaa vaihtaa internetpalvelinta. Verkkopaneeli ei vielä pysty antamaan sitä: ota Sofalyn laajennettu käyttöoikeus käyttöön kohdassa Asetukset › Järjestelmä › Lisäasetukset.</string>
     <string name="dns_troque_antes">vaihda palvelinta ennen tämän poistamista</string>
     <string name="dns_remover_q">Poistetaanko %1$s?</string>
     <string name="dns_remover">Poista</string>
     <string name="dns_nome_opc">Nimi (valinnainen)</string>
     <string name="dns_endereco_ex">Osoite, esim. dns.example.com</string>
-    <string name="dns_adicionar_tit">Lisää DNS-palvelin</string>
+    <string name="dns_adicionar_tit">Lisää internetpalvelin</string>
     <string name="dns_salvar_usar">Tallenna ja käytä</string>
     <string name="dns_invalido">Virheellinen osoite. Käytä nimeä kuten dns.example.com (Android ei hyväksy IP-numeroa).</string>
     <string name="dns_em_uso">Käytössä: %1$s</string>
@@ -345,26 +345,26 @@
     <string name="diag_sem_cripto">salaus EI aktiivinen</string>
     <string name="diag_resolve">selvittää nimiä (%1$d ms)</string>
     <string name="diag_nao_resolve">EI selvitä nimiä</string>
-    <string name="diag_caiu">%1$s epäonnistui aiemmin ja palasin automaattiseen</string>
+    <string name="diag_reserva">%1$s lakkasi toimimasta. Käytössä: %2$s, kunnes se palaa</string>
     <string name="diag_nenhum_app">ei sovellusta</string>
     <string name="diag_vpn_nada">ei VPN:ää kiinnitettynä tai päällä</string>
     <string name="diag_vpn_desc">%1$s kiinnitetty, mutta EI YHTEYTTÄ (internet toimii edelleen ilman VPN:ää)</string>
     <string name="diag_vpn_nao_validada">%1$s yhdistetty, mutta Android ei vahvistanut tunnelia</string>
     <string name="diag_vpn_ok">%1$s yhdistetty ja toimii</string>
-    <string name="diag_sofaly_ok">api.sofaly.tv vastaa: sää, podcastit, litterointi ja muut toimivat</string>
-    <string name="diag_sofaly_sem">api.sofaly.tv ei vastannut. Kotona kaikki toimii edelleen; sää, podcast-haku ja lisäosat odottavat</string>
-    <string name="diag_sofaly_desligado">api.sofaly.tv on tauolla huollon vuoksi. Kotona kaikki toimii edelleen</string>
-    <string name="diag_sofaly_falta">api.sofaly.tv vastaa, mutta tämä osa ei toimi: %1$s</string>
+    <string name="diag_sofaly_ok">Sofaly online vastaa: sää, podcastit, litterointi ja muut toimivat</string>
+    <string name="diag_sofaly_sem">Sofaly online ei vastannut. Kotona kaikki toimii edelleen; sää, podcast-haku ja lisäosat odottavat</string>
+    <string name="diag_sofaly_desligado">Sofaly online on tauolla huollon vuoksi. Kotona kaikki toimii edelleen</string>
+    <string name="diag_sofaly_falta">Sofaly online vastaa, mutta tämä osa ei toimi: %1$s</string>
     <string name="diag_sofaly_clima">sää</string>
     <string name="diag_sofaly_podcasts">podcast-haku</string>
     <string name="diag_sofaly_ia">litteroinnit ja tiivistelmät</string>
     <string name="diag_sofaly_comunidade">muiden kotien auttaminen</string>
     <string name="diag_sofaly_celular">puhelin kodin ulkopuolella</string>
     <string name="diag_r_sem_wifi">TV:llä ei ole Wi-Fiä</string>
-    <string name="diag_r_dns_fora">DNS ei vastaa: internet näyttää olevan alhaalla</string>
+    <string name="diag_r_dns_fora">osoitehaku ei vastaa: internet näyttää olevan poissa</string>
     <string name="diag_r_net_fora">internet ei mene läpi (reititin tai palveluntarjoaja)</string>
-    <string name="diag_r_dns">DNS ei selvitä nimiä: sovellukset eivät löydä palvelimiaan</string>
-    <string name="diag_r_net">DNS toimii, mutta internet ei vastaa</string>
+    <string name="diag_r_dns">osoitehaku epäonnistuu: sovellukset eivät löydä palvelimiaan</string>
+    <string name="diag_r_net">osoitehaku toimii, mutta internet ei vastaa</string>
     <string name="diag_r_vpn">verkko kunnossa; vain VPN on alhaalla (sovellukset toimivat ilman sitä)</string>
     <string name="diag_r_atencao">verkko toimii, huomioitavaa alla</string>
     <string name="diag_r_ok">verkko kunnossa. Jos sovellus pysähtyi, katso alta, mitä sille tapahtui</string>
@@ -392,12 +392,12 @@
     <string name="diag_apps">Sovellukset (viimeiset 7 päivää)</string>
     <string name="diag_lendo">Luetaan sovellushistoriaa</string>
     <string name="diag_sem_perm">Ei oikeutta lukea muiden sovellusten kaatumisia</string>
-    <string name="diag_sem_perm_det">Launcher myöntää itselleen READ_LOGS- ja DUMP-oikeudet omalla komentotulkillaan; odota muutama minuutti tai käynnistä TV uudelleen</string>
+    <string name="diag_sem_perm_det">Sofaly antaa itselleen oikeuden lukea TV:n lokeja laajennetun käytön kautta; odota muutama minuutti tai käynnistä TV uudelleen</string>
     <string name="diag_nada">ei mitään tallennettu</string>
-    <string name="diag_erros">Launcherin virheet (sen tallentamat)</string>
+    <string name="diag_erros">Sofalyn virheet (Sofalyn itse tallentamat)</string>
     <string name="diag_sem_erros">Ei tallennettuja virheitä</string>
-    <string name="diag_sem_erros_det">Launcher säilyttää täällä viimeiset %1$d kaatumistaan</string>
-    <string name="diag_erro">Launcherin virhe</string>
+    <string name="diag_sem_erros_det">Sofaly säilyttää täällä viimeiset %1$d kaatumistaan</string>
+    <string name="diag_erro">Sofalyn virhe</string>
     <string name="diag_apagar">Poista tallennetut virheet</string>
     <string name="diag_apagar_det">Tyhjentää yllä olevan luettelon (ei koske muuhun)</string>
     <string name="diag_app_ok">Ei kaatumisia, jumiutumisia tai epänormaaleja lopetuksia viimeisten 7 päivän aikana.\n\nJos sovellus avautuu mutta ei lataa mitään, ongelma on yleensä verkossa: katso edellisen näytön Verkko-osio.</string>
@@ -405,29 +405,30 @@
     <string name="atu_nunca">ei vielä tarkistettu</string>
     <string name="atu_android9">vaatii Android 9:n tai uudemman</string>
     <string name="atu_ocupado">tarkistetaan jo</string>
-    <string name="atu_erro">virhe: %1$s %2$s</string>
+    <string name="atu_erro">Päivitysten haku epäonnistui: %1$s</string>
     <string name="atu_em_dia">ajan tasalla (asennettu %1$d, uusin %2$d)</string>
     <string name="atu_sem_tag">Uusimman Releasen tagissa ei ole versiota</string>
-    <string name="atu_sem_apk">Releasessa %1$d ei ole APK:ta tai SHA-256:ta</string>
+    <string name="atu_sem_apk">Release %1$d ilman sovellustiedostoa tai tarkistuskoodia</string>
     <string name="atu_sha">Release %1$d: SHA-256 ei täsmää, ei asennettu</string>
-    <string name="atu_ilegivel">Release %1$d: lukukelvoton APK</string>
+    <string name="atu_ilegivel">Release %1$d: sovellustiedostoa ei voi lukea</string>
     <string name="atu_pacote">Release %1$d: eri paketti (%2$s)</string>
-    <string name="atu_versao">Release %1$d: APK:n versio (%2$d) ei vastaa tagia</string>
+    <string name="atu_versao">Release %1$d: tiedoston versio (%2$d) ei täsmää tunnisteeseen</string>
     <string name="atu_chave">GitHubissa on versio %1$d, mutta se on allekirjoitettu toisella avaimella, jota tämä TV ei hyväksy: tämä TV päivitetään PC:ltä</string>
-    <string name="atu_migracao_disponivel">versio %1$d: valmis siirtämään tämän TV:n uuteen sovellukseen (tv.sofaly.launcher)</string>
+    <string name="atu_migracao_disponivel">versio %1$d: valmis siirtämään tämän TV:n uuteen sovellukseen</string>
     <string name="atu_migracao_instalando">asennetaan uusi sovellus (%1$d); se ottaa sitten tämän TV:n hallintaansa kaikkine asetuksineen</string>
     <string name="atu_disponivel">versio %1$d valmis asennettavaksi (asennettu %2$d)</string>
     <string name="atu_trocou">versio muuttui viime tarkistuksen jälkeen</string>
     <string name="atu_instalando">asennetaan %1$d (asennettu %2$d)</string>
     <string name="atu_ok">päivitetty</string>
-    <string name="atu_falhou">asennus epäonnistui (%1$d): %2$s</string>
+    <string name="atu_falhou">Päivitystä ei asennettu (koodi %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">Version %2$s asennus epäonnistui %1$d kertaa, joten Sofaly odottaa uudempaa.</string>
     <string name="atu_ruim">versio %1$d kaatui tällä TV:llä heti asennuksen jälkeen: sitä ei asenneta uudelleen</string>
     <string name="atu_segurada">versio %1$d on pidätetty (ongelmia muissa televisioissa): odotan seuraavaa</string>
     <string name="atu_sem_espaco">tila ei riitä version %1$d asentamiseen: tarvitaan %2$s vapaata, on %3$s</string>
     <string name="vig_aviso_titulo">Päivitys keskeytetty</string>
     <string name="vig_pausada">versio %1$d kaatui kahdesti heti asennuksen jälkeen · automaattinen päivitys odottaa seuraavaa</string>
     <string name="vig_pausada_tela">versio %1$d kaatui kahdesti heti asennuksen jälkeen · ”%2$s” pysyy pois päältä seuraavaan asti</string>
-    <string name="vig_tela_bloqueada">Tämä näyttö on pois päältä seuraavaan päivitykseen asti (se kaatoi launcherin)</string>
+    <string name="vig_tela_bloqueada">Tämä näyttö on pois päältä seuraavaan päivitykseen asti (se kaatoi Sofalyn)</string>
     <string name="cfg_vig_liberar">Vikasietotila</string>
     <!-- Universal player (06/11/2026) -->
     <string name="home_voz_indisponivel">Puhehaku ei avautunut tällä TV:llä</string>
@@ -652,7 +653,7 @@
     <string name="pr_dispensar">Hylkää</string>
     <string name="pr_ontem">eilen</string>
     <string name="pr_agora">nyt</string>
-    <string name="pr_configuracoes">Launcherin asetukset</string>
+    <string name="pr_configuracoes">Sofalyn asetukset</string>
     <string name="pr_tocar_pausar">Toista tai tauko</string>
     <string name="pr_proxima">Seuraava</string>
     <string name="pr_tocando">toistetaan</string>
@@ -672,7 +673,7 @@
     <string name="pr_limpar_tudo">Tyhjennä kaikki</string>
     <!-- Catch-up TV, aspect ratio and speed (11/11/2026) -->
     <string name="tvv_abrir">Catch-up: menneet ohjelmat</string>
-    <string name="tvv_titulo">Catch-up · %1$s</string>
+    <string name="tvv_titulo">Katso jälkikäteen · %1$s</string>
     <string name="tvv_do_inicio">Nyt · alusta: %1$s</string>
     <string name="tvv_carregando">Haetaan menneitä ohjelmia…</string>
     <string name="tvv_sem_resposta">Palvelin ei vastannut. Yritä hetken kuluttua uudelleen.</string>
@@ -700,6 +701,8 @@
     <string name="idioma_original">Alkuperäinen tekstityksellä</string>
     <string name="idioma_dublado">Dubattu</string>
     <string name="idioma_legendado">Tekstitetty</string>
+    <string name="player_canal_favorito">suosikki</string>
+    <string name="filmes_na_lista">katselulistallasi</string>
     <string name="idioma_dublado_curto">Dubattu</string>
     <string name="idioma_versao_legendada">Tekstitetty versio</string>
     <string name="idioma_versao_dublada">Dubattu versio</string>
@@ -710,7 +713,7 @@
     <string name="legenda_acertada">Tekstitys sovitettu puheeseen · %1$s</string>
     <string name="legenda_pronta">Tekstitys valmis</string>
     <string name="legenda_nenhuma">Tälle videolle ei ole tekstitystä TV:n kielellä</string>
-    <string name="legenda_erro">Tekstitysten haku epäonnistui</string>
+    <string name="legenda_erro">Tekstitysten haku epäonnistui. Tarkista internetyhteys ja yritä uudelleen.</string>
     <string name="legenda_invalida">Ladattu tiedosto ei ole tekstitys</string>
     <string name="legenda_sem_conta">Lisää OpenSubtitles-avaimesi kohdassa Asetukset › TV ja elokuvat › Elokuvat ja sarjat</string>
     <string name="legenda_escolher">Tekstitys: ”%1$s”</string>
@@ -810,12 +813,12 @@
     <string name="home_instalado_externo">%1$s on nyt ulkoisessa tallennustilassa.</string>
     <string name="home_instalado_dispositivo">%1$s on taas tässä laitteessa.</string>
     <string name="home_instalar_lugar_falhou">%1$s:n siirto epäonnistui: %2$s</string>
-    <string name="home_instalar_lugar_sem_shell">TV:n oma komentotulkki ei ole aktiivinen</string>
+    <string name="home_instalar_lugar_sem_shell">TV:n laajennettu käyttö ei ole päällä</string>
     <string name="home_instalar_lugar_sem_pendrive">yhtään USB-asemaa ei ole määritetty TV:n tallennustilaksi</string>
     <string name="st_titulo">USB-asema ja tallennustila</string>
     <string name="st_explica">Valitse, miten TV käyttää USB-asemaa. Tila vähissä? Siitä voi tulla TV:n tallennustilaa raskaille sovelluksille.</string>
     <string name="st_linha_det">Käytä USB-asemaa TV:n tallennustilana</string>
-    <string name="st_sem_shell">Vaatii TV:n oman komentotulkin (Asetukset › Järjestelmä › Lisäasetukset).</string>
+    <string name="st_sem_shell">Vaatii TV:n laajennetun käytön (Asetukset › Järjestelmä › Lisäasetukset).</string>
     <string name="st_sem_pen">USB-asemaa ei ole liitetty.</string>
     <string name="st_tv_livre">TV:n tallennustila: %1$s vapaana / %2$s</string>
     <string name="st_pen">USB-asema · %1$s · %2$s</string>
@@ -849,6 +852,10 @@
     <string name="st_formatando">Alustetaan… tämä voi kestää muutaman minuutin.</string>
     <string name="st_pronto">Valmis.</string>
     <string name="st_falhou">Se ei onnistunut: %1$s</string>
+    <string name="st_f_sem_espaco">vapaata tilaa ei ole tarpeeksi</string>
+    <string name="st_f_ilegivel">joitakin kansioita ei voitu lukea</string>
+    <string name="st_f_medir">nopeutta ei voitu mitata</string>
+    <string name="st_f_generico">odottamaton virhe (lisätiedot lokissa)</string>
     <string name="st_depois">Valitse nyt, mitkä sovellukset siirtyvät USB-asemalle.</string>
     <string name="st_pin">Paneelin PIN-koodi USB-aseman muuttamiseen</string>
     <string name="st_copiar_titulo">Kopioidaanko sen sisältö ensin? (%1$s)</string>
@@ -894,9 +901,9 @@
     <string name="ief_roteador_travado" formatted="true">TV on Wi-Fissä, mutta reititin tai internet ei vastaa%1$s: reititin saattaa olla jumissa. Reitittimen sammuttaminen ja käynnistäminen yleensä korjaa sen.</string>
     <string name="ief_sem_internet" formatted="true">Wi-Fi on kunnossa, mutta internet ei mene läpi%1$s; luultavasti syy on palveluntarjoajassa tai reitittimessä%2$s</string>
     <string name="ief_vpn_culpada" formatted="true">" (myös päällä oleva VPN voi olla syy)."</string>
-    <string name="ief_dns" formatted="true">Internet toimii, mutta DNS%1$s ei vastaa%2$s: sovellukset eivät löydä palvelimiaan. DNS:n vaihtaminen Automaattiseksi korjaa sen.</string>
+    <string name="ief_dns" formatted="true">Internet toimii, mutta osoitehaku%1$s ei vastaa%2$s: sovellukset eivät löydä palvelimiaan. Internetpalvelimen asettaminen automaattiseksi korjaa tämän.</string>
     <string name="ief_entre_parenteses" formatted="true">" (%1$s)"</string>
-    <string name="ief_bloqueio" formatted="true">Internet ja DNS vastaavat, mutta Googlen testisivu %1$s: jokin matkalla (VPN, DNS-esto tai kirjautumista vaativa verkko) estää sen.</string>
+    <string name="ief_bloqueio" formatted="true">Internet ja osoitehaku vastaavat, mutta Googlen testisivu %1$s: jokin matkan varrella (VPN, osoitteiden esto tai kirjautumista vaativa verkko) estää sen.</string>
     <string name="ief_nao_abriu" formatted="true">ei avautunut</string>
     <string name="ief_codigo_diferente" formatted="true">vastasi eri tavalla (koodi %1$d)</string>
     <string name="ief_vpn_desligada" formatted="true">Internet on kunnossa; vain VPN on pois päältä (sovellukset toimivat ilman sitä).%1$s</string>
@@ -906,11 +913,11 @@
     <string name="ief_lenta_roteador_igual" formatted="true">, ja reititin näkee saman: syy on palveluntarjoajassa</string>
     <string name="ief_lenta_http" formatted="true">testisivun avaaminen kesti %1$.1f s</string>
     <string name="ief_queda_recente" formatted="true">Internet on nyt kunnossa; %1$s.</string>
-    <string name="ief_tudo_ok" formatted="true">Kaikki hyvin: Wi-Fi, internet ja DNS vastaavat.%1$s%2$s</string>
+    <string name="ief_tudo_ok" formatted="true">Kaikki hyvin: Wi-Fi, internet ja osoitehaku vastaavat.%1$s%2$s</string>
     <string name="ief_sem_quedas_24h" formatted="true">" Ei katkoksia viimeisten 24 tunnin aikana."</string>
     <string name="ief_sem_quedas_parcial" formatted="true">" Ei tallennettuja katkoksia (TV mittasi vain osan viimeisistä 24 tunnista)."</string>
     <string name="ief_roteador_avisa" formatted="true">" (Reititin ilmoittaa internetongelmasta, mutta TV selaa normaalisti.)"</string>
-    <string name="ief_caiu_dns" formatted="true">DNS epäonnistui</string>
+    <string name="ief_caiu_dns" formatted="true">osoitehaku epäonnistui</string>
     <string name="ief_caiu_internet" formatted="true">internet katkesi</string>
     <string name="ief_queda_sem_medir" formatted="true">%1$s %2$s (sitten TV lopetti mittaamisen; ei voi tietää, milloin se palasi)</string>
     <string name="ief_quedas_n" formatted="true">; %1$d katkosta 24 tunnissa</string>
@@ -930,8 +937,8 @@
     <string name="ief_s_wifi_desconectado" formatted="true">Wi-Fi: ei yhteyttä</string>
     <string name="ief_s_wifi_dbm" formatted="true">Wi-Fi: %1$d dBm</string>
     <string name="ief_s_rede_conectada" formatted="true">verkko: yhdistetty</string>
-    <string name="ief_s_internet" formatted="true">internet ilman DNS:ää: %1$s</string>
-    <string name="ief_s_dns" formatted="true">DNS ilman välimuistia: %1$s%2$s</string>
+    <string name="ief_s_internet" formatted="true">internet ilman osoitehakua: %1$s</string>
+    <string name="ief_s_dns" formatted="true">osoitehaku ilman välimuistia: %1$s%2$s</string>
     <string name="ief_s_ms" formatted="true">%1$d ms</string>
     <string name="ief_s_falhou" formatted="true">epäonnistui</string>
     <string name="ief_s_pagina" formatted="true">testisivu: %1$s</string>

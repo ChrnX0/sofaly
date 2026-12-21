@@ -12,5 +12,5 @@
     <string name="rede_erro_nfs_porta">NFS-palvelin hylkäsi TV:n. Salli NAS:ssa yhteydet etuoikeudettomista porteista (Linux: \"insecure\"-valinta tiedostossa /etc/exports).</string>
     <string name="rede_erro_nfs_ip">NFS-palvelin ei sallinut tätä TV:tä. Lisää NAS:ssa TV:n IP (tai kotiverkkosi) tämän kansion NFS-sääntöön.</string>
     <string name="rede_erro_chave_mudou">Tämän palvelimen avain on muuttunut sen lisäämisen jälkeen. Jos asensit palvelimen uudelleen, poista se täältä ja lisää uudelleen; jos et, joku saattaa esiintyä sen nimissä.</string>
-    <string name="rede_erro_usb_acesso">TV ei antanut launcherille pääsyä USB-asemaan. Yritä hetken kuluttua uudelleen.</string>
+    <string name="rede_erro_usb_acesso">TV ei antanut Sofalyille pääsyä USB-asemaan. Yritä hetken kuluttua uudelleen.</string>
 </resources>

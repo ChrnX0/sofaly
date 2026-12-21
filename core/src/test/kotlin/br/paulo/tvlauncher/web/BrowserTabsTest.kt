@@ -105,4 +105,10 @@ class BrowserTabsTest {
         assertEquals(BrowserTabs.MAX, s.tabs.size)
         assertTrue(s.tabs.all { it.id <= BrowserTabs.MAX })
     }
+
+    @Test fun jsonComTituloNullUsaNomeDoSiteEIdMaximoEhRecusado() {
+        val s = BrowserTabs.fromJson("""{"active":1,"next":2,"tabs":[{"id":1,"url":"$a","title":null}]}""")!!
+        assertEquals("g1.globo.com", s.active.title)
+        assertNull(BrowserTabs.fromJson("""{"active":${Int.MAX_VALUE},"next":${Int.MAX_VALUE},"tabs":[{"id":${Int.MAX_VALUE},"url":"$a","title":"x"}]}"""))
+    }
 }

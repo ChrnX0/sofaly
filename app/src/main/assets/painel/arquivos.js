@@ -70,6 +70,7 @@ async function lerTexto(it, pre, sinal) {
   try {
     const r = await fetch(urlPrevia(it.nome), { credentials: 'same-origin', cache: 'no-store', signal: sinal,
       headers: { Range: `bytes=0-${LIMITE_TEXTO - 1}` } });
+    if (r.status === 401) { mostrarEntrar('Sessão expirada: entre de novo.'); return; }
     if (!r.ok) { const d = await r.json().catch(() => ({})); throw new Error(erroAmigavel(r.status, d.erro)); }
     let t = new TextDecoder('utf-8').decode(await r.arrayBuffer());
     if (it.tamanho > LIMITE_TEXTO) t += `\n\n… (mostrando os primeiros ${tamanhoLegivel(LIMITE_TEXTO)} de ${tamanhoLegivel(it.tamanho)}; baixe para ver tudo)`;

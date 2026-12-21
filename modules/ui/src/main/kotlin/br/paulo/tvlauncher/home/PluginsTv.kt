@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.resources.R
 import android.content.Context
 import android.content.Intent
@@ -47,7 +48,7 @@ object PluginsTv {
     /** Pergunta ao servidor no máximo 1 vez por dia (fora da thread da tela). Falhou: fica a lista que já havia. */
     fun atualizarVitrine(ctx: Context) {
         val p = ctx.getSharedPreferences(VITRINE, Context.MODE_PRIVATE)
-        if (System.currentTimeMillis() - p.getLong("quando", 0) < PluginCatalog.REFRESH_MS) return
+        if (ClockAge.of(p.getLong("quando", 0)) < PluginCatalog.REFRESH_MS) return
         p.edit().putLong("quando", System.currentTimeMillis()).apply()
         val texto = br.paulo.tvlauncher.player.AddonsTv.baixar(PluginCatalog.URL) ?: return
         if (PluginCatalog.parse(texto, idioma()) != null) p.edit().putString("json", texto).apply()

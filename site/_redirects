@@ -3,3 +3,7 @@
 /download        https://github.com/ChrnX0/sofaly/releases/latest/download/sofaly-launcher.apk 302
 /download/       https://github.com/ChrnX0/sofaly/releases/latest/download/sofaly-launcher.apk 302
 /download-arm64  https://github.com/ChrnX0/sofaly/releases/latest/download/sofaly-launcher-arm64.apk 302
+
+# English lives at the root; /en/ is not a real folder, so send it (and any path under it) to the root.
+/en/*  /:splat  301
+/en    /        301

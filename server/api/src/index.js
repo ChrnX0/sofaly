@@ -27,6 +27,8 @@
 //   GET    /v1/community/recipes   pública: as receitas da última noite (src/recipes.js), só dado; a TV começa em sombra
 //   GET    /v1/updates/hold        pública: versões que as TVs não devem instalar (src/updates.js, variável UPDATES_HOLD)
 //   POST   /v1/report              assinada: relato de problema, guardado em particular (src/reports.js)
+//   PUT/GET/DELETE /v1/vault       assinadas: cofre de backup na nuvem, só envelope cifrado pela TV (src/vault.js; opt-in)
+//   PUT/GET/DELETE /v1/reminders   assinadas: avisos pré-cifrados para o Web Push com a TV desligada (src/reminders.js; opt-in)
 //   GET    /v1/reports             só com o REPORTS_TOKEN: a fila de relatos, para a Sofy virar issue sem dado pessoal
 //   POST   /v1/telegram/webhook    só o Telegram (segredo no cabeçalho): bot do grupo de testadores (src/telegram.js)
 //   POST   /v1/telegram/announce   só com o TELEGRAM_ANNOUNCE_TOKEN: posta no grupo o que mudou na versão de teste
@@ -38,29 +40,34 @@ import { handlePodcasts } from './podcasts.js';
 import { handleWeather } from './weather.js';
 import { handleWeatherOpen } from './weatherOpen.js';
 import { handleTranscribe, MAX_B64 } from './transcribe.js';
-import { handleCommunity } from './community.js';
+import { handleCommunity, homeNet } from './community.js';
 import { handleFleetPost, handleFleetSummary } from './fleet.js';
 import { handleRecipes, nightly } from './recipes.js';
 import { handleHold } from './updates.js';
 import { healthBody, deepAllowed } from './health.js';
 import { identify, quotaFor, firstUse } from './quota.js';
 import { handleReportPost, handleReportList } from './reports.js';
+import { handleRemindersPut, handleRemindersGet, handleRemindersDelete } from './reminders.js'
+import { handleVaultPut, handleVaultGet, handleVaultDelete, MAX_BYTES as VAULT_MAX } from './vault.js';
 import { handleWebhook, handleAnnounce, weeklyPolls, WEEKLY_CRON } from './telegram.js';
 import { BASE_PATH as PD_BASE, handlePublicDomain } from './publicdomain.js';
 import { readCapped } from './body.js';
+import { withSecurityHeaders } from './securityHeaders.js';
 export { Mailbox } from './mailbox.js';
 export { Pairing } from './pairing.js';
 export { Community } from './communityStore.js';
 export { Fleet } from './fleetStore.js';
 export { Quota } from './quotaStore.js';
 export { Reports } from './reportsStore.js';
+export { Vault } from './vaultStore.js'
+export { Reminders } from './remindersStore.js';
 
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), {
   status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' },
 });
 const fail = (r) => json({ error: r.error }, r.status ?? 400);
 
-export default {
+const handler = {
   // Crons em wrangler.toml. Toda noite: a rede de Sofys refaz o resumo e as receitas. Sexta: as enquetes dos
   // testadores (src/telegram.js, só com TESTER_POLLS = "1"). Com DISABLED=1, nada.
   async scheduled(event, env, ctx) {
@@ -139,13 +146,22 @@ export default {
     if (path === '/v1/telegram/webhook' && req.method === 'POST') return handleWebhook(req, env);
     if (path === '/v1/telegram/announce' && req.method === 'POST') return handleAnnounce(req, env);
 
+    // Limite por rede ANTES de ler o corpo e de conferir a assinatura (04/12/2026): criar uma chave Ed25519 é de graça, e cada id
+    // novo abria um Durable Object (anti-replay). 1200/min por IPv4 (ou /64) sobra para várias casas atrás do mesmo IP (CGNAT);
+    // sem o binding (testes, preview) não limita. Vale também para a leitura pública do desafio DNS logo abaixo (09/12/2026):
+    // qualquer um escolhe os 20 caracteres do id, e cada id novo acordava um Durable Object.
+    const slowDown = async () => env.SIGNED_IP_LIMITER
+      && !(await env.SIGNED_IP_LIMITER.limit({ key: homeNet(ip) })).success;
+
     const publicTxt = path.match(/^\/v1\/dns\/txt\/([a-z2-7]{20})$/);
     if (publicTxt && req.method === 'GET') {
+      if (await slowDown()) return json({ error: 'slow down' }, 429);
       return json({ values: await mailbox(env, publicTxt[1]).readTxt() });
     }
 
+    if (await slowDown()) return json({ error: 'slow down' }, 429);
     // Daqui para baixo, só quem assinou. O corpo é lido inteiro porque entra na assinatura (máx. 64 KiB + folga).
-    const body = await readCapped(req, 70 * 1024);
+    const body = await readCapped(req, path === '/v1/vault' && req.method === 'PUT' ? VAULT_MAX + 1024 : 70 * 1024);
     if (body === null) return json({ error: 'too large' }, 413);
     const who = await verifySignature({
       method: req.method, path, headers: req.headers, body, nowSec: Math.floor(Date.now() / 1000),
@@ -161,6 +177,20 @@ export default {
       return handleReportPost(body, env, who.id, quotaFor(env, who.id, ip));
     }
 
+    if (path === '/v1/reminders') {
+      const take = quotaFor(env, who.id, ip);
+      if (req.method === 'PUT') return handleRemindersPut(body, env, who.id, take);
+      if (req.method === 'GET') return handleRemindersGet(env, who.id, take);
+      if (req.method === 'DELETE') return handleRemindersDelete(env, who.id, take);
+    }
+
+    if (path === '/v1/vault') {
+      const take = quotaFor(env, who.id, ip);
+      if (req.method === 'PUT') return handleVaultPut(body, env, who.id, take);
+      if (req.method === 'GET') return handleVaultGet(url, env, who.id, take);
+      if (req.method === 'DELETE') return handleVaultDelete(env, who.id, take);
+    }
+
     const envelope = path.match(/^\/v1\/envelope\/([a-z2-7]{20})$/);
     if (envelope && req.method === 'POST') {
       const r = await mailbox(env, envelope[1]).deliver(who.id, body.buffer);
@@ -172,7 +202,11 @@ export default {
       return mailbox(env, who.id).fetch(new Request('https://mailbox/connect', req));
     }
     if (path === '/v1/inbox/pending' && req.method === 'GET') {
-      return json({ envelopes: await mailbox(env, who.id).pending() });
+      // ?limit=N (1 a 50) pagina: a resposta ganha "more". Sem ele, tudo de uma vez, como antes.
+      const asked = Number(url.searchParams.get('limit'));
+      const limit = Number.isInteger(asked) && asked > 0 ? Math.min(asked, 50) : 0;
+      const page = await mailbox(env, who.id).page(limit);
+      return json(limit ? page : { envelopes: page.envelopes });
     }
     if (path === '/v1/inbox/ack' && req.method === 'POST') {
       const { ids } = parseJson(body);
@@ -227,6 +261,20 @@ export default {
     }
 
     return json({ error: 'unknown route' }, 404);
+  },
+};
+
+// Toda resposta sai com os cabeçalhos de segurança (src/securityHeaders.js); o agendador não tem resposta.
+export default {
+  scheduled: handler.scheduled,
+  async fetch(req, env, ctx) {
+    // Erro inesperado (Durable Object fora do ar, binding apagado): a TV recebe JSON "try again", não a página HTML 1101 da
+    // Cloudflare, que o app lê como resposta quebrada. Só o nome do erro vai para o log (a mensagem pode ter ids).
+    try { return withSecurityHeaders(await handler.fetch(req, env, ctx)); }
+    catch (e) {
+      console.error('unhandled', e?.name ?? 'Error');
+      return withSecurityHeaders(json({ error: 'try again' }, 503));
+    }
   },
 };
 

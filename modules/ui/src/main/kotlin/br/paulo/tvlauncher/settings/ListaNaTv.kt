@@ -1,0 +1,93 @@
+package br.paulo.tvlauncher.settings
+
+import android.app.Activity
+import android.app.Dialog
+import android.text.InputFilter
+import android.text.InputType
+import android.widget.EditText
+import android.widget.LinearLayout
+import android.widget.ScrollView
+import br.paulo.tvlauncher.CaixaTv
+import br.paulo.tvlauncher.Estilo
+import br.paulo.tvlauncher.resources.R
+
+/**
+ * Peças das caixas que trazem para a TV o que antes só se editava no painel web (Mural, criar Cenas; Paulo, 14/12/2026:
+ * "nada o que eu faça no celular pode faltar na TV"). Uma lista de opções grandes, navegável no D-pad, e um campo de
+ * texto; o mesmo jeito de [br.paulo.tvlauncher.AgendaFamiliaActivity] escolher. Valem para qualquer Activity, por isso
+ * ficam fora da ConfigLauncherActivity (CenasActivity também usa).
+ */
+internal class OpcaoTv(val titulo: String, val detalhe: String? = null, val acao: () -> Unit)
+
+/**
+ * Lista de [opcoes] numa caixa; OK numa opção fecha a caixa e roda a ação dela. [neutro] = botão a mais (por exemplo
+ * "Ajustar no celular"). [foco] = opção que recebe o foco ao abrir.
+ */
+internal fun Activity.listaNaTv(
+    titulo: String,
+    opcoes: List<OpcaoTv>,
+    mensagem: String? = null,
+    neutro: Pair<String, () -> Unit>? = null,
+    foco: Int = 0,
+): Dialog {
+    val lista = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        setPaddingRelative(0, Estilo.dp(context, 8), 0, 0)
+    }
+    var caixa: Dialog? = null
+    opcoes.forEach { o ->
+        lista.addView(Estilo.linhaOpcao(this, o.titulo, o.detalhe).apply {
+            setOnClickListener { caixa?.dismiss(); o.acao() }
+        }, LinearLayout.LayoutParams(-1, -2))
+    }
+    val rolagem = ScrollView(this).apply { addView(lista); isVerticalScrollBarEnabled = false }
+    // Lista longa não empurra os botões para fora da tela: a rolagem fica com no máximo ~metade da altura.
+    // A medida vai num FrameLayout próprio: a caixa põe a vista num LinearLayout, e um ViewGroup.LayoutParams
+    // cru ali derruba a medição (ClassCastException no LinearLayout.measureVertical).
+    val alturaMax = (resources.displayMetrics.heightPixels * 0.55f).toInt()
+    val corpo = android.widget.FrameLayout(this).apply {
+        addView(rolagem, android.widget.FrameLayout.LayoutParams(-1, if (opcoes.size > 5) alturaMax else -2))
+    }
+    val b = CaixaTv(this).setTitle(titulo).setView(corpo).setNegativeButton(getString(R.string.cl_cancelar), null)
+    if (mensagem != null) b.setMessage(mensagem)
+    if (neutro != null) b.setNeutralButton(neutro.first) { _, _ -> neutro.second() }
+    val c = b.create()
+    caixa = c
+    c.setOnShowListener { lista.getChildAt(foco.coerceIn(0, (opcoes.size - 1).coerceAtLeast(0)))?.requestFocus() }
+    c.show()
+    return c
+}
+
+/** Campo de texto numa caixa. [aoSalvar] recebe o texto sem espaços nas pontas; vazio não salva. */
+internal fun Activity.textoNaTv(
+    titulo: String,
+    dica: String,
+    inicial: String? = null,
+    max: Int = 60,
+    numero: Boolean = false,
+    aoSalvar: (String) -> Unit,
+) {
+    val campo = EditText(this).apply {
+        hint = dica
+        contentDescription = dica // o leitor de tela diz o nome do campo (SenhaTemNomeTest)
+        setSingleLine()
+        filters = arrayOf(InputFilter.LengthFilter(max))
+        inputType = if (numero) InputType.TYPE_CLASS_NUMBER else InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
+        if (inicial != null) { setText(inicial); setSelection(inicial.length.coerceAtMost(max)) }
+    }
+    val corpo = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        setPaddingRelative(48, 16, 48, 0)
+        addView(campo)
+    }
+    CaixaTv(this)
+        .setTitle(titulo)
+        .setView(corpo)
+        .setPositiveButton(getString(R.string.rot_salvar)) { _, _ ->
+            val t = campo.text.toString().trim()
+            if (t.isNotEmpty()) aoSalvar(t)
+        }
+        .setNegativeButton(getString(R.string.cl_cancelar), null)
+        .show()
+    campo.requestFocus()
+}

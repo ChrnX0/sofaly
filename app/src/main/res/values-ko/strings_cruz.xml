@@ -16,6 +16,14 @@
     <string name="cruz_jogo">게임</string>
     <string name="cruz_icones">홈 화면 아이콘</string>
     <string name="cruz_icones_det">카테고리와 항목 아이콘의 그림</string>
+    <string name="cruz_cores">아이콘 색상</string>
+    <string name="cruz_cores_det">세계마다 고유한 색 또는 모두 한 가지 색</string>
+    <string name="cruz_cores_sofaly">Sofaly 색상</string>
+    <string name="cruz_cor_ambar">앰버</string>
+    <string name="cruz_cor_turquesa">터콰이즈</string>
+    <string name="cruz_cor_violeta">바이올렛</string>
+    <string name="cruz_cor_verde">그린</string>
+    <string name="cruz_cor_gelo">아이스</string>
     <string name="cruz_objeto">사물</string>
     <string name="cruz_simbolo">기호</string>
     <string name="cruz_duotom">투톤</string>
@@ -31,7 +39,6 @@
     <string name="cruz_soltar">고정 해제</string>
     <string name="cruz_tocando">재생 중: %1$s</string>
     <string name="cruz_precisa_internet">인터넷이 필요합니다</string>
-    <string name="cruz_ambiente">화면 보호기</string>
     <string name="cruz_paralaxe">움직이는 아트</string>
     <string name="cruz_paralaxe_det">이동할 때 아트가 살짝 미끄러집니다</string>
     <string name="cruz_paralaxe_so_tema">배경이 ‘%1$s’일 때만</string>
@@ -87,4 +94,11 @@
     <string name="cruz_icone_seguir">세트 따르기(%1$s)</string>
     <string name="cruz_icone_de">아이콘: %1$s</string>
     <string name="strip_selo_ao_vivo">라이브</string>
+    <string name="cruz_paraver">나중에 볼 것</string>
+    <string name="cruz_paraver_n">%1$d개 대기 중</string>
+    <string name="cruz_paraver_cfg">나중에 볼 카드</string>
+    <string name="cruz_paraver_cfg_det">시청 줄에 마지막으로 저장한 작품을 표시합니다</string>
+    <string name="cruz_outros_cfg">다른 앱에서 이어보기</string>
+    <string name="cruz_outros_cfg_det">시청 줄에 다른 앱에서 보던 작품을 표시합니다</string>
+    <string name="ra_zapear">방송국: %1$s</string>
 </resources>

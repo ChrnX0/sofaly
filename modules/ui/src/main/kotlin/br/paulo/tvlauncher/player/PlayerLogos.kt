@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import android.graphics.Bitmap
 import android.os.Handler
@@ -15,6 +16,8 @@ import br.paulo.tvlauncher.image.ImageCache
 import br.paulo.tvlauncher.image.ImageDisk
 import br.paulo.tvlauncher.image.Images
 import br.paulo.tvlauncher.image.SampleSize
+import br.paulo.tvlauncher.home.CapaCartao
+import br.paulo.tvlauncher.home.PincelArredondado
 
 /**
  * Player universal, lista completa (06/11/2026): os logotipos dos canais (tvg-logo / stream_icon).
@@ -69,7 +72,11 @@ object PlayerLogos {
         alvo.tag = url
         alvo.setImageDrawable(null)
         if (url.isEmpty() || !M3u.urlAceita(url) || pular(url)) return
-        val k = chave(lado, url)
+        // Capa assada (padrão desde 10/12/2026; capa_pincel volta ao pincel): o pôster vem assado no tamanho do card, com os cantos (CapaCartao), e fica no
+        // cache com esse tamanho na chave.
+        val assar = if (lado > LADO_PX && alvo is CapaCartao && PlayerDrawDebug.capaAssada)
+            CapaCartao.tamanhoParaAssar(alvo)?.let { Triple(it.first, it.second, alvo.raioPx) } else null
+        val k = chave(lado, url) + (assar?.let { "|assada|${it.first}x${it.second}|${it.third}" } ?: "")
         ImageCache.get(k)?.let { alvo.setImageBitmap(it); return }
         pedidoDaView[alvo] = k
         querem.merge(k, 1, Int::plus)
@@ -80,7 +87,17 @@ object PlayerLogos {
             // Ninguém mais quer (rolou para longe antes da vez dela): não baixa. Quem voltar a precisar pede de novo.
             // Lido UMA vez: lendo de novo, uma View que voltou a pedir no meio virava "falhou" sem ter baixado (5 min em branco).
             val pulou = (querem[k] ?: 0) <= 0
-            val bmp = if (pulou) null else runCatching { obter(dir, url, lado) }.getOrNull()
+            val cru = if (pulou) null else runCatching { obter(dir, url, lado) }.getOrNull()
+            val lido = if (cru != null && assar != null)
+                runCatching { PincelArredondado.assarCentroCortado("player/PlayerLogos", cru, assar.first, assar.second, assar.third) }
+                    .getOrNull()?.also { cru.recycle() } ?: cru
+            else cru
+            // A/B capa_na_placa (PlayerDrawDebug, 10/12/2026): só pôster (lado > LADO_PX). A cópia HARDWARE sobe para a placa
+            // de vídeo aqui, na fila de fundo, e não na RenderThread no 1º quadro em que o pôster aparece na rolagem.
+            // O pôster só é desenhado pelo ImageView (canvas da placa); ninguém lê os pixels dele.
+            val bmp = if (lido != null && lado > LADO_PX && PlayerDrawDebug.tem(PlayerDrawDebug.CAPA_NA_PLACA))
+                runCatching { Images.copy("player/PlayerLogos", lido, Bitmap.Config.HARDWARE, false) }.getOrNull()?.also { lido.recycle() } ?: lido
+            else lido
             val desistiu = pulou
             tela.post {
                 val alvos = esperando.remove(k).orEmpty()
@@ -190,5 +207,5 @@ object PlayerLogos {
 /** Regra de nova tentativa dos logos, à parte (sem Android) para o teste JVM: falhou há menos de 5 min = não tenta. */
 object TentativaLogo {
     const val ESPERA_MS = 5 * 60_000L
-    fun pular(falhaEm: Long?, agora: Long): Boolean = falhaEm != null && agora - falhaEm < ESPERA_MS
+    fun pular(falhaEm: Long?, agora: Long): Boolean = falhaEm != null && ClockAge.of(falhaEm, agora) < ESPERA_MS
 }

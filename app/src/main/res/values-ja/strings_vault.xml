@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vlt_titulo">クラウド金庫</string>
+    <string name="vlt_explica">このテレビの設定を暗号化したコピーを90日間保管します。初期設定ではオフです。テレビから出るのは暗号化済みのファイルだけで、パスワードは出ません。</string>
+    <string name="vlt_ligado">オン</string>
+    <string name="vlt_desligado">オフ</string>
+    <string name="vlt_enviar">今すぐコピーを送信</string>
+    <string name="vlt_restaurar">クラウドから復元</string>
+    <string name="vlt_apagar">クラウドのコピーを削除</string>
+    <string name="vlt_copia">クラウドのコピー</string>
+    <string name="vlt_copia_nenhuma">なし</string>
+    <string name="vlt_copia_tem">%1$d KB · %2$s</string>
+    <string name="vlt_ligue_antes">先にクラウド金庫をオンにしてください。</string>
+    <string name="vlt_enviado">コピーをクラウドに送信しました。</string>
+    <string name="vlt_vazio">クラウドにコピーがありません。</string>
+    <string name="vlt_apagar_pergunta">クラウドに保存したコピーを削除しますか？このテレビは変わりません。</string>
+    <string name="vlt_apagado">クラウドのコピーを削除しました。</string>
+    <string name="vlt_apagar_ok">削除</string>
+    <string name="vlt_erro_grande">バックアップが1 MBを超えています（クラウドの上限）。</string>
+    <string name="vlt_erro_limite">1日の上限に達しました。明日もう一度お試しください。</string>
+    <string name="vlt_erro_indisp">クラウド金庫は現在利用できません。</string>
+    <string name="vlt_erro_rede">Sofalyのサーバーに接続できません。</string>
+    <string name="vlt_erro_recusado">サーバーがリクエストを拒否しました。</string>
+</resources>

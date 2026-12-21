@@ -16,6 +16,7 @@
     <string name="filmes_filtro_nao_vistos_curto">niet gezien</string>
     <string name="filmes_filtro_sem_genero">Geen enkele categorie van deze lijst noemt een genre</string>
     <string name="filmes_filtro_vazio">Geen film past bij dit filter in deze categorie</string>
+    <string name="series_filtro_vazio">Geen serie past bij dit filter in deze categorie</string>
     <string name="filmes_sorteio_vazio">Geen film om hier uit te kiezen</string>
     <string name="filmes_colecao">Collectie van deze film</string>
     <string name="filmes_colecao_cat">Collectie: %1$s</string>

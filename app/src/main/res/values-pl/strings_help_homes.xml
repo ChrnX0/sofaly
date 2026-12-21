@@ -41,4 +41,9 @@
     <string name="hoh_forget_det">Zmienia kod tego telewizora. Wysłanych danych nie da się już z nim powiązać i zostaną usunięte w ciągu 30 dni.</string>
     <string name="hoh_forgot">Gotowe. Od teraz nowy kod; wysłane dane znikną w ciągu 30 dni.</string>
     <string name="hoh_row_det">Czym dzieli się z innymi domami i jak to wyłączyć</string>
+    <string name="hoh_sentry_start">Wysyłaj raporty o awariach</string>
+    <string name="hoh_sentry_start_det">Opcjonalnie. Jeśli Sofaly się zawiesi lub wyłączy awaryjnie, wyśle ślad techniczny do Sentry, amerykańskiej usługi: linie kodu, wersję Sofaly, model telewizora, wersję Androida i, jeśli aktualizacja spowolniła aplikację, dwie liczby dotyczące szybkości. Nigdy wiadomości, nazw, aplikacji ani niczego, co wpisano. Wyłączone, dopóki nie wybierzesz.</string>
+    <string name="hoh_sentry_stop">Przestań wysyłać raporty o awariach</string>
+    <string name="hoh_sentry_stop_det">Nic więcej nie jest wysyłane. „Pomagaj innym domom” się nie zmienia.</string>
+    <string name="hoh_sentry_thanks">Dziękujemy! Raporty o awariach są włączone. „Zobacz, co pójdzie dziś” pokazuje dokładnie, co jest wysyłane.</string>
 </resources>

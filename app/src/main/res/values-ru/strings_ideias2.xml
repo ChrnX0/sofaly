@@ -23,7 +23,7 @@
     <string name="dormir_proprio">своё расписание</string>
     <string name="dormir_segue">как по умолчанию</string>
     <string name="dormir_voltar_padrao">Сбросить этот день к умолчанию</string>
-    <string name="extras_VER_TELA">Разрешить Claude видеть экран (MCP ver_tela; ТВ показывает оповещение)</string>
+    <string name="extras_VER_TELA">Разрешить Claude видеть экран (ТВ показывает оповещение)</string>
     <string name="casa_titulo">Дом</string>
     <string name="casa_sem_config">Настройте Home Assistant в панели на телефоне: Настройки › Дом и автоматизация, карточка Дом (Home Assistant).</string>
     <string name="casa_carregando">Загрузка устройств…</string>
@@ -50,8 +50,8 @@
     <string name="casa_dica_brilho">яркость</string>
     <string name="casa_tecla_segurar_ok">УДЕРЖИВАЙТЕ OK</string>
     <string name="ca_liberado">Освобождено %1$s. Свободно сейчас: %2$s.</string>
-    <string name="ca_sem_shell">Встроенная оболочка выключена, поэтому кэш не очищен.</string>
-    <string name="ca_falhou">Не удалось очистить кэш: %1$s</string>
+    <string name="ca_sem_shell">Расширенный доступ Sofaly выключен, поэтому временные файлы не удалены.</string>
+    <string name="ca_falhou">Не удалось удалить временные файлы: %1$s</string>
     <string name="ta_desligado">Выключено. Включите «%1$s» в разделе «%2$s».</string>
     <string name="ta_nada">Ничего не воспроизводится.</string>
     <string name="ta_sem_acesso">Нет доступа к воспроизведению (доступ к уведомлениям выключен).</string>
@@ -61,6 +61,6 @@
     <string name="cr_ponto">Точка доступа</string>
     <string name="cr_servico">Система Android (служба %1$d)</string>
     <string name="cr_nada">Пока ничего не измерено.</string>
-    <string name="cr_sem_acesso">Нет доступа к использованию приложений. Самовосстановление оболочки его выдаёт.</string>
+    <string name="cr_sem_acesso">Нет доступа к данным об использовании приложений. Расширенный доступ Sofaly исправит это сам.</string>
     <string name="noite_teto_casa">Ночной предел громкости для всех</string>
 </resources>

@@ -101,6 +101,27 @@ class PodcastsTest {
     }
 
     @Test
+    fun guidMaiorQue300ContinuaAchandoAPosicaoDepoisDeReabrir() {
+        val longo = "https://x.example/" + "a".repeat(400)
+        val m = Podcasts.guardar(emptyMap(), pos(longo, 60_000))
+        val volta = Podcasts.posicoesDeJson(Podcasts.posicoesParaJson(m))
+        assertEquals(60_000L, volta[Podcasts.chave(f, longo)]?.ms)
+        assertEquals(Podcasts.chave(f, longo), Podcasts.chave(f, longo.take(300)))
+    }
+
+    @Test
+    fun episodioDeAchaGuidMaiorQue300DepoisDeReabrir() {
+        val longo = "https://x.example/" + "a".repeat(400)
+        val eps = listOf(ep("curto", 1), ep(longo, 2))
+        val volta = Podcasts.posicoesDeJson(Podcasts.posicoesParaJson(Podcasts.guardar(emptyMap(), pos(longo, 60_000)))).values.single()
+        assertEquals(300, volta.guid.length)                       // o arquivo corta; o feed traz o guid inteiro
+        assertEquals(longo, Podcasts.episodioDe(eps, volta.guid)?.guid)
+        assertEquals("curto", Podcasts.episodioDe(eps, "curto")?.guid)
+        assertNull(Podcasts.episodioDe(eps, "outro"))
+        assertNull(Podcasts.episodioDe(null, "curto"))
+    }
+
+    @Test
     fun explicitoSomeComCrianca() {
         assertFalse(Podcasts.visivel(ep("x", 0, explicito = true), protegido = true))
         assertTrue(Podcasts.visivel(ep("x", 0, explicito = true), protegido = false))

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.takeSafe
 import java.io.ByteArrayOutputStream
 import java.io.EOFException
 import java.io.File
@@ -136,7 +137,8 @@ class MtpLoja(private val fonte: () -> List<MtpArmazem> = { listOf(MtpArmazem.in
         val pasta = arquivoDe(chave) ?: return emptyList()
         val naRaiz = relDa(chave).isEmpty()
         val lista = (pasta.listFiles() ?: emptyArray()).filter {
-            !(naRaiz && it.name.lowercase() in ChecagensPainel.PASTAS_FECHADAS) &&
+            !java.nio.file.Files.isSymbolicLink(it.toPath()) &&
+                !(naRaiz && it.name.lowercase() in ChecagensPainel.PASTAS_FECHADAS) &&
                 // regra de quem já existe: o MTP fala UTF-16 e pede pelo número, então até nome com U+FFFF aparece e se apaga
                 ChecagensPainel.nomeExistenteValido(it.name) && !DavLogica.escondido(it.name)
         }.sortedWith(compareBy<File>({ !it.isDirectory }, { it.name.lowercase() }))
@@ -250,7 +252,7 @@ class MtpLoja(private val fonte: () -> List<MtpArmazem> = { listOf(MtpArmazem.in
      */
     fun receber(p: Pendente, encher: (OutputStream) -> Long): Int {
         val final = File(p.pasta, p.nome)
-        val parcial = try { File.createTempFile(".${p.nome.take(40)}.", ".parcial", p.pasta) } catch (_: IOException) { return Mtp.NEGADO }
+        val parcial = try { File.createTempFile(".${p.nome.takeSafe(40)}.", ".parcial", p.pasta) } catch (_: IOException) { return Mtp.NEGADO }
         try {
             val t0 = System.nanoTime()
             var disco = 0L; var chegou = 0L; var tSync = 0L
@@ -287,7 +289,7 @@ class MtpLoja(private val fonte: () -> List<MtpArmazem> = { listOf(MtpArmazem.in
             throw e
         }
         // Data antes de 1970 (ou lixo convertido) lançava IllegalArgumentException com o arquivo já gravado.
-        p.modificado?.takeIf { it >= 0 }?.let { try { final.setLastModified(it) } catch (_: Exception) {} }
+        p.modificado?.takeIf { it >= 0 }?.let { try { final.setLastModified(it) } catch (_: Exception) {} } // data de modificação é detalhe; o arquivo já foi gravado
         avisar(final)
         return Mtp.OK
     }
@@ -349,7 +351,7 @@ class EscritaAdiantada(private val destino: OutputStream, private val blocos: In
                 } catch (e: Throwable) { erro = e as? IOException ?: IOException(e) }   // não só IOException: a thread não pode morrer calada
                 livres.put(x)
             }
-        } catch (_: InterruptedException) {}
+        } catch (_: InterruptedException) {} // a espera foi interrompida porque a sessão acabou; sair é o esperado
     }, "Mtp-gravador").apply { isDaemon = true; start() }
 
     override fun write(b: Int) = write(byteArrayOf(b.toByte()), 0, 1)

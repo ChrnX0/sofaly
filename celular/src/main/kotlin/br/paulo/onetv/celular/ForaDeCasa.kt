@@ -30,8 +30,8 @@ object ForaDeCasa {
         a.getSharedPreferences("controle", android.content.Context.MODE_PRIVATE).edit().putBoolean("fora_perguntou:" + Pareamento.chave(tv), true).apply()
 
     /** [pronto] roda na thread da tela quando o celular ficou pronto para fora de casa. */
-    fun perguntar(a: Activity, tv: Pareamento.Tv, pronto: () -> Unit) {
-        if (a.isFinishing || a.isDestroyed) return
+    fun perguntar(a: Activity, tv: Pareamento.Tv, pronto: () -> Unit): Dialog? {
+        if (a.isFinishing || a.isDestroyed) return null
         marcarPerguntou(a, tv)
         val ui = Handler(Looper.getMainLooper())
         fun dp(v: Int) = Visual.dp(a, v)
@@ -49,6 +49,7 @@ object ForaDeCasa {
             textSize = 22f; gravity = Gravity.CENTER
             setTextColor(Visual.TEXTO); setHintTextColor(Visual.TEXTO_2)
             background = Visual.cartao(a); setPadding(dp(16), dp(14), dp(16), dp(14))
+            minHeight = dp(56)   // o campo tinha 41 dp de altura: abaixo dos 48 dp de alvo de toque (teste do leitor de tela, 09/12/2026)
             imeOptions = EditorInfo.IME_ACTION_DONE
         }
         var ocupado = false
@@ -63,7 +64,10 @@ object ForaDeCasa {
                 val r = ApiTv.ativarForaDeCasa(a.applicationContext, tv, pin) { espera = it }
                 ui.post {
                     ocupado = false; ativar.alpha = 1f
-                    if (a.isFinishing || a.isDestroyed || !d.isShowing) return@post
+                    if (a.isFinishing || a.isDestroyed) return@post
+                    // Diálogo fechado com "Agora não" durante a conferência: se a ativação deu certo, o fluxo segue
+                    // (o celular já ficou pronto); os outros resultados não têm onde ser mostrados.
+                    if (!d.isShowing) { if (r == ApiTv.Fora.ATIVADO) pronto(); return@post }
                     when (r) {
                         ApiTv.Fora.ATIVADO -> { d.dismiss(); pronto() }
                         ApiTv.Fora.PIN_ERRADO -> { situacao.text = a.getString(R.string.cel_fora_pin_errado); campo.setText("") }
@@ -80,7 +84,7 @@ object ForaDeCasa {
         val corpo = LinearLayout(a).apply {
             orientation = LinearLayout.VERTICAL; setPadding(dp(24), dp(24), dp(24), dp(20))
             background = GradientDrawable().apply { cornerRadius = dp(DesignTokens.RADIUS_MEDIUM).toFloat(); setColor(Visual.FUNDO) }
-            addView(Visual.texto(a, a.getString(R.string.cel_fora_titulo), 22f, negrito = true))
+            addView(Visual.texto(a, a.getString(R.string.cel_fora_titulo), 22f, negrito = true, cabecalho = true))
             addView(Visual.texto(a, a.getString(R.string.cel_fora_explica), 16f, Visual.TEXTO_2).apply { setPadding(0, dp(8), 0, dp(16)) })
             addView(campo, LinearLayout.LayoutParams(-1, -2))
             addView(situacao)
@@ -99,5 +103,6 @@ object ForaDeCasa {
         }
         d.show()
         campo.requestFocus()
+        return d
     }
 }

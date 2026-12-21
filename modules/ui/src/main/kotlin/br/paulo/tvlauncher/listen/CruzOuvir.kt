@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.listen
 
+import br.paulo.tvlauncher.dpf
 import android.content.Context
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
@@ -17,11 +18,9 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.resources.R
-import br.paulo.tvlauncher.home.CrossRhythm
 import br.paulo.tvlauncher.home.CrossMeasures
 import br.paulo.tvlauncher.home.MolaViews
 import br.paulo.tvlauncher.home.SonsCruz
-import br.paulo.tvlauncher.player.PlayerLogos
 
 /**
  * A cruz das telas Rádio e Podcasts (redesenho do Ouvir, 18/11/2026; dono: "a tela de podcast e de rádio está BEM ruim").
@@ -39,7 +38,7 @@ import br.paulo.tvlauncher.player.PlayerLogos
  * (não mede nem desenha); cada tecla só anima translação, alfa e escala. A posição da música ([tempo]) muda só o texto
  * de largura fixa e a barra do cartão, sem refazer o layout da tela.
  */
-class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteForte: Typeface) : FrameLayout(ctx) {
+class CruzOuvir(ctx: Context, internal val fonte: Typeface, internal val fonteForte: Typeface) : FrameLayout(ctx), br.paulo.tvlauncher.input.FocusMemory.RemembersPlace {
 
     /** Um item da coluna. [abrir] roda no OK; [opcoes] no OK segurado (null = segurar é igual a apertar). */
     class Item(
@@ -64,31 +63,31 @@ class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteFort
         /** O [Item.abrir] de quem só informa ("nenhuma recente ainda"). */
         val NADA: () -> Unit = {}
         // Geometria da HomeCruz (dp numa tela de 960 x 540): o mesmo lugar da linha, da coluna e das prateleiras.
-        private val LINHA get() = CrossMeasures.LINHA
-        private val COLUNA get() = CrossMeasures.COLUNA
-        private val CAPA get() = CrossMeasures.ICONE_A          // capa quadrada de 94 dp no item escolhido
-        private val CAT get() = CrossMeasures.CAT_A             // ícone da prateleira na linha (70 dp)
-        private val ESCALA_PEQUENO get() = CrossMeasures.ESCALA_PEQUENO
-        private val PASSO_COLUNA get() = CrossMeasures.PASSO_COLUNA
-        private val VAO_ESCOLHIDO get() = CrossMeasures.VAO_ESCOLHIDO
-        private val VAO_CIMA get() = CrossMeasures.VAO_CIMA
-        private val CAT_ESQUERDA get() = CrossMeasures.CAT_ESQUERDA
-        private val CAT_DIREITA get() = CrossMeasures.CAT_DIREITA
-        private val PASSO_CATS get() = CrossMeasures.PASSO_CATS
-        private val ROTULO_Y get() = CrossMeasures.ROTULO_Y
-        private const val ROTULO_VAO = 40f   // do topo do item escolhido ao topo do nome da prateleira, quando nada há acima
-        private val TEXTO_MAX get() = CrossMeasures.TEXTO_MAX
-        private val SUB_LINHAS get() = CrossMeasures.SUB_LINHAS
-        private val SUB_SOBRA get() = CrossMeasures.SUB_SOBRA
-        private val TELA_L get() = CrossMeasures.TELA_L
-        private val PONTO get() = CrossMeasures.PONTO
-        private val LARGURA_ITEM get() = CrossMeasures.LARGURA_ITEM
+        internal val LINHA get() = CrossMeasures.LINHA
+        internal val COLUNA get() = CrossMeasures.COLUNA
+        internal val CAPA get() = CrossMeasures.ICONE_A          // capa quadrada de 94 dp no item escolhido
+        internal val CAT get() = CrossMeasures.CAT_A             // ícone da prateleira na linha (70 dp)
+        internal val ESCALA_PEQUENO get() = CrossMeasures.ESCALA_PEQUENO
+        internal val PASSO_COLUNA get() = CrossMeasures.PASSO_COLUNA
+        internal val VAO_ESCOLHIDO get() = CrossMeasures.VAO_ESCOLHIDO
+        internal val VAO_CIMA get() = CrossMeasures.VAO_CIMA
+        internal val CAT_ESQUERDA get() = CrossMeasures.CAT_ESQUERDA
+        internal val CAT_DIREITA get() = CrossMeasures.CAT_DIREITA
+        internal val PASSO_CATS get() = CrossMeasures.PASSO_CATS
+        internal val ROTULO_Y get() = CrossMeasures.ROTULO_Y
+        internal const val ROTULO_VAO = 40f   // do topo do item escolhido ao topo do nome da prateleira, quando nada há acima
+        internal val TEXTO_MAX get() = CrossMeasures.TEXTO_MAX
+        internal val SUB_LINHAS get() = CrossMeasures.SUB_LINHAS
+        internal val SUB_SOBRA get() = CrossMeasures.SUB_SOBRA
+        internal val TELA_L get() = CrossMeasures.TELA_L
+        internal val PONTO get() = CrossMeasures.PONTO
+        internal val LARGURA_ITEM get() = CrossMeasures.LARGURA_ITEM
         /** O nome do escolhido em até 2 linhas, e a sobra embaixo para a 2ª (dp). */
         const val NOME_LINHAS = 2
         /** Largura do nome de uma prateleira de lado: o vão entre dois ícones vizinhos, menos uma folga. */
         val ROTULO_CAT get() = (PASSO_CATS - 8).toInt()
         const val NOME_SOBRA = 44
-        private val ALFA_COLUNA get() = CrossMeasures.ALFA_COLUNA
+        internal val ALFA_COLUNA get() = CrossMeasures.ALFA_COLUNA
 
         // Cartão "Tocando agora" (canto de cima à direita, acima da linha das prateleiras: termina antes de y = 200).
         const val CARTAO_X = 556f      // 02/12: a pílula da hora da ilha (centro, até ~546 dp) cobria o rótulo do cartão em Jogos; o cartão sai dela e perde largura de texto, a borda direita é a mesma
@@ -110,12 +109,12 @@ class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteFort
 
         // Jeito Barra (dp numa tela de 960 x 540): a fileira embaixo, acima das dicas, como a barra da HOME.
         private const val TELA_A = 540f
-        private val BARRA_X get() = Estilo.MARGEM_LATERAL.toFloat()
-        private val BARRA_Y get() = TELA_A - 68f - CAPA / 2f   // centro da fileira: a base dela 68 dp acima do fim da tela
-        private const val BARRA_VAO = 22f
-        private const val BARRA_ESCALA = 0.78f
-        private const val BARRA_ALFA = 0.8f
-        private const val BARRA_SALTO = 70f       // quanto a prateleira vizinha fica acima/abaixo, para entrar deslizando
+        internal val BARRA_X get() = Estilo.MARGEM_LATERAL.toFloat()
+        internal val BARRA_Y get() = TELA_A - 68f - CAPA / 2f   // centro da fileira: a base dela 68 dp acima do fim da tela
+        internal const val BARRA_VAO = 22f
+        internal const val BARRA_ESCALA = 0.78f
+        internal const val BARRA_ALFA = 0.8f
+        internal const val BARRA_SALTO = 70f       // quanto a prateleira vizinha fica acima/abaixo, para entrar deslizando
         private const val BARRA_TEXTO_L = 620     // largura do bloco de texto (não chega ao cartão "Tocando agora")
         private const val BARRA_TEXTO_VAO = 18f   // do bloco de texto ao topo da fileira
     }
@@ -125,56 +124,56 @@ class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteFort
      * da prateleira viram uma FILEIRA embaixo (◀ ▶ andam), ▲ ▼ trocam a prateleira, e o nome do grupo, do item e a
      * informação dele ficam na linha acima da fileira. Decidido ao criar a tela.
      */
-    private val barra = br.paulo.tvlauncher.home.ScreenStyle.barra(ctx)
-    private var barraBloco: LinearLayout? = null
-    private var barraGrupo: TextView? = null
-    private var barraNome: TextView? = null
-    private var barraSub: TextView? = null
+    internal val barra = br.paulo.tvlauncher.home.ScreenStyle.barra(ctx)
+    internal var barraBloco: LinearLayout? = null
+    internal var barraGrupo: TextView? = null
+    internal var barraNome: TextView? = null
+    internal var barraSub: TextView? = null
 
 
     var aoMudar: ((Prateleira, Item) -> Unit)? = null
     /** Som de cada passo ([SonsCruz]); quem usa decide se toca (a tela não pia por cima da música). */
     var aoSom: ((SonsCruz.Som) -> Unit)? = null
 
-    private var prats: List<Prateleira> = emptyList()
-    private var cat = 0
+    internal var prats: List<Prateleira> = emptyList()
+    internal var cat = 0
     private val sel = HashMap<String, String>()        // prateleira -> item escolhido (pelo id: a lista muda)
-    private val viewsCat = ArrayList<View>()
-    private val viewsItem = HashMap<String, List<ItemView>>()   // criadas sob demanda
+    internal val viewsCat = ArrayList<View>()
+    internal val viewsItem = HashMap<String, List<ItemView>>()   // criadas sob demanda
     private var assinatura: List<String>? = null
-    private val mola = MolaViews(this)
-    private val dm = resources.displayMetrics
-    private fun dp(v: Float) = v * dm.density
-    private fun dpi(v: Int) = (v * dm.density + 0.5f).toInt()
-    private var amortece = MolaViews.AMORTECE
+    internal val mola = MolaViews(this)
+    internal val dm = resources.displayMetrics
+    internal fun dp(v: Float) = context.dpf(v)
+    internal fun dpi(v: Int) = Estilo.dp(context, v)
+    internal var amortece = MolaViews.AMORTECE
 
-    private val arte: ImageView
-    private val veu: ColumnVeil
+    internal val arte: ImageView
+    internal val veu: ColumnVeil
     /** Para onde a arte do fundo está indo (0 = sem arte): o véu só entra no fundo sem arte. */
-    private var arteAlvo = 0f
-    private val pintarVeu: (android.graphics.Canvas, Float, Float) -> Unit = { c, w, h -> ColumnVeil.pintar(c, w, h, dpi(VEU_ESQUERDA)) }
+    internal var arteAlvo = 0f
+    internal val pintarVeu: (android.graphics.Canvas, Float, Float) -> Unit = { c, w, h -> ColumnVeil.pintar(c, w, h, dpi(VEU_ESQUERDA)) }
     private val titulo: TextView
-    private val rotulo: TextView
-    private val cabecalho: LinearLayout
-    private var tocandoAgora: Tocando? = null
-    private val posicao: TextView
-    private val cartao: LinearLayout
-    private val cartaoCapa: CapaOuvir
-    private val cartaoRotulo: TextView
-    private val cartaoTitulo: TextView
-    private val cartaoLinhas: TextView
-    private val cartaoBarra: Barra
-    private val cartaoTempo: TextView
+    internal val rotulo: TextView
+    internal val cabecalho: LinearLayout
+    internal var tocandoAgora: Tocando? = null
+    internal val posicao: TextView
+    internal val cartao: LinearLayout
+    internal val cartaoCapa: CapaOuvir
+    internal val cartaoRotulo: TextView
+    internal val cartaoTitulo: TextView
+    internal val cartaoLinhas: TextView
+    internal val cartaoBarra: Barra
+    internal val cartaoTempo: TextView
     private val dicas: LinearLayout
 
-    private inner class ItemView(val raiz: LinearLayout, val capa: CapaOuvir, val nome: TextView, val sub: TextView, val ponto: View) {
+    internal inner class ItemView(val raiz: LinearLayout, val capa: CapaOuvir, val nome: TextView, val sub: TextView, val ponto: View) {
         var linhas = 1
         var linhasNome = 1
         var item: Item? = null
     }
 
     /** Barra de progresso do cartão (só desenha; mudar o valor não refaz o layout). */
-    private inner class Barra(c: Context) : View(c) {
+    internal inner class Barra(c: Context) : View(c) {
         var valor = 0f
             set(v) { if (field != v) { field = v.coerceIn(0f, 1f); invalidate() } }
         private val trilho = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { color = 0x59FFFFFF }
@@ -213,6 +212,7 @@ class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteFort
             setTextSize(TypedValue.COMPLEX_UNIT_SP, FONTE_TITULO); setTextColor(Estilo.TEXTO); typeface = fonteForte
             includeFontPadding = false; maxLines = 1
             setShadowLayer(dp(8f), 0f, 0f, 0x99000000.toInt())
+            br.paulo.tvlauncher.home.WorldMark.marcar(ctx, this)   // azulejo + traço na cor do mundo (Rádio, Podcasts, Jogos)
         }
         addView(titulo, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT))
         titulo.translationX = dp(COLUNA - CAPA / 2f); titulo.translationY = dp(34f)
@@ -329,7 +329,8 @@ class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteFort
      * Ids diferentes: refaz as views e fica no mesmo item (ou no vizinho, se ele sumiu). [focar]: (prateleira, item?)
      * para onde levar o foco agora (resultado de uma busca, o tocando que começou).
      */
-    fun definir(novas: List<Prateleira>, focar: Pair<String, String?>? = null) {
+    fun definir(novas: List<Prateleira>, pedido: Pair<String, String?>? = null) {
+        val focar = lugarSalvo(novas, pedido)
         val sig = novas.flatMap { p -> listOf("#" + p.id) + p.itens.map { it.id } }
         val antesPrat = prats.getOrNull(cat)?.id
         val antesItem = itemAtual()
@@ -383,84 +384,43 @@ class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteFort
         return true
     }
 
+    // Recriada ou de volta do processo morto, a cruz volta à mesma prateleira e item (FocusMemory.kt, 09/12/2026).
+    // A tela monta a cruz de novo quando os dados chegam (e pede o foco "de abertura"): até a primeira tecla, ou 15 s,
+    // o lugar salvo vence esse pedido; antes disso o rádio voltava sempre para a 1ª prateleira.
+    private var salvo: Pair<String, String?>? = null
+    private var salvoAte = 0L
+
+    private fun lugarSalvo(novas: List<Prateleira>, pedido: Pair<String, String?>?): Pair<String, String?>? {
+        val s = salvo ?: return pedido
+        if (android.os.SystemClock.uptimeMillis() > salvoAte) { salvo = null; return pedido }
+        val p = novas.firstOrNull { it.id == s.first } ?: return pedido
+        val i = s.second?.takeIf { id -> p.itens.any { it.id == id } }
+        val jaLa = prats.getOrNull(cat)?.id == s.first && (i == null || itemAtual()?.id == i)
+        return if (pedido == null && jaLa) null else s.first to i
+    }
+
+    override fun place(): String? = prats.getOrNull(cat)?.let { p -> p.id + "\u0000" + (itemAtual()?.id ?: "") }
+    override fun goTo(place: String): Boolean {
+        val p = place.substringBefore('\u0000'); val i = place.substringAfter('\u0000').ifEmpty { null }
+        salvo = p to i; salvoAte = android.os.SystemClock.uptimeMillis() + 15_000
+        val prat = prats.firstOrNull { it.id == p } ?: return false
+        if (i != null && prat.itens.none { it.id == i }) return false
+        return ir(p, i, animar = false)
+    }
+
     fun itemAtual(): Item? = prats.getOrNull(cat)?.let { p -> p.itens.firstOrNull { it.id == sel[p.id] } ?: p.itens.firstOrNull() }
     fun prateleiraAtual(): Prateleira? = prats.getOrNull(cat)
-    private fun indiceSel(p: Prateleira): Int = p.itens.indexOfFirst { it.id == sel[p.id] }.coerceAtLeast(0)
+    internal fun indiceSel(p: Prateleira): Int = p.itens.indexOfFirst { it.id == sel[p.id] }.coerceAtLeast(0)
 
-    /** O cartão "Tocando agora" (null = some, e a arte do fundo também). */
-    fun tocando(t: Tocando?) {
-        val animar = isAttachedToWindow && !MolaViews.semAnimacao(this)
-        tocandoAgora = t
-        if (t == null) {
-            mola.mover(cartao, dp(CARTAO_X + 24f), dp(CARTAO_Y), 0f, 1f, animar)
-            arteAlvo = 0f
-            arte.animate().alpha(0f).setDuration(if (animar) 400 else 0).withEndAction { veuNoFundo(true) }.start()
-            return
-        }
-        cartaoRotulo.text = t.aoVivo ?: context.getString(if (t.pausado) R.string.ouv_pausado else R.string.ouv_tocando_agora)   // régua: sem maiúsculas
-        cartaoRotulo.setTextColor(if (t.pausado) CrossMeasures.COR_SUB else Estilo.ACENTO)
-        val titulo = caber(t.titulo, cartaoTitulo, dpi(CARTAO_TEXTO), 2)
-        if (cartaoTitulo.text.toString() != titulo) cartaoTitulo.text = titulo
-        val linhas = caber(t.linhas, cartaoLinhas, dpi(CARTAO_TEXTO), 2)
-        if (cartaoLinhas.text.toString() != linhas) cartaoLinhas.text = linhas
-        cartaoLinhas.visibility = if (t.linhas.isEmpty()) View.GONE else View.VISIBLE
-        cartaoCapa.cor = t.cor; cartaoCapa.monograma = t.monograma; cartaoCapa.cobrir = t.cobrir
-        cartaoCapa.carregar(t.capa, 300)
-        // Cartão só de texto (o "Esta semana" da tela Jogos): sem capa, o quadro vazio some.
-        cartaoCapa.visibility = if (t.capa.isEmpty() && t.monograma.isEmpty()) View.GONE else View.VISIBLE
-        tempo(t.progresso, t.tempo)
-        mostrarCartao(animar)
-        if (arte.tag != t.capa) {
-            if (t.capa.isEmpty()) { arte.setImageDrawable(null); arte.tag = "" } else PlayerLogos.carregar(context, t.capa, arte, ARTE_LADO)
-        }
-        val semArte = t.capa.isEmpty()
-        arteAlvo = if (semArte) 0f else ARTE_ALFA
-        if (!semArte) veuNoFundo(false)   // a arte entra entre o fundo e o véu: o véu volta a ser camada própria
-        arte.animate().alpha(arteAlvo).setDuration(if (animar) 600 else 0)
-            .withEndAction { if (semArte) veuNoFundo(true) }.start()
-    }
+    /** O cartão "Tocando agora" (null = some, e a arte do fundo também). Corpo em CruzOuvirNowPlaying.kt. */
+    fun tocando(t: Tocando?) = mostrarTocando(t)
 
-    /**
-     * O véu da coluna vai DENTRO do fundo de vidro enquanto não há arte entre os dois (30/11/2026, #714): na Sala, fundo
-     * + véu em camadas próprias levavam a Rádio a 61 ms por quadro; sem os dois, 11 ms. Só quando o fundo é o vidro da
-     * própria tela e cobre exatamente esta view (senão o véu fica como View, como antes).
-     */
-    private fun veuNoFundo(junto: Boolean) {
-        val pai = parent as? View
-        val vidro = pai?.background as? br.paulo.tvlauncher.home.GlassDrawable
-        val cabe = pai != null && left == 0 && top == 0 && width == pai.width && height == pai.height
-        val fundir = junto && arteAlvo == 0f && arte.alpha == 0f && vidro != null && cabe
-        vidro?.sobre = if (fundir) pintarVeu else null
-        veu.visibility = if (fundir) View.GONE else View.VISIBLE
-    }
+    /** A cada segundo: só a barra e o texto do tempo (sem layout). */
+    fun tempo(progresso: Float?, texto: String?) = tempoDoCartao(progresso, texto)
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
         super.onSizeChanged(w, h, oldw, oldh)
         post { veuNoFundo(arteAlvo == 0f) }
-    }
-
-    /** Com o foco no item que está tocando, o cartão sai: a linha do item já diz o mesmo (pente fino 19/11/2026). */
-    private fun repete(): Boolean {
-        val c = tocandoAgora?.chave ?: return false
-        val id = itemAtual()?.id ?: return false
-        return id == c || id.endsWith(":$c")
-    }
-
-    private fun mostrarCartao(animar: Boolean) {
-        if (tocandoAgora == null) return
-        val some = repete()
-        val alvo = if (some) 0f else 1f
-        if (cartao.alpha != alvo || (!some && cartao.visibility != View.VISIBLE))
-            mola.mover(cartao, dp(if (some) CARTAO_X + 24f else CARTAO_X), dp(CARTAO_Y), alvo, 1f, animar)
-    }
-
-    /** A cada segundo: só a barra e o texto do tempo (sem layout). */
-    fun tempo(progresso: Float?, texto: String?) {
-        cartaoBarra.visibility = if (progresso == null) View.GONE else View.VISIBLE
-        if (progresso != null) cartaoBarra.valor = progresso
-        val t = caber(texto.orEmpty(), cartaoTempo, dpi(CARTAO_TEXTO), 1)
-        if (cartaoTempo.text.toString() != t) cartaoTempo.text = t
-        cartaoTempo.visibility = if (t.isEmpty()) View.GONE else View.VISIBLE
     }
 
     // ------------------------------------------------------------------ teclas
@@ -468,6 +428,7 @@ class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteFort
     private var repeticao = 0
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
+        salvo = null   // a pessoa mexeu: o lugar salvo não manda mais
         repeticao = event.repeatCount
         // Na Barra os eixos trocam: a fileira anda de lado e as prateleiras ficam uma acima da outra (como os mundos da HOME).
         when (keyCode) {
@@ -544,299 +505,8 @@ class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteFort
 
     // ------------------------------------------------------------------ desenho
 
-    /**
-     * Corta [texto] para caber em [linhas] na largura [largura] SEM reticências do layout: a parte (linha do texto) mais
-     * comprida perde o fim primeiro, com "…" escrito no próprio texto. Era a regra da HOME (até 18/11/2026, quando a HOME passou a uma linha só), com
-     * largura e linhas livres, porque aqui o nome também quebra em duas e o cartão tem outra largura.
-     */
-    private fun caber(texto: String, tv: TextView, largura: Int, linhas: Int): String {
-        if (texto.isEmpty() || largura <= 0) return texto
-        fun layout(s: String) = android.text.StaticLayout.Builder.obtain(s, 0, s.length, tv.paint, largura).setIncludePad(false).build()
-        fun conta(s: String) = if (s.isEmpty()) 1 else layout(s).lineCount
-        val partes = texto.split('\n').take(linhas).toMutableList()
-        val n = partes.map(::conta).toMutableList()
-        while (n.sum() > linhas) {
-            val i = n.indices.filter { n[it] > 1 }.maxByOrNull { n[it] } ?: break
-            val cabe = maxOf(1, linhas - (n.sum() - n[i]))
-            val l = layout(partes[i])
-            val inicio = l.getLineStart(cabe - 1)
-            partes[i] = partes[i].substring(0, inicio) +
-                TextUtils.ellipsize(partes[i].substring(inicio), tv.paint, largura.toFloat(), TextUtils.TruncateAt.END)
-            n[i] = conta(partes[i])
-        }
-        return partes.joinToString("\n")
-    }
-
-    /** Nome de prateleira de lado: quebra entre palavras; uma palavra que não cabe na largura diminui a letra (até 15 sp). */
-    private fun caberPalavra(tv: TextView, nome: String) {
-        tv.text = nome
-        var sp = CrossMeasures.FONTE_CATEGORIA
-        tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp)
-        fun maior() = nome.split(' ', '\n').maxOfOrNull { tv.paint.measureText(it) } ?: 0f
-        // Também cabe nas linhas que o rótulo tem (caça 02/12/2026: "Mais ouvidas no mundo" quebrava em 3 linhas com
-        // maxLines 2 e o "mundo" sumia sem reticências, no Rádio em pt e en). Mesma quebra do TextView.
-        fun linhas() = android.text.StaticLayout.Builder.obtain(nome, 0, nome.length, tv.paint, dpi(ROTULO_CAT))
-            .setIncludePad(false).setBreakStrategy(tv.breakStrategy).setHyphenationFrequency(tv.hyphenationFrequency)
-            .build().lineCount
-        while (sp > 15f && (maior() > dpi(ROTULO_CAT) || linhas() > tv.maxLines)) {
-            sp -= 0.5f; tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp)
-        }
-        tv.ellipsize = TextUtils.TruncateAt.END   // nem no menor tamanho coube: corta com reticências, não some calado
-    }
-
-    // Ícone e nome lado a lado, sem se cobrir: a transparência vai em cada desenho, sem camada fora da tela (saveLayer)
-    // a cada quadro. Mesma correção da HomeCruz (#319); medido na Sala 21/11/2026: aqui o quadro levava p50 32 ms.
-    private fun criarCategoria(p: Prateleira): View = object : LinearLayout(context) {
-        override fun hasOverlappingRendering() = false
-    }.apply {
-        orientation = LinearLayout.VERTICAL
-        gravity = Gravity.CENTER_HORIZONTAL
-        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
-        addView(ImageView(context).apply { setImageDrawable(IconeOuvir(p.icone)) }, LinearLayout.LayoutParams(dpi(CAT), dpi(CAT)))
-        addView(TextView(context).apply {
-            text = p.nome
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, CrossMeasures.FONTE_CATEGORIA)
-            setTextColor(CrossMeasures.COR_CATEGORIA)
-            typeface = fonteForte
-            maxLines = 2
-            includeFontPadding = false
-            gravity = Gravity.CENTER_HORIZONTAL
-            maxWidth = dpi(ROTULO_CAT)
-            setShadowLayer(dp(6f), 0f, 0f, 0x99000000.toInt())
-            caberPalavra(this, p.nome)
-        }, LinearLayout.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply { topMargin = dpi(6) })
-        pivotX = dp(75f); pivotY = dp(CAT / 2f)
-        alpha = 0f; visibility = View.INVISIBLE
-    }
-
-    /** As views da prateleira [j], criadas na 1ª vez que ela aparece (recolhidas no ícone dela, invisíveis). */
-    private fun garantirItens(j: Int): List<ItemView> {
-        val p = prats[j]
-        viewsItem[p.id]?.let { return it }
-        val vs = p.itens.map { item ->
-            criarItem().also { v ->
-                preencher(v, item)
-                addView(v.raiz, indexOfChild(cartao), LayoutParams(dpi(LARGURA_ITEM), dpi(CAPA + SUB_SOBRA + NOME_SOBRA)))
-                if (barra) mola.mover(v.raiz, dp(BARRA_X), dp(BARRA_Y - CAPA / 2f + (j - cat) * BARRA_SALTO), 0f, BARRA_ESCALA, animar = false)
-                else {
-                    val cx = cxPrateleira(j - cat)
-                    mola.mover(v.raiz, dp(cx - CAPA * ESCALA_PEQUENO / 2f), dp(LINHA - CAPA / 2f), 0f, ESCALA_PEQUENO, animar = false)
-                }
-            }
-        }
-        viewsItem[p.id] = vs
-        return vs
-    }
-
-    private fun criarItem(): ItemView {
-        val capa = CapaOuvir(context).apply { fonte(fonteForte) }
-        val nome = TextView(context).apply {
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, CrossMeasures.FONTE_ESCOLHIDO)
-            setTextColor(Estilo.TEXTO)
-            typeface = fonteForte
-            // Até 2 linhas (título de episódio é longo; na HOME o nome cabe em uma). A 2ª empurra os vizinhos de baixo.
-            maxLines = NOME_LINHAS
-            includeFontPadding = false
-            maxWidth = dpi(TEXTO_MAX)
-            setLineSpacing(dp(2f), 1f)
-            setShadowLayer(dp(8f), 0f, 0f, 0x99000000.toInt())
-        }
-        val ponto = View(context).apply { background = GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(Estilo.ACENTO) } }
-        val sub = TextView(context).apply {
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, CrossMeasures.FONTE_SUB)
-            setTextColor(CrossMeasures.COR_SUB)
-            typeface = fonte
-            maxLines = SUB_LINHAS
-            includeFontPadding = false
-            setLineSpacing(dp(3f), 1f)
-            setShadowLayer(dp(6f), 0f, 0f, 0x99000000.toInt())
-        }
-        val linhaNome = LinearLayout(context).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.TOP
-            // o ponto fica na altura da 1ª linha do nome (com duas linhas, não desce para o meio)
-            addView(ponto, LinearLayout.LayoutParams(dpi(PONTO), dpi(PONTO)).apply { marginEnd = dpi(10); topMargin = dpi(14) })
-            addView(nome, LinearLayout.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT))
-        }
-        val textos = LinearLayout(context).apply {
-            orientation = LinearLayout.VERTICAL
-            gravity = Gravity.TOP
-            setPaddingRelative(0, dpi(CrossMeasures.TEXTO_TOPO), 0, 0)
-            addView(linhaNome, LinearLayout.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT))
-            addView(sub, LinearLayout.LayoutParams(dpi(TEXTO_MAX), LayoutParams.WRAP_CONTENT).apply { topMargin = dpi(8); marginStart = dpi(PONTO + 10) })
-        }
-        // Os vizinhos ficam meio transparentes (ALFA_COLUNA): com o padrão (hasOverlappingRendering = true) cada um vira
-        // uma camada fora da tela (saveLayer do tamanho do item) em TODO quadro, mesmo parado. Capa e textos não se
-        // cobrem, então aplicar a transparência em cada desenho dá o mesmo resultado (igual à HomeCruz, #319).
-        val raiz = object : LinearLayout(context) {
-            override fun hasOverlappingRendering() = false
-        }.apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.TOP
-            clipChildren = false
-            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
-            addView(capa, LinearLayout.LayoutParams(dpi(CAPA), dpi(CAPA)))
-            addView(textos, LinearLayout.LayoutParams(LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT).apply { marginStart = dpi(20) })
-            if (barra) textos.visibility = View.GONE   // na Barra o texto do item fica no bloco acima da fileira
-            pivotX = 0f; pivotY = dp(CAPA / 2f)
-            visibility = View.INVISIBLE
-            alpha = 0f
-        }
-        return ItemView(raiz, capa, nome, sub, ponto).also { iv ->
-            // O texto mudou de tamanho (outra rádio, outra língua): a coluna se rearruma com as linhas novas.
-            sub.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
-                val n = sub.lineCount.coerceIn(1, SUB_LINHAS)
-                if (n != iv.linhas) { iv.linhas = n; post { posicionar(animar = true) } }
-            }
-            nome.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
-                val n = nome.lineCount.coerceIn(1, NOME_LINHAS)
-                if (n != iv.linhasNome) { iv.linhasNome = n; post { posicionar(animar = true) } }
-            }
-        }
-    }
-
-    private fun preencher(v: ItemView, item: Item) {
-        v.item = item
-        val nome = caber(item.nome, v.nome, dpi(TEXTO_MAX - PONTO - 10), NOME_LINHAS)
-        if (v.nome.text.toString() != nome) v.nome.text = nome
-        val sub = caber(item.sub, v.sub, dpi(TEXTO_MAX), SUB_LINHAS)
-        if (v.sub.text.toString() != sub) v.sub.text = sub
-        v.sub.visibility = if (item.sub.isEmpty()) View.GONE else View.VISIBLE
-        val tipo = item.icone
-        if (tipo == null) { if (v.capa.icone != null) v.capa.icone = null }
-        else if ((v.capa.icone as? IconeOuvir)?.tipo != tipo) v.capa.icone = IconeOuvir(tipo)
-        v.capa.cor = item.cor
-        v.capa.monograma = item.monograma
-        v.capa.cobrir = item.cobrir
-        v.capa.progresso = item.progresso
-        item.imagem?.let { v.capa.mostrar(it) }
-        v.capa.invalidateOutline()
-    }
-
-    private fun cxPrateleira(k: Int): Float = when {
-        k == 0 -> COLUNA
-        k < 0 -> CAT_ESQUERDA + (k + 1) * PASSO_CATS
-        else -> CAT_DIREITA + (k - 1) * PASSO_CATS
-    }
-
-    private fun onda(distancia: Int) = minOf(distancia * ONDA_MS, ONDA_MAX_MS)
-
-    /** Põe cada view no lugar do estado atual (animado ou de uma vez). */
-    private fun posicionar(animar: Boolean) {
-        if (barra) { posicionarBarra(animar); return }
-        val focada = hasFocus() || isFocused
-        val semMovimento = MolaViews.semAnimacao(this)
-        val p = prats.getOrNull(cat)
-        rotulo.text = p?.nome?.replace("\n", " · ").orEmpty()   // régua 22/11/2026: sem maiúsculas   // nome em 2 linhas ("Sua turma\n0 online") vira uma linha no título
-        posicao.text = p?.takeIf { it.itens.size > 1 }?.let { context.getString(R.string.cruz_posicao, indiceSel(it) + 1, it.itens.size) }.orEmpty()
-        // Sem item acima do escolhido, o nome da prateleira desce para junto dele (pente fino 19/11/2026: ficava um vão
-        // grande entre "RECENTES" e o 1º item). Com item acima, volta ao lugar de sempre, acima do vizinho.
-        val semCima = p == null || indiceSel(p) == 0
-        // Ritmos novos (teste 100%, 24/11/2026): ROTULO_Y caía em cima do vizinho de cima ("Jogados por último" sobre
-        // "Play Games"). Igual à tela inicial (HomeCruz.posicionarRotulo): lugar FIXO, 12 dp acima do lugar do vizinho.
-        val yRotulo = if (CrossRhythm.atual == CrossRhythm.BEFORE) dp(if (semCima) LINHA - CAPA / 2f - ROTULO_VAO else ROTULO_Y)
-            else dp(LINHA - VAO_CIMA - CAPA * ESCALA_PEQUENO / 2f - CrossMeasures.ROTULO_VAO) - (if (cabecalho.height > 0) cabecalho.height.toFloat() else dp(30f))
-        mola.mover(cabecalho, dp(COLUNA - CAPA / 2f), yRotulo, 1f, 1f, animar, amortece = amortece)
-        mostrarCartao(animar)
-        for ((j, v) in viewsCat.withIndex()) {
-            val k = j - cat
-            val cx = cxPrateleira(k)
-            val visivel = k != 0 && cx > 30f && cx < TELA_L - 40f
-            mola.mover(v, dp(cx - 75f), dp(LINHA - CAT / 2f), if (visivel) 1f else 0f, 1f, animar, onda(kotlin.math.abs(k)), amortece = amortece)
-            // Vizinhos parados (Paulo, 30/11/2026, "a+b"): só o ícone em foco faz o gesto, e descansa 30 s entre um e outro.
-            // Antes os 4 vizinhos mais próximos também animavam, em revezamento: Rádio parada redesenhava ~22 vezes/s.
-            ((v as? ViewGroup)?.getChildAt(0) as? ImageView)?.drawable.let { it as? IconeOuvir }?.animar(false)
-        }
-        if (p != null) garantirItens(cat)
-        for ((j, pr) in prats.withIndex()) {
-            val lista = viewsItem[pr.id] ?: continue
-            val k = j - cat
-            val s = indiceSel(pr)
-            val extra = lista.getOrNull(s)?.takeIf { k == 0 }?.let {
-                val sub = if (it.sub.visibility == View.VISIBLE) (it.linhas - 1).coerceAtLeast(0) * it.sub.lineHeight else 0
-                (sub + (it.linhasNome - 1).coerceAtLeast(0) * it.nome.lineHeight) / dm.density
-            } ?: 0f
-            for ((i, iv) in lista.withIndex()) {
-                val rel = i - s
-                val ic = iv.capa.icone as? IconeOuvir
-                if (k != 0) {
-                    // prateleira fora de foco: os itens se recolhem no ícone dela e somem
-                    val cx = cxPrateleira(k)
-                    esconder(iv, dp(cx - CAPA * ESCALA_PEQUENO / 2f), dp(LINHA - CAPA / 2f), animar, onda(kotlin.math.abs(rel)))
-                    ic?.animar(false)
-                    continue
-                }
-                val cy = when {
-                    rel == 0 -> LINHA
-                    rel < 0 -> LINHA - VAO_CIMA + (rel + 1) * PASSO_COLUNA
-                    else -> LINHA + VAO_ESCOLHIDO + extra + (rel - 1) * PASSO_COLUNA
-                }
-                val alfa = if (rel == 0) (if (focada) 1f else CrossMeasures.ALFA_ESCOLHIDO_FORA) else ALFA_COLUNA[rel] ?: 0f
-                val escala = if (rel == 0) 1f else ESCALA_PEQUENO
-                val x = if (rel == 0) COLUNA - CAPA / 2f else COLUNA - CAPA * ESCALA_PEQUENO / 2f
-                if (alfa == 0f) { esconder(iv, dp(x), dp(cy - CAPA / 2f), animar, onda(kotlin.math.abs(rel)), escala); ic?.animar(false); continue }
-                mola.mover(iv.raiz, dp(x), dp(cy - CAPA / 2f), alfa, escala, animar, onda(kotlin.math.abs(rel)), amortece = amortece)
-                iv.ponto.alpha = if (rel == 0 && focada) 1f else 0f
-                iv.sub.alpha = if (rel == 0) 1f else 0f
-                ic?.animar(rel == 0 && focada && !semMovimento)
-                // a capa só é baixada quando o item aparece (uma lista de 60 rádios não baixa 60 logos de uma vez)
-                iv.item?.let { if (it.icone == null && it.imagem == null) iv.capa.carregar(it.capa) }
-            }
-        }
-    }
-
-    /**
-     * Jeito Barra: o escolhido no começo da fileira, em tamanho cheio; os seguintes menores à direita; os de antes saem
-     * pela esquerda. As outras prateleiras ficam guardadas acima/abaixo, invisíveis, e entram deslizando no ▲ ▼.
-     */
-    private fun posicionarBarra(animar: Boolean) {
-        val focada = hasFocus() || isFocused
-        val semMovimento = MolaViews.semAnimacao(this)
-        val p = prats.getOrNull(cat)
-        mostrarCartao(animar)
-        for (v in viewsCat) { v.alpha = 0f; v.visibility = View.INVISIBLE }
-        if (p != null) garantirItens(cat)
-        val atual = itemAtual()
-        barraGrupo?.text = p?.nome?.replace("\n", " · ").orEmpty()
-        barraNome?.text = atual?.nome?.replace("\n", " ").orEmpty()
-        barraSub?.let { t ->
-            val sub = atual?.sub?.replace("\n", " ·\u00A0").orEmpty()
-            t.text = sub; t.visibility = if (sub.isEmpty()) View.GONE else View.VISIBLE
-        }
-        barraBloco?.alpha = if (focada) 1f else CrossMeasures.ALFA_ESCOLHIDO_FORA
-        val passo = CAPA * BARRA_ESCALA + BARRA_VAO
-        for ((j, pr) in prats.withIndex()) {
-            val lista = viewsItem[pr.id] ?: continue
-            val k = j - cat
-            val s = indiceSel(pr)
-            for ((i, iv) in lista.withIndex()) {
-                val rel = i - s
-                val ic = iv.capa.icone as? IconeOuvir
-                val x = when {
-                    rel == 0 -> BARRA_X
-                    rel > 0 -> BARRA_X + CAPA + BARRA_VAO + (rel - 1) * passo
-                    else -> BARRA_X + rel * passo
-                }
-                val y = BARRA_Y - CAPA / 2f + k * BARRA_SALTO
-                val escala = if (rel == 0) 1f else BARRA_ESCALA
-                val visivel = k == 0 && rel >= 0 && x < TELA_L
-                if (!visivel) { esconder(iv, dp(x), dp(y), animar, onda(kotlin.math.abs(rel)), escala); ic?.animar(false); continue }
-                val alfa = if (rel == 0) (if (focada) 1f else CrossMeasures.ALFA_ESCOLHIDO_FORA) else BARRA_ALFA
-                mola.mover(iv.raiz, dp(x), dp(y), alfa, escala, animar, onda(rel), amortece = amortece)
-                iv.ponto.alpha = 0f
-                ic?.animar(rel == 0 && focada && !semMovimento)
-                iv.item?.let { if (it.icone == null && it.imagem == null) iv.capa.carregar(it.capa) }
-            }
-        }
-    }
-
-    /** Item que não aparece: anda até o lugar dele invisível e, já invisível, sai do layout (GONE: não mede nem desenha). */
-    private fun esconder(iv: ItemView, x: Float, y: Float, animar: Boolean, atraso: Long, escala: Float = ESCALA_PEQUENO) {
-        val r = iv.raiz
-        if (r.visibility == View.GONE) return
-        if (r.visibility == View.INVISIBLE && r.alpha == 0f) { r.visibility = View.GONE; return }
-        mola.mover(r, x, y, 0f, escala, animar, atraso, amortece = amortece)
-    }
+    // Como cada prateleira e cada item são feitos e preenchidos fica em CruzOuvirViews.kt; onde cada um fica
+    // (posicionar, jeito Barra, recolher) em CruzOuvirLayout.kt.
 
     override fun onDetachedFromWindow() {
         super.onDetachedFromWindow()

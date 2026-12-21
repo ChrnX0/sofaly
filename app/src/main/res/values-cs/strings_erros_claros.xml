@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Motivos de erro em frase simples para a TV (09/12/2026). -->
+<resources>
+    <string name="em_chave_api">Klíč API obsahuje jen písmena a číslice (16 až 64)</string>
+    <string name="em_falta_login">Chybí uživatelské jméno nebo heslo</string>
+    <string name="em_max_reservas">Nejvýše 3 záložní servery</string>
+    <string name="em_link_http">Odkaz musí začínat http:// nebo https://</string>
+    <string name="em_servidor_invalido">Tato adresa serveru není platná</string>
+    <string name="em_conta_sumiu">Tento účet už neexistuje</string>
+    <string name="em_mesmo_endereco">To už je aktuální adresa</string>
+    <string name="em_aceite_termos">Před přidáním přijměte podmínky seznamů v televizi</string>
+    <string name="em_limite_contas">Už máte 8 účtů. Nejdřív jeden smažte</string>
+    <string name="em_cidade_invalida">Zadejte platný název města</string>
+    <string name="em_cidade_nao_achada">Město nenalezeno</string>
+    <string name="em_cep_invalido">Neplatné CEP: má 8 číslic</string>
+    <string name="em_numero_invalido">Toto číslo není platné</string>
+    <string name="em_cep_nao_achado">CEP nenalezeno (nebo chybí internet)</string>
+    <string name="em_endereco_nao_achado">Tuto adresu se na mapě nepodařilo najít</string>
+    <string name="pn_adb_ocupado">Spojení je obsazené. Zkuste to znovu</string>
+    <string name="tn_login">Přihlášení k Tailscale se nezdařilo. Zkontrolujte internet a zkuste to znovu</string>
+    <string name="tn_funnel">Zapněte HTTPS a Funnel v konzoli Tailscale a zkuste to znovu</string>
+    <string name="tn_generico">Vzdálený přístup se nespustil. Zkuste to za chvíli znovu</string>
+</resources>

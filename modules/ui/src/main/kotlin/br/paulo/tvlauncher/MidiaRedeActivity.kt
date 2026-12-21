@@ -1,25 +1,18 @@
 package br.paulo.tvlauncher
 
 import br.paulo.tvlauncher.resources.R
-import br.paulo.tvlauncher.backup.folder
 import android.app.Activity
-import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Color
-import android.net.wifi.WifiManager
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import android.text.InputType
 import android.view.Gravity
 import android.view.KeyEvent
 import android.view.View
 import android.view.ViewGroup
-import android.view.inputmethod.EditorInfo
 import android.widget.AdapterView
 import android.widget.BaseAdapter
-import android.widget.EditText
-import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -31,37 +24,20 @@ import br.paulo.tvlauncher.input.SegurarOk
 import br.paulo.tvlauncher.network.Descoberta
 import br.paulo.tvlauncher.network.FilaRede
 import br.paulo.tvlauncher.panel.FotosRede
-import br.paulo.tvlauncher.panel.PainelArquivos
-import br.paulo.tvlauncher.panel.PastaLocal
-import br.paulo.tvlauncher.panel.Pastas
 import br.paulo.tvlauncher.panel.Upnp
-import br.paulo.tvlauncher.panel.WebDav
 import br.paulo.tvlauncher.player.CatalogoPasta
 import br.paulo.tvlauncher.player.ContaMidia
 import br.paulo.tvlauncher.player.Conforto
 import br.paulo.tvlauncher.player.FimDoVideo
 import br.paulo.tvlauncher.player.FontesMidia
 import br.paulo.tvlauncher.player.Idioma
-import br.paulo.tvlauncher.player.InfoExternaCache
 import br.paulo.tvlauncher.player.Jellyfin
 import br.paulo.tvlauncher.player.MidiaArmazem
+import br.paulo.tvlauncher.player.NetworkMediaFetch
 import br.paulo.tvlauncher.player.Plex
-import br.paulo.tvlauncher.settings.SettingsHost
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
-import br.paulo.tvlauncher.image.Images
-import br.paulo.tvlauncher.image.SampleSize
 import br.paulo.tvlauncher.player.aparelho
-import br.paulo.tvlauncher.player.formularioArquivos
-import br.paulo.tvlauncher.player.formularioJellyfin
-import br.paulo.tvlauncher.player.formularioLink
-import br.paulo.tvlauncher.player.formularioSmb
-import br.paulo.tvlauncher.player.formularioWebDav
-import br.paulo.tvlauncher.player.loginBox
-import br.paulo.tvlauncher.player.loginDrive
-import br.paulo.tvlauncher.player.loginDropbox
-import br.paulo.tvlauncher.player.loginOneDrive
-import br.paulo.tvlauncher.player.loginPlex
 
 /**
  * Mídias da rede (card "Na rede" da HOME). 07/11/2026: DLNA, pasta compartilhada e Jellyfin. 10/11/2026: Plex (login
@@ -91,36 +67,36 @@ class MidiaRedeActivity : Activity() {
         /** Pendrive ou disco USB ligado na TV (14/11/2026). */
         class Local(val raiz: java.io.File) : Origem()
     }
-    private enum class Acao { PLEX, JELLYFIN, EMBY, SMB, WEBDAV, ARQUIVOS, ONEDRIVE, DROPBOX, BOX, GDRIVE, LINK, PROCURAR }
+    internal enum class Acao { PLEX, JELLYFIN, EMBY, SMB, WEBDAV, ARQUIVOS, ONEDRIVE, DROPBOX, BOX, GDRIVE, LINK, PROCURAR }
     /** Um pendrive/disco montado agora: aparece sozinho na raiz, sem cadastrar. */
-    private class Volume(val nome: String, val raiz: java.io.File)
+    internal class Volume(val nome: String, val raiz: java.io.File)
     /** "Usar estas fotos no protetor" (ideia 27): a pasta aberta agora, de uma conta SMB ou WebDAV. */
-    private class FotosNoProtetor(val origem: FotosRede.Origem, val quantas: Int)
+    internal class FotosNoProtetor(val origem: FotosRede.Origem, val quantas: Int)
     /** "Buscar" na raiz de um Jellyfin, Emby ou Plex (ideia 29). */
-    private class Buscar(val origem: Origem)
+    internal class Buscar(val origem: Origem)
     /** Elevação 8.2: a linha que liga/desliga pôster e sinopse do TMDB para os vídeos das pastas. */
-    private object LigarCatalogo
+    internal object LigarCatalogo
     /** Ficha de um vídeo de pasta achada no TMDB (null no mapa = procurou e não achou). */
-    private class FichaPasta(val titulo: String, val texto: String, val poster: String)
+    internal class FichaPasta(val titulo: String, val texto: String, val poster: String)
 
     /** O que a lista mostra: um nome de grupo (não focável) ou uma linha. */
     private class Secao(val nome: String)
-    private class Linha(val icone: IconeMidia.Tipo, val titulo: String, val sub: String?, val valor: String?, val alvo: Any)
+    internal class Linha(val icone: IconeMidia.Tipo, val titulo: String, val sub: String?, val valor: String?, val alvo: Any)
 
     /** Um nível da navegação: o que está na lista e onde o foco estava (para voltar no mesmo lugar). */
-    private class Nivel(val titulo: String, val origem: Origem?, val itens: List<Any>, var foco: Int = -1,
+    internal class Nivel(val titulo: String, val origem: Origem?, val itens: List<Any>, var foco: Int = -1,
                         /** Elevação 8.2: o que o leitor de nomes entendeu de cada vídeo deste nível. */
                         val lidos: Map<Upnp.Entrada, LeitorNomes.Lido> = emptyMap())
 
     internal val tela = Handler(Looper.getMainLooper())
     internal val rede = Executors.newSingleThreadExecutor()
-    private val pilha = ArrayList<Nivel>()
-    private var ocupado = false
-    private var procurando = false
-    private var dlna: List<Upnp.Servidor> = emptyList()
-    private var jellyAchados: List<Jellyfin.Achado> = emptyList()
-    private var plexAchados: List<Plex.Achado> = emptyList()
-    private var maquinas: List<Descoberta.Maquina> = emptyList()
+    internal val pilha = ArrayList<Nivel>()
+    internal var ocupado = false
+    internal var procurando = false
+    internal var dlna: List<Upnp.Servidor> = emptyList()
+    internal var jellyAchados: List<Jellyfin.Achado> = emptyList()
+    internal var plexAchados: List<Plex.Achado> = emptyList()
+    internal var maquinas: List<Descoberta.Maquina> = emptyList()
     private val segurar = SegurarOk()
     /** Login do Plex em andamento: virar true cancela a espera pelo código. */
     internal var cancelarPlex: AtomicBoolean? = null
@@ -128,30 +104,30 @@ class MidiaRedeActivity : Activity() {
     private lateinit var quadro: ListWithSheet   // lista + ficha + camada dos painéis (ListWithSheet, igual nos Addons)
     private val trilha get() = quadro.trilha
     private val titulo get() = quadro.titulo
-    private val aviso get() = quadro.aviso
-    private val lista get() = quadro.lista
+    internal val aviso get() = quadro.aviso
+    internal val lista get() = quadro.lista
     private val dicas get() = quadro.dicas
-    private lateinit var foto: ImageView
-    private val camada get() = quadro.camada   // painéis (formulários, confirmação, código do Plex)
+    internal lateinit var foto: ImageView
+    internal val camada get() = quadro.camada   // painéis (formulários, confirmação, código do Plex)
 
     // ---- ideia 29: ficha ao lado da lista (pôster + sinopse) e a pasta que emenda o próximo arquivo
-    private val ficha get() = quadro.ficha
-    private val fichaCapa get() = quadro.fichaCapa
-    private val fichaTitulo get() = quadro.fichaTitulo
-    private val fichaTexto get() = quadro.fichaTexto
-    private val capas = Executors.newSingleThreadExecutor()
+    internal val ficha get() = quadro.ficha
+    internal val fichaCapa get() = quadro.fichaCapa
+    internal val fichaTitulo get() = quadro.fichaTitulo
+    internal val fichaTexto get() = quadro.fichaTexto
+    internal val capas = Executors.newSingleThreadExecutor()
     // Pôsteres na memória única de imagens do processo (ImageCache, medida em bytes; refatoração G 02/12/2026). Antes um
     // cache próprio de 12 MB que se somava aos 20 do PlayerLogos no mesmo processo.
-    private fun capaGuardada(chave: String): Bitmap? = br.paulo.tvlauncher.image.ImageCache.get("network-cover|$chave")
-    private fun guardarCapa(chave: String, bmp: Bitmap) = br.paulo.tvlauncher.image.ImageCache.put("network-cover|$chave", bmp)
-    private var capaPedida: String? = null
-    private val fichasPasta = HashMap<String, FichaPasta?>()
+    internal fun capaGuardada(chave: String): Bitmap? = br.paulo.tvlauncher.image.ImageCache.get("network-cover|$chave")
+    internal fun guardarCapa(chave: String, bmp: Bitmap) = br.paulo.tvlauncher.image.ImageCache.put("network-cover|$chave", bmp)
+    internal var capaPedida: String? = null
+    internal val fichasPasta = HashMap<String, FichaPasta?>()
     /** O que está tocando a partir desta tela: posição na lista do nível e o tipo (vídeo ou música). */
-    private var tocandoPos = -1
-    private var tocandoTipo: Upnp.Tipo? = null
-    private var tocandoNivel: Nivel? = null
+    internal var tocandoPos = -1
+    internal var tocandoTipo: Upnp.Tipo? = null
+    internal var tocandoNivel: Nivel? = null
     private var seguidos = 0
-    private var contando: Runnable? = null
+    internal var contando: Runnable? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -263,8 +239,9 @@ class MidiaRedeActivity : Activity() {
         pilha[0] = Nivel(velho.titulo, null, itens, if (novo >= 0) novo else velho.foco)
         val resumo = when {
             procurando -> getString(R.string.rede_procurando)
-            contas.isEmpty() && novos.isEmpty() && volumes.isEmpty() -> getString(R.string.rede_nenhum)
-            else -> (contas.size + novos.size + volumes.size).let { resources.getQuantityString(R.plurals.rede_resumo, it, it) }
+            // O pendrive ligado na TV não é servidor: não entra na conta (aparece na seção "Ligado na TV"). #1594
+            contas.isEmpty() && novos.isEmpty() -> getString(R.string.rede_nenhum)
+            else -> (contas.size + novos.size).let { resources.getQuantityString(R.plurals.rede_resumo, it, it) }
         }
         if (pilha.size == 1) desenhar(texto ?: resumo)
     }
@@ -290,114 +267,9 @@ class MidiaRedeActivity : Activity() {
         return Linha(icone, c.nome, sub, null, c)
     }
 
-    private fun procurar() {
-        if (procurando) return
-        procurando = true
-        if (pilha.size == 1) desenharRaiz()
-        Fundo.rodar("midia-procurar") {
-            // O Android descarta pacotes de grupo (multicast) no Wi-Fi para poupar bateria: o "lock" libera enquanto procura.
-            // as?: aparelho só com cabo não tem WifiManager (caça 02/12); aí a busca segue sem a trava.
-            val wifi = applicationContext.getSystemService(Context.WIFI_SERVICE) as? WifiManager
-            val trava = wifi?.createMulticastLock("tvlauncher-midia")?.apply { setReferenceCounted(false) }
-            runCatching { trava?.acquire() }
-            var d: List<Upnp.Servidor> = emptyList(); var j: List<Jellyfin.Achado> = emptyList()
-            var p: List<Plex.Achado> = emptyList(); var m: List<Descoberta.Maquina> = emptyList()
-            // Os quatro jeitos de achar ao mesmo tempo: a busca inteira leva o tempo do mais lento (~3 s), não a soma.
-            Fundo.juntos(9000,
-                { d = Upnp.procurar().mapNotNull { Upnp.ficha(it) }.distinctBy { it.pastas }.sortedBy { it.nome.lowercase() } },
-                { j = Jellyfin.procurarTodos() },
-                { p = Plex.procurar() },
-                { m = Descoberta.pastas(applicationContext) },
-            )
-            runCatching { trava?.release() }
-            tela.post {
-                procurando = false
-                if (isDestroyed) return@post
-                // O Plex também responde ao DLNA quando o "DLNA" dele está ligado: aí ele aparece uma vez só, como Plex.
-                dlna = d.filter { s -> p.none { s.pastas.contains(it.endereco.substringAfter("://").substringBefore(':')) && s.nome.contains("Plex", true) } }
-                jellyAchados = j; plexAchados = p; maquinas = m
-                desenharRaiz()
-            }
-        }
-    }
-
     // ---------------------------------------------------------------- navegar
 
-    internal fun entrar(origem: Origem, id: String, nome: String) {
-        if (ocupado) return
-        ocupado = true
-        aviso.text = getString(R.string.rede_abrindo)
-        val pastas = pilha.drop(2).map { it.titulo } + nome   // lido aqui (thread da tela); o resto vai para a rede
-        rede.execute {
-            val r = runCatching {
-                when (origem) {
-                    is Origem.Dlna -> Upnp.navegar(origem.s, id)
-                    is Origem.Pasta -> Pastas.listar(origem.c, id)
-                    is Origem.Local -> listarLocal(origem.raiz, id)
-                    is Origem.Jelly -> Jellyfin.listar(origem.c, id, aparelho())
-                    is Origem.PlexO -> Plex.listar(origem.c, id, aparelho())
-                    is Origem.Dav -> WebDav.listar(origem.c, id)
-                    is Origem.Link -> FontesMidia.listarLink(origem.c)
-                }
-            }
-            // Rodada 15: ler os nomes e ordenar FORA da thread da tela (pasta DLNA com milhares de vídeos dava ANR).
-            // Elevação 8.2: vídeos de pasta (não Jellyfin/Plex, que já têm ficha) ganham título, temporada e episódio.
-            val lidos = r.getOrNull()?.takeUnless { origem is Origem.Jelly || origem is Origem.PlexO }
-                ?.filter { !it.pasta && it.tipo == Upnp.Tipo.VIDEO }
-                ?.mapNotNull { e -> LeitorNomes.ler(e.titulo, pastas).takeIf { CatalogoPasta.leuAlgo(e.titulo, it) }?.let { e to it } }?.toMap()
-                ?: emptyMap()
-            val ordem = r.getOrNull()?.let { if (lidos.isEmpty()) it else CatalogoPasta.ordenar(it, { e -> e.pasta }, { e -> lidos[e] }) }
-            tela.post {
-                ocupado = false
-                if (isDestroyed) return@post
-                val entradas = r.getOrNull()
-                if (entradas == null || ordem == null) { aviso.text = erroLegivel(r.exceptionOrNull()); return@post }
-                pilha.last().foco = lista.selectedItemPosition
-                val buscar = if (id == "" && (origem is Origem.Jelly || origem is Origem.PlexO))
-                    listOf(Linha(IconeMidia.Tipo.LUPA, getString(R.string.rede_buscar), null, null, Buscar(origem))) else emptyList()
-                val catalogo = if (lidos.isNotEmpty() && InfoExternaCache.temFicha()) listOf(linhaCatalogo()) else emptyList()
-                pilha += Nivel(nome, origem, buscar + catalogo + linhaFotos(origem, id, nome, entradas) + ordem.map { linhaEntrada(it, lidos[it]) }, lidos = lidos)
-                anotarNaBiblioteca(origem, entradas, lidos)
-                desenhar(if (entradas.isEmpty()) getString(R.string.rede_vazia) else resources.getQuantityString(R.plurals.rede_itens, entradas.size, entradas.size))
-            }
-        }
-    }
-
-    /**
-     * Pasta com fotos de um PC/NAS (SMB) ou Nextcloud (WebDAV): a 1ª linha põe essas fotos no protetor de tela, ou tira,
-     * se já for a pasta escolhida. As fotos são copiadas para a TV (FotosRede.kt), então o protetor não depende do PC.
-     */
-    private fun linhaFotos(origem: Origem, id: String, nome: String, entradas: List<Upnp.Entrada>): List<Linha> {
-        val (conta, tipo) = when (origem) {
-            is Origem.Pasta -> if (origem.c.tipo in FotosRede.TIPOS_ACEITOS) origem.c.id to origem.c.tipo else return emptyList()
-            is Origem.Dav -> origem.c.id to ContaMidia.WEBDAV
-            else -> return emptyList()
-        }
-        val n = FotosRede.fotosDa(entradas).size
-        if (n == 0) return emptyList()
-        return listOf(linhaFotos(FotosNoProtetor(FotosRede.Origem(conta, tipo, id, nome), n)))
-    }
-
-    private fun linhaFotos(f: FotosNoProtetor): Linha {
-        val usando = FotosRede.origem(this)?.let { it.conta == f.origem.conta && it.caminho == f.origem.caminho } == true
-        return Linha(IconeMidia.Tipo.FOTO, getString(if (usando) R.string.rede_fotos_parar else R.string.rede_fotos_usar),
-            resources.getQuantityString(R.plurals.rede_fotos_sub, f.quantas, f.quantas), null, f)
-    }
-
-    private fun alternarFotos(pos: Int, f: FotosNoProtetor) {
-        val usando = FotosRede.origem(this)?.let { it.conta == f.origem.conta && it.caminho == f.origem.caminho } == true
-        FotosRede.escolher(this, if (usando) null else f.origem)
-        // "Usar estas fotos no protetor" (teste 100%, 24/11/2026): o protetor só mostra fotos com o Fundo do protetor em
-        // "Fotos e vídeos passando"; sem isto a escolha ficava guardada e a tela continuava igual.
-        if (!usando) br.paulo.tvlauncher.screensaver.SleepingHome.setBackground(this, br.paulo.tvlauncher.screensaver.SleepingHome.BG_PHOTOS)
-        val nivel = pilha.lastOrNull() ?: return
-        pilha[pilha.lastIndex] = Nivel(nivel.titulo, nivel.origem, nivel.itens.toMutableList().also { it[pos] = linhaFotos(f) }, pos, nivel.lidos)
-        // Com a home que só escurece (o padrão) o descanso não abre na HOME e as fotos não apareciam ali, mas a tela dizia
-        // que estavam em uso (caça 03/12/2026; o painel já avisava, PanelScreensaver.homeEscurece). Pergunta se troca o
-        // modo: a escolha é da casa, nada muda sozinho.
-        if (!usando && SettingsHost.homeDims(this)) { perguntarModoDasFotos(); return }
-        desenhar(getString(if (usando) R.string.rede_fotos_paradas else R.string.rede_fotos_usando))
-    }
+    // Procurar na rede, entrar numa pasta, buscar e abrir o item com OK: MidiaRedeNavegar.kt.
 
     /**
      * O OK na linha "Usar estas fotos" de uma pasta aberta, sem passar pela rede: o teste de comportamento da pergunta
@@ -410,193 +282,14 @@ class MidiaRedeActivity : Activity() {
         alternarFotos(0, f)
     }
 
-    /** As fotos foram escolhidas com a home em "vai escurecendo": trocar para o descanso de tela ou manter (e dizer onde aparecem). */
-    private fun perguntarModoDasFotos() {
-        val modo = getString(R.string.sh_modo); val escurecer = getString(R.string.sh_modo_escurecer); val descanso = getString(R.string.sh_modo_descanso)
-        Estilo.lista(this, getString(R.string.net_photos_dim_title),
-            listOf(getString(R.string.net_photos_dim_switch, descanso), getString(R.string.net_photos_dim_keep, escurecer)),
-            rodape = getString(R.string.net_photos_dim_text, modo, escurecer, descanso),
-            // Manter ou VOLTAR: as fotos ficam escolhidas e a tela diz onde elas aparecem.
-            aoFechar = { if (!isDestroyed && SettingsHost.homeDims(this)) desenhar(getString(R.string.net_photos_dim_kept)) }) { i ->
-            if (i == 0) { SettingsHost.setHomeDims(this, false); desenhar(getString(R.string.rede_fotos_usando)) }
-        }
-    }
+    // Fotos no protetor de tela: MidiaRedeFotos.kt.
 
-    // ---------------------------------------------------------------- elevação 7.1: biblioteca única
-
-    /**
-     * Os vídeos vistos aqui entram no índice da busca única (só na TV): título, ano, qualidade e o endereço do arquivo
-     * quando ele não leva senha nem chave (BibliotecaIndice.enderecoGuardavel). Jellyfin/Plex/Emby entram sem endereço:
-     * a busca abre a procura no servidor.
-     */
-    private fun anotarNaBiblioteca(origem: Origem, entradas: List<Upnp.Entrada>, lidos: Map<Upnp.Entrada, LeitorNomes.Lido>) {
-        val (tipo, onde) = when (origem) {
-            is Origem.Pasta -> (if (origem.c.tipo in setOf(ContaMidia.ONEDRIVE, ContaMidia.DROPBOX, ContaMidia.BOX, ContaMidia.GDRIVE))
-                BibliotecaUnica.Origem.NUVEM else BibliotecaUnica.Origem.PASTA) to origem.c.nome
-            is Origem.Local -> BibliotecaUnica.Origem.PASTA to origem.raiz.name
-            is Origem.Dav -> BibliotecaUnica.Origem.NUVEM to origem.c.nome
-            is Origem.Dlna -> BibliotecaUnica.Origem.SERVIDOR to origem.s.nome
-            is Origem.Jelly -> BibliotecaUnica.Origem.SERVIDOR to origem.c.nome
-            is Origem.PlexO -> BibliotecaUnica.Origem.SERVIDOR to origem.c.nome
-            is Origem.Link -> return
-        }
-        val servidor = origem is Origem.Jelly || origem is Origem.PlexO
-        val app = applicationContext
-        if (capas.isShutdown) return
-        capas.execute {   // a leitura dos nomes que faltam também sai da thread da tela (rodada 15)
-        val fontes = entradas.filter { !it.pasta && it.tipo == Upnp.Tipo.VIDEO }.mapNotNull { e ->
-            val l = lidos[e] ?: LeitorNomes.ler(e.titulo).takeIf { it.nome.isNotBlank() && !it.extra } ?: return@mapNotNull null
-            BibliotecaUnica.Fonte(tipo, onde, l.nome, l.ano, l.serie, qualidade = BibliotecaUnica.qualidadeDoNome(e.titulo),
-                versao = Idioma.versao(e.titulo, ""), abrir = if (servidor || l.serie) "" else e.url.orEmpty())
-        }.distinctBy { listOf(it.titulo, it.serie, it.abrir) }   // série: uma linha por série (cada episódio não vira título)
-        if (fontes.isNotEmpty()) BibliotecaIndice.anotar(app, fontes)
-        }
-    }
-
-    // ---------------------------------------------------------------- elevação 8.2: a pasta vira catálogo
-
-    private fun linhaCatalogo(): Linha = Linha(IconeMidia.Tipo.VIDEO, getString(R.string.elv_cat_titulo), getString(R.string.elv_cat_explica),
-        getString(if (CatalogoPasta.ligado(this)) R.string.elv_cat_ligado else R.string.elv_cat_desligado), LigarCatalogo)
-
-    private fun alternarCatalogo(pos: Int) {
-        CatalogoPasta.definir(this, !CatalogoPasta.ligado(this))
-        val nivel = pilha.lastOrNull() ?: return
-        pilha[pilha.lastIndex] = Nivel(nivel.titulo, nivel.origem, nivel.itens.toMutableList().also { it[pos] = linhaCatalogo() }, pos, nivel.lidos)
-        desenhar(aviso.text.toString())
-    }
-
-    /** "Breaking Bad · T2 E5", "Frieren · Episódio 7", "Duna (2021)". */
-    private fun rotulo(l: LeitorNomes.Lido): String = when {
-        l.temporada != null && l.episodio != null -> getString(R.string.elv_cat_ep, l.nome, l.temporada, l.episodio) +
-            (if (l.episodios.size > 1) "–" + l.episodios.last() else "")
-        l.episodio != null -> getString(R.string.elv_cat_so_ep, l.nome, l.episodio)
-        l.temporada != null -> getString(R.string.elv_cat_temporada, l.nome, l.temporada)
-        l.data != null -> "${l.nome} · ${l.data}"
-        l.ano != null -> getString(R.string.elv_cat_filme_ano, l.nome, l.ano)
-        else -> l.nome
-    }
-
-    /** Ficha de um vídeo de pasta: pôster, sinopse (do episódio, se for série) e temporadas, pelo cache do TMDB. */
-    private fun fichaDaPasta(lido: LeitorNomes.Lido) {
-        val b = CatalogoPasta.busca(lido, CatalogoPasta.nomeCorrigido(this, lido))
-        if (b == null) { ficha.visibility = View.GONE; capaPedida = null; return }
-        val chave = b.chave + (lido.temporada?.let { ":$it" } ?: "") + (lido.episodio?.let { "x$it" } ?: "")
-        ficha.visibility = View.VISIBLE
-        fichaTitulo.text = rotulo(lido)
-        capaPedida = chave
-        if (fichasPasta.containsKey(chave)) { mostrarFichaPasta(fichasPasta[chave]); return }
-        fichaTexto.text = getString(R.string.elv_cat_procurando); fichaTexto.visibility = View.VISIBLE
-        fichaCapa.setImageDrawable(null); fichaCapa.visibility = View.GONE
-        if (capas.isShutdown) return
-        val app = applicationContext
-        capas.execute {
-            if (capaPedida != chave) return@execute   // o foco já andou: não pergunta
-            val f = runCatching {
-                val g = InfoExternaCache.resolver(app, b.chave, b.nome, b.ano, b.serie, null)
-                val d = g.detalhe ?: return@runCatching null
-                val t = lido.temporada; val n = lido.episodio
-                val ep = if (b.serie && t != null && n != null) InfoExternaCache.episodio(d.tmdb, t, n) else null
-                val temporadas = if (d.temporadas > 0) getString(R.string.elv_cat_n_temporadas, d.temporadas) else null
-                val texto = listOfNotNull(ep?.first?.takeIf { it.isNotBlank() }, ep?.second ?: d.sinopse.takeIf { it.isNotBlank() }, temporadas).joinToString("\n\n")
-                FichaPasta(rotulo(lido), texto, d.poster)
-            }.getOrNull()
-            if (f != null && f.poster.isNotEmpty() && capaGuardada(f.poster) == null)
-                runCatching { baixarCapa(null, f.poster) }.getOrNull()?.let { bmp -> tela.post { guardarCapa(f.poster, bmp); if (capaPedida == chave) mostrarFichaPasta(f) } }
-            tela.post {
-                if (isDestroyed) return@post
-                fichasPasta[chave] = f
-                if (capaPedida == chave) mostrarFichaPasta(f)
-            }
-        }
-    }
-
-    private fun mostrarFichaPasta(f: FichaPasta?) {
-        fichaTexto.visibility = View.VISIBLE
-        fichaTexto.text = f?.texto?.ifBlank { null } ?: getString(R.string.elv_cat_nada)
-        val bmp = f?.poster?.takeIf { it.isNotEmpty() }?.let { capaGuardada(it) }
-        fichaCapa.visibility = if (bmp == null) View.GONE else View.VISIBLE
-        if (bmp != null) fichaCapa.setImageBitmap(bmp) else fichaCapa.setImageDrawable(null)
-    }
-
-    /** Segurar OK num vídeo lido: corrigir o casamento ("não é este" ou escrever o nome certo). */
-    private fun corrigirCasamento(pos: Int) {
-        val nivel = pilha.lastOrNull() ?: return
-        val e = (nivel.itens.getOrNull(pos) as? Linha)?.alvo as? Upnp.Entrada ?: return
-        val lido = nivel.lidos[e] ?: return
-        val b = CatalogoPasta.busca(lido, CatalogoPasta.nomeCorrigido(this, lido))
-        fun esquecer() { fichasPasta.keys.removeAll { b != null && it.startsWith(b.chave) } }
-        abrirPainel(600) { p ->
-            p.addView(Estilo.texto(this, Estilo.Papel.TITULO, getString(R.string.elv_cat_corrigir_titulo, rotulo(lido))).apply { textSize = 22f })
-            p.addView(Estilo.texto(this, Estilo.Papel.LEGENDA, getString(R.string.elv_cat_corrigir_explica)).apply {
-                setLineSpacing(0f, 1.2f); setPaddingRelative(0, dp(Estilo.E1), 0, dp(Estilo.E3))
-            })
-            val cancelar = Estilo.botao(this, getString(R.string.rede_cancelar), primario = false).apply { setOnClickListener { fecharPainel() } }
-            val escrever = Estilo.botao(this, getString(R.string.elv_cat_escrever), primario = false).apply {
-                setOnClickListener {
-                    val inicial = CatalogoPasta.nomeCorrigido(this@MidiaRedeActivity, lido) ?: listOfNotNull(lido.nome, lido.ano?.toString()).joinToString(" ")
-                    formulario(getString(R.string.elv_cat_corrigir_titulo, rotulo(lido)), getString(R.string.elv_cat_corrigir_explica),
-                        listOf(Campo(getString(R.string.elv_cat_campo), inicial = inicial)), getString(R.string.elv_cat_salvar)) { v, fim ->
-                        esquecer()
-                        CatalogoPasta.corrigirNome(this@MidiaRedeActivity, lido, v[0])
-                        fim(null); atualizarFicha()
-                    }
-                }
-            }
-            val naoE = Estilo.botao(this, getString(R.string.elv_cat_nao_e), primario = true).apply {
-                isEnabled = b != null
-                setOnClickListener {
-                    if (b == null) return@setOnClickListener
-                    val app = applicationContext
-                    capas.execute { InfoExternaCache.recusar(app, b.chave); tela.post { if (!isDestroyed) { esquecer(); fecharPainel(); atualizarFicha() } } }
-                }
-            }
-            p.addView(LinearLayout(this).apply {
-                orientation = LinearLayout.HORIZONTAL; gravity = Gravity.END
-                addView(cancelar)
-                addView(escrever, LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
-                addView(naoE, LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
-            })
-            (if (b != null) naoE else escrever).requestFocus()
-        }
-    }
-
-    private fun linhaEntrada(e: Upnp.Entrada, lido: LeitorNomes.Lido? = null): Linha {
-        val icone = when {
-            e.pasta && (e.id == Jellyfin.CONTINUAR || e.id == Plex.CONTINUAR) -> IconeMidia.Tipo.CONTINUAR
-            e.pasta && (e.id == Jellyfin.RECENTES || e.id == Plex.RECENTES) -> IconeMidia.Tipo.NOVOS
-            else -> when (e.tipo) {
-                Upnp.Tipo.PASTA -> IconeMidia.Tipo.PASTA
-                Upnp.Tipo.VIDEO -> IconeMidia.Tipo.VIDEO
-                Upnp.Tipo.AUDIO -> IconeMidia.Tipo.MUSICA
-                Upnp.Tipo.FOTO -> IconeMidia.Tipo.FOTO
-                Upnp.Tipo.OUTRO -> IconeMidia.Tipo.ARQUIVO
-            }
-        }
-        // Vídeo lido (8.2): o título limpo em cima, o nome do arquivo embaixo (a pessoa ainda acha o arquivo dela).
-        return if (lido != null) Linha(icone, rotulo(lido), e.titulo, null, e) else Linha(icone, tituloEntrada(e), null, null, e)
-    }
-
-    /** As pastas especiais vêm do servidor com nome fixo em português: aqui ganham o nome no idioma da TV (lista e título). */
-    private fun tituloEntrada(e: Upnp.Entrada): String = when {
-        e.pasta && (e.id == Jellyfin.CONTINUAR || e.id == Plex.CONTINUAR) -> getString(R.string.rede_continuar)
-        e.pasta && (e.id == Jellyfin.RECENTES || e.id == Plex.RECENTES) -> getString(R.string.rede_recentes)
-        else -> e.titulo
-    }
+    // Biblioteca única e a pasta que vira catálogo (elevação 7.1 e 8.2): MidiaRedeCatalogo.kt.
 
     // ---------------------------------------------------------------- ideia 29: buscar, ficha e fila
 
-    private fun buscar(b: Buscar) {
-        formulario(getString(R.string.rede_buscar), getString(R.string.rede_buscar_explica), listOf(Campo(getString(R.string.rede_buscar_campo))),
-            getString(R.string.rede_buscar)) { v, fim ->
-            val q = v[0].trim()
-            if (q.length < 2) { fim(getString(R.string.rede_buscar_curto)); return@formulario }
-            fim(null)
-            entrar(b.origem, (if (b.origem is Origem.Jelly) Jellyfin.BUSCA else Plex.BUSCA) + q, "“$q”")
-        }
-    }
-
     /** Mostra a ficha do item com foco (pôster baixado fora da tela, guardado em memória; sinopse do servidor). */
-    private fun atualizarFicha() {
+    internal fun atualizarFicha() {
         val nivel = pilha.lastOrNull()
         val e = (nivel?.itens?.getOrNull(lista.selectedItemPosition) as? Linha)?.alvo as? Upnp.Entrada
         if (e != null && e.capa == null && e.sinopse == null && lista.hasFocus() && CatalogoPasta.ligado(this)) {
@@ -626,29 +319,9 @@ class MidiaRedeActivity : Activity() {
         }
     }
 
-    private fun baixarCapa(origem: Origem?, capa: String): Bitmap? {
-        // Pôster do TMDB (8.2): só o endereço montado por InfoExterna.urlPoster (https, image.tmdb.org).
-        val (url, cabecalhos) = if (capa.startsWith("https://image.tmdb.org/t/p/")) capa to emptyMap<String, String>() else when (origem) {
-            is Origem.Jelly -> origem.c.servidor + capa to mapOf("Authorization" to Jellyfin.cabecalho(aparelho(), origem.c.token))
-            is Origem.PlexO -> origem.c.servidor + capa to Plex.cabecalhos(aparelho(), origem.c.token)
-            is Origem.Dlna -> if (capa.startsWith("http://") || capa.startsWith("https://")) capa to emptyMap<String, String>() else null
-            else -> null
-        } ?: return null
-        val bytes = lerFotoComTeto(Http.Request(url, headers = cabecalhos, connectMs = 4000, readMs = 10000, userAgent = null,
-            redirects = Http.Redirects.None), 5 * 1024 * 1024) ?: return null
-        // Cobre 400x600 (potência de 2) e já sai do decodificador no tamanho exato que cobre 400x600: o cache de 12 MB
-        // guardava pôsteres de até ~2x por lado.
-        return Images.decodeSized("MidiaRedeActivity", bytes, SampleSize.Mode.BOTH_SIDES_HALF, 400, 600, exactTarget = true)
-    }
+    internal fun baixarCapa(origem: Origem?, capa: String): Bitmap? = NetworkMediaFetch.cover(origem, capa) { aparelho() }
 
-    /** Toca o arquivo da posição [pos] pedindo o resultado: no fim, a pasta emenda o próximo do mesmo tipo. */
-    private fun tocar(pos: Int, e: Upnp.Entrada, url: String) {
-        pararContagem()
-        val nivel = pilha.lastOrNull() ?: return
-        nivel.foco = pos
-        tocandoPos = pos; tocandoTipo = e.tipo; tocandoNivel = nivel
-        VodActivity.abrirUrlComResultado(this, CODIGO_TOCAR, url, e.titulo)
-    }
+    // Antes de tocar (versões), tocar e a contagem do próximo: MidiaRedeFila.kt.
 
     @Deprecated("Deprecated in Java")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: android.content.Intent?) {
@@ -674,61 +347,7 @@ class MidiaRedeActivity : Activity() {
         }
     }
 
-    /** "Próximo em N s" (N = Conforto.contagem): o foco já fica no próximo (OK começa agora); qualquer outra tecla cancela. */
-    private fun contar(pos: Int, e: Upnp.Entrada, url: String, resta: Int) {
-        lista.setSelection(pos); lista.requestFocus()
-        aviso.text = getString(R.string.rede_proximo_em, e.titulo, resta)
-        val r = Runnable { if (resta <= 1) tocar(pos, e, url) else contar(pos, e, url, resta - 1) }
-        contando = r
-        tela.postDelayed(r, 1000)
-    }
-
-    private fun pararContagem() {
-        contando?.let { tela.removeCallbacks(it) }
-        if (contando != null) aviso.text = (pilha.lastOrNull()?.itens?.size ?: 0).let { resources.getQuantityString(R.plurals.rede_itens, it, it) }
-        contando = null
-    }
-
-    private fun abrir(pos: Int) {
-        val nivel = pilha.lastOrNull() ?: return
-        val linha = nivel.itens.getOrNull(pos) as? Linha ?: return
-        when (val e = linha.alvo) {
-            is ContaMidia -> when (e.tipo) {
-                ContaMidia.JELLYFIN, ContaMidia.EMBY -> entrar(Origem.Jelly(e), "", e.nome)
-                ContaMidia.PLEX -> entrar(Origem.PlexO(e), "", e.nome)
-                ContaMidia.WEBDAV -> entrar(Origem.Dav(e), "", e.nome)
-                ContaMidia.LINK -> if (e.pasta == LISTA) entrar(Origem.Link(e), "", e.nome) else { nivel.foco = pos; VodActivity.abrirUrl(this, e.servidor, e.nome) }
-                else -> entrar(Origem.Pasta(e), Pastas.inicio(e), e.nome)
-            }
-            is Volume -> entrar(Origem.Local(e.raiz), "", e.nome)
-            is Plex.Achado -> loginPlex()
-            is Jellyfin.Achado -> formularioJellyfin(e, e.emby)
-            is Upnp.Servidor -> entrar(Origem.Dlna(e), "0", e.nome)
-            is Descoberta.Maquina -> formularioSmb(e)
-            Acao.PLEX -> loginPlex()
-            Acao.JELLYFIN -> formularioJellyfin(null, false)
-            Acao.EMBY -> formularioJellyfin(null, true)
-            Acao.SMB -> formularioSmb(null)
-            Acao.WEBDAV -> formularioWebDav()
-            Acao.ARQUIVOS -> formularioArquivos()
-            Acao.ONEDRIVE -> loginOneDrive()
-            Acao.DROPBOX -> loginDropbox()
-            Acao.BOX -> loginBox()
-            Acao.GDRIVE -> loginDrive()
-            Acao.LINK -> formularioLink()
-            Acao.PROCURAR -> procurar()
-            is FotosNoProtetor -> alternarFotos(pos, e)
-            is Buscar -> buscar(e)
-            LigarCatalogo -> alternarCatalogo(pos)
-            is Upnp.Entrada -> when {
-                e.pasta -> entrar(nivel.origem ?: return, e.id, tituloEntrada(e))
-                e.tipo == Upnp.Tipo.FOTO -> mostrarFoto(nivel.origem, e)
-                e.url != null -> tocar(pos, e, e.url!!)   // url é val de Upnp.Entrada (módulo :media): checado na linha
-            }
-        }
-    }
-
-    private fun desenhar(texto: String) {
+    internal fun desenhar(texto: String) {
         val nivel = pilha.lastOrNull() ?: return
         quadro.cabecalho(nivel.titulo, pilha.dropLast(1).map { it.titulo }, texto)
         adaptador.notifyDataSetChanged()
@@ -743,26 +362,6 @@ class MidiaRedeActivity : Activity() {
         else if (nivel.lidos.isNotEmpty() && CatalogoPasta.ligado(this)) Estilo.barraDicas(this, "OK" to getString(R.string.rede_dica_abrir),
             getString(R.string.rede_tecla_segurar) to getString(R.string.elv_cat_dica), getString(R.string.rede_tecla_voltar) to getString(R.string.rede_dica_subir))
         else Estilo.barraDicas(this, "OK" to getString(R.string.rede_dica_abrir), getString(R.string.rede_tecla_voltar) to getString(R.string.rede_dica_subir)))
-    }
-
-    /** Mensagem para a pessoa, sem detalhe técnico (e sem nada da conta). */
-    internal fun erroLegivel(e: Throwable?): String {
-        val nome = generateSequence(e) { it.cause }.map { it.javaClass.simpleName + " " + (it.message ?: "") }.joinToString(" ")
-        return when {
-            nome.contains("NUVEM_ENTRAR_DE_NOVO") -> getString(R.string.rede_erro_nuvem_login)
-            nome.contains("LOGON_FAILURE", true) || nome.contains("ACCESS_DENIED", true) ||
-                nome.contains("SecurityException 401") -> getString(R.string.rede_erro_senha)
-            nome.contains("BAD_NETWORK_NAME", true) -> getString(R.string.rede_erro_pasta)
-            nome.contains("NFS_PORTA") -> getString(R.string.rede_erro_nfs_porta)
-            nome.contains("NFS_IP") || nome.contains("NFS_RECUSADO") -> getString(R.string.rede_erro_nfs_ip)
-            nome.contains("CHAVE_MUDOU") -> getString(R.string.rede_erro_chave_mudou)
-            nome.contains("SEM_ACESSO_ARQUIVOS") -> getString(R.string.rede_erro_usb_acesso)
-            nome.contains("certificado", true) || nome.contains("SSLHandshake", true) || nome.contains("CertPath", true) ->
-                getString(R.string.rede_erro_certificado)
-            nome.contains("UnknownHost", true) || nome.contains("ConnectException", true) || nome.contains("Timeout", true) ||
-                nome.contains("NoRouteToHost", true) -> getString(R.string.rede_erro_servidor)
-            else -> getString(R.string.rede_erro)
-        }
     }
 
     // ---------------------------------------------------------------- teclas
@@ -804,24 +403,7 @@ class MidiaRedeActivity : Activity() {
 
     // ---------------------------------------------------------------- painéis (formulário, confirmação, código)
 
-    /** Abre um painel de vidro no centro, por cima da lista. [conteudo] recebe o cartão para preencher. */
-    internal fun abrirPainel(largura: Int = 560, conteudo: (LinearLayout) -> Unit) {
-        camada.removeAllViews()
-        val cartao = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            background = Estilo.fundo(this@MidiaRedeActivity, 0xF21E1E1E.toInt(), Estilo.RAIO, Estilo.VIDRO_BORDA)
-            setPaddingRelative(dp(Estilo.E3 + 4), dp(Estilo.E3), dp(Estilo.E3 + 4), dp(Estilo.E3))
-        }
-        conteudo(cartao)
-        soltarRecorte(cartao); cartao.clipToPadding = false   // o botão com foco cresce 8% e saía cortado (visto na TV)
-        camada.addView(cartao, FrameLayout.LayoutParams(dp(largura), -2, Gravity.CENTER))
-        camada.visibility = View.VISIBLE
-        Estilo.entrar(cartao)
-    }
-
-    private fun soltarRecorte(v: View) {
-        if (v is ViewGroup) { v.clipChildren = false; for (i in 0 until v.childCount) soltarRecorte(v.getChildAt(i)) }
-    }
+    // Painel de vidro, formulário padrão e campo de texto: NetworkMediaPanels.kt.
 
     internal fun fecharPainel() {
         cancelarPlex?.set(true); cancelarPlex = null
@@ -829,68 +411,6 @@ class MidiaRedeActivity : Activity() {
     }
 
     internal class Campo(val dica: String, val senha: Boolean = false, val endereco: Boolean = false, val inicial: String = "")
-
-    /**
-     * Formulário padrão: título, explicação, campos, linha de erro e dois botões. [aoConfirmar] recebe os textos e uma
-     * função [fim]: fim(null) fecha o painel, fim("texto") mostra o erro e devolve o botão.
-     */
-    internal fun formulario(tituloP: String, explica: String, campos: List<Campo>, rotulo: String,
-                           focoInicial: Int = 0, aoConfirmar: (List<String>, (String?) -> Unit) -> Unit) {
-        abrirPainel { c ->
-            c.addView(Estilo.texto(this, Estilo.Papel.TITULO, tituloP).apply { textSize = 22f })
-            c.addView(Estilo.texto(this, Estilo.Papel.LEGENDA, explica).apply {
-                setLineSpacing(0f, 1.2f); setPaddingRelative(0, dp(Estilo.E1), 0, dp(Estilo.E2))
-            })
-            val edits = campos.map { f -> campoTexto(f).also { c.addView(it, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(10) }) } }
-            val erro = Estilo.texto(this, Estilo.Papel.LEGENDA).apply { setTextColor(Estilo.ERRO); visibility = View.GONE; setPaddingRelative(0, dp(4), 0, 0) }
-            c.addView(erro)
-            val ok = Estilo.botao(this, rotulo, primario = true)
-            val cancelar = Estilo.botao(this, getString(R.string.rede_cancelar), primario = false).apply { setOnClickListener { fecharPainel() } }
-            c.addView(LinearLayout(this).apply {
-                orientation = LinearLayout.HORIZONTAL; gravity = Gravity.END; setPaddingRelative(0, dp(Estilo.E2), 0, 0)
-                addView(cancelar); addView(ok, LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
-            })
-            ok.id = View.generateViewId()
-            edits.lastOrNull()?.nextFocusDownId = ok.id   // descer do último campo vai para o botão principal, não para Cancelar
-            ok.setOnClickListener {
-                if (!ok.isEnabled) return@setOnClickListener
-                ok.isEnabled = false; ok.text = getString(R.string.rede_testando); erro.visibility = View.GONE
-                aoConfirmar(edits.map { it.text.toString() }) { msg ->
-                    when {
-                        isDestroyed -> {}
-                        msg == null -> fecharPainel()
-                        else -> { ok.isEnabled = true; ok.text = rotulo; erro.text = msg; erro.visibility = View.VISIBLE; ok.requestFocus() }
-                    }
-                }
-            }
-            (edits.getOrNull(focoInicial) ?: ok).requestFocus()
-        }
-    }
-
-    /** Campo de texto no sistema de design: superfície da linha; com foco, fio branco. */
-    internal fun campoTexto(f: Campo): EditText = EditText(this).apply {
-        // isSingleLine troca a forma de mostrar o texto e desfazia o "senha" (a senha aparecia legível): vem ANTES do inputType.
-        // Estilo.aplicar ANTES: isAllCaps = false zera a TransformationMethod, e a senha voltava a aparecer (visto na TV).
-        Estilo.aplicar(this, Estilo.Papel.CORPO)
-        isSingleLine = true
-        inputType = when {
-            f.senha -> InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
-            f.endereco -> InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI
-            else -> InputType.TYPE_CLASS_TEXT
-        }
-        typeface = Estilo.fonte(Estilo.Papel.CORPO.peso)   // o tipo "senha" troca a fonte por monoespaçada: volta a Nunito
-        imeOptions = EditorInfo.IME_ACTION_NEXT or EditorInfo.IME_FLAG_NO_EXTRACT_UI
-        hint = f.dica; setText(f.inicial)
-        // Campo de senha não lê o que tem dentro: sem nome próprio o leitor de tela dizia só "campo de edição" (Revisão,
-        // 02/12/2026, Jellyfin e Pasta compartilhada). Nos outros campos o leitor usa a dica e o texto digitado.
-        if (f.senha) contentDescription = f.dica
-        setHintTextColor(Estilo.TEXTO_3)
-        setPaddingRelative(dp(Estilo.E2), dp(12), dp(Estilo.E2), dp(12))
-        val normal = Estilo.fundo(context, Estilo.SUPERFICIE, Estilo.RAIO_PEQUENO + 4)
-        val focado = Estilo.fundo(context, Estilo.SUPERFICIE_ALTA, Estilo.RAIO_PEQUENO + 4, Estilo.FOCO, 2)
-        background = normal
-        setOnFocusChangeListener { v, foco -> v.background = if (foco) focado else normal }
-    }
 
     private fun confirmarRemover(pos: Int) {
         val c = (pilha[0].itens.getOrNull(pos) as? Linha)?.alvo as? ContaMidia ?: return
@@ -918,68 +438,7 @@ class MidiaRedeActivity : Activity() {
 
     // Formulários de adicionar conta e logins (pasta, FTP, Jellyfin, WebDAV, Plex, nuvens): NetworkMediaAccounts.kt.
 
-    // ---------------------------------------------------------------- pendrive e disco USB (14/11/2026)
-
-    /** Volumes removíveis montados agora (pendrive, disco no hub USB). Android 11+: a TV é 14. */
-    private fun volumesUsb(): List<Volume> {
-        val sm = getSystemService(android.os.storage.StorageManager::class.java) ?: return emptyList()
-        return runCatching {
-            sm.storageVolumes.filter { it.isRemovable && it.state == android.os.Environment.MEDIA_MOUNTED }
-                .mapNotNull { v -> v.folder?.let { Volume(v.getDescription(this).ifBlank { it.name }, it) } }
-        }.getOrDefault(emptyList())
-    }
-
-    /** Pasta do pendrive. Na 1ª vez pede ao nosso shell o "acesso a todos os arquivos" (fora da thread da tela). */
-    private fun listarLocal(raiz: java.io.File, caminho: String): List<Upnp.Entrada> {
-        if (!PainelArquivos.garantirAcesso(applicationContext)) throw SecurityException("SEM_ACESSO_ARQUIVOS")
-        require(Pastas.caminhoValido(caminho)) { "caminho inválido" }
-        return PastaLocal(raiz).use { p ->
-            Pastas.entradas(p.listar(caminho), caminho) { sub -> android.net.Uri.fromFile(java.io.File(raiz, sub)).toString() }
-        }
-    }
-
-    // ---------------------------------------------------------------- foto
-
-    /**
-     * Lê a foto com teto de 30 MB (o mesmo do SMB) e só se a resposta for 2xx. Antes lia tudo sem limite: um servidor
-     * da rede mandando um arquivo enorme derrubava o launcher por falta de memória (auditoria 10/11/2026, player-10).
-     */
-    private fun lerFotoComTeto(req: Http.Request, max: Int = 30 * 1024 * 1024): ByteArray? =
-        br.paulo.tvlauncher.image.ImageCache.download(req, max)   // o caminho de rede único das imagens
-
-    private fun mostrarFoto(origem: Origem?, e: Upnp.Entrada) {
-        aviso.text = getString(R.string.rede_abrindo)
-        rede.execute {
-            val bmp = runCatching {
-                val bytes = when (origem) {
-                    is Origem.Pasta -> Pastas.lerTudo(origem.c, e.id)
-                    is Origem.Local -> PastaLocal(origem.raiz).use { Pastas.lerTudo(it, e.id) }
-                    is Origem.Jelly -> lerFotoComTeto(Http.Request("${origem.c.servidor}/Items/${e.id}/Images/Primary?maxWidth=1920",
-                        headers = mapOf("Authorization" to Jellyfin.cabecalho(aparelho(), origem.c.token)),
-                        connectMs = 4000, readMs = 15000, userAgent = null))
-                    else -> {
-                        // Plex e WebDAV: o endereço de verdade (com token ou senha no cabeçalho) sai do FontesMidia.
-                        val t = FontesMidia.resolver(this, e.url ?: return@runCatching null) ?: return@runCatching null
-                        lerFotoComTeto(Http.Request(t.url, headers = t.cabecalhos, connectMs = 4000, readMs = 15000, userAgent = null,
-                            redirects = if (t.cabecalhos.isEmpty()) Http.Redirects.Follow else Http.Redirects.None))
-                    }
-                }
-                reduzir(bytes ?: return@runCatching null)
-            }.getOrNull()
-            tela.post {
-                if (isDestroyed) return@post
-                aviso.text = (pilha.lastOrNull()?.itens?.size ?: 0).let { resources.getQuantityString(R.plurals.rede_itens, it, it) }
-                if (bmp == null) { aviso.text = getString(R.string.rede_erro); return@post }
-                foto.setImageBitmap(bmp); foto.visibility = View.VISIBLE
-            }
-        }
-    }
-
-    /** Reduz para caber na tela (1920 px): foto de câmera tem 4000+ px e estouraria a memória do processo. */
-    private fun reduzir(bytes: ByteArray): Bitmap? {
-        // RGB_565 (metade da memória, como no FotosProtetor): foto de 24 MP fica 3000x2000 = 12 MB, não 24 MB, na TV de 32 bits.
-        return Images.decodeSized("MidiaRedeActivity", bytes, SampleSize.Mode.ANY_SIDE_HALF, 1920, 1080, config = Bitmap.Config.RGB_565)
-    }
+    // Pendrive e disco USB (14/11/2026) e a foto em tela cheia: MidiaRedeNavegar.kt.
 
     // ---------------------------------------------------------------- lista
 
@@ -1021,7 +480,7 @@ class MidiaRedeActivity : Activity() {
     companion object {
         /** Elevação 3.11: aberta pela busca da HOME; procura este termo no primeiro Jellyfin/Emby/Plex guardado. */
         const val EXTRA_BUSCA = TvScreens.SEARCH_EXTRA
-        private const val CODIGO_TOCAR = 29
+        internal const val CODIGO_TOCAR = 29
         /** ContaMidia.pasta de um LINK que é lista M3U (OK abre a lista em vez de tocar). */
         internal const val LISTA = "lista"
     }

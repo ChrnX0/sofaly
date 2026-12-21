@@ -26,6 +26,7 @@
     <string name="st_redondos">丸い</string>
     <string name="st_placa">背面のガラス板</string>
     <string name="st_nome">選択中のカードに名前</string>
+    <string name="st_esconder_nomes">アプリ名を隠す</string>
     <string name="st_sem">オフ</string>
     <string name="st_com">オン</string>
     <string name="st_fundo">背景</string>

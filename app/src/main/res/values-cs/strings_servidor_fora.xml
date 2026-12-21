@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_fora_dns">Adresa serveru „%1$s“ se na internetu nenašla (bez odpovědi od %2$s). Požádejte poskytovatele o novou adresu.</string>
+    <string name="iptv_fora_sem_resposta">Server „%1$s“ neodpovídá od %2$s. Požádejte poskytovatele o novou adresu.</string>
+    <string name="iptv_fora_reservas_nenhum">Tip: přidejte k účtu záložní servery a televize se přepne sama.</string>
+    <string name="iptv_fora_reservas_sim">Záložní servery také neodpovídají.</string>
+</resources>

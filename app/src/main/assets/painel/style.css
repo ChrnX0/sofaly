@@ -124,7 +124,7 @@
    "display" (botões, o modal) venceria e o elemento continuaria aparecendo (bug já visto no painel do PC). */
 [hidden] { display: none !important; }
 
-html { background: var(--fundo); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html { scroll-padding-top: calc(var(--topo) + 12px); /* scrollIntoView não para debaixo do topo fixo (vieses rodada 4: "Jogos" sumia atrás dele) */ background: var(--fundo); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   margin: 0; min-height: 100vh; color: var(--texto); line-height: 1.5; font-size: 17px;
   font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif; font-weight: 500; font-feature-settings: "tnum";
@@ -145,6 +145,7 @@ a { color: var(--texto); text-decoration: underline; text-underline-offset: 3px;
 a:hover { text-decoration-color: currentColor; }
 ::selection { background: var(--trecho); }
 :focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+audio:focus, video:focus { outline: 3px solid var(--foco); outline-offset: 2px; }   /* player nativo (Ouvir aqui): o anel aparece também nele */
 
 /* Ícones de linha (sprite no index.html) */
 .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
@@ -186,7 +187,7 @@ kbd { font: 700 13px/1 "Nunito", system-ui, sans-serif; padding: 4px 8px; border
 .botao-perigo { background: transparent; color: var(--perigo); border-color: var(--perigo-borda); }
 .botao-perigo:hover { background: var(--perigo-fundo); border-color: var(--perigo); }
 .botao-primario:active, .botao-secundario:active, .botao-perigo:active { transform: scale(.97); }
-.botao-pequeno { min-height: 40px; padding: 0 16px; font-size: 15px; }
+.botao-pequeno { min-height: 44px; padding: 0 16px; font-size: 15px; }
 button:disabled { opacity: .45; cursor: default; }
 button:disabled:active { transform: none; }
 
@@ -251,7 +252,7 @@ details summary { cursor: pointer; color: var(--texto-fraco); margin-top: 12px; 
 .passos-primeira { text-align: center; color: var(--texto-fraco); font-size: 17px; margin: 0; }
 .destaque-primeira { font-size: 20px; font-weight: 600; margin: 0; }
 .opcao-primeira { display: flex; align-items: center; gap: 12px; font-size: 17px; min-height: 48px; cursor: pointer; }
-.opcao-primeira input { width: 22px; height: 22px; accent-color: var(--acento); }
+.opcao-primeira input { width: 24px; height: 24px; flex: none; accent-color: var(--acento); }
 .acoes-primeira { display: flex; gap: 12px; }
 .acoes-primeira button { flex: 1; min-height: 48px; }
 .cartao-primeira #cartaoServicos { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
@@ -435,7 +436,7 @@ details summary { cursor: pointer; color: var(--texto-fraco); margin-top: 12px; 
 .selo.risco-cuidado { color: var(--alerta); background: var(--alerta-fundo); }
 .selo.risco-seguro { display: none; }   /* "seguro" é o normal: só o que pede atenção ganha selo */
 .acoes { display: flex; align-items: center; gap: 8px; flex: none; }
-.acoes .botao-perigo, .acoes .botao-secundario { min-height: 40px; padding: 0 16px; font-size: 15px; }
+.acoes .botao-perigo, .acoes .botao-secundario { min-height: 44px; padding: 0 16px; font-size: 15px; }
 .protegido { display: inline-flex; align-items: center; gap: 8px; color: var(--texto-fraco); font-size: 15px; font-weight: 600;
   padding: 0 12px; min-height: 36px; }
 /* Cadeado em arquivo próprio: a CSP do painel (img-src 'self' blob:) bloqueava o data: e o ícone não aparecia
@@ -512,6 +513,7 @@ dialog.busca[open] { display: flex; }
 dialog.busca::backdrop { background: var(--veu); backdrop-filter: blur(6px); }
 #campoBusca { border: none; border-bottom: 1px solid var(--borda); border-radius: 0; padding: 20px 20px; font-size: 20px; min-height: 62px; box-shadow: none;
   background: transparent; color: var(--texto); width: 100%; outline: none; }
+#campoBusca:focus { box-shadow: inset 0 -3px 0 var(--foco); }   /* anel do campo da busca: faixa grossa na base (sem contorno, que o vidro corta) */
 #resultadosBusca { list-style: none; margin: 0; padding: 8px; overflow-y: auto; flex: 1; }
 #resultadosBusca li { display: flex; align-items: center; gap: 12px; padding: 12px 12px; border-radius: 14px; cursor: pointer; }
 #resultadosBusca li.marcado { background: var(--selecao); color: var(--selecao-texto); }
@@ -638,15 +640,6 @@ input[type=file] { font-size: 17px; }  /* < 16px o iPhone dá zoom ao tocar */
 #formClima .recado-opcoes button[type=submit] { margin-left: 0; }
 .recado-opcoes .botao-secundario { border-radius: var(--pilula); }
 
-/* Controle no computador largo: tela e controle lado a lado */
-@media (min-width: 1100px) {
-  #abaControle { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr); gap: 24px; align-items: start; }
-  #abaControle > * { grid-column: 1 / -1; min-width: 0; }
-  #abaControle > .titulo-pagina { margin-bottom: 0; }
-  #abaControle > .tela-tv { grid-column: 1; margin-bottom: 0; }
-  #abaControle > .controle { grid-column: 2; }
-}
-
 /* ---------------------------------------------------------------- outras abas */
 .grade-fotos { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
 .foto { margin: 0; background: var(--superficie); border: 1px solid transparent; border-radius: var(--raio-pequeno); overflow: hidden; }
@@ -720,7 +713,7 @@ input[type=file] { font-size: 17px; }  /* < 16px o iPhone dá zoom ao tocar */
 /* Início: miniatura da tela da TV ao lado de "Agora na TV" (toque abre o Controle) */
 .heroi { flex-wrap: nowrap; }
 .heroi-texto { flex: 1; min-width: 0; }
-.heroi .grande { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: flex; }
+.heroi .grande { display: flex; line-height: 1.3; overflow-wrap: anywhere; }   /* nome da tela da TV: quebra a linha em vez de "…" (letra grande, "Domovská obrazovka"); 1.3 para não cortar o pé das letras */
 .miniatura { flex: none; padding: 0; border: 1px solid var(--borda-forte); border-radius: var(--raio-pequeno); overflow: hidden;
   background: #000; cursor: pointer; line-height: 0; transition: transform var(--t-ms-quick), border-color var(--t-ms-quick); }
 .miniatura:hover { border-color: var(--foco); transform: scale(1.02); }
@@ -935,6 +928,8 @@ textarea { border-radius: var(--raio); border-color: transparent; }
   /* O nome some da vista mas continua para o leitor de tela */
   .aba:not(.ativa) > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .aba.ativa { background: var(--selecao); color: var(--selecao-texto); font-size: 15px; font-weight: 900; flex: 0 1 auto; min-width: 0; }
+  /* Nome da página aberta: com letra grande ou palavra longa ("Fernbedienung") quebra em vez de terminar em "…" */
+  .aba.ativa > span:last-child { white-space: normal; text-overflow: clip; overflow-wrap: anywhere; line-height: 1.15; }
   .aba:hover:not(.ativa) { color: var(--texto); }
   .conteudo { padding-bottom: calc(var(--barra-baixo) + 28px + env(safe-area-inset-bottom)); }
 }
@@ -1473,3 +1468,613 @@ html[data-look="glass"] .cartao, html[data-look="glass_color"] .cartao { backgro
 /* A estrela de favorito não é ícone de área: não herda a cor exclusiva do tema (no título ficava oliva, fora da cor de foco) */
 html[data-look] .estrela svg.i { color: inherit; }
 html[data-contraste="alto"] svg.i { color: currentColor !important; }
+
+/* Só para o leitor de tela (região viva #falaPainel): fora da vista, mas não display:none. */
+.so-leitor { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Painel v2 (10/12/2026): mesma identidade, melhor uso da tela no computador (>=900px). A ordem do HTML = ordem visual (teclado e leitor de tela). */
+@media (min-width: 900px) {
+  :root { --topo: 56px; --lateral: 232px; --gap: 16px; }
+  .topo { padding: 0 20px; }
+  /* ---- Menu lateral: compacto, cabe tudo; o item ativo com barra laranja (Jakob: como Cloudflare/Vercel) ---- */
+  .abas { padding: 12px 12px 16px; gap: 0; }
+  .aba, .aba.sub { min-height: 44px; padding: 0 12px; font-size: 16px; gap: 12px; border-radius: 10px; position: relative; }
+  .aba > span:last-child { padding: 3px 0; }
+  .aba.sub { min-height: 44px; font-size: 14px; margin-left: 22px; padding-left: 14px; }
+  .aba:not(.sub) ~ .aba:not(.sub) { margin-top: 8px; }
+  .aba[aria-selected="true"]::before, .aba.ativa::before, .aba.ativo::before { content: ""; position: absolute; left: -12px; top: 9px; bottom: 9px; width: 3px; border-radius: 3px; background: var(--acento); }
+
+  /* ---- Conteúdo ---- */
+  .painel-aba { max-width: min(1600px, 100%); padding: 24px 32px 40px; margin: 0; }
+  .titulo-pagina { font-size: 32px; margin-bottom: 10px; letter-spacing: -.01em; }
+  .painel-aba > .explica-pagina { margin: 0 2px 18px; max-width: 78ch; }
+  .cartao { padding: 20px 24px; border-radius: 16px; margin-bottom: 0; }
+  .cartao > h2 { font-size: 17px; letter-spacing: 0; margin: 0 0 12px; }
+
+  /* ================= INÍCIO ================= */
+  #abaInicio { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); align-items: start; }
+  #abaInicio > * { grid-column: 1 / -1; }
+  #abaInicio > .heroi { grid-column: 1 / span 8; grid-row: span 2; align-self: stretch; min-height: 340px; }
+  #abaInicio > #cartaoSeusAtalhos, #abaInicio > #bloco-inicio-2 { grid-column: 9 / -1; align-self: stretch; }
+  #abaInicio > * { margin: 0; min-width: 0; }
+
+  /* Aviso de poderes: UMA linha fina (Von Restorff: é o único alerta); detalhe quebra embaixo, 15 px */
+  .linha-poderes { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; row-gap: 2px; align-items: center;
+    padding: 12px 18px 12px 20px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--atencao) 38%, transparent);
+    background: color-mix(in srgb, var(--atencao) 9%, var(--superficie)); box-shadow: none; }
+  .linha-poderes .poderes-titulo { grid-column: 1; margin: 0; font-size: 17px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+  .linha-poderes .poderes-quais { font-size: 15px; }
+  .linha-poderes #poderesExplica { grid-column: 1; margin: 0; font-size: 15px; }
+  .linha-poderes .botoes-linha { grid-column: 2; grid-row: 1 / span 2; margin: 0; display: flex; gap: 8px; align-items: center; }
+  .linha-poderes .botao-primario { background: var(--superficie2); color: var(--texto); border: 0; min-height: 44px; }
+  .linha-poderes .botao-primario:hover { background: var(--superficie-hover); }
+
+  /* Pedir à TV = a barra de comando (Plane/Vercel: a ação principal fica no topo, larga e inconfundível) */
+  #bloco-inicio-1 { padding: 18px 24px 16px; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 20px; align-items: center;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--acento) 7%, var(--superficie)), var(--superficie)); }
+  #bloco-inicio-1 > h2 { grid-column: 1; grid-row: 1; margin: 0; font-size: 20px; white-space: nowrap; }
+  #bloco-inicio-1 > #formComando { grid-column: 2; grid-row: 1; margin: 0; display: flex; gap: 10px; }
+  #bloco-inicio-1 > .aviso-curto { grid-column: 2; grid-row: 2; margin: 8px 0 0; font-size: 14px; }
+  #bloco-inicio-1 > #statusComando, #bloco-inicio-1 > #exemplosComando { grid-column: 1 / -1; }
+  #formComando input { flex: 1; min-height: 52px; font-size: 18px; border-radius: 999px; padding: 0 22px; background: var(--fundo); border: 1px solid var(--borda-forte); }
+  #formComando input:focus { border-color: var(--acento); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--acento) 28%, transparent); }
+  #formComando button { min-height: 52px; padding: 0 28px; border-radius: 999px; background: var(--acento); color: #1a0d05; font-weight: 800; font-size: 17px; border: 0; }
+  #formComando button:hover { filter: brightness(1.08); }
+
+  /* Agora na TV: foto grande à esquerda, estado + controles à direita (Cloudflare/Fireflies: um cartão forte com visual) */
+  .heroi { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: auto 1fr auto; gap: 16px 28px; padding: 22px; align-items: stretch; }
+  .heroi::after { display: none; }
+  .heroi > .miniatura { grid-column: 1; grid-row: 1 / span 3; display: block; position: relative; aspect-ratio: 16 / 9; align-self: start; width: 100%;
+    border: 0; padding: 0; border-radius: 12px; overflow: hidden; background: #0b0b0b; box-shadow: 0 0 0 1px var(--borda-forte); cursor: pointer; }
+  .heroi > .miniatura img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .heroi > .miniatura:has(img[hidden]) { display: block; background: radial-gradient(120% 120% at 20% 10%, #2a2420, #0b0b0b); }
+  .heroi > .miniatura::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,.55)); pointer-events: none; }
+  .heroi > .miniatura:hover { box-shadow: 0 0 0 2px var(--acento); }
+  .heroi-texto { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; gap: 6px; }
+  .heroi .rotulo { font-size: 14px; letter-spacing: .08em; color: var(--texto-fraco); margin: 0; }
+  .heroi .grande { font-size: 30px; line-height: 1.2; margin: 0; }
+  .heroi-texto .botoes-linha { margin-top: 10px; display: flex; gap: 10px; }
+  .heroi-texto .botoes-linha > button { flex: 1; min-height: 46px; }
+  .heroi .rapido { grid-column: 2; grid-row: 2; margin: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-self: end; }
+  .heroi .rapido button { min-height: 64px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px; border-radius: 14px; }
+  .heroi .rapido button span { font-size: 14px; }
+  .heroi > .link { grid-column: 2; grid-row: 3; justify-self: start; font-size: 16px; }
+
+  /* Atalhos / Mais usados: cartões com cabeçalho, preenchem a altura sem buraco */
+  #cartaoSeusAtalhos, #bloco-inicio-2 { display: flex; flex-direction: column; }
+  #cartaoSeusAtalhos > .aviso-curto:last-child { margin-top: auto; padding-top: 12px; }
+  #bloco-inicio-2 > .link { margin-top: auto; padding-top: 12px; align-self: flex-start; }
+
+  /* Portas: 4 blocos grandes com ícone, cor só no ícone e no foco (Gestalt: mesma forma = mesma função) */
+  .portas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+  .porta { min-height: 92px; padding: 18px 22px; border-radius: 16px; grid-template-columns: 14px minmax(0, 1fr); gap: 2px 16px; background: var(--superficie); }
+  .porta .ponto { width: 14px; height: 14px; }
+  .porta .t { font-size: 20px; }
+  .porta:hover { background: var(--superficie2); }
+  .porta:hover .ponto, .porta:focus-visible .ponto { box-shadow: 0 0 0 6px color-mix(in srgb, var(--cor) 30%, transparent); }
+
+  /* ================= Listas de páginas (Configurações, Na TV) ================= */
+  .lista-hub { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; }
+  .linha-hub { min-height: 0; padding: 16px 18px; border-radius: 14px; }
+
+  /* ================= Controle ================= */
+  #abaControle { gap: 14px 28px; }
+  #abaControle > .titulo-pagina { grid-column: 1; margin: 0; align-self: end; }
+  #abaControle > #dicaArrastar { grid-column: 2; margin: 0; align-self: end; font-size: 15px; text-align: right; }
+}
+@media (min-width: 900px) and (max-width: 1279px) {
+  #bloco-inicio-1 { grid-template-columns: minmax(0, 1fr); }
+  #bloco-inicio-1 > #formComando, #bloco-inicio-1 > .aviso-curto { grid-column: 1; }
+  #bloco-inicio-1 > h2 { grid-row: 1; }
+  #bloco-inicio-1 > #formComando { grid-row: 2; margin-top: 10px; }
+  #bloco-inicio-1 > .aviso-curto { grid-row: 3; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .porta .ponto, .heroi > .miniatura, #formComando input { transition: background-color .15s ease-out, box-shadow .15s ease-out, color .15s ease-out; }
+}
+
+/* v2.1: correções vistas nas capturas */
+@media (min-width: 900px) {
+  #bloco-inicio-1 > #formComando { width: 100%; max-width: none; }
+  #formComando input { width: auto; max-width: none; min-width: 0; }
+  #bloco-inicio-1 > .aviso-curto { grid-column: 2; }
+  /* ocupa a altura da janela: o herói cresce, sem buraco embaixo */
+  
+  .heroi > .miniatura { aspect-ratio: auto; align-self: stretch; min-height: 260px; height: 100%; }
+  .heroi { grid-template-rows: auto 1fr auto; }
+}
+
+/* Painel v2: Apps em duas colunas quando a tela é larga (mais apps visíveis sem rolar; os títulos de grupo ocupam a linha toda) */
+@media (min-width: 1500px) {
+  .lista-apps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 0; }
+  .lista-apps > .titulo-prateleira { grid-column: 1 / -1; }
+  .lista-apps > .linha-app { border-right: 1px solid var(--borda-forte); }
+  .lista-apps > .linha-app:nth-of-type(even) { border-right: 0; }
+}
+/* a barra laranja marca só a página principal; o item filho já tem o seu destaque */
+@media (min-width: 900px) {
+  .aba.sub[aria-selected="true"]::before, .aba.sub.ativa::before, .aba.sub.ativo::before { display: none; }
+}
+
+/* ===== Painel UX v2b (10/12/2026): Controle, Na TV e celular =====
+   Por quê: o Controle era uma coluna estreita num monitor de 1920 px e, no celular, o controle de verdade ficava abaixo de uma foto de 200 px.
+   Para quê: ver a TV e apertar as teclas sem rolar; no celular a cruz e as teclas vêm primeiro (Fitts: o alvo mais usado fica à mão do polegar).
+   Como: só CSS (o HTML e os textos não mudam). Referências: Roku, Google TV e Xbox no Mobbin (controle como herói, teclas grandes e agrupadas). */
+@media (min-width: 1100px) {
+  #abaControle { display: grid; grid-template-columns: minmax(0, 1fr) 460px; column-gap: 32px; row-gap: 0; align-items: start; grid-template-rows: repeat(13, auto) 1fr; }
+  #abaControle > * { grid-column: 1; margin-bottom: 16px; }
+  #abaControle > .controle { grid-column: 2; grid-row: 1 / span 14; position: sticky; top: 24px; margin: 0; padding: 28px 24px;
+    background: var(--superficie); border-radius: 28px; gap: 24px; box-shadow: var(--sombra); }
+  #abaControle > #dicaArrastar { grid-column: 1; text-align: left; align-self: start; font-size: 15px; }
+  #abaControle .tela-tv { margin-bottom: 16px; }
+  #abaControle .dpad { grid-template-columns: repeat(3, 96px); grid-template-rows: repeat(3, 96px); }
+  #abaControle .dpad button { font-size: 20px; }
+  #abaControle .dpad .ok { font-size: 20px; }
+  #abaControle .teclas { max-width: none; gap: 10px; }
+  #abaControle .teclas > button { min-height: 56px; }
+  #abaControle .touchpad { max-width: none; height: 120px; }
+  #abaControle .abas-controle { margin-top: 0; }
+}
+@media (min-width: 1100px) and (max-width: 1399px) { #abaControle { grid-template-columns: minmax(0, 1fr) 400px; column-gap: 24px; } }
+
+/* Na TV: três portas grandes (Hick: só 3 escolhas, então cada uma ocupa a largura e vira um alvo enorme) */
+@media (min-width: 900px) {
+  #abaNatv .lista-hub { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; background: transparent; border: none; box-shadow: none; }
+  #abaNatv .linha-hub { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 20px; min-height: 240px; padding: 28px;
+    background: var(--superficie); border: 1px solid var(--borda); border-radius: 24px; position: relative; transition: background .15s, border-color .15s, transform .15s; }
+  #abaNatv .linha-hub:hover { background: var(--superficie2); border-color: var(--borda-forte); transform: translateY(-2px); }
+  #abaNatv .linha-hub .ic { width: 72px; height: 72px; border-radius: 22px; }
+  #abaNatv .linha-hub .ic svg.i { width: 36px; height: 36px; }
+  #abaNatv .linha-hub .txt { flex: none; gap: 8px; }
+  #abaNatv .linha-hub .t { font-size: 28px; }
+  #abaNatv .linha-hub .s { font-size: 16px; }
+  #abaNatv .linha-hub .seta { position: absolute; top: 28px; right: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { #abaNatv .linha-hub { transition: none; } #abaNatv .linha-hub:hover { transform: none; } }
+
+/* Celular: o controle é o herói da página; a foto da tela vem depois */
+@media (max-width: 899px) {
+  #abaControle { display: flex; flex-direction: column; }
+  #abaControle > .titulo-pagina { order: -2; }
+  #abaControle > .indice-chips { order: -1; }   /* o índice vem logo abaixo do título, como nas outras páginas; no HTML ele também vem antes da cruz (a ordem do Tab segue a tela, WCAG 2.4.3) */
+  #abaControle > .controle { order: -1; margin-bottom: 16px; gap: 14px; }
+  #abaControle .dpad { grid-template-columns: repeat(3, min(30vw, 108px)); grid-template-rows: repeat(3, min(30vw, 108px)); }
+  #abaControle .dpad button { font-size: 20px; }
+  #abaControle .teclas { max-width: none; gap: 10px; }
+  #abaControle .teclas > button { min-height: 56px; font-size: 16px; }
+  #abaControle .tela-tv { margin-bottom: 16px; }
+}
+
+/* Painel UX v5 (10/12/2026): páginas de Configurações em duas colunas no computador largo.
+   Porquê: a 1920 px cada cartão esticava até ~1500 px, com frases de 180 letras (difíceis de ler) e a tela cheia de rolagem.
+   Para quê: ler menos rolando, ver duas áreas lado a lado (Gestalt: proximidade; Miller: blocos curtos).
+   Como: colunas CSS; o cabeçalho ocupa as duas e nenhum cartão se parte no meio. Abaixo de 1500 px nada muda.
+   Relaciona-se com: .cartao e .cabeca-pagina; a ordem do Tab continua a do HTML. */
+@media (min-width: 1500px) {
+  .pagina-ajustes { column-count: 2; column-gap: 24px; }
+  .pagina-ajustes > .cabeca-pagina { column-span: all; }
+  .pagina-ajustes > * { break-inside: avoid; }
+}
+
+/* Painel UX v3 (10/12/2026): preencher a altura de Na TV e Configurações.
+   Porquê: no painel real (1920x1080) Na TV usava 1/3 da altura e Configurações deixava ~40% vazia; no celular a lista de Na TV acabava no meio da tela.
+   Para quê: alvos maiores (Fitts) e a tela inteira aproveitada, sem texto novo (nada a traduzir).
+   Como: só altura e respiro dos cartões existentes, por vh, com teto; nada muda abaixo de 900 px de largura, exceto as linhas do celular. */
+@media (min-width: 900px) {
+  #abaNatv .linha-hub { min-height: clamp(240px, 44vh, 460px); }
+  #abaNatv .linha-hub .t { font-size: clamp(28px, 2.4vw, 36px); }
+  #abaNatv .linha-hub .s { font-size: clamp(16px, 1.2vw, 20px); }
+}
+@media (min-width: 1500px) {
+  #abaAjustes .lista-hub { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  #abaAjustes .linha-hub { min-height: clamp(140px, 17vh, 200px); padding: 22px 24px; }
+  #abaAjustes .linha-hub .s { font-size: 16px; }
+}
+@media (max-width: 899px) {
+  #abaNatv .linha-hub { min-height: 112px; flex: 1; }
+  #abaNatv .lista-hub { min-height: clamp(360px, 52vh, 520px); }
+}
+
+/* Painel UX v4 (10/12/2026): aba Sofy sem sobra à direita nem vazio embaixo.
+   Porquê: as 3 portas da Sofy caíam numa grade de 4 colunas (a regra de .portas em tela larga vence a de .portas-sofy), sobrando 1/4 da linha vazio, e a página usava ~35% da altura.
+   Para quê: linha inteira preenchida (Gestalt: proximidade e alinhamento) e alvos grandes (Fitts), sem texto novo (nada a traduzir).
+   Como: só a grade de 3 colunas de volta e altura mínima por vh nas portas, em telas largas. */
+@media (min-width: 900px) {
+  .portas-sofy { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+  #abaSofy .porta { min-height: clamp(120px, 20vh, 200px); padding: 22px 26px; align-content: center; row-gap: 6px; }
+  #abaSofy .porta .t { font-size: clamp(22px, 1.8vw, 28px); }
+  #abaSofy .porta .s { font-size: clamp(15px, 1.1vw, 18px); }
+}
+
+/* Painel UX v5 (10/12/2026): estados de erro e de lista vazia com cara de estado, não de linha perdida.
+   Porquê: "Não consegui listar" e "Nenhum app." eram uma linha cinza pequena no topo de uma área vazia, sem saída (Mobbin: Revolut Business "Connection issue" + Try again, Notion "Something went wrong" + Try again).
+   Para quê: dizer o que houve e dar UM caminho (Hick), com alvo de toque ≥ 44 px (Fitts), sem texto novo (reusa "Tentar de novo", já nas 26 línguas).
+   Como: o próprio aviso ganha a classe estado-vazio (centralizado, grande, caixa tracejada) e o botão logo abaixo fica centralizado. */
+.estado-vazio { text-align: center; font-size: 18px; line-height: 1.5; padding: 56px 24px 16px; margin: 16px 0 0; color: var(--texto); }
+#btnAppsTentar:not([hidden]) { display: flex; margin: 0 auto 32px; min-height: 48px; padding: 0 28px; }
+
+/* Painel UX v6 (10/12/2026): Na TV, Configurações e Sofy chegam até o pé da tela no painel real.
+   Porquê: conferido no painel real (1920x1080, v494497): Na TV terminava em 55% da altura (agora ~75%: esticar até o pé deixaria cartões vazios por dentro), Sofy em 56% e Configurações em 79%; o teto em px da v3/v4 (460/200) parava cedo.
+   Para quê: a tela inteira vira área de toque (Fitts) e o olho não cai num vazio escuro embaixo (Gestalt: fechamento), sem texto novo (nada a traduzir).
+   Como: só aumenta o teto/altura mínima dos mesmos cartões, por vh; telas baixas (≤ 720 px) rolam como antes. Relaciona-se com v3 e v4, que ficam como base. */
+@media (min-width: 900px) and (min-height: 800px) {
+  #abaNatv .linha-hub { min-height: clamp(240px, 56vh, 620px); }
+  #abaSofy .porta { min-height: clamp(120px, 27vh, 300px); }
+}
+@media (min-width: 1500px) and (min-height: 800px) {
+  #abaAjustes .linha-hub { min-height: clamp(140px, 20vh, 240px); }
+}
+
+/* Painel UX v7 (10/12/2026): a Sofy enche a altura de verdade, em vez de depender de um número em vh.
+   Porquê: no painel real (v494668, 1920x1080) a v6 deixou a Sofy terminando em 649 px, com ~430 px vazios: com os cartões "Recados"/"O que a Sofy fez hoje" a altura fixa das portas não alcança o pé.
+   Para quê: as 3 portas (Diário, Observador, Confirmações) são o único destino da página; maiores = mais fáceis de acertar (Fitts) e sem vazio morto (Gestalt: fechamento). Sem texto novo (nada a traduzir).
+   Como: a aba vira coluna de altura da tela e a fileira de portas cresce para ocupar o que sobra, com teto de 460 px para não esticar demais. Telas baixas (< 800 px) rolam como antes. Relaciona-se com v4/v6. */
+@media (min-width: 900px) and (min-height: 800px) {
+  #abaSofy:not([hidden]) { display: flex; flex-direction: column; min-height: calc(100vh - 96px); }
+  #abaSofy .portas-sofy { flex: 1 1 auto; max-height: 460px; align-items: stretch; }
+  #abaSofy .porta { min-height: 0; height: 100%; }
+}
+
+/* Painel UX v8 (10/12/2026): as portas da Sofy ganham ícone e seta em vez de um ponto solto.
+   Porquê: no painel real (v494750, 1920x1080) as 3 portas ocupam 460 px de altura, mas só têm um ponto, um título e uma linha no meio: sobra vazio dentro de cada uma (a Revisão e o coordenador chamaram de feio).
+   Para quê: cada porta diz de relance o que é (ícone: Diário = TV, Observador = saúde/vigia, Confirmações = acessos) e onde clicar (seta embaixo à direita), então a altura vira área de toque com hierarquia: ícone > título > descrição > ação (Gestalt, Fitts). Sem texto novo, nada a traduzir.
+   Como: ícones e seta já existem no sprite do painel (i-tv, i-saude, i-acessos, i-seguinte); em telas altas a porta vira coluna (ícone no topo, texto, seta no pé); no celular continua uma linha compacta com ícone à esquerda e seta à direita. Relaciona-se com v4/v7 (altura) e com os ícones do menu. */
+#abaSofy .porta { grid-template-columns: auto minmax(0, 1fr) auto; }
+#abaSofy .porta-icone { grid-column: 1; grid-row: 1 / span 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px;
+  background: color-mix(in srgb, var(--acento) 16%, transparent); color: var(--acento); }
+#abaSofy .porta-icone svg.i { width: 24px; height: 24px; }
+#abaSofy .porta .t { grid-column: 2; grid-row: 1; }
+#abaSofy .porta .s { grid-column: 2; grid-row: 2; }
+#abaSofy .porta-seta { grid-column: 3; grid-row: 1 / span 2; display: grid; place-items: center; color: var(--texto-fraco); }
+#abaSofy .porta:hover .porta-seta, #abaSofy .porta:focus-visible .porta-seta { color: var(--texto); }
+@media (min-width: 900px) and (min-height: 800px) {
+  #abaSofy .porta { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px; padding: 28px 30px; text-align: left; }
+  #abaSofy .porta-icone { width: 72px; height: 72px; border-radius: 20px; margin-bottom: auto; }
+  #abaSofy .porta-icone svg.i { width: 38px; height: 38px; }
+  #abaSofy .porta-seta { align-self: flex-end; width: 44px; height: 44px; border-radius: 50%; background: var(--superficie2); }
+  #abaSofy .porta-seta svg.i { width: 24px; height: 24px; }
+}
+
+/* Painel UX v9 (10/12/2026): o link "passo a passo" (Acesso remoto) tem alvo de toque de 23 px no celular.
+   Porquê: auditoria das 18 abas a 390 px achou só este alvo abaixo de 44 px (link solto dentro de uma frase).
+   Para quê: acertar com o dedo sem errar para a linha ao lado (Fitts); regra de alvo ≥ 44 px. Sem texto novo.
+   Como: no celular o link vira bloco em linha com altura mínima de 44 px, sem mudar o texto. Relaciona-se com as regras de toque da v3. */
+@media (max-width: 699px) {
+  #abaRemoto a[href="/certificado"] { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; }
+}
+
+/* v10 (10/12/2026) — estado ao vivo em cada porta do Sofy, e o cartão alto sem vão.
+   Porquê: a porta alta tinha ícone no topo, título embaixo e um buraco no meio; a pessoa não sabia o que havia atrás dela.
+   Para quê: ver o estado de agora (tudo normal, última mudança, como a TV pergunta) sem abrir a página (Hick; Von Restorff para o que pede atenção).
+   Como: o estado fica na linha do ícone (desktop) ou abaixo da descrição (celular); vem do JS com textos que o painel já traduz.
+   Relaciona-se com o Observador, o Diário da TV e as Confirmações, que são as páginas para onde cada porta leva. */
+#abaSofy .porta-estado { grid-column: 2; grid-row: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; margin-top: 2px; font-size: 14px; line-height: 1.3; color: var(--texto); }
+#abaSofy .porta-estado:empty { display: none; }
+#abaSofy .porta-estado::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--texto-fraco); }
+#abaSofy .porta-estado.ok::before { background: var(--ok); }
+#abaSofy .porta-estado.atencao::before { background: var(--atencao); }
+@media (min-width: 900px) and (min-height: 800px) {
+  #abaSofy .porta { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto auto; column-gap: 16px; row-gap: 8px; align-items: start; }
+  #abaSofy .porta-icone { grid-column: 1; grid-row: 1; margin: 0; }
+  #abaSofy .porta-estado { grid-column: 2 / span 2; grid-row: 1; justify-self: end; align-self: center; margin: 0; padding: 8px 14px; border-radius: 999px; background: var(--superficie2); font-size: 15px; text-align: right; }
+  #abaSofy .porta .t { grid-column: 1 / span 2; grid-row: 3; align-self: end; }
+  #abaSofy .porta .s { grid-column: 1 / span 2; grid-row: 4; }
+  #abaSofy .porta-seta { grid-column: 3; grid-row: 3 / span 2; align-self: end; justify-self: end; }
+  /* Altura: mais baixa que antes, para o vão entre o estado e o título ficar pequeno; o cartão continua alto o bastante para tocar com o controle. */
+  #abaSofy .portas-sofy { max-height: 340px; }
+}
+
+/* v11 (10/12/2026) — Na TV: portas baixas com o estado de agora; ícones de apps pulsam até chegar; portas do Sofy mais baixas.
+   Porquê: no painel real (v495021, 1920x1080) as 3 portas de Na TV tinham ~600 px com ~100 px de conteúdo; e a lista de Apps mostrava quadrados vazios por ~2 s porque a TV entrega um ícone por vez (medido: 132 de 133 ícones voltam 200, ~60 ms cada; todos aparecem em 8 s).
+   Para quê: ver o estado sem abrir (apps na TV, espaço livre: Hick) e saber que o ícone está chegando, não que faltou (feedback do sistema, Doherty). Mobbin: incident.io (cartão = ícone + título + descrição, baixo) e Voicenotes/Spellbook (valor atual na própria linha).
+   Como: a porta de Na TV vira grade ícone+seta no alto e texto embaixo (como a do Sofy); a frase de estado reusa os textos já traduzidos; o ícone ganha a classe "carregando" até o onload. Teto das portas do Sofy 340 → 250 px.
+   Relaciona-se com v8/v10 (portas do Sofy) e com as páginas Apps e Arquivos, de onde vêm os mesmos números. */
+#abaNatv .porta-estado { display: flex; flex-wrap: nowrap; align-items: flex-start; gap: 0 8px; margin-top: 8px; font-size: 14px; line-height: 1.35; color: var(--texto); }
+#abaNatv .porta-estado:empty { display: none; }
+#abaNatv .porta-estado::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: .5em; border-radius: 50%; background: var(--ok); }
+#abaNatv .porta-estado > span { min-width: 0; }
+@media (min-width: 900px) {
+  #abaNatv .linha-hub { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto 1fr; gap: 12px 16px; align-items: start;
+    min-height: clamp(190px, 22vh, 240px); padding: 24px 28px; }
+  #abaNatv .linha-hub .ic { grid-column: 1; grid-row: 1; width: 64px; height: 64px; border-radius: 20px; }
+  #abaNatv .linha-hub .ic svg.i { width: 32px; height: 32px; }
+  #abaNatv .linha-hub .seta { position: static; grid-column: 3; grid-row: 1; justify-self: end; }
+  #abaNatv .linha-hub .txt { grid-column: 1 / -1; grid-row: 2; align-self: start; gap: 4px; }
+  #abaNatv .linha-hub .t { font-size: clamp(24px, 1.9vw, 30px); }
+  #abaNatv .linha-hub .s { font-size: clamp(15px, 1.1vw, 18px); }
+  #abaNatv .porta-estado { font-size: 15px; }
+}
+@media (min-width: 900px) and (min-height: 800px) {
+  #abaSofy .portas-sofy { max-height: 250px; }
+}
+.linha-app img.carregando { animation: icone-pulsa 1.1s ease-in-out infinite; }
+@keyframes icone-pulsa { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .linha-app img.carregando { animation: none; } }
+
+/* v12 — usar o espaço vazio das telas altas (Revisão viu ~420 px sobrando em 1920x1080 no Sofy e na Na TV).
+   Porquê: cartões baixos deixavam metade da tela escura. Para quê: a pessoa vê o que há dentro antes de abrir (Hick, Von Restorff).
+   Como: Sofy ganha as últimas entradas do diário; as portas da Na TV ganham prévia visual (ícones, barra de espaço), sem texto novo. */
+.titulo-link { display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; color: inherit; font: inherit; padding: 0; min-height: 44px; cursor: pointer; }
+.titulo-link .i { width: 18px; height: 18px; color: var(--texto-fraco); }
+.lista-diario { list-style: none; margin: 8px 0 0; padding: 0; }
+.lista-diario li { display: flex; gap: 16px; align-items: baseline; padding: 10px 0; border-top: 1px solid var(--borda); font-size: 15px; }
+.lista-diario time { flex: none; color: var(--texto-fraco); min-width: 9.5em; font-variant-numeric: tabular-nums; }
+.lista-diario span { min-width: 0; overflow-wrap: anywhere; }
+.previa-icones, .previa-barra { display: none; }
+@media (min-width: 900px) and (min-height: 800px) {
+  #abaNatv .linha-hub { min-height: clamp(260px, 30vh, 330px); }
+  #abaNatv .previa-icones { display: flex; gap: 10px; margin-top: 20px; overflow: hidden; }
+  #abaNatv .previa-icones:empty { display: none; }
+  #abaNatv .previa-icones img { width: 44px; height: 44px; border-radius: 12px; background: var(--superficie2); object-fit: cover; flex: none; }
+  #abaNatv .previa-barra { display: block; margin-top: 20px; height: 10px; border-radius: 6px; background: var(--superficie2); overflow: hidden; }
+  #abaNatv .previa-barra > span { display: block; height: 100%; width: 0; border-radius: 6px; background: var(--acento); }
+}
+
+/* v13 — Na TV deixava ~600 px escuros abaixo das 3 portas.
+   Porquê: só 3 destinos não enchem uma tela de 1080 px. Para quê: a pessoa vê o que a TV mais usou hoje (os atalhos que ela já procura), perto de Apps (Hick: menos busca; Gestalt: junto de Apps).
+   Como: o mesmo cartão "Mais usados hoje" da Início (mesmo endpoint, zero texto novo), em colunas quando há largura. */
+.cartao-uso-natv { margin-top: 24px; }
+@media (min-width: 900px) {
+  .cartao-uso-natv .lista-uso { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px 32px; }
+}
+
+/* ---------------------------------------------------------------- Rodada v14: coluna lateral enxuta (viés #14, Hick/Miller)
+   Porquê: a coluna mostrava 16 itens de uma vez (4 seções + 3 de Na TV + 9 de Configurações), acima dos ~7 que cabem de relance.
+   Para quê: de relance são 5 (Início, Controle, Sofy, Na TV, Configurações); as páginas da seção aparecem quando se entra nela
+   (as portas da própria página de Na TV/Configurações já levam a elas). Os 9 grupos de Configurações ficam em 3 blocos de 3
+   (proximidade, Gestalt). Como: o app.js põe .recolhida nas páginas de outra seção; zero texto novo. */
+.aba.sub.recolhida { display: none !important; }
+@media (min-width: 900px) { .aba.sub.corte { margin-top: 10px; } }
+
+/* v15 · Mais opções (paridade com a TV): porquê = a TV tem ajustes raros da cruz que o painel não mostrava; para quê = achar
+   tudo sem mais um item no menu (Hick); como = os raros ficam recolhidos num <details> dentro do cartão que já existe. */
+.mais-opcoes { margin-top: 16px; }   /* 8 px colava o "Mais opções" no botão de cima (Família, 15/12/2026); 16 px = o respiro dos outros blocos do cartão */
+.mais-opcoes > summary { min-height: 44px; display: flex; align-items: center; margin-top: 0; font-size: 15px; }
+.mais-opcoes[open] > summary { color: var(--texto); }
+
+/* Bloqueio de canais e categorias infantis (PanelParental): lista que rola, cada item é um botão de 44 px que liga e desliga */
+.lista-canais { max-height: 360px; overflow-y: auto; }
+.linha-canal { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 4px 0; }
+.alternar { min-height: 44px; flex: 1 1 220px; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; overflow-wrap: anywhere; }
+.linha-canal > .link { min-height: 44px; }
+.canais-da-categoria { flex: 1 1 100%; display: flex; flex-direction: column; gap: 4px; padding-left: 16px; max-height: 260px; overflow-y: auto; }
+/* DNS privado (PanelDns): uma linha por servidor, botões com alvo de toque de 44 px */
+.linha-dns { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 4px 0; }
+.linha-dns > button:first-child { min-height: 44px; flex: 1 1 220px; text-align: left; overflow-wrap: anywhere; }
+.linha-dns > .link { min-height: 44px; }
+
+/* WCAG 2.4.1: link "Pular para o conteúdo" — escondido até receber o foco do teclado (primeiro Tab). */
+.pular-conteudo { position: fixed; top: 8px; left: 8px; z-index: 100; transform: translateY(-200%); padding: 12px 20px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 12px; background: var(--acento); color: var(--acento-texto); font-weight: 700; text-decoration: none; }
+.pular-conteudo:focus { transform: none; }
+.conteudo:focus { outline: none; }
+
+/* Ajudar outras casas (Como funciona): as duas listas, o pacote de hoje e o botão de esquecer. */
+.titulo-ajuda { font-size: 15px; margin: 16px 0 4px; color: var(--texto-fraco); }
+.pacote-hoje { margin: 0 0 8px; padding: 12px; background: var(--afundado); border-radius: 8px; font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 14px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 18rem; overflow: auto; }
+
+/* "Só se" das automações: aparece só com cena escolhida. Alvos >= 44px, texto quebra. */
+.cena-evento { padding: 4px 0; }
+.so-se { margin: 4px 0 8px 12px; padding: 8px 12px; border: 1px solid var(--borda, rgba(255,255,255,.14)); border-radius: 10px; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; }
+.so-se legend { font-size: .875rem; padding: 0 6px; opacity: .8; }
+.so-se-op { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; overflow-wrap: anywhere; }
+.so-se-op input[type=checkbox] { width: 20px; height: 20px; }
+.so-se-perfil select { min-width: 0; max-width: 100%; }
+.so-se .aviso-curto { flex: 1 1 100%; margin: 0; }
+
+/* Outras casas (Família): o código grande para ler em voz alta e os 4 números da conferência. */
+.casas-acoes { align-items: flex-start; }
+.casas-digitar { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 260px; }
+.casas-digitar input { flex: 1 1 140px; min-height: 44px; font-size: 16px; text-transform: uppercase; letter-spacing: .12em; }
+.casas-digitar button, .casas-acoes > button { min-height: 44px; }
+.casas-estado { margin-top: 12px; padding: 16px; border-radius: 12px; background: rgba(255,255,255,.06); }
+.casas-titulo { margin: 0 0 6px; font-size: 18px; font-weight: 600; }
+.casas-codigo, .casas-numeros { font-variant-numeric: tabular-nums; letter-spacing: .18em; font-weight: 700; }
+.casas-codigo { margin: 4px 0 10px; font-size: 40px; line-height: 1.1; }
+.casas-numeros { font-size: 24px; }
+/* O que a Sofy sabe: texto à esquerda, Esquecer à direita; em tela estreita o botão desce */
+.memoria-texto { display: flex; flex-direction: column; gap: 2px; flex: 1 1 200px; min-width: 0; }
+#listaMemoriaSofy .linha-registro.prova { flex-wrap: wrap; justify-content: space-between; }
+/* Agenda da família: três escolhas e o botão numa linha que quebra no celular */
+.agenda-form { flex-wrap: wrap; align-items: center; gap: 8px; }
+.agenda-form select { min-height: 44px; flex: 1 1 160px; }
+.agenda-form button { min-height: 44px; }
+
+/* 11/12/2026 - Marca de mundo no título, igual à TV (#2018) e ao site (#2021/#2035): ícone do mundo em ladrilho com a cor do mundo e uma linha fina
+   embaixo. Só nas páginas que correspondem a Assistir, Ouvir ou Jogar; Apps, Sistema, Avançado e Configurações ficam neutros.
+   Regras de psicologia: 5 (cor de mundo só no ícone e no realce, nunca em texto), 11 (cor não é a única pista: o título diz o nome). */
+.marca-mundo { --cor-mundo: var(--t-world-watch); position: relative; display: flex; align-items: center; gap: 12px; padding-bottom: 10px; }
+.marca-mundo.mundo-listen { --cor-mundo: var(--t-world-listen); }
+.marca-mundo.mundo-play { --cor-mundo: var(--t-world-play); }
+.marca-mundo .marca-icone { width: 1.05em; height: 1.05em; border-radius: 28%; display: grid; place-items: center; flex: none; background: var(--cor-mundo); color: #0b0b0b; }
+.marca-mundo .marca-icone svg.i { width: 62%; height: 62%; stroke-width: 2.2; }
+.marca-mundo::after { content: ""; position: absolute; inset-inline-start: 0; bottom: 0; height: 3px; width: calc(1.05em + 40px); max-width: 100%; border-radius: 99px; background: var(--cor-mundo); }
+
+/* 11/12/2026 - Regra 3 (Fitts, alvo de toque >= 44 px) em todo o painel, também no computador. Medido com Playwright em 1280 e 390 de largura: estes
+   ficavam com 23-40 px de altura (links de texto, resumos de <details>, índice lateral das páginas de ajustes, botão de religar, caixa "apps do sistema"). */
+.link, button.link { min-height: 44px; display: inline-flex; align-items: center; }
+details > summary { min-height: 44px; display: flex; align-items: center; }
+.botao-primario, .botao-secundario { min-height: 44px; }
+label.marcar { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; }
+@media (min-width: 900px) { .indice-item { min-height: 44px; display: flex; align-items: center; } }
+
+/* Rotinas (rotinas.js): linha = hora grande + o que faz + interruptor; editor com dias em chips de 48 px */
+.rotina-linha { flex-direction: row; align-items: center; gap: 16px; flex-wrap: wrap; }
+.rotina-pausada .rotina-hora, .rotina-pausada .rotina-info { opacity: .55; }
+.rotina-hora { font-size: 1.6rem; font-variant-numeric: tabular-nums; min-width: 4.2ch; }
+.rotina-info { display: flex; flex-direction: column; gap: 4px; flex: 1 1 200px; min-width: 0; }
+.rotina-acao { font-weight: 600; }
+.rotina-alvo { color: var(--texto-fraco); font-weight: 400; }
+.rotina-dias { display: flex; gap: 6px; flex-wrap: wrap; }
+.rotina-info .quando { color: var(--texto-fraco); font-size: 15px; }
+.rotina-liga { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; justify-content: center; }
+.rotina-liga input { width: 24px; height: 24px; }
+.form-rotina { display: flex; flex-direction: column; gap: 16px; margin-top: 16px; }
+.rotina-campo { display: flex; flex-direction: column; gap: 8px; }
+.rotina-campo > label, .rotina-campo > .rotulo-campo { font-size: 14px; font-weight: 600; color: var(--texto-fraco); }
+.rotina-campo input, .rotina-campo select { min-height: 48px; }
+.rotina-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.rotina-ativa { display: flex; align-items: center; gap: 12px; min-height: 44px; }
+#btnNovaRotina { margin-top: 12px; }
+
+/* Família conectada (connected-family.js): link + QR copiável, chips de validade e lista de recados em vídeo */
+.famc-caixa { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+.famc-link-bloco { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 14px; border-radius: var(--t-radius-medium); background: var(--afundado); }
+.famc-qr { width: 160px; height: 160px; border-radius: var(--t-radius-small); background: #ffffff; padding: 6px; flex: none; }
+.famc-link-lado { display: flex; flex-direction: column; gap: 10px; flex: 1 1 220px; min-width: 0; }
+.famc-link-texto { margin: 0; font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; word-break: break-word; color: var(--texto); }
+.famc-validade { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.famc-validade > .rotulo-campo { font-size: 14px; font-weight: 600; color: var(--texto-fraco); }
+.famc-opcoes { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+.famc-opcao { display: flex; align-items: flex-start; gap: 12px; min-height: 44px; padding: 6px 0; cursor: pointer; }
+.famc-opcao input { width: 22px; height: 22px; margin-top: 2px; flex: none; }
+.famc-opcao-texto { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.famc-opcao-det { font-size: 14px; color: var(--texto-fraco); }
+.famc-video { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.famc-video-info { display: flex; flex-direction: column; gap: 4px; flex: 1 1 200px; min-width: 0; }
+.famc-video-topo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.famc-video-texto { color: var(--texto); overflow-wrap: anywhere; }
+.famc-video-info .quando { color: var(--texto-fraco); font-size: 14px; }
+
+/* Listas de apps da TV (app-choices.js): 5 modos da AppsEscolhaActivity, alvos >= 44 px, sem estouro a 390 px */
+.appc-cartao { margin-top: 24px; }
+.appc-filtro { margin: 12px 0; }
+.appc-filtro input { width: 100%; max-width: 420px; min-height: 44px; font-size: 15px; }
+.appc-lista { max-height: 460px; overflow-y: auto; }
+.appc-linha { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.appc-info { display: flex; flex-direction: column; gap: 4px; flex: 1 1 200px; min-width: 0; }
+.appc-nome { font-weight: 600; overflow-wrap: anywhere; }
+.appc-estado-linha { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.appc-estado-texto { font-size: 14px; color: var(--texto-fraco); }
+.appc-linha button { min-height: 44px; flex: none; }
+
+
+/* Pendrive e armazenamento (storage.js): proporção do misto, cópia antes de formatar e área compartilhada */
+.storage-pen { display: flex; flex-direction: column; gap: 10px; }
+.storage-misto { display: flex; flex-direction: column; gap: 6px; }
+.storage-misto > .rotulo-campo { font-size: 14px; font-weight: 600; color: var(--texto-fraco); }
+.storage-backup-caixa { display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: var(--t-radius-small); background: var(--afundado); }
+.storage-compartilhado { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-top: 8px; border-top: 1px solid var(--borda); }
+
+
+
+/* Painel UX v8 (15/12/2026): o 7º cartão de Configurações fecha a linha em vez de ficar sozinho.
+   Porquê: "Dia a dia" tem 7 cartões; em 3 colunas (900-1499 px) o último ficava só na 3ª linha e em 4 colunas (≥1500 px) sobrava 1 vaga.
+   Para quê: linha completa, sem buraco (Gestalt: fechamento), alvo maior (Fitts); sem texto novo (nada a traduzir).
+   Como: só o 7º cartão ocupa a linha inteira (1 / -1, vale com 2 ou 3 colunas: "span 3" criava uma 3ª coluna e gerava rolagem lateral em ru a 130%, CI do #2258) e, em 4 colunas, o resto da linha; abaixo de 900 px (1 coluna) nada muda. Relaciona-se com v3/v6. */
+@media (min-width: 900px) {
+  #abaAjustes .lista-hub .linha-hub:nth-child(7):last-child { grid-column: 1 / -1; }
+}
+@media (min-width: 1500px) {
+  #abaAjustes .lista-hub .linha-hub:nth-child(7):last-child { grid-column: span 2; }
+}
+
+/* Painel UX v9 (15/12/2026): Início, Sofy e Arquivos deixam de parecer telas vazias e ganham ritmo.
+   Porquê: no painel real as 3 telas mais sem graça eram: Início (a coluna da direita ficava vazia ao lado do herói e "Mais usados" caía sozinho embaixo, sobrando buracos), Sofy (cartões colados, vazio em texto cinza) e Arquivos (barra solta, "Livre na TV" em texto corrido, muito vazio).
+   Para quê: o olho acha o "agora" (herói), o "pedir" e o "mais usado" de relance (hierarquia, Gestalt: proximidade/fechamento), estados vazios dizem que está tudo bem em vez de parecer quebrado (Mobbin: Expensify "All caught up", Plane/Dovetail cartões de ação rítmicos), espaço da TV vira uma barra legível (Fitts: alvos ≥ 44 px). Sem texto novo: reusa "Abrir o controle e a tela ao vivo" e os avisos que já existem nas 26 línguas.
+   Como: só CSS + um ícone no herói (e a largura da barra de espaço, por propriedade CSS). Laranja só em seleção/foco; grafite neutro; raios 8/16/pílula. Relaciona-se com v2 (grade do Início), v4/v7 (Sofy) e a identidade da HOME. */
+
+/* ---- Início ---- */
+.miniatura-vazia { display: none; }
+@media (min-width: 900px) {
+  .heroi > .miniatura { position: relative; }
+  .miniatura-vazia { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; text-align: center; font-size: 15px; font-weight: 700; color: var(--texto-fraco); }
+  .miniatura-vazia svg.i { width: 56px; height: 56px; }
+  .heroi > .miniatura:hover .miniatura-vazia { color: var(--texto); }
+  .miniatura:has(img:not([hidden])) .miniatura-vazia { display: none; }
+}
+@media (min-width: 1200px) {
+  /* Herói e Pedir ocupam a largura toda; atalhos e mais usados dividem a linha de baixo. A ordem do HTML já é a da tela
+     (o Tab segue o que se vê) e não sobra vão ao lado do herói. Sem atalhos, "mais usados" ocupa a linha inteira. */
+  #abaInicio > .heroi { grid-column: 1 / -1; grid-row: auto; }
+  #abaInicio > #cartaoSeusAtalhos { grid-column: 1 / span 6; }
+  #abaInicio > #bloco-inicio-2 { grid-column: 7 / -1; }
+  #abaInicio:has(#cartaoSeusAtalhos[hidden]) > #bloco-inicio-2 { grid-column: 1 / -1; }
+}
+.lista-uso > .aviso:only-child, .lista-uso > .vazio-sofy:only-child { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: 140px; padding: 20px; margin: 0; border: 1px dashed var(--borda-forte); border-radius: 16px; color: var(--texto-fraco); }
+
+/* ---- Sofy ---- */
+#abaSofy > .cabeca-sofy { margin-bottom: 20px; }
+#abaSofy > .cabeca-sofy .explica-pagina { margin: 4px 0 0; }
+#abaSofy > .cartao { margin-bottom: var(--gap, 16px); }
+#abaSofy .cartao > h2 { margin-bottom: 12px; }
+#abaSofy .cartao > .aviso { margin: 0 0 12px; }
+.lista-recados > .aviso:only-child { display: flex; align-items: center; gap: 14px; min-height: 96px; margin: 0; padding: 16px 20px; border: 1px dashed var(--borda-forte); border-radius: 16px; font-size: 17px; color: var(--texto); }
+.lista-recados > .aviso:only-child::before { content: "✓"; flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--superficie2); color: var(--ok); font-size: 22px; font-weight: 900; }
+#abaSofy .mais-opcoes > summary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--superficie2); color: var(--texto-fraco); font-size: 15px; font-weight: 700; cursor: pointer; }
+#abaSofy .mais-opcoes > summary:hover { color: var(--texto); }
+#abaSofy .mais-opcoes[open] > summary { color: var(--texto); }
+@media (min-width: 1200px) and (min-height: 800px) {
+  /* Recados e memória lado a lado; as portas continuam a linha inteira e crescem até o pé */
+  #abaSofy:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap, 16px); align-content: start; min-height: calc(100vh - 96px); }
+  #abaSofy > * { grid-column: 1 / -1; min-width: 0; }
+  #abaSofy > #cartaoRecadosDeHoje, #abaSofy > #cartaoMemoriaSofy { grid-column: auto; }
+  #abaSofy > .portas-sofy { align-self: stretch; max-height: 360px; margin-top: 0; }
+  #abaSofy > #cartaoSofyHoje { grid-column: 1 / -1; }
+}
+
+/* ---- Arquivos ---- */
+.barra-arquivos { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+.barra-arquivos .barra-acoes { margin-bottom: 0; }
+.barra-arquivos .trilha { gap: 6px; }
+.barra-arquivos .trilha button, .barra-arquivos .trilha .atual { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--superficie2); font-weight: 700; }
+.barra-arquivos .trilha .atual { color: var(--texto); }
+.barra-arquivos .trilha button:hover { color: var(--texto); }
+#espacoArquivos { display: flex; flex-direction: column; gap: 8px; margin: 0; font-size: 15px; font-weight: 700; color: var(--texto-fraco); }
+#espacoArquivos:empty { display: none; }
+#espacoArquivos::after { content: ""; display: block; height: 8px; border-radius: 999px; background: linear-gradient(90deg, var(--texto) var(--usado, 0%), var(--superficie2) var(--usado, 0%)); }
+
+/* Painel UX v10 (15/12/2026): Na TV, Instalar apps e Controle.
+   Porquê: Na TV tinha cartões com metade vazia e uma linha "— de —" quando o dado faltava; Instalar apps era um cartão pequeno
+   numa tela vazia; no Controle todas as teclas pesavam igual.
+   Para quê: cada porta mostra o que há dentro (Gestalt: proximidade), a loja é a primeira coisa da página (Hick: a escolha
+   principal à frente) e as teclas se agrupam por uso (Fitts: Voltar/Início grandes, perigo e energia afastados).
+   Como: só CSS + dados que a página já pedia; zero texto novo. Referências Mobbin: Plane, Expensify, Roku, Google TV. */
+.previa-chips { display: none; }
+@media (min-width: 900px) {
+  #abaNatv .linha-hub { min-height: 200px; }
+  #abaNatv .previa-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  #abaNatv .previa-chips:empty { display: none; }
+  #abaNatv .previa-chips > span { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 999px; background: var(--superficie2); color: var(--texto-fraco); font-size: 14px; font-weight: 700; }
+}
+.cartao .lista-loja, .lista-loja { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; background: none; border: none; padding: 0; margin-bottom: 16px; }
+.lista-loja .linha-registro { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 16px 18px; border: 1px solid var(--borda); border-radius: 16px; background: var(--superficie2); }
+.lista-loja .linha-registro strong { font-family: var(--letra-titulo); font-size: 18px; }
+.lista-loja .linha-registro .quando { flex: 1; }
+.cartao .lista-loja { background: none; }
+.lista-loja .linha-registro button { align-self: stretch; min-height: 44px; margin-top: 8px; justify-content: center; text-align: center; }
+#cartaoLojaCurada .lista-loja + .aviso { margin-top: 20px; }
+#cartaoLojaCurada .form-pasta { margin-top: 4px; }
+@media (min-width: 900px) {
+  #abaControle .teclas > button:nth-child(-n+3) { min-height: 64px; font-size: 17px; font-weight: 800; }
+}
+
+/* Painel UX v11 (15/12/2026): Casa e automações, Família e Acesso remoto.
+   Porquê: campos do Home Assistant com o exemplo cortado ("Sensor da campainha (ex.: b"), dias do lembrete empilhados em
+   coluna com um vazio enorme ao lado, e a lista "Escolha o app" como texto solto no fim de uma página de 5000 px.
+   Para quê: o exemplo do campo se lê inteiro (carga cognitiva: o formato certo à vista), os dias viram uma fileira de
+   pílulas de 44 px (Fitts + proximidade) e cada app de IA vira um cartão que abre sozinho (Hick: escolher um, ver os passos).
+   Como: só CSS, zero texto novo. Referências Mobbin: Home Assistant, Plane, Linear (formulários em grade). */
+#formCasa input, #formCampainha input, #formAvisos input { flex: 1 1 280px; min-width: 0; }
+#formCasa, #formCampainha, #formAvisos { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 12px; }
+#formCasa button, #formCampainha button, #formAvisos button { flex: 0 0 auto; min-height: 44px; }
+#diasLembreteCasa { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 100%; }
+#diasLembreteCasa label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid var(--borda); border-radius: 999px; background: var(--superficie2); font-weight: 700; cursor: pointer; }
+#diasLembreteCasa label:has(input:checked) { border-color: var(--laranja, #FF6A2B); }
+#formLembreteCasa input[type=text] { flex: 1 1 240px; }
+#iaClientes { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+#iaClientes details { border: 1px solid var(--borda); border-radius: 16px; background: var(--superficie2); padding: 4px 16px; }
+#iaClientes details[open] { grid-column: 1 / -1; padding-bottom: 14px; }
+#iaClientes summary { min-height: 52px; display: flex; align-items: center; font-weight: 700; cursor: pointer; }
+#formCampainha input, #formAvisos input { flex: 1 1 46%; }
+#formAvisos input { flex: 1 1 100%; }
+
+/* Painel UX v12 (15/12/2026): Celular e TV, "Mais opções" das páginas de Configurações e campos da IA no Sistema.
+   Porquê: Celular e TV gastava 4 linhas altas para 4 medidas curtas; o "Mais opções" era texto cinza solto, difícil de achar
+   e de acertar (Fitts); os campos da IA esticavam por 1000 px para digitar um modelo ou uma chave.
+   Para quê: ver as 4 medidas de uma vez (Gestalt: iguais ficam juntas), achar a gaveta como botão, digitar em campo do tamanho do conteúdo.
+   Como: só CSS, sem mexer na ordem do DOM (a ordem do Tab segue a visual). Referências Mobbin: Linear (configurações), Raycast, Home Assistant. */
+#celularImagemResultado { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.pagina-ajustes .mais-opcoes > summary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--superficie2); color: var(--texto-fraco); font-size: 15px; font-weight: 700; cursor: pointer; }
+.pagina-ajustes .mais-opcoes > summary:hover, .pagina-ajustes .mais-opcoes[open] > summary { color: var(--texto); }
+#cartaoSofyIa input[type=text], #cartaoSofyIa input[type=password], #cartaoSofyIa input[type=number], #cartaoSofyIa input[type=url] { max-width: 560px; }

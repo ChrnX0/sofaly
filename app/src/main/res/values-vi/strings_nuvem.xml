@@ -32,7 +32,7 @@
     <!-- Google Drive as a source (14/11/2026): drive.readonly needs a "Web application" client, same return as Box. -->
     <string name="rede_gd_explica">Một lần, trên máy tính, trong dự án Google Cloud của bạn (console.cloud.google.com): APIs &amp; Services › Library › bật “Google Drive API”. Trong Google Auth Platform › Data Access, thêm scope …/auth/drive.readonly. Trong Clients › Create client › Web application, ở Authorized redirect URIs nhập %1$s. Sao chép Client ID và Client secret vào đây.</string>
     <string name="rede_gd_id">Client ID (…apps.googleusercontent.com)</string>
-    <string name="rede_gd_segredo">Client secret</string>
+    <string name="rede_gd_segredo">Khóa bí mật của ứng dụng khách</string>
     <string name="rede_gd_erro">Sao chép cả hai từ trang client: ID kết thúc bằng .apps.googleusercontent.com và secret thường bắt đầu bằng GOCSPX-.</string>
     <string name="rede_gd_aviso">Nếu Google báo ứng dụng chưa được xác minh, chạm Advanced › Go to (đó là ứng dụng của chính bạn).</string>
 </resources>

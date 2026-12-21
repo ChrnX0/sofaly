@@ -2,7 +2,7 @@
 <!-- Tradução (hi) de values/strings_ajuda.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
     <string name="aj_aba">मदद</string>
-    <string name="aj_aba_det">मैनुअल: लॉन्चर क्या करता है और हर हिस्से का इस्तेमाल और सेटअप कैसे करें</string>
+    <string name="aj_aba_det">मैनुअल: Sofaly क्या करता है और हर हिस्से का इस्तेमाल और सेटअप कैसे करें</string>
     <string name="aj_dica_assunto">दूसरा विषय</string>
     <string name="aj_dica_rolar">स्क्रॉल</string>
     <string name="aj_posicao">%2$d में से %1$d</string>

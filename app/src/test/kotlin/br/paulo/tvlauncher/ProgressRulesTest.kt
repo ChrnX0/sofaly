@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.home.HomeConstants
 import br.paulo.tvlauncher.home.CruzLogica
 import br.paulo.tvlauncher.home.ProgressRules
 import org.junit.Assert.assertEquals
@@ -41,9 +42,9 @@ class HomeCruzModoTest {
 
 class TiqueDoMinutoTest {
     @Test fun tiqueCaiLogoDepoisDaViradaDoMinuto() {
-        assertEquals(60_200L, MainActivity.ateAViradaDoMinuto(120_000L))
-        assertEquals(200L + 1L, MainActivity.ateAViradaDoMinuto(179_999L))
-        assertEquals(46_200L, MainActivity.ateAViradaDoMinuto(14_000L))
+        assertEquals(60_200L, HomeConstants.ateAViradaDoMinuto(120_000L))
+        assertEquals(200L + 1L, HomeConstants.ateAViradaDoMinuto(179_999L))
+        assertEquals(46_200L, HomeConstants.ateAViradaDoMinuto(14_000L))
     }
 }
 
@@ -53,7 +54,8 @@ class IlhaTransicaoTest {
      * transição da ilha passa por `transicaoNaIlha`, que encerra a anterior e refaz a medida no fim.
      */
     @Test fun toda_transicao_da_ilha_passa_pelo_funil() {
-        val l = CodeSource.file("HomeIsland.kt").readLines()
+        // A Ilha está em quatro arquivos (refatoração G, 08/12/2026): o funil vale para todos.
+        val l = listOf("HomeIsland.kt", "HomeIslandDrawer.kt", "HomeIslandDrawerChips.kt", "HomeIslandUpdate.kt", "HomeIslandWings.kt", "HomeIslandSignals.kt", "HomeIslandWingParts.kt", "HomeIslandGrow.kt").flatMap { CodeSource.file(it).readLines() }
         val diretas = l.withIndex().filter { "beginDelayedTransition(" in it.value }.map { it.index }
         org.junit.Assert.assertEquals("só o funil chama beginDelayedTransition: ${diretas.map { l[it].trim() }}", 1, diretas.size)
         val funil = l.indexOfFirst { "fun MainActivity.transicaoNaIlha(" in it }

@@ -1,9 +1,11 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.home.HomeConstants
 import br.paulo.tvlauncher.resources.R
 import android.content.Intent
 import br.paulo.tvlauncher.family.ModoVisita
 import br.paulo.tvlauncher.games.JogosTv
+import br.paulo.tvlauncher.games.TurmaDiscordTv
 import br.paulo.tvlauncher.home.AppShelf
 import br.paulo.tvlauncher.home.CategoriaApps
 import br.paulo.tvlauncher.home.CruzLogica
@@ -23,21 +25,26 @@ import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.player.Posicao
 import br.paulo.tvlauncher.settings.Planos
 import java.util.Locale
+import br.paulo.tvlauncher.home.recriar
 
 /*
  * O que a barra da HOME mostra e faz em cada item (continuar, jogos, mídia, pendrive, podcast, rádio, mover e trocar
  * ícone), que saiu da MainActivity (Refatoração G, frente A, 02/12/2026). As views e o estado continuam na activity.
  */
 
-/** Lê, na fila dos apps, o que o Continuar da cruz mostra além de TV/série/filme (HomeContinue, HOME passo 5). */
-internal fun MainActivity.lerContinuarCruz() {
-    val l = br.paulo.tvlauncher.home.HomeContinue.load(this, MainActivity.MIDIA_NO_CONTINUAR)
-    cartoesApps = l.appCards
-    radioCruz = l.radio
-    midiaPorApp = l.mediaByApp
-    assinadosCruz = l.followedPodcasts
-    podcastCruz = l.podcast
-    midiaCruz = l.media
+/**
+ * Lê, na fila dos apps, o que o Continuar da cruz mostra além de TV/série/filme (HomeContinue, HOME passo 5).
+ * [cartoes] = false deixa os cartões dos apps como estão (a 1ª entrega à cruz não espera o provedor de TV; ver
+ * preencherContinuar).
+ */
+internal fun MainActivity.lerContinuarCruz(cartoes: Boolean = true) {
+    val l = br.paulo.tvlauncher.home.HomeContinue.load(this, HomeConstants.MIDIA_NO_CONTINUAR, readCards = cartoes)
+    if (cartoes) deFora.apps = l.appCards
+    continuarCruz.radio = l.radio
+    continuarCruz.midiaPorApp = l.mediaByApp
+    continuarCruz.assinados = l.followedPodcasts
+    continuarCruz.podcast = l.podcast
+    continuarCruz.midia = l.media
 }
 
 /** Os jogos visíveis na TV (instalados por você ou sempre mostrados), sem os ocultos e os da visita. */
@@ -50,7 +57,7 @@ internal fun MainActivity.jogosNaCruz(): List<Item> {
 /** Até [JOGOS_NO_CONTINUAR] jogos já abertos, do mais recente. */
 internal fun MainActivity.jogosRecentes(): List<Pair<String, Item>> =
     jogosNaCruz().filter { (ultimoUso[it.pacote] ?: 0L) > 0L }.sortedByDescending { ultimoUso[it.pacote] }
-        .take(MainActivity.JOGOS_NO_CONTINUAR).map { it.pacote to it }
+        .take(HomeConstants.JOGOS_NO_CONTINUAR).map { it.pacote to it }
 
 /** "há 2 horas", "ontem"… no idioma da TV; null sem data ou no futuro. */
 internal fun MainActivity.quando(ms: Long?): String? {
@@ -58,7 +65,7 @@ internal fun MainActivity.quando(ms: Long?): String? {
     if (ms == null || ms <= 0L || ms > agora + 60_000) return null
     // Menos de 1 min: "agora" (o Android diria "Há 0 minuto"). Senão "há 5 min", abreviado e com minúscula,
     // porque entra no meio da frase ("Aberto há 5 min").
-    if (agora - ms < 60_000) return getString(R.string.pg_agora)
+    if (ClockAge.of(ms, agora) < 60_000) return getString(R.string.pg_agora)
     return android.text.format.DateUtils.getRelativeTimeSpanString(ms, agora, android.text.format.DateUtils.MINUTE_IN_MILLIS,
         android.text.format.DateUtils.FORMAT_ABBREV_RELATIVE).toString().replaceFirstChar { it.lowercase(Locale.getDefault()) }
 }
@@ -70,7 +77,7 @@ internal fun MainActivity.metaFicha(f: PlayerArmazem.FichaHome, serie: Boolean):
     f.nota?.takeIf { it > 0f }?.let { "★ " + String.format(Locale.getDefault(), "%.1f", it) })
 
 /** Quanto falta do episódio parado no meio. */
-internal fun MainActivity.faltaSerie(f: PlayerArmazem.FichaHome): String? = posicoesHome[f.chave]?.takeIf { it.duracao > 0 && it.ms > 0 && it.ms < it.duracao }
+internal fun MainActivity.faltaSerie(f: PlayerArmazem.FichaHome): String? = capasDaHome.posicoes[f.chave]?.takeIf { it.duracao > 0 && it.ms > 0 && it.ms < it.duracao }
     ?.let { BarraTempo.faltam(this, BarraTempo.duracao(it.duracao - it.ms)) }   // arredonda como a ficha (teste 100%, 23/11/2026: 1 h 35 × 1 h 36)
 
 internal fun MainActivity.faltaMidia(r: MidiaRecente.Registro): String? = r.takeIf { it.durMs > 0 && it.posMs in 1 until it.durMs }
@@ -78,7 +85,7 @@ internal fun MainActivity.faltaMidia(r: MidiaRecente.Registro): String? = r.take
 
 /** Um app na cruz: a frase dele, o que você viu/ouviu por último nele (sessão de mídia) e quando abriu. */
 internal fun MainActivity.linhasApp(pacote: String, nome: String): String = CruzLogica.linhas(subApp(pacote, nome),
-    midiaPorApp[pacote]?.let { r -> getString(R.string.cruz_por_ultimo, CruzLogica.juntar(r.titulo, r.sub) ?: r.titulo) },
+    continuarCruz.midiaPorApp[pacote]?.let { r -> getString(R.string.cruz_por_ultimo, CruzLogica.juntar(r.titulo, r.sub) ?: r.titulo) },
     quando(ultimoUso[pacote])?.let { getString(R.string.cruz_aberto, it) })
 
 /** Central de jogos: a turma do Discord e os controles ligados, cada um na sua linha. */
@@ -89,16 +96,44 @@ internal fun MainActivity.linhasCentral(): String {
 }
 
 /** Pendrives/HDs ligados agora (nome do volume). */
-internal fun MainActivity.pendrivesCruz(): List<String> = runCatching {
-    (getSystemService(android.content.Context.STORAGE_SERVICE) as android.os.storage.StorageManager).storageVolumes
-        .filter { it.isRemovable && it.state == android.os.Environment.MEDIA_MOUNTED }.map { it.getDescription(this) }
+private fun lerPendrives(ctx: android.content.Context): List<String> = runCatching {
+    (ctx.getSystemService(android.content.Context.STORAGE_SERVICE) as android.os.storage.StorageManager).storageVolumes
+        .filter { it.isRemovable && it.state == android.os.Environment.MEDIA_MOUNTED }.map { it.getDescription(ctx) }
 }.getOrDefault(emptyList()).take(2)
+
+/** Última lista de pendrives, para todas as HOMEs do processo (nome Home*: fica no curinga do baseline-prof). */
+private object HomePendrivesCache {
+    @Volatile var lista: List<String>? = null
+    @Volatile var lidoEm = 0L
+    val lendo = java.util.concurrent.atomic.AtomicBoolean(false)
+    const val VALIDADE_MS = 5_000L
+}
+
+/** Pendrives/HDs ligados (nome do volume). getVolumeList ia ao sistema na thread da tela a cada volta à HOME (atrace da
+ *  Sala, 09/12/2026): agora só a primeira leitura é na hora; depois vale a última lista, e uma releitura no fundo
+ *  (passados 5 s) redesenha a cruz se um pendrive entrou ou saiu. */
+internal fun MainActivity.pendrivesCruz(): List<String> {
+    val c = HomePendrivesCache
+    val agora = android.os.SystemClock.elapsedRealtime()
+    val lista = c.lista ?: lerPendrives(this).also { c.lista = it; c.lidoEm = agora }
+    if (ClockAge.elapsed(c.lidoEm, agora) > HomePendrivesCache.VALIDADE_MS && c.lendo.compareAndSet(false, true)) {
+        val app = applicationContext
+        Fundo.rodar("home-pendrives") {
+            try {
+                val nova = lerPendrives(app)
+                c.lidoEm = android.os.SystemClock.elapsedRealtime()
+                if (nova != c.lista) { c.lista = nova; ui.post { if (!isDestroyed) atualizarCruz() } }
+            } finally { c.lendo.set(false) }
+        }
+    }
+    return lista
+}
 
 internal fun MainActivity.faltaPodcast(p: Podcasts.Posicao): String =
     if (p.durMs > p.ms) BarraTempo.faltam(this, BarraTempo.duracao(p.durMs - p.ms)) else ""
 
 internal fun MainActivity.tocarRadioCruz(r: Radios.Radio) {
-    if (semInternetCruz) { cruz?.naoAbriu(); return }
+    if (semRede.semInternetCruz) { cruz?.naoAbriu(); return }
     OuvirServico.tocarRadio(this, r)   // toca e fica na HOME; a pílula "Tocando agora" aparece
 }
 
@@ -107,7 +142,7 @@ internal fun MainActivity.retomarPodcastCruz(p: Podcasts.Posicao) {
     Fundo.rodar("podcast-continuar") {
         val ass = runCatching { Podcasts.assinaturas(this).firstOrNull { it.url == p.feed } }.getOrNull()
         val feed = runCatching { Podcasts.feeds(this)[p.feed] }.getOrNull()
-        val ep = feed?.episodios?.firstOrNull { it.guid == p.guid }
+        val ep = Podcasts.episodioDe(feed?.episodios, p.guid)
         ui.post {
             if (isDestroyed) return@post
             if (ep != null && feed != null) OuvirServico.tocarEpisodio(this, OuvirServico.EpisodioTocando(p.feed,
@@ -190,7 +225,19 @@ internal fun MainActivity.moverAppCruz(pacote: String) {
         // A prateleira escolhida à mão em Todos os apps que fica em outro mundo deixa de valer: o mundo novo manda.
         val prat = prateleirasManuais().toMutableMap()
         if (AppShelf.Shelf.of(prat[pacote])?.let { it.world != k } == true) { prat.remove(pacote); prefsApps().edit().putString("shelves", AppShelf.toJson(prat)).apply() }
-        getSharedPreferences(MainActivity.PREFS_CRUZ, android.content.Context.MODE_PRIVATE).edit().putString(k.id, "app:$pacote").apply()   // a coluna nova abre nele
+        getSharedPreferences(HomeConstants.PREFS_CRUZ, android.content.Context.MODE_PRIVATE).edit().putString(k.id, "app:$pacote").apply()   // a coluna nova abre nele
         atualizarAposMudanca(null)
     }
+}
+
+/** Linha de baixo do item "Sofá": a turma do Discord (última vista na tela Jogos) ou os controles ligados. */
+internal fun MainActivity.resumoSofa(): String {
+    val t = (TurmaDiscordTv.guardado(this) as? TurmaDiscordTv.Estado.Pronta)?.turma
+    if (t != null) {
+        val sala = t.salas.firstOrNull()
+        return if (sala != null) getString(R.string.cruz_sofa_voz, sala.membros.size, sala.nome)
+            else listOf(t.servidor, getString(R.string.turma_online, t.online)).filter { it.isNotEmpty() }.joinToString(" · ")
+    }
+    val controles = runCatching { JogosTv.controles().size }.getOrDefault(0)
+    return if (controles > 0) resources.getQuantityString(R.plurals.jogos_controles, controles, controles) else getString(R.string.cruz_sofa_sub)
 }

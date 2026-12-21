@@ -12,4 +12,7 @@
     <string name="cast_falhou">%1$s पर नहीं भेजा जा सका। क्या वह चालू है और इसी नेटवर्क पर है?</string>
     <string name="cast_identidade">%1$s पिछली बार से बदल गया है। सुरक्षा के लिए कुछ नहीं भेजा गया।</string>
     <string name="cast_nao_da">यह चैनल यहाँ से कास्ट नहीं हो सकता।</string>
+    <string name="cast_sem_rede">यह टीवी घर के नेटवर्क पर नहीं है, इसलिए भेज नहीं सकता।</string>
+    <string name="cast_nao_tocou">%1$s इसे चला नहीं सका। फिर कोशिश करें या कुछ और चुनें।</string>
+    <string name="cast_perdeu">%1$s से कनेक्शन टूट गया।</string>
 </resources>

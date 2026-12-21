@@ -27,6 +27,35 @@ class ReceitasActivity : Activity() {
         if (r != null) confirmar(r) else escolher()
     }
 
+    /**
+     * Os valores de agora ([ReceitasTv.ler]): abrem o parental.json (arquivo cifrado), então vêm do fundo (caça de ANR,
+     * TodaTelaSoltaTest 09/12/2026: antes a lista lia no onCreate). null = ainda lendo; [lerAgora] relê depois de
+     * aplicar ou desfazer.
+     */
+    private var agora: Map<Receitas.Ajuste, Int>? = null
+    private var desfazivel = false
+    private val esperando = mutableListOf<() -> Unit>()
+    private var lendo = false
+
+    private fun lerAgora(depois: () -> Unit) {
+        agora?.let { depois(); return }
+        esperando += depois
+        if (lendo) return
+        lendo = true
+        val app = applicationContext
+        Fundo.rodar("receitas-ler") {
+            val v = ReceitasTv.ler(app)
+            val d = ReceitasTv.temDesfazer(app, v)
+            runOnUiThread {
+                lendo = false
+                if (isDestroyed) return@runOnUiThread
+                agora = v; desfazivel = d
+                val fila = esperando.toList(); esperando.clear()
+                fila.forEach { it() }
+            }
+        }
+    }
+
     /** true = na lista; false = confirmação ou resumo (VOLTAR volta à lista). */
     private var naLista = true
 
@@ -43,25 +72,32 @@ class ReceitasActivity : Activity() {
             }
             coluna.addView(linha, tela.lpRow())
             tela.describe(linha) {
-                val m = ReceitasTv.mudancas(this, r)
+                // Ainda lendo: só o título da coluna; a leitura termina em milissegundos e chama tela.refresh().
+                val v = agora ?: return@describe ColumnsScreen.Info(getString(R.string.col_changes), null, null)
+                val m = ReceitasTv.mudancas(this, r, v)
                 ColumnsScreen.Info(getString(R.string.col_changes), null,
                     if (m.isEmpty()) getString(R.string.rec_ja_esta) else m.joinToString("\n") { (a, v) -> "• " + ReceitasTv.linha(this, a, v) })
             }
         }
-        if (ReceitasTv.temDesfazer(this)) coluna.addView(Estilo.linhaOpcao(this, getString(R.string.rec_desfazer),
-            getString(R.string.rec_desfazer_det, ativa?.let { ReceitasTv.nome(this, it) } ?: "")).apply {
-            setOnClickListener { desfazer() }
-        }, tela.lpRow())
         setContentView(tela.root)
         naLista = true
         tela.start()
+        lerAgora {
+            if (!naLista || tela.root.parent == null) return@lerAgora
+            if (desfazivel) coluna.addView(Estilo.linhaOpcao(this, getString(R.string.rec_desfazer),
+                getString(R.string.rec_desfazer_det, ativa?.let { ReceitasTv.nome(this, it) } ?: "")).apply {
+                setOnClickListener { desfazer() }
+            }, tela.lpRow())
+            tela.refresh()
+        }
     }
 
     /** Antes de aplicar: o que muda e os avisos. Nada muda = já está assim. */
     private fun confirmar(r: Receitas.Receita) {
+        val v = agora ?: return lerAgora { confirmar(r) }
         val temPin = PainelArmazem.temPin(this)
-        val m = ReceitasTv.mudancas(this, r)
-        val avisos = Receitas.avisos(r, ReceitasTv.ler(this), temPin, ReceitasTv.permite(this))
+        val m = ReceitasTv.mudancas(this, r, v)
+        val avisos = Receitas.avisos(r, v, temPin, ReceitasTv.permite(this))
         val texto = StringBuilder()
         if (m.isEmpty()) texto.append(getString(R.string.rec_ja_esta))
         else m.forEach { (a, v) -> texto.append("• ").append(ReceitasTv.linha(this, a, v)).append('\n') }
@@ -79,7 +115,7 @@ class ReceitasActivity : Activity() {
                     val app = applicationContext
                     Fundo.rodar("receitas-aplicar") {
                         ReceitasTv.aplicar(app, r)
-                        runOnUiThread { if (!isDestroyed) resumo(r) }
+                        runOnUiThread { agora = null; if (!isDestroyed) resumo(r) }
                     }
                 }
                 if (Receitas.pedePin(m, temPin)) PinNaTela.pedir(this@ReceitasActivity, getString(R.string.rec_pin)) { feito() } else feito()
@@ -101,12 +137,21 @@ class ReceitasActivity : Activity() {
     }
 
     private fun desfazer() {
-        val m = ReceitasTv.mudancasDesfazer(this)
+        val app = applicationContext
+        // O que o "Desfazer" muda também lê o parental.json: no fundo, e o PIN (se preciso) vem depois.
+        Fundo.rodar("receitas-desfazer-ler") {
+            val m = ReceitasTv.mudancasDesfazer(app)
+            runOnUiThread { if (!isDestroyed) desfazer(m) }
+        }
+    }
+
+    private fun desfazer(m: List<Pair<Receitas.Ajuste, Int>>) {
         val app = applicationContext
         val feito = {
             Fundo.rodar("receitas-desfazer") {
                 ReceitasTv.desfazer(app)
                 runOnUiThread {
+                    agora = null
                     TvNotice.quick(app, getString(R.string.rec_titulo), getString(R.string.rec_desfeita))
                     if (!isDestroyed) escolher()
                 }

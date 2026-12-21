@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.ShortText
 import java.time.Instant
 import org.json.JSONArray
 import org.json.JSONObject
@@ -68,7 +69,7 @@ object SincronizarFilmes {
         return Ids(o.tmdb, imdb, o.trakt, o.simkl ?: o.simklId)
     }
 
-    private fun lerItem(o: SyncMedia?, tipo: Tipo): Item? {
+    internal fun lerItem(o: SyncMedia?, tipo: Tipo): Item? {
         if (o == null) return null
         val ids = ids(o.ids)
         if (ids.vazio) return null
@@ -79,7 +80,7 @@ object SincronizarFilmes {
     fun lerData(s: String?): Long? = s?.takeIf { it.isNotBlank() && it != "null" }?.let { runCatching { Instant.parse(it).toEpochMilli() }.getOrNull() }
 
     /** Uma data de atividade guardada como veio; vazia, "null" ou ausente = fora. */
-    private fun data(s: String?): String? = s?.takeIf { it.isNotBlank() && it != "null" }
+    internal fun data(s: String?): String? = s?.takeIf { it.isNotBlank() && it != "null" }
 
     // ================================================================ Trakt
 
@@ -92,10 +93,11 @@ object SincronizarFilmes {
         val a = SyncJson.lista(json, SyncEntry.serializer()) ?: return null
         return a.mapNotNull { o ->
             if (o == null) return@mapNotNull null
-            when (o.type) {
+            when (o.type?.trim()) {
                 "movie" -> lerItem(o.movie, Tipo.FILME)
                 "show" -> lerItem(o.show, Tipo.SERIE)
-                else -> o.movie?.let { lerItem(it, Tipo.FILME) } ?: o.show?.let { lerItem(it, Tipo.SERIE) }
+                null, "" -> o.movie?.let { lerItem(it, Tipo.FILME) } ?: o.show?.let { lerItem(it, Tipo.SERIE) }
+                else -> null
             }
         }
     }
@@ -189,129 +191,13 @@ object SincronizarFilmes {
         if (o == null) return null
         val id = o.ids?.trakt ?: return null
         val nome = o.name?.trim()?.takeIf { it.isNotEmpty() } ?: return null
-        return ListaFora("trakt", id.toString(), nome.take(80), o.itemCount ?: 0, dono)
+        return ListaFora("trakt", id.toString(), ShortText.name(nome, 80), o.itemCount ?: 0, dono)
     }
 
     // ================================================================ Simkl
 
     /** Um item de /sync/all-items com o status em que está na lista do Simkl. */
     data class EntradaSimkl(val item: Item, val status: String, val quandoMs: Long)
-
-    /** As três listas de /sync/all-items, com o campo do título e o tipo de cada uma (anime conta como série). */
-    private fun SimklLibrary.grupos() = listOf(Triple(movies, false, Tipo.FILME), Triple(shows, true, Tipo.SERIE), Triple(anime, true, Tipo.SERIE))
-
-    /**
-     * GET /sync/all-items: {"movies":[{"movie":{...},"status":"plantowatch","last_watched_at":...}],
-     * "shows":[{"show":{...},"status":"watching"}], "anime":[{"show":{...},...}]}. Anime conta como série.
-     */
-    fun simklLerTodos(json: String): List<EntradaSimkl>? {
-        // Ilegível ou cortado: null (a sincronização pula; lista vazia apagaria tudo).
-        val o = TmdbJson.top(json, SimklLibrary.serializer()) ?: return null
-        val r = ArrayList<EntradaSimkl>()
-        for ((a, serie, tipo) in o.grupos()) for (e in a ?: continue) {
-            if (e == null) continue
-            val item = lerItem(if (serie) e.show else e.movie, tipo) ?: continue
-            r += EntradaSimkl(item, e.status.orEmpty(), lerData(e.lastWatchedAt) ?: lerData(e.addedToWatchlistAt) ?: 0)
-        }
-        return r
-    }
-
-    /** GET /sync/activities: o "all" (se não mudou, nada mudou: a doc manda parar aí). */
-    fun simklLerAtividades(json: String): Map<String, String> {
-        val o = TmdbJson.top(json, SyncActivities.serializer()) ?: return emptyMap()
-        val m = HashMap<String, String>()
-        data(o.all)?.let { m["all"] = it }
-        for ((g, x) in listOf("movies" to o.movies, "tv_shows" to o.tvShows, "anime" to o.anime)) {
-            if (x == null) continue
-            for ((c, v) in listOf("plantowatch" to x.plantowatch, "completed" to x.completed, "watching" to x.watching,
-                    "playback" to x.playback, "removed_from_list" to x.removedFromList)) data(v)?.let { m["$g.$c"] = it }
-        }
-        return m
-    }
-
-    /**
-     * GET /sync/all-items?extended=simkl_ids_only: só o ids.simkl de cada item da biblioteca (até 60 mil). Serve para
-     * achar o que a pessoa tirou lá fora (o date_from só traz o que entrou ou mudou). null = resposta ilegível.
-     */
-    fun simklLerIds(json: String): Set<Int>? {
-        val o = TmdbJson.top(json, SimklLibrary.serializer()) ?: return null
-        val r = HashSet<Int>()
-        for ((a, serie, _) in o.grupos()) for (e in a ?: continue) {
-            if (e == null) continue
-            // Os ids no título ({movie|show:{ids}}) ou soltos no item.
-            val m = if (serie) e.show else e.movie
-            val ids = (if (m != null) m.ids else e.ids) ?: continue
-            ids.simkl?.let { r += it }
-        }
-        return r
-    }
-
-    /**
-     * Chave de um item na cópia local da biblioteca do Simkl: "s<id simkl>"; um item que nós mesmos mandamos e ainda
-     * não voltou de lá (sem id simkl) fica como "t<tmdb>:<tipo>" até o próximo date_from trazer o id de verdade.
-     */
-    fun simklChave(i: Item): String? = i.ids.simkl?.let { "s$it" } ?: i.ids.tmdb?.let { "t$it:${i.tipo.name}" }
-
-    /** Junta o que veio do Simkl (fase 1 ou date_from) à cópia local: o novo substitui o velho do mesmo título. */
-    fun simklMesclar(cache: Map<String, EntradaSimkl>, novos: List<EntradaSimkl>): Map<String, EntradaSimkl> {
-        val r = LinkedHashMap(cache)
-        for (e in novos) {
-            val k = simklChave(e.item) ?: continue
-            // O provisório ("t…") do mesmo título sai: agora temos o id do Simkl.
-            e.item.ids.tmdb?.let { r.remove("t$it:${e.item.tipo.name}") }
-            r[k] = e
-        }
-        return r
-    }
-
-    /** Tira da cópia local o que não está mais na lista de ids de lá. Provisórios ("t…") ficam: não dá para julgar. */
-    fun simklTirarSumidos(cache: Map<String, EntradaSimkl>, idsLa: Set<Int>): Map<String, EntradaSimkl> =
-        cache.filter { (k, _) -> !k.startsWith("s") || k.drop(1).toIntOrNull()?.let { it in idsLa } == true }
-
-    /**
-     * O que nós mesmos mandamos (pôr na lista, tirar, marcar visto), já na cópia local, para não pedir de volta.
-     * [status] null = tirou da lista. Acha o título pelo id TMDB e tipo.
-     */
-    fun simklMarcar(cache: Map<String, EntradaSimkl>, item: Item, status: String?, quandoMs: Long): Map<String, EntradaSimkl> {
-        val tmdb = item.ids.tmdb ?: return cache
-        val r = LinkedHashMap(cache)
-        val achados = r.filterValues { it.item.tipo == item.tipo && it.item.ids.tmdb == tmdb }.keys
-        if (status == null) { achados.forEach { r.remove(it) }; return r }
-        if (achados.isEmpty()) simklChave(item)?.let { r[it] = EntradaSimkl(item, status, quandoMs) }
-        else achados.forEach { k -> r[k] = r.getValue(k).copy(status = status, quandoMs = quandoMs) }
-        return r
-    }
-
-    fun simklBibliotecaParaJson(cache: Map<String, EntradaSimkl>): JSONArray = JSONArray().apply {
-        for (e in cache.values) put(JSONObject().put("t", if (e.item.tipo == Tipo.FILME) "F" else "S")
-            .put("ids", idsJson(e.item.ids)).put("n", e.item.titulo).put("a", e.item.ano ?: 0).put("s", e.status).put("q", e.quandoMs))
-    }
-
-    /**
-     * Ids do Simkl que a biblioteca da pessoa já traz, por id TMDB (chave de [InfoExterna.chaveTmdb]). A nota noturna
-     * usa isso em vez de perguntar ao /redirect, que é uma busca ao vivo sem cache (Simkl, Ennergizer, 18/11/2026).
-     */
-    fun simklIdsPorTmdb(biblioteca: Collection<EntradaSimkl>): Map<String, Int> {
-        val r = HashMap<String, Int>()
-        for (e in biblioteca) {
-            val tmdb = e.item.ids.tmdb ?: continue; val simkl = e.item.ids.simkl ?: continue
-            r.putIfAbsent(InfoExterna.chaveTmdb(tmdb, e.item.tipo == Tipo.SERIE), simkl)
-        }
-        return r
-    }
-
-    fun simklBibliotecaDeJson(a: JSONArray?): Map<String, EntradaSimkl> {
-        val r = LinkedHashMap<String, EntradaSimkl>()
-        if (a == null) return r
-        for (i in 0 until a.length()) {
-            val o = a.optJSONObject(i) ?: continue
-            val tipo = if (o.optString("t") == "F") Tipo.FILME else Tipo.SERIE
-            val ids = lerIds(o.optJSONObject("ids")).takeIf { !it.vazio } ?: continue
-            val item = Item(tipo, ids, o.optString("n"), o.optInt("a", 0).takeIf { it > 0 })
-            simklChave(item)?.let { r[it] = EntradaSimkl(item, o.optString("s"), o.optLong("q", 0)) }
-        }
-        return r
-    }
 
     /**
      * Quais chamadas fazer, pelo guia /sync do Simkl (api.simkl.org/guides/sync). [antes] = a foto de /sync/activities
@@ -324,21 +210,25 @@ object SincronizarFilmes {
      */
     data class PlanoSimkl(val completo: Boolean, val desde: String?, val conferirTirados: Boolean, val pausas: Boolean)
 
-    fun simklPlano(antes: Map<String, String>?, agora: Map<String, String>, temCopia: Boolean, querPausas: Boolean, temPausas: Boolean): PlanoSimkl {
-        val pausas = querPausas && (!temPausas || mudou(antes, agora, "movies.playback", "tv_shows.playback", "anime.playback"))
-        val desde = antes?.get("all")
-        if (!temCopia || desde == null || agora["all"] == null) return PlanoSimkl(true, null, false, pausas)
-        if (desde == agora["all"]) return PlanoSimkl(false, null, false, pausas)
-        return PlanoSimkl(false, desde, mudou(antes, agora, "movies.removed_from_list", "tv_shows.removed_from_list", "anime.removed_from_list"), pausas)
-    }
-
     /**
-     * A foto salva depois que NÓS tiramos algo da lista: só os removed_from_list andam (para não baixar a lista de ids
-     * por causa da nossa própria remoção). O "all" fica o antigo: o próximo date_from traz o que mandamos, já com o id
-     * do Simkl.
+     * Chave de um item na cópia local da biblioteca do Simkl: "s<id simkl>"; um item que nós mesmos mandamos e ainda
+     * não voltou de lá (sem id simkl) fica como "t<tmdb>:<tipo>" até o próximo date_from trazer o id de verdade.
      */
-    fun simklFotoAposTirar(salva: Map<String, String>, nova: Map<String, String>): Map<String, String> =
-        salva + nova.filterKeys { it.endsWith(".removed_from_list") }
+    fun simklChave(i: Item): String? = i.ids.simkl?.let { "s$it" } ?: i.ids.tmdb?.let { "t$it:${i.tipo.name}" }
+
+    // As funções do Simkl ficam em SyncSimkl.kt (fase 5 da refatoração G); estes nomes continuam valendo.
+    fun simklLerTodos(json: String) = SyncSimkl.lerTodos(json)
+    fun simklLerAtividades(json: String) = SyncSimkl.lerAtividades(json)
+    fun simklLerIds(json: String) = SyncSimkl.lerIds(json)
+    fun simklMesclar(cache: Map<String, EntradaSimkl>, novos: List<EntradaSimkl>) = SyncSimkl.mesclar(cache, novos)
+    fun simklTirarSumidos(cache: Map<String, EntradaSimkl>, idsLa: Set<Int>) = SyncSimkl.tirarSumidos(cache, idsLa)
+    fun simklMarcar(cache: Map<String, EntradaSimkl>, item: Item, status: String?, quandoMs: Long) = SyncSimkl.marcar(cache, item, status, quandoMs)
+    fun simklBibliotecaParaJson(cache: Map<String, EntradaSimkl>) = SyncSimkl.bibliotecaParaJson(cache)
+    fun simklIdsPorTmdb(biblioteca: Collection<EntradaSimkl>) = SyncSimkl.idsPorTmdb(biblioteca)
+    fun simklBibliotecaDeJson(a: JSONArray?) = SyncSimkl.bibliotecaDeJson(a)
+    fun simklPlano(antes: Map<String, String>?, agora: Map<String, String>, temCopia: Boolean, querPausas: Boolean, temPausas: Boolean) =
+        SyncSimkl.plano(antes, agora, temCopia, querPausas, temPausas)
+    fun simklFotoAposTirar(salva: Map<String, String>, nova: Map<String, String>) = SyncSimkl.fotoAposTirar(salva, nova)
 
     /** GET /sync/playback: a doc do Simkl usa o mesmo desenho do Trakt (progress, paused_at, movie | show + episode). */
     fun simklLerPausas(json: String): List<Pausa> = traktLerPausas(json)
@@ -353,7 +243,7 @@ object SincronizarFilmes {
             if (o == null) return@mapNotNull null
             val id = o.id ?: return@mapNotNull null
             val nome = o.name?.trim()?.takeIf { it.isNotEmpty() && it != "null" } ?: return@mapNotNull null
-            ListaFora("mdblist", id.toString(), nome.take(80), o.items ?: 0, o.userName?.takeIf { it != "null" }.orEmpty())
+            ListaFora("mdblist", id.toString(), ShortText.name(nome, 80), o.items ?: 0, o.userName?.takeIf { it != "null" }.orEmpty())
         }
     }
 
@@ -363,7 +253,7 @@ object SincronizarFilmes {
         val r = ArrayList<Pair<Int, Item>>()
         for ((a, tipo) in listOf(o.movies to Tipo.FILME, o.shows to Tipo.SERIE)) for (e in a ?: continue) {
             if (e == null) continue
-            val ids = ids(e.ids).let { if (it.imdb == null) it.copy(imdb = e.imdbId?.takeIf { s -> InfoExterna.idImdbValido(s) }) else it }
+            val ids = ids(e.ids).let { if (it.imdb == null) it.copy(imdb = e.imdbId?.trim()?.takeIf { s -> InfoExterna.idImdbValido(s) }) else it }
             if (ids.vazio) continue
             r += (e.rank ?: Int.MAX_VALUE) to Item(tipo, ids, e.title?.takeIf { it != "null" }.orEmpty(), e.releaseYear)
         }
@@ -372,7 +262,7 @@ object SincronizarFilmes {
 
     // ================================================================ corpos (o que vai para fora)
 
-    private fun idsJson(ids: Ids): JSONObject = JSONObject().apply {
+    internal fun idsJson(ids: Ids): JSONObject = JSONObject().apply {
         ids.trakt?.let { put("trakt", it) }; ids.simkl?.let { put("simkl", it) }
         ids.tmdb?.let { put("tmdb", it) }; ids.imdb?.let { put("imdb", it) }
     }
@@ -430,103 +320,13 @@ object SincronizarFilmes {
     enum class AcaoFim { PAUSAR, PARAR, HISTORICO, NADA }
 
     /**
-     * Pela NOSSA régua (Vod.finalizado, que olha os minutos que faltam): concluído com 80% ou mais = stop (o serviço
-     * marca visto); concluído abaixo de 80% (créditos longos) = adiciona ao histórico direto; não concluído = pause, que
-     * nunca marca visto (o stop marcaria acima de 80%). Menos de 1% não vale nada (o Trakt recusa com 422).
-     */
-    fun decidirFim(concluido: Boolean, progresso: Float): Pair<AcaoFim, Float> = when {
-        concluido && progresso >= 80f -> AcaoFim.PARAR to progresso.coerceAtMost(100f)
-        concluido -> AcaoFim.HISTORICO to 100f
-        progresso < 1f -> AcaoFim.NADA to progresso
-        else -> AcaoFim.PAUSAR to progresso.coerceAtMost(99f)
-    }
-
-    /** Progresso de 0 a 100 a partir da posição; sem duração, 0. */
-    fun progresso(ms: Long, duracao: Long): Float = if (duracao <= 0) 0f else (ms * 100f / duracao).coerceIn(0f, 100f)
-
-    /** Pode mandar para fora? Só com a opção ligada, e nunca em Modo visita nem no perfil infantil. */
-    fun podeEnviar(ligado: Boolean, visita: Boolean, infantil: Boolean): Boolean = ligado && !visita && !infantil
-
-    /**
      * Marca do dono apagado: a sincronização não é de ninguém e fica parada até alguém ligar de novo. Nunca é a chave
      * de um perfil de verdade (nem a "" de sem conta), então [donoCerto] dá false para todos.
      */
     const val SEM_DONO = "#sem-dono"
 
-    /** O perfil ativo ([chaveAtiva]) é o dono? Sem dono gravado (nunca ligada), qualquer um; com [SEM_DONO], ninguém. */
-    fun donoCerto(dono: String?, chaveAtiva: String): Boolean = dono?.let { it == chaveAtiva } ?: true
-
-    /** Gravar opções agora amarra a sincronização ao perfil ativo? Sem dono, dono apagado ou nada ligado. */
-    fun assumeDono(dono: String?, nenhumaLigada: Boolean): Boolean = dono == null || dono == SEM_DONO || nenhumaLigada
-
-    /** O dono depois de apagar o perfil [apagado]: se era ele, vira [SEM_DONO] (não null, que liberaria para todos). */
-    fun donoDepoisDeApagar(dono: String?, apagado: String): String? =
-        if (apagado.isNotEmpty() && dono == apagado) SEM_DONO else dono
-
     /** Resultado da mescla dos Interesses: o novo conjunto local e o que mandar para fora. */
     data class Mescla(val local: Set<Int>, val adicionarFora: Set<Int>, val tirarFora: Set<Int>, val base: Set<Int>)
-
-    /**
-     * Mescla de três vias, por id TMDB: [base] = como estava nos dois lados na última sincronização. Quem tirou de um
-     * lado tira do outro (não ressuscita); quem pôs de um lado põe no outro. Sem base (primeira vez) é só união: nada
-     * some. [enviar] = false (opção de mandar desligada ou visita/infantil): o local recebe, nada sai e a base não anda
-     * para o que só existe aqui (assim, ao ligar depois, o que foi marcado na TV ainda sobe).
-     * [remoto] chega só com o que o catálogo daqui tem: o resto da lista de fora nunca é mexido.
-     */
-    fun mesclarInteresses(local: Set<Int>, remoto: Set<Int>, base: Set<Int>?, enviar: Boolean, universo: Set<Int>): Mescla {
-        // Só mexe no que o catálogo daqui tem (ou já está nos Interesses): um título que saiu da lista de IPTV não é
-        // "tirado" lá fora, e um de fora que a lista não tem fica quieto.
-        val l = local intersect universo; val r = remoto intersect universo
-        val b = base?.intersect(universo); val fora = base.orEmpty() - universo
-        val m = mesclar(l, r, b, enviar)
-        return m.copy(local = m.local + (local - universo), base = m.base + fora)
-    }
-
-    private fun mesclar(local: Set<Int>, remoto: Set<Int>, base: Set<Int>?, enviar: Boolean): Mescla {
-        if (base == null) {
-            val uniao = local + remoto
-            return if (enviar) Mescla(uniao, local - remoto, emptySet(), uniao) else Mescla(uniao, emptySet(), emptySet(), remoto)
-        }
-        val tiradoAqui = base - local; val tiradoLa = base - remoto
-        val postoAqui = local - base; val postoLa = remoto - base
-        val novoLocal = (local - tiradoLa) + postoLa
-        if (!enviar) return Mescla(novoLocal, emptySet(), emptySet(), remoto)
-        val adicionar = postoAqui - remoto
-        val tirar = (tiradoAqui intersect remoto) - postoLa
-        val novoRemoto = (remoto - tirar) + adicionar
-        return Mescla(novoLocal, adicionar, tirar, novoLocal intersect novoRemoto)
-    }
-
-    /**
-     * A base depois do envio, com o que o serviço CONFIRMOU (2xx). A [Mescla] supõe que tudo foi aceito; o que não foi
-     * (lote acima de 100, 420 lista cheia, 429, 5xx, sem rede) não pode entrar na base como se estivesse lá:
-     *  - pôr que falhou sai da base: na próxima vez ainda é "posto aqui" e sobe de novo (sem isso viraria "tirado lá"
-     *    e sumiria da TV);
-     *  - tirar que falhou fica na base: na próxima vez ainda é "tirado aqui" e tenta de novo (sem isso voltaria à TV).
-     */
-    fun baseAposEnvio(m: Mescla, adicionadosOk: Set<Int>, tiradosOk: Set<Int>): Set<Int> =
-        m.base - (m.adicionarFora - adicionadosOk) + (m.tirarFora - tiradosOk)
-
-    /** Vistos lá fora que aqui ainda não estão concluídos: marcar aqui. Visto é união, nunca desmarca. */
-    fun vistosParaTrazer(remoto: Set<Int>, localConcluidos: Set<Int>): Set<Int> = remoto - localConcluidos
-
-    /** Concluídos aqui que lá fora ainda não estão: mandar (só com "contar o que eu assisto" ligado). */
-    fun vistosParaEnviar(localConcluidos: Set<Int>, remoto: Set<Int>): Set<Int> = localConcluidos - remoto
-
-    /**
-     * Uma pausa de fora vale aqui? Só se aqui não está concluído e a de fora é mais nova que a nossa (1 min de folga:
-     * o relógio do celular e o da TV não batem). Sem a duração daqui não dá para converter % em minutos: o player
-     * aplica ao abrir o vídeo ([posicaoDaPausa]).
-     */
-    fun pausaVale(p: Pausa, local: Posicao?, concluidoAqui: Boolean): Boolean =
-        !concluidoAqui && p.progresso in 1f..95f && (local == null || p.quandoMs > local.quando + 60_000)
-
-    /** A pausa de fora em milissegundos, para a duração deste vídeo. */
-    fun posicaoDaPausa(progresso: Float, duracao: Long): Long = if (duracao <= 0) 0 else (duracao * (progresso / 100.0)).toLong()
-
-    /** Sincronizar agora? No máximo a cada 20 min (a doc do Simkl pede 15 a 30), salvo quando o dono manda. */
-    fun deveSincronizar(ultimaMs: Long, agoraMs: Long, forcar: Boolean): Boolean =
-        forcar || ultimaMs <= 0 || agoraMs < ultimaMs || agoraMs - ultimaMs >= INTERVALO_MS
 
     const val INTERVALO_MS = 20 * 60_000L
 
@@ -535,43 +335,7 @@ object SincronizarFilmes {
     /** Um título do catálogo, para cruzar com uma lista de fora. */
     data class Titulo(val chave: String, val tmdb: Int?, val nomeAno: String)
 
-    /**
-     * Os títulos do catálogo que estão na [lista], na ordem da lista (sem repetir). Casa pelo id TMDB; sem id, pelo nome +
-     * ano (InfoExterna.chaveNomeAno). Devolve as chaves e quantos itens da lista casaram ("112 de 250").
-     */
-    fun cruzar(lista: List<Item>, catalogo: List<Titulo>, tipo: Tipo): Pair<List<String>, Int> {
-        val porId = HashMap<Int, String>(); val porNome = HashMap<String, String>()
-        for (t in catalogo) { t.tmdb?.let { porId.putIfAbsent(it, t.chave) }; porNome.putIfAbsent(t.nomeAno, t.chave) }
-        val vistos = LinkedHashSet<String>()
-        var casaram = 0
-        for (i in lista) {
-            if (i.tipo != tipo) continue
-            val ch = i.ids.tmdb?.let { porId[it] } ?: i.titulo.takeIf { it.isNotBlank() }?.let { porNome[InfoExterna.chaveNomeAno(it, i.ano)] }
-            if (ch != null && vistos.add(ch)) casaram++
-        }
-        return vistos.toList() to casaram
-    }
-
-    /**
-     * Títulos do catálogo SEM id TMDB que casam por nome + ano com um item de fora que TEM id: chave -> id de fora.
-     * Sem isso, um filme da lista do Simkl/Trakt cuja entrada no catálogo do IPTV veio sem `tmdb` (e cuja ficha nunca
-     * foi aberta) nunca entrava nos Interesses (visto no teste de 18/11/2026: Oppenheimer em Plan to Watch, 3 versões
-     * no catálogo, Interesses ficou em 0). Todas as versões com o mesmo nome + ano (4K, LEG) recebem o id; quem já tem
-     * id não é tocado (pode ter sido escolhido à mão na ficha).
-     */
-    fun idsPorNome(catalogo: List<Titulo>, remoto: List<Item>): Map<String, Int> {
-        val semId = HashMap<String, MutableList<String>>()
-        for (t in catalogo) if (t.tmdb == null) semId.getOrPut(t.nomeAno) { ArrayList() } += t.chave
-        if (semId.isEmpty()) return emptyMap()
-        val comId = catalogo.mapNotNullTo(HashSet()) { it.tmdb }
-        val r = LinkedHashMap<String, Int>()
-        for (i in remoto) {
-            val id = i.ids.tmdb ?: continue
-            if (id in comId || i.titulo.isBlank()) continue
-            for (ch in semId[InfoExterna.chaveNomeAno(i.titulo, i.ano)].orEmpty()) r.putIfAbsent(ch, id)
-        }
-        return r
-    }
+    // As regras (decidirFim, dono, mescla dos Interesses, vistos, pausas, cruzar...): SyncRules.kt (Refatoração G, fase 5).
 
     // ================================================================ opções (o que o dono ligou)
 
@@ -591,13 +355,15 @@ object SincronizarFilmes {
     /** Só as listas de um serviço em [connected] (ids, ex.: "trakt"): a de quem saiu da conta não vira categoria. Pura. */
     fun listsWithAccount(l: List<ListaFora>, connected: Set<String>): List<ListaFora> = l.filter { it.servico in connected }
 
+    internal fun JSONObject.textoJson(k: String): String = if (isNull(k)) "" else optString(k)
+
     fun listasDeJson(a: JSONArray?): List<ListaFora> {
         if (a == null) return emptyList()
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val s = o.optString("s").takeIf { it == "trakt" || it == "mdblist" } ?: return@mapNotNull null
-            val id = o.optString("id").takeIf { it.matches(Regex("[0-9]{1,12}")) } ?: return@mapNotNull null
-            ListaFora(s, id, o.optString("n").take(80), o.optInt("t"), o.optString("d").take(60))
+            val s = o.textoJson("s").takeIf { it == "trakt" || it == "mdblist" } ?: return@mapNotNull null
+            val id = o.textoJson("id").takeIf { it.matches(Regex("[0-9]{1,12}")) } ?: return@mapNotNull null
+            ListaFora(s, id, o.textoJson("n").take(80), o.optInt("t"), o.textoJson("d").take(60))
         }.distinctBy { it.chave }.take(MAX_LISTAS)
     }
 
@@ -613,7 +379,7 @@ object SincronizarFilmes {
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
             val ids = lerIds(o.optJSONObject("ids")).takeUnless { it.vazio } ?: return@mapNotNull null
-            Item(if (o.optBoolean("f")) Tipo.FILME else Tipo.SERIE, ids, o.optString("n"), o.optInt("a", 0).takeIf { it > 0 })
+            Item(if (o.optBoolean("f")) Tipo.FILME else Tipo.SERIE, ids, o.textoJson("n"), o.optInt("a", 0).takeIf { it > 0 })
         }
     }
 }

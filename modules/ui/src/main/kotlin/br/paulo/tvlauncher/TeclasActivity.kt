@@ -21,7 +21,9 @@ import br.paulo.tvlauncher.network.Cenas
  * (RemapTeclas). Aberta por Extras. Três passos, sem teclado:
  *  1. lista das teclas já configuradas + "Configurar uma tecla";
  *  2. "aperte a tecla": a tela recebe a tecla (RemapTeclas.capturando faz o funil deixá-la passar);
- *  3. editor: cada gesto gira com OK / ▶ (próximo) e ◀ (anterior) entre nada/padrão, os apps e as cenas.
+ *  3. editor: OK num gesto abre a lista de escolha ([Estilo.lista]: nada/padrão, as cenas e os apps) e a escolha já fica
+ *     salva. Antes cada gesto girava com OK/◀▶ por TODAS as opções, uma a uma (com 40 apps, até 40 toques às cegas) e
+ *     ainda pedia "Salvar"; a lista é o mesmo jeito do editor do Despertador (simplificação, 15/12/2026: Hick e carga).
  * Visual igual ao das Rotinas (Estilo), copiado de propósito.
  */
 class TeclasActivity : Activity() {
@@ -110,39 +112,40 @@ class TeclasActivity : Activity() {
         val apps = packageManager.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER), 0)
             .map { it.activityInfo.packageName }.distinct().filter { it != packageName }
             .sortedBy { (Rotinas.rotuloApp(this, it) ?: it).lowercase() }
-        val opcoes = listOf("") + apps.map { "app:$it" } + Cenas.lista(this).map { "cena:${it.nome}" }
+        // Nada/padrão, depois as cenas (poucas) e os apps (muitos), para o mais curto ficar no alto da lista.
+        val opcoes = listOf("") + Cenas.lista(this).map { "cena:${it.nome}" } + apps.map { "app:$it" }
         val (raiz, lista) = tela(RemapTeclas.nome(this, tecla),
             getString(if (RemapTeclas.soNaHome(tecla)) R.string.tec_so_home else R.string.tec_toda_tela))
         val linhas = HashMap<RemapTeclas.Gesto, TextView>()
         fun redesenhar() { for ((g, v) in linhas) v.titulo("${nomeGesto(g)}: ${rotulo(tecla, cfg[g] ?: "")}") }
-        fun girar(g: RemapTeclas.Gesto, passo: Int) {
-            val i = opcoes.indexOf(cfg[g] ?: "")
-            val novo = opcoes[((if (i < 0) 0 else i) + passo).mod(opcoes.size)]
-            if (novo.isEmpty()) cfg.remove(g) else cfg[g] = novo
+        // "Limpar este botão" só aparece quando há algo para limpar; criada uma vez e mostrada/escondida.
+        val limpar = linha(getString(R.string.tec_apagar), "") {
+            cfg.clear(); RemapTeclas.salvar(this, tecla, emptyMap()); fimEditor()
+        }
+        fun salvarJa() {
+            RemapTeclas.salvar(this, tecla, cfg)
+            limpar.visibility = if (cfg.isEmpty()) View.GONE else View.VISIBLE
             redesenhar()
+            // A lista fecha e a linha muda sozinha: o leitor de tela ouve que ficou salvo.
+            raiz.announceForAccessibility(getString(R.string.tec_salvo, RemapTeclas.nome(this, tecla)))
+        }
+        fun escolher(g: RemapTeclas.Gesto) {
+            val atual = opcoes.indexOf(cfg[g] ?: "")
+            Estilo.lista(this, "${RemapTeclas.nome(this, tecla)} · ${nomeGesto(g)}", opcoes.map { rotulo(tecla, it) },
+                marcadas = if (atual >= 0) listOf(atual) else emptyList()) { i ->
+                val novo = opcoes[i]
+                if (novo.isEmpty()) cfg.remove(g) else cfg[g] = novo
+                salvarJa()
+            }
         }
         for (g in RemapTeclas.Gesto.values()) {
-            val v = linha("", "") { girar(g, 1) }
-            v.setOnKeyListener { _, k, e ->
-                if (e.action != KeyEvent.ACTION_DOWN) return@setOnKeyListener false
-                when (k) {
-                    KeyEvent.KEYCODE_DPAD_LEFT -> { girar(g, -1); true }
-                    KeyEvent.KEYCODE_DPAD_RIGHT -> { girar(g, 1); true }
-                    else -> false
-                }
-            }
+            val v = linha("", "") { escolher(g) }
             linhas[g] = v
             adicionar(lista, v)
         }
+        adicionar(lista, limpar)
+        limpar.visibility = if (cfg.isEmpty()) View.GONE else View.VISIBLE
         redesenhar()
-        adicionar(lista, linha(getString(R.string.rot_salvar), "") {
-            RemapTeclas.salvar(this, tecla, cfg)
-            AvisoTv.rapido(this, getString(R.string.tec_titulo), getString(R.string.tec_salvo, RemapTeclas.nome(this, tecla)), 3)
-            fimEditor()
-        })
-        if (RemapTeclas.da(this, tecla).isNotEmpty()) adicionar(lista, linha(getString(R.string.tec_apagar), "") {
-            RemapTeclas.salvar(this, tecla, emptyMap()); fimEditor()
-        })
         setContentView(raiz)
         linhas[RemapTeclas.Gesto.TOQUE]?.requestFocus()
     }
@@ -175,6 +178,7 @@ class TeclasActivity : Activity() {
         titulo(titulo)
         isFocusable = true
         isClickable = true
+        Estilo.comoBotao(this)
         background = Estilo.superficie(context, false)
         setOnClickListener { aoClicar() }
         setOnFocusChangeListener { v, temFoco ->
@@ -201,5 +205,4 @@ class TeclasActivity : Activity() {
         setPaddingRelative(dp(20), dp(12), dp(20), dp(12))
     }
 
-    private fun dp(valor: Int): Int = (valor * resources.displayMetrics.density + 0.5f).toInt()
 }

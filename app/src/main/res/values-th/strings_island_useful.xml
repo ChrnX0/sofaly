@@ -10,4 +10,7 @@
     <string name="sh_em_min">อีก %1$d นาที</string>
     <string name="sh_chuva_as">ฝนตกราว %1$s</string>
     <string name="sh_chuva_para">ฝนหยุดราว %1$s</string>
+    <string name="ilha_voltar_canal">กลับไปที่ %1$s</string>
+    <string name="ilha_voltar_canal_prog">กลับไปที่ %1$s · %2$s</string>
+    <string name="ilha_comeca">เริ่มในอีก %1$d นาที · %2$s · %3$s</string>
 </resources>

@@ -6,6 +6,11 @@ import br.paulo.tvlauncher.player.Posicao
 import br.paulo.tvlauncher.player.ProgressoSerie
 import br.paulo.tvlauncher.player.Serie
 import br.paulo.tvlauncher.player.Series
+import br.paulo.tvlauncher.player.registrarUltimo
+import br.paulo.tvlauncher.player.seriesDeJson
+import br.paulo.tvlauncher.player.seriesParaJson
+import br.paulo.tvlauncher.player.ultimosDeJson
+import br.paulo.tvlauncher.player.ultimosParaJson
 import br.paulo.tvlauncher.player.UltimoEpisodio
 import br.paulo.tvlauncher.player.Vod
 import br.paulo.tvlauncher.player.Xtream
@@ -21,6 +26,11 @@ class PlayerSeriesTest {
     private val ficha = Series.lerFicha("""{"info":{"plot":"Sinopse","genre":"Drama"},
         "episodes":{"2":[{"id":"21","episode_num":1,"title":"Volta","container_extension":"mkv","info":{"duration_secs":2700}}],
                     "1":[{"id":"12","episode_num":2,"title":"Dois"},{"id":"11","episode_num":1,"title":"Um","season":1},{"title":"sem id"}]}}""")!!
+
+    @Test fun duracaoZeradaDoEpisodioUsaOTexto() {
+        val f = Series.lerFicha("""{"info":{},"episodes":{"1":[{"id":"1","episode_num":1,"title":"A","info":{"duration_secs":0,"duration":"00:42:00"}}]}}""")!!
+        assertEquals(42, f.temporadas.getValue(1)[0].duracaoMin)
+    }
 
     @Test fun leCatalogo() {
         val s = Series.lerSeries("""[{"series_id":5,"name":"A Série (2021)","cover":"http://img.invalid/c.jpg","rating":"8","category_id":"1","last_modified":"1700000000"},
@@ -57,6 +67,20 @@ class PlayerSeriesTest {
         assertEquals("902", Series.mesmoEpisodio(outra, todos[1])?.id)
         assertEquals("951", Series.mesmoEpisodio(outra, todos[2])?.id)
         assertNull(Series.mesmoEpisodio(FichaSerie(temporadas = mapOf(1 to listOf(Episodio("901", 1, 1, "Um")))), todos[2]))
+    }
+
+    @Test fun especiaisFicamNoFim() {
+        val f = Series.lerFicha("""{"info":{},"episodes":{"0":[{"id":"1","episode_num":1,"title":"Especial"}],
+            "1":[{"id":"11","episode_num":1,"title":"Um"},{"id":"12","episode_num":2,"title":"Dois"}]}}""")!!
+        assertEquals(listOf("11", "12", "1"), Series.emOrdem(f).map { it.id })
+        assertEquals("11" to false, Series.sugestao(f, "a1", null, emptyMap())?.let { it.first.id to it.second })   // não começa pelo especial
+        assertNull(Series.proximo(f, Series.emOrdem(f)[1]))   // fim da última temporada não vai para o especial
+        // Especial visto no Trakt/Simkl não vira o "último": vale o último episódio regular visto.
+        val u = Series.ultimoVisto(f, { t, n -> (t == 0 && n == 1) || (t == 1 && n == 1) }, 9)
+        assertEquals(1 to 1, u?.let { it.temporada to it.numero })
+        // "Visto até aqui" num especial marca só ele.
+        val m = Series.marcarVistosAte(f, "a1", Series.emOrdem(f)[2], emptyMap(), 100)
+        assertEquals(setOf("a1:e1"), m.keys)
     }
 
     @Test fun proximoESugestao() {

@@ -1,9 +1,10 @@
 package br.paulo.tvlauncher.settings
 
+import br.paulo.tvlauncher.rotuloModo
 import br.paulo.tvlauncher.*
 import android.view.View
 import android.widget.LinearLayout
-import br.paulo.tvlauncher.ConfigLauncherActivity.LinhaCfg
+import br.paulo.tvlauncher.LinhaCfg
 import br.paulo.tvlauncher.alarm.AutoDesligar
 import br.paulo.tvlauncher.home.CruzOnda3
 import br.paulo.tvlauncher.alarm.SonsDeDormir
@@ -139,7 +140,9 @@ internal fun ConfigLauncherActivity.abaEnergia(c: LinearLayout) {
         }
     }
     c.addView(linhaTocando, lp())
-    // A ilha do descanso mais útil (03/12/2026, 3 propostas): cada uma desligada por padrão, só no descanso.
+    // A ilha do descanso mais útil (03/12/2026, 3 propostas), só no descanso. Clima e amanhã só entram na fila da ilha:
+    // no Clássico não fazem nada e somem (vieses rodada 3, 15/12/2026); a contagem fica, a pílula da HOME também a usa.
+    val soIlha = mutableListOf<android.view.View>()
     for ((chave, titulo, det) in listOf(
         Triple(SleepingHome.KEY_ISLAND_WEATHER, R.string.sh_ilha_clima, R.string.sh_ilha_clima_det),
         Triple(SleepingHome.KEY_ISLAND_COUNTDOWN, R.string.sh_ilha_contagem, R.string.sh_ilha_contagem_det),
@@ -149,6 +152,7 @@ internal fun ConfigLauncherActivity.abaEnergia(c: LinearLayout) {
             SleepingHome.setIslandOption(this, chave, !SleepingHome.islandOption(this, chave)); l.ligado(SleepingHome.islandOption(this, chave))
         }
         c.addView(l, lp())
+        if (chave != SleepingHome.KEY_ISLAND_COUNTDOWN) soIlha += l
     }
     // Jeito dos widgets do descanso (25/11/2026): a hora (7 jeitos), o que passa embaixo e o canto (SleepingLook).
     fun linhaLook(titulo: Int, det: Int, chave: String, nomes: List<Int>, atual: () -> Int, valores: List<String>,
@@ -170,10 +174,15 @@ internal fun ConfigLauncherActivity.abaEnergia(c: LinearLayout) {
     fun mostrarClassico(ilha: String) {
         val v = if (ilha == SleepingLook.Island.CLASSIC.name) android.view.View.VISIBLE else android.view.View.GONE
         soClassico.forEach { it.visibility = v }
+        soIlha.forEach { it.visibility = if (v == android.view.View.VISIBLE) android.view.View.GONE else android.view.View.VISIBLE }
     }
-    // O descanso igual à Ilha (02/12/2026): o primeiro da lista, porque troca o desenho inteiro.
-    linhaLook(R.string.slk_ilha, R.string.slk_ilha_det, SleepingLook.KEY_ISLAND, SleepingLookNomes.ISLAND,
+    // O descanso igual à Ilha (02/12/2026): troca o desenho inteiro e decide quais linhas aparecem.
+    // Vieses rodada 3 (15/12/2026): sobe para logo depois de "Modo" (antes ficava no meio da lista, abaixo de linhas
+    // que ele mesmo esconde); a escolha que muda a tela vem antes dos detalhes dela.
+    val linhaJeito = linhaLook(R.string.slk_ilha, R.string.slk_ilha_det, SleepingLook.KEY_ISLAND, SleepingLookNomes.ISLAND,
         { SleepingLook.island(this).ordinal }, SleepingLook.Island.entries.map { it.name }) { mostrarClassico(it) }
+    c.removeView(linhaJeito)
+    c.addView(linhaJeito, c.indexOfChild(linhaModo) + 1)
     soClassico += linhaLook(R.string.slk_hora, R.string.slk_hora_det, SleepingLook.KEY_CLOCK, SleepingLookNomes.CLOCK,
         { SleepingLook.clock(this).ordinal }, SleepingLook.Clock.entries.map { it.name })
     soClassico += linhaLook(R.string.slk_cartao, R.string.slk_cartao_det, SleepingLook.KEY_CARD, SleepingLookNomes.CARD,
@@ -194,11 +203,10 @@ internal fun ConfigLauncherActivity.abaEnergia(c: LinearLayout) {
     c.addView(linhaSom, lp())
     linhasAoLigar(c)   // "Ao ligar a TV" (StartupApp): o que abre quando a TV acende
     linhaQr(c, DestinoPainel.FOTOS, R.string.qrd_fotos, R.string.qrd_fotos_det)
-    linhaQr(c, DestinoPainel.MURAL, R.string.qrd_mural, R.string.qrd_mural_det)
-    // Calibração da imagem (cinza, quase preto/branco, borda, cores, linhas): ficava só em Avançado › Extras, onde ninguém achava.
-    c.addView(linha(getString(R.string.cl_calibrar), getString(R.string.cl_calibrar_det), seta = true) {
-        startActivity(android.content.Intent(this, CalibracaoActivity::class.java))
-    }, lp())
+    // Mural na TV (15/12/2026, "TV primeiro, celular dentro"): abre a lista aqui; o QR do painel virou botão dentro.
+    c.addView(linha(getString(R.string.tvm_mural_titulo), getString(R.string.qrd_mural_det), seta = true) { muralNaTv() }, lp())
+    // Calibração da imagem voltou para Extras › Ferramentas (11/12/2026, vieses fase 2): é ferramenta de uma vez só; quem
+    // procura acha pela busca ("brilho", "cor": elv_aj_kw_imagem) e pela porta de Extras em Sistema.
     extrasDaAba(c, ExtrasAbas.Aba.ENERGIA)
 }
 

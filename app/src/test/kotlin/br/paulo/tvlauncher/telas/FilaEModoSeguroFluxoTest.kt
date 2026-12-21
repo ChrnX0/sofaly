@@ -2,6 +2,7 @@ package br.paulo.tvlauncher.telas
 
 import android.content.Context
 import android.content.Intent
+import br.paulo.tvlauncher.settings.Grupo
 import android.content.pm.PackageInfo
 import android.view.View
 import android.view.ViewGroup
@@ -154,7 +155,12 @@ class FilaEModoSeguroFluxoTest {
     @Test fun modoSeguroDesligaATelaQueDerrubouEOkReliga() {
         val v = BuildConfig.VERSION_CODE.toLong()
         // A TV estava na versão anterior: esta acabou de chegar e está sob vigia.
-        File(app.filesDir, "vigia-atualizacao.txt").writeText(VigiaRegras.paraTexto(VigiaRegras.Estado(versaoVista = v - 1)))
+        // Antes, espera a abertura do LauncherApp (VigiaAtualizacao.aoIniciar, em segundo plano) gravar o arquivo: ela
+        // lê, muda e troca o arquivo inteiro, e se terminasse depois desta linha apagaria a "versão anterior" (vigiando
+        // = 0) e as quedas abaixo não contariam (falhou assim na CI do #1691, com a fila de fundo mais ocupada).
+        val arqVigia = File(app.filesDir, "vigia-atualizacao.txt")
+        repeat(100) { if (!arqVigia.exists()) Thread.sleep(50) }
+        arqVigia.writeText(VigiaRegras.paraTexto(VigiaRegras.Estado(versaoVista = v - 1)))
         filaDaOutraTv()
         assertNull("sem queda, sem linha", VigiaAtualizacao.textoPausa(app))
 
@@ -177,7 +183,8 @@ class FilaEModoSeguroFluxoTest {
         assertTrue(bloqueada.isFinishing)
         assertEquals(s(R.string.vig_tela_bloqueada), ShadowToast.getTextOfLatestToast())
 
-        val c = abrirSistema()
+        val c = abrirSistema().apply { abrirGrupo(Grupo.SISTEMA) }   // a linha mora em Sistema e avançado (ConfigGroups)
+        ShadowLooper.idleMainLooper(500, TimeUnit.MILLISECONDS)
         val l = linha(c.window.decorView, s(R.string.cfg_vig_liberar))!!
         assertTrue(textos(l).toString(), textos(l).contains(pausa))
         l.performClick()
@@ -194,7 +201,8 @@ class FilaEModoSeguroFluxoTest {
         assertFalse(deNovo.isFinishing)
         assertTrue(textos(deNovo.window.decorView).contains("Netflix"))
 
-        val c2 = abrirSistema()
+        val c2 = abrirSistema().apply { abrirGrupo(Grupo.SISTEMA) }
+        ShadowLooper.idleMainLooper(500, TimeUnit.MILLISECONDS)
         assertNull("sem modo seguro, sem linha", linha(c2.window.decorView, s(R.string.cfg_vig_liberar)))
         c2.finish()
     }

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.takeSafe
 import br.paulo.tvlauncher.panel.PainelWeb.Resposta
 import br.paulo.tvlauncher.screensaver.FotosProtetor
 import br.paulo.tvlauncher.screensaver.SleepingHome
@@ -36,14 +37,14 @@ internal fun PainelWeb.enviarFotoProtetor(req: Requisicao, ip: String): Resposta
     val nome = req.consulta["nome"] ?: ""
     val motivo = FotosProtetor.receber(app, nome, req.tamanho, req.fluxoCorpo())
     if (motivo == null) usarNoProtetor()
-    PainelArmazem.registrar(app, ip, "enviar foto do protetor ${nome.take(80)}", motivo ?: "ok")
+    PainelArmazem.registrar(app, ip, "enviar foto do protetor ${nome.takeSafe(80)}", motivo ?: "ok")
     return if (motivo == null) json(200, JSONObject().put("ok", true)) else erro(400, motivo)
 }
 
 internal fun PainelWeb.apagarFotoProtetor(req: Requisicao, ip: String): Resposta {
     val nome = req.consulta["nome"] ?: ""
     val ok = FotosProtetor.apagar(app, nome)
-    PainelArmazem.registrar(app, ip, "apagar foto do protetor ${nome.take(80)}", if (ok) "ok" else "não existe")
+    PainelArmazem.registrar(app, ip, "apagar foto do protetor ${nome.takeSafe(80)}", if (ok) "ok" else "não existe")
     return if (ok) json(200, JSONObject().put("ok", true)) else erro(404, "essa foto não existe")
 }
 
@@ -57,13 +58,13 @@ internal fun PainelWeb.enviarVideoProtetor(req: Requisicao, ip: String): Respost
     val nome = req.consulta["nome"] ?: ""
     val motivo = VideosProtetor.receber(app, nome, req.tamanho, req.fluxoCorpo())
     if (motivo == null) usarNoProtetor()
-    PainelArmazem.registrar(app, ip, "enviar vídeo do protetor ${nome.take(80)}", motivo ?: "ok")
+    PainelArmazem.registrar(app, ip, "enviar vídeo do protetor ${nome.takeSafe(80)}", motivo ?: "ok")
     return if (motivo == null) json(200, JSONObject().put("ok", true)) else erro(400, motivo)
 }
 
 internal fun PainelWeb.apagarVideoProtetor(req: Requisicao, ip: String): Resposta {
     val nome = req.consulta["nome"] ?: ""
     val ok = VideosProtetor.apagar(app, nome)
-    PainelArmazem.registrar(app, ip, "apagar vídeo do protetor ${nome.take(80)}", if (ok) "ok" else "não existe")
+    PainelArmazem.registrar(app, ip, "apagar vídeo do protetor ${nome.takeSafe(80)}", if (ok) "ok" else "não existe")
     return if (ok) json(200, JSONObject().put("ok", true)) else erro(404, "esse vídeo não existe")
 }

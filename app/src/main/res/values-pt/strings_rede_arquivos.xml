@@ -12,5 +12,5 @@
     <string name="rede_erro_nfs_porta">O servidor NFS recusou a TV. No NAS, permita conexões de portas não privilegiadas (no Linux, a opção \"insecure\" do /etc/exports).</string>
     <string name="rede_erro_nfs_ip">O servidor NFS não liberou esta TV. No NAS, ponha o IP da TV (ou a rede da casa) na regra de NFS desta pasta.</string>
     <string name="rede_erro_chave_mudou">A chave deste servidor mudou desde que ele foi adicionado. Se você reinstalou o servidor, remova aqui e adicione de novo; se não, alguém pode estar se passando por ele.</string>
-    <string name="rede_erro_usb_acesso">A TV não liberou o pendrive para o launcher. Tente de novo daqui a pouco.</string>
+    <string name="rede_erro_usb_acesso">A TV não liberou o pendrive para a Sofaly. Tente de novo daqui a pouco.</string>
 </resources>

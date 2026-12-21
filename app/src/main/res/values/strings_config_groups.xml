@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Os 3 blocos e os 7 grupos das Configurações por tarefa (15/12/2026, ConfigGroups.kt). -->
+<resources>
+    <string name="cfgg_bloco_dia">Day to day</string>
+    <string name="cfgg_bloco_casa">The home</string>
+    <string name="cfgg_bloco_manut">Upkeep</string>
+    <string name="cfgg_g1">Home screen and look</string>
+    <string name="cfgg_g2">Watching</string>
+    <string name="cfgg_g3">Family and visitors</string>
+    <string name="cfgg_g4">Day, night and alerts</string>
+    <string name="cfgg_g5">Home and phone</string>
+    <string name="cfgg_g6">System and advanced</string>
+    <string name="cfgg_g7">Help</string>
+    <string name="cfgg_g1_det">Theme, background, cards, sounds</string>
+    <string name="cfgg_g2_det">Audio, subtitles, TV and movies</string>
+    <string name="cfgg_g3_det">PIN, kids mode, bedtime, guests</string>
+    <string name="cfgg_g4_det">Screensaver, auto-off, weather, doorbell</string>
+    <string name="cfgg_g5_det">Scenes, remote, network, panel, phone</string>
+    <string name="cfgg_g6_det">Language, backup, updates, Extras</string>
+    <string name="cfgg_g7_det">Manual, diagnosis, report a problem</string>
+    <string name="cfgg_cartoes">Home screen cards · %1$d of %2$d on</string>
+</resources>

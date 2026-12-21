@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Os 3 blocos e os 7 grupos das Configurações por tarefa (15/12/2026, ConfigGroups.kt). -->
+<resources>
+    <string name="cfgg_bloco_dia">日常</string>
+    <string name="cfgg_bloco_casa">家</string>
+    <string name="cfgg_bloco_manut">维护</string>
+    <string name="cfgg_g1">主屏幕和外观</string>
+    <string name="cfgg_g2">观看</string>
+    <string name="cfgg_g3">家人与访客</string>
+    <string name="cfgg_g4">白天、夜晚与提醒</string>
+    <string name="cfgg_g5">家居与手机</string>
+    <string name="cfgg_g6">系统与高级</string>
+    <string name="cfgg_g7">帮助</string>
+    <string name="cfgg_g1_det">主题、背景、卡片、声音</string>
+    <string name="cfgg_g2_det">音频、字幕、电视和电影</string>
+    <string name="cfgg_g3_det">PIN、儿童模式、就寝时间、访客</string>
+    <string name="cfgg_g4_det">屏保、自动关机、天气、门铃</string>
+    <string name="cfgg_g5_det">场景、遥控器、网络、面板、手机</string>
+    <string name="cfgg_g6_det">语言、备份、更新、扩展</string>
+    <string name="cfgg_g7_det">说明书、诊断、报告问题</string>
+    <string name="cfgg_cartoes">主屏幕卡片 · 已开启 %1$d/%2$d</string>
+</resources>

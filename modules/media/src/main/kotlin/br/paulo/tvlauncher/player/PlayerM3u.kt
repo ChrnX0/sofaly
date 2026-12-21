@@ -1,6 +1,8 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.ShortText
 import br.paulo.tvlauncher.TvDeVolta
+import java.io.Reader
 
 /**
  * Player universal, passo 1 (06/11/2026): o que o player sabe de um canal, e a leitura de listas M3U.
@@ -29,6 +31,65 @@ object M3u {
     const val MAX_CANAIS = 20_000
 
     /**
+     * Teto de letras guardadas por nome, grupo e id do guia (caça de 04/12/2026). Um servidor quebrado pode mandar nomes
+     * de 1 MB: 400 deles enchiam a memória do app. O id do canal continua calculado com o nome inteiro (ver [curto]).
+     */
+    const val MAX_NOME = 200
+
+    /**
+     * Teto de uma linha da lista. Nenhuma linha de verdade passa de poucos KB (a URL com token incluída); uma linha maior é
+     * o JSON de um painel Xtream colado como M3U, ou lixo. [linhas] descarta o excesso sem montar o texto.
+     */
+    const val MAX_LINHA = 64 * 1024
+
+    /**
+     * As linhas de [r] (fim \n, \r ou \r\n), como o readLine, mas uma linha com mais de [max] letras vira "" sem ser
+     * montada: o readLine guardava a linha inteira (60 MB de texto para 30 MB de arquivo, e o dobro enquanto crescia).
+     * Um \r\n dá uma linha vazia a mais, que [ler] ignora.
+     */
+    fun linhas(r: Reader, max: Int = MAX_LINHA): Sequence<String> = sequence {
+        val buf = CharArray(8192)
+        val sb = StringBuilder()
+        var grande = false
+        while (true) {
+            val n = r.read(buf)
+            if (n < 0) break
+            for (i in 0 until n) {
+                val c = buf[i]
+                if (c == '\n' || c == '\r') {
+                    yield(if (grande) "" else sb.toString())
+                    sb.setLength(0); grande = false
+                } else if (!grande) {
+                    sb.append(c)
+                    if (sb.length > max) { grande = true; sb.setLength(0) }
+                }
+            }
+        }
+        if (grande || sb.isNotEmpty()) yield(if (grande) "" else sb.toString())
+    }
+
+    /** Até [max] letras, sem partir um emoji ao meio e sem controle de direção solto (um "‮" virava a linha). */
+    fun curto(s: String, max: Int = MAX_NOME): String = ShortText.name(s, max).trimEnd()
+
+    /**
+     * O primeiro número livre a partir de [inicio], para quem numera em sequência. Lembra onde parou: como os números só
+     * entram e o [inicio] só cresce, a resposta nunca volta para trás, e a busca continua de onde a anterior acabou.
+     * Antes cada canal recomeçava da sua posição: com 10 mil canais pedindo os números 10001..20000 e outros 10 mil sem
+     * número, eram 100 milhões de consultas (segundos de carga travada na TV).
+     */
+    class Numeracao {
+        val usados = HashSet<Int>()
+        private var ultimo = 0
+
+        fun livre(inicio: Int): Int {
+            var n = maxOf(inicio, ultimo)
+            while (n in usados) n++
+            ultimo = n
+            return n
+        }
+    }
+
+    /**
      * Lê o texto de uma lista M3U/M3U8 "estendida" e devolve os canais na ordem do arquivo.
      *
      * Formato (uma entrada = duas linhas, mais linhas de opção opcionais no meio):
@@ -44,7 +105,8 @@ object M3u {
      */
     fun ler(linhas: Sequence<String>): List<Canal> {
         val canais = ArrayList<Canal>()
-        val numerosUsados = HashSet<Int>()
+        val numeracao = Numeracao()
+        val numerosUsados = numeracao.usados
         var info: Map<String, String>? = null   // atributos do último #EXTINF, esperando a linha da URL
         var nome = ""
         var grupoExtgrp = ""                    // #EXTGRP: outra forma de dizer o grupo
@@ -72,7 +134,7 @@ object M3u {
                     if (canais.size >= MAX_CANAIS) break
                     // Número: tvg-chno quando vem válido e ainda livre; senão, o próximo número livre.
                     val pedido = a["tvg-chno"]?.toIntOrNull()?.takeIf { it in 1..99_999 && it !in numerosUsados }
-                    val numero = pedido ?: proximoLivre(numerosUsados, canais.size + 1)
+                    val numero = pedido ?: numeracao.livre(canais.size + 1)
                     numerosUsados += numero
                     val guiaId = a["tvg-id"].orEmpty()
                     val nomeLido = nome.ifEmpty { a["tvg-name"].orEmpty() }
@@ -80,13 +142,13 @@ object M3u {
                     canais += Canal(
                         // Id estável (player-8): tvg-id, nome + categoria, ou resumo da URL. Nunca a URL (token muda, senha vaza).
                         id = IdCanal.estavel(guiaId, nomeLido, grupo, linha),
-                        nome = nomeLido.ifEmpty { "Canal $numero" },
+                        nome = curto(nomeLido).ifEmpty { "Canal $numero" },
                         numero = numero,
-                        grupo = grupo,
+                        grupo = curto(grupo),
                         logo = a["tvg-logo"].orEmpty().takeIf { urlAceita(it) }.orEmpty(),
                         url = linha,
-                        guiaId = guiaId,
-                        agenteUsuario = agente,
+                        guiaId = guiaId.takeIf { it.length <= MAX_NOME }.orEmpty(),
+                        agenteUsuario = curto(agente, 512),
                         arquivoDias = TvDeVolta.dias(a["catchup-days"] ?: a["tvg-rec"] ?: a["timeshift"]),
                     )
                 }
@@ -112,7 +174,7 @@ object M3u {
     /** Só http e https: o Media3 toca esses, e um "file://" numa lista baixada da internet poderia ler arquivo da TV. */
     fun urlAceita(url: String): Boolean {
         val u = url.trim().lowercase()
-        return (u.startsWith("http://") || u.startsWith("https://")) && u.length > 10 && ' ' !in u
+        return (u.startsWith("http://") || u.startsWith("https://")) && u.length > 10 && u.none { it.isWhitespace() || it.isISOControl() }
     }
 
     /**
@@ -124,11 +186,14 @@ object M3u {
         val attrs = HashMap<String, String>()
         var i = 0
         var dentroAspas = false
+        var simples = false   // dentro de um valor 'entre aspas simples' (só abre logo depois do "=")
         var virgula = -1
         // 1ª volta: acha a vírgula que separa atributos do nome (a primeira fora de aspas)
         while (i < corpo.length) {
             val c = corpo[i]
-            if (c == '"') dentroAspas = !dentroAspas
+            if (simples) { if (c == '\'') simples = false }
+            else if (c == '"') dentroAspas = !dentroAspas
+            else if (c == '\'' && !dentroAspas && i > 0 && corpo[i - 1] == '=') simples = true
             else if (c == ',' && !dentroAspas) { virgula = i; break }
             i++
         }
@@ -136,23 +201,18 @@ object M3u {
         val nome = if (virgula >= 0) corpo.substring(virgula + 1).trim() else ""
         // 2ª volta: chave="valor" (aspas duplas). Regex simples basta aqui porque o valor não tem aspas dentro.
         ATRIBUTO.findAll(parteAttrs).forEach {
-            attrs[it.groupValues[1].lowercase()] = it.groupValues[2].trim()
+            val g = it.groupValues
+            attrs[g[1].lowercase()] = (g[2].ifEmpty { g[3].ifEmpty { g[4] } }).trim()
         }
         return attrs to nome
     }
 
     /**
-     * chave="valor". O "(?<!...)" só deixa a chave começar no INÍCIO de uma palavra, e o "++" não volta atrás: assim a
+     * chave="valor" (também 'valor' e valor sem aspas, que algumas listas usam; caça de 10/12/2026). O "(?<!...)" só deixa a chave começar no INÍCIO de uma palavra, e o "++" não volta atrás: assim a
      * busca é linear. Antes (fuzz de 10/11/2026), uma linha #EXTINF com 300 mil letras sem "=" fazia a expressão tentar
      * de novo a partir de cada letra (tempo quadrático: a carga da lista travava por minutos).
      */
-    private val ATRIBUTO = Regex("""(?<![A-Za-z0-9_-])([A-Za-z0-9_-]++)\s*+=\s*+"([^"]*+)"""")
-
-    private fun proximoLivre(usados: Set<Int>, inicio: Int): Int {
-        var n = inicio
-        while (n in usados) n++
-        return n
-    }
+    private val ATRIBUTO = Regex("""(?<![A-Za-z0-9_-])([A-Za-z0-9_-]++)\s*+=\s*+(?:"([^"]*+)"|'([^']*+)'|([^\s"',=]++))""")
 
     fun desduplicarIds(canais: List<Canal>): List<Canal> {
         // Id pelo nome + categoria repetido (HD/SD, reserva): desempata pelo resumo da URL sem segredo, não pela posição,

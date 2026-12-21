@@ -30,7 +30,7 @@
     <string name="rede_volta_porta">Le port %1$d de la TV est occupé. Fermez d’autres apps et réessayez.</string>
     <string name="rede_gd_explica">Une fois, sur un ordinateur, dans votre projet Google Cloud (console.cloud.google.com) : APIs &amp; Services › Library › activez « Google Drive API ». Dans Google Auth Platform › Data Access, ajoutez le scope …/auth/drive.readonly. Dans Clients › Create client › Web application, sous Authorized redirect URIs, mettez %1$s. Copiez ici le Client ID et le Client secret.</string>
     <string name="rede_gd_id">Client ID (…apps.googleusercontent.com)</string>
-    <string name="rede_gd_segredo">Client secret</string>
+    <string name="rede_gd_segredo">Secret client</string>
     <string name="rede_gd_erro">Copiez les deux depuis la page du client : l’ID se termine par .apps.googleusercontent.com et le secret commence généralement par GOCSPX-.</string>
     <string name="rede_gd_aviso">Si Google dit que l’app n’est pas vérifiée, touchez Paramètres avancés › Accéder à (c’est votre propre app).</string>
 </resources>

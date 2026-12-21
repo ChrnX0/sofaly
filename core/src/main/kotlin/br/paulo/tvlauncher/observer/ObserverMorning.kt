@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.ClockAge
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -96,7 +97,7 @@ object ObserverMorning {
         val eventos = linkedMapOf<String, Int>()
         for (i in 0 until log.length()) {
             val o = log.optJSONObject(i) ?: continue
-            if (now - o.optLong("at") > 86_400_000L || o.optString("event") != "appeared") continue
+            if (ClockAge.of(o.optLong("at"), now) > 86_400_000L || o.optString("event") != "appeared") continue
             val k = o.optString("kind").takeIf { it.isNotEmpty() && it != "null" } ?: continue
             eventos[k] = (eventos[k] ?: 0) + 1
         }

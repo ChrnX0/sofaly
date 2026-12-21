@@ -76,6 +76,13 @@
     <string name="elv_aj_kw_voz">mluvit,řeč,hlas,předčítání,čtení nahlas,předčítač,čtečka obrazovky,talkback,přístupnost</string>
     <string name="elv_aj_kw_placar">skóre,výsledek,výsledky,fotbal,sport,zápas,liga</string>
     <string name="elv_aj_kw_botoes">tlačítko aplikace,tlačítka aplikací,zkratka,zkratky,klávesa,klávesy,přemapovat</string>
+    <string name="elv_aj_kw_problema">problém,porucha,chyba,bug,nefunguje,zamrzlo,pomalé,pomalý internet,podpora,stížnost</string>
+    <string name="elv_aj_kw_automacao">automatizace,automatizovat,rutina,rutiny,naplánovat,plán</string>
+    <string name="elv_aj_kw_ia">ai,umělá inteligence,asistent,chatbot,claude,chatgpt,gemini,mcp</string>
+    <string name="elv_aj_kw_espaco">místo,úložiště,plná paměť,plné,usb,externí disk,uvolnit místo</string>
+    <string name="elv_aj_kw_privacidade">soukromí,data,údaje,osobní údaje,zapomenout,smazat moje data,vzpomínky</string>
+    <string name="elv_aj_kw_cuidar">sos,nouze,lék,léky,prášky,senior,senioři,babička,dědeček,pečovatel</string>
+    <string name="elv_aj_kw_imagem">barva,barvy,jas,kontrast,ostrost,kvalita obrazu</string>
     <!-- 2.3 falhas em uma frase -->
     <string name="elv_f_titulo">Vyžaduje pozornost</string>
     <string name="elv_f_canal_caiu_frase">Tento kanál teď nejde</string>

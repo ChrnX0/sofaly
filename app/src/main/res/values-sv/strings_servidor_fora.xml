@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_fora_dns">Serveradressen för “%1$s” hittas inte på internet (inget svar sedan %2$s). Be din leverantör om den nya adressen.</string>
+    <string name="iptv_fora_sem_resposta">Servern för “%1$s” svarar inte sedan %2$s. Be din leverantör om den nya adressen.</string>
+    <string name="iptv_fora_reservas_nenhum">Tips: lägg till reservservrar på kontot så byter TV:n själv.</string>
+    <string name="iptv_fora_reservas_sim">Reservservrarna svarar inte heller.</string>
+</resources>

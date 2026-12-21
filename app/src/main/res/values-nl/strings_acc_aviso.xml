@@ -2,7 +2,7 @@
 <!-- Aviso proeminente antes de abrir a Acessibilidade (política da Play): AcessibilidadeAvisoActivity. -->
 <resources>
     <string name="acc_aviso_titulo">De toegankelijkheidsservice van Android gebruiken?</string>
-    <string name="acc_aviso_texto">Sofaly vraagt de toegankelijkheidsservice om twee dingen: de toetsaanslagen van je afstandsbediening zien, zodat HOME en lang ingedrukte toetsen Sofaly openen in plaats van de launcher van Google, en merken welke app of welk scherm opent (alleen de naam). Als je het vraagt via het thuiswebpaneel, kan de service ook een foto van het tv-scherm maken om op je telefoon te tonen. Hij leest de tekst van andere apps niet en bewaart of verstuurt je toetsaanslagen niet. Je kunt hem altijd uitzetten in de toegankelijkheidsinstellingen.</string>
+    <string name="acc_aviso_texto">Sofaly vraagt de Toegankelijkheidsservice om: de toetsen van je afstandsbediening te zien, zodat HOME Sofaly opent; te zien welke app vooraan staat (alleen de naam), voor pincodevergrendeling, bedtijd en kinderlimieten; naar het startscherm of terug te gaan en het scherm te vergrendelen. Alleen als jij of een gekoppelde assistent erom vraagt: schermafbeelding, schermtekst lezen, tikken en typen. Leest ook de koppelcode bij koppelen zonder pc. Slaat je toetsaanslagen niet op en verstuurt ze niet. Altijd uit te zetten in de toegankelijkheidsinstellingen.</string>
     <string name="acc_aviso_sim">Ik ga akkoord</string>
     <string name="acc_aviso_nao">Nu niet</string>
     <string name="acc_aviso_onde">Scrol in de lijst die opent omlaag naar ‘%1$s’ en zet het aan.</string>

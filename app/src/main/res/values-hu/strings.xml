@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Shown in the TV's accessibility settings. -->
-    <string name="descricao_autoriza_shizuku">A launcher távirányító-gombjai (átállítható Netflix/YouTube gombok) és a számítógép nélküli párosítás ablaka.</string>
+    <string name="descricao_autoriza_shizuku">Távirányító gombjai (HOME és átállítható gombok); melyik alkalmazás van elöl (csak a név), hogy a Sofaly maradjon a kezdőképernyő, és működjenek a PIN-zárak, a lefekvési idő és a gyerekkorlátok; HOME, VISSZA és képernyőzár. Csak ha te vagy egy összekapcsolt asszisztens kéri: képernyőkép, képernyőszöveg, koppintás és gépelés. PC nélküli párosításkor kiolvassa a párosítási kódot.</string>
     <!-- ConfigLauncherActivity.kt -->
     <string name="cfg_vpn_conectada">csatlakoztatva</string>
     <string name="cfg_vpn_desconectada">leválasztva</string>
     <string name="cfg_titulo">Beállítások</string>
     <string name="cfg_diag">A TV diagnosztikája</string>
-    <string name="cfg_diag_det">Internet, DNS, VPN és hogy miért állt le egy alkalmazás — egyszerre</string>
+    <string name="cfg_diag_det">Internet, VPN és miért állt le egy alkalmazás — mind egyszerre</string>
     <string name="cfg_tema_det">Átvált a következő megjelenésre</string>
     <string name="cfg_nunca">Soha</string>
     <string name="cfg_min">%1$d perc</string>
@@ -19,32 +19,32 @@
     <string name="cfg_atualizar_det">Verzió: %1$s · %2$s</string>
     <string name="cfg_procurando">a GitHub ellenőrzése…</string>
     <string name="cfg_instalar">A(z) %1$d verzió telepítése most</string>
-    <string name="cfg_instalar_det">A launcher bezárul, és néhány másodperc múlva magától visszajön</string>
+    <string name="cfg_instalar_det">A Sofaly bezárul, és néhány másodperc múlva magától visszajön</string>
     <string name="cfg_instalando">letöltés és ellenőrzés…</string>
     <string name="cfg_sec_rede">Hálózat</string>
     <string name="cfg_dns">Privát DNS</string>
-    <string name="cfg_dns_caiu">" · %1$s nem válaszolt, visszaállt automatikusra"</string>
+    <string name="cfg_dns_reserva">" · %1$s nem válaszolt. Használatban: %2$s, amíg vissza nem tér"</string>
     <string name="cfg_velocidade">Internetsebesség mérése</string>
     <string name="cfg_velocidade_det">Letölt 25 MB-ot és mér</string>
     <string name="cfg_testando">Mérés…</string>
     <string name="cfg_nao_mudou_do">nem sikerült módosítani (a Device Owner inaktív?)</string>
     <string name="cfg_sec_ligado">Mi van bekapcsolva — %1$s</string>
     <string name="cfg_ligado">be</string>
-    <string name="cfg_so_pc">" · csak számítógéppel (adb)"</string>
+    <string name="cfg_so_pc">" · csak számítógéppel"</string>
     <string name="cfg_perm_fixas">Megadott fix engedélyek</string>
-    <string name="cfg_shell_estado">Saját shell</string>
-    <string name="cfg_shell_pareado">párosítva: a launcher magától újracsatlakozik a Vezeték nélküli hibakeresésen át</string>
+    <string name="cfg_shell_estado">Speciális hozzáférés</string>
+    <string name="cfg_shell_pareado">párosítva: a Sofaly magától újracsatlakozik a Vezeték nélküli hibakeresésen át</string>
     <string name="cfg_shell_nunca">még nincs párosítva: használja lent a \"Párosítás számítógép nélkül\" lehetőséget</string>
-    <string name="cfg_sec_shizuku">Launcher shell (Wi-Fi ADB)</string>
+    <string name="cfg_sec_shizuku">A Sofaly speciális hozzáférése (Wi-Fi ADB)</string>
     <string name="cfg_parear">Párosítás számítógép nélkül</string>
-    <string name="cfg_parear_det">Megnyitja az Android párosítási képernyőjét, rajta a launcher számbillentyűzetével</string>
-    <string name="cfg_acess_off">a launcher kisegítő szolgáltatása ki van kapcsolva</string>
-    <string name="cfg_versao">Launcher verziója</string>
+    <string name="cfg_parear_det">Megnyitja az Android párosítási képernyőjét, rajta a Sofaly számbillentyűzetével</string>
+    <string name="cfg_acess_off">a Sofaly kisegítő szolgáltatása ki van kapcsolva</string>
+    <string name="cfg_versao">Sofaly verziója</string>
     <string name="cfg_desconhecida">ismeretlen</string>
     <string name="cfg_depuracao">Vezeték nélküli hibakeresés</string>
-    <string name="cfg_depuracao_on">a launcher bekapcsolva tartja</string>
+    <string name="cfg_depuracao_on">a Sofaly bekapcsolva tartja</string>
     <string name="cfg_depuracao_android">ahogy az Android hagyja</string>
-    <string name="cfg_chave">Saját shell kulcsa</string>
+    <string name="cfg_chave">A speciális hozzáférés kulcsa</string>
     <string name="cfg_calculando">számítás…</string>
     <string name="cfg_erro">hiba: %1$s</string>
     <string name="cfg_licencas">Licencek és köszönetnyilvánítás</string>
@@ -62,16 +62,16 @@
     <string name="rec_sobre">Rátét</string>
     <string name="rec_sobre_sem">nélküle: a jegyzetek és a számítógép nélküli párosítás nem jelenik meg az alkalmazások fölött</string>
     <string name="rec_seguras">Biztonságos beállítások</string>
-    <string name="rec_seguras_sem">nélküle: nincs DNS-váltás, és a gombszolgáltatás és a vezeték nélküli hibakeresés nem indul újra magától (csak számítógéppel vagy a launcher shelljével)</string>
+    <string name="rec_seguras_sem">enélkül: nem vált internetszervert, és nem indítja újra magától a billentyűszolgáltatást és a vezeték nélküli hibakeresést (csak számítógéppel vagy a Sofaly haladó hozzáférésével)</string>
     <string name="rec_teclas">Gombszolgáltatás</string>
     <string name="rec_teclas_sem">nélküle: a HOME megnyithatja a Google launcherét, és a Netflix/YouTube gombok nincsenek átállítva</string>
-    <string name="rec_tudo">minden be van kapcsolva</string>
+    <string name="rec_tudo">nincs hiány</string>
     <string name="rec_faltam">%2$d funkcióból %1$d hiányzik</string>
     <!-- BoasVindasActivity.kt -->
     <string name="bv_titulo">Üdvözöljük</string>
     <string name="bv_texto">A kezdőképernyő, az óra, az időjárás, az ébresztő és a képernyővédő már működik. A többit itt kapcsolhatja be, ha szeretné (%1$s).</string>
     <string name="bv_comecar">Kezdés</string>
-    <string name="bv_comecar_det">A kezdőképernyőre lép</string>
+    <string name="bv_comecar_det">A többi a Beállításokban marad</string>
     <string name="bv_perm">Naptár, helymeghatározás és fiókok bekapcsolása</string>
     <string name="bv_perm_det">Naptáresemények, a város időjárása, a fiók kezdőbetűje a profilon</string>
     <string name="bv_teclas">A gombszolgáltatás bekapcsolása</string>
@@ -290,7 +290,7 @@
     <string name="som_rampa2">2 perc alatt erősödik</string>
     <!-- Velocidade.kt -->
     <string name="vel_resultado">Internet: %1$.0f Mbps (%2$.0f MB letöltve %3$.1f mp alatt)</string>
-    <string name="vel_falhou">A mérés sikertelen (nincs internet vagy a szerver nem elérhető)</string>
+    <string name="vel_falhou">A sebességteszt nem fejeződött be. Ellenőrizd az internetet, és próbáld újra.</string>
     <!-- Rede.kt -->
     <!-- EscolherAppActivity.kt -->
     <string name="esc_atual">"  ·  jelenlegi"</string>
@@ -301,20 +301,20 @@
     <string name="fd_por">napnyugta %1$s</string>
     <!-- DnsActivity.kt -->
     <string name="dns_auto">Automatikus</string>
-    <string name="dns_auto_det">A router DNS-ét használja, és titkosít, ha az elfogadja (Android alapértelmezés)</string>
+    <string name="dns_auto_det">A router szerverét használja, és védi a kapcsolatot, ha az engedi (az Android alapértelmezése)</string>
     <string name="dns_desl">Ki</string>
-    <string name="dns_desl_det">Egyszerű DNS, titkosítás nélkül</string>
+    <string name="dns_desl_det">Hagyományos szerver, védelem nélkül</string>
     <string name="dns_publicos">Nyilvános szerverek</string>
     <string name="dns_meus">Saját szerverek</string>
     <string name="dns_adicionar">+  Szerver hozzáadása</string>
-    <string name="dns_adicionar_det">DNS-over-TLS cím, például dns.example.com</string>
-    <string name="dns_sem_permissao">"Nincs engedély a DNS módosítására. Számítógépen: "</string>
+    <string name="dns_adicionar_det">Védett szerver címe, például dns.pelda.com</string>
+    <string name="dns_sem_permissao">Nincs engedély az internetszerver módosítására. A webes panel ezt még nem tudja megadni: kapcsold be a Sofaly haladó hozzáférését a Beállítások › Rendszer › Haladó menüben.</string>
     <string name="dns_troque_antes">váltson szervert, mielőtt ezt eltávolítja</string>
     <string name="dns_remover_q">Eltávolítja: %1$s?</string>
     <string name="dns_remover">Eltávolítás</string>
     <string name="dns_nome_opc">Név (nem kötelező)</string>
     <string name="dns_endereco_ex">Cím, pl. dns.example.com</string>
-    <string name="dns_adicionar_tit">DNS-szerver hozzáadása</string>
+    <string name="dns_adicionar_tit">Internetszerver hozzáadása</string>
     <string name="dns_salvar_usar">Mentés és használat</string>
     <string name="dns_invalido">Érvénytelen cím. Használjon olyan nevet, mint a dns.example.com (az Android nem fogad el IP-számot).</string>
     <string name="dns_em_uso">Használatban: %1$s</string>
@@ -345,26 +345,26 @@
     <string name="diag_sem_cripto">titkosítás NEM aktív</string>
     <string name="diag_resolve">feloldja a neveket (%1$d ms)</string>
     <string name="diag_nao_resolve">NEM oldja fel a neveket</string>
-    <string name="diag_caiu">%1$s korábban hibázott, és visszaváltottam automatikusra</string>
+    <string name="diag_reserva">%1$s kiesett. Használatban: %2$s, amíg vissza nem tér</string>
     <string name="diag_nenhum_app">nincs alkalmazás</string>
     <string name="diag_vpn_nada">nincs rögzített vagy bekapcsolt VPN</string>
     <string name="diag_vpn_desc">%1$s rögzítve, de LEVÁLASZTVA (az internet VPN nélkül is működik)</string>
     <string name="diag_vpn_nao_validada">%1$s csatlakozva, de az Android nem ellenőrizte az alagutat</string>
     <string name="diag_vpn_ok">%1$s csatlakozva és működik</string>
-    <string name="diag_sofaly_ok">Az api.sofaly.tv válaszol: időjárás, podcastok, átirat és a többi működik</string>
-    <string name="diag_sofaly_sem">Az api.sofaly.tv nem válaszolt. Otthon minden működik tovább; az időjárás, a podcastkeresés és a bővítmények várnak</string>
-    <string name="diag_sofaly_desligado">Az api.sofaly.tv karbantartás miatt szünetel. Otthon minden működik tovább</string>
-    <string name="diag_sofaly_falta">Az api.sofaly.tv válaszol, de ez a rész nem működik: %1$s</string>
+    <string name="diag_sofaly_ok">Az Sofaly online válaszol: időjárás, podcastok, átirat és a többi működik</string>
+    <string name="diag_sofaly_sem">Az Sofaly online nem válaszolt. Otthon minden működik tovább; az időjárás, a podcastkeresés és a bővítmények várnak</string>
+    <string name="diag_sofaly_desligado">Az Sofaly online karbantartás miatt szünetel. Otthon minden működik tovább</string>
+    <string name="diag_sofaly_falta">Az Sofaly online válaszol, de ez a rész nem működik: %1$s</string>
     <string name="diag_sofaly_clima">időjárás</string>
     <string name="diag_sofaly_podcasts">podcastkeresés</string>
     <string name="diag_sofaly_ia">átiratok és összefoglalók</string>
     <string name="diag_sofaly_comunidade">más otthonok segítése</string>
     <string name="diag_sofaly_celular">telefon otthonon kívül</string>
     <string name="diag_r_sem_wifi">a TV-nek nincs Wi-Fi-je</string>
-    <string name="diag_r_dns_fora">a DNS nem válaszol: úgy tűnik, nincs internet</string>
+    <string name="diag_r_dns_fora">a címkeresés nem válaszol: úgy tűnik, nincs internet</string>
     <string name="diag_r_net_fora">az internet nem jut át (router vagy szolgáltató)</string>
-    <string name="diag_r_dns">a DNS nem oldja fel a neveket: az alkalmazások nem találják a szervereiket</string>
-    <string name="diag_r_net">a DNS működik, de az internet nem válaszol</string>
+    <string name="diag_r_dns">a címkeresés hibázik: az alkalmazások nem találják a szervereiket</string>
+    <string name="diag_r_net">a címkeresés működik, de az internet nem válaszol</string>
     <string name="diag_r_vpn">a hálózat rendben; csak a VPN nem működik (az alkalmazások nélküle is mennek)</string>
     <string name="diag_r_atencao">a hálózat működik, lent figyelmet érdemlő pontokkal</string>
     <string name="diag_r_ok">a hálózat rendben. Ha egy alkalmazás leállt, lent láthatja, mi történt vele</string>
@@ -392,12 +392,12 @@
     <string name="diag_apps">Alkalmazások (az elmúlt 7 nap)</string>
     <string name="diag_lendo">Az alkalmazások előzményeinek olvasása</string>
     <string name="diag_sem_perm">Nincs engedély más alkalmazások összeomlásainak olvasására</string>
-    <string name="diag_sem_perm_det">A launcher a saját shelljén át megadja magának a READ_LOGS és DUMP engedélyt; várjon néhány percet, vagy indítsa újra a TV-t</string>
+    <string name="diag_sem_perm_det">A Sofaly a speciális hozzáférésén át engedélyt ad magának a TV naplóinak olvasására; várjon néhány percet, vagy indítsa újra a TV-t</string>
     <string name="diag_nada">nincs rögzítve semmi</string>
-    <string name="diag_erros">Launcher-hibák (általa rögzítve)</string>
+    <string name="diag_erros">Sofaly-hibák (maga a Sofaly rögzítette)</string>
     <string name="diag_sem_erros">Nincs rögzített hiba</string>
-    <string name="diag_sem_erros_det">A launcher itt tartja az utolsó %1$d összeomlását</string>
-    <string name="diag_erro">Launcher-hiba</string>
+    <string name="diag_sem_erros_det">A Sofaly itt tartja az utolsó %1$d összeomlását</string>
+    <string name="diag_erro">Sofaly-hiba</string>
     <string name="diag_apagar">Rögzített hibák törlése</string>
     <string name="diag_apagar_det">Törli a fenti listát (mást nem érint)</string>
     <string name="diag_app_ok">Az elmúlt 7 napban nem volt összeomlás, lefagyás vagy rendellenes kilépés.\n\nHa az alkalmazás megnyílik, de nem tölt be semmit, a probléma általában a hálózat: nézze meg az előző képernyő Hálózat részét.</string>
@@ -405,29 +405,30 @@
     <string name="atu_nunca">még nincs ellenőrizve</string>
     <string name="atu_android9">Android 9 vagy újabb szükséges</string>
     <string name="atu_ocupado">már ellenőrzi</string>
-    <string name="atu_erro">hiba: %1$s %2$s</string>
+    <string name="atu_erro">Nem sikerült frissítéseket keresni: %1$s</string>
     <string name="atu_em_dia">naprakész (telepítve %1$d, legújabb %2$d)</string>
     <string name="atu_sem_tag">A legújabb Release címkéjében nincs verzió</string>
-    <string name="atu_sem_apk">A(z) %1$d Release-ben nincs APK vagy SHA-256</string>
+    <string name="atu_sem_apk">Release %1$d alkalmazásfájl vagy ellenőrző kód nélkül</string>
     <string name="atu_sha">%1$d Release: a SHA-256 nem egyezik, nincs telepítve</string>
-    <string name="atu_ilegivel">%1$d Release: olvashatatlan APK</string>
+    <string name="atu_ilegivel">Release %1$d: az alkalmazásfájl nem olvasható</string>
     <string name="atu_pacote">%1$d Release: eltérő csomag (%2$s)</string>
-    <string name="atu_versao">%1$d Release: az APK verziója (%2$d) nem egyezik a címkével</string>
+    <string name="atu_versao">Release %1$d: a fájl verziója (%2$d) nem egyezik a címkével</string>
     <string name="atu_chave">A GitHubon a(z) %1$d verzió van, de más kulccsal van aláírva, amelyet ez a TV nem fogad el: ezt a TV-t számítógépről kell frissíteni</string>
-    <string name="atu_migracao_disponivel">%1$d verzió: kész arra, hogy ezt a TV-t átvigye az új alkalmazásra (tv.sofaly.launcher)</string>
+    <string name="atu_migracao_disponivel">%1$d verzió: kész arra, hogy ezt a TV-t átvigye az új alkalmazásra</string>
     <string name="atu_migracao_instalando">az új alkalmazás (%1$d) telepítése; utána minden beállítással átveszi ezt a TV-t</string>
     <string name="atu_disponivel">a(z) %1$d verzió telepítésre kész (telepítve %2$d)</string>
     <string name="atu_trocou">a verzió megváltozott a legutóbbi ellenőrzés óta</string>
     <string name="atu_instalando">%1$d telepítése (telepítve %2$d)</string>
     <string name="atu_ok">frissítve</string>
-    <string name="atu_falhou">a telepítés sikertelen (%1$d): %2$s</string>
+    <string name="atu_falhou">A frissítés nem települt (kód: %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">A(z) %2$s verzió %1$d alkalommal nem települt, ezért a Sofaly újabbra vár.</string>
     <string name="atu_ruim">a(z) %1$d verzió közvetlenül a telepítés után összeomlott ezen a TV-n: nem telepíti újra</string>
     <string name="atu_segurada">a(z) %1$d verzió visszatartva (gond volt más tévéken): várom a következőt</string>
     <string name="atu_sem_espaco">nincs elég hely a(z) %1$d telepítéséhez: %2$s szabad hely kell, van %3$s</string>
     <string name="vig_aviso_titulo">Frissítés szüneteltetve</string>
     <string name="vig_pausada">a(z) %1$d verzió kétszer összeomlott közvetlenül a telepítés után · az automatikus frissítés a következőre vár</string>
     <string name="vig_pausada_tela">a(z) %1$d verzió kétszer összeomlott közvetlenül a telepítés után · a \"%2$s\" kikapcsolva marad a következőig</string>
-    <string name="vig_tela_bloqueada">Ez a képernyő ki van kapcsolva a következő frissítésig (összeomlasztotta a launchert)</string>
+    <string name="vig_tela_bloqueada">Ez a képernyő ki van kapcsolva a következő frissítésig (összeomlasztotta a Sofaly-t)</string>
     <string name="cfg_vig_liberar">Csökkentett mód</string>
     <!-- Universal player (06/11/2026) -->
     <string name="home_voz_indisponivel">A hangalapú keresés nem nyílt meg ezen a TV-n</string>
@@ -652,7 +653,7 @@
     <string name="pr_dispensar">Elvetés</string>
     <string name="pr_ontem">tegnap</string>
     <string name="pr_agora">most</string>
-    <string name="pr_configuracoes">Launcher-beállítások</string>
+    <string name="pr_configuracoes">Sofaly-beállítások</string>
     <string name="pr_tocar_pausar">Lejátszás vagy szünet</string>
     <string name="pr_proxima">Következő</string>
     <string name="pr_tocando">lejátszás</string>
@@ -700,6 +701,8 @@
     <string name="idioma_original">Eredeti felirattal</string>
     <string name="idioma_dublado">Szinkronizált</string>
     <string name="idioma_legendado">Feliratos</string>
+    <string name="player_canal_favorito">kedvenc</string>
+    <string name="filmes_na_lista">a megnézendő listádon</string>
     <string name="idioma_dublado_curto">Szinkronizált</string>
     <string name="idioma_versao_legendada">Feliratos változat</string>
     <string name="idioma_versao_dublada">Szinkronizált változat</string>
@@ -710,7 +713,7 @@
     <string name="legenda_acertada">A felirat a beszédhez igazítva · %1$s</string>
     <string name="legenda_pronta">A feliratok készen vannak</string>
     <string name="legenda_nenhuma">Ehhez a videóhoz nincs felirat a TV nyelvén</string>
-    <string name="legenda_erro">Nem sikerült feliratot keresni</string>
+    <string name="legenda_erro">Nem sikerült feliratot keresni. Ellenőrizd az internetet, és próbáld újra.</string>
     <string name="legenda_invalida">A letöltött fájl nem felirat</string>
     <string name="legenda_sem_conta">Adja meg az OpenSubtitles kulcsát a Beállítások › TV és filmek › Filmek és sorozatok menüben</string>
     <string name="legenda_escolher">Feliratok ehhez: \"%1$s\"</string>
@@ -810,12 +813,12 @@
     <string name="home_instalado_externo">%1$s most a külső tárhelyen van.</string>
     <string name="home_instalado_dispositivo">%1$s visszakerült erre az eszközre.</string>
     <string name="home_instalar_lugar_falhou">Nem sikerült áthelyezni: %1$s: %2$s</string>
-    <string name="home_instalar_lugar_sem_shell">a TV saját shellje nem aktív</string>
+    <string name="home_instalar_lugar_sem_shell">a TV speciális hozzáférése nincs bekapcsolva</string>
     <string name="home_instalar_lugar_sem_pendrive">nincs TV-tárhelyként beállított USB-meghajtó</string>
     <string name="st_titulo">USB-meghajtó és tárhely</string>
     <string name="st_explica">Válassza ki, hogyan használja a TV az USB-meghajtót. Kevés a hely? TV-tárhely lehet a nagy alkalmazásoknak.</string>
     <string name="st_linha_det">USB-meghajtó használata TV-tárhelyként</string>
-    <string name="st_sem_shell">A TV saját shellje szükséges (Beállítások › Rendszer › Haladó).</string>
+    <string name="st_sem_shell">A TV speciális hozzáférése szükséges (Beállítások › Rendszer › Haladó).</string>
     <string name="st_sem_pen">Nincs USB-meghajtó csatlakoztatva.</string>
     <string name="st_tv_livre">TV-tárhely: %1$s szabad ennyiből: %2$s</string>
     <string name="st_pen">USB-meghajtó · %1$s · %2$s</string>
@@ -849,6 +852,10 @@
     <string name="st_formatando">Formázás… ez néhány percig tarthat.</string>
     <string name="st_pronto">Kész.</string>
     <string name="st_falhou">Nem sikerült: %1$s</string>
+    <string name="st_f_sem_espaco">nincs elég szabad hely</string>
+    <string name="st_f_ilegivel">néhány mappát nem sikerült beolvasni</string>
+    <string name="st_f_medir">a sebességet nem sikerült megmérni</string>
+    <string name="st_f_generico">váratlan hiba (részletek a naplóban)</string>
     <string name="st_depois">Most válassza ki, mely alkalmazások kerüljenek az USB-meghajtóra.</string>
     <string name="st_pin">Panel-PIN az USB-meghajtó módosításához</string>
     <string name="st_copiar_titulo">Előbb átmásolja a tartalmát? (%1$s)</string>
@@ -894,9 +901,9 @@
     <string name="ief_roteador_travado" formatted="true">A TV a Wi-Fi-n van, de sem a router, sem az internet nem válaszol%1$s: a router lefagyhatott. A router ki- és bekapcsolása általában megoldja.</string>
     <string name="ief_sem_internet" formatted="true">A Wi-Fi rendben van, de az internet nem jut át%1$s; valószínűleg a szolgáltató vagy a router a hibás%2$s</string>
     <string name="ief_vpn_culpada" formatted="true">" (a bekapcsolt VPN is lehet az ok)."</string>
-    <string name="ief_dns" formatted="true">Az internet működik, de a DNS%1$s nem válaszol%2$s: az alkalmazások nem találják a szervereiket. A DNS Automatikusra állítása megoldja.</string>
+    <string name="ief_dns" formatted="true">Az internet működik, de a címkeresés%1$s nem válaszol%2$s: az alkalmazások nem találják a szervereiket. Az internetszerver Automatikusra állítása megoldja.</string>
     <string name="ief_entre_parenteses" formatted="true">" (%1$s)"</string>
-    <string name="ief_bloqueio" formatted="true">Az internet és a DNS válaszol, de a Google tesztoldala %1$s: valami útközben (VPN, DNS-szűrés vagy bejelentkezést kérő hálózat) blokkolja.</string>
+    <string name="ief_bloqueio" formatted="true">Az internet és a címkeresés válaszol, de a Google tesztoldala %1$s: valami az úton (VPN, címblokkolás vagy bejelentkezést kérő hálózat) blokkolja.</string>
     <string name="ief_nao_abriu" formatted="true">nem nyílt meg</string>
     <string name="ief_codigo_diferente" formatted="true">másképp válaszolt (kód: %1$d)</string>
     <string name="ief_vpn_desligada" formatted="true">Az internet rendben van; csak a VPN van kikapcsolva (az alkalmazások nélküle is mennek).%1$s</string>
@@ -906,11 +913,11 @@
     <string name="ief_lenta_roteador_igual" formatted="true">, és a router is ugyanezt látja: a szolgáltató a hibás</string>
     <string name="ief_lenta_http" formatted="true">a tesztoldal %1$.1f mp alatt nyílt meg</string>
     <string name="ief_queda_recente" formatted="true">Az internet most rendben van; %1$s.</string>
-    <string name="ief_tudo_ok" formatted="true">Minden rendben: a Wi-Fi, az internet és a DNS válaszol.%1$s%2$s</string>
+    <string name="ief_tudo_ok" formatted="true">Minden rendben: a Wi-Fi, az internet és a címkeresés válaszol.%1$s%2$s</string>
     <string name="ief_sem_quedas_24h" formatted="true">" Az elmúlt 24 órában nem volt kiesés."</string>
     <string name="ief_sem_quedas_parcial" formatted="true">" Nincs rögzített kiesés (a TV az elmúlt 24 órának csak egy részében mért)."</string>
     <string name="ief_roteador_avisa" formatted="true">" (A router internetproblémát jelez, de a TV normálisan böngészik.)"</string>
-    <string name="ief_caiu_dns" formatted="true">A DNS hibázott</string>
+    <string name="ief_caiu_dns" formatted="true">a címkeresés nem sikerült</string>
     <string name="ief_caiu_internet" formatted="true">az internet leállt</string>
     <string name="ief_queda_sem_medir" formatted="true">%1$s %2$s (aztán a TV abbahagyta a mérést; nem tudni, mikor jött vissza)</string>
     <string name="ief_quedas_n" formatted="true">; %1$d kiesés 24 óra alatt</string>
@@ -930,8 +937,8 @@
     <string name="ief_s_wifi_desconectado" formatted="true">Wi-Fi: leválasztva</string>
     <string name="ief_s_wifi_dbm" formatted="true">Wi-Fi: %1$d dBm</string>
     <string name="ief_s_rede_conectada" formatted="true">hálózat: csatlakoztatva</string>
-    <string name="ief_s_internet" formatted="true">internet DNS nélkül: %1$s</string>
-    <string name="ief_s_dns" formatted="true">DNS gyorsítótár nélkül: %1$s%2$s</string>
+    <string name="ief_s_internet" formatted="true">internet címkeresés nélkül: %1$s</string>
+    <string name="ief_s_dns" formatted="true">címkeresés gyorsítótár nélkül: %1$s%2$s</string>
     <string name="ief_s_ms" formatted="true">%1$d ms</string>
     <string name="ief_s_falhou" formatted="true">sikertelen</string>
     <string name="ief_s_pagina" formatted="true">tesztoldal: %1$s</string>

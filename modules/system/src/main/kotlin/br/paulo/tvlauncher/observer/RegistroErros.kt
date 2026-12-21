@@ -43,11 +43,11 @@ object RegistroErros {
     private class Tratador(val app: Context, val anterior: Thread.UncaughtExceptionHandler?) : Thread.UncaughtExceptionHandler {
         override fun uncaughtException(t: Thread, e: Throwable) {
             // try/catch amplo de propósito: um erro aqui dentro não pode esconder o erro original.
-            try { gravar(app, t.name, e) } catch (_: Throwable) {}
+            try { gravar(app, t.name, e) } catch (_: Throwable) {} // dentro do tratador de queda nada pode lançar de novo, senão perde-se a queda original
             // Atualização vigiada: conta a queda (2 em 10 min logo depois de atualizar = versão ruim).
-            try { VigiaAtualizacao.aoCair(app, e) } catch (_: Throwable) {}
+            try { VigiaAtualizacao.aoCair(app, e) } catch (_: Throwable) {} // dentro do tratador de queda nada pode lançar de novo, senão perde-se a queda original
             // Modo de segurança da HOME (degrau 2): 3 quedas seguidas antes de a HOME firmar = HOME mínima.
-            try { ModoSeguro.aoCair(app) } catch (_: Throwable) {}
+            try { ModoSeguro.aoCair(app) } catch (_: Throwable) {} // dentro do tratador de queda nada pode lançar de novo, senão perde-se a queda original
             anterior?.uncaughtException(t, e)
         }
     }

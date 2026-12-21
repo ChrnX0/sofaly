@@ -1,0 +1,727 @@
+__HEAD__
+__PRELOAD__
+<style>
+__FONTS__
+:root{
+  --night:#121212;--surface:#1E1E1E;--cream:#FFF3E6;--text2:#C8C8C8;--orange:#FF6A2B;--orange-on-light:#CE3D00;
+  /* curvas do HOME: StripHome.curva = (0.22,1,0.36,1); curvaVoo = (0.45,0,0.2,1) */
+  --ease:cubic-bezier(.22,1,.36,1);--voo:cubic-bezier(.45,0,.2,1);
+  --u:1px;--M:60;--RX:32;--RB:114;--bx:50%;--by:50%;--bs:1.05;--tint:transparent;--wc:#FF7A45;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--night);overflow:hidden;overscroll-behavior:none;touch-action:manipulation;color:var(--cream);font:400 calc(var(--u)*16) Nunito,NunitoA,NunitoR,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button{all:unset;cursor:pointer;box-sizing:border-box}
+:focus-visible{outline:none}#bubbleX:focus-visible{box-shadow:0 0 0 2px #FF6A2B;border-radius:50%}
+#stage{position:fixed;inset:0;overflow:hidden}
+
+/* fundo: foto do papel de parede sob véu escuro neutro, mais denso embaixo (como a HOME) */
+.bg{position:absolute;inset:-3%;background:#000 url(__P__assets/stage/wallpaper-sky.webp) var(--bx) var(--by)/cover no-repeat;transform:scale(var(--bs));filter:saturate(1.05);
+  transition:background-position 1.1s var(--ease),transform 1.4s var(--ease);animation:drift 46s ease-in-out infinite alternate}
+@media (max-width:700px){.bg{background-image:url(__P__assets/stage/wallpaper-sky-m.webp)}}
+/* Antes do 1º quadro montado pelo JS, só o papel de parede aparece: evita o salto de layout (CLS) quando ilha, texto e linha entram. */
+html:not(.rdy) .island,html:not(.rdy):not(.pre) .center,html:not(.rdy) .exits,html:not(.rdy) #rail,html:not(.rdy) .wline,html:not(.rdy) .clip,html:not(.rdy) .tools,html:not(.rdy) .brandpill{visibility:hidden}
+/* o céu respira devagar: deriva de 1% (propriedade translate, separada do zoom por mundo) */
+@keyframes drift{from{translate:-1% .4%}to{translate:1% -.6%}}
+@media (prefers-reduced-motion:reduce){.bg{animation:none}}
+.tint{position:absolute;inset:0;background:radial-gradient(ellipse at 20% 100%,var(--tint),transparent 62%);transition:background 1s var(--ease)}
+.veil{position:absolute;inset:0;background:radial-gradient(ellipse 48% 34% at 50% 38%,rgba(14,14,16,.62),rgba(14,14,16,.34) 55%,transparent 100%),linear-gradient(180deg,rgba(18,18,18,.5),rgba(18,18,18,.2) 38%,rgba(18,18,18,.55) 66%,rgba(18,18,18,.92))}
+
+/* ilha: centrada no alto, cresce igual dos dois lados */
+.island{position:absolute;left:50%;top:calc(22*var(--u));height:calc(40*var(--u));transform:translateX(-50%);border-radius:999px;
+  background:rgba(18,18,18,.55);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  overflow:hidden;transition:width .42s var(--voo);max-width:92vw;z-index:5}
+.island .in{position:absolute;left:0;top:0;height:100%;display:flex;align-items:center;gap:calc(10*var(--u));padding:0 calc(18*var(--u));white-space:nowrap;
+  font:500 max(14px,calc(14*var(--u))) Nunito,NunitoA,NunitoR;transition:opacity .16s,transform .16s var(--ease)}
+.island .in.out{opacity:0;transform:translateY(calc(-4*var(--u)))}
+.island .dot{width:calc(8*var(--u));height:calc(8*var(--u));border-radius:50%;background:var(--wc);flex:none}
+.island .in.cut .d,.island .in.cut .s1,.island .in.cut .sl,.island .in.cut .sl~*{display:none}
+.island .sep{width:1px;height:calc(18*var(--u));background:rgba(255,255,255,.28);flex:none}
+.island .d{color:var(--text2);font-weight:300}
+.island .clk{direction:ltr;unicode-bidi:isolate;font:300 calc(17*var(--u)) Nunito,NunitoA,NunitoR;color:var(--text2)}.island .clk b{font-weight:800;color:var(--cream)}
+.island .logo{font:900 calc(17*var(--u)) Nunito,NunitoA,NunitoR}.island .logo i{color:var(--orange);font-style:normal}
+.brandpill{position:absolute;top:calc(22*var(--u));left:calc(18*var(--u));z-index:7;width:calc(150*var(--u));border-radius:calc(22*var(--u));background:rgba(18,18,18,.55);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(22px);overflow:hidden;transition:background .2s}
+.brandpill:has(.bp[aria-expanded=true]){background:rgba(18,18,18,.82)}
+.bp{display:flex;align-items:center;gap:calc(8*var(--u));width:100%;height:calc(40*var(--u));min-height:44px;padding:0 calc(14*var(--u)) 0 calc(10*var(--u));background:none;border:0;color:var(--cream);cursor:pointer;font:800 calc(19*var(--u)) Nunito,NunitoA,NunitoR}
+.bp .lm{width:calc(26*var(--u));height:auto;flex:none}.bp b{color:var(--orange);font-weight:800}.bp .wm{letter-spacing:-.02em;color:#fff;flex:1;text-align:left}
+.bp .chev{width:calc(9*var(--u));height:calc(9*var(--u));border-right:2px solid var(--text2);border-bottom:2px solid var(--text2);transform:rotate(45deg) translate(-1px,-1px);transition:transform .2s;flex:none}.bp[aria-expanded=true] .chev{transform:rotate(-135deg)}
+.bpm{display:grid;grid-template-rows:0fr;transition:grid-template-rows .22s ease}.bp[aria-expanded=true]+.bpm{grid-template-rows:1fr}
+.bpm>div{overflow:hidden;display:flex;flex-direction:column;padding:0 calc(6*var(--u))}.bp[aria-expanded=true]+.bpm>div{padding-bottom:calc(8*var(--u))}
+.bpm a{display:flex;align-items:center;gap:calc(8*var(--u));height:calc(36*var(--u));min-height:44px;padding:0 calc(12*var(--u));border-radius:calc(18*var(--u));color:var(--cream);text-decoration:none;font:700 max(14px,calc(14*var(--u))) Manrope,ManropeA,ManropeR}
+.bpm a:hover,.bpm a:focus-visible{background:rgba(255,243,230,.12);outline:0}.bpm a:focus-visible{box-shadow:inset 0 0 0 2px rgba(255,243,230,.7);background:rgba(255,255,255,.16)}
+.bpm a[aria-current=page]{background:rgba(255,106,43,.18)}.bpm a[aria-current=page]::before{content:"";width:calc(7*var(--u));height:calc(7*var(--u));border-radius:50%;background:var(--orange);margin-left:calc(-4*var(--u))}
+.bp:focus-visible{outline:2px solid rgba(255,243,230,.7);outline-offset:-2px;border-radius:calc(22*var(--u))}
+.tools{position:absolute;top:calc(22*var(--u));right:calc(18*var(--u));display:flex;gap:calc(8*var(--u));z-index:6}
+.tools button{height:calc(40*var(--u));min-width:calc(40*var(--u));padding:0 calc(14*var(--u));border-radius:999px;background:rgba(18,18,18,.55);border:1px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);font:700 max(14px,calc(12*var(--u))) Manrope,ManropeA,ManropeR;color:var(--cream);display:flex;align-items:center;gap:calc(8*var(--u));justify-content:center}
+.tools select{height:calc(40*var(--u));border-radius:999px;background:rgba(18,18,18,.55);border:1px solid rgba(255,255,255,.18);color:var(--cream);font:700 max(14px,calc(13*var(--u))) Manrope,ManropeA,ManropeR;padding:0 calc(12*var(--u));width:calc(112*var(--u));text-overflow:ellipsis}.tools select option{background:#1E1E1E;color:#FFF3E6}.tools select:focus-visible{outline:2px solid rgba(255,243,230,.7);outline-offset:2px;background-color:rgba(255,255,255,.16)}.tools button:focus-visible{outline:2px solid rgba(255,243,230,.7);outline-offset:2px;background-color:rgba(255,255,255,.16)}
+.langw{position:relative;height:calc(40*var(--u));display:flex;align-items:center;gap:calc(8*var(--u));padding:0 calc(14*var(--u));border-radius:999px;background:rgba(18,18,18,.55);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(22px);color:var(--cream);cursor:pointer}
+.langw .gl{width:calc(20*var(--u));height:calc(20*var(--u));flex:none}.langw .fl{font:400 calc(20*var(--u)) "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",Manrope,ManropeA,ManropeR;line-height:1}
+.tools .langw select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}.langw:focus-within{outline:2px solid var(--cream);outline-offset:2px}
+.tools .dot{width:calc(8*var(--u));height:calc(8*var(--u));border-radius:50%;background:var(--orange)}
+.tools [aria-pressed=false] .dot{background:transparent;box-shadow:inset 0 0 0 2px var(--text2)}
+.hint{position:absolute;left:50%;top:calc(72*var(--u));transform:translateX(-50%);font:600 max(15px,calc(13*var(--u))) Manrope,ManropeA,ManropeR;color:#fff;opacity:1;text-shadow:0 1px calc(3*var(--u)) rgba(8,8,8,.9),0 0 calc(12*var(--u)) rgba(8,8,8,.85);transition:opacity .6s;white-space:nowrap;letter-spacing:.02em}
+.hint.off{opacity:0}
+
+/* o centro: a explicação do app em foco */
+.center{position:absolute;left:50%;bottom:calc(194*var(--u));transform:translateX(-50%);width:calc(440*var(--u));max-width:92vw;text-align:center}
+/* legibilidade (Mobbin: Netflix/Fabric = título forte + uma linha cinza; medido: descrição #C8C8C8 tinha só 3,9:1 nos pontos claros do papel de parede) */
+.center:before{content:"";position:absolute;inset:calc(-40*var(--u)) calc(-64*var(--u));z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(10,10,10,.82),rgba(10,10,10,.6) 60%,rgba(10,10,10,0));pointer-events:none}
+.center .ey{font:800 max(14px,calc(11.5*var(--u))) Manrope,ManropeA,ManropeR;letter-spacing:.16em;text-transform:uppercase;color:color-mix(in srgb,var(--wc) 60%,#fff);text-shadow:0 1px calc(4*var(--u)) rgba(8,8,8,.85);margin-bottom:calc(10*var(--u))}
+.center h1{font:500 calc(40*var(--u))/1.08 Nunito,NunitoA,NunitoR;letter-spacing:-.01em;margin-bottom:calc(14*var(--u));text-wrap:balance}
+.center .cd{font:600 calc(16.5*var(--u))/1.45 Nunito,NunitoA,NunitoR;color:#fff;text-shadow:0 1px calc(3*var(--u)) rgba(8,8,8,.85),0 0 calc(10*var(--u)) rgba(8,8,8,.7);text-wrap:pretty}
+.center .cw{margin-top:calc(14*var(--u));font:600 max(15px,calc(13.5*var(--u))) Manrope,ManropeA,ManropeR;color:var(--cream);text-shadow:0 1px calc(3*var(--u)) rgba(8,8,8,.85)}
+.center .cw:before{content:"";display:inline-block;width:calc(6*var(--u));height:calc(6*var(--u));border-radius:50%;background:var(--orange);margin-right:calc(8*var(--u));vertical-align:middle}
+.center .cm{margin-top:calc(12*var(--u));font:600 max(15px,calc(12.5*var(--u))) Manrope,ManropeA,ManropeR;color:#EDEDED;text-shadow:0 1px calc(3*var(--u)) rgba(8,8,8,.85);display:flex;gap:calc(10*var(--u));justify-content:center;align-items:center;flex-wrap:wrap}
+.exits{display:flex;gap:calc(10*var(--u));justify-content:center;margin-top:calc(18*var(--u))}.exits a{display:inline-flex;align-items:center;justify-content:center;min-height:max(48px,calc(37*var(--u)));padding:0 calc(26*var(--u));border-radius:999px;background:rgba(18,18,18,.62);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--cream);text-decoration:none;font:800 max(14px,calc(14*var(--u))) Manrope,ManropeA,ManropeR;transition:background .15s}.exits a:first-child{background:var(--wc,var(--orange));border-color:transparent;color:#161616;box-shadow:0 calc(6*var(--u)) calc(22*var(--u)) color-mix(in srgb,var(--wc,#FF6A2B) 38%,transparent)}.exits a:first-child:after{content:"\203A";margin-inline-start:.45em;font-weight:800;font-size:1.25em;line-height:1}[dir=rtl] .exits a:first-child:after{content:"\2039"}.exits a:not(:first-child){background:rgba(18,18,18,.4);border-color:rgba(255,255,255,.34)}.exits a:hover,.exits a:focus-visible{background:rgba(255,255,255,.22);color:#fff}.exits a:first-child:hover,.exits a:first-child:focus-visible{background:#fff;color:#161616}
+.center .pl.ex{background:var(--orange);border-color:var(--orange);color:#1a0f08}.center .fi{color:var(--cream)}
+.center .pl{border:1px solid var(--wc);color:var(--wc);border-radius:99px;padding:calc(2*var(--u)) calc(9*var(--u));font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:max(14px,calc(10.5*var(--u)))}
+.center.pulse h1{color:#fff}
+
+/* trilho vertical dos mundos + linha do mundo (mesmas medidas do StripHome, em dp) */
+.wi{position:absolute;left:calc((var(--RX) - 8)*var(--u));bottom:calc((var(--RB) - 8)*var(--u));width:calc(16*var(--u));height:calc(16*var(--u));color:var(--c);z-index:4;
+  transition:transform .42s var(--voo),opacity .42s var(--voo);transform-origin:50% 50%;will-change:transform}
+.wi svg{width:100%;height:100%;display:block}
+.wi::after{content:'';position:absolute;left:50%;top:50%;width:calc(44px/var(--sc,1));height:calc(var(--hh,24px)/var(--sc,1));transform:translate(-50%,-50%)}
+
+.wi.cur{cursor:default}
+/* celular: o trilho encosta na borda esquerda e o alvo de 44 px era cortado (36 px úteis); empurra o alvo invisível para dentro da tela, sem mexer no desenho */
+@media (max-width:699px){.wi:not(.cur)::after{transform:translate(calc(-50% + 9px/var(--sc,1)),-50%)}}
+.wi:focus-visible{outline:2px solid rgba(255,243,230,.7);background:rgba(255,255,255,.16);outline-offset:4px;border-radius:6px}
+.wline{position:absolute;left:calc((var(--M) + 42)*var(--u));right:calc(40*var(--u));bottom:calc(134*var(--u));min-height:calc(32*var(--u));display:flex;align-items:flex-end;gap:0}
+.wname{font:400 calc(24*var(--u)) Nunito,NunitoA,NunitoR;color:#fff;flex:none}
+.wsep{width:1px;align-self:stretch;background:rgba(255,255,255,.35);margin:calc(4*var(--u)) calc(14*var(--u));flex:none}
+.seg{flex:0 1 auto;min-width:0;font:300 max(14px,calc(18*var(--u)))/1.3 Nunito,NunitoA,NunitoR;color:var(--text2);max-width:calc(560*var(--u));text-wrap:pretty}
+.segin{display:block}
+.wsep,.seg{display:none}/* o centro já explica o item: a linha só nomeia o mundo (sem repetir texto, menos carga) */
+.segin b{display:block;font-weight:600;color:#fff;font-size:max(14px,calc(20*var(--u)));line-height:1.2;margin-bottom:calc(2*var(--u))}
+
+/* a fileira de cards: os apps (funções) do mundo */
+.clip{position:absolute;left:calc((var(--M) - 16)*var(--u));right:0;bottom:calc(10*var(--u));height:calc(100*var(--u) + 18px);overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 calc(16*var(--u)));mask-image:linear-gradient(90deg,transparent 0,#000 calc(16*var(--u)))}
+.track{position:absolute;left:calc(var(--tl)*var(--u));top:calc(10*var(--u));min-height:calc(60*var(--u));display:flex;gap:calc(var(--gap)*var(--u));transition:transform .25s var(--ease)}
+.card{flex:none;width:calc(var(--cw)*var(--u));min-height:calc(60*var(--u));padding-block:calc(6*var(--u));box-sizing:border-box;border-radius:calc(18*var(--u));background:rgba(22,22,22,.66);border:1px solid rgba(255,255,255,.3);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;align-items:center;gap:calc(9*var(--u));padding:0 calc(14*var(--u));
+  transition:transform .25s var(--ease),background .25s var(--ease)}
+.card svg{width:calc(20*var(--u));height:calc(20*var(--u));flex:none;color:var(--c)}
+.card span{font:600 max(14px,calc(12.5*var(--u)))/1.2 Nunito,NunitoA,NunitoR;color:#fff;min-width:0;overflow-wrap:break-word;hyphens:auto;text-align:left}
+.card.f{transform:translateY(calc(-4*var(--u))) scale(1.08);background:rgba(40,40,40,.62)}
+.ring{position:absolute;left:0;top:0;pointer-events:none;border:calc(2*var(--u)) solid var(--cream);border-radius:calc(20*var(--u));
+  width:calc(var(--cw)*1.08*var(--u));height:calc(60*1.08*var(--u));transition:transform .25s var(--ease);box-shadow:0 calc(6*var(--u)) calc(18*var(--u)) rgba(0,0,0,.35)}
+
+/* Sofy: anda pela faixa acima da linha do mundo e mostra o destaque */
+.sofy{position:absolute;z-index:8;bottom:calc(154*var(--u));left:0;width:calc(96*var(--u));pointer-events:none;transition:transform 1.5s var(--ease),opacity .4s;will-change:transform}
+.sofy.hide{opacity:0}
+.sofy .flip{transition:transform .35s var(--ease);transform-origin:50% 100%}
+.sofy svg{width:100%;overflow:visible;display:block;pointer-events:auto;cursor:pointer}
+.sofy .bubble{position:absolute;bottom:100%;left:50%;width:calc(215*var(--u));max-width:80vw;transform:translate(-50%,6px) scale(.96);opacity:0;visibility:hidden;pointer-events:none;
+  background:var(--cream);color:var(--night);border-radius:calc(18*var(--u));padding:calc(12*var(--u)) calc(14*var(--u));font:700 max(14px,calc(13*var(--u)))/1.4 Manrope,ManropeA,ManropeR;text-align:left;
+  transition:opacity .2s var(--ease),transform .25s var(--ease),visibility 0s .25s;box-shadow:0 14px 34px rgba(0,0,0,.45);margin-bottom:6px}
+.sofy .bubble b{display:block;font:900 calc(15*var(--u)) Nunito,NunitoA,NunitoR;margin-bottom:3px;color:var(--orange-on-light)}
+.sofy .bubble:after{content:"";position:absolute;top:100%;left:var(--tail,50%);margin-left:-8px;border:8px solid transparent;border-top-color:var(--cream)}
+.sofy.say .bubble{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1);pointer-events:auto;transition-delay:0s}
+.sofy .bubble button{position:absolute;top:4px;right:6px;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;color:#555;font:800 16px Manrope,ManropeA,ManropeR}
+.sofy .bubble button:hover{background:rgba(0,0,0,.08)}
+.sofy .bubble button::after{content:'';position:absolute;inset:-10px}/* área de toque 44px sem mudar o desenho */
+#sofyswitch{position:relative}#sofyswitch::after{content:'';position:absolute;inset:-6px -2px}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes stepL{0%,100%{transform:rotate(0)}50%{transform:rotate(-16deg)}}
+@keyframes stepR{0%,100%{transform:rotate(0)}50%{transform:rotate(16deg)}}
+@keyframes breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.025)}}
+@keyframes armsw{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+.sofy .body{transform-origin:60px 100px;animation:breathe 3.4s ease-in-out infinite}
+.sofy.walk .body{animation:hop .36s ease-in-out infinite}
+.sofy.walk .fl{animation:stepL .36s ease-in-out infinite}.sofy.walk .fr{animation:stepR .36s ease-in-out infinite}
+.fl,.fr{transform-box:fill-box;transform-origin:50% 0}
+.armr{transform-box:fill-box;transform-origin:50% 12%;transition:transform .5s var(--ease)}
+.sofy.say .armr{transform:rotate(-125deg)}.sofy.walk .armr{transform:rotate(18deg)}
+.sofy .arml{transform-box:fill-box;transform-origin:50% 12%}.sofy.walk .arml{animation:armsw .36s ease-in-out infinite}
+/* ---------- telas simuladas (OK abre, Esc volta) ---------- */
+.screen{position:absolute;inset:0;z-index:4;background:rgba(18,18,18,.84);-webkit-backdrop-filter:blur(calc(28*var(--u)));backdrop-filter:blur(calc(28*var(--u)));padding:calc(88*var(--u)) calc(60*var(--u)) calc(40*var(--u));opacity:0;visibility:hidden;transition:opacity .25s var(--ease),visibility 0s .25s;display:flex;flex-direction:column;gap:calc(22*var(--u));--tz:1;outline:none}
+.screen.on{opacity:1;visibility:visible;transition:opacity .25s var(--ease)}
+.screen.bt{--tz:1.3}
+.shead{display:flex;align-items:center;gap:calc(16*var(--u))}
+.sback{all:unset;box-sizing:border-box;cursor:pointer;width:calc(44*var(--u));height:calc(44*var(--u));border-radius:50%;display:grid;place-items:center;background:rgba(30,30,30,.6);border:1px solid rgba(255,243,230,.18);color:var(--cream)}
+.sback svg{width:55%;height:55%}
+.screen[dir=rtl] .sback svg{transform:scaleX(-1)}
+.sback:focus-visible,.sx:focus-visible,.adj button:focus-visible{outline:2px solid var(--wc);outline-offset:2px}
+.shead h2{margin:0;font:800 calc(30*var(--u)*var(--tz)) Nunito,NunitoA,NunitoR;color:var(--cream);display:flex;align-items:center;gap:calc(12*var(--u))}
+.shead h2 i{width:calc(12*var(--u));height:calc(12*var(--u));border-radius:50%;background:var(--wc)}
+/* Marca do mundo no título (TV #2018): azulejo 1,05× a letra, símbolo a 62% em NIGHT_DEEP, traço de 3 embaixo; cor = a do mundo (wcol) */
+.shead h2,.shh h2{position:relative;padding-bottom:calc(10*var(--u))}
+.shead h2 i.wm,.shh h2 i.wm{width:1.05em;height:1.05em;border-radius:28%;display:grid;place-items:center;color:#0B0B0B;background:var(--wc)}
+.wm svg{width:62%;height:62%}
+.shead h2.nomk::after,.shh h2.nomk::after{display:none}
+.shead h2::after,.shh h2::after{content:"";position:absolute;inset-inline-start:0;bottom:0;height:max(3px,calc(3*var(--u)));width:calc(1.05em + 40*var(--u));max-width:100%;border-radius:99px;background:var(--wc)}
+.shi{color:var(--wc)}
+.sbody{flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(18*var(--u));color:var(--cream);font:600 calc(16*var(--u)*var(--tz)) Manrope,ManropeA,ManropeR;overflow:auto}
+.sx{appearance:none;box-sizing:border-box;border:1px solid rgba(255,243,230,.14);background:rgba(30,30,30,.5);border-radius:calc(16*var(--u));color:var(--cream);font:inherit;padding:calc(14*var(--u)) calc(18*var(--u));cursor:pointer;text-align:start;transition:transform .2s var(--ease),background .2s,border-color .2s}
+.sx.f{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.6);transform:translateY(calc(-3*var(--u)))}
+.fbig{display:flex;align-items:center;gap:calc(28*var(--u));padding:calc(10*var(--u)) 0}
+.fbig>b{font-size:calc(96*var(--u));line-height:1;font-weight:400}
+.fbig strong{font:800 calc(72*var(--u)) Nunito,NunitoA,NunitoR;display:block;line-height:1}
+.fbig div>span{font-size:calc(22*var(--u));color:var(--text2)}
+.rain{flex:1;max-width:calc(320*var(--u))}
+.rain em{font-style:normal;color:var(--text2)}
+.rain i{display:block;height:calc(8*var(--u));border-radius:99px;background:rgba(255,243,230,.14);margin-top:calc(8*var(--u));overflow:hidden}
+.rain u{display:block;height:100%;background:var(--wc);border-radius:inherit;transition:width .4s var(--ease)}
+.fdays{display:grid;grid-template-columns:repeat(7,1fr);gap:calc(10*var(--u))}
+.fdays .sx{display:flex;flex-direction:column;align-items:center;gap:calc(6*var(--u));padding:calc(12*var(--u)) calc(6*var(--u));text-align:center}
+.fdays .sx b{font-size:calc(30*var(--u));font-weight:400}
+.fdays small{color:var(--text2);font-size:inherit}
+.live{display:grid;grid-template-columns:1.6fr 1fr;gap:calc(22*var(--u));flex:1;min-height:0}
+.prev{position:relative;border-radius:calc(20*var(--u));overflow:hidden;background:linear-gradient(135deg,var(--cc),#1E1E1E 70%);background-size:200% 200%;animation:pv 6s ease-in-out infinite alternate;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(22*var(--u));gap:calc(4*var(--u));min-height:calc(160*var(--u))}
+.prev b{font:800 calc(44*var(--u)) Nunito,NunitoA,NunitoR}
+.prev span{font-size:calc(20*var(--u)*var(--tz))}
+.prev i{position:absolute;top:calc(18*var(--u));inset-inline-end:calc(18*var(--u));width:calc(10*var(--u));height:calc(10*var(--u));border-radius:50%;background:#FF4D4D;animation:bl 1.2s infinite}
+@keyframes pv{to{background-position:100% 100%}}@keyframes bl{50%{opacity:.25}}
+.chl{display:flex;flex-direction:column;gap:calc(10*var(--u))}
+.chl .sx{display:flex;align-items:center;gap:calc(14*var(--u))}
+.chl .sx b{font:800 calc(20*var(--u)) Nunito,NunitoA,NunitoR;color:var(--cc);min-width:calc(46*var(--u))}
+.chl .sx.on{border-color:var(--cc)}
+.radio{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(18*var(--u));flex:1;text-align:center}
+.dial b{font:800 calc(84*var(--u)) Nunito,NunitoA,NunitoR;color:var(--cc);display:block;line-height:1}
+.dial span{font-size:calc(26*var(--u)*var(--tz))}
+.eq{display:flex;gap:calc(6*var(--u));align-items:flex-end;height:calc(46*var(--u))}
+.eq i{width:calc(8*var(--u));height:30%;border-radius:4px;background:var(--cc)}
+.radio.pl .eq i{animation:eq .9s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:.15s}.eq i:nth-child(3){animation-delay:.3s}.eq i:nth-child(4){animation-delay:.45s}.eq i:nth-child(5){animation-delay:.1s}
+@keyframes eq{to{height:100%}}
+.radio p{margin:0;color:var(--text2);min-height:1.4em}
+.rbtn{display:flex;gap:calc(14*var(--u))}
+.rbtn .sx{min-width:calc(64*var(--u));text-align:center;font-size:calc(26*var(--u))}
+.gwrap{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(10*var(--u));align-items:center}
+.ghud{display:flex;justify-content:space-between;width:min(100%,calc(640*var(--u)));font:800 calc(20*var(--u)*var(--tz)) Nunito,NunitoA,NunitoR}
+#gcv{width:min(100%,calc(640*var(--u)));aspect-ratio:16/9;max-height:100%;border-radius:calc(18*var(--u));background:#161616;border:1px solid rgba(255,243,230,.14);touch-action:none}
+.gover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(16*var(--u));background:rgba(18,18,18,.7);border-radius:calc(18*var(--u));font:800 calc(26*var(--u)) Nunito,NunitoA,NunitoR}
+.gover[hidden]{display:none}
+.agrid h3{margin:0 0 calc(10*var(--u));font:700 calc(15*var(--u)*var(--tz)) Manrope,ManropeA,ManropeR;color:var(--text2)}
+.arow{display:flex;flex-wrap:wrap;gap:calc(14*var(--u));margin-bottom:calc(18*var(--u))}
+.tile{display:flex;flex-direction:column;align-items:center;gap:calc(8*var(--u));width:calc(104*var(--u));padding:calc(14*var(--u)) calc(8*var(--u));text-align:center}
+.tile i{font:800 calc(28*var(--u)) Nunito,NunitoA,NunitoR;width:calc(56*var(--u));height:calc(56*var(--u));border-radius:calc(16*var(--u));display:grid;place-items:center;background:var(--cc);color:#121212;font-style:normal}
+.tile span{font-size:max(14px,calc(14*var(--u)*var(--tz)))}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:calc(16*var(--u));width:min(100%,calc(560*var(--u)));font-size:calc(20*var(--u)*var(--tz));min-height:calc(64*var(--u))}
+.adj{display:flex;align-items:center;gap:calc(12*var(--u))}
+.adj b{font:800 calc(26*var(--u)) Nunito,NunitoA,NunitoR;min-width:calc(90*var(--u));text-align:center}
+.adj button{all:unset;box-sizing:border-box;cursor:pointer;width:calc(36*var(--u));height:calc(36*var(--u));border-radius:50%;display:grid;place-items:center;background:rgba(255,243,230,.1)}
+.tg{position:relative;width:calc(56*var(--u));height:calc(30*var(--u));border-radius:99px;background:rgba(255,243,230,.2);transition:background .2s;flex:none}
+.tg i{position:absolute;top:calc(3*var(--u));inset-inline-start:calc(3*var(--u));width:calc(24*var(--u));height:calc(24*var(--u));border-radius:50%;background:var(--cream);transition:inset-inline-start .2s var(--ease)}
+.srow[aria-checked=true] .tg{background:var(--wc)}
+.srow[aria-checked=true] .tg i{inset-inline-start:calc(29*var(--u))}
+.nightf{position:absolute;inset:0;z-index:9;pointer-events:none;background:rgba(255,140,40,.14);mix-blend-mode:multiply;opacity:0;transition:opacity .25s}
+#stage.night .nightf{opacity:1}
+#stage.scr .sofy,#stage.scr .hint{opacity:0;pointer-events:none}
+/* ---------- folhas de vidro (Funções, Planos, Desenvolvedores, Ajuda) ---------- */
+.sheet{--t1:max(14px,calc(10*var(--u)));--t2:max(17.5px,calc(12.5*var(--u)));--t3:max(22px,calc(16*var(--u)));--t4:max(28px,calc(21*var(--u)));position:absolute;inset:0;z-index:5;padding:calc(84*var(--u)) calc(24*var(--u)) calc(24*var(--u));opacity:0;visibility:hidden;transition:opacity .2s var(--ease),visibility 0s .2s;outline:none;--tz:1;display:flex;justify-content:center}
+.sheet.on{opacity:1;visibility:visible;transition:opacity .2s var(--ease)}
+.sheetp{position:relative;width:min(100%,calc(1040*var(--u)));height:100%;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(255,243,230,.07),rgba(255,243,230,0) 22%),rgba(26,26,26,.66);-webkit-backdrop-filter:blur(calc(30*var(--u))) saturate(1.3);backdrop-filter:blur(calc(30*var(--u))) saturate(1.3);border:1px solid rgba(255,243,230,.15);border-radius:calc(28*var(--u));box-shadow:0 calc(2*var(--u)) calc(6*var(--u)) rgba(0,0,0,.3),0 calc(28*var(--u)) calc(80*var(--u)) rgba(0,0,0,.55),inset 0 1px 0 rgba(255,243,230,.14),inset 0 0 0 1px rgba(255,243,230,.03);overflow:hidden;transform:translateY(calc(10*var(--u))) scale(.985);transition:transform .24s var(--ease)}.sheet.on .sheetp{transform:none}
+.shh{display:flex;align-items:center;gap:calc(14*var(--u));padding:calc(18*var(--u)) calc(20*var(--u)) calc(12*var(--u)) calc(28*var(--u));flex:none}
+.shh h2{margin:0;flex:1;min-width:0;font:800 var(--t4) Nunito,NunitoA,NunitoR;color:var(--cream);display:flex;align-items:center;gap:calc(12*var(--u))}
+.shh h2 i{width:calc(12*var(--u));height:calc(12*var(--u));border-radius:50%;background:var(--wc);flex:none}
+.shx{all:unset;box-sizing:border-box;cursor:pointer;width:max(44px,calc(44*var(--u)));height:max(44px,calc(44*var(--u)));border-radius:50%;display:grid;place-items:center;background:rgba(255,243,230,.08);border:1px solid rgba(255,243,230,.16);color:var(--cream);flex:none;transition:background .15s}
+.shx:hover{background:rgba(255,243,230,.16)}.shx svg{width:42%;height:42%}
+.shb{flex:1;min-height:0;overflow:auto;padding:calc(6*var(--u)) calc(28*var(--u)) calc(28*var(--u));color:var(--cream);font:600 var(--t2) Manrope,ManropeA,ManropeR;scrollbar-width:thin;scrollbar-color:rgba(255,243,230,.25) transparent}
+.shb:focus-visible,.shx:focus-visible,.shn button:focus-visible,.shcta:focus-visible,.shl:focus-visible,.hq:focus-visible{outline:2px solid rgba(255,243,230,.7);outline-offset:2px;background-color:rgba(255,255,255,.16)}
+.shf{display:grid;grid-template-columns:calc(240*var(--u)) 1fr;gap:calc(28*var(--u));align-items:start}
+.shn{display:flex;flex-direction:column;gap:calc(4*var(--u));position:sticky;top:0}
+.sg{display:block;margin:calc(18*var(--u)) 0 calc(2*var(--u));padding:0 calc(14*var(--u));font:800 var(--t1) Manrope,ManropeA,ManropeR;letter-spacing:.06em;text-transform:uppercase;color:var(--text2)}.shn .sg:first-child,.shh2 .sg:first-child{margin-top:0}
+.shn button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:calc(10*var(--u));min-height:max(44px,calc(44*var(--u)));padding:0 calc(14*var(--u));border-radius:calc(14*var(--u));font:700 var(--t2) Manrope,ManropeA,ManropeR;color:var(--text2);transition:background .15s,color .15s}
+.shn button i{width:calc(10*var(--u));height:calc(10*var(--u));border-radius:50%;background:var(--c);flex:none;opacity:.75}
+.shn button:hover{background:rgba(255,243,230,.07);color:var(--cream)}
+.shn button[aria-selected=true]{background:rgba(255,243,230,.12);color:var(--cream)}.shn button[aria-selected=true] i{opacity:1;box-shadow:0 0 0 calc(3*var(--u)) rgba(255,243,230,.12)}
+.shp h3{margin:0 0 calc(6*var(--u));font:800 var(--t3) Nunito,NunitoA,NunitoR;color:var(--cream)}
+.shp .ld{margin:0 0 calc(18*var(--u));color:var(--text2);max-width:60ch;line-height:1.5}
+.shg{display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(250*var(--u)),1fr));gap:calc(12*var(--u))}
+.shc{transition:transform .15s var(--ease),background .15s;padding:calc(16*var(--u)) calc(18*var(--u));border-radius:calc(18*var(--u));background:rgba(255,243,230,.05);border:1px solid rgba(255,243,230,.09)}
+.shc:hover{transform:translateY(calc(-2*var(--u)));background:rgba(255,243,230,.08)}.shc h3,.shc h5{line-height:1.2;text-wrap:balance;margin:0 0 calc(6*var(--u));font:800 var(--t3) Nunito,NunitoA,NunitoR;color:var(--cream)}
+.shc p{margin:0;color:var(--text2);font:600 var(--t2) Manrope,ManropeA,ManropeR;line-height:1.45}
+.shl,.shcta{display:inline-flex;align-items:center;gap:calc(8*var(--u));min-height:max(44px,calc(44*var(--u)));color:var(--cream);text-decoration:none;font:800 var(--t2) Nunito,NunitoA,NunitoR}
+.shl{margin-top:calc(18*var(--u));padding:0 calc(4*var(--u));color:var(--text2)}.shl:hover{color:var(--cream)}
+.shcta{padding:0 calc(22*var(--u));border-radius:999px;background:var(--orange);color:#1b1208;margin-top:calc(22*var(--u))}.shcta:hover{filter:brightness(1.08)}
+.shpl{max-width:calc(760*var(--u));margin:0 auto;text-align:center;padding-top:calc(6*var(--u))}.shpl .seal{display:grid;place-items:center;width:max(52px,calc(68*var(--u)));aspect-ratio:1;margin:0 auto calc(16*var(--u));border-radius:50%;background:rgba(255,106,43,.2);border:1px solid rgba(255,106,43,.6);color:#ffb08a;box-shadow:0 0 0 calc(8*var(--u)) rgba(255,106,43,.09),0 0 0 calc(18*var(--u)) rgba(255,106,43,.04)}.shpl .seal svg{width:46%;height:auto}
+.shpl h3{font:800 var(--t4) Nunito,NunitoA,NunitoR;line-height:1.12;margin:0 0 calc(10*var(--u));color:var(--cream);text-wrap:balance}
+.shpl .ld{margin:0 auto calc(28*var(--u));color:var(--text2);font:600 var(--t2) Manrope,ManropeA,ManropeR;line-height:1.5;max-width:46ch}
+.shch{display:block;max-width:calc(560*var(--u));margin:0 auto;border-radius:calc(20*var(--u));background:rgba(255,243,230,.045);border:1px solid rgba(255,243,230,.1);overflow:hidden;text-align:start}
+.shch div{position:relative;display:flex;align-items:center;gap:calc(12*var(--u));min-height:max(48px,calc(54*var(--u)));padding:0 calc(18*var(--u));font:700 var(--t2) Manrope,ManropeA,ManropeR;transition:background .15s}
+.shch div+div{border-top:1px solid rgba(255,243,230,.07)}
+.shch div::after{content:"";position:absolute;inset-inline-start:0;bottom:0;height:calc(3*var(--u));min-height:2px;width:calc(var(--p)*1%);background:var(--c);opacity:.75;border-start-end-radius:3px;border-end-end-radius:3px}
+.shch div:hover{background:rgba(255,243,230,.07)}.shch svg{width:calc(20*var(--u));min-width:16px;height:auto;flex:none}
+.shch b{margin-inline-start:auto;font:800 var(--t2) Nunito,NunitoA,NunitoR;color:var(--cream)}
+@media (min-width:700px){.shch{max-width:calc(780*var(--u));display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(6,auto);grid-auto-flow:column}.shch div{min-height:max(44px,calc(48*var(--u)))}.shch div:nth-child(n+7){border-inline-start:1px solid rgba(255,243,230,.07)}.shch div:nth-child(7){border-top:0}}
+.shd h3{font:800 var(--t4) Nunito,NunitoA,NunitoR;line-height:1.14;text-wrap:balance;margin:0 0 calc(10*var(--u));color:var(--cream);max-width:30ch}
+.shd>h4{margin:calc(26*var(--u)) 0 calc(10*var(--u));font:800 var(--t1) Nunito,NunitoA,NunitoR;letter-spacing:.06em;text-transform:uppercase;color:var(--text2)}
+.shd .shg{grid-template-columns:repeat(auto-fit,minmax(calc(230*var(--u)),1fr))}
+.shc .ic{width:calc(34*var(--u));min-width:28px;aspect-ratio:1;border-radius:calc(10*var(--u));background:color-mix(in srgb,var(--wc) 18%,transparent);display:grid;place-items:center;margin-bottom:calc(10*var(--u))}.shc .ic svg{width:55%;height:55%}
+.shc em{display:block;margin-top:calc(6*var(--u));font:700 var(--t1) Manrope,ManropeA,ManropeR;font-style:normal;color:var(--cream);opacity:.85}
+.shh2{display:flex;flex-direction:column;gap:calc(8*var(--u));max-width:calc(760*var(--u))}
+.hq{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:calc(12*var(--u));width:100%;min-height:max(48px,calc(37*var(--u)));padding:calc(8*var(--u)) calc(18*var(--u));border-radius:calc(16*var(--u));background:rgba(255,243,230,.05);border:1px solid rgba(255,243,230,.09);font:800 var(--t3) Nunito,NunitoA,NunitoR;color:var(--cream)}
+.hq::after{content:"";margin-inline-start:auto;width:calc(8*var(--u));height:calc(8*var(--u));border-right:2px solid var(--text2);border-bottom:2px solid var(--text2);transform:rotate(45deg);transition:transform .2s;flex:none}
+.hq[aria-expanded=true]{background:rgba(255,243,230,.1)}.hq[aria-expanded=true]::after{transform:rotate(-135deg)}
+.ha{padding:calc(4*var(--u)) calc(18*var(--u)) calc(12*var(--u));color:var(--text2);white-space:pre-line;font:600 var(--t2)/1.55 Manrope,ManropeA,ManropeR}
+.ha b{display:block;color:var(--cream);font-weight:700;margin-bottom:calc(6*var(--u))}
+.shmsg{color:var(--text2);padding:calc(20*var(--u)) 0}
+#stage.shx2 .sofy,#stage.shx2 .hint,#stage.shx2 #center,#stage.shx2 #clip,#stage.shx2 #rail{opacity:0;transition:opacity .2s}
+@media (max-width:699px){#stage.shx2 .island{opacity:0;transition:opacity .2s}}
+@media (max-width:699px){.sheet{padding:calc(80*var(--u)) calc(10*var(--u)) calc(10*var(--u))}.sheetp{border-radius:calc(22*var(--u))}.shh{padding:calc(12*var(--u)) calc(12*var(--u)) calc(8*var(--u)) calc(18*var(--u))}.shb{padding:calc(4*var(--u)) calc(16*var(--u)) calc(20*var(--u))}.shf{grid-template-columns:1fr;gap:calc(14*var(--u))}.shn{flex-direction:row;overflow-x:auto;position:static;padding-bottom:calc(4*var(--u));scrollbar-width:none}.shn button{flex:none;white-space:nowrap;background:rgba(255,243,230,.05)}.shn .sg{flex:none;align-self:center;margin:0 calc(2*var(--u)) 0 calc(8*var(--u));padding:0;white-space:nowrap}.shg,.shd .shg{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.sheet,.sheetp,.shc,.shch div{transition:none}.sheetp{transform:none}.shc:hover{transform:none}.hq::after{transition:none}}
+@media (prefers-reduced-motion:reduce){.prev,.prev i,.radio.pl .eq i{animation:none}.screen,.sx{transition:none}}
+@media (max-width:699px){.screen{padding:calc(120*var(--u)) calc(16*var(--u)) calc(20*var(--u))}.live{grid-template-columns:1fr}.fdays{grid-template-columns:repeat(4,1fr)}.fbig{flex-wrap:wrap;gap:calc(16*var(--u))}.fbig>b{font-size:calc(64*var(--u))}.fbig strong{font-size:calc(48*var(--u))}.tile{width:calc(76*var(--u))}.dial b{font-size:calc(56*var(--u))}}
+@media (max-width:699px){.langw{height:calc(34*var(--u));padding:0 calc(10*var(--u))}.brandpill{top:calc(14*var(--u));left:calc(12*var(--u));width:calc(48*var(--u))}.brandpill:has(.bp[aria-expanded=true]){width:calc(150*var(--u))}.bp .wm,.bp .chev{display:none}.bp[aria-expanded=true] .wm{display:block}.bp{padding:0 calc(10*var(--u))}.center .rl{display:none}.tools{top:calc(14*var(--u));right:calc(12*var(--u))}.island{top:calc(64*var(--u))}.tools button{height:calc(34*var(--u))}.hint{display:none}.center{bottom:calc(300*var(--u))}.center h1{font-size:calc(34*var(--u))}.center .cd{font-size:calc(16.5*var(--u))}.sofy{bottom:calc(166*var(--u))}}
+.ey:empty{display:none}
+/* celular e telas pequenas: sem Sofy (rouba espaço; pedido do Paulo, 11/12) */
+@media (max-width:699px){.sofy,#sofyswitch{display:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+/* WCAG 2.2.2/2.3.3: a Sofy parada (respira e anda em laço infinito) fica quieta com "reduzir movimento"; sem isso o laço só encurtava para 0,01 ms e seguia rodando. */
+@media (prefers-reduced-motion:reduce){*{animation-iteration-count:1!important}.sofy .body,.sofy.walk .body,.sofy.walk .fl,.sofy.walk .fr,.sofy.walk .arml{animation:none!important}}
+/* WCAG 2.4.7: os botões Funções/Planos só mudavam de fundo no foco; agora têm anel igual ao resto da página. */
+.exits a:focus-visible{outline:2px solid rgba(255,243,230,.7);outline-offset:3px}
+</style>
+<script>/* LCP: o texto do centro já vem no HTML (1º cartão da Home). Aqui só: escala --u antes da 1ª pintura (mesma conta de metrics()) e a classe "pre" que mostra esse texto; a página raiz em inglês só mostra se o idioma escolhido pela pessoa também for inglês, senão apareceria em inglês e trocaria. */
+(function(){var d=document.documentElement,s=d.style,w=innerWidth,h=innerHeight,m=w<700,u=m?w/400:Math.min(w/960,h/540);
+s.setProperty('--u',u+'px');s.setProperty('--M',m?34:60);s.setProperty('--RX',m?14:32);s.setProperty('--cw',m?136:132);s.setProperty('--RB',m?140:114);s.setProperty('--gap',14);s.setProperty('--tl',m?42:16);
+var ok=d.dataset.lang!=='en'||!d.dataset.base&&0;
+if(d.dataset.lang==='en'||!d.dataset.lang){var g=null;try{g=localStorage.getItem('sofaly_lang')}catch(e){}var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+var n=((navigator.languages||[navigator.language||''])[0]||'en').toLowerCase();ok=!q&&(g?g==='en':n.indexOf('en')===0)}
+else ok=true;
+if(ok)d.className+=' pre'})();</script>
+</head>
+<body>
+__NOSCRIPT__
+<main id="stage">
+  <div class="bg" id="bg"></div><div class="tint"></div><div class="veil"></div>
+  <div class="island" id="island" role="status" aria-live="polite"><div class="in" id="islandIn"></div></div>
+  <!-- Folhas antes da pílula e das ferramentas no DOM: com uma folha aberta, o Tab alcança o Fechar primeiro (WCAG 2.4.3). O empilhamento vem do z-index, não da ordem. -->
+  <div class="screen" id="screen" role="dialog" aria-labelledby="scT" tabindex="-1"><div class="shead"><button class="sback" id="sback" type="button" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="scT"><i></i><span id="scTx"></span></h2></div><div class="sbody" id="sbody"></div></div>
+  <div class="sheet" id="sheet" data-feat="__LINK_FEATURES_FULL__" data-plug="__LINK_PLUGINS__" data-help="__LINK_HELP__" role="dialog" aria-labelledby="shT" tabindex="-1"><div class="sheetp" id="sheetp"><div class="shh"><h2 id="shT"><i></i><span id="shTx"></span></h2><button class="shx" id="shx" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="shb" id="shb" tabindex="0"></div></div></div>
+  <div class="brandpill" id="brandpill"><button class="bp" id="bp" aria-expanded="false" aria-controls="bpm" aria-haspopup="true" aria-label="Sofaly"><svg class="lm" viewBox="0 -10 120 112" aria-hidden="true"><path d="M60 26 L35 8 M60 26 L89 14" stroke="#FF6A2B" stroke-width="8.5" stroke-linecap="round"/><path d="M51 28 A9 9 0 0 1 69 28 Z" fill="#FF6A2B"/><rect x="23.75" y="25.25" width="72.5" height="57.5" rx="15.75" fill="#1E1E1E" stroke="#FF6A2B" stroke-width="13.5"/><rect x="3.5" y="49" width="20.5" height="40.5" rx="9.5" fill="#FF6A2B"/><rect x="96" y="49" width="20.5" height="40.5" rx="9.5" fill="#FF6A2B"/><rect x="12" y="76" width="96" height="13.5" rx="5" fill="#FF6A2B"/><path d="M12.5 82 H24.5 L17 98.8 Q16 101 13.6 101 H11.4 Q9 101 9.3 98.6 Z" fill="#FF6A2B"/><path d="M107.5 82 H95.5 L103 98.8 Q104 101 106.4 101 H108.6 Q111 101 110.7 98.6 Z" fill="#FF6A2B"/><path d="M37 55 Q37 44 48 43" fill="none" stroke="#FFF3E6" stroke-width="5.5" stroke-linecap="round" opacity=".85"/></svg><span class="wm">Sofa<b>ly</b></span><i class="chev"></i></button><nav class="bpm" id="bpm" aria-label="Sofaly"><div><a href="__LINK_HOME__" aria-current="page" id="nv_home"></a><a href="__LINK_FEATURES__" id="nv_features"></a><a href="__LINK_PLANS__" id="nv_plans"></a><a href="__LINK_DEV__" id="nv_developers"></a><a href="__LINK_HELP_HASH__" id="nv_help"></a></div></nav></div>
+  <div class="tools"><label class="langw"><svg class="gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 4 5.7 4 9s-1.4 6.3-4 9c-2.6-2.7-4-5.7-4-9s1.4-6.3 4-9z"/></svg><span class="fl" id="flag" aria-hidden="true"></span><select id="lang" aria-label="Language"></select></label><button id="sofyswitch" aria-pressed="true" aria-label="Sofaly tour"><i class="dot"></i><span>Sofy</span></button></div>
+  <div class="center" id="center" aria-live="polite"__CENTER_ATTR__>__CENTER_HTML__<nav class="exits" id="exits"><a id="ex_features" href="__LINK_FEATURES__" data-k="features"></a><a id="ex_plans" href="__LINK_PLANS__" data-k="plans"></a></nav></div>
+  <div id="rail"></div>
+  <div class="wline" id="wline"><span class="wname" id="wname"></span><i class="wsep"></i><span class="seg" id="seg"><span class="segin" id="segin"></span></span></div>
+  <div class="clip" id="clip"></div>
+  <div class="nightf" aria-hidden="true"></div>
+__SOFY__
+</main>
+<script src="__P__assets/stage/__I18NMAIN__"></script>__LANGSCRIPT__
+<script>
+const CARDS=__CARDS__;
+__ICONS__
+const W={
+  home:{n:'Home',c:'#F2B84B',isl:null,bg:['50%','50%',1.05],tint:'rgba(242,184,75,.12)',sofy:{x:.78,t:'An island that knows things',d:"At the top of the screen, the clock becomes an island: what's playing, the next alarm, the doorbell and today's reminder show up there."}},
+  watch:{n:'Watch',c:'#FF7A45',isl:['Continue','Episode 4 · 21 min left'],bg:['12%','45%',1.3],tint:'rgba(255,122,69,.20)',sofy:{x:.86,t:'Cast to another TV',d:'The live channel or the station playing goes to another TV at home, from your phone or the panel.'}},
+  listen:{n:'Listen',c:'#45C2B1',isl:['Now playing','Radio · by name or country'],bg:['88%','55%',1.3],tint:'rgba(69,194,177,.20)',sofy:{x:.76,t:'Sleep sounds',d:'White, pink or brown noise made on the TV itself, no internet needed. It fades out slowly when the timer ends.'}},
+  play:{n:'Play',c:'#8E92FA',isl:['Controller connected','3 cloud games'],bg:['30%','30%',1.45],tint:'rgba(142,146,250,.20)',sofy:{x:.88,t:'Ready to play',d:'3 cloud games · controller connected. No pairing dance.'}},
+  apps:{n:'Apps',c:'#9CD27E',isl:['Your 8 favorites','All the others are one click away'],bg:['70%','70%',1.35],tint:'rgba(156,210,126,.18)',sofy:{x:.78,t:'Grandparents too',d:'Large text, an easy screen that says the app’s name, high contrast and the screen reader.'}},
+  rest:{n:'House',c:'#6FC3B2',isl:['Wednesday','25° · Partly cloudy'],bg:['50%','40%',1.1],tint:'rgba(111,195,178,.16)',sofy:{x:.86,t:'A rest screen worth seeing',d:'The wallpaper stays with the island, then dims slowly until the TV sleeps.'}}
+};
+const ORDER=Object.keys(W),N=ORDER.length;
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let U=1,M=60,RX=32,CW=132,RB=114,GAP=14,TL=16,PH=false;
+const root=document.documentElement.style;
+function metrics(){
+  const vw=innerWidth,vh=innerHeight;
+  PH=vw<700;
+  if(vw<700){U=vw/400;M=34;RX=14;CW=136;RB=140;GAP=14;TL=42}else{U=Math.min(vw/960,vh/540);M=60;RX=32;CW=132;RB=114;GAP=14;TL=16}
+  root.setProperty('--u',U+'px');root.setProperty('--M',M);root.setProperty('--RX',RX);root.setProperty('--cw',CW);root.setProperty('--RB',RB);root.setProperty('--gap',GAP);root.setProperty('--tl',TL);
+}
+/* ---------- sons: as mesmas contas do SonsCruz.kt (senos com envelope), 44100 Hz, volume 0,32 ---------- */
+const Snd={ctx:null,gain:null,buf:{},on:true,
+  SR:44100,
+  tom(ms,decai,parciais,f){const n=Math.floor(this.SR*ms/1000),out=new Float32Array(n),ataque=this.SR*.004,fase=parciais.map(()=>0);
+    for(let i=0;i<n;i++){const t=i/this.SR,env=Math.min(1,i/ataque)*Math.exp(-t*decai);let v=0;
+      parciais.forEach((p,k)=>{fase[k]+=2*Math.PI*(f?f(p[0],t):p[0])/this.SR;v+=p[1]*Math.sin(fase[k])});out[i]=v*env}
+    const fim=Math.floor(this.SR*.003);for(let i=0;i<Math.min(fim,n);i++)out[n-1-i]*=i/fim;return out},
+  amostras(s){
+    if(s==='ANDAR')return this.tom(45,70,[[1500,.55],[3000,.08]]);
+    if(s==='GRUPO')return this.tom(120,30,[[660,.5],[1320,.06]],(fr,t)=>fr*(1+.5*Math.min(1,t/.06)));
+    if(s==='ABRIR')return this.tom(140,22,[[880,.4],[1320,.28],[2640,.04]]);
+    return this.tom(70,45,[[230,.6],[460,.1]])},
+  init(){if(this.ctx)return;try{const C=window.AudioContext||window.webkitAudioContext;this.ctx=new C();this.gain=this.ctx.createGain();this.gain.connect(this.ctx.destination);
+      ['ANDAR','GRUPO','ABRIR','BORDA'].forEach(k=>{const a=this.amostras(k),b=this.ctx.createBuffer(1,a.length,this.SR);b.copyToChannel(a,0);this.buf[k]=b})}catch(e){this.ctx=null}},
+  /* Ferramentas·Assistir·Ouvir·Jogar·Aplicativos = 1, 9/8, 5/4, 3/2, 5/3 (pentatônica); o 6º mundo (a casa) sobe uma oitava */
+  RATIO:[1,9/8,5/4,3/2,5/3,2],
+  play(k,world){if(!this.on||!this.ctx)return;if(this.ctx.state==='suspended')this.ctx.resume();
+    const h=new Date().getHours(),vol=.32*((h>=22||h<7)?.6:1);this.gain.gain.value=vol;
+    const s=this.ctx.createBufferSource();s.buffer=this.buf[k];s.playbackRate.value=(k==='GRUPO'||k==='ABRIR')?this.RATIO[world]||1:1;s.connect(this.gain);s.start()}
+};
+/* ---------- idioma (mesma lógica do site: localStorage sofaly_lang, depois navigator.languages) ---------- */
+const I18N=window.SOFALY_I18N;const CARDS0=JSON.parse(JSON.stringify(CARDS));const W0={};for(const k in W)W0[k]=W[k].n;
+const CHK={home:'home',watch:'watch',listen:'listen',play:'play',apps:'apps',rest:'house'};
+const NOID={'Connect Claude to your TV':'c1',"Made for who's watching":'c2','A USB drive as storage':'c3'};
+let LANG='en';const T2I={};for(const k in CARDS0)CARDS0[k].forEach(c=>{if(c.id)T2I[c.l]=c.id});
+const TR={"en":{"only":"Only on Sofaly","works":"Works with: ","snd":"Sound","cont":"Continue","ep":"Episode 4 · 21 min left","nowp":"Now playing","radio":"Radio · by name or country","ctrl":"Controller connected","games":"3 cloud games","fav":"Your 8 favorites","others":"All the others are one click away","partly":"Partly cloudy","s1t":"An island that knows things","s1d":"At the top of the screen, the clock becomes an island: what's playing, the next alarm, the doorbell and today's reminder show up there.","s2t":"Cast to another TV","s2d":"The live channel or the station playing goes to another TV at home, from your phone or the panel.","s3t":"Sleep sounds","s3d":"White, pink or brown noise made on the TV itself, no internet needed. It fades out slowly when the timer ends.","s4t":"Ready to play","s4d":"3 cloud games · controller connected. No pairing dance.","s5t":"Grandparents too","s5d":"Large text, an easy screen that says the app’s name, high contrast and the screen reader.","s6t":"A rest screen worth seeing","s6d":"The wallpaper stays with the island, then dims slowly until the TV sleeps.","c1l":"Connect Claude to your TV","c1d":"Link your Claude account to the TV over the internet, so the assistant can reach it from outside the house. You approve the access on the TV.","c2l":"Made for who's watching","c2d":"Pick who this TV is for: everyone, someone you look after, or the bare essentials. The Sofaly home, text size and menus adapt to that choice.","c3l":"A USB drive as storage","c3d":"Plug in a USB drive and keep what doesn't have to live inside the TV on it: backups, files and apps.","slogan":"Cozy time on your TV"},"pt":{"only":"Só no Sofaly","works":"Funciona com: ","snd":"Som","cont":"Continuar","ep":"Episódio 4 · faltam 21 min","nowp":"Tocando agora","radio":"Rádio · por nome ou país","ctrl":"Controle conectado","games":"3 jogos na nuvem","fav":"Seus 8 favoritos","others":"Todos os outros estão a um clique","partly":"Parcialmente nublado","s1t":"Uma ilha que sabe das coisas","s1d":"No alto da tela, o relógio vira uma ilha: o que está tocando, o próximo alarme, a campainha e o lembrete de hoje aparecem ali.","s2t":"Mande para outra TV","s2d":"O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel.","s3t":"Sons para dormir","s3d":"Ruído branco, rosa ou marrom feito na própria TV, sem internet. Some devagar quando o timer acaba.","s4t":"Pronto para jogar","s4d":"3 jogos na nuvem · controle conectado. Sem ritual de pareamento.","s5t":"Os avós também","s5d":"Texto grande, uma tela fácil que diz o nome do app, alto contraste e leitor de tela.","s6t":"Uma tela de descanso que vale ver","s6d":"O papel de parede fica com a ilha e depois escurece devagar até a TV dormir.","c1l":"Conecte o Claude à sua TV","c1d":"Ligue sua conta do Claude à TV pela internet, para o assistente alcançá-la de fora de casa. Você aprova o acesso na TV.","c2l":"Feito para quem está vendo","c2d":"Escolha para quem é esta TV: todos, alguém de quem você cuida ou só o essencial. A tela inicial, o tamanho do texto e os menus se adaptam.","c3l":"Um pendrive como armazenamento","c3d":"Conecte um pendrive e guarde nele o que não precisa ficar dentro da TV: backups, arquivos e apps.","slogan":"Aconchego na sua TV"},"pt-PT":{"only":"Só no Sofaly","works":"Funciona com: ","snd":"Som","cont":"Continuar","ep":"Episódio 4 · faltam 21 min","nowp":"A tocar agora","radio":"Rádio · por nome ou país","ctrl":"Comando ligado","games":"3 jogos na nuvem","fav":"Os seus 8 favoritos","others":"Todos os outros estão a um clique","partly":"Parcialmente nublado","s1t":"Uma ilha que sabe das coisas","s1d":"No topo do ecrã, o relógio passa a ser uma ilha: o que está a tocar, o próximo alarme, a campainha e o lembrete de hoje aparecem aí.","s2t":"Envie para outra TV","s2d":"O canal em direto ou a rádio que está a tocar vai para outra TV da casa, pelo telemóvel ou pelo painel.","s3t":"Sons para dormir","s3d":"Ruído branco, rosa ou castanho feito na própria TV, sem internet. Desaparece devagar quando o temporizador termina.","s4t":"Pronto a jogar","s4d":"3 jogos na nuvem · comando ligado. Sem emparelhamentos complicados.","s5t":"Os avós também","s5d":"Texto grande, um ecrã fácil que diz o nome da app, alto contraste e leitor de ecrã.","s6t":"Um ecrã de descanso que vale a pena ver","s6d":"O fundo fica com a ilha e depois escurece devagar até a TV adormecer.","c1l":"Ligue o Claude à sua TV","c1d":"Associe a sua conta Claude à TV pela internet, para o assistente lhe aceder de fora de casa. Aprova o acesso na TV.","c2l":"Feito para quem está a ver","c2d":"Escolha para quem é esta TV: todos, alguém de quem cuida ou só o essencial. O ecrã inicial, o tamanho do texto e os menus adaptam-se.","c3l":"Uma pen USB como armazenamento","c3d":"Ligue uma pen USB e guarde nela o que não precisa de ficar dentro da TV: cópias de segurança, ficheiros e apps.","slogan":"Aconchego na sua TV"},"es":{"only":"Solo en Sofaly","works":"Funciona con: ","snd":"Sonido","cont":"Continuar","ep":"Episodio 4 · quedan 21 min","nowp":"Sonando ahora","radio":"Radio · por nombre o país","ctrl":"Mando conectado","games":"3 juegos en la nube","fav":"Tus 8 favoritos","others":"Todas las demás están a un clic","partly":"Parcialmente nublado","s1t":"Una isla que sabe cosas","s1d":"Arriba en la pantalla, el reloj se vuelve una isla: lo que suena, la próxima alarma, el timbre y el recordatorio de hoy aparecen ahí.","s2t":"Envía a otra tele","s2d":"El canal en directo o la emisora que suena pasa a otra tele de casa, desde el móvil o el panel.","s3t":"Sonidos para dormir","s3d":"Ruido blanco, rosa o marrón hecho en la propia tele, sin internet. Se apaga despacio cuando termina el temporizador.","s4t":"Listo para jugar","s4d":"3 juegos en la nube · mando conectado. Sin líos de emparejamiento.","s5t":"Los abuelos también","s5d":"Texto grande, una pantalla fácil que dice el nombre de la app, alto contraste y lector de pantalla.","s6t":"Una pantalla de descanso que merece la pena","s6d":"El fondo se queda con la isla y luego se atenúa despacio hasta que la tele se duerme.","c1l":"Conecta Claude a tu tele","c1d":"Vincula tu cuenta de Claude a la tele por internet para que el asistente llegue a ella desde fuera de casa. Tú apruebas el acceso en la tele.","c2l":"Hecho para quien mira","c2d":"Elige para quién es esta tele: todos, alguien a quien cuidas o lo básico. La pantalla de inicio, el tamaño del texto y los menús se adaptan.","c3l":"Una unidad USB como almacenamiento","c3d":"Conecta una unidad USB y guarda en ella lo que no tiene que vivir dentro de la tele: copias, archivos y apps.","slogan":"Momentos acogedores en tu TV"},"fr":{"only":"Seulement sur Sofaly","works":"Fonctionne avec : ","snd":"Son","cont":"Reprendre","ep":"Épisode 4 · 21 min restantes","nowp":"En cours de lecture","radio":"Radio · par nom ou pays","ctrl":"Manette connectée","games":"3 jeux dans le cloud","fav":"Vos 8 favoris","others":"Toutes les autres sont à un clic","partly":"Partiellement nuageux","s1t":"Une île qui sait des choses","s1d":"En haut de l’écran, l’horloge devient une île : ce qui joue, la prochaine alarme, la sonnette et le rappel du jour s’y affichent.","s2t":"Envoyer vers une autre TV","s2d":"La chaîne en direct ou la radio en cours passe sur une autre TV de la maison, depuis votre téléphone ou le panneau.","s3t":"Sons pour dormir","s3d":"Bruit blanc, rose ou brun généré sur la TV elle-même, sans internet. Il s’éteint doucement à la fin du minuteur.","s4t":"Prêt à jouer","s4d":"3 jeux dans le cloud · manette connectée. Sans casse-tête d’appairage.","s5t":"Les grands-parents aussi","s5d":"Texte large, un écran simple qui dit le nom de l’appli, fort contraste et lecteur d’écran.","s6t":"Un écran de repos qui vaut le coup d’œil","s6d":"Le fond d’écran reste avec l’île, puis s’assombrit doucement jusqu’à la mise en veille de la TV.","c1l":"Connecter Claude à votre TV","c1d":"Reliez votre compte Claude à la TV par internet pour que l’assistant l’atteigne depuis l’extérieur. Vous approuvez l’accès sur la TV.","c2l":"Pensé pour celui qui regarde","c2d":"Choisissez pour qui est cette TV : tout le monde, un proche dont vous vous occupez ou l’essentiel. L’accueil, la taille du texte et les menus s’adaptent.","c3l":"Une clé USB comme stockage","c3d":"Branchez une clé USB et gardez-y ce qui n’a pas à rester dans la TV : sauvegardes, fichiers et applis.","slogan":"Des moments douillets devant votre télé"},"de":{"only":"Nur bei Sofaly","works":"Funktioniert mit: ","snd":"Ton","cont":"Weiter","ep":"Folge 4 · noch 21 Min.","nowp":"Läuft gerade","radio":"Radio · nach Name oder Land","ctrl":"Controller verbunden","games":"3 Cloud-Spiele","fav":"Deine 8 Favoriten","others":"Alle anderen sind einen Klick entfernt","partly":"Teils bewölkt","s1t":"Eine Insel, die Bescheid weiß","s1d":"Oben am Bildschirm wird die Uhr zur Insel: Was läuft, der nächste Wecker, die Türklingel und die heutige Erinnerung erscheinen dort.","s2t":"Auf einen anderen Fernseher senden","s2d":"Der laufende Live-Kanal oder Sender geht auf einen anderen Fernseher im Haus – vom Handy oder vom Panel.","s3t":"Einschlafklänge","s3d":"Weißes, rosa oder braunes Rauschen direkt auf dem Fernseher, ohne Internet. Es blendet langsam aus, wenn der Timer endet.","s4t":"Bereit zum Spielen","s4d":"3 Cloud-Spiele · Controller verbunden. Ohne Kopplungs-Gefummel.","s5t":"Auch für die Großeltern","s5d":"Große Schrift, ein einfacher Bildschirm mit dem Namen der App, hoher Kontrast und Screenreader.","s6t":"Ein Ruhebildschirm, der sich sehen lässt","s6d":"Der Hintergrund bleibt bei der Insel und dunkelt dann langsam ab, bis der Fernseher schläft.","c1l":"Claude mit deinem Fernseher verbinden","c1d":"Verknüpfe dein Claude-Konto über das Internet mit dem Fernseher, damit der Assistent ihn von außerhalb erreicht. Du bestätigst den Zugriff am Fernseher.","c2l":"Gemacht für den, der zuschaut","c2d":"Wähle, für wen dieser Fernseher ist: alle, jemand, um den du dich kümmerst, oder nur das Nötigste. Startseite, Textgröße und Menüs passen sich an.","c3l":"Ein USB-Stick als Speicher","c3d":"Steck einen USB-Stick an und lege darauf ab, was nicht im Fernseher liegen muss: Backups, Dateien und Apps.","slogan":"Gemütliche Zeit mit deinem Fernseher"},"it":{"only":"Solo su Sofaly","works":"Funziona con: ","snd":"Suono","cont":"Riprendi","ep":"Episodio 4 · mancano 21 min","nowp":"In riproduzione","radio":"Radio · per nome o paese","ctrl":"Controller connesso","games":"3 giochi nel cloud","fav":"I tuoi 8 preferiti","others":"Tutti gli altri sono a un clic","partly":"Parzialmente nuvoloso","s1t":"Un’isola che sa le cose","s1d":"In alto sullo schermo l’orologio diventa un’isola: cosa sta suonando, la prossima sveglia, il campanello e il promemoria di oggi compaiono lì.","s2t":"Invia a un’altra TV","s2d":"Il canale in diretta o la radio in riproduzione passa a un’altra TV di casa, dal telefono o dal pannello.","s3t":"Suoni per dormire","s3d":"Rumore bianco, rosa o marrone generato dalla TV stessa, senza internet. Svanisce piano quando finisce il timer.","s4t":"Pronto a giocare","s4d":"3 giochi nel cloud · controller connesso. Niente giri per l’accoppiamento.","s5t":"Anche i nonni","s5d":"Testo grande, una schermata facile che dice il nome dell’app, alto contrasto e lettore di schermo.","s6t":"Una schermata di riposo da guardare","s6d":"Lo sfondo resta con l’isola, poi si attenua piano finché la TV va a dormire.","c1l":"Collega Claude alla tua TV","c1d":"Collega il tuo account Claude alla TV via internet, così l’assistente la raggiunge da fuori casa. Approvi l’accesso sulla TV.","c2l":"Fatto per chi guarda","c2d":"Scegli per chi è questa TV: tutti, qualcuno di cui ti prendi cura o l’essenziale. Home, dimensione del testo e menu si adattano.","c3l":"Una chiavetta USB come archivio","c3d":"Collega una chiavetta USB e tieni lì ciò che non deve stare nella TV: backup, file e app.","slogan":"Momenti accoglienti sulla tua TV"},"nl":{"only":"Alleen op Sofaly","works":"Werkt met: ","snd":"Geluid","cont":"Verder kijken","ep":"Aflevering 4 · nog 21 min","nowp":"Nu aan het spelen","radio":"Radio · op naam of land","ctrl":"Controller verbonden","games":"3 cloudgames","fav":"Je 8 favorieten","others":"Alle andere zijn één klik weg","partly":"Half bewolkt","s1t":"Een eiland dat dingen weet","s1d":"Bovenaan het scherm wordt de klok een eiland: wat er speelt, de volgende wekker, de deurbel en de herinnering van vandaag verschijnen daar.","s2t":"Naar een andere tv sturen","s2d":"Het live kanaal of de zender die speelt gaat naar een andere tv in huis, vanaf je telefoon of het paneel.","s3t":"Slaapgeluiden","s3d":"Witte, roze of bruine ruis gemaakt op de tv zelf, zonder internet. Het dooft langzaam uit als de timer afloopt.","s4t":"Klaar om te spelen","s4d":"3 cloudgames · controller verbonden. Geen gedoe met koppelen.","s5t":"Ook voor opa en oma","s5d":"Grote tekst, een eenvoudig scherm dat de naam van de app zegt, hoog contrast en schermlezer.","s6t":"Een rustscherm om naar te kijken","s6d":"De achtergrond blijft bij het eiland en dimt dan langzaam tot de tv slaapt.","c1l":"Verbind Claude met je tv","c1d":"Koppel je Claude-account via internet aan de tv, zodat de assistent hem van buitenaf bereikt. Jij keurt de toegang goed op de tv.","c2l":"Gemaakt voor wie kijkt","c2d":"Kies voor wie deze tv is: iedereen, iemand voor wie je zorgt, of alleen het hoogstnodige. Startscherm, tekstgrootte en menu’s passen zich aan.","c3l":"Een USB-stick als opslag","c3d":"Steek een USB-stick erin en bewaar erop wat niet in de tv hoeft te staan: back-ups, bestanden en apps.","slogan":"Gezellige tijd op je tv"},"da":{"only":"Kun på Sofaly","works":"Virker med: ","snd":"Lyd","cont":"Fortsæt","ep":"Afsnit 4 · 21 min tilbage","nowp":"Afspilles nu","radio":"Radio · efter navn eller land","ctrl":"Controller tilsluttet","games":"3 cloudspil","fav":"Dine 8 favoritter","others":"Alle de andre er et klik væk","partly":"Delvist skyet","s1t":"En ø, der ved besked","s1d":"Øverst på skærmen bliver uret til en ø: hvad der spiller, næste alarm, dørklokken og dagens påmindelse vises der.","s2t":"Send til et andet tv","s2d":"Den live-kanal eller radiostation, der spiller, flytter til et andet tv i huset fra din telefon eller panelet.","s3t":"Søvnlyde","s3d":"Hvid, lyserød eller brun støj lavet på selve tv’et, uden internet. Det toner langsomt ud, når timeren slutter.","s4t":"Klar til at spille","s4d":"3 cloudspil · controller tilsluttet. Ingen besværlig parring.","s5t":"Bedsteforældre også","s5d":"Stor tekst, en nem skærm der siger appens navn, høj kontrast og skærmlæser.","s6t":"En hviletilstand, der er værd at se","s6d":"Baggrunden bliver hos øen og dæmpes så langsomt, til tv’et går i dvale.","c1l":"Forbind Claude med dit tv","c1d":"Knyt din Claude-konto til tv’et via internettet, så assistenten når det udefra. Du godkender adgangen på tv’et.","c2l":"Lavet til den, der ser med","c2d":"Vælg hvem tv’et er til: alle, en du passer på, eller kun det nødvendige. Startskærm, tekststørrelse og menuer tilpasses.","c3l":"Et USB-drev som lager","c3d":"Sæt et USB-drev i og gem det, der ikke skal ligge i tv’et: sikkerhedskopier, filer og apps.","slogan":"Hyggelig tid med dit tv"},"nb":{"only":"Bare på Sofaly","works":"Fungerer med: ","snd":"Lyd","cont":"Fortsett","ep":"Episode 4 · 21 min igjen","nowp":"Spilles nå","radio":"Radio · etter navn eller land","ctrl":"Kontroller tilkoblet","games":"3 skyspill","fav":"Dine 8 favoritter","others":"Alle de andre er ett klikk unna","partly":"Delvis skyet","s1t":"En øy som vet besked","s1d":"Øverst på skjermen blir klokken til en øy: det som spilles, neste alarm, dørklokken og dagens påminnelse vises der.","s2t":"Send til en annen TV","s2d":"Direktekanalen eller radiostasjonen som spilles flyttes til en annen TV i huset, fra telefonen eller panelet.","s3t":"Søvnlyder","s3d":"Hvit, rosa eller brun støy laget på selve TV-en, uten internett. Den toner sakte ut når timeren er ferdig.","s4t":"Klar til å spille","s4d":"3 skyspill · kontroller tilkoblet. Ingen tungvint paring.","s5t":"Besteforeldre også","s5d":"Stor tekst, en enkel skjerm som sier appens navn, høy kontrast og skjermleser.","s6t":"En hvileskjerm verdt å se","s6d":"Bakgrunnen blir med øya og dimmes så sakte til TV-en sovner.","c1l":"Koble Claude til TV-en din","c1d":"Knytt Claude-kontoen din til TV-en over internett, så assistenten når den utenfra. Du godkjenner tilgangen på TV-en.","c2l":"Laget for den som ser på","c2d":"Velg hvem TV-en er for: alle, noen du tar vare på, eller bare det nødvendigste. Startskjerm, tekststørrelse og menyer tilpasses.","c3l":"En USB-pinne som lagring","c3d":"Sett i en USB-pinne og lagre det som ikke må ligge i TV-en: sikkerhetskopier, filer og apper.","slogan":"Koselig tid med TV-en din"},"sv":{"only":"Bara på Sofaly","works":"Fungerar med: ","snd":"Ljud","cont":"Fortsätt","ep":"Avsnitt 4 · 21 min kvar","nowp":"Spelas nu","radio":"Radio · efter namn eller land","ctrl":"Handkontroll ansluten","games":"3 molnspel","fav":"Dina 8 favoriter","others":"Alla andra är ett klick bort","partly":"Delvis molnigt","s1t":"En ö som vet besked","s1d":"Överst på skärmen blir klockan en ö: det som spelas, nästa alarm, dörrklockan och dagens påminnelse visas där.","s2t":"Skicka till en annan tv","s2d":"Den livekanal eller radiostation som spelas flyttas till en annan tv i huset, från telefonen eller panelen.","s3t":"Sömnljud","s3d":"Vitt, rosa eller brunt brus skapat på själva tv:n, utan internet. Det tonas ut långsamt när timern tar slut.","s4t":"Redo att spela","s4d":"3 molnspel · handkontroll ansluten. Inget krångel med parkoppling.","s5t":"Morföräldrar också","s5d":"Stor text, en enkel skärm som säger appens namn, hög kontrast och skärmläsare.","s6t":"En vilskärm värd att se","s6d":"Bakgrunden stannar med ön och dämpas sedan långsamt tills tv:n somnar.","c1l":"Anslut Claude till din tv","c1d":"Koppla ditt Claude-konto till tv:n via internet så att assistenten når den utifrån. Du godkänner åtkomsten på tv:n.","c2l":"Gjord för den som tittar","c2d":"Välj vem tv:n är till för: alla, någon du tar hand om eller bara det nödvändigaste. Startskärm, textstorlek och menyer anpassas.","c3l":"Ett USB-minne som lagring","c3d":"Sätt i ett USB-minne och spara det som inte behöver ligga i tv:n: säkerhetskopior, filer och appar.","slogan":"Mysig tid med din tv"},"fi":{"only":"Vain Sofalyssa","works":"Toimii yhdessä: ","snd":"Ääni","cont":"Jatka","ep":"Jakso 4 · 21 min jäljellä","nowp":"Nyt soi","radio":"Radio · nimellä tai maalla","ctrl":"Ohjain yhdistetty","games":"3 pilvipeliä","fav":"8 suosikkiasi","others":"Kaikki muut ovat yhden napsautuksen päässä","partly":"Puolipilvistä","s1t":"Saari, joka tietää","s1d":"Näytön yläreunassa kello muuttuu saareksi: mitä soi, seuraava herätys, ovikello ja päivän muistutus näkyvät siellä.","s2t":"Lähetä toiseen televisioon","s2d":"Meneillään oleva suora kanava tai radioasema siirtyy talon toiseen televisioon puhelimesta tai paneelista.","s3t":"Unen äänet","s3d":"Valkoista, vaaleanpunaista tai ruskeaa kohinaa suoraan televisiosta, ilman internetiä. Se hiljenee hitaasti ajastimen päättyessä.","s4t":"Valmis pelaamaan","s4d":"3 pilvipeliä · ohjain yhdistetty. Ei parituksen vaivaa.","s5t":"Isovanhemmillekin","s5d":"Iso teksti, helppo näyttö joka sanoo sovelluksen nimen, korkea kontrasti ja ruudunlukija.","s6t":"Lepotila, jota kannattaa katsoa","s6d":"Taustakuva pysyy saaren kanssa ja himmenee sitten hitaasti, kunnes televisio nukahtaa.","c1l":"Yhdistä Claude televisioosi","c1d":"Liitä Claude-tilisi televisioon internetin kautta, jotta avustaja tavoittaa sen kodin ulkopuolelta. Hyväksyt pääsyn televisiossa.","c2l":"Tehty katsojalle","c2d":"Valitse kenelle televisio on: kaikille, jollekulle josta pidät huolta tai vain välttämättömimmälle. Aloitusnäyttö, tekstikoko ja valikot mukautuvat.","c3l":"USB-tikku tallennustilana","c3d":"Liitä USB-tikku ja säilytä siellä se, minkä ei tarvitse olla televisiossa: varmuuskopiot, tiedostot ja sovellukset.","slogan":"Kodikasta aikaa television ääressä"},"pl":{"only":"Tylko w Sofaly","works":"Działa z: ","snd":"Dźwięk","cont":"Kontynuuj","ep":"Odcinek 4 · zostało 21 min","nowp":"Teraz gra","radio":"Radio · według nazwy lub kraju","ctrl":"Kontroler połączony","games":"3 gry w chmurze","fav":"Twoje 8 ulubionych","others":"Wszystkie pozostałe są o jedno kliknięcie dalej","partly":"Częściowe zachmurzenie","s1t":"Wyspa, która wie, co się dzieje","s1d":"U góry ekranu zegar staje się wyspą: tam pojawia się to, co gra, następny budzik, dzwonek do drzwi i dzisiejsze przypomnienie.","s2t":"Wyślij na inny telewizor","s2d":"Kanał na żywo lub stacja, która gra, przechodzi na inny telewizor w domu – z telefonu lub z panelu.","s3t":"Dźwięki do snu","s3d":"Biały, różowy lub brązowy szum generowany na samym telewizorze, bez internetu. Wycisza się powoli, gdy minie czas.","s4t":"Gotowe do gry","s4d":"3 gry w chmurze · kontroler połączony. Bez kłopotów z parowaniem.","s5t":"Także dla dziadków","s5d":"Duży tekst, prosty ekran, który mówi nazwę aplikacji, wysoki kontrast i czytnik ekranu.","s6t":"Ekran spoczynku wart zobaczenia","s6d":"Tapeta zostaje z wyspą, a potem powoli się przyciemnia, aż telewizor zaśnie.","c1l":"Połącz Claude z telewizorem","c1d":"Połącz swoje konto Claude z telewizorem przez internet, aby asystent miał do niego dostęp spoza domu. Dostęp zatwierdzasz na telewizorze.","c2l":"Zrobione dla oglądającego","c2d":"Wybierz, dla kogo jest ten telewizor: dla wszystkich, dla kogoś, kim się opiekujesz, albo tylko podstawy. Ekran główny, rozmiar tekstu i menu się dostosują.","c3l":"Pendrive jako pamięć","c3d":"Podłącz pendrive i trzymaj na nim to, co nie musi być w telewizorze: kopie zapasowe, pliki i aplikacje.","slogan":"Przytulny czas przy telewizorze"},"cs":{"only":"Jen na Sofaly","works":"Funguje s: ","snd":"Zvuk","cont":"Pokračovat","ep":"Epizoda 4 · zbývá 21 min","nowp":"Právě hraje","radio":"Rádio · podle názvu nebo země","ctrl":"Ovladač připojen","games":"3 cloudové hry","fav":"Tvých 8 oblíbených","others":"Všechny ostatní jsou na jedno kliknutí","partly":"Polojasno","s1t":"Ostrov, který ví","s1d":"Nahoře na obrazovce se hodiny promění v ostrov: co hraje, další budík, zvonek i dnešní připomenutí se objeví tam.","s2t":"Poslat na jinou televizi","s2d":"Živý kanál nebo stanice, která hraje, přejde na jinou televizi v domě, z telefonu nebo z panelu.","s3t":"Zvuky na spaní","s3d":"Bílý, růžový nebo hnědý šum přímo z televize, bez internetu. Po skončení časovače pomalu utichne.","s4t":"Připraveno ke hraní","s4d":"3 cloudové hry · ovladač připojen. Žádné trápení se spárováním.","s5t":"I pro prarodiče","s5d":"Velký text, jednoduchá obrazovka, která řekne název aplikace, vysoký kontrast a čtečka obrazovky.","s6t":"Spací obrazovka, na kterou stojí za to se dívat","s6d":"Tapeta zůstane s ostrovem a pak se pomalu ztlumí, dokud televize neusne.","c1l":"Připoj Claude k televizi","c1d":"Propoj svůj účet Claude s televizí přes internet, aby se k ní asistent dostal i mimo domov. Přístup schválíš na televizi.","c2l":"Vytvořeno pro toho, kdo se dívá","c2d":"Vyber, pro koho je televize: pro všechny, pro někoho, o koho pečuješ, nebo jen to nejnutnější. Domovská obrazovka, velikost textu i nabídky se přizpůsobí.","c3l":"USB disk jako úložiště","c3d":"Připoj USB disk a ukládej na něj, co nemusí být v televizi: zálohy, soubory a aplikace.","slogan":"Pohodový čas u vašeho televizoru"},"hu":{"only":"Csak a Sofalyban","works":"Együttműködik: ","snd":"Hang","cont":"Folytatás","ep":"4. rész · 21 perc van hátra","nowp":"Most szól","radio":"Rádió · név vagy ország szerint","ctrl":"Vezérlő csatlakoztatva","games":"3 felhőjáték","fav":"A 8 kedvenced","others":"Az összes többi egy kattintásra van","partly":"Részben felhős","s1t":"Egy sziget, amely tud dolgokat","s1d":"A képernyő tetején az óra szigetté válik: ott jelenik meg, mi szól, a következő ébresztő, a csengő és a mai emlékeztető.","s2t":"Küldés másik tévére","s2d":"Az élő csatorna vagy a szóló rádió átkerül a ház egy másik tévéjére, telefonról vagy a panelről.","s3t":"Altatóhangok","s3d":"Fehér, rózsaszín vagy barna zaj magán a tévén, internet nélkül. Lassan elhalkul, amikor lejár az időzítő.","s4t":"Készen a játékra","s4d":"3 felhőjáték · vezérlő csatlakoztatva. Nincs macerás párosítás.","s5t":"A nagyszülőknek is","s5d":"Nagy szöveg, egyszerű képernyő, amely kimondja az alkalmazás nevét, magas kontraszt és képernyőolvasó.","s6t":"Egy pihenőképernyő, amit érdemes látni","s6d":"A háttérkép a szigettel marad, majd lassan elhalványul, amíg a tévé elalszik.","c1l":"Csatlakoztasd a Claude-ot a tévéhez","c1d":"Kösd össze a Claude-fiókodat a tévével az interneten át, hogy az asszisztens otthonon kívülről is elérje. A hozzáférést a tévén hagyod jóvá.","c2l":"Annak készült, aki néz","c2d":"Válaszd ki, kinek szól a tévé: mindenkinek, valakinek, akire vigyázol, vagy csak a legszükségesebb. A kezdőképernyő, a szövegméret és a menük alkalmazkodnak.","c3l":"USB-meghajtó tárhelyként","c3d":"Csatlakoztass egy USB-meghajtót, és tárold rajta, aminek nem kell a tévében lennie: mentéseket, fájlokat és alkalmazásokat.","slogan":"Meghitt percek a tévé előtt"},"ro":{"only":"Doar pe Sofaly","works":"Funcționează cu: ","snd":"Sunet","cont":"Continuă","ep":"Episodul 4 · mai sunt 21 min","nowp":"Acum se aude","radio":"Radio · după nume sau țară","ctrl":"Telecomandă conectată","games":"3 jocuri în cloud","fav":"Cele 8 favorite ale tale","others":"Toate celelalte sunt la un clic distanță","partly":"Parțial noros","s1t":"O insulă care știe lucruri","s1d":"Sus pe ecran, ceasul devine o insulă: ce se aude, următoarea alarmă, soneria și memento-ul de azi apar acolo.","s2t":"Trimite pe alt televizor","s2d":"Canalul live sau postul care rulează trece pe alt televizor din casă, de pe telefon sau din panou.","s3t":"Sunete pentru somn","s3d":"Zgomot alb, roz sau maro produs chiar de televizor, fără internet. Se estompează încet când se termină temporizatorul.","s4t":"Gata de joc","s4d":"3 jocuri în cloud · telecomandă conectată. Fără bătăi de cap la asociere.","s5t":"Și bunicii","s5d":"Text mare, un ecran ușor care spune numele aplicației, contrast ridicat și cititor de ecran.","s6t":"Un ecran de repaus care merită văzut","s6d":"Imaginea de fundal rămâne cu insula, apoi se estompează încet până adoarme televizorul.","c1l":"Conectează Claude la televizor","c1d":"Leagă contul tău Claude de televizor prin internet, ca asistentul să ajungă la el din afara casei. Aprobi accesul pe televizor.","c2l":"Făcut pentru cel care se uită","c2d":"Alege pentru cine e televizorul: toți, cineva de care ai grijă sau doar esențialul. Ecranul de start, mărimea textului și meniurile se adaptează.","c3l":"O unitate USB ca stocare","c3d":"Conectează o unitate USB și păstrează pe ea ce nu trebuie să stea în televizor: copii de rezervă, fișiere și aplicații.","slogan":"Momente plăcute la televizorul tău"},"tr":{"only":"Sadece Sofaly'de","works":"Şunlarla çalışır: ","snd":"Ses","cont":"Devam et","ep":"Bölüm 4 · 21 dk kaldı","nowp":"Şimdi çalıyor","radio":"Radyo · ada veya ülkeye göre","ctrl":"Kumanda bağlı","games":"3 bulut oyunu","fav":"8 favorin","others":"Diğerlerinin hepsi bir tık uzakta","partly":"Parçalı bulutlu","s1t":"Bilen bir ada","s1d":"Ekranın üstünde saat bir adaya dönüşür: çalan şey, sonraki alarm, kapı zili ve bugünün hatırlatması orada görünür.","s2t":"Başka bir TV'ye gönder","s2d":"Çalan canlı kanal ya da radyo, telefondan veya panelden evdeki başka bir TV'ye geçer.","s3t":"Uyku sesleri","s3d":"Beyaz, pembe veya kahverengi gürültü, doğrudan TV'de üretilir, internet gerekmez. Zamanlayıcı bitince yavaşça kısılır.","s4t":"Oynamaya hazır","s4d":"3 bulut oyunu · kumanda bağlı. Eşleştirme derdi yok.","s5t":"Büyükanne ve büyükbaba da","s5d":"Büyük yazı, uygulamanın adını söyleyen kolay bir ekran, yüksek kontrast ve ekran okuyucu.","s6t":"Görmeye değer bir dinlenme ekranı","s6d":"Duvar kâğıdı adayla birlikte kalır, sonra TV uyuyana kadar yavaşça kararır.","c1l":"Claude'u TV'ne bağla","c1d":"Claude hesabını internet üzerinden TV'ye bağla; asistan eve dışarıdan ulaşabilsin. Erişimi TV'de onaylarsın.","c2l":"İzleyen kişi için yapıldı","c2d":"TV'nin kimin için olduğunu seç: herkes, baktığın biri ya da yalnızca temel şeyler. Ana ekran, yazı boyutu ve menüler buna uyum sağlar.","c3l":"Depolama olarak USB bellek","c3d":"Bir USB bellek tak ve TV'nin içinde durmasına gerek olmayanları orada tut: yedekler, dosyalar ve uygulamalar.","slogan":"Televizyonunuzda keyifli anlar"},"ru":{"only":"Только в Sofaly","works":"Работает с: ","snd":"Звук","cont":"Продолжить","ep":"Серия 4 · осталось 21 мин","nowp":"Сейчас играет","radio":"Радио · по названию или стране","ctrl":"Пульт подключён","games":"3 облачные игры","fav":"Ваши 8 избранных","others":"Все остальные — в один клик","partly":"Переменная облачность","s1t":"Остров, который в курсе","s1d":"Вверху экрана часы превращаются в остров: там появляется то, что играет, ближайший будильник, дверной звонок и напоминание на сегодня.","s2t":"Отправить на другой телевизор","s2d":"Прямой канал или радиостанция, которая играет, переходит на другой телевизор в доме — с телефона или с панели.","s3t":"Звуки для сна","s3d":"Белый, розовый или коричневый шум создаётся прямо на телевизоре, без интернета. Плавно затихает, когда таймер заканчивается.","s4t":"Готово к игре","s4d":"3 облачные игры · пульт подключён. Без возни со сопряжением.","s5t":"И для бабушек с дедушками","s5d":"Крупный текст, простой экран, который называет приложение, высокая контрастность и экранный диктор.","s6t":"Экран покоя, на который приятно смотреть","s6d":"Обои остаются с островом, а потом медленно темнеют, пока телевизор не уснёт.","c1l":"Подключите Claude к телевизору","c1d":"Свяжите аккаунт Claude с телевизором через интернет, чтобы ассистент мог достать его из-за пределов дома. Доступ вы подтверждаете на телевизоре.","c2l":"Сделано для того, кто смотрит","c2d":"Выберите, для кого этот телевизор: для всех, для того, о ком вы заботитесь, или только самое необходимое. Главный экран, размер текста и меню подстроятся.","c3l":"USB-накопитель как хранилище","c3d":"Подключите USB-накопитель и храните на нём то, что не должно лежать в телевизоре: резервные копии, файлы и приложения.","slogan":"Уютное время у вашего телевизора"},"uk":{"only":"Тільки в Sofaly","works":"Працює з: ","snd":"Звук","cont":"Продовжити","ep":"Серія 4 · залишилось 21 хв","nowp":"Зараз грає","radio":"Радіо · за назвою або країною","ctrl":"Пульт підключено","games":"3 хмарні ігри","fav":"Ваші 8 обраних","others":"Усі інші — за одне натискання","partly":"Мінлива хмарність","s1t":"Острів, який знає, що до чого","s1d":"Угорі екрана годинник стає островом: там з’являється те, що грає, найближчий будильник, дзвінок у двері та нагадування на сьогодні.","s2t":"Надіслати на інший телевізор","s2d":"Прямий канал або радіостанція, що грає, переходить на інший телевізор у домі — з телефона чи з панелі.","s3t":"Звуки для сну","s3d":"Білий, рожевий або коричневий шум створюється просто на телевізорі, без інтернету. Повільно стихає, коли таймер закінчується.","s4t":"Готово до гри","s4d":"3 хмарні ігри · пульт підключено. Без мороки зі спарюванням.","s5t":"І для бабусь та дідусів","s5d":"Великий текст, простий екран, який називає застосунок, висока контрастність і зчитувач екрана.","s6t":"Екран спокою, на який приємно дивитися","s6d":"Шпалери залишаються з островом, а потім повільно темнішають, поки телевізор не засне.","c1l":"Підключіть Claude до телевізора","c1d":"Зв’яжіть обліковий запис Claude з телевізором через інтернет, щоб асистент діставався до нього ззовні. Доступ ви підтверджуєте на телевізорі.","c2l":"Зроблено для того, хто дивиться","c2d":"Виберіть, для кого цей телевізор: для всіх, для того, про кого ви дбаєте, або лише найнеобхідніше. Головний екран, розмір тексту й меню підлаштуються.","c3l":"USB-накопичувач як сховище","c3d":"Підключіть USB-накопичувач і зберігайте на ньому те, що не мусить лежати в телевізорі: резервні копії, файли й застосунки.","slogan":"Затишний час біля вашого телевізора"},"el":{"only":"Μόνο στο Sofaly","works":"Λειτουργεί με: ","snd":"Ήχος","cont":"Συνέχεια","ep":"Επεισόδιο 4 · απομένουν 21 λεπτά","nowp":"Παίζει τώρα","radio":"Ραδιόφωνο · με όνομα ή χώρα","ctrl":"Χειριστήριο συνδεδεμένο","games":"3 παιχνίδια cloud","fav":"Τα 8 αγαπημένα σας","others":"Όλα τα υπόλοιπα είναι ένα κλικ μακριά","partly":"Μερική συννεφιά","s1t":"Ένα νησί που ξέρει","s1d":"Στο πάνω μέρος της οθόνης το ρολόι γίνεται νησί: εκεί εμφανίζονται ό,τι παίζει, το επόμενο ξυπνητήρι, το κουδούνι και η σημερινή υπενθύμιση.","s2t":"Στείλτε σε άλλη τηλεόραση","s2d":"Το ζωντανό κανάλι ή ο σταθμός που παίζει περνά σε άλλη τηλεόραση του σπιτιού, από το κινητό ή το πάνελ.","s3t":"Ήχοι ύπνου","s3d":"Λευκός, ροζ ή καφέ θόρυβος που παράγεται στην ίδια την τηλεόραση, χωρίς ίντερνετ. Σβήνει σιγά όταν τελειώσει ο χρονοδιακόπτης.","s4t":"Έτοιμο για παιχνίδι","s4d":"3 παιχνίδια cloud · χειριστήριο συνδεδεμένο. Χωρίς ταλαιπωρία ζεύξης.","s5t":"Και για τους παππούδες","s5d":"Μεγάλο κείμενο, μια εύκολη οθόνη που λέει το όνομα της εφαρμογής, υψηλή αντίθεση και αναγνώστης οθόνης.","s6t":"Μια οθόνη ανάπαυσης που αξίζει να τη δεις","s6d":"Η ταπετσαρία μένει με το νησί και μετά σκουραίνει σιγά σιγά μέχρι να κοιμηθεί η τηλεόραση.","c1l":"Συνδέστε το Claude με την τηλεόρασή σας","c1d":"Συνδέστε τον λογαριασμό σας Claude με την τηλεόραση μέσω διαδικτύου, ώστε ο βοηθός να την φτάνει και από έξω. Εγκρίνετε την πρόσβαση στην τηλεόραση.","c2l":"Φτιαγμένο για όποιον βλέπει","c2d":"Επιλέξτε για ποιον είναι η τηλεόραση: για όλους, για κάποιον που φροντίζετε ή μόνο τα απαραίτητα. Η αρχική, το μέγεθος κειμένου και τα μενού προσαρμόζονται.","c3l":"Ένα USB ως αποθηκευτικός χώρος","c3d":"Συνδέστε ένα USB και κρατήστε εκεί ό,τι δεν χρειάζεται να μένει στην τηλεόραση: αντίγραφα ασφαλείας, αρχεία και εφαρμογές.","slogan":"Ζεστές στιγμές στην τηλεόρασή σας"},"id":{"only":"Hanya di Sofaly","works":"Bekerja dengan: ","snd":"Suara","cont":"Lanjutkan","ep":"Episode 4 · sisa 21 mnt","nowp":"Sedang diputar","radio":"Radio · menurut nama atau negara","ctrl":"Kontroler terhubung","games":"3 gim cloud","fav":"8 favorit Anda","others":"Semua yang lain hanya satu klik","partly":"Berawan sebagian","s1t":"Pulau yang tahu banyak","s1d":"Di atas layar, jam menjadi sebuah pulau: yang sedang diputar, alarm berikutnya, bel pintu, dan pengingat hari ini muncul di sana.","s2t":"Kirim ke TV lain","s2d":"Saluran langsung atau stasiun yang sedang diputar pindah ke TV lain di rumah, dari ponsel atau panel.","s3t":"Suara pengantar tidur","s3d":"Derau putih, merah muda, atau cokelat yang dibuat di TV itu sendiri, tanpa internet. Memudar pelan saat timer berakhir.","s4t":"Siap bermain","s4d":"3 gim cloud · kontroler terhubung. Tanpa ribet memasangkan.","s5t":"Kakek-nenek juga","s5d":"Teks besar, layar mudah yang menyebut nama aplikasi, kontras tinggi, dan pembaca layar.","s6t":"Layar istirahat yang layak dilihat","s6d":"Wallpaper tetap bersama pulau, lalu meredup pelan sampai TV tidur.","c1l":"Hubungkan Claude ke TV Anda","c1d":"Tautkan akun Claude Anda ke TV lewat internet agar asisten bisa menjangkaunya dari luar rumah. Anda menyetujui akses di TV.","c2l":"Dibuat untuk yang menonton","c2d":"Pilih untuk siapa TV ini: semua orang, seseorang yang Anda rawat, atau hanya yang esensial. Layar utama, ukuran teks, dan menu menyesuaikan.","c3l":"Flashdisk sebagai penyimpanan","c3d":"Colokkan flashdisk dan simpan di sana yang tak perlu ada di dalam TV: cadangan, berkas, dan aplikasi.","slogan":"Waktu hangat di TV Anda"},"vi":{"only":"Chỉ có trên Sofaly","works":"Hoạt động với: ","snd":"Âm thanh","cont":"Tiếp tục","ep":"Tập 4 · còn 21 phút","nowp":"Đang phát","radio":"Radio · theo tên hoặc quốc gia","ctrl":"Tay cầm đã kết nối","games":"3 trò chơi đám mây","fav":"8 mục yêu thích của bạn","others":"Tất cả mục còn lại chỉ cách một lần nhấp","partly":"Có mây rải rác","s1t":"Một hòn đảo biết nhiều chuyện","s1d":"Ở đầu màn hình, đồng hồ trở thành một hòn đảo: nội dung đang phát, báo thức kế tiếp, chuông cửa và lời nhắc hôm nay hiện ở đó.","s2t":"Chuyển sang TV khác","s2d":"Kênh trực tiếp hoặc đài đang phát chuyển sang TV khác trong nhà, từ điện thoại hoặc bảng điều khiển.","s3t":"Âm thanh ru ngủ","s3d":"Tiếng ồn trắng, hồng hoặc nâu tạo ngay trên TV, không cần internet. Nhỏ dần khi hẹn giờ kết thúc.","s4t":"Sẵn sàng chơi","s4d":"3 trò chơi đám mây · tay cầm đã kết nối. Không phải ghép đôi rắc rối.","s5t":"Cả ông bà nữa","s5d":"Chữ lớn, màn hình dễ dùng đọc tên ứng dụng, độ tương phản cao và trình đọc màn hình.","s6t":"Màn hình nghỉ đáng xem","s6d":"Hình nền ở lại cùng hòn đảo, rồi mờ dần cho đến khi TV ngủ.","c1l":"Kết nối Claude với TV của bạn","c1d":"Liên kết tài khoản Claude với TV qua internet để trợ lý truy cập từ bên ngoài nhà. Bạn duyệt quyền truy cập trên TV.","c2l":"Làm cho người đang xem","c2d":"Chọn TV này dành cho ai: mọi người, người bạn chăm sóc, hoặc chỉ những thứ cần thiết. Màn hình chính, cỡ chữ và menu sẽ thích ứng.","c3l":"USB làm nơi lưu trữ","c3d":"Cắm USB và lưu trên đó những thứ không cần nằm trong TV: bản sao lưu, tệp và ứng dụng.","slogan":"Phút giây ấm cúng trên TV của bạn"},"th":{"only":"มีเฉพาะบน Sofaly","works":"ทำงานร่วมกับ: ","snd":"เสียง","cont":"เล่นต่อ","ep":"ตอนที่ 4 · เหลืออีก 21 นาที","nowp":"กำลังเล่น","radio":"วิทยุ · ตามชื่อหรือประเทศ","ctrl":"เชื่อมต่อคอนโทรลเลอร์แล้ว","games":"เกมคลาวด์ 3 เกม","fav":"รายการโปรด 8 รายการของคุณ","others":"รายการอื่นทั้งหมดอยู่แค่คลิกเดียว","partly":"มีเมฆบางส่วน","s1t":"เกาะที่รู้เรื่องราว","s1d":"ด้านบนของหน้าจอ นาฬิกากลายเป็นเกาะ: สิ่งที่กำลังเล่น นาฬิกาปลุกถัดไป กริ่งประตู และการเตือนของวันนี้จะแสดงที่นั่น","s2t":"ส่งไปยังทีวีอีกเครื่อง","s2d":"ช่องสดหรือสถานีที่กำลังเล่นย้ายไปทีวีอีกเครื่องในบ้าน จากโทรศัพท์หรือแผงควบคุม","s3t":"เสียงช่วยหลับ","s3d":"เสียงรบกวนขาว ชมพู หรือน้ำตาล สร้างบนทีวีเอง ไม่ต้องใช้อินเทอร์เน็ต ค่อย ๆ เบาลงเมื่อตัวตั้งเวลาหมด","s4t":"พร้อมเล่น","s4d":"เกมคลาวด์ 3 เกม · เชื่อมต่อคอนโทรลเลอร์แล้ว ไม่ต้องยุ่งยากกับการจับคู่","s5t":"คุณตาคุณยายก็ใช้ได้","s5d":"ตัวอักษรใหญ่ หน้าจอง่ายที่บอกชื่อแอป คอนทราสต์สูง และโปรแกรมอ่านหน้าจอ","s6t":"หน้าจอพักที่น่าดู","s6d":"วอลเปเปอร์อยู่กับเกาะ แล้วค่อย ๆ มืดลงจนทีวีหลับ","c1l":"เชื่อมต่อ Claude กับทีวีของคุณ","c1d":"เชื่อมบัญชี Claude กับทีวีผ่านอินเทอร์เน็ต เพื่อให้ผู้ช่วยเข้าถึงได้จากนอกบ้าน คุณอนุมัติการเข้าถึงบนทีวี","c2l":"ทำมาเพื่อคนที่กำลังดู","c2d":"เลือกว่าทีวีนี้สำหรับใคร: ทุกคน คนที่คุณดูแล หรือเฉพาะสิ่งจำเป็น หน้าจอหลัก ขนาดตัวอักษร และเมนูจะปรับตาม","c3l":"แฟลชไดรฟ์ USB เป็นที่เก็บข้อมูล","c3d":"เสียบแฟลชไดรฟ์ USB แล้วเก็บสิ่งที่ไม่จำเป็นต้องอยู่ในทีวีไว้ที่นั่น: ข้อมูลสำรอง ไฟล์ และแอป","slogan":"ช่วงเวลาอบอุ่นบนทีวีของคุณ"},"ja":{"only":"Sofalyだけ","works":"連携: ","snd":"サウンド","cont":"続きから","ep":"第4話 · 残り21分","nowp":"再生中","radio":"ラジオ · 名前または国で","ctrl":"コントローラー接続済み","games":"クラウドゲーム3本","fav":"お気に入り8個","others":"ほかはすべてワンクリック","partly":"晴れ時々曇り","s1t":"物知りなアイランド","s1d":"画面の上部で時計がアイランドになります。再生中のもの、次のアラーム、玄関のチャイム、今日のリマインダーがそこに表示されます。","s2t":"別のテレビへ送る","s2d":"再生中のライブチャンネルやラジオ局を、スマホやパネルから家の別のテレビに移せます。","s3t":"眠りのサウンド","s3d":"ホワイト、ピンク、ブラウンのノイズをテレビ本体で生成。インターネット不要。タイマー終了時にゆっくりフェードアウトします。","s4t":"遊ぶ準備はOK","s4d":"クラウドゲーム3本 · コントローラー接続済み。面倒なペアリングは不要。","s5t":"おじいちゃん、おばあちゃんにも","s5d":"大きな文字、アプリ名を読み上げるやさしい画面、高コントラスト、スクリーンリーダー。","s6t":"見ていたくなる休憩画面","s6d":"壁紙はアイランドと一緒に残り、テレビがスリープするまでゆっくり暗くなります。","c1l":"Claudeをテレビにつなぐ","c1d":"Claudeアカウントをインターネットでテレビにリンクすればアシスタントが外出先からもテレビに届きます。アクセスはテレビで承認します。","c2l":"見ている人のために","c2d":"このテレビを誰のものにするか選びます：みんな、見守りたい人、必要最小限。ホーム、文字サイズ、メニューがそれに合わせて変わります。","c3l":"USBメモリをストレージに","c3d":"USBメモリを挿して、テレビの中になくてよいもの（バックアップ、ファイル、アプリ）を保存できます。","slogan":"テレビの前で、くつろぎの時間を"},"ko":{"only":"Sofaly에서만","works":"함께 작동: ","snd":"소리","cont":"이어보기","ep":"4화 · 21분 남음","nowp":"지금 재생 중","radio":"라디오 · 이름 또는 국가별","ctrl":"컨트롤러 연결됨","games":"클라우드 게임 3개","fav":"즐겨찾기 8개","others":"나머지는 모두 한 번 클릭이면 돼요","partly":"구름 조금","s1t":"아는 게 많은 아일랜드","s1d":"화면 위쪽에서 시계가 아일랜드로 바뀝니다. 재생 중인 것, 다음 알람, 초인종, 오늘의 알림이 거기에 나타납니다.","s2t":"다른 TV로 보내기","s2d":"재생 중인 라이브 채널이나 방송국을 휴대폰이나 패널에서 집 안의 다른 TV로 옮깁니다.","s3t":"수면 소리","s3d":"화이트, 핑크, 브라운 노이즈를 TV에서 직접 만듭니다. 인터넷이 필요 없습니다. 타이머가 끝나면 천천히 사라집니다.","s4t":"게임할 준비 완료","s4d":"클라우드 게임 3개 · 컨트롤러 연결됨. 번거로운 페어링 없이.","s5t":"어르신도 편하게","s5d":"큰 글씨, 앱 이름을 알려 주는 쉬운 화면, 높은 대비, 화면 낭독기.","s6t":"볼 만한 휴식 화면","s6d":"배경화면은 아일랜드와 함께 남고, TV가 잠들 때까지 천천히 어두워집니다.","c1l":"Claude를 TV에 연결","c1d":"인터넷으로 Claude 계정을 TV에 연결하면 어시스턴트가 집 밖에서도 TV에 접근할 수 있습니다. 접근은 TV에서 승인합니다.","c2l":"보는 사람을 위해","c2d":"이 TV를 누구를 위한 것으로 할지 고르세요: 모두, 돌보는 분, 꼭 필요한 것만. 홈, 글자 크기, 메뉴가 그에 맞게 바뀝니다.","c3l":"저장 공간으로 쓰는 USB","c3d":"USB 드라이브를 꽂아 TV 안에 둘 필요 없는 것들(백업, 파일, 앱)을 거기에 보관하세요.","slogan":"TV 앞의 아늑한 시간"},"zh":{"only":"仅限 Sofaly","works":"可配合使用：","snd":"声音","cont":"继续观看","ep":"第 4 集 · 还剩 21 分钟","nowp":"正在播放","radio":"广播 · 按名称或国家","ctrl":"手柄已连接","games":"3 款云游戏","fav":"你的 8 个收藏","others":"其他的都只需点一下","partly":"局部多云","s1t":"一座什么都知道的岛","s1d":"在屏幕顶部，时钟变成一座岛：正在播放的内容、下一个闹钟、门铃和今天的提醒都会显示在那里。","s2t":"投到另一台电视","s2d":"正在播放的直播频道或电台，可从手机或面板切换到家里的另一台电视。","s3t":"助眠声音","s3d":"白噪声、粉红噪声或棕色噪声由电视本身生成，无需联网。定时结束时会慢慢淡出。","s4t":"随时开玩","s4d":"3 款云游戏 · 手柄已连接。无需繁琐配对。","s5t":"老人家也能用","s5d":"大字体、会读出应用名称的简易界面、高对比度和读屏功能。","s6t":"值得一看的待机画面","s6d":"壁纸与小岛一起保留，然后慢慢变暗，直到电视休眠。","c1l":"把 Claude 连接到你的电视","c1d":"通过互联网把你的 Claude 账号关联到电视，让助手在家外也能连上它。访问权限在电视上批准。","c2l":"为正在观看的人而设","c2d":"选择这台电视为谁而设：所有人、你照顾的人，或只保留基本功能。主屏幕、字号和菜单会随之调整。","c3l":"把 U 盘当作存储","c3d":"插入 U 盘，把不必放在电视里的东西存到上面：备份、文件和应用。","slogan":"电视前的温馨时光"},"hi":{"only":"सिर्फ़ Sofaly पर","works":"इनके साथ काम करता है: ","snd":"आवाज़","cont":"जारी रखें","ep":"एपिसोड 4 · 21 मिनट बाकी","nowp":"अभी बज रहा है","radio":"रेडियो · नाम या देश से","ctrl":"कंट्रोलर जुड़ा है","games":"3 क्लाउड गेम","fav":"आपके 8 पसंदीदा","others":"बाकी सब बस एक क्लिक दूर","partly":"आंशिक रूप से बादल","s1t":"एक द्वीप जो सब जानता है","s1d":"स्क्रीन के ऊपर घड़ी एक द्वीप बन जाती है: जो बज रहा है, अगला अलार्म, दरवाज़े की घंटी और आज की याद दिलाने वाली बात वहीं दिखती है।","s2t":"दूसरे टीवी पर भेजें","s2d":"चल रहा लाइव चैनल या स्टेशन फ़ोन या पैनल से घर के दूसरे टीवी पर चला जाता है।","s3t":"नींद की आवाज़ें","s3d":"सफ़ेद, गुलाबी या भूरा शोर टीवी पर ही बनता है, इंटरनेट के बिना। टाइमर ख़त्म होने पर धीरे-धीरे बंद हो जाता है।","s4t":"खेलने के लिए तैयार","s4d":"3 क्लाउड गेम · कंट्रोलर जुड़ा है। पेयरिंग की झंझट नहीं।","s5t":"दादा-दादी के लिए भी","s5d":"बड़े अक्षर, ऐप का नाम बोलने वाली आसान स्क्रीन, ऊँचा कंट्रास्ट और स्क्रीन रीडर।","s6t":"देखने लायक आराम स्क्रीन","s6d":"वॉलपेपर द्वीप के साथ रहता है, फिर टीवी के सोने तक धीरे-धीरे धुँधला होता है।","c1l":"Claude को अपने टीवी से जोड़ें","c1d":"इंटरनेट से अपने Claude खाते को टीवी से जोड़ें ताकि सहायक घर के बाहर से भी उस तक पहुँच सके। पहुँच की मंज़ूरी आप टीवी पर देते हैं।","c2l":"देखने वाले के लिए बना","c2d":"चुनें कि यह टीवी किसके लिए है: सबके लिए, किसी ऐसे के लिए जिसकी आप देखभाल करते हैं, या सिर्फ़ ज़रूरी चीज़ें। होम, टेक्स्ट का आकार और मेनू उसी के हिसाब से ढल जाते हैं।","c3l":"स्टोरेज के रूप में USB ड्राइव","c3d":"USB ड्राइव लगाएँ और जो टीवी के अंदर रखना ज़रूरी नहीं, वह उस पर रखें: बैकअप, फ़ाइलें और ऐप।","slogan":"आपके टीवी पर सुकून भरा समय।"},"ar":{"only":"حصرياً على Sofaly","works":"يعمل مع: ","snd":"الصوت","cont":"متابعة","ep":"الحلقة 4 · متبقٍ 21 د","nowp":"قيد التشغيل","radio":"راديو · بالاسم أو الدولة","ctrl":"وحدة التحكم متصلة","games":"3 ألعاب سحابية","fav":"مفضلاتك الـ8","others":"كل البقية على بعد نقرة واحدة","partly":"غائم جزئياً","s1t":"جزيرة تعرف الأمور","s1d":"في أعلى الشاشة تتحول الساعة إلى جزيرة: ما يُشغَّل، والمنبّه التالي، وجرس الباب، وتذكير اليوم تظهر هناك.","s2t":"أرسل إلى تلفاز آخر","s2d":"القناة المباشرة أو المحطة التي تعمل تنتقل إلى تلفاز آخر في المنزل، من هاتفك أو من اللوحة.","s3t":"أصوات النوم","s3d":"ضوضاء بيضاء أو وردية أو بنية تُولَّد على التلفاز نفسه دون إنترنت. تخفت ببطء عند انتهاء المؤقّت.","s4t":"جاهز للّعب","s4d":"3 ألعاب سحابية · وحدة التحكم متصلة. دون عناء الاقتران.","s5t":"الأجداد أيضاً","s5d":"نص كبير وشاشة سهلة تنطق اسم التطبيق وتباين عالٍ وقارئ شاشة.","s6t":"شاشة راحة تستحق المشاهدة","s6d":"تبقى الخلفية مع الجزيرة ثم تخفت ببطء حتى ينام التلفاز.","c1l":"اربط Claude بتلفازك","c1d":"اربط حسابك في Claude بالتلفاز عبر الإنترنت ليصل إليه المساعد من خارج المنزل. توافق على الوصول من التلفاز.","c2l":"صُنع لمن يشاهد","c2d":"اختر لمن هذا التلفاز: للجميع، أو لشخص تعتني به، أو الأساسيات فقط. تتكيف الشاشة الرئيسية وحجم النص والقوائم.","c3l":"فلاش USB كمساحة تخزين","c3d":"وصّل فلاش USB واحفظ عليه ما لا يلزم أن يبقى داخل التلفاز: النسخ الاحتياطية والملفات والتطبيقات.","slogan":"أوقات دافئة على تلفازك"}};
+const TX=k=>((TR[LANG]||TR[LANG.split('-')[0]]||TR.en)[k])||TR.en[k];
+const SC=__SCREENS__;
+const SX=k=>((SC[LANG]||SC[LANG.split('-')[0]]||SC.en)[k])||SC.en[k];
+let scr=null,scrFrom=null,sh=null,shFrom=null,shPush=false,shChap=0;
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+if(lsGet('sofaly_night')==='1')$('stage').classList.add('night');
+const PL=p=>p?((I18N[LANG]&&I18N[LANG].ui['plan_'+p])||p):p;
+const FLAG={ar:'🇸🇦',cs:'🇨🇿',da:'🇩🇰',de:'🇩🇪',el:'🇬🇷',en:'🇺🇸',es:'🇪🇸',fi:'🇫🇮',fr:'🇫🇷',hi:'🇮🇳',hu:'🇭🇺',id:'🇮🇩',it:'🇮🇹',ja:'🇯🇵',ko:'🇰🇷',nb:'🇳🇴',nl:'🇳🇱',pl:'🇵🇱',pt:'🇧🇷','pt-PT':'🇵🇹',ro:'🇷🇴',ru:'🇷🇺',sv:'🇸🇪',th:'🇹🇭',tr:'🇹🇷',uk:'🇺🇦',vi:'🇻🇳',zh:'🇨🇳'};
+const HOMEL={en:'Home',pt:'Início','pt-PT':'Início',es:'Inicio',fr:'Accueil',de:'Start',it:'Home',nl:'Home',da:'Hjem',nb:'Hjem',sv:'Hem',fi:'Koti',pl:'Start',cs:'Domů',hu:'Kezdőlap',ro:'Acasă',tr:'Ana sayfa',ru:'Главная',uk:'Головна',el:'Αρχική',id:'Beranda',vi:'Trang chủ',th:'หน้าแรก',ja:'ホーム',ko:'홈',zh:'首页',hi:'होम',ar:'الرئيسية'};
+function navLabels(){const u=(I18N[LANG]&&I18N[LANG].ui)||{};const nv={nv_home:HOMEL[LANG]||'Home',nv_features:u.nav_features||'Features',nv_plans:u.nav_plans||'Plans',nv_developers:u.nav_developers||'Developers',nv_help:u.nav_help||'Help'};for(const k in nv)$(k).textContent=nv[k];$('ex_features').textContent=nv.nv_features;$('ex_plans').textContent=nv.nv_plans;$('exits').setAttribute('aria-label',nv.nv_features+' · '+nv.nv_plans);}
+const bp=$('bp');function bpSet(o){bp.setAttribute('aria-expanded',o);}
+bp.addEventListener('click',e=>{e.stopPropagation();bpSet(bp.getAttribute('aria-expanded')!=='true')});
+$('brandpill').addEventListener('keydown',e=>{if(e.key==='Escape'){bpSet(false);bp.focus()}e.stopPropagation()});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.brandpill'))bpSet(false)});
+function setLang(code){const L=I18N[code]||I18N.en;LANG=I18N[code]?code:'en';
+  for(const k in W)W[k].n=(LANG!=='en'&&L.ch[CHK[k]])||W0[k];
+  for(const k in CARDS)CARDS[k].forEach((c,i)=>{const o=CARDS0[k][i],f=c.id&&L.f[c.id];
+    Object.assign(c,{l:o.l,d:o.d,wh:o.wh,wh2:o.wh2,ch:o.ch,rel:o.rel});if(LANG!=='en'&&o.rel)c.rel=o.rel.map(x=>{const g=T2I[x],h=g&&L.f[g];return h?h[0]:x});
+    if(LANG!=='en'){c.ch=L.ch[CHK[k]]||o.ch;if(f){c.l=f[0];c.d=f[1];c.wh=f[2]||'';c.wh2=''}else{c.wh2='';const n=NOID[o.l];if(n){c.l=TX(n+'l');c.d=TX(n+'d');c.wh=''}}}});
+  const de=document.documentElement;de.lang=LANG;const rtl=L.dir==='rtl';$('center').dir=rtl?'rtl':'ltr';$('wline').dir=rtl?'rtl':'ltr';
+  navLabels();$('flag').textContent=FLAG[LANG]||'🌐';$('lang').setAttribute('aria-label',(L.ui&&L.ui.language)||'Language');$('sofyswitch').setAttribute('aria-label','Sofy · '+((L.ui&&L.ui.sofy_tour)||'Sofaly tour'));$('bubbleX').setAttribute('aria-label',(L.ui&&L.ui.dismiss)||'Dismiss');
+  $('screen').dir=rtl?'rtl':'ltr';$('sback').setAttribute('aria-label',SX('back'));
+  $('sheet').dir=rtl?'rtl':'ltr';$('shx').setAttribute('aria-label',(L.ui&&L.ui.dismiss)||'Close');
+  if(scr){$('scTx').textContent=SX(scr.t);if(scr.render)scr.render()}if(sh)renderSheet(false)}
+/* ---------- estado ---------- */
+const SW=['#FF6A2B','#F2B84B','#6FC3B2','#8E92FA','#E8DCCB'];let cmode='worlds',ACC=SW[0];
+try{const q=new URLSearchParams(location.search);if(q.get('cm')==='single')cmode='single';if(q.get('acc'))ACC='#'+q.get('acc')}catch(e){}
+const wcol=k=>cmode==='worlds'?W[k].c:ACC;
+let cur=0,sel=ORDER.map(()=>0),rep=0,track=null,cards=[],ring=null,hash=true;
+const rail=$('rail'),clip=$('clip');
+const icons=ORDER.map((k,i)=>{const e=document.createElement('button');e.className='wi';e.style.setProperty('--c',wcol(k));e.setAttribute('aria-label',W[k].n);
+  e.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[k]+'</svg>';e.addEventListener('click',()=>{if(i!==cur)goWorld(i,true)});rail.appendChild(e);return e});
+function railLayout(){icons.forEach((e,i)=>{
+  if(i===cur){e.style.transform='translate('+((M+15-RX)*U)+'px,'+((RB-150)*U)+'px) scale(1.875)';e.style.opacity=1;e.tabIndex=-1}
+  else{const sc=Math.max(1,24/(16*U));let dy;
+    if(PH){/* celular (Fitts): alvo de 44 px de altura, sem sobrepor o vizinho. Os 5 mundos que não são o atual ocupam sempre os mesmos 5 degraus de 44 px, o último colado embaixo (a 24 px da borda, para o alvo caber na tela); quem passa pelo atual só muda de degrau */
+      const rank=i<cur?i:i-1,low=RB*U-24;dy=low-(4-rank)*44}
+    else dy=(i-cur)*Math.max(20*U,24);
+    e.style.setProperty('--sc',sc);e.style.setProperty('--hh',PH?'44px':'24px');e.style.transform='translate(0,'+dy+'px) scale('+sc+')';e.style.opacity=.9;e.tabIndex=0}})}
+function anim(el,from,dur,delay,ease){if(RM||!el.animate)return;el.animate(from,{duration:dur,delay:delay||0,easing:ease||'cubic-bezier(.22,1,.36,1)',fill:'backwards'})}
+const SHORT=d=>{let s=d.split(/(?<=[.!?])\s/)[0];return s.length>96?s.slice(0,94).replace(/\s+\S*$/,'')+'…':s};
+let segTimer=0;
+function marquee(){clearTimeout(segTimer)}
+function setLine(wchanged,dir){
+  const k=ORDER[cur],c=CARDS[k][sel[cur]];
+  if(wchanged){$('wname').textContent=W[k].n;
+    /* nome e descrição: alfa 0→1 e translationY 6 dp (no sentido do passo), começam em MS_TEXTO/2 = 340 ms e duram 420 ms, curvaVoo */
+    anim($('wname'),[{opacity:0,transform:'translateY('+(6*U*dir)+'px)'},{opacity:1,transform:'none'}],420,340,'cubic-bezier(.45,0,.2,1)');
+    anim($('seg'),[{opacity:0,transform:'translateY('+(6*U*dir)+'px)'},{opacity:1,transform:'none'}],420,340,'cubic-bezier(.45,0,.2,1)')}
+  else anim($('seg'),[{opacity:0},{opacity:1}],160);
+  $('segin').innerHTML='<b></b><span></span>';$('segin').firstChild.textContent=c.l;$('segin').lastChild.textContent=SHORT(c.d);
+  marquee()}
+let centerFirst=true;function setCenter(dir){const k=ORDER[cur],c=CARDS[k][sel[cur]];const prevTx=centerFirst?$('ct').textContent+'|'+$('cd').textContent:null;
+  $('cey').textContent=(c.ch===W[k].n)?'':c.ch;$('ct').textContent=c.l;$('cd').textContent=c.d;$('cw').textContent=c.wh2?'':c.wh;const cm=$('cm');cm.textContent='';const pl=document.createElement('span');pl.className='pl';/* planos ainda não decididos: o site fica neutro, sem etiqueta de plano (Paulo 08/12) */if(c.ex){const e=document.createElement('span');e.className='pl ex';e.textContent=TX('only');cm.appendChild(e)}if(c.wh2){const f=document.createElement('span');f.className='fi';f.textContent='Find it: '+c.wh2;cm.appendChild(f)}if(c.rel&&c.rel.length){const s=document.createElement('span');s.className='rl';s.textContent=TX('works')+c.rel.join(' · ');cm.appendChild(s)}
+  const ct=$('center');ct.style.setProperty('--wc',wcol(k));
+  fitCenter();
+  if(centerFirst){centerFirst=false;if(prevTx===c.l+'|'+c.d)return}
+  [$('cey'),$('ct'),$('cd'),$('cw'),$('cm')].forEach((e,i)=>anim(e,[{opacity:0,transform:'translateY('+(6*U*(dir||1))+'px)'},{opacity:1,transform:'none'}],320,i*30,'cubic-bezier(.45,0,.2,1)'))}
+function fitCenter(){const c=$('center');c.style.transform='';c.style.transformOrigin='';const i=$('island').getBoundingClientRect(),r=c.getBoundingClientRect(),room=r.bottom-(i.bottom+8*U);if(room>0&&r.height>room){c.style.transformOrigin='50% 100%';c.style.transform='translateX(-50%) scale('+Math.max(.72,room/r.height).toFixed(3)+')'}}
+/* ---------- fileira ---------- */
+function buildRow(wi,enter){
+  const k=ORDER[wi],t=document.createElement('div');t.className='track';
+  CARDS[k].forEach((c,i)=>{const b=document.createElement('button');b.className='card';b.style.setProperty('--c',wcol(k));b.tabIndex=-1;
+    b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[c.i]||ICONS[k])+'</svg><span></span>';b.lastChild.textContent=c.l;
+    b.addEventListener('click',()=>{Snd.init();if(sel[cur]===i)open(i);else{select(i,0);Snd.play('ANDAR',cur)}});t.appendChild(b)});
+  const r=document.createElement('div');r.className='ring';t.appendChild(r);
+  /* os cards da troca de mundo entram juntos: sobem 10 dp saindo de alfa 0, 420 ms, curva */
+  if(enter&&!RM&&t.animate)[...t.querySelectorAll('.card')].forEach(b=>{});
+  return {t,r}}
+function ringTo(instant){if(!ring||!cards[sel[cur]])return;const c=cards[sel[cur]];
+  const w=c.offsetWidth,h=c.offsetHeight;ring.style.width=w*1.08+'px';ring.style.height=h*1.08+'px';
+  const x=c.offsetLeft-w*.04,y=-(h*.04)-4*U;
+  if(instant){ring.style.transition='none'}
+  ring.style.transform='translate('+x+'px,'+y+'px)';
+  if(instant){void ring.offsetWidth;ring.style.transition=''}
+  const step=(CW+GAP)*U,sc=Math.max(0,sel[cur]-3);track.style.transform='translateX('+(-sc*step)+'px)'}
+function select(i,dir,instant){const n=cards.length;i=Math.max(0,Math.min(n-1,i));
+  cards.forEach((c,j)=>{c.classList.toggle('f',j===i);c.setAttribute('aria-current',j===i)});
+  sel[cur]=i;ringTo(instant);setLine(false,0);setCenter(dir)}
+function showRow(enter){
+  const old=track;if(old){old.style.pointerEvents='none';if(RM||!old.animate)old.remove();else{old.animate([{opacity:1},{opacity:0}],{duration:150,fill:'forwards'}).onfinish=()=>old.remove()}}
+  const b=buildRow(cur,enter);track=b.t;ring=b.r;clip.appendChild(track);cards=[...track.querySelectorAll('.card')];
+  cards.forEach((c,j)=>c.classList.toggle('f',j===sel[cur]));
+  ringTo(true);
+  if(enter&&!RM&&track.animate)cards.forEach(c=>c.animate([{opacity:0,transform:'translateY('+(10*U)+'px)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}))}
+/* ---------- trocar de mundo ---------- */
+function goWorld(wi,sound,instant){wi=Math.max(0,Math.min(N-1,wi));if(wi===cur&&!instant)return;
+  liveStop(false);
+  const dir=wi>cur?1:-1;cur=wi;const k=ORDER[cur];
+  if(sound)Snd.play('GRUPO',cur);
+  railLayout();root.setProperty('--wc',wcol(k));
+  showRow(!instant);setLine(true,instant?0:dir);setCenter(dir);
+  setBg(k);setIsland(k,instant);if(tour)place(k,instant);
+  if(hash){try{history.replaceState(null,'','#'+k)}catch(e){}}}
+function open(i){Snd.play('ABRIR',cur);
+  const c=cards[i];if(c&&!RM&&c.animate){/* aperta: escala 0,94 em 80 ms, volta a 1 em 250 ms com overshoot(2) */
+    const T=2,ov=t=>(t-1)*(t-1)*((T+1)*(t-1)+T)+1,kf=[{transform:'translateY('+(-4*U)+'px) scale(1.08)',offset:0},{transform:'translateY('+(-4*U)+'px) scale(.94)',offset:80/330}];
+    for(let j=1;j<=12;j++){const t=j/12,s=.94+(1.08-.94)*ov(t);kf.push({transform:'translateY('+(-4*U)+'px) scale('+s+')',offset:80/330+t*250/330})}
+    c.animate(kf,{duration:330})}
+  const ct=$('center');ct.classList.add('pulse');setTimeout(()=>ct.classList.remove('pulse'),400);
+  const sid=screenFor(ORDER[cur],CARDS[ORDER[cur]][i]);if(sid)setTimeout(()=>openScreen(sid),RM?0:220)}
+/* ---------- fundo, ilha ---------- */
+function setBg(k){const [x,y,s]=W[k].bg;root.setProperty('--bx',x);root.setProperty('--by',y);root.setProperty('--bs',RM?1.05:s);root.setProperty('--tint',W[k].tint)}
+const isl=$('island'),inn=$('islandIn');
+function clock(){const d=new Date(),p=n=>String(n).padStart(2,'0');return '<span class="clk"><b>'+p(d.getHours())+'</b> : '+p(d.getMinutes())+'</span>'}
+const WK=['home','watch','listen','play','apps','rest'];
+/* °C por padrão; °F só onde o país usa (US, BS, BZ, KY, LR, PW) */
+function temp(){let r='';try{r=((navigator.languages&&navigator.languages[0])||navigator.language||'').split('-')[1]||''}catch(e){}return /^(US|BS|BZ|KY|LR|PW)$/i.test(r)?'77°':'25°'}
+function wday(){try{const s=new Date(2024,0,3).toLocaleDateString(LANG,{weekday:'long'});return s.charAt(0).toUpperCase()+s.slice(1)}catch(e){return 'Wednesday'}}
+function islTxt(k){switch(k){case 'watch':return [TX('cont'),TX('ep')];case 'listen':return [TX('nowp'),TX('radio')];case 'play':return [TX('ctrl'),TX('games')];case 'apps':return [TX('fav'),TX('others')];case 'rest':return [wday(),temp()+' · '+TX('partly')]}return null}
+function islandHTML(k){const w=W[k],it=islTxt(k);
+  if(!it)return '<i class="dot"></i><span>'+TX('slogan')+'</span><i class="sep sl"></i>'+clock();
+  return '<i class="dot"></i><span>'+it[0]+'</span><i class="sep s1"></i><span class="d">'+it[1]+'</span><i class="sep"></i>'+clock()}
+function setIsland(k,instant){const apply=()=>{inn.innerHTML=islandHTML(k);inn.classList.remove('cut');if(inn.scrollWidth>innerWidth*.92-2)inn.classList.add('cut');isl.style.width=inn.scrollWidth+'px';requestAnimationFrame(()=>inn.classList.remove('out'))};
+  if(instant||RM){apply();return}inn.classList.add('out');setTimeout(apply,160)}
+setInterval(()=>{const c=inn.querySelector('.clk');if(c)c.outerHTML=clock()},20000);
+/* ---------- ilha viva: na 1ª tela a ilha mostra, sozinha, o que sabe fazer (continuar, rádio, tempo), usando os textos que já existem.
+   Para ao 1º gesto, ao trocar de mundo/abrir folha/tela, com a aba oculta e, sem movimento, nunca começa. Só 2 voltas. */
+const LIVE=['watch','listen','rest','home'];let liveT=0,liveI=0,liveOn=false;
+function liveShow(k){inn.classList.add('out');setTimeout(()=>{if(!liveOn)return;inn.innerHTML=islandHTML(k);const d=inn.querySelector('.dot');if(d)d.style.background=W[k].c;
+  inn.classList.remove('cut');if(inn.scrollWidth>innerWidth*.92-2)inn.classList.add('cut');isl.style.width=inn.scrollWidth+'px';requestAnimationFrame(()=>inn.classList.remove('out'))},160)}
+function liveStep(){if(!liveOn)return;if(document.hidden||sh||scr||ORDER[cur]!=='home'){liveStop(true);return}
+  const k=LIVE[liveI%LIVE.length];liveI++;liveShow(k);
+  if(liveI>=LIVE.length*2)liveT=setTimeout(()=>liveStop(false),3400);else liveT=setTimeout(liveStep,3400)}
+function liveStop(restore){if(!liveOn)return;liveOn=false;clearTimeout(liveT);isl.setAttribute('aria-live','polite');if(restore)setTimeout(()=>setIsland(ORDER[cur]),0)}
+function liveStart(){if(RM||liveOn)return;liveOn=true;liveI=0;isl.setAttribute('aria-live','off');liveT=setTimeout(liveStep,3800)}
+['pointerdown','keydown','wheel','touchstart'].forEach(e=>addEventListener(e,()=>liveStop(true),{capture:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)liveStop(true)});
+/* ---------- Sofy ---------- */
+const sofy=$('sofy'),flip=$('flip');let sx=null,tour=true,walkT;
+function place(k,instant){const w=W[k].sofy,vw=innerWidth,wd=sofy.offsetWidth;
+  const x=vw<700?vw-wd-10:Math.min(vw-wd-20,Math.max(vw*.80,w.x*vw-wd/2));
+  const dir=sx==null?1:(x>=sx?1:-1);clearTimeout(walkT);sofy.classList.remove('say');
+  {const i=WK.indexOf(k)+1;$('bt').textContent=TX('s'+i+'t');$('bd').textContent=TX('s'+i+'d')}
+  const bw=Math.min(215*U,vw*.8),cx=x+wd/2,left=Math.min(vw-bw/2-10,Math.max(bw/2+10,cx)),off=cx-left;
+  const bub=$('bubble');bub.style.setProperty('--tail',(50+off/bw*100)+'%');bub.style.marginLeft=(-off)+'px';
+  if(instant||RM){sofy.style.transform='translateX('+x+'px)';sx=x;speak();return}
+  flip.style.transform='scaleX('+dir+')';sofy.classList.add('walk');sofy.style.transform='translateX('+x+'px)';sx=x;
+  walkT=setTimeout(()=>{sofy.classList.remove('walk');flip.style.transform='scaleX(1)';speak()},1250)}
+let spkT;/* o balão não disputa o título: só abre sozinho depois de 6 s sem toque, tecla ou rolagem; toque na Sofy abre na hora */
+function speak(){clearTimeout(spkT);if(!tour||innerWidth<700)return;spkT=setTimeout(()=>{if(tour&&!sh&&!scr){sofy.classList.add('say');$('eyes').textContent='^ ^';$('mouth').textContent='◡'}},6000)}
+function quiet(){clearTimeout(spkT);sofy.classList.remove('say');$('eyes').textContent='• •';$('mouth').textContent='‿'}
+$('bubbleX').addEventListener('click',quiet);
+['keydown','wheel','touchstart'].forEach(t=>addEventListener(t,()=>{if(!sofy.classList.contains('say'))speak()},{passive:true}));
+document.addEventListener('pointerdown',e=>{if(innerWidth<700&&sofy.classList.contains('say')&&!sofy.contains(e.target))quiet()});/* celular: toque fora fecha o balão, que cobre o texto do centro */
+sofy.querySelector('svg').addEventListener('click',()=>{if(sofy.classList.contains('say'))quiet();else{sofy.classList.add('say');$('eyes').textContent='^ ^';$('mouth').textContent='◡'}});
+
+function recolor(){const k=ORDER[cur];icons.forEach((e,i)=>e.style.setProperty('--c',wcol(ORDER[i])));document.querySelectorAll('.card').forEach(b=>b.style.setProperty('--c',wcol(k)));root.setProperty('--wc',wcol(k));$('center').style.setProperty('--wc',wcol(k))}
+
+$('sofyswitch').addEventListener('click',e=>{tour=!tour;e.currentTarget.setAttribute('aria-pressed',tour);sofy.classList.toggle('hide',!tour);if(tour)place(ORDER[cur],false);else quiet()});
+/* ---------- teclas, roda, toque (mesma lógica de HomeCruz.teclaFaixa/aplicar) ---------- */
+const REPETICAO_RAPIDA=4,SOM_A_CADA=3;
+function hideHint(){}
+function stepCard(d,repeat){const n=cards.length,ni=sel[cur]+d;
+  if(ni<0||ni>=n){if(repeat===0)Snd.play('BORDA',cur);return}
+  const rapida=repeat>=REPETICAO_RAPIDA;if(!rapida||repeat%SOM_A_CADA===0)Snd.play('ANDAR',cur);select(ni,d)}
+function stepWorld(d,repeat){const ni=cur+d;if(ni<0||ni>=N){if(repeat===0)Snd.play('BORDA',cur);return}
+  const rapida=repeat>=REPETICAO_RAPIDA;goWorld(ni,!rapida||repeat%SOM_A_CADA===0)}
+/* ---------- telas simuladas: OK abre, setas navegam, Esc/Voltar fecha ---------- */
+const scrEl=$('screen'),sbody=$('sbody'),stageEl=$('stage');
+const escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SMAP={watch:'live',listen:'radio',play:'games',apps:'apps',rest:'settings'};
+function screenFor(k,c){if(k==='rest'&&c&&/^(weather-now|weather-3|forecast|rain-alert)$/.test(c.id||''))return'forecast';return SMAP[k]||null}
+const dxk=k=>(k==='ArrowRight'?1:-1)*(scrEl.dir==='rtl'?-1:1);
+const clampI=(v,a,b)=>Math.max(a,Math.min(b,v));
+const SCR={};
+SCR.forecast={w:'rest',t:'t_forecast',d:0,
+  D:[['☀️',24,15,5],['⛅',23,15,15],['🌦️',20,14,55],['🌧️',18,13,80],['⛅',21,13,20],['☀️',25,15,5],['☀️',26,16,0]],
+  init(){this.d=0;this.render()},
+  render(){const n=new Date(),s=this.D[this.d];
+    const dn=i=>i===0?SX('f_today'):new Date(n.getFullYear(),n.getMonth(),n.getDate()+i).toLocaleDateString(LANG,{weekday:'short'});
+    sbody.innerHTML='<div class="fbig"><b aria-hidden="true">'+s[0]+'</b><div><strong>'+s[1]+'°</strong><span>'+s[2]+'°</span></div><div class="rain"><em>'+escH(SX('f_rain'))+' · '+s[3]+'%</em><i><u style="width:'+s[3]+'%"></u></i></div></div><div class="fdays" role="listbox">'+
+      this.D.map((x,i)=>'<button type="button" class="sx'+(i===this.d?' f':'')+'" data-a="d" data-v="'+i+'" role="option" aria-selected="'+(i===this.d)+'"><span>'+escH(dn(i))+'</span><b aria-hidden="true">'+x[0]+'</b><span>'+x[1]+'° <small>'+x[2]+'°</small></span></button>').join('')+'</div>'},
+  key(k){if(k==='ArrowLeft'||k==='ArrowRight'){const d=clampI(this.d+dxk(k),0,6);if(d!==this.d)this.act('d',d)}},
+  act(a,v){if(a==='d'){this.d=+v;Snd.play('ANDAR',this.d%6);this.render()}}};
+SCR.live={w:'watch',t:'t_live',i:0,on:0,
+  CH:[['k_news','#FF7A45','101'],['k_sports','#F2B84B','102'],['k_movies','#8E92FA','103'],['k_kids','#45C2B1','104']],
+  init(){this.i=0;this.on=0;this.render()},
+  render(){const c=this.CH[this.on];
+    sbody.innerHTML='<div class="live" style="--cc:'+c[1]+'"><div class="prev"><i aria-hidden="true"></i><b>'+c[2]+'</b><span>'+escH(SX(c[0]))+'</span></div><div class="chl" role="listbox">'+
+      this.CH.map((x,j)=>'<button type="button" class="sx'+(j===this.i?' f':'')+(j===this.on?' on':'')+'" data-a="c" data-v="'+j+'" role="option" aria-selected="'+(j===this.on)+'" style="--cc:'+x[1]+'"><b>'+x[2]+'</b><span>'+escH(SX(x[0]))+'</span></button>').join('')+'</div></div>'},
+  key(k){if(k==='Enter'||k===' ')return this.act('c',this.i);
+    const s=(k==='ArrowDown'||k==='ArrowRight')?1:-1,i=clampI(this.i+s,0,3);if(i!==this.i){this.i=i;Snd.play('ANDAR',i);this.render()}},
+  act(a,v){if(a==='c'){this.i=this.on=+v;Snd.play('GRUPO',this.on);this.render()}}};
+SCR.radio={w:'listen',t:'t_radio',i:0,p:true,
+  ST:[['Cozy FM','88.1','#45C2B1'],['Night Jazz','94.5','#8E92FA'],['Lo-fi Sofa','101.3','#F2B84B'],['Morning Pop','99.9','#FF7A45']],
+  init(){this.i=0;this.p=true;this.render()},
+  render(){const s=this.ST[this.i],r=scrEl.dir==='rtl';
+    sbody.innerHTML='<div class="radio'+(this.p?' pl':'')+'" style="--cc:'+s[2]+'"><div class="dial"><b>'+s[1]+'</b><span>'+s[0]+'</span></div><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p>'+(this.p?escH(TX('nowp')):'')+'</p><div class="rbtn"><button type="button" class="sx" data-a="prev" aria-label="←">'+(r?'›':'‹')+'</button><button type="button" class="sx f" data-a="pp" aria-pressed="'+this.p+'">'+(this.p?'❚❚':'▶')+'</button><button type="button" class="sx" data-a="next" aria-label="→">'+(r?'‹':'›')+'</button></div></div>'},
+  key(k){if(k==='ArrowLeft'||k==='ArrowRight')this.act(dxk(k)>0?'next':'prev');else if(k==='Enter'||k===' ')this.act('pp')},
+  act(a){if(a==='pp'){this.p=!this.p;Snd.play('ABRIR',this.i)}else{const i=clampI(this.i+(a==='next'?1:-1),0,3);if(i===this.i){Snd.play('BORDA',this.i);return}this.i=i;this.p=true;Snd.play('GRUPO',i)}this.render()}};
+SCR.games={w:'play',t:'t_games',raf:0,
+  init(){this.build()},
+  build(){const g=this;g.close();g.sc=0;g.t=30;g.over=false;g.x=.5;g.st=[];g.sp=0;
+    sbody.innerHTML='<div class="gwrap"><div class="ghud"><span id="gsc"></span><span id="gt"></span></div><canvas id="gcv" width="640" height="360" aria-label="'+escH(SX('t_games'))+'"></canvas><div class="gover" id="gov" hidden><span id="gmsg"></span><button type="button" class="sx f" data-a="again" aria-label="↻">↻</button></div></div>';
+    const cv=$('gcv');g.cx=cv.getContext('2d');
+    cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();g.x=clampI((e.clientX-r.left)/r.width,.06,.94)});
+    g.last=performance.now();
+    const loop=now=>{const dt=Math.min(.05,(now-g.last)/1000);g.last=now;g.tick(dt);g.draw();g.raf=requestAnimationFrame(loop)};
+    g.raf=requestAnimationFrame(loop)},
+  tick(dt){const g=this;if(g.over)return;
+    g.t-=dt;if(g.t<=0){g.t=0;g.over=true;$('gmsg').textContent=SX('g_time')+' · '+SX('g_score')+' '+g.sc;$('gov').hidden=false;Snd.play('BORDA',0);return}
+    g.sp-=dt;if(g.sp<=0){g.sp=.5+Math.random()*.35;g.st.push({x:.05+Math.random()*.9,y:-.05,v:.28+Math.random()*.22})}
+    g.st=g.st.filter(s=>{s.y+=s.v*dt;if(s.y>.86&&s.y<.97&&Math.abs(s.x-g.x)<.09){g.sc++;Snd.play('ANDAR',g.sc%6);return false}return s.y<1.05})},
+  draw(){const g=this,c=g.cx,W=640,H=360;c.clearRect(0,0,W,H);
+    $('gsc').textContent=SX('g_score')+' '+g.sc;$('gt').textContent=Math.ceil(g.t)+'s';
+    c.fillStyle='#F2B84B';g.st.forEach(s=>{const x=s.x*W,y=s.y*H;c.beginPath();for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,r=k%2?7:16;c.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}c.closePath();c.fill()});
+    c.fillStyle=scrEl.style.getPropertyValue('--wc')||'#8E92FA';const pw=80,ph=14,px=g.x*W-pw/2,py=H*.9;c.beginPath();c.roundRect?c.roundRect(px,py,pw,ph,7):c.rect(px,py,pw,ph);c.fill()},
+  key(k){const g=this;if(g.over){if(k==='Enter'||k===' ')g.build();return}
+    if(k==='ArrowLeft')g.x=clampI(g.x-.06,.06,.94);else if(k==='ArrowRight')g.x=clampI(g.x+.06,.06,.94)},
+  act(a){if(a==='again')this.build()},
+  close(){cancelAnimationFrame(this.raf);this.raf=0}};
+SCR.apps={w:'apps',t:'t_apps',r:0,c:0,
+  A:[['Mango','#FF7A45'],['Pixel','#8E92FA'],['Orbit','#45C2B1'],['Nimbus','#6FC3B2'],['Quill','#F2B84B'],['Harbor','#9CD27E'],['Tonic','#FF6A2B'],['Lumen','#E8DCCB']],
+  B:[['Atlas','#6FC3B2'],['Beacon','#F29F7A'],['Cedar','#7FCF9B'],['Dune','#E0C27A'],['Ember','#FF8A5C']],
+  rows(){return[this.A,this.B]},
+  init(){this.r=0;this.c=0;this.render()},
+  render(){const R=this.rows(),H=[SX('a_fav'),SX('a_all')];
+    sbody.innerHTML='<div class="agrid">'+R.map((row,ri)=>'<h3>'+escH(H[ri])+'</h3><div class="arow">'+row.map((a,ci)=>'<button type="button" class="sx tile'+(ri===this.r&&ci===this.c?' f':'')+'" data-a="o" data-v="'+ri+','+ci+'" style="--cc:'+a[1]+'"><i aria-hidden="true">'+a[0][0]+'</i><span>'+a[0]+'</span></button>').join('')+'</div>').join('')+'</div>'},
+  key(k){const R=this.rows();let r=this.r,c=this.c;
+    if(k==='ArrowLeft'||k==='ArrowRight')c=clampI(c+dxk(k),0,R[r].length-1);
+    else if(k==='ArrowUp'||k==='ArrowDown'){r=clampI(r+(k==='ArrowDown'?1:-1),0,1);c=Math.min(c,R[r].length-1)}
+    else if(k==='Enter'||k===' ')return this.act('o',r+','+c);
+    if(r!==this.r||c!==this.c){this.r=r;this.c=c;Snd.play('ANDAR',c%6);this.render()}},
+  act(a,v){if(a==='o'){const[r,c]=v.split(',').map(Number);this.r=r;this.c=c;this.render();Snd.play('ABRIR',c);const el=sbody.querySelector('.tile.f');if(el&&!RM&&el.animate)el.animate([{transform:'scale(1)'},{transform:'scale(.92)'},{transform:'scale(1)'}],{duration:260})}}};
+SCR.settings={w:'rest',t:'t_settings',r:0,m:450,
+  init(){this.r=0;this.render()},
+  night(){return stageEl.classList.contains('night')},big(){return lsGet('sofaly_bt')==='1'},
+  render(){const m=((this.m%1440)+1440)%1440,tm=new Date(2000,0,1,0,m).toLocaleTimeString(LANG,{hour:'2-digit',minute:'2-digit'}),ar=scrEl.dir==='rtl',f=i=>this.r===i?' f':'';
+    const sw=(i,a,l,on)=>'<button type="button" class="sx srow'+f(i)+'" role="switch" aria-checked="'+on+'" data-a="'+a+'"><span>'+escH(SX(l))+'</span><span class="tg"><i></i></span></button>';
+    sbody.innerHTML='<div class="sx srow'+f(0)+'" data-a="row" data-v="0"><span>'+escH(SX('st_alarm'))+'</span><span class="adj"><button type="button" data-a="dec" aria-label="−5">'+(ar?'›':'‹')+'</button><b>'+escH(tm)+'</b><button type="button" data-a="inc" aria-label="+5">'+(ar?'‹':'›')+'</button></span></div>'+sw(1,'night','st_night',this.night())+sw(2,'bt','st_text',this.big())},
+  key(k){if(k==='ArrowDown'||k==='ArrowUp'){const r=clampI(this.r+(k==='ArrowDown'?1:-1),0,2);if(r!==this.r){this.r=r;Snd.play('ANDAR',r);this.render()}}
+    else if(this.r===0&&(k==='ArrowLeft'||k==='ArrowRight'))this.act(k==='ArrowRight'?'inc':'dec');
+    else if(k==='Enter'||k===' '){if(this.r===1)this.act('night');else if(this.r===2)this.act('bt')}},
+  act(a,v){if(a==='dec'||a==='inc'){this.r=0;this.m+=a==='inc'?5:-5;Snd.play('ANDAR',Math.abs(this.m/5)%6);}
+    else if(a==='night'){this.r=1;const on=!this.night();stageEl.classList.toggle('night',on);lsSet('sofaly_night',on?'1':'0');Snd.play(on?'GRUPO':'BORDA',1)}
+    else if(a==='bt'){this.r=2;const on=!this.big();scrEl.classList.toggle('bt',on);lsSet('sofaly_bt',on?'1':'0');Snd.play(on?'GRUPO':'BORDA',2)}
+    else if(a==='row')this.r=+v;
+    this.render()}};
+function openScreen(id){const d=SCR[id];if(!d||scr)return;
+  scrFrom=document.activeElement;scr=d;scrEl.style.setProperty('--wc',wcol(d.w));wmark($('scT'),d.w);scrEl.classList.toggle('bt',lsGet('sofaly_bt')==='1');
+  $('scTx').textContent=SX(d.t);d.init();
+  scrEl.classList.add('on');stageEl.classList.add('scr');['rail','clip','center'].forEach(i=>{$(i).inert=true});
+  scrEl.focus({preventScroll:true});Snd.play('ABRIR',cur)}
+function closeScreen(){if(!scr)return;const d=scr;scr=null;if(d.close)d.close();
+  scrEl.classList.remove('on');stageEl.classList.remove('scr');['rail','clip','center'].forEach(i=>{$(i).inert=false});
+  Snd.play('BORDA',cur);const f=scrFrom;scrFrom=null;if(f&&f.focus&&document.contains(f))f.focus({preventScroll:true})}
+$('sback').addEventListener('click',closeScreen);
+sbody.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||!scr)return;Snd.init();scr.act(b.dataset.a,b.dataset.v)});
+addEventListener('keydown',e=>{
+  if(e.target.closest&&e.target.closest('.tools,.brandpill'))return;
+  if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('button,a,select'))return;
+  if(sh){if(e.key==='Escape'||e.key==='Backspace'){e.preventDefault();dismissSheet()}return}
+  if(scr){const k=e.key;
+    if(k==='Escape'||k==='Backspace'){e.preventDefault();closeScreen();return}
+    if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Enter',' '].includes(k)){Snd.init();e.preventDefault();scr.key(k)}
+    return}
+  Snd.init();hideHint();rep=e.repeat?rep+1:0;
+  const k=e.key;
+  if(k==='ArrowRight')stepCard(1,rep);else if(k==='ArrowLeft')stepCard(-1,rep);
+  else if(k==='ArrowDown')stepWorld(1,rep);else if(k==='ArrowUp')stepWorld(-1,rep);
+  else if(k==='Enter'||k===' ')open(sel[cur]);else return;
+  e.preventDefault()});
+addEventListener('pointerdown',()=>{Snd.init();hideHint()},{capture:true});
+let wl=0;addEventListener('wheel',e=>{if(scr||sh)return;hideHint();const dx=Math.abs(e.deltaX),dy=Math.abs(e.deltaY);if(Math.max(dx,dy)<20||Date.now()-wl<(dx>dy?140:420))return;wl=Date.now();Snd.init();
+  if(dx>dy)stepCard(e.deltaX>0?1:-1,0);else stepWorld(e.deltaY>0?1:-1,0);e.preventDefault()},{passive:false});
+/* deslize no celular: a fileira segue o dedo (horizontal) e, ao soltar, anda quantos cards a distância e a velocidade pedirem; vertical troca de mundo */
+let t0=null,tm=null,drag=false,vx=0;
+const cardStep=()=>(CW+GAP)*U,baseX=()=>-Math.max(0,sel[cur]-3)*cardStep();
+addEventListener('touchstart',e=>{t0=[e.touches[0].clientX,e.touches[0].clientY];tm=[t0[0],performance.now()];drag=false;vx=0},{passive:true});
+addEventListener('touchmove',e=>{if(!t0||scr||sh||!track)return;const x=e.touches[0].clientX,dx=x-t0[0],dy=e.touches[0].clientY-t0[1],now=performance.now();
+  if(!drag){if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.2){drag=true;track.style.transition='none';hideHint()}else return}
+  if(now>tm[1]){vx=(x-tm[0])/(now-tm[1])*.6+vx*.4;tm=[x,now]}
+  const atEnd=(dx>0&&sel[cur]===0)||(dx<0&&sel[cur]===cards.length-1);
+  track.style.transform='translateX('+(baseX()+(atEnd?dx*.35:dx))+'px)'},{passive:true});
+addEventListener('touchend',e=>{if(!t0)return;const dx=e.changedTouches[0].clientX-t0[0],dy=e.changedTouches[0].clientY-t0[1],was=drag;t0=null;drag=false;
+  if(was&&track){track.style.transition='';
+    /* distância + inércia (150 ms de velocidade); no mínimo 1 card se passou de 40 px */
+    const proj=dx+vx*150;let n=Math.round(-proj/cardStep());if(n===0&&Math.abs(dx)>40)n=dx<0?1:-1;
+    const ni=Math.max(0,Math.min(cards.length-1,sel[cur]+n));
+    if(ni===sel[cur]){if(n!==0)Snd.play('BORDA',cur);ringTo(false)}else{Snd.init();Snd.play('ANDAR',cur);select(ni,ni>sel[cur]?1:-1)}return}
+  if(scr||sh)return;
+  if(Math.abs(dy)>50&&Math.abs(dy)>Math.abs(dx)){Snd.init();hideHint();stepWorld(dy<0?1:-1,0)}},{passive:true});
+addEventListener('touchcancel',()=>{if(drag&&track){track.style.transition='';ringTo(false)}t0=null;drag=false},{passive:true});
+addEventListener('resize',()=>{metrics();fitCenter();railLayout();ringTo(true);setIsland(ORDER[cur],true);if(tour)place(ORDER[cur],true)});
+addEventListener('hashchange',()=>{const i=ORDER.indexOf(location.hash.slice(1));if(i>=0&&i!==cur)goWorld(i,false)});
+/* ---------- folhas de vidro: Funções, Planos, Desenvolvedores, Ajuda ---------- */
+const SA={features:'features',funcoes:'features',plans:'plans',planos:'plans',developers:'developers',desenvolvedores:'developers',dev:'developers',help:'help',ajuda:'help'};
+const sheetEl=$('sheet'),shb=$('shb'),HL=['en','pt','pt-PT','es','de','fr','it','ru','pl','tr','ja','zh','ko','hi','id','ar','cs','da','el','fi','hu','nb','nl','ro','sv','th','uk','vi'],HELPC={};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SIC=['<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>','<path d="M10 4a2 2 0 114 0v2h4v4h-2a2 2 0 100 4h2v4h-4v-2a2 2 0 10-4 0v2H6v-4h2a2 2 0 100-4H6V6h4z"/>','<path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/>'];
+const shSv=p=>'<svg viewBox="0 0 24 24" fill="none" class="shi" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
+const shData=()=>(I18N[LANG]&&I18N[LANG].sh)||I18N.en.sh,shL=()=>I18N[LANG]||I18N.en;
+function chapHTML(i){const FE=window.SOFALY_FEATS,c=FE[i],L=shL(),S=shData(),F=I18N[LANG].f&&Object.keys(I18N[LANG].f).length?I18N[LANG].f:I18N.en.f;
+  return '<p class="ld">'+esc(S.chd[c.id])+'</p><div class="shg">'+c.f.filter(id=>F[id]).map(id=>'<div class="shc"><h3>'+esc(F[id][0])+'</h3><p>'+esc(F[id][1])+'</p></div>').join('')+'</div>'}
+function featsHTML(){const FE=window.SOFALY_FEATS,L=shL();
+  return '<div class="shf"><div class="shn" role="tablist" aria-orientation="vertical">'+FE.map((x,i)=>(i===0?'<span class="sg">'+esc(L.ui.grp_screen)+'</span>':i===5?'<span class="sg">'+esc(L.ui.grp_house)+'</span>':i===8?'<span class="sg">'+esc(L.ui.grp_care)+'</span>':'')+'<button type="button" role="tab" id="shc_'+x.id+'" data-g data-ch="'+i+'" aria-selected="'+(i===shChap)+'" tabindex="'+(i===shChap?0:-1)+'" style="--c:'+x.c+'"><i></i>'+esc(L.ch[x.id]||x.id)+'</button>').join('')+'</div><div><div class="shp" id="shpanel" role="tabpanel" aria-labelledby="shc_'+FE[shChap].id+'">'+chapHTML(shChap)+'</div><a class="shl" href="'+esc(sheetEl.dataset.feat)+'">'+esc(shData().fp)+' →</a></div></div>'}
+function plansHTML(){const FE=window.SOFALY_FEATS,L=shL(),S=shData();
+  return '<div class="shpl"><div class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>'+esc(S.pl[0])+'</h3><p class="ld">'+esc(S.pl[1])+'</p><div class="shch">'+FE.slice().sort((a,b)=>b.f.length-a.f.length).map(x=>'<div style="--c:'+x.c+';--p:'+Math.round(x.f.length/FE.reduce((m,y)=>Math.max(m,y.f.length),1)*100)+'"><svg viewBox="0 0 24 24" fill="none" stroke="'+x.c+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg>'+esc(L.ch[x.id]||x.id)+'<b>'+x.f.length+'</b></div>').join('')+'</div></div>'}
+function devHTML(){const D=shData().dv;
+  return '<div class="shd"><h3>'+esc(D.h1)+'</h3><p class="ld">'+esc(D.lead)+'</p><h4>'+esc(D.why_title)+'</h4><div class="shg">'+D.why.map((w,i)=>'<div class="shc"><div class="ic">'+shSv(SIC[i%3])+'</div><h5>'+esc(w[1])+'</h5><p>'+esc(w[2])+'</p></div>').join('')+'</div><h4>'+esc(D.can_title)+'</h4><div class="shg">'+D.can.map(c=>'<div class="shc"><h5>'+esc(c[0])+'</h5><em>'+esc(c[1])+'</em></div>').join('')+'</div><a class="shcta" href="'+esc(sheetEl.dataset.plug)+'">'+esc(D.cta_spec)+' →</a></div>'}
+const HG=[['hg_start',['inicio','controle','voz','painel','celular']],['hg_media',['tv','filmes','servicos','jogos']],['hg_home',['casa','relogio','clima','familia','lg']],['hg_system',['protetor','sistema','backup','unidade','claude']]];
+function helpTopics(j){const T=j.topicos||{},L=shL(),seen={};const gs=HG.map(g=>[g[0],g[1].filter(id=>T[id]&&(seen[id]=1))]);Object.keys(T).forEach(id=>{if(!seen[id])gs[gs.length-1][1].push(id)});
+  return gs.filter(g=>g[1].length).map(g=>'<span class="sg">'+esc(L.ui[g[0]])+'</span>'+g[1].map(id=>'<button class="hq" type="button" data-g data-t="'+esc(id)+'" id="hq_'+esc(id)+'" aria-expanded="false" aria-controls="ha_'+esc(id)+'">'+esc(T[id].titulo)+'</button><div class="ha" id="ha_'+esc(id)+'" role="region" aria-labelledby="hq_'+esc(id)+'" hidden><b>'+esc(T[id].resumo)+'</b>'+esc(T[id].texto)+'</div>').join('')).join('')}
+function loadHelp(){const c=HL.includes(LANG)?LANG:'en',tgt=$('hl');if(!tgt)return;
+  const done=j=>{if(sh!=='help'||!$('hl'))return;$('hl').innerHTML=helpTopics(j)};
+  if(HELPC[c])return done(HELPC[c]);
+  fetch((document.documentElement.dataset.base||'')+'ajuda/'+c+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{HELPC[c]=j;done(j)}).catch(()=>{if(sh==='help'&&$('hl'))$('hl').innerHTML='<a class="shl" href="'+esc(sheetEl.dataset.help)+'">'+esc($('nv_help').textContent)+' →</a>'})}
+const WMK={watch:1,listen:1,play:1};/* igual à TV (#2018): só Assistir, Ouvir e Jogar levam a marca; os outros mundos ficam neutros */
+const wmark=(h,k)=>{const i=h.querySelector('i');h.classList.toggle('nomk',!WMK[k]);if(!WMK[k]){i.className='';i.innerHTML='';return}i.className='wm';i.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[k]||ICONS.home)+'</svg>'};
+function renderSheet(fx){const id=sh;wmark($('shT'),ORDER[cur]);$('shTx').textContent=$('nv_'+id).textContent;
+  shb.innerHTML=id==='features'?featsHTML():id==='plans'?plansHTML():id==='developers'?devHTML():'<div class="shh2" id="hl"></div>';
+  shb.scrollTop=0;if(id==='help')loadHelp();
+  if(fx)shb.querySelectorAll('.shc,.shch>div,.shn button,.hq').forEach((e,i)=>anim(e,[{opacity:0,transform:'translateY('+(8*U)+'px)'},{opacity:1,transform:'none'}],220,Math.min(i,10)*18))}
+function selChap(i,snd){shChap=i;const FE=window.SOFALY_FEATS;
+  shb.querySelectorAll('.shn button').forEach(b=>{const on=+b.dataset.ch===i;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
+  const p=$('shpanel');p.setAttribute('aria-labelledby','shc_'+FE[i].id);p.innerHTML=chapHTML(i);
+  p.querySelectorAll('.shc').forEach((e,k)=>anim(e,[{opacity:0,transform:'translateY('+(8*U)+'px)'},{opacity:1,transform:'none'}],200,Math.min(k,8)*16));
+  const b=shb.querySelector('.shn button[data-ch="'+i+'"]');if(b&&b.scrollIntoView)b.scrollIntoView({block:'nearest',inline:'nearest'});
+  if(snd)Snd.play('GRUPO',cur)}
+function menuCurrent(){['home','features','plans','developers','help'].forEach(k=>{const a=$('nv_'+k);if(k===(sh||'home'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+function openSheet(id,o){o=o||{};if(!SA[id]&&!['features','plans','developers','help'].includes(id))return;id=SA[id]||id;if(scr)closeScreen();
+  const was=sh;sh=id;if(was!==id)shChap=0;
+  if(!was){shFrom=o.from||document.activeElement;sheetEl.style.setProperty('--wc',wcol(ORDER[cur]));['rail','clip','center'].forEach(i=>{$(i).inert=true});stageEl.classList.add('shx2')}
+  renderSheet(!o.quiet);sheetEl.classList.add('on');menuCurrent();
+  if(!o.quiet){if(!was){Snd.play('ABRIR',cur);anim($('sheetp'),[{opacity:0,transform:'translateY('+(16*U)+'px) scale(.985)'},{opacity:1,transform:'none'}],240)}else Snd.play('GRUPO',cur);{const t=sheetEl.querySelector('[role=tab][aria-selected=true]');(t||sheetEl).focus({preventScroll:true})}}
+  const u=location.pathname+location.search+'#'+id;
+  if(o.hist==='push'){try{history.pushState(null,'',u);shPush=true}catch(e){}}else if(o.hist==='replace'){try{history.replaceState(null,'',u)}catch(e){}}}
+function closeSheet(o){o=o||{};if(!sh)return;sh=null;sheetEl.classList.remove('on');stageEl.classList.remove('shx2');['rail','clip','center'].forEach(i=>{$(i).inert=false});
+  if(!o.quiet)Snd.play('BORDA',cur);const f=shFrom;shFrom=null;if(!o.quiet&&f&&f.focus&&document.contains(f))f.focus({preventScroll:true});menuCurrent()}
+function dismissSheet(){if(!sh)return;if(shPush){shPush=false;try{history.back()}catch(e){}}else{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}closeSheet()}
+$('shx').addEventListener('click',dismissSheet);
+sheetEl.addEventListener('click',e=>{if(e.target===sheetEl)dismissSheet()});
+shb.addEventListener('click',e=>{Snd.init();const c=e.target.closest('[data-ch]');
+  if(c){const i=+c.dataset.ch;if(i!==shChap)selChap(i,true);return}
+  const q=e.target.closest('.hq');if(q){const o=q.getAttribute('aria-expanded')!=='true',a=$('ha_'+q.dataset.t);q.setAttribute('aria-expanded',o);a.hidden=!o;if(o)anim(a,[{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],180);Snd.play(o?'ABRIR':'BORDA',cur)}});
+sheetEl.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('[data-g]');if(!t)return;const k=e.key,rtl=sheetEl.dir==='rtl';
+  const g=[...t.parentElement.querySelectorAll('[data-g]')];if(t.classList.contains('hq'))g.splice(0,g.length,...shb.querySelectorAll('.hq'));
+  const i=g.indexOf(t);let n=-1;
+  if(k==='ArrowDown'||k===(rtl?'ArrowLeft':'ArrowRight'))n=Math.min(g.length-1,i+1);else if(k==='ArrowUp'||k===(rtl?'ArrowRight':'ArrowLeft'))n=Math.max(0,i-1);else if(k==='Home')n=0;else if(k==='End')n=g.length-1;
+  if(n<0)return;e.preventDefault();Snd.init();g[n].focus();if(g[n].dataset.ch!==undefined&&n!==i)selChap(+g[n].dataset.ch,true);else if(n!==i)Snd.play('ANDAR',cur)});
+$('bpm').addEventListener('click',e=>{const a=e.target.closest('a');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;const k=a.id.slice(3);
+  if(['features','plans','developers','help'].includes(k)){e.preventDefault();Snd.init();bpSet(false);openSheet(k,{from:bp,hist:sh?'replace':'push'})}
+  else if(k==='home'){e.preventDefault();Snd.init();bpSet(false);if(sh)dismissSheet();else if(cur!==0)goWorld(0,true);bp.focus()}});
+$('exits').addEventListener('click',e=>{const a=e.target.closest('a');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault();Snd.init();openSheet(a.dataset.k,{from:a,hist:sh?'replace':'push'})});
+addEventListener('popstate',()=>{const id=SA[location.hash.slice(1)];if(id){shPush=false;openSheet(id,{from:bp})}else if(sh){shPush=false;closeSheet()}});
+/* ---------- começo ---------- */
+metrics();
+const h0=ORDER.indexOf(location.hash.slice(1));cur=h0>=0?h0:0;
+const sel0=$('lang');Object.keys(I18N).sort((a,b)=>a==='en'?-1:b==='en'?1:0).forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=(FLAG[c]||'')+' '+(I18N[c].label||c);sel0.appendChild(o)});
+/* Cada idioma vem num arquivo próprio (i18n-<l>.<hash>.js, ~25 KB; o mapa fica em SOFALY_I18N_FILES); i18n.js só traz o inglês + os nomes dos idiomas. */
+function ensureLang(c,cb){if(c==='en'||!I18N[c]||I18N[c].ui)return cb();const s=document.createElement('script');s.src='__P__assets/stage/'+window.SOFALY_I18N_FILES[c];
+  s.onload=cb;s.onerror=()=>{delete I18N[c];cb()};document.head.appendChild(s)}
+function storeGet(){try{return localStorage.getItem('sofaly_lang')}catch(e){return null}}function storeSet(v){try{localStorage.setItem('sofaly_lang',v)}catch(e){}}
+function pickLang(){const F=document.documentElement.dataset.lang;if(F&&F!=='en'&&I18N[F])return F;let q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}if(q&&I18N[q])return q;const s=storeGet();if(s&&I18N[s])return s;
+  const codes=Object.keys(I18N),want=(navigator.languages||[navigator.language||'']).map(l=>l.toLowerCase());
+  for(const l of want){const h=codes.find(c=>c.toLowerCase()===l)||codes.find(c=>c.toLowerCase()===l.split('-')[0]);if(h)return h}return 'en'}
+function rerender(){icons.forEach((e,i)=>e.setAttribute('aria-label',W[ORDER[i]].n));showRow(false);setLine(true,0);setCenter(1);setIsland(ORDER[cur],true);marquee()}
+setTimeout(()=>{try{hideHint()}catch(e){}},5000);sel0.addEventListener('change',()=>{const c=sel0.value;storeSet(c);const d=document.documentElement.dataset;
+  if(d.base!==undefined){location.href=(d.base+(c==='en'?'':c+'/')+(d.index||'')||'./')+(sh?'#'+sh:'');return}ensureLang(c,()=>{setLang(c);rerender()})});
+/* entrada coreografada da 1ª tela: ilha desce, texto e botões sobem, cartões entram em sequência. Texto/botões só com transform (sem opacidade) para não atrasar o LCP. */
+function entrance(){if(RM)return;const E='cubic-bezier(.22,1,.36,1)';
+  anim(isl,[{opacity:0,transform:'translateX(-50%) translateY('+(-16*U)+'px) scale(.92)'},{opacity:1,transform:'translateX(-50%)'}],640,60,E);
+  anim($('center'),[{transform:'translateX(-50%) translateY('+(14*U)+'px)'},{transform:'translateX(-50%)'}],620,160,E);
+  anim($('exits'),[{transform:'translateY('+(10*U)+'px)'},{transform:'none'}],560,300,E);
+  cards.forEach((c,i)=>anim(c,[{opacity:0,transform:'translateY('+(22*U)+'px)'},{opacity:1,transform:'none'}],520,360+i*70,E))}
+function boot(){setLang(pickLang());sel0.value=LANG;icons.forEach((e,i)=>e.setAttribute("aria-label",W[ORDER[i]].n));railLayout();showRow(false);setLine(true,0);setCenter(1);setBg(ORDER[cur]);root.setProperty('--wc',wcol(ORDER[cur]));setIsland(ORDER[cur],true);
+requestAnimationFrame(()=>{ringTo(true);place(ORDER[cur],true);document.documentElement.classList.add('rdy');entrance();liveStart()});
+{const id0=SA[location.hash.slice(1)];if(id0)openSheet(id0,{quiet:true,from:bp})}
+document.fonts&&document.fonts.ready.then(()=>{ringTo(true);setIsland(ORDER[cur],true);marquee()})}
+setTimeout(()=>document.documentElement.classList.add('rdy'),4000);
+ensureLang(pickLang(),boot);
+</script>
+</body>
+</html>

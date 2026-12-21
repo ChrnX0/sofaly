@@ -75,6 +75,13 @@
     <string name="elv_aj_kw_voz">μιλώ,ομιλία,φωνή,ανάγνωση φωναχτά,αφηγητής,αναγνώστης οθόνης,talkback,προσβασιμότητα</string>
     <string name="elv_aj_kw_placar">σκορ,αποτέλεσμα,αποτελέσματα,ποδόσφαιρο,αθλητικά,αγώνας,πρωτάθλημα</string>
     <string name="elv_aj_kw_botoes">κουμπί εφαρμογής,κουμπιά εφαρμογών,συντόμευση,συντομεύσεις,πλήκτρο,πλήκτρα,αντιστοίχιση</string>
+    <string name="elv_aj_kw_problema">πρόβλημα,βλάβη,σφάλμα,bug,δεν λειτουργεί,κόλλησε,αργό,αργό ίντερνετ,υποστήριξη,παράπονο</string>
+    <string name="elv_aj_kw_automacao">αυτοματισμός,αυτοματοποίηση,ρουτίνα,ρουτίνες,προγραμματισμός,χρονοδιάγραμμα</string>
+    <string name="elv_aj_kw_ia">τν,ai,τεχνητή νοημοσύνη,βοηθός,chatbot,claude,chatgpt,gemini,mcp</string>
+    <string name="elv_aj_kw_espaco">χώρος,αποθήκευση,γεμάτη μνήμη,γεμάτο,usb,εξωτερικός δίσκος,ελευθέρωση χώρου</string>
+    <string name="elv_aj_kw_privacidade">απόρρητο,ιδιωτικότητα,δεδομένα,προσωπικά δεδομένα,ξέχνα,διαγραφή δεδομένων,αναμνήσεις</string>
+    <string name="elv_aj_kw_cuidar">sos,έκτακτη ανάγκη,φάρμακο,φάρμακα,ηλικιωμένος,γιαγιά,παππούς,φροντιστής</string>
+    <string name="elv_aj_kw_imagem">χρώμα,χρώματα,φωτεινότητα,αντίθεση,ευκρίνεια,ποιότητα εικόνας</string>
     <!-- 2.3 falhas em uma frase -->
     <string name="elv_f_titulo">Χρειάζεται προσοχή</string>
     <string name="elv_f_canal_caiu_frase">Αυτό το κανάλι δεν έρχεται αυτή τη στιγμή</string>

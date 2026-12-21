@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.Http
 import android.content.Context
 import android.os.SystemClock
@@ -297,7 +298,7 @@ object VolumeLg {
         val uuid = p.getString(K_UUID, null) ?: return null
         val antigo = p.getString(K_IP, null) ?: return null
         val agora = SystemClock.elapsedRealtime()
-        if (ultimaBusca != 0L && agora - ultimaBusca < BUSCA_A_CADA_MS) return null
+        if (ultimaBusca != 0L && ClockAge.of(ultimaBusca, agora) < BUSCA_A_CADA_MS) return null
         ultimaBusca = agora
         val novo = procurar(antigo).firstOrNull { it.second.uuid == uuid }?.first ?: return null
         if (novo != antigo) { Log.i(TAG, "LG mudou de IP: $antigo -> $novo"); p.edit().putString(K_IP, novo).apply() }

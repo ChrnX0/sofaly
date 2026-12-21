@@ -16,6 +16,14 @@
     <string name="cruz_jogo">Gra</string>
     <string name="cruz_icones">Ikony ekranu głównego</string>
     <string name="cruz_icones_det">Styl ikon kategorii i pozycji</string>
+    <string name="cruz_cores">Kolory ikon</string>
+    <string name="cruz_cores_det">Każdy świat we własnym kolorze albo jeden kolor dla wszystkiego</string>
+    <string name="cruz_cores_sofaly">Kolory Sofaly</string>
+    <string name="cruz_cor_ambar">Bursztyn</string>
+    <string name="cruz_cor_turquesa">Turkus</string>
+    <string name="cruz_cor_violeta">Fiolet</string>
+    <string name="cruz_cor_verde">Zieleń</string>
+    <string name="cruz_cor_gelo">Lód</string>
     <string name="cruz_objeto">Obiekt</string>
     <string name="cruz_simbolo">Symbol</string>
     <string name="cruz_duotom">Dwukolorowy</string>
@@ -31,7 +39,6 @@
     <string name="cruz_soltar">Odepnij</string>
     <string name="cruz_tocando">Gra: %1$s</string>
     <string name="cruz_precisa_internet">Wymaga internetu</string>
-    <string name="cruz_ambiente">Wygaszacz ekranu</string>
     <string name="cruz_paralaxe">Ruchomy obraz</string>
     <string name="cruz_paralaxe_det">Obraz lekko przesuwa się podczas nawigacji</string>
     <string name="cruz_paralaxe_so_tema">Tylko z tłem „%1$s”</string>
@@ -87,4 +94,11 @@
     <string name="cruz_icone_seguir">Jak w zestawie (%1$s)</string>
     <string name="cruz_icone_de">Ikona: %1$s</string>
     <string name="strip_selo_ao_vivo">NA ŻYWO</string>
+    <string name="cruz_paraver">Do obejrzenia</string>
+    <string name="cruz_paraver_n">%1$d do obejrzenia</string>
+    <string name="cruz_paraver_cfg">Karta Do obejrzenia</string>
+    <string name="cruz_paraver_cfg_det">Pokazuje ostatni zapisany do obejrzenia tytuł w wierszu Oglądaj</string>
+    <string name="cruz_outros_cfg">Kontynuuj z innych aplikacji</string>
+    <string name="cruz_outros_cfg_det">Pokazuje w wierszu Oglądaj to, co przerwano w innych aplikacjach</string>
+    <string name="ra_zapear">Stacja: %1$s</string>
 </resources>

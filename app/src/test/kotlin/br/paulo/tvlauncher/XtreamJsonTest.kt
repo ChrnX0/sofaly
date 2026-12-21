@@ -46,7 +46,7 @@ class XtreamJsonTest {
             val cenas = cenas(info)
             val fundo = cenas.firstOrNull().orEmpty()
             val segundos = numero(info, "duration_secs")
-            val minutos = segundos?.let { (it / 60).toInt() } ?: txt("duration").let { Vod.duracaoTexto(it) }
+            val minutos = Vod.minutosDaFicha(segundos, txt("duration"))
             return FichaFilme(
                 sinopse = (txt("plot").ifEmpty { txt("description") }).take(1500),
                 elenco = txt("cast").ifEmpty { txt("actors") }.take(300),
@@ -85,7 +85,7 @@ class XtreamJsonTest {
                     porTemporada.getOrPut(temporada) { ArrayList() } += Episodio(
                         id, temporada, num, texto(o, "title").take(300).ifEmpty { Series.episodioSemNome(num) }, Vod.extensaoSegura(texto(o, "container_extension")),
                         texto(inf, "plot").take(800),
-                        (seg?.let { (it / 60).toInt() } ?: Vod.duracaoTexto(texto(inf, "duration")))?.takeIf { it in 1..600 },
+                        Vod.minutosDaFicha(seg, texto(inf, "duration"))?.takeIf { it in 1..600 },
                     )
                 }
             }

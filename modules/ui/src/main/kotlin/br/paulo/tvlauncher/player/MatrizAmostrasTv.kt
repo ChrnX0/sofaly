@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.Fundo
 import android.content.Context
 import android.net.Uri
@@ -109,7 +110,7 @@ object MatrizAmostrasTv {
                 override fun run() {
                     val pos = p.currentPosition
                     val acabou = visto.erro != null || pos >= MatrizAmostras.MIN_ANDOU_MS + 500 || p.playbackState == Player.STATE_ENDED ||
-                        System.currentTimeMillis() - comeco > LIMITE_MS
+                        ClockAge.of(comeco) > LIMITE_MS
                     if (!acabou) { h.postDelayed(this, 250); return }
                     visto = visto.copy(posicaoMs = if (p.playbackState == Player.STATE_ENDED) maxOf(pos, p.duration) else pos,
                         decodificadores = decs.joinToString(" + "))

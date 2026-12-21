@@ -17,5 +17,5 @@
     <string name="drv_escolha">Welche Kopie?</string>
     <string name="drv_senha">Passwort des Backups</string>
     <string name="drv_senha_errada">Falsches Backup-Passwort (oder die Datei wurde verändert). Nichts wurde wiederhergestellt.</string>
-    <string name="drv_restaurado">Wiederhergestellt. Der Launcher startet gleich neu.</string>
+    <string name="drv_restaurado">Wiederhergestellt. Sofaly startet gleich neu.</string>
 </resources>

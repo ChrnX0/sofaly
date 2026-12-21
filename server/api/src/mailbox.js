@@ -96,11 +96,20 @@ export class Mailbox extends DurableObject {
   }
 
   // Lista o que espera entrega (para quem não usa WebSocket).
-  pending() {
+  pending() { return this.page(0).envelopes; }
+
+  // Uma página da caixa (mais antigos primeiro). limit 0 = tudo (cliente antigo e o WebSocket, que manda um envelope por
+  // mensagem). Com limit, devolve até limit envelopes e more=true se sobrou; quem confirma (ack) o que leu pede a próxima.
+  page(limit) {
     this.claim();
     this.deleteExpired();
-    return this.sql.exec('SELECT id, sender, created, data FROM envelopes ORDER BY created').toArray()
-      .map((e) => ({ id: e.id, from: e.sender, created: e.created, data: base64(e.data) }));
+    const n = Number.isInteger(limit) && limit > 0 ? limit : 0;
+    const rows = this.sql.exec(`SELECT id, sender, created, data FROM envelopes ORDER BY created${n ? ' LIMIT ?' : ''}`, ...(n ? [n + 1] : [])).toArray();
+    const more = n > 0 && rows.length > n;
+    return {
+      envelopes: rows.slice(0, n || rows.length).map((e) => ({ id: e.id, from: e.sender, created: e.created, data: base64(e.data) })),
+      more,
+    };
   }
 
   // O aparelho confirma o que recebeu; só então o envelope é apagado (entregar = apagar).

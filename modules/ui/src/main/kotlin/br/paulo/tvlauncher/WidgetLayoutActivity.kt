@@ -147,7 +147,7 @@ class WidgetLayoutActivity : Activity() {
     /** Lista dos widgets instalados; o escolhido é ligado fora da tela (pode chamar o shell) e já ganha um lugar. */
     private fun porWidget() {
         val disponiveis = PluginWidgetsTv.disponiveis(this)
-        if (disponiveis.isEmpty()) { Toast.makeText(this, getString(R.string.ext_widget_nenhum), Toast.LENGTH_LONG).show(); return }
+        if (disponiveis.isEmpty()) { Toast.makeText(applicationContext, getString(R.string.ext_widget_nenhum), Toast.LENGTH_LONG).show(); return }
         // Cada widget mostra o tamanho que ocupa na grade (mínimo e máximo, em células), para escolher sabendo se cabe.
         val tamanhos = disponiveis.map { info ->
             val l = PluginWidgetsTv.limites(info, camada.celL, camada.celA)
@@ -194,7 +194,7 @@ class WidgetLayoutActivity : Activity() {
             PluginWidgetsTv.Resultado.CHEIO -> getString(R.string.wdg_cheio)
             else -> getString(R.string.ext_widget_falhou)
         }
-        Toast.makeText(this, t, Toast.LENGTH_LONG).show()
+        Toast.makeText(applicationContext, t, Toast.LENGTH_LONG).show()   // o aviso dura mais que a tela: contexto do app
     }
 
     private companion object {

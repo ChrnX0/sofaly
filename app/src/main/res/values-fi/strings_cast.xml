@@ -12,4 +12,7 @@
     <string name="cast_falhou">Lähetys laitteeseen %1$s epäonnistui. Onko se päällä ja samassa verkossa?</string>
     <string name="cast_identidade">%1$s on muuttunut edellisestä kerrasta. Turvallisuussyistä mitään ei lähetetty.</string>
     <string name="cast_nao_da">Tätä kanavaa ei voi suoratoistaa täältä.</string>
+    <string name="cast_sem_rede">Tämä televisio ei ole kotiverkossa, joten se ei voi lähettää.</string>
+    <string name="cast_nao_tocou">%1$s ei pystynyt toistamaan tätä. Yritä uudelleen tai valitse jotain muuta.</string>
+    <string name="cast_perdeu">Yhteys laitteeseen %1$s katkesi.</string>
 </resources>

@@ -170,6 +170,12 @@ class IdiomaTest {
         assertSame(dub, par(leg, lista))
     }
 
+    @Test fun tituloCurtoSemEspacoNaoPartePar() {
+        // 32 letras + emoji de par substituto: o corte em 33 cairia no meio dele
+        val r = Idioma.tituloCurto("A".repeat(32) + "\uD83C\uDFC6" + "B".repeat(10))
+        assertEquals("A".repeat(32) + "…", r)
+    }
+
     @Test fun tituloCurtoCortaNaPalavraSemSobrarPontuacao() {
         assertEquals("Duna", Idioma.tituloCurto("Duna"))
         val longo = "Lei e Ordem: Unidade de Vítimas Especiais - Law & Order"

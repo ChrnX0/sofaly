@@ -268,7 +268,7 @@ class CalendarioActivity : Activity() {
     }
 
     override fun onDestroy() {
-        try { contentResolver.unregisterContentObserver(observador) } catch (_: Exception) {}
+        try { contentResolver.unregisterContentObserver(observador) } catch (_: Exception) {}   // limpeza: se já estava fechado/solto, não muda nada
         ui.removeCallbacksAndMessages(null)
         trabalho.shutdownNow()
         super.onDestroy()
@@ -280,5 +280,4 @@ class CalendarioActivity : Activity() {
         if (fonte != null) typeface = fonte
     }
 
-    private fun dp(v: Int) = (v * resources.displayMetrics.density + 0.5f).toInt()
 }

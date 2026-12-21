@@ -17,7 +17,7 @@
     <string name="wp_sem_cert">Không đọc được chữ ký của plugin này.</string>
     <string name="wp_nenhum_fundo">Chưa có plugin hình nền. Xem nơi tải bên dưới.</string>
     <string name="wp_nenhum_icone">Chưa có gói biểu tượng. Xem nơi tải bên dưới.</string>
-    <string name="wp_icones_det">Giữ đóng băng: launcher giữ một bản sao các biểu tượng nó dùng.</string>
+    <string name="wp_icones_det">Giữ đóng băng: Sofaly giữ một bản sao các biểu tượng nó dùng.</string>
     <string name="wp_usar_icones">Dùng</string>
     <string name="wp_instalado">Đã cài</string>
     <string name="wp_instalar">Cài đặt</string>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Motivos de erro em frase simples para a TV (09/12/2026). -->
+<resources>
+    <string name="em_chave_api">API-nyckeln har bara bokstäver och siffror (16 till 64)</string>
+    <string name="em_falta_login">Användarnamn eller lösenord saknas</string>
+    <string name="em_max_reservas">Högst 3 reservservrar</string>
+    <string name="em_link_http">Länken måste börja med http:// eller https://</string>
+    <string name="em_servidor_invalido">Den serveradressen är inte giltig</string>
+    <string name="em_conta_sumiu">Det kontot finns inte längre</string>
+    <string name="em_mesmo_endereco">Det är redan den nuvarande adressen</string>
+    <string name="em_aceite_termos">Godkänn listvillkoren på TV:n innan du lägger till</string>
+    <string name="em_limite_contas">Du har redan 8 konton. Ta bort ett först</string>
+    <string name="em_cidade_invalida">Skriv ett giltigt stadsnamn</string>
+    <string name="em_cidade_nao_achada">Staden hittades inte</string>
+    <string name="em_cep_invalido">Ogiltigt CEP: det har 8 siffror</string>
+    <string name="em_numero_invalido">Det numret är inte giltigt</string>
+    <string name="em_cep_nao_achado">CEP hittades inte (eller inget internet)</string>
+    <string name="em_endereco_nao_achado">Adressen hittades inte på kartan</string>
+    <string name="pn_adb_ocupado">Anslutningen är upptagen. Försök igen</string>
+    <string name="tn_login">Det gick inte att logga in på Tailscale. Kontrollera internet och försök igen</string>
+    <string name="tn_funnel">Slå på HTTPS och Funnel i Tailscale-konsolen och försök igen</string>
+    <string name="tn_generico">Fjärråtkomsten kunde inte starta. Försök igen om en stund</string>
+</resources>

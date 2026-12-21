@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Motivos de erro em frase simples para a TV (09/12/2026). -->
+<resources>
+    <string name="em_chave_api">API anahtarı yalnızca harf ve rakam içerir (16 ila 64)</string>
+    <string name="em_falta_login">Kullanıcı adı veya parola eksik</string>
+    <string name="em_max_reservas">En fazla 3 yedek sunucu</string>
+    <string name="em_link_http">Bağlantı http:// veya https:// ile başlamalı</string>
+    <string name="em_servidor_invalido">Bu sunucu adresi geçerli değil</string>
+    <string name="em_conta_sumiu">Bu hesap artık yok</string>
+    <string name="em_mesmo_endereco">Bu zaten geçerli adres</string>
+    <string name="em_aceite_termos">Eklemeden önce TV\'de liste şartlarını kabul edin</string>
+    <string name="em_limite_contas">Zaten 8 hesabınız var. Önce birini silin</string>
+    <string name="em_cidade_invalida">Geçerli bir şehir adı yazın</string>
+    <string name="em_cidade_nao_achada">Şehir bulunamadı</string>
+    <string name="em_cep_invalido">Geçersiz CEP: 8 haneli olmalı</string>
+    <string name="em_numero_invalido">Bu numara geçerli değil</string>
+    <string name="em_cep_nao_achado">CEP bulunamadı (veya internet yok)</string>
+    <string name="em_endereco_nao_achado">Bu adres haritada bulunamadı</string>
+    <string name="pn_adb_ocupado">Bağlantı meşgul. Tekrar deneyin</string>
+    <string name="tn_login">Tailscale\'e giriş yapılamadı. İnterneti kontrol edip tekrar deneyin</string>
+    <string name="tn_funnel">Tailscale konsolunda HTTPS ve Funnel\'ı açıp tekrar deneyin</string>
+    <string name="tn_generico">Uzaktan erişim başlatılamadı. Birazdan tekrar deneyin</string>
+</resources>

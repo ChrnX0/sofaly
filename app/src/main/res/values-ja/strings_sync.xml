@@ -29,7 +29,7 @@
     <string name="sync_sair">%1$s からログアウト</string>
     <string name="sync_bloqueado">一時停止中: ゲストモードか子どもプロフィールがオンです。</string>
     <string name="sync_outro_perfil">一時停止中: 同期は別のプロフィールのものです。</string>
-    <string name="sync_trakt_cheia">Trakt のリストがいっぱいです（無料アカウントは 100 件まで）。ランチャーは TV 上だけで続けます。</string>
+    <string name="sync_trakt_cheia">Trakt のリストがいっぱいです（無料アカウントは 100 件まで）。Sofaly は TV 上だけで続けます。</string>
     <string name="sync_ligado">オン</string>
     <string name="sync_desligado">オフ</string>
     <string name="sync_fonte_trakt">Trakt（trakt.tv）のデータ</string>

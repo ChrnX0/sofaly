@@ -93,9 +93,11 @@ class ManualTest {
                 val base = s[Manual.recurso(id, Manual.Parte.TEXTO)]
                 val play = s[Manual.recurso(id, Manual.Parte.TEXTO, play = true)]
                 assertTrue("$pasta: falta a variante da Play de $id", play?.isNotBlank() == true)
+                // Desde 07/12 (Play completa) filmes/servicos/familia/voz são iguais ao texto de sempre (PlayGates2Test);
+                // só os que falam de instalar/atualizar seguem diferentes e sem .apk.
+                if (id in setOf("filmes", "servicos", "familia", "voz")) continue
                 assertTrue("$pasta: variante de $id igual ao texto do site", play != base)
                 assertFalse("$pasta: $id na Play fala em .apk", play!!.contains("apk", ignoreCase = true))
-                // "filmes" (sem IPTV, PlayGates2Test) não fala de instalar nada; os de instalação apontam a Google Play.
                 if (id in setOf("sistema", "celular")) assertTrue("$pasta: $id na Play não cita a Google Play", play.contains("Google Play"))
             }
         }

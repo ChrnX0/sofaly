@@ -135,12 +135,14 @@ class IdleRecapPhotosTest {
     }
 
     @Test fun ilhaDaHomeLeOResumoForaDaTelaEOPoeNaFila() {
-        val f = fonte("HomeIsland.kt")
+        // lerFontesIlha saiu para HomeIslandSignals.kt (refatoração G, 14/12/2026).
+        val f = fonte("HomeIslandSignals.kt")
         val ler = f.substringAfter("internal fun MainActivity.lerFontesIlha()").substringBefore("\n}")
-        assertTrue("a HOME lê o resumo fora da thread da tela", ler.contains("ilhaResumo = ") && ler.contains("SleepingIsland.resumo(this, agora)"))
+        assertTrue("a HOME lê o resumo fora da thread da tela", ler.contains("ilha.resumo = ") && ler.contains("SleepingIsland.resumo(this, agora)"))
         assertFalse("a HOME ativa não pede o cartão do ano", ler.contains("idle = true"))
-        val atualizar = f.substringAfter("internal fun MainActivity.atualizarIlha()").substringBefore("\n}")
-        assertTrue(atualizar.contains("resumo = ilhaResumo"))
+        // atualizarIlha saiu para HomeIslandUpdate.kt (refatoração G, 08/12/2026).
+        val atualizar = fonte("HomeIslandUpdate.kt").substringAfter("internal fun MainActivity.atualizarIlha()").substringBefore("\n}")
+        assertTrue(atualizar.contains("resumo = ilha.resumo"))
         assertTrue(fonte("SleepingIsland.kt").contains("resumo = runCatching { resumo(ctx, agora, idle) }"))
         assertTrue("o descanso pede o ano", fonte("SleepingHome.kt").contains("SleepingIsland.ler(ctx, idle = true)"))
     }
@@ -213,12 +215,12 @@ class IdleRecapPhotosTest {
         assertFalse(Extras.energyWattsOk(-1) || Extras.energyWattsOk(2001))
         assertTrue(Extras.energyCentsOk(0) && Extras.energyCentsOk(144_400) && Extras.energyCentsOk(250_000) && Extras.energyCentsOk(10_000_000))
         assertFalse(Extras.energyCentsOk(-1) || Extras.energyCentsOk(10_000_001))
-        val adb = fonte("ComandosExtras.kt").substringAfter("\"energy\" ->").substringBefore("\n        }")
+        val adb = fonte("DiagnosticsCommands.kt").substringAfter("\"energy\" ->").substringBefore("\n        }")
         assertTrue(adb.contains("Extras.energyWattsOk(w)") && adb.contains("Extras.energyCentsOk(c)"))
     }
 
     @Test fun abaTelaEEnergiaGravaWattsETarifaAoLadoDaRetrospectiva() {
-        val extras = fonte("ConfigLauncherActivity.kt").substringAfter("internal fun extrasDaAba(").substringBefore("\n    }\n")
+        val extras = fonte("ConfigExtrasRows.kt").substringAfter("internal fun ConfigLauncherActivity.extrasDaAba(").substringBefore("\n}\n")
         assertTrue(extras.contains("if (k == Extras.Chave.RETROSPECTIVA) linhasEnergia(c)"))
         val linhas = fonte("ConfigPowerTab.kt").substringAfter("internal fun ConfigLauncherActivity.linhasEnergia(").substringBefore("\n}")
         assertTrue(linhas.contains("Extras.KEY_ENERGY_WATTS") && linhas.contains("Extras.KEY_ENERGY_CENTS_KWH"))

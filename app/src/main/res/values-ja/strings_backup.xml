@@ -14,7 +14,7 @@
     <string name="bkn_senha_curta">パスワードは 12〜128 文字にしてください。</string>
     <string name="bkn_senha_diferente">2 つのパスワードが一致しません。</string>
     <string name="bkn_senha_gravada">パスワードを保存しました。安全な場所に保管してください。</string>
-    <string name="bkn_senha_erro">パスワードを保存できませんでした。</string>
+    <string name="bkn_senha_erro">パスワードを保存できませんでした。もう一度お試しください。</string>
     <string name="bkn_horario">時刻</string>
     <string name="bkn_extra">追加コピー</string>
     <string name="bkn_destino_tv">TV のみ</string>

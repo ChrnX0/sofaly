@@ -1,5 +1,11 @@
 # Formulário "Segurança dos dados" (rascunho para o Paulo conferir antes de enviar)
 
+> **Atenção (08/12/2026):** este arquivo descreve a Play ENXUTA (decisão de 18/11, trocada em 07/12 pela versão COMPLETA).
+> O que vale hoje é `core/.../PlayPolicy.kt` (KEPT_ON_PLAY) e, para a ficha e o Data safety completos, os arquivos
+> `play-loja/{ficha-completa-en-pt,data-safety-completo,riscos-play-completo}.md` nos arquivos do projeto.
+> Onde este texto disser que IPTV, add-ons de stream, leitura do código de pareamento, virar dono pela TV, Shizuku oficial,
+> delegação do Device Owner, TV ao vivo oficial ou congelar como dono NÃO existem na Play, está desatualizado.
+
 Base (revisto 24/11/2026): o app **não tem conta nossa nem anúncio**, e a única telemetria nossa é opcional e desligada de fábrica: "Ajudar outras casas" (`SofyFleet.kt` + `SofyCommunityTv.kt`, envio diário a api.sofaly.tv só depois do "Sim" na TV). Ela manda fabricante, modelo, plataforma e ABI da TV, versão do app, casos de conserto em listas fechadas (área, causa, tentativas, resultado), memória e rede em faixas, pacote e versão dos apps que travaram ou ficaram lentos e um código da casa que troca todo dia; nunca nome, rede, o que se assiste, a lista de apps nem texto livre. No formulário isso entra em Registros de falhas, Outros dados de desempenho e Apps instalados (opcionais, análise), e em Diagnóstico e Identificadores do aparelho (já obrigatórios por causa do ML Kit). Uma biblioteca do Google dentro do app (ML Kit, tradução de legenda) manda diagnóstico próprio à Google: ver as linhas "Identificadores do aparelho" e "Diagnóstico / falhas" (achado de 03/12/2026). Quase tudo vai direto da TV ao serviço
 que a pessoa escolheu. O nosso servidor (api.sofaly.tv, Cloudflare Worker) só repassa pedidos a fornecedores cuja chave
 não pode ir no APK: busca de podcasts (termo buscado → Podcast Index), texto e resumo de podcasts (áudio de podcast
@@ -19,6 +25,7 @@ passa pelo aparelho não conta como "coletado". Marquei de forma conservadora.
 | Fotos e vídeos | Não | a foto da tela do pedido de ajuda vai ao celular da família pelo painel da própria casa, não a terceiros |
 | Atividade no app / histórico | Não | sem análise de uso; o "Uso da TV" fica na TV |
 | Apps instalados / falhas / desempenho ("Ajudar outras casas") | **Coletados, opcionais** (desligado de fábrica), não compartilhados, finalidade: análise | pacote e versão só dos apps que travaram, casos de conserto em listas fechadas, memória e rede em faixas; ver o parágrafo de base |
+| Registro de falhas ("Enviar relatórios de falhas", Sentry) | **Coletado, opcional** (desligado de fábrica, switch próprio, só com DSN no build) | só tipo da exceção, linhas de código, versão do app, modelo e Android; nunca a mensagem, nome, endereço, lista de apps ou o que a pessoa digita; sem conta nem id de usuário; máx. 10 por dia. **Ao preencher o formulário da Play: Falhas (Crash logs) e Diagnóstico = coletados, opcionais, não vendidos, processados pelo Sentry. Não publicado na Play; o Paulo preenche.** |
 | Atividade no app: pesquisas no app (busca de podcasts) | **Coletado, processado de forma efêmera**, não compartilhado (Podcast Index age como prestador) | o termo vai ao api.sofaly.tv e dele ao Podcast Index; não é guardado |
 | Localização aproximada (clima do Pro) | **Coletado, efêmero**, funcionalidade do app | coordenada arredondada a 0,1° (~11 km) vai ao api.sofaly.tv → WeatherAPI; cache de 30 min por lugar |
 | Identificadores do aparelho | **Coletado** (ID por instalação, "não destinado a identificar pessoa ou aparelho"), **não compartilhado** com terceiros, finalidade: análise e diagnóstico; a pessoa não consegue desligar | ML Kit (`com.google.mlkit:translate`). Li em developers.google.com/ml-kit/android-data-disclosure (03/12/2026): a Google diz que cifra em HTTPS e não repassa a terceiros. Visto também no log da Sala: pedido a firebaselogging.googleapis.com numa instalação nova |

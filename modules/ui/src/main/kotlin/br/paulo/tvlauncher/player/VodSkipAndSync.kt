@@ -58,12 +58,8 @@ internal fun VodActivity.apagarAbertura() {
 }
 
 internal fun VodActivity.gravarAbertura(m: AberturaSerie.Marca?) {
-    val k = AberturaSerie.chave(chaveIdioma)
-    Fundo.rodar {
-        val e = getSharedPreferences(Prefs.PLAYER, android.content.Context.MODE_PRIVATE).edit()
-        if (m == null) e.remove(k) else e.putString(k, AberturaSerie.paraTexto(m))
-        e.apply()
-    }
+    val serie = chaveIdioma
+    Fundo.rodar { VodSettings.setIntro(this, serie, m) }
 }
 
 /**
@@ -208,7 +204,7 @@ internal fun VodActivity.talvezLegendaAuto(t: Tracks) {
 /** Proposta 3: legenda de um add-on no idioma da TV. true = achou e vai usar. Bloqueia: chamar fora da thread da tela. */
 internal fun VodActivity.legendaDeAddon(k: String, tipo: String, id: String): Boolean {
     val (nome, texto) = runCatching { AddonsTv.legendaPara(this, tipo, id, idiomaTv) }.getOrNull() ?: return false
-    val f = LegendaBaixar.gravarDeAddon(this, k, texto)
+    val f = runCatching { LegendaBaixar.gravarDeAddon(this, k, texto) }.getOrNull() ?: return false   // disco cheio: sem legenda, sem aviso falso
     tela.post {
         if (isDestroyed || chave != k || legendaArquivo != null) return@post
         legendaArquivo = f; legendaTraduzida = false; atrasoLegenda = 0; atrasoManual = false; acertosAuto = 0
@@ -277,7 +273,7 @@ internal fun VodActivity.baixarLegenda(c: LegendaExterna.Candidata) {
         // tradução grava, antes de gravar esta (29/11/2026; antes a tradução podia gravar por cima logo depois).
         val r = LegendaBaixar.baixar(this, k, c) { pararTraducao.set(true); LegendaTraduzida.esquecer(this, k) }
         // O atraso só zera quando a legenda nova chegou (revisor 26/11: um 429 apagava o atraso da que continua tocando).
-        if (r.isSuccess) getSharedPreferences(Prefs.PLAYER, android.content.Context.MODE_PRIVATE).edit().remove("atraso:$k").apply()
+        if (r.isSuccess) VodSettings.clearSubtitleDelay(this, k)
         tela.post {
             if (isDestroyed) return@post
             r.onFailure { avisoBreve((it as? LegendaBaixar.Falha)?.message ?: getString(R.string.legenda_erro)) }
@@ -302,7 +298,7 @@ internal fun VodActivity.escolherAtraso(voltar: (() -> Unit)? = null) {
         atrasoManual = true   // a pessoa escolheu: o acerto automático não mexe mais neste vídeo
         Fundo.rodar {
             val f = LegendaBaixar.ajustar(this, k, ms)
-            getSharedPreferences(Prefs.PLAYER, android.content.Context.MODE_PRIVATE).edit().putLong("atraso:$k", ms).apply()
+            VodSettings.setSubtitleDelay(this, k, ms)
             tela.post { lembrarSerie { it.copy(atrasoLegendaMs = ms) } }
             tela.post { if (!isDestroyed && f != null) { legendaArquivo = f; atrasoLegenda = ms; recarregarComLegenda() } }
         }
@@ -365,11 +361,49 @@ internal fun VodActivity.escolherTamanhoLegenda(voltar: (() -> Unit)? = null) {
     Estilo.lista(this, getString(R.string.vod_legenda_tamanho_titulo), resources.getStringArray(R.array.vod_legenda_tamanhos).toList(),
         listOf(atual), aoVoltar = voltar) { i ->
         tamLegendaSp = t[i]; legenda.textSize = t[i].toFloat(); legenda2.textSize = t[i].toFloat(); assAjustes.escala(FimDoVideo.escalaAss(t[i]))
-        getSharedPreferences(Prefs.PLAYER, android.content.Context.MODE_PRIVATE).edit().putInt("legenda_sp", t[i]).apply()
+        VodSettings.setSubtitleSizeSp(this, t[i])
     }
 }
 
 internal fun VodActivity.escolherImagem(voltar: (() -> Unit)? = null) = PlayerImagem.escolher(this, modoImagem, voltar) { m ->
     modoImagem = m
     tamanhoVideo?.let { t -> PlayerImagem.aplicar(areaVideo(), modoImagem, t.width, t.height, t.pixelWidthHeightRatio) }
+}
+
+// ---------------------------------------------------------------- ideia 24: os vigias da pílula (eram vals do VodActivity)
+
+internal fun VodActivity.vigiaDaAbertura(): Runnable = object : Runnable {
+    override fun run() {
+        val p = player ?: return
+        val pos = p.currentPosition
+        val dur = p.duration.takeIf { it != C.TIME_UNSET } ?: 0L
+        val creditos = if (proximoContagem >= 0 && !desligarAoFim) EpisodeSegments.inicioCreditos(creditosBanco, capitulos, dur) else null
+        if (EpisodeSegments.mostrarProximo(creditos, pos, dur)) {
+            if (!proximoDispensado && !pilulaProximo) mostrarProximo()
+        } else {
+            if (pilulaProximo) esconderPilula()
+            proximoDispensado = false   // saiu dos créditos (voltou no filme): pode oferecer de novo
+            val m = if (serie || aberturaDoArquivo) EpisodeSegments.pularAgora(resumo, abertura, pos) else null
+            if (m == null) { avisouPulo = false; avisadoTrecho = -1L; if (pularPara >= 0) esconderPilula() }
+            else if (avisadoTrecho != m.fim) {
+                // uma vez por trecho: some depois de 8 s e só volta quando entrar em outro trecho
+                avisouPulo = true; avisadoTrecho = m.fim; pularPara = m.fim
+                pilulaPular.text = getString(if (m === resumo) R.string.seg_pular_resumo else R.string.abertura_pular)
+                pilulaPular.visibility = View.VISIBLE
+                tela.removeCallbacks(esconderPilulaDepois); tela.postDelayed(esconderPilulaDepois, AberturaSerie.AVISO_MS)
+            }
+        }
+        tela.postDelayed(this, 500)
+    }
+}
+
+internal fun VodActivity.contagemDoProximo(): Runnable = object : Runnable {
+    override fun run() {
+        if (!pilulaProximo || proximoResta <= 0) return
+        if (player?.isPlaying != true) { tela.postDelayed(this, 1_000); return }   // pausado: a contagem espera
+        proximoResta--
+        if (proximoResta <= 0) { terminar(proximoJa = true); return }
+        pintarProximo()
+        tela.postDelayed(this, 1_000)
+    }
 }

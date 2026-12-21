@@ -17,6 +17,11 @@ name: Play test
 
 on:
   workflow_dispatch:
+    inputs:
+      reserva:
+        description: 'Versão RESERVA da Play (-PplayReserva: sem as listas de TV do usuário), para conferir antes de precisar dela'
+        type: boolean
+        default: false
   # PR que mexe neste workflow ou no que só a variante Play usa: compila (sem chave, sem publicar) para ver se ela
   # ainda monta. O CI de sempre nunca compila com -Pplay.
   pull_request:
@@ -42,11 +47,11 @@ jobs:
       tem_chave: ${{ steps.chave.outputs.tem_chave }}
       commit: ${{ steps.info.outputs.commit }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
 
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
         with:
           distribution: temurin
           java-version: '21'
@@ -57,12 +62,12 @@ jobs:
           yes | "$SDKM" --licenses > /dev/null || true
           "$SDKM" "platforms;android-36" "platforms;android-37.0" "build-tools;36.0.0"
 
-      - uses: actions/setup-go@v7
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
           go-version-file: tunel/go.mod
           cache-dependency-path: tunel/go.sum
 
-      - uses: gradle/actions/setup-gradle@v6
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6
 
       - name: Chave de assinatura
         id: chave
@@ -91,7 +96,8 @@ jobs:
           gradlew=./gradlew; [ -f scripts/gradle-retry.sh ] && gradlew="bash scripts/gradle-retry.sh"
           CODIGO=$(( ($(date +%s) * 1000 - 1767225600000) / 60000 ))
           echo "VERSION_CODE=$CODIGO" >> "$GITHUB_ENV"
-          $gradlew :app:assembleRelease -Pplay -PplayTest -PversionCode=$CODIGO --no-daemon --stacktrace
+          RESERVA=""; [ "${{ inputs.reserva }}" = "true" ] && RESERVA="-PplayReserva"
+          $gradlew :app:assembleRelease -Pplay -PplayTest $RESERVA -PversionCode=$CODIGO --no-daemon --stacktrace
           mkdir -p publicar
           cp app/build/outputs/apk/release/app-armeabi-v7a-release.apk publicar/sofaly-play-test.apk
           cp app/build/outputs/apk/release/app-arm64-v8a-release.apk publicar/sofaly-play-test-arm64.apk
@@ -114,7 +120,7 @@ jobs:
           echo "codigo=$VERSION_CODE" >> "$GITHUB_OUTPUT"
           echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: play-test-${{ steps.info.outputs.codigo }}
           path: publicar/
@@ -129,7 +135,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: play-test-${{ needs.build.outputs.codigo }}
 
@@ -139,8 +145,10 @@ jobs:
           DESTINO: ${{ vars.REPO_PUBLICO || github.repository }}
           V: ${{ needs.build.outputs.codigo }}
           COMMIT: ${{ needs.build.outputs.commit }}
+          RESERVA: ${{ inputs.reserva }}
         run: |
           TAG="play-test-$V"
+          SUFIXO=""; [ "$RESERVA" = "true" ] && SUFIXO=" reserva"
           # Tag nunca "v<número>": essa é a das TVs (Atualizador.kt). Conferido de novo aqui por segurança.
           if printf '%s' "$TAG" | grep -Eq '^v'; then echo "::error::tag $TAG pareceria um Release das TVs"; exit 1; fi
           if [ "$DESTINO" = "$GITHUB_REPOSITORY" ]; then ALVO_TAG="--target $COMMIT"; else ALVO_TAG=""; fi
@@ -148,7 +156,7 @@ jobs:
           gh release create "$TAG" --prerelease --latest=false \
             sofaly-play-test.apk sofaly-play-test.apk.sha256 \
             sofaly-play-test-arm64.apk sofaly-play-test-arm64.apk.sha256 \
-            --repo "$DESTINO" --title "Play test (build $V)" --notes-file notas.md $ALVO_TAG
+            --repo "$DESTINO" --title "Play test$SUFIXO (build $V)" --notes-file notas.md $ALVO_TAG
           # Só as 2 cópias mais novas ficam: o canal de teste das TVs lê só as 15 primeiras da lista de Releases
           # (CanalAtualizacao.POR_PAGINA), e cópias de conferência acumuladas empurrariam os v<número> para fora dela.
           gh api "repos/$DESTINO/releases?per_page=100" --jq '.[] | select(.tag_name | startswith("play-test-")) | .tag_name' \

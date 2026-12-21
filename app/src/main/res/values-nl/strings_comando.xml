@@ -20,7 +20,7 @@
     <string name="cc_tela_previsao">de weersverwachting</string>
     <string name="cc_tela_agenda">de agenda</string>
     <string name="cc_tela_despertador">de wekkers</string>
-    <string name="cc_tela_configuracoes">de launcher-instellingen</string>
+    <string name="cc_tela_configuracoes">Sofaly-instellingen</string>
     <string name="cc_tela_inicio">het startscherm</string>
     <string name="cc_confirme_na_tv">%1$s: bevestig met OK op de tv</string>
     <string name="cc_nao_fiz">%1$s: niet gedaan (%2$s)</string>

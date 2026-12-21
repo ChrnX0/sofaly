@@ -16,6 +16,14 @@
     <string name="cruz_jogo">Peli</string>
     <string name="cruz_icones">Aloitusnäytön kuvakkeet</string>
     <string name="cruz_icones_det">Luokkien ja kohteiden kuvakkeiden piirustustyyli</string>
+    <string name="cruz_cores">Kuvakkeiden värit</string>
+    <string name="cruz_cores_det">Jokainen maailma omalla värillään tai yksi väri kaikelle</string>
+    <string name="cruz_cores_sofaly">Sofalyn värit</string>
+    <string name="cruz_cor_ambar">Meripihka</string>
+    <string name="cruz_cor_turquesa">Turkoosi</string>
+    <string name="cruz_cor_violeta">Violetti</string>
+    <string name="cruz_cor_verde">Vihreä</string>
+    <string name="cruz_cor_gelo">Jää</string>
     <string name="cruz_objeto">Esine</string>
     <string name="cruz_simbolo">Symboli</string>
     <string name="cruz_duotom">Kaksisävy</string>
@@ -31,7 +39,6 @@
     <string name="cruz_soltar">Irrota ylhäältä</string>
     <string name="cruz_tocando">Toistetaan: %1$s</string>
     <string name="cruz_precisa_internet">Vaatii internetin</string>
-    <string name="cruz_ambiente">Näytönsäästäjä</string>
     <string name="cruz_paralaxe">Liikkuva kuva</string>
     <string name="cruz_paralaxe_det">Kuva liukuu hieman liikkuessasi</string>
     <string name="cruz_paralaxe_so_tema">Vain taustalla ”%1$s”</string>
@@ -87,4 +94,11 @@
     <string name="cruz_icone_seguir">Seuraa sarjaa (%1$s)</string>
     <string name="cruz_icone_de">Kuvake: %1$s</string>
     <string name="strip_selo_ao_vivo">SUORA</string>
+    <string name="cruz_paraver">Katsottavaa</string>
+    <string name="cruz_paraver_n">%1$d katsottavaa</string>
+    <string name="cruz_paraver_cfg">Katselulistan kortti</string>
+    <string name="cruz_paraver_cfg_det">Näyttää viimeisimmän katselulistalle tallentamasi nimikkeen Katso-osiossa</string>
+    <string name="cruz_outros_cfg">Jatka muista sovelluksista</string>
+    <string name="cruz_outros_cfg_det">Näyttää Katso-osiossa muissa sovelluksissa kesken jääneet</string>
+    <string name="ra_zapear">Asema: %1$s</string>
 </resources>

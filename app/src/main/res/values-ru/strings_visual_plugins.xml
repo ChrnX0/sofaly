@@ -17,7 +17,7 @@
     <string name="wp_sem_cert">Не удалось прочитать подпись этого плагина.</string>
     <string name="wp_nenhum_fundo">Плагинов фона пока нет. Ниже — где их взять.</string>
     <string name="wp_nenhum_icone">Наборов значков пока нет. Ниже — где их взять.</string>
-    <string name="wp_icones_det">Остаётся замороженным: лаунчер хранит копию нужных значков.</string>
+    <string name="wp_icones_det">Остаётся замороженным: Sofaly хранит копию нужных значков.</string>
     <string name="wp_usar_icones">Использовать</string>
     <string name="wp_instalado">Установлено</string>
     <string name="wp_instalar">Установить</string>

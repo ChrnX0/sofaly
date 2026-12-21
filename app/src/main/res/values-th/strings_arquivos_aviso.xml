@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso antes da tela do Android "acesso a todos os arquivos" (só na Play): ArquivosAvisoActivity. -->
+<resources>
+    <string name="arq_aviso_titulo">อนุญาตให้ Sofaly จัดการไฟล์ทั้งหมดหรือไม่</string>
+    <string name="arq_aviso_texto">ตัวจัดการไฟล์ การสำรองข้อมูล และไดรฟ์ USB ของ Sofaly ต้องเข้าถึงไฟล์ทั้งหมดบนทีวีเครื่องนี้และไดรฟ์ USB ของคุณ Sofaly ใช้เฉพาะเมื่อคุณสั่งเท่านั้น: แสดง เปิด คัดลอก ย้าย หรือลบไฟล์ที่คุณเลือก บันทึกและกู้คืนข้อมูลสำรองของคุณ (รวมถึงลง USB) และอ่านวิดีโอกับไฟล์เกมของคุณเองจากที่เก็บข้อมูล คุณปิดได้ทุกเมื่อในการเข้าถึงพิเศษของ Android</string>
+    <string name="arq_aviso_onde">ในหน้าจอถัดไป ให้เปิดสวิตช์ของ Sofaly</string>
+</resources>

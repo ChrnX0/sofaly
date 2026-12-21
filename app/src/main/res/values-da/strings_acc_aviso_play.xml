@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso da Acessibilidade na Play: só a pessoa pede captura, leitura e toque (a IA conectada não usa o serviço, PlayPolicy.aiMayUseAccessibility). -->
+<resources>
+    <string name="acc_aviso_texto_play">Sofaly beder tilgængelighedstjenesten om at: se fjernbetjeningens taster, så HOME åbner Sofaly; se hvilken app der er forrest (kun navnet), til PIN-låse, sengetid og børnegrænser; gå til startskærmen eller tilbage og låse skærmen. Kun når du beder om det: skærmbillede, læse skærmtekst, trykke og skrive. Læser også parringskoden ved parring uden pc. Gemmer eller sender ikke dine tastetryk. Kan slås fra når som helst i tilgængelighedsindstillingerne.</string>
+</resources>

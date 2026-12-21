@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vod_vazio_servidor_fora">목록의 서버가 응답하지 않아 아직 표시할 내용이 없습니다. 주소를 변경하거나 나중에 다시 시도하세요.</string>
+</resources>

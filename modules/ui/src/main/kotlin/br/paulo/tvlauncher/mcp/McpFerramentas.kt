@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.mcp
 
+import br.paulo.tvlauncher.ErroMotivo
 import android.content.Context
 import android.media.AudioManager
 import android.os.PowerManager
@@ -20,6 +21,8 @@ import br.paulo.tvlauncher.observer.ObserverStore
 import br.paulo.tvlauncher.panel.PainelArmazem
 import br.paulo.tvlauncher.privilege.Confirmacoes
 import br.paulo.tvlauncher.privilege.SaudeAcesso
+import br.paulo.tvlauncher.privilege.TestMute
+import br.paulo.tvlauncher.privilege.TestMuteMark
 import br.paulo.tvlauncher.txt
 import org.json.JSONArray
 import org.json.JSONObject
@@ -62,7 +65,13 @@ class McpFerramentas(ctx: Context) : McpProtocolo.Ferramentas, McpProtocolo.ComC
         "agenda_hoje" -> Agenda.resumoHoje(app) ?: "nada na agenda hoje (ou a agenda não está ligada)"
         "pedir_acoes" -> pedir(argumentos).toString()
         "executar_shell" -> shell(argumentos)
-        "ver_pedido" -> (PedidoIa.estado(argumentos.optString("id")) ?: throw McpProtocolo.ErroFerramenta("pedido não encontrado (só os 5 últimos ficam)")).json().toString()
+        "ver_pedido" -> verPedido(argumentos).toString()
+        // Mudo de teste com prazo (TestMute, 11/12/2026): o mesmo do `EXTRAS test_mute`, que o adb recusa com o shell
+        // emprestado ligado (um app emprestado chega ao receptor como adb). Aqui só entra quem tem o OAuth do MCP.
+        "test_mute" -> {
+            if (argumentos.has("minutos")) TestMuteMark.set(app, argumentos.optInt("minutos", 0).coerceIn(0, TestMute.MAX_MINUTES))
+            TestMuteMark.describe(app)
+        }
         else -> if (McpPoder.conhece(nome)) McpPoder.chamar(app, nome, argumentos)
             else if (McpPoder2.conhece(nome)) McpPoder2.chamar(app, nome, argumentos)
             else if (McpIdeias.conhece(nome)) McpIdeias.chamar(app, nome, argumentos)
@@ -117,7 +126,7 @@ class McpFerramentas(ctx: Context) : McpProtocolo.Ferramentas, McpProtocolo.ComC
 
     private fun aparelhos(): JSONObject {
         val l = try { UnifiCliente.ler(app) } catch (e: Exception) {
-            throw McpProtocolo.ErroFerramenta("roteador não respondeu (ou não está configurado no painel): ${e.javaClass.simpleName}")
+            throw McpProtocolo.ErroFerramenta("roteador não respondeu (ou não está configurado no painel): ${ErroMotivo.fraseEmPt(e)}")
         }
         val lista = JSONArray()
         for (a in l.aparelhos) lista.put(JSONObject().put("nome", a.nome).put("ip", a.ip ?: JSONObject.NULL)
@@ -154,17 +163,33 @@ class McpFerramentas(ctx: Context) : McpProtocolo.Ferramentas, McpProtocolo.ComC
         val motivo = a.optString("motivo").ifBlank { "pedido do Claude" }
         val p = PedidoIa.propor(app, motivo, "mcp", JSONObject().put("acoes", acoes).put("resposta", "").toString())
         if (p.situacao == PedidoIa.Situacao.ERRO) throw McpProtocolo.ErroFerramenta(p.mensagem)
-        return p.json().put("dica", "a TV mostra o pedido; chame ver_pedido com este id em alguns segundos")
+        return p.json().put("dica", "chame ver_pedido com este id e esperar_s (até ${ESPERA_MAX_S}) para receber o resultado")
+    }
+
+    /**
+     * O resultado de um pedido. Com esperar_s, segura a resposta até o pedido sair de "conferindo"/"esperando o OK" (ou
+     * o tempo acabar), para a IA não gastar chamadas perguntando de novo. Até [ESPERA_MAX_S] s: o túnel corta a resposta
+     * em 60 s, e cada espera ocupa uma das 4 threads do servidor.
+     */
+    private fun verPedido(a: JSONObject): JSONObject {
+        val p = PedidoIa.estado(a.optString("id")) ?: throw McpProtocolo.ErroFerramenta("pedido não encontrado (só os 5 últimos ficam)")
+        val ate = System.currentTimeMillis() + a.optInt("esperar_s", 0).coerceIn(0, ESPERA_MAX_S) * 1000L
+        while ((p.situacao == PedidoIa.Situacao.PENSANDO || p.situacao == PedidoIa.Situacao.ESPERANDO) && System.currentTimeMillis() < ate)
+            Thread.sleep(500)
+        return p.json()
     }
 
     companion object {
+        /** Espera máxima do ver_pedido (o túnel corta em 60 s). */
+        const val ESPERA_MAX_S = 25
+
         /** Todas as ferramentas, antes do filtro da Play (o McpToolsGoldenTest confere nomes, textos e esquemas). */
         fun allTools(): List<JSONObject> = mutableListOf<JSONObject>().apply {   // + ferramentas das ideias grandes (McpExtras.kt)
             for (i in 0 until LISTA.length()) add(LISTA.getJSONObject(i)); addAll(McpExtras.LISTA); addAll(McpPoder.LISTA); addAll(McpPoder2.LISTA); addAll(McpIdeias.LISTA); addAll(McpDiario.LISTA); addAll(McpCompanion.LISTA)
         }
 
         private fun ferramenta(nome: String, descricao: String, props: JSONObject = JSONObject(), obrigatorios: List<String> = emptyList()) =
-            McpSchema.tool(nome, descricao, props, obrigatorios, readOnly = nome != "pedir_acoes" && nome != "executar_shell",
+            McpSchema.tool(nome, descricao, props, obrigatorios, readOnly = nome !in setOf("pedir_acoes", "executar_shell", "test_mute"),
                 destructive = if (nome == "executar_shell") true else null)
 
         val LISTA: JSONArray = JSONArray()
@@ -172,9 +197,11 @@ class McpFerramentas(ctx: Context) : McpProtocolo.Ferramentas, McpProtocolo.ComC
             .put(ferramenta("clima", "Temperatura, chuva e umidade que a tela inicial mostrou por último."))
             .put(ferramenta("diagnostico_rede", "Wi-Fi, internet, DNS e VPN da TV agora, com um veredito e a resposta em uma frase (causa provável)."))
             .put(ferramenta("historico_rede", "Histórico de rede da TV (quedas, latência, DNS, sinal) nas últimas N horas.",
-                JSONObject().put("horas", JSONObject().put("type", "integer").put("minimum", 1).put("maximum", 168))))
+                JSONObject().put("horas", JSONObject().put("type", "integer").put("minimum", 1).put("maximum", 168)
+                    .put("description", "quantas horas para trás (padrão 24)"))))
             .put(ferramenta("observer", "O Observador da TV: últimas leituras (memória, aperto de memória, internet, latência, Wi-Fi, quadros lentos da tela inicial, disco), o que ele julga fora do normal agora e por quê, recados na fila, o registro do que apareceu e voltou ao normal (mais novo primeiro), o relatório da manhã, o inventário de pacotes contra as fichas, as provas de congelamento e os apps congelados sob demanda (on_demand). Age numa coisa só: desfaz sozinho um congelamento que fez parar algo que funcionava (voz, loja, Configurações, Cast).",
-                JSONObject().put("lines", JSONObject().put("type", "integer").put("minimum", 1).put("maximum", 300))))
+                JSONObject().put("lines", JSONObject().put("type", "integer").put("minimum", 1).put("maximum", 300)
+                    .put("description", "quantas linhas do registro, das mais novas (padrão 30)"))))
             .put(ferramenta("aparelhos_rede", "Aparelhos conectados no roteador UniFi da casa (nome, IP, MAC, tipo)."))
             .put(ferramenta("aparelhos_tailscale", "Aparelhos da conta Tailscale do dono (nome, sistema, online). Só com a opção Rede Tailscale ligada na TV."))
             .put(ferramenta("apps", "Apps que a tela inicial mostra (pacote -> nome). Só estes podem ser abertos."))
@@ -206,7 +233,17 @@ class McpFerramentas(ctx: Context) : McpProtocolo.Ferramentas, McpProtocolo.ComC
                     .put("comando", JSONObject().put("type", "string").put("description", "linha de comando, ex.: dumpsys battery"))
                     .put("tempo_s", JSONObject().put("type", "integer").put("minimum", 1).put("maximum", 40).put("description", "limite em segundos (padrão 20)")),
                 listOf("comando")))
-            .put(ferramenta("ver_pedido", "Situação de um pedido feito com pedir_acoes.",
-                JSONObject().put("id", JSONObject().put("type", "string")), listOf("id")))
+            .put(ferramenta("test_mute", "Marca de mudo de teste com prazo: enquanto vale, a autocura da TV não devolve o som " +
+                    "(PLAY_AUDIO) ao launcher, para um teste noturno silenciado com appops. Só a marca: o mudo em si continua sendo o " +
+                    "appops do teste. Vencida, a autocura volta a valer. Sem minutos, só lê a marca.",
+                JSONObject().put("minutos", JSONObject().put("type", "integer").put("minimum", 0).put("maximum", TestMute.MAX_MINUTES)
+                    .put("description", "prazo em minutos a partir de agora (0 tira a marca)"))))
+            .put(ferramenta("ver_pedido", "Situação de um pedido feito com pedir_acoes: situacao (pensando, esperando, feito, " +
+                    "cancelado, expirado, nada, erro), as ações entendidas, as recusadas e a mensagem (inclui a resposta de o_que_passa). " +
+                    "Com esperar_s, a resposta só volta quando o pedido terminar ou o tempo acabar; sem ele, volta na hora. " +
+                    "Só os 5 últimos pedidos ficam guardados.",
+                JSONObject().put("id", JSONObject().put("type", "string").put("description", "o id que pedir_acoes devolveu"))
+                    .put("esperar_s", JSONObject().put("type", "integer").put("minimum", 0).put("maximum", ESPERA_MAX_S)
+                        .put("description", "segundos para esperar o fim do pedido (padrão 0)")), listOf("id")))
     }
 }

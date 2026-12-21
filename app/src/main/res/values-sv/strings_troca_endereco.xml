@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cl_trocar_endereco">Ändra serveradress</string>
+    <string name="cl_trocar_endereco_det">Favoriter, Fortsätt titta och ordning behålls. Användarnamn och lösenord är oförändrade.</string>
+    <string name="cl_trocar_endereco_titulo">Ny adress för ”%1$s”</string>
+    <string name="cl_trocar_endereco_ok">Ändra</string>
+    <string name="cl_trocar_endereco_erro">Adressen ändrades inte: %1$s</string>
+</resources>

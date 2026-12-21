@@ -75,6 +75,13 @@
     <string name="elv_aj_kw_voz">พูด,เสียงพูด,เสียง,อ่านออกเสียง,ผู้บรรยาย,โปรแกรมอ่านหน้าจอ,talkback,การช่วยเหลือพิเศษ</string>
     <string name="elv_aj_kw_placar">สกอร์,ผลการแข่งขัน,ฟุตบอล,กีฬา,การแข่งขัน,ลีก</string>
     <string name="elv_aj_kw_botoes">ปุ่มแอป,ทางลัด,ปุ่ม,ปุ่มลัด,กำหนดปุ่มใหม่</string>
+    <string name="elv_aj_kw_problema">ปัญหา,เสีย,ข้อผิดพลาด,บั๊ก,ใช้งานไม่ได้,ค้าง,ช้า,เน็ตช้า,ฝ่ายสนับสนุน,ร้องเรียน</string>
+    <string name="elv_aj_kw_automacao">ระบบอัตโนมัติ,อัตโนมัติ,กิจวัตร,ตั้งเวลา,กำหนดเวลา</string>
+    <string name="elv_aj_kw_ia">เอไอ,ปัญญาประดิษฐ์,ผู้ช่วย,แชทบอท,claude,chatgpt,gemini,mcp,ai</string>
+    <string name="elv_aj_kw_espaco">พื้นที่,ที่เก็บข้อมูล,หน่วยความจำเต็ม,เต็ม,usb,ไดรฟ์ภายนอก</string>
+    <string name="elv_aj_kw_privacidade">ความเป็นส่วนตัว,ข้อมูล,ข้อมูลส่วนตัว,ลืม,ลบข้อมูลของฉัน,ความทรงจำ</string>
+    <string name="elv_aj_kw_cuidar">sos,ฉุกเฉิน,ยา,ผู้สูงอายุ,ยาย,ย่า,ตา,ปู่,ผู้ดูแล</string>
+    <string name="elv_aj_kw_imagem">สี,ความสว่าง,คอนทราสต์,ความคมชัด,คุณภาพภาพ</string>
     <!-- 2.3 falhas em uma frase -->
     <string name="elv_f_titulo">ต้องดูแล</string>
     <string name="elv_f_canal_caiu_frase">ช่องนี้ไม่มีสัญญาณในตอนนี้</string>

@@ -33,8 +33,9 @@ class PlayGates2Test {
 
     @Test fun atalhosDeVozDeFilmesESeriesSaemDaPlay() {
         val m = File("src/play/AndroidManifest.xml").readText()
+        // Play completa (07/12/2026): os atalhos de voz ficam na Play, atrás da regra (listas só depois dos termos).
         for (a in listOf(".VozFilmes", ".VozSeries"))
-            assertTrue(a, Regex("""<activity-alias android:name="${Regex.escape(a)}"\s+tools:node="remove"""").containsMatchIn(m))
+            assertFalse(a, Regex("""<activity-alias android:name="${Regex.escape(a)}"\s+tools:node="remove"""").containsMatchIn(m))
         val voz = fonte("AtalhoVozActivity.kt")
         assertTrue(voz.contains("PlayPolicy.allowed(PlayPolicy.Power.LIVE_TV_LISTS, BuildConfig.PLAY)"))
         assertTrue(voz.contains("AtalhosVoz.Destino.FILMES -> if (temCatalogo())"))
@@ -52,6 +53,13 @@ class PlayGates2Test {
         }
     }
 
+    @Test fun acessoATodosOsArquivosFicaNaPlayDeclarado() {
+        val play = File("src/play/AndroidManifest.xml").readText()
+        val main = File("src/main/AndroidManifest.xml").readText()
+        assertTrue(main.contains("android.permission.MANAGE_EXTERNAL_STORAGE"))
+        assertFalse(Regex("""<uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"\s+tools:node="remove"""").containsMatchIn(play))
+    }
+
     @Test fun chaveDoShellPeloClaudeSomeNaPlay() {
         // Na Play a ferramenta executar_shell não existe: a linha das Configurações seria uma chave que não liga nada.
         assertFalse(PlayPolicy.mcpToolAllowed("executar_shell", play = true))
@@ -62,7 +70,7 @@ class PlayGates2Test {
     }
 
     @Test fun catalogoVazioNaPlayNaoMandaAdicionarLista() {
-        val f = fonte("ColunaCategorias.kt")
+        val f = fonte("CatalogEmptyState.kt")
         val corpo = f.substringAfter("fun vazioDoCatalogo(").substringBefore("\n}")
         val gate = corpo.indexOf("if (!PlayPolicy.allowed(PlayPolicy.Power.LIVE_TV_LISTS, BuildConfig.PLAY))")
         assertTrue(gate >= 0)
@@ -76,7 +84,7 @@ class PlayGates2Test {
     // ---------------------------------------------------------------- 3. link da Rede: sem lista M3U na Play
 
     @Test fun linkDaRedeNaPlayNaoViraListaM3u() {
-        assertFalse(FontesMidia.listasPermitidas(play = true))
+        assertTrue(FontesMidia.listasPermitidas(play = true))    // Play completa (07/12/2026): listas só depois dos termos
         assertTrue(FontesMidia.listasPermitidas(play = false))   // Sala e site: como sempre
         // A detecção continua a mesma; quem decide é a regra (o formulário recusa e o listarLink não abre a lista).
         val lista = "#EXTM3U\n#EXTINF:-1,Canal 1\nhttp://x/1.ts\n#EXTINF:-1,Canal 2\nhttp://x/2.ts\n"
@@ -100,9 +108,9 @@ class PlayGates2Test {
     @Test fun parentalSoEscolheCanaisComContasDeTv() {
         val f = fonte("ConfigParentalTab.kt")
         assertTrue(f.contains("val temCanais = PlayPolicy.allowed(PlayPolicy.Power.LIVE_TV_LISTS, BuildConfig.PLAY)"))
-        assertTrue(f.contains("if (temCanais) c.addView(linha(getString(R.string.cl_escolher_bloqueados)"))
+        assertTrue(f.contains("if (temCanais) c.addView(linhaCelular(getString(R.string.cl_escolher_bloqueados)"))
         assertTrue(f.contains("if (temCanais && !r.vazio)"))
-        assertTrue(f.contains("if (temCanais) c.addView(linha(getString(R.string.cfg_infantil_escolher)"))
+        assertTrue(f.contains("if (temCanais) c.addView(linhaCelular(getString(R.string.cfg_infantil_escolher)"))
     }
 
     // ---------------------------------------------------------------- 5. ajuda: sem o assunto "tv" na Play
@@ -110,10 +118,10 @@ class PlayGates2Test {
     @Test fun ajudaDaPlaySemTvAoVivo() {
         assertEquals(Manual.TOPICOS, Manual.topicos(play = false))   // fora da Play: os de sempre, na mesma ordem
         val play = Manual.topicos(play = true)
-        assertFalse("tv" in play)
-        assertEquals(Manual.TOPICOS - "tv", play)
+        assertTrue("tv" in play)                                     // Play completa (07/12/2026): TV ao vivo existe
+        assertEquals(Manual.TOPICOS, play)
         assertEquals("tv", AjudaQr.topicoDaAba(1, play = false))
-        assertEquals("servicos", AjudaQr.topicoDaAba(1, play = true))
+        assertEquals("tv", AjudaQr.topicoDaAba(1, play = true))
         assertTrue(AjudaQr.topicoDaAba(1, play = true) in play)
         for (i in 0 until 9) AjudaQr.topicoDaAba(i, play = true)?.let { assertTrue("aba $i: $it", it in play) }
         assertEquals(0, Manual.vizinho(play.size - 1, 1, play.size))
@@ -127,13 +135,17 @@ class PlayGates2Test {
         assertTrue(cfg.contains("Manual.topicos(BuildConfig.PLAY).indexOf(id)"))
         for (f in listOf("AjudaActivity.kt", "BuscaActivity.kt", "ConfigSystemTab.kt", "ConfigLauncherActivity.kt"))
             assertFalse("$f ainda usa Manual.TOPICOS", fonte(f).contains("Manual.TOPICOS"))
-        // "filmes" na Play: sem a conta de IPTV nem lista M3U, em todas as línguas.
+        // Play completa (07/12/2026): a Play tem o player de listas Xtream/M3U da pessoa (LIVE_TV_LISTS), então a ajuda
+        // de filmes, serviços, família e voz na Play diz o mesmo que a de sempre, em todas as línguas.
         assertEquals("aj_filmes_texto_play", Manual.recurso("filmes", Manual.Parte.TEXTO, play = true))
-        for ((pasta, t) in emTodas("aj_filmes_texto_play")) {
-            assertTrue("$pasta sem aj_filmes_texto_play", t.isNotBlank())
-            assertFalse("$pasta: filmes na Play cita IPTV", t.contains("IPTV"))
-            assertFalse("$pasta: filmes na Play cita M3U", t.contains("M3U"))
+        for (id in listOf("filmes", "servicos", "familia", "voz")) {
+            val normal = emTodas("aj_${id}_texto")
+            for ((pasta, t) in emTodas("aj_${id}_texto_play")) {
+                assertTrue("$pasta sem aj_${id}_texto_play", t.isNotBlank())
+                assertEquals("$pasta: aj_${id}_texto_play difere do texto de sempre", normal[pasta], t)
+            }
         }
+        assertTrue("filmes na Play cita a conta IPTV", emTodas("aj_filmes_texto_play")["values"]!!.contains("IPTV"))
     }
 
     // ---------------------------------------------------------------- 6. explicação da aba Conta
@@ -151,7 +163,7 @@ class PlayGates2Test {
     @Test fun canalDeOutraTvRecusadoNaPlay() {
         val canal = JuntoRegras.chave(JuntoRegras.Tipo.CANAL, null, nome = "Globo HD")
         assertEquals(JuntoRegras.Tipo.CANAL, JuntoRegras.tipoDaChave(canal))
-        assertFalse(JuntoRegras.chaveNestaVersao(canal, play = true))
+        assertTrue(JuntoRegras.chaveNestaVersao(canal, play = true))   // Play completa (07/12/2026): canal existe lá
         assertTrue(JuntoRegras.chaveNestaVersao(canal, play = false))
         for (outra in listOf("tmdb:filme:603", "tmdb:serie:1399:s1e3", "arquivo:ferias.mp4"))
             assertTrue(outra, JuntoRegras.chaveNestaVersao(outra, play = true))
@@ -173,18 +185,22 @@ class PlayGates2Test {
 
     // ---------------------------------------------------------------- 9. congelar sob demanda e "congelar de novo"
 
-    @Test fun congelarSobDemandaSoForaDaPlay() {
-        assertFalse(OnDemandTv.available(play = true))
-        assertTrue(OnDemandTv.available(play = false))
+    @Test fun congelarSobDemandaNaPlaySoComoDono() {
+        // Play completa (08/12/2026): congelar volta só como Device Owner (setApplicationHidden); o shell segue barrado.
+        assertFalse(OnDemandTv.available(play = true, owner = false))
+        assertTrue(OnDemandTv.available(play = true, owner = true))
+        assertTrue(OnDemandTv.available(play = false, owner = false))
+        assertFalse(PlayPolicy.allowed(PlayPolicy.Power.FREEZE_APPS, play = true))
+        assertTrue(fonte("Congelar.kt").contains("if (congelar && !PlayPolicy.allowed(PlayPolicy.Power.FREEZE_APPS, BuildConfig.PLAY)) return false"))
         val od = fonte("OnDemandTv.kt").substringAfter("fun mark(").substringBefore("\n    }")
         assertTrue(od.contains("if (!available()) return"))
         assertTrue("a regra vem antes de congelar", od.indexOf("if (!available()) return") < od.indexOf("TvOwner.hide("))
         assertTrue(fonte("AppProfileTv.kt").contains("?.takeIf { OnDemandTv.available() }?.let { tip ->"))
-        val home = fonte("HomeAllApps.kt")
+        val home = fonte("HomeAppFreeze.kt")
         assertTrue(home.contains("getString(R.string.aa_unfreeze_refreeze).takeIf { podeCongelar() }"))
         val recongelar = home.substringAfter("fun MainActivity.recongelarPendentes()").substringBefore("\n}")
         assertTrue(recongelar.indexOf("if (!podeCongelar())") in 0 until recongelar.indexOf("PainelApps.ocultar("))
-        assertTrue(home.contains("OnDemandTv.available() && OnDemandTv.eligible(this, pacote) -> opcoes += Opcao(getString(R.string.home_sob_demanda))"))
-        assertTrue(fonte("JogosActivity.kt").contains("!OnDemandTv.available() || !OnDemandTv.eligible("))
+        assertTrue(fonte("HomeCrossApps.kt").contains("OnDemandTv.available() && OnDemandTv.eligible(this, pacote) -> opcoes += Opcao(getString(R.string.home_sob_demanda))"))
+        assertTrue(fonte("JogosActions.kt").contains("!OnDemandTv.available() || !OnDemandTv.eligible("))
     }
 }

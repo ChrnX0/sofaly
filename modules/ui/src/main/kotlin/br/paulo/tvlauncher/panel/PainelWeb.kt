@@ -1,8 +1,10 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.ErroMotivo
+
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.DeviceName
 import br.paulo.tvlauncher.TvAccessibility
-import br.paulo.tvlauncher.Fundo
 import android.content.Context
 import android.os.Process
 import android.util.Log
@@ -80,7 +82,7 @@ object PainelWeb {
     private const val TEMPO_LEITURA_MS = 15_000
     private const val PRAZO_TLS_MS = 10_000L
 
-    @Volatile private var servidor: ServerSocket? = null
+    @Volatile internal var servidor: ServerSocket? = null
     /** A porta https da rede de casa (PainelTls, 13/11/2026): o mesmo painel, com o certificado que a TV gera. */
     @Volatile internal var servidorTls: ServerSocket? = null
     internal lateinit var app: Context
@@ -236,13 +238,13 @@ object PainelWeb {
                 s.bind(InetSocketAddress(InetAddress.getByAddress(byteArrayOf(0, 0, 0, 0)), Config.PAINEL_PORTA), 16)
             } catch (e: IOException) {
                 Log.w(TAG, "não consegui abrir a porta ${Config.PAINEL_PORTA}: $e")
-                try { s.close() } catch (_: IOException) {}
+                try { s.close() } catch (_: IOException) {}   // limpeza: se já estava fechado/solto, não muda nada
                 synchronized(this) { if (geracao == minha) iniciando = false }
                 return@Thread
             }
             synchronized(this) {
                 // Desligaram (ou religaram) enquanto abria? Então esta porta não vale mais: fecha já.
-                if (geracao != minha || !iniciando) { try { s.close() } catch (_: IOException) {}; return@Thread }
+                if (geracao != minha || !iniciando) { try { s.close() } catch (_: IOException) {}; return@Thread }   // limpeza: se já estava fechado/solto, não muda nada
                 servidor = s
                 iniciando = false
             }
@@ -253,16 +255,16 @@ object PainelWeb {
             aceitar(s, https = false)
             // Saiu do laço: se não foi um parar() (a porta ainda é a atual), limpa para o próximo ajustar() religar.
             synchronized(this) { if (servidor === s) servidor = null }
-            try { s.close() } catch (_: IOException) {}
+            try { s.close() } catch (_: IOException) {}   // limpeza: se já estava fechado/solto, não muda nada
         }, "Painel-aceita").apply { priority = Thread.MIN_PRIORITY; isDaemon = true }.start()
     }
 
     @Synchronized private fun parar() {
         iniciando = false
         geracao++
-        try { servidor?.close() } catch (_: IOException) {}
+        try { servidor?.close() } catch (_: IOException) {}   // limpeza: se já estava fechado/solto, não muda nada
         servidor = null
-        try { servidorTls?.close() } catch (_: IOException) {}
+        try { servidorTls?.close() } catch (_: IOException) {}   // limpeza: se já estava fechado/solto, não muda nada
         servidorTls = null
         sessoes.encerrarTodas()
         PainelVizinhos.desligar()
@@ -271,99 +273,7 @@ object PainelWeb {
         Log.i(TAG, "painel desligado")
     }
 
-    // ---------------------------------------------------------------- https na rede de casa (13/11/2026)
-
-    /**
-     * Abre a porta https ([PainelTls.PORTA]) junto com a http. O certificado é carregado (ou feito, na primeira vez)
-     * numa thread própria: gerar chave leva alguns milissegundos e ler o Keystore também não é coisa da thread da tela.
-     * Sem certificado (Keystore com defeito), o painel segue só em http.
-     */
-    private fun iniciarTls(minha: Int) {
-        Fundo.rodar("Painel-https") {
-            // O IP entra no certificado: espera a rede aparecer (até ~5 min) se o painel ligou antes do Wi-Fi.
-            var rede = redes().entries.minByOrNull { it.key }
-            var tentativas = 0
-            while (rede == null && tentativas++ < 10) {
-                try { Thread.sleep(30_000) } catch (_: InterruptedException) { return@rodar }
-                if (geracao != minha) return@rodar
-                HomeLan.forget()
-                rede = redes().entries.minByOrNull { it.key }
-            }
-            val e = PainelTls.garantir(app, rede?.key, rede?.value ?: 24) ?: return@rodar
-            cuidarCertificadoPublico(minha)
-            abrirTls(minha, e)
-        }
-    }
-
-    /**
-     * Item 26 (opção A): pede e renova o certificado público `*.<id>.lan.sofaly.tv` enquanto o painel está ligado,
-     * agora e a cada [PublicCertificate.CICLO_MS]. Laço sem fim, por isso Thread própria (regra do Fundo). O certificado
-     * novo vale no próximo aperto de mão: a porta não precisa reabrir.
-     */
-    private fun cuidarCertificadoPublico(minha: Int) {
-        Thread({
-            while (geracao == minha) {
-                runCatching { PublicCertificate.cuidar(app) }.onFailure { Log.w(TAG, "certificado público: $it") }
-                try { Thread.sleep(PublicCertificate.CICLO_MS) } catch (_: InterruptedException) { return@Thread }
-            }
-        }, "Painel-cert-publico").apply { priority = Thread.MIN_PRIORITY; isDaemon = true }.start()
-    }
-
-    /** Abre a porta https com este certificado e fica no accept() até parar() ou uma renovação fechar a porta. */
-    internal fun abrirTls(minha: Int, e: CertificadoX509.Emissao) {
-        var s: javax.net.ssl.SSLServerSocket? = null
-        for (vez in 1..3) {   // logo depois de renovar, a porta velha pode demorar um instante para soltar
-            val novo = PainelTls.contexto(app, e).serverSocketFactory.createServerSocket() as javax.net.ssl.SSLServerSocket
-            try {
-                novo.reuseAddress = true
-                novo.enabledProtocols = PainelTls.protocolos(novo.supportedProtocols)
-                novo.bind(InetSocketAddress(InetAddress.getByAddress(byteArrayOf(0, 0, 0, 0)), PainelTls.PORTA), 16)
-                s = novo
-                break
-            } catch (ex: IOException) {
-                try { novo.close() } catch (_: IOException) {}
-                if (vez == 3) { Log.w(TAG, "não consegui abrir a porta https ${PainelTls.PORTA}: $ex"); return }
-                try { Thread.sleep(500) } catch (_: InterruptedException) { return }
-            }
-        }
-        val porta = s ?: return
-        synchronized(this) {
-            if (geracao != minha || servidor == null) { try { porta.close() } catch (_: IOException) {}; return }
-            servidorTls = porta
-        }
-        Log.i(TAG, "painel https ligado na porta ${PainelTls.PORTA}")
-        if (PainelDav.ligado(app)) AnuncioDav.ligar(app)
-        aceitar(porta, https = true)
-        synchronized(this) { if (servidorTls === porta) servidorTls = null }
-        try { porta.close() } catch (_: IOException) {}
-    }
-
-    internal fun ligadoTls(): Boolean = servidorTls?.isClosed == false
-
-    /**
-     * A chave "Unidade de rede" mudou (TV ou painel): liga ou desliga o anúncio na rede. O servidor em si não precisa
-     * de nada: cada pedido confere a chave (PainelDav.ligado).
-     */
-    fun unidadeRedeMudou(ctx: Context) {
-        app = ctx.applicationContext
-        if (ligadoTls() && PainelDav.ligado(app)) AnuncioDav.ligar(app) else AnuncioDav.desligar()
-    }
-
-    /** O endereço da unidade de rede para mostrar na TV e no painel (o nome do certificado), ou null com https fechado. */
-    fun enderecoUnidade(ctx: Context): String? =
-        if (!ligadoTls()) null else "https://${PainelTls.nome(ctx)}:${PainelTls.PORTA}${DavLogica.PREFIXO}/"
-
-    /** Nomes aceitos no Host da porta https: os do certificado e os IPs da TV (sempre com :8444). */
-    private fun nomesTls(): Set<String> = ipsDaRede().let { ips ->
-        PainelTls.nomesNoCertificado() + ips + PublicCertRules.nomes(PublicCertificate.id(app), ips)   // item 26: <ip>.<id>.lan.sofaly.tv
-    }
-
-    /** O Host vale para a porta por onde o pedido chegou? */
-    internal fun hostOk(host: String?, https: Boolean): Boolean =
-        if (https) ChecagensPainel.viaHttps(host, nomesTls(), PainelTls.PORTA)
-        else ChecagensPainel.hostPermitido(host, nomesPermitidos(), Config.PAINEL_PORTA) || ChecagensPainel.viaHttps(host, nomesHttps())
-
-    private fun aceitar(s: ServerSocket, https: Boolean) {
+    internal fun aceitar(s: ServerSocket, https: Boolean) {
         while (!s.isClosed) {
             val c = try { s.accept() } catch (e: IOException) {
                 if (s.isClosed) break   // parar() fechou a porta: fim
@@ -381,7 +291,7 @@ object PainelWeb {
         }
     }
 
-    private fun fechar(c: Socket) = try { c.close() } catch (_: IOException) {}
+    private fun fechar(c: Socket) = try { c.close() } catch (_: IOException) {}   // limpeza: se já estava fechado/solto, não muda nada
 
     // ---------------------------------------------------------------- de onde vem a conexão
 
@@ -396,7 +306,7 @@ object PainelWeb {
     /** A conexão veio da rede de casa, na mesma sub-rede (ver [HomeLan.fromHome]). */
     private fun redeLocal(c: Socket): Boolean = HomeLan.fromHome(c)
 
-    private fun nomesPermitidos(): Set<String> = ipsDaRede() + Config.PAINEL_NOMES + nomesTailscale()
+    internal fun nomesPermitidos(): Set<String> = ipsDaRede() + Config.PAINEL_NOMES + nomesTailscale()
 
     /** Com a "rede Tailscale" ligada, o nome completo (…ts.net) também atende em https na porta 8443 (o túnel decifra). */
     internal fun nomesHttps(): Set<String> {
@@ -425,7 +335,7 @@ object PainelWeb {
             while (!fim) {
                 try { Thread.sleep(2_000) } catch (e: InterruptedException) { break }
                 val desde = escrevendoDesde
-                if (desde != 0L && System.currentTimeMillis() - desde > PRAZO_MS) { fechar(c); break }
+                if (desde != 0L && ClockAge.of(desde) > PRAZO_MS) { fechar(c); break }
             }
         }, "painel-vigia-escrita").apply { isDaemon = true; start() }
 
@@ -472,13 +382,16 @@ object PainelWeb {
 
     /** [https]: chegou pela porta https (a conversa TLS acontece aqui, no primeiro read, não na thread do accept). */
     private fun atender(c: Socket, https: Boolean) {
-        val ip = c.inetAddress.hostAddress ?: "?"
+        var ip = c.inetAddress.hostAddress ?: "?"
         try {
             c.soTimeout = TEMPO_LEITURA_MS
             if (c is javax.net.ssl.SSLSocket) apertoDeMao(c)
             val entrada = c.getInputStream().buffered(8192)
             val saida = c.getOutputStream().buffered(16 * 1024)
             val resposta = try {
+                // Quem veio pelo túnel Tailscale: o túnel escreve a origem (PROXY v1) e só vale se a conexão é da própria
+                // TV. O PIN passa a ser contado por aparelho Tailscale (OrigemTunel). Só na porta http.
+                if (!https) OrigemTunel.ler(entrada, ip in ipsDaRede())?.let { ip = it }
                 val req = PainelHttp.lerCabecalhos(entrada, chunkedEm = { https && DavLogica.ehDav(it) && PainelDav.ligado(app) })
                 // A TV como unidade de rede (WebDAV, PainelDav.kt): só na porta https e com a chave ligada. Responde
                 // ela mesma (métodos e corpos próprios do WebDAV) e a conexão fecha no finally.
@@ -519,7 +432,8 @@ object PainelWeb {
                     } catch (e: Exception) {
                         // Erro nosso no meio de uma rota: responde 500 em vez de fechar a conexão calado.
                         Log.w(TAG, "erro em ${req.metodo} ${ChecagensPainel.caminhoParaLog(req.caminho)}: $e")
-                        erro(500, "erro na TV: ${e.javaClass.simpleName}")
+                        br.paulo.tvlauncher.observer.ErrosTratados.anotar("painel ${req.metodo} ${ChecagensPainel.caminhoParaLog(req.caminho)}", e)
+                        erro(500, "erro na TV: ${ErroMotivo.fraseEmPt(e)}")
                     }
                 }
             } catch (e: ErroHttp) {
@@ -655,6 +569,11 @@ object PainelWeb {
         "/sofy.js" to ("sofy.js" to "text/javascript; charset=utf-8"),   // a Sofy desenhada em SVG (20/11/2026)
         "/ideias.js" to ("ideias.js" to "text/javascript; charset=utf-8"),   // ideias de 12/11/2026 (aba Extras)
         "/cuidar.js" to ("cuidar.js" to "text/javascript; charset=utf-8"),   // Cuidar de longe (ideias 77-79)
+        "/rotinas.js" to ("rotinas.js" to "text/javascript; charset=utf-8"),   // Rotinas (horário que liga/abre/desliga)
+        "/alarms.js" to ("alarms.js" to "text/javascript; charset=utf-8"),   // Despertador (alarmes completos do painel)
+        "/remote-keys.js" to ("remote-keys.js" to "text/javascript; charset=utf-8"),   // Botões do controle remoto (remapeamento completo)
+        "/connected-family.js" to ("connected-family.js" to "text/javascript; charset=utf-8"),   // Família conectada (link, vídeos e TVs da família)
+        "/app-choices.js" to ("app-choices.js" to "text/javascript; charset=utf-8"),   // Listas de apps da TV (ocultos, visita, Jogar, hóspede, delegar)
         "/sw.js" to ("sw.js" to "text/javascript; charset=utf-8"),   // avisos no celular (Web Push): o service worker
         // Fonte Manrope (a mesma da TV), só as letras latinas: 12 KB cada (visual de 13/11/2026).
         "/manrope-400.woff2" to ("manrope-400.woff2" to "font/woff2"),

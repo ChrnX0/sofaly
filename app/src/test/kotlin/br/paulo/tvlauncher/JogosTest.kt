@@ -76,4 +76,33 @@ class JogosTest {
         assertEquals("c", Jogos.ultimoUsado(listOf("a", "b", "c"), uso))
         assertNull(Jogos.ultimoUsado(listOf("a"), uso))
     }
+
+    @Test fun jogoEscolhidoSegueInstaladoOuVoltaAoPrimeiro() {
+        assertEquals("b", Jogos.reescolher("b", listOf("a", "b", "c")))
+        // desinstalado: não segue escolhido
+        assertEquals("a", Jogos.reescolher("z", listOf("a", "b")))
+        assertEquals("a", Jogos.reescolher(null, listOf("a", "b")))
+        assertNull(Jogos.reescolher("a", emptyList()))
+    }
+}
+
+class JogosPcEmParaleloTest {
+    @Test fun portasSaoTentadasJuntasEUmaAbertaBasta() {
+        val t0 = System.nanoTime()
+        // 4 portas que levam 300 ms cada: uma de cada vez seriam 1,2 s; juntas, ~0,3 s.
+        val r = Jogos.algumaAbre(Jogos.PORTAS_PC, 3000L) { Thread.sleep(300); it == 3389 }
+        val ms = (System.nanoTime() - t0) / 1_000_000
+        assertTrue(r)
+        assertTrue("levou $ms ms: as portas não foram em paralelo", ms < 900)
+    }
+
+    @Test fun nenhumaAbertaDizNao() {
+        assertFalse(Jogos.algumaAbre(Jogos.PORTAS_PC, 3000L) { false })
+    }
+
+    @Test fun portaMuitoLentaNaoPrendeAPergunta() {
+        val t0 = System.nanoTime()
+        assertFalse(Jogos.algumaAbre(listOf(1), 200L) { Thread.sleep(2000); true })
+        assertTrue((System.nanoTime() - t0) / 1_000_000 < 1500)
+    }
 }

@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.ClockAge
+
 /**
  * A Sofy se acusa (24/11/2026, ideia 38). Por quê: o tempo de abrir os apps ficou vazio nas fichas por dias e ninguém
  * viu; uma peça dela parada parece, por fora, uma casa sem problemas. Para quê: quando uma parte dela não anda, ela
@@ -44,19 +46,19 @@ object SofySelfCheck {
     fun check(p: Pulse): List<Finding> {
         val up = p.now - p.upSince
         val out = ArrayList<Finding>()
-        if (p.interactive && up >= READINGS_LATE_MS && p.now - p.lastReadingAt >= READINGS_LATE_MS)
+        if (p.interactive && up >= READINGS_LATE_MS && ClockAge.of(p.lastReadingAt, p.now) >= READINGS_LATE_MS)
             out += Finding(Defect.NO_READINGS, if (p.lastReadingAt == 0L) "nenhuma leitura de sinal em ${up / 60_000} min de pé"
                 else "última leitura de sinal há ${(p.now - p.lastReadingAt) / 60_000} min (o normal é a cada 5 min)")
-        if (up >= APP_PROFILE_LATE_MS && p.now - p.appsEventsAt >= APP_PROFILE_LATE_MS)
+        if (up >= APP_PROFILE_LATE_MS && ClockAge.of(p.appsEventsAt, p.now) >= APP_PROFILE_LATE_MS)
             out += Finding(Defect.APP_PROFILE_STALE, if (p.appsEventsAt == 0L) "a ficha dos apps nunca leu os eventos de uso"
                 else "a ficha dos apps não lê os eventos de uso há ${(p.now - p.appsEventsAt) / HOUR} h (o normal é a cada 15 min)")
         if (p.startsTries >= STARTS_MIN_TRIES && p.startsAt == 0L)
             out += Finding(Defect.LAUNCH_TIMES_MISSING, "tentou ler o tempo de abrir ${p.startsTries} vezes e nenhum chegou" +
                 if (p.startsLastResult.isNotEmpty()) " (última: ${p.startsLastResult})" else "")
-        if (up >= NIGHT_LATE_MS && p.now - p.lastNightAt >= NIGHT_LATE_MS)
+        if (up >= NIGHT_LATE_MS && ClockAge.of(p.lastNightAt, p.now) >= NIGHT_LATE_MS)
             out += Finding(Defect.NIGHT_MISSING, if (p.lastNightAt == 0L) "nenhuma noite registrada (nem sonda, nem noite pulada)"
                 else "a última noite registrada foi há ${(p.now - p.lastNightAt) / HOUR} h")
-        if (up >= EVENTS_LATE_MS && p.now - p.lastEventAt >= EVENTS_LATE_MS)
+        if (up >= EVENTS_LATE_MS && ClockAge.of(p.lastEventAt, p.now) >= EVENTS_LATE_MS)
             out += Finding(Defect.EVENTS_SILENT, if (p.lastEventAt == 0L) "nenhum evento no barramento desde que ela abriu"
                 else "nenhum evento no barramento há ${(p.now - p.lastEventAt) / HOUR} h")
         return out

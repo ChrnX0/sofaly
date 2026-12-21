@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Os 3 blocos e os 7 grupos das Configurações por tarefa (15/12/2026, ConfigGroups.kt). -->
+<resources>
+    <string name="cfgg_bloco_dia">Καθημερινά</string>
+    <string name="cfgg_bloco_casa">Το σπίτι</string>
+    <string name="cfgg_bloco_manut">Συντήρηση</string>
+    <string name="cfgg_g1">Αρχική οθόνη και εμφάνιση</string>
+    <string name="cfgg_g2">Παρακολούθηση</string>
+    <string name="cfgg_g3">Οικογένεια και επισκέπτες</string>
+    <string name="cfgg_g4">Μέρα, νύχτα και ειδοποιήσεις</string>
+    <string name="cfgg_g5">Σπίτι και κινητό</string>
+    <string name="cfgg_g6">Σύστημα και προχωρημένα</string>
+    <string name="cfgg_g7">Βοήθεια</string>
+    <string name="cfgg_g1_det">Θέμα, φόντο, κάρτες, ήχοι</string>
+    <string name="cfgg_g2_det">Ήχος, υπότιτλοι, TV και ταινίες</string>
+    <string name="cfgg_g3_det">PIN, παιδική λειτουργία, ώρα ύπνου, καλεσμένοι</string>
+    <string name="cfgg_g4_det">Προφύλαξη οθόνης, αυτόματο σβήσιμο, καιρός, κουδούνι</string>
+    <string name="cfgg_g5_det">Σκηνές, τηλεχειριστήριο, δίκτυο, πίνακας, κινητό</string>
+    <string name="cfgg_g6_det">Γλώσσα, αντίγραφο, ενημερώσεις, Επιπλέον</string>
+    <string name="cfgg_g7_det">Οδηγός, διάγνωση, αναφορά προβλήματος</string>
+    <string name="cfgg_cartoes">Κάρτες αρχικής οθόνης · %1$d από %2$d ενεργές</string>
+</resources>

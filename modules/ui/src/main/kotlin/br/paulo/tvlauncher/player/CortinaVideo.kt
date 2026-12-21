@@ -31,7 +31,7 @@ object CortinaVideo {
     /** [linha] = o que vai em cima do título (ex.: "T1 E2"); [titulo] = nome do episódio ou do filme. */
     fun montar(ctx: Context, imagem: String?, linha: String?, titulo: String): View {
         val d = ctx.resources.displayMetrics.density
-        fun dp(v: Int) = (v * d).toInt()
+        fun dp(v: Int) = Estilo.dp(ctx, v)
         val raiz = FrameLayout(ctx).apply {
             setBackgroundColor(Estilo.FUNDO)
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS

@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.listen
 
+import br.paulo.tvlauncher.takeSafe
+import br.paulo.tvlauncher.ClockAge
 import android.app.ActivityManager
 import android.content.Context
 import android.content.Intent
@@ -59,7 +61,7 @@ object OuvirEstado {
         val titulo = o.optString("titulo").trim()
         val pid = o.optInt("pid", 0)
         if (titulo.isEmpty() || pid <= 0) null
-        else Estado(o.optString("tipo", "radio"), o.optString("id"), titulo.take(120), o.optString("detalhe").trim().take(200),
+        else Estado(o.optString("tipo", "radio"), o.optString("id"), titulo.takeSafe(120), o.optString("detalhe").trim().take(200),
             o.optBoolean("tocando"), pid, o.optLong("desde", 0L), o.optLong("ate", 0L))
     }.getOrNull()
 
@@ -70,7 +72,7 @@ object OuvirEstado {
     fun valido(e: Estado?, pidsVivos: Set<Int>, agora: Long): Estado? = when {
         e == null || e.pid !in pidsVivos -> null
         e.desde > agora -> null   // gravado antes de reiniciar a TV (o relógio do boot recomeçou)
-        !e.tocando && e.desde > 0 && agora - e.desde > TocandoAgora.PAUSADA_MAX_MS -> null
+        !e.tocando && e.desde > 0 && ClockAge.of(e.desde, agora) > TocandoAgora.PAUSADA_MAX_MS -> null
         else -> e
     }
 

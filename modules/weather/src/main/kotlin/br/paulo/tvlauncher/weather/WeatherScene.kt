@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.weather
 
+import br.paulo.tvlauncher.ClockAge
+
 /**
  * Cena do tempo para a foto de fundo (plano "Clima", PR 1, 01/12/2026). Só os grupos que mudam a foto: com 3 fotos
  * (Vale, Serra, Noite), mais cenas não mudariam nada na tela. Lógica pura (sem R, sem Views), para que a HOME, o
@@ -48,7 +50,7 @@ fun shouldSwitch(atual: WeatherScene, nova: WeatherScene, desdeMs: Long, agoraMs
     nova == atual -> false
     nova == WeatherScene.UNKNOWN -> false
     atual == WeatherScene.UNKNOWN -> true
-    else -> agoraMs - desdeMs >= WeatherScene.SEGURA_MS
+    else -> ClockAge.elapsed(desdeMs, agoraMs) >= WeatherScene.SEGURA_MS
 }
 
 /**

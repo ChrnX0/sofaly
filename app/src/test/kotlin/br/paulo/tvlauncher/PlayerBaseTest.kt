@@ -83,6 +83,9 @@ class PlayerBaseTest {
         assertEquals("http://servidor.invalid:8080", Xtream.normalizarServidor(" servidor.invalid:8080/ "))
         assertEquals("https://s.invalid", Xtream.normalizarServidor("https://s.invalid/player_api.php?username=a"))
         assertEquals("http://s.invalid/sub", Xtream.normalizarServidor("http://s.invalid/sub/get.php"))
+        // endereço colado com o arquivo em outra caixa (o painel do provedor mostra "Player_Api.php")
+        assertEquals("http://s.invalid:8080", Xtream.normalizarServidor("http://s.invalid:8080/Player_Api.php"))
+        assertEquals("http://s.invalid/sub", Xtream.normalizarServidor("http://s.invalid/sub/GET.PHP?username=a"))
         assertNull(Xtream.normalizarServidor("ftp://s.invalid"))
         assertNull(Xtream.normalizarServidor(""))
         assertNull(Xtream.normalizarServidor("http://"))
@@ -114,6 +117,17 @@ class PlayerBaseTest {
         assertNull(exp("1e20"))                                  // "infinita": sem validade, não estoura
         assertNull(exp("\"99999999999999999999\""))
         assertNull(exp("-5"))
+    }
+
+    @Test fun xtreamSituacaoTrataNullEConexoesGigantes() {
+        val json = """{"user_info":{"auth":1,"status":null,"max_connections":"999999999999","active_cons":"1","allowed_output_formats":[null,"m3u8"]}}"""
+        val s = Xtream.lerSituacao(json)!!
+        assertTrue(s.ativa)
+        assertEquals("", s.status)
+        assertEquals(Int.MAX_VALUE, s.telasMax)
+        assertEquals(1, s.telasEmUso)
+        assertEquals(listOf("m3u8"), s.formatos)
+        assertNull(Xtream.motivoSemSinal(s, 1_800_000_000L))
     }
 
     @Test fun xtreamCanais() {
@@ -157,6 +171,9 @@ class PlayerBaseTest {
         assertEquals(0L, Xmltv.data("19700101000000 +0000"))
         assertEquals(Xmltv.data("20261106010000 +0000"), agora)
         assertEquals(Xmltv.data("20261106010000"), agora)           // sem fuso = UTC
+        assertEquals(Xmltv.data("20261106010000 +0000"), Xmltv.data("20261105220000-0300"))   // fuso sem espaço
+        assertEquals(Xmltv.data("20261106010000 +0000"), Xmltv.data("20261105220000 -03:00"))  // fuso com dois-pontos
+        assertEquals(Xmltv.data("20261106010000 +0000"), Xmltv.data("202611052200 -0300"))     // sem segundos
         assertEquals(951782400000L, Xmltv.data("20000229000000 +0000"))  // ano bissexto
         assertNull(Xmltv.data("2026110522")); assertNull(Xmltv.data("20261305220000")); assertNull(Xmltv.data(null))
     }
@@ -205,5 +222,14 @@ class XtreamExtrasTest {
         val conta = Xtream.Conta("http://e.invalid", "u", "s")
         val c = Xtream.lerCanais("""[{"stream_id":1,"name":"A","added":"1799000000"},{"stream_id":2,"name":"B","added":null},{"stream_id":3,"name":"C","added":1799000001}]""", conta)
         org.junit.Assert.assertEquals(listOf(1_799_000_000L, 0L, 1_799_000_001L), c.map { it.adicionado })
+    }
+
+    @Test fun nullDoServidorNaoViraTextoNoCanal() {
+        val conta = Xtream.Conta("http://e.invalid", "u", "s")
+        val cats = Xtream.lerCategorias("""[{"category_id":"1","category_name":null}]""")
+        org.junit.Assert.assertEquals("", cats.single().nome)
+        val c = Xtream.lerCanais("""[{"stream_id":7,"name":null,"stream_icon":null,"category_id":"1"}]""", conta, cats).single()
+        org.junit.Assert.assertEquals("Canal 1", c.nome)
+        org.junit.Assert.assertEquals("", c.logo)
     }
 }

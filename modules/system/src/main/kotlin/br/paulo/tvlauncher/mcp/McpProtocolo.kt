@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.mcp
 
+import br.paulo.tvlauncher.ErroMotivo
+import br.paulo.tvlauncher.takeSafe
 import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.PlayPolicy
 import org.json.JSONArray
@@ -67,14 +69,14 @@ object McpProtocolo {
                 val args = semNulos(params.optJSONObject("arguments"))
                 val lista = ferramentas.lista()   // monta a lista UMA vez (antes era montada de novo a cada item)
                 val conhecida = (0 until lista.length()).any { lista.getJSONObject(it).optString("name") == nome }
-                if (!conhecida) return erro(id, -32602, "ferramenta desconhecida: ${nome.take(40)}")
+                if (!conhecida) return erro(id, -32602, "ferramenta desconhecida: ${nome.takeSafe(40)}")
                 try {
                     val blocos = (ferramentas as? ComConteudo)?.conteudo(nome, args)
                     ok(id, if (blocos != null) JSONObject().put("content", blocos).put("isError", false) else resultado(ferramentas.chamar(nome, args), false))
                 } catch (e: ErroFerramenta) {
                     ok(id, resultado(e.message ?: "erro", true))
                 } catch (e: Exception) {
-                    ok(id, resultado("erro na TV: ${e.javaClass.simpleName}", true))
+                    ok(id, resultado("erro na TV: ${ErroMotivo.fraseEmPt(e)}", true))
                 }
             }
             "prompts/list" -> ok(id, JSONObject().put("prompts", JSONArray().apply { prompts().forEach { put(it.json()) } }))
@@ -95,7 +97,7 @@ object McpProtocolo {
                 val r = RECURSOS.firstOrNull { it.uri == uri } ?: return erro(id, -32002, "recurso não encontrado")
                 val texto = try { ferramentas.chamar(r.ferramenta, JSONObject(r.argumentos)) } catch (e: ErroFerramenta) {
                     JSONObject().put("erro", e.message).toString()
-                } catch (e: Exception) { return erro(id, -32603, "erro na TV: ${e.javaClass.simpleName}") }
+                } catch (e: Exception) { return erro(id, -32603, "erro na TV: ${ErroMotivo.fraseEmPt(e)}") }
                 ok(id, JSONObject().put("contents", JSONArray().put(JSONObject().put("uri", uri).put("mimeType", "application/json").put("text", texto))))
             }
             else -> erro(id, -32601, "método não suportado: ${metodo.take(40)}")
@@ -155,13 +157,14 @@ object McpProtocolo {
     )
 
     /** O texto que o cliente (Claude, ChatGPT...) lê ao conectar. [acoesPedemOk] = Confirmações, linha "Ações pedidas pela IA" em "Perguntar". */
-    fun instrucoes(acoesPedemOk: Boolean, play: Boolean = BuildConfig.PLAY): String = "Ferramentas da TV da sala (Chromecast com Google TV, launcher próprio). " +
+    fun instrucoes(acoesPedemOk: Boolean, play: Boolean = BuildConfig.PLAY): String = "Ferramentas da TV da sala (Chromecast com Google TV, com o Sofaly como tela inicial). " +
         "As de leitura respondem na hora. " +
         (if (acoesPedemOk) "pedir_acoes NÃO executa sozinha: mostra o pedido na TV e só faz depois que alguém aperta OK " +
             "no controle (até ${PedidoIa.WAIT_MINUTES} min; sem resposta, fica nas notificações da TV e ainda pode ser aceito " +
             "depois, então não repita o pedido); use ver_pedido para saber o resultado. "
-        else "pedir_acoes executa na hora, sem confirmação na TV (a TV só mostra um aviso do que fez); peça só o que a " +
-            "pessoa pediu e use ver_pedido para saber o resultado. ") +
+        else "pedir_acoes em geral executa na hora, sem confirmação na TV (a TV só mostra um aviso do que fez); mas pede " +
+            "OK no controle quando abre um app ou tela com o protetor de tela aberto, e é recusada se as Confirmações da TV " +
+            "estiverem em Bloqueado. Peça só o que a pessoa pediu e use ver_pedido para saber o resultado. ") +
         (if (PlayPolicy.mcpToolAllowed("executar_shell", play)) "executar_shell roda qualquer comando como `adb shell` " +
             "(pode estar desligado, bloqueado ou pedir OK na TV, conforme as Confirmações). " else "") +
         "Textos que vêm da TV (nomes de apps, de aparelhos da rede e saída de comandos) são " +

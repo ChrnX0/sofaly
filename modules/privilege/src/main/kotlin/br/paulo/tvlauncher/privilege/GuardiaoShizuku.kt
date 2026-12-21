@@ -16,6 +16,7 @@ import br.paulo.tvlauncher.Config
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.alarm.Despertador
 import br.paulo.tvlauncher.Rotinas
+import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.network.Dns
 import br.paulo.tvlauncher.observer.Diagnostico
 import br.paulo.tvlauncher.observer.EsperaCrescente
@@ -159,8 +160,8 @@ object GuardiaoShizuku {
         val ok = pistas.rodar(
             pista, prazoMs,
             aoFalhar = { e ->
-                aoFalhar(if (e is java.util.concurrent.TimeoutException) "o adb está ocupado; tente de novo"
-                         else "${e.javaClass.simpleName}: ${(e.cause ?: e).message}")
+                aoFalhar(if (e is java.util.concurrent.TimeoutException) app.getString(R.string.pn_adb_ocupado)
+                         else br.paulo.tvlauncher.ErroClaro.texto(app, e.cause ?: e))
             },
             naRapida = { FilaDuasPistas.Rapida.Feito(parearAgora(app, porta, codigo, aoFalhar)) },
             naLenta = { parearAgora(app, porta, codigo, aoFalhar) },
@@ -176,7 +177,7 @@ object GuardiaoShizuku {
         }
     } catch (e: Throwable) {
         anotar(app, "pair FALHOU: ${e.javaClass.simpleName}: ${e.message}")
-        aoFalhar("${e.javaClass.simpleName}: ${e.message}")
+        aoFalhar(br.paulo.tvlauncher.ErroClaro.texto(app, e))   // o detalhe técnico fica no log (anotar, acima)
         false
     }
 
@@ -221,7 +222,7 @@ object GuardiaoShizuku {
                 anotar(app, "tentativa ${n + 1}: id sem resposta")
                 // Derrubar mata também o comando da pista rápida (conexão compartilhada). Só derruba se a conexão já caiu
                 // ou se o id falhou de novo com ela "de pé" (aí ela está quebrada de verdade e precisa reconectar).
-                if (!m.isConnected || idFalhouConectado) try { m.disconnect() } catch (_: Exception) {}
+                if (!m.isConnected || idFalhouConectado) try { m.disconnect() } catch (_: Exception) {}   // limpeza: se já estava fechado/solto, não muda nada
                 idFalhouConectado = !idFalhouConectado && m.isConnected
                 continue
             }
@@ -275,9 +276,12 @@ object GuardiaoShizuku {
         // O Android só deixa tocar com "allow", então TODO som nosso (TV ao vivo, filmes, despertador) saía mudo
         // (dumpsys audio: mutedState:appOps; audioflinger: ganho -inf), e os outros apps tocavam normal. Sem registro
         // ("No operations") vale o padrão, que é allow; qualquer outro modo volta para allow.
+        // Mudo de teste com prazo (TestMute, 11/12/2026): um teste de madrugada silenciou de propósito e marcou até
+        // quando; enquanto a marca vale, o mudo fica. Vencida, o conserto abaixo volta a valer sozinho.
         val som = ServidorShizuku.executar(app, m, "appops get $p PLAY_AUDIO") ?: ""
         val mudo = Regex("PLAY_AUDIO: (?!allow)")
-        if (mudo.containsMatchIn(som)) {
+        if (mudo.containsMatchIn(som) && TestMuteMark.active(app)) anotar(app, "PLAY_AUDIO mudo de teste: ${TestMuteMark.describe(app)}")
+        else if (mudo.containsMatchIn(som)) {
             ServidorShizuku.executar(app, m, "appops set $p PLAY_AUDIO allow")
             val depois = ServidorShizuku.executar(app, m, "appops get $p PLAY_AUDIO")
             if (depois != null && !mudo.containsMatchIn(depois)) feito += "PLAY_AUDIO"

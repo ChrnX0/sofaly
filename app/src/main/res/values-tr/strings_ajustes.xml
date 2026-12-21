@@ -4,9 +4,9 @@
     <string name="cfg_extras_secao">Diğer seçenekler</string>
     <string name="qrd_fotos">Telefondan ekran koruyucu fotoğrafları</string>
     <string name="qrd_fotos_det">Bir kod gösterir: telefon paneli doğrudan fotoğraflar sayfasında açar</string>
+    <string name="cfg_no_celular_det">Bir kod gösterir: telefon paneli doğrudan bu ekranda açar</string>
     <string name="qrd_mural">Telefondan aile panosu</string>
     <string name="qrd_mural_det">Alışveriş listesi ve iğnelenmiş notlar</string>
-    <string name="qrd_cenas">Telefondan sahneler</string>
     <string name="qrd_cenas_det">Web panelinde sahne oluşturun ve test edin</string>
     <string name="qrd_casa">Telefondan Home Assistant</string>
     <string name="qrd_casa_det">Home Assistant’ınızın adresi ve token’ı, web panelinde</string>
@@ -33,9 +33,9 @@
     <string name="cfg2_aba_avancado">Gelişmiş</string>
     <string name="cfg2_aba_avancado_det">Ağ, araçlar, fabrika uygulamaları, izinler ve kabuk. Nadiren gerekir</string>
     <string name="cfg2_sec_visitas">Misafirler</string>
-    <string name="cfg2_sec_celular">Telefonunuzdan</string>
+    <string name="cfg_no_celular">Telefondan ayarla</string>
     <string name="cfg2_sec_ferramentas">Araçlar</string>
-    <string name="cfg2_sec_ocultos_sistema">Launcher’ın gizlediği sistem uygulamaları</string>
+    <string name="cfg2_sec_ocultos_sistema">Sofaly uygulamasının gizlediği sistem uygulamaları</string>
     <string name="cfg2_apps_visita_det">Misafir modu açıkken hangi uygulamaların kaybolacağını seçin</string>
     <string name="cfg2_apps_visita_sub">bunlar misafir modu açıkken kaybolur</string>
     <string name="cfg2_some_visita">misafirlerden gizli</string>
@@ -49,7 +49,7 @@
     <string name="oc_aparece">ana ekranda</string>
     <string name="oc_aviso_titulo">Uygulama gizlendi</string>
     <string name="oc_aviso">Yeniden göstermek için: Ayarlar › Ana ekran › Gizli uygulamalar</string>
-    <string name="extras_LER_FOCO">Odaktakini her launcher ekranında sesli oku</string>
+    <string name="extras_LER_FOCO">Odaktakini her Sofaly ekranında sesli oku</string>
     <string name="sug_desligar_titulo">TV kendiliğinden kapansın mı?</string>
     <string name="sug_desligar">TV bu hafta %1$d gece gece yarısından sonra açıktı. Kumandayı kimse kullanmazsa 2 saat sonra kapatılsın mı? (60 saniye önce uyarır.)</string>
     <string name="sug_filtro_titulo">Gece filtresi açılsın mı?</string>
@@ -60,7 +60,7 @@
     <string name="sug_feito_titulo">Tamam</string>
     <string name="sug_feito">Sonra değiştirmek için: Ayarlar › Ekran ve güç</string>
     <string name="tt_titulo">Metin boyutu</string>
-    <string name="tt_det">Her launcher ekranında. Filmler, diziler ve canlı TV zaten daha büyüktü ve birlikte büyür</string>
+    <string name="tt_det">Her Sofaly ekranında. Filmler, diziler ve canlı TV zaten daha büyüktü ve birlikte büyür</string>
     <string name="tt_normal">Normal</string>
     <string name="tt_grande">Büyük</string>
     <string name="tt_maior">Daha büyük</string>
@@ -93,14 +93,14 @@
     <string name="vq_texto">Saklamak veya Sofaly kullanan birine göndermek için telefonunuzla tarayın.</string>
     <string name="vq_fechar">Kapat</string>
     <string name="pl_titulo">Planlar</string>
-    <string name="pl_texto">Şimdilik her şey ücretsiz.</string>
+    <string name="pl_texto">Ücretsiz olan ücretsiz kalır.</string>
     <string name="pl_basico">Temel</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
     <string name="pl_basico_itens">• Ana ekran, ekran koruyucu\n• Alarm, kolay ekran\n• Oynatıcı ve radyolar\n• 1 IPTV listesi\n• 3 tema ve kendi fotoğrafınız</string>
     <string name="pl_pro_itens">• Temel’deki her şey\n• Çok sayıda IPTV listesi, kayıt\n• Tam web paneli\n• Claude, rutinler, Home Assistant\n• Tüm temalar, bulut yedeği</string>
     <string name="pl_ultra_itens">• Pro’daki her şey\n• Daha iyi hava durumu (3 model)\n• Uzaktan bakım\n• Otomatik altyazılar\n• En fazla 3 TV</string>
-    <string name="pl_qr">Fiyatları görmek ve satın almak için telefonunuzla tarayın.</string>
+    <string name="pl_qr">Daha fazlası için telefonunuzla tarayın.</string>
     <string name="pl_assinar">Abone ol</string>
     <string name="pl_assinar_preco">Abone ol · %1$s</string>
     <string name="pl_seu_plano">Planınız</string>
@@ -110,6 +110,4 @@
     <string name="cfg_sec_tema">Tema ve arka plan</string>
     <string name="cfg_sec_leitura">Okuma</string>
     <string name="cfg_sec_inicio">Ana ekran</string>
-    <string name="cl_calibrar">Görüntü kalibrasyonu</string>
-    <string name="cl_calibrar_det">Test desenleri: gri, siyaha yakın ve beyaza yakın tonlar, kenarlar, renkler ve çizgiler</string>
 </resources>

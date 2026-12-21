@@ -28,9 +28,16 @@ object Xtream {
         val criadaEm: Long? = null,  // segundos desde 1970 (created_at)
         val teste: Boolean = false,  // is_trial = 1: conta de teste
         val mensagem: String = "",   // recado do vendedor, quando ele manda um
+        val formatos: List<String> = emptyList(),   // allowed_output_formats ("m3u8", "ts"...); vazio = não informado
     )
 
+    /** O login lista formatos e `ts` não está entre eles, mas `m3u8` está: o canal ao vivo tem de ser HLS. Pura. */
+    fun soHls(formatos: List<String>): Boolean =
+        formatos.isNotEmpty() && formatos.none { it.equals("ts", true) } && formatos.any { it.equals("m3u8", true) }
+
     data class Categoria(val id: String, val nome: String)
+
+    private val ARQUIVO_DA_API = Regex("/(player_api|get)\\.php$", RegexOption.IGNORE_CASE)
 
     /**
      * Arruma o servidor digitado pelo usuário: põe http:// se faltar, tira "/" e "player_api.php" do fim.
@@ -42,7 +49,8 @@ object Xtream {
         if (!s.contains("://")) s = "http://$s"
         val minusculo = s.lowercase()
         if (!minusculo.startsWith("http://") && !minusculo.startsWith("https://")) return null
-        s = s.substringBefore('?').removeSuffix("/").removeSuffix("/player_api.php").removeSuffix("/get.php").removeSuffix("/")
+        // Sem diferenciar maiúscula: o endereço colado pode trazer "Player_Api.php" ou "GET.PHP"; o arquivo da API sai do endereço do servidor em qualquer caixa.
+        s = s.substringBefore('?').removeSuffix("/").replace(ARQUIVO_DA_API, "").removeSuffix("/")
         // "http://" sozinho vira "http:" depois de tirar as barras: sem "://" não tem servidor nenhum
         val host = s.substringAfter("://", "").substringBefore('/').substringBefore(':')
         return if (host.isEmpty()) null else s
@@ -69,8 +77,23 @@ object Xtream {
      * Endereço do vídeo de um canal. "ts" é o padrão do protocolo; "m3u8" (HLS) quando o servidor permitir, porque
      * o Media3 se recupera melhor de queda de rede com HLS.
      */
-    fun urlCanal(conta: Conta, streamId: String, formato: String = "ts"): String =
-        "${conta.servidor}/live/${cod(conta.usuario)}/${cod(conta.senha)}/${cod(streamId)}.${if (formato == "m3u8") "m3u8" else "ts"}"
+    fun urlCanal(conta: Conta, streamId: String, formato: String = "ts"): String = urlCanal(prefixoCanal(conta), streamId, formato)
+
+    /**
+     * O começo do endereço de canal ("<servidor>/live/<usuário>/<senha>/"), igual para todos os canais da conta. Quem monta
+     * milhares de endereços (a lista guardada, PlayerDados.canaisDeGuardados) faz este uma vez só: antes eram 3
+     * URLEncoder por canal, 2 deles sempre com o mesmo usuário e senha (15/12/2026).
+     */
+    fun prefixoCanal(conta: Conta): String = "${conta.servidor}/live/${cod(conta.usuario)}/${cod(conta.senha)}/"
+
+    fun urlCanal(prefixo: String, streamId: String, formato: String = "ts"): String =
+        "$prefixo${codId(streamId)}.${if (formato == "m3u8") "m3u8" else "ts"}"
+
+    /** O stream_id quase sempre é só número: o URLEncoder o devolveria igual, então nem passa por ele. */
+    private fun codId(v: String): String {
+        for (ch in v) if (ch !in 'a'..'z' && ch !in 'A'..'Z' && ch !in '0'..'9' && ch != '.' && ch != '-' && ch != '_' && ch != '*') return cod(v)
+        return v
+    }
 
     /** Por que um canal não abre, segundo a própria conta (18/11/2026: "usar tudo o que a lista dá a nosso favor"). */
     enum class Motivo { VENCIDA, INATIVA, TELAS_CHEIAS }
@@ -106,7 +129,7 @@ object Xtream {
     fun lerSituacao(json: String): Situacao? {
         val raiz = runCatching { JSONObject(json) }.getOrNull() ?: return null
         val u = raiz.optJSONObject("user_info") ?: return null
-        val status = u.optString("status", "")
+        val status = texto(u, "status")
         // Alguns servidores mandam número como texto ("1735689600"), outros como número, outros null.
         fun numero(chave: String): Long? = when (val v = u.opt(chave)) {
             is Number -> v.toLong()
@@ -119,12 +142,13 @@ object Xtream {
             ativa = autenticou && (status.isEmpty() || status.equals("Active", ignoreCase = true)),
             status = status,
             expiraEm = numero("exp_date")?.let(::segundosDeData),
-            telasMax = numero("max_connections")?.toInt(),
-            telasEmUso = numero("active_cons")?.toInt(),
+            telasMax = numero("max_connections")?.takeIf { it >= 0 }?.coerceAtMost(Int.MAX_VALUE.toLong())?.toInt(),
+            telasEmUso = numero("active_cons")?.takeIf { it >= 0 }?.coerceAtMost(Int.MAX_VALUE.toLong())?.toInt(),
             usuario = u.optString("username", "").let { if (it == "null") "" else it.trim() }.take(80),
             criadaEm = numero("created_at")?.let(::segundosDeData),
             teste = u.optString("is_trial", "0").trim() == "1",
             mensagem = u.optString("message", "").let { if (it == "null") "" else it.trim() }.take(200),
+            formatos = u.optJSONArray("allowed_output_formats")?.let { a -> (0 until a.length()).mapNotNull { if (a.isNull(it)) null else a.optString(it, "").trim().ifEmpty { null } } }.orEmpty(),
         )
     }
 
@@ -146,12 +170,15 @@ object Xtream {
         return if (usuario.isEmpty() || senha.isEmpty()) null else Conta(servidor, usuario, senha)
     }
 
+    /** Texto do campo, aparado; "" se faltar ou for null (o optString do Android devolve o TEXTO "null" para um null do JSON). */
+    private fun texto(o: JSONObject, campo: String): String = if (o.isNull(campo)) "" else o.optString(campo, "").trim()
+
     fun lerCategorias(json: String): List<Categoria> {
         val a = runCatching { JSONArray(json) }.getOrNull() ?: return emptyList()
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
             val id = o.opt("category_id")?.toString()?.takeIf { it.isNotEmpty() && it != "null" } ?: return@mapNotNull null
-            Categoria(id, o.optString("category_name", "").trim())
+            Categoria(id, texto(o, "category_name"))
         }
     }
 
@@ -170,25 +197,25 @@ object Xtream {
     /** Igual, de um fluxo ([JsonEmFluxo]): para no máximo e não lê o resto. */
     fun lerCanais(itens: Sequence<JSONObject>, conta: Conta, categorias: List<Categoria> = emptyList(), formato: String = "ts"): List<Canal> {
         val grupos = categorias.associate { it.id to it.nome }
-        val usados = HashSet<Int>()
+        val numeracao = M3u.Numeracao()
+        val usados = numeracao.usados
         val canais = ArrayList<Canal>()
         for (o in itens) {
             if (canais.size >= M3u.MAX_CANAIS) break
             val sid = o.opt("stream_id")?.toString()?.takeIf { it.isNotEmpty() && it != "null" } ?: continue
             // "num" é o número que o servidor sugere; repetido ou ausente -> próximo livre
-            var numero = (o.opt("num")?.toString()?.toIntOrNull())?.takeIf { it in 1..99_999 && it !in usados }
-                ?: (canais.size + 1)
-            while (numero in usados) numero++
+            val numero = (o.opt("num")?.toString()?.toIntOrNull())?.takeIf { it in 1..99_999 && it !in usados }
+                ?: numeracao.livre(canais.size + 1)
             usados += numero
-            val logo = o.optString("stream_icon", "").trim()
+            val logo = texto(o, "stream_icon")
             canais += Canal(
                 id = "x$sid",
-                nome = o.optString("name", "").trim().ifEmpty { "Canal $numero" },
+                nome = M3u.curto(texto(o, "name")).ifEmpty { "Canal $numero" },
                 numero = numero,
-                grupo = PlayerFiltro.grupoDoServidor(grupos[o.opt("category_id")?.toString()].orEmpty(), o.opt("is_adult")),
+                grupo = PlayerFiltro.grupoDoServidor(M3u.curto(grupos[o.opt("category_id")?.toString()].orEmpty()), o.opt("is_adult")),
                 logo = if (M3u.urlAceita(logo)) logo else "",
                 url = urlCanal(conta, sid, formato),
-                guiaId = o.optString("epg_channel_id", "").let { if (it == "null") "" else it.trim() },
+                guiaId = o.optString("epg_channel_id", "").let { if (it == "null") "" else it.trim() }.takeIf { it.length <= M3u.MAX_NOME }.orEmpty(),
                 // TV de volta: tv_archive = 1 e tv_archive_duration = dias guardados
                 arquivoDias = if (o.optString("tv_archive", "0").trim() == "1") TvDeVolta.dias(o.opt("tv_archive_duration")).coerceAtLeast(1) else 0,
                 // Quando o canal entrou na lista (vem como texto ou número): alimenta a categoria "Novos".

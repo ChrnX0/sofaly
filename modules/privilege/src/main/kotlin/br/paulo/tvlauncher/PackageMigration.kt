@@ -14,7 +14,7 @@ import android.os.Process
 import android.provider.Settings
 import android.util.Log
 import br.paulo.tvlauncher.PackageMigrationRules.Step
-import br.paulo.tvlauncher.backup.BackupCompleto
+import br.paulo.tvlauncher.backup.MigrationSecrets
 import br.paulo.tvlauncher.panel.PainelTls
 import br.paulo.tvlauncher.privilege.Congelar
 import br.paulo.tvlauncher.privilege.GuardiaoShizuku
@@ -195,7 +195,7 @@ object PackageMigration {
     fun exportSecrets(ctx: Context): Bundle {
         val app = ctx.applicationContext
         val b = Bundle()
-        b.putString("backup", BackupCompleto.migrationSecrets(app).toString())
+        b.putString("backup", MigrationSecrets.export(app).toString())
         val certs = PainelTls.certificates(app)
         val chave = PainelTls.plainKey(app)
         if (certs != null && chave != null) {
@@ -236,7 +236,7 @@ object PackageMigration {
         val dados = File(app.applicationInfo.dataDir)
         val externo = app.getExternalFilesDir(null)
         val staging = File(app.noBackupFilesDir.parentFile, "migration-staging").apply { deleteRecursively(); mkdirs() }
-        var arquivos = 0; var total = 0L
+        var arquivos = 0; var total = 0L; var entradas = 0
         try {
             // 1. Tudo vai primeiro para uma pasta à parte: um zip estragado no meio não deixa metade dos dados trocada.
             val pfd = app.contentResolver.openFileDescriptor(Uri.parse("content://${authority(antigo)}/$DATA_FILE"), "r")
@@ -244,6 +244,7 @@ object PackageMigration {
             ZipInputStream(android.os.ParcelFileDescriptor.AutoCloseInputStream(pfd).buffered()).use { zip ->
                 while (true) {
                     val e = zip.nextEntry ?: break
+                    if (PackageMigrationRules.entradasDemais(++entradas)) throw IllegalStateException("too many entries")
                     if (e.isDirectory) continue
                     val rel = e.name
                     if (!PackageMigrationRules.shouldCopy(rel)) { Log.w(TAG, "skipped $rel"); continue }
@@ -296,7 +297,7 @@ object PackageMigration {
 
         // 3. Segredos: trancados de novo pelo Keystore deste app (as cópias cifradas pelo antigo não abrem aqui).
         try {
-            segredos.getString("backup")?.let { BackupCompleto.applyMigrationSecrets(app, org.json.JSONObject(it)) }
+            segredos.getString("backup")?.let { MigrationSecrets.restore(app, org.json.JSONObject(it)) }
         } catch (e: Exception) { Log.w(TAG, "secrets: $e") }
         try {
             val chave = segredos.getByteArray("painel_tls_key"); val ca = segredos.getByteArray("painel_tls_ca")

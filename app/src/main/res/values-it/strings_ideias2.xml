@@ -23,7 +23,7 @@
     <string name="dormir_proprio">orario proprio</string>
     <string name="dormir_segue">segue il predefinito</string>
     <string name="dormir_voltar_padrao">Riporta questo giorno al predefinito</string>
-    <string name="extras_VER_TELA">Lascia che Claude veda lo schermo (MCP ver_tela; la TV mostra un avviso)</string>
+    <string name="extras_VER_TELA">Lascia che Claude veda lo schermo (la TV mostra un avviso)</string>
     <string name="casa_titulo">Casa</string>
     <string name="casa_sem_config">Configura Home Assistant nel pannello del telefono: Impostazioni › Casa e automazioni, scheda Casa (Home Assistant).</string>
     <string name="casa_carregando">Caricamento dei dispositivi…</string>
@@ -50,8 +50,8 @@
     <string name="casa_dica_brilho">luminosità</string>
     <string name="casa_tecla_segurar_ok">TIENI PREMUTO OK</string>
     <string name="ca_liberado">Liberati %1$s. Libero ora: %2$s.</string>
-    <string name="ca_sem_shell">La shell integrata è spenta, quindi la cache non è stata svuotata.</string>
-    <string name="ca_falhou">Impossibile svuotare la cache: %1$s</string>
+    <string name="ca_sem_shell">L\'accesso avanzato di Sofaly è disattivato, quindi i file temporanei non sono stati eliminati.</string>
+    <string name="ca_falhou">Impossibile eliminare i file temporanei: %1$s</string>
     <string name="ta_desligado">Spento. Attiva «%1$s» in %2$s.</string>
     <string name="ta_nada">Non è in riproduzione nulla.</string>
     <string name="ta_sem_acesso">Nessun accesso a ciò che è in riproduzione (l\'accesso alle notifiche è spento).</string>
@@ -61,6 +61,6 @@
     <string name="cr_ponto">Hotspot</string>
     <string name="cr_servico">Sistema Android (servizio %1$d)</string>
     <string name="cr_nada">Ancora nulla di misurato.</string>
-    <string name="cr_sem_acesso">Nessun accesso all\'utilizzo delle app. L\'autoriparazione della shell lo concede.</string>
+    <string name="cr_sem_acesso">Nessun accesso all\'uso delle app. L\'accesso avanzato di Sofaly lo ripristina da solo.</string>
     <string name="noite_teto_casa">Limite di volume di notte, per tutti</string>
 </resources>

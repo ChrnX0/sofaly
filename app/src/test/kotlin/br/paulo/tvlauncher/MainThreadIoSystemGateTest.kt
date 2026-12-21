@@ -86,7 +86,7 @@ class MainThreadIoSystemGateTest {
     }
 
     @Test fun abaAvancadoLeALimpezaNoFundo() {
-        val aba = trecho("ConfigSystemTab.kt", "fun ConfigLauncherActivity.abaAvancado(", "fun ConfigLauncherActivity.ligarRecurso(")
+        val aba = trecho("ConfigAdvancedTab.kt", "fun ConfigLauncherActivity.abaAvancado(", "fun ConfigLauncherActivity.ligarRecurso(")
         for (lento in listOf("Debloat.disponiveis(", "DebloatCatalog.sugestoes(", "DebloatCatalog.catalogo(", "LimpezaMedida.antes(this)", "LimpezaMedida.ultimaFrase("))
             assertFalse("abaAvancado: $lento voltou para a thread da tela", aba.contains(lento))
         soDepois("abaAvancado", aba, "Fundo.rodar(\"limpeza-aba\")", "dadosDaLimpeza(app)")

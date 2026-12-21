@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.alarm
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.Gatilhos
 import java.util.Calendar
 import java.util.TimeZone
@@ -56,7 +57,7 @@ class FiltroRede(private val esperaMs: Long = 60_000L) {
     /** Conferência periódica: devolve INTERNET_CAIU uma vez, depois da espera. */
     fun conferir(agora: Long): Gatilhos.Evento? {
         val d = semRedeDesde ?: return null
-        if (disseCaiu || agora - d < esperaMs) return null
+        if (disseCaiu || ClockAge.of(d, agora) < esperaMs) return null
         disseCaiu = true
         return Gatilhos.Evento.INTERNET_CAIU
     }

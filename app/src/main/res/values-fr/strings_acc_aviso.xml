@@ -2,7 +2,7 @@
 <!-- Aviso proeminente antes de abrir a Acessibilidade (política da Play): AcessibilidadeAvisoActivity. -->
 <resources>
     <string name="acc_aviso_titulo">Utiliser le service d\'accessibilité d\'Android ?</string>
-    <string name="acc_aviso_texto">Sofaly demande deux choses au service d\'accessibilité : voir les touches de votre télécommande, pour que HOME et les appuis longs ouvrent Sofaly au lieu du launcher de Google, et repérer quelle appli ou quel écran s\'ouvre (son nom seulement). Si vous le demandez depuis le panneau web de la maison, il peut aussi prendre une photo de l\'écran du téléviseur pour l\'afficher sur votre téléphone. Il ne lit pas le texte des autres applis et ne conserve ni n\'envoie vos appuis. Vous pouvez le désactiver à tout moment dans les réglages d\'accessibilité.</string>
+    <string name="acc_aviso_texto">Sofaly demande au service d’accessibilité : de voir les touches de votre télécommande, pour que HOME ouvre Sofaly ; de voir quelle appli est au premier plan (nom seulement), pour les verrous PIN, l’heure du coucher et les limites enfants ; d’aller à l’accueil ou en arrière et de verrouiller l’écran. Seulement à votre demande ou celle d’un assistant connecté : capture d’écran, lecture du texte, toucher et saisir. Lit aussi le code d’appairage sans PC. Ne stocke ni n’envoie vos touches. Désactivable à tout moment dans les réglages d’accessibilité.</string>
     <string name="acc_aviso_sim">J\'accepte</string>
     <string name="acc_aviso_nao">Pas maintenant</string>
     <string name="acc_aviso_onde">Dans la liste qui s’ouvre, descendez jusqu’à « %1$s » et activez-le.</string>

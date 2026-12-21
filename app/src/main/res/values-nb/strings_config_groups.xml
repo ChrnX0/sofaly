@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Os 3 blocos e os 7 grupos das Configurações por tarefa (15/12/2026, ConfigGroups.kt). -->
+<resources>
+    <string name="cfgg_bloco_dia">Hverdag</string>
+    <string name="cfgg_bloco_casa">Hjemmet</string>
+    <string name="cfgg_bloco_manut">Vedlikehold</string>
+    <string name="cfgg_g1">Startskjerm og utseende</string>
+    <string name="cfgg_g2">Se</string>
+    <string name="cfgg_g3">Familie og besøk</string>
+    <string name="cfgg_g4">Dag, natt og varsler</string>
+    <string name="cfgg_g5">Hjem og telefon</string>
+    <string name="cfgg_g6">System og avansert</string>
+    <string name="cfgg_g7">Hjelp</string>
+    <string name="cfgg_g1_det">Tema, bakgrunn, kort, lyder</string>
+    <string name="cfgg_g2_det">Lyd, undertekster, TV og filmer</string>
+    <string name="cfgg_g3_det">PIN, barnemodus, leggetid, gjester</string>
+    <string name="cfgg_g4_det">Skjermsparer, auto-av, vær, dørklokke</string>
+    <string name="cfgg_g5_det">Scener, fjernkontroll, nettverk, panel, telefon</string>
+    <string name="cfgg_g6_det">Språk, sikkerhetskopi, oppdateringer, Ekstra</string>
+    <string name="cfgg_g7_det">Håndbok, feilsøking, rapporter et problem</string>
+    <string name="cfgg_cartoes">Kort på startskjermen · %1$d av %2$d på</string>
+</resources>

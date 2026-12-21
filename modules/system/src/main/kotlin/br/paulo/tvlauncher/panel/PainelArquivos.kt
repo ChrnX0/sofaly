@@ -1,10 +1,15 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.takeSafe
 import android.content.Context
 import android.media.MediaScannerConnection
 import android.os.Environment
 import android.util.Log
+import br.paulo.tvlauncher.BuildConfig
+import br.paulo.tvlauncher.ClockAge
+import br.paulo.tvlauncher.TvNotice
 import br.paulo.tvlauncher.TvShell
+import br.paulo.tvlauncher.resources.R
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
@@ -49,10 +54,42 @@ object PainelArquivos {
      */
     fun garantirAcesso(ctx: Context): Boolean {
         if (temAcesso()) return true
+        // Na Play quem concede é a pessoa, na tela do Android, depois do aviso (ArquivosAvisoActivity): nada de appops
+        // pelo shell para contornar a Declaração da Google (decidido 08/12/2026).
+        if (BuildConfig.PLAY) { avisarFalta(ctx); return false }
         val r = TvShell.run(ctx, "appops set --uid ${ctx.packageName} MANAGE_EXTERNAL_STORAGE allow")
         Log.i(TAG, "concedendo acesso a todos os arquivos pelo shell: ${r ?: "sem resposta do shell"}")
         return temAcesso()
     }
+
+    /** Texto fixo (português, é a chave do painel web, que traduz) para quando a Play ainda não tem o acesso. */
+    const val FALTA_NA_PLAY = "A Sofaly ainda não tem acesso a todos os arquivos. Na TV, abra Configurações › Pendrive e armazenamento e permita."
+
+    /** Mensagem de erro de quem chama sem acesso: na Play diz onde permitir; fora dela, do shell próprio. */
+    fun mensagemSemAcesso(): String =
+        if (BuildConfig.PLAY) FALTA_NA_PLAY
+        else "o Sofaly ainda não tem acesso à memória interna e não conseguiu se dar essa permissão. " +
+            "Confira se a depuração sem fio está ligada na TV e tente de novo."
+
+    @Volatile private var ultimoAviso = 0L
+    private const val INTERVALO_AVISO_MS = 60L * 60 * 1000
+
+    /**
+     * Serviço em segundo plano (WebDAV, rede, MCP, gravação) sem acesso na Play: não dá para abrir a tela do Android de
+     * um serviço (o Android 10+ bloqueia a Activity vinda de segundo plano), então mostra um aviso na TV dizendo onde
+     * permitir, no máximo uma vez por hora. A linha em Configurações › Pendrive e armazenamento leva à tela de permissão.
+     */
+    fun avisarFalta(ctx: Context) {
+        val agora = System.currentTimeMillis()
+        synchronized(this) {
+            if (ClockAge.of(ultimoAviso, agora) < INTERVALO_AVISO_MS) return
+            ultimoAviso = agora
+        }
+        TvNotice.quick(ctx, ctx.getString(R.string.arq_aviso_titulo), ctx.getString(R.string.arq_falta), 12)
+    }
+
+    /** Na Play, falta a pessoa conceder? Então a tela mostra o aviso (ArquivosAvisoActivity) em vez de seguir. */
+    fun faltaPedirNaPlay(): Boolean = BuildConfig.PLAY && android.os.Build.VERSION.SDK_INT >= 30 && !temAcesso()
 
     // ---------------------------------------------------------------- caminhos
 
@@ -116,12 +153,15 @@ object PainelArquivos {
 
     // ---------------------------------------------------------------- enviar
 
+    private val travaNomeFinal = Any()
+
     /**
      * Grava [tamanho] bytes de [entrada] como [nome] na pasta [rel]. Grava primeiro num arquivo ".parcial" escondido
      * e só renomeia no fim: se a conexão cair no meio, não fica um arquivo pela metade com o nome certo.
      */
     fun receber(ctx: Context, rel: String?, nome: String?, tamanho: Long, substituir: Boolean, entrada: InputStream): File {
         if (!ChecagensPainel.nomeArquivoValido(nome)) throw Erro(400, "nome de arquivo inválido")
+        if (tamanho < 0) throw Erro(400, "tamanho inválido")
         val pasta = resolver(rel)
         if (!pasta.isDirectory) throw Erro(400, "destino não é uma pasta")
         val final = File(pasta, nome!!)
@@ -130,7 +170,7 @@ object PainelArquivos {
         // Nome temporário ÚNICO (auditoria 10/11/2026): com um nome fixo, dois envios do mesmo arquivo ao mesmo tempo
         // (duas abas) escreviam no mesmo .parcial e o resultado saía misturado. createTempFile cria um nome livre na
         // hora, sem corrida. O nome entra cortado (40 letras) para o total caber no limite de 255 bytes do Linux.
-        val parcial = File.createTempFile(".${nome.take(40)}.", ".parcial", pasta)
+        val parcial = File.createTempFile(".${nome.takeSafe(40)}.", ".parcial", pasta)
         try {
             FileOutputStream(parcial).use { saida ->
                 val buf = ByteArray(64 * 1024)
@@ -138,14 +178,23 @@ object PainelArquivos {
                 while (true) {
                     val n = entrada.read(buf)
                     if (n < 0) break
+                    if (total + n > tamanho) throw IOException("chegaram mais que $tamanho bytes")
                     saida.write(buf, 0, n)
                     total += n
                 }
                 if (total != tamanho) throw IOException("chegaram $total de $tamanho bytes")
                 saida.fd.sync()   // garante no disco antes de dizer "ok"
             }
-            if (final.exists() && !final.delete()) throw Erro(409, "não consegui substituir \"$nome\"")
-            if (!parcial.renameTo(final)) throw Erro(500, "não consegui dar o nome final ao arquivo recebido")
+            // Dois envios do mesmo nome ao mesmo tempo (duas origens): os dois passam pela checagem do começo e o
+            // segundo rename trocava o arquivo do primeiro sem ninguém ter pedido "substituir". Conferir de novo e
+            // renomear sob a mesma trava deixa só um ganhar; o outro recebe 409 como se tivesse chegado depois.
+            synchronized(travaNomeFinal) {
+                if (final.exists() && (!substituir || final.isDirectory)) throw Erro(409, "já existe \"$nome\" nesta pasta")
+                if (!parcial.renameTo(final)) {
+                    if (substituir && final.exists() && !final.delete()) throw Erro(409, "não consegui substituir \"$nome\"")
+                    if (!parcial.renameTo(final)) throw Erro(500, "não consegui dar o nome final ao arquivo recebido")
+                }
+            }
         } catch (e: Exception) {
             parcial.delete()
             throw e
@@ -156,7 +205,7 @@ object PainelArquivos {
 
     /** Foto, vídeo e música recebidos aparecem logo nos apps de mídia da TV (sem esperar o Android varrer sozinho). */
     fun avisarGaleria(ctx: Context, f: File) {
-        try { MediaScannerConnection.scanFile(ctx, arrayOf(f.path), null, null) } catch (_: Exception) {}
+        try { MediaScannerConnection.scanFile(ctx, arrayOf(f.path), null, null) } catch (_: Exception) {} // indexar na galeria é conveniência; o arquivo já foi gravado
     }
 
     // ---------------------------------------------------------------- nova pasta e apagar

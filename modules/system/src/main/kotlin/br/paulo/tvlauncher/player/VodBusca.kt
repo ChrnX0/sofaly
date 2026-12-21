@@ -134,7 +134,7 @@ object VodBusca {
     fun proximo(f: FichaSerie, ultimo: UltimoEpisodio?): Episodio? {
         val todos = Series.emOrdem(f)
         if (ultimo == null) return todos.firstOrNull()
-        val atual = todos.firstOrNull { it.id == ultimo.episodioId } ?: return null
+        val atual = todos.firstOrNull { it.id == ultimo.episodioId } ?: todos.firstOrNull { it.temporada == ultimo.temporada && it.numero == ultimo.numero } ?: return null
         return Series.proximo(f, atual)
     }
 

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lpush_titulo">Lembretes no celular</string>
+    <string name="lpush_explica">Manda os lembretes desta TV ao celular que você conectou, mesmo com a TV desligada. Desligado por padrão. Só avisos já cifrados saem da TV; o servidor não consegue lê-los.</string>
+    <string name="lpush_celular">Celular conectado</string>
+    <string name="lpush_celular_sim">sim</string>
+    <string name="lpush_celular_nao">nenhum (conecte um em Avisos)</string>
+    <string name="lpush_agendados">Lembretes esperando na nuvem</string>
+</resources>

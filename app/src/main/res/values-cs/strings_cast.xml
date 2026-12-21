@@ -12,4 +12,7 @@
     <string name="cast_falhou">Nepodařilo se odeslat na %1$s. Je zapnutá a ve stejné síti?</string>
     <string name="cast_identidade">%1$s se od minula změnila. Z bezpečnostních důvodů nebylo nic odesláno.</string>
     <string name="cast_nao_da">Tento kanál odsud nelze odeslat.</string>
+    <string name="cast_sem_rede">Tato televize není v domácí síti, a proto nemůže vysílat.</string>
+    <string name="cast_nao_tocou">%1$s to nedokázala přehrát. Zkus to znovu nebo vyber něco jiného.</string>
+    <string name="cast_perdeu">Spojení s %1$s se přerušilo.</string>
 </resources>

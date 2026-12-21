@@ -16,6 +16,14 @@
     <string name="cruz_jogo">गेम</string>
     <string name="cruz_icones">होम स्क्रीन के आइकन</string>
     <string name="cruz_icones_det">श्रेणियों और आइटम के आइकन का चित्र</string>
+    <string name="cruz_cores">आइकन के रंग</string>
+    <string name="cruz_cores_det">हर दुनिया का अपना रंग, या सबके लिए एक रंग</string>
+    <string name="cruz_cores_sofaly">Sofaly के रंग</string>
+    <string name="cruz_cor_ambar">एम्बर</string>
+    <string name="cruz_cor_turquesa">फ़िरोज़ी</string>
+    <string name="cruz_cor_violeta">बैंगनी</string>
+    <string name="cruz_cor_verde">हरा</string>
+    <string name="cruz_cor_gelo">बर्फ़</string>
     <string name="cruz_objeto">वस्तु</string>
     <string name="cruz_simbolo">चिह्न</string>
     <string name="cruz_duotom">दो रंग</string>
@@ -31,7 +39,6 @@
     <string name="cruz_soltar">पिन हटाएँ</string>
     <string name="cruz_tocando">चल रहा है: %1$s</string>
     <string name="cruz_precisa_internet">इंटरनेट चाहिए</string>
-    <string name="cruz_ambiente">स्क्रीनसेवर</string>
     <string name="cruz_paralaxe">चलता चित्र</string>
     <string name="cruz_paralaxe_det">चलते समय चित्र थोड़ा खिसकता है</string>
     <string name="cruz_paralaxe_so_tema">सिर्फ़ “%1$s” पृष्ठभूमि के साथ</string>
@@ -87,4 +94,11 @@
     <string name="cruz_icone_seguir">सेट जैसा (%1$s)</string>
     <string name="cruz_icone_de">आइकन: %1$s</string>
     <string name="strip_selo_ao_vivo">लाइव</string>
+    <string name="cruz_paraver">देखने के लिए</string>
+    <string name="cruz_paraver_n">%1$d देखने के लिए</string>
+    <string name="cruz_paraver_cfg">देखने के लिए कार्ड</string>
+    <string name="cruz_paraver_cfg_det">देखें में आपका सहेजा हुआ आखिरी शीर्षक दिखाता है</string>
+    <string name="cruz_outros_cfg">दूसरे ऐप्स से जारी रखें</string>
+    <string name="cruz_outros_cfg_det">देखें में दूसरे ऐप्स में अधूरा छोड़ा हुआ दिखाता है</string>
+    <string name="ra_zapear">स्टेशन: %1$s</string>
 </resources>

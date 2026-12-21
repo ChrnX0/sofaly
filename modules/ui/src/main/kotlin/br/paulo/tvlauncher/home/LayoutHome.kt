@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.home
 
 import android.content.Context
+import br.paulo.tvlauncher.DesignTokens
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.settings.Extras
@@ -58,6 +59,29 @@ object LayoutHome {
         IconeCruz.Estilo.VINTAGE2 -> R.string.cruz_vintage2
         IconeCruz.Estilo.AZULEJO -> R.string.cruz_azulejo
     }
+
+    /**
+     * Cores dos ícones (10/12/2026; decisão do Paulo de 09/12: "Cores do Sofaly" de padrão + "Cor única" à escolha,
+     * nunca só laranja). Por quê: tem casa que acha a HOME colorida demais. Para quê: um tom só em todos os ícones e
+     * mundos, sem mexer no foco, na seleção e no progresso, que seguem no laranja da marca. Como: um número nas Extras
+     * (vai no backup) que vira [IconeCruz.corUnica]. A paleta usa os tons dos mundos (já medidos no fundo escuro) e um
+     * gelo neutro; fica sem laranja (é da marca e da seleção) e sem rosa.
+     */
+    enum class CorIcones(val cor: Int?, val nome: Int) {
+        SOFALY(null, R.string.cruz_cores_sofaly),
+        AMBAR(DesignTokens.WORLD_CONTINUE, R.string.cruz_cor_ambar),
+        TURQUESA(DesignTokens.WORLD_LISTEN, R.string.cruz_cor_turquesa),
+        VIOLETA(DesignTokens.WORLD_PLAY, R.string.cruz_cor_violeta),
+        VERDE(DesignTokens.WORLD_APPS, R.string.cruz_cor_verde),
+        GELO(DesignTokens.PAPER, R.string.cruz_cor_gelo),
+    }
+    const val CHAVE_COR_ICONES = "cruz_cor_icones"
+    fun corIcones(ctx: Context) = corIcones(Extras.numero(ctx, CHAVE_COR_ICONES, CorIcones.SOFALY.ordinal))
+    fun corIcones(valor: Int) = CorIcones.entries.getOrElse(valor) { CorIcones.SOFALY }
+    fun proximaCorIcones(ctx: Context) = CorIcones.entries.let { it[(corIcones(ctx).ordinal + 1) % it.size] }
+        .also { Extras.definirNumero(ctx, CHAVE_COR_ICONES, it.ordinal); IconeCruz.corUnica = it.cor }
+    /** Roda antes de cada tela (LauncherApp), como o alto contraste: a escolha vale em todo processo. */
+    fun aplicarCorIcones(ctx: Context) { IconeCruz.corUnica = corIcones(ctx).cor }
 
     /** Arte do item em foco atrás da cruz (capa à direita, sobre o fundo escolhido em Tema). Ligada de fábrica. */
     const val CHAVE_ARTE = "cruz_arte"

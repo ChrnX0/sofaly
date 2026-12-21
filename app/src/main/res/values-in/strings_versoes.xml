@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="novidades">
+        <item>Aplikasi ponsel: meminta izin kamera sebelum membuka pemindai QR; jika ditolak, menawarkan Coba lagi atau setelan ponsel dalam bahasa perangkat</item>
+        <item>Bantu rumah lain: “Lihat yang dikirim hari ini” menampilkan tiap alamat server apa adanya, tanpa garis miring terbalik</item>
+        <item>Panel: mematikan mikrofon atau kamera ponsel juga menghapus pemberitahuan “Mikrofon aktif” atau “Langsung di TV”</item>
+        <item>Kualitas udara: “Berbahaya” ditampilkan dengan warna merah peringatan</item>
+        <item>Saluran uji: pembaruan datang bertahap agar TV mengunduh lebih sedikit, dan layar utama membebaskan memori grafis saat aplikasi lain dibuka atau layar mati</item>
+        <item>AdGuard DNS: di panel (Router), tempel kunci AdGuard Anda agar TV mendapat server “Sofaly · nama TV”, DNS pribadi, dan kontrol orang tua (waktu tidur, layanan diblokir, YouTube dan pencarian aman); 24 jam terakhir tampil di panel dan Diagnostik</item>
+        <item>Automasi: tiap acara menampilkan nilainya di bawah nama, dan tab setelan memudar di tepi</item>
+        <item>Aplikasi ponsel: TV yang offline menampilkan pemberitahuan jelas di aplikasi alih-alih halaman eror browser</item>
+        <item>Asisten: saat tindakan diblokir, ia mengarah ke Sistem › Lanjutan › Konfirmasi</item>
+        <item>Film: halaman film kini punya “Hapus dari Lanjutkan menonton”, dan asisten juga bisa menghapus judul berdasarkan nama; film yang dihapus ikut keluar dari sorotan layar utama</item>
+        <item>Setelan terbuka langsung ke tab yang diminta; tab, Beranda, dan Game tidak lagi memotong teks</item>
+        <item>Nama tidak lagi terpotong di tengah kata; peran dan detail di Pemeran tampil penuh</item>
+        <item>Layar utama: baris yang menggulir ke atas tidak lagi tampak menyelip di bawah ringkasan</item>
+        <item>Game dan Dengarkan memakai warna grafit yang sama dengan layar lain</item>
+        <item>Filter malam: saat TV mati, lapisan amber hilang untuk membebaskan memori; ia kembali begitu layar menyala</item>
+        <item>Tema: pilih tampilan seluruh sistem di Penyetelan halus › Tema. Kaca berwarna yang baru menjadi bawaan (kotak kaca, tiap ikon berwarna sendiri); tersedia juga Hangat, Ubin, dan Kaca. Berlaku di TV, Setelan, panel web, dan ponsel</item>
+        <item>Setelan: tab menampilkan nama lengkap tanpa memenggal kata; jika sempit, ikon disembunyikan</item>
+        <item>AdGuard DNS: kontrol orang tua berlaku sepanjang hari; waktu tidur tetap di TV</item>
+    </string-array>
+    <string-array name="roteiro_titulos">
+        <item>Kamera ponsel</item>
+        <item>Alamat</item>
+        <item>Mikrofon panel</item>
+        <item>Takarir dan setelan</item>
+        <item>AdGuard DNS</item>
+        <item>Hapus dari Lanjutkan</item>
+        <item>Filter malam</item>
+        <item>Tema</item>
+        <item>Tab Sistem</item>
+    </string-array>
+    <string-array name="roteiro_perguntas">
+        <item>Di aplikasi ponsel, ketuk Pindai QR TV lalu pilih Jangan izinkan pada pertanyaan kamera: apakah aplikasi menawarkan Coba lagi dalam bahasa ponsel?</item>
+        <item>Buka Bantu rumah lain › Lihat yang dikirim hari ini: apakah alamat terbaca seperti https://api.sofaly.tv/v1/… tanpa garis miring terbalik?</item>
+        <item>Di panel pada ponsel, nyalakan lalu matikan mikrofon: apakah pesan “Mikrofon aktif” hilang?</item>
+        <item>Saat film terbuka, nyalakan takarir, ubah jeda takarir, dan ubah satu setelan pemutar di Setelan; buka film lagi: apakah keduanya tetap tersimpan?</item>
+        <item>Di panel, buka Router › AdGuard DNS, tempel kunci dan ketuk Hubungkan TV ke AdGuard: apakah Setelan › Jaringan › DNS pribadi menampilkan “AdGuard (pribadi)” dan Diagnostik menampilkan baris AdGuard?</item>
+        <item>Di Film › Lanjutkan menonton, buka halaman film lalu ketuk Hapus dari Lanjutkan menonton: apakah keluar dari baris Lanjutkan dan sorotan Film di layar utama?</item>
+        <item>Pada malam hari saat filter malam menyala, matikan lalu nyalakan lagi TV: apakah warna amber langsung kembali?</item>
+        <item>Apakah layar utama dan Setelan menggunakan Kaca berwarna (kotak kaca, tiap ikon berbeda warna)? Apakah mengganti tema di Penyetelan halus › Tema langsung mengubah semuanya?</item>
+        <item>Di Setelan › Sistem, apakah tab Sistem, Bantuan, dan Lanjutan menampilkan nama penuh tanpa memenggal kata?</item>
+    </string-array>
+</resources>

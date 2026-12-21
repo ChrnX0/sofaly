@@ -23,7 +23,7 @@
     <string name="dormir_proprio">jadwal sendiri</string>
     <string name="dormir_segue">ikut bawaan</string>
     <string name="dormir_voltar_padrao">Kembalikan hari ini ke bawaan</string>
-    <string name="extras_VER_TELA">Izinkan Claude melihat layar (MCP ver_tela; TV menampilkan pemberitahuan)</string>
+    <string name="extras_VER_TELA">Izinkan Claude melihat layar (TV menampilkan pemberitahuan)</string>
     <string name="casa_titulo">Rumah</string>
     <string name="casa_sem_config">Atur Home Assistant di panel ponsel: Setelan › Rumah dan otomatisasi, kartu Rumah (Home Assistant).</string>
     <string name="casa_carregando">Memuat perangkat…</string>
@@ -50,8 +50,8 @@
     <string name="casa_dica_brilho">kecerahan</string>
     <string name="casa_tecla_segurar_ok">TAHAN OK</string>
     <string name="ca_liberado">%1$s dibebaskan. Kosong sekarang: %2$s.</string>
-    <string name="ca_sem_shell">Shell bawaan mati, jadi cache tidak dibersihkan.</string>
-    <string name="ca_falhou">Tidak dapat membersihkan cache: %1$s</string>
+    <string name="ca_sem_shell">Akses lanjutan Sofaly mati, jadi file sementara tidak dibersihkan.</string>
+    <string name="ca_falhou">Tidak bisa membersihkan file sementara: %1$s</string>
     <string name="ta_desligado">Mati. Nyalakan “%1$s” di %2$s.</string>
     <string name="ta_nada">Tidak ada yang diputar.</string>
     <string name="ta_sem_acesso">Tidak ada akses ke yang sedang diputar (akses notifikasi mati).</string>
@@ -61,6 +61,6 @@
     <string name="cr_ponto">Hotspot</string>
     <string name="cr_servico">Sistem Android (layanan %1$d)</string>
     <string name="cr_nada">Belum ada yang diukur.</string>
-    <string name="cr_sem_acesso">Tidak ada akses ke penggunaan aplikasi. Perbaikan mandiri shell memberikannya.</string>
+    <string name="cr_sem_acesso">Tidak ada akses ke penggunaan aplikasi. Akses lanjutan Sofaly memperbaikinya sendiri.</string>
     <string name="noite_teto_casa">Batas volume malam untuk semua</string>
 </resources>

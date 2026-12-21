@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rg_news">新闻</string>
+    <string name="rg_talk">脱口秀</string>
+    <string name="rg_classical">古典</string>
+    <string name="rg_electronic">电子</string>
+    <string name="rg_80s">80年代</string>
+    <string name="rg_oldies">怀旧</string>
+    <string name="rg_country">乡村</string>
+    <string name="rg_latin">拉丁</string>
+    <string name="rg_sports">体育</string>
+    <string name="rg_kids">儿童</string>
+    <string name="rg_entertainment">娱乐</string>
+    <string name="rg_journalism">新闻报道</string>
+    <string name="rg_relax">放松</string>
+    <string name="rg_dance">舞曲</string>
+    <string name="rg_hits">热门金曲</string>
+</resources>

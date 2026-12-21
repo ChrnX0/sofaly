@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.dpf
 import br.paulo.tvlauncher.Fundo
 import android.content.Context
 import android.graphics.Bitmap
@@ -54,7 +55,6 @@ interface FundoVivo {
     fun soltar() {}
 }
 
-private fun Context.dpf(v: Float) = v * resources.displayMetrics.density
 
 /** Desenha a lua com a fase de [agoraMs]: fração iluminada e lado (no hemisfério sul a lua crescente acende à esquerda). */
 fun desenharLua(c: Canvas, x: Float, y: Float, r: Float, agoraMs: Long, lat: Double, brilho: Paint) {

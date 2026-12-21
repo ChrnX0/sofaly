@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vod_vazio_servidor_fora">Ο διακομιστής της λίστας σας δεν ανταποκρίνεται, οπότε δεν υπάρχει ακόμη τίποτα να εμφανιστεί. Αλλάξτε τη διεύθυνσή του ή δοκιμάστε ξανά αργότερα.</string>
+</resources>

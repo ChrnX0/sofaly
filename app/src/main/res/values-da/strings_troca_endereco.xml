@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cl_trocar_endereco">Skift serveradresse</string>
+    <string name="cl_trocar_endereco_det">Favoritter, Fortsæt med at se og rækkefølge bevares. Brugernavn og adgangskode er uændrede.</string>
+    <string name="cl_trocar_endereco_titulo">Ny adresse til “%1$s”</string>
+    <string name="cl_trocar_endereco_ok">Skift</string>
+    <string name="cl_trocar_endereco_erro">Adressen blev ikke ændret: %1$s</string>
+</resources>

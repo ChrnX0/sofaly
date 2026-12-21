@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.ClockAge
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -25,13 +26,13 @@ object SofyExperiment {
 
     /** Esta noite roda a ação? Decidido e dentro do prazo: a decisão. Senão alterna com a noite anterior (começa sem). */
     fun armFor(s: State, now: Long): Boolean {
-        if (s.keepOn != null && now - s.decidedAt < RECHECK_MS) return s.keepOn
+        if (s.keepOn != null && ClockAge.of(s.decidedAt, now) < RECHECK_MS) return s.keepOn
         return s.nights.lastOrNull()?.on?.not() ?: false
     }
 
     /** A noite rodou (com ou sem a ação). Decisão vencida: recomeça o experimento. */
     fun startNight(s: State, now: Long, on: Boolean): State {
-        val base = if (s.keepOn != null && now - s.decidedAt >= RECHECK_MS) State(s.name) else s
+        val base = if (s.keepOn != null && ClockAge.of(s.decidedAt, now) >= RECHECK_MS) State(s.name) else s
         if (base.keepOn != null) return base   // decidido: não mede mais
         return base.copy(nights = (base.nights + Night(now, on)).takeLast(MAX_NIGHTS))
     }

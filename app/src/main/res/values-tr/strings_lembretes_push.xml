@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lpush_titulo">Telefonda hatırlatıcılar</string>
+    <string name="lpush_explica">Bu TV\'nin hatırlatıcılarını, TV kapalıyken bile eşleştirdiğiniz telefona gönderir. Varsayılan olarak kapalı. TV\'den yalnızca önceden şifrelenmiş bildirimler çıkar; sunucu bunları okuyamaz.</string>
+    <string name="lpush_celular">Eşleşmiş telefon</string>
+    <string name="lpush_celular_sim">evet</string>
+    <string name="lpush_celular_nao">yok (Bildirimler\'den eşleştirin)</string>
+    <string name="lpush_agendados">Bulutta bekleyen hatırlatıcılar</string>
+</resources>

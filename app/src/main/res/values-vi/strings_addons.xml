@@ -20,7 +20,7 @@
     <string name="ad_sem_fontes">Không có nguồn nào phát được ở đây. Sofaly chỉ phát liên kết video trực tiếp (HTTP).</string>
     <string name="ad_fontes_resumo">Chọn nguồn</string>
     <string name="ad_dica_voltar">quay lại</string>
-    <string name="ad_cfg_det">Addon đã cài. Chọn để thêm hoặc xóa.</string>
+    <string name="ad_cfg_det">Danh mục phim và series bổ sung do người khác tạo. Thêm hoặc xóa.</string>
     <string name="ad_cfg_remover">%1$s sẽ bị xóa khỏi TV này.</string>
     <string name="ad_cfg_remover_sim">Xóa</string>
     <string name="ad_add_titulo">Thêm addon</string>

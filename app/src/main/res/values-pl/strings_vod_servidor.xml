@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vod_vazio_servidor_fora">Serwer Twojej listy nie odpowiada, więc nie ma jeszcze nic do pokazania. Zmień jego adres lub spróbuj ponownie później.</string>
+</resources>

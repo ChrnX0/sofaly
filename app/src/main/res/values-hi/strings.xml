@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Tradução (hi) de values/strings.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
-    <string name="descricao_autoriza_shizuku">लॉन्चर की रिमोट कुंजियाँ (Netflix/YouTube बटन बदले जा सकते हैं) और बिना PC के पेयरिंग वाली विंडो।</string>
+    <string name="descricao_autoriza_shizuku">रिमोट की कुंजियाँ (HOME और दोबारा सौंपे जा सकने वाले बटन); कौन-सा ऐप सामने है (सिर्फ़ नाम), ताकि Sofaly होम बना रहे और PIN लॉक, सोने का समय और बच्चों की सीमाएँ लागू हों; HOME, वापस और स्क्रीन लॉक। सिर्फ़ तब जब आप या आपका जोड़ा हुआ असिस्टेंट कहे: स्क्रीनशॉट, स्क्रीन का टेक्स्ट, टैप और टाइप। बिना PC जोड़ने पर पेयरिंग कोड पढ़ता है।</string>
     <string name="cfg_vpn_conectada">कनेक्टेड</string>
     <string name="cfg_vpn_desconectada">डिस्कनेक्टेड</string>
     <string name="cfg_titulo">सेटिंग्स</string>
     <string name="cfg_diag">TV की जाँच करें</string>
-    <string name="cfg_diag_det">इंटरनेट, DNS, VPN और कोई ऐप क्यों रुका — सब एक साथ</string>
+    <string name="cfg_diag_det">इंटरनेट, VPN और ऐप क्यों रुका — सब एक साथ</string>
     <string name="cfg_tema_det">अगले रूप पर बदलता है</string>
     <string name="cfg_nunca">कभी नहीं</string>
     <string name="cfg_min">%1$d मिनट</string>
@@ -18,32 +18,32 @@
     <string name="cfg_atualizar_det">वर्शन %1$s · %2$s</string>
     <string name="cfg_procurando">GitHub देखा जा रहा है…</string>
     <string name="cfg_instalar">वर्शन %1$d अभी इंस्टॉल करें</string>
-    <string name="cfg_instalar_det">लॉन्चर बंद होकर कुछ सेकंड में अपने-आप वापस आता है</string>
+    <string name="cfg_instalar_det">Sofaly बंद होकर कुछ सेकंड में अपने-आप वापस आता है</string>
     <string name="cfg_instalando">डाउनलोड और जाँच हो रही है…</string>
     <string name="cfg_sec_rede">नेटवर्क</string>
     <string name="cfg_dns">निजी DNS</string>
-    <string name="cfg_dns_caiu">" · %1$s ने जवाब नहीं दिया, अपने-आप मोड पर लौटाया"</string>
+    <string name="cfg_dns_reserva">" · %1$s ने जवाब नहीं दिया। अभी: %2$s, उसके लौटने तक"</string>
     <string name="cfg_velocidade">इंटरनेट स्पीड जाँचें</string>
     <string name="cfg_velocidade_det">25 MB डाउनलोड करके मापता है</string>
     <string name="cfg_testando">जाँच हो रही है…</string>
     <string name="cfg_nao_mudou_do">बदला नहीं जा सका (डिवाइस ओनर निष्क्रिय?)</string>
     <string name="cfg_sec_ligado">क्या चालू है — %1$s</string>
     <string name="cfg_ligado">चालू</string>
-    <string name="cfg_so_pc">" · सिर्फ़ कंप्यूटर (adb) से"</string>
+    <string name="cfg_so_pc">" · सिर्फ़ कंप्यूटर से"</string>
     <string name="cfg_perm_fixas">स्थायी अनुमतियाँ दी गईं</string>
-    <string name="cfg_shell_estado">अपना शेल</string>
-    <string name="cfg_shell_pareado">पेयर किया हुआ: लॉन्चर वायरलेस डीबगिंग से अपने-आप फिर जुड़ता है</string>
+    <string name="cfg_shell_estado">उन्नत एक्सेस</string>
+    <string name="cfg_shell_pareado">पेयर किया हुआ: Sofaly वायरलेस डीबगिंग से अपने-आप फिर जुड़ता है</string>
     <string name="cfg_shell_nunca">अभी पेयर नहीं: नीचे “बिना PC के पेयर करें” इस्तेमाल करें</string>
-    <string name="cfg_sec_shizuku">लॉन्चर शेल (Wi-Fi ADB)</string>
+    <string name="cfg_sec_shizuku">Sofaly का उन्नत एक्सेस (Wi-Fi ADB)</string>
     <string name="cfg_parear">बिना PC के पेयर करें</string>
-    <string name="cfg_parear_det">Android की पेयरिंग स्क्रीन खोलता है, ऊपर लॉन्चर का कीपैड रहता है</string>
-    <string name="cfg_acess_off">लॉन्चर की सुलभता सेवा बंद है</string>
-    <string name="cfg_versao">लॉन्चर वर्शन</string>
+    <string name="cfg_parear_det">Android की पेयरिंग स्क्रीन खोलता है, ऊपर Sofaly का कीपैड रहता है</string>
+    <string name="cfg_acess_off">Sofaly की सुलभता सेवा बंद है</string>
+    <string name="cfg_versao">Sofaly वर्शन</string>
     <string name="cfg_desconhecida">अज्ञात</string>
     <string name="cfg_depuracao">वायरलेस डीबगिंग</string>
-    <string name="cfg_depuracao_on">लॉन्चर इसे चालू रखता है</string>
+    <string name="cfg_depuracao_on">Sofaly इसे चालू रखता है</string>
     <string name="cfg_depuracao_android">जैसा Android छोड़ता है</string>
-    <string name="cfg_chave">अपने शेल की कुंजी</string>
+    <string name="cfg_chave">उन्नत एक्सेस की कुंजी</string>
     <string name="cfg_calculando">गणना हो रही है…</string>
     <string name="cfg_erro">त्रुटि: %1$s</string>
     <string name="cfg_licencas">लाइसेंस और श्रेय</string>
@@ -60,15 +60,15 @@
     <string name="rec_sobre">ऊपर दिखाना</string>
     <string name="rec_sobre_sem">इसके बिना: नोट और बिना PC की पेयरिंग ऐप के ऊपर नहीं दिखते</string>
     <string name="rec_seguras">सुरक्षित सेटिंग्स</string>
-    <string name="rec_seguras_sem">इसके बिना: DNS नहीं बदलता और कुंजी सेवा व वायरलेस डीबगिंग अपने-आप फिर शुरू नहीं होते (सिर्फ़ PC या लॉन्चर शेल से)</string>
+    <string name="rec_seguras_sem">इसके बिना: इंटरनेट सर्वर नहीं बदलता और कुंजी सेवा व वायरलेस डीबगिंग अपने-आप दोबारा चालू नहीं होते (सिर्फ़ पीसी या Sofaly की उन्नत पहुँच से)</string>
     <string name="rec_teclas">कुंजी सेवा</string>
     <string name="rec_teclas_sem">इसके बिना: HOME Google लॉन्चर खोल सकता है और Netflix/YouTube कुंजियाँ नहीं बदलतीं</string>
-    <string name="rec_tudo">सब चालू</string>
+    <string name="rec_tudo">कुछ भी कम नहीं</string>
     <string name="rec_faltam">%2$d में से %1$d सुविधाएँ बाकी</string>
     <string name="bv_titulo">स्वागत है</string>
     <string name="bv_texto">होम स्क्रीन, घड़ी, मौसम, अलार्म और स्क्रीनसेवर पहले से काम करते हैं। चाहें तो बाकी यहाँ चालू करें (%1$s)।</string>
     <string name="bv_comecar">शुरू करें</string>
-    <string name="bv_comecar_det">होम स्क्रीन पर जाता है</string>
+    <string name="bv_comecar_det">बाकी सब सेटिंग्स में मिलेगा</string>
     <string name="bv_perm">कैलेंडर, स्थान और खाते चालू करें</string>
     <string name="bv_perm_det">कैलेंडर इवेंट, आपके शहर का मौसम, प्रोफ़ाइल पर खाते का पहला अक्षर</string>
     <string name="bv_teclas">कुंजी सेवा चालू करें</string>
@@ -242,26 +242,26 @@
     <string name="som_rampa1">1½ मिनट में बढ़ती है</string>
     <string name="som_rampa2">2 मिनट में बढ़ती है</string>
     <string name="vel_resultado">इंटरनेट: %1$.0f Mbps (%3$.1f s में %2$.0f MB डाउनलोड)</string>
-    <string name="vel_falhou">जाँच विफल (इंटरनेट नहीं या सर्वर बंद)</string>
+    <string name="vel_falhou">स्पीड टेस्ट पूरा नहीं हुआ। इंटरनेट जाँचें और फिर कोशिश करें।</string>
     <string name="esc_atual">"  ·  मौजूदा"</string>
     <string name="esc_botao">%1$s बटन खोलता है:</string>
     <string name="fd_nascer">सूर्योदय %1$s</string>
     <string name="fd_por">सूर्यास्त %1$s</string>
     <string name="dns_auto">अपने-आप</string>
-    <string name="dns_auto_det">राउटर का DNS इस्तेमाल करता है और संभव हो तो एन्क्रिप्ट करता है (Android डिफ़ॉल्ट)</string>
+    <string name="dns_auto_det">राउटर का सर्वर इस्तेमाल करता है और स्वीकार करने पर कनेक्शन सुरक्षित करता है (Android का डिफ़ॉल्ट)</string>
     <string name="dns_desl">बंद</string>
-    <string name="dns_desl_det">सामान्य DNS, बिना एन्क्रिप्शन</string>
+    <string name="dns_desl_det">सामान्य सर्वर, बिना सुरक्षा</string>
     <string name="dns_publicos">सार्वजनिक सर्वर</string>
     <string name="dns_meus">मेरे सर्वर</string>
     <string name="dns_adicionar">+  सर्वर जोड़ें</string>
-    <string name="dns_adicionar_det">DNS-over-TLS पता, जैसे dns.example.com</string>
-    <string name="dns_sem_permissao">"DNS बदलने की अनुमति नहीं। कंप्यूटर पर: "</string>
+    <string name="dns_adicionar_det">सुरक्षित सर्वर का पता, जैसे dns.example.com</string>
+    <string name="dns_sem_permissao">इंटरनेट सर्वर बदलने की अनुमति नहीं है। वेब पैनल अभी यह अनुमति नहीं दे सकता: सेटिंग्स › सिस्टम › उन्नत में Sofaly की उन्नत पहुँच चालू करें।</string>
     <string name="dns_troque_antes">इसे हटाने से पहले दूसरा सर्वर चुनें</string>
     <string name="dns_remover_q">%1$s हटाएँ?</string>
     <string name="dns_remover">हटाएँ</string>
     <string name="dns_nome_opc">नाम (वैकल्पिक)</string>
     <string name="dns_endereco_ex">पता, जैसे dns.example.com</string>
-    <string name="dns_adicionar_tit">DNS सर्वर जोड़ें</string>
+    <string name="dns_adicionar_tit">इंटरनेट सर्वर जोड़ें</string>
     <string name="dns_salvar_usar">सेव करके इस्तेमाल करें</string>
     <string name="dns_invalido">अमान्य पता। dns.example.com जैसा नाम इस्तेमाल करें (Android IP नंबर स्वीकार नहीं करता)।</string>
     <string name="dns_em_uso">इस्तेमाल में: %1$s</string>
@@ -290,26 +290,26 @@
     <string name="diag_sem_cripto">एन्क्रिप्शन सक्रिय नहीं</string>
     <string name="diag_resolve">नाम हल करता है (%1$d ms)</string>
     <string name="diag_nao_resolve">नाम हल नहीं करता</string>
-    <string name="diag_caiu">%1$s पहले विफल हुआ और मैंने अपने-आप मोड पर लौटाया</string>
+    <string name="diag_reserva">%1$s बंद हो गया। अभी: %2$s, उसके लौटने तक</string>
     <string name="diag_nenhum_app">कोई ऐप नहीं</string>
     <string name="diag_vpn_nada">कोई VPN स्थिर या चालू नहीं</string>
     <string name="diag_vpn_desc">%1$s स्थिर है, पर डिस्कनेक्टेड (इंटरनेट बिना VPN के चलता रहता है)</string>
     <string name="diag_vpn_nao_validada">%1$s कनेक्टेड, पर Android ने टनल सत्यापित नहीं किया</string>
     <string name="diag_vpn_ok">%1$s कनेक्टेड और काम कर रहा है</string>
-    <string name="diag_sofaly_ok">api.sofaly.tv जवाब दे रहा है: मौसम, पॉडकास्ट, ट्रांसक्रिप्ट और बाकी सब चल रहे हैं</string>
-    <string name="diag_sofaly_sem">api.sofaly.tv ने जवाब नहीं दिया। घर में सब चलता रहेगा; मौसम, पॉडकास्ट खोज और प्लगइन रुके रहेंगे</string>
-    <string name="diag_sofaly_desligado">api.sofaly.tv रखरखाव के लिए रुका है। घर में सब चलता रहेगा</string>
-    <string name="diag_sofaly_falta">api.sofaly.tv जवाब दे रहा है, पर यह हिस्सा बंद है: %1$s</string>
+    <string name="diag_sofaly_ok">Sofaly online जवाब दे रहा है: मौसम, पॉडकास्ट, ट्रांसक्रिप्ट और बाकी सब चल रहे हैं</string>
+    <string name="diag_sofaly_sem">Sofaly online ने जवाब नहीं दिया। घर में सब चलता रहेगा; मौसम, पॉडकास्ट खोज और प्लगइन रुके रहेंगे</string>
+    <string name="diag_sofaly_desligado">Sofaly online रखरखाव के लिए रुका है। घर में सब चलता रहेगा</string>
+    <string name="diag_sofaly_falta">Sofaly online जवाब दे रहा है, पर यह हिस्सा बंद है: %1$s</string>
     <string name="diag_sofaly_clima">मौसम</string>
     <string name="diag_sofaly_podcasts">पॉडकास्ट खोज</string>
     <string name="diag_sofaly_ia">ट्रांसक्रिप्ट और सारांश</string>
     <string name="diag_sofaly_comunidade">दूसरे घरों की मदद</string>
     <string name="diag_sofaly_celular">घर से बाहर फ़ोन</string>
     <string name="diag_r_sem_wifi">TV पर Wi-Fi नहीं है</string>
-    <string name="diag_r_dns_fora">DNS जवाब नहीं देता: इंटरनेट बंद लगता है</string>
+    <string name="diag_r_dns_fora">पते की खोज जवाब नहीं दे रही: लगता है इंटरनेट बंद है</string>
     <string name="diag_r_net_fora">इंटरनेट नहीं पहुँच रहा (राउटर या प्रदाता)</string>
-    <string name="diag_r_dns">DNS नाम हल नहीं करता: ऐप अपने सर्वर नहीं ढूँढ पाते</string>
-    <string name="diag_r_net">DNS काम करता है, पर इंटरनेट जवाब नहीं देता</string>
+    <string name="diag_r_dns">पते की खोज विफल हो रही है: ऐप अपने सर्वर नहीं ढूँढ पा रहे</string>
+    <string name="diag_r_net">पते की खोज चल रही है, लेकिन इंटरनेट जवाब नहीं दे रहा</string>
     <string name="diag_r_vpn">नेटवर्क ठीक; सिर्फ़ VPN बंद है (ऐप उसके बिना चलते हैं)</string>
     <string name="diag_r_atencao">नेटवर्क चल रहा है, नीचे ध्यान देने वाली बातें हैं</string>
     <string name="diag_r_ok">नेटवर्क ठीक। अगर कोई ऐप रुका है, तो नीचे देखें उसे क्या हुआ</string>
@@ -336,39 +336,40 @@
     <string name="diag_apps">ऐप (पिछले 7 दिन)</string>
     <string name="diag_lendo">ऐप इतिहास पढ़ा जा रहा है</string>
     <string name="diag_sem_perm">दूसरे ऐप के क्रैश पढ़ने की अनुमति नहीं</string>
-    <string name="diag_sem_perm_det">लॉन्चर अपने शेल से खुद को READ_LOGS और DUMP देता है; कुछ मिनट रुकें या TV फिर से शुरू करें</string>
+    <string name="diag_sem_perm_det">Sofaly उन्नत एक्सेस से TV के लॉग पढ़ने की अनुमति खुद को देता है; कुछ मिनट रुकें या TV फिर से शुरू करें</string>
     <string name="diag_nada">कुछ दर्ज नहीं</string>
-    <string name="diag_erros">लॉन्चर त्रुटियाँ (इसके द्वारा दर्ज)</string>
+    <string name="diag_erros">Sofaly त्रुटियाँ (इसके द्वारा दर्ज)</string>
     <string name="diag_sem_erros">कोई त्रुटि दर्ज नहीं</string>
-    <string name="diag_sem_erros_det">लॉन्चर अपने पिछले %1$d क्रैश यहाँ रखता है</string>
-    <string name="diag_erro">लॉन्चर त्रुटि</string>
+    <string name="diag_sem_erros_det">Sofaly अपने पिछले %1$d क्रैश यहाँ रखता है</string>
+    <string name="diag_erro">Sofaly त्रुटि</string>
     <string name="diag_apagar">दर्ज त्रुटियाँ हटाएँ</string>
     <string name="diag_apagar_det">ऊपर की सूची साफ़ करता है (और कुछ नहीं छूता)</string>
     <string name="diag_app_ok">पिछले 7 दिनों में कोई क्रैश, अटकना या असामान्य बंद होना नहीं।\n\nअगर ऐप खुलता है पर कुछ लोड नहीं होता, तो आम तौर पर समस्या नेटवर्क की होती है: पिछली स्क्रीन का नेटवर्क भाग देखें।</string>
     <string name="atu_nunca">अभी तक नहीं देखा</string>
     <string name="atu_android9">Android 9 या नया चाहिए</string>
     <string name="atu_ocupado">पहले से देखा जा रहा है</string>
-    <string name="atu_erro">त्रुटि: %1$s %2$s</string>
+    <string name="atu_erro">अपडेट नहीं खोजे जा सके: %1$s</string>
     <string name="atu_em_dia">अप-टू-डेट (इंस्टॉल %1$d, नवीनतम %2$d)</string>
     <string name="atu_sem_tag">नवीनतम रिलीज़ के टैग में संस्करण नहीं है</string>
-    <string name="atu_sem_apk">रिलीज़ %1$d में APK या SHA-256 नहीं</string>
+    <string name="atu_sem_apk">Release %1$d बिना ऐप फ़ाइल या सत्यापन कोड के</string>
     <string name="atu_sha">रिलीज़ %1$d: SHA-256 मेल नहीं खाता, इंस्टॉल नहीं किया</string>
-    <string name="atu_ilegivel">रिलीज़ %1$d: APK पढ़ा नहीं जा सकता</string>
+    <string name="atu_ilegivel">Release %1$d: ऐप फ़ाइल पढ़ी नहीं जा सकती</string>
     <string name="atu_pacote">रिलीज़ %1$d: अलग पैकेज (%2$s)</string>
-    <string name="atu_versao">रिलीज़ %1$d: APK वर्शन (%2$d) टैग से मेल नहीं खाता</string>
+    <string name="atu_versao">Release %1$d: फ़ाइल का संस्करण (%2$d) टैग से मेल नहीं खाता</string>
     <string name="atu_chave">GitHub पर वर्शन %1$d है, पर वह दूसरी कुंजी से साइन है जिसे यह TV स्वीकार नहीं करता: यह TV PC से अपडेट होता है</string>
     <string name="atu_disponivel">वर्शन %1$d इंस्टॉल के लिए तैयार (इंस्टॉल %2$d)</string>
     <string name="atu_trocou">पिछली जाँच के बाद वर्शन बदल गया</string>
     <string name="atu_instalando">%1$d इंस्टॉल हो रहा है (इंस्टॉल %2$d)</string>
     <string name="atu_ok">अपडेट हो गया</string>
-    <string name="atu_falhou">इंस्टॉल विफल (%1$d): %2$s</string>
+    <string name="atu_falhou">अपडेट इंस्टॉल नहीं हुआ (कोड %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">वर्शन %2$s %1$d बार इंस्टॉल नहीं हो सका, इसलिए Sofaly नए वर्शन का इंतज़ार करेगा।</string>
     <string name="atu_ruim">वर्शन %1$d इंस्टॉल के तुरंत बाद इस TV पर क्रैश हुआ: इसे फिर इंस्टॉल नहीं करेगा</string>
     <string name="atu_segurada">संस्करण %1$d रोका गया है (दूसरे टीवी पर दिक्कत आई): अगले का इंतज़ार</string>
     <string name="atu_sem_espaco">%1$d इंस्टॉल करने के लिए जगह कम है: %2$s खाली चाहिए, %3$s है</string>
     <string name="vig_aviso_titulo">अपडेट रुका</string>
     <string name="vig_pausada">वर्शन %1$d इंस्टॉल के तुरंत बाद दो बार क्रैश हुआ · अपने-आप अपडेट अगले वर्शन की प्रतीक्षा करेगा</string>
     <string name="vig_pausada_tela">वर्शन %1$d इंस्टॉल के तुरंत बाद दो बार क्रैश हुआ · “%2$s” अगले वर्शन तक बंद रहेगा</string>
-    <string name="vig_tela_bloqueada">यह स्क्रीन अगले अपडेट तक बंद है (इसने लॉन्चर क्रैश किया)</string>
+    <string name="vig_tela_bloqueada">यह स्क्रीन अगले अपडेट तक बंद है (इसने Sofaly क्रैश किया)</string>
     <string name="cfg_vig_liberar">सुरक्षित मोड</string>
     <string name="home_voz_indisponivel">इस TV पर वॉइस सर्च नहीं खुला</string>
     <string name="home_alarme_hoje">आज</string>
@@ -578,7 +579,7 @@
     <string name="pr_dispensar">हटाएँ</string>
     <string name="pr_ontem">कल</string>
     <string name="pr_agora">अभी</string>
-    <string name="pr_configuracoes">लॉन्चर सेटिंग्स</string>
+    <string name="pr_configuracoes">Sofaly सेटिंग्स</string>
     <string name="pr_tocar_pausar">चलाएँ या रोकें</string>
     <string name="pr_proxima">अगला</string>
     <string name="pr_tocando">चल रहा</string>
@@ -624,6 +625,8 @@
     <string name="idioma_original">मूल भाषा सबटाइटल के साथ</string>
     <string name="idioma_dublado">डब</string>
     <string name="idioma_legendado">सबटाइटल वाली</string>
+    <string name="player_canal_favorito">पसंदीदा</string>
+    <string name="filmes_na_lista">आपकी देखने की सूची में</string>
     <string name="idioma_dublado_curto">डब</string>
     <string name="idioma_versao_legendada">सबटाइटल वाला वर्शन</string>
     <string name="idioma_versao_dublada">डब वर्शन</string>
@@ -633,7 +636,7 @@
     <string name="legenda_acertada">सबटाइटल आवाज़ से मिला दिए गए · %1$s</string>
     <string name="legenda_pronta">सबटाइटल तैयार</string>
     <string name="legenda_nenhuma">इस वीडियो के लिए TV की भाषा में सबटाइटल नहीं</string>
-    <string name="legenda_erro">सबटाइटल खोजे नहीं जा सके</string>
+    <string name="legenda_erro">सबटाइटल नहीं खोजे जा सके। इंटरनेट जाँचें और फिर कोशिश करें।</string>
     <string name="legenda_invalida">डाउनलोड की गई फ़ाइल सबटाइटल नहीं है</string>
     <string name="legenda_sem_conta">सेटिंग्स › TV और फ़िल्में › फ़िल्में और सीरीज़ में अपनी OpenSubtitles कुंजी जोड़ें</string>
     <string name="legenda_escolher">“%1$s” के सबटाइटल</string>
@@ -771,12 +774,12 @@
     <string name="home_instalado_externo">%1$s अब बाहरी स्टोरेज पर है।</string>
     <string name="home_instalado_dispositivo">%1$s डिवाइस पर वापस आ गया।</string>
     <string name="home_instalar_lugar_falhou">%1$s नहीं ले जा सके: %2$s</string>
-    <string name="home_instalar_lugar_sem_shell">टीवी का अपना शेल सक्रिय नहीं है</string>
+    <string name="home_instalar_lugar_sem_shell">TV का उन्नत एक्सेस चालू नहीं है</string>
     <string name="home_instalar_lugar_sem_pendrive">कोई USB ड्राइव टीवी स्टोरेज के रूप में सेट नहीं है</string>
     <string name="st_titulo">USB ड्राइव और स्टोरेज</string>
     <string name="st_explica">चुनें कि टीवी USB ड्राइव का कैसे उपयोग करे। जगह कम है? यह भारी ऐप्स के लिए टीवी स्टोरेज बन सकती है।</string>
     <string name="st_linha_det">USB ड्राइव को टीवी स्टोरेज बनाएं</string>
-    <string name="st_sem_shell">टीवी का अपना शेल चाहिए (सेटिंग्स › सिस्टम › उन्नत)।</string>
+    <string name="st_sem_shell">TV का उन्नत एक्सेस चाहिए (सेटिंग्स › सिस्टम › उन्नत)।</string>
     <string name="st_sem_pen">कोई USB ड्राइव नहीं लगी।</string>
     <string name="st_tv_livre">टीवी स्टोरेज: %2$s में से %1$s खाली</string>
     <string name="st_pen">USB ड्राइव · %1$s · %2$s</string>
@@ -810,6 +813,10 @@
     <string name="st_formatando">फ़ॉर्मैट हो रहा है… कुछ मिनट लग सकते हैं।</string>
     <string name="st_pronto">हो गया।</string>
     <string name="st_falhou">नहीं हुआ: %1$s</string>
+    <string name="st_f_sem_espaco">पर्याप्त खाली जगह नहीं है</string>
+    <string name="st_f_ilegivel">कुछ फ़ोल्डर पढ़े नहीं जा सके</string>
+    <string name="st_f_medir">गति नहीं मापी जा सकी</string>
+    <string name="st_f_generico">अप्रत्याशित त्रुटि (विवरण लॉग में)</string>
     <string name="st_depois">अब चुनें कि कौन से ऐप्स USB ड्राइव पर जाएं।</string>
     <string name="st_pin">USB ड्राइव बदलने के लिए पैनल PIN</string>
     <string name="st_copiar_titulo">पहले इसका डेटा कॉपी करें? (%1$s)</string>
@@ -853,7 +860,7 @@
     <string name="ver_nao">नहीं</string>
     <string name="ver_respondido_sim">जवाब “हाँ”</string>
     <string name="ver_respondido_nao">जवाब “नहीं”</string>
-    <string name="atu_migracao_disponivel">संस्करण %1$d: इस टीवी को नए ऐप (tv.sofaly.launcher) पर ले जाने के लिए तैयार</string>
+    <string name="atu_migracao_disponivel">संस्करण %1$d: इस टीवी को नए ऐप पर ले जाने के लिए तैयार</string>
     <string name="atu_migracao_instalando">नया ऐप इंस्टॉल हो रहा है (%1$d); फिर यह सभी सेटिंग्स के साथ इस टीवी को संभालेगा</string>
     <string name="dns_nota_familia">परिवार, वयस्क साइटें रोकता है</string>
     <string name="dns_nota_malware">मैलवेयर रोकता है</string>
@@ -870,9 +877,9 @@
     <string name="ief_roteador_travado" formatted="true">टीवी Wi-Fi पर है, पर न राउटर जवाब दे रहा है न इंटरनेट%1$s: राउटर अटक गया हो सकता है। उसे बंद करके चालू करने से आमतौर पर ठीक हो जाता है।</string>
     <string name="ief_sem_internet" formatted="true">Wi-Fi ठीक है, पर इंटरनेट नहीं पहुँच रहा%1$s; शायद प्रदाता या राउटर की वजह से%2$s</string>
     <string name="ief_vpn_culpada" formatted="true">" (चालू VPN भी वजह हो सकता है)।"</string>
-    <string name="ief_dns" formatted="true">इंटरनेट पहुँच रहा है, पर DNS%1$s जवाब नहीं दे रहा%2$s: ऐप्स अपने सर्वर नहीं ढूँढ पा रहे। DNS को स्वचालित करने से ठीक हो जाता है।</string>
+    <string name="ief_dns" formatted="true">इंटरनेट चल रहा है, लेकिन पते की खोज%1$s जवाब नहीं दे रही%2$s: ऐप अपने सर्वर नहीं ढूँढ पा रहे। इंटरनेट सर्वर को ऑटोमैटिक करने से यह ठीक हो जाता है।</string>
     <string name="ief_entre_parenteses" formatted="true">" (%1$s)"</string>
-    <string name="ief_bloqueio" formatted="true">इंटरनेट और DNS जवाब दे रहे हैं, पर Google का टेस्ट पेज %1$s: रास्ते में कुछ (VPN, DNS ब्लॉक या लॉगिन माँगने वाला नेटवर्क) रोक रहा है।</string>
+    <string name="ief_bloqueio" formatted="true">इंटरनेट और पते की खोज जवाब दे रहे हैं, लेकिन Google का टेस्ट पेज %1$s: रास्ते में कुछ (VPN, पते की रोक या लॉगिन माँगने वाला नेटवर्क) उसे रोक रहा है।</string>
     <string name="ief_nao_abriu" formatted="true">नहीं खुला</string>
     <string name="ief_codigo_diferente" formatted="true">अलग जवाब आया (कोड %1$d)</string>
     <string name="ief_vpn_desligada" formatted="true">इंटरनेट ठीक है; सिर्फ़ VPN बंद है (ऐप्स उसके बिना चलते हैं)।%1$s</string>
@@ -882,11 +889,11 @@
     <string name="ief_lenta_roteador_igual" formatted="true">, और राउटर को भी यही दिख रहा है: समस्या प्रदाता की है</string>
     <string name="ief_lenta_http" formatted="true">टेस्ट पेज खुलने में %1$.1f सेकंड लगे</string>
     <string name="ief_queda_recente" formatted="true">इंटरनेट अभी ठीक है; %1$s।</string>
-    <string name="ief_tudo_ok" formatted="true">सब ठीक है: Wi-Fi, इंटरनेट और DNS जवाब दे रहे हैं।%1$s%2$s</string>
+    <string name="ief_tudo_ok" formatted="true">सब ठीक है: Wi-Fi, इंटरनेट और पते की खोज जवाब दे रहे हैं।%1$s%2$s</string>
     <string name="ief_sem_quedas_24h" formatted="true">" पिछले 24 घंटे में कोई रुकावट नहीं।"</string>
     <string name="ief_sem_quedas_parcial" formatted="true">" कोई रुकावट दर्ज नहीं (टीवी ने पिछले 24 घंटे का सिर्फ़ कुछ हिस्सा मापा)।"</string>
     <string name="ief_roteador_avisa" formatted="true">" (राउटर इंटरनेट में समस्या बता रहा है, पर टीवी सामान्य रूप से चल रहा है।)"</string>
-    <string name="ief_caiu_dns" formatted="true">DNS विफल रहा</string>
+    <string name="ief_caiu_dns" formatted="true">पते की खोज विफल रही</string>
     <string name="ief_caiu_internet" formatted="true">इंटरनेट बंद हुआ</string>
     <string name="ief_queda_sem_medir" formatted="true">%1$s %2$s (फिर टीवी ने मापना बंद कर दिया; पता नहीं कब लौटा)</string>
     <string name="ief_quedas_n" formatted="true">; 24 घंटे में %1$d रुकावटें</string>
@@ -906,8 +913,8 @@
     <string name="ief_s_wifi_desconectado" formatted="true">Wi-Fi: डिस्कनेक्ट</string>
     <string name="ief_s_wifi_dbm" formatted="true">Wi-Fi: %1$d dBm</string>
     <string name="ief_s_rede_conectada" formatted="true">नेटवर्क: जुड़ा</string>
-    <string name="ief_s_internet" formatted="true">DNS के बिना इंटरनेट: %1$s</string>
-    <string name="ief_s_dns" formatted="true">कैश के बिना DNS: %1$s%2$s</string>
+    <string name="ief_s_internet" formatted="true">पते की खोज के बिना इंटरनेट: %1$s</string>
+    <string name="ief_s_dns" formatted="true">कैश के बिना पते की खोज: %1$s%2$s</string>
     <string name="ief_s_ms" formatted="true">%1$d ms</string>
     <string name="ief_s_falhou" formatted="true">विफल</string>
     <string name="ief_s_pagina" formatted="true">टेस्ट पेज: %1$s</string>

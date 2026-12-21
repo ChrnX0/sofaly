@@ -7,8 +7,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * Coerência site x app (04/12/2026, pedido do coordenador): cada "Onde: Configurações › ..." do site (site/index.html e
- * site/<idioma>/index.html) tem de usar os nomes que a TV mostra, NA MESMA LÍNGUA (res/values-<l>). Achados de hoje: "Casa e
+ * Coerência site x app (04/12/2026, pedido do coordenador): cada "Onde: Configurações › ..." do site (site/features.html e
+ * site/<idioma>/features.html) tem de usar os nomes que a TV mostra, NA MESMA LÍNGUA (res/values-<l>). Achados de hoje: "Casa e
  * automações" escrito "House and", "Mostrar como unidade de rede" (a TV diz "Mostrar a TV como..."), "Sistema › Limpeza"
  * (a limpeza mora em Sistema › Avançado), "Configurações › Avançado" sem a porta Sistema, "Áudio e legendas" (a linha não
  * existe: são "Áudio preferido" e "Segundo idioma"), e em 25 das 26 línguas traduções que nunca foram os nomes da TV.
@@ -18,7 +18,7 @@ import org.junit.Test
  * site pelo nome que a TV mostra (a mensagem traz os dois); se o nome da TV mudou de propósito, mude o site junto.
  */
 class SiteCaminhosTest {
-    private val raiz = listOf(File("."), File("..")).first { File(it, "site/index.html").isFile }
+    private val raiz = listOf(File("."), File("..")).first { File(it, "site/features.html").isFile }
 
     /** Posição do `<span>` no site em inglês -> as chaves dos textos da TV, uma por segmento do caminho completo. */
     private val CAMINHOS: Map<Int, List<String>> = mapOf(
@@ -54,9 +54,9 @@ class SiteCaminhosTest {
         49 to listOf("cl_aba_sistema", "bkn_titulo"),
         50 to listOf("cl_aba_sistema", "bkn_titulo"),
         51 to listOf("cfg_titulo", "cl_aba_sistema", "cfg2_aba_avancado", "cl_aba_rede"),
-        52 to listOf("cl_aba_sistema", "elv_placar_titulo"),
+        52 to listOf("cl_aba_sistema", "cfg2_aba_avancado", "extras_titulo", "cfg2_sec_ferramentas", "elv_placar_titulo"),
         53 to listOf("cl_aba_sistema", "ver_novidades"),
-        54 to listOf("cl_aba_sistema", "rel_titulo"),
+        54 to listOf("cl_aba_sistema", "extras_titulo", "cfg2_sec_ferramentas", "rel_titulo"),
         55 to listOf("cl_aba_sistema", "cfg2_aba_avancado", "cl_limpeza"),
         56 to listOf("cfg2_aba_inicio", "tt_titulo"),
         57 to listOf("cfg_titulo", "cfg2_aba_inicio", "rec_aj_simples"),
@@ -139,12 +139,12 @@ class SiteCaminhosTest {
     }
 
     @Test fun osCaminhosDoSiteUsamOsNomesDaTv() {
-        val en = caminhosDoSite(File(raiz, "site/index.html"))
+        val en = caminhosDoSite(File(raiz, "site/features.html"))
         assertTrue("o site em inglês deveria ter 64 caminhos (achei ${en.size}): atualize o mapa CAMINHOS", en.size == 64)
-        val linguas = listOf("en") + File(raiz, "site").listFiles { d -> File(d, "index.html").isFile }!!.map { it.name }.sorted()
+        val linguas = listOf("en") + File(raiz, "site").listFiles { d -> File(d, "features.html").isFile }!!.map { it.name }.sorted()
         val erros = ArrayList<String>()
         for (l in linguas) {
-            val arq = if (l == "en") File(raiz, "site/index.html") else File(raiz, "site/$l/index.html")
+            val arq = if (l == "en") File(raiz, "site/features.html") else File(raiz, "site/$l/features.html")
             val vistos = caminhosDoSite(arq)
             if (l == "hu") assertEquals("hu: o site mudou de forma; refaça o mapa HU", 62, vistos.size)
             else assertEquals("$l: o site deveria ter a mesma quantidade de caminhos que o inglês", en.size, vistos.size)

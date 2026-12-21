@@ -32,7 +32,7 @@
     <!-- Google Drive as a source (14/11/2026): drive.readonly needs a "Web application" client, same return as Box. -->
     <string name="rede_gd_explica">Egyszer, számítógépen, a Google Cloud-projektjében (console.cloud.google.com): APIs &amp; Services › Library › kapcsolja be a „Google Drive API”-t. A Google Auth Platform › Data Access részben adja hozzá a …/auth/drive.readonly hatókört. A Clients › Create client › Web application részben az Authorized redirect URIs alá írja be: %1$s. Másolja ide a Client ID-t és a Client secretet.</string>
     <string name="rede_gd_id">Client ID (…apps.googleusercontent.com)</string>
-    <string name="rede_gd_segredo">Client secret</string>
+    <string name="rede_gd_segredo">Kliens titkos kulcsa</string>
     <string name="rede_gd_erro">Másolja ki mindkettőt a kliens oldaláról: az azonosító .apps.googleusercontent.com-ra végződik, a secret általában GOCSPX- előtaggal kezdődik.</string>
     <string name="rede_gd_aviso">Ha a Google szerint az alkalmazás nincs ellenőrizve, koppintson az Advanced › Go to lehetőségre (ez a saját alkalmazása).</string>
 </resources>

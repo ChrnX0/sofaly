@@ -12,4 +12,6 @@
     <string name="cfg3_porta_4_det">घर, फ़ोन और पैनल</string>
     <string name="cfg3_porta_5_det">अपडेट, बैकअप और मदद</string>
     <string name="cfg4_fila_portas">सेटिंग्स</string>
+    <string name="cfg5_grupo_dia">रोज़मर्रा</string>
+    <string name="cfg5_grupo_sistema">सिस्टम और उन्नत</string>
 </resources>

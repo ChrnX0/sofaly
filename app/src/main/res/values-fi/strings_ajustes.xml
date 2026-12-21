@@ -6,9 +6,9 @@
     <!-- Ideia 43: QR that opens the right page of the web panel -->
     <string name="qrd_fotos">Näytönsäästäjän kuvat puhelimesta</string>
     <string name="qrd_fotos_det">Näyttää koodin: puhelin avaa paneelin suoraan kuvasivulle</string>
+    <string name="cfg_no_celular_det">Näyttää koodin: puhelin avaa paneelin suoraan tähän näkymään</string>
     <string name="qrd_mural">Perheen taulu puhelimesta</string>
     <string name="qrd_mural_det">Ostoslista ja kiinnitetyt muistiinpanot</string>
-    <string name="qrd_cenas">Tilanteet puhelimesta</string>
     <string name="qrd_cenas_det">Luo ja testaa tilanteita verkkopaneelissa</string>
     <string name="qrd_casa">Home Assistant puhelimesta</string>
     <string name="qrd_casa_det">Home Assistantisi osoite ja tunnus verkkopaneelissa</string>
@@ -37,9 +37,9 @@
     <string name="cfg2_aba_avancado">Lisäasetukset</string>
     <string name="cfg2_aba_avancado_det">Verkko, työkalut, tehdassovellukset, käyttöoikeudet ja komentotulkki. Tarvitaan harvoin.</string>
     <string name="cfg2_sec_visitas">Vieraat</string>
-    <string name="cfg2_sec_celular">Puhelimestasi</string>
+    <string name="cfg_no_celular">Säädä puhelimella</string>
     <string name="cfg2_sec_ferramentas">Työkalut</string>
-    <string name="cfg2_sec_ocultos_sistema">Launcherin piilottamat järjestelmäsovellukset</string>
+    <string name="cfg2_sec_ocultos_sistema">Sofalyn piilottamat järjestelmäsovellukset</string>
     <string name="cfg2_apps_visita_det">Valitse, mitkä sovellukset katoavat vierastilan ollessa päällä</string>
     <string name="cfg2_apps_visita_sub">nämä katoavat vierastilan ollessa päällä</string>
     <string name="cfg2_some_visita">piilossa vierailta</string>
@@ -53,7 +53,7 @@
     <string name="oc_aparece">aloitusnäytössä</string>
     <string name="oc_aviso_titulo">Sovellus piilotettu</string>
     <string name="oc_aviso">Näytä se taas: Asetukset › Aloitusnäyttö › Piilotetut sovellukset</string>
-    <string name="extras_LER_FOCO">Lue ääneen kohdistettu, launcherin jokaisessa näytössä</string>
+    <string name="extras_LER_FOCO">Lue ääneen kohdistettu, Sofalyn jokaisessa näytössä</string>
     <!-- Ideia 44: sugestões -->
     <string name="sug_desligar_titulo">Sammutetaanko TV itsestään?</string>
     <string name="sug_desligar">TV oli päällä keskiyön jälkeen %1$d yönä tällä viikolla. Sammutetaanko se 2 tunnin jälkeen, kun kukaan ei käytä kaukosäädintä? (Se varoittaa 60 sekuntia etukäteen.)</string>
@@ -66,7 +66,7 @@
     <string name="sug_feito">Muuttaaksesi myöhemmin: Asetukset › Näyttö ja virta</string>
     <!-- Ideia 47: tamanho do texto -->
     <string name="tt_titulo">Tekstin koko</string>
-    <string name="tt_det">Launcherin jokaisessa näytössä. Elokuvat, sarjat ja suora TV olivat jo suurempia ja kasvavat mukana</string>
+    <string name="tt_det">Sofalyn jokaisessa näytössä. Elokuvat, sarjat ja suora TV olivat jo suurempia ja kasvavat mukana</string>
     <string name="tt_normal">Normaali</string>
     <string name="tt_grande">Suuri</string>
     <string name="tt_maior">Suurempi</string>
@@ -99,14 +99,14 @@
     <string name="vq_texto">Skannaa se puhelimellasi säilyttääksesi sen tai lähettääksesi sen jollekulle, jolla on Sofaly.</string>
     <string name="vq_fechar">Sulje</string>
     <string name="pl_titulo">Tilaukset</string>
-    <string name="pl_texto">Kaikki on toistaiseksi ilmaista.</string>
+    <string name="pl_texto">Mikä on ilmaista, pysyy ilmaisena.</string>
     <string name="pl_basico">Basic</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
     <string name="pl_basico_itens">• Aloitusnäyttö, näytönsäästäjä\n• Herätys, helppo näyttö\n• Soitin ja radiot\n• 1 IPTV-lista\n• 3 teemaa ja oma kuva</string>
     <string name="pl_pro_itens">• Kaikki Basicista\n• Monta IPTV-listaa, tallennus\n• Täysi verkkopaneeli\n• Claude, rutiinit, Home Assistant\n• Kaikki teemat, pilvi&#173;varmuuskopio</string>
     <string name="pl_ultra_itens">• Kaikki Prosta\n• Parempi sää (3 mallia)\n• Huolenpito etäältä\n• Automaattinen tekstitys\n• Enintään 3 TV:tä</string>
-    <string name="pl_qr">Skannaa puhelimellasi nähdäksesi hinnat ja ostaaksesi.</string>
+    <string name="pl_qr">Skannaa puhelimellasi saadaksesi lisätietoja.</string>
     <string name="pl_assinar">Tilaa</string>
     <string name="pl_assinar_preco">Tilaa · %1$s</string>
     <string name="pl_seu_plano">Tilauksesi</string>
@@ -116,6 +116,4 @@
     <string name="cfg_sec_tema">Teema ja tausta</string>
     <string name="cfg_sec_leitura">Lukeminen</string>
     <string name="cfg_sec_inicio">Aloitusnäyttö</string>
-    <string name="cl_calibrar">Kuvan kalibrointi</string>
-    <string name="cl_calibrar_det">Testikuviot: harmaa, lähes musta ja lähes valkoinen, reunat, värit ja viivat</string>
 </resources>

@@ -10,4 +10,7 @@
     <string name="sh_em_min">over %1$d min</string>
     <string name="sh_chuva_as">Regen rond %1$s</string>
     <string name="sh_chuva_para">Regen stopt rond %1$s</string>
+    <string name="ilha_voltar_canal">Terug naar %1$s</string>
+    <string name="ilha_voltar_canal_prog">Terug naar %1$s · %2$s</string>
+    <string name="ilha_comeca">Begint over %1$d min · %2$s · %3$s</string>
 </resources>

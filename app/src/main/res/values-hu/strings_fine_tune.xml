@@ -2,7 +2,7 @@
 <resources>
     <string name="fc_titulo">Betűtípus</string>
     <string name="fc_baixando">letöltés…</string>
-    <string name="fc_falhou">Nem sikerült letölteni. Ellenőrizze az internetet</string>
+    <string name="fc_falhou">Nem sikerült letölteni. Ellenőrizd az internetet, és próbáld újra.</string>
     <string name="ck_formato">Időformátum</string>
     <string name="ck_auto">Automatikus</string>
     <string name="ck_24">24 órás (15:40)</string>

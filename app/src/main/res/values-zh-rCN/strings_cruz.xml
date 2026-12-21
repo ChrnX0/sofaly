@@ -16,6 +16,14 @@
     <string name="cruz_jogo">游戏</string>
     <string name="cruz_icones">主屏幕图标</string>
     <string name="cruz_icones_det">分类和项目图标的样式</string>
+    <string name="cruz_cores">图标颜色</string>
+    <string name="cruz_cores_det">每个世界各有颜色，或全部使用一种颜色</string>
+    <string name="cruz_cores_sofaly">Sofaly 配色</string>
+    <string name="cruz_cor_ambar">琥珀色</string>
+    <string name="cruz_cor_turquesa">青绿色</string>
+    <string name="cruz_cor_violeta">紫罗兰色</string>
+    <string name="cruz_cor_verde">绿色</string>
+    <string name="cruz_cor_gelo">冰白色</string>
     <string name="cruz_objeto">实物</string>
     <string name="cruz_simbolo">符号</string>
     <string name="cruz_duotom">双色</string>
@@ -31,7 +39,6 @@
     <string name="cruz_soltar">取消置顶</string>
     <string name="cruz_tocando">正在播放：%1$s</string>
     <string name="cruz_precisa_internet">需要联网</string>
-    <string name="cruz_ambiente">屏幕保护程序</string>
     <string name="cruz_paralaxe">图片随动</string>
     <string name="cruz_paralaxe_det">移动时图片会轻轻滑动</string>
     <string name="cruz_paralaxe_so_tema">仅限“%1$s”背景</string>
@@ -87,4 +94,11 @@
     <string name="cruz_icone_seguir">跟随图标组（%1$s）</string>
     <string name="cruz_icone_de">图标：%1$s</string>
     <string name="strip_selo_ao_vivo">直播</string>
+    <string name="cruz_paraver">待看</string>
+    <string name="cruz_paraver_n">%1$d 部待看</string>
+    <string name="cruz_paraver_cfg">待看卡片</string>
+    <string name="cruz_paraver_cfg_det">在“观看”一行显示你最近保存的待看片名</string>
+    <string name="cruz_outros_cfg">从其他应用继续</string>
+    <string name="cruz_outros_cfg_det">在“观看”一行显示在其他应用里看到一半的内容</string>
+    <string name="ra_zapear">电台：%1$s</string>
 </resources>

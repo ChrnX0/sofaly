@@ -70,6 +70,13 @@
     <string name="elv_aj_kw_voz">sprechen,Sprache,Stimme,vorlesen,Sprachausgabe,Screenreader,TalkBack,Barrierefreiheit</string>
     <string name="elv_aj_kw_placar">Spielstand,Ergebnis,Ergebnisse,Fußball,Sport,Partie,Liga,Bundesliga</string>
     <string name="elv_aj_kw_botoes">App-Taste,App-Tasten,Kurzbefehl,Verknüpfung,Taste,Tasten,umbelegen</string>
+    <string name="elv_aj_kw_problema">problem,fehler,defekt,bug,funktioniert nicht,hängt,eingefroren,langsam,internet langsam,support,beschwerde</string>
+    <string name="elv_aj_kw_automacao">automatisierung,automatisieren,routine,routinen,zeitplan,planen</string>
+    <string name="elv_aj_kw_ia">ki,künstliche intelligenz,assistent,chatbot,claude,chatgpt,gemini,mcp</string>
+    <string name="elv_aj_kw_espaco">speicher,speicherplatz,voll,speicher voll,usb,externe festplatte,platz freigeben</string>
+    <string name="elv_aj_kw_privacidade">datenschutz,privatsphäre,daten,persönliche daten,vergessen,meine daten löschen,erinnerungen</string>
+    <string name="elv_aj_kw_cuidar">sos,notfall,medikament,medikamente,tabletten,senioren,oma,opa,pflege</string>
+    <string name="elv_aj_kw_imagem">farbe,farben,helligkeit,kontrast,schärfe,bildqualität</string>
     <string name="elv_f_titulo">Braucht Aufmerksamkeit</string>
     <string name="elv_f_canal_caiu_frase">Dieser Sender kommt gerade nicht an</string>
     <string name="elv_f_canal_caiu_causa">Der Anbieter des Senders hat aufgehört zu senden. Meist kommt er von selbst zurück.</string>

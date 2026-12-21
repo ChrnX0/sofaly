@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.ClockAge
 import java.util.Calendar
 import java.util.TimeZone
 
@@ -49,7 +50,7 @@ object Sugestoes {
 
     /** A sugestão de agora, ou null. Ordem = prioridade: desligar sozinha economiza energia e acorda menos gente. */
     fun escolher(s: Sinais): Tipo? {
-        if (s.ultimaEm > 0 && s.agora - s.ultimaEm < INTERVALO_MS) return null
+        if (s.ultimaEm > 0 && ClockAge.of(s.ultimaEm, s.agora) < INTERVALO_MS) return null
         fun pode(t: Tipo) = t.name !in s.dispensadas
         return when {
             pode(Tipo.DESLIGAR_SOZINHA) && s.desligarSozinhaMin == 0 && s.noitesMadrugada >= NOITES_MADRUGADA -> Tipo.DESLIGAR_SOZINHA

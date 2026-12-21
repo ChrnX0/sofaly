@@ -17,7 +17,7 @@
     <string name="wp_sem_cert">Δεν ήταν δυνατή η ανάγνωση της υπογραφής αυτού του plugin.</string>
     <string name="wp_nenhum_fundo">Κανένα plugin φόντου ακόμα. Δείτε παρακάτω πού να βρείτε ένα.</string>
     <string name="wp_nenhum_icone">Κανένα πακέτο εικονιδίων ακόμα. Δείτε παρακάτω πού να βρείτε ένα.</string>
-    <string name="wp_icones_det">Διατηρείται παγωμένο: ο launcher κρατά αντίγραφο των εικονιδίων που χρησιμοποιεί.</string>
+    <string name="wp_icones_det">Διατηρείται παγωμένο: η Sofaly κρατά αντίγραφο των εικονιδίων που χρησιμοποιεί.</string>
     <string name="wp_usar_icones">Χρήση</string>
     <string name="wp_instalado">Εγκατεστημένο</string>
     <string name="wp_instalar">Εγκατάσταση</string>

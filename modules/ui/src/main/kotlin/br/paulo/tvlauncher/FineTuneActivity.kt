@@ -25,7 +25,7 @@ import br.paulo.tvlauncher.settings.FontChoice
  * Porquê: no Projectivy cada ajuste visual se vê na hora; na Sofaly era mudar em Configurações e voltar para ver.
  * Para quê: ajustar letra, hora, cor de destaque, cantos, brilho, tamanho da cruz e o fundo VENDO a tela inicial.
  * Como: um painel de vidro à direita (janela translúcida) por cima da HOME. Cada linha troca o valor com OK, ▶ ou ◀;
- * a HOME ouve as preferências e se refaz atrás do painel (MainActivity.ouvinteAjuste). Abre a HOME antes, para que a
+ * a HOME ouve as preferências e se refaz atrás do painel (HomePreviewTasks.ouvinteAjuste). Abre a HOME antes, para que a
  * prévia seja dela e não da tela de Configurações. Movimento: painel entra em 400 ms e sai em 350 ms, curva
  * "smooth-out" (0.22, 1, 0.36, 1), os tokens de painel do transitions.dev.
  * Liga com: as mesmas chaves das linhas de Configurações > Aparência (ConfigFineTuneRows.kt).
@@ -46,7 +46,7 @@ class FineTuneActivity : Activity() {
         super.onCreate(salvo)
         aberto = true
         val d = resources.displayMetrics.density
-        fun dp(v: Int) = (v * d + 0.5f).toInt()
+        fun dp(v: Int) = Estilo.dp(this, v)
 
         val lista = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; clipChildren = false; clipToPadding = false }
         painel = LinearLayout(this).apply {
@@ -238,6 +238,7 @@ class FineTuneActivity : Activity() {
             Ajuste(R.string.st_anim_mundo, { getString(animsMundo[o().worldAnim.ordinal]) }) { p -> getString(animsMundo[gira(S.KEY_WORLD_ANIM, o().worldAnim.ordinal, 3, p)]) },
             Ajuste(R.string.st_placa, { getString(simNao[if (o().glass) 1 else 0]) }) { p -> getString(simNao[gira(S.KEY_GLASS, if (o().glass) 1 else 0, 2, p)]) },
             Ajuste(R.string.st_nome, { getString(simNao[if (o().name) 1 else 0]) }) { p -> getString(simNao[gira(S.KEY_NAME, if (o().name) 1 else 0, 2, p)]) },
+            Ajuste(R.string.st_esconder_nomes, { getString(simNao[if (o().hideLabels) 1 else 0]) }) { p -> getString(simNao[gira(S.KEY_HIDE_LABELS, if (o().hideLabels) 1 else 0, 2, p)]) },
         )
     }
 

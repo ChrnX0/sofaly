@@ -32,7 +32,7 @@
     <!-- Google Drive as a source (14/11/2026): drive.readonly needs a "Web application" client, same return as Box. -->
     <string name="rede_gd_explica">O dată, pe un computer, în proiectul dvs. Google Cloud (console.cloud.google.com): APIs &amp; Services › Library › activați „Google Drive API”. În Google Auth Platform › Data Access, adăugați domeniul …/auth/drive.readonly. În Clients › Create client › Web application, la Authorized redirect URIs puneți %1$s. Copiați aici Client ID și Client secret.</string>
     <string name="rede_gd_id">Client ID (…apps.googleusercontent.com)</string>
-    <string name="rede_gd_segredo">Client secret</string>
+    <string name="rede_gd_segredo">Secret client</string>
     <string name="rede_gd_erro">Copiați-le pe amândouă din pagina clientului: ID-ul se termină în .apps.googleusercontent.com, iar secretul începe de obicei cu GOCSPX-.</string>
     <string name="rede_gd_aviso">Dacă Google spune că aplicația nu e verificată, atingeți Advanced › Go to (este propria dvs. aplicație).</string>
 </resources>

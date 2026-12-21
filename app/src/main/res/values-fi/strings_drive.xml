@@ -17,5 +17,5 @@
     <string name="drv_escolha">Mikä kopio?</string>
     <string name="drv_senha">Varmuuskopion salasana</string>
     <string name="drv_senha_errada">Väärä varmuuskopion salasana (tai tiedostoa on muutettu). Mitään ei palautettu.</string>
-    <string name="drv_restaurado">Palautettu. Launcher käynnistyy uudelleen hetken kuluttua.</string>
+    <string name="drv_restaurado">Palautettu. Sofaly käynnistyy uudelleen hetken kuluttua.</string>
 </resources>

@@ -8,7 +8,7 @@
     <string name="dormir_fim">Fin</string>
     <string name="dormir_teto">Volume max.</string>
     <string name="recado_link_titulo">Message</string>
-    <string name="extras_HORA_DORMIR">Heure du coucher (apps autorisées uniquement, volume plafonné)</string>
+    <string name="extras_HORA_DORMIR">Heure du coucher (apps autorisées uniquement, volume max.)</string>
     <string name="extras_TOCANDO_AGORA">En lecture (lit ce qui passe)</string>
     <string name="extras_MODO_LEVE">Mode léger (animations plus courtes)</string>
     <string name="extras_SOM_NAVEGACAO">Clic en naviguant dans les autres écrans</string>
@@ -23,7 +23,7 @@
     <string name="dormir_proprio">horaire propre</string>
     <string name="dormir_segue">suit le défaut</string>
     <string name="dormir_voltar_padrao">Remettre ce jour par défaut</string>
-    <string name="extras_VER_TELA">Laisser Claude voir l’écran (MCP ver_tela ; la TV affiche un avis)</string>
+    <string name="extras_VER_TELA">Laisser Claude voir l’écran (la TV affiche un avis)</string>
     <string name="casa_titulo">Maison</string>
     <string name="casa_sem_config">Configurez Home Assistant dans le panneau du téléphone : Paramètres › Maison et automatisations, carte Maison (Home Assistant).</string>
     <string name="casa_carregando">Chargement des appareils…</string>
@@ -50,8 +50,8 @@
     <string name="casa_dica_brilho">luminosité</string>
     <string name="casa_tecla_segurar_ok">MAINTENIR OK</string>
     <string name="ca_liberado">%1$s libérés. Espace libre : %2$s.</string>
-    <string name="ca_sem_shell">Le shell intégré est désactivé, le cache n\'a donc pas été vidé.</string>
-    <string name="ca_falhou">Impossible de vider le cache : %1$s</string>
+    <string name="ca_sem_shell">L\'accès avancé de Sofaly est désactivé, les fichiers temporaires n\'ont donc pas été supprimés.</string>
+    <string name="ca_falhou">Impossible de supprimer les fichiers temporaires : %1$s</string>
     <string name="ta_desligado">Désactivé. Activez « %1$s » dans %2$s.</string>
     <string name="ta_nada">Rien n\'est en cours de lecture.</string>
     <string name="ta_sem_acesso">Pas d\'accès à la lecture en cours (l\'accès aux notifications est désactivé).</string>
@@ -61,6 +61,6 @@
     <string name="cr_ponto">Point d\'accès</string>
     <string name="cr_servico">Système Android (service %1$d)</string>
     <string name="cr_nada">Rien de mesuré pour l\'instant.</string>
-    <string name="cr_sem_acesso">Pas d\'accès à l\'utilisation des applis. L\'autoréparation du shell l\'accorde.</string>
+    <string name="cr_sem_acesso">Pas d\'accès à l\'utilisation des applis. L\'accès avancé de Sofaly le rétablit tout seul.</string>
     <string name="noite_teto_casa">Limite de volume la nuit, pour tous</string>
 </resources>

@@ -32,7 +32,7 @@ object SofyVersionGuard {
             out += Worse(What.HOME_SLOWER, "a HOME abre em $b ms na versão ${cur.version} (antes $a ms na ${prev.version})")
         if (prev.hours >= MIN_HOURS && cur.hours >= MIN_HOURS) {
             val c0 = perDay(prev.crashes, prev.hours); val c1 = perDay(cur.crashes, cur.hours)
-            if (c1 >= 1.0 && c1 >= 2 * c0) out += Worse(What.MORE_CRASHES, "o launcher caiu ${f1(c1)} vezes por dia (antes ${f1(c0)})")
+            if (c1 >= 1.0 && c1 >= 2 * c0) out += Worse(What.MORE_CRASHES, "o Sofaly caiu ${f1(c1)} vezes por dia (antes ${f1(c0)})")
             val d0 = perDay(prev.drops, prev.hours); val d1 = perDay(cur.drops, cur.hours)
             if (d1 >= 2.0 && d1 >= 2 * d0 + 1) out += Worse(What.MORE_DROPS, "a internet caiu ${f1(d1)} vezes por dia (antes ${f1(d0)})")
         }

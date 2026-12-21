@@ -16,6 +16,14 @@
     <string name="cruz_jogo">Trò chơi</string>
     <string name="cruz_icones">Biểu tượng màn hình chính</string>
     <string name="cruz_icones_det">Kiểu vẽ biểu tượng của danh mục và mục</string>
+    <string name="cruz_cores">Màu biểu tượng</string>
+    <string name="cruz_cores_det">Mỗi thế giới một màu riêng, hoặc một màu cho tất cả</string>
+    <string name="cruz_cores_sofaly">Màu Sofaly</string>
+    <string name="cruz_cor_ambar">Hổ phách</string>
+    <string name="cruz_cor_turquesa">Ngọc lam</string>
+    <string name="cruz_cor_violeta">Tím</string>
+    <string name="cruz_cor_verde">Xanh lá</string>
+    <string name="cruz_cor_gelo">Băng</string>
     <string name="cruz_objeto">Đồ vật</string>
     <string name="cruz_simbolo">Symbol</string>
     <string name="cruz_duotom">Duotone</string>
@@ -31,7 +39,6 @@
     <string name="cruz_soltar">Bỏ ghim khỏi đầu</string>
     <string name="cruz_tocando">Đang phát: %1$s</string>
     <string name="cruz_precisa_internet">Cần internet</string>
-    <string name="cruz_ambiente">Trình bảo vệ màn hình</string>
     <string name="cruz_paralaxe">Ảnh chuyển động</string>
     <string name="cruz_paralaxe_det">Ảnh trượt nhẹ khi bạn di chuyển</string>
     <string name="cruz_paralaxe_so_tema">Chỉ với hình nền “%1$s”</string>
@@ -87,4 +94,11 @@
     <string name="cruz_icone_seguir">Theo bộ (%1$s)</string>
     <string name="cruz_icone_de">Biểu tượng: %1$s</string>
     <string name="strip_selo_ao_vivo">TRỰC TIẾP</string>
+    <string name="cruz_paraver">Xem sau</string>
+    <string name="cruz_paraver_n">%1$d để xem</string>
+    <string name="cruz_paraver_cfg">Thẻ Xem sau</string>
+    <string name="cruz_paraver_cfg_det">Hiện tựa phim bạn vừa lưu để xem sau ở hàng Xem</string>
+    <string name="cruz_outros_cfg">Xem tiếp từ ứng dụng khác</string>
+    <string name="cruz_outros_cfg_det">Hiện ở hàng Xem phần đang xem dở ở các ứng dụng khác</string>
+    <string name="ra_zapear">Đài: %1$s</string>
 </resources>

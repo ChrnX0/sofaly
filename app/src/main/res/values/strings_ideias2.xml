@@ -7,7 +7,7 @@
     <string name="dormir_fim">Ends</string>
     <string name="dormir_teto">Max volume</string>
     <string name="recado_link_titulo">Message</string>
-    <string name="extras_HORA_DORMIR">Bedtime (allowed apps only, capped volume)</string>
+    <string name="extras_HORA_DORMIR">Bedtime (allowed apps only, max volume)</string>
     <string name="extras_TOCANDO_AGORA">Now playing (reads what is playing)</string>
     <string name="extras_MODO_LEVE">Light mode (shorter animations)</string>
     <string name="extras_SOM_NAVEGACAO">Click when moving in the other screens</string>
@@ -22,7 +22,7 @@
     <string name="dormir_proprio">own schedule</string>
     <string name="dormir_segue">follows default</string>
     <string name="dormir_voltar_padrao">Reset this day to default</string>
-    <string name="extras_VER_TELA">Let Claude see the screen (MCP ver_tela; the TV shows a notice)</string>
+    <string name="extras_VER_TELA">Let Claude see the screen (the TV shows a notice)</string>
     <!-- Tela Casa (redesenho de 13/11/2026) -->
     <string name="casa_titulo">Home</string>
     <string name="casa_sem_config">Set up Home Assistant in the phone panel: Settings › Home and automations, Home (Home Assistant) card.</string>
@@ -50,8 +50,8 @@
     <string name="casa_dica_brilho">brightness</string>
     <string name="casa_tecla_segurar_ok">HOLD OK</string>
     <string name="ca_liberado">Freed %1$s. Free now: %2$s.</string>
-    <string name="ca_sem_shell">The built-in shell is off, so the cache could not be cleared.</string>
-    <string name="ca_falhou">Could not clear the cache: %1$s</string>
+    <string name="ca_sem_shell">Sofaly\'s advanced access is off, so temporary files could not be cleared.</string>
+    <string name="ca_falhou">Could not clear temporary files: %1$s</string>
     <string name="ta_desligado">Off. Turn on “%1$s” in %2$s.</string>
     <string name="ta_nada">Nothing is playing.</string>
     <string name="ta_sem_acesso">No access to what is playing (notification access is off).</string>
@@ -61,6 +61,6 @@
     <string name="cr_ponto">Hotspot</string>
     <string name="cr_servico">Android system (service %1$d)</string>
     <string name="cr_nada">Nothing measured yet.</string>
-    <string name="cr_sem_acesso">No access to app usage. The shell\'s self-repair grants it.</string>
+    <string name="cr_sem_acesso">No access to app usage. Sofaly\'s advanced access fixes this by itself.</string>
     <string name="noite_teto_casa">Night volume limit, whole house</string>
 </resources>

@@ -17,5 +17,5 @@
     <string name="drv_escolha">选择哪个副本？</string>
     <string name="drv_senha">备份密码</string>
     <string name="drv_senha_errada">备份密码错误（或文件已被修改）。未恢复任何内容。</string>
-    <string name="drv_restaurado">已恢复。启动器即将重启。</string>
+    <string name="drv_restaurado">已恢复。Sofaly 即将重启。</string>
 </resources>

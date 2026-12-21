@@ -18,6 +18,8 @@ import br.paulo.tvlauncher.search.BuscaUnica
 import br.paulo.tvlauncher.settings.Extras
 import org.json.JSONArray
 import org.json.JSONObject
+import br.paulo.tvlauncher.player.filmes
+import br.paulo.tvlauncher.player.series
 
 /**
  * Ferramentas MCP das ideias de 12/11/2026 (arquivo próprio, como o McpExtras): "põe leite na lista da TV", "me lembra
@@ -81,8 +83,7 @@ object McpIdeias {
             val oc = PlayerFiltro.ocultasEfetivas(t, PlayerArmazem.gruposEscondidos(app), PlayerArmazem.gruposLiberados(app))
             t.filter { PlayerFiltro.podeIrParaHome(it, oc, parental) }
         }
-        fun <T> semOcultas(l: List<T>, grupo: (T) -> String) = VodFiltro.visiveis(l, VodFiltro.ocultas(l.map(grupo),
-            PlayerArmazem.gruposEscondidos(app), PlayerArmazem.gruposLiberados(app), parental), grupo)
+        fun <T> semOcultas(l: List<T>, grupo: (T) -> String) = VodFiltro.visiveis(l, PlayerArmazem.gruposOcultos(app, l.map(grupo), parental), grupo)
         val filmes = semOcultas(runCatching { PlayerCarga.filmes(app, soCache = true) }.getOrDefault(emptyList())) { it.grupo }
         val series = semOcultas(runCatching { PlayerCarga.series(app, soCache = true) }.getOrDefault(emptyList())) { it.grupo }
         val apps = ModoSimples.instalados(app).entries.map { it.key to it.value }

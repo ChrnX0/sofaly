@@ -96,7 +96,7 @@ class PainelCatalogo(private val act: Activity) {
         faixa.visibility = if (linha.isEmpty()) View.INVISIBLE else View.VISIBLE
     }
 
-    private fun dp(v: Int) = (v * act.resources.displayMetrics.density + 0.5f).toInt()
+    private fun dp(v: Int) = Estilo.dp(act, v)
 
     companion object {
         const val TITULO_SP = 24f
@@ -109,13 +109,13 @@ class PainelCatalogo(private val act: Activity) {
          * cai no 1º título depois dela. [aoEscolher] recebe a letra ('#' = números e símbolos).
          */
         fun escolherLetra(act: Activity, aoEscolher: (Char) -> Unit) {
-            val d = android.app.Dialog(act)
-            fun dp(v: Int) = (v * act.resources.displayMetrics.density + 0.5f).toInt()
+            val d = br.paulo.tvlauncher.JanelaTv(act)
+            fun dp(v: Int) = Estilo.dp(act, v)
             val grade = android.widget.GridLayout(act).apply { columnCount = COLUNAS_LETRAS; useDefaultMargins = false }
             val celulas = ColunaRegras.LETRAS.map { letra ->
                 TextView(act).apply {
                     text = letra.toString(); textSize = LETRA_SP; typeface = Fontes.nunito(700); gravity = Gravity.CENTER
-                    isFocusable = true; isClickable = true
+                    isFocusable = true; isClickable = true; Estilo.comoBotao(this)
                     val normal = Estilo.caixa(act, Estilo.RAIO_PEQUENO)
                     val foco = Estilo.fundoFocado(act, Estilo.RAIO_PEQUENO, normal)
                     background = normal; setTextColor(Estilo.TEXTO)

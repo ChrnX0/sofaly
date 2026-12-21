@@ -17,5 +17,5 @@
     <string name="drv_escolha">สำเนาไหน</string>
     <string name="drv_senha">รหัสผ่านของข้อมูลสำรอง</string>
     <string name="drv_senha_errada">รหัสผ่านข้อมูลสำรองไม่ถูกต้อง (หรือไฟล์ถูกเปลี่ยน) ไม่มีอะไรถูกกู้คืน</string>
-    <string name="drv_restaurado">กู้คืนแล้ว Launcher จะรีสตาร์ทในอีกสักครู่</string>
+    <string name="drv_restaurado">กู้คืนแล้ว Sofaly จะรีสตาร์ทในอีกสักครู่</string>
 </resources>

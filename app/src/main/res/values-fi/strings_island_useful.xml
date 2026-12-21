@@ -10,4 +10,7 @@
     <string name="sh_em_min">%1$d min päästä</string>
     <string name="sh_chuva_as">Sadetta noin klo %1$s</string>
     <string name="sh_chuva_para">Sade loppuu noin klo %1$s</string>
+    <string name="ilha_voltar_canal">Takaisin: %1$s</string>
+    <string name="ilha_voltar_canal_prog">Takaisin: %1$s · %2$s</string>
+    <string name="ilha_comeca">Alkaa %1$d min päästä · %2$s · %3$s</string>
 </resources>

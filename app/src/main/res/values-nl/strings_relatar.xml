@@ -2,7 +2,6 @@
 <!-- Relatar um problema pelo celular (degrau 3, RelatarProblema.kt). -->
 <resources>
     <string name="rel_titulo">Een probleem melden</string>
-    <string name="rel_linha_det">Schrijf wat er gebeurde en stuur het privé naar Sofaly</string>
     <string name="rel_texto">Schrijf wat er gebeurde (de microfoon van het toetsenbord werkt ook) en verstuur. Het gaat privé naar Sofaly, nooit naar een openbare pagina. Je naam, account, netwerk en stad gaan niet mee.</string>
     <string name="rel_vai_junto">Wat er meegaat</string>
     <string name="rel_l_oque">Wat er gebeurde</string>

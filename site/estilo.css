@@ -1,10 +1,89 @@
-:root{color-scheme:dark;--fundo:#121212;--cartao:#1E1E1E;--texto:#FFF3E6;--suave:#C8C8C8;--linha:#ffffff1f;--acento:#FF6A2B}
-body{margin:0;background:var(--fundo);color:var(--texto);font:18px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-main{max-width:46rem;margin:0 auto;padding:2rem 16px 4rem}
+/* Páginas de texto do sofaly.tv (privacidade, termos, compatibilidade, plugins, visual, volta).
+   Mesma família da página inicial: grafite neutro, Nunito no texto, Manrope nos títulos, faixa com as cores dos mundos.
+   As faces "A"/"R" têm as métricas da Nunito/Manrope sobre Arial/Roboto: a troca de fonte não empurra o texto (CLS). */
+@font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(assets/stage/fonts/nunito-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:600 700;font-display:swap;src:url(assets/stage/fonts/nunito-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:800 900;font-display:swap;src:url(assets/stage/fonts/nunito-latin-900-normal.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-weight:400 500;font-display:swap;src:url(assets/stage/fonts/manrope-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-weight:600 700;font-display:swap;src:url(assets/stage/fonts/manrope-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-weight:800;font-display:swap;src:url(assets/stage/fonts/manrope-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:NunitoA;font-weight:100 599;src:local("Arial"),local("ArialMT"),local("Liberation Sans");size-adjust:100.89%;ascent-override:100.21%;descent-override:34.99%;line-gap-override:0%}
+@font-face{font-family:NunitoA;font-weight:600 1000;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:96.94%;ascent-override:104.29%;descent-override:36.41%;line-gap-override:0%}
+@font-face{font-family:NunitoR;font-weight:100 599;src:local("Roboto"),local("Roboto-Regular"),local("Roboto Regular");size-adjust:101.65%;ascent-override:99.46%;descent-override:34.73%;line-gap-override:0%}
+@font-face{font-family:NunitoR;font-weight:600 1000;src:local("Roboto Bold"),local("Roboto-Bold");size-adjust:102.9%;ascent-override:98.25%;descent-override:34.31%;line-gap-override:0%}
+@font-face{font-family:ManropeA;font-weight:100 1000;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:99.55%;ascent-override:107.08%;descent-override:30.14%;line-gap-override:0%}
+@font-face{font-family:ManropeR;font-weight:100 1000;src:local("Roboto Bold"),local("Roboto-Bold");size-adjust:105.67%;ascent-override:100.88%;descent-override:28.39%;line-gap-override:0%}
+:root{color-scheme:dark;--fundo:#121212;--fundo2:#161616;--cartao:#1E1E1E;--texto:#FFF3E6;--suave:#C8C8C8;--linha:#ffffff1f;--acento:#FF6A2B;
+--corpo:Nunito,NunitoA,NunitoR,system-ui,sans-serif;--titulo:Manrope,ManropeA,ManropeR,system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-padding-top:5.5rem}
+body{margin:0;background:var(--fundo);color:var(--texto);font:18px/1.65 var(--corpo);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+/* faixa fina com as cores dos mundos: a mesma assinatura da HOME, sem roubar espaço */
+body::before{content:"";display:block;height:4px;background:linear-gradient(90deg,#F2B84B 0 14%,#8E92FA 14% 28%,#45C2B1 28% 42%,#9CD27E 42% 57%,#FF7A45 57% 71%,#E0C27A 71% 85%,#F29F7A 85%)}
+main{max-width:46rem;margin:0 auto;padding:0 20px 5rem;position:relative}
 /* Links: texto claro sublinhado; o laranja fica para a marca e para o foco (regra do Sofaly, 03/12/2026). */
 a{color:var(--texto);text-decoration-color:#FFF3E680;text-underline-offset:.18em}a:hover,a:focus-visible{color:var(--acento);text-decoration-color:var(--acento)}
-nav{font-size:1rem;margin-bottom:2rem}nav a{margin-right:1rem}
-h1{font-size:2rem;line-height:1.2}h2{font-size:1.35rem;margin-top:2rem}
-.data,footer{color:var(--suave);font-size:.95rem}hr{border:0;border-top:1px solid var(--linha);margin:3rem 0}
+:focus-visible{outline:2px solid var(--acento);outline-offset:3px;border-radius:6px}
+/* topo: marca à esquerda + as páginas como pílulas de 44 px (Fitts) */
+.topo{position:sticky;top:0;z-index:5;margin:0 -20px 0;padding:.7rem 20px;background:#121212e6;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--linha);display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.topo .brand{font:800 1.25rem/1 var(--titulo);letter-spacing:-.01em}
+.topo nav{display:flex;gap:.4rem;flex-wrap:wrap;flex:1;margin:0;font-size:1rem}
+main>nav,.topo nav{display:flex;gap:.4rem;flex-wrap:wrap;font-size:.95rem;margin:0}
+.topo nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 1rem;border-radius:999px;background:var(--cartao);border:1px solid var(--linha);text-decoration:none;margin:0;font-weight:700}
+.topo nav a:hover{border-color:#ffffff40;color:var(--texto)}
+.topo nav a[aria-current=page]{border-color:var(--acento);box-shadow:inset 0 0 0 1px var(--acento)}
+.topo nav .idioma{float:none;margin-left:auto;background:transparent}
+.brand{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;color:var(--texto)}.brand i{font-style:normal;color:var(--acento)}
+.logo-mark{width:2.4rem;height:auto}
+/* abertura: título grande, data como etiqueta */
+h1{font:800 clamp(2.2rem,6vw,3.4rem)/1.08 var(--titulo);letter-spacing:-.025em;margin:3rem 0 1rem;text-wrap:balance}
+h2{font:800 1.5rem/1.25 var(--titulo);letter-spacing:-.01em;margin:3rem 0 .6rem;text-wrap:balance}
+h3{font:700 1.15rem/1.3 var(--titulo);margin:2rem 0 .4rem}
+p,li{max-width:68ch}
+.data{display:inline-block;color:var(--suave);font-size:.95rem;background:var(--cartao);border:1px solid var(--linha);border-radius:999px;padding:.35rem 1rem;margin:0 0 1.5rem}
+footer{color:var(--suave);font-size:.95rem}
+hr{border:0;border-top:1px solid var(--linha);margin:4rem 0}
 /* endereços e nomes longos em <code> quebram a linha no celular em vez de alargar a página */
-code{overflow-wrap:anywhere}
+code{overflow-wrap:anywhere;font-size:.9em;background:#ffffff0f;border-radius:5px;padding:.08em .35em}
+pre code{background:none;padding:0}
+pre{background:var(--fundo2);border:1px solid var(--linha);border-radius:14px;padding:1rem 1.2rem;overflow:auto;font-size:.88rem;line-height:1.5}
+table{border-collapse:collapse;width:100%;font-size:.95rem;margin:1.5rem 0;background:var(--fundo2);border-radius:14px;overflow:hidden}
+th,td{text-align:left;vertical-align:top;padding:.7rem .9rem;border-bottom:1px solid var(--linha)}
+th{font:700 .9rem/1.3 var(--titulo);letter-spacing:.04em;text-transform:uppercase;color:var(--suave)}
+/* índice da página (termos, privacidade, plugins): fechado no celular, coluna fixa no desktop */
+details.indice{background:var(--cartao);border:1px solid var(--linha);border-radius:16px;margin:0 0 2rem;padding:0}
+details.indice>summary{cursor:pointer;list-style:none;min-height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 1.1rem;font:700 1rem/1 var(--titulo)}
+details.indice>summary::-webkit-details-marker{display:none}
+details.indice>summary::after{content:"";width:.55rem;height:.55rem;border-right:2px solid var(--suave);border-bottom:2px solid var(--suave);transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+details.indice[open]>summary::after{transform:rotate(225deg)}
+details.indice ol{list-style:none;margin:0;padding:0 .6rem .8rem;max-height:60vh;overflow:auto}
+details.indice li a{display:block;padding:.45rem .6rem;border-radius:10px;text-decoration:none;color:var(--suave);font-size:.95rem;line-height:1.35}
+details.indice li a:hover,details.indice li a[aria-current=true]{color:var(--texto);background:#ffffff0d}
+details.indice li a[aria-current=true]{box-shadow:inset 3px 0 0 var(--acento)}
+details.indice li.lingua{border-top:1px solid var(--linha);margin-top:.4rem;padding-top:.4rem}
+@media (min-width:1100px){
+  main.com-indice{max-width:68rem;padding-left:calc(17rem + 3rem + 20px)}
+  main.com-indice>.topo{margin-left:calc(-17rem - 3rem - 20px)}
+  main.com-indice>details.indice{position:absolute;left:20px;top:6.5rem;bottom:5rem;width:17rem;background:none;border:0;margin:0}
+  main.com-indice>details.indice>summary{display:none}
+  main.com-indice>details.indice ol{position:sticky;top:6rem;max-height:calc(100vh - 8rem);padding:0}
+  main.com-indice>details.indice{display:block}
+  main.com-indice>details.indice::details-content{display:contents}
+}
+/* rodapé igual ao do resto do site */
+.foot{border-top:1px solid var(--linha);padding:3rem 0 2rem;background:var(--fundo2);margin-top:2rem}
+.foot .wrap{max-width:68rem;margin:0 auto;padding:0 20px}
+.foot-in,.foot .wrap{display:grid;gap:2rem}
+.foot .fb{display:grid;gap:.6rem;align-content:start}
+.foot .fb>span{color:var(--suave)}
+.foot nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(12rem,1fr));gap:.5rem 1rem;align-content:start}
+.foot nav a{color:var(--texto);text-decoration:none;min-height:32px;display:inline-flex;align-items:center}.foot nav a:hover{color:var(--acento)}
+.fine{color:var(--suave);font-size:.9rem;margin:0;grid-column:1/-1}
+@media (min-width:760px){.foot .wrap{grid-template-columns:1fr 2fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+/* celular: marca numa linha, páginas numa fileira que rola de lado (não empilha); topo não gruda para não roubar tela */
+@media (max-width:699px){.topo{position:relative;gap:.6rem}.topo nav{flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}.topo nav::-webkit-scrollbar{display:none}.topo nav a{flex:none}.topo nav .idioma{margin-left:0}html{scroll-padding-top:1rem}table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+/* volta: a linha em português é texto de apoio, não chip; tabelas: nome de coluna em código não quebra no meio */
+#msg .data{display:block;border:0;background:none;padding:0;margin-top:.5rem;font-size:1rem}
+td code{white-space:nowrap;font-size:.95em}

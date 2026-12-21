@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.ErroMotivo
+
 import android.os.Handler
 import android.os.Looper
 import android.os.Process
@@ -32,8 +34,8 @@ internal fun PainelWeb.backupCompleto(req: Requisicao, token: String?, ip: Strin
     val senha = corpoJson(req)?.optString("senha") ?: return erro(400, "JSON inválido")
     if (!CofreBackup.senhaNovaValida(senha)) return erro(400, "a senha nova do backup precisa ter de 12 a 128 caracteres")
     val texto = try { BackupCompleto.exportar(app, senha) } catch (e: Exception) {
-        PainelArmazem.registrar(app, ip, "baixar backup completo", "falhou: ${e.javaClass.simpleName}")
-        return erro(500, "não consegui montar o backup (${e.javaClass.simpleName})")
+        PainelArmazem.registrar(app, ip, "baixar backup completo", "falhou: ${ErroMotivo.fraseEmPt(e)}")
+        return erro(500, "não consegui montar o backup (${ErroMotivo.fraseEmPt(e)})")
     }
     PainelArmazem.registrar(app, ip, "baixar backup completo", "ok")
     return Resposta(200, "application/json; charset=utf-8", texto.toByteArray(),
@@ -182,7 +184,7 @@ internal fun PainelWeb.driveConectar(token: String?, ip: String): Resposta {
     if (!LoginGoogle.configurado(app)) return erro(400, "falta o login Google da TV (Acesso remoto › Login pela conta Google)")
     loginDrive?.let { if (it.estado == LoginGoogle.Estado.ESPERANDO) it.estado = LoginGoogle.Estado.ERRO }
     val s = try { LoginGoogle.iniciar(app, emptyMap(), LoginGoogle.Finalidade.DRIVE) } catch (e: Exception) {
-        PainelArmazem.registrar(app, ip, "Google Drive: conectar", "falhou: ${e.javaClass.simpleName}")
+        PainelArmazem.registrar(app, ip, "Google Drive: conectar", "falhou: ${ErroMotivo.fraseEmPt(e)}")
         return erro(502, e.message ?: "o Google não respondeu")
     }
     loginDrive = s
@@ -211,8 +213,8 @@ internal fun PainelWeb.driveRestaurar(req: Requisicao, token: String?, ip: Strin
     val senha = o.optString("senha")
     if (!CofreBackup.senhaValida(senha)) return erro(400, "a senha do backup precisa ter de 8 a 128 caracteres")
     val texto = try { DriveBackup.baixar(app, id) } catch (e: Exception) {
-        PainelArmazem.registrar(app, ip, "restaurar do Google Drive", "falhou: ${e.javaClass.simpleName}")
-        return erro(502, "o Drive não entregou a cópia: ${e.message ?: e.javaClass.simpleName}")
+        PainelArmazem.registrar(app, ip, "restaurar do Google Drive", "falhou: ${ErroMotivo.fraseEmPt(e)}")
+        return erro(502, "o Drive não entregou a cópia: ${ErroMotivo.fraseEmPt(e)}")
     }
     return try {
         restaurarTexto(texto, token, ip, "restaurar do Google Drive", completo = true) { BackupCompleto.importar(app, it, senha) }
@@ -243,7 +245,7 @@ internal fun PainelWeb.restaurarTexto(texto: String, token: String?, ip: String,
             else "a restauração falhou na TV (${e.cause?.javaClass?.simpleName}) e nem tudo voltou como estava: baixe a cópia de antes em Backup")
     } catch (e: Exception) {
         PainelArmazem.registrar(app, ip, acao, "falhou: $e")
-        return erro(500, "a restauração falhou na TV (${e.javaClass.simpleName}); as configurações de antes foram mantidas")
+        return erro(500, "a restauração falhou na TV (${ErroMotivo.fraseEmPt(e)}); as configurações de antes foram mantidas")
     }
     PainelArmazem.registrar(app, ip, acao, "ok, $n chaves")
     // Reinicia o launcher depois de a resposta sair (várias telas leem as preferências só ao abrir). É o mesmo
@@ -265,7 +267,7 @@ internal fun PainelWeb.enviarParaTvNova(req: Requisicao, token: String?, ip: Str
         return erro(400, e.message ?: "não deu")
     } catch (e: Exception) {
         PainelArmazem.registrar(app, ip, "levar para TV nova", "falhou: $e")
-        return erro(500, "não deu para montar o envio (${e.javaClass.simpleName})")
+        return erro(500, "não deu para montar o envio (${ErroMotivo.fraseEmPt(e)})")
     }
     PainelArmazem.registrar(app, ip, "levar para TV nova", "ok")
     return json(200, JSONObject().put("ok", true).put("de", de))
@@ -286,7 +288,7 @@ internal fun PainelWeb.receberDeOutraTv(req: Requisicao, ip: String): Resposta {
         return erro(500, "a restauração falhou na TV (${e.cause?.javaClass?.simpleName}) e nem tudo voltou como estava: confira as configurações ou restaure de novo um backup completo")
     } catch (e: Exception) {
         PainelArmazem.registrar(app, ip, "trazer de outra TV", "falhou: $e")
-        return erro(500, "a restauração falhou na TV nova (${e.javaClass.simpleName}); nada mudou")
+        return erro(500, "a restauração falhou na TV nova (${ErroMotivo.fraseEmPt(e)}); nada mudou")
     }
     PainelArmazem.registrar(app, ip, "trazer de outra TV", "ok")
     Handler(Looper.getMainLooper()).postDelayed({ Process.killProcess(Process.myPid()) }, 4000)   // a tela mostra "Pronto" antes
@@ -342,7 +344,7 @@ internal fun PainelWeb.driveDesconectar(token: String?, ip: String): Resposta {
 internal fun PainelWeb.driveCopias(): Resposta {
     if (!DriveBackup.conectado(app)) return erro(400, "conecte a conta do Google Drive primeiro")
     val copias = try { DriveBackup.listar(app) } catch (e: Exception) {
-        return erro(502, "o Drive não respondeu: ${e.message ?: e.javaClass.simpleName}")
+        return erro(502, "o Drive não respondeu: ${ErroMotivo.fraseEmPt(e)}")
     }
     return json(200, JSONObject().put("copias", JSONArray().apply {
         for (c in copias) put(JSONObject().put("id", c.id).put("nome", c.nome).put("tamanho", c.tamanho))

@@ -29,7 +29,9 @@ object PlayerExits {
         val nome = runCatching { android.app.Application.getProcessName() }.getOrNull() ?: return
         if (nome != ctx.packageName && !PlayerExitRules.doPlayer(nome)) return
         val app = ctx.applicationContext ?: ctx
-        Fundo.rodar("player-exits") { registrar(app) }
+        // Processo principal: espera o 1º quadro da HOME (ColdOpenDefer; a leitura das saídas é binder + CPU na abertura a frio).
+        if (nome == ctx.packageName) ColdOpenDefer.later(3_000L) { Fundo.rodar("player-exits") { registrar(app) } }
+        else Fundo.rodar("player-exits") { registrar(app) }
     }
 
     private fun registrar(ctx: Context) {

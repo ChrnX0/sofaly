@@ -12,5 +12,5 @@
     <string name="rede_erro_nfs_porta">Server NFS televizor odmítl. Na NAS povolte spojení z neprivilegovaných portů (Linux: volba \"insecure\" v /etc/exports).</string>
     <string name="rede_erro_nfs_ip">Server NFS tento televizor nepovolil. Na NAS přidejte IP televizoru (nebo domácí síť) do pravidla NFS této složky.</string>
     <string name="rede_erro_chave_mudou">Klíč tohoto serveru se od přidání změnil. Pokud jste server přeinstalovali, odeberte ho zde a přidejte znovu; pokud ne, někdo se za něj možná vydává.</string>
-    <string name="rede_erro_usb_acesso">Televizor nedal launcheru přístup k USB disku. Zkuste to za chvíli znovu.</string>
+    <string name="rede_erro_usb_acesso">Televizor nedal Sofaly přístup k USB disku. Zkuste to za chvíli znovu.</string>
 </resources>

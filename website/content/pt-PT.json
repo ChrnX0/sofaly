@@ -32,7 +32,7 @@
     "lead": "A Sofaly troca o ecrã inicial da sua TV por uma cruz organizada: Ver, Ouvir, Jogar e Apps, com letra grande e nenhuma publicidade. E ainda cuida da casa, acorda-o e conversa com o seu telemóvel.",
     "hero_note": "Sem conta, sem publicidade, sem rastrear o que assiste.",
     "cross_title": "Um ecrã, quatro caminhos",
-    "cross_lead": "◀ ▶ escolhem o mundo. ▲ ▼ descem pelo que tem dentro. É só isso, e qualquer pessoa da casa aprende em um minuto.",
+    "cross_lead": "Escolha um mundo e desça pelo que tem dentro. É só isso, e qualquer pessoa da casa aprende em um minuto.",
     "worlds": {
       "continue": [
         "Continuar",
@@ -282,7 +282,7 @@
   "features": {
     "cross": [
       "Uma barra de aplicações",
-      "As suas aplicações numa barra única, com a categoria logo acima (Ferramentas, Ver, Ouvir, Jogar e Apps). ◀ ▶ escolhem a aplicação, ▲ ▼ mudam de categoria. O resto do ecrã fica livre para o seu fundo, com letra grande.",
+      "As suas aplicações numa barra única, com a categoria logo acima (Ferramentas, Ver, Ouvir, Jogar e Apps). O resto do ecrã fica livre para o seu fundo, com letra grande.",
       "É o ecrã inicial: aparece ao carregar em HOME."
     ],
     "continue": [
@@ -293,7 +293,7 @@
     "topbar": [
       "Barra do topo",
       "Pesquisa, voz, o clima numa linha e a hora, sempre no mesmo lugar. Recolhe-se enquanto navega para o ecrã respirar.",
-      "Suba até ela com ▲."
+      "Suba até ela."
     ],
     "quick-panel": [
       "Painel rápido",
@@ -357,13 +357,13 @@
     ],
     "network-library": [
       "Da rede",
-      "Vídeos, músicas e fotos do Plex, Jellyfin, Emby, pastas do PC ou do NAS (SMB, WebDAV, FTP, SFTP, NFS), OneDrive, Dropbox, Box, Google Drive, UPnP e pendrive.",
+      "Vídeos, músicas e fotos do Plex, Jellyfin, Emby, pastas do PC ou do NAS, OneDrive, Dropbox, Box, Google Drive e pendrive.",
       "Os servidores ligados e o pendrive aparecem sozinhos; os outros entram em Adicionar."
     ],
     "player": [
       "Um player que toca de tudo",
       "Som Dolby (AC3, E-AC3), DTS e TrueHD, e legendas de Blu-ray, DVD e de anime, sem instalar Kodi nem VLC.",
-      "Prima ▼ durante o vídeo para áudio, legenda e tamanho da legenda."
+      "Durante o vídeo, o menu do player tem áudio, legenda e tamanho da legenda."
     ],
     "resume": [
       "Continua de onde parou",
@@ -383,7 +383,7 @@
     "easy-viewing": [
       "Ver e ouvir melhor",
       "Legenda com fundo preto ou amarela, “Voz mais clara” que realça a fala e “Volume parecido” que segura o filme alto e sobe o baixo.",
-      "No menu ▼ do player."
+      "No menu do player."
     ],
     "auto-subtitles": [
       "Legenda automática",
@@ -637,7 +637,7 @@
     ],
     "network-drive": [
       "A TV como unidade de rede",
-      "Copie ficheiros para a TV a arrastar: no Windows ela aparece em Este Computador como um telemóvel; no Mac, no Linux e no telemóvel, por WebDAV seguro.",
+      "Copie ficheiros para a TV a arrastar: no Windows ela aparece em Este Computador como um telemóvel; no Mac, no Linux e no telemóvel, por uma ligação segura.",
       "Acesso remoto › Mostrar a TV como unidade de rede."
     ],
     "windows": [
@@ -677,13 +677,13 @@
     ],
     "diagnose": [
       "Diagnóstico da TV",
-      "Internet, DNS e porque uma app parou, tudo de uma vez e em frases que dá para entender.",
+      "A ligação à internet e porque uma app parou, tudo de uma vez e em frases que dá para entender.",
       "“Ok Google, abrir Diagnóstico da TV”."
     ],
     "scoreboard": [
       "Como esta TV está indo",
       "A TV mede os próprios números (tempo para abrir, quedas, alarmes no horário) e mostra numa ecrã só. Nada sai da sua casa.",
-      "Sistema › Como está esta TV."
+      "Avançado › Extras › Ferramentas › Como está esta TV."
     ],
     "safe-mode": [
       "Modo seguro",
@@ -698,7 +698,7 @@
     "report": [
       "Relatar um problema",
       "Conte o que aconteceu com o comando ou pelo telemóvel; a TV junta o que precisa, sem nada pessoal.",
-      "Sistema › Comunicar um problema."
+      "Sistema › Extras › Ferramentas › Comunicar um problema."
     ],
     "languages": [
       "27 línguas",
@@ -742,7 +742,7 @@
     ],
     "private-dns": [
       "DNS privado",
-      "Escolha um DNS seguro (DNS sobre TLS); se não responder, a TV volta para o anterior sozinha.",
+      "Escolha um DNS seguro; se não responder, a TV volta para o anterior sozinha.",
       "Avançado › Rede."
     ],
     "usage": [
@@ -767,7 +767,7 @@
     ],
     "wifi-check": [
       "Teste de velocidade",
-      "Mede a velocidade da sua internet num toque, em palavras simples. O sinal Wi-Fi e a latência ficam no Diagnóstico.",
+      "Mede a velocidade da sua internet num toque, em palavras simples. O sinal Wi-Fi e o tempo de resposta ficam no Diagnóstico.",
       "Definições › Sistema › Avançado › Rede."
     ]
   },

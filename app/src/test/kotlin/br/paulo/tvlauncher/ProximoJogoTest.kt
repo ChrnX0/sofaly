@@ -4,6 +4,7 @@ import br.paulo.tvlauncher.games.ProximoJogo
 import java.util.TimeZone
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** Próximo jogo do "Meu time" na cápsula de avisos da HOME e no protetor (ideia 12). */
@@ -75,5 +76,14 @@ class ProximoJogoTest {
         val longo = ProximoJogo.titulo("Campeonato: Clube de Regatas do Flamengo x Sociedade Esportiva Palmeiras")
         assertEquals(ProximoJogo.MAX_TITULO, longo.length)
         assertEquals('…', longo.last())
+    }
+
+    /** Corte no meio de um emoji (2 unidades UTF-16) deixava um surrogate sozinho antes do "…" (vira quadradinho na pílula). */
+    @Test fun tituloCortadoNaoPartePar() {
+        val nome = "A".repeat(34) + "\uD83C\uDFC6 final do campeonato x Time B"
+        val t = ProximoJogo.titulo(nome)
+        assertTrue(t.length <= ProximoJogo.MAX_TITULO)
+        assertEquals('…', t.last())
+        assertTrue("surrogate solto: $t", t.none { it.isSurrogate() })
     }
 }

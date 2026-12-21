@@ -16,6 +16,7 @@
     <string name="filmes_filtro_nao_vistos_curto">no vistas</string>
     <string name="filmes_filtro_sem_genero">Ninguna categoría de esta lista indica un género</string>
     <string name="filmes_filtro_vazio">Ninguna película coincide con este filtro en esta categoría</string>
+    <string name="series_filtro_vazio">Ninguna serie coincide con este filtro en esta categoría</string>
     <string name="filmes_sorteio_vazio">No hay ninguna película para elegir aquí</string>
     <string name="filmes_colecao">Colección de esta película</string>
     <string name="filmes_colecao_cat">Colección: %1$s</string>

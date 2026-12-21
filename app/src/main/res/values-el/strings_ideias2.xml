@@ -22,7 +22,7 @@
     <string name="dormir_proprio">δικό της πρόγραμμα</string>
     <string name="dormir_segue">ακολουθεί την προεπιλογή</string>
     <string name="dormir_voltar_padrao">Επαναφορά αυτής της ημέρας στην προεπιλογή</string>
-    <string name="extras_VER_TELA">Το Claude να βλέπει την οθόνη (MCP ver_tela· η τηλεόραση δείχνει ειδοποίηση)</string>
+    <string name="extras_VER_TELA">Το Claude να βλέπει την οθόνη (η τηλεόραση δείχνει ειδοποίηση)</string>
     <!-- Tela Casa (redesenho de 13/11/2026) -->
     <string name="casa_titulo">Σπίτι</string>
     <string name="casa_sem_config">Ρυθμίστε το Home Assistant στον πίνακα του κινητού: Ρυθμίσεις › Σπίτι και αυτοματισμοί, κάρτα Σπίτι (Home Assistant).</string>
@@ -50,8 +50,8 @@
     <string name="casa_dica_brilho">φωτεινότητα</string>
     <string name="casa_tecla_segurar_ok">ΚΡΑΤΗΣΤΕ OK</string>
     <string name="ca_liberado">Ελευθερώθηκαν %1$s. Ελεύθερα τώρα: %2$s.</string>
-    <string name="ca_sem_shell">Το ενσωματωμένο shell είναι ανενεργό, οπότε η cache δεν καθαρίστηκε.</string>
-    <string name="ca_falhou">Δεν ήταν δυνατός ο καθαρισμός της cache: %1$s</string>
+    <string name="ca_sem_shell">Η προηγμένη πρόσβαση του Sofaly είναι απενεργοποιημένη, οπότε τα προσωρινά αρχεία δεν διαγράφηκαν.</string>
+    <string name="ca_falhou">Δεν ήταν δυνατή η διαγραφή των προσωρινών αρχείων: %1$s</string>
     <string name="ta_desligado">Ανενεργό. Ενεργοποιήστε το «%1$s» στο %2$s.</string>
     <string name="ta_nada">Τίποτα δεν παίζει.</string>
     <string name="ta_sem_acesso">Χωρίς πρόσβαση σε αυτό που παίζει (η πρόσβαση σε ειδοποιήσεις είναι ανενεργή).</string>
@@ -61,6 +61,6 @@
     <string name="cr_ponto">Σημείο πρόσβασης</string>
     <string name="cr_servico">Σύστημα Android (υπηρεσία %1$d)</string>
     <string name="cr_nada">Τίποτα δεν μετρήθηκε ακόμα.</string>
-    <string name="cr_sem_acesso">Χωρίς πρόσβαση στη χρήση εφαρμογών. Η αυτοεπιδιόρθωση του shell τη δίνει.</string>
+    <string name="cr_sem_acesso">Δεν υπάρχει πρόσβαση στη χρήση εφαρμογών. Η προηγμένη πρόσβαση του Sofaly το διορθώνει μόνη της.</string>
     <string name="noite_teto_casa">Όριο έντασης τη νύχτα για όλους</string>
 </resources>

@@ -21,12 +21,14 @@ object NaoPerturbeTv {
 
     fun motivoAgora(ctx: Context): NaoPerturbe.Motivo? {
         val app = ctx.applicationContext
-        if (!Extras.ligado(app, Extras.Chave.NAO_PERTURBE)) return null
+        val geral = Extras.ligado(app, Extras.Chave.NAO_PERTURBE)
+        val soFilme = Extras.ligado(app, Extras.Chave.NAO_PERTURBE_FILME)
+        if (!geral && !soFilme) return null
         val p = JanelaNaFrente.pacote
         val filme = (p == app.packageName && JanelaNaFrente.classe == AppIdentity.className("VodActivity")) || p in NaoPerturbe.APPS_FILME
         val c = Calendar.getInstance()
-        return NaoPerturbe.motivo(true, filme, c.get(Calendar.HOUR_OF_DAY) * 60 + c.get(Calendar.MINUTE),
-            runCatching { ModoVisita.ativo(app) }.getOrDefault(false), NoiteCasa.inicio(app), NoiteCasa.fim(app))
+        return NaoPerturbe.motivo(geral, filme, c.get(Calendar.HOUR_OF_DAY) * 60 + c.get(Calendar.MINUTE),
+            runCatching { ModoVisita.ativo(app) }.getOrDefault(false), NoiteCasa.inicio(app), NoiteCasa.fim(app), soFilme)
     }
 
     /**

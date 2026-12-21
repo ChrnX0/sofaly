@@ -5,7 +5,7 @@
     <string name="l72_tela_previsao">मौसम का पूर्वानुमान</string>
     <string name="l72_tela_agenda">कैलेंडर</string>
     <string name="l72_tela_despertador">अलार्म घड़ी</string>
-    <string name="l72_tela_configuracoes">लॉन्चर सेटिंग्स</string>
+    <string name="l72_tela_configuracoes">Sofaly सेटिंग्स</string>
     <string name="l72_tela_inicio">होम स्क्रीन</string>
     <string name="l72_despertador">%1$s पर अलार्म बनाएँ (%2$s)</string>
     <string name="l72_dias_uma">एक बार</string>

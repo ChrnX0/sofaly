@@ -25,6 +25,13 @@ class BarraIlhaTest {
         assertEquals(BarraIlha.Evento(BarraIlha.Tipo.TOCANDO, "Rádio Mar Azul", tocando = true), tocando)
         assertEquals(BarraIlha.Tipo.VENCIMENTO, BarraIlha.escolher(BarraIlha.Estado(vencimento = "Playon vence em 3 dias"))?.tipo)    }
 
+    @Test fun midiaPausadaDizPausadoNaIlha() {
+        val e = BarraIlha.Estado(tocandoTitulo = "Radio Classique", pausadoRotulo = "Pausado")
+        assertEquals("pausada: avisa", "Radio Classique · Pausado", BarraIlha.escolher(e)?.texto)
+        assertEquals("tocando: só o título", "Radio Classique", BarraIlha.escolher(e.copy(tocando = true))?.texto)
+        assertEquals("sem rótulo: como antes", "Radio Classique", BarraIlha.escolher(e.copy(pausadoRotulo = null))?.texto)
+    }
+
     @Test fun cartoesPropriosNaOrdem() {
         val e = BarraIlha.Estado(semInternet = "Sem internet", servicoFora = "Casa fora do ar", lembreteCasa = "Hoje: lixo",
             aniversario = "Tia Rosa", contagem = "Faltam 3 dias para as férias")
@@ -98,6 +105,9 @@ class BarraIlhaTest {
         assertNull(BarraIlha.naVez(emptyList(), 5))
         assertEquals("2/3", BarraIlha.contador(f, 4))
         assertEquals("", BarraIlha.contador(f.take(1), 0))
+        // HOME sem rodízio (10/12/2026): "+N" diz quantos outros esperam; um só = nada.
+        assertEquals("+2", BarraIlha.mais(f))
+        assertEquals("", BarraIlha.mais(f.take(1)))
     }
 
     @Test fun filaMudandoNaoPulaOQueEstaNaTela() {

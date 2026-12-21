@@ -31,7 +31,7 @@ object BrowserRules {
         if (t.isEmpty()) return null
         if (allowed(t)) return t
         val temEsquema = Regex("^[a-zA-Z][a-zA-Z0-9+.-]*:").containsMatchIn(t) && !Regex("^[^/\\s]+:\\d+(/|$)").containsMatchIn(t)
-        if (!temEsquema && !t.contains(' ') && t.substringBefore('/').contains('.') && !t.startsWith(".") && !t.substringBefore('/').endsWith(".")) {
+        if (!temEsquema && t.none { it.isWhitespace() } && t.substringBefore('/').contains('.') && !t.startsWith(".") && !t.substringBefore('/').endsWith(".")) {
             return "https://$t"
         }
         return SEARCH + URLEncoder.encode(t, "UTF-8")
@@ -39,7 +39,7 @@ object BrowserRules {
 
     /** O nome do site para mostrar (sem "www."), ou o próprio texto se não der para ler. */
     fun siteName(url: String): String {
-        val host = url.substringAfter("://", "").substringBefore('/').substringBefore('?').substringBefore('#').substringAfter('@').substringBefore(':')
+        val host = authorityOf(url.trim()).substringAfterLast('@').substringBefore(':')
         return host.removePrefix("www.").ifEmpty { url }
     }
 
@@ -59,8 +59,7 @@ object BrowserRules {
         val u = page?.trim().orEmpty()
         if (!allowed(u)) return null
         val i = u.indexOf("://") + 3
-        val fim = u.indexOf('/', i).let { if (it < 0) u.length else it }
-        val host = u.substring(i, fim).substringAfterLast('@')
+        val host = authorityOf(u).substringAfterLast('@')
         return if (host.isEmpty()) null else u.substring(0, i) + host + "/"
     }
 
@@ -88,8 +87,14 @@ object BrowserRules {
     /** Tamanho da letra em %: a versão de TV já é feita para ver de longe (100); as demais páginas ganham letra maior. */
     fun textZoomFor(url: String): Int = if (userAgentFor(url) != null) 100 else TEXT_ZOOM
 
+    private fun authorityOf(u: String): String {
+        val depois = u.substringAfter("://", "")
+        val fim = depois.indexOfFirst { it == '/' || it == '\\' || it == '?' || it == '#' }
+        return if (fim < 0) depois else depois.substring(0, fim)
+    }
+
     private fun siteHost(u: String): String =
-        u.substringAfter("://", "").substringBefore('/').substringBefore('?').substringBefore('#').substringAfter('@').substringBefore(':').lowercase()
+        authorityOf(u).substringAfterLast('@').substringBefore(':').lowercase()
 
     private val TV_HOSTS_YOUTUBE = setOf("youtube.com", "www.youtube.com", "m.youtube.com")
     const val TEXT_ZOOM = 125

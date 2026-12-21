@@ -32,7 +32,7 @@
     "lead": "Sofaly erstatter dit tvs startskærm med et overskueligt kors: Se, Lyt, Spil og Apps, med stor tekst og uden reklamer. Den holder også øje med hjemmet, vækker dig og taler med din telefon.",
     "hero_note": "Ingen konto, ingen reklamer, ingen sporing af det, du ser.",
     "cross_title": "Én skærm, fire veje",
-    "cross_lead": "◀ ▶ vælg en verden. ▲ ▼ gå gennem det, der er i den. Det er det hele, og alle i hjemmet lærer det på et minut.",
+    "cross_lead": "Vælg en verden og gå gennem det, der er i den. Det er det hele, og alle i hjemmet lærer det på et minut.",
     "worlds": {
       "continue": [
         "Fortsæt",
@@ -282,7 +282,7 @@
   "features": {
     "cross": [
       "Én bjælke med apps",
-      "Dine apps i én bjælke, med kategorien lige over (Værktøjer, Se, Lyt, Spil og Apps). ◀ ▶ vælger app, ▲ ▼ skifter kategori. Resten af skærmen er fri til din baggrund, med stor tekst.",
+      "Dine apps i én bjælke, med kategorien lige over (Værktøjer, Se, Lyt, Spil og Apps). Resten af skærmen er fri til din baggrund, med stor tekst.",
       "Det er startskærmen: den kommer frem, når du trykker på HOME."
     ],
     "continue": [
@@ -293,7 +293,7 @@
     "topbar": [
       "Topbjælke",
       "Søgning, stemme, vejret på én linje og klokken, altid samme sted. Den foldes sammen, mens du bladrer, så skærmen kan ånde.",
-      "Gå op til den med ▲."
+      "Gå op til den."
     ],
     "quick-panel": [
       "Hurtigpanel",
@@ -357,13 +357,13 @@
     ],
     "network-library": [
       "Fra netværket",
-      "Videoer, musik og billeder fra Plex, Jellyfin, Emby, mapper på pc eller NAS (SMB, WebDAV, FTP, SFTP, NFS), OneDrive, Dropbox, Box, Google Drev, UPnP og USB-drev.",
+      "Videoer, musik og billeder fra Plex, Jellyfin, Emby, mapper på pc eller NAS, OneDrive, Dropbox, Box, Google Drev og USB-drev.",
       "Servere, der er tændt, og USB-drev dukker selv op; resten tilføjes under Tilføj."
     ],
     "player": [
       "En afspiller, der afspiller alt",
       "Dolby- (AC3, E-AC3), DTS- og TrueHD-lyd samt undertekster fra Blu-ray, dvd og anime, uden at installere Kodi eller VLC.",
-      "Tryk på ▼ under en video for lyd, undertekster og undertekststørrelse."
+      "Under en video finder du lyd, undertekster og undertekststørrelse i afspillerens menu."
     ],
     "resume": [
       "Fortsætter, hvor du slap",
@@ -383,7 +383,7 @@
     "easy-viewing": [
       "Se og hør bedre",
       "Undertekster på sort baggrund eller i gult, „Tydeligere stemme“, der fremhæver tale, og „Jævn lydstyrke“, der tæmmer høje film og løfter stille.",
-      "I afspillerens ▼-menu."
+      "I afspillerens menu."
     ],
     "auto-subtitles": [
       "Automatiske undertekster",
@@ -637,7 +637,7 @@
     ],
     "network-drive": [
       "Tv'et som netværksdrev",
-      "Kopiér filer til tv'et ved at trække dem: på Windows vises det under Denne pc som en telefon; på Mac, Linux og telefoner via sikker WebDAV.",
+      "Kopiér filer til tv'et ved at trække dem: på Windows vises det under Denne pc som en telefon; på Mac, Linux og telefoner via en sikker forbindelse.",
       "Fjernadgang › Vis tv'et som et netværksdrev."
     ],
     "windows": [
@@ -677,13 +677,13 @@
     ],
     "diagnose": [
       "Tv-diagnose",
-      "Internet, DNS og hvorfor en app stoppede, på én gang og i sætninger, du kan forstå.",
+      "Internetforbindelsen og hvorfor en app stoppede, på én gang og i sætninger, du kan forstå.",
       "„Ok Google, åbn Tv-diagnose“."
     ],
     "scoreboard": [
       "Sådan har dette tv det",
       "Tv'et måler sine egne tal (tid til at åbne, nedbrud, vækkeure til tiden) og viser dem på én skærm. Intet forlader dit hjem.",
-      "System › Sådan har dette tv det."
+      "Avanceret › Extras › Værktøjer › Sådan har dette tv det."
     ],
     "safe-mode": [
       "Sikker tilstand",
@@ -698,7 +698,7 @@
     "report": [
       "Rapportér et problem",
       "Fortæl, hvad der skete, med fjernbetjeningen eller fra telefonen; tv'et samler det nødvendige, intet personligt.",
-      "System › Rapporter et problem."
+      "System › Extras › Værktøjer › Rapporter et problem."
     ],
     "languages": [
       "27 sprog",
@@ -742,7 +742,7 @@
     ],
     "private-dns": [
       "Privat DNS",
-      "Vælg en sikker DNS (DNS over TLS); hvis den ikke svarer, går tv'et selv tilbage til den forrige.",
+      "Vælg en sikker DNS; hvis den ikke svarer, går tv'et selv tilbage til den forrige.",
       "Avanceret › Netværk."
     ],
     "usage": [

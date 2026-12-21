@@ -12,4 +12,7 @@
     <string name="cast_falhou">Kon niet naar %1$s sturen. Staat hij aan en op hetzelfde netwerk?</string>
     <string name="cast_identidade">%1$s is veranderd sinds de vorige keer. Uit veiligheid is er niets verzonden.</string>
     <string name="cast_nao_da">Dit kanaal kan vanaf hier niet worden gecast.</string>
+    <string name="cast_sem_rede">Deze tv zit niet op het thuisnetwerk en kan dus niet verzenden.</string>
+    <string name="cast_nao_tocou">%1$s kon dit niet afspelen. Probeer het opnieuw of kies iets anders.</string>
+    <string name="cast_perdeu">De verbinding met %1$s is verbroken.</string>
 </resources>

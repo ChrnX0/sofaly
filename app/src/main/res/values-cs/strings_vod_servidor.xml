@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vod_vazio_servidor_fora">Server vašeho seznamu neodpovídá, takže zatím není co zobrazit. Změňte jeho adresu nebo to zkuste později.</string>
+</resources>

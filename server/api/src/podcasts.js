@@ -7,6 +7,7 @@
 // nem no APK: cada pedido ao Podcast Index é assinado aqui. Sem os secrets, as rotas respondem 503 e a TV esconde a busca.
 // A mesma pergunta fica guardada na borda da Cloudflare (busca 6 h, em alta 1 h): menos pedidos ao Podcast Index.
 // Atribuição pedida pelos termos: a TV mostra "Busca: Podcast Index".
+import { homeNet } from './community.js';
 
 export const PI_BASE = 'https://api.podcastindex.org/api/1.0';
 export const MAX = 30;
@@ -104,7 +105,7 @@ export async function handlePodcasts(kind, url, env, { fetchFn = fetch, cache = 
   const secret = env.PODCASTINDEX_API_SECRET;
   if (!key || !secret) return reply({ error: 'podcasts not configured' }, 503, 0);
   // Rota pública: sem limite, um script variando o termo fura o cache e gasta a chave do Podcast Index (20/11/2026).
-  if (!(await allowed(env.PODCASTS_IP_LIMITER, `ip:${ip}`, true))) return reply({ error: 'rate limited' }, 429, 0);
+  if (!(await allowed(env.PODCASTS_IP_LIMITER, `ip:${homeNet(ip)}`, true))) return reply({ error: 'rate limited' }, 429, 0);
   const upstream = upstreamUrl(kind, url.searchParams);
   if (!upstream) return reply({ error: 'bad request' }, 400, 0);
 

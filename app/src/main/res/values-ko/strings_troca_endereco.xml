@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cl_trocar_endereco">서버 주소 변경</string>
+    <string name="cl_trocar_endereco_det">즐겨찾기, 이어보기, 순서는 그대로 유지됩니다. 사용자 이름과 비밀번호도 바뀌지 않습니다.</string>
+    <string name="cl_trocar_endereco_titulo">“%1$s”의 새 주소</string>
+    <string name="cl_trocar_endereco_ok">변경</string>
+    <string name="cl_trocar_endereco_erro">주소를 바꾸지 못했습니다: %1$s</string>
+</resources>

@@ -36,6 +36,8 @@ test('a casa no IPv6 é a /64 (um aparelho não vira 5 casas); IPv4 inteiro', as
   assert.equal(homeNet('2001:db8::1'), '2001:db8:0:0::/64');
   assert.equal(homeNet('::1'), '0:0:0:0::/64');
   assert.equal(homeNet('203.0.113.7'), '203.0.113.7');
+  assert.equal(homeNet('::ffff:203.0.113.7'), '203.0.113.7');
+  assert.equal(homeNet('::FFFF:cb00:7107'), '203.0.113.7');
   assert.equal(homeNet(''), 'none');
   assert.equal(homeNet(undefined), 'none');
 });

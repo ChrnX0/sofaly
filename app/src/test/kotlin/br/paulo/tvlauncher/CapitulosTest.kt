@@ -19,6 +19,19 @@ class CapitulosTest {
         assertTrue(Capitulos.doJson("""{"chapters":[{"startTime":0,"title":"Só um"}]}""").isEmpty())   // 1 não é índice
     }
 
+    @Test fun tituloNuloNaoViraTextoNull() {
+        val c = Capitulos.doJson("""{"chapters":[{"startTime":0,"title":"Abertura"},{"startTime":50,"title":null},{"startTime":90,"title":"Fim"}]}""")
+        assertEquals(listOf("Abertura", "Fim"), c.map { it.titulo })
+    }
+
+    @Test fun tempoNaoFinitoEhRejeitado() {
+        assertNull(Capitulos.tempoMs("NaN"))
+        assertNull(Capitulos.tempoMs("Infinity"))
+        assertNull(Capitulos.tempoMs("1:NaN"))
+        val xml = Capitulos.doCampo(Capitulos.PSC + "0\tAbertura\nInfinity\tNunca\n90\tFim")
+        assertEquals(listOf("Abertura", "Fim"), xml.map { it.titulo })
+    }
+
     @Test fun tempos() {
         assertEquals(3_723_500L, Capitulos.tempoMs("1:02:03.5"))
         assertEquals(750_000L, Capitulos.tempoMs("12:30"))

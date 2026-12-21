@@ -46,7 +46,7 @@ object ComunidadeApps {
         val agora = System.currentTimeMillis()
         if (!FichasComunidade.deveBuscar(p.getLong("ultima", 0L), agora)) return
         // Sem rede, tenta de novo em 1 h (não na semana seguinte): a semana só conta depois de um download que deu certo.
-        if (agora - tentouEm < 3_600_000L) return
+        if (ClockAge.of(tentouEm, agora) < 3_600_000L) return
         tentouEm = agora
         Fundo.rodar("comunidade") {
             pasta(app).mkdirs()

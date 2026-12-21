@@ -54,14 +54,14 @@ class HomeSplitGuardsTest {
     @Test
     fun tarefaTocandoSoRodaComAHomeNaFrente() {
         val main = src("MainActivity.kt")
-        val tarefa = trecho(main, "internal val tarefaTocando = Runnable {", 8)
-        val guarda = tarefa.indexOf("if (isDestroyed || !homeNaFrente) return@Runnable")
-        assertTrue("tarefaTocando sem guarda", guarda >= 0)
-        assertTrue("a guarda vem antes do execute (fila fechada no onDestroy)", guarda < tarefa.indexOf("filaApps.execute"))
-        val destroy = trecho(main, "override fun onDestroy()", 20)
-        assertTrue(destroy.contains("ui.removeCallbacks(tarefaTocando)"))
+        val tarefa = trecho(src("HomePillTasks.kt"), "val tocando = Runnable {", 8)
+        val guarda = tarefa.indexOf("if (a.isDestroyed || !a.homeNaFrente) return@Runnable")
+        assertTrue("tarefa do Tocando agora sem guarda", guarda >= 0)
+        assertTrue("a guarda vem antes do execute (fila fechada no onDestroy)", guarda < tarefa.indexOf("a.filaApps.execute"))
+        val destroy = trecho(src("HomeStopDestroy.kt"), "internal fun MainActivity.desmontar()", 20)   // o corpo do onDestroy (08/12/2026)
+        assertTrue(destroy.contains("ui.removeCallbacks(tarefasPilulas.tocando)"))
         val pilula = trecho(src("HomePills.kt"), "internal fun MainActivity.mostrarTocando(", 40)
-        val reArma = pilula.lineSequence().first { it.contains("postDelayed(tarefaTocando") }
+        val reArma = pilula.lineSequence().first { it.contains("postDelayed(tarefasPilulas.tocando") }
         assertTrue("só re-arma com a HOME na frente: $reArma", reArma.contains("homeNaFrente"))
     }
 
@@ -76,16 +76,17 @@ class HomeSplitGuardsTest {
     // home_split-4: trocar o lugar do clima busca na hora, sem a espera dos 5 min nem a trava de 2 min.
     @Test
     fun lugarNovoForcaABusca() {
-        val main = src("MainActivity.kt")
-        val ouvinte = trecho(main, "private val ouvinteLocal =", 3)
-        assertTrue(ouvinte.contains("buscaPorLugar") && !ouvinte.contains("tarefaClima"))
-        val busca = trecho(main, "private val buscaPorLugar = Runnable", 1)
+        val tarefas = src("HomeWeatherTasks.kt")
+        val ouvinte = trecho(tarefas, "val ouvinteLocal =", 3)
+        assertTrue(ouvinte.contains("buscaPorLugar") && !Regex("""\bclima\b""").containsMatchIn(ouvinte))
+        val busca = trecho(tarefas, "val buscaPorLugar = Runnable", 1)
         assertTrue(busca.contains("ultimaBuscaClimaMs = 0L") && busca.contains("buscarClima()"))
-        assertTrue("onPause solta a busca pendente", trecho(main, "override fun onPause()", 40).contains("ui.removeCallbacks(buscaPorLugar)"))
+        assertTrue("onPause solta a busca pendente", trecho(src("HomeResumePause.kt"), "internal fun MainActivity.sairDaFrente()", 40).contains("soltarPilulasEClima()") &&
+            trecho(src("HomeForegroundTasks.kt"), "internal fun MainActivity.soltarPilulasEClima()", 12).contains("ui.removeCallbacks(tarefasClima.buscaPorLugar)"))
     }
 
     // Caça r29 (home-weather-lugar-pausada): o lugar trocado com a HOME pausada (Configurações, painel com um app na frente)
-    // não chega ao ouvinteLocal; na volta, a tarefaClima compara a hora da troca com a do clima salvo e busca já.
+    // não chega ao ouvinteLocal; na volta, o ciclo do clima (HomeWeatherTasks.clima) compara a hora da troca com a do clima salvo e busca já.
     @Test
     fun lugarTrocadoComAHomePausadaBuscaNaVolta() {
         // A regra: clima salvo antes da troca é de outra cidade; depois da troca (ou sem troca nenhuma), não.
@@ -95,17 +96,17 @@ class HomeSplitGuardsTest {
         val local = src("LocalClima.kt")
         assertTrue("gravar marca a hora da troca", trecho(local, "fun gravar(", 6).contains("CHAVE_ALTERADO"))
         assertTrue("limpar marca a hora da troca", trecho(local, "fun limpar(", 5).contains("CHAVE_ALTERADO"))
-        val tarefa = trecho(src("MainActivity.kt"), "private val tarefaClima = object : Runnable", 18)
-        assertTrue("a tarefaClima olha a troca de lugar", tarefa.contains("LocalClima.climaDeAntes(LocalClima.alteradoEm("))
+        val tarefa = trecho(src("HomeWeatherTasks.kt"), "val clima = object : Runnable", 18)
+        assertTrue("o ciclo do clima olha a troca de lugar", tarefa.contains("LocalClima.climaDeAntes(LocalClima.alteradoEm("))
         val espera = tarefa.lineSequence().first { it.contains("ui.postDelayed(this, ciclo - idade)") }
         assertTrue("lugar novo não espera o ciclo: $espera", espera.contains("!lugarNovo"))
-        assertTrue("lugar novo passa pela trava de 2 min", tarefa.contains("if (lugarNovo) ultimaBuscaClimaMs = 0L"))
+        assertTrue("lugar novo passa pela trava de 2 min", tarefa.contains("if (lugarNovo) a.ultimaBuscaClimaMs = 0L"))
     }
 
     // home_split-7: lista de canais ausente não fixa um guiaId vazio para a vida da Activity.
     @Test
     fun guiaIdSoFicaGuardadoQuandoAListaRespondeu() {
-        val prog = trecho(src("HomeCovers.kt"), "internal fun MainActivity.programasDeAgora(", 20)
+        val prog = trecho(src("HomeContinueLoad.kt"), "internal fun MainActivity.programasDeAgora(", 20)
         val atribui = prog.lineSequence().filter { it.contains("guiaIdAchado = ") }.toList()
         assertEquals(1, atribui.size)
         assertTrue(atribui.single(), atribui.single().contains("if (!canais.isNullOrEmpty())"))

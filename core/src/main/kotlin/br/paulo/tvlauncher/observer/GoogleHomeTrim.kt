@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.ClockAge
+
 /**
  * Enxugar o launcher do Google sem desligá-lo (22/11/2026, Paulo escolheu a opção A).
  *
@@ -32,7 +34,7 @@ object GoogleHomeTrim {
      */
     fun shouldTrim(foreground: String?, lastFrontAt: Long, lastTrimAt: Long, now: Long, homeHandedBack: Boolean = false): Boolean =
         !homeHandedBack && foreground != null && foreground != PACKAGE &&
-            now - lastFrontAt >= AWAY_MS && now - lastTrimAt >= EVERY_MS
+            ClockAge.of(lastFrontAt, now) >= AWAY_MS && ClockAge.of(lastTrimAt, now) >= EVERY_MS
 
     /** A saída do [COMMAND]: o pid encerrado, ou null se não havia processo (ou a saída não é a esperada). */
     fun killedPid(out: String?): Int? =

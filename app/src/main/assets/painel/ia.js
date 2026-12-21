@@ -25,7 +25,7 @@
     '"Coloca o último episódio de Round 6 na Netflix."',
     '"Manda um recado na TV: o jantar está pronto."',
     '"Cria um despertador às 6:30 nos dias úteis."',
-    '"Instala este APK: https://..." e "Atualiza o launcher."',
+    '"Instala este app: https://..." e "Atualiza o Sofaly."',
     '"Faz um checkup da TV e da internet."',
     '"Põe a TV para dormir." / "Aumenta o volume."',
   ];
@@ -34,23 +34,29 @@
   function el(tag, txt, cls) { const e = document.createElement(tag); if (txt) e.textContent = txt; if (cls) e.className = cls; return e; }
 
   async function copiar(texto, botao) {
+    let copiou = true;
     try { await navigator.clipboard.writeText(texto); }
     catch (_) {   // HTTP sem HTTPS: o navegador pode bloquear o clipboard; cai no jeito antigo
       const t = el('textarea'); t.value = texto; document.body.appendChild(t); t.select();
-      try { document.execCommand('copy'); } catch (_) {} t.remove();
+      try { copiou = document.execCommand('copy'); } catch (_) { copiou = false; }
+      t.remove();
     }
+    // Antes o botão dizia "Copiado!" mesmo quando o navegador recusou as duas formas.
+    if (!copiou) { aviso('Não deu para copiar: selecione o link e copie.', 'erro'); return; }
     const antes = botao.textContent; botao.textContent = 'Copiado!'; setTimeout(() => { botao.textContent = antes; }, 1500);
   }
 
   function desenharClientes() {
     const caixa = $('iaClientes'); caixa.textContent = '';
     for (const c of CLIENTES) {
-      const d = el('details'); d.appendChild(el('summary', c.nome));
+      const d = el('details'); const sum = el('summary', c.nome); sum.id = 'ia-cliente-' + CLIENTES.indexOf(c); d.appendChild(sum);
       const ol = el('ol', '', 'aviso-curto'); for (const p of c.passos) ol.appendChild(el('li', p)); d.appendChild(ol);
       if (c.comando) {
         const texto = c.comando(endereco || 'https://<endereço da TV>/mcp');
         d.appendChild(el('pre', texto));
-        const b = el('button', 'Copiar', 'botao-secundario'); b.type = 'button'; b.onclick = () => copiar(texto, b); d.appendChild(b);
+        const b = el('button', 'Copiar', 'botao-secundario'); b.type = 'button'; b.onclick = () => copiar(texto, b);
+        b.id = sum.id + '-copiar'; b.setAttribute('aria-labelledby', b.id + ' ' + sum.id);   // leitor de tela: copiar o comando de qual cliente
+        d.appendChild(b);
       }
       caixa.appendChild(d);
     }
@@ -66,7 +72,7 @@
       $('iaCopiar').hidden = !endereco;
       $('iaQr').hidden = !endereco;
       if (endereco) $('iaQr').src = '/api/mcp/qr-endereco?t=' + Date.now();
-    } catch (e) { $('iaEstado').textContent = e.message; }
+    } catch (e) { $('iaEstado').textContent = textoErro(e); }
     desenharClientes();
   }
 
@@ -82,14 +88,14 @@
     }
   }
   async function carregarHosts() {
-    try { hosts = (await chamar('GET', '/api/extras/mcp/hosts')).hosts; desenharHosts(); } catch (e) { mostrar($('iaHostsStatus'), e.message); }
+    try { hosts = (await chamar('GET', '/api/extras/mcp/hosts')).hosts; desenharHosts(); } catch (e) { mostrar($('iaHostsStatus'), textoErro(e)); }
   }
   async function salvarHosts(nova) {
     try {
       const r = await confirmar('Apps de IA liberados', nova.length ? nova.join(', ') : 'Nenhum domínio extra', 'Salvar',
         () => chamar('POST', '/api/extras/mcp/hosts', { hosts: nova }));
       if (r) { hosts = r.hosts; desenharHosts(); mostrar($('iaHostsStatus'), 'Salvo.'); $('iaHostNovo').value = ''; }
-    } catch (e) { mostrar($('iaHostsStatus'), e.message); }
+    } catch (e) { mostrar($('iaHostsStatus'), textoErro(e)); }
   }
 
   function iniciar() {

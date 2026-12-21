@@ -22,9 +22,21 @@ class NaoPerturbeTest {
         assertEquals(NaoPerturbe.Motivo.FILME, NaoPerturbe.motivo(true, true, 2 * 60, true))   // o filme é o que a pessoa reconhece
     }
 
+    @Test fun chave_so_do_filme_nao_liga_madrugada_nem_visita() {
+        // geral desligada (padrão), filme ligado (padrão de fábrica desde 08/12/2026)
+        assertEquals(NaoPerturbe.Motivo.FILME, NaoPerturbe.motivo(false, true, meioDia, false, filmeLigado = true))
+        assertNull(NaoPerturbe.motivo(false, false, 2 * 60, true, filmeLigado = true))     // visita e madrugada: como estavam
+        assertNull(NaoPerturbe.motivo(false, false, 2 * 60, false, filmeLigado = true))
+        // filme desligado, geral ligada: só madrugada e visita seguram
+        assertNull(NaoPerturbe.motivo(true, true, meioDia, false, filmeLigado = false))
+        assertEquals(NaoPerturbe.Motivo.VISITA, NaoPerturbe.motivo(true, true, meioDia, true, filmeLigado = false))
+        // as duas desligadas: nada
+        assertNull(NaoPerturbe.motivo(false, true, meioDia, true, filmeLigado = false))
+    }
+
     @Test fun o_que_passa_sempre() {
         assertFalse(NaoPerturbe.passa(NaoPerturbe.Tipo.COMUM))
-        for (t in listOf(NaoPerturbe.Tipo.ALARME, NaoPerturbe.Tipo.CAMPAINHA, NaoPerturbe.Tipo.ALERTA_OFICIAL, NaoPerturbe.Tipo.REGRA))
+        for (t in listOf(NaoPerturbe.Tipo.ALARME, NaoPerturbe.Tipo.CAMPAINHA, NaoPerturbe.Tipo.ALERTA_OFICIAL, NaoPerturbe.Tipo.REGRA, NaoPerturbe.Tipo.SEGURANCA))
             assertTrue(t.name, NaoPerturbe.passa(t))
     }
 

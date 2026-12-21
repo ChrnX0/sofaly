@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.ClockAge
 import android.app.usage.UsageEvents
 import android.app.usage.UsageStatsManager
 import android.content.Context
@@ -60,7 +61,7 @@ object SofyHabitsTv {
         val all = load(ctx)
         SofyHabits.noteVolume(all.getOrPut(id) { SofyHabits.Person() }, hour, pct.coerceIn(0, 100))
         val now = System.currentTimeMillis()
-        if (now - lastSave > 30 * 60_000L) { lastSave = now; save(ctx) }
+        if (ClockAge.of(lastSave, now) > 30 * 60_000L) { lastSave = now; save(ctx) }
     }
 
     @Synchronized fun save(ctx: Context) {

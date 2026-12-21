@@ -95,7 +95,7 @@ object Avisos {
         if (!ok) return "chaves inválidas"
         val l = inscricoes(ctx).filterNot { it.endpoint == endpoint }
         if (l.size >= MAX_INSCRICOES) return "já há $MAX_INSCRICOES aparelhos; remova um antes"
-        gravar(ctx, l + Inscricao(endpoint, p256, auth, nome.take(40).ifBlank { "celular" }, System.currentTimeMillis()))
+        gravar(ctx, l + Inscricao(endpoint, p256, auth, nome.takeSafe(40).ifBlank { "celular" }, System.currentTimeMillis()))
         null
     }
 
@@ -187,16 +187,26 @@ object Avisos {
         } finally { pool.shutdownNow() }
     }
 
-    private fun enviarCru(app: Context, i: Inscricao, tipoNome: String, titulo: String, texto: String, ttl: Int, urgente: Boolean): Int = try {
-        val corpoClaro = JSONObject().put("titulo", titulo.take(80)).put("texto", texto.take(240)).put("tipo", tipoNome)
+    /** Cifra o aviso para UMA inscrição (RFC 8291). Só o aparelho inscrito consegue ler; o corpo claro nunca sai da TV. */
+    internal fun cifrarPara(app: Context, i: Inscricao, tipoNome: String, titulo: String, texto: String): ByteArray {
+        val corpoClaro = JSONObject().put("titulo", titulo.takeSafe(80)).put("texto", texto.takeSafe(240)).put("tipo", tipoNome)
             .put("tv", DeviceName.of(app) ?: "TV").toString().toByteArray()
         val efemera = KeyPairGenerator.getInstance("EC").apply { initialize(ECGenParameterSpec("secp256r1")) }.generateKeyPair()
         val sal = ByteArray(16).also { SecureRandom().nextBytes(it) }
-        val corpo = WebPush.cifrar(corpoClaro, WebPush.deB64url(i.p256dh), WebPush.deB64url(i.auth), efemera, sal)
+        return WebPush.cifrar(corpoClaro, WebPush.deB64url(i.p256dh), WebPush.deB64url(i.auth), efemera, sal)
+    }
+
+    /** Cabeçalho VAPID assinado com a chave da TV, válido 12 h a partir de [agoraSeg] (ver [WebPush.autorizacao]). */
+    internal fun autorizacaoVapid(endpoint: String, agoraSeg: Long): String {
         val (privada, publica) = chave()
-        val auth = WebPush.autorizacao(i.endpoint, WebPush.cru(publica), System.currentTimeMillis() / 1000, CONTATO) { dado ->
+        return WebPush.autorizacao(endpoint, WebPush.cru(publica), agoraSeg, CONTATO) { dado ->
             Signature.getInstance("SHA256withECDSA").apply { initSign(privada); update(dado) }.sign()
         }
+    }
+
+    private fun enviarCru(app: Context, i: Inscricao, tipoNome: String, titulo: String, texto: String, ttl: Int, urgente: Boolean): Int = try {
+        val corpo = cifrarPara(app, i, tipoNome, titulo, texto)
+        val auth = autorizacaoVapid(i.endpoint, System.currentTimeMillis() / 1000)
         // Sem User-Agent nosso e sem seguir 3xx; o corpo cifrado tem tamanho conhecido.
         val codigo = Http.call(Http.Request(i.endpoint, method = "POST", body = corpo, contentType = "application/octet-stream",
             headers = mapOf("Content-Encoding" to "aes128gcm", "TTL" to ttl.toString(),

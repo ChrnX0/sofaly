@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_fora_dns">La dirección del servidor de “%1$s” no se encuentra en internet (sin respuesta desde %2$s). Pide la dirección nueva a tu proveedor.</string>
+    <string name="iptv_fora_sem_resposta">El servidor de “%1$s” no responde desde %2$s. Pide la dirección nueva a tu proveedor.</string>
+    <string name="iptv_fora_reservas_nenhum">Consejo: añade servidores de reserva a la cuenta y la TV cambiará sola.</string>
+    <string name="iptv_fora_reservas_sim">Los servidores de reserva tampoco responden.</string>
+</resources>

@@ -17,5 +17,5 @@
     <string name="drv_escolha">Bản sao nào?</string>
     <string name="drv_senha">Mật khẩu của bản sao lưu</string>
     <string name="drv_senha_errada">Sai mật khẩu sao lưu (hoặc tệp đã bị thay đổi). Không có gì được khôi phục.</string>
-    <string name="drv_restaurado">Đã khôi phục. Launcher sẽ khởi động lại trong giây lát.</string>
+    <string name="drv_restaurado">Đã khôi phục. Sofaly sẽ khởi động lại trong giây lát.</string>
 </resources>

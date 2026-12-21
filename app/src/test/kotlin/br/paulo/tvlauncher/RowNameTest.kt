@@ -31,6 +31,15 @@ class RowNameTest {
         assertEquals("CNN Brasil, Notícias, No ar", l.createAccessibilityNodeInfo().contentDescription?.toString())
     }
 
+    @Test fun setasDoGuiadoNaoSaoFaladas() {
+        // Guiado: ▾ = lista de opções, ▸ = outra página; o leitor dizia o símbolo no fim do nome (Sala, 14/12/2026).
+        val valor = Estilo.valor(a, "▾", seta = false)
+        val l = Estilo.linhaOpcao(a, "Pendrive e armazenamento", "Ajustar no celular", valor)
+        assertEquals("Pendrive e armazenamento, Ajustar no celular", l.createAccessibilityNodeInfo().contentDescription?.toString())
+        valor.text = "▸"
+        assertEquals("Pendrive e armazenamento, Ajustar no celular", l.createAccessibilityNodeInfo().contentDescription?.toString())
+    }
+
     @Test fun linhaComInterruptorFicaComOPadrao() {
         val l = Estilo.linhaOpcao(a, "Ilha nos vídeos", null, Switch(a))
         assertNull(l.createAccessibilityNodeInfo().contentDescription)

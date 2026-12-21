@@ -35,6 +35,23 @@ data class FonteTv(
 }
 
 object PlayerDados {
+    /**
+     * Abertura a frio (#1595): abre só com as contas que já têm lista guardada? Só quando ALGUMA tem, porque aí há canais
+     * para mostrar já e a outra entra pela atualização em segundo plano. Sem lista guardada em nenhuma (1º uso, ou uma
+     * conta só e sem cache) devolve false: baixa na frente, com o "Carregando os canais…" na tela, e nunca abre vazio.
+     */
+    fun abreSoComCache(aceitarVencida: Boolean, forcar: Boolean, contaTemCache: List<Boolean>): Boolean =
+        aceitarVencida && !forcar && contaTemCache.any { it }
+
+    /**
+     * A conta que serve de verdade os filmes e séries de [f] (07/12/2026): se o servidor de [f] está fora do ar ([fora] = ids
+     * das contas com aviso) e há outra conta Xtream com o MESMO usuário e senha que não está fora (o provedor mudou de
+     * endereço e a pessoa cadastrou a nova), é essa. O id do filme/série é o do provedor, o mesmo nas duas. Senão, a própria. Pura.
+     */
+    fun contaEfetiva(f: FonteTv, todas: List<FonteTv>, fora: Set<String>): FonteTv =
+        if (f.tipo != FonteTv.TIPO_XTREAM || f.id !in fora) f
+        else todas.firstOrNull { it.id != f.id && it.id !in fora && it.tipo == FonteTv.TIPO_XTREAM && it.usuario == f.usuario && it.senha == f.senha } ?: f
+
     /** Valida e monta uma fonte nova. Devolve o erro em texto para o usuário, ou a fonte pronta. */
     /** Até 3 servidores reserva, separados por vírgula, espaço ou linha. Algum inválido = erro (melhor que sumir calado). */
     fun lerReservas(texto: String, principal: String): Result<List<String>> {
@@ -115,23 +132,73 @@ object PlayerDados {
 
     fun canaisDeJson(texto: String?, fonte: FonteTv): List<Canal> {
         val a = runCatching { JSONArray(texto ?: return emptyList()) }.getOrNull() ?: return emptyList()
+        return canaisDeArray(a, fonte)
+    }
+
+    /**
+     * Um canal como está no cache da conta, antes de remontar o endereço com a conta Xtream: os mesmos campos do JSON
+     * ([canaisParaJson]) e da cópia binária ([CatalogBin.lerCanais], 15/12/2026). As duas leituras passam por
+     * [canaisDeGuardados], então a regra (endereço, TV de volta, ids antigos, guia repetido) é uma só.
+     */
+    data class CanalGuardado(
+        val id: String, val nome: String, val numero: Int, val grupo: String, val logo: String, val url: String,
+        val guia: String, val ua: String, val arq: Int, val add: Long, val dg: String,
+    )
+
+    /** Os canais do JSON do cache como estão guardados (item que não é objeto fica de fora, como sempre). */
+    fun guardadosDeArray(a: JSONArray): List<CanalGuardado> = (0 until a.length()).mapNotNull { i ->
+        val o = a.optJSONObject(i) ?: return@mapNotNull null
+        CanalGuardado(o.optString("id"), o.optString("nome"), o.optInt("n"), o.optString("g"), o.optString("logo"),
+            o.optString("url"), o.optString("guia"), o.optString("ua"), o.optInt("arq"), o.optLong("add"), o.optString("dg"))
+    }
+
+    /** Converte a lista já aberta. Quem precisa saber que o texto NÃO era uma lista abre o [JSONArray] e chama esta (sem ler duas vezes). */
+    fun canaisDeArray(a: JSONArray, fonte: FonteTv): List<Canal> = canaisDeGuardados(guardadosDeArray(a), fonte)
+
+    /**
+     * [tempos], se vier: recebe os ms de [0] montar endereços e canais e [1] limpar o guia repetido (SharedGuideId), para o
+     * log da abertura dizer qual parte pesa. [guiaLimpo]: a lista guardada já saiu limpa pela regra atual (marca da cópia
+     * binária, [CatalogBin.lerCanaisComGuia]); a limpeza é pulada só se nenhum canal ficou de fora aqui (sem um "dono",
+     * os outros do mesmo id perderiam o guia, então a lista menor tem de ser limpa de novo).
+     */
+    fun canaisDeGuardados(guardados: List<CanalGuardado>, fonte: FonteTv, tempos: LongArray? = null, guiaLimpo: Boolean = false): List<Canal> {
+        val t0 = System.nanoTime()
         val conta = fonte.xtream
-        val lidos = (0 until a.length()).mapNotNull { i ->
-            val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val id = o.optString("id")
+        // Xtream: o começo do endereço é o mesmo em todos os canais; feito e conferido uma vez. Aceito o começo, o
+        // endereço inteiro também é (o resto é o id codificado, sem espaço, e ".ts"); senão confere canal a canal.
+        val prefixo = conta?.let { Xtream.prefixoCanal(it) }
+        val prefixoAceito = prefixo != null && M3u.urlAceita(prefixo)
+        val lidos = guardados.mapNotNull { g ->
+            val id = g.id
             // Xtream: id "x123" -> stream 123. Sem conta (fonte M3U), vale o endereço guardado.
-            val url = if (conta != null) id.removePrefix("x").takeIf { id.startsWith("x") && it.isNotEmpty() }?.let { Xtream.urlCanal(conta, it) }
-                else o.optString("url")
-            if (url == null || !M3u.urlAceita(url)) null
-            else Canal(id, o.optString("nome"), o.optInt("n"), o.optString("g"), o.optString("logo"), url,
-                o.optString("guia"), o.optString("ua"), TvDeVolta.dias(o.optInt("arq")), o.optLong("add").coerceAtLeast(0),
-                o.optString("dg"))
+            val url = if (prefixo != null) id.removePrefix("x").takeIf { id.startsWith("x") && it.isNotEmpty() }?.let { Xtream.urlCanal(prefixo, it) }
+                else g.url
+            if (url == null || (!prefixoAceito && !M3u.urlAceita(url))) null
+            else Canal(id, g.nome, g.numero, g.grupo, g.logo, url, g.guia, g.ua, TvDeVolta.dias(g.arq), g.add.coerceAtLeast(0), g.dg)
         }
+        val t1 = System.nanoTime()
+        val saida = montarIds(lidos, conta != null, pularGuia = guiaLimpo && lidos.size == guardados.size)
+        if (tempos != null && tempos.size >= 2) { tempos[0] = (t1 - t0) / 1_000_000; tempos[1] = (System.nanoTime() - t1) / 1_000_000 }
+        return saida
+    }
+
+    /**
+     * A lista guardada já está limpa do guia repetido? Limpar só olha nome, grupo e guia, então confere com canais de só
+     * esses campos (15/12/2026; chamada em segundo plano, ao gravar a cópia binária).
+     */
+    fun guiaJaLimpo(guardados: List<CanalGuardado>): Boolean {
+        val canais = guardados.map { Canal(it.id, it.nome, it.numero, it.grupo, url = "", guiaId = it.guia, droppedGuideId = it.dg) }
+        val limpos = SharedGuideId.clean(canais)
+        return limpos === canais || limpos.indices.all { limpos[it].guiaId == canais[it].guiaId && limpos[it].droppedGuideId == canais[it].droppedGuideId }
+    }
+
+    private fun montarIds(lidos: List<Canal>, xtream: Boolean, pularGuia: Boolean = false): List<Canal> {
+        val limpar = { l: List<Canal> -> if (pularGuia) l else SharedGuideId.clean(l) }
         // Cache gravado antes do id estável (player-8) ainda tem a URL como id: refaz os ids do mesmo jeito que M3u.ler,
         // senão o favorito migrado não acharia o canal por até 12 h (validade do cache).
-        if (conta != null || lidos.none { IdCanal.pareceUrl(it.id) }) return SharedGuideId.clean(lidos)
+        if (xtream || lidos.none { IdCanal.pareceUrl(it.id) }) return limpar(lidos)
         // O id é refeito com o tvg-id ORIGINAL (IdCanal.estavel usa o guiaId): o guia repetido só é limpo depois.
-        return SharedGuideId.clean(M3u.desduplicarIds(lidos.map { c ->
+        return limpar(M3u.desduplicarIds(lidos.map { c ->
             // "Canal N" é o nome de reserva de canal sem nome (M3u.ler): o id dele é o resumo da URL, como na lista nova.
             val nome = if (c.nome == "Canal ${c.numero}") "" else c.nome
             c.copy(id = IdCanal.estavel(c.guiaId, nome, c.grupo, c.url))

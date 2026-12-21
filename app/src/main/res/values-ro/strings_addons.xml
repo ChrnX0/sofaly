@@ -20,7 +20,7 @@
     <string name="ad_sem_fontes">Nicio sursă care se redă aici. Sofaly redă doar linkuri video directe (HTTP).</string>
     <string name="ad_fontes_resumo">Alegeți o sursă</string>
     <string name="ad_dica_voltar">înapoi</string>
-    <string name="ad_cfg_det">Suplimente instalate. Alegeți pentru a adăuga sau a elimina.</string>
+    <string name="ad_cfg_det">Cataloage suplimentare de filme și seriale create de alții. Adăugați sau eliminați.</string>
     <string name="ad_cfg_remover">%1$s va fi eliminat de pe acest TV.</string>
     <string name="ad_cfg_remover_sim">Elimină</string>
     <string name="ad_add_titulo">Adaugă un supliment</string>

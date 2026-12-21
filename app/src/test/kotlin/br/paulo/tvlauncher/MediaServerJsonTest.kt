@@ -163,6 +163,9 @@ class MediaServerJsonTest {
 
     // ---------------------------------------------------------------- respostas inteiras
 
+    /** O conversor antigo não conhece "versões do arquivo" (recurso novo); o resto da saída tem de ser idêntico. */
+    private fun semVersoes(l: List<Upnp.Entrada>) = l.map { it.copy(versoes = emptyList()) }
+
     @Test fun respostasDeExemplo() {
         val j = Jellyfin.lerItens(recurso("jellyfin-items.json"), jelly, comSerie = true)
         assertEquals(listOf("Season 1", "Movies", "Example Show · T1E1 · Pilot", "Example Movie (2021)", "Song", "Photo", "Book"), j.map { it.titulo })
@@ -172,6 +175,7 @@ class MediaServerJsonTest {
         val p = Plex.lerItens(recurso("plex-ondeck.json"), plex, comSerie = true)
         assertEquals(listOf("Example Show", "Example Show · Season 1", "Folder", "Example Show · T2E5 · Pilot", "Example Movie (2021)", "3. Song", "Photo"),
             p.map { it.titulo })
+        assertEquals(2, p.first { it.id == "10" }.versoes.size)   // o filme do exemplo tem dois arquivos
         assertEquals(listOf("Movies", "TV Shows", "?"), Plex.lerBibliotecas(recurso("plex-sections.json")).map { it.titulo })
         val s = Plex.lerServidores(recurso("plex-resources.json"))
         assertEquals(listOf("Living Room Server", "Plex"), s.map { it.nome })
@@ -179,7 +183,7 @@ class MediaServerJsonTest {
             "https://203-0-113-9.0123456789abcdef.plex.direct:32400", "https://198-51-100-4.0123456789abcdef.plex.direct:8443"), s[0].enderecos.map { it.uri })
         for (cs in listOf(false, true)) {
             assertEquals(Antigo.jellyItens(recurso("jellyfin-items.json"), jelly, cs), Jellyfin.lerItens(recurso("jellyfin-items.json"), jelly, cs))
-            assertEquals(Antigo.plexItens(recurso("plex-ondeck.json"), plex, cs), Plex.lerItens(recurso("plex-ondeck.json"), plex, cs))
+            assertEquals(Antigo.plexItens(recurso("plex-ondeck.json"), plex, cs), semVersoes(Plex.lerItens(recurso("plex-ondeck.json"), plex, cs)))
         }
         assertEquals(Antigo.plexBibliotecas(recurso("plex-sections.json")), Plex.lerBibliotecas(recurso("plex-sections.json")))
         assertEquals(Antigo.plexServidores(recurso("plex-resources.json")), s)
@@ -253,7 +257,7 @@ class MediaServerJsonTest {
             "MediaContainer.Directory[*].key", "MediaContainer.Directory[*].title")
         var n = 0
         for ((caso, json) in variantes(recurso("plex-ondeck.json"), itens)) {
-            for (cs in listOf(false, true)) assertEquals("$caso comSerie=$cs", Antigo.plexItens(json, plex, cs), Plex.lerItens(json, plex, cs))
+            for (cs in listOf(false, true)) assertEquals("$caso comSerie=$cs", Antigo.plexItens(json, plex, cs), semVersoes(Plex.lerItens(json, plex, cs)))
             n++
         }
         val sec = listOf("MediaContainer", "MediaContainer.Directory", "MediaContainer.Directory[0]", "MediaContainer.Directory[*].key",
@@ -266,7 +270,7 @@ class MediaServerJsonTest {
         assertTrue(n > 1500)
         for (t in listOf("", "{", "[]", "[1]", "null", "7", "\"x\"", "{}", """{"Items":{}}""", """{"MediaContainer":[]}""", """{"MediaContainer":{"Metadata":"x"}}""")) {
             assertEquals(t, Antigo.jellyItens(t, jelly), Jellyfin.lerItens(t, jelly))
-            assertEquals(t, Antigo.plexItens(t, plex), Plex.lerItens(t, plex))
+            assertEquals(t, Antigo.plexItens(t, plex), semVersoes(Plex.lerItens(t, plex)))
             assertEquals(t, Antigo.plexBibliotecas(t), Plex.lerBibliotecas(t))
             assertEquals(t, Antigo.plexServidores(t), Plex.lerServidores(t))
         }

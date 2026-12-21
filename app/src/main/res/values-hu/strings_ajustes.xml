@@ -6,9 +6,9 @@
     <!-- Ideia 43: QR that opens the right page of the web panel -->
     <string name="qrd_fotos">Képernyővédő fotói a telefonjáról</string>
     <string name="qrd_fotos_det">Kódot mutat: a telefon közvetlenül a fotók oldalán nyitja meg a panelt</string>
+    <string name="cfg_no_celular_det">Kódot mutat: a telefon közvetlenül ezen a képernyőn nyitja meg a panelt</string>
     <string name="qrd_mural">Családi tábla a telefonjáról</string>
     <string name="qrd_mural_det">Bevásárlólista és kitűzött jegyzetek</string>
-    <string name="qrd_cenas">Jelenetek a telefonjáról</string>
     <string name="qrd_cenas_det">Jelenetek létrehozása és kipróbálása a webpanelen</string>
     <string name="qrd_casa">Home Assistant a telefonjáról</string>
     <string name="qrd_casa_det">A Home Assistant címe és tokenje a webpanelen</string>
@@ -37,9 +37,9 @@
     <string name="cfg2_aba_avancado">Haladó</string>
     <string name="cfg2_aba_avancado_det">Hálózat, eszközök, gyári alkalmazások, engedélyek és shell. Ritkán kell.</string>
     <string name="cfg2_sec_visitas">Vendégek</string>
-    <string name="cfg2_sec_celular">A telefonjáról</string>
+    <string name="cfg_no_celular">Beállítás telefonon</string>
     <string name="cfg2_sec_ferramentas">Eszközök</string>
-    <string name="cfg2_sec_ocultos_sistema">A launcher által elrejtett rendszeralkalmazások</string>
+    <string name="cfg2_sec_ocultos_sistema">A Sofaly által elrejtett rendszeralkalmazások</string>
     <string name="cfg2_apps_visita_det">Válassza ki, mely alkalmazások tűnjenek el, amíg a vendég mód be van kapcsolva</string>
     <string name="cfg2_apps_visita_sub">ezek eltűnnek, amíg a vendég mód be van kapcsolva</string>
     <string name="cfg2_some_visita">rejtett a vendégek elől</string>
@@ -53,7 +53,7 @@
     <string name="oc_aparece">a kezdőképernyőn</string>
     <string name="oc_aviso_titulo">Alkalmazás elrejtve</string>
     <string name="oc_aviso">Újbóli megjelenítéshez: Beállítások › Kezdőképernyő › Rejtett alkalmazások</string>
-    <string name="extras_LER_FOCO">A kijelölt elem felolvasása a launcher minden képernyőjén</string>
+    <string name="extras_LER_FOCO">A kijelölt elem felolvasása a Sofaly minden képernyőjén</string>
     <!-- Ideia 44: sugestões -->
     <string name="sug_desligar_titulo">Kapcsoljon ki a TV magától?</string>
     <string name="sug_desligar">A TV ezen a héten %1$d éjjel volt bekapcsolva éjfél után. Kikapcsoljon 2 óra után, ha senki sem használja a távirányítót? (60 másodperccel előtte figyelmeztet.)</string>
@@ -66,7 +66,7 @@
     <string name="sug_feito">Későbbi módosítás: Beállítások › Képernyő és energia</string>
     <!-- Ideia 47: tamanho do texto -->
     <string name="tt_titulo">Szövegméret</string>
-    <string name="tt_det">A launcher minden képernyőjén. A filmek, sorozatok és az élő TV már eleve nagyobbak voltak, és velük nőnek</string>
+    <string name="tt_det">A Sofaly minden képernyőjén. A filmek, sorozatok és az élő TV már eleve nagyobbak voltak, és velük nőnek</string>
     <string name="tt_normal">Normál</string>
     <string name="tt_grande">Nagy</string>
     <string name="tt_maior">Nagyobb</string>
@@ -99,14 +99,14 @@
     <string name="vq_texto">Olvassa be a telefonjával, hogy megtartsa, vagy elküldje valakinek, akinek Sofaly-ja van.</string>
     <string name="vq_fechar">Bezárás</string>
     <string name="pl_titulo">Csomagok</string>
-    <string name="pl_texto">Egyelőre minden ingyenes.</string>
+    <string name="pl_texto">Ami ingyenes, az ingyenes marad.</string>
     <string name="pl_basico">Alap</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
     <string name="pl_basico_itens">• Kezdőképernyő, képernyővédő\n• Ébresztő, egyszerű képernyő\n• Lejátszó és rádiók\n• 1 IPTV-lista\n• 3 téma és saját fotó</string>
     <string name="pl_pro_itens">• Minden, ami az Alapban\n• Több IPTV-lista, felvétel\n• Teljes webpanel\n• Claude, rutinok, Home Assistant\n• Minden téma, felhőmentés</string>
     <string name="pl_ultra_itens">• Minden, ami a Próban\n• Jobb időjárás (3 modell)\n• Gondoskodás távolról\n• Automatikus feliratok\n• Legfeljebb 3 TV</string>
-    <string name="pl_qr">Olvassa be a telefonjával az árakhoz és a vásárláshoz.</string>
+    <string name="pl_qr">Olvassa be a telefonjával, ha többet szeretne tudni.</string>
     <string name="pl_assinar">Előfizetés</string>
     <string name="pl_assinar_preco">Előfizetés · %1$s</string>
     <string name="pl_seu_plano">Az Ön csomagja</string>
@@ -116,6 +116,4 @@
     <string name="cfg_sec_tema">Téma és háttér</string>
     <string name="cfg_sec_leitura">Olvasás</string>
     <string name="cfg_sec_inicio">Kezdőképernyő</string>
-    <string name="cl_calibrar">Képkalibráció</string>
-    <string name="cl_calibrar_det">Tesztminták: szürke, majdnem fekete és majdnem fehér, szélek, színek és vonalak</string>
 </resources>

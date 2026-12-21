@@ -9,11 +9,14 @@
 pre{background:rgba(127,127,127,.1);border-radius:.6rem;padding:.9rem 1rem;overflow-x:auto;font-size:.9rem}
 code{font-size:.9em}
 table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:.35rem .5rem;border-bottom:1px solid rgba(127,127,127,.3);vertical-align:top}
-</style></head>
-<body><main>
-<nav><a href="./">Home</a><a href="compatibility.html">Compatibility</a><a href="plugins.html" aria-current="page">Plugins</a>
-<a href="privacy.html">Privacy</a></nav>
+</style><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/favicon-180.png">
+</head>
+<body><main class="com-indice">
+<header class="topo"><a class="brand" href="./" aria-label="Sofaly"><svg class="logo-mark" viewBox="0 -10 120 112" aria-hidden="true"><path d="M60 26 L35 8 M60 26 L89 14" stroke="#FF6A2B" stroke-width="8.5" stroke-linecap="round"/><path d="M51 28 A9 9 0 0 1 69 28 Z" fill="#FF6A2B"/><rect x="23.75" y="25.25" width="72.5" height="57.5" rx="15.75" fill="#1E1E1E" stroke="#FF6A2B" stroke-width="13.5"/><rect x="3.5" y="49" width="20.5" height="40.5" rx="9.5" fill="#FF6A2B"/><rect x="96" y="49" width="20.5" height="40.5" rx="9.5" fill="#FF6A2B"/><rect x="12" y="76" width="96" height="13.5" rx="5" fill="#FF6A2B"/><path d="M12.5 82 H24.5 L17 98.8 Q16 101 13.6 101 H11.4 Q9 101 9.3 98.6 Z" fill="#FF6A2B"/><path d="M107.5 82 H95.5 L103 98.8 Q104 101 106.4 101 H108.6 Q111 101 110.7 98.6 Z" fill="#FF6A2B"/><path d="M37 55 Q37 44 48 43" fill="none" stroke="#FFF3E6" stroke-width="5.5" stroke-linecap="round" opacity=".85"/></svg><span>Sofa<i>ly</i></span></a><nav aria-label="Pages"><a href="./">Home</a><a href="compatibility.html">Compatibility</a><a href="plugins.html" aria-current="page">Plugins</a>
+<a href="privacy.html">Privacy</a></nav></header>
 <h1>Extend Sofaly from your own app</h1>
+<details class="indice"><summary>On this page</summary><ol><li><a href="#card">Card</a></li><li><a href="#quick-panel-button">Quick panel button</a></li><li><a href="#what-the-person-sees">What the person sees</a></li><li><a href="#get-listed">Get listed</a></li></ol></details>
 <p>A plugin is your own Android TV app. There are four kinds, and one app can be several of them:</p>
 <table>
 <tr><th>Kind</th><th>What it does</th><th>How</th></tr>
@@ -32,7 +35,7 @@ channels (a wallpaper only hears the title and type of what has focus).</p>
 has two ready apps you can build and install today: a countdown to a date the person picks on the TV, and today's moon
 phase. No internet, no account. MIT No Attribution: copy it, rename the package, publish.</p>
 
-<h2>Card</h2>
+<h2 id="card">Card</h2>
 <h3>1. Declare a provider</h3>
 <pre>&lt;provider
     android:name=".CardProvider"
@@ -66,7 +69,7 @@ up to 256 px, read with the same 2-second limit. Anything else is ignored and th
 }</pre>
 <p>Control characters and extra spaces are removed, and longer text is cut. A row with neither a title nor a value is ignored.</p>
 
-<h2>Quick panel button</h2>
+<h2 id="quick-panel-button">Quick panel button</h2>
 <pre>&lt;provider android:name=".TileProvider" android:authorities="com.example.lamp.tile" android:exported="true"&gt;
     &lt;intent-filter&gt;&lt;action android:name="tv.sofaly.plugin.TILE" /&gt;&lt;/intent-filter&gt;
 &lt;/provider&gt;</pre>
@@ -83,7 +86,7 @@ dns, audio, timer, filter, wifi, bluetooth, screensaver, sleep. The launcher dra
 <p>At most 2 buttons are shown. A scene (in the TV web panel) or a routine can press your button too, with the step
 "Button from another app".</p>
 
-<h2>What the person sees</h2>
+<h2 id="what-the-person-sees">What the person sees</h2>
 <ul>
 <li>Nothing appears until the person turns your plugin on in <b>Settings › Appearance › Plugins</b>, which asks for the parental PIN.</li>
 <li>The OK is tied to your signing certificate. An update signed with another key is turned off until the person allows it again.</li>
@@ -93,9 +96,14 @@ The person sees why in Plugins and can turn it on again.</li>
 <li>Cards, buttons, widgets, wallpapers and icon packs from other developers are part of the Pro plan. Turning one off is always free.</li>
 <li>The card is read again every time the person returns to the home screen. Keep <code>query</code> fast and local (cache your data).</li>
 </ul>
-<h2>Get listed</h2>
+<h2 id="get-listed">Get listed</h2>
 <p>Plugins on the Play Store can be listed in the showcase every Sofaly TV shows. Fill in
 <a href="https://github.com/ChrnX0/sofaly/issues/new?template=plugin_submission.yml">Submit a plugin</a>: a bot checks the
 rules and the Play Store in a minute and answers on the issue; a person only looks when the bot is not sure.
 A listed plugin that later freezes, shows ads over the launcher or does what it didn't say is turned off on every TV.</p>
-</main></body></html>
+</main>
+<footer class="foot"><div class="wrap"><div class="fb"><a class="brand" href="./" aria-label="Sofaly"><svg class="logo-mark" viewBox="0 -10 120 112" aria-hidden="true"><path d="M60 26 L35 8 M60 26 L89 14" stroke="#FF6A2B" stroke-width="8.5" stroke-linecap="round"/><path d="M51 28 A9 9 0 0 1 69 28 Z" fill="#FF6A2B"/><rect x="23.75" y="25.25" width="72.5" height="57.5" rx="15.75" fill="#1E1E1E" stroke="#FF6A2B" stroke-width="13.5"/><rect x="3.5" y="49" width="20.5" height="40.5" rx="9.5" fill="#FF6A2B"/><rect x="96" y="49" width="20.5" height="40.5" rx="9.5" fill="#FF6A2B"/><rect x="12" y="76" width="96" height="13.5" rx="5" fill="#FF6A2B"/><path d="M12.5 82 H24.5 L17 98.8 Q16 101 13.6 101 H11.4 Q9 101 9.3 98.6 Z" fill="#FF6A2B"/><path d="M107.5 82 H95.5 L103 98.8 Q104 101 106.4 101 H108.6 Q111 101 110.7 98.6 Z" fill="#FF6A2B"/><path d="M37 55 Q37 44 48 43" fill="none" stroke="#FFF3E6" stroke-width="5.5" stroke-linecap="round" opacity=".85"/></svg><span>Sofa<i>ly</i></span></a><span>The home screen for Google TV and Android TV.</span></div>
+<nav aria-label="Links"><a href="features.html">Features</a><a href="plans.html">Plans</a><a href="developers.html">Developers</a>
+<a href="help.html?l=en">Help</a><a href="compatibility.html">Does it work on your device?</a>
+<a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+<p class="fine">© 2026 Sofaly · <span>Sofaly is not affiliated with Google. Google TV, Android TV and Chromecast are trademarks of Google LLC.</span></p></div></footer><script>(function(){var d=document.querySelector('details.indice');if(!d)return;var m=matchMedia('(min-width:1100px)');function f(){if(m.matches)d.open=true}f();m.addEventListener('change',f);var a=[].slice.call(d.querySelectorAll('a[href^="#"]'));var h=a.map(function(x){return document.getElementById(x.getAttribute('href').slice(1))});function s(){var i=-1;h.forEach(function(e,k){if(e&&e.getBoundingClientRect().top<120)i=k});a.forEach(function(x,k){if(k===i)x.setAttribute('aria-current','true');else x.removeAttribute('aria-current')})}addEventListener('scroll',s,{passive:true});s()})()</script></body></html>

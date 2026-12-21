@@ -64,9 +64,11 @@ class SofyHomeSobrepostoTest {
     }
 
     @Test fun leituraDaTvMarcaPecaEDescricao() {
-        val tv = CodeSource.file("SofyScreenCheckTv.kt").readText()
-        assertTrue("a caixa leva a classe do nó", tv.contains("peca = curto(n.className"))
-        assertTrue("e se o nó só tem descrição", tv.contains("soDescricao = n.text.isNullOrBlank()"))
-        assertTrue("a lição da HOME diz as peças", tv.contains("SofyLessons.Lesson.HOME_SCREEN_DEFECT, SofyScreenCheck.detalheHome(achados)"))
+        // A leitura da árvore e o veredito saíram do SofyScreenCheckTv na fase 5 da G (SofyScreenTree.kt e SofyScreenVerdict.kt).
+        val arvore = CodeSource.file("SofyScreenTree.kt").readText()
+        val veredito = CodeSource.file("SofyScreenVerdict.kt").readText()
+        assertTrue("a caixa leva a classe do nó", arvore.contains("peca = curto(n.className"))
+        assertTrue("e se o nó só tem descrição", arvore.contains("soDescricao = n.text.isNullOrBlank()"))
+        assertTrue("a lição da HOME diz as peças", veredito.contains("SofyLessons.Lesson.HOME_SCREEN_DEFECT, SofyScreenCheck.detalheHome(achados)"))
     }
 }

@@ -39,7 +39,7 @@ class ModoSimplesActivity : Activity() {
         grade = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; clipChildren = false; clipToPadding = false }
         coluna.addView(grade, LinearLayout.LayoutParams(-1, -2))
         setContentView(raiz)
-        voz = TextToSpeech(this) { s ->
+        voz = TextToSpeech(applicationContext) { s ->
             if (s != TextToSpeech.SUCCESS) return@TextToSpeech
             val r = voz?.setLanguage(Locale.getDefault()) ?: TextToSpeech.LANG_NOT_SUPPORTED
             vozPronta = r != TextToSpeech.LANG_MISSING_DATA && r != TextToSpeech.LANG_NOT_SUPPORTED
@@ -83,7 +83,7 @@ class ModoSimplesActivity : Activity() {
     /** VOLTAR não sai daqui: esta é a HOME. */
     @Deprecated("Activity") override fun onBackPressed() {}
 
-    private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
+    private fun dp(v: Int) = Estilo.dp(this, v)
 
     /** O que a faixa de cima diz (fora da thread da tela): tempo agora, despertador das próximas 24 h, recado não lido. */
     private fun lerFaixa(): List<String> {
@@ -116,7 +116,7 @@ class ModoSimplesActivity : Activity() {
     private fun abrirApp(pacote: String) {
         val abrir = {
             val i = packageManager.getLeanbackLaunchIntentForPackage(pacote) ?: packageManager.getLaunchIntentForPackage(pacote)
-            if (i != null) try { startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (_: Exception) {}
+            if (i != null) AbrirOuAvisar.tela(this, i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         }
         if (br.paulo.tvlauncher.home.TravaCartaoTv.travado(this, pacote)) br.paulo.tvlauncher.home.TravaCartaoTv.pedirEAbrir(this, pacote, abrir)
         else abrir()
@@ -131,7 +131,7 @@ class ModoSimplesActivity : Activity() {
         grade.removeAllViews()
         val cards = ArrayList<View>()
         if (temTv) cards += card("TV", null, DesignTokens.WORLD_WATCH) {
-            try { startActivity(Intent(this, PlayerActivity::class.java)) } catch (_: Exception) {}
+            AbrirOuAvisar.tela(this, Intent(this, PlayerActivity::class.java))
         }
         for ((pacote, nome, cor) in apps) cards += card(nome, pacote, cor) { abrirApp(pacote) }
         // Só aparece quando há como avisar (Brainstorm 26/11, item 1): sem celular inscrito o card prometia ajuda que não
@@ -174,18 +174,24 @@ class ModoSimplesActivity : Activity() {
     }
 
     private fun card(nome: String, pacote: String?, cor: Int, abrir: () -> Unit): View = FrameLayout(this).apply {
-        isFocusable = true; isClickable = true
+        isFocusable = true; isClickable = true; Estilo.comoBotao(this)
+        // O leitor de tela lê o nó focado: sem descrição, o cartão chegava com texto vazio (Revisão, checklist 62, 04/12/2026).
+        contentDescription = nome
         background = GradientDrawable(GradientDrawable.Orientation.TL_BR, intArrayOf(Estilo.matiz(cor, 0.6f), Estilo.matiz(cor, 0.35f)))
             .apply { cornerRadius = dp(Estilo.RAIO).toFloat() }
         if (pacote != null) {
             val icone = try { Images.systemBanner("ModoSimplesActivity", packageManager, pacote) ?: Images.systemIcon("ModoSimplesActivity", packageManager, pacote) } catch (_: Exception) { null }
-            if (icone != null) addView(ImageView(context).apply { setImageDrawable(icone); scaleType = ImageView.ScaleType.FIT_CENTER },
+            if (icone != null) addView(ImageView(context).apply {
+                setImageDrawable(icone); scaleType = ImageView.ScaleType.FIT_CENTER
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO   // o nome já está no cartão
+            },
                 FrameLayout.LayoutParams(-1, -1).apply { setMargins(dp(24), dp(16), dp(24), dp(48)) })
         }
         addView(TextView(context).apply {
             text = nome; setTextColor(Estilo.TEXTO); setTextSize(TypedValue.COMPLEX_UNIT_SP, 26f)
             typeface = Estilo.fonte(700); maxLines = 1
             ellipsize = android.text.TextUtils.TruncateAt.END   // "Amazon Prime Vid…" em vez de letra cortada ao meio
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO   // lido uma vez só, pelo cartão (nome inteiro, sem "…")
         }, FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM or Gravity.START).apply { setMargins(dp(18), 0, dp(12), dp(12)) })
         setOnClickListener { abrir() }
         setOnFocusChangeListener { v, foco ->

@@ -30,7 +30,7 @@
     <string name="rede_volta_porta">TV पर पोर्ट %1$d व्यस्त है। दूसरे ऐप बंद करें और फिर कोशिश करें।</string>
     <string name="rede_gd_explica">एक बार, कंप्यूटर पर, आपके Google Cloud प्रोजेक्ट (console.cloud.google.com) में: APIs &amp; Services › Library › “Google Drive API” चालू करें। Google Auth Platform › Data Access में …/auth/drive.readonly स्कोप जोड़ें। Clients › Create client › Web application में Authorized redirect URIs में %1$s डालें। Client ID और Client secret यहाँ कॉपी करें।</string>
     <string name="rede_gd_id">Client ID (…apps.googleusercontent.com)</string>
-    <string name="rede_gd_segredo">Client secret</string>
+    <string name="rede_gd_segredo">क्लाइंट सीक्रेट</string>
     <string name="rede_gd_erro">दोनों क्लाइंट पेज से कॉपी करें: ID .apps.googleusercontent.com पर ख़त्म होता है और secret आम तौर पर GOCSPX- से शुरू होता है।</string>
     <string name="rede_gd_aviso">अगर Google कहे कि ऐप सत्यापित नहीं है, तो Advanced › Go to दबाएँ (यह आपका अपना ऐप है)।</string>
 </resources>

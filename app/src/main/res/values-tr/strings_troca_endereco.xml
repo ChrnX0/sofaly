@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cl_trocar_endereco">Sunucu adresini değiştir</string>
+    <string name="cl_trocar_endereco_det">Favoriler, Devam et ve sıralama korunur. Kullanıcı adı ve parola değişmez.</string>
+    <string name="cl_trocar_endereco_titulo">“%1$s” için yeni adres</string>
+    <string name="cl_trocar_endereco_ok">Değiştir</string>
+    <string name="cl_trocar_endereco_erro">Adres değiştirilmedi: %1$s</string>
+</resources>

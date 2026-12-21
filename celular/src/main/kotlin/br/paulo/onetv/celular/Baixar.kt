@@ -40,6 +40,22 @@ object Baixar {
         return tipos.filterNotNull().distinct().toTypedArray()
     }
 
+    /** Por onde um download do WebView segue. [NENHUM] = não dá para baixar: a pessoa recebe o aviso, nunca silêncio. */
+    enum class Caminho { BLOB, DIRETO, NENHUM }
+
+    /**
+     * Só há ponte para `blob:` com a TV pareada pelo QR ([comPonte]); só o endereço da TV vai pelo download direto.
+     * Antes, TV sem QR ou outro endereço descartavam o toque em "Baixar" sem dizer nada (revisão do celular 08/12/2026).
+     */
+    fun caminho(url: String, daTv: Boolean, comPonte: Boolean): Caminho = when {
+        url.startsWith("blob:") -> if (comPonte) Caminho.BLOB else Caminho.NENHUM
+        daTv -> Caminho.DIRETO
+        else -> Caminho.NENHUM
+    }
+
+    /** Aviso "não consegui baixar" (o mesmo texto de qualquer falha de download). */
+    fun avisarFalha(ctx: Context) { aviso(ctx, false, "") }
+
     /** Nome seguro para Downloads: sem pasta, sem caracteres de controle, nunca vazio. */
     fun nomeSeguro(bruto: String?): String {
         val n = (bruto ?: "").substringAfterLast('/').substringAfterLast('\\')
@@ -64,16 +80,21 @@ object Baixar {
     }
 
     private fun fechar(ctx: Context, uri: Uri, s: OutputStream, ok: Boolean) {
-        try { s.close() } catch (_: Exception) {}
+        try { s.close() } catch (_: Exception) {} // limpeza do fluxo já terminado
         if (ok) ctx.contentResolver.update(uri, ContentValues().apply { put(MediaStore.Downloads.IS_PENDING, 0) }, null, null)
-        else try { ctx.contentResolver.delete(uri, null, null) } catch (_: Exception) {}
+        else try { ctx.contentResolver.delete(uri, null, null) } catch (_: Exception) {} // limpeza do arquivo parcial; se não apagar, o sistema recolhe depois
     }
 
     /** Arquivo servido pela TV: baixa aqui, em segundo plano. */
-    fun direto(ctx: Context, tv: Pareamento.Tv, url: String, nome: String, mime: String?) {
+    /**
+     * [aoCair] roda na tela quando a TV responde 401 (sessão do painel caída): o painel recarrega e mostra o PIN, como o
+     * controle e o Transmitir já fazem; antes o aviso era "tente de novo", que não resolvia (09/12/2026).
+     */
+    fun direto(ctx: Context, tv: Pareamento.Tv, url: String, nome: String, mime: String?, aoCair: (() -> Unit)? = null) {
         val app = ctx.applicationContext
         Thread({
             var ok = false
+            var caiu = false
             var destino: Pair<Uri, OutputStream>? = null
             try {
                 val u = URL(url)
@@ -95,14 +116,19 @@ object Baixar {
                 CookieManager.getInstance().getCookie(url)?.let { c.setRequestProperty("Cookie", it) }
                 c.connectTimeout = 15_000; c.readTimeout = 60_000
                 try {
-                    if (c.responseCode == 200) {
+                    val codigo = c.responseCode
+                    if (codigo == 401) caiu = true
+                    if (codigo == 200) {
                         destino = abrir(app, nome, mime ?: c.contentType)
                         destino?.let { (_, s) -> c.inputStream.use { it.copyTo(s, 64 * 1024) }; ok = true }
                     }
                 } finally { c.disconnect() }
             } catch (_: Exception) { ok = false }
             destino?.let { (uri, s) -> fechar(app, uri, s, ok) }
-            aviso(app, ok, nome)
+            if (caiu) Handler(Looper.getMainLooper()).post {
+                Toast.makeText(app, app.getString(R.string.cel_ctrl_entrar), Toast.LENGTH_LONG).show()
+                aoCair?.invoke()
+            } else aviso(app, ok, nome)
         }, "Baixar").start()
     }
 
@@ -130,7 +156,7 @@ OneTvBaixar.fim(id,true);}catch(e){OneTvBaixar.fim(id,false);}})()"""
         private var proximo = 1
 
         @JavascriptInterface @Synchronized fun inicio(nome: String?, mime: String?): Int {
-            if (!permitida()) return -1
+            if (!permitida()) { aviso(ctx, false, ""); return -1 }   // página em http: sem gravar, mas com aviso
             val n = nomeSeguro(nome)
             val d = try { abrir(ctx, n, mime) } catch (_: Exception) { null } ?: run { aviso(ctx, false, n); return -1 }
             val id = proximo++
@@ -141,6 +167,15 @@ OneTvBaixar.fim(id,true);}catch(e){OneTvBaixar.fim(id,false);}})()"""
         @JavascriptInterface @Synchronized fun parte(id: Int, base64: String?) {
             val a = abertos[id] ?: return
             try { a.second.write(Base64.decode(base64 ?: "", Base64.DEFAULT)) } catch (_: Exception) { fim(id, false) }
+        }
+
+        /**
+         * A tela fechou (ou a página foi embora) com um blob pela metade: fecha o fluxo e apaga o arquivo pendente, senão
+         * ele ficava em Downloads como "pendente" e o fluxo aberto vazava (caça 09/12/2026).
+         */
+        @Synchronized fun abandonar() {
+            for ((_, a) in abertos) fechar(ctx, a.first, a.second, false)
+            abertos.clear()
         }
 
         @JavascriptInterface @Synchronized fun fim(id: Int, ok: Boolean) {

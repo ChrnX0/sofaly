@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Motivos de erro em frase simples para a TV (09/12/2026). -->
+<resources>
+    <string name="em_chave_api">Klucz API ma tylko litery i cyfry (od 16 do 64)</string>
+    <string name="em_falta_login">Brakuje użytkownika lub hasła</string>
+    <string name="em_max_reservas">Maksymalnie 3 serwery zapasowe</string>
+    <string name="em_link_http">Link musi zaczynać się od http:// lub https://</string>
+    <string name="em_servidor_invalido">Ten adres serwera jest nieprawidłowy</string>
+    <string name="em_conta_sumiu">Tego konta już nie ma</string>
+    <string name="em_mesmo_endereco">To już jest obecny adres</string>
+    <string name="em_aceite_termos">Zaakceptuj warunki list na telewizorze przed dodaniem</string>
+    <string name="em_limite_contas">Masz już 8 kont. Najpierw usuń jedno</string>
+    <string name="em_cidade_invalida">Wpisz poprawną nazwę miasta</string>
+    <string name="em_cidade_nao_achada">Nie znaleziono miasta</string>
+    <string name="em_cep_invalido">Nieprawidłowy CEP: ma 8 cyfr</string>
+    <string name="em_numero_invalido">Ten numer jest nieprawidłowy</string>
+    <string name="em_cep_nao_achado">Nie znaleziono CEP (albo brak internetu)</string>
+    <string name="em_endereco_nao_achado">Nie znaleziono tego adresu na mapie</string>
+    <string name="pn_adb_ocupado">Połączenie jest zajęte. Spróbuj ponownie</string>
+    <string name="tn_login">Nie udało się zalogować do Tailscale. Sprawdź internet i spróbuj ponownie</string>
+    <string name="tn_funnel">Włącz HTTPS i Funnel w konsoli Tailscale i spróbuj ponownie</string>
+    <string name="tn_generico">Dostęp zdalny nie wystartował. Spróbuj ponownie za chwilę</string>
+</resources>

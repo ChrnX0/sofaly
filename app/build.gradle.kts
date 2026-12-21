@@ -1,3 +1,4 @@
+import java.security.MessageDigest
 
 plugins {
     id("com.android.application")
@@ -207,6 +208,8 @@ dependencies {
     // "Merge skipped because there are no existing profiles"). Ou seja: o launcher rodava só interpretado/JIT.
     // O src/main/baseline-prof.txt vai dentro do APK, e este pacote grava o perfil na pasta do app quando ele abre
     // (ou pelo broadcast INSTALL_PROFILE, usado pelo build3.ps1). Depois o compile -m speed-profile passa a valer.
+    // Desde 04/12/2026 o arquivo é o uso real da Sala (mais descanso e player inteiros), não o app todo: -14 MB de código
+    // na HOME. Como regenerar: docs/real-use-profile.md.
     implementation("androidx.profileinstaller:profileinstaller:1.4.1")
     // Corrotinas (21/11/2026, refatoração C): o trabalho de fundo (Fundo.kt) roda nelas. Já vinham no APK por tabela
     // (media3/mlkit puxam a 1.7.3); declarar a MESMA versão deixa explícito sem crescer o APK.
@@ -223,6 +226,13 @@ dependencies {
     // Ideia 90: tradução de legenda NA TV (ML Kit, offline; modelo de ~30 MB baixado no primeiro uso). +~12 MB no APK.
     // Com -Psplits ele vai para a parte features/translate (baixada sob demanda), não para a base.
     if (!comPartes) implementation("com.google.mlkit:translate:17.0.3")
+    // Segurança (04/12/2026): o ML Kit translate 17.0.3 puxa okhttp 3.0.0 e okio 1.6.0 (GHSA-3cqm: certificado errado aceito,
+    // corrigido só na linha 4.x; GHSA-w33c no okio). Presentes no APK (strings "okhttp/3.0.0" no dex). Força a linha corrigida;
+    // OkHttpPatchGateTest confere os dois arquivos. Teste na TV: ligar a tradução, baixar um modelo novo e traduzir uma legenda.
+    constraints {
+        implementation("com.squareup.okhttp3:okhttp:4.12.0") { because("GHSA-3cqm-mf7h-prrj, GHSA-4hc2-jh7r-wrc3 (mlkit translate puxa 3.0.0)") }
+        implementation("com.squareup.okio:okio:3.9.1") { because("GHSA-w33c-445m-f8w7 (mlkit translate puxa 1.6.0)") }
+    }
     // Player completo (15/11/2026): FFmpeg (LGPL-2.1) e libass compilados por nós (nativo/compilar.sh), com cola própria
     // (nativo/cola + FfNativo.kt). Substitui a NextLib (GPL). As .so prontas ficam em nativo/libs (ver sourceSets abaixo).
     // SMB, FTP/FTPS e SFTP: declarados no :system (Ftp/Sftp/Smb moram lá desde 01/12/2026) e expostos por api().
@@ -230,6 +240,9 @@ dependencies {
     // Testes que rodam no computador (gradlew testReleaseUnitTest), sem TV: a parte do painel no navegador que não
     // usa o Android (PainelHttp, PainelSeguranca). Não entra no APK.
     testImplementation("junit:junit:4.13.2")
+    // Shark (LeakCanary, Apache 2.0), só nos testes: diz quem segura uma tela fechada (HomeRecriadaSoltaTest) e lê o
+    // retrato da TV (RetratoVazamentosTest, -Pretrato=<arquivo>). Não entra no APK.
+    testImplementation("com.squareup.leakcanary:shark-android:2.14")
     // O org.json do android.jar é só casca nos testes do computador ("Stub!"): a IA (ComandosIa) precisa do de verdade.
     // É o org.json do próprio Android (libcore, Apache-2.0), não o da Maven: os dois diferem ("[1,]", "/" escapado,
     // optString de null), e o teste tem de ver o que a TV roda (refatoração G, 02/12/2026).
@@ -263,6 +276,9 @@ tasks.withType<Test>().configureEach {
         // 25/11/2026: com -PtelasTodas o TodoBotaoFazAlgoTest abre as 79 telas na mesma JVM e o padrão de 512 MB acabava;
         // o executor morria com "exit value 1" sem relatório. Com 3 GB passa (127 testes); o ubuntu-latest tem 16 GB.
         maxHeapSize = "3g"
+        // 04/12/2026 (DiscoNaTelaTest): o Java 21 só deixa o teste pôr um SecurityManager (que vê cada arquivo aberto e
+        // cada conexão) com esta opção. Sem ela nada muda; nenhum outro teste instala um.
+        jvmArgs("-Djava.security.manager=allow")
     }
     // 27/11/2026: o CicloDeVidaTelaTest falhou uma vez no CI do #537 e o log só dizia "AssertionError at linha 128",
     // sem a lista de telas que deram problema. Com a mensagem inteira no log, a próxima falha já diz qual tela foi.
@@ -279,7 +295,8 @@ tasks.withType<Test>().configureEach {
     systemProperty("telas.submenus.so", (project.findProperty("submenusSo") ?: "").toString())
     systemProperty("telas.comdados", project.hasProperty("comDados").toString())   // telas que só abrem com dados (TelasComDadosTest)
     systemProperty("telas.loja", project.hasProperty("lojaPlay").toString())   // capturas da Play Store com hora real (PlayStoreShotsTest, 03/12/2026)
-    systemProperty("telas.recriar", project.hasProperty("recriar").toString())   // com -PcomDados: refaz cada tela do estado guardado e solta memória (caça 02/12/2026)
+    systemProperty("telas.recriar", project.hasProperty("recriar").toString())
+    systemProperty("retrato", (project.findProperty("retrato") ?: "").toString())   // heap dump da TV (EXTRAS --es o retrato) para o RetratoVazamentosTest   // com -PcomDados: refaz cada tela do estado guardado e solta memória (caça 02/12/2026)
     // Perfil de abertura (04/12/2026, StartupProfileTest): com -Ptelas -PstartupProfile o teste lista as classes que a HOME
     // carregou (log de carga da JVM, -Xlog) e regrava app/src/main/baselineProfiles/.
     systemProperty("perfil.inicio", project.hasProperty("startupProfile").toString())
@@ -300,27 +317,53 @@ tasks.withType<Test>().configureEach {
 val pastaTunel = layout.buildDirectory.dir("tunel/jniLibs")
 // Pasta de libs do Android -> GOARCH do Go. GOARM=7 só vale para o arm de 32 bits (o Go ignora no arm64).
 val arquiteturasTunel = mapOf("armeabi-v7a" to "arm", "arm64-v8a" to "arm64")
+// Remendo do netmon (tunel/_patches/netmon/polling.go, 09/12/2026): o túnel é Linux, o monitor de rede do Tailscale cai no
+// sondador de 10 s, e cada rodada tenta netlink e /proc/net/route (negados pelo SELinux na TV: 18 negações por minuto o dia
+// todo). O build copia o fonte para build/tunel/src, faz `go mod vendor` e troca só esse arquivo. Se o Tailscale mudar o
+// arquivo original (hash abaixo), o túnel sai sem o remendo e o build avisa: confira o remendo e atualize o hash.
+// Remendo do netcheck (tunel/_patches/netcheck/netcheck.go, 10/12/2026): todo o tráfego do túnel sai pelo proxy CONNECT
+// do app, então o UDP nunca passa e cada netcheck media TODAS as ~20 regiões DERP por HTTPS (85% da CPU do túnel no
+// perfil da Sala, ~2,9 s de CPU por requisição MCP). Com o remendo, a varredura completa roda no máximo a cada 30 min.
+// Remendos: arquivo em vendor/ -> sha256 do original do Tailscale v1.104.6.
+val remendosTunel = mapOf(
+    "net/netmon/polling.go" to "795da6472af7e93acf8be7aede5e51badb74472d88c1c1d16845e5d915ebe476",
+    "net/netcheck/netcheck.go" to "f0f907fde65f477137c67b7dd6841d7feb8bb224c42f8c1606e1e9f2b96fac08",
+)
 val compilarTunel = tasks.register("compilarTunel") {
     val fonte = rootProject.file("tunel")
+    val copia = layout.buildDirectory.dir("tunel/src")
     val saidas = arquiteturasTunel.keys.map { pastaTunel.get().file("$it/libtsnet.so").asFile }
     inputs.dir(fonte)
     outputs.files(saidas)
     doLast {
+        // Roda o go na pasta dada; -1 = Go não instalado.
+        fun go(pasta: File, env: Map<String, String>, vararg args: String): Pair<Int, String> = try {
+            val pb = ProcessBuilder(listOf("go") + args).directory(pasta).redirectErrorStream(true)
+            pb.environment().putAll(env)
+            val p = pb.start()
+            val texto = p.inputStream.bufferedReader().readText()
+            p.waitFor() to texto
+        } catch (e: java.io.IOException) { -1 to "" }
+        val src = copia.get().asFile
+        src.deleteRecursively(); src.mkdirs()
+        fonte.listFiles()!!.filter { it.isFile && (it.name.endsWith(".go") || it.name == "go.mod" || it.name == "go.sum") }
+            .forEach { it.copyTo(File(src, it.name)) }
+        val (vend, textoVend) = go(src, emptyMap(), "mod", "vendor")
+        if (vend == -1) { logger.warn("túnel: Go não está instalado; o APK sai SEM o túnel para a internet (MCP)"); return@doLast }
+        if (vend != 0) { logger.warn("túnel: go mod vendor falhou; o APK sai SEM o túnel:\n$textoVend"); saidas.forEach { it.delete() }; return@doLast }
+        for ((caminho, original) in remendosTunel) {
+            val alvo = File(src, "vendor/tailscale.com/$caminho")
+            val remendo = File(fonte, "_patches/" + caminho.removePrefix("net/"))
+            val hash = MessageDigest.getInstance("SHA-256").digest(alvo.readBytes()).joinToString("") { "%02x".format(it) }
+            if (hash == original) remendo.copyTo(alvo, overwrite = true)
+            else logger.warn("túnel: o $caminho do Tailscale mudou (sha256 $hash); o túnel sai SEM esse remendo. Confira tunel/_patches e atualize remendosTunel")
+        }
         for ((abi, goarch) in arquiteturasTunel) {
             val saida = pastaTunel.get().file("$abi/libtsnet.so").asFile
             saida.parentFile.mkdirs()
-            val pb = ProcessBuilder("go", "build", "-trimpath", "-ldflags=-s -w", "-o", saida.absolutePath, ".")
-                .directory(fonte).redirectErrorStream(true)
-            pb.environment().putAll(mapOf("CGO_ENABLED" to "0", "GOOS" to "linux", "GOARCH" to goarch, "GOARM" to "7"))
-            val codigo = try {
-                val p = pb.start()
-                val texto = p.inputStream.bufferedReader().readText()
-                p.waitFor().also { if (it != 0) logger.warn("túnel ($abi): go build falhou:\n$texto") }
-            } catch (e: java.io.IOException) {
-                logger.warn("túnel: Go não está instalado; o APK sai SEM o túnel para a internet (MCP)")
-                -1
-            }
-            if (codigo != 0) { saida.delete(); if (codigo == -1) break }
+            val env = mapOf("CGO_ENABLED" to "0", "GOOS" to "linux", "GOARCH" to goarch, "GOARM" to "7")
+            val (codigo, texto) = go(src, env, "build", "-mod=vendor", "-trimpath", "-ldflags=-s -w", "-o", saida.absolutePath, ".")
+            if (codigo != 0) { logger.warn("túnel ($abi): go build falhou:\n$texto"); saida.delete() }
         }
     }
 }
