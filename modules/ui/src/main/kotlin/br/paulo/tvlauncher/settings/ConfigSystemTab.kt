@@ -87,12 +87,17 @@ internal fun ConfigLauncherActivity.abaSistema(c: LinearLayout) {
         reconstruirAoVoltar = true
         startActivity(TvScreens.intent(this, TvScreens.REMINDERS_PUSH))
     }, lp())
+    // Quais avisos vão para quais celulares, e tirar um deles (PhoneAlertsOnTv.kt, 21/12/2026; antes só no painel).
+    c.addView(linha(getString(R.string.tvp_avisos), "", seta = true) { pedirPinParental { avisosNoCelularNaTv() } }, lp())
 
     // Pen drive e armazenamento (20/11/2026, StorageActivity): comum, misto ou memória da TV, e quais apps vão para ele.
     // 14/12/2026 (Paulo): o celular é só facilitador; a linha abre a tela da TV, o painel faz o mesmo (linhaCelular).
     c.addView(linhaCelular(getString(R.string.st_titulo), getString(R.string.st_linha_det), DestinoPainel.STORAGE) {
         startActivity(Intent(this, StorageActivity::class.java))
     }, lp())
+    // Os arquivos da TV e o reinício, sem o celular (21/12/2026).
+    c.addView(linha(getString(R.string.tvp_arquivos), "", seta = true) { pedirPinParental { arquivosDaTvNaTv() } }, lp())
+    c.addView(linha(getString(R.string.cf_reiniciar), "", seta = true) { reiniciarNaTv() }, lp())
 
     // Uso local das funções (ideia 67): o que é usado e o que ninguém abre. Fica só na TV.
     c.addView(linha(getString(R.string.l51_uso_titulo), getString(R.string.l51_uso_det), seta = true) {

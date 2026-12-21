@@ -10,7 +10,11 @@ import br.paulo.tvlauncher.observer.ObserverTv
 import br.paulo.tvlauncher.observer.SofyHabitsTv
 import br.paulo.tvlauncher.observer.SofyNormsTv
 import br.paulo.tvlauncher.observer.SofyRulesTv
+import br.paulo.tvlauncher.observer.SofyVoice
 import br.paulo.tvlauncher.panel.PainelArmazem
+import br.paulo.tvlauncher.settings.REGISTRO_TV
+import br.paulo.tvlauncher.settings.comPinNaTv
+import br.paulo.tvlauncher.settings.iaDaSofyNaTv
 
 /**
  * "O que a Sofy sabe" (Brainstorm item 28, 26/11/2026). Por quê: a Sofy aprende o normal da casa e age sozinha, mas
@@ -60,6 +64,15 @@ class SofyMemoryActivity : Activity() {
             startActivity(android.content.Intent(this, HelpOtherHomesActivity::class.java)
                 .putExtra(HelpOtherHomesActivity.EXTRA_MODE, HelpOtherHomesActivity.MODE_SETTINGS))
         }
+        // A voz e a IA dela (21/12/2026): antes só no painel. A chave da IA fica atrás do PIN.
+        val fala = SofyVoice.voiceOn(this)
+        val daFala = linhas.size
+        linha(t, lista, getString(R.string.tvp_sofy_voz), getString(if (fala) R.string.emd_ligado else R.string.emp_modo_desligado), "") {
+            SofyVoice.setVoiceOn(this, !fala)
+            Fundo.rodar { PainelArmazem.registrar(applicationContext, REGISTRO_TV, "Sofy fala", if (fala) "desligada" else "ligada") }
+            montar(daFala)
+        }
+        linha(t, lista, getString(R.string.tvp_ia), null, "") { comPinNaTv { iaDaSofyNaTv() } }
         AjustarNoCelular.naColuna(this, t, lista, DestinoPainel.SOFY_MEMORY, getString(R.string.smem_titulo))
         setContentView(t.root)
         t.start(linhas.getOrNull(focar.coerceIn(0, linhas.size - 1)))

@@ -12,7 +12,12 @@ import br.paulo.tvlauncher.listen.CruzOuvir
 import br.paulo.tvlauncher.listen.IconeOuvir
 import br.paulo.tvlauncher.JogosActivity.Companion.P_TURMA
 import br.paulo.tvlauncher.network.AcordarPc
+import br.paulo.tvlauncher.settings.OpcaoTv
+import br.paulo.tvlauncher.settings.comPinNaTv
+import br.paulo.tvlauncher.settings.gravarNaTv
+import br.paulo.tvlauncher.settings.listaNaTv
 import br.paulo.tvlauncher.settings.pcNaTv
+import br.paulo.tvlauncher.settings.textoNaTv
 
 // Turma do Discord (a prateleira, a busca, configurar e chamar) e "Jogar no PC" (ideia 3) da JogosActivity, separados do arquivo principal
 // (fase 5 da refatoração G). Extensões da tela: mesmo comportamento, só mudou de arquivo.
@@ -84,20 +89,35 @@ internal fun JogosActivity.buscarTurma() {
 
 // ================================================================ turma: configurar e chamar
 
-/**
- * O ID do servidor se digita aqui (só números; o teclado da TV abre no modo numérico). O webhook do "Chamar a
- * turma" é comprido demais para o controle: vai pelo painel web ou pelo adb (`EXTRAS --es o turma_webhook`).
- */
+/** O servidor (só números) e o webhook do "Chamar a turma" (21/12/2026; antes só pelo painel ou pelo adb). */
 internal fun JogosActivity.configurarTurma() {
+    val tem = TurmaDiscordTv.temWebhook(this)
+    listaNaTv(getString(R.string.turma_config_titulo), listOf(
+        OpcaoTv(getString(R.string.turma_config_dica), TurmaDiscordTv.servidor(this).ifEmpty { getString(R.string.cl_nao_definido) }) { configurarServidor() },
+        OpcaoTv(getString(R.string.tvp_turma_webhook), getString(if (tem) R.string.cl_definido else R.string.cl_nao_definido)) { comPinNaTv { configurarWebhook() } }))
+}
+
+/** Quem tem o link escreve no canal: pede o PIN antes e o guardado nunca aparece. Em branco apaga. */
+private fun JogosActivity.configurarWebhook() {
+    val titulo = getString(R.string.turma_config_titulo)
+    textoNaTv(titulo, getString(R.string.tvp_turma_webhook), max = 300, endereco = true, vazio = true) { url ->
+        gravarNaTv(titulo, depois = { montar(); buscarTurma() }) { c ->
+            if (TurmaDiscordTv.guardarWebhook(c, url)) null else getString(R.string.tvp_turma_webhook_invalido)
+        }
+    }
+}
+
+/** O ID do servidor: o teclado da TV abre no modo numérico. */
+private fun JogosActivity.configurarServidor() {
     val campo = EditText(this).apply {
         inputType = InputType.TYPE_CLASS_NUMBER
         setSingleLine()
         hint = getString(R.string.turma_config_dica)
-        setText(TurmaDiscordTv.servidor(this@configurarTurma))
+        setText(TurmaDiscordTv.servidor(this@configurarServidor))
     }
     val corpo = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        addView(Estilo.texto(this@configurarTurma, Estilo.Papel.CORPO, getString(R.string.turma_config_texto)).apply { textSize = 18f; setLineSpacing(0f, 1.2f) })
+        addView(Estilo.texto(this@configurarServidor, Estilo.Papel.CORPO, getString(R.string.turma_config_texto)).apply { textSize = 18f; setLineSpacing(0f, 1.2f) })
         addView(campo, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(Estilo.E2) })
     }
     val caixa = CaixaTv(this).setTitle(R.string.turma_config_titulo).setView(corpo)

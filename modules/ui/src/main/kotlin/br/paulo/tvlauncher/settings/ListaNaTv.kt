@@ -56,7 +56,10 @@ internal fun Activity.listaNaTv(
     return c
 }
 
-/** Campo de texto numa caixa. [aoSalvar] recebe o texto sem espaços nas pontas; vazio não salva. */
+/**
+ * Campo de texto numa caixa. [aoSalvar] recebe o texto sem espaços nas pontas; vazio não salva, a não ser com [vazio]
+ * (campo que se apaga deixando em branco). [senha] = chave ou senha: aparece em bolinhas.
+ */
 internal fun Activity.textoNaTv(
     titulo: String,
     dica: String,
@@ -64,6 +67,8 @@ internal fun Activity.textoNaTv(
     max: Int = 60,
     numero: Boolean = false,
     endereco: Boolean = false,
+    senha: Boolean = false,
+    vazio: Boolean = false,
     aoSalvar: (String) -> Unit,
 ) {
     val campo = EditText(this).apply {
@@ -72,6 +77,7 @@ internal fun Activity.textoNaTv(
         setSingleLine()
         filters = arrayOf(InputFilter.LengthFilter(max))
         inputType = when {
+            senha -> InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
             numero -> InputType.TYPE_CLASS_NUMBER
             endereco -> InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI   // sem maiúscula nem corretor
             else -> InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
@@ -88,7 +94,7 @@ internal fun Activity.textoNaTv(
         .setView(corpo)
         .setPositiveButton(getString(R.string.rot_salvar)) { _, _ ->
             val t = campo.text.toString().trim()
-            if (t.isNotEmpty()) aoSalvar(t)
+            if (vazio || t.isNotEmpty()) aoSalvar(t)
         }
         .setNegativeButton(getString(R.string.cl_cancelar), null)
         .show()

@@ -322,6 +322,8 @@ internal fun ConfigLauncherActivity.emprestimoShell(c: LinearLayout) {
         RegrasEmprestimo.Parado.PLANO -> c.addView(info(getString(R.string.emp_titulo), getString(R.string.emp_plano)), lp())
         else -> {}
     }
+    // Quem usa, app por app (LendingOnTv.kt, 21/12/2026; antes só no painel).
+    if (modo != RegrasEmprestimo.Modo.DESLIGADO) c.addView(linha(getString(R.string.tvp_shizuku), "", seta = true) { appsDoShellNaTv() }, lp())
     // Device Owner emprestado (Dhizuku, DonoEmprestado.kt). Ligar pede o PIN; desligar vale na hora para todos os apps.
     val donoLigado = SettingsHost.ownerLendingOn(this)
     c.addView(linha(getString(R.string.emd_titulo), getString(R.string.emd_titulo_det),
@@ -334,6 +336,7 @@ internal fun ConfigLauncherActivity.emprestimoShell(c: LinearLayout) {
         RegrasDono.Parado.PLANO -> c.addView(info(getString(R.string.emd_titulo), getString(R.string.emp_plano)), lp())
         else -> {}
     }
+    if (donoLigado) c.addView(linha(getString(R.string.tvp_dhizuku), "", seta = true) { appsDoDonoNaTv() }, lp())
 }
 
 /**

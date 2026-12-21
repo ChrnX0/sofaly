@@ -33,7 +33,8 @@ class BackupNoturnoActivity : Activity() {
     /** Cada linha: o texto do valor e como relê-lo (o rótulo não muda). */
     private val linhas = mutableListOf<Triple<LinearLayout, TextView, () -> String>>()
     private var pinOk = false
-    private var rodando = false
+    internal var rodando = false
+        private set
 
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
@@ -105,6 +106,12 @@ class BackupNoturnoActivity : Activity() {
         // As 7 cópias guardadas na própria TV (achado 24, 03/12/2026): sem Drive, eram listadas e conferidas toda noite,
         // mas ninguém as restaurava. Mesmo caminho do Drive: escolher, senha do backup, restaurar e reiniciar.
         linha(getString(R.string.bkn_restaurar_local), { "" }) { comPin { restoreLocalCopy() } }
+        // O que só o painel tinha (BackupOnTv.kt, 21/12/2026): nada do celular pode faltar na TV.
+        linha(getString(R.string.tvp_copias), { "" }) { comPin { copiasAutomaticas() } }
+        linha(getString(R.string.tvp_recuperacao), { "" }) { comPin { chaveDeRecuperacao() } }
+        linha(getString(R.string.tvp_completo), { "" }) { comPin { if (!rodando) backupCompletoEmArquivo() } }
+        linha(getString(R.string.tvp_completo_restaurar), { "" }) { comPin { if (!rodando) restaurarDeArquivo() } }
+        linha(getString(R.string.tvp_levar), { "" }) { comPin { if (!rodando) levarParaTvNova() } }
         linha(getString(R.string.bkn_agora), { if (rodando) "…" else "" }) {
             comPin {
                 if (rodando) return@comPin
@@ -137,7 +144,7 @@ class BackupNoturnoActivity : Activity() {
     private fun atualizar() { for ((_, v, valor) in linhas) v.text = valor() }
 
     /** Roda [acao] direto se não há PIN ou já foi conferido nesta tela; senão pede o PIN antes. */
-    private fun comPin(acao: () -> Unit) {
+    internal fun comPin(acao: () -> Unit) {
         if (pinOk || !PainelArmazem.temPin(this)) { acao(); atualizar(); return }
         PinTv.pedir(this, getString(R.string.bkn_pin)) { certo ->
             if (certo) { pinOk = true; acao(); atualizar() } else mostrar(getString(R.string.trava_home_errado))
@@ -206,7 +213,7 @@ class BackupNoturnoActivity : Activity() {
     }
 
     /** Senha do backup e restaura o que [ler] devolve (fora da tela). [registro] vai para o registro do painel. */
-    private fun pedirSenhaRestaurar(registro: String, ler: () -> String) {
+    internal fun pedirSenhaRestaurar(registro: String, ler: () -> String) {
         caixaSenha(getString(R.string.drv_senha)) { senha ->
             rodando = true; atualizar()
             val app = applicationContext
@@ -221,10 +228,7 @@ class BackupNoturnoActivity : Activity() {
                     if (isDestroyed) return@runOnUiThread
                     rodando = false; atualizar()
                     if (msg != null) { mostrar(msg); return@runOnUiThread }
-                    mostrar(getString(R.string.drv_restaurado))
-                    // Mesmo jeito do painel (PainelWeb.restaurarTexto): várias telas leem as preferências só ao abrir,
-                    // então o processo reinicia; o sistema o sobe de novo (serviço de acessibilidade).
-                    android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({ android.os.Process.killProcess(android.os.Process.myPid()) }, 2500)
+                    reiniciarDepoisDeRestaurar()
                 }
             }
         }
@@ -244,7 +248,7 @@ class BackupNoturnoActivity : Activity() {
         }
     }
 
-    private fun caixaSenha(titulo: String, ok: (String) -> Unit) {
+    internal fun caixaSenha(titulo: String, ok: (String) -> Unit) {
         val campo = EditText(this).apply {
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
             isSingleLine = true
@@ -258,7 +262,7 @@ class BackupNoturnoActivity : Activity() {
         d.show()
     }
 
-    private fun mostrar(texto: String) {
+    internal fun mostrar(texto: String) {
         CaixaTv(this, android.R.style.Theme_Material_Dialog_Alert).setMessage(texto)
             .setPositiveButton(android.R.string.ok, null).show()
     }

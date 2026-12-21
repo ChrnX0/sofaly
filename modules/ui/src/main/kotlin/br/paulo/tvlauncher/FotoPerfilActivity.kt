@@ -13,6 +13,8 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import br.paulo.tvlauncher.family.FotoPerfil
 import br.paulo.tvlauncher.panel.QrCodigo
+import br.paulo.tvlauncher.settings.comPinNaTv
+import br.paulo.tvlauncher.settings.loginGoogleNaTv
 
 /**
  * "Buscar foto da conta" (Configurações do launcher > Conta): põe a foto da conta Google na bolinha do perfil.
@@ -62,6 +64,10 @@ class FotoPerfilActivity : Activity() {
         setContentView(raiz)
         sair.requestFocus()
 
+        // Sem o login Google da casa, configura-se aqui mesmo (21/12/2026; antes só no painel).
+        if (!LoginGoogle.configurado(this)) col.addView(Estilo.botao(this, getString(R.string.tvp_google)).apply {
+            setOnClickListener { comPinNaTv { loginGoogleNaTv { recreate() } } }
+        }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(Estilo.E2) })
         if (!LoginGoogle.configurado(this)) { terminou = true; texto.text = getString(if (drive) R.string.drv_sem_google else R.string.fp_sem_google); return }
         texto.text = getString(R.string.fp_pedindo)
         // Pedir o código é uma chamada de rede: o Android proíbe rede na thread da tela, então vai numa thread à parte.
