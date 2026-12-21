@@ -94,6 +94,7 @@ class ServicosFilmesActivity : Activity() {
                         Situacao.CONECTADO -> if (e.servico == Servico.TMDB) getString(R.string.sv_ativo)
                             else e.usuario.ifBlank { getString(R.string.sv_conectado) }
                         Situacao.ENTRANDO -> getString(R.string.sv_entrando)
+                        Situacao.ILEGIVEL -> getString(R.string.contas_nao_leu)
                         else -> getString(R.string.sv_desligado)
                     }
                     // A frase de atribuição do TMDB fica à vista na linha (o TMDB exige); o resto vai para a coluna da direita.
@@ -122,6 +123,7 @@ class ServicosFilmesActivity : Activity() {
         val s = e.servico
         when {
             s == Servico.TMDB -> Unit
+            e.situacao == Situacao.ILEGIVEL -> desenhar(s)   // tenta ler de novo; não oferece entrar por cima
             // Conta conectada: a tela dela (o que sincroniza, listas, sair). OpenSubtitles só tem o sair.
             e.situacao == Situacao.CONECTADO && s != Servico.OPENSUBTITLES -> SincronizarActivity.abrir(this, s)
             e.situacao == Situacao.CONECTADO -> perguntarSair(s)

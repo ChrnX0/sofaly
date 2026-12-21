@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.family
 
+import br.paulo.tvlauncher.StoredFile
 import android.app.usage.UsageStatsManager
 import android.content.Context
 import android.util.Log
@@ -86,7 +87,8 @@ object RetrospectivaAno {
     fun somarCanal(ctx: Context, canal: String, minutos: Long) {
         if (minutos <= 0) return
         val f = arquivo(ctx)
-        val atual = runCatching { f.readText() }.getOrNull()
+        val atual = StoredFile.read(f)
+        if (!StoredFile.mayReplace(f)) return
         val novo = somar(atual, Calendar.getInstance().get(Calendar.YEAR), canal, minutos)
         runCatching { File(f.parentFile, f.name + ".tmp").apply { writeText(novo) }.renameTo(f) }
     }

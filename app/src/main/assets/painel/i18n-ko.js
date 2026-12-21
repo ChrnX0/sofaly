@@ -171,6 +171,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Rádio":"라디오",
 "Podcast":"팟캐스트",
 "ligado":"켜짐",
+"não consegui ler agora":"지금 읽지 못했어요",
+"não consegui ler as contas agora":"지금 계정을 읽지 못했어요",
 "desligado":"꺼짐",
 "sem leitura":"측정값 없음",
 "Recados de hoje":"오늘의 알림",

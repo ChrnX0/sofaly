@@ -1416,6 +1416,7 @@ function desenharNoturno(r) {
   estadoNoturno = r;
   $('estadoNoturno').textContent = !r.temSenha ? 'Desligado: defina a senha primeiro.'
     : `${r.ligado ? 'Ligado' : 'Desligado'} · senha definida · última vez: ${r.ultimo || 'nunca'}`;
+  $('contasNoturno').hidden = !r.contasIlegiveis;
   $('chkNoturnoLigado').checked = r.ligado;
   $('chkNoturnoLigado').disabled = !r.temSenha;   // ligar sem senha a TV recusa: nem deixa marcar
   $('horaNoturno').value = hhmmDoMinuto(r.minutoDoDia);
@@ -1854,7 +1855,7 @@ $('btnPinPainel').addEventListener('click', async () => {
 // ---------- Serviços de filmes e séries (PainelServicos.kt): os mesmos logins da tela da TV ----------
 
 let timerServicos = null;
-const SITUACAO_SERVICO = { desligado: 'desligado', entrando: 'entrando…', conectado: 'conectado' };
+const SITUACAO_SERVICO = { desligado: 'desligado', entrando: 'entrando…', conectado: 'conectado', ilegivel: 'não consegui ler agora' };
 
 function desenharServicos(r) {
   clearTimeout(timerServicos);
@@ -1883,7 +1884,9 @@ function desenharServicos(r) {
       if (resp) { desenharServicos(resp); if (ok) aviso(ok, 'ok'); }
     };
     const sessao = s.sessao;
-    if (s.situacao === 'conectado' && s.id !== 'tmdb') {
+    if (s.situacao === 'ilegivel') {
+      // Há conta guardada que a TV não leu agora: nada de oferecer "Entrar" por cima.
+    } else if (s.situacao === 'conectado' && s.id !== 'tmdb') {
       bloco.append(botao('Sair', () => agir({ acao: 'sair', servico: s.id }, `Sair do ${s.nome}?`,
         `A TV esquece a conta e para de falar com o ${s.nome}. O que está lá continua lá.`, 'Sair', `${s.nome}: saiu.`), false));
       if (s.sync) desenharSync(bloco, s, r, botao, agir);

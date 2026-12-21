@@ -73,6 +73,7 @@ object Rotinas {
 
     private fun gravar(ctx: Context, lista: List<Rotina>, reagendar: Boolean = true) {
         // Mudou a lista (a pessoa editou, ligou de novo uma "uma vez"): o alarme anotado não vale mais para o [perdida].
+        StoredFile.keepUnreadable(ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE), "lista")
         ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("lista", paraJson(lista))
             .remove(ARMADA_ID).remove(ARMADA_EM).apply()
         if (reagendar) agendar(ctx)

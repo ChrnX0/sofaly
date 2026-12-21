@@ -171,6 +171,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Rádio":"电台",
 "Podcast":"播客",
 "ligado":"开",
+"não consegui ler agora":"暂时无法读取",
+"não consegui ler as contas agora":"暂时无法读取账号",
 "desligado":"关",
 "sem leitura":"无读数",
 "Recados de hoje":"今天的消息",

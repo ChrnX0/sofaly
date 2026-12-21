@@ -89,5 +89,6 @@
     <string name="grv_sem_nuvem">Kirjaudu OneDriveen, Dropboxiin tai Boxiin kohdassa Verkko tai yhdistä Google Drive kohdassa Automaattinen varmuuskopiointi.</string>
     <string name="grv_memoria_tv">TV:n tallennustila</string>
     <string name="grv_nao_leu">Kohdetta %1$s ei voitu lukea nyt. Sen tallenteita ei näytetä.</string>
+    <string name="contas_nao_leu">Tilejä ei voitu lukea nyt</string>
     <string name="grv_nao_apagou">Poisto epäonnistui. Tarkista asema tai verkkokansio.</string>
 </resources>

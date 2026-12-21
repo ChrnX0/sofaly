@@ -78,7 +78,7 @@ object Avisos {
         }
     }
 
-    private fun gravar(ctx: Context, l: List<Inscricao>) = prefs(ctx).edit().putString("inscricoes", JSONArray().apply {
+    private fun gravar(ctx: Context, l: List<Inscricao>) = prefs(ctx).also { StoredFile.keepUnreadable(it, "inscricoes") }.edit().putString("inscricoes", JSONArray().apply {
         l.forEach { put(JSONObject().put("endpoint", it.endpoint).put("p256dh", it.p256dh).put("auth", it.auth)
             .put("nome", it.nome).put("desde", it.desde)) }
     }.toString()).commit().also {

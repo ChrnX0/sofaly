@@ -171,6 +171,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Rádio":"Radio",
 "Podcast":"Podcast",
 "ligado":"bật",
+"não consegui ler agora":"hiện không đọc được",
+"não consegui ler as contas agora":"hiện không đọc được các tài khoản",
 "desligado":"tắt",
 "sem leitura":"không có số đo",
 "Recados de hoje":"Ghi chú hôm nay",

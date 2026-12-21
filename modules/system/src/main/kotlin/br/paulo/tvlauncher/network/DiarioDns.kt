@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.StoredFile
 import br.paulo.tvlauncher.AppIdentity
 import android.app.admin.DevicePolicyManager
 import android.app.admin.DnsEvent
@@ -122,6 +123,7 @@ object DiarioDns {
 
     private fun gravar(ctx: Context, dia: String, ag: AgregadorDns) {
         val f = File(pasta(ctx), "$dia.json")
+        if (!StoredFile.mayReplace(f)) return
         val tmp = File(pasta(ctx), "$dia.json.tmp")
         tmp.writeText(ag.json().toString())
         tmp.renameTo(f)

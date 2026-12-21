@@ -171,6 +171,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Rádio":"Rádió",
 "Podcast":"Podcast",
 "ligado":"be",
+"não consegui ler agora":"most nem sikerült olvasni",
+"não consegui ler as contas agora":"most nem sikerült olvasni a fiókokat",
 "desligado":"ki",
 "sem leitura":"nincs mérés",
 "Recados de hoje":"A nap jegyzetei",

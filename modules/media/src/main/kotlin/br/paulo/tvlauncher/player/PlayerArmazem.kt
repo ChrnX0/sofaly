@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.StoredFile
 import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.takeSafe
 import android.content.Context
@@ -425,7 +426,7 @@ object PlayerArmazem {
     fun parental(ctx: Context): ControleParental.Regras {
         val f = File(pasta(ctx), "parental.json")
         val existe = f.exists()
-        val texto = if (existe) runCatching { f.readText() }.getOrNull() else null
+        val texto = if (existe) StoredFile.read(f) else null
         val r = ControleParental.resolver(existe, texto != null, texto, parentalBoa)
         if (existe && ControleParental.deJsonOuNull(texto) != null) parentalBoa = r
         else if (existe) android.util.Log.w("PlayerArmazem", "parental.json existe mas não leu: protegendo (última regra boa ou modo fechado)")
@@ -469,7 +470,7 @@ object PlayerArmazem {
     fun categoria(ctx: Context): String? = prefs(ctx).getString("categoria", null)
     fun definirCategoria(ctx: Context, chave: String) = prefs(ctx).edit().putString("categoria", chave).apply()
 
-    private fun lerArquivo(ctx: Context, nome: String): String? = runCatching { File(pasta(ctx), nome).readText() }.getOrNull()
+    private fun lerArquivo(ctx: Context, nome: String): String? = StoredFile.read(File(pasta(ctx), nome))
 
     /**
      * Perfis de verdade (ideia 11): favoritos, posições, últimos episódios e interesses são do perfil ativo
@@ -490,6 +491,8 @@ object PlayerArmazem {
 
     /** Escrita atômica: grava ao lado e troca o nome (TV desligada no meio deixa o arquivo antigo inteiro). */
     private fun gravarArquivo(ctx: Context, nome: String, texto: String) {
+        // Quem grava aqui partiu do que leu: se a leitura falhou (ou o arquivo está estragado), ver [StoredFile].
+        if (!StoredFile.mayReplace(File(pasta(ctx), nome))) { Log.w(TAG, "não gravou $nome: o que há lá não foi lido"); return }
         runCatching {
             // Nome temporário único: dois gravadores ao mesmo tempo (o player e a tela de Séries, ou dois salvar() do
             // fim do vídeo) escreviam no MESMO .tmp e o arquivo trocado podia sair misturado (JSON inválido = lista vazia).

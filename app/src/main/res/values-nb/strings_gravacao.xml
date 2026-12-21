@@ -89,5 +89,6 @@
     <string name="grv_sem_nuvem">Logg inn på OneDrive, Dropbox eller Box under Nettverk, eller koble til Google Disk i Automatisk sikkerhetskopi.</string>
     <string name="grv_memoria_tv">TV-lagring</string>
     <string name="grv_nao_leu">Kunne ikke lese %1$s nå. Opptakene derfra vises ikke.</string>
+    <string name="contas_nao_leu">Kunne ikke lese kontoene nå</string>
     <string name="grv_nao_apagou">Kunne ikke slette. Sjekk stasjonen eller nettverksmappen.</string>
 </resources>

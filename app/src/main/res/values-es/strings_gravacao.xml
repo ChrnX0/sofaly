@@ -89,5 +89,6 @@
     <string name="grv_sem_nuvem">Inicia sesión en OneDrive, Dropbox o Box en Red, o conecta Google Drive en Copia automática.</string>
     <string name="grv_memoria_tv">Memoria de la TV</string>
     <string name="grv_nao_leu">No se pudo leer %1$s ahora. Sus grabaciones no aparecen en la lista.</string>
+    <string name="contas_nao_leu">No se pudieron leer las cuentas ahora</string>
     <string name="grv_nao_apagou">No se pudo borrar. Revisa la unidad o la carpeta de red.</string>
 </resources>

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.StoredFile
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.Avisos
@@ -129,6 +130,7 @@ object RecordingCloudCopy {
         CloudCopyRules.deJson(arquivoFila(ctx).takeIf { it.exists() }?.readText())
     }
     private fun salvar(ctx: Context, l: List<CloudCopyRules.Copia>) = synchronized(this) {
+        if (!StoredFile.mayReplace(arquivoFila(ctx))) return@synchronized
         if (l.isEmpty()) arquivoFila(ctx).delete() else PlayerCarga.gravarAtomico(arquivoFila(ctx), CloudCopyRules.paraJson(l))
     }
 

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.relay
 
+import br.paulo.tvlauncher.StoredFile
 import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import android.util.Log
@@ -110,6 +111,7 @@ object RelayTv {
 
     private fun guardar(ctx: Context, lista: List<Pareado>) {
         val antes = pareados(ctx).map { it.id }.toSet()
+        StoredFile.keepUnreadable(prefs(ctx), "pareados")
         prefs(ctx).edit().putString("pareados", JSONArray().apply {
             for (q in lista) put(JSONObject().put("id", q.id).put("x", RelayCrypto.b64(q.xPub)).put("nome", q.nome)
                 .apply { q.aparelho?.let { put("aparelho", it) }; if (q.tv) put("tv", true) })

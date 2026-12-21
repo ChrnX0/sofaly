@@ -171,6 +171,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Rádio":"Radyo",
 "Podcast":"Podcast",
 "ligado":"açık",
+"não consegui ler agora":"şu an okunamadı",
+"não consegui ler as contas agora":"hesaplar şu an okunamadı",
 "desligado":"kapalı",
 "sem leitura":"okuma yok",
 "Recados de hoje":"Bugünün notları",

@@ -89,5 +89,6 @@
     <string name="grv_sem_nuvem">「ネットワーク」で OneDrive・Dropbox・Box にログインするか、「自動バックアップ」で Google Drive を接続してください。</string>
     <string name="grv_memoria_tv">テレビのストレージ</string>
     <string name="grv_nao_leu">%1$s を読み込めませんでした。そこの録画は表示されていません。</string>
+    <string name="contas_nao_leu">アカウントを読み込めませんでした</string>
     <string name="grv_nao_apagou">削除できませんでした。ドライブかネットワークフォルダを確認してください。</string>
 </resources>

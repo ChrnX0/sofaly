@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.family
 
+import br.paulo.tvlauncher.StoredFile
 import android.content.Context
 import android.util.Log
 
@@ -56,6 +57,7 @@ object LocalProfileStore {
         val ocupadas = google.map { PerfilDados.sanitizar(it) }.toSet() + atuais.map { it.id }
         val id = LocalProfiles.newId(nome, ocupadas) ?: return null
         val texto = LocalProfiles.encode(atuais + LocalProfiles.Entry(id, agora))
+        StoredFile.keepUnreadable(prefs(ctx), CHAVE) { LocalProfiles.decode(it).isNotEmpty() }
         prefs(ctx).edit().putString(CHAVE, texto).apply()
         textoLido = null   // a próxima leitura decodifica o texto novo
         Perfil.definirNome(ctx, id, nome, manual = true)
@@ -73,6 +75,7 @@ object LocalProfileStore {
         val atuais = entries(ctx)
         if (atuais.none { it.id == id }) return false
         val texto = LocalProfiles.encode(atuais.filter { it.id != id })
+        StoredFile.keepUnreadable(prefs(ctx), CHAVE) { LocalProfiles.decode(it).isNotEmpty() }
         val p = prefs(ctx).edit()
         if (texto.isEmpty()) p.remove(CHAVE) else p.putString(CHAVE, texto)
         p.apply()

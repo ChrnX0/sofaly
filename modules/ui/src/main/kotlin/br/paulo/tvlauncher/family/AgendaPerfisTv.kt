@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.family
 
+import br.paulo.tvlauncher.StoredFile
 import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Context
@@ -34,6 +35,7 @@ object AgendaPerfisTv {
 
     fun gravar(ctx: Context, l: List<AgendaPerfis.Entrada>) {
         // Marca "aplicada agora": uma entrada nova cujo horário já passou hoje não troca o perfil na mesma hora.
+        StoredFile.keepUnreadable(prefs(ctx), LISTA)
         prefs(ctx).edit().putString(LISTA, AgendaPerfis.escrever(l)).putLong(APLICADA, System.currentTimeMillis()).apply()
         agendar(ctx)
     }

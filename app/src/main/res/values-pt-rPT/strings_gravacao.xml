@@ -89,5 +89,6 @@
     <string name="grv_sem_nuvem">Entre no OneDrive, Dropbox ou Box em Rede, ou ligue o Google Drive em Cópia automática.</string>
     <string name="grv_memoria_tv">Memória da TV</string>
     <string name="grv_nao_leu">Não consegui ler %1$s agora. As gravações desse local não estão na lista.</string>
+    <string name="contas_nao_leu">Não consegui ler as contas agora</string>
     <string name="grv_nao_apagou">Não apaguei. Verifique a pen USB ou a pasta de rede.</string>
 </resources>

@@ -21,8 +21,13 @@ object MidiaArmazem {
      * checklist, 03/12/2026: a Sala, migrada antes da cópia em claro, registrava "contas de mídia ilegíveis" a cada
      * leitura, para sempre). Fica guardado como midia.json.ilegivel; soluço do Keystore continua sem apagar nada.
      */
+    fun contas(ctx: Context): List<ContaMidia> = contasOuNull(ctx).orEmpty()
+
+    /**
+     * Null = há contas guardadas e não deu para ler agora. Tela e painel usam esta: lista vazia parecia conta removida.
+     */
     @Synchronized
-    fun contas(ctx: Context): List<ContaMidia> = runCatching { lerParaGravar(ctx) }.getOrDefault(emptyList())
+    fun contasOuNull(ctx: Context): List<ContaMidia>? = runCatching { lerParaGravar(ctx) }.getOrNull()
 
     /**
      * Como [contas], mas lança se o arquivo existe e não deu para ler/decifrar (soluço do Keystore). Quem vai GRAVAR usa
@@ -72,9 +77,7 @@ object MidiaArmazem {
     @Synchronized
     private fun gravar(ctx: Context, contas: List<ContaMidia>): Boolean = runCatching {
         val (dados, iv) = PlayerArmazem.cifrar(MidiaContas.paraJson(contas))
-        val tmp = File(PlayerArmazem.pasta(ctx), "midia.json.tmp")
-        tmp.writeText(JSONObject().put("dados", dados).put("iv", iv).toString())
-        tmp.renameTo(arquivo(ctx))
+        PlayerCarga.gravarAtomico(arquivo(ctx), JSONObject().put("dados", dados).put("iv", iv).toString())
     }.onFailure { Log.w(TAG, "não gravou as contas de mídia: ${it.javaClass.simpleName}") }.getOrDefault(false)
 
     /**

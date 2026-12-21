@@ -171,6 +171,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Rádio":"Радио",
 "Podcast":"Подкаст",
 "ligado":"вкл.",
+"não consegui ler agora":"не удалось прочитать",
+"não consegui ler as contas agora":"не удалось прочитать учётные записи",
 "desligado":"выкл.",
 "sem leitura":"нет данных",
 "Recados de hoje":"Сообщения за сегодня",

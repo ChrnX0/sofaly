@@ -102,13 +102,15 @@ object BackupNoturno {
     }
 
     /** OneDrive, Dropbox e Box de "Na rede" (ideia 98): recebem a cópia na pasta Sofaly-backup. Fora da tela (Keystore). */
-    fun contasNuvem(ctx: Context): List<ContaMidia> = MidiaArmazem.contas(ctx).filter { it.tipo in NuvemBackup.TIPOS }
+    fun contasNuvem(ctx: Context): List<ContaMidia> = contasNuvem(MidiaArmazem.contas(ctx))
+    fun contasNuvem(todas: List<ContaMidia>): List<ContaMidia> = todas.filter { it.tipo in NuvemBackup.TIPOS }
 
     /** O nome que aparece para a conta da nuvem: "OneDrive · Ana". */
     fun nomeNuvem(c: ContaMidia) = "${c.servidor} · ${c.usuario}"
 
     /** As pastas SMB cadastradas em "Mídias na rede" (Jellyfin não serve: não recebe arquivo). */
-    fun contasSmb(ctx: Context): List<ContaMidia> = MidiaArmazem.contas(ctx).filter { it.tipo == ContaMidia.SMB }
+    fun contasSmb(ctx: Context): List<ContaMidia> = contasSmb(MidiaArmazem.contas(ctx))
+    fun contasSmb(todas: List<ContaMidia>): List<ContaMidia> = todas.filter { it.tipo == ContaMidia.SMB }
 
     fun temSenha(ctx: Context): Boolean = prefs(ctx).contains("senha_dados")
 
