@@ -17,7 +17,7 @@
     <string name="tvr_mac_invalido">Nieprawidłowy MAC (np. AA:BB:CC:DD:EE:FF)</string>
     <string name="tvr_ip_invalido">Nieprawidłowy IP (np. 192.168.1.10)</string>
     <string name="tvr_ips">IP telefonów</string>
-    <string name="tvr_acordar">Obudź</string>
+    <string name="tvr_acordar">Obudź komputer</string>
     <string name="tvr_tirar">Usuń</string>
     <string name="tvr_loja_sobre">Aplikacje open source, pobierane z oficjalnego GitHuba każdego projektu. Przy 1. instalacji telewizor zapamiętuje, kto ją podpisał; potem akceptuje tylko ten sam podpis.</string>
 </resources>

@@ -17,7 +17,7 @@
     <string name="tvr_mac_invalido">잘못된 MAC(예: AA:BB:CC:DD:EE:FF)</string>
     <string name="tvr_ip_invalido">잘못된 IP(예: 192.168.1.10)</string>
     <string name="tvr_ips">휴대폰 IP</string>
-    <string name="tvr_acordar">깨우기</string>
+    <string name="tvr_acordar">컴퓨터 깨우기</string>
     <string name="tvr_tirar">제거</string>
     <string name="tvr_loja_sobre">오픈 소스 앱으로, 각 프로젝트의 공식 GitHub에서 다운로드합니다. 처음 설치할 때 TV가 서명자를 기억하고, 이후에는 같은 서명만 받아들입니다.</string>
 </resources>

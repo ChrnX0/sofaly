@@ -17,7 +17,7 @@
     <string name="tvr_mac_invalido">Ungültige MAC (z. B. AA:BB:CC:DD:EE:FF)</string>
     <string name="tvr_ip_invalido">Ungültige IP (z. B. 192.168.1.10)</string>
     <string name="tvr_ips">IPs der Handys</string>
-    <string name="tvr_acordar">Wecken</string>
+    <string name="tvr_acordar">Computer wecken</string>
     <string name="tvr_tirar">Entfernen</string>
     <string name="tvr_loja_sobre">Open-Source-Apps, geladen vom offiziellen GitHub jedes Projekts. Bei der 1. Installation merkt sich der Fernseher, wer sie signiert hat; danach akzeptiert er nur dieselbe Signatur.</string>
 </resources>

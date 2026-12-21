@@ -17,7 +17,7 @@
     <string name="tvr_mac_invalido">अमान्य MAC (जैसे AA:BB:CC:DD:EE:FF)</string>
     <string name="tvr_ip_invalido">अमान्य IP (जैसे 192.168.1.10)</string>
     <string name="tvr_ips">फ़ोन के IP</string>
-    <string name="tvr_acordar">जगाएँ</string>
+    <string name="tvr_acordar">कंप्यूटर जगाएँ</string>
     <string name="tvr_tirar">हटाएँ</string>
     <string name="tvr_loja_sobre">ओपन-सोर्स ऐप, हर प्रोजेक्ट के आधिकारिक GitHub से डाउनलोड। पहली बार इंस्टॉल पर TV याद रखता है कि किसने साइन किया; उसके बाद सिर्फ़ वही सिग्नेचर मानता है।</string>
 </resources>

@@ -17,7 +17,7 @@
     <string name="tvr_mac_invalido">Neplatná MAC (např. AA:BB:CC:DD:EE:FF)</string>
     <string name="tvr_ip_invalido">Neplatná IP (např. 192.168.1.10)</string>
     <string name="tvr_ips">IP adresy telefonů</string>
-    <string name="tvr_acordar">Probudit</string>
+    <string name="tvr_acordar">Probudit počítač</string>
     <string name="tvr_tirar">Odebrat</string>
     <string name="tvr_loja_sobre">Aplikace s otevřeným kódem stažené z oficiálního GitHubu každého projektu. Při 1. instalaci si TV zapamatuje, kdo ji podepsal; poté přijme jen stejný podpis.</string>
 </resources>

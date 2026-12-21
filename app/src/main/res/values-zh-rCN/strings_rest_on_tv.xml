@@ -17,7 +17,7 @@
     <string name="tvr_mac_invalido">无效的 MAC（例如 AA:BB:CC:DD:EE:FF）</string>
     <string name="tvr_ip_invalido">无效的 IP（例如 192.168.1.10）</string>
     <string name="tvr_ips">手机 IP</string>
-    <string name="tvr_acordar">唤醒</string>
+    <string name="tvr_acordar">唤醒电脑</string>
     <string name="tvr_tirar">移除</string>
     <string name="tvr_loja_sobre">开源应用,从各项目的官方 GitHub 下载。首次安装时电视会记住签名者;之后只接受相同的签名。</string>
 </resources>

@@ -17,7 +17,7 @@
     <string name="tvr_mac_invalido">MAC không hợp lệ (vd. AA:BB:CC:DD:EE:FF)</string>
     <string name="tvr_ip_invalido">IP không hợp lệ (vd. 192.168.1.10)</string>
     <string name="tvr_ips">IP điện thoại</string>
-    <string name="tvr_acordar">Đánh thức</string>
+    <string name="tvr_acordar">Đánh thức máy tính</string>
     <string name="tvr_tirar">Xóa</string>
     <string name="tvr_loja_sobre">Ứng dụng mã nguồn mở, tải từ GitHub chính thức của từng dự án. Ở lần cài đầu, TV ghi nhớ ai đã ký; sau đó chỉ chấp nhận cùng chữ ký.</string>
 </resources>

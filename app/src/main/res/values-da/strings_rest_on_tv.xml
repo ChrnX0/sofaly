@@ -17,7 +17,7 @@
     <string name="tvr_mac_invalido">Ugyldig MAC (f.eks. AA:BB:CC:DD:EE:FF)</string>
     <string name="tvr_ip_invalido">Ugyldig IP (f.eks. 192.168.1.10)</string>
     <string name="tvr_ips">Telefonernes IP\'er</string>
-    <string name="tvr_acordar">Væk</string>
+    <string name="tvr_acordar">Væk computeren</string>
     <string name="tvr_tirar">Fjern</string>
     <string name="tvr_loja_sobre">Open source-apps, hentet fra hvert projekts officielle GitHub. Ved 1. installation husker tv\'et, hvem der har signeret den; derefter accepterer det kun samme signatur.</string>
 </resources>

@@ -17,7 +17,7 @@
     <string name="tvr_mac_invalido">MAC no válida (ej. AA:BB:CC:DD:EE:FF)</string>
     <string name="tvr_ip_invalido">IP no válida (ej. 192.168.1.10)</string>
     <string name="tvr_ips">IP de los teléfonos</string>
-    <string name="tvr_acordar">Despertar</string>
+    <string name="tvr_acordar">Despertar el ordenador</string>
     <string name="tvr_tirar">Quitar</string>
     <string name="tvr_loja_sobre">Apps de código abierto, descargadas del GitHub oficial de cada proyecto. En la 1.ª instalación la TV recuerda quién la firmó; después solo acepta la misma firma.</string>
 </resources>

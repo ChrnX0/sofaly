@@ -17,7 +17,7 @@
     <string name="tvr_mac_invalido">Ogiltig MAC (t.ex. AA:BB:CC:DD:EE:FF)</string>
     <string name="tvr_ip_invalido">Ogiltig IP (t.ex. 192.168.1.10)</string>
     <string name="tvr_ips">Mobilernas IP-adresser</string>
-    <string name="tvr_acordar">Väck</string>
+    <string name="tvr_acordar">Väck datorn</string>
     <string name="tvr_tirar">Ta bort</string>
     <string name="tvr_loja_sobre">Appar med öppen källkod, nedladdade från varje projekts officiella GitHub. Vid första installationen minns tv:n vem som signerade; därefter godtar den bara samma signatur.</string>
 </resources>

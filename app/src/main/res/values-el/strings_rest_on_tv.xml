@@ -17,7 +17,7 @@
     <string name="tvr_mac_invalido">Μη έγκυρη MAC (π.χ. AA:BB:CC:DD:EE:FF)</string>
     <string name="tvr_ip_invalido">Μη έγκυρη IP (π.χ. 192.168.1.10)</string>
     <string name="tvr_ips">IP κινητών</string>
-    <string name="tvr_acordar">Αφύπνιση</string>
+    <string name="tvr_acordar">Αφύπνιση υπολογιστή</string>
     <string name="tvr_tirar">Αφαίρεση</string>
     <string name="tvr_loja_sobre">Εφαρμογές ανοιχτού κώδικα, κατεβασμένες από το επίσημο GitHub κάθε έργου. Στην 1η εγκατάσταση η τηλεόραση θυμάται ποιος την υπέγραψε· μετά δέχεται μόνο την ίδια υπογραφή.</string>
 </resources>
