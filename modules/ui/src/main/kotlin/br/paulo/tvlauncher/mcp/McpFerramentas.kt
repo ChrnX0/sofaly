@@ -9,6 +9,7 @@ import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.ConfirmacoesTv
 import br.paulo.tvlauncher.family.CuidarDeLongeTv
 import br.paulo.tvlauncher.PlayPolicy
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.alarm.Agenda
 import br.paulo.tvlauncher.home.BarraIlha
@@ -40,7 +41,7 @@ class McpFerramentas(ctx: Context) : McpProtocolo.Ferramentas, McpProtocolo.ComC
     private val app = ctx.applicationContext
 
     // Versão da Play: o que a PlayPolicy tira some da lista e é recusado na chamada, como se não existisse.
-    override fun lista(): JSONArray = JSONArray().apply { allTools().forEach { if (PlayPolicy.mcpToolAllowed(it.optString("name"), BuildConfig.PLAY)) put(it) } }
+    override fun lista(): JSONArray = JSONArray().apply { allTools().forEach { if (PlayPolicy.mcpToolAllowed(it.optText("name"), BuildConfig.PLAY)) put(it) } }
 
     override fun conteudo(nome: String, argumentos: JSONObject): JSONArray? =
         if (McpExtras.conhece(nome)) McpExtras.chamar(app, nome, argumentos) else null
@@ -141,7 +142,7 @@ class McpFerramentas(ctx: Context) : McpProtocolo.Ferramentas, McpProtocolo.ComC
         // Pergunta das Confirmações na tela (de outro pedido): o shell livre podia apertá-la com "input keyevent" e aprovar
         // o próprio pedido. Mesma trava das ferramentas de tela (McpPoder.semPerguntaNaTela); vale também na Sala.
         McpPoder.semPerguntaNaTela()
-        val cmd = a.optString("comando").trim()
+        val cmd = a.optText("comando").trim()
         if (cmd.isEmpty() || cmd.length > 8000) throw McpProtocolo.ErroFerramenta("comando vazio ou longo demais (máx. 8000 caracteres)")
         // Até 40 s: o túnel corta a resposta em 60 s, e um comando mais longo rodaria sem a saída chegar (auditoria 10/11/2026).
         val limite = a.optInt("tempo_s", 20).coerceIn(1, 40) * 1000L
@@ -160,7 +161,7 @@ class McpFerramentas(ctx: Context) : McpProtocolo.Ferramentas, McpProtocolo.ComC
 
     private fun pedir(a: JSONObject): JSONObject {
         val acoes = a.optJSONArray("acoes") ?: throw McpProtocolo.ErroFerramenta("falta \"acoes\"")
-        val motivo = a.optString("motivo").ifBlank { "pedido do Claude" }
+        val motivo = a.optText("motivo").ifBlank { "pedido do Claude" }
         val p = PedidoIa.propor(app, motivo, "mcp", JSONObject().put("acoes", acoes).put("resposta", "").toString())
         if (p.situacao == PedidoIa.Situacao.ERRO) throw McpProtocolo.ErroFerramenta(p.mensagem)
         return p.json().put("dica", "chame ver_pedido com este id e esperar_s (até ${ESPERA_MAX_S}) para receber o resultado")
@@ -172,7 +173,7 @@ class McpFerramentas(ctx: Context) : McpProtocolo.Ferramentas, McpProtocolo.ComC
      * em 60 s, e cada espera ocupa uma das 4 threads do servidor.
      */
     private fun verPedido(a: JSONObject): JSONObject {
-        val p = PedidoIa.estado(a.optString("id")) ?: throw McpProtocolo.ErroFerramenta("pedido não encontrado (só os 5 últimos ficam)")
+        val p = PedidoIa.estado(a.optText("id")) ?: throw McpProtocolo.ErroFerramenta("pedido não encontrado (só os 5 últimos ficam)")
         val ate = System.currentTimeMillis() + a.optInt("esperar_s", 0).coerceIn(0, ESPERA_MAX_S) * 1000L
         while ((p.situacao == PedidoIa.Situacao.PENSANDO || p.situacao == PedidoIa.Situacao.ESPERANDO) && System.currentTimeMillis() < ate)
             Thread.sleep(500)

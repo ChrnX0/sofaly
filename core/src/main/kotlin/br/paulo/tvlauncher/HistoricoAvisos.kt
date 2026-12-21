@@ -40,7 +40,7 @@ object HistoricoAvisos {
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
             val q = o.optLong("q", -1).takeIf { it > 0 } ?: return@mapNotNull null
-            Item(o.optString("t").take(120), o.optString("x").take(400), q).takeIf { it.titulo.isNotBlank() || it.texto.isNotBlank() }
+            Item(o.optText("t").take(120), o.optText("x").take(400), q).takeIf { it.titulo.isNotBlank() || it.texto.isNotBlank() }
         }.take(MAX)
     }
 }

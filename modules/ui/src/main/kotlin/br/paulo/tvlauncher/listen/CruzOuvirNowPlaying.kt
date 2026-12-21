@@ -54,7 +54,8 @@ internal fun CruzOuvir.veuNoFundo(junto: Boolean) {
     val cabe = pai != null && left == 0 && top == 0 && width == pai.width && height == pai.height
     val fundir = junto && arteAlvo == 0f && arte.alpha == 0f && vidro != null && cabe
     vidro?.sobre = if (fundir) pintarVeu else null
-    veu.visibility = if (fundir) View.GONE else View.VISIBLE
+    // INVISIBLE e não GONE: não pede outro layout (isto roda dentro do layout, em onSizeChanged).
+    veu.visibility = if (fundir) View.INVISIBLE else View.VISIBLE
 }
 
 /** Com o foco no item que está tocando, o cartão sai: a linha do item já diz o mesmo (pente fino 19/11/2026). */

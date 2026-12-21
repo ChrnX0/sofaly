@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.alarm
 
 import android.content.Context
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.family.ModoVisita
 import br.paulo.tvlauncher.settings.Extras
@@ -73,7 +74,7 @@ object Aniversarios {
         val a = try { JSONArray(texto ?: return emptyList()) } catch (_: Exception) { return emptyList() }
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            criar(if (o.isNull("nome")) "" else o.optString("nome"), o.optInt("dia"), o.optInt("mes"), if (!o.isNull("ano")) o.optInt("ano") else null)
+            criar(o.optText("nome"), o.optInt("dia"), o.optInt("mes"), if (!o.isNull("ano")) o.optInt("ano") else null)
         }.take(MAX)
     }
 

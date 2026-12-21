@@ -99,10 +99,10 @@ object RelatarProblema {
             for (i in 0 until minOf(a.length(), 5)) {
                 val e = a.optJSONObject(i) ?: continue
                 val pilha = e.optJSONArray("pilha") ?: JSONArray()
-                put(JSONObject().put("type", e.optString("tipo").takeIf { Regex("^[A-Za-z_$][\\w$]*$").matches(it) } ?: "error")
-                    .put("day", diaIso(e.optString("dia")))
-                    .put("version", codigoDe(e.optString("versao")))
-                    .put("stack", JSONArray().apply { for (j in 0 until minOf(pilha.length(), 15)) put(pilha.optString(j)) }))
+                put(JSONObject().put("type", e.optText("tipo").takeIf { Regex("^[A-Za-z_$][\\w$]*$").matches(it) } ?: "error")
+                    .put("day", diaIso(e.optText("dia")))
+                    .put("version", codigoDe(e.optText("versao")))
+                    .put("stack", JSONArray().apply { for (j in 0 until minOf(pilha.length(), 15)) put(pilha.optText(j)) }))
             }
         })
 

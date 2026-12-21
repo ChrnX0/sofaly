@@ -2,6 +2,7 @@ package br.paulo.tvlauncher.home
 
 import br.paulo.tvlauncher.logFailure
 import br.paulo.tvlauncher.alarm.Lembretes
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.settings.Planos
 import java.time.DayOfWeek
@@ -78,8 +79,8 @@ object HomeCards {
         val a = runCatching { JSONArray(t ?: return emptyList()) }.logFailure("TvLauncher.Cartoes", "json").getOrNull() ?: return emptyList()
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val d = runCatching { LocalDate.parse(o.optString("data")) }.getOrNull() ?: return@mapNotNull null
-            criarContagem(o.optString("nome"), d.year, d.monthValue, d.dayOfMonth)
+            val d = runCatching { LocalDate.parse(o.optText("data")) }.getOrNull() ?: return@mapNotNull null
+            criarContagem(o.optText("nome"), d.year, d.monthValue, d.dayOfMonth)
         }.take(MAX_ITENS)
     }
 
@@ -132,7 +133,7 @@ object HomeCards {
         val a = runCatching { JSONArray(t ?: return emptyList()) }.logFailure("TvLauncher.Cartoes", "json").getOrNull() ?: return emptyList()
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            criarLembrete(o.optString("texto"), o.optInt("dias"), if (o.has("minuto")) o.optInt("minuto") else null)
+            criarLembrete(o.optText("texto"), o.optInt("dias"), if (o.has("minuto")) o.optInt("minuto") else null)
         }.take(MAX_ITENS)
     }
 
@@ -179,7 +180,7 @@ object HomeCards {
 
     fun servicosDeJson(t: String?): List<Servico> {
         val a = runCatching { JSONArray(t ?: return emptyList()) }.logFailure("TvLauncher.Cartoes", "json").getOrNull() ?: return emptyList()
-        return (0 until a.length()).mapNotNull { i -> a.optJSONObject(i)?.let { criarServico(it.optString("nome"), it.optString("url")) } }.take(MAX_ITENS)
+        return (0 until a.length()).mapNotNull { i -> a.optJSONObject(i)?.let { criarServico(it.optText("nome"), it.optText("url")) } }.take(MAX_ITENS)
     }
 
     // ---------------------------------------------------------------- cotação do dia
@@ -211,8 +212,8 @@ object HomeCards {
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
             val r = o.optDouble("rate", Double.NaN)
-            if (!(r > 0.0) || !r.isFinite() || !o.optString("base").equals(casa, ignoreCase = true)) return@mapNotNull null
-            Cotacao(o.optString("quote").uppercase(), 1.0 / r, o.optString("date"))
+            if (!(r > 0.0) || !r.isFinite() || !o.optText("base").equals(casa, ignoreCase = true)) return@mapNotNull null
+            Cotacao(o.optText("quote").uppercase(), 1.0 / r, o.optText("date"))
         }
     }
 

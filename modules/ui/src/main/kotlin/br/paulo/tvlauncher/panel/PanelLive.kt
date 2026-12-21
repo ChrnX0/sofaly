@@ -9,6 +9,7 @@ import android.provider.Settings
 import android.util.Log
 import android.widget.Toast
 import br.paulo.tvlauncher.ConfirmacoesTv
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.panel.PainelApps
 import br.paulo.tvlauncher.TvAccessibility
 import br.paulo.tvlauncher.TvOwner
@@ -104,7 +105,7 @@ internal fun PainelWeb.transmitirEventos(token: String?, saida: java.io.OutputSt
  * bloqueado, painel desligado por excesso de erros).
  */
 internal fun PainelWeb.conferirPin(req: Requisicao, ip: String, acao: String): Resposta? {
-    val pin = try { JSONObject(req.corpoTexto()).optString("pin") } catch (e: Exception) { "" }
+    val pin = try { JSONObject(req.corpoTexto()).optText("pin") } catch (e: Exception) { "" }
     synchronized(travaPin) {
         val ctl = controle()
         // Painel desligado (por erros ou nas Configurações) ou contador esgotado: não confere mais nada, nem os
@@ -195,7 +196,7 @@ internal fun PainelWeb.entrar(req: Requisicao, ip: String): Resposta {
  */
 internal fun PainelWeb.entrarPeloQr(req: Requisicao, ip: String): Resposta {
     if (!ligado() || !PainelArmazem.podeLigar(app)) return erro(503, "painel desligado")
-    val codigo = try { JSONObject(req.corpoTexto()).optString("codigo") } catch (e: Exception) { "" }
+    val codigo = try { JSONObject(req.corpoTexto()).optText("codigo") } catch (e: Exception) { "" }
     if (!codigoEntrada.usar(codigo)) return erro(403, "código vencido ou já usado: gere outro na TV")
     val token = sessoes.criar(elevada = false)
     PainelArmazem.registrar(app, ip, "entrar pelo QR da TV", "ok")
@@ -211,9 +212,9 @@ internal fun PainelWeb.entrarPeloQr(req: Requisicao, ip: String): Resposta {
  */
 internal fun PainelWeb.primeiraConfig(req: Requisicao, ip: String): Resposta {
     val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-    val pin = o.optString("pin")
+    val pin = o.optText("pin")
     PrimeiraConfig.conferir(PainelArmazem.temPin(app), modoPrimeira, pin)?.let { return erro(it.status, it.mensagem) }
-    if (!codigoPrimeira.usar(o.optString("codigo"))) return erro(PrimeiraConfig.Recusa.CODIGO.status, PrimeiraConfig.Recusa.CODIGO.mensagem)
+    if (!codigoPrimeira.usar(o.optText("codigo"))) return erro(PrimeiraConfig.Recusa.CODIGO.status, PrimeiraConfig.Recusa.CODIGO.mensagem)
     synchronized(travaPin) {
         if (PainelArmazem.temPin(app)) return erro(409, PrimeiraConfig.Recusa.JA_TEM_PIN.mensagem)   // corrida: outro criou antes
         PainelArmazem.definirPin(app, pin)   // PBKDF2 (~1 s): numa thread do pedido, não na da tela
@@ -247,7 +248,7 @@ internal fun PainelWeb.estadoPoderes() = PrimeiraPoderes.Estado(
  * nunca liga daqui: abre as boas-vindas, onde a pergunta (com o aviso das contas) é respondida na TV.
  */
 internal fun PainelWeb.fazerPoderNaTv(req: Requisicao, ip: String): Resposta {
-    val passo = PrimeiraPoderes.Passo.de(corpoJson(req)?.optString("passo")) ?: return erro(400, "passo desconhecido")
+    val passo = PrimeiraPoderes.Passo.de(corpoJson(req)?.optText("passo")) ?: return erro(400, "passo desconhecido")
     val i = { acao: String -> android.content.Intent(acao).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK) }
     return try {
         when (passo) {
@@ -289,7 +290,7 @@ internal fun PainelWeb.prefsPapeis() = app.getSharedPreferences("painel_papeis",
 
 internal fun PainelWeb.criarConvite(req: Requisicao, token: String?, ip: String, https: Boolean, host: String?): Resposta {
     if (!sessoes.elevada(token)) return precisaPin()
-    val papel = PapeisPainel.Papel.de(corpoJson(req)?.optString("papel"))?.takeIf { it != PapeisPainel.Papel.DONO }
+    val papel = PapeisPainel.Papel.de(corpoJson(req)?.optText("papel"))?.takeIf { it != PapeisPainel.Papel.DONO }
         ?: return erro(400, "papel inválido")
     val link = (if (https) "https://" else "http://") + host + "/#convite=" + novoConvite(papel, ip)
     return json(200, JSONObject().put("link", link).put("papel", papel.chave)
@@ -313,7 +314,7 @@ internal fun PainelWeb.apagarConvite(id: String?, ip: String) {
 internal fun PainelWeb.revogarConvite(req: Requisicao, token: String?, ip: String): Resposta {
     if (!sessoes.elevada(token)) return precisaPin()
     val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-    apagarConvite(if (o.optBoolean("todos")) null else o.optString("id"), ip)
+    apagarConvite(if (o.optBoolean("todos")) null else o.optText("id"), ip)
     return json(200, JSONObject().put("ok", true))
 }
 
@@ -321,7 +322,7 @@ internal fun PainelWeb.revogarConvite(req: Requisicao, token: String?, ip: Strin
 internal fun PainelWeb.entrarPorConvite(req: Requisicao, ip: String): Resposta {
     // Painel desligado pelo dono ou por erros de PIN (aberto só para "Trazer de outra TV"): convite não entra.
     if (!ligado() || !PainelArmazem.podeLigar(app)) return erro(503, "painel desligado")
-    val c = PapeisPainel.usar(convites(), corpoJson(req)?.optString("codigo"), System.currentTimeMillis())
+    val c = PapeisPainel.usar(convites(), corpoJson(req)?.optText("codigo"), System.currentTimeMillis())
         ?: return erro(401, "convite vencido ou revogado")
     val token = sessoes.criar(elevada = false, papel = c.papel, venceEm = c.vence ?: Long.MAX_VALUE)
     PainelArmazem.registrar(app, ip, "entrou por convite", c.papel.chave)

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.web
 
+import br.paulo.tvlauncher.optText
 import org.json.JSONArray
 
 /**
@@ -122,7 +123,7 @@ object BrowserKids {
             val a = JSONArray(json)
             (0 until a.length()).mapNotNull { i ->
                 if (a.isNull(i)) null
-                else a.optString(i).trim().lowercase().removePrefix("www.").takeIf { it.isNotEmpty() && '.' in it && SITE.matches(it) }
+                else a.optText(i).trim().lowercase().removePrefix("www.").takeIf { it.isNotEmpty() && '.' in it && SITE.matches(it) }
             }.take(MAX).toSet()
         }.getOrDefault(emptySet())
     }

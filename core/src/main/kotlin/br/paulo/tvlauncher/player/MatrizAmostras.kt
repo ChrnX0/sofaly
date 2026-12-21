@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.optText
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -38,11 +39,11 @@ object MatrizAmostras {
         val a = JSONObject(json).optJSONArray("amostras") ?: return emptyList()
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val id = o.optString("id").takeIf { it.matches(Regex("[a-z]\\d{2}")) } ?: return@mapNotNull null
-            val arquivo = o.optString("arquivo").takeIf { arquivoSeguro(it) } ?: return@mapNotNull null
-            Amostra(id, arquivo, o.optString("categoria"), o.optString("descricao"), o.optBoolean("video", true),
-                o.optInt("legendas"), o.optString("legenda_externa").takeIf { it.isNotBlank() && it != "null" && arquivoSeguro(it) },
-                o.optString("licenca"))
+            val id = o.optText("id").takeIf { it.matches(Regex("[a-z]\\d{2}")) } ?: return@mapNotNull null
+            val arquivo = o.optText("arquivo").takeIf { arquivoSeguro(it) } ?: return@mapNotNull null
+            Amostra(id, arquivo, o.optText("categoria"), o.optText("descricao"), o.optBoolean("video", true),
+                o.optInt("legendas"), o.optText("legenda_externa").takeIf { it.isNotBlank() && it != "null" && arquivoSeguro(it) },
+                o.optText("licenca"))
         }
     }
 

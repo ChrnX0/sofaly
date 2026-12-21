@@ -3,6 +3,7 @@ package br.paulo.tvlauncher.input
 import android.content.Context
 import android.view.KeyEvent
 import br.paulo.tvlauncher.Prefs
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.network.Cenas
 import org.json.JSONObject
@@ -48,7 +49,7 @@ object RemapTeclas {
         o.keys().asSequence().mapNotNull { k ->
             val tecla = k.toIntOrNull()?.takeIf { livre(it) } ?: return@mapNotNull null
             val g = o.optJSONObject(k) ?: return@mapNotNull null
-            val m = Gesto.values().mapNotNull { gesto -> g.optString(gesto.chave).takeIf { atalhoValido(it) }?.let { gesto to it } }.toMap()
+            val m = Gesto.values().mapNotNull { gesto -> g.optText(gesto.chave).takeIf { atalhoValido(it) }?.let { gesto to it } }.toMap()
             if (m.isEmpty()) null else tecla to m
         }.toMap()
     } catch (e: Exception) { emptyMap() }

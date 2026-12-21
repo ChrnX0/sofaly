@@ -2,6 +2,7 @@
 <!-- Recado em vídeo (degrau 4, 17/11/2026). Gerado por gerar.py; tradução por IA, sem revisão de nativo. -->
 <resources>
     <string name="vid_de">Video lähettäjältä %1$s</string>
+    <string name="vid_novo">Uusi</string>
     <string name="vid_mural">lähetti videon</string>
     <string name="vid_onde">Katsoaksesi: %1$s.</string>
     <string name="vid_depois">Myöhemmin</string>

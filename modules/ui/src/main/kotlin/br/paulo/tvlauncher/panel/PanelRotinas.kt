@@ -2,6 +2,7 @@ package br.paulo.tvlauncher.panel
 
 import br.paulo.tvlauncher.Rotinas
 import br.paulo.tvlauncher.network.Cenas
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.panel.PainelWeb.Resposta
 import org.json.JSONArray
 import org.json.JSONObject
@@ -39,18 +40,18 @@ internal fun PainelWeb.rotinasEstado(): JSONObject {
 internal fun PainelWeb.rotinasSalvar(req: Requisicao, token: String?, ip: String): Resposta {
     if (!sessoes.elevada(token)) return precisaPin()
     val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-    val m = Regex("^(\\d{1,2}):(\\d{2})$").matchEntire(o.optString("hora").trim()) ?: return erro(400, "hora inválida: use HH:MM")
+    val m = Regex("^(\\d{1,2}):(\\d{2})$").matchEntire(o.optText("hora").trim()) ?: return erro(400, "hora inválida: use HH:MM")
     val h = m.groupValues[1].toInt(); val min = m.groupValues[2].toInt()
     if (h !in 0..23 || min !in 0..59) return erro(400, "hora inválida: use HH:MM")
     val dias = o.optInt("dias", 0)
     if (dias !in 0..0b1111111) return erro(400, "dias inválidos")
-    val acao = when (o.optString("acao")) {
+    val acao = when (o.optText("acao")) {
         "ligar" -> Rotinas.Acao.LIGAR; "abrir" -> Rotinas.Acao.ABRIR; "desligar" -> Rotinas.Acao.DESLIGAR; "cena" -> Rotinas.Acao.CENA
         else -> return erro(400, "ação inválida")
     }
-    val pacote = o.optString("pacote").trim()
+    val pacote = o.optText("pacote").trim()
     if (acao == Rotinas.Acao.ABRIR && !ChecagensPainel.pacoteValido(pacote)) return erro(400, "Escolha o app que a rotina abre.")
-    val cena = o.optString("cena").trim()
+    val cena = o.optText("cena").trim()
     if (acao == Rotinas.Acao.CENA && Cenas.lista(app).none { it.nome == cena }) return erro(400, "Escolha uma cena que existe.")
     val ocioso = o.optInt("ocioso", 0).let { v -> Rotinas.OCIOSO_OPCOES.minByOrNull { kotlin.math.abs(it - v) } ?: 0 }
     val id = o.optInt("id", 0)

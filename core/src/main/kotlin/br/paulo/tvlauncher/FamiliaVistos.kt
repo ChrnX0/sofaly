@@ -57,7 +57,7 @@ object FamiliaVistos {
             val a = JSONArray(s ?: return emptyList())
             (0 until a.length()).mapNotNull { k ->
                 val o = a.optJSONObject(k) ?: return@mapNotNull null
-                Item(o.optString("id"), o.optString("r"), o.optString("q"), o.optLong("t"), o.optString("s"), o.optBoolean("v"))
+                Item(o.optText("id"), o.optText("r"), o.optText("q"), o.optLong("t"), o.optText("s"), o.optBoolean("v"))
                     .takeIf { it.id.isNotEmpty() && ridValido(it.rid) }
             }
         }.getOrDefault(emptyList())

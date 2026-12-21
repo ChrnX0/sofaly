@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.network
 
 import br.paulo.tvlauncher.ErroClaro
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.takeSafe
 import br.paulo.tvlauncher.ShortText
 import br.paulo.tvlauncher.Http
@@ -134,21 +135,21 @@ object CasaHA {
         val a = try { JSONArray(texto) } catch (e: Exception) { return emptyList() }
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val id = o.optString("entity_id")
+            val id = o.optText("entity_id")
             if (!idValido(id)) return@mapNotNull null
             val dominio = id.substringBefore('.')
             val atr = o.optJSONObject("attributes")
-            val classe = atr?.optString("device_class")?.takeIf { it.isNotBlank() }
+            val classe = atr?.optText("device_class")?.takeIf { it.isNotBlank() }
             val leitura = dominio in LEITURA && when (dominio) {
                 "sensor" -> classe in CLASSES_SENSOR
                 else -> classe in CLASSES_BINARIO
             }
             if (dominio !in DOMINIOS && !leitura && dominio != CAMERA) return@mapNotNull null
-            val nome = atr?.optString("friendly_name")?.takeIf { it.isNotBlank() } ?: id
-            val estado = o.optString("state")
+            val nome = atr?.optText("friendly_name")?.takeIf { it.isNotBlank() } ?: id
+            val estado = o.optText("state")
             Entidade(id, ShortText.name(nome, 60), estado, HomeAssistantLight.isDimmable(id, atr), HomeAssistantLight.brightnessPct(atr), HomeAssistantLight.tones(id, atr),
                 classe = if (leitura) classe else null,
-                valor = if (dominio == "sensor" && leitura) valorSensor(estado, atr?.optString("unit_of_measurement")) else null,
+                valor = if (dominio == "sensor" && leitura) valorSensor(estado, atr?.optText("unit_of_measurement")) else null,
                 clima = if (dominio == "climate") lerClima(atr) else null)
         }.sortedBy { it.nome.lowercase() }
     }
@@ -158,9 +159,9 @@ object CasaHA {
         val a = try { JSONArray(texto) } catch (e: Exception) { return emptyList() }
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val id = o.optString("entity_id")
+            val id = o.optText("entity_id")
             if (!idValido(id) || id.substringBefore('.') !in setOf("person", "device_tracker")) return@mapNotNull null
-            id to ShortText.name(o.optJSONObject("attributes")?.optString("friendly_name")?.takeIf { it.isNotBlank() } ?: id, 60)
+            id to ShortText.name(o.optJSONObject("attributes")?.optText("friendly_name")?.takeIf { it.isNotBlank() } ?: id, 60)
         }.sortedWith(compareBy({ !it.first.startsWith("person.") }, { it.second.lowercase() }))
     }
 
@@ -273,7 +274,7 @@ object CasaHA {
         }
         destino.put("midia", situacao)
         if (situacao == "tocando" || situacao == "pausado") {
-            destino.put("midia_titulo", m.optString("titulo").take(120)).put("midia_app", m.optString("app").take(60))
+            destino.put("midia_titulo", m.optText("titulo").take(120)).put("midia_app", m.optText("app").take(60))
         }
         return destino
     }
@@ -421,7 +422,7 @@ object CasaHA {
 
     /** Estado de UMA entidade de qualquer domínio (ex.: person.ana = "home"), para a presença (ideia 40). Null se falhar. */
     fun estadoDe(ctx: Context, id: String): String? = if (!idValido(id)) null else try {
-        JSONObject(String(pedir(ctx, "GET", "/api/states/$id", limite = 256 shl 10))).optString("state").ifEmpty { null }
+        JSONObject(String(pedir(ctx, "GET", "/api/states/$id", limite = 256 shl 10))).optText("state").ifEmpty { null }
     } catch (e: Exception) { null }
 
     fun listar(ctx: Context): List<Entidade> = lerEstados(String(pedir(ctx, "GET", "/api/states")))
@@ -465,7 +466,7 @@ object CasaHA {
     }
 
     private fun estadoNome(ctx: Context, id: String): String? = try {
-        JSONObject(String(pedir(ctx, "GET", "/api/states/$id"))).optJSONObject("attributes")?.optString("friendly_name")?.takeIf { it.isNotBlank() }
+        JSONObject(String(pedir(ctx, "GET", "/api/states/$id"))).optJSONObject("attributes")?.optText("friendly_name")?.takeIf { it.isNotBlank() }
     } catch (e: Exception) { null }
 
     /** Quando a campainha tocou por último (0 = nunca, desde que o processo subiu): a Ilha da home mostra por alguns minutos. */

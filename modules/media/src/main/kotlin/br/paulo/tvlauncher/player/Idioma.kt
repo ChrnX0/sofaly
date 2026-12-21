@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.takeSafe
 import br.paulo.tvlauncher.Prefs
 import java.text.Normalizer
@@ -55,8 +56,8 @@ object Idioma {
         fun pref(s: String?) = Pref.entries.firstOrNull { it.name == s }
         val t = o.optJSONObject("titulos")
         val titulos = LinkedHashMap<String, Pref>()
-        t?.keys()?.forEach { k -> pref(t.optString(k))?.let { titulos[k] = it } }
-        return Prefs(pref(o.optString("padrao")) ?: Pref.DUBLADO, titulos, o.optBoolean("audiodescricao"), o.optBoolean("surdos"))
+        t?.keys()?.forEach { k -> pref(t.optText(k))?.let { titulos[k] = it } }
+        return Prefs(pref(o.optText("padrao")) ?: Pref.DUBLADO, titulos, o.optBoolean("audiodescricao"), o.optBoolean("surdos"))
     }
 
     // ---------------------------------------------------------------- 2. faixas do arquivo

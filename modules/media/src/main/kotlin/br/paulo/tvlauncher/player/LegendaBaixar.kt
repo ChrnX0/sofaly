@@ -4,6 +4,7 @@ import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.Http
 import android.content.Context
 import br.paulo.tvlauncher.Prefs
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.resources.R
 import java.io.File
 import org.json.JSONObject
@@ -49,7 +50,7 @@ object LegendaBaixar {
     fun conta(ctx: Context): Conta? = runCatching {
         val o = JSONObject(File(PlayerArmazem.pasta(ctx), CONTA).readText())
         val claro = JSONObject(PlayerArmazem.decifrar(o.getString("dados"), o.getString("iv")))
-        Conta(claro.getString("chave"), claro.optString("usuario"), claro.optString("senha"))
+        Conta(claro.getString("chave"), claro.optText("usuario"), claro.optText("senha"))
     }.getOrNull()?.takeIf { it.chaveApi.isNotBlank() }
 
     fun temConta(ctx: Context) = File(PlayerArmazem.pasta(ctx), CONTA).exists()

@@ -10,6 +10,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.home.CruzLogica
+import br.paulo.tvlauncher.home.GlassDrawable
 import br.paulo.tvlauncher.listen.CapaOuvir
 import br.paulo.tvlauncher.listen.CruzOuvir
 import br.paulo.tvlauncher.listen.IconeOuvir
@@ -79,6 +80,18 @@ class OuvirTelaTest {
         val a = Robolectric.buildActivity(Activity::class.java).setup().get()
         val capa = CapaOuvir(a).apply { icone = IconeOuvir(IconeOuvir.Tipo.FAVORITAS) }
         assertTrue("clipToOutline com ícone apaga o ícone na TV", !capa.clipToOutline)
+    }
+
+    /** O véu da coluna entra no fundo já no layout: depois do 1º desenho, o fundo seria pintado duas vezes (21/12/2026). */
+    @Config(qualifiers = "pt-w960dp-h540dp-land-television-xhdpi")
+    @Test fun veuEntraNoFundoAntesDoPrimeiroDesenho() {
+        val a = Robolectric.buildActivity(Activity::class.java).setup().get()
+        val vidro = GlassDrawable(Bitmap.createBitmap(160, 90, Bitmap.Config.RGB_565), barra = true)
+        val raiz = FrameLayout(a).apply { background = vidro }
+        raiz.addView(CruzOuvir(a, Typeface.DEFAULT, Typeface.DEFAULT_BOLD), FrameLayout.LayoutParams(-1, -1))
+        val exato = { n: Int -> android.view.View.MeasureSpec.makeMeasureSpec(n, android.view.View.MeasureSpec.EXACTLY) }
+        raiz.measure(exato(1920), exato(1080)); raiz.layout(0, 0, 1920, 1080)
+        assertTrue("o véu já está no fundo ao fim do layout", vidro.sobre != null)
     }
 
     private fun montar(): Pair<Activity, CruzOuvir> {

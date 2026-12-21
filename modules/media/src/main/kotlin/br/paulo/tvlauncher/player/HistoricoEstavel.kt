@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.player
 
 import android.content.Context
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.takeSafe
 import org.json.JSONArray
 import org.json.JSONObject
@@ -256,17 +257,17 @@ object HistoricoEstavel {
         val saida = ArrayList<Entrada>()
         for (i in 0 until a.length()) {
             val o = a.optJSONObject(i) ?: continue
-            val tipo = o.optString("t").singleOrNull()?.takeIf { it in "fse" } ?: continue
-            val nome = o.optString("n").ifEmpty { continue }
+            val tipo = o.optText("t").singleOrNull()?.takeIf { it in "fse" } ?: continue
+            val nome = o.optText("n").ifEmpty { continue }
             val p = o.optJSONArray("p")?.takeIf { it.length() >= 3 }?.let { Posicao(it.optLong(0), it.optLong(1), it.optLong(2)) }
             val u = o.optJSONArray("u")?.takeIf { it.length() >= 6 }?.let {
-                UltimoEpisodio(it.optString(0), it.optInt(1), it.optInt(2), it.optString(3), Vod.extensaoSegura(it.optString(4)), it.optLong(5))
+                UltimoEpisodio(it.optText(0), it.optInt(1), it.optInt(2), it.optText(3), Vod.extensaoSegura(it.optText(4)), it.optLong(5))
             }?.takeIf { it.episodioId.isNotEmpty() }
             val g = o.optJSONArray("g")?.takeIf { it.length() >= 6 }?.let {
                 ProgressoSerie(it.optInt(0), it.optInt(1), it.optLong(2), it.optInt(3), it.optInt(4), it.optInt(5))
             }
-            val r = o.optJSONArray("r")?.let { ra -> (0 until ra.length()).map { ra.optString(it) }.filter { s -> s.isNotEmpty() }.toSet() }.orEmpty()
-            saida += Entrada(tipo, nome, o.optInt("a").takeIf { it > 0 }, o.optInt("d").takeIf { it > 0 }, o.optString("o"), o.optString("c"),
+            val r = o.optJSONArray("r")?.let { ra -> (0 until ra.length()).map { ra.optText(it) }.filter { s -> s.isNotEmpty() }.toSet() }.orEmpty()
+            saida += Entrada(tipo, nome, o.optInt("a").takeIf { it > 0 }, o.optInt("d").takeIf { it > 0 }, o.optText("o"), o.optText("c"),
                 o.optLong("q"), r, p, o.optInt("te"), o.optInt("ne"), u, g)
         }
         return saida

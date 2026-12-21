@@ -2,6 +2,7 @@ package br.paulo.onetv.celular
 
 import android.content.Context
 import android.webkit.CookieManager
+import br.paulo.tvlauncher.optText
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.io.InputStream
@@ -272,7 +273,7 @@ object ApiTv {
         ultimoPedido.compute(k) { _, antes -> if (agora - (antes ?: 0L) < ESPERA_PIN_MS) antes else { minha = true; agora } }
         if (!minha) return
         val r = chamarUmaVez(tv, "POST", "/api/aparelho/emitir", JSONObject().put("nome", android.os.Build.MODEL ?: ""))
-        val chave = r.json?.optString("chave")
+        val chave = r.json?.optText("chave")
         if (r.codigo == 200 && ChaveAparelho.valida(chave) && ChaveAparelho.guardar(ctx, tv, chave!!)) {
             // Chave nova (primeira vez, ou depois de revogado e lido o QR de novo): troca as chaves do relay de novo, já
             // ligadas a ela, para que "Revogar" no painel corte também o acesso de fora deste celular.

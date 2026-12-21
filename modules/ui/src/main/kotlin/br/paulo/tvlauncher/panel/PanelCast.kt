@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.takeSafe
 import android.content.Context
 import br.paulo.tvlauncher.CastComandoReceiver
@@ -80,8 +81,8 @@ internal object PanelCast {
                 putExtra("nome", destino.name); putExtra("modelo", destino.model)
             }
             if (!r.second.has("erro")) noPlayer = true
-            PainelArmazem.registrar(app, ip, "transmitir o que toca para ${destino.name.takeSafe(40)}", if (r.second.has("erro")) r.second.optString("erro") else "ok")
-            return if (r.second.optString("erro") == "nada") 409 to JSONObject().put("erro", "nada está tocando para transmitir") else r
+            PainelArmazem.registrar(app, ip, "transmitir o que toca para ${destino.name.takeSafe(40)}", if (r.second.has("erro")) r.second.optText("erro") else "ok")
+            return if (r.second.optText("erro") == "nada") 409 to JSONObject().put("erro", "nada está tocando para transmitir") else r
         }
         val arquivo = when (q["de"]) {
             "foto" -> FotosProtetor.listar(app).firstOrNull { it.name == nome }

@@ -1,5 +1,6 @@
 package br.paulo.onetv.celular
 
+import br.paulo.tvlauncher.optText
 import org.json.JSONObject
 
 /**
@@ -30,7 +31,6 @@ data class TodayOnPhone(
         /** Teto por seção (Hick: lista curta se lê de relance; o resto está na TV). */
         const val MAX = 6
 
-        private fun JSONObject.texto(chave: String): String = if (isNull(chave)) "" else optString(chave).trim()
 
         /** Nome falado de uma linha com progresso; o percentual vem no formato da língua do celular (sem texto novo). */
         fun spoken(label: String, progress: Float, percent: java.text.NumberFormat): String = "$label, ${percent.format(progress.toDouble())}"
@@ -41,23 +41,23 @@ data class TodayOnPhone(
                 val a = json.optJSONArray(chave) ?: return emptyList()
                 return (0 until a.length()).mapNotNull { i ->
                     val o = a.optJSONObject(i) ?: return@mapNotNull null
-                    val id = o.texto("id")
-                    val titulo = o.texto("title")
+                    val id = o.optText("id").trim()
+                    val titulo = o.optText("title").trim()
                     if (id.isEmpty() || titulo.isEmpty()) return@mapNotNull null   // sem id não dá para abrir
                     // progress: 0..1; fora disso (ou ausente) a barra some.
                     val p = if (!o.isNull("progress")) o.optDouble("progress", Double.NaN).toFloat() else Float.NaN
-                    Item(id, titulo, o.texto("subtitle"), p.takeIf { it.isFinite() && it > 0f }?.coerceAtMost(1f))
+                    Item(id, titulo, o.optText("subtitle").trim(), p.takeIf { it.isFinite() && it > 0f }?.coerceAtMost(1f))
                 }.take(MAX)
             }
             val agenda = json.optJSONArray("agenda")?.let { a ->
                 (0 until a.length()).mapNotNull { i ->
                     val o = a.optJSONObject(i) ?: return@mapNotNull null
-                    val t = o.texto("title")
+                    val t = o.optText("title").trim()
                     if (t.isEmpty()) null else Event(t, o.optLong("start"), o.optLong("end"), o.optBoolean("allDay"))
                 }.take(MAX)
             } ?: emptyList()
             val notas = json.optJSONObject("island")?.optJSONArray("itens")?.let { a ->
-                (0 until a.length()).mapNotNull { i -> a.optJSONObject(i)?.texto("texto")?.takeIf { it.isNotEmpty() } }
+                (0 until a.length()).mapNotNull { i -> a.optJSONObject(i)?.optText("texto")?.trim()?.takeIf { it.isNotEmpty() } }
                     .distinct().take(3)
             } ?: emptyList()
             return TodayOnPhone(notas, itens("continue"), agenda, itens("apps"))

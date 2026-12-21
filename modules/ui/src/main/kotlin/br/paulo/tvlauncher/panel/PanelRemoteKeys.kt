@@ -5,6 +5,7 @@ import android.view.KeyEvent
 import br.paulo.tvlauncher.Rotinas
 import br.paulo.tvlauncher.input.RemapTeclas
 import br.paulo.tvlauncher.network.Cenas
+import br.paulo.tvlauncher.optText
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -65,7 +66,7 @@ object PanelRemoteKeys {
         val gestosObj = o.optJSONObject("gestos") ?: throw IllegalArgumentException("gestos inválidos")
         val mapa = HashMap<RemapTeclas.Gesto, String>()
         for (g in RemapTeclas.Gesto.values()) {
-            val raw = if (gestosObj.isNull(g.chave)) "" else gestosObj.optString(g.chave, "").trim()
+            val raw = gestosObj.optText(g.chave).trim()
             if (raw.isEmpty()) continue
             if (!RemapTeclas.atalhoValido(raw)) throw IllegalArgumentException("atalho inválido")
             mapa[g] = raw

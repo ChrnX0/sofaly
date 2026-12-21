@@ -105,3 +105,6 @@ tasks.withType<Test>().configureEach {
 
 // Relay (26/11/2026): a mesma parte pura que o app da TV usa (relay-core/), compilada aqui também.
 android.sourceSets["main"].java.srcDir(rootProject.file("relay-core/src/main/kotlin"))
+
+// Leitura de texto de JSON (JsonText.kt): o mesmo arquivo compilado no :core e no celular.
+android.sourceSets["main"].java.srcDir(rootProject.file("core/src/shared/kotlin"))

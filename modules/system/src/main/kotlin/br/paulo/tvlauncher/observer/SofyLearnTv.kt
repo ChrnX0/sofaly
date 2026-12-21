@@ -3,6 +3,7 @@ package br.paulo.tvlauncher.observer
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.family.Diario
+import br.paulo.tvlauncher.optText
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -119,7 +120,7 @@ object SofyLearnTv {
         val limits = JSONObject()
         val stored = limitsJson(ctx)
         for (l in SofyLimits.ALL) limits.put(l.name, JSONObject().put("value", limit(ctx, l)).put("default", l.default)
-            .put("range", "${SofyLimits.fmt(l.min)}..${SofyLimits.fmt(l.max)}").apply { stored.optJSONObject(l.name)?.optString("why")?.let { put("why", it) } })
+            .put("range", "${SofyLimits.fmt(l.min)}..${SofyLimits.fmt(l.max)}").apply { stored.optJSONObject(l.name)?.optText("why")?.let { put("why", it) } })
         return JSONObject().put("score_30d", tally)
             .put("pico", JSONObject().put("notes_14d", n).put("agreement", rate?.let { Math.round(it * 100) / 100.0 } ?: JSONObject.NULL)
                 .put("deciding", SofyScore.picoReady(r, now)).put("rule", "${SofyScore.PICO_MIN}+ notas e ${Math.round(SofyScore.PICO_RATE * 100)}% em 14 dias"))

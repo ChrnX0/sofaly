@@ -8,6 +8,7 @@ import br.paulo.tvlauncher.CaixaTv
 import br.paulo.tvlauncher.ConfigLauncherActivity
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.network.HomeLan
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.panel.PainelArmazem
 import br.paulo.tvlauncher.panel.PainelWeb
 import br.paulo.tvlauncher.panel.PapeisPainel
@@ -66,7 +67,7 @@ private fun ConfigLauncherActivity.celularesNaTv() {
         val celulares = (0 until l.length()).map { l.getJSONObject(it) }
         Estilo.lista(this, getString(R.string.tvf_celulares), celulares.map { c ->
             val uso = c.optLong("uso").takeIf { it > 0 }?.let { getString(R.string.tvf_uso) + ": " + quando(it) }
-            Estilo.comInfo(c.optString("nome"), listOfNotNull(uso, getString(R.string.tvf_de_fora).takeIf { c.optBoolean("fora") }).joinToString(" · "))
+            Estilo.comInfo(c.optText("nome"), listOfNotNull(uso, getString(R.string.tvf_de_fora).takeIf { c.optBoolean("fora") }).joinToString(" · "))
         }, aoVoltar = { acessosNaTv() }) { i ->
             confirmarRevogar(R.string.tvf_revogar_celular, R.string.tvf_revogar_celular_det, { celularesNaTv() }) {
                 foraDaTela({ PainelWeb.revogarAcesso(celulares[i].getString("id"), ORIGEM) }) { celularesNaTv() }

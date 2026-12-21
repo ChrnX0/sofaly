@@ -12,6 +12,7 @@ import br.paulo.tvlauncher.ComunidadeApps
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.Rotinas
 import br.paulo.tvlauncher.family.Diario
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.player.OnDemandTv
 import br.paulo.tvlauncher.network.HistoricoRede
 import org.json.JSONObject
@@ -169,7 +170,7 @@ object ObserverTv {
         for (f in change.appeared) {
             // Pico em sombra (fase 2): a nota de "vale avisar?" vai ao registro; quem decide ainda é a regra (severidade ≥ WARNING).
             val vezes = ObserverCore.readLog(log, agora).let { a ->
-                (0 until a.length()).count { i -> a.getJSONObject(i).let { it.optString("event") == "appeared" && it.optString("kind") == f.kind.name && ClockAge.of(it.optLong("at"), agora) < 86_400_000L } }
+                (0 until a.length()).count { i -> a.getJSONObject(i).let { it.optText("event") == "appeared" && it.optText("kind") == f.kind.name && ClockAge.of(it.optLong("at"), agora) < 86_400_000L } }
             }
             val x = ObserverCore.tellingFeatures(f, snap, base, hw, hd, use, 0.0, vezes)
             val nota = pico.score(ObserverPico.Task.WORTH_TELLING, x)

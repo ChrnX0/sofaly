@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.panel.PainelWeb.Resposta
 import br.paulo.tvlauncher.mcp.ChaveAcesso
 import org.json.JSONArray
@@ -21,11 +22,11 @@ internal fun PainelWeb.cadastrarChave(req: Requisicao, token: String?, host: Str
     if (!chaveDisponivel(host)) return erro(403, "a digital só funciona pelo endereço do Tailscale (https)")
     if (!sessoes.elevada(token)) return precisaPin()
     val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-    val desafio = o.optString("desafio")
+    val desafio = o.optText("desafio")
     if (!desafiosChave.usar(desafio)) return erro(403, "o pedido venceu: tente de novo")
     val nova = try {
-        ChaveAcesso.cadastrar(o.optString("id"), o.optString("chavePublica"), o.optInt("alg"), o.optString("authData"),
-            o.optString("clientData"), desafio, ChaveAcesso.rpId(host!!), ChaveAcesso.origem(host), o.optString("nome"), System.currentTimeMillis())
+        ChaveAcesso.cadastrar(o.optText("id"), o.optText("chavePublica"), o.optInt("alg"), o.optText("authData"),
+            o.optText("clientData"), desafio, ChaveAcesso.rpId(host!!), ChaveAcesso.origem(host), o.optText("nome"), System.currentTimeMillis())
     } catch (e: ChaveAcesso.Recusa) {
         PainelArmazem.registrar(app, ip, "cadastrar digital", "recusado: ${e.message}")
         return erro(400, "o celular mandou uma chave que a TV não aceita (${e.message})")
@@ -39,7 +40,7 @@ internal fun PainelWeb.cadastrarChave(req: Requisicao, token: String?, host: Str
 
 internal fun PainelWeb.apagarChave(req: Requisicao, token: String?, ip: String): Resposta {
     if (!sessoes.elevada(token)) return precisaPin()
-    val id = corpoJson(req)?.optString("id").orEmpty()
+    val id = corpoJson(req)?.optText("id").orEmpty()
     val lista = PainelArmazem.chaves(app)
     val sai = lista.firstOrNull { it.id == id } ?: return erro(404, "essa digital não existe")
     PainelArmazem.gravarChaves(app, lista - sai)
@@ -52,13 +53,13 @@ internal fun PainelWeb.entrarComChave(req: Requisicao, host: String?, ip: String
     if (!ligado() || !PainelArmazem.podeLigar(app)) return erro(503, "painel desligado")
     if (!chaveDisponivel(host)) return erro(403, "a digital só funciona pelo endereço do Tailscale (https)")
     val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-    val desafio = o.optString("desafio")
+    val desafio = o.optText("desafio")
     if (!desafiosChave.usar(desafio)) return erro(403, "o pedido venceu: tente de novo")
     val lista = PainelArmazem.chaves(app)
-    val chave = lista.firstOrNull { it.id == o.optString("id") }
+    val chave = lista.firstOrNull { it.id == o.optText("id") }
         ?: return erro(403, "esta digital não está cadastrada nesta TV: entre com o PIN e cadastre de novo")
     val contador = try {
-        ChaveAcesso.conferirEntrada(chave, o.optString("authData"), o.optString("clientData"), o.optString("assinatura"), desafio, ChaveAcesso.rpId(host!!), ChaveAcesso.origem(host))
+        ChaveAcesso.conferirEntrada(chave, o.optText("authData"), o.optText("clientData"), o.optText("assinatura"), desafio, ChaveAcesso.rpId(host!!), ChaveAcesso.origem(host))
     } catch (e: ChaveAcesso.Recusa) {
         PainelArmazem.registrar(app, ip, "entrar com a digital \"${chave.nome}\"", "recusado: ${e.message}")
         return erro(403, "a digital não confere: entre com o PIN")

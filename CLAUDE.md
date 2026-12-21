@@ -269,3 +269,5 @@ which references shaped the result.
   ones hidden by a NO_HIDE_DESCENDANTS ancestor or under a GONE one, and a non-important ViewGroup hands its notice to
   the nearest important ancestor. No `accessibilityLiveRegion` on a container with ticking children (announce real
   changes once instead); decorative/hidden subtrees go through `ReaderQuiet` (`:ui`). Ceilings: `HomeEventosLeitorTest` (-Ptelas).
+Text from JSON is read with `optText` (`core/src/shared/kotlin/br/paulo/tvlauncher/JsonText.kt`, compiled into `:core` and `:celular`), never
+`optString`: Android's returns the string "null" for a JSON null (`JsonTextGateTest`, 21/12/2026).

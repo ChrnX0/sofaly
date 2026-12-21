@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.alarm
 
+import br.paulo.tvlauncher.optText
 import org.json.JSONObject
 
 /**
@@ -30,7 +31,7 @@ object Feriados {
     /** A linha do [pais] (ISO 3166 de 2 letras) no JSON da tabela, ou null. */
     fun linhaDoPais(json: String, pais: String?): String? {
         val p = pais?.uppercase()?.takeIf { it.length == 2 && it.all { c -> c in 'A'..'Z' } } ?: return null
-        return runCatching { JSONObject(json).optString(p).ifEmpty { null } }.getOrNull()
+        return runCatching { JSONObject(json).optText(p).ifEmpty { null } }.getOrNull()
     }
 
     /**

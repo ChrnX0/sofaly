@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.observer
 
 import br.paulo.tvlauncher.ClockAge
+import br.paulo.tvlauncher.optText
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -65,7 +66,7 @@ object ObserverTrial {
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
             val b = o.optJSONObject("before") ?: JSONObject()
-            Trial(o.optString("pkg").takeIf { it.isNotEmpty() } ?: return@mapNotNull null, o.optLong("at"),
+            Trial(o.optText("pkg").takeIf { it.isNotEmpty() } ?: return@mapNotNull null, o.optLong("at"),
                 Check.entries.filter { b.has(it.name) }.associateWith { b.getBoolean(it.name) })
         }
     }

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.listen
 
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.takeSafe
 import android.content.Context
 import android.util.Base64
@@ -51,7 +52,7 @@ object TranscricaoNuvem {
         val a = JSONObject(json ?: return emptyList()).optJSONArray("segments") ?: return emptyList()
         (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val t = Transcricao.texto(o, "text").trim().takeIf { it.isNotEmpty() } ?: return@mapNotNull null
+            val t = o.optText("text").trim().takeIf { it.isNotEmpty() } ?: return@mapNotNull null
             // sem "start"/"end" (NaN) o trecho cairia no começo do pedaço: melhor descartar do que mostrar na hora errada
             val ini = o.optDouble("start", Double.NaN); val fim = o.optDouble("end", Double.NaN)
             if (!ini.isFinite() || !fim.isFinite() || fim < ini) return@mapNotNull null
@@ -79,7 +80,7 @@ object TranscricaoNuvem {
                 if (ini.isFinite() && fim.isFinite()) (ini * 1000).toLong()..(fim * 1000).toLong() else null } }
                 .filter { it.last > it.first }
         }.orEmpty()
-        Transcricao.texto(o, "summary").trim() to ads
+        o.optText("summary").trim() to ads
     }.getOrNull()
 
     /** A propaganda em que [posMs] está e que ainda não foi pulada, ou null. */

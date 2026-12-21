@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.panel
 
 import android.content.Context
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.player.AddonsProtocolo
 import br.paulo.tvlauncher.player.AddonsTv
@@ -55,7 +56,7 @@ object PainelAddons {
             get && rota == "" -> ok(estado(app))
             post && rota == "/instalar" -> {
                 if (!elevada) return pin()
-                val url = corpo?.optString("url").orEmpty()
+                val url = corpo?.optText("url").orEmpty()
                 if (corpo?.optBoolean("aceite") == true) AddonsTv.aceitar(app)
                 when (val r = AddonsTv.instalar(app, url)) {
                     is AddonsTv.Resultado.Ok -> {
@@ -70,7 +71,7 @@ object PainelAddons {
             }
             post && rota == "/remover" -> {
                 if (!elevada) return pin()
-                val base = corpo?.optString("base").orEmpty()
+                val base = corpo?.optText("base").orEmpty()
                 val a = AddonsTv.instalados(app).firstOrNull { it.base == base } ?: return erro(404, "addon não instalado", "INVALIDO")
                 AddonsTv.remover(app, base)
                 PainelArmazem.registrar(app, ip, "addon removido", "ok")

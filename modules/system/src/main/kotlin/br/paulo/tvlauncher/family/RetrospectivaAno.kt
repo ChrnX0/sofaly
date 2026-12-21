@@ -3,6 +3,7 @@ package br.paulo.tvlauncher.family
 import android.app.usage.UsageStatsManager
 import android.content.Context
 import android.util.Log
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.settings.Extras
@@ -72,8 +73,8 @@ object RetrospectivaAno {
 
     private fun deJson(t: String?): Pair<Ano, Long>? = runCatching {
         val o = JSONObject(t ?: return null)
-        val apps = o.optJSONArray("apps")?.let { a -> (0 until a.length()).map { a.optString(it) } }.orEmpty()
-        Ano(o.getInt("ano"), o.optLong("min"), apps, if (o.isNull("canal")) null else o.optString("canal"), o.optLong("minCanal")) to o.optLong("em")
+        val apps = o.optJSONArray("apps")?.let { a -> (0 until a.length()).map { a.optText(it) } }.orEmpty()
+        Ano(o.getInt("ano"), o.optLong("min"), apps, if (o.isNull("canal")) null else o.optText("canal"), o.optLong("minCanal")) to o.optLong("em")
     }.getOrNull()
 
     // ---------------------------------------------------------------- na TV

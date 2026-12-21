@@ -87,13 +87,14 @@ object BrowserRules {
     /** Tamanho da letra em %: a versão de TV já é feita para ver de longe (100); as demais páginas ganham letra maior. */
     fun textZoomFor(url: String): Int = if (userAgentFor(url) != null) 100 else TEXT_ZOOM
 
-    private fun authorityOf(u: String): String {
+    /** O trecho "usuario@host:porta", cortado como o Chromium corta (também em "\\"). Um só para o navegador inteiro. */
+    internal fun authorityOf(u: String): String {
         val depois = u.substringAfter("://", "")
         val fim = depois.indexOfFirst { it == '/' || it == '\\' || it == '?' || it == '#' }
         return if (fim < 0) depois else depois.substring(0, fim)
     }
 
-    private fun siteHost(u: String): String =
+    internal fun siteHost(u: String): String =
         authorityOf(u).substringAfterLast('@').substringBefore(':').lowercase()
 
     private val TV_HOSTS_YOUTUBE = setOf("youtube.com", "www.youtube.com", "m.youtube.com")
