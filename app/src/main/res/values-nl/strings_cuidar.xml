@@ -37,7 +37,7 @@
     <string name="cuidar_tecla_voltar">TERUG</string>
     <string name="cuidar_tecla_ok">OK</string>
     <string name="cuidar_sec_lembretes">Herinneringen</string>
-    <string name="cuidar_sem_lembretes">Geen herinneringen. Schrijf ze op de telefoon (regel hieronder).</string>
+    <string name="cuidar_sem_lembretes">Geen herinneringen.</string>
     <string name="cuidar_lembrete_celular">Herinneringen op de telefoon schrijven</string>
     <string name="cuidar_lembrete_celular_det">Opent het paneel direct op Zorgen op afstand</string>
     <string name="cuidar_prazo">Tijd om te bevestigen</string>

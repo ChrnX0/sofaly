@@ -50,8 +50,8 @@ object SofyNorms {
     /** Guarda o dia (substitui se já havia) e mantém só os [KEEP_DAYS] mais novos. */
     fun record(b: Book, d: Day): Book = b.copy(days = (b.days.filter { it.day != d.day } + d).sortedBy { it.day }.takeLast(KEEP_DAYS))
 
-    /** Compara [today] com a história anterior a ele. Não muda o livro: use [settle] depois. */
-    fun check(b: Book, today: Day): List<Finding> {
+    /** Compara [today] com a história anterior a ele. Com [afterUpdate] (dia de atualização), ignora PAIR_BROKEN mas mantém SPIKE/SILENT/OUT_OF_RANGE. Não muda o livro: use [settle] depois. */
+    fun check(b: Book, today: Day, afterUpdate: Boolean = false): List<Finding> {
         val past = b.days.filter { it.day < today.day }.takeLast(KEEP_DAYS)
         if (past.size < MIN_DAYS) return emptyList()
         val out = ArrayList<Finding>()
@@ -77,8 +77,14 @@ object SofyNorms {
                 if (abs(x - med) > tol) out += Finding(Kind.OUT_OF_RANGE, k, "${fmt(x)}; o normal é ${fmt(med)} ± ${fmt(tol)}")
             }
         }
-        out += pairs(past, today)
+        if (!afterUpdate) out += pairs(past, today)
         return out.filter { f -> b.accepted[f.id]?.let { today.day - it >= ACCEPT_DAYS } != false }
+    }
+
+    /** Dias afetados quando o barramento perdeu linhas entre [seenDay] e [firstEventDay] (limitado a [KEEP_DAYS]). */
+    fun droppedDays(seenDay: Int, firstEventDay: Int): IntRange {
+        if (firstEventDay < seenDay) return firstEventDay..firstEventDay
+        return maxOf(seenDay, firstEventDay - KEEP_DAYS + 1)..firstEventDay
     }
 
     /** A => B: em todo dia (pelo menos [MIN_DAYS]) em que A aconteceu, B também. Só contagens, as mais frequentes. */

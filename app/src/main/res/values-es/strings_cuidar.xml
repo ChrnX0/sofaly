@@ -37,7 +37,7 @@
     <string name="cuidar_tecla_voltar">ATRÁS</string>
     <string name="cuidar_tecla_ok">OK</string>
     <string name="cuidar_sec_lembretes">Recordatorios</string>
-    <string name="cuidar_sem_lembretes">No hay recordatorios. Escríbelos en el móvil (fila de abajo).</string>
+    <string name="cuidar_sem_lembretes">No hay recordatorios.</string>
     <string name="cuidar_lembrete_celular">Escribir recordatorios en el móvil</string>
     <string name="cuidar_lembrete_celular_det">Abre el panel ya en Cuidar a distancia</string>
     <string name="cuidar_prazo">Tiempo para confirmar</string>

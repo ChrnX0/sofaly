@@ -128,6 +128,7 @@ object ConfigGroups {
         "cl_end_clima" to Grupo.ROTINA,
         "rc_titulo" to Grupo.ROTINA,
         "tp_cfg" to Grupo.ROTINA,
+        "tvl_titulo" to Grupo.ROTINA,
         "tvm_mural_titulo" to Grupo.ROTINA,
         "tvr_presenca" to Grupo.ROTINA,
         "tvr_simples" to Grupo.TELA_INICIAL,

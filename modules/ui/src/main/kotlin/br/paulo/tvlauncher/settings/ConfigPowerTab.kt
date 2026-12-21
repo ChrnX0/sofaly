@@ -219,6 +219,8 @@ internal fun ConfigLauncherActivity.abaEnergia(c: LinearLayout) {
     contarMidias()
     // Mural na TV (15/12/2026, "TV primeiro, celular dentro"): abre a lista aqui; o QR do painel virou botão dentro.
     c.addView(linha(getString(R.string.tvm_mural_titulo), getString(R.string.qrd_mural_det), seta = true) { muralNaTv() }, lp())
+    // Aniversários, contagens, lembretes da casa, serviços e moedas (21/12/2026): só existiam no painel; agora aqui também.
+    c.addView(linha(getString(R.string.tvl_titulo), getString(R.string.tvl_titulo_det), seta = true) { listasDaCasaNaTv() }, lp())
     // Calibração da imagem voltou para Extras › Ferramentas (11/12/2026, vieses fase 2): é ferramenta de uma vez só; quem
     // procura acha pela busca ("brilho", "cor": elv_aj_kw_imagem) e pela porta de Extras em Sistema.
     extrasDaAba(c, ExtrasAbas.Aba.ENERGIA)

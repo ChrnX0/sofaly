@@ -45,8 +45,18 @@ class AppsEscolhaActivity : Activity() {
     private lateinit var coluna: LinearLayout
     private var modo = MODO_OCULTOS
     private val linhas = mutableListOf<Pair<TextView, () -> String>>()
+    private var ajustarCelular: android.view.View? = null
     @Volatile private var hospede: MutableSet<String> = HashSet()   // MODO_HOSPEDE: lido uma vez fora da tela
     @Volatile private var simples: List<String> = emptyList()   // MODO_SIMPLES: os escolhidos, na ordem dos cartões
+
+    override fun onResume() {
+        super.onResume()
+        if (window?.decorView?.findFocus() == null) focarPrimeiro()
+    }
+
+    private fun focarPrimeiro() {
+        (linhas.firstOrNull()?.first ?: ajustarCelular)?.requestFocus()
+    }
 
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
@@ -128,6 +138,8 @@ class AppsEscolhaActivity : Activity() {
 
     private fun montar(apps: List<Pair<String, String>>) {
         coluna.removeAllViews()
+        linhas.clear()
+        ajustarCelular = null
         // Ocultos primeiro: quem abre esta tela quase sempre quer achar um que sumiu.
         val ordem = if (modo == MODO_OCULTOS || modo == MODO_JOGOS || modo == MODO_DELEGAR) apps.sortedByDescending { marcado(it.first) } else apps
         for ((pacote, nome) in ordem) {
@@ -154,7 +166,11 @@ class AppsEscolhaActivity : Activity() {
         }
         if (apps.isEmpty()) coluna.addView(Estilo.texto(this, Estilo.Papel.LEGENDA, getString(R.string.oc_nenhum)))
         // Também pelo celular (TV primeiro, celular dentro; Paulo 15/12/2026): o painel abre nos apps escondidos, então só neste modo.
-        if (modo == MODO_OCULTOS) coluna.addView(AjustarNoCelular.linha(this, DestinoPainel.APPS_ESCOLHA, getString(R.string.oc_titulo)), LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(16) })
-        linhas.firstOrNull()?.first?.requestFocus()
+        if (modo == MODO_OCULTOS) {
+            ajustarCelular = AjustarNoCelular.linha(this, DestinoPainel.APPS_ESCOLHA, getString(R.string.oc_titulo)).also {
+                coluna.addView(it, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(16) })
+            }
+        }
+        focarPrimeiro()
     }
 }

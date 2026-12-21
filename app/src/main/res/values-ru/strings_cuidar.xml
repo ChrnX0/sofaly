@@ -37,7 +37,7 @@
     <string name="cuidar_tecla_voltar">НАЗАД</string>
     <string name="cuidar_tecla_ok">OK</string>
     <string name="cuidar_sec_lembretes">Напоминания</string>
-    <string name="cuidar_sem_lembretes">Напоминаний нет. Напишите их на телефоне (строка ниже).</string>
+    <string name="cuidar_sem_lembretes">Напоминаний нет.</string>
     <string name="cuidar_lembrete_celular">Написать напоминания на телефоне</string>
     <string name="cuidar_lembrete_celular_det">Открывает панель сразу на «Заботе на расстоянии»</string>
     <string name="cuidar_prazo">Время на подтверждение</string>

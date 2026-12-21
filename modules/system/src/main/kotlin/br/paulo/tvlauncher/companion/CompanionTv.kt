@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.companion
 
+import br.paulo.tvlauncher.logFailure
 import android.content.Context
 import br.paulo.tvlauncher.AppIdentity
 import android.content.Intent
@@ -59,7 +60,7 @@ object CompanionTv {
 
     /** A medida de imagem desta TV (o que o painel e a Sofy leem). Vazio quando ela nunca foi calibrada. */
     fun picture(ctx: Context, key: String = displayKey(ctx)): JSONObject =
-        runCatching { JSONObject(prefs(ctx).getString("picture.$key", null) ?: "{}") }.getOrDefault(JSONObject())
+        runCatching { JSONObject(prefs(ctx).getString("picture.$key", null) ?: "{}") }.logFailure("TvLauncher.Companion", "picture").getOrDefault(JSONObject())
 
     /** Grava uma parte da medida ([part] = overscan, black, white, color) e avisa a Sofy. */
     @Synchronized fun savePicture(ctx: Context, part: String, r: PictureMath.Result, at: Long = System.currentTimeMillis()) {

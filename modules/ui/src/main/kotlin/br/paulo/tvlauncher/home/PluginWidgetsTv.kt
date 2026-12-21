@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.logFailure
 import android.app.Activity
 import android.appwidget.AppWidgetHost
 import android.appwidget.AppWidgetHostView
@@ -58,7 +59,7 @@ object PluginWidgetsTv {
         AppWidgetManager.getInstance(ctx).installedProviders
             .filter { it.provider.packageName != ctx.packageName }
             .sortedBy { nome(ctx, it).lowercase() }
-    }.getOrDefault(emptyList())
+    }.logFailure("TvLauncher.Widgets", "lista").getOrDefault(emptyList())
 
     fun info(ctx: Context, id: Int): AppWidgetProviderInfo? = runCatching { AppWidgetManager.getInstance(ctx).getAppWidgetInfo(id) }.getOrNull()
 
@@ -94,7 +95,7 @@ object PluginWidgetsTv {
         val awm = AppWidgetManager.getInstance(ctx)
         val h = host(ctx)
         val id = runCatching { h.allocateAppWidgetId() }.getOrElse { return Resultado.FALHOU to -1 }
-        fun ligar() = runCatching { awm.bindAppWidgetIdIfAllowed(id, info.provider) }.getOrDefault(false)
+        fun ligar() = runCatching { awm.bindAppWidgetIdIfAllowed(id, info.provider) }.logFailure("TvLauncher.Widgets", "ligar").getOrDefault(false)
         var ok = ligar()
         if (!ok) {
             // Sem a tela de consentimento: o shell (uid 2000 tem MODIFY_APPWIDGET_BIND_PERMISSIONS) libera o launcher.
@@ -125,7 +126,7 @@ object PluginWidgetsTv {
 
     /** Abre a tela de ajustes do widget (resultado no onActivityResult de [act] com [pedido]). false = não abriu. */
     fun abrirAjuste(act: Activity, id: Int, pedido: Int): Boolean =
-        runCatching { host(act).startAppWidgetConfigureActivityForResult(act, id, 0, pedido, null); true }.getOrDefault(false)
+        runCatching { host(act).startAppWidgetConfigureActivityForResult(act, id, 0, pedido, null); true }.logFailure("TvLauncher.Widgets", "configurar").getOrDefault(false)
 
     /** Tira o widget da HOME e devolve o id ao sistema. */
     fun remover(ctx: Context, id: Int) {

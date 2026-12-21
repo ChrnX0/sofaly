@@ -35,7 +35,7 @@ internal fun ConfigLauncherActivity.ehAncestral(pai: View, filho: View): Boolean
 
 internal fun ConfigLauncherActivity.entrarNoConteudo() {
     ui.removeCallbacks(trocarAba)
-    if (modoGrupos) { ui.removeCallbacks(trocarGrupo); if (grupoMontado != grupoAtual || abaMontada == BUSCA) mostrarGrupo(grupoAtual) }
+    if (modoGrupos) { ui.removeCallbacks(trocarGrupo); if (grupoMontado != grupoAtual || abaMontada == BUSCA) mostrarGrupo(grupoAtual); esquecerGrupos() }
     else if (abaMontada != abaAtual) mostrarAba(abaAtual)
     primeiroFocavel(conteudo)?.requestFocus()
 }

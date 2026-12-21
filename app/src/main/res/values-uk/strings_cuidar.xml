@@ -37,7 +37,7 @@
     <string name="cuidar_tecla_voltar">НАЗАД</string>
     <string name="cuidar_tecla_ok">OK</string>
     <string name="cuidar_sec_lembretes">Нагадування</string>
-    <string name="cuidar_sem_lembretes">Нагадувань немає. Напишіть їх на телефоні (рядок нижче).</string>
+    <string name="cuidar_sem_lembretes">Нагадувань немає.</string>
     <string name="cuidar_lembrete_celular">Писати нагадування на телефоні</string>
     <string name="cuidar_lembrete_celular_det">Відкриває панель одразу на Турботі на відстані</string>
     <string name="cuidar_prazo">Час на підтвердження</string>

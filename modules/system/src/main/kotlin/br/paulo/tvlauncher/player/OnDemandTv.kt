@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.logFailure
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -85,7 +86,7 @@ object OnDemandTv {
         val launch = pm.getLeanbackLaunchIntentForPackage(pkg) ?: pm.getLaunchIntentForPackage(pkg)
         val icone = runCatching { launch?.let { Images.systemIcon("player/OnDemandTv", pm, it) } ?: Images.systemIcon("player/OnDemandTv", pm, ai) }.getOrNull()
         if (icone != null) IconCache.save(app, ICONS, pkg, icone)
-        val antes = runCatching { ObserverStore.onBeforeFreeze(app) }.getOrNull()
+        val antes = runCatching { ObserverStore.onBeforeFreeze(app) }.logFailure("TvLauncher.SobDemanda", "baseline").getOrNull()
         if (!TvOwner.hide(app, pkg, true) || !TvOwner.isHidden(app, pkg)) return "o Android não deixou congelar"
         save(app, OnDemand.put(entries(app), OnDemand.Entry(pkg, nome)))
         if (antes != null) runCatching { ObserverStore.onStartTrial(app, pkg, antes) }

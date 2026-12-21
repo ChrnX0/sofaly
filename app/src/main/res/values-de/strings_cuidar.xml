@@ -37,7 +37,7 @@
     <string name="cuidar_tecla_voltar">ZURÜCK</string>
     <string name="cuidar_tecla_ok">OK</string>
     <string name="cuidar_sec_lembretes">Erinnerungen</string>
-    <string name="cuidar_sem_lembretes">Keine Erinnerungen. Schreibe sie auf dem Handy (Zeile unten).</string>
+    <string name="cuidar_sem_lembretes">Keine Erinnerungen.</string>
     <string name="cuidar_lembrete_celular">Erinnerungen auf dem Handy schreiben</string>
     <string name="cuidar_lembrete_celular_det">Öffnet das Panel direkt bei „Aus der Ferne kümmern“</string>
     <string name="cuidar_prazo">Zeit zum Bestätigen</string>

@@ -417,7 +417,8 @@ class ControleActivity : Activity() {
         val lista = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         corpo.addView(Visual.texto(this, getString(R.string.cel_hoje_botao), 22f, Visual.TEXTO, negrito = true, cabecalho = true))
         // Enquanto a TV responde: uma linha de espera (a folha abre na hora, Doherty: resposta visível < 400 ms).
-        lista.addView(Visual.texto(this, "…", 17f, Visual.TEXTO_2).apply { setPadding(0, dp(12), 0, 0) })
+        // Em palavras, não "…": o leitor de tela não tem o que falar de três pontos.
+        lista.addView(Visual.texto(this, getString(R.string.cel_apps_carregando), 17f, Visual.TEXTO_2).apply { setPadding(0, dp(12), 0, 0) })
         corpo.addView(lista)
         corpo.addView(Visual.botao(this, getString(R.string.cel_enviar_fechar)) { d.dismiss() },
             LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(20) })
@@ -436,23 +437,33 @@ class ControleActivity : Activity() {
             ui.post {
                 if (isFinishing || janelaHoje !== d) return@post
                 lista.removeAllViews()
-                if (hoje == null) { lista.addView(Visual.texto(this, getString(R.string.cel_ctrl_sem_tv), 17f, Visual.TEXTO_2)); return@post }
+                if (hoje == null) { avisoDaFolha(lista, R.string.cel_ctrl_sem_tv); return@post }
                 preencherHoje(lista, hoje, d)
             }
         }
     }
 
+    /** Linha única da folha (sem TV, nada para hoje): entra na lista e o leitor de tela a fala, porque chegou depois. */
+    private fun avisoDaFolha(lista: LinearLayout, texto: Int) {
+        val t = Visual.texto(this, "", 17f, Visual.TEXTO_2)
+        lista.addView(t)
+        t.dizer(getString(texto))
+    }
+
     /** Ordem (Hick): o aviso de agora, o que continuar, os compromissos, e por último os apps (o mais longo). */
     private fun preencherHoje(lista: LinearLayout, hoje: TodayOnPhone, d: android.app.Dialog) {
-        if (hoje.empty) { lista.addView(Visual.texto(this, getString(R.string.cel_hoje_vazio), 17f, Visual.TEXTO_2)); return }
+        if (hoje.empty) { avisoDaFolha(lista, R.string.cel_hoje_vazio); return }
         fun titulo(res: Int) = lista.addView(Visual.texto(this, getString(res), 15f, Visual.TEXTO_2, cabecalho = true).apply {
             setPadding(0, dp(16), 0, dp(6))
         })
         hoje.notes.forEach { lista.addView(Visual.texto(this, it, 17f, Visual.TEXTO).apply { setPadding(0, dp(12), 0, 0) }) }
         fun abrivel(item: TodayOnPhone.Item) {
-            val linha = Visual.botao(this, if (item.subtitle.isEmpty()) item.title else item.title + " · " + item.subtitle, primario = false) {
+            val rotulo = if (item.subtitle.isEmpty()) item.title else item.title + " · " + item.subtitle
+            val linha = Visual.botao(this, rotulo, primario = false) {
                 abrirNaTv(item.id, d)
             }.apply { maxLines = 2; setPadding(dp(12), 0, dp(12), 0); gravity = android.view.Gravity.START or android.view.Gravity.CENTER_VERTICAL }
+            // A barra de "já visto" é só desenho: o percentual vai no nome falado da linha.
+            item.progress?.let { linha.contentDescription = TodayOnPhone.spoken(rotulo, it, java.text.NumberFormat.getPercentInstance()) }
             lista.addView(linha, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(6) })
             item.progress?.let { p ->
                 // Quanto já foi visto: barra fina sob a linha, como nos cards da HOME (#738).

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Datas e listas da casa e os seletores de data e hora na TV (21/12/2026, ConfigOnTvLists.kt). -->
+<resources>
+    <string name="tvl_titulo">House dates and lists</string>
+    <string name="tvl_titulo_det">Birthdays, countdowns, reminders, your services and currencies</string>
+    <string name="tvl_aniversarios">Birthdays (%1$d)</string>
+    <string name="tvl_contagens">Countdowns (%1$d)</string>
+    <string name="tvl_lembretes">House reminders (%1$d)</string>
+    <string name="tvl_servicos">Your services (%1$d)</string>
+    <string name="tvl_nome">What name?</string>
+    <string name="tvl_mes">Which month?</string>
+    <string name="tvl_dia">Which day?</string>
+    <string name="tvl_ano">Which year?</string>
+    <string name="tvl_ano_escrever">Enter the year</string>
+    <string name="tvl_ano_det">With the year of birth, the TV also shows the age</string>
+    <string name="tvl_sem_ano">Without the year</string>
+    <string name="tvl_dia_todo">All day</string>
+    <string name="tvl_mudar">Change</string>
+    <string name="tvl_texto">What should the TV remind you of?</string>
+    <string name="tvl_url">Service address</string>
+    <string name="tvl_invalido">Couldn\'t save. Check the text, the date or the address</string>
+    <string name="tvl_moedas_max">Up to %1$d currencies</string>
+    <string name="tvl_lembrete_novo">Write a reminder</string>
+    <string name="tvl_lembrete_novo_det">What to remember, which days and what time</string>
+</resources>

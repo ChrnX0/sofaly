@@ -19,6 +19,8 @@ object SofyNormsTv {
     private const val KEY_SEEN = "norms_seen"
     private const val KEY_PENDING = "norms_pending"
     private const val INCOMPLETE = "_incomplete"
+    private const val UPDATED = "_updated"
+    private const val KEY_VERSION = "norms_version"
     private const val KEY_LAST = "norms_last"
 
     private fun prefs(ctx: Context) = ctx.getSharedPreferences(ObserverStore.PREFS, Context.MODE_PRIVATE)
@@ -44,10 +46,28 @@ object SofyNormsTv {
         val pending = runCatching { JSONObject(p.getString(KEY_PENDING, "{}")!!) }.getOrDefault(JSONObject())
         val fresh = events.filter { it.at > seen }
         val (today, _) = dayOf(now)
-        // Primeira vez, ou linhas perdidas: o dia da linha mais velha que temos começa incompleto.
-        if (seen == 0L || (events.isNotEmpty() && events.first().at > seen)) {
-            val d = if (seen == 0L) today else dayOf(events.first().at).first
-            pending.put(d.toString(), (pending.optJSONObject(d.toString()) ?: JSONObject()).put(INCOMPLETE, 1.0))
+        // Primeira vez, ou linhas perdidas: marca incompleto todos os dias da lacuna (inclui o dia de `seen`, onde o fim do dia pode ter sumido).
+        if (seen == 0L) {
+            pending.put(today.toString(), (pending.optJSONObject(today.toString()) ?: JSONObject()).put(INCOMPLETE, 1.0))
+        } else if (events.isNotEmpty() && events.first().at > seen) {
+            for (d in SofyNorms.droppedDays(dayOf(seen).first, dayOf(events.first().at).first)) {
+                pending.put(d.toString(), (pending.optJSONObject(d.toString()) ?: JSONObject()).put(INCOMPLETE, 1.0))
+            }
+        }
+        val curVer = br.paulo.tvlauncher.BuildConfig.VERSION_CODE
+        val prevVer = p.getInt(KEY_VERSION, 0)
+        if (prevVer > 0 && prevVer != curVer) {
+            // Atualização (#2286/#1443): reinício pode separar rotinas noturnas (ex.: backup e experimento) sem ser defeito.
+            val diasUpdate = buildSet {
+                add(today)
+                if (seen > 0L) {
+                    val dSeen = dayOf(seen).first
+                    if (dSeen in (today - 1)..today) add(dSeen)
+                }
+            }
+            for (d in diasUpdate) {
+                pending.put(d.toString(), (pending.optJSONObject(d.toString()) ?: JSONObject()).put(UPDATED, 1.0))
+            }
         }
         for ((d, evs) in fresh.groupBy { dayOf(it.at).first }) {
             val o = pending.optJSONObject(d.toString()) ?: JSONObject()
@@ -63,14 +83,17 @@ object SofyNormsTv {
         for (d in done) {
             val o = pending.getJSONObject(d.toString()); pending.remove(d.toString())
             if (o.has(INCOMPLETE)) { Log.i(TAG, "dia $d incompleto; não conta"); continue }
-            val day = SofyNorms.Day(d, o.keys().asSequence().associateWith { o.getDouble(it) })
-            val f = SofyNorms.check(book, day)
+            val afterUpdate = o.has(UPDATED)
+            val values = o.keys().asSequence().filter { !it.startsWith("_") }.associateWith { o.getDouble(it) }
+            val day = SofyNorms.Day(d, values)
+            val f = SofyNorms.check(book, day, afterUpdate = afterUpdate)
             val (settled, nn) = SofyNorms.settle(book, d, f)
             book = SofyNorms.record(settled, day)
             found += f.filter { x -> nn.none { it.id == x.id } }; newNormal += nn
             Log.i(TAG, "dia $d: ${day.values.size} chaves, ${book.days.size} dias de história, ${f.size} quebras")
         }
         val e = p.edit().putString(KEY_PENDING, pending.toString())
+        if (prevVer != curVer) e.putInt(KEY_VERSION, curVer)
         if (done.isNotEmpty()) e.putString(KEY, SofyNorms.toJson(book))
             .putString(KEY_LAST, JSONArray().apply { found.forEach { put(JSONObject().put("kind", it.kind.name).put("key", it.key).put("why", it.detail)) } }.toString())
         e.apply()
@@ -85,7 +108,7 @@ object SofyNormsTv {
     /** Para o MCP/painel ("o que ela aprendeu"): dias de história e as quebras do último dia conferido. */
     /** "O que a Sofy sabe" (Brainstorm item 28): quantos dias de normal da casa ela guarda, e Esquecer. */
     fun daysKnown(ctx: Context): Int = runCatching { SofyNorms.fromJson(prefs(ctx).getString(KEY, null)).days.size }.getOrDefault(0)
-    fun forget(ctx: Context) { prefs(ctx).edit().remove(KEY).remove(KEY_SEEN).remove(KEY_PENDING).remove(KEY_LAST).apply() }
+    fun forget(ctx: Context) { prefs(ctx).edit().remove(KEY).remove(KEY_SEEN).remove(KEY_PENDING).remove(KEY_VERSION).remove(KEY_LAST).apply() }
 
     fun json(ctx: Context): JSONObject {
         val p = prefs(ctx)
