@@ -37,7 +37,7 @@ object SofyRulesTv {
     fun forget(ctx: Context) { prefs(ctx).edit().remove(KEY).apply() }
 
     /** Rede: chamar fora da tela (já roda no Fundo da conferência). */
-    fun onScreen(ctx: Context, screen: String, texts: List<String>) {
+    fun onScreen(ctx: Context, screen: String, texts: List<String>, readAt: Long) {
         val app = ctx.applicationContext
         var rules = rules(app)
         val (after, broken) = SofyRules.evaluate(rules, screen, texts)
@@ -56,7 +56,9 @@ object SofyRulesTv {
             // Só o que é do app sai (04/12/2026): títulos da agenda, nomes de pessoas e de contatos viram "${SofyPrivacy.MASK}" antes do provedor.
             val seen = SofyPrivacy.mask(texts, vocabulary(app))
             val answer = SofyAi.ask(app, SofyRules.SYSTEM, SofyRules.prompt(screen, seen, rules,
-                java.text.SimpleDateFormat("HH:mm", java.util.Locale.ROOT).format(java.util.Date())))
+                // A hora de quando a tela foi LIDA, não a de agora (#2248): se o minuto vira entre a leitura e o pedido, a IA
+                // via o relógio da própria tela "um minuto atrasado" e abria caso de tela quebrada.
+                SofyRules.clockAt(readAt)))
             val review = SofyRules.parse(answer, screen, seen, rules, System.currentTimeMillis())
             for (d in review.defects) {
                 Log.w(TAG, "IA em $screen: $d")

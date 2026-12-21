@@ -307,7 +307,7 @@ open class ControleShizukuReceiver : BroadcastReceiver() {
             // lança a exceção numa thread de verdade: o processo do launcher CAI (como um crash real) e o sistema o
             // sobe de novo, igual ao REINICIAR. Serve para provar que o tratador grava antes do Android fechar o app.
             TESTE_ERRO -> {
-                val erro = IllegalStateException("teste do registro de erros (adb)")
+                val erro = IllegalStateException(RegistroErros.MENSAGEM_TESTE)
                 if (intent.getBooleanExtra("derrubar", false)) {
                     resultData = "derrubando pid=${android.os.Process.myPid()}"
                     Fundo.rodar("teste-erro") { throw erro }

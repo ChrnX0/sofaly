@@ -31,6 +31,7 @@ object SofyNorms {
     const val MAX_PAIR_KEYS = 40
     /** Chaves de contagem (zero quando não aparecem no dia). As outras são medidas (ausente = não medido). */
     const val COUNT = "count."
+    private const val OWN = "${COUNT}sofy."
 
     enum class Kind { SPIKE, SILENT, OUT_OF_RANGE, PAIR_BROKEN }
     data class Day(val day: Int, val values: Map<String, Double>)
@@ -69,7 +70,8 @@ object SofyNorms {
                 // Os dias antes do silêncio atual (zeros no fim já são o mesmo silêncio, contado dia a dia).
                 val zeros = hist.takeLastWhile { it == 0.0 }.size
                 val before = hist.dropLast(zeros).takeLast(MIN_DAYS)
-                if (x == 0.0 && before.size == MIN_DAYS && before.all { it >= 1.0 } && median(before) >= 2.0)
+                // Falha que parou não é peça parada: é o conserto (#1443, "audio_route.fail: nenhuma vez hoje" abria caso).
+                if (!k.endsWith(".fail") && x == 0.0 && before.size == MIN_DAYS && before.all { it >= 1.0 } && median(before) >= 2.0)
                     out += Finding(Kind.SILENT, k, "nenhuma vez hoje" + (if (zeros > 0) " (${zeros + 1}º dia seguido)" else "") +
                         "; acontecia todo dia (normal ${fmt(median(before))})")
             } else {
@@ -89,7 +91,11 @@ object SofyNorms {
 
     /** A => B: em todo dia (pelo menos [MIN_DAYS]) em que A aconteceu, B também. Só contagens, as mais frequentes. */
     private fun pairs(past: List<Day>, today: Day): List<Finding> {
-        fun present(d: Day) = d.values.filter { isCount(it.key) && it.value > 0 }.keys
+        // Fora dos pares o que a própria Sofy anota (achou, consertou, avisou, experimentou): são reações ao que houve no
+        // dia, não peças que dependem umas das outras. Cada caso aberto gerava eventos dela, que viravam outro par quebrado
+        // (#2286: backup noturno "sem" o experimento, dois alarmes independentes).
+        fun paired(k: String) = isCount(k) && !k.startsWith(OWN)
+        fun present(d: Day) = d.values.filter { paired(it.key) && it.value > 0 }.keys
         val freq = past.flatMap { present(it) }.groupingBy { it }.eachCount().filterValues { it >= MIN_DAYS }
         val top = freq.entries.sortedByDescending { it.value }.take(MAX_PAIR_KEYS).map { it.key }.toSet()
         val now = present(today)
@@ -97,7 +103,7 @@ object SofyNorms {
         // B que vinha TODO dia já é assunto do SILENT; aqui só o que depende de A. Um achado por B (o primeiro A).
         val always = top.filter { k -> past.all { k in present(it) } }.toSet()
         for (bk in top) {
-            if (bk in now || bk in always) continue
+            if (bk in now || bk in always || bk.endsWith(".fail")) continue   // falha que não veio não é defeito
             val a = top.firstOrNull { a -> a != bk && a in now && past.filter { a in present(it) }.all { bk in present(it) } } ?: continue
             val n = past.count { a in present(it) }
             out += Finding(Kind.PAIR_BROKEN, "$a=>$bk", "$a aconteceu sem $bk; nos $n dias anteriores com $a, $bk veio junto")

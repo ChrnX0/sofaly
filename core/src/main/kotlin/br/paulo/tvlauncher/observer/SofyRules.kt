@@ -55,6 +55,10 @@ object SofyRules {
         "titles): it is not on the TV, never report it as a missing glyph, icon or text, and never write a rule about it. " +
         "No other text."
 
+    /** A hora (HH:mm) que vai à IA como "Clock now"; 0 = sem hora. */
+    fun clockAt(ms: Long): String =
+        if (ms <= 0) "" else java.text.SimpleDateFormat("HH:mm", java.util.Locale.ROOT).format(java.util.Date(ms))
+
     fun prompt(screen: String, texts: List<String>, rules: List<Rule>, clock: String = ""): String = buildString {
         append("Screen: ").append(screen).append('\n')
         // A hora da ilha vai junto (#845, 01/12/2026): sem ela a IA leu "01 : 34" no despertador como contagem regressiva
