@@ -15,4 +15,5 @@
     <string name="ds_lento_texto">منذ الإصدار %1$d، تستغرق اللحظات البطيئة على الشاشة %2$d مللي ثانية، وكانت %3$d (+%4$d%%).</string>
     <string name="cert_vence_titulo">شهادة اللوحة تنتهي قريبًا</string>
     <string name="cert_vence_texto">تنتهي شهادة أمان لوحة التلفاز خلال %1$d يومًا. جدّدها من اللوحة (الوصول عن بُعد) وثبّتها من جديد على أجهزتك.</string>
+    <string name="av_teste_texto">تصل إشعارات التلفاز إلى هنا.</string>
 </resources>

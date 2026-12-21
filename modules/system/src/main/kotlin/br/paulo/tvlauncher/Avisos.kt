@@ -5,6 +5,7 @@ import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.Log
 import br.paulo.tvlauncher.panel.WebPush
+import br.paulo.tvlauncher.resources.R
 import java.security.KeyPairGenerator
 import java.security.KeyStore
 import java.security.PrivateKey
@@ -238,7 +239,7 @@ object Avisos {
     fun testar(ctx: Context): String {
         val l = inscricoes(ctx)
         if (l.isEmpty()) return "nenhum aparelho inscrito"
-        val r = l.map { enviarUm(ctx.applicationContext, it, Tipo.LEMBRETE, "Teste", "Os avisos da TV chegam aqui.") }
+        val r = l.map { enviarUm(ctx.applicationContext, it, Tipo.LEMBRETE, txt(R.string.cuidar_push_teste_titulo), txt(R.string.av_teste_texto)) }
         return "${r.count { it in 200..299 }} de ${l.size} aceitos"
     }
 }

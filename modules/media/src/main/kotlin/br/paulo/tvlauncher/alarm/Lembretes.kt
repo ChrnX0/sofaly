@@ -135,6 +135,13 @@ object Lembretes {
     fun proximoAviso(lista: List<Lembrete>, agora: Long): Long? =
         lista.filter { !it.avisado && it.fim > agora }.minOfOrNull { maxOf(it.momento, agora + 1_000L) }
 
+    /**
+     * Dos devidos, os que a TV manda ao celular: todos, menos "troque sozinho" (é ação da TV) e os que o servidor já
+     * cobre. Antes ia só o primeiro, e com a TV apagada o segundo jogo do mesmo horário não chegava a ninguém.
+     */
+    fun paraOCelular(devidos: List<Lembrete>, coberto: (String) -> Boolean): List<Lembrete> =
+        devidos.filter { !it.trocar && !coberto(it.chave) }.sortedBy { it.inicio }
+
     fun marcarAvisados(lista: List<Lembrete>, chaves: Set<String>): List<Lembrete> =
         lista.map { if (it.chave in chaves) it.copy(avisado = true) else it }
 
