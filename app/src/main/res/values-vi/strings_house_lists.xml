@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvl_titulo">Ngày và danh sách của nhà</string>
+    <string name="tvl_titulo_det">Sinh nhật, đếm ngược, nhắc nhở, dịch vụ của bạn và tiền tệ</string>
+    <string name="tvl_aniversarios">Sinh nhật (%1$d)</string>
+    <string name="tvl_contagens">Đếm ngược (%1$d)</string>
+    <string name="tvl_lembretes">Nhắc nhở trong nhà (%1$d)</string>
+    <string name="tvl_servicos">Dịch vụ của bạn (%1$d)</string>
+    <string name="tvl_nome">Tên là gì?</string>
+    <string name="tvl_mes">Tháng nào?</string>
+    <string name="tvl_dia">Ngày nào?</string>
+    <string name="tvl_ano">Năm nào?</string>
+    <string name="tvl_ano_escrever">Nhập năm</string>
+    <string name="tvl_ano_det">Có năm sinh, TV sẽ hiện cả tuổi</string>
+    <string name="tvl_sem_ano">Không có năm</string>
+    <string name="tvl_dia_todo">Cả ngày</string>
+    <string name="tvl_mudar">Thay đổi</string>
+    <string name="tvl_texto">TV cần nhắc điều gì?</string>
+    <string name="tvl_url">Địa chỉ dịch vụ</string>
+    <string name="tvl_invalido">Không lưu được. Hãy kiểm tra nội dung, ngày hoặc địa chỉ</string>
+    <string name="tvl_moedas_max">Tối đa %1$d loại tiền</string>
+    <string name="tvl_lembrete_novo">Viết nhắc nhở</string>
+    <string name="tvl_lembrete_novo_det">Nhắc gì, ngày nào và lúc mấy giờ</string>
+</resources>

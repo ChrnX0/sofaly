@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.takeSafe
 import br.paulo.tvlauncher.VodActivity
 import br.paulo.tvlauncher.alarm.AutoDesligar
@@ -48,8 +49,8 @@ internal fun PainelWeb.enviarArquivo(req: Requisicao, token: String?, ip: String
 internal fun PainelWeb.criarPasta(req: Requisicao, ip: String): Resposta {
     semAcesso()?.let { return it }
     val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-    PainelArquivos.criarPasta(o.optString("pasta"), o.optString("nome"))
-    PainelArmazem.registrar(app, ip, "nova pasta ${o.optString("nome").take(80)}", "ok")
+    PainelArquivos.criarPasta(o.optText("pasta"), o.optText("nome"))
+    PainelArmazem.registrar(app, ip, "nova pasta ${o.optText("nome").take(80)}", "ok")
     return json(200, JSONObject().put("ok", true))
 }
 
@@ -62,7 +63,7 @@ internal fun PainelWeb.criarPasta(req: Requisicao, ip: String): Resposta {
 internal fun PainelWeb.tocarArquivo(req: Requisicao, ip: String): Resposta {
     semAcesso()?.let { return it }
     val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-    val f = PainelArquivos.paraBaixar(o.optString("caminho"))
+    val f = PainelArquivos.paraBaixar(o.optText("caminho"))
     val tipo = PainelHttp.tipoPrevia(f.name) ?: return erro(415, "esse tipo de arquivo não toca na TV")
     if (!tipo.startsWith("video/") && !tipo.startsWith("audio/")) return erro(415, "só vídeo ou música tocam na TV; foto vai como recado")
     val url = android.net.Uri.fromFile(f).toString()
@@ -77,8 +78,8 @@ internal fun PainelWeb.tocarArquivo(req: Requisicao, ip: String): Resposta {
 internal fun PainelWeb.moverArquivo(req: Requisicao, ip: String): Resposta {
     semAcesso()?.let { return it }
     val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-    val de = o.optString("caminho")
-    val novo = PainelArquivos.mover(app, de, o.optString("pasta"), o.optString("nome"))
+    val de = o.optText("caminho")
+    val novo = PainelArquivos.mover(app, de, o.optText("pasta"), o.optText("nome"))
     PainelArmazem.registrar(app, ip, "mover ${de.take(100)} -> ${novo.take(100)}", "ok")
     return json(200, JSONObject().put("ok", true).put("caminho", novo))
 }
@@ -87,7 +88,7 @@ internal fun PainelWeb.apagarArquivo(req: Requisicao, token: String?, ip: String
     if (!sessoes.elevada(token)) return precisaPin()
     semAcesso()?.let { return it }
     val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-    val caminho = o.optString("caminho")
+    val caminho = o.optText("caminho")
     val n = PainelArquivos.apagar(app, caminho)
     PainelArmazem.registrar(app, ip, "apagar ${caminho.take(120)}", "ok, $n item(ns)")
     return json(200, JSONObject().put("ok", true).put("apagados", n))

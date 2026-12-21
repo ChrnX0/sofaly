@@ -23,6 +23,7 @@ import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
+import br.paulo.tvlauncher.optText
 import kotlin.math.abs
 
 /**
@@ -680,8 +681,8 @@ class ControleActivity : Activity() {
                 // Sessão caiu: com a chave de aparelho, entra de novo sem PIN antes de abrir o painel.
                 val semSessao = r.codigo == 200 && r.json?.optBoolean("logado") == false
                 val voltou = semSessao && ApiTv.reentrar(tv)
-                if (r.codigo == 200) r.json?.optString("aparelho")?.let { Tvs.renomear(applicationContext, tv, it) }   // caça 27/11
-                if (r.codigo == 200) Visual.guardarLook(applicationContext, r.json?.optString("visual"))   // tema da TV (28/11/2026)
+                if (r.codigo == 200) r.json?.optText("aparelho")?.let { Tvs.renomear(applicationContext, tv, it) }   // caça 27/11
+                if (r.codigo == 200) Visual.guardarLook(applicationContext, r.json?.optText("visual"))   // tema da TV (28/11/2026)
                 // "Tocando agora" a cada 2ª volta (4 s); fora de casa a rota não passa pelo relay e o cartão some.
                 val perguntaTocando = r.codigo == 200 && volta++ % 2 == 0
                 val tocando = if (perguntaTocando) ApiTv.tocando(tv).let { t -> if (t.codigo == 200) NowPlayingCard.from(t.json) else null } else null

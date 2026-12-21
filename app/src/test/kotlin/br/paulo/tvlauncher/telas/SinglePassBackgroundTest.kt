@@ -6,6 +6,7 @@ import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Rect
 import android.graphics.RectF
+import android.graphics.RenderNode
 import android.graphics.Shader
 import android.graphics.drawable.GradientDrawable
 import br.paulo.tvlauncher.DesignTokens
@@ -19,6 +20,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.ConscryptMode
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowLooper
 
 /**
  * Fundo das telas de entrada num passe só (30/11/2026): Rádio, Jogos e Podcasts andavam a ~30 quadros/s na Sala porque
@@ -152,6 +154,29 @@ class SinglePassBackgroundTest {
         }.draw(Canvas(novo))
         val (pior, onde) = diferencaVizinha(novo, velho, 1)
         assertTrue("vidro + véu da coluna: diferença $pior em $onde", pior <= LIMITE_PRONTA)
+    }
+
+    /**
+     * Na TV (Canvas da placa de vídeo) a imagem pronta não segura o quadro (21/12/2026): o 1º desenho sai direto, ela é
+     * feita fora da thread da tela e, ao chegar, é a mesma que o desenho de software faz na hora.
+     */
+    @Test fun naPlacaDeVideoAProntaVemDoFundo() {
+        val f = foto(); val b = Rect(0, 0, 320, 180); val esquerda = 120
+        fun vidro() = GlassDrawable(f, barra = true).apply { bounds = b; sobre = { c, w, h -> ColumnVeil.pintar(c, w, h, esquerda) } }
+        val campo = GlassDrawable::class.java.getDeclaredField("pronta").apply { isAccessible = true }
+        val g = vidro()
+        val no = RenderNode("fundo").apply { setPosition(0, 0, 320, 180) }
+        val c = no.beginRecording()
+        assertTrue("o Canvas do RenderNode é o da placa de vídeo", c.isHardwareAccelerated)
+        g.draw(c)
+        no.endRecording()
+        assertTrue("o 1º quadro não espera a imagem pronta", campo.get(g) == null)
+        val limite = System.nanoTime() + 10_000_000_000L
+        while (campo.get(g) == null && System.nanoTime() < limite) { Thread.sleep(10); ShadowLooper.idleMainLooper() }
+        val doFundo = campo.get(g) as Bitmap?
+        assertTrue("a imagem pronta chegou", doFundo != null)
+        val naHora = vidro().also { it.draw(Canvas(Bitmap.createBitmap(320, 180, Bitmap.Config.ARGB_8888))) }
+        assertTrue("a do fundo é igual à feita na hora", doFundo!!.sameAs(campo.get(naHora) as Bitmap))
     }
 
     private companion object {

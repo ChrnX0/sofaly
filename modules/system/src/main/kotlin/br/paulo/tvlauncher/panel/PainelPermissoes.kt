@@ -9,6 +9,7 @@ import android.content.pm.PermissionInfo
 import br.paulo.tvlauncher.ProtectedApps
 import br.paulo.tvlauncher.TvOwner
 import br.paulo.tvlauncher.TvShell
+import br.paulo.tvlauncher.optText
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -142,7 +143,7 @@ object PainelPermissoes {
         val o = JSONObject()
         estadoEspecial(ctx, pacote, p.applicationInfo?.uid ?: -1, e, o)
         val esperado = when (acao) { "permitir" -> "permitido"; "negar" -> "negado"; else -> null }
-        return if (esperado == null || o.optString("estado") == esperado) null else "o Android não aplicou (ficou ${o.optString("estado")})"
+        return if (esperado == null || o.optText("estado") == esperado) null else "o Android não aplicou (ficou ${o.optText("estado")})"
     }
 
     /**
@@ -157,7 +158,7 @@ object PainelPermissoes {
         val e = ESPECIAIS.first { it.permissao == ARQUIVOS }
         val o = JSONObject()
         estadoEspecial(ctx, pacote, p.applicationInfo?.uid ?: -1, e, o)
-        return o.optString("estado") != "permitido"
+        return o.optText("estado") != "permitido"
     }
 
     /** Libera "todos os arquivos" (shell) e, se o app pede, a leitura comum (Device Owner, apps antigos). Bloqueia ~40 s. */

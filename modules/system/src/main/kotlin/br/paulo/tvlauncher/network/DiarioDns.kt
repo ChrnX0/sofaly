@@ -5,6 +5,7 @@ import android.app.admin.DevicePolicyManager
 import android.app.admin.DnsEvent
 import android.content.Context
 import android.util.Log
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.settings.Extras
 import java.io.File
@@ -176,7 +177,7 @@ class AgregadorDns {
             val a = o.optJSONArray("linhas") ?: return ag
             for (i in 0 until a.length()) {
                 val l = a.optJSONArray(i) ?: continue
-                val linha = Linha(l.optString(0), l.optString(1), l.optInt(2), l.optLong(3))
+                val linha = Linha(l.optText(0), l.optText(1), l.optInt(2), l.optLong(3))
                 ag.mapa["${linha.pacote}\u0000${linha.host}"] = linha
             }
             return ag

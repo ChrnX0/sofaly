@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.alarm
 
+import br.paulo.tvlauncher.optText
 import java.util.Calendar
 import java.util.TimeZone
 import org.json.JSONArray
@@ -25,7 +26,7 @@ object AgendaPerfis {
         val a = JSONArray(texto ?: "[]")
         (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val conta = o.optString("conta").takeIf { it.isNotBlank() } ?: return@mapNotNull null
+            val conta = o.optText("conta").takeIf { it.isNotBlank() } ?: return@mapNotNull null
             val dias = o.optInt("dias", 0) and TODOS
             val min = o.optInt("min", -1)
             if (dias == 0 || min !in 0 until 24 * 60) null else Entrada(conta, dias, min)

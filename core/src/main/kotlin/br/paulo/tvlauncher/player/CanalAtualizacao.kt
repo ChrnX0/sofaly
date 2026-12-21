@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.optText
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -35,7 +36,7 @@ object CanalAtualizacao {
         for (i in 0 until lista.length()) {
             val r = lista.optJSONObject(i) ?: continue
             if (r.optBoolean("draft")) continue
-            val c = codigo(r.optString("tag_name")) ?: continue
+            val c = codigo(r.optText("tag_name")) ?: continue
             if (c > melhorCodigo) { melhor = r; melhorCodigo = c }
         }
         return melhor

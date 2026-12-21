@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.player
 
 import android.content.Context
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.player.ServicosFilmes.Servico
 import br.paulo.tvlauncher.player.ServicosSync.Indice
 import br.paulo.tvlauncher.player.SincronizarFilmes.Ep
@@ -100,7 +101,7 @@ fun ServicosSync.episodiosVistosFora(ctx: Context, tmdb: Int): Set<Ep> {
     for (s in listOf(Servico.TRAKT, Servico.SIMKL)) {
         if (!ativo(ctx, s) || !opcoes(ctx, s).assistidos) continue
         val a = est.optJSONObject("eps_${s.id}")?.optJSONArray(tmdb.toString()) ?: continue
-        for (i in 0 until a.length()) a.optString(i).split('x').takeIf { it.size == 2 }?.let { p ->
+        for (i in 0 until a.length()) a.optText(i).split('x').takeIf { it.size == 2 }?.let { p ->
             val t = p[0].toIntOrNull(); val n = p[1].toIntOrNull(); if (t != null && n != null) r += Ep(t, n)
         }
     }

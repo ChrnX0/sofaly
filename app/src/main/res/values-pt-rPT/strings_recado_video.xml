@@ -2,6 +2,7 @@
 <!-- Recado em vídeo (degrau 4, 17/11/2026). Gerado por gerar.py; tradução por IA, sem revisão de nativo. -->
 <resources>
     <string name="vid_de">Vídeo de %1$s</string>
+    <string name="vid_novo">Novo</string>
     <string name="vid_mural">enviou um vídeo</string>
     <string name="vid_onde">Para ver: %1$s.</string>
     <string name="vid_depois">Depois</string>

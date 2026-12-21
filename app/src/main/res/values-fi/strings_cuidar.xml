@@ -37,7 +37,7 @@
     <string name="cuidar_tecla_voltar">TAKAISIN</string>
     <string name="cuidar_tecla_ok">OK</string>
     <string name="cuidar_sec_lembretes">Muistutukset</string>
-    <string name="cuidar_sem_lembretes">Ei muistutuksia. Kirjoita ne puhelimella (rivi alla).</string>
+    <string name="cuidar_sem_lembretes">Ei muistutuksia.</string>
     <string name="cuidar_lembrete_celular">Kirjoita muistutukset puhelimella</string>
     <string name="cuidar_lembrete_celular_det">Avaa paneelin suoraan Huolenpito etäältä -kohtaan</string>
     <string name="cuidar_prazo">Aika vahvistaa</string>

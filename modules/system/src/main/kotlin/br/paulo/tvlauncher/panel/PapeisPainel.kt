@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.optText
 import java.security.MessageDigest
 import java.security.SecureRandom
 import org.json.JSONArray
@@ -108,9 +109,9 @@ object PapeisPainel {
         val a = runCatching { JSONArray(t ?: "[]") }.getOrNull() ?: return emptyList()
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val p = Papel.de(o.optString("p"))?.takeIf { it != Papel.DONO } ?: return@mapNotNull null
-            val r = o.optString("r").takeIf { it.length == 64 } ?: return@mapNotNull null
-            Convite(o.optString("id"), r, p, o.optLong("c"), o.optLong("v").takeIf { it > 0 })
+            val p = Papel.de(o.optText("p"))?.takeIf { it != Papel.DONO } ?: return@mapNotNull null
+            val r = o.optText("r").takeIf { it.length == 64 } ?: return@mapNotNull null
+            Convite(o.optText("id"), r, p, o.optLong("c"), o.optLong("v").takeIf { it > 0 })
         }
     }
 

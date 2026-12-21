@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.takeSafe
 import br.paulo.tvlauncher.JsonEmFluxo
 import org.json.JSONArray
@@ -37,8 +38,8 @@ private fun lerCache(r: java.io.Reader, fonteId: String): List<Serie> = runCatch
     val saida = ArrayList<Serie>()
     val unicos = HashMap<String, String>()   // uma só cópia de cada categoria
     for (o in JsonEmFluxo.objetos(r)) {
-        val id = o.optString("i").ifEmpty { continue }
-        saida += Serie(id, fonteId, o.optString("n"), o.optString("g").let { unicos.getOrPut(it) { it } }, o.optString("c").takeIf { M3u.urlAceita(it) }.orEmpty(),
+        val id = o.optText("i").ifEmpty { continue }
+        saida += Serie(id, fonteId, o.optText("n"), o.optText("g").let { unicos.getOrPut(it) { it } }, o.optText("c").takeIf { M3u.urlAceita(it) }.orEmpty(),
             o.optDouble("r", 0.0).toFloat().takeIf { it > 0f }, o.optInt("a").takeIf { it > 0 }, o.optLong("m"), o.optInt("t").takeIf { it > 0 })
     }
     saida
@@ -56,9 +57,9 @@ fun Series.ultimosDeJson(texto: String?): Map<String, UltimoEpisodio> {
     val saida = LinkedHashMap<String, UltimoEpisodio>()
     for (k in o.keys()) {
         val v = o.optJSONObject(k) ?: continue
-        val e = v.optString("e")
+        val e = v.optText("e")
         if (e.isEmpty()) continue
-        saida[k] = UltimoEpisodio(e, v.optInt("t"), v.optInt("n"), v.optString("ti"), Vod.extensaoSegura(v.optString("x")), v.optLong("q"))
+        saida[k] = UltimoEpisodio(e, v.optInt("t"), v.optInt("n"), v.optText("ti"), Vod.extensaoSegura(v.optText("x")), v.optLong("q"))
     }
     return saida
 }

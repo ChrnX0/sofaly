@@ -37,7 +37,7 @@
     <string name="cuidar_tecla_voltar">뒤로</string>
     <string name="cuidar_tecla_ok">OK</string>
     <string name="cuidar_sec_lembretes">알림 일정</string>
-    <string name="cuidar_sem_lembretes">알림 일정이 없습니다. 휴대폰에서 작성하세요(아래 줄).</string>
+    <string name="cuidar_sem_lembretes">알림 일정이 없습니다.</string>
     <string name="cuidar_lembrete_celular">휴대폰에서 알림 일정 작성</string>
     <string name="cuidar_lembrete_celular_det">패널을 멀리서 돌보기 화면으로 바로 엽니다</string>
     <string name="cuidar_prazo">확인 시간</string>

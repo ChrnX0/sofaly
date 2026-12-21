@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.backup
 
+import br.paulo.tvlauncher.optText
 import java.security.SecureRandom
 import java.util.Base64
 import javax.crypto.AEADBadTagException
@@ -100,7 +101,7 @@ object CofreBackup {
      */
     fun abrirComChave(envelope: String, codigo: String): String {
         val o = runCatching { JSONObject(envelope) }.getOrNull() ?: throw IllegalArgumentException("não é um backup cifrado")
-        if (o.optString("tipo") != TIPO || o.optInt("versao") != 2) throw IllegalArgumentException("este backup não tem chave de recuperação")
+        if (o.optText("tipo") != TIPO || o.optInt("versao") != 2) throw IllegalArgumentException("este backup não tem chave de recuperação")
         val rec = o.optJSONObject("recuperacao") ?: throw IllegalArgumentException("este backup não tem chave de recuperação")
         val doArquivo = ChaveRecuperacao.abrirComCodigo(rec, codigo)
         try { return abrirDados(o, doArquivo) } finally { doArquivo.fill(0) }
@@ -124,7 +125,7 @@ object CofreBackup {
             try { return abrirComChave(envelope, senha) } catch (_: SenhaErrada) { } // senha errada para esta chave: tenta a próxima; se nenhuma serve, falha logo abaixo
         }
         val o = runCatching { JSONObject(envelope) }.getOrNull() ?: throw IllegalArgumentException("não é um backup cifrado")
-        if (o.optString("tipo") == TIPO && o.optInt("versao") == 2) {
+        if (o.optText("tipo") == TIPO && o.optInt("versao") == 2) {
             val voltas = o.optInt("voltas")
             if (voltas !in 50_000..1_000_000) throw IllegalArgumentException("arquivo com parâmetros fora do normal")
             val b64 = Base64.getDecoder()
@@ -135,7 +136,7 @@ object CofreBackup {
             val doArquivo = abrirGcm(chave(senha, sal, voltas).encoded, ivS, porSenha)
             try { return abrirDados(o, doArquivo) } finally { doArquivo.fill(0) }
         }
-        if (o.optString("tipo") != TIPO || o.optInt("versao") != 1) throw IllegalArgumentException("não é um backup cifrado desta versão")
+        if (o.optText("tipo") != TIPO || o.optInt("versao") != 1) throw IllegalArgumentException("não é um backup cifrado desta versão")
         val voltas = o.optInt("voltas")
         // Limite de voltas: um arquivo forjado com 2 bilhões de voltas travaria a TV por horas.
         if (voltas !in 50_000..1_000_000) throw IllegalArgumentException("arquivo com parâmetros fora do normal")

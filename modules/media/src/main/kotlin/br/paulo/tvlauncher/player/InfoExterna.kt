@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.player
 
 import br.paulo.tvlauncher.ClockAge
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.weather.ApiJson
 import java.net.URLEncoder
 import java.util.Locale
@@ -297,21 +298,21 @@ object InfoExterna {
     }
 
     fun guardadoDeJson(o: JSONObject): Guardado {
-        fun lista(a: JSONArray?) = a?.let { x -> (0 until x.length()).map { x.optString(it) }.filter { it.isNotBlank() } }.orEmpty()
+        fun lista(a: JSONArray?) = a?.let { x -> (0 until x.length()).map { x.optText(it) }.filter { it.isNotBlank() } }.orEmpty()
         val tmdb = o.optInt("t").takeIf { it > 0 }
         val det = o.optJSONObject("d")?.let { d ->
             if (tmdb == null) return@let null
-            Detalhe(tmdb, d.optString("i"), d.optString("s"), lista(d.optJSONArray("e")), lista(d.optJSONArray("g")),
-                d.optInt("c").takeIf { it > 0 }?.let { Colecao(it, d.optString("cn")) },
-                d.optString("pd").takeIf { it.isNotBlank() }?.let { ProximoEp(it, d.optInt("pt"), d.optInt("pe")) }, d.optBoolean("ar"),
-                d.optString("tr"), d.optString("dr"), urlPoster(d.optString("po").removePrefix(POSTER)), d.optInt("nt"))
+            Detalhe(tmdb, d.optText("i"), d.optText("s"), lista(d.optJSONArray("e")), lista(d.optJSONArray("g")),
+                d.optInt("c").takeIf { it > 0 }?.let { Colecao(it, d.optText("cn")) },
+                d.optText("pd").takeIf { it.isNotBlank() }?.let { ProximoEp(it, d.optInt("pt"), d.optInt("pe")) }, d.optBoolean("ar"),
+                d.optText("tr"), d.optText("dr"), urlPoster(d.optText("po").removePrefix(POSTER)), d.optInt("nt"))
         }
         // Ficha guardada antes do trailer (sem "v"): vale até a próxima abertura, que pede de novo ao TMDB.
         val detEm = if (o.optJSONObject("d")?.optInt("v") == VERSAO_DETALHE) o.optLong("de") else 0L
         // "iv" (arquivo do IMDb) e "n"/"ne" (notas do MDBList: IMDb, RT, Metacritic, Letterboxd) de versões antigas:
         // não são lidos e somem na próxima gravação.
         val rec = o.optJSONArray("x")?.let { x -> (0 until x.length()).map { x.optInt(it) }.filter { it > 0 }.toSet() }.orEmpty()
-        return Guardado(tmdb, o.optString("im"), o.optDouble("tv", Double.NaN).takeIf { !it.isNaN() }?.toFloat(), o.optLong("te"),
+        return Guardado(tmdb, o.optText("im"), o.optDouble("tv", Double.NaN).takeIf { !it.isNaN() }?.toFloat(), o.optLong("te"),
             o.optInt("sk").takeIf { it > 0 }, o.optDouble("sv", Double.NaN).takeIf { !it.isNaN() }?.toFloat(), o.optLong("se"),
             rec, det, detEm, o.optLong("b"))
     }

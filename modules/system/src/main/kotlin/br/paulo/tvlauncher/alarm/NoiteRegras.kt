@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.alarm
 
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.takeSafe
 import br.paulo.tvlauncher.AppIdentity
 import br.paulo.tvlauncher.family.Recado
@@ -207,9 +208,8 @@ object RecadoLink {
 
     fun ler(json: String?): Pedido? = try {
         val o = JSONObject(json ?: "")
-        fun txt(k: String) = if (o.isNull(k)) "" else o.optString(k)
-        val titulo = Recado.limpar(txt("title").ifBlank { txt("titulo") })?.takeSafe(60) ?: ""
-        val texto = Recado.limpar(txt("message").ifBlank { txt("texto") })
+        val titulo = Recado.limpar(o.optText("title").ifBlank { o.optText("titulo") })?.takeSafe(60) ?: ""
+        val texto = Recado.limpar(o.optText("message").ifBlank { o.optText("texto") })
         val seg = if (!o.isNull("duration")) o.optInt("duration", 10) else o.optInt("segundos", 10)
         when {
             texto != null -> Pedido(titulo, texto, seg.coerceIn(MIN_SEGUNDOS, MAX_SEGUNDOS))

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adgt_det">Reklameblokering og forældrekontrol på tv\'et via din AdGuard DNS-konto.</string>
+    <string name="adgt_sobre">Tv\'et opretter sin egen server (\"Sofaly · tv\'ets navn\") og rører ikke de andre servere på kontoen. Nøglen gemmes krypteret på tv\'et.</string>
+    <string name="adgt_dica_chave">Oprettet i AdGuard DNS under Indstillinger → API-nøgler</string>
+    <string name="adgt_ligar">Forbind tv\'et med AdGuard</string>
+    <string name="adgt_pais">Forældrekontrol i AdGuard</string>
+    <string name="adgt_youtube">Sikker YouTube</string>
+    <string name="adgt_busca">Sikker søgning</string>
+    <string name="adgt_adulto">Bloker voksensider</string>
+    <string name="adgt_servicos">Blokerede tjenester</string>
+    <string name="adgt_salvar_pais">Gem forældrekontrol</string>
+    <string name="adgt_dia">Sidste 24 t</string>
+    <string name="adgt_falta_ligar">Nøglen er gemt. Tv\'et mangler at blive forbundet.</string>
+    <string name="adgt_ativo">Slået til: tv\'ets internet går gennem AdGuard.</string>
+    <string name="adgt_fora">Knyttet til kontoen, men tv\'ets internet går ikke gennem AdGuard lige nu.</string>
+    <string name="adgt_nao_gravou">Forældrekontrollen blev ikke gemt i AdGuard sidste gang.</string>
+    <string name="adgt_ligando">Forbinder… (op til 30 s)</string>
+    <string name="adgt_voltou">AdGuard svarede ikke; tv\'et gik tilbage til den tidligere internetserver.</string>
+    <string name="adgt_desligar_q">Slå AdGuard fra på tv\'et?</string>
+    <string name="adgt_desligar_msg">Tv\'ets internetserver går tilbage til den gamle, og nøglen slettes fra tv\'et. Der ændres intet på din AdGuard-konto: slet serveren \"Sofaly · …\" på webstedet, hvis du vil.</string>
+    <string name="adgt_err_chave">AdGuard afviste nøglen (tjek at den er kopieret helt)</string>
+    <string name="adgt_err_plano">AdGuard-kontoens abonnement tillader ikke dette</string>
+    <string name="adgt_err_limite">AdGuard-kontoen har nået grænsen for enheder eller servere</string>
+    <string name="adgt_err_espere">AdGuard bad os vente; prøv igen om 1 minut</string>
+    <string name="adgt_err_servidor">Tv\'ets server i AdGuard er omdøbt eller slettet; forbind igen</string>
+    <string name="adgt_err_rede">Tv\'et kunne ikke nå AdGuard (internet?)</string>
+    <string name="adgt_err_outro">AdGuard gav et uventet svar</string>
+    <string name="adgt_chave_invalida">Ugyldig nøgle (indsæt hele nøglen, der er oprettet i AdGuard DNS)</string>
+    <string name="adgt_nao_guardou">Kunne ikke gemme den krypterede nøgle</string>
+    <string name="adgt_desligar">Slå AdGuard fra på tv\'et</string>
+    <string name="adgt_desligar_det">Internetserveren går tilbage til den gamle</string>
+    <string name="adgt_dominio">%1$s: %2$d (%3$d blokeret)</string>
+</resources>

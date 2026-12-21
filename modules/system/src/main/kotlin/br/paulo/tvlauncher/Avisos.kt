@@ -72,7 +72,7 @@ object Avisos {
         val a = runCatching { JSONArray(prefs(ctx).getString("inscricoes", "[]")) }.getOrElse { JSONArray() }
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            Inscricao(o.optString("endpoint"), o.optString("p256dh"), o.optString("auth"), o.optString("nome"), o.optLong("desde"))
+            Inscricao(o.optText("endpoint"), o.optText("p256dh"), o.optText("auth"), o.optText("nome"), o.optLong("desde"))
                 .takeIf { WebPush.hostAceito(it.endpoint) }
         }
     }
@@ -87,10 +87,10 @@ object Avisos {
 
     /** Nova inscrição vinda do painel. Erro em texto, ou null se deu certo. Mesmo endpoint = atualiza. */
     fun inscrever(ctx: Context, o: JSONObject, nome: String): String? = synchronized(this) {
-        val endpoint = o.optString("endpoint")
+        val endpoint = o.optText("endpoint")
         if (!WebPush.hostAceito(endpoint)) return "serviço de push desconhecido"
         val chaves = o.optJSONObject("keys") ?: return "faltam as chaves"
-        val p256 = chaves.optString("p256dh"); val auth = chaves.optString("auth")
+        val p256 = chaves.optText("p256dh"); val auth = chaves.optText("auth")
         val ok = runCatching { WebPush.deCru(WebPush.deB64url(p256)); WebPush.deB64url(auth).size >= 16 }.getOrDefault(false)
         if (!ok) return "chaves inválidas"
         val l = inscricoes(ctx).filterNot { it.endpoint == endpoint }

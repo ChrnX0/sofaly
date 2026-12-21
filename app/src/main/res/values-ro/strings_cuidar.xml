@@ -37,7 +37,7 @@
     <string name="cuidar_tecla_voltar">ÎNAPOI</string>
     <string name="cuidar_tecla_ok">OK</string>
     <string name="cuidar_sec_lembretes">Mementouri</string>
-    <string name="cuidar_sem_lembretes">Niciun memento. Scrieți-le pe telefon (rândul de mai jos).</string>
+    <string name="cuidar_sem_lembretes">Niciun memento.</string>
     <string name="cuidar_lembrete_celular">Scrieți mementouri pe telefon</string>
     <string name="cuidar_lembrete_celular_det">Deschide panoul direct la Grijă de la distanță</string>
     <string name="cuidar_prazo">Timp de confirmare</string>

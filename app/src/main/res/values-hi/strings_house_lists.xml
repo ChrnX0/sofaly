@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvl_titulo">घर की तारीखें और सूचियाँ</string>
+    <string name="tvl_titulo_det">जन्मदिन, उलटी गिनती, रिमाइंडर, आपकी सेवाएँ और मुद्राएँ</string>
+    <string name="tvl_aniversarios">जन्मदिन (%1$d)</string>
+    <string name="tvl_contagens">उलटी गिनती (%1$d)</string>
+    <string name="tvl_lembretes">घर के रिमाइंडर (%1$d)</string>
+    <string name="tvl_servicos">आपकी सेवाएँ (%1$d)</string>
+    <string name="tvl_nome">कौन सा नाम?</string>
+    <string name="tvl_mes">कौन सा महीना?</string>
+    <string name="tvl_dia">कौन सा दिन?</string>
+    <string name="tvl_ano">कौन सा साल?</string>
+    <string name="tvl_ano_escrever">साल लिखें</string>
+    <string name="tvl_ano_det">जन्म का साल होने पर टीवी उम्र भी दिखाता है</string>
+    <string name="tvl_sem_ano">साल के बिना</string>
+    <string name="tvl_dia_todo">पूरे दिन</string>
+    <string name="tvl_mudar">बदलें</string>
+    <string name="tvl_texto">टीवी किस बात की याद दिलाए?</string>
+    <string name="tvl_url">सेवा का पता</string>
+    <string name="tvl_invalido">सेव नहीं हो सका। टेक्स्ट, तारीख या पता जाँचें</string>
+    <string name="tvl_moedas_max">ज़्यादा से ज़्यादा %1$d मुद्राएँ</string>
+    <string name="tvl_lembrete_novo">रिमाइंडर लिखें</string>
+    <string name="tvl_lembrete_novo_det">क्या, किन दिनों और किस समय</string>
+</resources>

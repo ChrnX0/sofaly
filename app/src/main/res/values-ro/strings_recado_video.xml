@@ -2,6 +2,7 @@
 <!-- Recado em vídeo (degrau 4, 17/11/2026). Gerado por gerar.py; tradução por IA, sem revisão de nativo. -->
 <resources>
     <string name="vid_de">Videoclip de la %1$s</string>
+    <string name="vid_novo">Nou</string>
     <string name="vid_mural">a trimis un videoclip</string>
     <string name="vid_onde">Pentru a viziona: %1$s.</string>
     <string name="vid_depois">Mai târziu</string>

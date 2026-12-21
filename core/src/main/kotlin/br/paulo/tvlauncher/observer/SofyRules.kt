@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.optText
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -137,7 +138,7 @@ object SofyRules {
     fun parse(answer: String?, screen: String, texts: List<String>, existing: List<Rule>, now: Long): Review {
         val o = answer?.let { a -> val i = a.indexOf('{'); val j = a.lastIndexOf('}')
             if (i < 0 || j <= i) null else runCatching { JSONObject(a.substring(i, j + 1)) }.getOrNull() } ?: return Review(emptyList(), emptyList())
-        val defects = o.optJSONArray("defects")?.let { a -> (0 until a.length()).mapNotNull { a.optString(it).trim().take(160).ifEmpty { null } } }
+        val defects = o.optJSONArray("defects")?.let { a -> (0 until a.length()).mapNotNull { a.optText(it).trim().take(160).ifEmpty { null } } }
             .orEmpty().filterNot { aboutMask(it) }.take(5)
         val known = existing.map { it.pattern }.toSet()
         val rules = ArrayList<Rule>()
@@ -145,15 +146,15 @@ object SofyRules {
         for (k in 0 until arr.length()) {
             if (rules.size >= PER_NIGHT) break
             val r = arr.optJSONObject(k) ?: continue
-            val kind = runCatching { Kind.valueOf(r.optString("kind")) }.getOrNull() ?: continue
-            val pattern = r.optString("pattern")
+            val kind = runCatching { Kind.valueOf(r.optText("kind")) }.getOrNull() ?: continue
+            val pattern = r.optText("pattern")
             if (SofyPrivacy.MASK in pattern) continue   // a máscara é nossa: não existe na tela de verdade
             val re = safe(pattern) ?: continue
             if (pattern in known || rules.any { it.pattern == pattern }) continue
             if (kind == Kind.RANGE && (re.toPattern().matcher("").groupCount() < 1 || !r.has("min") || !r.has("max") || r.optDouble("min") > r.optDouble("max"))) continue
-            val sc = r.optString("screen", "*").ifEmpty { "*" }.take(30)
+            val sc = r.optText("screen", "*").ifEmpty { "*" }.take(30)
             val rule = Rule(id = idOf(pattern, kind, sc), kind = kind, screen = sc, pattern = pattern,
-                min = r.optDouble("min", 0.0), max = r.optDouble("max", 0.0), why = r.optString("why").take(120), at = now)
+                min = r.optDouble("min", 0.0), max = r.optDouble("max", 0.0), why = r.optText("why").take(120), at = now)
             // Casa com a tela de agora: só entra se a IA apontou defeito nela; o texto vira o "defeito conhecido".
             val now0 = if (sc == "*" || sc == screen) violation(rule, texts) else null
             if (now0 != null && defects.isEmpty()) continue
@@ -191,7 +192,7 @@ object SofyRules {
     fun agreed(answer: String?, candidates: List<Rule>): List<Rule> {
         val o = answer?.let { a -> val i = a.indexOf('{'); val j = a.lastIndexOf('}')
             if (i < 0 || j <= i) null else runCatching { JSONObject(a.substring(i, j + 1)) }.getOrNull() } ?: return emptyList()
-        val keep = o.optJSONArray("keep")?.let { a -> (0 until a.length()).map { a.optString(it).trim() } }.orEmpty().toSet()
+        val keep = o.optJSONArray("keep")?.let { a -> (0 until a.length()).map { a.optText(it).trim() } }.orEmpty().toSet()
         return candidates.filter { it.id in keep }
     }
 
@@ -223,10 +224,10 @@ object SofyRules {
         val a = o?.optJSONArray("rules") ?: return emptyList()
         return (0 until minOf(a.length(), 200)).mapNotNull { i ->
             val x = a.optJSONObject(i) ?: return@mapNotNull null
-            val kind = runCatching { Kind.valueOf(x.optString("kind")) }.getOrNull() ?: return@mapNotNull null
-            val pattern = x.optString("pattern").takeIf { shareable(it) } ?: return@mapNotNull null
+            val kind = runCatching { Kind.valueOf(x.optText("kind")) }.getOrNull() ?: return@mapNotNull null
+            val pattern = x.optText("pattern").takeIf { shareable(it) } ?: return@mapNotNull null
             val homes = x.optInt("homes", 0).takeIf { it >= minHomes } ?: return@mapNotNull null
-            val sc = x.optString("screen", "*").ifEmpty { "*" }.take(30)
+            val sc = x.optText("screen", "*").ifEmpty { "*" }.take(30)
             if (kind == Kind.RANGE && (safe(pattern)!!.toPattern().matcher("").groupCount() < 1 || x.optDouble("min") > x.optDouble("max"))) return@mapNotNull null
             Rule(idOf(pattern, kind, sc), kind, sc, pattern, x.optDouble("min", 0.0), x.optDouble("max", 0.0), "outras $homes casas", at = now)
         }
@@ -254,9 +255,9 @@ object SofyRules {
         val a = runCatching { JSONArray(s ?: "[]") }.getOrNull() ?: return emptyList()
         var pulou = 0
         return (0 until a.length()).mapNotNull { i -> a.optJSONObject(i)?.let { o -> runCatching {
-            Rule(o.getString("id"), Kind.valueOf(o.getString("kind")), o.optString("screen", "*"), o.getString("pattern"),
-                o.optDouble("min", 0.0), o.optDouble("max", 0.0), o.optString("why"), State.valueOf(o.optString("state", "SHADOW")),
-                o.optInt("nights"), o.optString("example"), o.optLong("at"))
+            Rule(o.getString("id"), Kind.valueOf(o.getString("kind")), o.optText("screen", "*"), o.getString("pattern"),
+                o.optDouble("min", 0.0), o.optDouble("max", 0.0), o.optText("why"), State.valueOf(o.optText("state", "SHADOW")),
+                o.optInt("nights"), o.optText("example"), o.optLong("at"))
         }.getOrNull().also { if (it == null) pulou++ } } }.also { StoreSkips.skipped("sofy_rules", pulou) }
     }
 }

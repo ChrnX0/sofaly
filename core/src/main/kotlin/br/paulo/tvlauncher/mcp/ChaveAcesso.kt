@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.mcp
 
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.takeSafe
 import java.security.KeyFactory
 import java.security.MessageDigest
@@ -53,9 +54,9 @@ object ChaveAcesso {
 
     private fun conferirCliente(clientDataJSON: ByteArray, tipo: String, desafio: String, origem: String) {
         val c = try { JSONObject(String(clientDataJSON, Charsets.UTF_8)) } catch (e: Exception) { throw Recusa("clientDataJSON inválido") }
-        if (c.optString("type") != tipo) throw Recusa("tipo errado")
-        if (!MessageDigest.isEqual(c.optString("challenge").toByteArray(), desafio.toByteArray())) throw Recusa("desafio errado")
-        if (c.optString("origin") != origem) throw Recusa("origem errada")
+        if (c.optText("type") != tipo) throw Recusa("tipo errado")
+        if (!MessageDigest.isEqual(c.optText("challenge").toByteArray(), desafio.toByteArray())) throw Recusa("desafio errado")
+        if (c.optText("origin") != origem) throw Recusa("origem errada")
         if (c.optBoolean("crossOrigin", false)) throw Recusa("crossOrigin")
     }
 
@@ -135,7 +136,7 @@ object ChaveAcesso {
     fun deJson(s: String?): List<Chave> = try {
         val a = JSONArray(s ?: "[]")
         (0 until a.length()).mapNotNull { i -> a.optJSONObject(i)?.let {
-            Chave(it.optString("id"), it.optString("pk"), it.optString("nome"), it.optLong("criada"), it.optLong("contador"), it.optLong("usada"))
+            Chave(it.optText("id"), it.optText("pk"), it.optText("nome"), it.optLong("criada"), it.optLong("contador"), it.optLong("usada"))
         } }.filter { it.id.isNotEmpty() && it.chavePublica.isNotEmpty() }
     } catch (e: Exception) { emptyList() }
 }

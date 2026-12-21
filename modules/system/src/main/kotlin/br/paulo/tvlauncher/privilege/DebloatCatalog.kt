@@ -8,6 +8,7 @@ import android.os.Build
 import android.provider.Settings
 import android.util.Log
 import br.paulo.tvlauncher.AppIdentity
+import br.paulo.tvlauncher.optText
 import org.json.JSONObject
 
 /**
@@ -73,9 +74,9 @@ object DebloatCatalog {
             val o = pk.optJSONObject(pkg) ?: continue
             if (!pacoteValido(pkg)) continue
             val lists = o.optInt("lists", 0).takeIf { it > 0 } ?: continue
-            val brands = o.optJSONArray("brands")?.let { a -> (0 until a.length()).map { a.optString(it).lowercase() }.filter { it.isNotBlank() }.toSet() } ?: emptySet()
-            val kind = when (o.optString("kind")) { "telemetry" -> Kind.TELEMETRY; "preloaded" -> Kind.PRELOADED; else -> Kind.OTHER }
-            val note = o.optString("note").trim().takeIf { it.isNotEmpty() && '\n' !in it }?.take(140)
+            val brands = o.optJSONArray("brands")?.let { a -> (0 until a.length()).map { a.optText(it).lowercase() }.filter { it.isNotBlank() }.toSet() } ?: emptySet()
+            val kind = when (o.optText("kind")) { "telemetry" -> Kind.TELEMETRY; "preloaded" -> Kind.PRELOADED; else -> Kind.OTHER }
+            val note = o.optText("note").trim().takeIf { it.isNotEmpty() && '\n' !in it }?.take(140)
             out[pkg] = Entry(pkg, lists, brands, kind, note)
         }
         Catalog(root.optInt("devices", 0), out)

@@ -6,6 +6,7 @@ import android.graphics.Bitmap
 import android.util.Log
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.Http
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.player.ContaMidia
 import br.paulo.tvlauncher.player.MidiaArmazem
 import br.paulo.tvlauncher.screensaver.FotosProtetor
@@ -48,7 +49,7 @@ object FotosRede {
 
     fun deJson(t: String?): Pair<Origem, Long>? = runCatching {
         val j = JSONObject(t ?: return null)
-        val o = Origem(j.getString("conta"), j.getString("tipo"), j.optString("caminho"), j.optString("nome"))
+        val o = Origem(j.getString("conta"), j.getString("tipo"), j.optText("caminho"), j.optText("nome"))
         if (o.conta.isEmpty() || o.tipo !in TIPOS_ACEITOS) null else o to j.optLong("ultima", 0L)
     }.getOrNull()
 

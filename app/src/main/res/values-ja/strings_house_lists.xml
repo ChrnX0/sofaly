@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvl_titulo">家の日付とリスト</string>
+    <string name="tvl_titulo_det">誕生日、カウントダウン、リマインダー、サービス、通貨</string>
+    <string name="tvl_aniversarios">誕生日 (%1$d)</string>
+    <string name="tvl_contagens">カウントダウン (%1$d)</string>
+    <string name="tvl_lembretes">家のリマインダー (%1$d)</string>
+    <string name="tvl_servicos">登録したサービス (%1$d)</string>
+    <string name="tvl_nome">名前は？</string>
+    <string name="tvl_mes">何月？</string>
+    <string name="tvl_dia">何日？</string>
+    <string name="tvl_ano">何年？</string>
+    <string name="tvl_ano_escrever">年を入力</string>
+    <string name="tvl_ano_det">生まれた年を入れると、年齢も表示します</string>
+    <string name="tvl_sem_ano">年なし</string>
+    <string name="tvl_dia_todo">終日</string>
+    <string name="tvl_mudar">変更</string>
+    <string name="tvl_texto">何をお知らせしますか？</string>
+    <string name="tvl_url">サービスのアドレス</string>
+    <string name="tvl_invalido">保存できませんでした。文字、日付、アドレスを確認してください</string>
+    <string name="tvl_moedas_max">通貨は %1$d 種類まで</string>
+    <string name="tvl_lembrete_novo">リマインダーを書く</string>
+    <string name="tvl_lembrete_novo_det">内容、曜日、時刻</string>
+</resources>

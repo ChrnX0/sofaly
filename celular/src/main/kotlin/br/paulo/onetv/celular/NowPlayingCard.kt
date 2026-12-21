@@ -1,5 +1,6 @@
 package br.paulo.onetv.celular
 
+import br.paulo.tvlauncher.optText
 import org.json.JSONObject
 
 /**
@@ -32,17 +33,16 @@ data class NowPlayingCard(
     val coverKey: String get() = "$app|$title|$artist"
 
     companion object {
-        private fun JSONObject.texto(chave: String): String = if (isNull(chave)) "" else optString(chave).trim()
 
         /** O cartão só aparece com a TV ligada, algo tocando e um título para mostrar; senão null (cartão some). */
         fun from(json: JSONObject?): NowPlayingCard? {
             if (json == null || !json.optBoolean("ligado") || json.optBoolean("nada")) return null
-            val titulo = json.texto("titulo")
+            val titulo = json.optText("titulo").trim()
             if (titulo.isEmpty()) return null
             return NowPlayingCard(
                 title = titulo,
-                artist = json.texto("artista"),
-                app = json.texto("app"),
+                artist = json.optText("artista").trim(),
+                app = json.optText("app").trim(),
                 playing = json.optBoolean("tocando"),
                 positionMs = json.optLong("posicao_ms", -1),
                 durationMs = json.optLong("duracao_ms", -1),

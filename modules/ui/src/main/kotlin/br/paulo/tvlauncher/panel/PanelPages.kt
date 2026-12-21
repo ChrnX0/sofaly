@@ -2,6 +2,7 @@ package br.paulo.tvlauncher.panel
 
 import br.paulo.tvlauncher.Config
 import br.paulo.tvlauncher.Markup
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.panel.PainelWeb.Resposta
 
 /** Painel web: as páginas e arquivos livres do https de casa (passo a passo do certificado, o certificado, o conector do Windows, a página da unidade) e as descrições UPnP/MTP que o Windows lê. Saíram do PainelWeb na refatoração G (02/12/2026). */
@@ -9,7 +10,7 @@ import br.paulo.tvlauncher.panel.PainelWeb.Resposta
 /** Página do passo a passo (assets/painel/certificado.html), com os dados do certificado já preenchidos. */
 internal fun PainelWeb.paginaCertificado(agente: String?, idioma: String?): Resposta {
     val modelo = app.assets.open("painel/certificado.html").use { it.readBytes() }.toString(Charsets.UTF_8)
-    val html = PainelTls.estado(app, ipsDaRede(), ligadoTls()).let { PaginaCertificado.preencher(modelo, it, it.optString("nome"), agente, idioma) }
+    val html = PainelTls.estado(app, ipsDaRede(), ligadoTls()).let { PaginaCertificado.preencher(modelo, it, it.optText("nome"), agente, idioma) }
     return Resposta(200, "text/html; charset=utf-8", html.toByteArray())
 }
 
@@ -35,7 +36,7 @@ internal fun PainelWeb.descricaoMtp(host: String?): Resposta {
 internal fun PainelWeb.paginaUnidade(): Resposta {
     val modelo = app.assets.open("painel/unidade.html").use { it.readBytes() }.toString(Charsets.UTF_8)
     val est = PainelTls.estado(app, ipsDaRede(), ligadoTls())
-    val ip = if (est.isNull("enderecoIp")) "" else est.optString("enderecoIp", "")
+    val ip = est.optText("enderecoIp")
     var html = modelo.replace(Regex("<!--se:comip-->(.*?)<!--fim:comip-->", RegexOption.DOT_MATCHES_ALL)) { if (ip.isNotEmpty()) it.groupValues[1] else "" }
     html = html.replace("{{ENDERECO}}", Markup.escape("https://${PainelTls.nome(app)}:${PainelTls.PORTA}${DavLogica.PREFIXO}/"))
         .replace("{{ENDERECO_IP}}", Markup.escape(if (ip.isEmpty()) "" else ip.trimEnd('/') + DavLogica.PREFIXO + "/"))

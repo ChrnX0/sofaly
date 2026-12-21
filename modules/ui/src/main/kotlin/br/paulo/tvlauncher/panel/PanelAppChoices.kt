@@ -8,6 +8,7 @@ import br.paulo.tvlauncher.games.Jogos
 import br.paulo.tvlauncher.games.JogosTv
 import br.paulo.tvlauncher.home.HomeApps
 import br.paulo.tvlauncher.home.Organizacao
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.privilege.DelegacaoDono
 import org.json.JSONArray
 import org.json.JSONObject
@@ -86,8 +87,8 @@ object PanelAppChoices {
 
     fun toggle(app: Context, body: JSONObject?, elevated: Boolean, ip: String): Pair<Int, JSONObject> {
         val o = body ?: return err(400, "JSON inválido")
-        val mode = Mode.from(o.optString("mode")) ?: return err(400, "modo inválido")
-        val pkg = o.optString("pkg").trim()
+        val mode = Mode.from(o.optText("mode")) ?: return err(400, "modo inválido")
+        val pkg = o.optText("pkg").trim()
         if (!ChecagensPainel.pacoteValido(pkg) || HomeApps.isOurs(app, pkg)) return err(400, "pacote inválido")
 
         if (mode == Mode.DELEGATE) {

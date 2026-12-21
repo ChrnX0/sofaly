@@ -5,6 +5,7 @@ import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.KeystoreAes
+import br.paulo.tvlauncher.optText
 import org.json.JSONObject
 
 /**
@@ -330,7 +331,7 @@ object SofyAi {
         val txt = answer?.let { runCatching { SofyAiRules.text(s.provider.format, it) }.getOrNull() }
         return BenchCall(txt, lastHttp, ms,
             u?.optLong("input_tokens", u.optLong("prompt_tokens")) ?: 0, u?.optLong("output_tokens", u.optLong("completion_tokens")) ?: 0,
-            u?.optLong("cache_read_input_tokens") ?: 0, answer?.optString("stop_reason").orEmpty())
+            u?.optLong("cache_read_input_tokens") ?: 0, answer?.optText("stop_reason").orEmpty())
     }
 
     @Volatile private var lastHttp = 0

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.backup
 
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.takeSafe
 import java.security.KeyFactory
 import java.security.KeyPair
@@ -171,9 +172,9 @@ object MudarDeTvRegras {
     fun lerPacote(b: ByteArray): Pacote {
         val o = runCatching { JSONObject(String(b, Charsets.UTF_8)) }.getOrNull() ?: throw IllegalArgumentException("conteúdo ilegível")
         if (o.optInt("v") != 1) throw IllegalArgumentException("versão desconhecida")
-        val senha = o.optString("senha"); val backup = o.optString("backup")
+        val senha = o.optText("senha"); val backup = o.optText("backup")
         if (senha.length < 16 || backup.isEmpty()) throw IllegalArgumentException("conteúdo incompleto")
-        return Pacote(senha, backup, appsDeJson(o.optJSONArray("apps")), o.optString("de").take(60))
+        return Pacote(senha, backup, appsDeJson(o.optJSONArray("apps")), o.optText("de").take(60))
     }
 
     // ---------------------------------------------------------------- a fila de apps
@@ -194,7 +195,7 @@ object MudarDeTvRegras {
 
     fun appsDeJson(a: JSONArray?): List<App> = (0 until (a?.length() ?: 0)).mapNotNull { i ->
         val o = a!!.optJSONObject(i) ?: return@mapNotNull null
-        val p = o.optString("p"); if (!pacoteValido(p)) return@mapNotNull null
-        App(p, o.optString("n").take(60).ifBlank { p })
+        val p = o.optText("p"); if (!pacoteValido(p)) return@mapNotNull null
+        App(p, o.optText("n").take(60).ifBlank { p })
     }.take(MAX_APPS)
 }
