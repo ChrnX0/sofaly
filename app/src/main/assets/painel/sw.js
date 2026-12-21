@@ -62,7 +62,8 @@ self.addEventListener('push', (ev) => {
     body: d.texto || '',
     icon: '/icone-192.png',
     badge: '/icone-192.png',
-    tag: d.tipo || 'tv',          // o mesmo tipo troca a notificação anterior em vez de empilhar
+    // O mesmo tipo troca a notificação anterior em vez de empilhar; com marca (um lembrete), cada um fica.
+    tag: (d.tipo || 'tv') + (d.marca ? '|' + d.marca : ''),
     renotify: true,
     data: { aba: ABA_DO_AVISO[d.tipo] || 'inicio' },
   }));

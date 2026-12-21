@@ -197,7 +197,7 @@ object LembretesTv {
             }
             // Se o servidor já cobre um aviso (LembretesPush), ele manda ao celular: a TV não manda de novo.
             Lembretes.paraOCelular(devidos) { LembretesPush.cobre(app, it) }.forEach {
-                Avisos.enviar(app, Avisos.Tipo.LEMBRETE, txt(R.string.lb_comeca_as, TimeText.clock(it.inicio)), "${it.titulo} · ${it.canalNome}")
+                Avisos.enviar(app, Avisos.Tipo.LEMBRETE, txt(R.string.lb_comeca_as, TimeText.clock(it.inicio)), "${it.titulo} · ${it.canalNome}", marca = LembretesPush.idDe(it.chave))
             }
             // Espera mais que o normal: o servidor dispara na mesma hora e um plano novo não pode tirar o aviso antes.
             LembretesPush.sincronizarDepois(app, 90_000)
