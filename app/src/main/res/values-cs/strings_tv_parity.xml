@@ -25,7 +25,7 @@
     <string name="tvp_ia_apps">Povolené AI aplikace</string>
     <string name="tvp_ia_dominio">Doména AI aplikace</string>
     <string name="tvp_ia_sem_dominio">Žádná doména navíc</string>
-    <string name="tvp_recado">Zpráva přes odkaz</string>
+    <string name="tvp_recado">Vytvořit nový odkaz</string>
     <string name="tvp_recado_novo">Vytvořit nový odkaz (předchozí přestane fungovat)</string>
     <string name="tvp_digital">Přihlásit se otiskem prstu</string>
     <string name="tvp_digital_apagar">Smazat tento otisk prstu?</string>

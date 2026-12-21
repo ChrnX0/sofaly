@@ -25,7 +25,7 @@
     <string name="tvp_ia_apps">Engedélyezett AI-alkalmazások</string>
     <string name="tvp_ia_dominio">AI-alkalmazás domainje</string>
     <string name="tvp_ia_sem_dominio">Nincs extra domain</string>
-    <string name="tvp_recado">Üzenet linken keresztül</string>
+    <string name="tvp_recado">Új link létrehozása</string>
     <string name="tvp_recado_novo">Új link létrehozása (az előző nem működik tovább)</string>
     <string name="tvp_digital">Bejelentkezés ujjlenyomattal</string>
     <string name="tvp_digital_apagar">Törli ezt az ujjlenyomatot?</string>

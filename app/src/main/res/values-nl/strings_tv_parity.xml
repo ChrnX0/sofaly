@@ -25,7 +25,7 @@
     <string name="tvp_ia_apps">Toegestane AI-apps</string>
     <string name="tvp_ia_dominio">Domein van AI-app</string>
     <string name="tvp_ia_sem_dominio">Geen extra domein</string>
-    <string name="tvp_recado">Bericht via link</string>
+    <string name="tvp_recado">Nieuwe link maken</string>
     <string name="tvp_recado_novo">Een nieuwe link maken (de vorige werkt niet meer)</string>
     <string name="tvp_digital">Inloggen met vingerafdruk</string>
     <string name="tvp_digital_apagar">Deze vingerafdruk verwijderen?</string>

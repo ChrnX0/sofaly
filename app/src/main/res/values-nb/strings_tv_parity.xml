@@ -25,7 +25,7 @@
     <string name="tvp_ia_apps">Tillatte AI-apper</string>
     <string name="tvp_ia_dominio">AI-appens domene</string>
     <string name="tvp_ia_sem_dominio">Ingen ekstra domener</string>
-    <string name="tvp_recado">Melding via lenke</string>
+    <string name="tvp_recado">Opprett ny lenke</string>
     <string name="tvp_recado_novo">Opprett en ny lenke (den forrige slutter å virke)</string>
     <string name="tvp_digital">Logg inn med fingeravtrykk</string>
     <string name="tvp_digital_apagar">Slette dette fingeravtrykket?</string>

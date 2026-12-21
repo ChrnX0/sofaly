@@ -25,7 +25,7 @@
     <string name="tvp_ia_apps">Apps de IA liberados</string>
     <string name="tvp_ia_dominio">Domínio do app de IA</string>
     <string name="tvp_ia_sem_dominio">Nenhum domínio extra</string>
-    <string name="tvp_recado">Recado por link</string>
+    <string name="tvp_recado">Gerar link novo</string>
     <string name="tvp_recado_novo">Gerar um link novo (o anterior para de funcionar)</string>
     <string name="tvp_digital">Entrar com a digital</string>
     <string name="tvp_digital_apagar">Apagar esta digital?</string>

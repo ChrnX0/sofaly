@@ -25,7 +25,7 @@
     <string name="tvp_ia_apps">허용된 AI 앱</string>
     <string name="tvp_ia_dominio">AI 앱의 도메인</string>
     <string name="tvp_ia_sem_dominio">추가 도메인 없음</string>
-    <string name="tvp_recado">링크로 메시지</string>
+    <string name="tvp_recado">새 링크 만들기</string>
     <string name="tvp_recado_novo">새 링크 만들기(이전 링크는 작동하지 않음)</string>
     <string name="tvp_digital">지문으로 로그인</string>
     <string name="tvp_digital_apagar">이 지문을 삭제할까요?</string>

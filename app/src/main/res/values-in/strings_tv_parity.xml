@@ -25,7 +25,7 @@
     <string name="tvp_ia_apps">Aplikasi AI yang diizinkan</string>
     <string name="tvp_ia_dominio">Domain aplikasi AI</string>
     <string name="tvp_ia_sem_dominio">Tidak ada domain tambahan</string>
-    <string name="tvp_recado">Pesan lewat tautan</string>
+    <string name="tvp_recado">Buat tautan baru</string>
     <string name="tvp_recado_novo">Buat tautan baru (yang lama berhenti berfungsi)</string>
     <string name="tvp_digital">Masuk dengan sidik jari</string>
     <string name="tvp_digital_apagar">Hapus sidik jari ini?</string>

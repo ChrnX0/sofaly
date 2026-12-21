@@ -25,7 +25,7 @@
     <string name="tvp_ia_apps">Dozwolone aplikacje AI</string>
     <string name="tvp_ia_dominio">Domena aplikacji AI</string>
     <string name="tvp_ia_sem_dominio">Brak dodatkowej domeny</string>
-    <string name="tvp_recado">Wiadomość przez link</string>
+    <string name="tvp_recado">Utwórz nowy link</string>
     <string name="tvp_recado_novo">Utwórz nowy link (poprzedni przestaje działać)</string>
     <string name="tvp_digital">Zaloguj odciskiem palca</string>
     <string name="tvp_digital_apagar">Usunąć ten odcisk palca?</string>

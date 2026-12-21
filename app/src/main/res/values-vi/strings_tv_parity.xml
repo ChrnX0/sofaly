@@ -25,7 +25,7 @@
     <string name="tvp_ia_apps">Ứng dụng AI được phép</string>
     <string name="tvp_ia_dominio">Tên miền của ứng dụng AI</string>
     <string name="tvp_ia_sem_dominio">Không có tên miền bổ sung</string>
-    <string name="tvp_recado">Tin nhắn qua liên kết</string>
+    <string name="tvp_recado">Tạo liên kết mới</string>
     <string name="tvp_recado_novo">Tạo liên kết mới (liên kết trước sẽ ngừng hoạt động)</string>
     <string name="tvp_digital">Đăng nhập bằng vân tay</string>
     <string name="tvp_digital_apagar">Xóa vân tay này?</string>

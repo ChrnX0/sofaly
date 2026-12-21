@@ -25,7 +25,7 @@
     <string name="tvp_ia_apps">अनुमत AI ऐप</string>
     <string name="tvp_ia_dominio">AI ऐप का डोमेन</string>
     <string name="tvp_ia_sem_dominio">कोई अतिरिक्त डोमेन नहीं</string>
-    <string name="tvp_recado">लिंक से संदेश</string>
+    <string name="tvp_recado">नया लिंक बनाएँ</string>
     <string name="tvp_recado_novo">नया लिंक बनाएँ (पुराना काम करना बंद कर देगा)</string>
     <string name="tvp_digital">फ़िंगरप्रिंट से साइन इन करें</string>
     <string name="tvp_digital_apagar">यह फ़िंगरप्रिंट मिटाएँ?</string>

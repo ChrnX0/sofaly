@@ -25,7 +25,7 @@
     <string name="tvp_ia_apps">Επιτρεπόμενες εφαρμογές AI</string>
     <string name="tvp_ia_dominio">Τομέας εφαρμογής AI</string>
     <string name="tvp_ia_sem_dominio">Κανένας επιπλέον τομέας</string>
-    <string name="tvp_recado">Μήνυμα μέσω συνδέσμου</string>
+    <string name="tvp_recado">Δημιουργία νέου συνδέσμου</string>
     <string name="tvp_recado_novo">Δημιουργία νέου συνδέσμου (ο προηγούμενος σταματά να λειτουργεί)</string>
     <string name="tvp_digital">Σύνδεση με δακτυλικό αποτύπωμα</string>
     <string name="tvp_digital_apagar">Διαγραφή αυτού του αποτυπώματος;</string>

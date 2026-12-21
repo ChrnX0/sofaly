@@ -25,7 +25,7 @@
     <string name="tvp_ia_apps">Apps de IA permitidas</string>
     <string name="tvp_ia_dominio">Dominio de la app de IA</string>
     <string name="tvp_ia_sem_dominio">Ningún dominio extra</string>
-    <string name="tvp_recado">Mensaje por enlace</string>
+    <string name="tvp_recado">Crear enlace nuevo</string>
     <string name="tvp_recado_novo">Crear un enlace nuevo (el anterior deja de funcionar)</string>
     <string name="tvp_digital">Entrar con huella</string>
     <string name="tvp_digital_apagar">¿Borrar esta huella?</string>

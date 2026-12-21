@@ -25,7 +25,7 @@
     <string name="tvp_ia_apps">Sallitut tekoälysovellukset</string>
     <string name="tvp_ia_dominio">Tekoälysovelluksen verkkotunnus</string>
     <string name="tvp_ia_sem_dominio">Ei lisäverkkotunnusta</string>
-    <string name="tvp_recado">Viesti linkillä</string>
+    <string name="tvp_recado">Luo uusi linkki</string>
     <string name="tvp_recado_novo">Luo uusi linkki (edellinen lakkaa toimimasta)</string>
     <string name="tvp_digital">Kirjaudu sormenjäljellä</string>
     <string name="tvp_digital_apagar">Poistetaanko tämä sormenjälki?</string>

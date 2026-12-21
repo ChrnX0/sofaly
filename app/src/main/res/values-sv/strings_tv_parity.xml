@@ -25,7 +25,7 @@
     <string name="tvp_ia_apps">Tillåtna AI-appar</string>
     <string name="tvp_ia_dominio">AI-appens domän</string>
     <string name="tvp_ia_sem_dominio">Ingen extra domän</string>
-    <string name="tvp_recado">Meddelande via länk</string>
+    <string name="tvp_recado">Skapa ny länk</string>
     <string name="tvp_recado_novo">Skapa en ny länk (den förra slutar fungera)</string>
     <string name="tvp_digital">Logga in med fingeravtryck</string>
     <string name="tvp_digital_apagar">Radera det här fingeravtrycket?</string>

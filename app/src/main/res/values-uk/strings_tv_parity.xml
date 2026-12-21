@@ -25,7 +25,7 @@
     <string name="tvp_ia_apps">Дозволені застосунки ШІ</string>
     <string name="tvp_ia_dominio">Домен застосунку ШІ</string>
     <string name="tvp_ia_sem_dominio">Немає додаткового домену</string>
-    <string name="tvp_recado">Повідомлення за посиланням</string>
+    <string name="tvp_recado">Створити нове посилання</string>
     <string name="tvp_recado_novo">Створити нове посилання (попереднє перестане працювати)</string>
     <string name="tvp_digital">Увійти відбитком пальця</string>
     <string name="tvp_digital_apagar">Видалити цей відбиток?</string>

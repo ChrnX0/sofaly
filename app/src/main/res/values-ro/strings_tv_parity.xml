@@ -25,7 +25,7 @@
     <string name="tvp_ia_apps">Aplicații AI permise</string>
     <string name="tvp_ia_dominio">Domeniul aplicației AI</string>
     <string name="tvp_ia_sem_dominio">Niciun domeniu suplimentar</string>
-    <string name="tvp_recado">Mesaj prin link</string>
+    <string name="tvp_recado">Generați un link nou</string>
     <string name="tvp_recado_novo">Generați un link nou (cel anterior nu mai funcționează)</string>
     <string name="tvp_digital">Conectați-vă cu amprenta</string>
     <string name="tvp_digital_apagar">Ștergeți această amprentă?</string>

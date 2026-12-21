@@ -25,7 +25,7 @@
     <string name="tvp_ia_apps">Apps d’IA autorisées</string>
     <string name="tvp_ia_dominio">Domaine de l’app d’IA</string>
     <string name="tvp_ia_sem_dominio">Aucun domaine supplémentaire</string>
-    <string name="tvp_recado">Message par lien</string>
+    <string name="tvp_recado">Créer un nouveau lien</string>
     <string name="tvp_recado_novo">Créer un nouveau lien (l\'ancien cesse de fonctionner)</string>
     <string name="tvp_digital">Se connecter avec l\'empreinte</string>
     <string name="tvp_digital_apagar">Supprimer cette empreinte ?</string>

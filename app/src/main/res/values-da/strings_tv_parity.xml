@@ -25,7 +25,7 @@
     <string name="tvp_ia_apps">Tilladte AI-apps</string>
     <string name="tvp_ia_dominio">AI-appens domæne</string>
     <string name="tvp_ia_sem_dominio">Intet ekstra domæne</string>
-    <string name="tvp_recado">Besked via link</string>
+    <string name="tvp_recado">Opret nyt link</string>
     <string name="tvp_recado_novo">Opret et nyt link (det forrige holder op med at virke)</string>
     <string name="tvp_digital">Log ind med fingeraftryk</string>
     <string name="tvp_digital_apagar">Slet dette fingeraftryk?</string>

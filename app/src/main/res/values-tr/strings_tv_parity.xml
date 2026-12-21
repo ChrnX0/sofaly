@@ -25,7 +25,7 @@
     <string name="tvp_ia_apps">İzin verilen yapay zekâ uygulamaları</string>
     <string name="tvp_ia_dominio">Yapay zekâ uygulamasının alan adı</string>
     <string name="tvp_ia_sem_dominio">Ek alan adı yok</string>
-    <string name="tvp_recado">Bağlantıyla mesaj</string>
+    <string name="tvp_recado">Yeni bağlantı oluştur</string>
     <string name="tvp_recado_novo">Yeni bağlantı oluştur (öncekisi çalışmayı bırakır)</string>
     <string name="tvp_digital">Parmak iziyle giriş yap</string>
     <string name="tvp_digital_apagar">Bu parmak izi silinsin mi?</string>

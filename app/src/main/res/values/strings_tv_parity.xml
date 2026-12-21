@@ -25,7 +25,7 @@
     <string name="tvp_ia_apps">Allowed AI apps</string>
     <string name="tvp_ia_dominio">AI app domain</string>
     <string name="tvp_ia_sem_dominio">No extra domain</string>
-    <string name="tvp_recado">Message by link</string>
+    <string name="tvp_recado">Create new link</string>
     <string name="tvp_recado_novo">Create a new link (the previous one stops working)</string>
     <string name="tvp_digital">Sign in with fingerprint</string>
     <string name="tvp_digital_apagar">Delete this fingerprint?</string>

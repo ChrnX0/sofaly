@@ -25,7 +25,7 @@
     <string name="tvp_ia_apps">Разрешённые приложения ИИ</string>
     <string name="tvp_ia_dominio">Домен приложения ИИ</string>
     <string name="tvp_ia_sem_dominio">Нет дополнительного домена</string>
-    <string name="tvp_recado">Сообщение по ссылке</string>
+    <string name="tvp_recado">Создать новую ссылку</string>
     <string name="tvp_recado_novo">Создать новую ссылку (прежняя перестанет работать)</string>
     <string name="tvp_digital">Войти по отпечатку</string>
     <string name="tvp_digital_apagar">Удалить этот отпечаток?</string>

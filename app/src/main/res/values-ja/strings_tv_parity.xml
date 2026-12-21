@@ -25,7 +25,7 @@
     <string name="tvp_ia_apps">許可されたAIアプリ</string>
     <string name="tvp_ia_dominio">AIアプリのドメイン</string>
     <string name="tvp_ia_sem_dominio">追加ドメインなし</string>
-    <string name="tvp_recado">リンクでメッセージ</string>
+    <string name="tvp_recado">新しいリンクを作成</string>
     <string name="tvp_recado_novo">新しいリンクを作成(以前のリンクは使えなくなります)</string>
     <string name="tvp_digital">指紋でログイン</string>
     <string name="tvp_digital_apagar">この指紋を削除しますか？</string>

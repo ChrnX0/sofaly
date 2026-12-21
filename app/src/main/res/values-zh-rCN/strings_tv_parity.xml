@@ -25,7 +25,7 @@
     <string name="tvp_ia_apps">允许的 AI 应用</string>
     <string name="tvp_ia_dominio">AI 应用的域名</string>
     <string name="tvp_ia_sem_dominio">无额外域名</string>
-    <string name="tvp_recado">通过链接发消息</string>
+    <string name="tvp_recado">创建新链接</string>
     <string name="tvp_recado_novo">创建新链接(旧链接将失效)</string>
     <string name="tvp_digital">用指纹登录</string>
     <string name="tvp_digital_apagar">删除此指纹？</string>

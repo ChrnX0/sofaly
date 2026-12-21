@@ -25,7 +25,7 @@
     <string name="tvp_ia_apps">Erlaubte KI-Apps</string>
     <string name="tvp_ia_dominio">Domain der KI-App</string>
     <string name="tvp_ia_sem_dominio">Keine zusätzliche Domain</string>
-    <string name="tvp_recado">Nachricht per Link</string>
+    <string name="tvp_recado">Neuen Link erstellen</string>
     <string name="tvp_recado_novo">Neuen Link erstellen (der vorherige funktioniert nicht mehr)</string>
     <string name="tvp_digital">Mit Fingerabdruck anmelden</string>
     <string name="tvp_digital_apagar">Diesen Fingerabdruck löschen?</string>

@@ -25,7 +25,7 @@
     <string name="tvp_ia_apps">تطبيقات الذكاء الاصطناعي المسموح بها</string>
     <string name="tvp_ia_dominio">نطاق تطبيق الذكاء الاصطناعي</string>
     <string name="tvp_ia_sem_dominio">لا نطاق إضافي</string>
-    <string name="tvp_recado">رسالة عبر رابط</string>
+    <string name="tvp_recado">إنشاء رابط جديد</string>
     <string name="tvp_recado_novo">إنشاء رابط جديد (يتوقف السابق عن العمل)</string>
     <string name="tvp_digital">الدخول بالبصمة</string>
     <string name="tvp_digital_apagar">حذف هذه البصمة؟</string>

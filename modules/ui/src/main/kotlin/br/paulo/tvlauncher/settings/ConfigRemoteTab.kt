@@ -154,7 +154,7 @@ internal fun ConfigLauncherActivity.abaRemoto(c: LinearLayout) {
     c.addView(linha(getString(R.string.tvp_ts_chave), "", seta = true) { pedirPinParental { tailscaleNaTv() } }, lp())
     c.addView(linha(getString(R.string.tvp_google), "", seta = true) { pedirPinParental { loginGoogleNaTv { recarregarAba() } } }, lp())
     c.addView(linha(getString(R.string.tvp_ia_apps), "", seta = true) { pedirPinParental { appsDeIaNaTv() } }, lp())
-    c.addView(linha(getString(R.string.tvp_recado), "", seta = true) { pedirPinParental { linkDoRecadoNaTv() } }, lp())
+    c.addView(linha(getString(R.string.tvp_recado), getString(R.string.extras_RECADO_LINK), seta = true) { pedirPinParental { linkDoRecadoNaTv() } }, lp())
     extrasDaAba(c, ExtrasAbas.Aba.REMOTO)
 }
 

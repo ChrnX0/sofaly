@@ -25,7 +25,7 @@
     <string name="tvp_ia_apps">แอป AI ที่อนุญาต</string>
     <string name="tvp_ia_dominio">โดเมนของแอป AI</string>
     <string name="tvp_ia_sem_dominio">ไม่มีโดเมนเพิ่มเติม</string>
-    <string name="tvp_recado">ข้อความผ่านลิงก์</string>
+    <string name="tvp_recado">สร้างลิงก์ใหม่</string>
     <string name="tvp_recado_novo">สร้างลิงก์ใหม่ (ลิงก์ก่อนหน้าจะใช้ไม่ได้)</string>
     <string name="tvp_digital">ลงชื่อเข้าใช้ด้วยลายนิ้วมือ</string>
     <string name="tvp_digital_apagar">ลบลายนิ้วมือนี้ไหม</string>
