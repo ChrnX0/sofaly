@@ -87,7 +87,8 @@ class ConfigGrupoEmPassosTest {
     @Test fun andandoPeloMenuAsLinhasSaoAsMesmas() {
         val a = abrir()
         val direto = Grupo.entries.associateWith { a.abrirGrupo(it); esperar(); linhas(a) }
-        focar(a, Grupo.entries.first())
+        // O foco não saiu do 1º item com o abrirGrupo: passa pelo último, senão pedir foco no 1º não avisa ninguém.
+        focar(a, Grupo.entries.last())
         for (g in Grupo.entries + Grupo.entries.reversed()) {   // ida monta aos poucos, volta usa os guardados
             focar(a, g)
             assertEquals("grupo na tela", g, campo(a, "grupoMontado"))
