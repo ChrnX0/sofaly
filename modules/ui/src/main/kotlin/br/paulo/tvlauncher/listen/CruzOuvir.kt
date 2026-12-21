@@ -420,7 +420,9 @@ class CruzOuvir(ctx: Context, internal val fonte: Typeface, internal val fonteFo
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
         super.onSizeChanged(w, h, oldw, oldh)
-        post { veuNoFundo(arteAlvo == 0f) }
+        // Já no layout, antes do 1º desenho (21/12/2026): com post o fundo era pintado sem o véu e, um quadro depois, de novo
+        // com ele (duas imagens prontas de ~100 ms no trace da Sala). O pai já tem tamanho aqui.
+        veuNoFundo(arteAlvo == 0f)
     }
 
     // ------------------------------------------------------------------ teclas
