@@ -2163,3 +2163,13 @@ label.marcar { min-height: 44px; display: inline-flex; align-items: center; gap:
   .sofy-rosto { align-self: center; }
   .sofy-linha > div { min-width: 0; }
 }
+
+/* Painel UX v14 (21/12/2026): controle e loja no celular.
+   Porquê: no celular a cruz e o touchpad empurravam o volume para fora da tela; na loja o endereço do GitHub competia com a descrição e Instalar parecia só texto.
+   Para quê: volume à mão sem rolar e um botão claro de instalar (refs. Mobbin: Brink, folk, Base44).
+   Como: cruz e touchpad menores abaixo de 900 px; endereço em linha menor e Instalar como botão principal. */
+@media (max-width: 899px) {
+  #abaControle .dpad { grid-template-columns: repeat(3, min(24vw, 92px)); grid-template-rows: repeat(3, min(24vw, 92px)); }
+  #abaControle .touchpad { height: 76px; }
+}
+#listaLoja .loja-repo { font-size: 13px; color: var(--texto-fraco); opacity: .75; overflow-wrap: anywhere; }
