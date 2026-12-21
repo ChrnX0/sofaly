@@ -171,6 +171,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Rádio":"วิทยุ",
 "Podcast":"พอดแคสต์",
 "ligado":"เปิด",
+"não consegui ler agora":"อ่านไม่ได้ในตอนนี้",
+"não consegui ler as contas agora":"อ่านบัญชีไม่ได้ในตอนนี้",
 "desligado":"ปิด",
 "sem leitura":"ไม่มีค่าที่วัดได้",
 "Recados de hoje":"บันทึกของวันนี้",

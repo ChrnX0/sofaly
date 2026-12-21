@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.StoredFile
 import android.content.Context
 import android.util.Base64
 import br.paulo.tvlauncher.family.Diario
@@ -131,6 +132,7 @@ object PainelArmazem {
         val novo = JSONArray()
         novo.put(JSONObject().put("quando", System.currentTimeMillis()).put("ip", ip).put("acao", acao).put("resultado", resultado))
         for (i in 0 until minOf(atual.length(), MAX_LOG - 1)) novo.put(atual.get(i))
+        StoredFile.keepUnreadable(p, "itens")
         p.edit().putString("itens", novo.toString()).apply()
         runCatching { Diario.anotar(ctx, ip, acao, resultado) }   // ideias 58 e 59: diário mais longo + webhook
     }

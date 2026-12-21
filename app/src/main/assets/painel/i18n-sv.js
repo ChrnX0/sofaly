@@ -171,6 +171,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Rádio":"Radio",
 "Podcast":"Podd",
 "ligado":"på",
+"não consegui ler agora":"kunde inte läsa just nu",
+"não consegui ler as contas agora":"kunde inte läsa kontona just nu",
 "desligado":"av",
 "sem leitura":"ingen mätning",
 "Recados de hoje":"Dagens meddelanden",

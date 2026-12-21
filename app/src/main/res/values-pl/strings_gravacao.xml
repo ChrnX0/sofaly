@@ -89,5 +89,6 @@
     <string name="grv_sem_nuvem">Zaloguj się do OneDrive, Dropbox lub Box w sekcji „Sieć” albo połącz Google Drive w Automatycznej kopii.</string>
     <string name="grv_memoria_tv">Pamięć telewizora</string>
     <string name="grv_nao_leu">Nie można teraz odczytać %1$s. Nagrań stamtąd nie ma na liście.</string>
+    <string name="contas_nao_leu">Nie można teraz odczytać kont</string>
     <string name="grv_nao_apagou">Nie udało się usunąć. Sprawdź dysk lub folder sieciowy.</string>
 </resources>

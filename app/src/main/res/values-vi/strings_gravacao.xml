@@ -89,5 +89,6 @@
     <string name="grv_sem_nuvem">Đăng nhập OneDrive, Dropbox hoặc Box trong “Mạng”, hoặc kết nối Google Drive trong Sao lưu tự động.</string>
     <string name="grv_memoria_tv">Bộ nhớ TV</string>
     <string name="grv_nao_leu">Hiện không đọc được %1$s. Các bản ghi ở đó không có trong danh sách.</string>
+    <string name="contas_nao_leu">Hiện không đọc được các tài khoản</string>
     <string name="grv_nao_apagou">Không xóa được. Kiểm tra ổ đĩa hoặc thư mục mạng.</string>
 </resources>

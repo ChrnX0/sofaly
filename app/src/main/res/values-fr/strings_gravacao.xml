@@ -89,5 +89,6 @@
     <string name="grv_sem_nuvem">Connectez OneDrive, Dropbox ou Box dans Réseau, ou Google Drive dans Sauvegarde automatique.</string>
     <string name="grv_memoria_tv">Mémoire de la TV</string>
     <string name="grv_nao_leu">Impossible de lire %1$s pour l\'instant. Ses enregistrements ne sont pas listés.</string>
+    <string name="contas_nao_leu">Impossible de lire les comptes pour l\'instant</string>
     <string name="grv_nao_apagou">Suppression impossible. Vérifiez le disque ou le dossier réseau.</string>
 </resources>

@@ -171,6 +171,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Rádio":"Radio",
 "Podcast":"Podcast",
 "ligado":"pornit",
+"não consegui ler agora":"nu s-a putut citi acum",
+"não consegui ler as contas agora":"conturile nu au putut fi citite acum",
 "desligado":"oprit",
 "sem leitura":"fără citire",
 "Recados de hoje":"Notițele de azi",

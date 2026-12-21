@@ -68,6 +68,17 @@ class DiarioDnsTest {
         assertEquals(7, DiarioDns.DIAS)
     }
 
+    @Test fun aCopiaDeUmDiaEstragadoFicaPeloMesmoPrazoDoDia() {
+        val hoje = DiarioDns.diaDe(agora)
+        val velho = DiarioDns.diaDe(agora - 8 * dia)
+        pasta.mkdirs()
+        File(pasta, "$hoje.json").writeText("estragado")
+        File(pasta, "$velho.json.unreadable").writeText("estragado")
+        DiarioDns.registrar(ctx, listOf(Consulta("a", "x.com", agora)), agora)
+        assertEquals("estragado", File(pasta, "$hoje.json.unreadable").readText())
+        assertFalse(File(pasta, "$velho.json.unreadable").exists())
+    }
+
     @Test fun desligadoNaoGravaNada() {
         Extras.definir(ctx, Extras.Chave.DIARIO_DNS, false)
         DiarioDns.registrar(ctx, listOf(Consulta("a", "x.com", agora)), agora)

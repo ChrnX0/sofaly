@@ -89,5 +89,6 @@
     <string name="grv_sem_nuvem">Войдите в OneDrive, Dropbox или Box в разделе «Сеть» или подключите Google Drive в «Автоматическом резервном копировании».</string>
     <string name="grv_memoria_tv">Память ТВ</string>
     <string name="grv_nao_leu">Не удалось прочитать %1$s. Записи оттуда не показаны.</string>
+    <string name="contas_nao_leu">Не удалось прочитать учётные записи</string>
     <string name="grv_nao_apagou">Не удалось удалить. Проверьте накопитель или сетевую папку.</string>
 </resources>

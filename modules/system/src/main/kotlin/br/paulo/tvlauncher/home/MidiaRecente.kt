@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.StoredFile
 import android.content.Context
 import android.graphics.Bitmap
 import android.media.MediaMetadata
@@ -98,7 +99,12 @@ object MidiaRecente {
     private fun arqCapa(ctx: Context, pacote: String, perfil: String = "") = File(pasta(ctx), if (perfil.isEmpty()) "$pacote.jpg" else "$pacote@$perfil.jpg")
     private val trava = Any()
 
-    fun ler(ctx: Context): List<Registro> = synchronized(trava) { deJson(runCatching { arquivo(ctx).readText() }.getOrNull()) }
+    fun ler(ctx: Context): List<Registro> = synchronized(trava) { deJson(StoredFile.read(arquivo(ctx))) }
+
+    private fun gravar(ctx: Context, lista: List<Registro>) {
+        val f = arquivo(ctx)
+        if (StoredFile.mayReplace(f)) PlayerCarga.gravarAtomico(f, paraJson(lista))
+    }
 
     fun capa(ctx: Context, pacote: String, perfil: String = ""): Bitmap? = runCatching {
         arqCapa(ctx, pacote, perfil).takeIf { it.exists() }?.let { Images.decodeFile("home/MidiaRecente", it.path) }
@@ -106,7 +112,7 @@ object MidiaRecente {
 
     /** Esquece um app (desinstalado ou o dono tirou do Continuar). */
     fun esquecer(ctx: Context, pacote: String) = synchronized(trava) {
-        PlayerCarga.gravarAtomico(arquivo(ctx), paraJson(ler(ctx).filter { it.pacote != pacote }))
+        gravar(ctx, ler(ctx).filter { it.pacote != pacote })
         pasta(ctx).listFiles()?.filter { it.name == "$pacote.jpg" || it.name.startsWith("$pacote@") }?.forEach { it.delete() }
     }
 
@@ -125,7 +131,7 @@ object MidiaRecente {
 
     private fun esquecerPerfilTravado(ctx: Context, chave: String, capas: Collection<String>) {
         val lista = ler(ctx)
-        if (lista.any { it.perfil == chave }) PlayerCarga.gravarAtomico(arquivo(ctx), paraJson(lista.filter { it.perfil != chave }))
+        if (lista.any { it.perfil == chave }) gravar(ctx, lista.filter { it.perfil != chave })
         capas.filter { '/' !in it && it.endsWith("@$chave.jpg") }.forEach { File(pasta(ctx), it).delete() }
     }
 
@@ -185,7 +191,7 @@ object MidiaRecente {
                             if (!gravou || tmp.length() == 0L || !tmp.renameTo(destino)) { tmp.delete(); destino.delete() }
                         } else destino.delete()
                     }
-                    PlayerCarga.gravarAtomico(arquivo(app), paraJson(juntar(ler(app), r)))
+                    gravar(app, juntar(ler(app), r))
                 }
             }.onFailure { Log.w(TAG, "não gravou: ${it.javaClass.simpleName}") }
         }
