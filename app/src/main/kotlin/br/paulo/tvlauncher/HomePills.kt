@@ -35,7 +35,7 @@ private const val TAG_PILULAS = "TvLauncher.Pilulas"
  * getOrNull() engolia o erro e "sem aviso de vencimento" era igual a "não consegui ler o vencimento" (achado no #2199).
  */
 internal fun <T> Result<T>.logarPilula(nome: String): Result<T> =
-    onFailure { Log.w(TAG_PILULAS, "pílula $nome: ${it::class.java.simpleName}: ${it.message}") }
+    logFailure(TAG_PILULAS, "pílula $nome")   // só o tipo do erro: a mensagem pode trazer o conteúdo lido
 
 /** Pílula de vidro do topo: o componente padrão do sistema de design (Estilo.pilula), com o foco padrão. */
 internal fun MainActivity.pilula(icone: android.graphics.drawable.Drawable? = null, vidro: Boolean = true): LinearLayout =

@@ -26,7 +26,16 @@ class FailureLogTest {
         assertEquals(false, padrao)
         val avisos = ShadowLog.getLogs().filter { it.type == Log.WARN && it.tag == "TvLauncher.Teste" }
         assertEquals(2, avisos.size)
-        assertTrue(avisos[0].msg, "agenda" in avisos[0].msg && "agenda ilegível" in avisos[0].msg)
+        assertTrue(avisos[0].msg, "agenda" in avisos[0].msg && "IllegalStateException" in avisos[0].msg)
+    }
+
+    /** O org.json do Android repete o texto inteiro na mensagem: com senha dentro, ela ia para o logcat. */
+    @Test fun brokenJsonNeverLogsItsContent() {
+        runCatching { org.json.JSONObject("{\"url\":\"https://u:SENHA@exemplo.com/feed?token=ABC123\"") }
+            .logFailure("TvLauncher.Teste", "assinaturas")
+        val aviso = ShadowLog.getLogs().single { it.tag == "TvLauncher.Teste" }
+        assertTrue(aviso.msg, "JSONException" in aviso.msg)
+        assertTrue(aviso.msg, "SENHA" !in aviso.msg && "ABC123" !in aviso.msg && "exemplo.com" !in aviso.msg)
     }
 
     @Test fun successLogsNothing() {

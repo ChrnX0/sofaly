@@ -15,4 +15,5 @@
     <string name="ds_lento_texto">Từ phiên bản %1$d, những lúc màn hình chậm mất %2$d ms, trước đây mất %3$d ms (+%4$d%%).</string>
     <string name="cert_vence_titulo">Chứng chỉ bảng điều khiển sắp hết hạn</string>
     <string name="cert_vence_texto">Chứng chỉ bảo mật của bảng điều khiển TV sẽ hết hạn sau %1$d ngày. Hãy gia hạn trong bảng điều khiển (Truy cập từ xa) và cài lại trên thiết bị.</string>
+    <string name="av_teste_texto">Thông báo của TV sẽ đến đây.</string>
 </resources>

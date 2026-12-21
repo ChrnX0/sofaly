@@ -15,4 +15,5 @@
     <string name="ds_lento_texto">Sejak versi %1$d, momen lambat di layar memakan %2$d ms, sebelumnya %3$d ms (+%4$d%%).</string>
     <string name="cert_vence_titulo">Sertifikat panel segera kedaluwarsa</string>
     <string name="cert_vence_texto">Sertifikat keamanan panel TV kedaluwarsa dalam %1$d hari. Perbarui di panel (Akses jarak jauh) lalu pasang lagi di perangkat Anda.</string>
+    <string name="av_teste_texto">Pemberitahuan TV masuk ke sini.</string>
 </resources>

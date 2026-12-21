@@ -49,4 +49,15 @@ class RegistroErrosSaidasTest {
         assertFalse(l.first { it.resumo.startsWith("ProcessExit_LOW_MEMORY") }.queda)
         assertTrue(l.first { it.resumo.startsWith("ProcessExit_CRASH_NATIVE") }.queda)
     }
+
+    @Test fun erroDeTesteDoAdbNaoContaComoQueda() {
+        // #2249: o TESTE_ERRO do adb aparecia no erros_recentes como queda do launcher.
+        RegistroErros.gravar(ctx, "adb", IllegalStateException(RegistroErros.MENSAGEM_TESTE))
+        val e = RegistroErros.listar(ctx).single()
+        assertTrue(e.teste)
+        assertFalse(e.queda)
+        val mcp = br.paulo.tvlauncher.observer.ErrosFiltrados.json(ctx, 5)
+        assertEquals(0, mcp.getJSONArray("erros").length())
+        assertEquals(1, mcp.getInt("testes"))
+    }
 }

@@ -191,7 +191,7 @@ object SofyScreenCheckTv {
         val rotuloAntes = rotulo(foco)
         if (!foco.performAction(AccessibilityNodeInfo.ACTION_CLICK)) return null
         Thread.sleep(ESPERA_MS)
-        if (br.paulo.tvlauncher.privilege.JanelaNaFrente.classe != classe) {
+        if (frente() != classe) {
             runCatching { s.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK) }
             esperarFrente(VOLTAR_MS) { it == classe }
             return false
@@ -284,9 +284,9 @@ object SofyScreenCheckTv {
         // Espera a tela pedida ficar NA FRENTE antes de contar o tempo de carregar (27/11/2026: a 1ª rodada real leu 2
         // e a 2ª 3 de 10, porque o HOME do Google, que tem prioridade, vinha por cima e a nossa HOME voltava atrás dele).
         if (!abrirEsperando(app, classe)) {
-            val frente = br.paulo.tvlauncher.privilege.JanelaNaFrente.classe
-            Log.w(TAG, "$nome: a tela não ficou na frente (na frente $frente)")
-            motivos += "$nome: não ficou na frente (${curto(frente)})"
+            val naFrente = frente()
+            Log.w(TAG, "$nome: a tela não ficou na frente (na frente $naFrente)")
+            motivos += "$nome: não ficou na frente (${curto(naFrente)})"
             return null
         }
         Thread.sleep(ESPERA_MS)
@@ -309,11 +309,11 @@ object SofyScreenCheckTv {
             tirarProtetor()
             return null
         }
-        val frente = br.paulo.tvlauncher.privilege.JanelaNaFrente.classe
+        val naFrente = frente()
         val raiz = raizDoApp(s, app.packageName)
-        if (raiz == null || raiz.packageName?.toString() != app.packageName || frente != classe) {
-            Log.w(TAG, "$nome: não deu para ler (janela ${raiz?.packageName ?: "nenhuma"}, na frente $frente)")
-            motivos += "$nome: janela ${raiz?.packageName ?: "nenhuma"}, na frente ${curto(frente)}"
+        if (raiz == null || raiz.packageName?.toString() != app.packageName || naFrente != classe) {
+            Log.w(TAG, "$nome: não deu para ler (janela ${raiz?.packageName ?: "nenhuma"}, na frente $naFrente)")
+            motivos += "$nome: janela ${raiz?.packageName ?: "nenhuma"}, na frente ${curto(naFrente)}"
             return null
         }
         // Abaixo da API 33 não há clearCache: cada nó é relido no app (com teto de tempo) antes de ser lido.
@@ -355,7 +355,7 @@ object SofyScreenCheckTv {
             if (esperarFrente(FRENTE_MS) { it == classe }) {
                 // Fica na frente por meio segundo? (a nossa HOME voltando atrasada ainda pode passar por cima)
                 Thread.sleep(500)
-                if (br.paulo.tvlauncher.privilege.JanelaNaFrente.classe == classe) return true
+                if (frente() == classe) return true
             }
         }
         return false
@@ -365,10 +365,10 @@ object SofyScreenCheckTv {
     private fun esperarFrente(ms: Long, ok: (String?) -> Boolean): Boolean {
         val fim = System.currentTimeMillis() + ms
         while (System.currentTimeMillis() < fim) {
-            if (ok(br.paulo.tvlauncher.privilege.JanelaNaFrente.classe)) return true
+            if (ok(frente())) return true
             Thread.sleep(200)
         }
-        return ok(br.paulo.tvlauncher.privilege.JanelaNaFrente.classe)
+        return ok(frente())
     }
 
     /**
@@ -383,6 +383,9 @@ object SofyScreenCheckTv {
         runCatching { s.performGlobalAction(AccessibilityService.GLOBAL_ACTION_HOME) }
         esperarFrente(FRENTE_MS) { it == home }
     }
+
+    /** A tela na frente: a nossa com foco, se houver; senão o último evento de janela (telas do :player e outros apps). */
+    private fun frente(): String? = ScreenTrail.emFoco() ?: br.paulo.tvlauncher.privilege.JanelaNaFrente.classe
 
     /** O nome curto de uma classe (sem o pacote), para o diário. */
     internal fun curto(classe: String?) = classe?.substringAfterLast('.') ?: "nada"

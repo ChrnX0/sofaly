@@ -24,7 +24,7 @@ class PilulaFalhaLogTest {
         assertNull(texto)
         val avisos = ShadowLog.getLogs().filter { it.type == Log.WARN && it.tag == "TvLauncher.Pilulas" }
         assertEquals(1, avisos.size)
-        assertTrue(avisos[0].msg, "vencimento" in avisos[0].msg && "arquivo ilegível" in avisos[0].msg)
+        assertTrue(avisos[0].msg, "vencimento" in avisos[0].msg && "IllegalStateException" in avisos[0].msg)
     }
 
     @Test fun sucessoNaoLogaNada() {

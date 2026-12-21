@@ -78,13 +78,15 @@ internal fun MidiaRedeActivity.loginPlex() {
         // Pergunta a cada 2 s até o código vencer (o plex.tv dá ~15 min; paramos em 10).
         val fim = System.currentTimeMillis() + minOf(cod.expiraEmS, 600) * 1000L
         var token: String? = null
+        var offline: Throwable? = null   // the last poll did not reach the server
         while (!cancelar.get() && System.currentTimeMillis() < fim) {
             Thread.sleep(2000)
-            token = runCatching { Plex.conferirCodigo(id, cod.id) }.getOrNull()
+            token = runCatching { Plex.conferirCodigo(id, cod.id) }
+                .also { offline = it.exceptionOrNull() as? java.io.IOException }.getOrNull()
             if (token != null) break
         }
         if (cancelar.get()) return@rodar
-        if (token == null) { naTela { estado.text = getString(R.string.rede_plex_venceu); codigoTv.alpha = 0.3f; deNovo.visibility = View.VISIBLE; deNovo.requestFocus() }; return@rodar }
+        if (token == null) { naTela { estado.text = offline?.let { erroLegivel(it) } ?: getString(R.string.rede_plex_venceu); codigoTv.alpha = 0.3f; deNovo.visibility = View.VISIBLE; deNovo.requestFocus() }; return@rodar }
         naTela { estado.text = getString(R.string.rede_plex_buscando) }
         val r = runCatching {
             val servidores = Plex.servidores(id, token)
@@ -172,10 +174,12 @@ internal fun MidiaRedeActivity.codigoOneDrive(appId: String) {
         naTela { codigoTv.text = cod.usuario; estado.text = getString(R.string.rede_nuvem_esperando) }
         var intervalo = cod.intervaloS
         val fim = System.currentTimeMillis() + minOf(cod.expiraEmS, 900) * 1000L
+        var offline: Throwable? = null
         while (!cancelar.get() && System.currentTimeMillis() < fim) {
             Thread.sleep(intervalo * 1000L)
             val t = runCatching { Nuvem.postarForm("${Nuvem.MS_LOGIN}/token", mapOf("client_id" to appId, "device_code" to cod.dispositivo,
-                "grant_type" to "urn:ietf:params:oauth:grant-type:device_code")) }.getOrNull() ?: continue
+                "grant_type" to "urn:ietf:params:oauth:grant-type:device_code")) }
+                .also { offline = it.exceptionOrNull() as? java.io.IOException }.getOrNull() ?: continue
             if (t.codigo != 200) {
                 when (runCatching { org.json.JSONObject(t.corpo).optText("error") }.getOrDefault("")) {
                     "authorization_pending" -> continue
@@ -194,7 +198,7 @@ internal fun MidiaRedeActivity.codigoOneDrive(appId: String) {
             if (!cancelar.get()) salvarNuvem(ContaMidia.ONEDRIVE, "OneDrive", nome, appId, tokens.renovacao!!, estado)
             return@rodar
         }
-        naTela { estado.text = getString(R.string.rede_plex_venceu); codigoTv.alpha = 0.3f }
+        naTela { estado.text = offline?.let { erroLegivel(it) } ?: getString(R.string.rede_plex_venceu); codigoTv.alpha = 0.3f }
     }
 }
 
@@ -251,13 +255,18 @@ internal fun MidiaRedeActivity.codigoDropbox(chave: String) {
         ok.isEnabled = false; estado.text = getString(R.string.rede_nuvem_salvando)
         Fundo.rodar("dropbox-login") {
             fun naTela(f: () -> Unit) = tela.post { if (!isDestroyed && !cancelar.get()) f() }
-            val tokens = runCatching {
+            val troca = runCatching {
                 val r = Nuvem.postarForm(Nuvem.DBX_TOKEN, mapOf("code" to codigo, "grant_type" to "authorization_code",
                     "client_id" to chave, "code_verifier" to verificador))
                 if (r.codigo != 200) throw IllegalStateException("recusado")
                 Nuvem.lerTokens(r.corpo)
-            }.getOrNull()
-            if (tokens?.renovacao == null) { naTela { estado.text = getString(R.string.rede_nuvem_recusado); ok.isEnabled = true }; return@rodar }
+            }
+            val tokens = troca.getOrNull()
+            if (tokens?.renovacao == null) {
+                val offline = troca.exceptionOrNull() as? java.io.IOException
+                naTela { estado.text = offline?.let { erroLegivel(it) } ?: getString(R.string.rede_nuvem_recusado); ok.isEnabled = true }
+                return@rodar
+            }
             val nome = runCatching {
                 org.json.JSONObject(Nuvem.conferir(Nuvem.postarJson("${Nuvem.DBX_API}/2/users/get_current_account", tokens.acesso, "null")))
                     .let { o -> o.optJSONObject("name")?.optText("display_name")?.takeIf { it.isNotBlank() } ?: o.optText("email") }
@@ -353,12 +362,17 @@ internal fun MidiaRedeActivity.codigoVolta(servico: String, pagina: String, nume
         val codigo = (chegou as? RetornoNuvem.Chegada.Codigo)?.codigo
             ?: run { naTela { estado.text = getString(R.string.rede_nuvem_recusado) }; return@rodar }
         naTela { estado.text = getString(R.string.rede_nuvem_salvando) }
-        val tokens = runCatching {
+        val troca = runCatching {
             val r = trocar(codigo)
             if (r.codigo != 200) throw IllegalStateException("recusado")
             Nuvem.lerTokens(r.corpo)
-        }.getOrNull()
-        if (tokens?.renovacao == null) { naTela { estado.text = getString(R.string.rede_nuvem_recusado) }; return@rodar }
+        }
+        val tokens = troca.getOrNull()
+        if (tokens?.renovacao == null) {
+            val offline = troca.exceptionOrNull() as? java.io.IOException
+            naTela { estado.text = offline?.let { erroLegivel(it) } ?: getString(R.string.rede_nuvem_recusado) }
+            return@rodar
+        }
         val quem = runCatching { nome(tokens.acesso) }.getOrNull()?.takeIf { it.isNotBlank() } ?: servico
         if (!cancelar.get()) salvarNuvem(tipo, servico, quem, appId, tokens.renovacao!!, estado, segredo)
     }

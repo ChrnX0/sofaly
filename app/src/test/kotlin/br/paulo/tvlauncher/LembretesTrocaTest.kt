@@ -38,4 +38,12 @@ class LembretesTrocaTest {
         assertFalse(l.first { it.canalId == "c2" }.trocar)
         assertFalse(Lembretes.deJson("""[{"canal":"c","titulo":"t","inicio":1,"fim":2}]""").first().trocar)   // JSON antigo
     }
+
+    @Test fun celularRecebeCadaAvisoQueOServidorNaoCobre() {
+        val a = Lembretes.Lembrete("c1", "Canal 1", "Jogo A", 100_000L, 200_000L)
+        val b = Lembretes.Lembrete("c2", "Canal 2", "Jogo B", 100_000L, 200_000L)
+        val troca = Lembretes.Lembrete("c3", "Canal 3", "Filme", 100_000L, 200_000L, trocar = true)
+        assertEquals(listOf(a, b), Lembretes.paraOCelular(listOf(a, troca, b)) { false })
+        assertEquals(listOf(b), Lembretes.paraOCelular(listOf(a, b)) { it == a.chave })
+    }
 }

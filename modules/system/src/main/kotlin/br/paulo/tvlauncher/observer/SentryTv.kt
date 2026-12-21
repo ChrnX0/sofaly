@@ -64,7 +64,7 @@ object SentryTv {
         val androidVer = Build.VERSION.RELEASE ?: "?"
         val out = ArrayList<Item>()
         for (e in RegistroErros.listar(app)) {
-            if (e.arquivo.name in sent || !e.queda || !e.daVersao(code) || ClockAge.of(e.quando, now) > MAX_AGE_MS) continue
+            if (e.arquivo.name in sent || !(e.queda || e.teste) || !e.daVersao(code) || ClockAge.of(e.quando, now) > MAX_AGE_MS) continue
             val chain = SentryEnvelope.parseStack(e.texto)
             if (chain.isEmpty()) continue
             out.add(Item(e.arquivo.name, SentryEnvelope.event(newId(), e.quando, rel, model, androidVer, chain, fatal = true)))
