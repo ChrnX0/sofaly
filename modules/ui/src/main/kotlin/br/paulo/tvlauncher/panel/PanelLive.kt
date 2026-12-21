@@ -292,19 +292,29 @@ internal fun PainelWeb.criarConvite(req: Requisicao, token: String?, ip: String,
     if (!sessoes.elevada(token)) return precisaPin()
     val papel = PapeisPainel.Papel.de(corpoJson(req)?.optText("papel"))?.takeIf { it != PapeisPainel.Papel.DONO }
         ?: return erro(400, "papel inválido")
-    val (codigo, lista) = synchronized(this) { PapeisPainel.criar(convites(), papel, System.currentTimeMillis()).also { salvarConvites(it.second) } }
-    val link = (if (https) "https://" else "http://") + host + "/#convite=" + codigo
-    PainelArmazem.registrar(app, ip, "convite criado", papel.chave)   // o código nunca vai para o registro
+    val link = (if (https) "https://" else "http://") + host + "/#convite=" + novoConvite(papel, ip)
     return json(200, JSONObject().put("link", link).put("papel", papel.chave)
         .put("qr", java.util.Base64.getEncoder().encodeToString(QrCodigo.png(link, 480))), mapOf("Cache-Control" to "no-store"))
+}
+
+/** Cria o convite (painel e TV) e devolve o código, que só aparece agora: a TV guarda o resumo. */
+internal fun PainelWeb.novoConvite(papel: PapeisPainel.Papel, ip: String): String {
+    val codigo = synchronized(this) { PapeisPainel.criar(convites(), papel, System.currentTimeMillis()).also { salvarConvites(it.second) }.first }
+    PainelArmazem.registrar(app, ip, "convite criado", papel.chave)   // o código nunca vai para o registro
+    return codigo
+}
+
+/** Apaga o convite [id] (null = todos) e tira do painel quem entrou por convite. */
+internal fun PainelWeb.apagarConvite(id: String?, ip: String) {
+    synchronized(this) { salvarConvites(PapeisPainel.revogar(convites(), id)) }
+    sessoes.encerrarConvidados()
+    PainelArmazem.registrar(app, ip, "convite revogado", id?.take(8) ?: "todos")
 }
 
 internal fun PainelWeb.revogarConvite(req: Requisicao, token: String?, ip: String): Resposta {
     if (!sessoes.elevada(token)) return precisaPin()
     val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-    synchronized(this) { salvarConvites(if (o.optBoolean("todos")) emptyList() else PapeisPainel.revogar(convites(), o.optText("id"))) }
-    sessoes.encerrarConvidados()
-    PainelArmazem.registrar(app, ip, "convite revogado", if (o.optBoolean("todos")) "todos" else o.optText("id").take(8))
+    apagarConvite(if (o.optBoolean("todos")) null else o.optText("id"), ip)
     return json(200, JSONObject().put("ok", true))
 }
 

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvr_simples">Застосунки Простого екрана</string>
+    <string name="tvr_simples_sub">До 6 великих карток. Якщо нічого не вибрати, підуть найуживаніші.</string>
+    <string name="tvr_cartao">картка %1$d</string>
+    <string name="tvr_roteador">Телефони, які бачить роутер UniFi</string>
+    <string name="tvr_ha">Люди в Home Assistant</string>
+    <string name="tvr_presenca">Телефони, за якими видно, що хтось удома</string>
+    <string name="tvr_sem_resposta">%1$s не відповідає, або там нікого не додано. Перевірте в Налаштуваннях.</string>
+    <string name="tvr_pc_roteador">Вибрати зі списку роутера</string>
+    <string name="tvr_loja">Добірка застосунків</string>
+    <string name="tvr_somar">Додати репозиторій</string>
+    <string name="tvr_somar_dica">власник/назва або посилання GitHub</string>
+    <string name="tvr_somar_det">Будь-який проєкт, що публікує застосунок у GitHub Releases. ТВ обирає потрібний для себе файл.</string>
+    <string name="tvr_mac">MAC ПК (AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip">IP ПК (необов\'язково, для «Грати на ПК»)</string>
+    <string name="tvr_mac_invalido">Неправильний MAC (напр., AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip_invalido">Неправильний IP (напр., 192.168.1.10)</string>
+    <string name="tvr_ips">IP телефонів</string>
+    <string name="tvr_acordar">Розбудити комп\'ютер</string>
+    <string name="tvr_tirar">Вилучити</string>
+    <string name="tvr_loja_sobre">Застосунки з відкритим кодом, завантажені з офіційного GitHub кожного проєкту. Під час 1-го встановлення телевізор запам\'ятовує, хто його підписав; далі приймає лише той самий підпис.</string>
+</resources>

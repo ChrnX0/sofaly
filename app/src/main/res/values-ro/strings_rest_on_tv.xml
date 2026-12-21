@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvr_simples">Aplicațiile Ecranului simplu</string>
+    <string name="tvr_simples_sub">Până la 6 carduri mari. Dacă nu alegeți niciuna, apar cele mai folosite.</string>
+    <string name="tvr_cartao">cardul %1$d</string>
+    <string name="tvr_roteador">Telefoane văzute de routerul UniFi</string>
+    <string name="tvr_ha">Persoane din Home Assistant</string>
+    <string name="tvr_presenca">Telefoane care arată că e cineva acasă</string>
+    <string name="tvr_sem_resposta">%1$s nu a răspuns sau nu are pe nimeni înregistrat. Verificați în Setări.</string>
+    <string name="tvr_pc_roteador">Alegeți din lista routerului</string>
+    <string name="tvr_loja">Magazin selectat</string>
+    <string name="tvr_somar">Adăugați depozitul</string>
+    <string name="tvr_somar_dica">proprietar/nume sau link GitHub</string>
+    <string name="tvr_somar_det">Orice proiect care publică aplicația pe GitHub Releases. TV-ul alege fișierul potrivit pentru el.</string>
+    <string name="tvr_mac">MAC-ul PC-ului (AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip">IP-ul PC-ului (opțional, pentru Redare pe PC)</string>
+    <string name="tvr_mac_invalido">MAC nevalid (ex.: AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip_invalido">IP nevalid (ex.: 192.168.1.10)</string>
+    <string name="tvr_ips">IP-urile telefoanelor</string>
+    <string name="tvr_acordar">Treziți computerul</string>
+    <string name="tvr_tirar">Eliminați</string>
+    <string name="tvr_loja_sobre">Aplicații open-source, descărcate de pe GitHub-ul oficial al fiecărui proiect. La prima instalare TV-ul reține cine a semnat-o; apoi acceptă doar aceeași semnătură.</string>
+</resources>

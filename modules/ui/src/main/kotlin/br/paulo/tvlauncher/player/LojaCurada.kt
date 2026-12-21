@@ -137,6 +137,20 @@ object LojaCurada {
 
     fun repos(ctx: Context): List<String> = lerRepos(ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("repos_extras", null))
 
+    /** Um app da seção "Loja curada" da TV (PluginsActivity): [extra] = repositório que a pessoa somou, dá para tirar. */
+    class NaTv(val item: Item, val instalado: Boolean, val extra: Boolean)
+
+    /** Os itens da loja sem os plugins, que a TV já mostra na vitrine própria. Pura. */
+    fun semPlugins(itens: List<Item>, plugins: List<Item> = PluginCatalog.itensLoja()): List<Item> {
+        val ids = plugins.map { it.id }.toSet()
+        return itens.filter { it.id !in ids }
+    }
+
+    /** O que a TV mostra (21/12/2026; antes a loja só existia no painel). Pergunta ao PackageManager: fora da thread da tela. */
+    fun naTv(ctx: Context): List<NaTv> = semPlugins(itens(ctx)).map { i ->
+        NaTv(i, pacoteGuardado(ctx, i.id)?.let { instalado(ctx, it) } ?: false, i.id.startsWith(PREFIXO_EXTRA))
+    }
+
     /** Soma ou tira um repositório. Erro em texto, ou null se deu certo. Tirar não apaga a assinatura guardada. */
     fun definirRepo(ctx: Context, texto: String, remover: Boolean): String? {
         val repo = repoDeEndereco(texto) ?: return "endereço inválido: use dono/nome ou o link do GitHub"

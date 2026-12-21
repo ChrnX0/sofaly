@@ -22,6 +22,7 @@ import br.paulo.tvlauncher.settings.VigiaDesfazer
  *  - [MODO_DELEGAR]: a pessoa passa a um app os escopos de gestão do Device Owner (e tira); só com o Sofaly como dono.
  *  - [MODO_JOGOS]: quais apps moram no card Jogos (14/11/2026): para o app de jogo que o launcher não reconheceu sozinho,
  *    ou para tirar um que não é jogo. Os do card vêm primeiro.
+ *  - [MODO_SIMPLES]: os até 6 cartões da Tela fácil, na ordem em que a pessoa escolhe (21/12/2026; antes só no painel).
  * A lista de apps (PackageManager) é lida fora da thread da tela.
  */
 class AppsEscolhaActivity : Activity() {
@@ -34,6 +35,8 @@ class AppsEscolhaActivity : Activity() {
         const val MODO_HOSPEDE = "hospede"
         /** Play completa (07/12/2026): delegar escopos do Device Owner a um app (DelegacaoDono); entra pelo PIN. */
         const val MODO_DELEGAR = "delegar"
+        /** Tela fácil: os apps dos cartões grandes ([ModoSimples]). */
+        const val MODO_SIMPLES = "simples"
         /** Até quando (SystemClock.elapsedRealtime) o PIN que abriu a lista de delegação ainda vale; só para DELEGAR (tirar é sempre livre). */
         const val EXTRA_PIN_ATE = "pin_ate"
         const val PIN_DELEGAR_MS = 2 * 60_000L
@@ -44,6 +47,7 @@ class AppsEscolhaActivity : Activity() {
     private val linhas = mutableListOf<Pair<TextView, () -> String>>()
     private var ajustarCelular: android.view.View? = null
     @Volatile private var hospede: MutableSet<String> = HashSet()   // MODO_HOSPEDE: lido uma vez fora da tela
+    @Volatile private var simples: List<String> = emptyList()   // MODO_SIMPLES: os escolhidos, na ordem dos cartões
 
     override fun onResume() {
         super.onResume()
@@ -64,6 +68,7 @@ class AppsEscolhaActivity : Activity() {
             MODO_JOGOS -> Estilo.telaLista(this, getString(R.string.jogos_escolher), getString(R.string.jogos_escolher_sub))
             MODO_HOSPEDE -> Estilo.telaLista(this, getString(R.string.hos_apps), getString(R.string.hos_apps_sub))
             MODO_DELEGAR -> Estilo.telaLista(this, getString(R.string.dd_titulo), getString(R.string.dd_sub))
+            MODO_SIMPLES -> Estilo.telaLista(this, getString(R.string.tvr_simples), getString(R.string.tvr_simples_sub))
             else -> Estilo.telaLista(this, getString(if (visita) R.string.cl_apps_visita else R.string.oc_titulo),
                 getString(if (visita) R.string.cfg2_apps_visita_sub else R.string.oc_subtitulo))
         }
@@ -77,7 +82,7 @@ class AppsEscolhaActivity : Activity() {
     }
 
     /** Os mesmos apps que a HOME mostra (regra em HomeApps): os do usuário e os de sistema em SEMPRE_MOSTRAR. */
-    private fun carregar(): List<Pair<String, String>> = try {
+    private fun carregar(): List<Pair<String, String>> = if (modo == MODO_SIMPLES) carregarSimples() else try {
         val pm = packageManager
         br.paulo.tvlauncher.home.HomeApps.launcherActivities(this)
             .filter {
@@ -94,7 +99,16 @@ class AppsEscolhaActivity : Activity() {
             .also { l -> if (modo == MODO_JOGOS) l.forEach { JogosTv.ehJogo(this, it.first) } }   // deixa a resposta em cache, fora da tela
     } catch (_: Exception) { emptyList() }
 
+    /** Os mesmos apps que o painel oferece (de TV e de celular), com os escolhidos primeiro, na ordem dos cartões. */
+    private fun carregarSimples(): List<Pair<String, String>> {
+        val instalados = ModoSimples.instalados(this)
+        simples = ModoSimples.escolhidos(this).filter { it in instalados }   // um desinstalado não ocupa vaga
+        return instalados.toList().sortedBy { it.second.lowercase() }
+            .sortedBy { a -> simples.indexOf(a.first).let { if (it < 0) ModoSimples.MAX else it } }
+    }
+
     private fun marcado(pacote: String): Boolean = when (modo) {
+        MODO_SIMPLES -> pacote in simples
         MODO_VISITA -> ModoVisita.escondeNaVisita(this, pacote)
         MODO_HOSPEDE -> pacote in hospede
         MODO_DELEGAR -> br.paulo.tvlauncher.privilege.DelegacaoDono.delegado(this, pacote)
@@ -111,6 +125,11 @@ class AppsEscolhaActivity : Activity() {
             if (r != br.paulo.tvlauncher.privilege.DelegacaoDono.Resultado.FEITO) android.widget.Toast.makeText(this, getString(
                 if (r == br.paulo.tvlauncher.privilege.DelegacaoDono.Resultado.SEM_DONO) R.string.dd_sem_dono else R.string.dd_falhou), android.widget.Toast.LENGTH_LONG).show()
         }
+        else if (modo == MODO_SIMPLES) {
+            if (!marcado(pacote) && simples.size >= ModoSimples.MAX) { TvNotice.quick(this, getString(R.string.tvr_simples), getString(R.string.tvm_cheia)); return }
+            simples = if (marcado(pacote)) simples - pacote else simples + pacote
+            ModoSimples.definirEscolhidos(this, simples)
+        }
         else if (modo == MODO_JOGOS) JogosTv.escolher(this, pacote, if (marcado(pacote)) Jogos.FORA else Jogos.grupo(pacote, emptyMap()).name)
         else if (modo == MODO_VISITA) ModoVisita.alternar(this, pacote)
         else if (modo == MODO_HOSPEDE) { if (ModoHospede.alternarApp(this, pacote)) hospede.add(pacote) else hospede.remove(pacote) }
@@ -125,7 +144,8 @@ class AppsEscolhaActivity : Activity() {
         val ordem = if (modo == MODO_OCULTOS || modo == MODO_JOGOS || modo == MODO_DELEGAR) apps.sortedByDescending { marcado(it.first) } else apps
         for ((pacote, nome) in ordem) {
             val texto = {
-                "$nome: " + getString(when {
+                if (modo == MODO_SIMPLES) (if (marcado(pacote)) "$nome: " + getString(R.string.tvr_cartao, simples.indexOf(pacote) + 1) else nome)
+                else "$nome: " + getString(when {
                     modo == MODO_JOGOS -> if (marcado(pacote)) R.string.jogos_no_card else R.string.jogos_na_linha
                     modo == MODO_VISITA -> if (marcado(pacote)) R.string.cfg2_some_visita else R.string.cfg2_fica_visita
                     // Modo hóspede (Revisão 04/12/2026, item 174): caía nos rótulos de esconder ("Netflix: escondido").
@@ -136,7 +156,10 @@ class AppsEscolhaActivity : Activity() {
                 })
             }
             val t = Estilo.linhaTexto(this, texto()).apply {
-                setOnClickListener { alternar(pacote); this.text = texto() }
+                setOnClickListener {
+                    alternar(pacote); this.text = texto()
+                    if (modo == MODO_SIMPLES) linhas.forEach { (l, t) -> l.text = t() }   // tirar um muda o número dos seguintes
+                }
             }
             coluna.addView(t, Estilo.lpLinha(this))
             linhas += t to texto

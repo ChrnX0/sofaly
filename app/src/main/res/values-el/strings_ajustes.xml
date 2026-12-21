@@ -4,8 +4,6 @@
     <!-- Ideia 46: Extras dentro das abas -->
     <string name="cfg_extras_secao">Περισσότερες επιλογές</string>
     <!-- Ideia 43: QR that opens the right page of the web panel -->
-    <string name="qrd_fotos">Φωτογραφίες προφύλαξης από το κινητό</string>
-    <string name="qrd_fotos_det">Δείχνει κωδικό: το κινητό ανοίγει τον πίνακα κατευθείαν στη σελίδα φωτογραφιών</string>
     <string name="cfg_no_celular_det">Δείχνει κωδικό: το κινητό ανοίγει τον πίνακα κατευθείαν σε αυτή την οθόνη</string>
     <string name="qrd_mural">Οικογενειακός πίνακας από το κινητό</string>
     <string name="qrd_mural_det">Λίστα αγορών και καρφιτσωμένες σημειώσεις</string>

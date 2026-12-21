@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvf_fotos">Фото заставки</string>
+    <string name="tvf_videos">Видео заставки</string>
+    <string name="tvf_foto_perfil">Фото профиля</string>
+    <string name="tvf_escolher">Выбрать фото</string>
+    <string name="tvf_foto_tirada">Фото удалено: в кружке снова первая буква.</string>
+    <string name="tvf_foto_ok">Фото изменено. Оно появится на телевизоре при следующем открытии главного экрана.</string>
+    <string name="tvf_mais">Показать ещё</string>
+    <string name="tvf_opml_importar">Импорт списка (OPML)</string>
+    <string name="tvf_opml_exportar">Экспорт списка (OPML)</string>
+    <string name="tvf_opml_grande">Список слишком большой.</string>
+    <string name="tvf_acessos">Доступ для других людей</string>
+    <string name="tvf_celulares">Телефоны с доступом</string>
+    <string name="tvf_sem_celular">Нет телефонов с доступом.</string>
+    <string name="tvf_uso">Последнее использование</string>
+    <string name="tvf_de_fora">Управляет телевизором вне дома</string>
+    <string name="tvf_convite_familia">Приглашение для семьи</string>
+    <string name="tvf_convite_dia">Приглашение на один день (визит)</string>
+    <string name="tvf_familia">Семья</string>
+    <string name="tvf_visita">Визит на один день</string>
+    <string name="tvf_familia_det">Открывший ссылку пользуется пультом, открывает приложения и отправляет сообщения и фото, пока вы не отзовёте.</string>
+    <string name="tvf_visita_det">Открывший ссылку пользуется пультом и открывает приложения до завтра в это же время.</string>
+    <string name="tvf_criar">Создать приглашение?</string>
+    <string name="tvf_revogar">Отозвать</string>
+    <string name="tvf_revogar_convite">Отозвать приглашение?</string>
+    <string name="tvf_revogar_convite_det">Вошедшие по приглашению сейчас выйдут из панели.</string>
+    <string name="tvf_revogar_celular">Отозвать доступ этого телефона?</string>
+    <string name="tvf_revogar_celular_det">Он выйдет из панели и вернётся, только отсканировав QR-код телевизора.</string>
+    <string name="tvf_vence">Приглашение истекает %1$s</string>
+    <string name="tvf_criado">Приглашение создано %1$s</string>
+    <string name="tvf_todos">Добавить все (%1$d)</string>
+    <string name="tvf_contagem">Добавлено: %1$d из %2$d</string>
+    <string name="tvf_fora">Не добавлено: файл слишком большой, другого формата или на ТВ нет места.</string>
+    <string name="tvf_de_onde">Выберите из памяти ТВ, с флешки или из сетевой папки</string>
+    <string name="tvf_acessos_det">Телефоны с доступом · Приглашение для семьи</string>
+</resources>

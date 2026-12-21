@@ -2,8 +2,6 @@
 <!-- Tradução (tr) de values/strings_ajustes.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
     <string name="cfg_extras_secao">Diğer seçenekler</string>
-    <string name="qrd_fotos">Telefondan ekran koruyucu fotoğrafları</string>
-    <string name="qrd_fotos_det">Bir kod gösterir: telefon paneli doğrudan fotoğraflar sayfasında açar</string>
     <string name="cfg_no_celular_det">Bir kod gösterir: telefon paneli doğrudan bu ekranda açar</string>
     <string name="qrd_mural">Telefondan aile panosu</string>
     <string name="qrd_mural_det">Alışveriş listesi ve iğnelenmiş notlar</string>

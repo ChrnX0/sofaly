@@ -2,8 +2,6 @@
 <!-- Tradução (ko) de values/strings_ajustes.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
     <string name="cfg_extras_secao">더 많은 옵션</string>
-    <string name="qrd_fotos">휴대폰에서 화면 보호기 사진</string>
-    <string name="qrd_fotos_det">코드 표시: 휴대폰에서 패널의 사진 페이지가 바로 열림</string>
     <string name="cfg_no_celular_det">코드 표시: 휴대폰에서 패널의 이 화면이 바로 열림</string>
     <string name="qrd_mural">휴대폰에서 가족 게시판</string>
     <string name="qrd_mural_det">장보기 목록과 고정 메모</string>

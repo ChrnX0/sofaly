@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvf_fotos">Näytönsäästäjän kuvat</string>
+    <string name="tvf_videos">Näytönsäästäjän videot</string>
+    <string name="tvf_foto_perfil">Profiilikuva</string>
+    <string name="tvf_escolher">Valitse kuva</string>
+    <string name="tvf_foto_tirada">Kuva poistettu: ympyrässä näkyy taas alkukirjain.</string>
+    <string name="tvf_foto_ok">Kuva vaihdettu. Se näkyy TV:ssä, kun aloitusnäyttö avautuu uudelleen.</string>
+    <string name="tvf_mais">Näytä lisää</string>
+    <string name="tvf_opml_importar">Tuo lista (OPML)</string>
+    <string name="tvf_opml_exportar">Vie lista (OPML)</string>
+    <string name="tvf_opml_grande">Lista liian suuri.</string>
+    <string name="tvf_acessos">Muiden ihmisten pääsy</string>
+    <string name="tvf_celulares">Puhelimet, joilla on pääsy</string>
+    <string name="tvf_sem_celular">Ei puhelimia, joilla on pääsy.</string>
+    <string name="tvf_uso">Viimeksi käytetty</string>
+    <string name="tvf_de_fora">Ohjaa televisiota kodin ulkopuolelta</string>
+    <string name="tvf_convite_familia">Kutsu perheelle</string>
+    <string name="tvf_convite_dia">Yhden päivän kutsu (vierailu)</string>
+    <string name="tvf_familia">Perhe</string>
+    <string name="tvf_visita">Yhden päivän vierailu</string>
+    <string name="tvf_familia_det">Linkin avaaja käyttää kaukosäädintä, avaa sovelluksia ja lähettää viestejä ja kuvia, kunnes perut sen.</string>
+    <string name="tvf_visita_det">Linkin avaaja käyttää kaukosäädintä ja avaa sovelluksia huomiseen samaan aikaan asti.</string>
+    <string name="tvf_criar">Luodaanko kutsu?</string>
+    <string name="tvf_revogar">Peru</string>
+    <string name="tvf_revogar_convite">Perutaanko kutsu?</string>
+    <string name="tvf_revogar_convite_det">Kutsulla tullut poistuu paneelista nyt.</string>
+    <string name="tvf_revogar_celular">Perutaanko tämän puhelimen pääsy?</string>
+    <string name="tvf_revogar_celular_det">Se poistuu paneelista ja palaa vain lukemalla television QR-koodin.</string>
+    <string name="tvf_vence">Kutsu vanhenee %1$s</string>
+    <string name="tvf_criado">Kutsu luotu %1$s</string>
+    <string name="tvf_todos">Lisää kaikki (%1$d)</string>
+    <string name="tvf_contagem">Lisätty: %1$d/%2$d</string>
+    <string name="tvf_fora">Jäi pois: tiedosto on liian suuri, eri muodossa tai TV:ssä ei ole tilaa.</string>
+    <string name="tvf_de_onde">Valitse TV:n muistista, USB-asemalta tai verkkokansiosta</string>
+    <string name="tvf_acessos_det">Puhelimet, joilla on pääsy · Kutsu perheelle</string>
+</resources>

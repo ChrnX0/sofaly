@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Arquivos, celulares com acesso e convites na própria TV (21/12/2026). -->
+<resources>
+    <string name="tvf_fotos">Screensaver photos</string>
+    <string name="tvf_videos">Screensaver videos</string>
+    <string name="tvf_foto_perfil">Profile picture</string>
+    <string name="tvf_escolher">Choose photo</string>
+    <string name="tvf_foto_tirada">Photo removed: the circle shows the initial again.</string>
+    <string name="tvf_foto_ok">Photo changed. It shows on the TV when the home screen opens again.</string>
+    <string name="tvf_mais">See more</string>
+    <string name="tvf_opml_importar">Import list (OPML)</string>
+    <string name="tvf_opml_exportar">Export list (OPML)</string>
+    <string name="tvf_opml_grande">List too large.</string>
+    <string name="tvf_acessos">Access for other people</string>
+    <string name="tvf_celulares">Phones with access</string>
+    <string name="tvf_sem_celular">No phones with access.</string>
+    <string name="tvf_uso">Last used</string>
+    <string name="tvf_de_fora">Controls the TV away from home</string>
+    <string name="tvf_convite_familia">Invite for the family</string>
+    <string name="tvf_convite_dia">One-day invite (visit)</string>
+    <string name="tvf_familia">Family</string>
+    <string name="tvf_visita">One-day visit</string>
+    <string name="tvf_familia_det">Whoever opens the link uses the remote control, opens apps and sends messages and photos, until you revoke it.</string>
+    <string name="tvf_visita_det">Whoever opens the link uses the remote control and opens apps until this time tomorrow.</string>
+    <string name="tvf_criar">Create invite?</string>
+    <string name="tvf_revogar">Revoke</string>
+    <string name="tvf_revogar_convite">Revoke invite?</string>
+    <string name="tvf_revogar_convite_det">Whoever came in by invite leaves the panel now.</string>
+    <string name="tvf_revogar_celular">Revoke this phone\'s access?</string>
+    <string name="tvf_revogar_celular_det">It leaves the panel and only comes back by scanning the TV\'s QR code.</string>
+    <string name="tvf_vence">Invite expires %1$s</string>
+    <string name="tvf_criado">Invite created on %1$s</string>
+    <string name="tvf_todos">Add all (%1$d)</string>
+    <string name="tvf_contagem">Added: %1$d of %2$d</string>
+    <string name="tvf_fora">Left out: file too big, in another format or no space on the TV.</string>
+    <string name="tvf_de_onde">Pick from the TV storage, a USB drive or a network folder</string>
+    <string name="tvf_acessos_det">Phones with access · Invite for the family</string>
+</resources>

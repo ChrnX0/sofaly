@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvf_fotos">スクリーンセーバーの写真</string>
+    <string name="tvf_videos">スクリーンセーバーの動画</string>
+    <string name="tvf_foto_perfil">プロフィール写真</string>
+    <string name="tvf_escolher">写真を選ぶ</string>
+    <string name="tvf_foto_tirada">写真を削除しました:丸には再び頭文字が表示されます。</string>
+    <string name="tvf_foto_ok">写真を変更しました。ホーム画面が再び開くとテレビに表示されます。</string>
+    <string name="tvf_mais">もっと見る</string>
+    <string name="tvf_opml_importar">リストを読み込む（OPML）</string>
+    <string name="tvf_opml_exportar">リストを書き出す（OPML）</string>
+    <string name="tvf_opml_grande">リストが大きすぎます。</string>
+    <string name="tvf_acessos">ほかの人のアクセス</string>
+    <string name="tvf_celulares">アクセスできるスマホ</string>
+    <string name="tvf_sem_celular">アクセスできるスマホはありません。</string>
+    <string name="tvf_uso">最終使用</string>
+    <string name="tvf_de_fora">外出先からテレビを操作</string>
+    <string name="tvf_convite_familia">家族への招待</string>
+    <string name="tvf_convite_dia">1 日だけの招待（来客）</string>
+    <string name="tvf_familia">家族</string>
+    <string name="tvf_visita">1 日だけの来客</string>
+    <string name="tvf_familia_det">リンクを開いた人は、取り消すまでリモコンを使い、アプリを開き、メッセージと写真を送れます。</string>
+    <string name="tvf_visita_det">リンクを開いた人は明日の同じ時刻までリモコンを使い、アプリを開けます。</string>
+    <string name="tvf_criar">招待を作成しますか？</string>
+    <string name="tvf_revogar">取り消す</string>
+    <string name="tvf_revogar_convite">招待を取り消しますか？</string>
+    <string name="tvf_revogar_convite_det">招待で入った人は今すぐパネルから退出します。</string>
+    <string name="tvf_revogar_celular">このスマホのアクセスを取り消しますか？</string>
+    <string name="tvf_revogar_celular_det">パネルから外れ、テレビの QR コードを読み取るまで戻れません。</string>
+    <string name="tvf_vence">招待の期限 %1$s</string>
+    <string name="tvf_criado">招待の作成日 %1$s</string>
+    <string name="tvf_todos">すべて追加（%1$d）</string>
+    <string name="tvf_contagem">追加済み：%2$d件中%1$d件</string>
+    <string name="tvf_fora">追加できませんでした：ファイルが大きすぎる、形式が違う、またはテレビの空き容量が足りません。</string>
+    <string name="tvf_de_onde">テレビの本体、USBメモリ、ネットワークフォルダから選択</string>
+    <string name="tvf_acessos_det">アクセスできるスマホ · 家族への招待</string>
+</resources>

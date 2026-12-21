@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvf_fotos">Bildschirmschoner-Fotos</string>
+    <string name="tvf_videos">Bildschirmschoner-Videos</string>
+    <string name="tvf_foto_perfil">Profilbild</string>
+    <string name="tvf_escolher">Foto auswählen</string>
+    <string name="tvf_foto_tirada">Foto entfernt: Der Kreis zeigt wieder den Anfangsbuchstaben.</string>
+    <string name="tvf_foto_ok">Foto geändert. Es erscheint auf dem Fernseher, wenn der Startbildschirm wieder geöffnet wird.</string>
+    <string name="tvf_mais">Mehr anzeigen</string>
+    <string name="tvf_opml_importar">Liste importieren (OPML)</string>
+    <string name="tvf_opml_exportar">Liste exportieren (OPML)</string>
+    <string name="tvf_opml_grande">Liste zu groß.</string>
+    <string name="tvf_acessos">Zugang für andere Personen</string>
+    <string name="tvf_celulares">Handys mit Zugriff</string>
+    <string name="tvf_sem_celular">Kein Handy mit Zugriff.</string>
+    <string name="tvf_uso">Zuletzt benutzt</string>
+    <string name="tvf_de_fora">Steuert den Fernseher von unterwegs</string>
+    <string name="tvf_convite_familia">Einladung für die Familie</string>
+    <string name="tvf_convite_dia">Eintägige Einladung (Besuch)</string>
+    <string name="tvf_familia">Familie</string>
+    <string name="tvf_visita">Tagesbesuch</string>
+    <string name="tvf_familia_det">Wer den Link öffnet, nutzt die Fernbedienung, öffnet Apps und sendet Nachrichten und Fotos, bis Sie sie widerrufen.</string>
+    <string name="tvf_visita_det">Wer den Link öffnet, nutzt die Fernbedienung und öffnet Apps bis morgen um diese Zeit.</string>
+    <string name="tvf_criar">Einladung erstellen?</string>
+    <string name="tvf_revogar">Widerrufen</string>
+    <string name="tvf_revogar_convite">Einladung widerrufen?</string>
+    <string name="tvf_revogar_convite_det">Wer per Einladung hereinkam, verlässt das Panel jetzt.</string>
+    <string name="tvf_revogar_celular">Zugriff dieses Handys widerrufen?</string>
+    <string name="tvf_revogar_celular_det">Es verlässt das Panel und kommt nur über den QR-Code des Fernsehers zurück.</string>
+    <string name="tvf_vence">Einladung läuft ab am %1$s</string>
+    <string name="tvf_criado">Einladung erstellt am %1$s</string>
+    <string name="tvf_todos">Alle hinzufügen (%1$d)</string>
+    <string name="tvf_contagem">Hinzugefügt: %1$d von %2$d</string>
+    <string name="tvf_fora">Ausgelassen: Datei zu groß, anderes Format oder kein Platz auf dem TV.</string>
+    <string name="tvf_de_onde">Aus dem TV-Speicher, von einem USB-Stick oder aus einem Netzwerkordner wählen</string>
+    <string name="tvf_acessos_det">Handys mit Zugriff · Einladung für die Familie</string>
+</resources>

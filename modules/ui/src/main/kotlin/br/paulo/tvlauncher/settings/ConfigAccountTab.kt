@@ -176,6 +176,7 @@ internal fun ConfigLauncherActivity.abaContaResto(c: LinearLayout) {
     c.addView(linha(getString(R.string.fp_linha), getString(R.string.fp_linha_det), seta = true) {
         startActivity(Intent(this, FotoPerfilActivity::class.java))
     }, lp())
+    c.addView(linha(getString(R.string.tvf_foto_perfil), getString(R.string.tvf_de_onde), seta = true) { fotoPerfilNaTv() }, lp())
     leitura.execute {
         val todas = IdiomaPlayer.prefs(this)
         val p = todas.padrao

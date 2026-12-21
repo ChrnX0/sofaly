@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvf_fotos">صور شاشة التوقف</string>
+    <string name="tvf_videos">فيديوهات شاشة التوقف</string>
+    <string name="tvf_foto_perfil">صورة الملف الشخصي</string>
+    <string name="tvf_escolher">اختر صورة</string>
+    <string name="tvf_foto_tirada">أزيلت الصورة: الدائرة تعرض الحرف الأول مرة أخرى.</string>
+    <string name="tvf_foto_ok">تغيّرت الصورة. تظهر على التلفزيون عند فتح الشاشة الرئيسية مجددًا.</string>
+    <string name="tvf_mais">المزيد</string>
+    <string name="tvf_opml_importar">استيراد قائمة (OPML)</string>
+    <string name="tvf_opml_exportar">تصدير القائمة (OPML)</string>
+    <string name="tvf_opml_grande">القائمة كبيرة جدًا.</string>
+    <string name="tvf_acessos">وصول أشخاص آخرين</string>
+    <string name="tvf_celulares">الهواتف التي لديها وصول</string>
+    <string name="tvf_sem_celular">لا توجد هواتف لديها وصول.</string>
+    <string name="tvf_uso">آخر استخدام</string>
+    <string name="tvf_de_fora">يتحكم في التلفاز من خارج المنزل</string>
+    <string name="tvf_convite_familia">دعوة للعائلة</string>
+    <string name="tvf_convite_dia">دعوة ليوم واحد (زيارة)</string>
+    <string name="tvf_familia">العائلة</string>
+    <string name="tvf_visita">زيارة يوم واحد</string>
+    <string name="tvf_familia_det">من يفتح الرابط يستخدم جهاز التحكم ويفتح التطبيقات ويرسل الرسائل والصور، حتى تلغيها.</string>
+    <string name="tvf_visita_det">من يفتح الرابط يستخدم جهاز التحكم ويفتح التطبيقات حتى هذا الوقت غدًا.</string>
+    <string name="tvf_criar">إنشاء دعوة؟</string>
+    <string name="tvf_revogar">إلغاء الإذن</string>
+    <string name="tvf_revogar_convite">إلغاء الدعوة؟</string>
+    <string name="tvf_revogar_convite_det">من دخل بالدعوة سيخرج من اللوحة الآن.</string>
+    <string name="tvf_revogar_celular">إلغاء وصول هذا الهاتف؟</string>
+    <string name="tvf_revogar_celular_det">يخرج من اللوحة ولا يعود إلا بمسح رمز QR الخاص بالتلفاز.</string>
+    <string name="tvf_vence">تنتهي الدعوة في %1$s</string>
+    <string name="tvf_criado">أُنشئت الدعوة في %1$s</string>
+    <string name="tvf_todos">إضافة الكل (%1$d)</string>
+    <string name="tvf_contagem">تمت إضافة %1$d من %2$d</string>
+    <string name="tvf_fora">لم يُضف: الملف كبير جدًا أو بتنسيق آخر أو لا توجد مساحة على التلفزيون.</string>
+    <string name="tvf_de_onde">اختر من ذاكرة التلفزيون أو محرك USB أو مجلد على الشبكة</string>
+    <string name="tvf_acessos_det">الهواتف التي لديها وصول · دعوة للعائلة</string>
+</resources>

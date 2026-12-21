@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvf_fotos">Fotos del protector de pantalla</string>
+    <string name="tvf_videos">Vídeos del protector de pantalla</string>
+    <string name="tvf_foto_perfil">Foto de perfil</string>
+    <string name="tvf_escolher">Elegir foto</string>
+    <string name="tvf_foto_tirada">Foto quitada: el círculo vuelve a mostrar la inicial.</string>
+    <string name="tvf_foto_ok">Foto cambiada. Aparece en la TV cuando la pantalla de inicio se abra de nuevo.</string>
+    <string name="tvf_mais">Ver más</string>
+    <string name="tvf_opml_importar">Importar lista (OPML)</string>
+    <string name="tvf_opml_exportar">Exportar lista (OPML)</string>
+    <string name="tvf_opml_grande">Lista demasiado grande.</string>
+    <string name="tvf_acessos">Acceso de otras personas</string>
+    <string name="tvf_celulares">Celulares con acceso</string>
+    <string name="tvf_sem_celular">Ningún celular con acceso.</string>
+    <string name="tvf_uso">Último uso</string>
+    <string name="tvf_de_fora">Controla la TV fuera de casa</string>
+    <string name="tvf_convite_familia">Invitación para la familia</string>
+    <string name="tvf_convite_dia">Invitación de un día (visita)</string>
+    <string name="tvf_familia">Familia</string>
+    <string name="tvf_visita">Visita de un día</string>
+    <string name="tvf_familia_det">Quien abra el enlace usa el control remoto, abre apps y manda mensajes y fotos, hasta que la revoques.</string>
+    <string name="tvf_visita_det">Quien abra el enlace usa el control remoto y abre apps hasta mañana a esta hora.</string>
+    <string name="tvf_criar">¿Crear invitación?</string>
+    <string name="tvf_revogar">Revocar</string>
+    <string name="tvf_revogar_convite">¿Revocar la invitación?</string>
+    <string name="tvf_revogar_convite_det">Quien entró por invitación sale del panel ahora.</string>
+    <string name="tvf_revogar_celular">¿Revocar el acceso de este celular?</string>
+    <string name="tvf_revogar_celular_det">Sale del panel y solo vuelve leyendo el QR de la TV.</string>
+    <string name="tvf_vence">La invitación vence el %1$s</string>
+    <string name="tvf_criado">Invitación creada el %1$s</string>
+    <string name="tvf_todos">Agregar todos (%1$d)</string>
+    <string name="tvf_contagem">Agregados: %1$d de %2$d</string>
+    <string name="tvf_fora">Quedó fuera: archivo demasiado grande, de otro formato o sin espacio en la TV.</string>
+    <string name="tvf_de_onde">Elige de la memoria de la TV, de una memoria USB o de una carpeta de la red</string>
+    <string name="tvf_acessos_det">Celulares con acceso · Invitación para la familia</string>
+</resources>

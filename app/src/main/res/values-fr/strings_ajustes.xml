@@ -2,8 +2,6 @@
 <!-- Tradução (fr) de values/strings_ajustes.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
     <string name="cfg_extras_secao">Plus d’options</string>
-    <string name="qrd_fotos">Photos de l’économiseur depuis le téléphone</string>
-    <string name="qrd_fotos_det">Affiche un code : le téléphone ouvre le panneau directement sur la page des photos</string>
     <string name="cfg_no_celular_det">Affiche un code : le téléphone ouvre le panneau directement sur cet écran</string>
     <string name="qrd_mural">Tableau familial depuis le téléphone</string>
     <string name="qrd_mural_det">Liste de courses et notes épinglées</string>

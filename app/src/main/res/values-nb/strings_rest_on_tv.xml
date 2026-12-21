@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvr_simples">Apper på Enkel skjerm</string>
+    <string name="tvr_simples_sub">Opptil 6 store kort. Velger du ingen, brukes de mest brukte.</string>
+    <string name="tvr_cartao">kort %1$d</string>
+    <string name="tvr_roteador">Telefoner UniFi-ruteren ser</string>
+    <string name="tvr_ha">Personer i Home Assistant</string>
+    <string name="tvr_presenca">Telefoner som betyr at noen er hjemme</string>
+    <string name="tvr_sem_resposta">%1$s svarte ikke eller har ingen registrert. Sjekk det i Innstillinger.</string>
+    <string name="tvr_pc_roteador">Velg fra ruterens liste</string>
+    <string name="tvr_loja">Kuratert butikk</string>
+    <string name="tvr_somar">Legg til repository</string>
+    <string name="tvr_somar_dica">eier/navn eller GitHub-lenke</string>
+    <string name="tvr_somar_det">Alle prosjekter som publiserer appen sin på GitHub Releases. TV-en velger riktig fil for seg.</string>
+    <string name="tvr_mac">PC-ens MAC (AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip">PC-ens IP (valgfritt, for Spill på PC)</string>
+    <string name="tvr_mac_invalido">Ugyldig MAC (f.eks. AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip_invalido">Ugyldig IP (f.eks. 192.168.1.10)</string>
+    <string name="tvr_ips">Telefonenes IP-er</string>
+    <string name="tvr_acordar">Vekk datamaskinen</string>
+    <string name="tvr_tirar">Fjern</string>
+    <string name="tvr_loja_sobre">Apper med åpen kildekode, lastet ned fra hvert prosjekts offisielle GitHub. Ved 1. installasjon husker TV-en hvem som signerte den; etter det godtar den bare samme signatur.</string>
+</resources>

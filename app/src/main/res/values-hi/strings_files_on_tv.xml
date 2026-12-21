@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvf_fotos">स्क्रीनसेवर की फ़ोटो</string>
+    <string name="tvf_videos">स्क्रीनसेवर के वीडियो</string>
+    <string name="tvf_foto_perfil">प्रोफ़ाइल फ़ोटो</string>
+    <string name="tvf_escolher">फ़ोटो चुनें</string>
+    <string name="tvf_foto_tirada">फ़ोटो हटाई गई: गोले में फिर से पहला अक्षर दिखेगा।</string>
+    <string name="tvf_foto_ok">फ़ोटो बदली गई। होम स्क्रीन फिर खुलने पर TV पर दिखेगी।</string>
+    <string name="tvf_mais">और देखें</string>
+    <string name="tvf_opml_importar">सूची इंपोर्ट करें (OPML)</string>
+    <string name="tvf_opml_exportar">सूची एक्सपोर्ट करें (OPML)</string>
+    <string name="tvf_opml_grande">सूची बहुत बड़ी है।</string>
+    <string name="tvf_acessos">दूसरे लोगों की पहुँच</string>
+    <string name="tvf_celulares">एक्सेस वाले फ़ोन</string>
+    <string name="tvf_sem_celular">एक्सेस वाला कोई फ़ोन नहीं।</string>
+    <string name="tvf_uso">आख़िरी इस्तेमाल</string>
+    <string name="tvf_de_fora">घर से बाहर से टीवी चलाता है</string>
+    <string name="tvf_convite_familia">परिवार के लिए न्योता</string>
+    <string name="tvf_convite_dia">एक दिन का न्योता (मुलाक़ात)</string>
+    <string name="tvf_familia">परिवार</string>
+    <string name="tvf_visita">एक दिन की मुलाक़ात</string>
+    <string name="tvf_familia_det">लिंक खोलने वाला रिमोट चलाता है, ऐप खोलता है और संदेश व फ़ोटो भेजता है, जब तक आप रद्द न करें।</string>
+    <string name="tvf_visita_det">लिंक खोलने वाला कल इसी समय तक रिमोट चलाता है और ऐप खोलता है।</string>
+    <string name="tvf_criar">न्योता बनाएँ?</string>
+    <string name="tvf_revogar">अनुमति हटाएँ</string>
+    <string name="tvf_revogar_convite">न्योता रद्द करें?</string>
+    <string name="tvf_revogar_convite_det">न्योते से आए लोग अभी पैनल से बाहर हो जाएँगे।</string>
+    <string name="tvf_revogar_celular">इस फ़ोन का एक्सेस रद्द करें?</string>
+    <string name="tvf_revogar_celular_det">यह पैनल से बाहर हो जाएगा और सिर्फ़ टीवी का QR कोड स्कैन करके लौटेगा।</string>
+    <string name="tvf_vence">न्योता %1$s को ख़त्म होगा</string>
+    <string name="tvf_criado">न्योता %1$s को बना</string>
+    <string name="tvf_todos">सभी जोड़ें (%1$d)</string>
+    <string name="tvf_contagem">जोड़े गए: %2$d में से %1$d</string>
+    <string name="tvf_fora">छूट गया: फ़ाइल बहुत बड़ी है, किसी और फ़ॉर्मैट में है या टीवी में जगह नहीं है।</string>
+    <string name="tvf_de_onde">टीवी की मेमोरी, USB ड्राइव या नेटवर्क फ़ोल्डर से चुनें</string>
+    <string name="tvf_acessos_det">एक्सेस वाले फ़ोन · परिवार के लिए न्योता</string>
+</resources>

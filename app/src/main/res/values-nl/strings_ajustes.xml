@@ -4,8 +4,6 @@
     <!-- Ideia 46: Extras dentro das abas -->
     <string name="cfg_extras_secao">Meer opties</string>
     <!-- Ideia 43: QR that opens the right page of the web panel -->
-    <string name="qrd_fotos">Foto\'s voor de schermbeveiliging vanaf je telefoon</string>
-    <string name="qrd_fotos_det">Toont een code: de telefoon opent het paneel direct op de fotopagina</string>
     <string name="cfg_no_celular_det">Toont een code: de telefoon opent het paneel direct op dit scherm</string>
     <string name="qrd_mural">Gezinsbord vanaf je telefoon</string>
     <string name="qrd_mural_det">Boodschappenlijst en vastgeprikte notities</string>

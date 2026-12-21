@@ -2,8 +2,6 @@
 <!-- Tradução (ar) de values/strings_ajustes.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
     <string name="cfg_extras_secao">خيارات أخرى</string>
-    <string name="qrd_fotos">صور شاشة التوقف من هاتفك</string>
-    <string name="qrd_fotos_det">يعرض رمزًا: يفتح الهاتف اللوحة مباشرة على صفحة الصور</string>
     <string name="cfg_no_celular_det">يعرض رمزًا: يفتح الهاتف اللوحة مباشرة على هذه الشاشة</string>
     <string name="qrd_mural">لوحة العائلة من هاتفك</string>
     <string name="qrd_mural_det">قائمة التسوق والملاحظات المثبتة</string>

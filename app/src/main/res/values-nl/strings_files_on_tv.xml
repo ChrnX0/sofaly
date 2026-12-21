@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvf_fotos">Foto\'s voor de schermbeveiliging</string>
+    <string name="tvf_videos">Schermbeveiligingsvideo\'s</string>
+    <string name="tvf_foto_perfil">Profielfoto</string>
+    <string name="tvf_escolher">Foto kiezen</string>
+    <string name="tvf_foto_tirada">Foto verwijderd: de cirkel toont weer de initiaal.</string>
+    <string name="tvf_foto_ok">Foto gewijzigd. Hij verschijnt op de tv als het startscherm weer opent.</string>
+    <string name="tvf_mais">Meer zien</string>
+    <string name="tvf_opml_importar">Lijst importeren (OPML)</string>
+    <string name="tvf_opml_exportar">Lijst exporteren (OPML)</string>
+    <string name="tvf_opml_grande">Lijst te groot.</string>
+    <string name="tvf_acessos">Toegang voor anderen</string>
+    <string name="tvf_celulares">Telefoons met toegang</string>
+    <string name="tvf_sem_celular">Geen telefoons met toegang.</string>
+    <string name="tvf_uso">Laatst gebruikt</string>
+    <string name="tvf_de_fora">Bedient de tv buitenshuis</string>
+    <string name="tvf_convite_familia">Uitnodiging voor de familie</string>
+    <string name="tvf_convite_dia">Uitnodiging voor een dag (bezoek)</string>
+    <string name="tvf_familia">Gezin</string>
+    <string name="tvf_visita">Bezoek van een dag</string>
+    <string name="tvf_familia_det">Wie de link opent, gebruikt de afstandsbediening, opent apps en stuurt berichten en foto\'s, tot je het intrekt.</string>
+    <string name="tvf_visita_det">Wie de link opent, gebruikt de afstandsbediening en opent apps tot morgen deze tijd.</string>
+    <string name="tvf_criar">Uitnodiging maken?</string>
+    <string name="tvf_revogar">Intrekken</string>
+    <string name="tvf_revogar_convite">Uitnodiging intrekken?</string>
+    <string name="tvf_revogar_convite_det">Wie via de uitnodiging binnenkwam, verlaat het paneel nu.</string>
+    <string name="tvf_revogar_celular">Toegang van deze telefoon intrekken?</string>
+    <string name="tvf_revogar_celular_det">Hij verlaat het paneel en komt alleen terug door de QR-code van de tv te scannen.</string>
+    <string name="tvf_vence">Uitnodiging verloopt %1$s</string>
+    <string name="tvf_criado">Uitnodiging gemaakt op %1$s</string>
+    <string name="tvf_todos">Alles toevoegen (%1$d)</string>
+    <string name="tvf_contagem">Toegevoegd: %1$d van %2$d</string>
+    <string name="tvf_fora">Overgeslagen: bestand te groot, ander formaat of geen ruimte op de tv.</string>
+    <string name="tvf_de_onde">Kies uit het tv-geheugen, een usb-stick of een netwerkmap</string>
+    <string name="tvf_acessos_det">Telefoons met toegang · Uitnodiging voor de familie</string>
+</resources>

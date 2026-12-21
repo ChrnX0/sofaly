@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvf_fotos">Foto del salvaschermo</string>
+    <string name="tvf_videos">Video dello screensaver</string>
+    <string name="tvf_foto_perfil">Foto del profilo</string>
+    <string name="tvf_escolher">Scegli foto</string>
+    <string name="tvf_foto_tirada">Foto rimossa: il cerchio mostra di nuovo l\'iniziale.</string>
+    <string name="tvf_foto_ok">Foto cambiata. Compare sulla TV quando la schermata Home si riapre.</string>
+    <string name="tvf_mais">Vedi altro</string>
+    <string name="tvf_opml_importar">Importa elenco (OPML)</string>
+    <string name="tvf_opml_exportar">Esporta elenco (OPML)</string>
+    <string name="tvf_opml_grande">Elenco troppo grande.</string>
+    <string name="tvf_acessos">Accesso per altre persone</string>
+    <string name="tvf_celulares">Telefoni con accesso</string>
+    <string name="tvf_sem_celular">Nessun telefono con accesso.</string>
+    <string name="tvf_uso">Ultimo uso</string>
+    <string name="tvf_de_fora">Controlla la TV fuori casa</string>
+    <string name="tvf_convite_familia">Invito per la famiglia</string>
+    <string name="tvf_convite_dia">Invito di un giorno (visita)</string>
+    <string name="tvf_familia">Famiglia</string>
+    <string name="tvf_visita">Visita di un giorno</string>
+    <string name="tvf_familia_det">Chi apre il link usa il telecomando, apre app e manda messaggi e foto, finché non lo revochi.</string>
+    <string name="tvf_visita_det">Chi apre il link usa il telecomando e apre app fino a domani a quest\'ora.</string>
+    <string name="tvf_criar">Creare un invito?</string>
+    <string name="tvf_revogar">Revoca</string>
+    <string name="tvf_revogar_convite">Revocare l\'invito?</string>
+    <string name="tvf_revogar_convite_det">Chi è entrato con l\'invito esce subito dal pannello.</string>
+    <string name="tvf_revogar_celular">Revocare l\'accesso di questo telefono?</string>
+    <string name="tvf_revogar_celular_det">Esce dal pannello e torna solo leggendo il QR della TV.</string>
+    <string name="tvf_vence">L\'invito scade il %1$s</string>
+    <string name="tvf_criado">Invito creato il %1$s</string>
+    <string name="tvf_todos">Aggiungi tutti (%1$d)</string>
+    <string name="tvf_contagem">Aggiunti: %1$d di %2$d</string>
+    <string name="tvf_fora">Escluso: file troppo grande, di altro formato o senza spazio sulla TV.</string>
+    <string name="tvf_de_onde">Scegli dalla memoria della TV, da una chiavetta USB o da una cartella di rete</string>
+    <string name="tvf_acessos_det">Telefoni con accesso · Invito per la famiglia</string>
+</resources>

@@ -4,8 +4,6 @@
     <!-- Ideia 46: Extras dentro das abas -->
     <string name="cfg_extras_secao">Fler alternativ</string>
     <!-- Ideia 43: QR that opens the right page of the web panel -->
-    <string name="qrd_fotos">Skärmsläckarfoton från telefonen</string>
-    <string name="qrd_fotos_det">Visar en kod: telefonen öppnar panelen direkt på fotosidan</string>
     <string name="cfg_no_celular_det">Visar en kod: telefonen öppnar panelen direkt på den här skärmen</string>
     <string name="qrd_mural">Familjetavla från telefonen</string>
     <string name="qrd_mural_det">Inköpslista och fästa anteckningar</string>

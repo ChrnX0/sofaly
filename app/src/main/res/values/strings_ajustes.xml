@@ -4,8 +4,6 @@
     <!-- Ideia 46: Extras dentro das abas -->
     <string name="cfg_extras_secao">More options</string>
     <!-- Ideia 43: QR that opens the right page of the web panel -->
-    <string name="qrd_fotos">Screensaver photos from your phone</string>
-    <string name="qrd_fotos_det">Shows a code: the phone opens the panel straight on the photos page</string>
     <string name="cfg_no_celular_det">Shows a code: the phone opens the panel straight on this screen</string>
     <string name="qrd_mural">Family board from your phone</string>
     <string name="qrd_mural_det">Shopping list and pinned notes</string>

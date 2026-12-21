@@ -358,7 +358,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Automações, casa conectada e o que se configura pelo celular":"Automatizálások, okosotthon és amit a telefonjáról állít be",
 "Avançado":"Haladó",
 "Backup":"Biztonsági mentés",
-"Casa e automações":"Otthon és automatizálások",
+"Casa e automações":"Otthon és automatizálás",
 "Contas de canais, áudio, legendas, serviços de filmes e addons":"Csatornafiókok, hang, feliratok, filmszolgáltatások és bővítmények",
 "Controle parental, PIN das crianças, hora de dormir, visitas, mural e cuidar de longe":"Szülői felügyelet, gyerek-PIN, lefekvési idő, látogatók, családi tábla és gondoskodás távolról",
 "Deixa a tela mais quente à noite. A chave fica em \"Ligar e desligar\", no fim desta página.":"Éjjel melegebbé teszi a képernyőt. A kapcsoló a „Be- és kikapcsolás” részben van, az oldal alján.",

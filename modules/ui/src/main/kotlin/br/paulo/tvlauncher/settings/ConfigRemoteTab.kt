@@ -70,6 +70,8 @@ internal fun ConfigLauncherActivity.abaRemoto(c: LinearLayout) {
     c.addView(linha(getString(R.string.cl_entrar_celular), getString(R.string.cl_entrar_celular_det), seta = true) {
         abrirQrPainel(null, null)
     }, lp())
+    // Celulares com acesso e convites (21/12/2026): revogar e convidar sem outro celular. Pede o PIN, como no painel.
+    c.addView(linha(getString(R.string.tvf_acessos), getString(R.string.tvf_acessos_det), seta = true) { pedirPinParental { acessosNaTv() } }, lp())
     val acessos = PainelArmazem.resumoRegistro(this, 3)
     c.addView(info(getString(R.string.cl_ultimos), if (acessos.isEmpty()) getString(R.string.cl_nenhum_ainda) else acessos.joinToString("\n"), maxLinhas = 4), lp())
 

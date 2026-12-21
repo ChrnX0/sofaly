@@ -27,6 +27,7 @@ import br.paulo.tvlauncher.privilege.ExtrasDO
 import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.settings.ExtrasAbas
 import br.paulo.tvlauncher.settings.FiltroNoturno
+import br.paulo.tvlauncher.settings.pcNaTv
 import br.paulo.tvlauncher.listen.TocandoAgoraTv
 
 /**
@@ -147,7 +148,7 @@ class ExtrasActivity : Activity() {
         linha({ getString(R.string.extras_calibracao) }) { startActivity(Intent(this, CalibracaoActivity::class.java)) }
         linha({ getString(R.string.casa_titulo) }) { startActivity(Intent(this, CasaActivity::class.java)) }
         linha({ getString(R.string.extras_acordar_pc) }, { AcordarPc.macGuardado(this).ifEmpty { null } }) {
-            acordarPc()
+            pcNaTv { atualizarTextos() }   // guardar o MAC, o IP e acordar, sem o painel (21/12/2026)
         }
         // Sem dono o diário nunca enche (DiarioDns.ajustar só roda com ele): a linha diz o porquê (caça 03/12/2026).
         linha({ getString(R.string.extras_diario_ver) }, { if (!TvOwner.isOwner(this)) getString(R.string.cl_vpn_precisa_dono) else DiarioDns.erro(this).ifEmpty { null } }) {
@@ -379,17 +380,6 @@ class ExtrasActivity : Activity() {
     }
 
 
-
-    private fun acordarPc() {
-        if (AcordarPc.macGuardado(this).isEmpty()) {
-            aviso(getString(R.string.extras_acordar_sem_mac)); return
-        }
-        val app = applicationContext
-        Fundo.rodar {
-            val ok = AcordarPc.acordar(app)
-            runOnUiThread { aviso(getString(if (ok) R.string.extras_acordar_ok else R.string.extras_acordar_falhou)) }
-        }
-    }
 
     private fun verDiario() {
         val app = applicationContext
