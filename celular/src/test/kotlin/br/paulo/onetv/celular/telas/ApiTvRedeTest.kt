@@ -40,6 +40,7 @@ class ApiTvRedeTest {
 
     private val pedidos = CopyOnWriteArrayList<Pedido>()
     private var servidor: SSLServerSocket? = null
+    private var aceitador: Thread? = null
     private lateinit var cert: java.security.cert.X509Certificate
     private lateinit var tv: Pareamento.Tv
     /** O que a TV de mentira responde, por caminho (sem a consulta); o resto dá 404. */
@@ -61,7 +62,7 @@ class ApiTvRedeTest {
         val ctx = SSLContext.getInstance("TLS").apply { init(kmf.keyManagers, null, null) }
         val s = ctx.serverSocketFactory.createServerSocket(Pareamento.PORTA_HTTPS, 5, InetAddress.getByName("127.0.0.1")) as SSLServerSocket
         servidor = s
-        thread(isDaemon = true) {
+        aceitador = thread(isDaemon = true) {
             while (!s.isClosed) {
                 val c = try { s.accept() } catch (_: Exception) { break }
                 runCatching { atender(c) }
@@ -150,6 +151,7 @@ class ApiTvRedeTest {
 
     @Test fun tvDesligadaDaCodigoZero() {
         servidor!!.close()
+        aceitador!!.join(5_000)   // close() volta antes de o accept() soltar a porta: o pedido ainda era atendido (404 no CI, 21/12/2026)
         assertEquals(0, ApiTv.tecla(tv, "ok").codigo)
     }
 
