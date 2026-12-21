@@ -65,10 +65,23 @@ jobs:
         run: |
           chmod +x gradlew   # no git o gradlew está sem o bit de execução (100644); o scripts/gradle-retry.sh chama ./gradlew
           gradlew=./gradlew; [ -f scripts/gradle-retry.sh ] && gradlew="bash scripts/gradle-retry.sh"
-          $gradlew compileReleaseKotlin compileReleaseUnitTestKotlin --no-daemon
+          $gradlew compileReleaseKotlin compileReleaseUnitTestKotlin --no-daemon --info > "$RUNNER_TEMP/compilar.log" 2>&1 || { tail -80 "$RUNNER_TEMP/compilar.log"; exit 1; }
 
       # Passo à parte: o scripts/merge-gate.sh separa "não compila" de "não passa nos testes" pelo nome do passo.
       - name: Testar a junção
         run: |
           gradlew=./gradlew; [ -f scripts/gradle-retry.sh ] && gradlew="bash scripts/gradle-retry.sh"
-          $gradlew testReleaseUnitTest --no-daemon
+          $gradlew testReleaseUnitTest --no-daemon --info > "$RUNNER_TEMP/testar.log" 2>&1 || { tail -80 "$RUNNER_TEMP/testar.log"; exit 1; }
+
+      # MEDIÇÃO TEMPORÁRIA (sai antes do merge): quantos pedidos o Gradle faz à rede, por repositório.
+      - name: Contar downloads
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP"
+          for f in compilar.log testar.log; do
+            [ -f "$f" ] || continue
+            grep -ohE "(Downloading|HTTP (GET|HEAD):?) *'?https?://[^ '\]]+" "$f" > pedidos.txt || true
+            echo "== $f: $(wc -l < pedidos.txt) pedidos"
+            sed -E "s#.*https?://([^/]+)/.*#\1#" pedidos.txt | sort | uniq -c
+            grep -ohE "https?://[^ '\]]+" pedidos.txt | sort | uniq -c | sort -rn | head -60
+          done
