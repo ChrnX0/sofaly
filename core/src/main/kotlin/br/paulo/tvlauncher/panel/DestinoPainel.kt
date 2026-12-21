@@ -33,6 +33,7 @@ enum class DestinoPainel(val aba: String, val cartao: String = "") {
     ROTINAS("casa", "cartaoRotinas"),
     // As 4 telas parciais (14/12/2026): o painel faz a função inteira, então saem da TV como as de cima.
     DNS("avancado", "cartaoDns"),
+    ADGUARD("avancado", "cartaoAdGuard"),   // 21/12/2026: a mesma conta, também configurada na TV (AdGuardOnTv.kt)
     // Vai direto à lista (um <details>, que o painel abre ao chegar); o "Ver mais" cobre categorias de mais de 300 canais.
     BLOQUEIO_CANAIS("familia", "detBloqueio"),
     // Automações = rotinas, botões do controle, eventos e "só se": os cartões ficam juntos na aba Casa, a partir das Rotinas.
