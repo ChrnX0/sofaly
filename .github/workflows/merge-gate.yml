@@ -95,6 +95,7 @@ jobs:
             [ -f "$f" ] || continue
             grep -ohE "Performing HTTP (GET|HEAD): https?://[^ ]+" "$f" > pedidos.txt || true
             echo "== $f: $(wc -l < pedidos.txt) pedidos"
+            grep -m12 -E -A3 "What went wrong|status code [45]|gradle-retry:" "$f" | cut -c1-300
             sed -E "s#.*https?://([^/]+)/.*#\1#" pedidos.txt | sort | uniq -c
             awk '{print $3, $4}' pedidos.txt | sort | uniq -c | sort -rn | head -80
           done
