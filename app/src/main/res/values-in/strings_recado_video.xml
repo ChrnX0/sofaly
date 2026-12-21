@@ -2,6 +2,7 @@
 <!-- Recado em vídeo (degrau 4, 17/11/2026). Gerado por gerar.py; tradução por IA, sem revisão de nativo. -->
 <resources>
     <string name="vid_de">Video dari %1$s</string>
+    <string name="vid_novo">Baru</string>
     <string name="vid_mural">mengirim video</string>
     <string name="vid_onde">Untuk menonton: %1$s.</string>
     <string name="vid_depois">Nanti</string>

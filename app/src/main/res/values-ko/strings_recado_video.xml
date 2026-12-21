@@ -2,6 +2,7 @@
 <!-- Recado em vídeo (degrau 4, 17/11/2026). Gerado por gerar.py; tradução por IA, sem revisão de nativo. -->
 <resources>
     <string name="vid_de">%1$s님이 보낸 동영상</string>
+    <string name="vid_novo">새 영상</string>
     <string name="vid_mural">동영상을 보냈어요</string>
     <string name="vid_onde">보려면: %1$s.</string>
     <string name="vid_depois">나중에</string>
