@@ -41,6 +41,8 @@ import br.paulo.tvlauncher.family.UsoTv
 import br.paulo.tvlauncher.settings.Grupo
 import br.paulo.tvlauncher.settings.grupoPadraoDaAba
 import br.paulo.tvlauncher.settings.itemDoMenu
+import br.paulo.tvlauncher.settings.andarGrupo
+import br.paulo.tvlauncher.settings.esquecerGrupos
 import br.paulo.tvlauncher.settings.mostrarGrupo
 import br.paulo.tvlauncher.settings.pintarGrupos
 import br.paulo.tvlauncher.home.WrapRow
@@ -205,15 +207,30 @@ class ConfigLauncherActivity : Activity() {
     internal var grupoMontado: Grupo? = null
     val itensGrupo = LinkedHashMap<Grupo, TextView>()
     internal var montandoGrupo = false
+    /** O grupo sendo montado aos poucos fora da tela e os já montados, para passear pelo menu sem travar (GroupsMenu.kt). */
+    internal var montagem: br.paulo.tvlauncher.settings.MontagemGrupo? = null
+    internal val gruposProntos = HashMap<Grupo, br.paulo.tvlauncher.settings.GrupoPronto>()
+    internal var grupoPintadoEm = 0L
+    /** A pessoa entrou nas opções deste grupo: ele não é guardado (ver [esquecerGrupos]). */
+    internal var grupoMexido = false
     internal var mapaTitulos: Map<String, Grupo>? = null
     internal var abasPorGrupo: Map<Grupo, Set<Int>>? = null
     internal val gruposDasSecoes = HashMap<String, Grupo>()   // "aba|seção" -> grupo, para as pílulas "Conversa com"
     internal var cartoesAbertos = false
     // Marcas de atrace (`atrace -a tv.sofaly.launcher view`): mostram quanto custa montar o grupo/aba à direita a cada
     // pausa do foco no menu, o suspeito maior do p99 das Configurações (Depuração, 16/12/2026).
-    internal val trocarGrupo = Runnable { android.os.Trace.beginSection("cfg:grupo"); try { mostrarGrupo(grupoAtual) } finally { android.os.Trace.endSection() } }
+    // Um passo por mensagem: é a mesma tarefa que se repõe na fila, então removeCallbacks(trocarGrupo) também para no meio.
+    internal val trocarGrupo = object : Runnable {
+        override fun run() {
+            // Foi e voltou antes de o outro grupo ficar pronto: o certo já está na tela.
+            if (grupoMontado == grupoAtual && !grupoMexido && abaMontada != BUSCA) { pintarGrupos(); return }
+            android.os.Trace.beginSection("cfg:grupo")
+            val pronto = try { andarGrupo(grupoAtual) } finally { android.os.Trace.endSection() }
+            if (pronto) pintarGrupos() else ui.post(this)
+        }
+    }
     /** Mostra o grupo [g] à direita, como o foco no item dele faz (os testes de tela usam para chegar a um grupo). */
-    fun abrirGrupo(g: Grupo) { grupoAtual = g; mostrarGrupo(g); pintarGrupos() }
+    fun abrirGrupo(g: Grupo) { grupoAtual = g; ui.removeCallbacks(trocarGrupo); esquecerGrupos(); mostrarGrupo(g); pintarGrupos() }
     var abaMontada = -1   // qual aba está desenhada no conteúdo agora
     // Elevação 12.2: busca nos ajustes. [indexando] = a aba sendo montada só para o índice (-1 = montagem de verdade).
     internal var indexando = -1
@@ -393,6 +410,7 @@ class ConfigLauncherActivity : Activity() {
     override fun onStop() {
         super.onStop()
         pinValidoAte = 0L   // saiu da tela: o PIN vale de novo só depois de digitar
+        esquecerGrupos()   // na volta, tudo com os valores de agora
         // Saiu de verdade (HOME, outro app; não é só a tela sendo recriada): no modo hóspede, voltar pede o PIN de novo.
         if (!isChangingConfigurations) liberadoHospede = false
     }
@@ -481,7 +499,7 @@ class ConfigLauncherActivity : Activity() {
     internal val trocarAba = Runnable { android.os.Trace.beginSection("cfg:aba"); try { mostrarAba(abaAtual) } finally { android.os.Trace.endSection() } }
 
     internal fun mostrarAba(i: Int) {
-        if (modoGrupos && indexando < 0 && !montandoGrupo) { mostrarGrupo(grupoAtual); return }
+        if (modoGrupos && indexando < 0 && !montandoGrupo) { esquecerGrupos(); mostrarGrupo(grupoAtual); return }
         abaMontada = i
         conteudo.removeAllViews()
         rolagem.scrollTo(0, 0)
@@ -504,10 +522,10 @@ class ConfigLauncherActivity : Activity() {
     }
 
     /** Ajuda por QR (degrau 2): no fim de cada aba (e de cada grupo), o assunto do manual dela, com o QR para ler no celular. */
-    internal fun linhaAjudaDaAba(i: Int) {
+    internal fun linhaAjudaDaAba(i: Int, c: LinearLayout = conteudo) {
         AjudaQr.topicoDaAba(i, BuildConfig.PLAY)?.let { id ->
             val n = Manual.topicos(BuildConfig.PLAY).indexOf(id)
-            if (n >= 0) conteudo.addView(linha(getString(R.string.ajq_linha), getString(R.string.ajq_linha_det,
+            if (n >= 0) c.addView(linha(getString(R.string.ajq_linha), getString(R.string.ajq_linha_det,
                 AjudaActivity.texto(this, id, Manual.Parte.TITULO)), seta = true) {
                 startActivity(Intent(this, AjudaActivity::class.java).putExtra(AjudaActivity.EXTRA_TOPICO, n))
             }, LinearLayout.LayoutParams(MATCH, WRAP).apply { topMargin = dp(16); bottomMargin = dp(8) })
@@ -555,6 +573,7 @@ class ConfigLauncherActivity : Activity() {
         if (!painel && e.action == KeyEvent.ACTION_DOWN) {
             val foco = currentFocus
             val noConteudo = foco != null && foco.dentroDe(conteudo)
+            if (noConteudo && modoGrupos) esquecerGrupos()
             val noMenu = foco != null && foco.dentroDe(menu)
             when (Rtl.tecla(e.keyCode, window.decorView)) {   // 16.8: no árabe o menu fica à direita
                 KeyEvent.KEYCODE_DPAD_LEFT -> if (noConteudo && foco !is android.widget.EditText && !irmaNaLinha(foco!!, e.keyCode)) { voltarAoMenu(); return true }
@@ -661,6 +680,7 @@ class ConfigLauncherActivity : Activity() {
             if (valor != null) this.valor(valor)
             if (seta && chave == null && valor == null) this.seta()
             setOnClickListener {
+                if (modoGrupos) esquecerGrupos()   // clique sem foco (TalkBack, MCP) também muda linhas de outros grupos
                 UsoLocal.contar(this@ConfigLauncherActivity, "opcao:$titulo")   // ideia 67
                 if (abaMontada >= 0) lembrarRecente(abaMontada, titulo)          // elevação 12.2: "mexidos há pouco"
                 aoClicar()
