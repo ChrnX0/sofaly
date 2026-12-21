@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvr_simples">쉬운 화면의 앱</string>
+    <string name="tvr_simples_sub">큰 카드 최대 6개. 선택하지 않으면 가장 많이 쓰는 앱이 들어갑니다.</string>
+    <string name="tvr_cartao">카드 %1$d</string>
+    <string name="tvr_roteador">UniFi 공유기에 보이는 휴대폰</string>
+    <string name="tvr_ha">Home Assistant의 사람</string>
+    <string name="tvr_presenca">집에 누가 있는지 알려 주는 휴대폰</string>
+    <string name="tvr_sem_resposta">%1$s이(가) 응답하지 않거나 등록된 사람이 없습니다. 설정에서 확인하세요.</string>
+    <string name="tvr_pc_roteador">공유기 목록에서 선택</string>
+    <string name="tvr_loja">엄선한 스토어</string>
+    <string name="tvr_somar">저장소 추가</string>
+    <string name="tvr_somar_dica">소유자/이름 또는 GitHub 링크</string>
+    <string name="tvr_somar_det">GitHub Releases에 앱을 공개하는 모든 프로젝트. TV가 자신에게 맞는 파일을 고릅니다.</string>
+    <string name="tvr_mac">PC MAC(AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip">PC IP(선택, PC에서 플레이용)</string>
+    <string name="tvr_mac_invalido">잘못된 MAC(예: AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip_invalido">잘못된 IP(예: 192.168.1.10)</string>
+    <string name="tvr_ips">휴대폰 IP</string>
+    <string name="tvr_acordar">깨우기</string>
+    <string name="tvr_tirar">제거</string>
+    <string name="tvr_loja_sobre">오픈 소스 앱으로, 각 프로젝트의 공식 GitHub에서 다운로드합니다. 처음 설치할 때 TV가 서명자를 기억하고, 이후에는 같은 서명만 받아들입니다.</string>
+</resources>

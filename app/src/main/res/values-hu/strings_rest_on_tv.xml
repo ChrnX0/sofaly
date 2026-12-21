@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvr_simples">Az Egyszerű képernyő alkalmazásai</string>
+    <string name="tvr_simples_sub">Legfeljebb 6 nagy kártya. Ha egyet sem választ, a leggyakrabban használtak kerülnek oda.</string>
+    <string name="tvr_cartao">%1$d. kártya</string>
+    <string name="tvr_roteador">A UniFi router által látott telefonok</string>
+    <string name="tvr_ha">Személyek a Home Assistantban</string>
+    <string name="tvr_presenca">Telefonok, amelyek azt jelzik, hogy van otthon valaki</string>
+    <string name="tvr_sem_resposta">A(z) %1$s nem válaszolt, vagy senki sincs felvéve. Ellenőrizze a Beállításokban.</string>
+    <string name="tvr_pc_roteador">Választás a router listájából</string>
+    <string name="tvr_loja">Válogatott áruház</string>
+    <string name="tvr_somar">Tároló hozzáadása</string>
+    <string name="tvr_somar_dica">tulajdonos/név vagy GitHub-link</string>
+    <string name="tvr_somar_det">Bármely projekt, amely a GitHub Releases-en teszi közzé az alkalmazását. A tévé kiválasztja a neki megfelelő fájlt.</string>
+    <string name="tvr_mac">Számítógép MAC-címe (AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip">Számítógép IP-címe (nem kötelező, a Játék a PC-n funkcióhoz)</string>
+    <string name="tvr_mac_invalido">Érvénytelen MAC (pl. AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip_invalido">Érvénytelen IP (pl. 192.168.1.10)</string>
+    <string name="tvr_ips">Telefonok IP-címei</string>
+    <string name="tvr_acordar">Ébresztés</string>
+    <string name="tvr_tirar">Eltávolítás</string>
+    <string name="tvr_loja_sobre">Nyílt forráskódú alkalmazások, minden projekt hivatalos GitHubjáról letöltve. Az 1. telepítéskor a TV megjegyzi, ki írta alá; utána csak ugyanazt az aláírást fogadja el.</string>
+</resources>

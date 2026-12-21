@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvr_simples">Apps på Nem skærm</string>
+    <string name="tvr_simples_sub">Op til 6 store kort. Vælger du ingen, bruges de mest brugte.</string>
+    <string name="tvr_cartao">kort %1$d</string>
+    <string name="tvr_roteador">Telefoner set af UniFi-routeren</string>
+    <string name="tvr_ha">Personer i Home Assistant</string>
+    <string name="tvr_presenca">Telefoner, der tæller som nogen hjemme</string>
+    <string name="tvr_sem_resposta">%1$s svarede ikke eller har ingen registreret. Tjek det i Indstillinger.</string>
+    <string name="tvr_pc_roteador">Vælg fra routerens liste</string>
+    <string name="tvr_loja">Udvalgt butik</string>
+    <string name="tvr_somar">Tilføj repository</string>
+    <string name="tvr_somar_dica">ejer/navn eller GitHub-link</string>
+    <string name="tvr_somar_det">Ethvert projekt, der udgiver sin app på GitHub Releases. Tv\'et vælger den rigtige fil til sig selv.</string>
+    <string name="tvr_mac">Pc\'ens MAC (AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip">Pc\'ens IP (valgfrit, til Afspil på pc)</string>
+    <string name="tvr_mac_invalido">Ugyldig MAC (f.eks. AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip_invalido">Ugyldig IP (f.eks. 192.168.1.10)</string>
+    <string name="tvr_ips">Telefonernes IP\'er</string>
+    <string name="tvr_acordar">Væk</string>
+    <string name="tvr_tirar">Fjern</string>
+    <string name="tvr_loja_sobre">Open source-apps, hentet fra hvert projekts officielle GitHub. Ved 1. installation husker tv\'et, hvem der har signeret den; derefter accepterer det kun samme signatur.</string>
+</resources>

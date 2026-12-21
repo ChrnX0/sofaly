@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- O resto do painel na própria TV (21/12/2026): Tela fácil, presença, PC e loja. -->
+<resources>
+    <string name="tvr_simples">Easy screen apps</string>
+    <string name="tvr_simples_sub">Up to 6 big cards. If you choose none, the most used ones go in.</string>
+    <string name="tvr_cartao">card %1$d</string>
+    <string name="tvr_roteador">Phones seen by the UniFi router</string>
+    <string name="tvr_ha">People in Home Assistant</string>
+    <string name="tvr_presenca">Phones that count as someone at home</string>
+    <string name="tvr_sem_resposta">%1$s did not answer or has nobody registered. Check it in Settings.</string>
+    <string name="tvr_pc_roteador">Choose from the router list</string>
+    <string name="tvr_loja">Curated store</string>
+    <string name="tvr_somar">Add repository</string>
+    <string name="tvr_somar_dica">owner/name or GitHub link</string>
+    <string name="tvr_somar_det">Any project that publishes its app on GitHub Releases. The TV picks the right file for itself.</string>
+    <string name="tvr_mac">PC MAC (AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip">PC IP (optional, for Play on PC)</string>
+    <string name="tvr_mac_invalido">Invalid MAC (e.g. AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip_invalido">Invalid IP (e.g. 192.168.1.10)</string>
+    <string name="tvr_ips">Phone IPs</string>
+    <string name="tvr_acordar">Wake</string>
+    <string name="tvr_tirar">Remove</string>
+    <string name="tvr_loja_sobre">Open-source apps, downloaded from each project\'s official GitHub. On the 1st install the TV remembers who signed it; after that it only accepts the same signature.</string>
+</resources>

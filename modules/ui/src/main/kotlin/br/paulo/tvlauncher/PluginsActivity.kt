@@ -20,15 +20,17 @@ import br.paulo.tvlauncher.screensaver.WallpaperPlugins
 import br.paulo.tvlauncher.screensaver.ExtensionHealth
 import br.paulo.tvlauncher.settings.Planos
 import br.paulo.tvlauncher.settings.Tema
+import br.paulo.tvlauncher.settings.textoNaTv
 import java.util.concurrent.Executors
 import br.paulo.tvlauncher.home.PluginTilesTv
 import br.paulo.tvlauncher.home.PluginsTv
 
 /**
- * Configurações › Aparência › Plugins (o PIN parental já foi pedido para entrar). Uma tela só, em quatro grupos:
+ * Configurações › Aparência › Plugins (o PIN parental já foi pedido para entrar). Uma tela só, em grupos:
  * FUNDOS (plugins de fundo instalados: usar, ajustes do plugin, parar), ÍCONES (pacotes de ícones de outros
  * desenvolvedores; ficam congelados, IconPackFreezer), CARTÕES (o OK de cada cartão) e CONSEGUIR PLUGINS (a vitrine
- * PluginCatalog: Play Store, instalar do Release oficial ou QR). Pacotes e fundos de terceiros = plano Pro.
+ * PluginCatalog: Play Store, instalar do Release oficial ou QR). LOJA CURADA (21/12/2026): os apps da LojaCurada e os
+ * repositórios que a pessoa somou. Pacotes e fundos de terceiros = plano Pro.
  */
 class PluginsActivity : Activity() {
     private val trabalho = Executors.newSingleThreadExecutor { r -> Thread(r, "Plugins").apply { isDaemon = true } }
@@ -60,7 +62,8 @@ class PluginsActivity : Activity() {
      * desenha com a resposta.
      */
     private class Carga(val fundos: List<WallpaperPlugins.Provider>, val pacotes: List<Pair<String, String>>,
-        val cartoes: List<PluginsTv.Instalado>, val botoes: List<PluginsTv.Instalado>, val vitrine: List<Pair<PluginCatalog.Entrada, Boolean>>)
+        val cartoes: List<PluginsTv.Instalado>, val botoes: List<PluginsTv.Instalado>, val vitrine: List<Pair<PluginCatalog.Entrada, Boolean>>,
+        val loja: List<LojaCurada.NaTv>?)
 
     private fun montar() {
         runCatching {
@@ -72,7 +75,8 @@ class PluginsActivity : Activity() {
                     val pac = e.pacote ?: e.lojaId?.let { LojaCurada.pacoteGuardado(this, it) }
                     e to (pac != null && (pac in instalados || instaladoNoSistema(pac)))
                 }
-                val c = Carga(fundos, pacotes, PluginsTv.instalados(this), PluginTilesTv.instalados(this), vitrine)
+                val c = Carga(fundos, pacotes, PluginsTv.instalados(this), PluginTilesTv.instalados(this), vitrine,
+                    if (PlayPolicy.allowed(PlayPolicy.Power.INSTALL_APK, BuildConfig.PLAY)) LojaCurada.naTv(this) else null)
                 runOnUiThread { if (!isDestroyed) montarCom(c) }
             }
         }
@@ -165,6 +169,18 @@ class PluginsActivity : Activity() {
             }, t.lpRow())
         }
 
+        // ---- Loja curada (21/12/2026): os mesmos apps e repositórios do painel. Some onde a loja não pode instalar APK (Play).
+        c.loja?.let { loja ->
+            coluna = t.section(getString(R.string.tvr_loja))
+            for (a in loja) {
+                val valor = Estilo.valor(this, if (a.instalado) getString(R.string.wp_instalado) else "", seta = true)
+                coluna.addView(Estilo.linhaOpcao(this, a.item.nome, a.item.repo, valor).apply { setOnClickListener { oferecerApp(a) } }, t.lpRow())
+            }
+            coluna.addView(Estilo.linhaOpcao(this, getString(R.string.tvr_somar), getString(R.string.tvr_somar_det)).apply {
+                setOnClickListener { somarRepositorio() }
+            }, t.lpRow())
+        }
+
         // ---- Conseguir plugins (vitrine)
         coluna = t.section(getString(R.string.wp_secao_descobrir))
         for ((e, ja) in c.vitrine) {
@@ -195,6 +211,42 @@ class PluginsActivity : Activity() {
         if (f.settings != null || emUso) opcoes += getString(R.string.wp_configurar) to { WallpaperPlugins.configurar(this, f); Unit }
         if (emUso) opcoes += getString(R.string.wp_parar) to { WallpaperPlugins.parar(this, f); montar() }
         aberto = Estilo.lista(this, f.nome, opcoes.map { it.first }) { i -> opcoes[i].second() }
+    }
+
+    private fun somarRepositorio() = textoNaTv(getString(R.string.tvr_somar), getString(R.string.tvr_somar_dica), max = 160, endereco = true) { t ->
+        val erro = when {
+            LojaCurada.repoDeEndereco(t) == null -> R.string.tvr_somar_dica
+            LojaCurada.definirRepo(this, t, remover = false) != null -> R.string.tvm_cheia   // com o endereço certo, só falha no limite
+            else -> null
+        }
+        if (erro != null) TvNotice.quick(this, getString(R.string.tvr_somar), getString(erro)) else montar()
+    }
+
+    /** App da loja: de onde vem, a garantia da assinatura e instalar (ou atualizar); o que a pessoa somou também dá para tirar. */
+    private fun oferecerApp(a: LojaCurada.NaTv) {
+        val d = br.paulo.tvlauncher.JanelaTv(this)
+        val botoes = mutableListOf(Estilo.botao(this, getString(R.string.vq_fechar), primario = false).apply { setOnClickListener { d.dismiss() } })
+        if (a.extra) botoes += Estilo.botao(this, getString(R.string.tvr_tirar), primario = false).apply {
+            setOnClickListener { LojaCurada.definirRepo(this@PluginsActivity, a.item.repo, remover = true); d.dismiss(); montar() }
+        }
+        botoes += Estilo.botao(this, getString(R.string.wp_instalar)).apply {
+            setOnClickListener {
+                isEnabled = false
+                text = getString(R.string.wp_instalando)
+                val app = applicationContext
+                Fundo.rodar("loja-instalar") {   // minutos: fora da fila [trabalho], que desenha a tela
+                    val r = LojaCurada.instalar(app, a.item.id)
+                    val ok = !r.startsWith("erro:")
+                    val texto = if (ok) getString(R.string.wp_instalou, a.item.nome) else getString(R.string.wp_nao_instalou, r.removePrefix("erro:").trim())
+                    TvNotice.quick(app, getString(R.string.tvr_loja), texto, 8)   // chega mesmo se a pessoa já saiu da tela
+                    runOnUiThread { if (!isDestroyed) { d.dismiss(); montar() } }
+                }
+            }
+        }
+        Estilo.vestir(d, Estilo.dialogo(this, getString(R.string.tvr_loja), a.item.nome, a.item.repo + "\n\n" + getString(R.string.tvr_loja_sobre), botoes))
+        d.show()
+        aberto = d
+        botoes.last().requestFocus()
     }
 
     /** Plugin da vitrine que não está na TV: Play Store, instalar do Release oficial (APK do site) e o QR da página. */

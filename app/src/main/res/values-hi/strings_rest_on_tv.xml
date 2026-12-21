@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvr_simples">आसान स्क्रीन के ऐप</string>
+    <string name="tvr_simples_sub">6 तक बड़े कार्ड। कोई न चुनें तो सबसे ज़्यादा इस्तेमाल वाले आते हैं।</string>
+    <string name="tvr_cartao">कार्ड %1$d</string>
+    <string name="tvr_roteador">UniFi राउटर को दिखने वाले फ़ोन</string>
+    <string name="tvr_ha">Home Assistant में लोग</string>
+    <string name="tvr_presenca">जिन फ़ोन से माना जाए कि कोई घर पर है</string>
+    <string name="tvr_sem_resposta">%1$s ने जवाब नहीं दिया या उसमें कोई दर्ज नहीं है। सेटिंग्स में जाँचें।</string>
+    <string name="tvr_pc_roteador">राउटर की सूची से चुनें</string>
+    <string name="tvr_loja">चुना हुआ स्टोर</string>
+    <string name="tvr_somar">रिपॉज़िटरी जोड़ें</string>
+    <string name="tvr_somar_dica">मालिक/नाम या GitHub लिंक</string>
+    <string name="tvr_somar_det">कोई भी प्रोजेक्ट जो अपना ऐप GitHub Releases पर प्रकाशित करता है। टीवी अपने लिए सही फ़ाइल चुनता है।</string>
+    <string name="tvr_mac">PC का MAC (AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip">PC का IP (वैकल्पिक, PC पर खेलें के लिए)</string>
+    <string name="tvr_mac_invalido">अमान्य MAC (जैसे AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip_invalido">अमान्य IP (जैसे 192.168.1.10)</string>
+    <string name="tvr_ips">फ़ोन के IP</string>
+    <string name="tvr_acordar">जगाएँ</string>
+    <string name="tvr_tirar">हटाएँ</string>
+    <string name="tvr_loja_sobre">ओपन-सोर्स ऐप, हर प्रोजेक्ट के आधिकारिक GitHub से डाउनलोड। पहली बार इंस्टॉल पर TV याद रखता है कि किसने साइन किया; उसके बाद सिर्फ़ वही सिग्नेचर मानता है।</string>
+</resources>

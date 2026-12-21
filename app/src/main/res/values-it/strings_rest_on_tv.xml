@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvr_simples">App della Schermata facile</string>
+    <string name="tvr_simples_sub">Fino a 6 schede grandi. Se non ne scegli nessuna, vanno le più usate.</string>
+    <string name="tvr_cartao">scheda %1$d</string>
+    <string name="tvr_roteador">Telefoni visti dal router UniFi</string>
+    <string name="tvr_ha">Persone in Home Assistant</string>
+    <string name="tvr_presenca">Telefoni che indicano qualcuno in casa</string>
+    <string name="tvr_sem_resposta">%1$s non ha risposto o non ha nessuno registrato. Controlla nelle Impostazioni.</string>
+    <string name="tvr_pc_roteador">Scegli dall’elenco del router</string>
+    <string name="tvr_loja">Negozio selezionato</string>
+    <string name="tvr_somar">Aggiungi repository</string>
+    <string name="tvr_somar_dica">proprietario/nome o link GitHub</string>
+    <string name="tvr_somar_det">Qualsiasi progetto che pubblichi l\'app su GitHub Releases. La TV sceglie il file giusto per sé.</string>
+    <string name="tvr_mac">MAC del PC (AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip">IP del PC (facoltativo, per Gioca sul PC)</string>
+    <string name="tvr_mac_invalido">MAC non valido (es. AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip_invalido">IP non valido (es. 192.168.1.10)</string>
+    <string name="tvr_ips">IP dei telefoni</string>
+    <string name="tvr_acordar">Risveglia</string>
+    <string name="tvr_tirar">Rimuovi</string>
+    <string name="tvr_loja_sobre">App open source, scaricate dal GitHub ufficiale di ogni progetto. Alla 1ª installazione la TV ricorda chi l’ha firmata; poi accetta solo la stessa firma.</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvr_simples">Appar på Enkel skärm</string>
+    <string name="tvr_simples_sub">Upp till 6 stora kort. Väljer du inga, kommer de mest använda.</string>
+    <string name="tvr_cartao">kort %1$d</string>
+    <string name="tvr_roteador">Telefoner som UniFi-routern ser</string>
+    <string name="tvr_ha">Personer i Home Assistant</string>
+    <string name="tvr_presenca">Telefoner som räknas som någon hemma</string>
+    <string name="tvr_sem_resposta">%1$s svarade inte eller har ingen registrerad. Kontrollera i Inställningar.</string>
+    <string name="tvr_pc_roteador">Välj från routerns lista</string>
+    <string name="tvr_loja">Utvald butik</string>
+    <string name="tvr_somar">Lägg till arkiv</string>
+    <string name="tvr_somar_dica">ägare/namn eller GitHub-länk</string>
+    <string name="tvr_somar_det">Alla projekt som publicerar sin app på GitHub Releases. Tv:n väljer rätt fil för sig.</string>
+    <string name="tvr_mac">Datorns MAC (AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip">Datorns IP (valfritt, för Spela på datorn)</string>
+    <string name="tvr_mac_invalido">Ogiltig MAC (t.ex. AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip_invalido">Ogiltig IP (t.ex. 192.168.1.10)</string>
+    <string name="tvr_ips">Mobilernas IP-adresser</string>
+    <string name="tvr_acordar">Väck</string>
+    <string name="tvr_tirar">Ta bort</string>
+    <string name="tvr_loja_sobre">Appar med öppen källkod, nedladdade från varje projekts officiella GitHub. Vid första installationen minns tv:n vem som signerade; därefter godtar den bara samma signatur.</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvr_simples">Aplikasi Layar mudah</string>
+    <string name="tvr_simples_sub">Hingga 6 kartu besar. Tanpa pilihan, yang paling sering dipakai yang muncul.</string>
+    <string name="tvr_cartao">kartu %1$d</string>
+    <string name="tvr_roteador">Ponsel yang terlihat oleh router UniFi</string>
+    <string name="tvr_ha">Orang di Home Assistant</string>
+    <string name="tvr_presenca">Ponsel yang berarti ada orang di rumah</string>
+    <string name="tvr_sem_resposta">%1$s tidak menjawab atau belum ada orang terdaftar. Periksa di Setelan.</string>
+    <string name="tvr_pc_roteador">Pilih dari daftar router</string>
+    <string name="tvr_loja">Toko pilihan</string>
+    <string name="tvr_somar">Tambah repositori</string>
+    <string name="tvr_somar_dica">pemilik/nama atau tautan GitHub</string>
+    <string name="tvr_somar_det">Proyek apa pun yang menerbitkan aplikasinya di GitHub Releases. TV memilih berkas yang cocok untuknya.</string>
+    <string name="tvr_mac">MAC PC (AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip">IP PC (opsional, untuk Main di PC)</string>
+    <string name="tvr_mac_invalido">MAC tidak valid (mis. AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip_invalido">IP tidak valid (mis. 192.168.1.10)</string>
+    <string name="tvr_ips">IP ponsel</string>
+    <string name="tvr_acordar">Bangunkan</string>
+    <string name="tvr_tirar">Hapus</string>
+    <string name="tvr_loja_sobre">Aplikasi sumber terbuka, diunduh dari GitHub resmi setiap proyek. Saat pemasangan pertama, TV mengingat siapa yang menandatanganinya; setelah itu hanya menerima tanda tangan yang sama.</string>
+</resources>

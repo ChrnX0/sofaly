@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvr_simples">かんたん画面のアプリ</string>
+    <string name="tvr_simples_sub">大きなカードを最大6枚。何も選ばないと、よく使うアプリが入ります。</string>
+    <string name="tvr_cartao">カード %1$d</string>
+    <string name="tvr_roteador">UniFiルーターで見えるスマホ</string>
+    <string name="tvr_ha">Home Assistantの人</string>
+    <string name="tvr_presenca">在宅の目印にするスマホ</string>
+    <string name="tvr_sem_resposta">%1$sが応答しないか、誰も登録されていません。設定で確認してください。</string>
+    <string name="tvr_pc_roteador">ルーターの一覧から選ぶ</string>
+    <string name="tvr_loja">厳選ストア</string>
+    <string name="tvr_somar">リポジトリを追加</string>
+    <string name="tvr_somar_dica">所有者/名前 または GitHubのリンク</string>
+    <string name="tvr_somar_det">GitHub Releasesでアプリを公開しているプロジェクトなら何でも。テレビが自分に合うファイルを選びます。</string>
+    <string name="tvr_mac">PCのMAC(AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip">PCのIP（任意、「PCでプレイ」用）</string>
+    <string name="tvr_mac_invalido">無効なMAC（例: AA:BB:CC:DD:EE:FF）</string>
+    <string name="tvr_ip_invalido">無効なIP（例: 192.168.1.10）</string>
+    <string name="tvr_ips">スマホのIP</string>
+    <string name="tvr_acordar">起動</string>
+    <string name="tvr_tirar">削除</string>
+    <string name="tvr_loja_sobre">オープンソースのアプリ。各プロジェクトの公式GitHubからダウンロードします。初回インストール時にテレビが署名者を記憶し、以後は同じ署名だけを受け入れます。</string>
+</resources>

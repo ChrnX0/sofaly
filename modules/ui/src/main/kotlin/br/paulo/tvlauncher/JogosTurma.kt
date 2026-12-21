@@ -12,6 +12,7 @@ import br.paulo.tvlauncher.listen.CruzOuvir
 import br.paulo.tvlauncher.listen.IconeOuvir
 import br.paulo.tvlauncher.JogosActivity.Companion.P_TURMA
 import br.paulo.tvlauncher.network.AcordarPc
+import br.paulo.tvlauncher.settings.pcNaTv
 
 // Turma do Discord (a prateleira, a busca, configurar e chamar) e "Jogar no PC" (ideia 3) da JogosActivity, separados do arquivo principal
 // (fase 5 da refatoração G). Extensões da tela: mesmo comportamento, só mudou de arquivo.
@@ -141,10 +142,7 @@ internal fun JogosActivity.chamarTurma(jogo: String?) {
 
 /** [pacote] = o app de PC em foco ("Ligar o PC e jogar"); null = o botão geral, que escolhe o app. */
 internal fun JogosActivity.jogarNoPc(pacote: String?) {
-    if (AcordarPc.macGuardado(this).isEmpty()) {
-        CaixaTv(this).setTitle(R.string.jogos_jogar_pc).setMessage(R.string.jogos_pc_sem_mac)
-            .setPositiveButton(android.R.string.ok, null).show(); return
-    }
+    if (AcordarPc.macGuardado(this).isEmpty()) { pcNaTv(); return }   // guarda o PC aqui mesmo (21/12/2026); antes mandava ao painel
     if (pacote != null) { acordarEAbrir(pacote); return }
     val instalados = Jogos.APPS_PC.filter { JogosTv.instalado(this, it) }.toSet()
     val app = Jogos.appDoPc(instalados, JogosTv.appPcEscolhido(this))

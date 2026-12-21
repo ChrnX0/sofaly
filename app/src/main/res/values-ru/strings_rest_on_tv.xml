@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvr_simples">Приложения Простого экрана</string>
+    <string name="tvr_simples_sub">До 6 больших карточек. Если ничего не выбрать, попадут самые используемые.</string>
+    <string name="tvr_cartao">карточка %1$d</string>
+    <string name="tvr_roteador">Телефоны, которые видит роутер UniFi</string>
+    <string name="tvr_ha">Люди в Home Assistant</string>
+    <string name="tvr_presenca">Телефоны, по которым видно, что кто-то дома</string>
+    <string name="tvr_sem_resposta">%1$s не отвечает, или там никто не добавлен. Проверьте в Настройках.</string>
+    <string name="tvr_pc_roteador">Выбрать из списка роутера</string>
+    <string name="tvr_loja">Отобранный магазин</string>
+    <string name="tvr_somar">Добавить репозиторий</string>
+    <string name="tvr_somar_dica">владелец/название или ссылка GitHub</string>
+    <string name="tvr_somar_det">Любой проект, публикующий приложение в GitHub Releases. ТВ выбирает подходящий для себя файл.</string>
+    <string name="tvr_mac">MAC компьютера (AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip">IP компьютера (необязательно, для «Играть на ПК»)</string>
+    <string name="tvr_mac_invalido">Недопустимый MAC (напр. AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip_invalido">Недопустимый IP (напр. 192.168.1.10)</string>
+    <string name="tvr_ips">IP телефонов</string>
+    <string name="tvr_acordar">Разбудить</string>
+    <string name="tvr_tirar">Убрать</string>
+    <string name="tvr_loja_sobre">Приложения с открытым кодом, скачанные с официального GitHub каждого проекта. При первой установке телевизор запоминает, кто подписал приложение; дальше принимает только ту же подпись.</string>
+</resources>

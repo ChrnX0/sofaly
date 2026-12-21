@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvr_simples">Εφαρμογές της Εύκολης οθόνης</string>
+    <string name="tvr_simples_sub">Έως 6 μεγάλες κάρτες. Αν δεν επιλέξετε καμία, μπαίνουν οι πιο χρησιμοποιημένες.</string>
+    <string name="tvr_cartao">κάρτα %1$d</string>
+    <string name="tvr_roteador">Κινητά που βλέπει το ρούτερ UniFi</string>
+    <string name="tvr_ha">Άτομα στο Home Assistant</string>
+    <string name="tvr_presenca">Κινητά που σημαίνουν ότι κάποιος είναι σπίτι</string>
+    <string name="tvr_sem_resposta">Το %1$s δεν απάντησε ή δεν έχει κανέναν καταχωρισμένο. Ελέγξτε το στις Ρυθμίσεις.</string>
+    <string name="tvr_pc_roteador">Επιλογή από τη λίστα του ρούτερ</string>
+    <string name="tvr_loja">Επιλεγμένο κατάστημα</string>
+    <string name="tvr_somar">Προσθήκη αποθετηρίου</string>
+    <string name="tvr_somar_dica">κάτοχος/όνομα ή σύνδεσμος GitHub</string>
+    <string name="tvr_somar_det">Οποιοδήποτε έργο δημοσιεύει την εφαρμογή του στο GitHub Releases. Η τηλεόραση διαλέγει το κατάλληλο αρχείο για εκείνη.</string>
+    <string name="tvr_mac">MAC υπολογιστή (AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip">IP υπολογιστή (προαιρετικό, για Αναπαραγωγή στον υπολογιστή)</string>
+    <string name="tvr_mac_invalido">Μη έγκυρη MAC (π.χ. AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip_invalido">Μη έγκυρη IP (π.χ. 192.168.1.10)</string>
+    <string name="tvr_ips">IP κινητών</string>
+    <string name="tvr_acordar">Αφύπνιση</string>
+    <string name="tvr_tirar">Αφαίρεση</string>
+    <string name="tvr_loja_sobre">Εφαρμογές ανοιχτού κώδικα, κατεβασμένες από το επίσημο GitHub κάθε έργου. Στην 1η εγκατάσταση η τηλεόραση θυμάται ποιος την υπέγραψε· μετά δέχεται μόνο την ίδια υπογραφή.</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvr_simples">Ứng dụng của Màn hình dễ dùng</string>
+    <string name="tvr_simples_sub">Tối đa 6 thẻ lớn. Nếu không chọn, các ứng dụng dùng nhiều nhất sẽ được đưa vào.</string>
+    <string name="tvr_cartao">thẻ %1$d</string>
+    <string name="tvr_roteador">Điện thoại bộ định tuyến UniFi thấy</string>
+    <string name="tvr_ha">Người trong Home Assistant</string>
+    <string name="tvr_presenca">Điện thoại cho biết có người ở nhà</string>
+    <string name="tvr_sem_resposta">%1$s không trả lời hoặc chưa có ai được đăng ký. Hãy kiểm tra trong Cài đặt.</string>
+    <string name="tvr_pc_roteador">Chọn từ danh sách của bộ định tuyến</string>
+    <string name="tvr_loja">Cửa hàng chọn lọc</string>
+    <string name="tvr_somar">Thêm kho</string>
+    <string name="tvr_somar_dica">chủ/tên hoặc liên kết GitHub</string>
+    <string name="tvr_somar_det">Bất kỳ dự án nào đăng ứng dụng lên GitHub Releases. TV chọn tệp phù hợp cho mình.</string>
+    <string name="tvr_mac">MAC máy tính (AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip">IP máy tính (tùy chọn, cho Phát trên máy tính)</string>
+    <string name="tvr_mac_invalido">MAC không hợp lệ (vd. AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip_invalido">IP không hợp lệ (vd. 192.168.1.10)</string>
+    <string name="tvr_ips">IP điện thoại</string>
+    <string name="tvr_acordar">Đánh thức</string>
+    <string name="tvr_tirar">Xóa</string>
+    <string name="tvr_loja_sobre">Ứng dụng mã nguồn mở, tải từ GitHub chính thức của từng dự án. Ở lần cài đầu, TV ghi nhớ ai đã ký; sau đó chỉ chấp nhận cùng chữ ký.</string>
+</resources>

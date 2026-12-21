@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvr_simples">Kolay ekran uygulamaları</string>
+    <string name="tvr_simples_sub">En fazla 6 büyük kart. Seçmezseniz en çok kullanılanlar gelir.</string>
+    <string name="tvr_cartao">kart %1$d</string>
+    <string name="tvr_roteador">UniFi yönlendiricinin gördüğü telefonlar</string>
+    <string name="tvr_ha">Home Assistant’taki kişiler</string>
+    <string name="tvr_presenca">Evde biri var sayılan telefonlar</string>
+    <string name="tvr_sem_resposta">%1$s yanıt vermedi veya kayıtlı kimse yok. Ayarlar’dan kontrol edin.</string>
+    <string name="tvr_pc_roteador">Yönlendirici listesinden seç</string>
+    <string name="tvr_loja">Seçilmiş mağaza</string>
+    <string name="tvr_somar">Depo ekle</string>
+    <string name="tvr_somar_dica">sahip/ad veya GitHub bağlantısı</string>
+    <string name="tvr_somar_det">Uygulamasını GitHub Releases\'ta yayımlayan herhangi bir proje. TV kendine uygun dosyayı seçer.</string>
+    <string name="tvr_mac">PC MAC adresi (AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip">PC\'nin IP\'si (isteğe bağlı, PC\'de Oyna için)</string>
+    <string name="tvr_mac_invalido">Geçersiz MAC (ör. AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip_invalido">Geçersiz IP (ör. 192.168.1.10)</string>
+    <string name="tvr_ips">Telefonların IP\'leri</string>
+    <string name="tvr_acordar">Uyandır</string>
+    <string name="tvr_tirar">Kaldır</string>
+    <string name="tvr_loja_sobre">Açık kaynak uygulamalar, her projenin resmi GitHub\'ından indirilir. İlk kurulumda TV imzalayanı hatırlar; sonra yalnızca aynı imzayı kabul eder.</string>
+</resources>

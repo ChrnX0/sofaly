@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvr_simples">Apps van Eenvoudig scherm</string>
+    <string name="tvr_simples_sub">Tot 6 grote kaarten. Zonder keuze komen de meest gebruikte.</string>
+    <string name="tvr_cartao">kaart %1$d</string>
+    <string name="tvr_roteador">Telefoons die de UniFi-router ziet</string>
+    <string name="tvr_ha">Personen in Home Assistant</string>
+    <string name="tvr_presenca">Telefoons die tellen als iemand thuis</string>
+    <string name="tvr_sem_resposta">%1$s antwoordde niet of heeft niemand geregistreerd. Controleer het in Instellingen.</string>
+    <string name="tvr_pc_roteador">Kiezen uit de lijst van de router</string>
+    <string name="tvr_loja">Geselecteerde winkel</string>
+    <string name="tvr_somar">Repository toevoegen</string>
+    <string name="tvr_somar_dica">eigenaar/naam of GitHub-link</string>
+    <string name="tvr_somar_det">Elk project dat zijn app op GitHub Releases publiceert. De tv kiest het juiste bestand voor zichzelf.</string>
+    <string name="tvr_mac">MAC van de pc (AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip">IP van de pc (optioneel, voor Afspelen op pc)</string>
+    <string name="tvr_mac_invalido">Ongeldig MAC (bijv. AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip_invalido">Ongeldig IP (bijv. 192.168.1.10)</string>
+    <string name="tvr_ips">IP\'s van de telefoons</string>
+    <string name="tvr_acordar">Wekken</string>
+    <string name="tvr_tirar">Weghalen</string>
+    <string name="tvr_loja_sobre">Opensource-apps, gedownload van de officiële GitHub van elk project. Bij de 1e installatie onthoudt de tv wie hem heeft ondertekend; daarna accepteert hij alleen dezelfde handtekening.</string>
+</resources>

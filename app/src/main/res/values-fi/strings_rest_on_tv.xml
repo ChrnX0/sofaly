@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvr_simples">Helpon näytön sovellukset</string>
+    <string name="tvr_simples_sub">Enintään 6 isoa korttia. Jos et valitse yhtään, eniten käytetyt tulevat.</string>
+    <string name="tvr_cartao">kortti %1$d</string>
+    <string name="tvr_roteador">UniFi-reitittimen näkemät puhelimet</string>
+    <string name="tvr_ha">Henkilöt Home Assistantissa</string>
+    <string name="tvr_presenca">Puhelimet, joista tietää jonkun olevan kotona</string>
+    <string name="tvr_sem_resposta">%1$s ei vastannut tai siihen ei ole lisätty ketään. Tarkista asetuksista.</string>
+    <string name="tvr_pc_roteador">Valitse reitittimen luettelosta</string>
+    <string name="tvr_loja">Valikoitu kauppa</string>
+    <string name="tvr_somar">Lisää repositorio</string>
+    <string name="tvr_somar_dica">omistaja/nimi tai GitHub-linkki</string>
+    <string name="tvr_somar_det">Mikä tahansa projekti, joka julkaisee sovelluksensa GitHub Releasesissa. Televisio valitsee itselleen oikean tiedoston.</string>
+    <string name="tvr_mac">PC:n MAC (AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip">PC:n IP (valinnainen, Toista PC:llä -toimintoa varten)</string>
+    <string name="tvr_mac_invalido">Virheellinen MAC (esim. AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip_invalido">Virheellinen IP (esim. 192.168.1.10)</string>
+    <string name="tvr_ips">Puhelinten IP-osoitteet</string>
+    <string name="tvr_acordar">Herätä</string>
+    <string name="tvr_tirar">Poista</string>
+    <string name="tvr_loja_sobre">Avoimen lähdekoodin sovelluksia, ladattu kunkin projektin virallisesta GitHubista. Ensimmäisellä asennuksella TV muistaa allekirjoittajan; sen jälkeen se hyväksyy vain saman allekirjoituksen.</string>
+</resources>
