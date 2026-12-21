@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.screensaver
 
+import br.paulo.tvlauncher.logFailure
 import android.content.Context
 import android.graphics.Color
 import android.graphics.Typeface
@@ -223,13 +224,13 @@ class SleepingHome(internal val ctx: Context) {
     internal var resumos: List<Triple<String, String, String>> = emptyList()
     internal fun lerResumos(): List<Triple<String, String, String>> = listOfNotNull(
         // Modo visita: sem os resumos de uso da casa (apps, horas, canal favorito), como na ilha (SleepingIsland.resumo).
-        runCatching { if (br.paulo.tvlauncher.family.ModoVisita.ativo(ctx)) null else br.paulo.tvlauncher.Retrospectiva.cartao(ctx) }.getOrNull(),
-        runCatching { if (br.paulo.tvlauncher.family.ModoVisita.ativo(ctx)) null else br.paulo.tvlauncher.family.RetrospectivaAno.cartao(ctx) }.getOrNull(),
+        runCatching { if (br.paulo.tvlauncher.family.ModoVisita.ativo(ctx)) null else br.paulo.tvlauncher.Retrospectiva.cartao(ctx) }.logFailure("TvLauncher.Descanso", "retrospectiva").getOrNull(),
+        runCatching { if (br.paulo.tvlauncher.family.ModoVisita.ativo(ctx)) null else br.paulo.tvlauncher.family.RetrospectivaAno.cartao(ctx) }.logFailure("TvLauncher.Descanso", "retrospectivaAno").getOrNull(),
         // Os mesmos dois avisos passivos da Ilha da home (Ideias 93 e 12), que a doc prometia "para a HOME e o protetor":
         // aniversário de hoje/amanhã e o próximo jogo do "Meu time" (só com o cartão de placar ligado).
-        runCatching { br.paulo.tvlauncher.alarm.Aniversarios.resumo(br.paulo.tvlauncher.alarm.Aniversarios.textos(ctx)) }.getOrNull()
+        runCatching { br.paulo.tvlauncher.alarm.Aniversarios.resumo(br.paulo.tvlauncher.alarm.Aniversarios.textos(ctx)) }.logFailure("TvLauncher.Descanso", "aniversarios").getOrNull()
             ?.let { Triple(ctx.getString(R.string.an_rotulo), it, "") },
-        runCatching { if (br.paulo.tvlauncher.settings.Extras.ligado(ctx, br.paulo.tvlauncher.settings.Extras.Chave.CARTAO_PLACAR)) br.paulo.tvlauncher.LembretesTv.proximoJogo(ctx) else null }.getOrNull()
+        runCatching { if (br.paulo.tvlauncher.settings.Extras.ligado(ctx, br.paulo.tvlauncher.settings.Extras.Chave.CARTAO_PLACAR)) br.paulo.tvlauncher.LembretesTv.proximoJogo(ctx) else null }.logFailure("TvLauncher.Descanso", "proximoJogo").getOrNull()
             ?.let { Triple(ctx.getString(R.string.cpr_jogo), it, "") })
 
     /**
@@ -375,7 +376,7 @@ class SleepingHome(internal val ctx: Context) {
         override fun run() {
             if (solto) return
             Fundo.rodar("descanso-ilha") {
-                val l = runCatching { SleepingIsland.ler(ctx, idle = true) }.getOrNull()
+                val l = runCatching { SleepingIsland.ler(ctx, idle = true) }.logFailure("TvLauncher.Descanso", "ilha").getOrNull()
                 if (l != null) ui.post {
                     // O que chegou fica os 6 s inteiros na tela: o rodízio recomeça dele.
                     if (!solto && ilha?.fila(l) == true) { ui.removeCallbacks(girarIlha); ui.postDelayed(girarIlha, BarraIlha.RODIZIO_MS) }
@@ -412,7 +413,7 @@ class SleepingHome(internal val ctx: Context) {
     internal fun conferirTocando() {
         if (solto) return
         Fundo.rodar("descanso-tocando") {
-            val p = runCatching { br.paulo.tvlauncher.listen.TocandoAgoraTv.paraDescanso(ctx) }.getOrNull()
+            val p = runCatching { br.paulo.tvlauncher.listen.TocandoAgoraTv.paraDescanso(ctx) }.logFailure("TvLauncher.Descanso", "tocando").getOrNull()
             val linha = TocandoAgora.linhaDescanso(true, p?.titulo.orEmpty(), p?.subtitulo.orEmpty(), p?.tocando == true)
             ui.post { if (!solto) { tocando.text = linha ?: ""; tocando.visibility = if (linha == null) View.GONE else View.VISIBLE } }
         }
