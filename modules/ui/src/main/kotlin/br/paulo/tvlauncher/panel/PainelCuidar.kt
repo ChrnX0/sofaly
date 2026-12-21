@@ -5,6 +5,7 @@ import android.content.Context
 import br.paulo.tvlauncher.Avisos
 import br.paulo.tvlauncher.Config
 import br.paulo.tvlauncher.family.CuidarDeLongeTv
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.alarm.NaoPerturbe
 import br.paulo.tvlauncher.family.CuidarDeLonge
@@ -41,12 +42,12 @@ object PainelCuidar {
             post && rota == "/lembrete" -> {
                 if (!elevada) return pin()
                 val o = corpo ?: return erro(400, "JSON inválido")
-                when (o.optString("acao")) {
+                when (o.optText("acao")) {
                     "remover" -> CuidarDeLongeTv.removerLembrete(app, o.optInt("id"))
                     "salvar" -> {
                         val antes = CuidarDeLongeTv.config(app).lembretes
                         val l = CuidarDeLonge.Lembrete(o.optInt("id"), o.optInt("hora", -1), o.optInt("minuto", -1),
-                            o.optInt("dias", CuidarDeLonge.TODO_DIA), o.optString("texto"))
+                            o.optInt("dias", CuidarDeLonge.TODO_DIA), o.optText("texto"))
                         val depois = CuidarDeLonge.salvarLembrete(antes, l)
                         if (depois == antes) return erro(400, if (antes.size >= CuidarDeLonge.MAX_LEMBRETES) "já há ${CuidarDeLonge.MAX_LEMBRETES} lembretes"
                             else "confira a hora e o texto")
@@ -72,7 +73,7 @@ object PainelCuidar {
                 if (total == 0) erro(409, "nenhum celular escolhido") else ok(app).also { it.second.put("teste", "$aceitos de $total receberam") }
             }
             post && rota == "/responder" -> {
-                val texto = Recado.limpar(corpo?.optString("texto")) ?: return erro(400, "recado vazio ou longo demais (até ${Recado.MAX_CARACTERES} letras)")
+                val texto = Recado.limpar(corpo?.optText("texto")) ?: return erro(400, "recado vazio ou longo demais (até ${Recado.MAX_CARACTERES} letras)")
                 val c = CuidarDeLongeTv.config(app)
                 TvNotice.show(app, c.nome.ifEmpty { app.getString(R.string.cuidar_titulo) }, texto, 300, sound = true, keepIfScreenOff = true, priority = NaoPerturbe.Tipo.ALERTA_OFICIAL)   // quem cuida de longe respondeu: passa
                 PainelArmazem.registrar(app, ip, "cuidar de longe: resposta na TV", "ok")
@@ -85,10 +86,10 @@ object PainelCuidar {
     /** Só os campos que vieram; cada um limpo pelas regras puras. */
     private fun aplicar(c: CuidarDeLonge.Config, o: JSONObject): CuidarDeLonge.Config {
         var n = c
-        if (o.has("nome")) n = n.copy(nome = CuidarDeLonge.limparNome(o.optString("nome")))
+        if (o.has("nome")) n = n.copy(nome = CuidarDeLonge.limparNome(o.optText("nome")))
         if (o.has("aparelhos")) n = n.copy(aparelhos = lista(o.optJSONArray("aparelhos")).filter { CuidarDeLonge.idValido(it) }.distinct().take(Avisos.MAX_INSCRICOES))
         if (o.has("avisos")) n = n.copy(avisos = lista(o.optJSONArray("avisos")).mapNotNull { s -> CuidarDeLonge.Aviso.values().firstOrNull { it.name == s } }.toSet())
-        if (o.has("tecla")) CuidarDeLonge.Tecla.values().firstOrNull { it.name == o.optString("tecla") }?.let { n = n.copy(tecla = it) }
+        if (o.has("tecla")) CuidarDeLonge.Tecla.values().firstOrNull { it.name == o.optText("tecla") }?.let { n = n.copy(tecla = it) }
         if (o.has("prazo")) n = n.copy(prazoMin = CuidarDeLonge.prazoValido(o.optInt("prazo")))
         if (o.has("margem")) n = n.copy(margemMin = CuidarDeLonge.margemValida(o.optInt("margem")))
         if (o.has("horaFixa")) n = n.copy(horaFixa = o.optInt("horaFixa", -1).let { if (it in 0 until 24 * 60) it else -1 })
@@ -96,5 +97,5 @@ object PainelCuidar {
         return n
     }
 
-    private fun lista(a: JSONArray?): List<String> = a?.let { (0 until it.length()).map { i -> it.optString(i) } }.orEmpty()
+    private fun lista(a: JSONArray?): List<String> = a?.let { (0 until it.length()).map { i -> it.optText(i) } }.orEmpty()
 }

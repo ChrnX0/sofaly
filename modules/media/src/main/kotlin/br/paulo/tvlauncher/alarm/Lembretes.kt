@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.alarm
 
 import br.paulo.tvlauncher.games.MeuTimeAdiante
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.player.Programa
 import org.json.JSONArray
 import org.json.JSONObject
@@ -149,10 +150,10 @@ object Lembretes {
         val saida = ArrayList<Lembrete>()
         for (i in 0 until minOf(a.length(), MAX)) {
             val o = a.optJSONObject(i) ?: continue
-            val canal = o.optString("canal"); val titulo = o.optString("titulo")
+            val canal = o.optText("canal"); val titulo = o.optText("titulo")
             val inicio = o.optLong("inicio"); val fim = o.optLong("fim")
             if (canal.isEmpty() || titulo.isEmpty() || inicio <= 0 || fim <= inicio) continue
-            saida += Lembrete(canal, o.optString("nome"), titulo, inicio, fim, o.optString("palavra"), o.optBoolean("avisado"), o.optBoolean("trocar"))
+            saida += Lembrete(canal, o.optText("nome"), titulo, inicio, fim, o.optText("palavra"), o.optBoolean("avisado"), o.optBoolean("trocar"))
         }
         return saida.sortedBy { it.inicio }
     }

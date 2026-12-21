@@ -37,7 +37,7 @@
     <string name="cuidar_tecla_voltar">BACK</string>
     <string name="cuidar_tecla_ok">OK</string>
     <string name="cuidar_sec_lembretes">การเตือน</string>
-    <string name="cuidar_sem_lembretes">ไม่มีการเตือน เขียนการเตือนบนโทรศัพท์ (แถวด้านล่าง)</string>
+    <string name="cuidar_sem_lembretes">ไม่มีการเตือน</string>
     <string name="cuidar_lembrete_celular">เขียนการเตือนบนโทรศัพท์</string>
     <string name="cuidar_lembrete_celular_det">เปิดแผงควบคุมที่ ดูแลจากที่ไกล โดยตรง</string>
     <string name="cuidar_prazo">เวลาสำหรับยืนยัน</string>

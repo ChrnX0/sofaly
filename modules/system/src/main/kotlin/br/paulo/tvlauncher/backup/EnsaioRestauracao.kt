@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.backup
 
+import br.paulo.tvlauncher.optText
 import java.util.Base64
 import org.json.JSONObject
 
@@ -31,7 +32,7 @@ object EnsaioRestauracao {
         if (claro.length > limite || claro.toByteArray(Charsets.UTF_8).size > limite) return Resultado(false, "grande demais")
         val o = runCatching { JSONObject(claro) }.getOrNull() ?: return Resultado(false, "ilegível")
         if (o.optInt("versao") != 3) return Resultado(false, "versão ${o.opt("versao")}")
-        if (o.optString("pacote") != pacote) return Resultado(false, "de outro app")
+        if (o.optText("pacote") != pacote) return Resultado(false, "de outro app")
         val prefs = o.optJSONObject("preferencias") ?: return Resultado(false, "sem preferências")
         if (prefs.length() == 0) return Resultado(false, "sem preferências")
         for (nome in prefs.keys()) if (prefs.optJSONObject(nome) == null) return Resultado(false, "preferência estragada: $nome")

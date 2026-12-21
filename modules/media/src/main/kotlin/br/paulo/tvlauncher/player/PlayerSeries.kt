@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.player
 
 import br.paulo.tvlauncher.JsonEmFluxo
+import br.paulo.tvlauncher.optText
 import java.net.URLEncoder
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
@@ -49,7 +50,7 @@ object Series {
         else -> null
     }
 
-    private fun texto(o: JSONObject, k: String) = o.optString(k, "").trim().takeIf { it != "null" }.orEmpty()
+    private fun texto(o: JSONObject, k: String) = o.optText(k, "").trim().takeIf { it != "null" }.orEmpty()
 
     fun lerSeries(json: String, fonteId: String, categorias: List<Xtream.Categoria> = emptyList()): List<Serie> {
         val a = runCatching { JSONArray(json) }.getOrNull() ?: return emptyList()

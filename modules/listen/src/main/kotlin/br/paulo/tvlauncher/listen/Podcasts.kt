@@ -1,10 +1,12 @@
 package br.paulo.tvlauncher.listen
 
+import br.paulo.tvlauncher.logFailure
 import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.Http
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.player.Episodio
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.player.PlayerCarga
@@ -74,20 +76,19 @@ object Podcasts {
             .put("verificado_em", a.verificadoEm).put("desde", a.desde)) }
     }).toString()
 
-    private fun txt(o: JSONObject, k: String) = if (o.isNull(k)) "" else o.optString(k)
 
     /** Null = texto que não abre (arquivo estragado); vazio = sem assinaturas. */
     fun assinaturasDeJsonOuNull(t: String?): List<Assinatura>? = runCatching {
         val a = JSONObject(t ?: return emptyList()).optJSONArray("assinaturas") ?: return emptyList()
         (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val url = txt(o, "url").trim()
+            val url = o.optText("url").trim()
             if (!PodcastFeed.urlValida(url)) null
-            else Assinatura(url, txt(o, "titulo").take(200).ifBlank { url }, txt(o, "autor").take(200),
-                txt(o, "capa").takeIf { PodcastFeed.urlValida(it) }.orEmpty(), o.optBoolean("explicito"),
-                txt(o, "etag").take(300), txt(o, "modificado").take(100), o.optLong("verificado_em"), o.optLong("desde"))
+            else Assinatura(url, o.optText("titulo").take(200).ifBlank { url }, o.optText("autor").take(200),
+                o.optText("capa").takeIf { PodcastFeed.urlValida(it) }.orEmpty(), o.optBoolean("explicito"),
+                o.optText("etag").take(300), o.optText("modificado").take(100), o.optLong("verificado_em"), o.optLong("desde"))
         }.distinctBy { it.url }.take(MAX_ASSINATURAS)
-    }.getOrNull()
+    }.logFailure(TAG, "assinaturas").getOrNull()
 
     /** Assina (ou atualiza nome/capa se já assinado). A nova entra no fim; passou de [MAX_ASSINATURAS], não entra. */
     fun assinar(l: List<Assinatura>, a: Assinatura): List<Assinatura> {
@@ -127,12 +128,12 @@ object Podcasts {
         val a = JSONArray(t ?: return emptyMap())
         (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val feed = txt(o, "feed"); val guid = txt(o, "guid")
+            val feed = o.optText("feed"); val guid = o.optText("guid")
             if (feed.isEmpty() || guid.isEmpty()) null
             else Posicao(feed, guid.take(MAX_GUID), o.optLong("ms").coerceAtLeast(0), o.optLong("dur").coerceAtLeast(0), o.optBoolean("ouvido"),
-                o.optLong("em"), txt(o, "titulo").take(200), txt(o, "podcast").take(200))
+                o.optLong("em"), o.optText("titulo").take(200), o.optText("podcast").take(200))
         }.associateBy { chave(it.feed, it.guid) }
-    }.getOrNull()
+    }.logFailure(TAG, "posicoes").getOrNull()
 
     fun ehOuvido(ms: Long, durMs: Long): Boolean = durMs > 0 && ms >= (durMs * FRACAO_OUVIDO).toLong()
 
@@ -198,19 +199,19 @@ object Podcasts {
         val a = o.optJSONArray("episodios") ?: JSONArray()
         val eps = (0 until a.length()).mapNotNull { i ->
             val e = a.optJSONObject(i) ?: return@mapNotNull null
-            val url = txt(e, "url")
+            val url = e.optText("url")
             if (!PodcastFeed.urlValida(url)) return@mapNotNull null
             val tr = e.optJSONArray("transcricoes") ?: JSONArray()
-            PodcastFeed.Episodio(txt(e, "guid").ifEmpty { url }, txt(e, "titulo"), txt(e, "resumo"), e.optLong("data"),
-                e.optInt("dur"), url, txt(e, "tipo"), e.optLong("tamanho"), txt(e, "capa"), e.optBoolean("explicito"),
+            PodcastFeed.Episodio(e.optText("guid").ifEmpty { url }, e.optText("titulo"), e.optText("resumo"), e.optLong("data"),
+                e.optInt("dur"), url, e.optText("tipo"), e.optLong("tamanho"), e.optText("capa"), e.optBoolean("explicito"),
                 e.optInt("temporada"), e.optInt("numero"),
-                (0 until tr.length()).mapNotNull { j -> tr.optJSONObject(j)?.let { PodcastFeed.Transcricao(txt(it, "url"), txt(it, "tipo"), txt(it, "idioma")) } },
-                txt(e, "capitulos"))
+                (0 until tr.length()).mapNotNull { j -> tr.optJSONObject(j)?.let { PodcastFeed.Transcricao(it.optText("url"), it.optText("tipo"), it.optText("idioma")) } },
+                e.optText("capitulos"))
         }
-        PodcastFeed.Feed(txt(o, "titulo"), txt(o, "autor"), txt(o, "descricao"), txt(o, "capa"), txt(o, "link"),
-            txt(o, "idioma"), o.optBoolean("explicito"), eps,
-            o.optJSONArray("categorias")?.let { c -> (0 until c.length()).mapNotNull { if (c.isNull(it)) null else c.optString(it).ifEmpty { null } } }.orEmpty())
-    }.getOrNull()
+        PodcastFeed.Feed(o.optText("titulo"), o.optText("autor"), o.optText("descricao"), o.optText("capa"), o.optText("link"),
+            o.optText("idioma"), o.optBoolean("explicito"), eps,
+            o.optJSONArray("categorias")?.let { c -> (0 until c.length()).mapNotNull { if (c.isNull(it)) null else c.optText(it).ifEmpty { null } } }.orEmpty())
+    }.logFailure(TAG, "feed").getOrNull()
 
     /** Cópia gravada antes dos assuntos (21/11/2026): relê o feed inteiro uma vez (sem etag) para ganhar os assuntos. */
     private fun semAssuntos(ctx: Context, url: String) = runCatching { !arqFeed(ctx, url).readText().contains("\"categorias\"") }.getOrDefault(false)
@@ -298,7 +299,7 @@ object Podcasts {
     fun feeds(ctx: Context): Map<String, PodcastFeed.Feed> = assinaturas(ctx).mapNotNull { a -> feed(ctx, a.url)?.let { a.url to it } }.toMap()
 
     /** O modo infantil ou o controle dos pais estão ligados? (esconde episódio explícito) */
-    fun protegido(ctx: Context): Boolean = runCatching { PlayerArmazem.parental(ctx).let { it.infantil || it.ligado } }.getOrDefault(true)
+    fun protegido(ctx: Context): Boolean = runCatching { PlayerArmazem.parental(ctx).let { it.infantil || it.ligado } }.logFailure(TAG, "protegido").getOrDefault(true)
 
     // ---------------------------------------------------------------- Android: rede
 

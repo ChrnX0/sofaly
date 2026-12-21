@@ -37,7 +37,7 @@
     <string name="cuidar_tecla_voltar">ZPĚT</string>
     <string name="cuidar_tecla_ok">OK</string>
     <string name="cuidar_sec_lembretes">Připomenutí</string>
-    <string name="cuidar_sem_lembretes">Žádná připomenutí. Napište je v telefonu (řádek níže).</string>
+    <string name="cuidar_sem_lembretes">Žádná připomenutí.</string>
     <string name="cuidar_lembrete_celular">Psát připomenutí v telefonu</string>
     <string name="cuidar_lembrete_celular_det">Otevře panel přímo na Péči na dálku</string>
     <string name="cuidar_prazo">Čas na potvrzení</string>

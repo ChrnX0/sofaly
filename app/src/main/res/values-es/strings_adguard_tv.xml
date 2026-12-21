@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adgt_det">Bloqueo de anuncios y control parental en la TV, con tu cuenta de AdGuard DNS.</string>
+    <string name="adgt_sobre">La TV crea un servidor propio (\"Sofaly · nombre de la TV\") y no toca los demás servidores de la cuenta. La clave queda cifrada en la TV.</string>
+    <string name="adgt_dica_chave">Creada en AdGuard DNS, en Configuración → Claves de API</string>
+    <string name="adgt_ligar">Conectar la TV a AdGuard</string>
+    <string name="adgt_pais">Control parental en AdGuard</string>
+    <string name="adgt_youtube">YouTube seguro</string>
+    <string name="adgt_busca">Búsqueda segura</string>
+    <string name="adgt_adulto">Bloquear sitios para adultos</string>
+    <string name="adgt_servicos">Servicios bloqueados</string>
+    <string name="adgt_salvar_pais">Guardar el control parental</string>
+    <string name="adgt_dia">Últimas 24 h</string>
+    <string name="adgt_falta_ligar">Clave guardada. Falta conectar la TV.</string>
+    <string name="adgt_ativo">Activo: el internet de la TV pasa por AdGuard.</string>
+    <string name="adgt_fora">Vinculado a la cuenta, pero el internet de la TV no pasa por AdGuard ahora.</string>
+    <string name="adgt_nao_gravou">El control parental no se guardó en AdGuard la última vez.</string>
+    <string name="adgt_ligando">Conectando… (hasta 30 s)</string>
+    <string name="adgt_voltou">AdGuard no respondió; la TV volvió al servidor de internet de antes.</string>
+    <string name="adgt_desligar_q">¿Desactivar AdGuard en la TV?</string>
+    <string name="adgt_desligar_msg">El servidor de internet de la TV vuelve al de antes y la clave se borra de la TV. En tu cuenta de AdGuard no cambia nada: borra el servidor \"Sofaly · …\" en el sitio, si quieres.</string>
+    <string name="adgt_err_chave">AdGuard rechazó la clave (revisa que se copió entera)</string>
+    <string name="adgt_err_plano">El plan de la cuenta de AdGuard no permite esto</string>
+    <string name="adgt_err_limite">La cuenta de AdGuard llegó al límite de dispositivos o servidores</string>
+    <string name="adgt_err_espere">AdGuard pidió esperar; inténtalo de nuevo en 1 minuto</string>
+    <string name="adgt_err_servidor">El servidor de la TV en AdGuard fue renombrado o borrado; conecta de nuevo</string>
+    <string name="adgt_err_rede">La TV no pudo comunicarse con AdGuard (¿internet?)</string>
+    <string name="adgt_err_outro">AdGuard respondió algo inesperado</string>
+    <string name="adgt_chave_invalida">Clave no válida (pega la clave entera creada en AdGuard DNS)</string>
+    <string name="adgt_nao_guardou">No se pudo guardar la clave cifrada</string>
+    <string name="adgt_desligar">Apagar AdGuard en la TV</string>
+    <string name="adgt_desligar_det">El servidor de internet vuelve al de antes</string>
+    <string name="adgt_dominio">%1$s: %2$d (%3$d bloqueadas)</string>
+</resources>

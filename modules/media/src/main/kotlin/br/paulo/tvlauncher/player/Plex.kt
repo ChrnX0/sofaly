@@ -2,6 +2,7 @@ package br.paulo.tvlauncher.player
 
 import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.network.Endereco
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.panel.Upnp
 import java.io.InputStream
 import java.net.DatagramPacket
@@ -103,13 +104,13 @@ object Plex {
 
     fun lerCodigo(texto: String): Codigo {
         val o = JSONObject(texto)
-        val codigo = if (o.isNull("code")) "" else o.optString("code")
+        val codigo = o.optText("code")
         require(o.optLong("id") > 0 && codigo.length in 4..32 && codigo.all { it.isLetterOrDigit() }) { "código inválido" }
         return Codigo(o.getLong("id"), codigo.uppercase(), o.optInt("expiresIn", 900))
     }
 
     fun lerTokenDoCodigo(texto: String): String? =
-        runCatching { JSONObject(texto).optString("authToken") }.getOrNull()?.takeIf { it.isNotBlank() && it != "null" }
+        runCatching { JSONObject(texto).optText("authToken") }.getOrNull()?.takeIf { it.isNotBlank() && it != "null" }
 
     /**
      * Página que a pessoa abre no celular (QR code): já vem com o código preenchido. Quem não quiser ler o QR digita o

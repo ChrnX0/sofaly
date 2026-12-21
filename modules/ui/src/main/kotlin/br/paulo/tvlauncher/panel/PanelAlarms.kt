@@ -4,6 +4,7 @@ import android.content.Context
 import br.paulo.tvlauncher.alarm.Despertador
 import br.paulo.tvlauncher.alarm.SomAlarme
 import br.paulo.tvlauncher.network.Cenas
+import br.paulo.tvlauncher.optText
 import java.util.Locale
 import org.json.JSONArray
 import org.json.JSONObject
@@ -43,7 +44,7 @@ object PanelAlarms {
             hora = o.getInt("hora")
             minuto = o.getInt("minuto")
         } else {
-            val m = Regex("^(\\d{1,2}):(\\d{2})$").matchEntire(o.optString("horario", "").trim())
+            val m = Regex("^(\\d{1,2}):(\\d{2})$").matchEntire(o.optText("horario", "").trim())
                 ?: throw IllegalArgumentException("horário inválido")
             hora = m.groupValues[1].toInt()
             minuto = m.groupValues[2].toInt()
@@ -57,10 +58,10 @@ object PanelAlarms {
         if (som !in 0..5) throw IllegalArgumentException("som inválido")
 
         val rampa = SomAlarme.rampaReal(o.optInt("rampa", SomAlarme.RAMPA_MIN_SEG))
-        val nome = if (o.isNull("nome")) "" else o.optString("nome", "").trim().take(40)
+        val nome = o.optText("nome").trim().take(40)
         val ativo = o.optBoolean("ativo", true)
         val bomDia = o.optBoolean("bomDia", true)
-        val cena = if (o.isNull("cena")) "" else o.optString("cena", "").trim()
+        val cena = o.optText("cena").trim()
         if (cena.isNotEmpty() && !Cenas.nomeValido(cena)) throw IllegalArgumentException("cena inválida")
 
         val salvo = Despertador.salvar(ctx, Despertador.Alarme(id, hora, minuto, dias, nome, ativo, som, rampa, bomDia, cena))

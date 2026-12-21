@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adgt_det">Mainosten esto ja lapsilukko televisioon AdGuard DNS -tililläsi.</string>
+    <string name="adgt_sobre">Televisio luo oman palvelimen (\"Sofaly · TV:n nimi\") eikä koske tilin muihin palvelimiin. Avain säilyy salattuna televisiossa.</string>
+    <string name="adgt_dica_chave">Luotu AdGuard DNS:ssä kohdassa Asetukset → API-avaimet</string>
+    <string name="adgt_ligar">Yhdistä televisio AdGuardiin</string>
+    <string name="adgt_pais">Lapsilukko AdGuardissa</string>
+    <string name="adgt_youtube">Turvallinen YouTube</string>
+    <string name="adgt_busca">Turvallinen haku</string>
+    <string name="adgt_adulto">Estä aikuisille tarkoitetut sivustot</string>
+    <string name="adgt_servicos">Estetyt palvelut</string>
+    <string name="adgt_salvar_pais">Tallenna lapsilukko</string>
+    <string name="adgt_dia">Viimeiset 24 h</string>
+    <string name="adgt_falta_ligar">Avain tallennettu. Televisio pitää vielä yhdistää.</string>
+    <string name="adgt_ativo">Päällä: television internet kulkee AdGuardin kautta.</string>
+    <string name="adgt_fora">Liitetty tiliin, mutta television internet ei kulje nyt AdGuardin kautta.</string>
+    <string name="adgt_nao_gravou">Lapsilukkoa ei tallennettu AdGuardiin viime kerralla.</string>
+    <string name="adgt_ligando">Yhdistetään… (enintään 30 s)</string>
+    <string name="adgt_voltou">AdGuard ei vastannut; televisio palasi aiempaan internetpalvelimeen.</string>
+    <string name="adgt_desligar_q">Poistetaanko AdGuard käytöstä televisiossa?</string>
+    <string name="adgt_desligar_msg">Television internetpalvelin palaa entiseen ja avain poistetaan televisiosta. AdGuard-tilillesi ei tule muutoksia: poista palvelin ”Sofaly · …” sivustolla, jos haluat.</string>
+    <string name="adgt_err_chave">AdGuard hylkäsi avaimen (tarkista, että se kopioitiin kokonaan)</string>
+    <string name="adgt_err_plano">AdGuard-tilin tilaus ei salli tätä</string>
+    <string name="adgt_err_limite">AdGuard-tili on saavuttanut laitteiden tai palvelinten rajan</string>
+    <string name="adgt_err_espere">AdGuard pyysi odottamaan; yritä uudelleen 1 minuutin päästä</string>
+    <string name="adgt_err_servidor">Television palvelin AdGuardissa nimettiin uudelleen tai poistettiin; yhdistä uudelleen</string>
+    <string name="adgt_err_rede">Televisio ei saanut yhteyttä AdGuardiin (internet?)</string>
+    <string name="adgt_err_outro">AdGuard vastasi odottamattomasti</string>
+    <string name="adgt_chave_invalida">Virheellinen avain (liitä koko AdGuard DNS:ssä luotu avain)</string>
+    <string name="adgt_nao_guardou">Salattua avainta ei voitu tallentaa</string>
+    <string name="adgt_desligar">Poista AdGuard käytöstä televisiossa</string>
+    <string name="adgt_desligar_det">Internetpalvelin palaa entiseen</string>
+    <string name="adgt_dominio">%1$s: %2$d (%3$d estetty)</string>
+</resources>

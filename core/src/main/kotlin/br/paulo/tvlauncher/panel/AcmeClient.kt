@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.optText
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.IOException
@@ -76,9 +77,9 @@ class AcmeClient(
             val desafios = mutableListOf<Desafio>()
             for (urlAut in autorizacoes) {
                 val aut = assinado(urlAut, null).json()
-                if (aut.optString("status") == "valid") continue  // a conta já provou este nome há pouco
+                if (aut.optText("status") == "valid") continue  // a conta já provou este nome há pouco
                 val dns01 = aut.getJSONArray("challenges").let { c -> (0 until c.length()).map { c.getJSONObject(it) } }
-                    .firstOrNull { it.optString("type") == "dns-01" } ?: throw Falha("", "servidor sem dns-01")
+                    .firstOrNull { it.optText("type") == "dns-01" } ?: throw Falha("", "servidor sem dns-01")
                 val dominio = aut.getJSONObject("identifier").getString("value")   // curinga vem sem o "*."
                 desafios += Desafio(dominio, valorTxt(dns01.getString("token"), conta))
                 pendentes += urlAut to dns01.getString("url")
@@ -89,7 +90,7 @@ class AcmeClient(
 
             pedido = assinado(pedido.getString("finalize"),
                 JSONObject().put("csr", b64(csr(dominios, chaveCertificado)))).json()
-            if (pedido.optString("status") != "valid") pedido = esperar(urlPedido, tentativas, esperaMs, setOf("valid"), "pedido")
+            if (pedido.optText("status") != "valid") pedido = esperar(urlPedido, tentativas, esperaMs, setOf("valid"), "pedido")
             val pem = assinado(pedido.getString("certificate"), null).texto()
             return cadeia(pem).also { require(it.isNotEmpty()) { "cadeia vazia" } }
         } finally {
@@ -101,7 +102,7 @@ class AcmeClient(
 
     private fun url(nome: String): String {
         val d = urls ?: http.pedir("GET", diretorio, null, null).also { exigir(it, 200) }.json().also { urls = it }
-        return d.optString(nome).ifEmpty { throw Falha("", "diretório sem $nome") }
+        return d.optText(nome).ifEmpty { throw Falha("", "diretório sem $nome") }
     }
 
     private fun registrar() {
@@ -129,9 +130,9 @@ class AcmeClient(
             r.cabecalhos["replay-nonce"]?.let { nonce = it }
             if (r.codigo in 200..299) return r
             val erro = runCatching { r.json() }.getOrNull()
-            val tipo = erro?.optString("type").orEmpty()
+            val tipo = erro?.optText("type").orEmpty()
             if (tipo.endsWith(":badNonce") && tentativa < TENTATIVAS_NONCE - 1) return@repeat
-            throw Falha(tipo, "HTTP ${r.codigo}: ${erro?.optString("detail") ?: r.texto().take(200)}")
+            throw Falha(tipo, "HTTP ${r.codigo}: ${erro?.optText("detail") ?: r.texto().take(200)}")
         }
         throw Falha("", "inalcançável")
     }
@@ -139,7 +140,7 @@ class AcmeClient(
     private fun esperar(destino: String, tentativas: Int, esperaMs: Long, ok: Set<String>, oque: String): JSONObject {
         repeat(tentativas) {
             val o = assinado(destino, null).json()
-            when (val s = o.optString("status")) {
+            when (val s = o.optText("status")) {
                 in ok -> return o
                 "invalid", "revoked", "deactivated", "expired" -> throw Falha(motivo(o), "$oque $s: ${detalhe(o)}")
             }
@@ -148,8 +149,8 @@ class AcmeClient(
         throw Falha("", "$oque não ficou pronto a tempo")
     }
 
-    private fun motivo(o: JSONObject): String = erroDe(o)?.optString("type").orEmpty()
-    private fun detalhe(o: JSONObject): String = erroDe(o)?.optString("detail").orEmpty()
+    private fun motivo(o: JSONObject): String = erroDe(o)?.optText("type").orEmpty()
+    private fun detalhe(o: JSONObject): String = erroDe(o)?.optText("detail").orEmpty()
     private fun erroDe(o: JSONObject): JSONObject? = o.optJSONObject("error") ?: o.optJSONArray("challenges")?.let { c ->
         (0 until c.length()).firstNotNullOfOrNull { c.getJSONObject(it).optJSONObject("error") }
     }

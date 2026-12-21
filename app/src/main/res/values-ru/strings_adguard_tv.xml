@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adgt_det">Блокировка рекламы и родительский контроль на телевизоре через ваш аккаунт AdGuard DNS.</string>
+    <string name="adgt_sobre">Телевизор создаёт собственный сервер («Sofaly · имя ТВ») и не трогает другие серверы аккаунта. Ключ хранится на телевизоре в зашифрованном виде.</string>
+    <string name="adgt_dica_chave">Создан в AdGuard DNS: Настройки → API-ключи</string>
+    <string name="adgt_ligar">Подключить телевизор к AdGuard</string>
+    <string name="adgt_pais">Родительский контроль в AdGuard</string>
+    <string name="adgt_youtube">Безопасный YouTube</string>
+    <string name="adgt_busca">Безопасный поиск</string>
+    <string name="adgt_adulto">Блокировать сайты для взрослых</string>
+    <string name="adgt_servicos">Заблокированные сервисы</string>
+    <string name="adgt_salvar_pais">Сохранить родительский контроль</string>
+    <string name="adgt_dia">Последние 24 ч</string>
+    <string name="adgt_falta_ligar">Ключ сохранён. Осталось подключить телевизор.</string>
+    <string name="adgt_ativo">Включено: интернет телевизора идёт через AdGuard.</string>
+    <string name="adgt_fora">Привязано к аккаунту, но интернет телевизора сейчас идёт не через AdGuard.</string>
+    <string name="adgt_nao_gravou">В прошлый раз родительский контроль не сохранился в AdGuard.</string>
+    <string name="adgt_ligando">Подключение… (до 30 с)</string>
+    <string name="adgt_voltou">AdGuard не ответил; телевизор вернулся к прежнему интернет-серверу.</string>
+    <string name="adgt_desligar_q">Выключить AdGuard на телевизоре?</string>
+    <string name="adgt_desligar_msg">Интернет-сервер телевизора вернётся к прежнему, а ключ будет удалён с телевизора. В вашем аккаунте AdGuard ничего не изменится: при желании удалите сервер «Sofaly · …» на сайте.</string>
+    <string name="adgt_err_chave">AdGuard отклонил ключ (проверьте, что он скопирован целиком)</string>
+    <string name="adgt_err_plano">Тариф аккаунта AdGuard этого не позволяет</string>
+    <string name="adgt_err_limite">Аккаунт AdGuard достиг лимита устройств или серверов</string>
+    <string name="adgt_err_espere">AdGuard просит подождать; повторите через 1 минуту</string>
+    <string name="adgt_err_servidor">Сервер телевизора в AdGuard переименован или удалён; подключите заново</string>
+    <string name="adgt_err_rede">Телевизор не смог связаться с AdGuard (интернет?)</string>
+    <string name="adgt_err_outro">AdGuard ответил что-то неожиданное</string>
+    <string name="adgt_chave_invalida">Неверный ключ (вставьте весь ключ, созданный в AdGuard DNS)</string>
+    <string name="adgt_nao_guardou">Не удалось сохранить зашифрованный ключ</string>
+    <string name="adgt_desligar">Выключить AdGuard на телевизоре</string>
+    <string name="adgt_desligar_det">Интернет-сервер вернётся к прежнему</string>
+    <string name="adgt_dominio">%1$s: %2$d (%3$d заблокировано)</string>
+</resources>

@@ -9,8 +9,13 @@ import android.graphics.Paint
 import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.Shader
+import android.os.Handler
+import android.os.Looper
+import android.os.Trace
 import br.paulo.tvlauncher.DesignTokens
+import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.image.Images
+import br.paulo.tvlauncher.observer.ColdOpenDefer
 
 // O vidro das outras telas (a foto da barra borrada) e o seu Drawable.
 // Saiu de StripBackground.kt na fase 5 da refatoração G (09/12/2026), sem mudar comportamento.
@@ -134,10 +139,15 @@ object GlassBackground {
 /** Desenha a foto borrada em "centerCrop" com filtro e o véu Noite por cima. Opaco. */
 class GlassDrawable(private val foto: Bitmap, private val gaveta: Boolean = false, val barra: Boolean = false,
                     private val tudo: Boolean = false) : android.graphics.drawable.Drawable() {
-    private val pinta = Paint(Paint.FILTER_BITMAP_FLAG)
-    private val veu = Paint().apply { color = (GlassBackground.VEU shl 24) or (DesignTokens.NIGHT and 0xFFFFFF) }
+    /** As tintas de um desenho. Cada thread com as suas: a imagem pronta é feita fora da tela enquanto a tela desenha. */
+    private class Tintas {
+        val pinta = Paint(Paint.FILTER_BITMAP_FLAG)
+        val veu = Paint().apply { color = (GlassBackground.VEU shl 24) or (DesignTokens.NIGHT and 0xFFFFFF) }
+        val degrade = Paint()
+        val destino = RectF()
+    }
+    private val tintas = Tintas()
     private val origem = Rect()
-    private val destino = RectF()
 
     /**
      * Imagem pronta (30/11/2026, #714): foto + véus pintados UMA vez, no tamanho do recorte da foto (~800 x 450, ~1,4 MB),
@@ -150,12 +160,23 @@ class GlassDrawable(private val foto: Bitmap, private val gaveta: Boolean = fals
     /** Trocas de tamanho da imagem pronta; um tamanho que muda o tempo todo (animação) volta a pintar direto. */
     private var refeitas = 0
 
+    /** Tudo o que a imagem pronta precisa saber, copiado: quem a faz pode estar em outra thread. */
+    private data class Pedido(val area: Rect, val origem: Rect, val pw: Int, val ph: Int, val sobre: ((Canvas, Float, Float) -> Unit)?)
+    /**
+     * A imagem pronta que está sendo feita agora, fora da thread da tela (21/12/2026). Porquê: no trace da Sala, fazer a
+     * imagem segurava a thread da tela 75-105 ms dentro do 1º quadro de Rádio e de Podcasts. Para quê: a tela aparecer
+     * antes. Como: até ela ficar pronta o fundo é pintado direto na placa de vídeo (mesmo desenho, [pintar]), como a foto
+     * da HOME (PhotoBackground, #2071). Num Canvas de software (teste de telas) continua feita na hora.
+     * Desliga com `EXTRAS --es o abertura_ab --es desligar vidro` ([ColdOpenDefer]).
+     */
+    private var emPreparo: Pedido? = null
+
     /**
      * O que vai por cima, dentro da imagem pronta, nas coordenadas da tela (0..w, 0..h). A CruzOuvir põe aqui o véu da
      * coluna enquanto não há arte do que toca entre o fundo e ele: uma camada de tela cheia a menos por quadro.
      */
     var sobre: ((Canvas, Float, Float) -> Unit)? = null
-        set(v) { if (field !== v) { field = v; pronta = null; invalidateSelf() } }
+        set(v) { if (field !== v) { field = v; pronta = null; emPreparo = null; invalidateSelf() } }
 
     override fun draw(c: Canvas) {
         val w = bounds.width(); val h = bounds.height()
@@ -167,21 +188,49 @@ class GlassDrawable(private val foto: Bitmap, private val gaveta: Boolean = fals
         val pw = if (cheia) origem.width() else (w + 1) / 2; val ph = if (cheia) origem.height() else (h + 1) / 2
         var b = pronta
         if (b == null || b.width != pw || b.height != ph || b.isRecycled) {
+            if (pw <= 0 || ph <= 0) { direto(c); return }
+            val pedido = Pedido(Rect(bounds), Rect(origem), pw, ph, sobre)
+            if (emPreparo == pedido) { direto(c); return }
             if (b != null && (b.width != pw || b.height != ph)) refeitas++
-            if (refeitas > MAX_REFEITAS || pw <= 0 || ph <= 0) { pintar(c, w.toFloat(), h.toFloat()); sobreDireto(c, w, h); return }
-            b = Images.create("home/GlassBackground", pw, ph, Bitmap.Config.ARGB_8888)
-            val cc = Canvas(b)
-            cc.scale(pw / w.toFloat(), ph / h.toFloat()); cc.translate(-bounds.left.toFloat(), -bounds.top.toFloat())
-            pintar(cc, w.toFloat(), h.toFloat())
-            sobreDireto(cc, w, h)
+            if (refeitas > MAX_REFEITAS) { direto(c); return }
+            if (c.isHardwareAccelerated && ColdOpenDefer.ligada("vidro")) { prepararNoFundo(pedido); direto(c); return }
+            b = fazerPronta(pedido)
             pronta = b
         }
         c.drawBitmap(b, null, bounds, pintaPronta)
     }
 
-    private fun sobreDireto(c: Canvas, w: Int, h: Int) {
-        val f = sobre ?: return
-        c.save(); c.translate(bounds.left.toFloat(), bounds.top.toFloat()); f(c, w.toFloat(), h.toFloat()); c.restore()
+    /** Faz a imagem do [pedido] fora da thread da tela e a entrega nela; se o pedido mudou no meio, a imagem é largada. */
+    private fun prepararNoFundo(pedido: Pedido) {
+        emPreparo = pedido
+        Fundo.rodar("fundo-vidro") {
+            val b = fazerPronta(pedido)
+            Handler(Looper.getMainLooper()).post {
+                if (emPreparo === pedido) { emPreparo = null; pronta = b; invalidateSelf() }
+            }
+        }
+    }
+
+    /** A imagem pronta do [p]: só usa o que está no pedido e tintas próprias (roda em qualquer thread). */
+    private fun fazerPronta(p: Pedido): Bitmap {
+        Trace.beginSection("GlassDrawable.pronta")
+        try {
+            val b = Images.create("home/GlassBackground", p.pw, p.ph, Bitmap.Config.ARGB_8888)
+            val c = Canvas(b)
+            c.scale(p.pw / p.area.width().toFloat(), p.ph / p.area.height().toFloat())
+            c.translate(-p.area.left.toFloat(), -p.area.top.toFloat())
+            pintar(c, p.area, p.origem, Tintas())
+            sobreDireto(c, p.area, p.sobre)
+            return b
+        } finally { Trace.endSection() }
+    }
+
+    /** O fundo e o que vai por cima dele, pintados direto em [c], sem a imagem pronta. */
+    private fun direto(c: Canvas) { pintar(c, bounds, origem, tintas); sobreDireto(c, bounds, sobre) }
+
+    private fun sobreDireto(c: Canvas, area: Rect, f: ((Canvas, Float, Float) -> Unit)?) {
+        if (f == null) return
+        c.save(); c.translate(area.left.toFloat(), area.top.toFloat()); f(c, area.width().toFloat(), area.height().toFloat()); c.restore()
     }
 
     /** O pedaço da foto que cobre a tela ("centerCrop"). */
@@ -192,50 +241,53 @@ class GlassDrawable(private val foto: Bitmap, private val gaveta: Boolean = fals
         origem.set(x0, y0, x0 + vw, y0 + vh)
     }
 
-    /** O desenho de antes (foto recortada + véu do modo), em [c] nas coordenadas de [bounds]. */
-    private fun pintar(c: Canvas, w: Float, h: Float) {
-        destino.set(bounds)
+    /** O desenho de antes (foto recortada + véu do modo), em [c] nas coordenadas de [area]. */
+    private fun pintar(c: Canvas, area: Rect, origem: Rect, t: Tintas) {
+        val h = area.height().toFloat()
+        t.destino.set(area)
         // O Noite por baixo só aparece se a foto tiver transparência: a foto cobre a tela toda (recorte que preenche).
         // Era uma camada de tela cheia a mais em todo quadro (30/11/2026, Rádio/Jogos a ~30 quadros/s na Sala;
         // SinglePassBackgroundTest confere que o pixel não muda).
         if (foto.hasAlpha()) c.drawColor(DesignTokens.NIGHT)
-        c.drawBitmap(foto, origem, destino, pinta)
-        if (barra) { barra(c, h); return }
-        if (tudo) { veuInteiro(c, h); return }
-        if (!gaveta) { c.drawRect(destino, veu); return }
+        c.drawBitmap(foto, origem, t.destino, t.pinta)
+        if (barra) { barra(c, area, t.degrade); return }
+        if (tudo) { veuInteiro(c, area, t.degrade); return }
+        if (!gaveta) { c.drawRect(t.destino, t.veu); return }
         // Gaveta: véu de cima atrás da pílula (como na barra) e o painel Noite que sobe um pouco antes do conteúdo.
-        val t = bounds.top.toFloat()
-        val topo = t + h * GlassBackground.GAVETA_TOPO
+        val y = area.top.toFloat()
+        val topo = y + h * GlassBackground.GAVETA_TOPO
+        val degrade = t.degrade
         val noite = DesignTokens.NIGHT and 0xFFFFFF
-        degrade.shader = LinearGradient(0f, t, 0f, t + h * 0.22f, (0x8C shl 24) or noite, noite, Shader.TileMode.CLAMP)
-        c.drawRect(bounds.left.toFloat(), t, bounds.right.toFloat(), t + h * 0.22f, degrade)
+        degrade.shader = LinearGradient(0f, y, 0f, y + h * 0.22f, (0x8C shl 24) or noite, noite, Shader.TileMode.CLAMP)
+        c.drawRect(area.left.toFloat(), y, area.right.toFloat(), y + h * 0.22f, degrade)
         degrade.shader = LinearGradient(0f, topo - h * 0.16f, 0f, topo + h * 0.04f, noite, (0xF2 shl 24) or noite, Shader.TileMode.CLAMP)
-        c.drawRect(bounds.left.toFloat(), topo - h * 0.16f, bounds.right.toFloat(), bounds.bottom.toFloat(), degrade)
+        c.drawRect(area.left.toFloat(), topo - h * 0.16f, area.right.toFloat(), area.bottom.toFloat(), degrade)
         degrade.shader = null
     }
-    private val degrade = Paint()
 
     /** Barra: véu de cima atrás do título e da pílula; embaixo a foto escurece até o Noite atrás dos cards. */
-    private fun barra(c: Canvas, h: Float) {
-        val t = bounds.top.toFloat(); val l = bounds.left.toFloat(); val r = bounds.right.toFloat()
+    private fun barra(c: Canvas, area: Rect, degrade: Paint) {
+        val h = area.height().toFloat()
+        val t = area.top.toFloat(); val l = area.left.toFloat(); val r = area.right.toFloat()
         val noite = DesignTokens.NIGHT and 0xFFFFFF
         degrade.shader = LinearGradient(0f, t, 0f, t + h * 0.26f, (0x99 shl 24) or noite, noite, Shader.TileMode.CLAMP)
         c.drawRect(l, t, r, t + h * 0.26f, degrade)
         degrade.shader = LinearGradient(0f, t + h * BARRA_DEGRADE, 0f, t + h * BARRA_ESCURO, noite, (0xE6 shl 24) or noite, Shader.TileMode.CLAMP)
-        c.drawRect(l, t + h * BARRA_DEGRADE, r, bounds.bottom.toFloat(), degrade)
+        c.drawRect(l, t + h * BARRA_DEGRADE, r, area.bottom.toFloat(), degrade)
         degrade.shader = null
     }
     /**
      * Véu da tela inteira (prévia aprovada 26/11/2026): Noite a 55% no alto, 62% a um terço, 85% a 62% e pleno embaixo.
      * O texto nunca fica sobre a foto crua; a montanha aparece no meio, como nas Fileiras.
      */
-    private fun veuInteiro(c: Canvas, h: Float) {
-        val t = bounds.top.toFloat()
+    private fun veuInteiro(c: Canvas, area: Rect, degrade: Paint) {
+        val h = area.height().toFloat()
+        val t = area.top.toFloat()
         val noite = DesignTokens.NIGHT and 0xFFFFFF
         degrade.shader = LinearGradient(0f, t, 0f, t + h,
             intArrayOf((0x8C shl 24) or noite, (0x9E shl 24) or noite, (0xD9 shl 24) or noite, (0xFF shl 24) or noite),
             floatArrayOf(0f, 0.35f, 0.62f, 1f), Shader.TileMode.CLAMP)
-        c.drawRect(bounds.left.toFloat(), t, bounds.right.toFloat(), bounds.bottom.toFloat(), degrade)
+        c.drawRect(area.left.toFloat(), t, area.right.toFloat(), area.bottom.toFloat(), degrade)
         degrade.shader = null
     }
 

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.relay
 
+import br.paulo.tvlauncher.optText
 import org.json.JSONObject
 
 /**
@@ -60,7 +61,7 @@ object RelayHouses {
         val o = runCatching { JSONObject(String(dados, 1, dados.size - 1, Charsets.UTF_8)) }.getOrNull() ?: return null
         val p = RelayPairing.lerPedido(o) ?: return null
         if (p.id != de) return null
-        return p.copy(nome = o.optString("name").replace(Regex("\\p{Cntrl}"), "").trim().take(40).ifEmpty { "TV" })
+        return p.copy(nome = o.optText("name").replace(Regex("\\p{Cntrl}"), "").trim().take(40).ifEmpty { "TV" })
     }
 
     /** O compromisso de B: o hash da apresentação inteira, que só será revelada depois da de A. */
@@ -115,7 +116,7 @@ object RelayHouses {
     /** (caminho, corpo) de uma mensagem da Sessão junto, ou null se não for uma. */
     fun lerJunto(m: RelayEnvelope.Mensagem): Pair<String, JSONObject>? {
         if (m.tipo != JUNTO) return null
-        val caminho = m.dados.optString("path").takeIf { CAMINHO.matches(it) } ?: return null
+        val caminho = m.dados.optText("path").takeIf { CAMINHO.matches(it) } ?: return null
         val corpo = m.dados.optJSONObject("body") ?: return null
         if (corpo.toString().length > MAX_CORPO) return null
         return caminho to corpo
@@ -139,9 +140,9 @@ object RelayHouses {
 
     fun lerCasa(m: RelayEnvelope.Mensagem): Casa? {
         if (m.tipo != CASA) return null
-        val id = m.dados.optString("id").takeIf { RelayCrypto.ID_RE.matches(it) } ?: return null
-        val x = runCatching { RelayCrypto.deB64url(m.dados.optString("x")) }.getOrNull()?.takeIf { it.size == 32 } ?: return null
-        return Casa(id, x, limparNome(m.dados.optString("name")))
+        val id = m.dados.optText("id").takeIf { RelayCrypto.ID_RE.matches(it) } ?: return null
+        val x = runCatching { RelayCrypto.deB64url(m.dados.optText("x")) }.getOrNull()?.takeIf { it.size == 32 } ?: return null
+        return Casa(id, x, limparNome(m.dados.optText("name")))
     }
 
     private fun limparNome(n: String?) = (n ?: "").replace(Regex("\\p{Cntrl}"), "").trim().take(40).ifEmpty { "TV" }

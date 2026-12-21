@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvl_titulo">Ημερομηνίες και λίστες του σπιτιού</string>
+    <string name="tvl_titulo_det">Γενέθλια, αντίστροφες μετρήσεις, υπενθυμίσεις, οι υπηρεσίες σας και νομίσματα</string>
+    <string name="tvl_aniversarios">Γενέθλια (%1$d)</string>
+    <string name="tvl_contagens">Αντίστροφες μετρήσεις (%1$d)</string>
+    <string name="tvl_lembretes">Υπενθυμίσεις του σπιτιού (%1$d)</string>
+    <string name="tvl_servicos">Οι υπηρεσίες σας (%1$d)</string>
+    <string name="tvl_nome">Ποιο όνομα;</string>
+    <string name="tvl_mes">Ποιος μήνας;</string>
+    <string name="tvl_dia">Ποια ημέρα;</string>
+    <string name="tvl_ano">Ποιο έτος;</string>
+    <string name="tvl_ano_escrever">Γράψτε το έτος</string>
+    <string name="tvl_ano_det">Με το έτος γέννησης, η τηλεόραση δείχνει και την ηλικία</string>
+    <string name="tvl_sem_ano">Χωρίς το έτος</string>
+    <string name="tvl_dia_todo">Όλη την ημέρα</string>
+    <string name="tvl_mudar">Αλλαγή</string>
+    <string name="tvl_texto">Τι να σας υπενθυμίσει η τηλεόραση;</string>
+    <string name="tvl_url">Διεύθυνση της υπηρεσίας</string>
+    <string name="tvl_invalido">Δεν έγινε αποθήκευση. Ελέγξτε το κείμενο, την ημερομηνία ή τη διεύθυνση</string>
+    <string name="tvl_moedas_max">Έως %1$d νομίσματα</string>
+    <string name="tvl_lembrete_novo">Γράψτε μια υπενθύμιση</string>
+    <string name="tvl_lembrete_novo_det">Τι, ποιες ημέρες και τι ώρα</string>
+</resources>

@@ -14,6 +14,7 @@ import android.os.SystemClock
 import android.view.accessibility.AccessibilityNodeInfo
 import br.paulo.tvlauncher.ConfirmacoesTv
 import br.paulo.tvlauncher.TvNotifications
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.Rotinas
 import br.paulo.tvlauncher.listen.TocandoAgoraTv
@@ -91,7 +92,7 @@ object McpPoder2 {
             JSONObject().put("mac", s("opcional: AA:BB:CC:DD:EE:FF; sem ele, o MAC guardado na TV")), emptyList()),
     )
 
-    fun conhece(nome: String) = LISTA.any { it.optString("name") == nome }
+    fun conhece(nome: String) = LISTA.any { it.optText("name") == nome }
 
     fun chamar(ctx: Context, nome: String, a: JSONObject): String {
         val app = ctx.applicationContext
@@ -169,10 +170,10 @@ object McpPoder2 {
 
     private fun tocar(app: Context, a: JSONObject): String {
         liberadoLer(app)
-        val alvo = a.optString("texto").trim()
+        val alvo = a.optText("texto").trim()
         if (alvo.isEmpty() || alvo.length > 200) erro("passe o texto do elemento (até 200 caracteres)")
         val n = a.optInt("n", 1).coerceAtLeast(1)
-        val acao = a.optString("acao", "clicar").ifBlank { "clicar" }
+        val acao = a.optText("acao", "clicar").ifBlank { "clicar" }
         val candidatos = nos().map { it to McpPoderRegras2.nota(alvo, rotulo(it)) }.filter { it.second > 0 }
             .sortedByDescending { it.second }
         if (candidatos.isEmpty()) erro("nenhum elemento com \"${alvo.take(60)}\" na tela (veja elementos_na_tela)")
@@ -238,8 +239,8 @@ object McpPoder2 {
 
     private fun midia(app: Context, a: JSONObject): String {
         val todas = sessoes(app)
-        val pacote = a.optString("pacote").trim()
-        val acao = a.optString("acao", "ver").ifBlank { "ver" }
+        val pacote = a.optText("pacote").trim()
+        val acao = a.optText("acao", "ver").ifBlank { "ver" }
         if (acao == "ver") {
             if (todas.isEmpty()) return JSONObject().put("sessoes", JSONArray()).put("nota", "nada tocando (ou o app não publica sessão de mídia)").toString()
             return JSONObject().put("sessoes", JSONArray().apply { todas.forEach { put(midiaJson(app, it)) } }).toString()
@@ -272,19 +273,19 @@ object McpPoder2 {
         .put("ocioso_min", r.ocioso).put("cena", r.cena).put("ligada", r.ativa).put("descricao", Rotinas.descricao(app, r))
 
     private fun rotinas(app: Context, a: JSONObject): String {
-        val acao = a.optString("acao")
+        val acao = a.optText("acao")
         if (acao == "listar") return JSONArray().apply { Rotinas.listar(app).forEach { put(rotinaJson(app, it)) } }.toString()
         if (acao == "automacoes") return Automacoes.json(Automacoes.listar(app)).toString()   // ideia 1: o modelo único
         if (acao == "criar") {
-            val (h, m) = McpPoderRegras.hora(a.optString("hora")) ?: erro("hora inválida: use HH:MM")
+            val (h, m) = McpPoderRegras.hora(a.optText("hora")) ?: erro("hora inválida: use HH:MM")
             val arr = a.optJSONArray("dias") ?: JSONArray()
-            val dias = McpPoderRegras.dias((0 until arr.length()).map { arr.optString(it) }) ?: erro("dia desconhecido")
-            val tipo = when (a.optString("tipo")) { "ligar" -> Rotinas.Acao.LIGAR; "abrir" -> Rotinas.Acao.ABRIR; "desligar" -> Rotinas.Acao.DESLIGAR
+            val dias = McpPoderRegras.dias((0 until arr.length()).map { arr.optText(it) }) ?: erro("dia desconhecido")
+            val tipo = when (a.optText("tipo")) { "ligar" -> Rotinas.Acao.LIGAR; "abrir" -> Rotinas.Acao.ABRIR; "desligar" -> Rotinas.Acao.DESLIGAR
                 "cena" -> Rotinas.Acao.CENA
                 else -> erro("tipo: ligar, abrir, desligar ou cena") }
-            val cena = a.optString("cena").trim()
+            val cena = a.optText("cena").trim()
             if (tipo == Rotinas.Acao.CENA && Cenas.lista(app).none { it.nome == cena }) erro("tipo=cena precisa do nome de uma cena que existe")
-            val pacote = a.optString("pacote").trim()
+            val pacote = a.optText("pacote").trim()
             if (tipo == Rotinas.Acao.ABRIR && !ChecagensPainel.pacoteValido(pacote)) erro("tipo=abrir precisa de um pacote válido")
             val ocioso = a.optInt("ocioso", 0).let { o -> Rotinas.OCIOSO_OPCOES.minByOrNull { kotlin.math.abs(it - o) } ?: 0 }
             exigir(app, Confirmacoes.Acao.MCP_ACOES, txt(R.string.cf_criar_rotina, TimeText.hourMinute(h, m), tipo.name.lowercase()))
@@ -308,11 +309,11 @@ object McpPoder2 {
     // ---------------------------------------------------------------- baixar e Wake-on-LAN
 
     private fun baixarArquivo(app: Context, a: JSONObject): String {
-        val url = a.optString("url").trim()
+        val url = a.optText("url").trim()
         if (!McpPoderRegras.urlApkValida(url)) erro("URL inválida: só https://")
-        val nome = a.optString("nome").trim().ifEmpty { McpPoderRegras2.nomeDaUrl(url) ?: "" }
+        val nome = a.optText("nome").trim().ifEmpty { McpPoderRegras2.nomeDaUrl(url) ?: "" }
         if (!ChecagensPainel.nomeArquivoValido(nome) || nome.startsWith(".")) erro("nome de arquivo inválido; passe 'nome'")
-        val pasta = a.optString("pasta").trim().trim('/').ifEmpty { "Download" }
+        val pasta = a.optText("pasta").trim().trim('/').ifEmpty { "Download" }
         if (!PainelArquivos.garantirAcesso(app)) erro(if (br.paulo.tvlauncher.BuildConfig.PLAY) PainelArquivos.FALTA_NA_PLAY else "o Sofaly não tem acesso aos arquivos (o shell próprio precisa estar pareado)")
         exigir(app, Confirmacoes.Acao.MCP_SHELL, txt(R.string.cf_baixar, url.take(120), "$pasta/$nome"))
         val tmp = File.createTempFile("mcp-baixar", ".tmp", app.cacheDir)
@@ -327,7 +328,7 @@ object McpPoder2 {
 
     private fun wol(app: Context, a: JSONObject): String {
         // Sem mac, o que o dono guardou na TV (AcordarPc): a IA não precisa saber o MAC para "ligar o PC".
-        val pedido = if (a.isNull("mac")) null else a.optString("mac")
+        val pedido = if (a.isNull("mac")) null else a.optText("mac")
         val texto = McpPoderRegras2.macToWake(pedido, AcordarPc.macGuardado(app))
             ?: erro("sem MAC: mande mac (veja aparelhos_rede) ou guarde o do computador na TV (painel ou Extras)")
         val mac = McpPoderRegras2.mac(texto) ?: erro("MAC inválido (ex.: AA:BB:CC:DD:EE:FF)")

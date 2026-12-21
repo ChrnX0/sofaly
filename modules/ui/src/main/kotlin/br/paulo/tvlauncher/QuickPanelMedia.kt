@@ -66,13 +66,13 @@ internal fun PainelRapidoActivity.mostrarMidia(m: org.json.JSONObject?) {
     if (m == null) { if (!cartaoMidia.hasFocus()) cartaoMidia.visibility = View.GONE; return }
     val tocando = m.optBoolean("tocando")
     val estadoMidia = getString(if (tocando) R.string.pr_tocando else R.string.pr_pausado)
-    txtMidiaApp.text = m.optString("app") + QuickPanelSpeech.DOT + estadoMidia
-    txtMidiaApp.contentDescription = QuickPanelSpeech.phrase(m.optString("app"), estadoMidia)
-    val artista = m.optString("artista")
-    txtMidiaTitulo.text = if (artista.isNotBlank()) "${m.optString("titulo")} — $artista" else m.optString("titulo")
-    if (imgMidiaApp.tag != m.optString("pacote")) {
-        imgMidiaApp.tag = m.optString("pacote")
-        imgMidiaApp.setImageDrawable(try { Images.systemIcon("QuickPanelMedia", packageManager, m.optString("pacote")) } catch (_: Exception) { null })
+    txtMidiaApp.text = m.optText("app") + QuickPanelSpeech.DOT + estadoMidia
+    txtMidiaApp.contentDescription = QuickPanelSpeech.phrase(m.optText("app"), estadoMidia)
+    val artista = m.optText("artista")
+    txtMidiaTitulo.text = if (artista.isNotBlank()) "${m.optText("titulo")} — $artista" else m.optText("titulo")
+    if (imgMidiaApp.tag != m.optText("pacote")) {
+        imgMidiaApp.tag = m.optText("pacote")
+        imgMidiaApp.setImageDrawable(try { Images.systemIcon("QuickPanelMedia", packageManager, m.optText("pacote")) } catch (_: Exception) { null })
     }
     val novo = if (tocando) "pausar" else "tocar"
     if (iconeTocar.tag != novo) {

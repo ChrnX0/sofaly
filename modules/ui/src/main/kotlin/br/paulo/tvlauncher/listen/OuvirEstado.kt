@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.listen
 
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.takeSafe
 import br.paulo.tvlauncher.ClockAge
 import android.app.ActivityManager
@@ -58,10 +59,10 @@ object OuvirEstado {
     /** Null para texto inválido, sem título ou sem pid (arquivo truncado, versão antiga). */
     fun deJson(t: String?): Estado? = runCatching {
         val o = JSONObject(t ?: return null)
-        val titulo = o.optString("titulo").trim()
+        val titulo = o.optText("titulo").trim()
         val pid = o.optInt("pid", 0)
         if (titulo.isEmpty() || pid <= 0) null
-        else Estado(o.optString("tipo", "radio"), o.optString("id"), titulo.takeSafe(120), o.optString("detalhe").trim().take(200),
+        else Estado(o.optText("tipo", "radio"), o.optText("id"), titulo.takeSafe(120), o.optText("detalhe").trim().take(200),
             o.optBoolean("tocando"), pid, o.optLong("desde", 0L), o.optLong("ate", 0L))
     }.getOrNull()
 

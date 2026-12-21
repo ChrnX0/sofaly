@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.games
 
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.takeSafe
 import java.text.Normalizer
 import org.json.JSONArray
@@ -94,7 +95,7 @@ object MeuTimeAdiante {
         val saida = ArrayList<Partida>()
         for (i in 0 until minOf(a.length(), MAX)) {
             val o = a.optJSONObject(i) ?: continue
-            val c = o.optString("c"); val t = o.optString("t"); val ini = o.optLong("i"); val fim = o.optLong("f")
+            val c = o.optText("c"); val t = o.optText("t"); val ini = o.optLong("i"); val fim = o.optLong("f")
             if (c.isEmpty() || t.isEmpty() || ini <= 0 || fim <= ini) continue
             saida += Partida(c, ini, fim, t)
         }

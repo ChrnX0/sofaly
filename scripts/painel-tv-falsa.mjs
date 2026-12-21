@@ -42,6 +42,22 @@ export const RESPOSTAS = {
     { id: 1, hora: 6, minuto: 30, horario: '06:30', dias: 0b0111110, som: 0, nome: 'Trabalho', ativo: true, bomDia: true, cena: '', proxima: AGORA + 3600000 },
     { id: 2, hora: 9, minuto: 0, horario: '09:00', dias: 0b1000001, som: 0, nome: '', ativo: false, bomDia: false, cena: '' },
   ], cenas: [], rampas: [90, 120] },
+  // Os cartões que faltavam (21/12/2026): memória da Sofy, agenda, cuidar, casas, bloqueio, observador e DNS.
+  '/api/sofy/memory': { items: [{ id: 'use', count: 18 }, { id: 'network', count: 4 }, { id: 'people', count: 2 }, { id: 'home', count: 0 }, { id: 'rules', count: 0 }] },
+  '/api/extras/agenda-familia': { max: 12, perfis: [{ conta: 'a', nome: 'Ana' }, { conta: 'b', nome: 'Beto' }],
+    entradas: [{ conta: 'b', nome: 'Beto', dias: 62, min: 840 }, { conta: 'a', nome: 'Ana', dias: 127, min: 1200 }] },
+  '/api/cuidar': { plano: true, consentido: false, falta: '', nome: 'Ana', tecla: 'VOLTAR', disponiveis: [{ id: 'c1', nome: 'Celular da Ana' }, { id: 'c2', nome: 'Celular do Beto' }],
+    aparelhos: ['c1'], avisos: ['AJUDA', 'LEMBRETE'], prazo: 15, costume: 480, horaFixa: -1, amostras: 5, margem: 120, acender: true, ajudas: [],
+    lembretes: [{ id: 1, hora: 20, minuto: 0, texto: 'Remédio' }, { id: 2, hora: -1, minuto: 0, texto: 'Regar as plantas', feito: false }],
+    lembretesHoje: [{ id: 1, hora: '20:00', confirmado: AGORA }] },
+  '/api/houses': { houses: [{ id: 'h1', name: 'Casa da vovó' }], pending: { kind: 'new', name: 'Casa da praia', numbers: '42 17' } },
+  '/api/parental/categories': { vazio: false, categorias: [{ nome: 'Filmes', canais: 40, bloqueada: false }, { nome: 'Adultos', canais: 12, bloqueada: true }, { nome: 'Notícias', canais: 18, bloqueada: false }],
+    infantis: [{ nome: 'Desenhos', tv: 10, filmes: 30, series: 8, marcada: true }, { nome: 'Esportes', tv: 20, filmes: 0, series: 0, marcada: false }] },
+  '/api/observer': { now: [{ kind: 'SLOW_INTERNET', why: 'latência de 450 ms (limite 400)' }],
+    signals: { MEMORY_AVAILABLE_MB: { value: 612 }, LATENCY_MS: { value: 450 }, WIFI_DBM: { value: -58 }, SLOW_FRAMES_PCT: { value: 3 }, DISK_FREE_MB: { value: 3100 } },
+    log: [{ at: AGORA, kind: 'SLOW_INTERNET', why: 'latência de 450 ms (limite 400)' }, { at: AGORA - 7200000, kind: 'WEAK_WIFI', why: '-78 dBm' }] },
+  '/api/dns': { rotulo: 'AdGuard', modo: 'host', host: 'dns.exemplo.com', publicos: [{ nome: 'AdGuard', host: 'dns.exemplo.com' }, { nome: 'Cloudflare', host: 'um.exemplo.com' }, { nome: 'Quad9', host: 'nove.exemplo.com' }],
+    meus: [{ nome: 'Da casa', host: 'casa.exemplo.com' }] },
   // Sofy (mascote): partes e movimentos no mesmo formato do SofyMotion.toJson (sofy.js carregar/desenhar leem exatamente estes campos).
   // parts = ponto de giro [x, y] de cada parte; clip.tracks = [parte, início ms, duração ms, curva, [[t, rot, tx, ty, sx, sy]...]].
   '/api/sofy': (() => {

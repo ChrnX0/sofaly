@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.player.SincronizarFilmes.EntradaSimkl
 import br.paulo.tvlauncher.player.SincronizarFilmes.Item
 import br.paulo.tvlauncher.player.SincronizarFilmes.PlanoSimkl
@@ -122,10 +123,10 @@ object SyncSimkl {
         if (a == null) return r
         for (i in 0 until a.length()) {
             val o = a.optJSONObject(i) ?: continue
-            val tipo = if (o.optString("t") == "F") Tipo.FILME else Tipo.SERIE
+            val tipo = if (o.optText("t") == "F") Tipo.FILME else Tipo.SERIE
             val ids = lerIds(o.optJSONObject("ids")).takeIf { !it.vazio } ?: continue
-            val titulo = if (o.isNull("n")) "" else o.optString("n")
-            val status = if (o.isNull("s")) "" else o.optString("s")
+            val titulo = o.optText("n")
+            val status = o.optText("s")
             val item = Item(tipo, ids, titulo, o.optInt("a", 0).takeIf { it > 0 })
             simklChave(item)?.let { r[it] = EntradaSimkl(item, status, o.optLong("q", 0)) }
         }

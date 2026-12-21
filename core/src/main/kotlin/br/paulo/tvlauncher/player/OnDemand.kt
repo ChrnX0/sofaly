@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.player
 
 import br.paulo.tvlauncher.ClockAge
+import br.paulo.tvlauncher.optText
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -68,8 +69,8 @@ object OnDemand {
         val a = try { JSONArray(s ?: "[]") } catch (_: Exception) { return emptyList() }
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val p = o.optString("pkg").takeIf { it.contains('.') } ?: return@mapNotNull null
-            Entry(p, o.optString("label").ifEmpty { p }, o.optLong("thawed_at"), o.optLong("left_at"))
+            val p = o.optText("pkg").takeIf { it.contains('.') } ?: return@mapNotNull null
+            Entry(p, o.optText("label").ifEmpty { p }, o.optLong("thawed_at"), o.optLong("left_at"))
         }.distinctBy { it.pkg }
     }
 

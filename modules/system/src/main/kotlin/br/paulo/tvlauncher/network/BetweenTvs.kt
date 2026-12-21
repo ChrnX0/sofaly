@@ -2,6 +2,7 @@ package br.paulo.tvlauncher.network
 
 import android.content.Context
 import android.net.Uri
+import br.paulo.tvlauncher.optText
 import org.json.JSONArray
 
 /**
@@ -32,6 +33,6 @@ object BetweenTvs {
     fun forTogether(ctx: Context): List<Pair<String, String>> = try {
         val b = ctx.contentResolver.call(Uri.parse("content://${authority(ctx)}"), "junto", null, null)
         val a = JSONArray(b?.getString("tvs") ?: "[]")
-        (0 until a.length()).mapNotNull { a.optJSONObject(it) }.map { it.optString("host") to it.optString("nome") }
+        (0 until a.length()).mapNotNull { a.optJSONObject(it) }.map { it.optText("host") to it.optText("nome") }
     } catch (_: Exception) { emptyList() }
 }

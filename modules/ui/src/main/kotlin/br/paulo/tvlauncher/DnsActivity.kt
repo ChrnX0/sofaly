@@ -21,6 +21,7 @@ import android.widget.ScrollView
 import android.widget.TextView
 import br.paulo.tvlauncher.network.Dns
 import br.paulo.tvlauncher.network.DnsSeguro
+import br.paulo.tvlauncher.settings.adguardNaTv
 import java.util.concurrent.Executors
 
 private const val WRAP = ViewGroup.LayoutParams.WRAP_CONTENT
@@ -122,6 +123,10 @@ class DnsActivity : Activity() {
                 aoSegurar = { pedirRemocao(s, emUso(s.host)) }))
         }
         adicionar(linha(getString(R.string.dns_adicionar), getString(R.string.dns_adicionar_det), false, { dialogoAdicionar() }))
+        // A conta AdGuard do dono: chave, ligar, controle dos pais e desligar, como no painel (21/12/2026, AdGuardOnTv.kt).
+        adicionar(Estilo.linhaOpcao(this, "AdGuard DNS", getString(R.string.adgt_det)).apply {
+            setOnClickListener { adguardNaTv { atualizar(); testar() } }
+        })
         // Também pelo celular (TV primeiro, celular dentro; Paulo 15/12/2026).
         adicionar(AjustarNoCelular.linha(this, DestinoPainel.DNS, getString(R.string.cfg_dns)))
 

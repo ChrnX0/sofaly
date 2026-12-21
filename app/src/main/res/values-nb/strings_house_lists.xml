@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvl_titulo">Husets datoer og lister</string>
+    <string name="tvl_titulo_det">Bursdager, nedtellinger, påminnelser, tjenestene dine og valutaer</string>
+    <string name="tvl_aniversarios">Bursdager (%1$d)</string>
+    <string name="tvl_contagens">Nedtellinger (%1$d)</string>
+    <string name="tvl_lembretes">Husets påminnelser (%1$d)</string>
+    <string name="tvl_servicos">Tjenestene dine (%1$d)</string>
+    <string name="tvl_nome">Hvilket navn?</string>
+    <string name="tvl_mes">Hvilken måned?</string>
+    <string name="tvl_dia">Hvilken dag?</string>
+    <string name="tvl_ano">Hvilket år?</string>
+    <string name="tvl_ano_escrever">Skriv inn året</string>
+    <string name="tvl_ano_det">Med fødselsåret viser TV-en også alderen</string>
+    <string name="tvl_sem_ano">Uten året</string>
+    <string name="tvl_dia_todo">Hele dagen</string>
+    <string name="tvl_mudar">Endre</string>
+    <string name="tvl_texto">Hva skal TV-en minne om?</string>
+    <string name="tvl_url">Adressen til tjenesten</string>
+    <string name="tvl_invalido">Kunne ikke lagre. Sjekk teksten, datoen eller adressen</string>
+    <string name="tvl_moedas_max">Opptil %1$d valutaer</string>
+    <string name="tvl_lembrete_novo">Skriv en påminnelse</string>
+    <string name="tvl_lembrete_novo_det">Hva, hvilke dager og når</string>
+</resources>

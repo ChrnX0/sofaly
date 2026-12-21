@@ -5,6 +5,7 @@ import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.KeystoreAes
+import br.paulo.tvlauncher.optText
 import java.io.IOException
 import java.net.URL
 import org.json.JSONArray
@@ -101,9 +102,9 @@ object RelayTv {
         val a = runCatching { JSONArray(prefs(ctx).getString("pareados", "[]")) }.getOrNull() ?: return emptyList()
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val id = o.optString("id"); val x = runCatching { RelayCrypto.deB64(o.optString("x")) }.getOrNull()
+            val id = o.optText("id"); val x = runCatching { RelayCrypto.deB64(o.optText("x")) }.getOrNull()
             if (!RelayCrypto.ID_RE.matches(id) || x?.size != 32) null
-            else Pareado(id, x, o.optString("nome"), o.optString("aparelho").ifEmpty { null }, o.optBoolean("tv"))
+            else Pareado(id, x, o.optText("nome"), o.optText("aparelho").ifEmpty { null }, o.optBoolean("tv"))
         }
     }
 

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvl_titulo">Otthoni dátumok és listák</string>
+    <string name="tvl_titulo_det">Születésnapok, visszaszámlálások, emlékeztetők, saját szolgáltatások és pénznemek</string>
+    <string name="tvl_aniversarios">Születésnapok (%1$d)</string>
+    <string name="tvl_contagens">Visszaszámlálások (%1$d)</string>
+    <string name="tvl_lembretes">Otthoni emlékeztetők (%1$d)</string>
+    <string name="tvl_servicos">Saját szolgáltatások (%1$d)</string>
+    <string name="tvl_nome">Milyen név?</string>
+    <string name="tvl_mes">Melyik hónap?</string>
+    <string name="tvl_dia">Melyik nap?</string>
+    <string name="tvl_ano">Melyik év?</string>
+    <string name="tvl_ano_escrever">Év beírása</string>
+    <string name="tvl_ano_det">A születési évvel a tévé az életkort is mutatja</string>
+    <string name="tvl_sem_ano">Év nélkül</string>
+    <string name="tvl_dia_todo">Egész nap</string>
+    <string name="tvl_mudar">Módosítás</string>
+    <string name="tvl_texto">Mire emlékeztessen a tévé?</string>
+    <string name="tvl_url">A szolgáltatás címe</string>
+    <string name="tvl_invalido">Nem sikerült menteni. Ellenőrizze a szöveget, a dátumot vagy a címet</string>
+    <string name="tvl_moedas_max">Legfeljebb %1$d pénznem</string>
+    <string name="tvl_lembrete_novo">Emlékeztető írása</string>
+    <string name="tvl_lembrete_novo_det">Mire, mely napokon és hánykor</string>
+</resources>

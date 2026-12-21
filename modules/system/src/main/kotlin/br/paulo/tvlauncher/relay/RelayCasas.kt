@@ -4,6 +4,7 @@ import br.paulo.tvlauncher.TvNotice
 import android.content.Context
 import android.content.Intent
 import android.util.Log
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.panel.PainelVizinhos
 import org.json.JSONObject
 
@@ -72,7 +73,7 @@ object RelayCasas {
     fun abrirCodigo(ctx: Context): String? {
         limpar()
         val r = runCatching { RelayTv.pedir(ctx, "POST", "/v1/pairing") }.getOrNull() ?: return null
-        val c = if (r.codigo == 201) runCatching { JSONObject(r.corpo).optString("code") }.getOrNull() else null
+        val c = if (r.codigo == 201) runCatching { JSONObject(r.corpo).optText("code") }.getOrNull() else null
         if (c == null || !RelayHouses.CODIGO.matches(c)) { Log.w(TAG, "código: HTTP ${r.codigo}"); return null }
         codigo = c; codigoAte = System.currentTimeMillis() + VALIDADE_MS
         RelayTv.ajustar(ctx)
@@ -100,7 +101,7 @@ object RelayCasas {
         val lado = RelayCompromisso.LadoB(minha)
         // Só o compromisso vai agora; a apresentação sai depois que a de A chegar (ver RelayHouses).
         val r = runCatching { RelayTv.pedir(ctx, "POST", "/v1/pairing/$c", lado.compromisso) }.getOrNull()
-        val tv = if (r?.codigo == 200) runCatching { JSONObject(r.corpo).optString("tv") }.getOrNull() else null
+        val tv = if (r?.codigo == 200) runCatching { JSONObject(r.corpo).optText("tv") }.getOrNull() else null
         val uso = usoDe(r?.codigo, tv, RelayTv.identidade(ctx)?.id)
         if (uso != Uso.OK || tv == null) { Log.w(TAG, "usar código: HTTP ${r?.codigo ?: "sem resposta"}"); return uso }
         esperando = tv; esperandoAte = System.currentTimeMillis() + VALIDADE_MS; ladoB = lado.also { it.esperarDe(tv) }

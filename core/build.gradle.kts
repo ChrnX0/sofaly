@@ -34,3 +34,6 @@ dependencies {
     // optString de null), e o teste tem de ver o que a TV roda (refatoração G, 02/12/2026).
     testImplementation(project(":android-json"))
 }
+
+// Leitura de texto de JSON (JsonText.kt): o mesmo arquivo compilado no :core e no celular.
+android.sourceSets["main"].java.srcDir(rootProject.file("core/src/shared/kotlin"))

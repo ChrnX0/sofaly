@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvl_titulo">Datele și listele casei</string>
+    <string name="tvl_titulo_det">Zile de naștere, numărători inverse, mementouri, serviciile dvs. și valute</string>
+    <string name="tvl_aniversarios">Zile de naștere (%1$d)</string>
+    <string name="tvl_contagens">Numărători inverse (%1$d)</string>
+    <string name="tvl_lembretes">Mementourile casei (%1$d)</string>
+    <string name="tvl_servicos">Serviciile dvs. (%1$d)</string>
+    <string name="tvl_nome">Ce nume?</string>
+    <string name="tvl_mes">Ce lună?</string>
+    <string name="tvl_dia">Ce zi?</string>
+    <string name="tvl_ano">Ce an?</string>
+    <string name="tvl_ano_escrever">Scrieți anul</string>
+    <string name="tvl_ano_det">Cu anul nașterii, televizorul arată și vârsta</string>
+    <string name="tvl_sem_ano">Fără an</string>
+    <string name="tvl_dia_todo">Toată ziua</string>
+    <string name="tvl_mudar">Modificați</string>
+    <string name="tvl_texto">Ce să vă amintească televizorul?</string>
+    <string name="tvl_url">Adresa serviciului</string>
+    <string name="tvl_invalido">Nu s-a putut salva. Verificați textul, data sau adresa</string>
+    <string name="tvl_moedas_max">Cel mult %1$d valute</string>
+    <string name="tvl_lembrete_novo">Scrieți un memento</string>
+    <string name="tvl_lembrete_novo_det">Ce anume, în ce zile și la ce oră</string>
+</resources>

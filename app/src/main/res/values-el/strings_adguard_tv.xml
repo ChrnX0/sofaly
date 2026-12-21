@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adgt_det">Αποκλεισμός διαφημίσεων και γονικός έλεγχος στην τηλεόραση, μέσω του λογαριασμού σας AdGuard DNS.</string>
+    <string name="adgt_sobre">Η τηλεόραση δημιουργεί δικό της διακομιστή («Sofaly · όνομα τηλεόρασης») και δεν αγγίζει τους άλλους διακομιστές του λογαριασμού. Το κλειδί μένει κρυπτογραφημένο στην τηλεόραση.</string>
+    <string name="adgt_dica_chave">Δημιουργήθηκε στο AdGuard DNS, στις Ρυθμίσεις → Κλειδιά API</string>
+    <string name="adgt_ligar">Σύνδεση της τηλεόρασης με το AdGuard</string>
+    <string name="adgt_pais">Γονικός έλεγχος στο AdGuard</string>
+    <string name="adgt_youtube">Ασφαλές YouTube</string>
+    <string name="adgt_busca">Ασφαλής αναζήτηση</string>
+    <string name="adgt_adulto">Αποκλεισμός ιστότοπων για ενήλικες</string>
+    <string name="adgt_servicos">Αποκλεισμένες υπηρεσίες</string>
+    <string name="adgt_salvar_pais">Αποθήκευση γονικού ελέγχου</string>
+    <string name="adgt_dia">Τελευταίες 24 ώρες</string>
+    <string name="adgt_falta_ligar">Το κλειδί αποθηκεύτηκε. Μένει να συνδεθεί η τηλεόραση.</string>
+    <string name="adgt_ativo">Ενεργό: το ίντερνετ της τηλεόρασης περνά από το AdGuard.</string>
+    <string name="adgt_fora">Συνδεδεμένο με τον λογαριασμό, αλλά το ίντερνετ της τηλεόρασης δεν περνά τώρα από το AdGuard.</string>
+    <string name="adgt_nao_gravou">Ο γονικός έλεγχος δεν αποθηκεύτηκε στο AdGuard την τελευταία φορά.</string>
+    <string name="adgt_ligando">Σύνδεση… (έως 30 δ)</string>
+    <string name="adgt_voltou">Το AdGuard δεν απάντησε· η τηλεόραση γύρισε στον προηγούμενο διακομιστή ίντερνετ.</string>
+    <string name="adgt_desligar_q">Απενεργοποίηση του AdGuard στην τηλεόραση;</string>
+    <string name="adgt_desligar_msg">Ο διακομιστής ίντερνετ της τηλεόρασης γυρίζει στον προηγούμενο και το κλειδί διαγράφεται από την τηλεόραση. Στον λογαριασμό σας στο AdGuard δεν αλλάζει τίποτα: διαγράψτε τον διακομιστή «Sofaly · …» στον ιστότοπο, αν θέλετε.</string>
+    <string name="adgt_err_chave">Το AdGuard απέρριψε το κλειδί (ελέγξτε ότι αντιγράφηκε ολόκληρο)</string>
+    <string name="adgt_err_plano">Το πρόγραμμα του λογαριασμού AdGuard δεν το επιτρέπει</string>
+    <string name="adgt_err_limite">Ο λογαριασμός AdGuard έφτασε το όριο συσκευών ή διακομιστών</string>
+    <string name="adgt_err_espere">Το AdGuard ζήτησε αναμονή· δοκιμάστε ξανά σε 1 λεπτό</string>
+    <string name="adgt_err_servidor">Ο διακομιστής της τηλεόρασης στο AdGuard μετονομάστηκε ή διαγράφηκε· συνδέστε ξανά</string>
+    <string name="adgt_err_rede">Η τηλεόραση δεν μπόρεσε να επικοινωνήσει με το AdGuard (internet;)</string>
+    <string name="adgt_err_outro">Το AdGuard έδωσε απρόσμενη απάντηση</string>
+    <string name="adgt_chave_invalida">Μη έγκυρο κλειδί (επικολλήστε ολόκληρο το κλειδί από το AdGuard DNS)</string>
+    <string name="adgt_nao_guardou">Δεν ήταν δυνατή η φύλαξη του κρυπτογραφημένου κλειδιού</string>
+    <string name="adgt_desligar">Απενεργοποίηση του AdGuard στην τηλεόραση</string>
+    <string name="adgt_desligar_det">Ο διακομιστής ίντερνετ γυρίζει στον προηγούμενο</string>
+    <string name="adgt_dominio">%1$s: %2$d (%3$d αποκλεισμένα)</string>
+</resources>

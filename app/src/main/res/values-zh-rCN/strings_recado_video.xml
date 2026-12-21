@@ -2,6 +2,7 @@
 <!-- Recado em vídeo (degrau 4, 17/11/2026). Gerado por gerar.py; tradução por IA, sem revisão de nativo. -->
 <resources>
     <string name="vid_de">%1$s 发来的视频</string>
+    <string name="vid_novo">新</string>
     <string name="vid_mural">发来一个视频</string>
     <string name="vid_onde">观看：%1$s。</string>
     <string name="vid_depois">稍后</string>
