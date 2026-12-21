@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.listen
 
+import br.paulo.tvlauncher.logarFalha
 import br.paulo.tvlauncher.ShortText
 import android.content.Context
 import android.util.Log
@@ -122,7 +123,7 @@ object Radios {
     /** Nomes dos espelhos (sem repetir) de /json/servers; vazio se não der. */
     fun servidores(json: String?): List<String> = runCatching {
         RadioBrowserJson.list<RbServer>(json ?: return emptyList()).mapNotNull { it.name?.takeIf { n -> n.endsWith(".radio-browser.info") } }.distinct()
-    }.getOrDefault(emptyList())
+    }.logarFalha(TAG, "servidores").getOrDefault(emptyList())
 
     /**
      * As estações de /json/stations/search: só as que funcionam, com endereço http(s), sem repetir nome+país (a mesma
@@ -148,7 +149,7 @@ object Radios {
                 o.bitrate ?: 0, o.codec.orEmpty(), logoValido(o.favicon),
                 lugarOuNaN(o.geoLat, o.geoLong).first, lugarOuNaN(o.geoLat, o.geoLong).second)
         }
-    }.getOrDefault(emptyList())
+    }.logarFalha(TAG, "estacoes").getOrDefault(emptyList())
 
     /**
      * Já passou uma rádio com este nome+país no MESMO estado? Estado vazio (de qualquer um dos dois) conta como o mesmo
@@ -175,7 +176,7 @@ object Radios {
             val c = o.iso.orEmpty().ifBlank { o.countryCode.orEmpty() }
             if (c.length != 2) null else Triple(c.uppercase(), o.name.orEmpty(), o.stationCount ?: 0)
         }.filter { it.third > 0 }
-    }.getOrDefault(emptyList())
+    }.logarFalha(TAG, "paises").getOrDefault(emptyList())
 
     fun enderecoValido(url: String): Boolean =
         (url.startsWith("http://", true) || url.startsWith("https://", true)) && url.length in 12..500 && url.none { it.isWhitespace() }
@@ -208,7 +209,7 @@ object Radios {
 
     private fun ipsDaTv(): Set<java.net.InetAddress> = runCatching {
         java.net.NetworkInterface.getNetworkInterfaces().toList().flatMap { it.inetAddresses.toList() }.toSet()
-    }.getOrDefault(emptySet())
+    }.logarFalha(TAG, "ipsDaTv").getOrDefault(emptySet())
 
     fun pareceplaylist(url: String): Boolean = url.substringBefore('?').lowercase().let { it.endsWith(".pls") || it.endsWith(".m3u") }
 
@@ -230,7 +231,7 @@ object Radios {
             else Radio(txt("id").ifBlank { "url:" + url.hashCode() }, ShortText.name(nome, 80), url, txt("pais"),
                 txt("tags"), o.optInt("bitrate"), txt("codec"), logoValido(txt("logo")))
         }.distinctBy { it.id }.take(MAX_FAVORITAS)
-    }.getOrDefault(emptyList())
+    }.logarFalha(TAG, "deJson").getOrDefault(emptyList())
 
     /** Liga/desliga a favorita (pelo id). Nova entra no fim (o número do controle das outras não muda). */
     fun alternar(l: List<Radio>, r: Radio): List<Radio> =
