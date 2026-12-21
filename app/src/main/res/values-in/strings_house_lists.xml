@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvl_titulo">Tanggal dan daftar rumah</string>
+    <string name="tvl_titulo_det">Ulang tahun, hitung mundur, pengingat, layanan Anda, dan mata uang</string>
+    <string name="tvl_aniversarios">Ulang tahun (%1$d)</string>
+    <string name="tvl_contagens">Hitung mundur (%1$d)</string>
+    <string name="tvl_lembretes">Pengingat rumah (%1$d)</string>
+    <string name="tvl_servicos">Layanan Anda (%1$d)</string>
+    <string name="tvl_nome">Nama apa?</string>
+    <string name="tvl_mes">Bulan apa?</string>
+    <string name="tvl_dia">Tanggal berapa?</string>
+    <string name="tvl_ano">Tahun berapa?</string>
+    <string name="tvl_ano_escrever">Tulis tahunnya</string>
+    <string name="tvl_ano_det">Dengan tahun lahir, TV juga menampilkan umur</string>
+    <string name="tvl_sem_ano">Tanpa tahun</string>
+    <string name="tvl_dia_todo">Sepanjang hari</string>
+    <string name="tvl_mudar">Ubah</string>
+    <string name="tvl_texto">TV harus mengingatkan apa?</string>
+    <string name="tvl_url">Alamat layanan</string>
+    <string name="tvl_invalido">Tidak dapat menyimpan. Periksa teks, tanggal, atau alamatnya</string>
+    <string name="tvl_moedas_max">Maksimal %1$d mata uang</string>
+    <string name="tvl_lembrete_novo">Tulis pengingat</string>
+    <string name="tvl_lembrete_novo_det">Apa, hari apa, dan jam berapa</string>
+</resources>

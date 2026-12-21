@@ -37,7 +37,7 @@
     <string name="cuidar_tecla_voltar">BACK</string>
     <string name="cuidar_tecla_ok">OK</string>
     <string name="cuidar_sec_lembretes">Reminders</string>
-    <string name="cuidar_sem_lembretes">No reminders. Write them on the phone (row below).</string>
+    <string name="cuidar_sem_lembretes">No reminders.</string>
     <string name="cuidar_lembrete_celular">Write reminders on the phone</string>
     <string name="cuidar_lembrete_celular_det">Opens the panel already on Care from afar</string>
     <string name="cuidar_prazo">Time to confirm</string>

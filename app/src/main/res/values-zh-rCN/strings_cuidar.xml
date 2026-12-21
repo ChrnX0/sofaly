@@ -37,7 +37,7 @@
     <string name="cuidar_tecla_voltar">返回</string>
     <string name="cuidar_tecla_ok">OK</string>
     <string name="cuidar_sec_lembretes">提醒事项</string>
-    <string name="cuidar_sem_lembretes">没有提醒事项。请在手机上填写（下面一行）。</string>
+    <string name="cuidar_sem_lembretes">没有提醒事项。</string>
     <string name="cuidar_lembrete_celular">在手机上填写提醒事项</string>
     <string name="cuidar_lembrete_celular_det">直接在“远程关照”打开面板</string>
     <string name="cuidar_prazo">确认期限</string>

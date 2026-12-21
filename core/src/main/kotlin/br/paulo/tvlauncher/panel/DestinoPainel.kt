@@ -12,6 +12,8 @@ enum class DestinoPainel(val aba: String, val cartao: String = "") {
     CENAS("casa", "cartaoCenas"),
     TIME("casa", "cartaoTime"),
     MURAL("energia", "cartaoMural"),
+    ANIVERSARIOS("familia", "cartaoAniversarios"),   // 21/12/2026: a TV edita as mesmas listas (ConfigOnTvLists.kt)
+    CARTOES_HOME("familia", "cartaoCartoesHome"),
     CUIDAR("familia", "cartaoCuidar"),   // Cuidar de longe (15/11/2026): lembretes e quem recebe
     CASAS("familia", "cartaoCasas"),   // Outras casas (14/12/2026): código, ligar, lista e remover
     FOTOS("energia", "cartaoFotosDoProtetorDeTela"),

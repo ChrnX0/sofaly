@@ -65,6 +65,7 @@ internal fun Activity.textoNaTv(
     inicial: String? = null,
     max: Int = 60,
     numero: Boolean = false,
+    endereco: Boolean = false,
     aoSalvar: (String) -> Unit,
 ) {
     val campo = EditText(this).apply {
@@ -72,7 +73,11 @@ internal fun Activity.textoNaTv(
         contentDescription = dica // o leitor de tela diz o nome do campo (SenhaTemNomeTest)
         setSingleLine()
         filters = arrayOf(InputFilter.LengthFilter(max))
-        inputType = if (numero) InputType.TYPE_CLASS_NUMBER else InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
+        inputType = when {
+            numero -> InputType.TYPE_CLASS_NUMBER
+            endereco -> InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI   // sem maiúscula nem corretor
+            else -> InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
+        }
         if (inicial != null) { setText(inicial); setSelection(inicial.length.coerceAtMost(max)) }
     }
     val corpo = LinearLayout(this).apply {

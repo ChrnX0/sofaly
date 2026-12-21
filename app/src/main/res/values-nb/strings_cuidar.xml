@@ -37,7 +37,7 @@
     <string name="cuidar_tecla_voltar">TILBAKE</string>
     <string name="cuidar_tecla_ok">OK</string>
     <string name="cuidar_sec_lembretes">Påminnelser</string>
-    <string name="cuidar_sem_lembretes">Ingen påminnelser. Skriv dem på telefonen (raden nedenfor).</string>
+    <string name="cuidar_sem_lembretes">Ingen påminnelser.</string>
     <string name="cuidar_lembrete_celular">Skriv påminnelser på telefonen</string>
     <string name="cuidar_lembrete_celular_det">Åpner panelet rett på Omsorg på avstand</string>
     <string name="cuidar_prazo">Tid til å bekrefte</string>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvl_titulo">Домашні дати й списки</string>
+    <string name="tvl_titulo_det">Дні народження, зворотний відлік, нагадування, ваші сервіси та валюти</string>
+    <string name="tvl_aniversarios">Дні народження (%1$d)</string>
+    <string name="tvl_contagens">Зворотний відлік (%1$d)</string>
+    <string name="tvl_lembretes">Домашні нагадування (%1$d)</string>
+    <string name="tvl_servicos">Ваші сервіси (%1$d)</string>
+    <string name="tvl_nome">Яке ім\'я?</string>
+    <string name="tvl_mes">Який місяць?</string>
+    <string name="tvl_dia">Який день?</string>
+    <string name="tvl_ano">Який рік?</string>
+    <string name="tvl_ano_escrever">Ввести рік</string>
+    <string name="tvl_ano_det">Якщо вказано рік народження, телевізор покаже й вік</string>
+    <string name="tvl_sem_ano">Без року</string>
+    <string name="tvl_dia_todo">Увесь день</string>
+    <string name="tvl_mudar">Змінити</string>
+    <string name="tvl_texto">Про що має нагадати телевізор?</string>
+    <string name="tvl_url">Адреса сервісу</string>
+    <string name="tvl_invalido">Не вдалося зберегти. Перевірте текст, дату або адресу</string>
+    <string name="tvl_moedas_max">Щонайбільше валют: %1$d</string>
+    <string name="tvl_lembrete_novo">Написати нагадування</string>
+    <string name="tvl_lembrete_novo_det">Про що, у які дні та о котрій</string>
+</resources>
