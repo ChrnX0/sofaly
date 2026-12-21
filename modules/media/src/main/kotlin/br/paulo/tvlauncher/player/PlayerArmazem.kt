@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.takeSafe
 import android.content.Context
 import android.util.Log
@@ -110,8 +111,8 @@ object PlayerArmazem {
 
     private fun lerContas(f: File): List<FonteTv>? {
         val o = runCatching { JSONObject(f.readText()) }.getOrNull() ?: return null
-        val dados = o.optString("dados").ifEmpty { return null }
-        val iv = o.optString("iv").ifEmpty { return null }
+        val dados = o.optText("dados").ifEmpty { return null }
+        val iv = o.optText("iv").ifEmpty { return null }
         val claro = runCatching { decifrar(dados, iv) }.onFailure { Log.w(TAG, "contas ilegíveis: ${it.javaClass.simpleName}") }.getOrNull()
             ?: return null
         return PlayerDados.fontesDeJson(claro)
@@ -223,7 +224,7 @@ object PlayerArmazem {
         val o = runCatching { JSONObject(lerArquivo(ctx, "vencimentos.json") ?: return emptyList()) }.getOrNull() ?: return emptyList()
         val ids = fontes(ctx).map { it.id }.toSet()
         return o.keys().asSequence().filter { it in ids }.mapNotNull { k ->
-            o.optJSONObject(k)?.let { v -> v.optString("nome") to v.optLong("expira").takeIf { it > 0 } }?.let { (n, e) -> e?.let { n to it } }
+            o.optJSONObject(k)?.let { v -> v.optText("nome") to v.optLong("expira").takeIf { it > 0 } }?.let { (n, e) -> e?.let { n to it } }
         }.toList()
     }
 
@@ -364,11 +365,11 @@ object PlayerArmazem {
             ?: return CapaHome("", emptyList())
         val cs = o.optJSONArray("cenas")
         val f = o.optJSONObject("ficha")?.let {
-            FichaHome(it.optString("titulo"), it.optString("ep"), Vod.notaDaLista(it.optDouble("nota").takeIf { n -> !n.isNaN() }),   // 10 redondo guardado antes de 24/11 não aparece
-                it.optInt("ano").takeIf { a -> a > 0 }, it.optString("genero"), it.optInt("dur").takeIf { d -> d > 0 },
-                it.optString("sinopse"), it.optString("chave")).let(::fichaSemAnoNoTitulo)
+            FichaHome(it.optText("titulo"), it.optText("ep"), Vod.notaDaLista(it.optDouble("nota").takeIf { n -> !n.isNaN() }),   // 10 redondo guardado antes de 24/11 não aparece
+                it.optInt("ano").takeIf { a -> a > 0 }, it.optText("genero"), it.optInt("dur").takeIf { d -> d > 0 },
+                it.optText("sinopse"), it.optText("chave")).let(::fichaSemAnoNoTitulo)
         }?.takeIf { it.titulo.isNotEmpty() }
-        CapaHome(o.optString("poster"), if (cs == null) emptyList() else (0 until cs.length()).map { cs.optString(it) }.filter { it.isNotEmpty() }, f)
+        CapaHome(o.optText("poster"), if (cs == null) emptyList() else (0 until cs.length()).map { cs.optText(it) }.filter { it.isNotEmpty() }, f)
     }.getOrDefault(CapaHome("", emptyList()))
 
     @Synchronized
@@ -391,7 +392,7 @@ object PlayerArmazem {
     fun tirarCapaHome(ctx: Context, serie: Boolean, chave: String): Boolean {
         val o = runCatching { JSONObject(lerArquivo(ctx, "capas_home.json") ?: "{}") }.getOrDefault(JSONObject())
         val tipo = if (serie) "serie" else "filme"
-        if (chave.isEmpty() || o.optJSONObject(tipo)?.optJSONObject("ficha")?.optString("chave") != chave) return false
+        if (chave.isEmpty() || o.optJSONObject(tipo)?.optJSONObject("ficha")?.optText("chave") != chave) return false
         o.remove(tipo)
         gravarArquivo(ctx, "capas_home.json", o.toString())
         return true
@@ -516,9 +517,9 @@ object PlayerArmazem {
         val o = JSONObject(File(File(ctx.filesDir, "player"), "ultimo.json").readText())
         val ps = o.optJSONArray("p")
         val programas = if (ps == null) emptyList() else (0 until minOf(ps.length(), 4)).mapNotNull { i ->
-            ps.optJSONObject(i)?.let { Programa("", it.optLong("i"), it.optLong("f"), it.optString("t").takeSafe(80), it.optString("d").takeSafe(240)) }
+            ps.optJSONObject(i)?.let { Programa("", it.optLong("i"), it.optLong("f"), it.optText("t").takeSafe(80), it.optText("d").takeSafe(240)) }
         }
-        Ultimo(o.getString("id"), o.optInt("numero"), o.optString("nome").takeSafe(60), programas, o.optString("g").take(120))
+        Ultimo(o.getString("id"), o.optInt("numero"), o.optText("nome").takeSafe(60), programas, o.optText("g").take(120))
     }.getOrNull()
 
     // ---- saída do player (ilha "Voltar para o canal", 15/12/2026)

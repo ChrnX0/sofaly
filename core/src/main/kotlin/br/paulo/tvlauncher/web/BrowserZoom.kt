@@ -18,10 +18,7 @@ object BrowserZoom {
     /** Site da página sem "www." e em minúsculas; vazio se o endereço não for http/https. */
     fun site(url: String): String {
         if (!BrowserRules.allowed(url)) return ""
-        val depois = url.trim().substringAfter("://")
-        val fim = depois.indexOfFirst { it == '/' || it == '\\' || it == '?' || it == '#' }
-        val autoridade = if (fim < 0) depois else depois.substring(0, fim)
-        return autoridade.substringAfterLast('@').substringBefore(':').lowercase().removePrefix("www.")
+        return BrowserRules.siteHost(url.trim()).removePrefix("www.")
     }
 
     /** O passo vizinho de [atual] (que pode ser qualquer número: vai para o passo mais próximo antes); nas pontas fica onde está. */

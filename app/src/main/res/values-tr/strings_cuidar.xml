@@ -37,7 +37,7 @@
     <string name="cuidar_tecla_voltar">GERİ</string>
     <string name="cuidar_tecla_ok">OK</string>
     <string name="cuidar_sec_lembretes">Hatırlatıcılar</string>
-    <string name="cuidar_sem_lembretes">Hatırlatıcı yok. Telefondan yazın (aşağıdaki satır).</string>
+    <string name="cuidar_sem_lembretes">Hatırlatıcı yok.</string>
     <string name="cuidar_lembrete_celular">Hatırlatıcıları telefondan yaz</string>
     <string name="cuidar_lembrete_celular_det">Paneli doğrudan Uzaktan ilgilen bölümünde açar</string>
     <string name="cuidar_prazo">Onay süresi</string>

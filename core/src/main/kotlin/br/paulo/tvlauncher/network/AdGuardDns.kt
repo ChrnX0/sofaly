@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.network
 
 import br.paulo.tvlauncher.Http
+import br.paulo.tvlauncher.optText
 import java.io.IOException
 import java.net.URLEncoder
 import org.json.JSONArray
@@ -54,24 +55,23 @@ object AdGuardDns {
     }
     class Servico(val id: String, val nome: String)
 
-    private fun txt(o: JSONObject, k: String) = if (o.isNull(k)) "" else o.optString(k)
 
     fun lerServidores(json: String): List<Servidor> {
         val a = JSONArray(json)
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val id = txt(o, "id").ifEmpty { return@mapNotNull null }
+            val id = o.optText("id").ifEmpty { return@mapNotNull null }
             val ids = o.optJSONArray("device_ids")
-            Servidor(id, txt(o, "name"), o.optBoolean("default"),
+            Servidor(id, o.optText("name"), o.optBoolean("default"),
                 if (!o.isNull("devices_count")) o.optInt("devices_count") else ids?.length() ?: 0,
                 o.optJSONObject("settings")?.optJSONObject("parental_control_settings"))
         }
     }
 
     fun lerAparelho(o: JSONObject): Aparelho? {
-        val id = txt(o, "id").ifEmpty { return null }
-        val tls = o.optJSONObject("dns_addresses")?.let { txt(it, "dns_over_tls_url") }
-        return Aparelho(id, txt(o, "name"), txt(o, "device_type"), txt(o, "dns_server_id"), hostDeTls(tls))
+        val id = o.optText("id").ifEmpty { return null }
+        val tls = o.optJSONObject("dns_addresses")?.let { it.optText("dns_over_tls_url") }
+        return Aparelho(id, o.optText("name"), o.optText("device_type"), o.optText("dns_server_id"), hostDeTls(tls))
     }
 
     fun lerAparelhos(json: String): List<Aparelho> {
@@ -107,7 +107,7 @@ object AdGuardDns {
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
             val v = o.optJSONObject("value") ?: return@mapNotNull null
-            Dominio(txt(o, "domain").ifEmpty { return@mapNotNull null }, v.optLong("queries"), v.optLong("blocked"))
+            Dominio(o.optText("domain").ifEmpty { return@mapNotNull null }, v.optLong("queries"), v.optLong("blocked"))
         }.sortedByDescending { it.consultas }.take(limite)
     }
 
@@ -116,7 +116,7 @@ object AdGuardDns {
         val a = JSONArray(json)
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            Servico(txt(o, "id").ifEmpty { return@mapNotNull null }, txt(o, "name"))
+            Servico(o.optText("id").ifEmpty { return@mapNotNull null }, o.optText("name"))
         }.sortedBy { it.nome.lowercase() }
     }
 
@@ -206,7 +206,7 @@ object AdGuardDns {
     /** Ids bloqueados agora no servidor (parental_control_settings.blocked_services com enabled = true). */
     fun servicosBloqueados(parental: JSONObject?): Set<String> {
         val a = parental?.optJSONArray("blocked_services") ?: return emptySet()
-        return (0 until a.length()).mapNotNull { a.optJSONObject(it)?.takeIf { o -> o.optBoolean("enabled") }?.let { o -> txt(o, "id").ifEmpty { null } } }.toSet()
+        return (0 until a.length()).mapNotNull { a.optJSONObject(it)?.takeIf { o -> o.optBoolean("enabled") }?.let { o -> o.optText("id").ifEmpty { null } } }.toSet()
     }
 
     // ---------------------------------------------------------------- erros
@@ -217,7 +217,7 @@ object AdGuardDns {
 
     /** Traduz a resposta de erro (código HTTP + corpo ErrorResponse) para o que a tela sabe explicar. Nunca o corpo inteiro. */
     fun erroDe(codigo: Int, corpo: String?): Erro {
-        val c = runCatching { JSONObject(corpo ?: "").optString("error_code") }.getOrDefault("")
+        val c = runCatching { JSONObject(corpo ?: "").optText("error_code") }.getOrDefault("")
         return when {
             codigo == 401 || codigo == 403 || c == "ACCESS_FORBIDDEN" -> Erro.CHAVE_RECUSADA
             c == "INSUFFICIENT_LICENSE_TYPE" -> Erro.PLANO_NAO_PERMITE

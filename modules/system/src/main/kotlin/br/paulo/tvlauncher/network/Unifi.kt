@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.takeSafe
 import br.paulo.tvlauncher.ShortText
 import br.paulo.tvlauncher.family.Recado
@@ -60,7 +61,6 @@ object Unifi {
     fun impressao(certificadoDer: ByteArray): String =
         MessageDigest.getInstance("SHA-256").digest(certificadoDer).joinToString(":") { "%02X".format(it) }
 
-    private fun txt(o: JSONObject, k: String) = if (o.isNull(k)) "" else o.optString(k)
 
     /** Lê uma página de /sites/{id}/clients. Devolve os aparelhos e o totalCount (para saber se há mais páginas). */
     fun lerPaginaAparelhos(texto: String): Pair<List<Aparelho>, Int> {
@@ -69,12 +69,12 @@ object Unifi {
         val lista = ArrayList<Aparelho>(dados.length())
         for (i in 0 until dados.length()) {
             val a = dados.optJSONObject(i) ?: continue
-            val id = txt(a, "id").takeIf { it.isNotEmpty() } ?: continue
-            val mac = txt(a, "macAddress").takeIf { it.isNotEmpty() }
-            val nome = txt(a, "name").trim().takeIf { it.isNotEmpty() } ?: mac ?: "sem nome"
-            lista.add(Aparelho(id, ShortText.name(nome, 80), txt(a, "ipAddress").takeIf { it.isNotEmpty() }, mac,
-                txt(a, "type").ifEmpty { "?" }, txt(a, "connectedAt").takeIf { it.isNotEmpty() },
-                txt(a, "uplinkDeviceId").takeIf { it.isNotEmpty() }))
+            val id = a.optText("id").takeIf { it.isNotEmpty() } ?: continue
+            val mac = a.optText("macAddress").takeIf { it.isNotEmpty() }
+            val nome = a.optText("name").trim().takeIf { it.isNotEmpty() } ?: mac ?: "sem nome"
+            lista.add(Aparelho(id, ShortText.name(nome, 80), a.optText("ipAddress").takeIf { it.isNotEmpty() }, mac,
+                a.optText("type").ifEmpty { "?" }, a.optText("connectedAt").takeIf { it.isNotEmpty() },
+                a.optText("uplinkDeviceId").takeIf { it.isNotEmpty() }))
         }
         return lista to o.optInt("totalCount", lista.size)
     }
@@ -88,8 +88,8 @@ object Unifi {
         var primeiro: Site? = null
         for (i in 0 until dados.length()) {
             val s = dados.optJSONObject(i) ?: continue
-            val id = txt(s, "id").takeIf { it.isNotEmpty() } ?: continue
-            val refCru = txt(s, "internalReference")
+            val id = s.optText("id").takeIf { it.isNotEmpty() } ?: continue
+            val refCru = s.optText("internalReference")
             val ref = refCru.takeIf { refValida(it) } ?: "default"
             if (refCru == "default") return Site(id, ref)
             if (primeiro == null) primeiro = Site(id, ref)
@@ -170,7 +170,7 @@ object Unifi {
         val canais = HashMap<String, Pair<Int?, Int?>>()
         d.optJSONObject("interfaces")?.optJSONArray("radios")?.let { a ->
             for (i in 0 until a.length()) a.optJSONObject(i)?.let { r ->
-                val ghz = txt(r, "frequencyGHz").ifEmpty { return@let }
+                val ghz = r.optText("frequencyGHz").ifEmpty { return@let }
                 canais[ghz] = (if (!r.isNull("channel")) r.optInt("channel") else null) to
                     (if (!r.isNull("channelWidthMHz")) r.optInt("channelWidthMHz") else null)
             }
@@ -182,15 +182,15 @@ object Unifi {
             cpu = if (!e.isNull("cpuUtilizationPct")) e.optDouble("cpuUtilizationPct").takeIf { it.isFinite() } else null
             e.optJSONObject("interfaces")?.optJSONArray("radios")?.let { a ->
                 for (i in 0 until a.length()) a.optJSONObject(i)?.let { r ->
-                    val ghz = txt(r, "frequencyGHz").ifEmpty { return@let }
+                    val ghz = r.optText("frequencyGHz").ifEmpty { return@let }
                     retrans[ghz] = if (!r.isNull("txRetriesPct")) r.optDouble("txRetriesPct").takeIf { it.isFinite() } else null
                 }
             }
         }
         val bandas = (canais.keys + retrans.keys).filter { it.isNotEmpty() }.distinct().sortedBy { it.toDoubleOrNull() ?: 99.0 }
         val radios = bandas.map { b -> Radio(b, canais[b]?.first, canais[b]?.second, retrans[b]) }
-        return PontoDeAcesso(ShortText.name(txt(d, "name").ifEmpty { "ponto de acesso" }, 80),
-            txt(d, "model").takeIf { it.isNotEmpty() }, radios, cpu)
+        return PontoDeAcesso(ShortText.name(d.optText("name").ifEmpty { "ponto de acesso" }, 80),
+            d.optText("model").takeIf { it.isNotEmpty() }, radios, cpu)
     }
 
     /** Banda do Wi-Fi a partir da frequência do Android (MHz): "2.4", "5", "6" ou null. */
@@ -252,12 +252,12 @@ object Unifi {
         val dados = JSONObject(texto).optJSONArray("data") ?: return null
         for (i in 0 until dados.length()) {
             val a = dados.optJSONObject(i) ?: continue
-            if (a.optString("ip") != ip) continue
-            val mac = a.optString("mac").takeIf { macValida(it) } ?: return null
+            if (a.optText("ip") != ip) continue
+            val mac = a.optText("mac").takeIf { macValida(it) } ?: return null
             fun int(n: String) = if (a.has(n) && !a.isNull(n)) a.optInt(n) else null
-            return SinalRoteador(mac.lowercase(), int("signal"), a.optString("radio").takeIf { it.isNotEmpty() }, int("channel"),
+            return SinalRoteador(mac.lowercase(), int("signal"), a.optText("radio").takeIf { it.isNotEmpty() }, int("channel"),
                 int("tx_rate")?.let { it / 1000 }, int("rx_rate")?.let { it / 1000 }, int("satisfaction"),
-                a.optString("essid").takeIf { it.isNotEmpty() }?.take(40))
+                a.optText("essid").takeIf { it.isNotEmpty() }?.take(40))
         }
         return null
     }
@@ -279,7 +279,7 @@ object Unifi {
      */
     fun resumoResposta(texto: String): String = try {
         val o = JSONObject(texto)
-        val rc = o.optJSONObject("meta")?.optString("rc")?.takeIf { it.isNotEmpty() }
+        val rc = o.optJSONObject("meta")?.optText("rc")?.takeIf { it.isNotEmpty() }
         val dados = o.optJSONArray("data")
         val campos = dados?.optJSONObject(0)?.keys()?.asSequence()?.toList()?.sorted()?.take(25)?.joinToString(", ")
         listOfNotNull(rc?.let { "rc=$it" }, dados?.let { "${it.length()} itens" } ?: "sem \"data\"",
@@ -306,15 +306,15 @@ object Unifi {
         val linhas = ArrayList<String>()
         for (i in 0 until dados.length()) {
             val d = dados.optJSONObject(i) ?: continue
-            val nome = d.optString("name").ifEmpty { d.optString("model") }.take(40)
-            val modelo = d.optString("model").take(20)
-            val versao = d.optString("version").take(30)
+            val nome = d.optText("name").ifEmpty { d.optText("model") }.take(40)
+            val modelo = d.optText("model").take(20)
+            val versao = d.optText("version").take(30)
             val up = d.optLong("uptime", -1L)
             val ligado = if (up < 0) "tempo ligado desconhecido" else {
                 val desde = fmt.format(java.time.Instant.ofEpochMilli(agoraMs - up * 1000))
                 "ligado há ${up / 3600} h ${up % 3600 / 60} min (desde $desde)"
             }
-            linhas += "aparelho $nome ($modelo, ${d.optString("type").take(10)}): $ligado" +
+            linhas += "aparelho $nome ($modelo, ${d.optText("type").take(10)}): $ligado" +
                 (if (versao.isNotEmpty()) ", versão $versao" else "") +
                 (if (d.optBoolean("upgradable")) ", tem atualização pendente" else "")
         }
@@ -334,13 +334,13 @@ object Unifi {
         for (i in 0 until dados.length()) {
             val e = dados.optJSONObject(i) ?: continue
             total++
-            val chave = e.optString("key")
-            val daTv = mac != null && (e.optString("user").lowercase() == mac || e.optString("client").lowercase() == mac ||
-                e.optString("guest").lowercase() == mac || e.optString("msg").lowercase().contains(mac))
+            val chave = e.optText("key")
+            val daTv = mac != null && (e.optText("user").lowercase() == mac || e.optText("client").lowercase() == mac ||
+                e.optText("guest").lowercase() == mac || e.optText("msg").lowercase().contains(mac))
             val doAparelho = EVENTOS_DE_APARELHO.any { chave.startsWith(it) }
             if (!daTv && !doAparelho) continue
             val t = e.optLong("time", 0L)
-            achados += t to "${if (t > 0) fmt.format(java.time.Instant.ofEpochMilli(t)) else "?"} ${if (daTv) "[TV] " else ""}$chave: ${e.optString("msg").take(160)}"
+            achados += t to "${if (t > 0) fmt.format(java.time.Instant.ofEpochMilli(t)) else "?"} ${if (daTv) "[TV] " else ""}$chave: ${e.optText("msg").take(160)}"
         }
         val linhas = achados.sortedBy { it.first }.takeLast(max).map { it.second }
         return listOf("eventos: $total no período, ${achados.size} sobre a TV ou os aparelhos UniFi") + linhas

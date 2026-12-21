@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.logFailure
 import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.TvShell
 import br.paulo.tvlauncher.TvOwner
@@ -11,6 +12,7 @@ import br.paulo.tvlauncher.ComunidadeApps
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.Rotinas
 import br.paulo.tvlauncher.family.Diario
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.player.OnDemandTv
 import br.paulo.tvlauncher.network.HistoricoRede
 import org.json.JSONObject
@@ -168,7 +170,7 @@ object ObserverTv {
         for (f in change.appeared) {
             // Pico em sombra (fase 2): a nota de "vale avisar?" vai ao registro; quem decide ainda é a regra (severidade ≥ WARNING).
             val vezes = ObserverCore.readLog(log, agora).let { a ->
-                (0 until a.length()).count { i -> a.getJSONObject(i).let { it.optString("event") == "appeared" && it.optString("kind") == f.kind.name && ClockAge.of(it.optLong("at"), agora) < 86_400_000L } }
+                (0 until a.length()).count { i -> a.getJSONObject(i).let { it.optText("event") == "appeared" && it.optText("kind") == f.kind.name && ClockAge.of(it.optLong("at"), agora) < 86_400_000L } }
             }
             val x = ObserverCore.tellingFeatures(f, snap, base, hw, hd, use, 0.0, vezes)
             val nota = pico.score(ObserverPico.Task.WORTH_TELLING, x)
@@ -368,7 +370,7 @@ object ObserverTv {
             ObserverPackages.Pkg(a.packageName, (a.flags and android.content.pm.ApplicationInfo.FLAG_SYSTEM) != 0,
                 !a.enabled || TvOwner.isHidden(ctx, a.packageName))
         }
-        val fichas = runCatching { org.json.JSONObject(ComunidadeApps.fichasJuntas(ctx)) }.getOrDefault(org.json.JSONObject())
+        val fichas = runCatching { org.json.JSONObject(ComunidadeApps.fichasJuntas(ctx)) }.logFailure("TvLauncher.Observer", "fichas").getOrDefault(org.json.JSONObject())
         // Versão da Play: sem QUERY_ALL_PACKAGES o Android filtra a lista; o inventário diz que está incompleto.
         val completo = ctx.checkSelfPermission(android.Manifest.permission.QUERY_ALL_PACKAGES) == android.content.pm.PackageManager.PERMISSION_GRANTED
         return ObserverPackages.inventory(lista, fichas, completo)
@@ -394,7 +396,7 @@ object ObserverTv {
         if (closed == null || ClockAge.of(closed.start, now) < DropCause.MIN_DROP_MS) return
         val app = ctx.applicationContext
         Fundo.rodar("drop-cause") {
-            val ups = runCatching { br.paulo.tvlauncher.network.UnifiCliente.tempoLigado(app) }.getOrDefault(emptyList())
+            val ups = runCatching { br.paulo.tvlauncher.network.UnifiCliente.tempoLigado(app) }.logFailure("TvLauncher.Observer", "unifi").getOrDefault(emptyList())
             val r = DropCause.classify(closed, now, ups, System.currentTimeMillis()) ?: return@rodar
             val why = "${r.cause.name}: ${r.why}"
             ObserverStore.logShadow(app, "drop_cause", why)
@@ -420,7 +422,7 @@ object ObserverTv {
             .put("native_heap_mb", android.os.Debug.getNativeHeapAllocatedSize() / 1_048_576)
             .put("recent_events", org.json.JSONArray(antes.takeLast(10).map { it.key }))
             .put("version", br.paulo.tvlauncher.BuildConfig.VERSION_CODE)
-            .put("aot", runCatching { aotState(ctx) }.getOrDefault("unknown"))
+            .put("aot", runCatching { aotState(ctx) }.logFailure("TvLauncher.Observer", "aot").getOrDefault("unknown"))
             // #714 (30/11/2026): como foi a rodada de 600 quadros e o que esteve na tela antes (mundos e telas, com ms).
             .put("round", DesempenhoTv.ultimaRodada)
             .put("trail", ScreenTrail.texto())

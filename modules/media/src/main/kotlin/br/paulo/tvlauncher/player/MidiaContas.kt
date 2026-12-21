@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.panel.Upnp
 import java.util.Locale
 import org.json.JSONArray
@@ -76,10 +77,10 @@ object MidiaContas {
         val a = runCatching { JSONArray(texto) }.getOrNull() ?: return emptyList()
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val tipo = o.optString("tipo")
+            val tipo = o.optText("tipo")
             if (tipo !in ContaMidia.TIPOS) return@mapNotNull null
-            ContaMidia(o.optString("id"), tipo, o.optString("nome"), o.optString("servidor"), o.optString("pasta"),
-                o.optString("usuario"), o.optString("senha"), o.optString("dominio"), o.optString("token"), o.optString("usuarioId"))
+            ContaMidia(o.optText("id"), tipo, o.optText("nome"), o.optText("servidor"), o.optText("pasta"),
+                o.optText("usuario"), o.optText("senha"), o.optText("dominio"), o.optText("token"), o.optText("usuarioId"))
         }.filter { it.id.isNotEmpty() && it.servidor.isNotEmpty() }.take(MAX)
     }
 

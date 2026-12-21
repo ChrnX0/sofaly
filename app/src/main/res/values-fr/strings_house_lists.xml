@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvl_titulo">Dates et listes de la maison</string>
+    <string name="tvl_titulo_det">Anniversaires, comptes à rebours, rappels, vos services et devises</string>
+    <string name="tvl_aniversarios">Anniversaires (%1$d)</string>
+    <string name="tvl_contagens">Comptes à rebours (%1$d)</string>
+    <string name="tvl_lembretes">Rappels de la maison (%1$d)</string>
+    <string name="tvl_servicos">Vos services (%1$d)</string>
+    <string name="tvl_nome">Quel nom ?</string>
+    <string name="tvl_mes">Quel mois ?</string>
+    <string name="tvl_dia">Quel jour ?</string>
+    <string name="tvl_ano">Quelle année ?</string>
+    <string name="tvl_ano_escrever">Saisir l\'année</string>
+    <string name="tvl_ano_det">Avec l\'année de naissance, la TV affiche aussi l\'âge</string>
+    <string name="tvl_sem_ano">Sans l\'année</string>
+    <string name="tvl_dia_todo">Toute la journée</string>
+    <string name="tvl_mudar">Modifier</string>
+    <string name="tvl_texto">Que doit rappeler la TV ?</string>
+    <string name="tvl_url">Adresse du service</string>
+    <string name="tvl_invalido">Enregistrement impossible. Vérifiez le texte, la date ou l\'adresse</string>
+    <string name="tvl_moedas_max">Jusqu\'à %1$d devises</string>
+    <string name="tvl_lembrete_novo">Écrire un rappel</string>
+    <string name="tvl_lembrete_novo_det">Quoi rappeler, quels jours et à quelle heure</string>
+</resources>

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.family
 
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.settings.Planos
 import android.app.Activity
@@ -122,9 +123,9 @@ object RecadoVideo {
         val a = try { JSONArray(prefs(ctx).getString("lista", "[]")) } catch (_: Exception) { JSONArray() }
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val n = o.optString("a")
+            val n = o.optText("a")
             if (!Regras.nomeValido(n) || !File(dir, n).isFile) null
-            else Video(n, o.optString("q"), o.optString("t"), o.optLong("w"), o.optLong("b"), o.optBoolean("v"))
+            else Video(n, o.optText("q"), o.optText("t"), o.optLong("w"), o.optLong("b"), o.optBoolean("v"))
         }.sortedByDescending { it.quando }
     }
 

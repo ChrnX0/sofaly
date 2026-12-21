@@ -163,13 +163,13 @@ object DesfazerRegras {
         else -> JSONObject().put("t", "s").put("v", v.toString())
     }
 
-    fun valorDeJson(o: JSONObject?): Any? = when (o?.optString("t")) {
+    fun valorDeJson(o: JSONObject?): Any? = when (o?.optText("t")) {
         "b" -> o.optBoolean("v")
         "i" -> o.optInt("v")
         "l" -> o.optLong("v")
         "f" -> o.optDouble("v").toFloat()
-        "c" -> o.optJSONArray("v")?.let { a -> (0 until a.length()).map { a.optString(it) }.toSortedSet() } ?: sortedSetOf<String>()
-        "s" -> o.optString("v")
+        "c" -> o.optJSONArray("v")?.let { a -> (0 until a.length()).map { a.optText(it) }.toSortedSet() } ?: sortedSetOf<String>()
+        "s" -> o.optText("v")
         else -> null
     }
 
@@ -185,14 +185,14 @@ object DesfazerRegras {
         val a = runCatching { JSONArray(texto ?: "[]") }.getOrNull() ?: return emptyList()
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val cat = Categoria.de(o.optString("cat")) ?: return@mapNotNull null
+            val cat = Categoria.de(o.optText("cat")) ?: return@mapNotNull null
             val m = o.optJSONArray("m") ?: JSONArray()
             val rev = o.optJSONArray("rev") ?: JSONArray()
-            Passo(o.optString("id"), o.optLong("quando"), cat, o.optString("rotulo"),
+            Passo(o.optText("id"), o.optLong("quando"), cat, o.optText("rotulo"),
                 (0 until m.length()).mapNotNull { j -> m.optJSONObject(j)?.let {
-                    Mudanca(it.optString("p"), it.optString("k"), valorDeJson(it.optJSONObject("a")), valorDeJson(it.optJSONObject("d")))
+                    Mudanca(it.optText("p"), it.optText("k"), valorDeJson(it.optJSONObject("a")), valorDeJson(it.optJSONObject("d")))
                 } },
-                (0 until rev.length()).map { rev.optString(it) }.filter { REVERSO.matches(it) },
+                (0 until rev.length()).map { rev.optText(it) }.filter { REVERSO.matches(it) },
                 o.optBoolean("desfeito"))
         }
     }

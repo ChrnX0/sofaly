@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.panel.PainelWeb.Resposta
 import br.paulo.tvlauncher.relay.RelayCasas
 import br.paulo.tvlauncher.relay.RelayHouses
@@ -51,7 +52,7 @@ internal fun PainelWeb.housesCode(token: String?, ip: String): Resposta {
 internal fun PainelWeb.housesUse(req: Requisicao, token: String?, ip: String): Resposta {
     if (!sessoes.elevada(token)) return precisaPin()
     val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-    val texto = o.optString("code")
+    val texto = o.optText("code")
     if (RelayHouses.codigo(texto) == null) return erro(400, "Esse código não funcionou. Ele tem 8 letras e números e vale 10 minutos.")
     return when (RelayCasas.usarCodigo(app, texto)) {
         RelayCasas.Uso.OK -> { PainelArmazem.registrar(app, ip, "Outras casas", "usou um código"); json(200, JSONObject().put("waiting", true)) }
@@ -80,7 +81,7 @@ internal fun PainelWeb.housesRefuse(ip: String): Resposta {
 /** Remover uma casa ligada. */
 internal fun PainelWeb.housesRemove(req: Requisicao, token: String?, ip: String): Resposta {
     if (!sessoes.elevada(token)) return precisaPin()
-    val id = corpoJson(req)?.optString("id").orEmpty()
+    val id = corpoJson(req)?.optText("id").orEmpty()
     if (RelayCasas.casas(app).none { it.id == id }) return erro(404, "Não deu certo. Confira a internet e tente com um código novo.")
     RelayCasas.remover(app, id)
     PainelArmazem.registrar(app, ip, "Outras casas", "removeu uma casa")

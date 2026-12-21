@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adgt_det">Blokování reklam a rodičovská kontrola na televizi přes váš účet AdGuard DNS.</string>
+    <string name="adgt_sobre">Televize si vytvoří vlastní server („Sofaly · název TV“) a ostatních serverů v účtu se nedotkne. Klíč zůstává v televizi zašifrovaný.</string>
+    <string name="adgt_dica_chave">Vytvořený v AdGuard DNS v Nastavení → Klíče API</string>
+    <string name="adgt_ligar">Připojit televizi k AdGuard</string>
+    <string name="adgt_pais">Rodičovská kontrola v AdGuard</string>
+    <string name="adgt_youtube">Bezpečný YouTube</string>
+    <string name="adgt_busca">Bezpečné vyhledávání</string>
+    <string name="adgt_adulto">Blokovat stránky pro dospělé</string>
+    <string name="adgt_servicos">Blokované služby</string>
+    <string name="adgt_salvar_pais">Uložit rodičovskou kontrolu</string>
+    <string name="adgt_dia">Posledních 24 h</string>
+    <string name="adgt_falta_ligar">Klíč uložen. Zbývá připojit televizi.</string>
+    <string name="adgt_ativo">Zapnuto: internet televize prochází přes AdGuard.</string>
+    <string name="adgt_fora">Propojeno s účtem, ale internet televize teď přes AdGuard neprochází.</string>
+    <string name="adgt_nao_gravou">Rodičovská kontrola se minule do AdGuard neuložila.</string>
+    <string name="adgt_ligando">Připojování… (až 30 s)</string>
+    <string name="adgt_voltou">AdGuard neodpověděl; televize se vrátila na původní internetový server.</string>
+    <string name="adgt_desligar_q">Vypnout AdGuard v televizi?</string>
+    <string name="adgt_desligar_msg">Internetový server televize se vrátí na původní a klíč se z televize smaže. Ve vašem účtu AdGuard se nic nemění: smažte server „Sofaly · …“ na webu, pokud chcete.</string>
+    <string name="adgt_err_chave">AdGuard klíč odmítl (zkontrolujte, že byl zkopírován celý)</string>
+    <string name="adgt_err_plano">Tarif účtu AdGuard to neumožňuje</string>
+    <string name="adgt_err_limite">Účet AdGuard dosáhl limitu zařízení nebo serverů</string>
+    <string name="adgt_err_espere">AdGuard žádá o chvíli strpení; zkuste to znovu za 1 minutu</string>
+    <string name="adgt_err_servidor">Server televize v AdGuard byl přejmenován nebo smazán; připojte znovu</string>
+    <string name="adgt_err_rede">Televize se nespojila s AdGuard (internet?)</string>
+    <string name="adgt_err_outro">AdGuard odpověděl něco nečekaného</string>
+    <string name="adgt_chave_invalida">Neplatný klíč (vložte celý klíč vytvořený v AdGuard DNS)</string>
+    <string name="adgt_nao_guardou">Šifrovaný klíč se nepodařilo uložit</string>
+    <string name="adgt_desligar">Vypnout AdGuard v televizi</string>
+    <string name="adgt_desligar_det">Internetový server se vrátí na původní</string>
+    <string name="adgt_dominio">%1$s: %2$d (%3$d blokováno)</string>
+</resources>

@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.games
 
 import br.paulo.tvlauncher.ClockAge
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.takeSafe
 import org.json.JSONArray
 import org.json.JSONObject
@@ -89,31 +90,30 @@ object TurmaDiscord {
         val o = JSONObject(json)
         if (o.optInt("code") == 50004) throw WidgetDesligado()
         if (!o.has("members") && !o.has("name")) throw IllegalArgumentException("não é um widget do Discord")
-        fun txt(j: JSONObject, k: String) = if (j.isNull(k)) "" else j.optString(k)
         val canais = HashMap<String, Pair<String, Int>>()   // id -> (nome, posição)
         val ca = o.optJSONArray("channels") ?: JSONArray()
         for (i in 0 until ca.length()) ca.optJSONObject(i)?.let { c ->
-            canais[txt(c, "id")] = txt(c, "name") to c.optInt("position", i)
+            canais[c.optText("id")] = c.optText("name") to c.optInt("position", i)
         }
         val membros = ArrayList<Membro>()
         var bots = 0   // o Discord conta os bots no presence_count: tiramos do número também (visto na Sala, 19/11/2026)
         val ma = o.optJSONArray("members") ?: JSONArray()
         for (i in 0 until ma.length()) {
             val m = ma.optJSONObject(i) ?: continue
-            val nome = limpar(txt(m, "username"), 32)
+            val nome = limpar(m.optText("username"), 32)
             if (nome.isEmpty()) continue
             if (pareceBot(nome)) { bots++; continue }
-            val jogo = (m.optJSONObject("activity") ?: m.optJSONObject("game"))?.let { limpar(txt(it, "name"), 40) }?.takeIf { it.isNotEmpty() }
-            val status = when (txt(m, "status")) { "idle" -> Status.AUSENTE; "dnd" -> Status.OCUPADO; else -> Status.ONLINE }
-            val canal = txt(m, "channel_id").takeIf { it.isNotEmpty() }
-            membros += Membro(nome, status, jogo, canal, txt(m, "avatar_url").takeIf { it.startsWith("https://") })
+            val jogo = (m.optJSONObject("activity") ?: m.optJSONObject("game"))?.let { limpar(it.optText("name"), 40) }?.takeIf { it.isNotEmpty() }
+            val status = when (m.optText("status")) { "idle" -> Status.AUSENTE; "dnd" -> Status.OCUPADO; else -> Status.ONLINE }
+            val canal = m.optText("channel_id").takeIf { it.isNotEmpty() }
+            membros += Membro(nome, status, jogo, canal, m.optText("avatar_url").takeIf { it.startsWith("https://") })
         }
         val salas = membros.filter { it.canalVoz != null }.groupBy { it.canalVoz!! }
             .map { (id, ms) -> Sala(id, canais[id]?.first?.let { limpar(it, 32) } ?: "", ordenar(ms)) }
             .sortedWith(compareByDescending<Sala> { it.membros.size }.thenBy { canais[it.id]?.second ?: Int.MAX_VALUE })
         val outros = ordenar(membros.filter { it.canalVoz == null })
         val online = (o.optInt("presence_count", membros.size + bots) - bots).coerceAtLeast(membros.size)
-        return Turma(limpar(txt(o, "name"), 40), online, salas, outros)
+        return Turma(limpar(o.optText("name"), 40), online, salas, outros)
     }
 
     /**

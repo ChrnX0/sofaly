@@ -5,6 +5,7 @@ import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.Log
 import br.paulo.tvlauncher.panel.WebPush
+import br.paulo.tvlauncher.resources.R
 import java.security.KeyPairGenerator
 import java.security.KeyStore
 import java.security.PrivateKey
@@ -72,7 +73,7 @@ object Avisos {
         val a = runCatching { JSONArray(prefs(ctx).getString("inscricoes", "[]")) }.getOrElse { JSONArray() }
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            Inscricao(o.optString("endpoint"), o.optString("p256dh"), o.optString("auth"), o.optString("nome"), o.optLong("desde"))
+            Inscricao(o.optText("endpoint"), o.optText("p256dh"), o.optText("auth"), o.optText("nome"), o.optLong("desde"))
                 .takeIf { WebPush.hostAceito(it.endpoint) }
         }
     }
@@ -87,10 +88,10 @@ object Avisos {
 
     /** Nova inscrição vinda do painel. Erro em texto, ou null se deu certo. Mesmo endpoint = atualiza. */
     fun inscrever(ctx: Context, o: JSONObject, nome: String): String? = synchronized(this) {
-        val endpoint = o.optString("endpoint")
+        val endpoint = o.optText("endpoint")
         if (!WebPush.hostAceito(endpoint)) return "serviço de push desconhecido"
         val chaves = o.optJSONObject("keys") ?: return "faltam as chaves"
-        val p256 = chaves.optString("p256dh"); val auth = chaves.optString("auth")
+        val p256 = chaves.optText("p256dh"); val auth = chaves.optText("auth")
         val ok = runCatching { WebPush.deCru(WebPush.deB64url(p256)); WebPush.deB64url(auth).size >= 16 }.getOrDefault(false)
         if (!ok) return "chaves inválidas"
         val l = inscricoes(ctx).filterNot { it.endpoint == endpoint }
@@ -129,7 +130,7 @@ object Avisos {
     }
 
     /** Manda o aviso a todos os aparelhos inscritos (se o tipo estiver ligado). Qualquer thread; não espera. */
-    fun enviar(ctx: Context, tipo: Tipo, titulo: String, texto: String) {
+    fun enviar(ctx: Context, tipo: Tipo, titulo: String, texto: String, marca: String = "") {
         val app = ctx.applicationContext
         if (!ligado(app, tipo)) return
         val agora = System.currentTimeMillis()
@@ -140,7 +141,7 @@ object Avisos {
         val lista = inscricoes(app)
         if (lista.isEmpty()) return
         prefs(app).edit().putLong("ultimo_${tipo.name}", agora).apply()
-        Fundo.rodar("avisos") { lista.forEach { enviarUm(app, it, tipo, titulo, texto) } }
+        Fundo.rodar("avisos") { lista.forEach { enviarUm(app, it, tipo, titulo, texto, marca) } }
     }
 
     /**
@@ -164,8 +165,8 @@ object Avisos {
      * Um envio. 404/410 = o celular cancelou a inscrição (desinstalou o painel, limpou o navegador): sai da lista.
      * Devolve o código HTTP (ou -1 em erro de rede).
      */
-    fun enviarUm(app: Context, i: Inscricao, tipo: Tipo, titulo: String, texto: String): Int =
-        enviarCru(app, i, tipo.name, titulo, texto, ttl = if (tipo == Tipo.LEMBRETE) 600 else 86400,
+    fun enviarUm(app: Context, i: Inscricao, tipo: Tipo, titulo: String, texto: String, marca: String = ""): Int =
+        enviarCru(app, i, tipo.name, titulo, texto, marca = marca, ttl = if (tipo == Tipo.LEMBRETE) 600 else 86400,
             urgente = tipo == Tipo.LEMBRETE || tipo == Tipo.AJUDA)
 
     /**
@@ -188,9 +189,11 @@ object Avisos {
     }
 
     /** Cifra o aviso para UMA inscrição (RFC 8291). Só o aparelho inscrito consegue ler; o corpo claro nunca sai da TV. */
-    internal fun cifrarPara(app: Context, i: Inscricao, tipoNome: String, titulo: String, texto: String): ByteArray {
+    internal fun cifrarPara(app: Context, i: Inscricao, tipoNome: String, titulo: String, texto: String, marca: String = ""): ByteArray {
         val corpoClaro = JSONObject().put("titulo", titulo.takeSafe(80)).put("texto", texto.takeSafe(240)).put("tipo", tipoNome)
-            .put("tv", DeviceName.of(app) ?: "TV").toString().toByteArray()
+            .put("tv", DeviceName.of(app) ?: "TV")
+            // A marca separa avisos do mesmo tipo (dois lembretes juntos): sem ela o celular troca um pelo outro (sw.js).
+            .apply { if (marca.isNotEmpty()) put("marca", marca) }.toString().toByteArray()
         val efemera = KeyPairGenerator.getInstance("EC").apply { initialize(ECGenParameterSpec("secp256r1")) }.generateKeyPair()
         val sal = ByteArray(16).also { SecureRandom().nextBytes(it) }
         return WebPush.cifrar(corpoClaro, WebPush.deB64url(i.p256dh), WebPush.deB64url(i.auth), efemera, sal)
@@ -204,8 +207,8 @@ object Avisos {
         }
     }
 
-    private fun enviarCru(app: Context, i: Inscricao, tipoNome: String, titulo: String, texto: String, ttl: Int, urgente: Boolean): Int = try {
-        val corpo = cifrarPara(app, i, tipoNome, titulo, texto)
+    private fun enviarCru(app: Context, i: Inscricao, tipoNome: String, titulo: String, texto: String, ttl: Int, urgente: Boolean, marca: String = ""): Int = try {
+        val corpo = cifrarPara(app, i, tipoNome, titulo, texto, marca)
         val auth = autorizacaoVapid(i.endpoint, System.currentTimeMillis() / 1000)
         // Sem User-Agent nosso e sem seguir 3xx; o corpo cifrado tem tamanho conhecido.
         val codigo = Http.call(Http.Request(i.endpoint, method = "POST", body = corpo, contentType = "application/octet-stream",
@@ -238,7 +241,7 @@ object Avisos {
     fun testar(ctx: Context): String {
         val l = inscricoes(ctx)
         if (l.isEmpty()) return "nenhum aparelho inscrito"
-        val r = l.map { enviarUm(ctx.applicationContext, it, Tipo.LEMBRETE, "Teste", "Os avisos da TV chegam aqui.") }
+        val r = l.map { enviarUm(ctx.applicationContext, it, Tipo.LEMBRETE, txt(R.string.cuidar_push_teste_titulo), txt(R.string.av_teste_texto)) }
         return "${r.count { it in 200..299 }} de ${l.size} aceitos"
     }
 }

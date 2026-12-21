@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Conta AdGuard DNS configurada na própria TV (21/12/2026, AdGuardOnTv.kt). Mesmos textos do cartão do painel. -->
+<resources>
+    <string name="adgt_det">Ad blocking and parental controls on the TV, through your AdGuard DNS account.</string>
+    <string name="adgt_sobre">The TV creates a server of its own (\"Sofaly · TV name\") and doesn\'t touch the other servers in the account. The key stays encrypted on the TV.</string>
+    <string name="adgt_dica_chave">Created in AdGuard DNS, under Settings → API keys</string>
+    <string name="adgt_ligar">Connect the TV to AdGuard</string>
+    <string name="adgt_pais">Parental controls in AdGuard</string>
+    <string name="adgt_youtube">Safe YouTube</string>
+    <string name="adgt_busca">Safe search</string>
+    <string name="adgt_adulto">Block adult sites</string>
+    <string name="adgt_servicos">Blocked services</string>
+    <string name="adgt_salvar_pais">Save parental controls</string>
+    <string name="adgt_dia">Last 24 h</string>
+    <string name="adgt_falta_ligar">Key saved. The TV still needs to be connected.</string>
+    <string name="adgt_ativo">On: the TV\'s internet goes through AdGuard.</string>
+    <string name="adgt_fora">Linked to the account, but the TV\'s internet is not going through AdGuard right now.</string>
+    <string name="adgt_nao_gravou">Parental controls weren\'t saved to AdGuard last time.</string>
+    <string name="adgt_ligando">Connecting… (up to 30 s)</string>
+    <string name="adgt_voltou">AdGuard did not answer; the TV went back to its previous internet server.</string>
+    <string name="adgt_desligar_q">Turn AdGuard off on the TV?</string>
+    <string name="adgt_desligar_msg">The TV\'s internet server goes back to what it was and the key is erased from the TV. Nothing changes in your AdGuard account: delete the \"Sofaly · …\" server on the site if you like.</string>
+    <string name="adgt_err_chave">AdGuard rejected the key (check that it was copied in full)</string>
+    <string name="adgt_err_plano">The AdGuard account\'s plan doesn\'t allow this</string>
+    <string name="adgt_err_limite">The AdGuard account reached its device or server limit</string>
+    <string name="adgt_err_espere">AdGuard asked us to wait; try again in 1 minute</string>
+    <string name="adgt_err_servidor">The TV\'s server in AdGuard was renamed or deleted; connect again</string>
+    <string name="adgt_err_rede">The TV couldn\'t reach AdGuard (internet?)</string>
+    <string name="adgt_err_outro">AdGuard sent an unexpected answer</string>
+    <string name="adgt_chave_invalida">Invalid key (paste the whole key created in AdGuard DNS)</string>
+    <string name="adgt_nao_guardou">Could not store the encrypted key</string>
+    <string name="adgt_desligar">Turn AdGuard off on the TV</string>
+    <string name="adgt_desligar_det">The internet server goes back to what it was</string>
+    <string name="adgt_dominio">%1$s: %2$d (%3$d blocked)</string>
+</resources>

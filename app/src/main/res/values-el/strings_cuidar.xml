@@ -37,7 +37,7 @@
     <string name="cuidar_tecla_voltar">ΠΙΣΩ</string>
     <string name="cuidar_tecla_ok">OK</string>
     <string name="cuidar_sec_lembretes">Υπενθυμίσεις</string>
-    <string name="cuidar_sem_lembretes">Καμία υπενθύμιση. Γράψτε τες στο κινητό (γραμμή παρακάτω).</string>
+    <string name="cuidar_sem_lembretes">Καμία υπενθύμιση.</string>
     <string name="cuidar_lembrete_celular">Γράψτε υπενθυμίσεις στο κινητό</string>
     <string name="cuidar_lembrete_celular_det">Ανοίγει τον πίνακα ήδη στη Φροντίδα από μακριά</string>
     <string name="cuidar_prazo">Χρόνος για επιβεβαίωση</string>

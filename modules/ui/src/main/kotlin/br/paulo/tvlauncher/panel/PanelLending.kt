@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.panel.PainelWeb.Resposta
 import org.json.JSONObject
 
@@ -7,8 +8,8 @@ import org.json.JSONObject
 
 internal fun PainelWeb.emprestarShell(req: Requisicao, token: String?, ip: String): Resposta {
     val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-    val pacote = o.optString("pacote")
-    val permitir = o.optString("acao") == "permitir"
+    val pacote = o.optText("pacote")
+    val permitir = o.optText("acao") == "permitir"
     if (permitir && !sessoes.elevada(token)) return precisaPin()
     val motivo = PanelHost.setShellLending(app, pacote, permitir)
     PainelArmazem.registrar(app, ip, "Shizuku ${if (permitir) "permitir" else "revogar"} ${pacote.take(80)}", motivo ?: "ok")
@@ -17,8 +18,8 @@ internal fun PainelWeb.emprestarShell(req: Requisicao, token: String?, ip: Strin
 
 internal fun PainelWeb.emprestarDono(req: Requisicao, token: String?, ip: String): Resposta {
     val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-    val pacote = o.optString("pacote")
-    val acao = o.optString("acao")
+    val pacote = o.optText("pacote")
+    val acao = o.optText("acao")
     if (acao == "total" && !sessoes.elevada(token)) return precisaPin()
     val motivo = PanelHost.setOwnerLending(app, pacote, acao)
     PainelArmazem.registrar(app, ip, "Dono emprestado ${acao.take(10)} ${pacote.take(80)}", motivo ?: "ok")

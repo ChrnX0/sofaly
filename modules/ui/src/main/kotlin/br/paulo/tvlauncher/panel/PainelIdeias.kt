@@ -6,6 +6,7 @@ import br.paulo.tvlauncher.observer.CompatibilidadeTv
 import br.paulo.tvlauncher.LembretesTv
 import br.paulo.tvlauncher.ModoSimples
 import br.paulo.tvlauncher.network.Presenca
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.settings.ReceitasTv
 import br.paulo.tvlauncher.Retrospectiva
 import br.paulo.tvlauncher.alarm.Aniversarios
@@ -43,28 +44,28 @@ object PainelIdeias {
             get && r == "contexto" -> ok(PainelContexto.json(app))   // a fila da ilha, para o Início do painel (03/12/2026)
             // ---- 1. lembretes e Meu time
             post && r == "palavras" -> {
-                LembretesTv.definirPalavras(app, corpo?.optString("texto") ?: "")
+                LembretesTv.definirPalavras(app, corpo?.optText("texto") ?: "")
                 PainelArmazem.registrar(app, ip, "Meu time: palavras", "ok")
                 ok(LembretesTv.json(app))
             }
             post && r == "lembretes/apagar" -> {
-                if (!LembretesTv.apagar(app, corpo?.optString("chave") ?: "")) return erro(404, "não existe")
+                if (!LembretesTv.apagar(app, corpo?.optText("chave") ?: "")) return erro(404, "não existe")
                 ok(LembretesTv.json(app))
             }
             // ---- 3. avisos no celular
             post && r == "avisos/inscrever" -> {
                 val o = corpo?.optJSONObject("inscricao") ?: return erro(400, "falta a inscrição")
-                Avisos.inscrever(app, o, corpo.optString("nome"))?.let { return erro(400, it) }
+                Avisos.inscrever(app, o, corpo.optText("nome"))?.let { return erro(400, it) }
                 PainelArmazem.registrar(app, ip, "avisos no celular: aparelho inscrito", "ok")
                 ok(Avisos.json(app))
             }
             post && r == "avisos/remover" -> {
-                if (!Avisos.removerPorId(app, corpo?.optString("id") ?: "")) return erro(404, "não existe")
+                if (!Avisos.removerPorId(app, corpo?.optText("id") ?: "")) return erro(404, "não existe")
                 PainelArmazem.registrar(app, ip, "avisos no celular: aparelho removido", "ok")
                 ok(Avisos.json(app))
             }
             post && r == "avisos/tipo" -> {
-                val t = Avisos.Tipo.values().firstOrNull { it.name == corpo?.optString("tipo") } ?: return erro(400, "tipo desconhecido")
+                val t = Avisos.Tipo.values().firstOrNull { it.name == corpo?.optText("tipo") } ?: return erro(400, "tipo desconhecido")
                 Avisos.definir(app, t, corpo!!.optBoolean("ligado"))
                 ok(Avisos.json(app))
             }
@@ -74,7 +75,7 @@ object PainelIdeias {
             // modo simples, o infantil...) é recusado com precisaPin e se faz na TV, que pede o PIN.
             get && r == "receitas" -> ok(receitas(app))
             post && r == "receitas/aplicar" -> {
-                val rec = Receitas.dePalavra(corpo?.optString("receita")) ?: return erro(400, "receita desconhecida")
+                val rec = Receitas.dePalavra(corpo?.optText("receita")) ?: return erro(400, "receita desconhecida")
                 if (Receitas.pedePin(ReceitasTv.mudancas(app, rec), PainelArmazem.temPin(app)))
                     return 403 to JSONObject().put("erro", "faça na TV: pede o PIN").put("precisaPin", true)
                 val m = ReceitasTv.aplicar(app, rec)
@@ -93,20 +94,20 @@ object PainelIdeias {
             // tema por QR: o código do visual desta TV e aplicar um recebido
             get && r == "visual" -> ok(JSONObject().put("codigo", VisualCodigoTv.codigo(app)).put("link", VisualCodigoTv.link(app)))
             post && r == "visual" -> {
-                val feito = VisualCodigoTv.aplicar(app, corpo?.optString("codigo") ?: "") ?: return erro(400, "código inválido")
+                val feito = VisualCodigoTv.aplicar(app, corpo?.optText("codigo") ?: "") ?: return erro(400, "código inválido")
                 PainelArmazem.registrar(app, ip, "visual aplicado", feito.joinToString(", "))
                 ok(JSONObject().put("feito", org.json.JSONArray(feito)))
             }
             // ---- 6. mural
             post && r == "mural" -> {
                 val o = corpo ?: return erro(400, "JSON inválido")
-                val l = Mural.lista(o.optString("lista")) ?: return erro(400, "lista: compras ou recados")
-                val novo = when (o.optString("acao")) {
-                    "adicionar" -> Mural.editar(app) { Mural.adicionar(it, l, o.optString("texto")) }
-                    "remover" -> Mural.editar(app) { Mural.remover(it, l, o.optString("texto")) }
+                val l = Mural.lista(o.optText("lista")) ?: return erro(400, "lista: compras ou recados")
+                val novo = when (o.optText("acao")) {
+                    "adicionar" -> Mural.editar(app) { Mural.adicionar(it, l, o.optText("texto")) }
+                    "remover" -> Mural.editar(app) { Mural.remover(it, l, o.optText("texto")) }
                     "limpar" -> Mural.editar(app) { Mural.limparLista(it, l) }
-                    "lido" -> Mural.editar(app) { Mural.marcarLido(it, o.optString("texto"), true) }
-                    "nao_lido" -> Mural.editar(app) { Mural.marcarLido(it, o.optString("texto"), false) }
+                    "lido" -> Mural.editar(app) { Mural.marcarLido(it, o.optText("texto"), true) }
+                    "nao_lido" -> Mural.editar(app) { Mural.marcarLido(it, o.optText("texto"), false) }
                     else -> return erro(400, "acao: adicionar, remover, limpar, lido ou nao_lido")
                 }
                 ok(Mural.paraJson(novo))
@@ -114,38 +115,38 @@ object PainelIdeias {
             // ---- cartões próprios da tela inicial (HomeCards, 18/11/2026): contagem, lembrete da casa, serviço, moedas
             post && r == "cartoes" -> {
                 val o = corpo ?: return erro(400, "JSON inválido")
-                val remover = o.optString("acao") == "remover"
-                when (o.optString("tipo")) {
-                    "contagem" -> if (remover) HomeCardsTv.editarContagens(app) { HomeCards.removerContagem(it, o.optString("nome")) } else {
-                        val d = runCatching { java.time.LocalDate.parse(o.optString("data")) }.getOrNull() ?: return erro(400, "nome ou data inválidos")
-                        val c = HomeCards.criarContagem(o.optString("nome"), d.year, d.monthValue, d.dayOfMonth) ?: return erro(400, "nome ou data inválidos")
+                val remover = o.optText("acao") == "remover"
+                when (o.optText("tipo")) {
+                    "contagem" -> if (remover) HomeCardsTv.editarContagens(app) { HomeCards.removerContagem(it, o.optText("nome")) } else {
+                        val d = runCatching { java.time.LocalDate.parse(o.optText("data")) }.getOrNull() ?: return erro(400, "nome ou data inválidos")
+                        val c = HomeCards.criarContagem(o.optText("nome"), d.year, d.monthValue, d.dayOfMonth) ?: return erro(400, "nome ou data inválidos")
                         HomeCardsTv.editarContagens(app) { HomeCards.adicionarContagem(it, c, java.time.LocalDate.now()) }
                     }
-                    "lembrete" -> if (remover) HomeCardsTv.editarLembretes(app) { HomeCards.removerLembrete(it, o.optString("texto")) } else {
-                        val l = HomeCards.criarLembrete(o.optString("texto"), o.optInt("dias"), if (o.has("minuto") && !o.isNull("minuto")) o.optInt("minuto") else null)
+                    "lembrete" -> if (remover) HomeCardsTv.editarLembretes(app) { HomeCards.removerLembrete(it, o.optText("texto")) } else {
+                        val l = HomeCards.criarLembrete(o.optText("texto"), o.optInt("dias"), if (o.has("minuto") && !o.isNull("minuto")) o.optInt("minuto") else null)
                             ?: return erro(400, "texto ou dias inválidos")
                         HomeCardsTv.editarLembretes(app) { HomeCards.adicionarLembrete(it, l) }
                     }
-                    "servico" -> if (remover) HomeCardsTv.editarServicos(app) { HomeCards.removerServico(it, o.optString("nome")) } else {
-                        val s = HomeCards.criarServico(o.optString("nome"), o.optString("url")) ?: return erro(400, "nome ou endereço inválidos")
+                    "servico" -> if (remover) HomeCardsTv.editarServicos(app) { HomeCards.removerServico(it, o.optText("nome")) } else {
+                        val s = HomeCards.criarServico(o.optText("nome"), o.optText("url")) ?: return erro(400, "nome ou endereço inválidos")
                         HomeCardsTv.editarServicos(app) { HomeCards.adicionarServico(it, s) }
                     }
-                    "moedas" -> HomeCardsTv.definirMoedas(app, o.optString("moedas"))
+                    "moedas" -> HomeCardsTv.definirMoedas(app, o.optText("moedas"))
                     else -> return erro(400, "tipo: contagem, lembrete, servico ou moedas")
                 }
-                PainelArmazem.registrar(app, ip, "cartões da tela inicial: ${o.optString("tipo")}", "ok")
+                PainelArmazem.registrar(app, ip, "cartões da tela inicial: ${o.optText("tipo")}", "ok")
                 ok(JSONObject().put("cartoes", HomeCardsTv.json(app)))
             }
             // ---- ideia 93: aniversários
             post && r == "aniversarios" -> {
                 val o = corpo ?: return erro(400, "JSON inválido")
-                val nova = when (o.optString("acao")) {
+                val nova = when (o.optText("acao")) {
                     "adicionar" -> {
-                        val p = Aniversarios.criar(o.optString("nome"), o.optInt("dia"), o.optInt("mes"),
+                        val p = Aniversarios.criar(o.optText("nome"), o.optInt("dia"), o.optInt("mes"),
                             if (o.has("ano") && !o.isNull("ano")) o.optInt("ano") else null) ?: return erro(400, "nome ou data inválidos")
                         Aniversarios.editar(app) { Aniversarios.adicionar(it, p) }
                     }
-                    "remover" -> Aniversarios.editar(app) { Aniversarios.remover(it, o.optString("nome")) }
+                    "remover" -> Aniversarios.editar(app) { Aniversarios.remover(it, o.optText("nome")) }
                     else -> return erro(400, "acao: adicionar ou remover")
                 }
                 PainelArmazem.registrar(app, ip, "aniversários: ${nova.size}", "ok")
@@ -154,9 +155,9 @@ object PainelIdeias {
             // ---- ideia 87: rádios (colar o endereço de qualquer rádio; vira favorita na TV)
             post && r == "radios" -> {
                 val o = corpo ?: return erro(400, "JSON inválido")
-                val nova = when (o.optString("acao")) {
-                    "colar" -> Radios.colar(app, o.optString("nome"), o.optString("url")).getOrElse { return erro(400, it.message ?: "inválido") }
-                    "remover" -> Radios.editarFavoritas(app) { l -> l.filterNot { it.id == o.optString("id") } }
+                val nova = when (o.optText("acao")) {
+                    "colar" -> Radios.colar(app, o.optText("nome"), o.optText("url")).getOrElse { return erro(400, it.message ?: "inválido") }
+                    "remover" -> Radios.editarFavoritas(app) { l -> l.filterNot { it.id == o.optText("id") } }
                     else -> return erro(400, "acao: colar ou remover")
                 }
                 PainelArmazem.registrar(app, ip, "rádios favoritas: ${nova.size}", "ok")
@@ -165,16 +166,16 @@ object PainelIdeias {
             // ---- Ouvir parte 2 (17/11/2026): podcasts. Colar o feed, tirar, importar e exportar a lista (OPML).
             post && r == "podcasts" -> {
                 val o = corpo ?: return erro(400, "JSON inválido")
-                when (o.optString("acao")) {
-                    "colar" -> Podcasts.adicionar(app, o.optString("url")).getOrElse { return erro(400, it.message ?: "inválido") }
-                    "remover" -> Podcasts.desassinar(app, o.optString("url"))
+                when (o.optText("acao")) {
+                    "colar" -> Podcasts.adicionar(app, o.optText("url")).getOrElse { return erro(400, it.message ?: "inválido") }
+                    "remover" -> Podcasts.desassinar(app, o.optText("url"))
                     else -> return erro(400, "acao: colar ou remover")
                 }
                 PainelArmazem.registrar(app, ip, "podcasts: ${Podcasts.assinaturas(app).size}", "ok")
                 ok(JSONObject().put("lista", podcastsJson(app)))
             }
             post && r == "podcasts/opml" -> {
-                val texto = corpo?.optString("opml").orEmpty()
+                val texto = corpo?.optText("opml").orEmpty()
                 if (texto.isBlank()) return erro(400, "lista vazia")
                 val (assinados, falharam) = Podcasts.importarOpml(app, texto)
                 PainelArmazem.registrar(app, ip, "podcasts importados: $assinados (falharam $falharam)", "ok")
@@ -185,10 +186,10 @@ object PainelIdeias {
             get && r == "presenca" -> ok(Presenca.json(app))   // chama o roteador: thread do pedido
             post && r == "presenca" -> {
                 val a = corpo?.optJSONArray("macs") ?: return erro(400, "falta macs")
-                Presenca.definirEscolhidos(app, (0 until a.length()).map { a.optString(it) })
+                Presenca.definirEscolhidos(app, (0 until a.length()).map { a.optText(it) })
                 // Ideia 40: Home Assistant e IPs; campo ausente (painel antigo) = não mexe.
                 if (corpo.has("entidades") || corpo.has("ips")) Presenca.definirOutras(app,
-                    corpo.optString("entidades", Presenca.entidades(app).joinToString(",")), corpo.optString("ips", Presenca.ips(app).joinToString(",")))
+                    corpo.optText("entidades", Presenca.entidades(app).joinToString(",")), corpo.optText("ips", Presenca.ips(app).joinToString(",")))
                 Presenca.agendar(app)
                 PainelArmazem.registrar(app, ip, "presença: ${Presenca.escolhidos(app).size} celulares escolhidos", "ok")
                 ok(JSONObject().put("escolhidos", JSONArray(Presenca.escolhidos(app).toList()))
@@ -199,7 +200,7 @@ object PainelIdeias {
             // ---- 10. modo simples
             post && r == "simples" -> {
                 val a = corpo?.optJSONArray("apps") ?: return erro(400, "falta apps")
-                ModoSimples.definirEscolhidos(app, (0 until a.length()).map { a.optString(it) })
+                ModoSimples.definirEscolhidos(app, (0 until a.length()).map { a.optText(it) })
                 ok(JSONObject().put("apps", JSONArray(ModoSimples.escolhidos(app))))
             }
             else -> null

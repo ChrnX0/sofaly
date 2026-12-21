@@ -5,6 +5,7 @@ import android.content.pm.PackageManager
 import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.home.PluginTilesTv
 import br.paulo.tvlauncher.home.PluginsTv
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.home.PacoteIcones
 import br.paulo.tvlauncher.player.LojaCurada
@@ -114,18 +115,18 @@ object PanelPlugins {
         val c = corpo ?: JSONObject()
         // Ligar algo de terceiro é do Pro (como na TV); desligar/voltar ao nosso vale sempre.
         val liga = when (rota) {
-            "/fundo" -> c.optString("id").isNotEmpty()
-            "/icones" -> c.optString("pacote").isNotEmpty()
+            "/fundo" -> c.optText("id").isNotEmpty()
+            "/icones" -> c.optText("pacote").isNotEmpty()
             "/cartao", "/botao" -> c.optBoolean("ligado")
             else -> true
         }
         if (liga && !Planos.permite(app, Planos.Recurso.PLUGINS)) return erro(402, app.getString(R.string.pl_pro), "PRO")
-        val alvo = if (rota == "/fundo") WallpaperPlugins.instalados(app).firstOrNull { it.id == c.optString("id") }?.pacote else c.optString("pacote")
+        val alvo = if (rota == "/fundo") WallpaperPlugins.instalados(app).firstOrNull { it.id == c.optText("id") }?.pacote else c.optText("pacote")
         if (liga && alvo != null && br.paulo.tvlauncher.screensaver.ExtensionHealth.bloqueado(app, alvo))
             return erro(422, app.getString(R.string.ext_off_blocked), "BLOQUEADO")
         when (rota) {
             "/fundo" -> {
-                val id = c.optString("id")
+                val id = c.optText("id")
                 if (id.isEmpty()) {
                     WallpaperPlugins.escolhido(app)?.let { WallpaperPlugins.parar(app, it) } ?: WallpaperPlugins.esquecer(app)
                 } else {
@@ -135,27 +136,27 @@ object PanelPlugins {
                 PainelArmazem.registrar(app, ip, "plugin de fundo trocado", "ok")
             }
             "/icones" -> {
-                val pac = c.optString("pacote")
+                val pac = c.optText("pacote")
                 if (pac.isNotEmpty() && PacoteIcones.deFora(app).none { it.first == pac }) return erro(404, "pacote não instalado", "INVALIDO")
                 PacoteIcones.escolher(app, pac)
                 PainelArmazem.registrar(app, ip, "pacote de ícones trocado", "ok")
             }
             "/cartao" -> {
-                val pac = c.optString("pacote")
+                val pac = c.optText("pacote")
                 if (PluginsTv.instalados(app).none { it.pacote == pac }) return erro(404, "plugin não instalado", "INVALIDO")
                 if (!PluginsTv.definir(app, pac, c.optBoolean("ligado")))
                     return erro(422, app.getString(R.string.plg_limite, PluginCartao.MAX_PLUGINS), "CHEIO")
                 PainelArmazem.registrar(app, ip, "plugin de cartão trocado", "ok")
             }
             "/botao" -> {
-                val pac = c.optString("pacote")
+                val pac = c.optText("pacote")
                 if (PluginTilesTv.instalados(app).none { it.pacote == pac }) return erro(404, "plugin não instalado", "INVALIDO")
                 if (!PluginTilesTv.definir(app, pac, c.optBoolean("ligado")))
                     return erro(422, app.getString(R.string.plg_limite, PluginTile.MAX), "CHEIO")
                 PainelArmazem.registrar(app, ip, "botão de plugin trocado", "ok")
             }
             "/instalar" -> {
-                val e = PluginsTv.vitrine(app).firstOrNull { it.id == c.optString("id") } ?: return erro(404, "fora da vitrine", "INVALIDO")
+                val e = PluginsTv.vitrine(app).firstOrNull { it.id == c.optText("id") } ?: return erro(404, "fora da vitrine", "INVALIDO")
                 val temPlay = instaladoNoSistema(app, "com.android.vending")
                 val id = e.lojaId
                 if (PluginCatalog.acao(e, BuildConfig.PLAY, temPlay) != PluginCatalog.Acao.INSTALAR || id == null)

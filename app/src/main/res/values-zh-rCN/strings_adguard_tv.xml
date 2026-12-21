@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adgt_det">通过您的 AdGuard DNS 账户，在电视上拦截广告并进行家长控制。</string>
+    <string name="adgt_sobre">电视会创建自己专用的服务器（“Sofaly · 电视名称”），不会改动账户中的其他服务器。密钥加密保存在电视上。</string>
+    <string name="adgt_dica_chave">在 AdGuard DNS 的 设置 → API 密钥 中创建</string>
+    <string name="adgt_ligar">将电视连接到 AdGuard</string>
+    <string name="adgt_pais">AdGuard 家长控制</string>
+    <string name="adgt_youtube">安全 YouTube</string>
+    <string name="adgt_busca">安全搜索</string>
+    <string name="adgt_adulto">屏蔽成人网站</string>
+    <string name="adgt_servicos">已屏蔽的服务</string>
+    <string name="adgt_salvar_pais">保存家长控制</string>
+    <string name="adgt_dia">最近 24 小时</string>
+    <string name="adgt_falta_ligar">密钥已保存。还需连接电视。</string>
+    <string name="adgt_ativo">已开启：电视的网络经由 AdGuard。</string>
+    <string name="adgt_fora">已关联账户，但电视的网络目前没有经过 AdGuard。</string>
+    <string name="adgt_nao_gravou">上次家长控制没有保存到 AdGuard。</string>
+    <string name="adgt_ligando">正在连接…（最多 30 秒）</string>
+    <string name="adgt_voltou">AdGuard 没有响应；电视已回到之前的互联网服务器。</string>
+    <string name="adgt_desligar_q">在电视上关闭 AdGuard？</string>
+    <string name="adgt_desligar_msg">电视的互联网服务器会恢复为之前的，密钥也会从电视上删除。你的 AdGuard 账户不会有任何变化：如有需要，请在网站上删除“Sofaly · …”服务器。</string>
+    <string name="adgt_err_chave">AdGuard 拒绝了该密钥（请确认已完整复制）</string>
+    <string name="adgt_err_plano">AdGuard 账户的套餐不允许此操作</string>
+    <string name="adgt_err_limite">AdGuard 账户已达到设备或服务器上限</string>
+    <string name="adgt_err_espere">AdGuard 要求稍候；请 1 分钟后重试</string>
+    <string name="adgt_err_servidor">电视在 AdGuard 中的服务器已被改名或删除；请重新连接</string>
+    <string name="adgt_err_rede">电视无法连接 AdGuard（网络？）</string>
+    <string name="adgt_err_outro">AdGuard 返回了意外的响应</string>
+    <string name="adgt_chave_invalida">密钥无效（请粘贴在 AdGuard DNS 中创建的完整密钥）</string>
+    <string name="adgt_nao_guardou">无法存储加密密钥</string>
+    <string name="adgt_desligar">在电视上关闭 AdGuard</string>
+    <string name="adgt_desligar_det">互联网服务器恢复为之前的</string>
+    <string name="adgt_dominio">%1$s：%2$d（%3$d 次被拦截）</string>
+</resources>

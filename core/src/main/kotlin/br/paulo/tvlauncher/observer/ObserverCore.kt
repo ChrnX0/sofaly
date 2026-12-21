@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.observer
 
 import br.paulo.tvlauncher.ClockAge
+import br.paulo.tvlauncher.optText
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -383,7 +384,7 @@ object ObserverCore {
                     Step.valueOf(o.getString("step")), State.valueOf(o.getString("state")),
                     o.getString("titleKey"), o.getString("textKey"),
                     if (args == null) emptyList() else (0 until args.length()).map { args.getString(it) },
-                    if (o.isNull("undoKey")) null else o.optString("undoKey"), o.getString("typeKey"),
+                    if (o.isNull("undoKey")) null else o.optText("undoKey"), o.getString("typeKey"),
                     o.getLong("expiresAt"), o.optBoolean("seen"))
             }.getOrNull()
         }.filter { it.expiresAt > now }

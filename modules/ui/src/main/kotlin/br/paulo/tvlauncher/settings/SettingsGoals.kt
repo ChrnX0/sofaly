@@ -5,6 +5,7 @@ import br.paulo.tvlauncher.home.ContinueOption
 import br.paulo.tvlauncher.home.HomeLooks
 import br.paulo.tvlauncher.home.StripBackground
 import br.paulo.tvlauncher.home.StripHome
+import br.paulo.tvlauncher.optText
 import org.json.JSONObject
 
 /**
@@ -79,7 +80,7 @@ object SettingsGoals {
         val foto = Extras.texto(ctx, KEY_FOTO)
         for ((k, v) in Rules.desfazer(foto)) if (v == null) Extras.apagar(ctx, k) else Extras.definirNumero(ctx, k, v)
         runCatching { JSONObject(foto) }.getOrNull()?.takeIf { it.has(MOVIMENTO) }?.let { o ->
-            val antes = o.optString(MOVIMENTO)
+            val antes = o.optText(MOVIMENTO)
             br.paulo.tvlauncher.home.MovimentoAdaptativo.comando(ctx, antes.ifEmpty { "auto" }.lowercase())
         }
         Extras.apagar(ctx, KEY_FOTO); Extras.apagar(ctx, KEY_ATIVO)

@@ -2,6 +2,7 @@ package br.paulo.tvlauncher.panel
 
 import br.paulo.tvlauncher.network.Dns
 import br.paulo.tvlauncher.network.DnsSeguro
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.panel.PainelWeb.Resposta
 import org.json.JSONArray
 import org.json.JSONObject
@@ -31,20 +32,20 @@ internal fun PainelWeb.dnsEstado(): JSONObject {
 internal fun PainelWeb.dnsEscolher(req: Requisicao, token: String?, ip: String): Resposta {
     if (!sessoes.elevada(token)) return precisaPin()
     val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-    val modo = when (o.optString("modo")) {
+    val modo = when (o.optText("modo")) {
         "auto" -> Dns.Modo.AUTOMATICO
         "off" -> Dns.Modo.DESLIGADO
         "host" -> Dns.Modo.HOST
         else -> return erro(400, "modo inválido")
     }
     val host = if (modo == Dns.Modo.HOST) {
-        Dns.normalizar(o.optString("host")) ?: return erro(400, "Endereço inválido. Use um nome como dns.exemplo.com (o Android não aceita número de IP).")
+        Dns.normalizar(o.optText("host")) ?: return erro(400, "Endereço inválido. Use um nome como dns.exemplo.com (o Android não aceita número de IP).")
     } else null
     val anterior = Dns.atual(app)
     if (!Dns.aplicar(app, modo, host)) return erro(500, "não consegui trocar o servidor de internet da TV")
     Dns.esquecerQueCaiu(app)   // a pessoa escolheu de novo: o aviso de "voltou para o automático" deixa de valer
     if (host != null && Dns.PRESETS.none { it.host.equals(host, ignoreCase = true) }) {
-        val nome = o.optString("nome").trim().take(40).ifEmpty { host.substringBefore('.') }
+        val nome = o.optText("nome").trim().take(40).ifEmpty { host.substringBefore('.') }
         Dns.salvar(app, Dns.Servidor(nome, host))
     }
     // Mesma rede de segurança da tela da TV: testa a resolução e, se o novo não responder, volta ao anterior.
@@ -57,7 +58,7 @@ internal fun PainelWeb.dnsEscolher(req: Requisicao, token: String?, ip: String):
 internal fun PainelWeb.dnsRemover(req: Requisicao, token: String?, ip: String): Resposta {
     if (!sessoes.elevada(token)) return precisaPin()
     val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-    val host = Dns.normalizar(o.optString("host")) ?: return erro(400, "Endereço inválido. Use um nome como dns.exemplo.com (o Android não aceita número de IP).")
+    val host = Dns.normalizar(o.optText("host")) ?: return erro(400, "Endereço inválido. Use um nome como dns.exemplo.com (o Android não aceita número de IP).")
     val atual = Dns.atual(app)
     if (atual.modo == Dns.Modo.HOST && atual.host.equals(host, ignoreCase = true)) return erro(409, "troque de servidor antes de remover este")
     Dns.remover(app, host)

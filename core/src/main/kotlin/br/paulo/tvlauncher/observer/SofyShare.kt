@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.optText
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -41,16 +42,16 @@ object SofyShare {
     /** Lê e confere: remetente é host curto válido, nonce no formato, recente, no máximo [MAX_LESSONS], cada lição bem formada. */
     fun fromJson(o: JSONObject?, now: Long, validHost: (String) -> String?): Packet? {
         o ?: return null
-        val from = validHost(o.optString("from")) ?: return null
-        val nonce = o.optString("nonce").takeIf { NONCE.matches(it) } ?: return null
+        val from = validHost(o.optText("from")) ?: return null
+        val nonce = o.optText("nonce").takeIf { NONCE.matches(it) } ?: return null
         val at = o.optLong("at", -1)
         if (at <= 0 || kotlin.math.abs(now - at) > PACKET_MAX_AGE_MS) return null
         val a = o.optJSONArray("lessons") ?: return null
         if (a.length() > MAX_LESSONS) return null
         val l = List(a.length()) { a.optJSONObject(it) }.map { x ->
-            val pkg = x?.optString("pkg")?.takeIf { it.length <= 150 && PKG.matches(it) } ?: return null
+            val pkg = x?.optText("pkg")?.takeIf { it.length <= 150 && PKG.matches(it) } ?: return null
             val ver = x.optLong("ver", -1).takeIf { it > 0 } ?: return null
-            val kind = x.optString("kind").takeIf { it in KINDS } ?: return null
+            val kind = x.optText("kind").takeIf { it in KINDS } ?: return null
             Lesson(pkg, ver, kind)
         }
         return Packet(from, nonce, at, l.distinct())
@@ -74,9 +75,9 @@ object SofyShare {
     fun fromCommunity(o: JSONObject?): List<Pair<Lesson, Int>> {
         val a = o?.optJSONArray("lessons") ?: return emptyList()
         return List(minOf(a.length(), 1000)) { a.optJSONObject(it) }.mapNotNull { x ->
-            val pkg = x?.optString("pkg")?.takeIf { it.length <= 150 && PKG.matches(it) } ?: return@mapNotNull null
+            val pkg = x?.optText("pkg")?.takeIf { it.length <= 150 && PKG.matches(it) } ?: return@mapNotNull null
             val ver = x.optLong("ver", -1).takeIf { it > 0 } ?: return@mapNotNull null
-            val kind = x.optString("kind").takeIf { it in KINDS } ?: return@mapNotNull null
+            val kind = x.optText("kind").takeIf { it in KINDS } ?: return@mapNotNull null
             val homes = x.optInt("homes", 0).takeIf { it >= COMMUNITY_MIN_HOMES } ?: return@mapNotNull null
             Lesson(pkg, ver, kind) to homes
         }

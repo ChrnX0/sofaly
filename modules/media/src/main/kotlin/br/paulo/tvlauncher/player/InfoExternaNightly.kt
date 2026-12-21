@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.logFailure
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.BuildConfig
@@ -28,7 +29,7 @@ internal object InfoExternaNightly {
         val cab = ServicosFilmes.traktCabecalhos(id, BuildConfig.VERSION_CODE)
         var n = 0
         for ((ch, tmdb, serie) in fila) {
-            val r = runCatching { ServicosContas.pedir(InfoExterna.urlTraktPorTmdb(tmdb, serie), cab) }.getOrNull() ?: break
+            val r = runCatching { ServicosContas.pedir(InfoExterna.urlTraktPorTmdb(tmdb, serie), cab) }.logFailure("TvLauncher.InfoExterna", "trakt").getOrNull() ?: break
             if (r.codigo == 429) { Log.i(TAG, "Trakt: limite"); break }
             if (r.codigo !in 200..299) { Log.w(TAG, "Trakt: ${r.codigo}"); break }
             val nota = InfoExterna.lerNotaTrakt(r.corpo, serie)
@@ -52,8 +53,8 @@ internal object InfoExternaNightly {
      * marcou, depois os mais novos; no máximo [max]. null sem lista. (chave, tmdb, série)
      */
     private fun filaDaNoite(app: Context, max: Int, emDia: (Guardado?) -> Boolean): List<Triple<String, Int, Boolean>>? {
-        val filmes = runCatching { PlayerCarga.filmes(app, soCache = true) }.getOrDefault(emptyList())
-        val series = runCatching { PlayerCarga.series(app, soCache = true) }.getOrDefault(emptyList())
+        val filmes = runCatching { PlayerCarga.filmes(app, soCache = true) }.logFailure("TvLauncher.InfoExterna", "filmes").getOrDefault(emptyList())
+        val series = runCatching { PlayerCarga.series(app, soCache = true) }.logFailure("TvLauncher.InfoExterna", "series").getOrDefault(emptyList())
         if (filmes.isEmpty() && series.isEmpty()) return null
         val marcados = PlayerArmazem.interesses(app, false) + PlayerArmazem.interesses(app, true) + PlayerArmazem.posicoes(app).keys
         return (filmes.map { Triple(it.chave, it.tmdb, false) to it.adicionado } + series.map { Triple(it.chave, it.tmdb, true) to it.atualizada })
@@ -92,7 +93,7 @@ internal object InfoExternaNightly {
         val cab = ServicosFilmes.simklCabecalhos(cliente, versao, token)
         // Ids já sabidos (catálogo + biblioteca da pessoa): o /redirect é busca ao vivo sem cache no Simkl e os ids não
         // mudam, então só pergunta por título nunca visto, e uma vez por id TMDB (não uma por versão). 18/11/2026.
-        val conhecidos = InfoExterna.simklConhecidos(simklDoCatalogo(app), runCatching { MediaHost.simklLibraryIds(app) }.getOrDefault(emptyMap()))
+        val conhecidos = InfoExterna.simklConhecidos(simklDoCatalogo(app), runCatching { MediaHost.simklLibraryIds(app) }.logFailure("TvLauncher.InfoExterna", "simklBiblioteca").getOrDefault(emptyMap()))
         val semSimkl = HashSet<String>()
         // Depois os arquivos prontos (sem limite, sem token): quem estiver neles já sai com id e nota, sem pergunta.
         val prontos = if (fila.isEmpty()) emptyMap() else arquivosSimkl(cliente, versao)
@@ -111,7 +112,7 @@ internal object InfoExternaNightly {
                 continue
             }
             if (simkl == null && k !in semSimkl) {
-                val r = runCatching { ServicosContas.pedir(InfoExterna.urlSimklRedirect(tmdb, serie, cliente, versao), cab) }.getOrNull() ?: break
+                val r = runCatching { ServicosContas.pedir(InfoExterna.urlSimklRedirect(tmdb, serie, cliente, versao), cab) }.logFailure("TvLauncher.InfoExterna", "simklRedirect").getOrNull() ?: break
                 redirects++
                 if (r.codigo == 429) { Log.i(TAG, "Simkl: limite"); break }
                 simkl = if (r.codigo in 300..399) InfoExterna.idSimklDoLocal(r.local, serie) else null
@@ -124,7 +125,7 @@ internal object InfoExternaNightly {
                 // Ficha falhou: guarda ao menos o id que o /redirect achou (sem data: a nota é pedida de novo amanhã,
                 // mas sem repetir o /redirect).
                 fun guardarSoId() = synchronized(InfoExternaCache.trava) { val m = InfoExternaCache.mapa(app); val g = m[ch] ?: Guardado(); if (g.simkl == null) InfoExternaCache.por(m, ch, g.copy(simkl = simkl)) }
-                val r = runCatching { ServicosContas.pedir(InfoExterna.urlSimklFicha(simkl, serie, cliente, versao), cab) }.getOrNull() ?: run { guardarSoId(); null } ?: break
+                val r = runCatching { ServicosContas.pedir(InfoExterna.urlSimklFicha(simkl, serie, cliente, versao), cab) }.logFailure("TvLauncher.InfoExterna", "simklFicha").getOrNull() ?: run { guardarSoId(); null } ?: break
                 if (r.codigo == 429) { Log.i(TAG, "Simkl: limite"); guardarSoId(); break }
                 if (r.codigo !in 200..299 && r.codigo != 404) { Log.w(TAG, "Simkl: ${r.codigo}"); guardarSoId(); break }
                 nota = InfoExterna.lerNotaSimkl(r.corpo)
@@ -144,8 +145,8 @@ internal object InfoExternaNightly {
 
     /** (tmdb, série, id do Simkl guardado) de cada título do catálogo com id TMDB. Sem rede. */
     private fun simklDoCatalogo(app: Context): List<Triple<Int, Boolean, Int?>> {
-        val filmes = runCatching { PlayerCarga.filmes(app, soCache = true) }.getOrDefault(emptyList())
-        val series = runCatching { PlayerCarga.series(app, soCache = true) }.getOrDefault(emptyList())
+        val filmes = runCatching { PlayerCarga.filmes(app, soCache = true) }.logFailure("TvLauncher.InfoExterna", "filmes").getOrDefault(emptyList())
+        val series = runCatching { PlayerCarga.series(app, soCache = true) }.logFailure("TvLauncher.InfoExterna", "series").getOrDefault(emptyList())
         return synchronized(InfoExternaCache.trava) {
             val m = InfoExternaCache.mapa(app)
             filmes.mapNotNull { f -> val g = m[f.chave]; val t = f.tmdb ?: g?.tmdb ?: return@mapNotNull null; Triple(t, false, g?.simkl) } +
@@ -161,7 +162,7 @@ internal object InfoExternaNightly {
         val r = HashMap<Pair<Boolean, Int>, InfoExterna.SimklDoArquivo>()
         val cab = mapOf("User-Agent" to ServicosFilmes.agente(versao), "Accept" to "application/json")
         for ((caminho, serie) in InfoExterna.ARQUIVOS_SIMKL) {
-            val resp = runCatching { ServicosContas.pedir(ServicosFilmes.simklUrlArquivo(caminho, cliente, versao), cab, maxBytes = MAX_ARQUIVO_SIMKL) }.getOrNull()
+            val resp = runCatching { ServicosContas.pedir(ServicosFilmes.simklUrlArquivo(caminho, cliente, versao), cab, maxBytes = MAX_ARQUIVO_SIMKL) }.logFailure("TvLauncher.InfoExterna", "simklArquivo").getOrNull()
             if (resp == null || resp.codigo !in 200..299) { Log.w(TAG, "Simkl arquivo $caminho: ${resp?.codigo}"); continue }
             // lerAte corta calado no limite: arquivo maior vira JSON quebrado e cai inteiro. Avisa para o limite ser revisto.
             if (resp.corpo.length >= MAX_ARQUIVO_SIMKL / 2 && resp.corpo.toByteArray().size >= MAX_ARQUIVO_SIMKL) {

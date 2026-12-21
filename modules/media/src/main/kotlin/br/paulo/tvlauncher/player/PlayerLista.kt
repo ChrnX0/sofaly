@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.optText
 import org.json.JSONArray
 
 /**
@@ -144,7 +145,7 @@ object PlayerLista {
         val a = runCatching { JSONArray(texto ?: return emptyList()) }.getOrNull() ?: return emptyList()
         val saida = LinkedHashSet<String>()
         for (i in 0 until a.length()) {
-            val s = a.optString(i).trim()
+            val s = a.optText(i).trim()
             if (s.isNotEmpty() && s.length <= 300) saida += s
             if (saida.size >= max) break
         }

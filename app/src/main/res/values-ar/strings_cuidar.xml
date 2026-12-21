@@ -37,7 +37,7 @@
     <string name="cuidar_tecla_voltar">رجوع</string>
     <string name="cuidar_tecla_ok">OK</string>
     <string name="cuidar_sec_lembretes">التذكيرات</string>
-    <string name="cuidar_sem_lembretes">لا توجد تذكيرات. اكتبها على الهاتف (السطر أدناه).</string>
+    <string name="cuidar_sem_lembretes">لا توجد تذكيرات.</string>
     <string name="cuidar_lembrete_celular">اكتب التذكيرات على الهاتف</string>
     <string name="cuidar_lembrete_celular_det">يفتح اللوحة مباشرة على الرعاية عن بُعد</string>
     <string name="cuidar_prazo">مهلة التأكيد</string>

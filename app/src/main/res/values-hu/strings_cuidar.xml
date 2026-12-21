@@ -37,7 +37,7 @@
     <string name="cuidar_tecla_voltar">VISSZA</string>
     <string name="cuidar_tecla_ok">OK</string>
     <string name="cuidar_sec_lembretes">Emlékeztetők</string>
-    <string name="cuidar_sem_lembretes">Nincsenek emlékeztetők. Írja meg őket a telefonon (lenti sor).</string>
+    <string name="cuidar_sem_lembretes">Nincsenek emlékeztetők.</string>
     <string name="cuidar_lembrete_celular">Emlékeztetők írása a telefonon</string>
     <string name="cuidar_lembrete_celular_det">A panelt közvetlenül a Gondoskodás távolról részen nyitja meg</string>
     <string name="cuidar_prazo">Megerősítési idő</string>

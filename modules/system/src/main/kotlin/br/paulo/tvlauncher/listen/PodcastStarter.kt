@@ -2,6 +2,7 @@ package br.paulo.tvlauncher.listen
 
 import android.content.Context
 import android.util.Log
+import br.paulo.tvlauncher.optText
 import java.util.Locale
 import org.json.JSONObject
 
@@ -42,10 +43,10 @@ object PodcastStarter {
             val a = l.optJSONArray(idioma)
             idioma.lowercase(Locale.ROOT) to (0 until (a?.length() ?: 0)).mapNotNull { i ->
                 val o = a!!.optJSONObject(i) ?: return@mapNotNull null
-                val url = o.optString("url").trim()
-                val t = o.optString("title").trim()
+                val url = o.optText("url").trim()
+                val t = o.optText("title").trim()
                 if (!PodcastFeed.urlValida(url) || t.isEmpty()) null
-                else Sugestao(url, t, o.optString("author").trim(), o.optString("image").trim().takeIf { PodcastFeed.urlValida(it) }.orEmpty(),
+                else Sugestao(url, t, o.optText("author").trim(), o.optText("image").trim().takeIf { PodcastFeed.urlValida(it) }.orEmpty(),
                     o.optBoolean("explicit"), o.optBoolean("follow"))
             }.distinctBy { it.url }
         }.filterValues { it.isNotEmpty() }

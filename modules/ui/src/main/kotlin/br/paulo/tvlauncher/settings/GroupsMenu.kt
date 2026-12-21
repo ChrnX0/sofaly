@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.settings
 
+import android.os.SystemClock
+import android.os.Trace
 import android.text.TextUtils
 import android.util.Log
 import android.view.Gravity
@@ -103,63 +105,131 @@ private fun tituloDaView(v: View): String? = when (v) {
     else -> null
 }
 
-/** Monta à direita as linhas do grupo [g], vindas de todas as abas que têm alguma linha dele. */
-internal fun ConfigLauncherActivity.mostrarGrupo(g: Grupo) {
-    grupoMontado = g
-    conteudo.removeAllViews()
-    rolagem.scrollTo(0, 0)
-    conteudo.addView(Estilo.texto(this, Estilo.Papel.TITULO, getString(g.titulo)).apply { setPaddingRelative(dp(8), dp(4), 0, 0) })
-    conteudo.addView(Estilo.texto(this, Estilo.Papel.LEGENDA, getString(g.detalhe)).apply { setPaddingRelative(dp(8), dp(6), 0, dp(12)) })
-    secoesDaAba.clear()
-    val titulos = grupoDoTituloNaTela()
+/** Um grupo já montado e fora da tela, para voltar a ele sem montar de novo. [em] = quando começou a ser montado. */
+internal class GrupoPronto(val vistas: List<View>, val secoes: List<Pair<String, TextView>>, val abasG: List<Int>, val em: Long)
+
+/**
+ * A montagem de um grupo, em passos: uma aba por vez numa [coluna] fora da tela e, no fim, os arremates. Montar tudo de uma
+ * vez segurava a thread da tela de 190 a 450 ms a cada grupo (Sala, v502711, 16/12/2026); entre um passo e outro as teclas
+ * e o desenho andam.
+ */
+internal class MontagemGrupo(val g: Grupo, val abasG: List<Int>, val coluna: LinearLayout) {
+    val em = SystemClock.elapsedRealtime()
+    var passo = 0
+    var pronta = false
+    val secoes = ArrayList<Pair<String, TextView>>()
     val vistos = HashSet<String>()
-    val tambemNaAba = titulosTambemNaAba()
-    val abasG = abasDoGrupo(g)
     val abaDe = HashMap<View, Int>()   // de que aba veio cada cabeçalho de seção (para o "Conversa com")
+}
+
+/** Quanto tempo um grupo guardado ainda vale: depois disso monta de novo (estado do painel, da conta, da atualização...). */
+private const val GRUPO_VALE_MS = 60_000L
+
+/**
+ * Esquece os grupos guardados. Eles só servem para passear pelo menu: quem entra nas opções pode mudar uma linha que
+ * aparece (ou muda de valor) em outro grupo, então dali em diante todos são montados de novo, como sempre foi.
+ */
+internal fun ConfigLauncherActivity.esquecerGrupos() {
+    gruposProntos.clear()
+    montagem = null
+    grupoMexido = true
+}
+
+/** Mostra o grupo [g] já, terminando os passos que faltarem (quem entra nas opções ou chega pela busca não espera). */
+internal fun ConfigLauncherActivity.mostrarGrupo(g: Grupo) { while (!andarGrupo(g)) { /* mais um passo */ } }
+
+/** Um passo para mostrar o grupo [g]; true = já está na tela. */
+internal fun ConfigLauncherActivity.andarGrupo(g: Grupo): Boolean {
+    gruposProntos.remove(g)?.let { p ->
+        if (SystemClock.elapsedRealtime() - p.em < GRUPO_VALE_MS) { porGrupoNaTela(g, p); return true }
+    }
+    val m = montagem?.takeIf { it.g == g && SystemClock.elapsedRealtime() - it.em < GRUPO_VALE_MS } ?: comecarGrupo(g).also { montagem = it }
+    if (m.pronta) {
+        val vistas = (0 until m.coluna.childCount).map { m.coluna.getChildAt(it) }
+        m.coluna.removeAllViews()
+        porGrupoNaTela(g, GrupoPronto(vistas, m.secoes, m.abasG, m.em))
+        return true
+    }
     montandoGrupo = true
     try {
-        for (t in abasG) {
-            val inicio = conteudo.childCount
-            val secoesAntes = secoesDaAba.size
-            abaMontada = t
-            try { abas[t].montar(conteudo) } catch (e: Exception) { Log.w(TAG_GRUPOS, "aba $t no grupo $g: ${e.message}") }
-            for (k in secoesAntes until secoesDaAba.size) abaDe[secoesDaAba[k].second] = t
-            val filhos = (inicio until conteudo.childCount).map { conteudo.getChildAt(it) }
-            val manter = HashSet<View>()
-            val vistosAntes = HashSet(vistos)   // só repete o que veio de OUTRA aba: duas linhas com o mesmo título na mesma aba ficam
-            var cabecalho: View? = null
-            var atual: Grupo? = null
-            for ((i, v) in filhos.withIndex()) {
-                if (v.tag == "secao") {
-                    cabecalho = v
-                    // Seção nova começa do zero: vale o grupo da primeira linha dela que diz o seu (como grupoDaSecao), senão
-                    // o da aba. Sem isso o cartão "Como funciona" da Família herdava o Mural de cima (Avisos) e sumia de Crianças.
-                    atual = filhos.drop(i + 1).takeWhile { it.tag != "secao" }.firstNotNullOfOrNull { grupoDaView(it, titulos) }
-                        ?: grupoPadraoDaAba(t)
-                    continue
-                }
-                var gv = grupoDaView(v, titulos) ?: atual ?: grupoPadraoDaAba(t)
-                val nome = tituloDaView(v)
-                // Porta com grupo próprio que também fica no grupo da aba (Extras em Sistema): conta como da aba.
-                if (nome != null && nome in tambemNaAba) gv = grupoPadraoDaAba(t).takeIf { it == g } ?: gv
-                atual = gv
-                if (gv != g) continue
-                if (nome != null && nome in vistosAntes) continue   // a mesma linha em duas abas: fica uma só
-                if (nome != null) vistos += nome
-                cabecalho?.let { manter += it; cabecalho = null }
-                manter += v
-            }
-            filhos.filter { it !in manter }.forEach { conteudo.removeView(it) }
-        }
+        if (m.passo < m.abasG.size) montarAbaDoGrupo(m, m.abasG[m.passo++]) else { arrematarGrupo(m); m.pronta = true }
     } finally { montandoGrupo = false }
-    secoesDaAba.retainAll { it.second.parent === conteudo }
+    return false
+}
+
+private fun ConfigLauncherActivity.comecarGrupo(g: Grupo): MontagemGrupo {
+    val coluna = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+    coluna.addView(Estilo.texto(this, Estilo.Papel.TITULO, getString(g.titulo)).apply { setPaddingRelative(dp(8), dp(4), 0, 0) })
+    coluna.addView(Estilo.texto(this, Estilo.Papel.LEGENDA, getString(g.detalhe)).apply { setPaddingRelative(dp(8), dp(6), 0, dp(12)) })
+    return MontagemGrupo(g, abasDoGrupo(g), coluna)
+}
+
+/** Troca o conteúdo da direita pelo grupo [p]; o que estava lá fica guardado se ninguém entrou nas opções. */
+private fun ConfigLauncherActivity.porGrupoNaTela(g: Grupo, p: GrupoPronto) {
+    val antes = grupoMontado
+    if (antes != null && antes != g && !grupoMexido && abaMontada != ConfigLauncherActivity.BUSCA)
+        gruposProntos[antes] = GrupoPronto((0 until conteudo.childCount).map { conteudo.getChildAt(it) }, ArrayList(secoesDaAba), abasDoGrupo(antes), grupoPintadoEm)
+    montagem = null
+    grupoMexido = false
+    grupoMontado = g
+    grupoPintadoEm = p.em
+    conteudo.removeAllViews()
+    rolagem.scrollTo(0, 0)
+    p.vistas.forEach { conteudo.addView(it) }
+    secoesDaAba.clear()
+    secoesDaAba += p.secoes
     // A aba pedida (EXTRA_ABA, estado salvo) fica a atual quando é deste grupo; senão, a 1ª aba dele.
-    (abaAtual.takeIf { it in abasG } ?: abasG.firstOrNull())?.let { abaAtual = it; abaMontada = it }
-    if (g == Grupo.TELA_INICIAL) agruparCartoes()
-    montarConversasDoGrupo(g, abaDe)
+    (abaAtual.takeIf { it in p.abasG } ?: p.abasG.firstOrNull())?.let { abaAtual = it; abaMontada = it }
+}
+
+/** Monta a aba [t] na coluna do grupo e tira dela as linhas dos outros grupos. */
+private fun ConfigLauncherActivity.montarAbaDoGrupo(m: MontagemGrupo, t: Int) {
+    val g = m.g
+    val coluna = m.coluna
+    val titulos = grupoDoTituloNaTela()
+    val tambemNaAba = titulosTambemNaAba()
+    val inicio = coluna.childCount
+    val secoesAntes = m.secoes.size
+    Trace.beginSection("cfg:grupo:aba$t")
+    try { abas[t].montar(coluna) } catch (e: Exception) { Log.w(TAG_GRUPOS, "aba $t no grupo $g: ${e.message}") }
+    finally { Trace.endSection() }
+    for (k in secoesAntes until m.secoes.size) m.abaDe[m.secoes[k].second] = t
+    val filhos = (inicio until coluna.childCount).map { coluna.getChildAt(it) }
+    val manter = HashSet<View>()
+    val vistosAntes = HashSet(m.vistos)   // só repete o que veio de OUTRA aba: duas linhas com o mesmo título na mesma aba ficam
+    var cabecalho: View? = null
+    var atual: Grupo? = null
+    for ((i, v) in filhos.withIndex()) {
+        if (v.tag == "secao") {
+            cabecalho = v
+            // Seção nova começa do zero: vale o grupo da primeira linha dela que diz o seu (como grupoDaSecao), senão
+            // o da aba. Sem isso o cartão "Como funciona" da Família herdava o Mural de cima (Avisos) e sumia de Crianças.
+            atual = filhos.drop(i + 1).takeWhile { it.tag != "secao" }.firstNotNullOfOrNull { grupoDaView(it, titulos) }
+                ?: grupoPadraoDaAba(t)
+            continue
+        }
+        var gv = grupoDaView(v, titulos) ?: atual ?: grupoPadraoDaAba(t)
+        val nome = tituloDaView(v)
+        // Porta com grupo próprio que também fica no grupo da aba (Extras em Sistema): conta como da aba.
+        if (nome != null && nome in tambemNaAba) gv = grupoPadraoDaAba(t).takeIf { it == g } ?: gv
+        atual = gv
+        if (gv != g) continue
+        if (nome != null && nome in vistosAntes) continue   // a mesma linha em duas abas: fica uma só
+        if (nome != null) m.vistos += nome
+        cabecalho?.let { manter += it; cabecalho = null }
+        manter += v
+    }
+    filhos.filter { it !in manter }.forEach { coluna.removeView(it) }
+}
+
+/** O último passo: cartões recolhíveis, "Conversa com" e a ajuda no fim. */
+private fun ConfigLauncherActivity.arrematarGrupo(m: MontagemGrupo) {
+    m.secoes.retainAll { it.second.parent === m.coluna }
+    if (m.g == Grupo.TELA_INICIAL) agruparCartoes(m.coluna)
+    montarConversasDoGrupo(m)
     // "Ajuda desta aba" no fim, como no modo abas: o assunto da aba que é a casa do grupo (a atual, se for dele).
-    (abaAtual.takeIf { grupoPadraoDaAba(it) == g } ?: abasG.firstOrNull { grupoPadraoDaAba(it) == g })
-        ?.let { linhaAjudaDaAba(it) }
+    (abaAtual.takeIf { it in m.abasG && grupoPadraoDaAba(it) == m.g } ?: m.abasG.firstOrNull { grupoPadraoDaAba(it) == m.g })
+        ?.let { linhaAjudaDaAba(it, m.coluna) }
 }
 
 /**
@@ -195,19 +265,20 @@ internal fun ConfigLauncherActivity.grupoDaSecao(aba: Int, titulo: String): Grup
 }
 
 /** O "Conversa com" no modo grupos: a pílula leva o nome do grupo de destino quando ele é outro. */
-private fun ConfigLauncherActivity.montarConversasDoGrupo(g: Grupo, abaDe: Map<View, Int>) {
-    for (n in secoesDaAba.indices.reversed()) {
-        val (titulo, cabeca) = secoesDaAba[n]
-        val aba = abaDe[cabeca] ?: continue
+private fun ConfigLauncherActivity.montarConversasDoGrupo(m: MontagemGrupo) {
+    val coluna = m.coluna
+    for (n in m.secoes.indices.reversed()) {
+        val (titulo, cabeca) = m.secoes[n]
+        val aba = m.abaDe[cabeca] ?: continue
         val alvos = relacionados(aba, titulo)
         if (alvos.isEmpty()) continue
-        val fim = secoesDaAba.getOrNull(n + 1)?.let { conteudo.indexOfChild(it.second) } ?: conteudo.childCount
-        if (conteudo.indexOfChild(cabeca) < 0 || fim < 0) continue
+        val fim = m.secoes.getOrNull(n + 1)?.let { coluna.indexOfChild(it.second) } ?: coluna.childCount
+        if (coluna.indexOfChild(cabeca) < 0 || fim < 0) continue
         val bloco = blocoDePilulas(getString(R.string.cfg_related_label), alvos.map { (a, t) ->
             val destino = grupoDaSecao(a, t)
-            (if (destino == g) listOf(t) else listOf(t, getString(destino.titulo))) to { irParaSecao(a, t) }
+            (if (destino == m.g) listOf(t) else listOf(t, getString(destino.titulo))) to { irParaSecao(a, t) }
         })
-        conteudo.addView(bloco, fim, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(4); bottomMargin = dp(8) })
+        coluna.addView(bloco, fim, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(4); bottomMargin = dp(8) })
     }
 }
 
@@ -215,8 +286,8 @@ private fun ConfigLauncherActivity.montarConversasDoGrupo(g: Grupo, abaDe: Map<V
  * Cartões B (Paulo 15/12/2026): os cartões da tela inicial viram um cabeçalho que se abre no lugar,
  * "Cartões da tela inicial · N de M ligados ▾" (Hick: 7 chaves parecidas no meio da lista viravam ruído).
  */
-private fun ConfigLauncherActivity.agruparCartoes() {
-    val cartoes = (0 until conteudo.childCount).map { conteudo.getChildAt(it) }.filter {
+private fun ConfigLauncherActivity.agruparCartoes(coluna: LinearLayout) {
+    val cartoes = (0 until coluna.childCount).map { coluna.getChildAt(it) }.filter {
         val tag = it.tag as? String ?: return@filter false
         tag.startsWith("extra:CARTAO_") || tag == "extra:CARD_JOGOS"
     }
@@ -234,8 +305,8 @@ private fun ConfigLauncherActivity.agruparCartoes() {
     }
     cab.tag = "cartoes"
     cab.setOnClickListener { aberto = !aberto; cartoesAbertos = aberto; pintar() }
-    val pos = conteudo.indexOfChild(cartoes.first())
-    conteudo.addView(cab, pos)
+    val pos = coluna.indexOfChild(cartoes.first())
+    coluna.addView(cab, pos)
     cartoes.forEach { (it as? LinhaCfg)?.aoMudarChave = { pintar() } }
     cartoes.forEach { it.setPaddingRelative(it.paddingStart + dp(24), it.paddingTop, it.paddingEnd, it.paddingBottom) }
     pintar()

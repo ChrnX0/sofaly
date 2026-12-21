@@ -1,6 +1,6 @@
 # Elevação 18.4 (17/11/2026): o painel web num navegador de verdade, em todo PR que mexe nele.
 # Todas as páginas, computador e celular, as 26 línguas (+ pt), acessibilidade básica e rolagem para o lado
-# (scripts/painel-navegador.mjs). Usa o Chrome que já vem no runner: nada de baixar navegador. ~2 min por execução.
+# (scripts/painel-navegador.mjs). Usa o Chrome que já vem no runner: nada de baixar navegador. Dois jobs em paralelo: navegador (~13 min) e navegador-interacao (~11 min).
 name: Painel no navegador
 
 on:
@@ -36,9 +36,20 @@ jobs:
         run: npm install --no-save --no-package-lock playwright-core@1.63.0
       - name: Todas as páginas, 27 línguas, computador e celular
         run: node scripts/painel-navegador.mjs
+
+  # 21/12/2026: o job único chegou a 24 min num teto de 25 (13 das páginas + 10,5 dos fluxos) e travava PRs.
+  # Divididos em dois jobs em paralelo, com os mesmos scripts: a cobertura é a mesma e o teto não sobe.
+  navegador-interacao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: playwright-core (sem navegador)
+        run: npm install --no-save --no-package-lock playwright-core@1.63.0
       # PIN pedido/cancelado/errado, sessão caída, Copiar da IA e cada botão (TV de mentira que muda de comportamento).
       - name: Fluxos com PIN, sessão caída e botões
-        if: always()
         run: node scripts/painel-interacao.mjs
       # Padrão visual (27/11/2026): contraste, letra, fundo azulado e dica de tecla no painel e no site, escuro e claro.
       - name: Padrão visual do painel e do site

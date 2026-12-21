@@ -91,7 +91,7 @@ object LembretesPush {
     /** Cifra e assina um lembrete para [i]. O JWT vale 12 h a partir da hora do AVISO (que pode ser daqui a 23 h). */
     private fun itemDe(app: Context, i: Avisos.Inscricao, l: Lembretes.Lembrete): Item? = try {
         val bloco = Avisos.cifrarPara(app, i, Avisos.Tipo.LEMBRETE.name,
-            txt(R.string.lb_comeca_as, TimeText.clock(l.inicio)), "${l.titulo} · ${l.canalNome}")
+            txt(R.string.lb_comeca_as, TimeText.clock(l.inicio)), "${l.titulo} · ${l.canalNome}", marca = idDe(l.chave))
         Item(idDe(l.chave), l.momento, Avisos.autorizacaoVapid(i.endpoint, l.momento / 1000),
             Base64.encodeToString(bloco, Base64.NO_WRAP))
     } catch (e: Exception) {

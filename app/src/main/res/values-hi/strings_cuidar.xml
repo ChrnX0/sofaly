@@ -37,7 +37,7 @@
     <string name="cuidar_tecla_voltar">वापस</string>
     <string name="cuidar_tecla_ok">OK</string>
     <string name="cuidar_sec_lembretes">रिमाइंडर</string>
-    <string name="cuidar_sem_lembretes">कोई रिमाइंडर नहीं। फ़ोन पर लिखें (नीचे वाली पंक्ति)।</string>
+    <string name="cuidar_sem_lembretes">कोई रिमाइंडर नहीं।</string>
     <string name="cuidar_lembrete_celular">फ़ोन पर रिमाइंडर लिखें</string>
     <string name="cuidar_lembrete_celular_det">पैनल सीधे दूर से देखभाल पर खोलता है</string>
     <string name="cuidar_prazo">पुष्टि का समय</string>

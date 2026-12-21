@@ -2,6 +2,7 @@
 <!-- Recado em vídeo (degrau 4, 17/11/2026). Gerado por gerar.py; tradução por IA, sem revisão de nativo. -->
 <resources>
     <string name="vid_de">%1$s adlı kişiden video</string>
+    <string name="vid_novo">Yeni</string>
     <string name="vid_mural">bir video gönderdi</string>
     <string name="vid_onde">İzlemek için: %1$s.</string>
     <string name="vid_depois">Sonra</string>

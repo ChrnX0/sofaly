@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.optText
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -76,7 +77,7 @@ object VitaisLocais {
         val a = o.optJSONArray("dias") ?: JSONArray()
         Estado((0 until a.length()).mapNotNull { i ->
             val d = a.optJSONObject(i) ?: return@mapNotNull null
-            val data = d.optString("d").takeIf { Regex("""\d{4}-\d\d-\d\d""").matches(it) && dataValida(it, piso) } ?: return@mapNotNull null
+            val data = d.optText("d").takeIf { Regex("""\d{4}-\d\d-\d\d""").matches(it) && dataValida(it, piso) } ?: return@mapNotNull null
             Dia(data, d.optInt("a"), d.optInt("q"), d.optInt("t"), d.optInt("p"))
         }.sortedBy { it.data }.takeLast(DIAS), o.optLong("ultima"))
     } catch (_: Exception) { Estado() }

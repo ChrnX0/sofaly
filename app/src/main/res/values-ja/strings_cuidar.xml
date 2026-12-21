@@ -37,7 +37,7 @@
     <string name="cuidar_tecla_voltar">戻る</string>
     <string name="cuidar_tecla_ok">OK</string>
     <string name="cuidar_sec_lembretes">リマインダー</string>
-    <string name="cuidar_sem_lembretes">リマインダーはありません。スマホで書いてください (下の行)。</string>
+    <string name="cuidar_sem_lembretes">リマインダーはありません。</string>
     <string name="cuidar_lembrete_celular">スマホでリマインダーを書く</string>
     <string name="cuidar_lembrete_celular_det">パネルを「離れて見守る」で直接開きます</string>
     <string name="cuidar_prazo">確認までの時間</string>

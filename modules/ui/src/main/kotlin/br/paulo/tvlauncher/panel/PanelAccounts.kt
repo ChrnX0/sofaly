@@ -10,6 +10,7 @@ import br.paulo.tvlauncher.family.LocalProfiles
 import br.paulo.tvlauncher.family.ModoVisita
 import br.paulo.tvlauncher.family.Perfil
 import br.paulo.tvlauncher.family.PerfilCriancaTv
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.panel.PainelWeb.Resposta
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.player.PlayerCarga
@@ -33,8 +34,8 @@ internal fun PainelWeb.tvContas(): JSONObject {
 internal fun PainelWeb.tvAdicionar(req: Requisicao, token: String?, ip: String): Resposta {
     if (!sessoes.elevada(token)) return precisaPin()
     val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-    val r = PlayerArmazem.adicionar(app, o.optString("nome"), o.optString("tipo"), o.optString("endereco"),
-        o.optString("usuario"), o.optString("senha"), o.optString("guia"), o.optString("reservas").take(600), o.optString("guiaExtra"))
+    val r = PlayerArmazem.adicionar(app, o.optText("nome"), o.optText("tipo"), o.optText("endereco"),
+        o.optText("usuario"), o.optText("senha"), o.optText("guia"), o.optText("reservas").take(600), o.optText("guiaExtra"))
     val f = r.getOrElse {
         PainelArmazem.registrar(app, ip, "TV: cadastrar conta", "recusada")
         return erro(400, it.message ?: "dados inválidos")
@@ -56,7 +57,7 @@ internal fun PainelWeb.perfilCriar(req: Requisicao, token: String?, ip: String):
         criancaAtiva = PerfilCriancaTv.eCrianca(app, Perfil.ativa(app)),
         homeTrancada = Extras.ligado(app, Extras.Chave.PIN_HOME),
         temPin = PainelArmazem.temPin(app))
-    val pedido = PanelProfiles.pedidoCriarPerfil(Perfil.limparNome(o.optString("nome")), gate, sessoes.elevada(token),
+    val pedido = PanelProfiles.pedidoCriarPerfil(Perfil.limparNome(o.optText("nome")), gate, sessoes.elevada(token),
         Perfil.contas(app).size, LocalProfileStore.list(app).size)
     val nome = when (pedido) {
         is PanelProfiles.PedidoPerfil.Ok -> pedido.valor
@@ -76,7 +77,7 @@ internal fun PainelWeb.perfilCriar(req: Requisicao, token: String?, ip: String):
 internal fun PainelWeb.perfilApagar(req: Requisicao, token: String?, ip: String): Resposta {
     if (!sessoes.elevada(token)) return precisaPin()
     val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-    val id = when (val pedido = PanelProfiles.pedidoApagarPerfil(o.optString("conta"), Perfil.perfis(app), elevada = true)) {
+    val id = when (val pedido = PanelProfiles.pedidoApagarPerfil(o.optText("conta"), Perfil.perfis(app), elevada = true)) {
         is PanelProfiles.PedidoPerfil.Ok -> pedido.valor
         is PanelProfiles.PedidoPerfil.Recusa -> return erro(pedido.codigo, pedido.motivo)
         PanelProfiles.PedidoPerfil.PrecisaPin -> return precisaPin()
@@ -89,7 +90,7 @@ internal fun PainelWeb.perfilApagar(req: Requisicao, token: String?, ip: String)
 internal fun PainelWeb.tvApagar(req: Requisicao, token: String?, ip: String): Resposta {
     if (!sessoes.elevada(token)) return precisaPin()
     val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-    val id = o.optString("id")
+    val id = o.optText("id")
     val nome = PlayerArmazem.fontes(app).firstOrNull { it.id == id }?.nome ?: return erro(404, "conta não encontrada")
     if (!PlayerArmazem.apagar(app, id)) return erro(500, "não consegui apagar")
     PainelArmazem.registrar(app, ip, "TV: apagar conta $nome", "ok")
@@ -146,10 +147,10 @@ internal fun PainelWeb.listarPerfis(): Resposta {
 
 internal fun PainelWeb.perfilNome(req: Requisicao, ip: String): Resposta {
     val o = corpoJson(req) ?: return erro(400, "corpo inválido")
-    val conta = PanelProfiles.perfilConhecido(o.optString("conta"), Perfil.perfis(app))
+    val conta = PanelProfiles.perfilConhecido(o.optText("conta"), Perfil.perfis(app))
         ?: return erro(404, "essa conta não está nesta TV")
-    PanelProfiles.recusaNome(conta, Perfil.limparNome(o.optString("nome")))?.let { return erro(400, it) }
-    Perfil.definirNome(app, conta, o.optString("nome"))
+    PanelProfiles.recusaNome(conta, Perfil.limparNome(o.optText("nome")))?.let { return erro(400, it) }
+    Perfil.definirNome(app, conta, o.optText("nome"))
     PainelArmazem.registrar(app, ip, "nome do perfil", "ok")   // sem o e-mail nem o nome no registro
     return json(200, JSONObject().put("ok", true).put("nome", Perfil.nome(app, conta)))
 }

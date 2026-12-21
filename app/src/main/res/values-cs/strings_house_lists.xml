@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvl_titulo">Domácí data a seznamy</string>
+    <string name="tvl_titulo_det">Narozeniny, odpočty, připomenutí, vaše služby a měny</string>
+    <string name="tvl_aniversarios">Narozeniny (%1$d)</string>
+    <string name="tvl_contagens">Odpočty (%1$d)</string>
+    <string name="tvl_lembretes">Domácí připomenutí (%1$d)</string>
+    <string name="tvl_servicos">Vaše služby (%1$d)</string>
+    <string name="tvl_nome">Jaký název?</string>
+    <string name="tvl_mes">Který měsíc?</string>
+    <string name="tvl_dia">Který den?</string>
+    <string name="tvl_ano">Který rok?</string>
+    <string name="tvl_ano_escrever">Zadat rok</string>
+    <string name="tvl_ano_det">S rokem narození ukáže televize i věk</string>
+    <string name="tvl_sem_ano">Bez roku</string>
+    <string name="tvl_dia_todo">Celý den</string>
+    <string name="tvl_mudar">Změnit</string>
+    <string name="tvl_texto">Co má televize připomenout?</string>
+    <string name="tvl_url">Adresa služby</string>
+    <string name="tvl_invalido">Nepodařilo se uložit. Zkontrolujte text, datum nebo adresu</string>
+    <string name="tvl_moedas_max">Nejvýše měn: %1$d</string>
+    <string name="tvl_lembrete_novo">Napsat připomenutí</string>
+    <string name="tvl_lembrete_novo_det">Co připomenout, které dny a v kolik</string>
+</resources>

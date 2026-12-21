@@ -15,4 +15,5 @@
     <string name="ds_lento_texto">Desde a versão %1$d, os momentos lentos do ecrã duram %2$d ms, antes eram %3$d ms (+%4$d%%).</string>
     <string name="cert_vence_titulo">Certificado do painel expira em breve</string>
     <string name="cert_vence_texto">O certificado de segurança do painel da TV expira dentro de %1$d dias. Renove-o no painel (Acesso remoto) e instale-o de novo nos aparelhos.</string>
+    <string name="av_teste_texto">Os avisos da TV chegam aqui.</string>
 </resources>

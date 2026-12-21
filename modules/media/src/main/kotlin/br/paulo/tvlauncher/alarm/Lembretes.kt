@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.alarm
 
 import br.paulo.tvlauncher.games.MeuTimeAdiante
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.player.Programa
 import org.json.JSONArray
 import org.json.JSONObject
@@ -135,6 +136,13 @@ object Lembretes {
     fun proximoAviso(lista: List<Lembrete>, agora: Long): Long? =
         lista.filter { !it.avisado && it.fim > agora }.minOfOrNull { maxOf(it.momento, agora + 1_000L) }
 
+    /**
+     * Dos devidos, os que a TV manda ao celular: todos, menos "troque sozinho" (é ação da TV) e os que o servidor já
+     * cobre. Antes ia só o primeiro, e com a TV apagada o segundo jogo do mesmo horário não chegava a ninguém.
+     */
+    fun paraOCelular(devidos: List<Lembrete>, coberto: (String) -> Boolean): List<Lembrete> =
+        devidos.filter { !it.trocar && !coberto(it.chave) }.sortedBy { it.inicio }
+
     fun marcarAvisados(lista: List<Lembrete>, chaves: Set<String>): List<Lembrete> =
         lista.map { if (it.chave in chaves) it.copy(avisado = true) else it }
 
@@ -149,10 +157,10 @@ object Lembretes {
         val saida = ArrayList<Lembrete>()
         for (i in 0 until minOf(a.length(), MAX)) {
             val o = a.optJSONObject(i) ?: continue
-            val canal = o.optString("canal"); val titulo = o.optString("titulo")
+            val canal = o.optText("canal"); val titulo = o.optText("titulo")
             val inicio = o.optLong("inicio"); val fim = o.optLong("fim")
             if (canal.isEmpty() || titulo.isEmpty() || inicio <= 0 || fim <= inicio) continue
-            saida += Lembrete(canal, o.optString("nome"), titulo, inicio, fim, o.optString("palavra"), o.optBoolean("avisado"), o.optBoolean("trocar"))
+            saida += Lembrete(canal, o.optText("nome"), titulo, inicio, fim, o.optText("palavra"), o.optBoolean("avisado"), o.optBoolean("trocar"))
         }
         return saida.sortedBy { it.inicio }
     }

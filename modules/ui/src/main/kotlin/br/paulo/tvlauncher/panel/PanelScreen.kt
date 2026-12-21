@@ -9,6 +9,7 @@ import br.paulo.tvlauncher.TvNotice
 import br.paulo.tvlauncher.TvOwner
 import br.paulo.tvlauncher.alarm.AutoDesligar
 import br.paulo.tvlauncher.family.Recado
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.panel.PainelWeb.Resposta
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.weather.LocalClima
@@ -32,13 +33,13 @@ internal fun PainelWeb.fotoTela(): Resposta {
 }
 
 internal fun PainelWeb.tecla(req: Requisicao): Resposta {
-    val nome = corpoJson(req)?.optString("tecla") ?: return erro(400, "JSON inválido")
+    val nome = corpoJson(req)?.optText("tecla") ?: return erro(400, "JSON inválido")
     val motivo = PainelControle.tecla(app, nome)
     return if (motivo == null) json(200, JSONObject().put("ok", true)) else erro(409, motivo)
 }
 
 internal fun PainelWeb.texto(req: Requisicao, ip: String): Resposta {
-    val t = corpoJson(req)?.optString("texto") ?: return erro(400, "JSON inválido")
+    val t = corpoJson(req)?.optText("texto") ?: return erro(400, "JSON inválido")
     val motivo = PainelControle.digitar(app, t)
     // O texto em si não vai para o registro (pode ser uma senha digitada pelo painel).
     PainelArmazem.registrar(app, ip, "digitar ${t.length} caractere(s)", motivo ?: "ok")
@@ -48,7 +49,7 @@ internal fun PainelWeb.texto(req: Requisicao, ip: String): Resposta {
 /** Ideia 55: o que veio do "compartilhar" do celular ({titulo, texto, url}); decide em Compartilhar.kt. */
 internal fun PainelWeb.compartilhar(req: Requisicao, ip: String): Resposta {
     val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-    val d = Compartilhar.decidir(o.optString("titulo"), o.optString("texto"), o.optString("url"))
+    val d = Compartilhar.decidir(o.optText("titulo"), o.optText("texto"), o.optText("url"))
         ?: return erro(400, "nada para mandar à TV")
     PainelArmazem.registrar(app, ip, "compartilhado: ${d.tipo.name.lowercase()}", "")
     return when (d.tipo) {
@@ -66,7 +67,7 @@ internal fun PainelWeb.compartilhar(req: Requisicao, ip: String): Resposta {
 /** Recado na TV (05/11/2026): {texto, segundos, som}. Ver Recado.kt e AvisoTv.kt. */
 internal fun PainelWeb.recado(req: Requisicao, ip: String): Resposta {
     val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-    val texto = Recado.limpar(o.optString("texto"))
+    val texto = Recado.limpar(o.optText("texto"))
         ?: return erro(400, "escreva o recado (até ${Recado.MAX_CARACTERES} caracteres)")
     val segundos = Recado.duracao(if (o.has("segundos")) o.optInt("segundos") else null)
     val r = TvNotice.show(app, app.getString(br.paulo.tvlauncher.resources.R.string.pg_recado), texto, segundos, sound = o.optBoolean("som", true), keepIfScreenOff = true)
@@ -102,14 +103,14 @@ internal fun PainelWeb.mudarClima(req: Requisicao, ip: String): Resposta {
             LocalClima.limpar(app)
             PainelArmazem.registrar(app, ip, "clima: localização automática", "ok")
         }
-        o.optString("cidade").isNotBlank() && o.optString("cep").isBlank() -> {
-            val lugar = LocalClima.definirPorCidade(app, o.optString("cidade"))
+        o.optText("cidade").isNotBlank() && o.optText("cep").isBlank() -> {
+            val lugar = LocalClima.definirPorCidade(app, o.optText("cidade"))
                 .getOrElse { return erro(400, it.message ?: "não achei essa cidade") }
             PainelArmazem.registrar(app, ip, "clima: cidade \"${lugar.nome}\"", "ok")
         }
         else -> {
             // CEP + número -> ViaCEP + Nominatim (alguns segundos; esta thread é do pedido, não da tela).
-            val lugar = LocalClima.definirPorCep(app, o.optString("cep"), o.optString("numero"))
+            val lugar = LocalClima.definirPorCep(app, o.optText("cep"), o.optText("numero"))
                 .getOrElse { return erro(400, it.message ?: "não achei esse endereço") }
             // O endereço não vai para o registro (é a casa), só o bairro.
             PainelArmazem.registrar(app, ip, "clima: endereço em \"${lugar.nome}\"", "ok")
