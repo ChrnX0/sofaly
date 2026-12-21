@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.listen
 
+import br.paulo.tvlauncher.logFailure
 import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import android.util.Log
@@ -87,7 +88,7 @@ object Podcasts {
                 o.optText("capa").takeIf { PodcastFeed.urlValida(it) }.orEmpty(), o.optBoolean("explicito"),
                 o.optText("etag").take(300), o.optText("modificado").take(100), o.optLong("verificado_em"), o.optLong("desde"))
         }.distinctBy { it.url }.take(MAX_ASSINATURAS)
-    }.getOrNull()
+    }.logFailure(TAG, "assinaturas").getOrNull()
 
     /** Assina (ou atualiza nome/capa se já assinado). A nova entra no fim; passou de [MAX_ASSINATURAS], não entra. */
     fun assinar(l: List<Assinatura>, a: Assinatura): List<Assinatura> {
@@ -132,7 +133,7 @@ object Podcasts {
             else Posicao(feed, guid.take(MAX_GUID), o.optLong("ms").coerceAtLeast(0), o.optLong("dur").coerceAtLeast(0), o.optBoolean("ouvido"),
                 o.optLong("em"), o.optText("titulo").take(200), o.optText("podcast").take(200))
         }.associateBy { chave(it.feed, it.guid) }
-    }.getOrNull()
+    }.logFailure(TAG, "posicoes").getOrNull()
 
     fun ehOuvido(ms: Long, durMs: Long): Boolean = durMs > 0 && ms >= (durMs * FRACAO_OUVIDO).toLong()
 
@@ -210,7 +211,7 @@ object Podcasts {
         PodcastFeed.Feed(o.optText("titulo"), o.optText("autor"), o.optText("descricao"), o.optText("capa"), o.optText("link"),
             o.optText("idioma"), o.optBoolean("explicito"), eps,
             o.optJSONArray("categorias")?.let { c -> (0 until c.length()).mapNotNull { if (c.isNull(it)) null else c.optText(it).ifEmpty { null } } }.orEmpty())
-    }.getOrNull()
+    }.logFailure(TAG, "feed").getOrNull()
 
     /** Cópia gravada antes dos assuntos (21/11/2026): relê o feed inteiro uma vez (sem etag) para ganhar os assuntos. */
     private fun semAssuntos(ctx: Context, url: String) = runCatching { !arqFeed(ctx, url).readText().contains("\"categorias\"") }.getOrDefault(false)
@@ -298,7 +299,7 @@ object Podcasts {
     fun feeds(ctx: Context): Map<String, PodcastFeed.Feed> = assinaturas(ctx).mapNotNull { a -> feed(ctx, a.url)?.let { a.url to it } }.toMap()
 
     /** O modo infantil ou o controle dos pais estão ligados? (esconde episódio explícito) */
-    fun protegido(ctx: Context): Boolean = runCatching { PlayerArmazem.parental(ctx).let { it.infantil || it.ligado } }.getOrDefault(true)
+    fun protegido(ctx: Context): Boolean = runCatching { PlayerArmazem.parental(ctx).let { it.infantil || it.ligado } }.logFailure(TAG, "protegido").getOrDefault(true)
 
     // ---------------------------------------------------------------- Android: rede
 
