@@ -9,6 +9,6 @@
     <string name="casa_aviso_alarme">Larmet har gått</string>
     <string name="casa_aviso_alarme_det">Husets larm gick</string>
     <string name="casa_aviso_dlg_titulo">Säkerhetsvarningar över andra appar</string>
-    <string name="casa_aviso_dlg_corpo">Varningen visas över det du tittar på, även en film, och spelar ett ljud. Den fungerar bara när tillgänglighetstjänsten är på och en Home Assistant-sensor är vald i webbpanelen. Du kan stänga av den här när som helst.</string>
+    <string name="casa_aviso_dlg_corpo">Den här varningen visas över allt du tittar på, även en film, och spelar ett ljud. Den kräver att tillgänglighetstjänsten är på och en Home Assistant-sensor vald i webbpanelen. Du kan stänga av den här när som helst.</string>
     <string name="casa_aviso_dlg_ligar">Slå på</string>
 </resources>

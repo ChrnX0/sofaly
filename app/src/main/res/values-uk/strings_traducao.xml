@@ -85,7 +85,7 @@
     <string name="cf_apertar">Натиснути %1$s</string>
     <string name="cf_digitar">Ввести текст</string>
     <string name="cf_abrir">Відкрити %1$s</string>
-    <string name="cf_instalar_de">Установити APK з %1$s</string>
+    <string name="cf_instalar_de">Встановити застосунок із %1$s</string>
     <string name="cf_desinstalar">Видалити %1$s</string>
     <string name="cf_atualizar">Оновити Sofaly зараз</string>
     <string name="cf_aviso">Повідомлення на екрані: %1$s</string>
@@ -204,7 +204,8 @@
     <string name="qr_pronto">Готово</string>
     <string name="qr_entrou">Телефон увійшов у панель.</string>
     <string name="qr_venceu">Термін дії коду минув (він діє 2 хв).\nНатисніть \"%1$s\", щоб показати новий.</string>
-    <string name="qr_instrucoes">Наведіть камеру телефона на код поруч. Телефон відкриє панель і ввійде, без PIN.\n\nТелефон має бути в домашньому Wi-Fi. Код працює лише раз, ще %1$s.\nВстановлення, видалення й відновлення резервної копії все одно просять PIN.</string>
+    <string name="qr_instrucoes">Телефон має бути в домашньому Wi-Fi. Наведіть камеру телефона на код поруч. Телефон відкриє панель і ввійде, без PIN.\n\nКод працює лише раз, ще %1$s.\nВстановлення, видалення й відновлення резервної копії все одно просять PIN.</string>
+    <string name="qr_destino">Телефон відкриє одразу: «%1$s».</string>
     <string name="cc_dica_conta">На телефоні торкніться \"Sign in with Google\" і використайте %1$s (обліковий запис цього телевізора).</string>
     <string name="cc_pin">Спершу PIN</string>
     <string name="cc_pin_det">Задайте PIN у Налаштування › Дім і віддалений доступ › Віддалений доступ › Панель у браузері.\nСаме його ви вводите, коли Claude просить увійти в телевізор.</string>
@@ -261,14 +262,14 @@
     <string name="pn_procurando">пошук екрана сполучення…</string>
     <string name="pn_apagar">Видалити</string>
     <string name="pn_parear">Сполучити</string>
-    <string name="pn_titulo">Сполучити лаунчер (без ПК)</string>
+    <string name="pn_titulo">Сполучити Sofaly (без ПК)</string>
     <string name="pn_nao_achei">екран сполучення ще не знайдено</string>
     <string name="pn_6">код має 6 цифр</string>
     <string name="pn_pareado">сполучено! перевірка оболонки…</string>
     <string name="pn_ok_titulo">Успішно сполучено ✓</string>
-    <string name="pn_ok_texto">Готово! Лаунчер тепер підключено до телевізора. Підключення власної оболонки…</string>
-    <string name="pn_ok_shell">Усе готово: власна оболонка лаунчера працює.</string>
-    <string name="pn_ok_lento">Сполучено. Оболонка ще не відповіла; лаунчер продовжує спроби сам.</string>
+    <string name="pn_ok_texto">Готово! Sofaly тепер підключено до телевізора. Підключення власної оболонки…</string>
+    <string name="pn_ok_shell">Усе готово: власна оболонка Sofaly працює.</string>
+    <string name="pn_ok_lento">Сполучено. Оболонка ще не відповіла; Sofaly продовжує спроби сам.</string>
     <string name="pn_codigo">Код: %1$s</string>
     <string name="pn_achada">Екран сполучення знайдено (порт %1$d). Введіть код:</string>
     <string name="pn_falhou">збій: %1$s</string>
@@ -311,4 +312,5 @@
     <string name="erro_gravacao">помилка запису</string>
     <string name="erro_inesperado">непередбачена помилка</string>
     <string name="bn_parcial">копію збережено на телевізорі; %1$s не вдалося (%2$s)</string>
+    <string name="tm_marcar_q">Встановити таймер на %1$s?</string>
 </resources>

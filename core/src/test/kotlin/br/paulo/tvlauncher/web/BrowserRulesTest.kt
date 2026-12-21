@@ -83,4 +83,17 @@ class BrowserRulesTest {
         assertFalse(BrowserRules.semCadeado(null))
         assertFalse(BrowserRules.semCadeado("javascript:alert(1)"))
     }
+
+    @Test fun refererNaoVazaConsultaOuFragmentoSemBarra() {
+        assertEquals("https://site.com/", BrowserRules.refererOf("https://site.com?token=segredo"))
+        assertEquals("https://site.com/", BrowserRules.refererOf("https://site.com#segredo"))
+        assertEquals("https://evil.com/", BrowserRules.refererOf("https://evil.com\\@site.com"))
+    }
+
+    @Test fun siteNameEHostSeguemUltimoArrobaEBarraInvertida() {
+        assertEquals("b.com", BrowserRules.siteName("https://a@evil.com@b.com/x"))
+        assertEquals("evil.com", BrowserRules.siteName("https://evil.com\\.youtube.com/watch?v=123456"))
+        assertNull(BrowserRules.tvVersion("https://evil.com\\.youtube.com/watch?v=123456"))
+        assertTrue(BrowserRules.toUrl("site.com\tbusca")!!.startsWith(BrowserRules.SEARCH))
+    }
 }

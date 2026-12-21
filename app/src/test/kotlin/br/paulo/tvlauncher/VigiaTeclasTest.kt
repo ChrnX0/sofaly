@@ -88,6 +88,10 @@ class VigiaTeclasTest {
         assertEquals(Home.LAUNCHERX, HomeDesvio.frentePeloTitulo("Página inicial", "Página inicial", "Sofaly"))
         assertEquals(Home.LAUNCHERX, HomeDesvio.frentePeloTitulo(" Página inicial ", "Página inicial", "Sofaly"))
         assertEquals(null, HomeDesvio.frentePeloTitulo("Sofaly", "Página inicial", "Sofaly"))
+        // Boot da Sala 10/12: a nossa janela já na frente decide pelo título (DEIXAR), sem cair nos eventos de uso atrasados.
+        assertEquals("tv.sofaly.launcher", HomeDesvio.frentePeloTitulo("Sofaly", "Página inicial", "Sofaly", "tv.sofaly.launcher"))
+        assertEquals(HomeDesvio.AposAtualizar.DEIXAR, HomeDesvio.depoisDeAtualizar(true, "tv.sofaly.launcher", 0))
+        assertEquals(null, HomeDesvio.frentePeloTitulo("Sofaly", "Sofaly", "Sofaly", "tv.sofaly.launcher"))
         assertEquals(null, HomeDesvio.frentePeloTitulo("YouTube", "Página inicial", "Sofaly"))
         assertEquals(null, HomeDesvio.frentePeloTitulo(null, "Página inicial", "Sofaly"))
         assertEquals(null, HomeDesvio.frentePeloTitulo("", "", "Sofaly"))

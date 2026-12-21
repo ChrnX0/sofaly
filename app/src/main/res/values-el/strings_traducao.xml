@@ -79,7 +79,7 @@
     <string name="cf_apertar">Πάτημα %1$s</string>
     <string name="cf_digitar">Πληκτρολόγηση κειμένου</string>
     <string name="cf_abrir">Άνοιγμα %1$s</string>
-    <string name="cf_instalar_de">Εγκατάσταση APK από %1$s</string>
+    <string name="cf_instalar_de">Εγκατάσταση εφαρμογής από %1$s</string>
     <string name="cf_desinstalar">Απεγκατάσταση %1$s</string>
     <string name="cf_atualizar">Ενημέρωση της Sofaly τώρα</string>
     <string name="cf_aviso">Ειδοποίηση στην οθόνη: %1$s</string>
@@ -192,7 +192,8 @@
     <string name="qr_pronto">Έγινε</string>
     <string name="qr_entrou">Το κινητό συνδέθηκε στον πίνακα.</string>
     <string name="qr_venceu">Ο κωδικός έληξε (ισχύει 2 λεπ.).\nΠατήστε \"%1$s\" για να εμφανιστεί νέος.</string>
-    <string name="qr_instrucoes">Στρέψτε την κάμερα του κινητού στον κωδικό δίπλα. Το κινητό ανοίγει τον πίνακα και συνδέεται, χωρίς PIN.\n\nΤο κινητό πρέπει να είναι στο Wi-Fi του σπιτιού. Ο κωδικός λειτουργεί μόνο μία φορά, για %1$s ακόμα.\nΗ εγκατάσταση, η απεγκατάσταση και η επαναφορά αντιγράφου ζητούν ακόμα το PIN.</string>
+    <string name="qr_instrucoes">Το κινητό πρέπει να είναι στο Wi-Fi του σπιτιού. Στρέψτε την κάμερα του κινητού στον κωδικό δίπλα. Το κινητό ανοίγει τον πίνακα και συνδέεται, χωρίς PIN.\n\nΟ κωδικός λειτουργεί μόνο μία φορά, για %1$s ακόμα.\nΗ εγκατάσταση, η απεγκατάσταση και η επαναφορά αντιγράφου ζητούν ακόμα το PIN.</string>
+    <string name="qr_destino">Το τηλέφωνο ανοίγει απευθείας στο: «%1$s».</string>
     <string name="cc_dica_conta">Στο κινητό, πατήστε \"Σύνδεση με Google\" και χρησιμοποιήστε το %1$s (ο λογαριασμός αυτής της τηλεόρασης).</string>
     <string name="cc_pin">Πρώτα, ένα PIN</string>
     <string name="cc_pin_det">Ορίστε το PIN στις Ρυθμίσεις › Σπίτι και απομακρυσμένη πρόσβαση › Απομακρυσμένη πρόσβαση › Πίνακας browser.\nΑυτό πληκτρολογείτε όταν το Claude ζητά σύνδεση στην τηλεόραση.</string>
@@ -247,14 +248,14 @@
     <string name="pn_procurando">αναζήτηση της οθόνης σύζευξης…</string>
     <string name="pn_apagar">Διαγραφή</string>
     <string name="pn_parear">Σύζευξη</string>
-    <string name="pn_titulo">Σύζευξη του launcher (χωρίς υπολογιστή)</string>
+    <string name="pn_titulo">Σύζευξη του Sofaly (χωρίς υπολογιστή)</string>
     <string name="pn_nao_achei">δεν βρέθηκε ακόμα η οθόνη σύζευξης</string>
     <string name="pn_6">ο κωδικός έχει 6 ψηφία</string>
     <string name="pn_pareado">σύζευξη έγινε! έλεγχος του shell…</string>
     <string name="pn_ok_titulo">Επιτυχής σύζευξη ✓</string>
-    <string name="pn_ok_texto">Έγινε! Ο launcher είναι τώρα συνδεδεμένος με την τηλεόραση. Σύνδεση του δικού του shell…</string>
-    <string name="pn_ok_shell">Όλα έτοιμα: το δικό shell του launcher λειτουργεί.</string>
-    <string name="pn_ok_lento">Σύζευξη έγινε. Το shell δεν απάντησε ακόμα· ο launcher συνεχίζει να προσπαθεί μόνος του.</string>
+    <string name="pn_ok_texto">Έγινε! Ο Sofaly είναι τώρα συνδεδεμένος με την τηλεόραση. Σύνδεση του δικού του shell…</string>
+    <string name="pn_ok_shell">Όλα έτοιμα: το δικό shell του Sofaly λειτουργεί.</string>
+    <string name="pn_ok_lento">Σύζευξη έγινε. Το shell δεν απάντησε ακόμα· ο Sofaly συνεχίζει να προσπαθεί μόνος του.</string>
     <string name="pn_codigo">Κωδικός: %1$s</string>
     <string name="pn_achada">Βρέθηκε η οθόνη σύζευξης (θύρα %1$d). Πληκτρολογήστε τον κωδικό:</string>
     <string name="pn_falhou">απέτυχε: %1$s</string>
@@ -297,4 +298,5 @@
     <string name="erro_gravacao">σφάλμα εγγραφής</string>
     <string name="erro_inesperado">μη αναμενόμενο σφάλμα</string>
     <string name="bn_parcial">το αντίγραφο αποθηκεύτηκε στην τηλεόραση· %1$s απέτυχε (%2$s)</string>
+    <string name="tm_marcar_q">Ορισμός χρονοδιακόπτη για %1$s;</string>
 </resources>

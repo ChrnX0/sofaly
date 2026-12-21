@@ -7,7 +7,7 @@
     <string name="cfg_vpn_desconectada">niet verbonden</string>
     <string name="cfg_titulo">Instellingen</string>
     <string name="cfg_diag">Tv controleren</string>
-    <string name="cfg_diag_det">Internet, DNS, VPN en waarom een app stopte — alles tegelijk</string>
+    <string name="cfg_diag_det">Internet, VPN en waarom een app stopte — alles in één keer</string>
     <string name="cfg_tema_det">Gaat naar de volgende stijl</string>
     <string name="cfg_nunca">Nooit</string>
     <string name="cfg_min">%1$d min</string>
@@ -23,28 +23,28 @@
     <string name="cfg_instalando">downloaden en controleren…</string>
     <string name="cfg_sec_rede">Netwerk</string>
     <string name="cfg_dns">Privé-DNS</string>
-    <string name="cfg_dns_caiu">" · %1$s antwoordde niet, teruggezet naar automatisch"</string>
+    <string name="cfg_dns_reserva">" · %1$s reageerde niet. In gebruik: %2$s, tot het terug is"</string>
     <string name="cfg_velocidade">Internetsnelheid testen</string>
     <string name="cfg_velocidade_det">Downloadt 25 MB en meet</string>
     <string name="cfg_testando">Testen…</string>
     <string name="cfg_nao_mudou_do">kon niet wijzigen (Device Owner niet actief?)</string>
     <string name="cfg_sec_ligado">Wat er aan staat — %1$s</string>
     <string name="cfg_ligado">aan</string>
-    <string name="cfg_so_pc">" · alleen met een computer (adb)"</string>
+    <string name="cfg_so_pc">" · alleen met een computer"</string>
     <string name="cfg_perm_fixas">Vaste rechten verleend</string>
-    <string name="cfg_shell_estado">Eigen shell</string>
-    <string name="cfg_shell_pareado">gekoppeld: de launcher maakt zelf opnieuw verbinding via draadloze foutopsporing</string>
+    <string name="cfg_shell_estado">Geavanceerde toegang</string>
+    <string name="cfg_shell_pareado">gekoppeld: Sofaly maakt zelf opnieuw verbinding via draadloze foutopsporing</string>
     <string name="cfg_shell_nunca">nog niet gekoppeld: gebruik \"Koppelen zonder pc\" hieronder</string>
-    <string name="cfg_sec_shizuku">Launcher-shell (wifi-ADB)</string>
+    <string name="cfg_sec_shizuku">Geavanceerde toegang van Sofaly (wifi-ADB)</string>
     <string name="cfg_parear">Koppelen zonder pc</string>
-    <string name="cfg_parear_det">Opent het Android-koppelscherm met een launcher-toetsenblok erboven</string>
-    <string name="cfg_acess_off">de toegankelijkheidsservice van de launcher staat uit</string>
+    <string name="cfg_parear_det">Opent het Android-koppelscherm met een Sofaly-toetsenblok erboven</string>
+    <string name="cfg_acess_off">de toegankelijkheidsservice van Sofaly staat uit</string>
     <string name="cfg_versao">Sofaly-versie</string>
     <string name="cfg_desconhecida">onbekend</string>
     <string name="cfg_depuracao">Draadloze foutopsporing</string>
-    <string name="cfg_depuracao_on">door de launcher aan gehouden</string>
+    <string name="cfg_depuracao_on">door Sofaly aan gehouden</string>
     <string name="cfg_depuracao_android">zoals Android het laat</string>
-    <string name="cfg_chave">Sleutel van de eigen shell</string>
+    <string name="cfg_chave">Sleutel van de geavanceerde toegang</string>
     <string name="cfg_calculando">berekenen…</string>
     <string name="cfg_erro">fout: %1$s</string>
     <string name="cfg_licencas">Licenties en vermeldingen</string>
@@ -62,7 +62,7 @@
     <string name="rec_sobre">Overlay</string>
     <string name="rec_sobre_sem">zonder dit: notities en koppelen zonder pc verschijnen niet boven apps</string>
     <string name="rec_seguras">Beveiligde instellingen</string>
-    <string name="rec_seguras_sem">zonder dit: geen DNS-wijziging en geen automatische herstart van de toetsenservice en draadloze foutopsporing (alleen met een pc of de launcher-shell)</string>
+    <string name="rec_seguras_sem">zonder: geen wijziging van de internetserver en geen automatische herstart van de toetsendienst en draadloze foutopsporing (alleen met een pc of de geavanceerde toegang van Sofaly)</string>
     <string name="rec_teclas">Toetsenservice</string>
     <string name="rec_teclas_sem">zonder dit: HOME kan de Google-launcher openen en de Netflix-/YouTube-toetsen worden niet omgezet</string>
     <string name="rec_tudo">niets ontbreekt</string>
@@ -71,7 +71,7 @@
     <string name="bv_titulo">Welkom</string>
     <string name="bv_texto">Het startscherm, de klok, het weer, de wekker en de schermbeveiliging werken al. Zet hier de rest aan als je wilt (%1$s).</string>
     <string name="bv_comecar">Beginnen</string>
-    <string name="bv_comecar_det">Gaat naar het startscherm</string>
+    <string name="bv_comecar_det">De rest staat in Instellingen</string>
     <string name="bv_perm">Agenda, locatie en accounts aanzetten</string>
     <string name="bv_perm_det">Afspraken in de agenda, het weer voor je stad, de initiaal van het account op het profiel</string>
     <string name="bv_teclas">De toetsenservice aanzetten</string>
@@ -290,7 +290,7 @@
     <string name="som_rampa2">Wordt luider in 2 min</string>
     <!-- Velocidade.kt -->
     <string name="vel_resultado">Internet: %1$.0f Mbps (%2$.0f MB gedownload in %3$.1f s)</string>
-    <string name="vel_falhou">Test mislukt (geen internet of server onbereikbaar)</string>
+    <string name="vel_falhou">De snelheidstest is niet afgerond. Controleer het internet en probeer het opnieuw.</string>
     <!-- Rede.kt -->
     <!-- EscolherAppActivity.kt -->
     <string name="esc_atual">"  ·  huidig"</string>
@@ -301,20 +301,20 @@
     <string name="fd_por">zonsondergang %1$s</string>
     <!-- DnsActivity.kt -->
     <string name="dns_auto">Automatisch</string>
-    <string name="dns_auto_det">Gebruikt de DNS van de router en versleutelt als die dat accepteert (Android-standaard)</string>
+    <string name="dns_auto_det">Gebruikt de server van de router en beveiligt de verbinding als die dat toestaat (standaard van Android)</string>
     <string name="dns_desl">Uit</string>
-    <string name="dns_desl_det">Gewone DNS, zonder versleuteling</string>
+    <string name="dns_desl_det">Gewone server, zonder beveiliging</string>
     <string name="dns_publicos">Openbare servers</string>
     <string name="dns_meus">Mijn servers</string>
     <string name="dns_adicionar">+  Server toevoegen</string>
-    <string name="dns_adicionar_det">DNS-over-TLS-adres, zoals dns.example.com</string>
-    <string name="dns_sem_permissao">"Geen toestemming om de DNS te wijzigen. Op een computer: "</string>
+    <string name="dns_adicionar_det">Adres van een beveiligde server, zoals dns.voorbeeld.com</string>
+    <string name="dns_sem_permissao">Geen toestemming om de internetserver te wijzigen. Het webpaneel kan die nog niet geven: zet de geavanceerde toegang van Sofaly aan via Instellingen › Systeem › Geavanceerd.</string>
     <string name="dns_troque_antes">kies eerst een andere server voordat je deze verwijdert</string>
     <string name="dns_remover_q">%1$s verwijderen?</string>
     <string name="dns_remover">Verwijderen</string>
     <string name="dns_nome_opc">Naam (optioneel)</string>
     <string name="dns_endereco_ex">Adres, bijv. dns.example.com</string>
-    <string name="dns_adicionar_tit">DNS-server toevoegen</string>
+    <string name="dns_adicionar_tit">Internetserver toevoegen</string>
     <string name="dns_salvar_usar">Opslaan en gebruiken</string>
     <string name="dns_invalido">Ongeldig adres. Gebruik een naam zoals dns.example.com (Android accepteert geen IP-nummer).</string>
     <string name="dns_em_uso">In gebruik: %1$s</string>
@@ -345,26 +345,26 @@
     <string name="diag_sem_cripto">versleuteling NIET actief</string>
     <string name="diag_resolve">zoekt namen op (%1$d ms)</string>
     <string name="diag_nao_resolve">zoekt GEEN namen op</string>
-    <string name="diag_caiu">%1$s faalde eerder en ik ben teruggegaan naar automatisch</string>
+    <string name="diag_reserva">%1$s viel uit. In gebruik: %2$s, tot het terug is</string>
     <string name="diag_nenhum_app">geen app</string>
     <string name="diag_vpn_nada">geen VPN vastgezet of aan</string>
     <string name="diag_vpn_desc">%1$s vastgezet, maar NIET VERBONDEN (internet blijft werken zonder VPN)</string>
     <string name="diag_vpn_nao_validada">%1$s verbonden, maar Android heeft de tunnel niet gevalideerd</string>
     <string name="diag_vpn_ok">%1$s verbonden en werkt</string>
-    <string name="diag_sofaly_ok">api.sofaly.tv antwoordt: weer, podcasts, transcriptie en de rest werken</string>
-    <string name="diag_sofaly_sem">api.sofaly.tv antwoordde niet. Thuis blijft alles werken; weer, podcasts zoeken en plugins wachten</string>
-    <string name="diag_sofaly_desligado">api.sofaly.tv is gepauzeerd voor onderhoud. Thuis blijft alles werken</string>
-    <string name="diag_sofaly_falta">api.sofaly.tv antwoordt, maar dit deel ligt eruit: %1$s</string>
+    <string name="diag_sofaly_ok">Sofaly online antwoordt: weer, podcasts, transcriptie en de rest werken</string>
+    <string name="diag_sofaly_sem">Sofaly online antwoordde niet. Thuis blijft alles werken; weer, podcasts zoeken en plugins wachten</string>
+    <string name="diag_sofaly_desligado">Sofaly online is gepauzeerd voor onderhoud. Thuis blijft alles werken</string>
+    <string name="diag_sofaly_falta">Sofaly online antwoordt, maar dit deel ligt eruit: %1$s</string>
     <string name="diag_sofaly_clima">weer</string>
     <string name="diag_sofaly_podcasts">podcasts zoeken</string>
     <string name="diag_sofaly_ia">transcripties en samenvattingen</string>
     <string name="diag_sofaly_comunidade">andere huishoudens helpen</string>
     <string name="diag_sofaly_celular">telefoon buiten de deur</string>
     <string name="diag_r_sem_wifi">de tv heeft geen wifi</string>
-    <string name="diag_r_dns_fora">de DNS antwoordt niet: het internet lijkt plat te liggen</string>
+    <string name="diag_r_dns_fora">adressen opzoeken reageert niet: het internet lijkt uit te vallen</string>
     <string name="diag_r_net_fora">het internet komt niet door (router of provider)</string>
-    <string name="diag_r_dns">de DNS zoekt geen namen op: apps vinden hun servers niet</string>
-    <string name="diag_r_net">de DNS werkt, maar het internet antwoordt niet</string>
+    <string name="diag_r_dns">adressen opzoeken mislukt: apps vinden hun servers niet</string>
+    <string name="diag_r_net">adressen opzoeken werkt, maar het internet reageert niet</string>
     <string name="diag_r_vpn">netwerk ok; alleen de VPN ligt plat (apps werken zonder)</string>
     <string name="diag_r_atencao">netwerk werkt, met aandachtspunten hieronder</string>
     <string name="diag_r_ok">netwerk ok. Als een app stopte, zie hieronder wat er gebeurde</string>
@@ -392,7 +392,7 @@
     <string name="diag_apps">Apps (laatste 7 dagen)</string>
     <string name="diag_lendo">De app-geschiedenis lezen</string>
     <string name="diag_sem_perm">Geen toestemming om crashes van andere apps te lezen</string>
-    <string name="diag_sem_perm_det">De launcher geeft zichzelf READ_LOGS en DUMP via zijn eigen shell; wacht een paar minuten of herstart de tv</string>
+    <string name="diag_sem_perm_det">Sofaly geeft zichzelf via de geavanceerde toegang toestemming om de logboeken van de tv te lezen; wacht een paar minuten of herstart de tv</string>
     <string name="diag_nada">niets geregistreerd</string>
     <string name="diag_erros">Sofaly-fouten (door Sofaly zelf geregistreerd)</string>
     <string name="diag_sem_erros">Geen fouten geregistreerd</string>
@@ -405,22 +405,23 @@
     <string name="atu_nunca">nog niet gecontroleerd</string>
     <string name="atu_android9">vereist Android 9 of nieuwer</string>
     <string name="atu_ocupado">al bezig met controleren</string>
-    <string name="atu_erro">fout: %1$s %2$s</string>
+    <string name="atu_erro">Zoeken naar updates is niet gelukt: %1$s</string>
     <string name="atu_em_dia">bijgewerkt (geïnstalleerd %1$d, nieuwste %2$d)</string>
     <string name="atu_sem_tag">De laatste Release heeft geen versie in de tag</string>
-    <string name="atu_sem_apk">Release %1$d heeft geen APK of SHA-256</string>
+    <string name="atu_sem_apk">Release %1$d zonder app-bestand of controlecode</string>
     <string name="atu_sha">Release %1$d: SHA-256 klopt niet, niet geïnstalleerd</string>
-    <string name="atu_ilegivel">Release %1$d: onleesbare APK</string>
+    <string name="atu_ilegivel">Release %1$d: app-bestand onleesbaar</string>
     <string name="atu_pacote">Release %1$d: ander pakket (%2$s)</string>
-    <string name="atu_versao">Release %1$d: APK-versie (%2$d) komt niet overeen met de tag</string>
+    <string name="atu_versao">Release %1$d: bestandsversie (%2$d) komt niet overeen met de tag</string>
     <string name="atu_chave">GitHub heeft versie %1$d, maar die is ondertekend met een andere sleutel die deze tv niet accepteert: deze tv wordt via een pc bijgewerkt</string>
-    <string name="atu_migracao_disponivel">versie %1$d: klaar om deze tv naar de nieuwe app te verhuizen (tv.sofaly.launcher)</string>
+    <string name="atu_migracao_disponivel">versie %1$d: klaar om deze tv naar de nieuwe app te verhuizen</string>
     <string name="atu_migracao_instalando">de nieuwe app (%1$d) wordt geïnstalleerd; daarna neemt hij deze tv over met alle instellingen</string>
     <string name="atu_disponivel">versie %1$d klaar om te installeren (geïnstalleerd %2$d)</string>
     <string name="atu_trocou">de versie is veranderd sinds de laatste controle</string>
     <string name="atu_instalando">%1$d installeren (geïnstalleerd %2$d)</string>
     <string name="atu_ok">bijgewerkt</string>
-    <string name="atu_falhou">installatie mislukt (%1$d): %2$s</string>
+    <string name="atu_falhou">De update is niet geïnstalleerd (code %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">Versie %2$s kon %1$d keer niet worden geïnstalleerd, dus Sofaly wacht op een nieuwere.</string>
     <string name="atu_ruim">versie %1$d crashte op deze tv direct na de installatie: wordt niet opnieuw geïnstalleerd</string>
     <string name="atu_segurada">versie %1$d wordt tegengehouden (problemen op andere tv’s): ik wacht op de volgende</string>
     <string name="atu_sem_espaco">niet genoeg ruimte om %1$d te installeren: nodig %2$s vrij, beschikbaar %3$s</string>
@@ -700,6 +701,8 @@
     <string name="idioma_original">Origineel met ondertiteling</string>
     <string name="idioma_dublado">Nagesynchroniseerd</string>
     <string name="idioma_legendado">Ondertiteld</string>
+    <string name="player_canal_favorito">favoriet</string>
+    <string name="filmes_na_lista">op je kijklijst</string>
     <string name="idioma_dublado_curto">Nagesynchroniseerd</string>
     <string name="idioma_versao_legendada">Ondertitelde versie</string>
     <string name="idioma_versao_dublada">Nagesynchroniseerde versie</string>
@@ -710,7 +713,7 @@
     <string name="legenda_acertada">Ondertiteling afgestemd op de spraak · %1$s</string>
     <string name="legenda_pronta">Ondertiteling klaar</string>
     <string name="legenda_nenhuma">Geen ondertiteling in de taal van de tv voor deze video</string>
-    <string name="legenda_erro">Kon niet naar ondertiteling zoeken</string>
+    <string name="legenda_erro">Ondertitels zoeken is niet gelukt. Controleer het internet en probeer het opnieuw.</string>
     <string name="legenda_invalida">Het gedownloade bestand is geen ondertiteling</string>
     <string name="legenda_sem_conta">Voeg je OpenSubtitles-sleutel toe in Instellingen › Tv en films › Films en series</string>
     <string name="legenda_escolher">Ondertiteling voor \"%1$s\"</string>
@@ -810,12 +813,12 @@
     <string name="home_instalado_externo">%1$s staat nu op de externe opslag.</string>
     <string name="home_instalado_dispositivo">%1$s staat weer op dit apparaat.</string>
     <string name="home_instalar_lugar_falhou">Kon %1$s niet verplaatsen: %2$s</string>
-    <string name="home_instalar_lugar_sem_shell">de eigen shell van de tv is niet actief</string>
+    <string name="home_instalar_lugar_sem_shell">de geavanceerde toegang van de tv staat niet aan</string>
     <string name="home_instalar_lugar_sem_pendrive">geen usb-stick ingesteld als tv-opslag</string>
     <string name="st_titulo">Usb-stick en opslag</string>
     <string name="st_explica">Kies hoe de tv een usb-stick gebruikt. Weinig ruimte? Hij kan tv-opslag worden voor zware apps.</string>
     <string name="st_linha_det">Een usb-stick als tv-opslag gebruiken</string>
-    <string name="st_sem_shell">Vereist de eigen shell van de tv (Instellingen › Systeem › Geavanceerd).</string>
+    <string name="st_sem_shell">Heeft de geavanceerde toegang van de tv nodig (Instellingen › Systeem › Geavanceerd).</string>
     <string name="st_sem_pen">Geen usb-stick aangesloten.</string>
     <string name="st_tv_livre">Tv-opslag: %1$s vrij van %2$s</string>
     <string name="st_pen">Usb-stick · %1$s · %2$s</string>
@@ -849,6 +852,10 @@
     <string name="st_formatando">Formatteren… dit kan enkele minuten duren.</string>
     <string name="st_pronto">Klaar.</string>
     <string name="st_falhou">Het lukte niet: %1$s</string>
+    <string name="st_f_sem_espaco">niet genoeg vrije ruimte</string>
+    <string name="st_f_ilegivel">sommige mappen konden niet worden gelezen</string>
+    <string name="st_f_medir">de snelheid kon niet worden gemeten</string>
+    <string name="st_f_generico">onverwachte fout (details in het logboek)</string>
     <string name="st_depois">Kies nu welke apps naar de usb-stick gaan.</string>
     <string name="st_pin">Pincode van het paneel om de usb-stick te wijzigen</string>
     <string name="st_copiar_titulo">Eerst kopiëren wat erop staat? (%1$s)</string>
@@ -894,9 +901,9 @@
     <string name="ief_roteador_travado" formatted="true">De tv zit op wifi, maar router noch internet antwoordt%1$s: de router is misschien vastgelopen. De router uit- en weer aanzetten lost het meestal op.</string>
     <string name="ief_sem_internet" formatted="true">De wifi is in orde, maar het internet komt niet door%1$s; het ligt waarschijnlijk aan de provider of de router%2$s</string>
     <string name="ief_vpn_culpada" formatted="true">" (de VPN die aan staat kan ook de oorzaak zijn)."</string>
-    <string name="ief_dns" formatted="true">Het internet werkt, maar de DNS%1$s antwoordt niet%2$s: apps vinden hun servers niet. De DNS op Automatisch zetten lost het op.</string>
+    <string name="ief_dns" formatted="true">Het internet werkt, maar adressen opzoeken%1$s reageert niet%2$s: apps vinden hun servers niet. De internetserver op Automatisch zetten lost het op.</string>
     <string name="ief_entre_parenteses" formatted="true">" (%1$s)"</string>
-    <string name="ief_bloqueio" formatted="true">Het internet en de DNS antwoorden, maar de testpagina van Google %1$s: iets onderweg (VPN, DNS-blokkering of een netwerk dat om een login vraagt) blokkeert het.</string>
+    <string name="ief_bloqueio" formatted="true">Internet en adressen opzoeken reageren, maar de testpagina van Google %1$s: iets onderweg (VPN, adresblokkade of een netwerk dat om inloggen vraagt) blokkeert het.</string>
     <string name="ief_nao_abriu" formatted="true">ging niet open</string>
     <string name="ief_codigo_diferente" formatted="true">antwoordde anders (code %1$d)</string>
     <string name="ief_vpn_desligada" formatted="true">Het internet is in orde; alleen de VPN staat uit (apps werken zonder).%1$s</string>
@@ -906,11 +913,11 @@
     <string name="ief_lenta_roteador_igual" formatted="true">, en de router ziet hetzelfde: het ligt aan de provider</string>
     <string name="ief_lenta_http" formatted="true">de testpagina deed er %1$.1f s over om te openen</string>
     <string name="ief_queda_recente" formatted="true">Het internet is nu in orde; %1$s.</string>
-    <string name="ief_tudo_ok" formatted="true">Alles goed: wifi, internet en DNS antwoorden.%1$s%2$s</string>
+    <string name="ief_tudo_ok" formatted="true">Alles goed: wifi, internet en adressen opzoeken reageren.%1$s%2$s</string>
     <string name="ief_sem_quedas_24h" formatted="true">" Geen onderbrekingen in de laatste 24 u."</string>
     <string name="ief_sem_quedas_parcial" formatted="true">" Geen onderbrekingen geregistreerd (de tv mat maar een deel van de laatste 24 u)."</string>
     <string name="ief_roteador_avisa" formatted="true">" (De router meldt een internetprobleem, maar de tv surft normaal.)"</string>
-    <string name="ief_caiu_dns" formatted="true">DNS faalde</string>
+    <string name="ief_caiu_dns" formatted="true">adressen opzoeken is mislukt</string>
     <string name="ief_caiu_internet" formatted="true">het internet viel weg</string>
     <string name="ief_queda_sem_medir" formatted="true">%1$s %2$s (daarna stopte de tv met meten; het is niet te weten wanneer het terugkwam)</string>
     <string name="ief_quedas_n" formatted="true">; %1$d onderbrekingen in 24 u</string>
@@ -930,8 +937,8 @@
     <string name="ief_s_wifi_desconectado" formatted="true">Wifi: niet verbonden</string>
     <string name="ief_s_wifi_dbm" formatted="true">Wifi: %1$d dBm</string>
     <string name="ief_s_rede_conectada" formatted="true">netwerk: verbonden</string>
-    <string name="ief_s_internet" formatted="true">internet zonder DNS: %1$s</string>
-    <string name="ief_s_dns" formatted="true">DNS zonder cache: %1$s%2$s</string>
+    <string name="ief_s_internet" formatted="true">internet zonder adressen opzoeken: %1$s</string>
+    <string name="ief_s_dns" formatted="true">adressen opzoeken zonder cache: %1$s%2$s</string>
     <string name="ief_s_ms" formatted="true">%1$d ms</string>
     <string name="ief_s_falhou" formatted="true">mislukt</string>
     <string name="ief_s_pagina" formatted="true">testpagina: %1$s</string>

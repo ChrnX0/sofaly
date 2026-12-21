@@ -3,8 +3,8 @@
 <resources>
     <string name="pc_titulo">Määritä puhelimella</string>
     <string name="pc_linha_det">Suositeltu. Osoita puhelimen kameralla koodia ja viimeistele muutamassa lyhyessä vaiheessa: PIN, kieli, suora TV, kaupunki ja elokuvapalvelut.</string>
-    <string name="pc_instrucoes">Osoita puhelimen kameralla tämän vieressä olevaa koodia. Puhelin avaa lyhyen, vaihe vaiheelta etenevän määrityksen.\n\nPuhelimen on oltava kodin Wi-Fissä. Pidä tämä näyttö auki, kunnes luot PIN-koodin puhelimella (%1$s jäljellä).</string>
+    <string name="pc_instrucoes">Puhelimen on oltava kodin Wi-Fissä. Osoita puhelimen kameralla tämän vieressä olevaa koodia. Puhelin avaa lyhyen, vaihe vaiheelta etenevän määrityksen.\n\nPidä tämä näyttö auki, kunnes luot PIN-koodin puhelimella (%1$s jäljellä).</string>
     <string name="pc_entrou">Jatka puhelimella.</string>
-    <string name="pc_venceu">Koodi vanheni.\nPaina \"%1$s\" näyttääksesi uuden.</string>
+    <string name="pc_venceu">Koodi vanheni (se on voimassa 15 min).\nPaina \"%1$s\" näyttääksesi uuden.</string>
     <string name="pc_sem_rede">TV ei ole verkossa.\nYhdistä se kodin Wi-Fiin ja yritä uudelleen.</string>
 </resources>

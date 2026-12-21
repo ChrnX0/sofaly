@@ -66,16 +66,25 @@ object CastAgora {
             }
             when {
                 st is CastSession.State.Playing && !tocou -> { tocou = true; aviso(ctx.getString(R.string.cast_tocando, d.name)) }
-                st == CastSession.State.Ended || st == CastSession.State.Finished -> { c.voltar(); aviso(ctx.getString(R.string.cast_parou)) }
-                st is CastSession.State.Failed -> { c.voltar(); aviso(CastFlow.textoDaFalha(ctx, st, identidadeMudou, tocou, d.name)) }
+                st == CastSession.State.Ended || st == CastSession.State.Finished -> { voltouUmaVez(c); aviso(ctx.getString(R.string.cast_parou)) }
+                st is CastSession.State.Failed -> { voltouUmaVez(c); aviso(CastFlow.textoDaFalha(ctx, st, identidadeMudou, tocou, d.name)) }
             }
         } } catch (e: Exception) {
             // O envio nem saiu: o que tocava aqui já foi silenciado; volta e o painel recebe o erro (antes: sem resposta e rádio muda).
             android.util.Log.w("TvLauncher.Cast", "enviar: $e")
-            situacao = "falhou"; c.voltar(); aviso(ctx.getString(R.string.cast_falhou, d.name))
+            situacao = "falhou"; c.voltar(); enviado = null; aviso(ctx.getString(R.string.cast_falhou, d.name))
             return JSONObject().put("erro", "falhou").toString()
         }
         return JSONObject().put("ok", true).put("titulo", c.titulo).toString()
+    }
+
+    /**
+     * Fim ou falha já devolveram o que tocava aqui. Esquecer o candidato impede que "Parar" (painel) chame `voltar` outra vez e
+     * religue a rádio que a pessoa pausou depois disso (caça 10/12/2026).
+     */
+    private fun voltouUmaVez(c: Candidato) {
+        c.voltar()
+        if (enviado === c) enviado = null
     }
 
     fun parar(ctx: Context): String {

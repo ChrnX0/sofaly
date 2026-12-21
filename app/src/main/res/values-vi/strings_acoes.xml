@@ -32,8 +32,6 @@
     <string name="lbl_cenas">Cảnh</string>
     <string name="pr_cenas">Cảnh</string>
     <string name="cenas_titulo">Cảnh</string>
-    <string name="cenas_det">Tạo và sửa cảnh trong bảng điều khiển web › Nhà và tự động hóa › Cảnh.</string>
-    <string name="cenas_vazio">Chưa có cảnh nào. Tạo cảnh trong bảng điều khiển web › Nhà và tự động hóa › Cảnh.</string>
     <plurals name="cenas_acoes">
         <item quantity="one">%d hành động</item>
         <item quantity="other">%d hành động</item>

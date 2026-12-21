@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ajustes que eram só do painel e agora também se fazem na TV (14/12/2026). -->
+<resources>
+    <string name="tvc_casa_det">Adresa și tokenul Home Assistant</string>
+    <string name="tvc_endereco_dica">Adresă (ex. 192.168.1.10:8123)</string>
+    <string name="tvc_token_dica">Token de acces de lungă durată</string>
+    <string name="tvc_token_manter">Token (gol păstrează cel salvat)</string>
+    <string name="tvc_salvo">Salvat</string>
+    <string name="tvc_time_titulo">Echipa mea și mementouri</string>
+    <string name="tvc_time_dica">Cuvinte separate prin virgulă</string>
+    <string name="tvc_roteador_titulo">Router UniFi</string>
+    <string name="tvc_roteador_det">Adresa, cheia API și certificatul routerului UniFi</string>
+    <string name="tvc_un_endereco">Adresa routerului</string>
+    <string name="tvc_un_endereco_dica">IP-ul routerului, ca 192.168.1.1</string>
+    <string name="tvc_un_endereco_err">Folosește IP-ul routerului din rețeaua de acasă, ca 192.168.1.1</string>
+    <string name="tvc_un_chave">Cheie API</string>
+    <string name="tvc_un_chave_err">Nu pare o cheie API UniFi</string>
+    <string name="tvc_un_chave_vazia">Cheie API (gol o șterge pe cea salvată)</string>
+    <string name="tvc_un_falta_endereco">Setează mai întâi adresa routerului</string>
+    <string name="tvc_un_cert">Certificatul routerului</string>
+    <string name="tvc_un_cert_confirmar">Ai încredere în acest certificat?\n\nAmprentă: %1$s\nEmis pentru: %2$s\nValabil până la: %3$s</string>
+    <string name="tvc_un_cert_falha">Routerul de la %1$s nu răspunde</string>
+    <string name="tvc_un_confiar">Am încredere</string>
+    <string name="tvc_un_ligado">Folosește routerul</string>
+    <string name="tvc_un_aviso">Avertizează la dispozitive noi</string>
+    <string name="tvc_nao_definido">Nesetat</string>
+    <string name="tvc_confirmado">Confirmat</string>
+</resources>

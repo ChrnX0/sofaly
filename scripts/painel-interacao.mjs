@@ -48,7 +48,8 @@ const RICO = {
   '/api/tvs': { tvs: [{ id: 't1', nome: 'TV do quarto', url: 'http://192.0.2.9:8080' }] },
   '/api/papeis': { convites: [{ id: 'c1', papel: 'convidado', criado: 1700000000000, vence: 1900000000000 }] },
 };
-const modo = { pin: 'ok', sessao: true, resp: 'normal', rico: false };   // resp: normal | vazio ({}) | nulo (null) | e500 | lento (6 s)   // pin: ok | pedir | errado
+const modo = { pin: 'ok', sessao: true, resp: 'normal', rico: false };   // resp: normal | vazio ({}) | nulo (null) | e500 | lento (6 s) | trava (corpo pela metade, nunca termina)
+const abertos = {};   // modo trava: pedidos ainda pendurados, por caminho   // pin: ok | pedir | errado
 const chamadas = [];
 const servidor = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://x');
@@ -65,6 +66,11 @@ const servidor = http.createServer((req, res) => {
       if (modo.resp === 'e500' && url.pathname !== '/api/estado') return json(500, { erro: 'falha interna' });
       if (modo.resp === 'vazio' && url.pathname !== '/api/estado') return json(200, {});
       if (modo.resp === 'nulo' && url.pathname !== '/api/estado') { res.writeHead(200, { 'Content-Type': 'application/json' }); res.end('null'); return; }
+      if (modo.resp === 'trava' && url.pathname !== '/api/estado') {   // manda o cabeçalho e para no meio do corpo, sem fechar
+        abertos[url.pathname] = (abertos[url.pathname] || 0) + 1;
+        res.on('close', () => { abertos[url.pathname]--; });
+        res.writeHead(200, { 'Content-Type': 'application/json' }); res.write('{"x":'); return;
+      }
       if (modo.resp === 'lento' && url.pathname !== '/api/estado') return void setTimeout(() => json(200, (modo.rico && RICO[url.pathname]) || RESP[url.pathname] || {}), 6000);
       json(200, (modo.rico && RICO[url.pathname]) || RESP[url.pathname] || {});
     });
@@ -254,6 +260,35 @@ for (const [rotulo, clip] of [['sem clipboard nem execCommand', 'falha'], ['com 
     for (const m of problemas) console.log(`  [${resp}]`, m);
     ok(problemas.length === 0, `6: TV com resposta ${resp}: ${problemas.length} problema(s) em ${paginas.length} páginas`);
   }
+}
+
+// ---- 6b. TV que manda o cabeçalho e trava no meio do corpo (09/12/2026) ----
+// O prazo do chamar() parava no cabeçalho: a barra de carregando girava para sempre. E os pedidos de fundo sem prazo
+// (poderes a cada 3 s) se empilhavam, um por rodada, todos abertos.
+{
+  modo.resp = 'normal'; modo.pin = 'ok'; modo.sessao = true;
+  const { ctx, p, erros } = await nova();
+  await p.goto(BASE); await p.waitForTimeout(600);
+  modo.resp = 'trava';
+  const r = await p.evaluate(async () => {
+    const t0 = Date.now();
+    try { await chamar('GET', '/api/trava-teste'); return { ok: true, ms: Date.now() - t0 }; }
+    catch (e) { return { ok: false, msg: e.message, ms: Date.now() - t0 }; }
+  });
+  ok(!r.ok && r.msg === 'pedido demorou demais' && r.ms < 10000, `6b: chamar() com o corpo travado desiste em ${r.ms} ms com "${r.msg}"`);
+  // Poderes a cada 3 s com a TV travada: o prazo de 2,5 s fecha cada pedido antes do próximo.
+  await p.evaluate(() => vigiarPoderes());
+  await p.waitForTimeout(10000);
+  const pendurados = abertos['/api/primeira/poderes'] || 0;
+  await p.evaluate(() => pararPoderes());
+  ok(pendurados <= 1, `6b: pedidos de poderes pendurados depois de 10 s com a TV travada: ${pendurados} (sem prazo: um a cada 3 s)`);
+  modo.resp = 'normal';
+  await p.waitForTimeout(9000);   // o que a aba pediu durante a trava também tem de desistir
+  const barra = await p.evaluate(() => document.body.classList.contains('ocupado'));
+  ok(!barra, '6b: a barra de carregando apaga depois que a TV trava');
+  const graves = erros.filter((e) => !/Failed to load resource/.test(e));
+  ok(graves.length === 0, `6b: sem erro de script com a TV travada${graves.length ? ': ' + graves[0].slice(0, 110) : ''}`);
+  await ctx.close();
 }
 
 // ---- 7. o mesmo, mas DEPOIS de abrir os blocos e clicar nos botões: carregamentos que só começam num clique ou numa janela ----

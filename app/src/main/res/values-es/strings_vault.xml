@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vlt_titulo">Caja fuerte en la nube</string>
+    <string name="vlt_explica">Una copia cifrada de los ajustes de esta TV, guardada 90 días. Desactivada por defecto. Solo sale de la TV el archivo ya cifrado; la contraseña nunca sale.</string>
+    <string name="vlt_ligado">activada</string>
+    <string name="vlt_desligado">desactivada</string>
+    <string name="vlt_enviar">Enviar una copia ahora</string>
+    <string name="vlt_restaurar">Restaurar desde la nube</string>
+    <string name="vlt_apagar">Borrar la copia de la nube</string>
+    <string name="vlt_copia">Copia en la nube</string>
+    <string name="vlt_copia_nenhuma">ninguna</string>
+    <string name="vlt_copia_tem">%1$d KB · %2$s</string>
+    <string name="vlt_ligue_antes">Activa primero la caja fuerte en la nube.</string>
+    <string name="vlt_enviado">Copia enviada a la nube.</string>
+    <string name="vlt_vazio">No hay copia en la nube.</string>
+    <string name="vlt_apagar_pergunta">¿Borrar la copia guardada en la nube? Esta TV no cambia.</string>
+    <string name="vlt_apagado">Copia de la nube borrada.</string>
+    <string name="vlt_apagar_ok">Borrar</string>
+    <string name="vlt_erro_grande">La copia supera 1 MB, el límite de la nube.</string>
+    <string name="vlt_erro_limite">Límite diario alcanzado. Inténtalo mañana.</string>
+    <string name="vlt_erro_indisp">La caja fuerte en la nube no está disponible ahora.</string>
+    <string name="vlt_erro_rede">Sin conexión con el servidor de Sofaly.</string>
+    <string name="vlt_erro_recusado">El servidor rechazó la petición.</string>
+</resources>

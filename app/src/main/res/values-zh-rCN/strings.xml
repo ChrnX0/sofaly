@@ -6,7 +6,7 @@
     <string name="cfg_vpn_desconectada">已断开</string>
     <string name="cfg_titulo">设置</string>
     <string name="cfg_diag">诊断电视</string>
-    <string name="cfg_diag_det">一次查看网络、DNS、VPN 以及应用停止的原因</string>
+    <string name="cfg_diag_det">网络、VPN，以及应用为何停止——一次看全</string>
     <string name="cfg_tema_det">切换到下一种外观</string>
     <string name="cfg_nunca">从不</string>
     <string name="cfg_min">%1$d 分钟</string>
@@ -22,28 +22,28 @@
     <string name="cfg_instalando">正在下载并校验…</string>
     <string name="cfg_sec_rede">网络</string>
     <string name="cfg_dns">私人 DNS</string>
-    <string name="cfg_dns_caiu">" · %1$s 未响应，已切回自动"</string>
+    <string name="cfg_dns_reserva">" · %1$s 无响应。正在使用：%2$s，直到它恢复"</string>
     <string name="cfg_velocidade">测试网速</string>
     <string name="cfg_velocidade_det">下载 25 MB 并测量</string>
     <string name="cfg_testando">测试中…</string>
     <string name="cfg_nao_mudou_do">无法更改（设备所有者未启用？）</string>
     <string name="cfg_sec_ligado">已开启的功能 — %1$s</string>
     <string name="cfg_ligado">开</string>
-    <string name="cfg_so_pc">" · 仅能用电脑（adb）"</string>
+    <string name="cfg_so_pc">" · 仅能用电脑"</string>
     <string name="cfg_perm_fixas">已授予固定权限</string>
-    <string name="cfg_shell_estado">自有 Shell</string>
-    <string name="cfg_shell_pareado">已配对：启动器会通过无线调试自动重新连接</string>
+    <string name="cfg_shell_estado">高级访问</string>
+    <string name="cfg_shell_pareado">已配对：Sofaly 会通过无线调试自动重新连接</string>
     <string name="cfg_shell_nunca">尚未配对：请使用下方的“无需电脑配对”</string>
-    <string name="cfg_sec_shizuku">启动器 Shell（Wi-Fi ADB）</string>
+    <string name="cfg_sec_shizuku">Sofaly 高级访问（Wi-Fi ADB）</string>
     <string name="cfg_parear">无需电脑配对</string>
-    <string name="cfg_parear_det">打开 Android 配对界面，并在上方显示启动器的数字键盘</string>
-    <string name="cfg_acess_off">启动器的无障碍服务已关闭</string>
+    <string name="cfg_parear_det">打开 Android 配对界面，并在上方显示 Sofaly 的数字键盘</string>
+    <string name="cfg_acess_off">Sofaly的无障碍服务已关闭</string>
     <string name="cfg_versao">Sofaly 版本</string>
     <string name="cfg_desconhecida">未知</string>
     <string name="cfg_depuracao">无线调试</string>
-    <string name="cfg_depuracao_on">由启动器保持开启</string>
+    <string name="cfg_depuracao_on">由 Sofaly 保持开启</string>
     <string name="cfg_depuracao_android">保持 Android 的设置</string>
-    <string name="cfg_chave">自有 Shell 密钥</string>
+    <string name="cfg_chave">高级访问密钥</string>
     <string name="cfg_calculando">计算中…</string>
     <string name="cfg_erro">错误：%1$s</string>
     <string name="cfg_licencas">许可和致谢</string>
@@ -60,7 +60,7 @@
     <string name="rec_sobre">悬浮窗</string>
     <string name="rec_sobre_sem">没有它：便签和无需电脑的配对不会显示在应用上方</string>
     <string name="rec_seguras">安全设置</string>
-    <string name="rec_seguras_sem">没有它：无法更改 DNS，也无法自动重启按键服务和无线调试（只能用电脑或启动器 Shell）</string>
+    <string name="rec_seguras_sem">没有它：无法更改互联网服务器，按键服务和无线调试也不会自动重启（只能借助电脑或 Sofaly 高级权限）</string>
     <string name="rec_teclas">按键服务</string>
     <string name="rec_teclas_sem">没有它：按主屏幕键可能打开 Google 启动器，Netflix/YouTube 按键也不会被重新分配</string>
     <string name="rec_tudo">一切齐全</string>
@@ -68,7 +68,7 @@
     <string name="bv_titulo">欢迎</string>
     <string name="bv_texto">主屏幕、时钟、天气、闹钟和屏幕保护程序已经可以使用。如需其他功能，可在此开启（%1$s）。</string>
     <string name="bv_comecar">开始</string>
-    <string name="bv_comecar_det">前往主屏幕</string>
+    <string name="bv_comecar_det">其余的都在设置里</string>
     <string name="bv_perm">开启日历、位置和账号</string>
     <string name="bv_perm_det">日历日程、你所在城市的天气、个人资料上的账号首字母</string>
     <string name="bv_teclas">开启按键服务</string>
@@ -242,26 +242,26 @@
     <string name="som_rampa1">1.5 分钟内渐强</string>
     <string name="som_rampa2">2 分钟内渐强</string>
     <string name="vel_resultado">网速：%1$.0f Mbps（%3$.1f 秒下载 %2$.0f MB）</string>
-    <string name="vel_falhou">测试失败（无网络或服务器中断）</string>
+    <string name="vel_falhou">速度测试未完成。请检查网络后重试。</string>
     <string name="esc_atual">"  ·  当前"</string>
     <string name="esc_botao">%1$s 按钮打开：</string>
     <string name="fd_nascer">日出 %1$s</string>
     <string name="fd_por">日落 %1$s</string>
     <string name="dns_auto">自动</string>
-    <string name="dns_auto_det">使用路由器 DNS，支持时加密（Android 默认）</string>
+    <string name="dns_auto_det">使用路由器的服务器，并在路由器支持时保护连接（Android 默认）</string>
     <string name="dns_desl">关</string>
-    <string name="dns_desl_det">普通 DNS，不加密</string>
+    <string name="dns_desl_det">普通服务器，无保护</string>
     <string name="dns_publicos">公共服务器</string>
     <string name="dns_meus">我的服务器</string>
     <string name="dns_adicionar">+  添加服务器</string>
-    <string name="dns_adicionar_det">DNS-over-TLS 地址，例如 dns.example.com</string>
-    <string name="dns_sem_permissao">"没有更改 DNS 的权限。在电脑上执行："</string>
+    <string name="dns_adicionar_det">受保护服务器的地址，例如 dns.example.com</string>
+    <string name="dns_sem_permissao">没有更改互联网服务器的权限。网页面板暂时无法授予此权限：请在 设置 › 系统 › 高级 中开启 Sofaly 高级权限。</string>
     <string name="dns_troque_antes">删除此服务器前请先切换到其他服务器</string>
     <string name="dns_remover_q">删除 %1$s？</string>
     <string name="dns_remover">删除</string>
     <string name="dns_nome_opc">名称（可选）</string>
     <string name="dns_endereco_ex">地址，例如 dns.example.com</string>
-    <string name="dns_adicionar_tit">添加 DNS 服务器</string>
+    <string name="dns_adicionar_tit">添加互联网服务器</string>
     <string name="dns_salvar_usar">保存并使用</string>
     <string name="dns_invalido">地址无效。请使用类似 dns.example.com 的名称（Android 不接受 IP 地址）。</string>
     <string name="dns_em_uso">正在使用：%1$s</string>
@@ -290,26 +290,26 @@
     <string name="diag_sem_cripto">加密未启用</string>
     <string name="diag_resolve">可以解析域名（%1$d 毫秒）</string>
     <string name="diag_nao_resolve">无法解析域名</string>
-    <string name="diag_caiu">%1$s 之前出现故障，已切回自动</string>
+    <string name="diag_reserva">%1$s 出现故障。正在使用：%2$s，直到它恢复</string>
     <string name="diag_nenhum_app">无应用</string>
     <string name="diag_vpn_nada">没有已固定或开启的 VPN</string>
     <string name="diag_vpn_desc">已固定 %1$s，但已断开（没有 VPN 也能上网）</string>
     <string name="diag_vpn_nao_validada">%1$s 已连接，但 Android 未验证隧道</string>
     <string name="diag_vpn_ok">%1$s 已连接且工作正常</string>
-    <string name="diag_sofaly_ok">api.sofaly.tv 正常响应:天气、播客、转写等都在运行</string>
-    <string name="diag_sofaly_sem">api.sofaly.tv 没有响应。家里的功能照常使用;天气、播客搜索和插件暂时等待</string>
-    <string name="diag_sofaly_desligado">api.sofaly.tv 正在维护,暂停中。家里的功能照常使用</string>
-    <string name="diag_sofaly_falta">api.sofaly.tv 有响应,但这部分出故障了:%1$s</string>
+    <string name="diag_sofaly_ok">Sofaly online 正常响应:天气、播客、转写等都在运行</string>
+    <string name="diag_sofaly_sem">Sofaly online 没有响应。家里的功能照常使用;天气、播客搜索和插件暂时等待</string>
+    <string name="diag_sofaly_desligado">Sofaly online 正在维护,暂停中。家里的功能照常使用</string>
+    <string name="diag_sofaly_falta">Sofaly online 有响应,但这部分出故障了:%1$s</string>
     <string name="diag_sofaly_clima">天气</string>
     <string name="diag_sofaly_podcasts">播客搜索</string>
     <string name="diag_sofaly_ia">转写和摘要</string>
     <string name="diag_sofaly_comunidade">帮助其他家庭</string>
     <string name="diag_sofaly_celular">离家时的手机</string>
     <string name="diag_r_sem_wifi">电视没有 Wi-Fi</string>
-    <string name="diag_r_dns_fora">DNS 无响应：互联网似乎中断了</string>
+    <string name="diag_r_dns_fora">地址查询没有响应：网络似乎断了</string>
     <string name="diag_r_net_fora">无法连通互联网（路由器或运营商问题）</string>
-    <string name="diag_r_dns">DNS 无法解析域名：应用找不到它们的服务器</string>
-    <string name="diag_r_net">DNS 正常，但互联网无响应</string>
+    <string name="diag_r_dns">地址查询失败：应用找不到自己的服务器</string>
+    <string name="diag_r_net">地址查询正常，但网络没有响应</string>
     <string name="diag_r_vpn">网络正常；只是 VPN 中断（应用不依赖它也能运行）</string>
     <string name="diag_r_atencao">网络正常，但下方有需要注意的地方</string>
     <string name="diag_r_ok">网络正常。如果某个应用停止了，请在下方查看原因</string>
@@ -336,7 +336,7 @@
     <string name="diag_apps">应用（最近 7 天）</string>
     <string name="diag_lendo">正在读取应用历史</string>
     <string name="diag_sem_perm">没有读取其他应用崩溃记录的权限</string>
-    <string name="diag_sem_perm_det">启动器会通过自有 Shell 为自己授予 READ_LOGS 和 DUMP；请等待几分钟或重启电视</string>
+    <string name="diag_sem_perm_det">Sofaly 通过高级访问授予自己读取电视日志的权限；请等几分钟或重启电视</string>
     <string name="diag_nada">无记录</string>
     <string name="diag_erros">Sofaly 错误（由 Sofaly 记录）</string>
     <string name="diag_sem_erros">没有记录的错误</string>
@@ -348,20 +348,21 @@
     <string name="atu_nunca">尚未检查</string>
     <string name="atu_android9">需要 Android 9 或更高版本</string>
     <string name="atu_ocupado">正在检查</string>
-    <string name="atu_erro">错误：%1$s %2$s</string>
+    <string name="atu_erro">无法检查更新：%1$s</string>
     <string name="atu_em_dia">已是最新（已安装 %1$d，最新 %2$d）</string>
     <string name="atu_sem_tag">最新发布的标签中没有版本号</string>
-    <string name="atu_sem_apk">发布 %1$d 没有 APK 或 SHA-256</string>
+    <string name="atu_sem_apk">Release %1$d 缺少应用文件或校验码</string>
     <string name="atu_sha">发布 %1$d：SHA-256 不匹配，未安装</string>
-    <string name="atu_ilegivel">发布 %1$d：APK 无法读取</string>
+    <string name="atu_ilegivel">Release %1$d：应用文件无法读取</string>
     <string name="atu_pacote">发布 %1$d：软件包不同（%2$s）</string>
-    <string name="atu_versao">发布 %1$d：APK 版本（%2$d）与标签不符</string>
+    <string name="atu_versao">Release %1$d：文件版本（%2$d）与标签不符</string>
     <string name="atu_chave">GitHub 上有版本 %1$d，但它使用了此电视不接受的其他密钥签名：此电视需通过电脑更新</string>
     <string name="atu_disponivel">版本 %1$d 可以安装（已安装 %2$d）</string>
     <string name="atu_trocou">自上次检查后版本已变化</string>
     <string name="atu_instalando">正在安装 %1$d（已安装 %2$d）</string>
     <string name="atu_ok">已更新</string>
-    <string name="atu_falhou">安装失败（%1$d）：%2$s</string>
+    <string name="atu_falhou">更新未安装（代码 %1$d）：%2$s</string>
+    <string name="atu_falhou_vezes">版本 %2$s 安装失败 %1$d 次，因此 Sofaly 将等待更新的版本。</string>
     <string name="atu_ruim">版本 %1$d 安装后立即在此电视上崩溃：不会再次安装</string>
     <string name="atu_segurada">版本 %1$d 已暂缓(在其他电视上出了问题):等待下一个版本</string>
     <string name="atu_sem_espaco">空间不足,无法安装 %1$d:需要 %2$s 可用空间,当前 %3$s</string>
@@ -624,6 +625,8 @@
     <string name="idioma_original">原声带字幕</string>
     <string name="idioma_dublado">配音</string>
     <string name="idioma_legendado">字幕</string>
+    <string name="player_canal_favorito">收藏</string>
+    <string name="filmes_na_lista">在你的待看清单中</string>
     <string name="idioma_dublado_curto">配音</string>
     <string name="idioma_versao_legendada">字幕版</string>
     <string name="idioma_versao_dublada">配音版</string>
@@ -633,7 +636,7 @@
     <string name="legenda_acertada">字幕已按语音对齐 · %1$s</string>
     <string name="legenda_pronta">字幕已就绪</string>
     <string name="legenda_nenhuma">此视频没有电视语言的字幕</string>
-    <string name="legenda_erro">无法搜索字幕</string>
+    <string name="legenda_erro">无法搜索字幕。请检查网络后重试。</string>
     <string name="legenda_invalida">下载的文件不是字幕</string>
     <string name="legenda_sem_conta">请在 设置 › 电视和电影 › 电影和剧集 中添加你的 OpenSubtitles 密钥</string>
     <string name="legenda_escolher">“%1$s”的字幕</string>
@@ -768,12 +771,12 @@
     <string name="home_instalado_externo">%1$s 已在外部存储上。</string>
     <string name="home_instalado_dispositivo">%1$s 已回到本机。</string>
     <string name="home_instalar_lugar_falhou">无法移动 %1$s：%2$s</string>
-    <string name="home_instalar_lugar_sem_shell">电视自带的 shell 未启用</string>
+    <string name="home_instalar_lugar_sem_shell">电视的高级访问未开启</string>
     <string name="home_instalar_lugar_sem_pendrive">没有设为电视存储的 U 盘</string>
     <string name="st_titulo">U 盘和存储</string>
     <string name="st_explica">选择电视如何使用 U 盘。空间不够？它可以变成电视存储，放大型应用。</string>
     <string name="st_linha_det">把 U 盘用作电视存储</string>
-    <string name="st_sem_shell">需要电视自带的 shell（设置 › 系统 › 高级）。</string>
+    <string name="st_sem_shell">需要电视的高级访问（设置 › 系统 › 高级）。</string>
     <string name="st_sem_pen">没有插入 U 盘。</string>
     <string name="st_tv_livre">电视存储：%2$s 中剩余 %1$s</string>
     <string name="st_pen">U 盘 · %1$s · %2$s</string>
@@ -807,6 +810,10 @@
     <string name="st_formatando">正在格式化… 可能需要几分钟。</string>
     <string name="st_pronto">完成。</string>
     <string name="st_falhou">没有成功：%1$s</string>
+    <string name="st_f_sem_espaco">可用空间不足</string>
+    <string name="st_f_ilegivel">有些文件夹无法读取</string>
+    <string name="st_f_medir">无法测量速度</string>
+    <string name="st_f_generico">出现意外错误（详情见日志）</string>
     <string name="st_depois">现在选择要移到 U 盘的应用。</string>
     <string name="st_pin">修改 U 盘需要面板 PIN</string>
     <string name="st_copiar_titulo">先复制上面的内容吗？（%1$s）</string>
@@ -850,7 +857,7 @@
     <string name="ver_nao">否</string>
     <string name="ver_respondido_sim">已回答“是”</string>
     <string name="ver_respondido_nao">已回答“否”</string>
-    <string name="atu_migracao_disponivel">版本 %1$d：可以将这台电视迁移到新应用 (tv.sofaly.launcher)</string>
+    <string name="atu_migracao_disponivel">版本 %1$d：可以将这台电视迁移到新应用</string>
     <string name="atu_migracao_instalando">正在安装新应用 (%1$d)；之后它将带着所有设置接管这台电视</string>
     <string name="dns_nota_familia">家庭，拦截成人网站</string>
     <string name="dns_nota_malware">拦截恶意软件</string>
@@ -867,9 +874,9 @@
     <string name="ief_roteador_travado" formatted="true">电视在 Wi-Fi 上，但路由器和网络都没有响应%1$s：路由器可能死机了。关掉再打开路由器通常就能解决。</string>
     <string name="ief_sem_internet" formatted="true">Wi-Fi 正常，但网络进不来%1$s；可能是运营商或路由器的问题%2$s</string>
     <string name="ief_vpn_culpada" formatted="true">（开着的 VPN 也可能是原因）。</string>
-    <string name="ief_dns" formatted="true">网络能通，但 DNS%1$s 没有响应%2$s：应用找不到服务器。把 DNS 改为自动即可解决。</string>
+    <string name="ief_dns" formatted="true">网络正常，但地址查询%1$s没有响应%2$s：应用找不到自己的服务器。把互联网服务器改为“自动”即可解决。</string>
     <string name="ief_entre_parenteses" formatted="true">（%1$s）</string>
-    <string name="ief_bloqueio" formatted="true">网络和 DNS 都有响应，但 Google 测试页%1$s：路上有东西（VPN、DNS 拦截或要求登录的网络）在拦截。</string>
+    <string name="ief_bloqueio" formatted="true">网络和地址查询都有响应，但 Google 测试页面%1$s：路上有东西（VPN、地址拦截或要求登录的网络）在阻挡。</string>
     <string name="ief_nao_abriu" formatted="true">打不开</string>
     <string name="ief_codigo_diferente" formatted="true">返回了不同的结果（代码 %1$d）</string>
     <string name="ief_vpn_desligada" formatted="true">网络正常；只是 VPN 关了（应用不需要它也能用）。%1$s</string>
@@ -879,11 +886,11 @@
     <string name="ief_lenta_roteador_igual" formatted="true">，路由器也一样：是运营商的问题</string>
     <string name="ief_lenta_http" formatted="true">测试页用了 %1$.1f 秒才打开</string>
     <string name="ief_queda_recente" formatted="true">网络现在正常；%1$s。</string>
-    <string name="ief_tudo_ok" formatted="true">一切正常：Wi-Fi、网络和 DNS 都有响应。%1$s%2$s</string>
+    <string name="ief_tudo_ok" formatted="true">一切正常：Wi-Fi、网络和地址查询都有响应。%1$s%2$s</string>
     <string name="ief_sem_quedas_24h" formatted="true">过去 24 小时没有断网。</string>
     <string name="ief_sem_quedas_parcial" formatted="true">没有记录到断网（电视只测量了过去 24 小时中的一部分）。</string>
     <string name="ief_roteador_avisa" formatted="true">（路由器报告网络有问题，但电视上网正常。）</string>
-    <string name="ief_caiu_dns" formatted="true">DNS 出错</string>
+    <string name="ief_caiu_dns" formatted="true">地址查询失败</string>
     <string name="ief_caiu_internet" formatted="true">网络断了</string>
     <string name="ief_queda_sem_medir" formatted="true">%2$s%1$s（之后电视停止测量；不知道何时恢复）</string>
     <string name="ief_quedas_n" formatted="true">；24 小时内断网 %1$d 次</string>
@@ -903,8 +910,8 @@
     <string name="ief_s_wifi_desconectado" formatted="true">Wi-Fi：未连接</string>
     <string name="ief_s_wifi_dbm" formatted="true">Wi-Fi：%1$d dBm</string>
     <string name="ief_s_rede_conectada" formatted="true">网络：已连接</string>
-    <string name="ief_s_internet" formatted="true">不经 DNS 的网络：%1$s</string>
-    <string name="ief_s_dns" formatted="true">无缓存 DNS：%1$s%2$s</string>
+    <string name="ief_s_internet" formatted="true">没有地址查询的网络：%1$s</string>
+    <string name="ief_s_dns" formatted="true">没有缓存的地址查询：%1$s%2$s</string>
     <string name="ief_s_ms" formatted="true">%1$d 毫秒</string>
     <string name="ief_s_falhou" formatted="true">失败</string>
     <string name="ief_s_pagina" formatted="true">测试页：%1$s</string>

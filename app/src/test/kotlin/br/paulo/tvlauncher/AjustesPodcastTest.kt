@@ -36,4 +36,12 @@ class AjustesPodcastTest {
         assertFalse(AjustesPodcast.noFim(50_000, 90_000, 45))   // curto demais
         assertFalse(AjustesPodcast.noFim(3_599_000, 0, 45))     // sem duração
     }
+
+    @Test fun velocidadeNulaNaoPerdeOResto() {
+        val a = AjustesPodcast.deJson("""{"v":null,"voz":true,"ab":30,"fim":20}""")!!
+        assertNull(a.velocidade); assertEquals(true, a.vozClara); assertEquals(30, a.aberturaS); assertEquals(20, a.fimS)
+        val b = AjustesPodcast.deJson("""{"v":1.5,"voz":null,"sil":null,"ab":10}""")!!
+        assertEquals(1.5f, b.velocidade); assertNull(b.vozClara); assertNull(b.pularSilencio); assertEquals(10, b.aberturaS)
+        assertNull(AjustesPodcast.deJson("""{"v":null,"voz":null}"""))   // nada sobrou: sem ajuste próprio
+    }
 }

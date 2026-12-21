@@ -168,4 +168,56 @@ class PainelReceberDoCelularTest {
         val f = envia("jogo.rom", bytes(50))
         assertTrue(f.exists())
     }
+
+    @Test fun tamanhoNegativoDa400SemLerFluxo() {
+        var leu = false
+        val corpo = object : InputStream() {
+            override fun read(): Int { leu = true; return -1 }
+            override fun read(b: ByteArray, off: Int, len: Int): Int { leu = true; return -1 }
+        }
+        assertEquals(400, codigo { envia("neg.bin", bytes(10), declarado = -1, corpo = corpo) })
+        assertFalse(leu)
+        assertFalse(File(raiz, "Download/neg.bin").exists())
+        assertTrue(lixo().isEmpty())
+    }
+
+    @Test fun fluxoMaiorQueDeclaradoParaAntesDeDrenar() {
+        var lidos = 0
+        val grande = object : InputStream() {
+            override fun read(): Int = throw UnsupportedOperationException()
+            override fun read(b: ByteArray, off: Int, len: Int): Int {
+                if (lidos >= 2 * 1024 * 1024) return -1
+                val chunk = minOf(len, 64 * 1024)
+                lidos += chunk
+                if (lidos > 256 * 1024) throw AssertionError("leu demais: $lidos")
+                java.util.Arrays.fill(b, off, off + chunk, 1.toByte())
+                return chunk
+            }
+        }
+        try {
+            envia("grande.bin", ByteArray(0), declarado = 100, corpo = grande)
+            org.junit.Assert.fail("devia falhar")
+        } catch (_: IOException) {}
+        assertFalse(File(raiz, "Download/grande.bin").exists())
+        assertTrue(lixo().isEmpty())
+    }
+
+    @Test fun substituirNaoApagaPastaCriadaDuranteOEnvio() {
+        val d = bytes(50)
+        var enviado = 0
+        val corrida = object : InputStream() {
+            override fun read(): Int = throw UnsupportedOperationException()
+            override fun read(b: ByteArray, off: Int, len: Int): Int {
+                if (enviado == 0) File(raiz, "Download/corrida").mkdir()
+                if (enviado >= d.size) return -1
+                val n = minOf(len, d.size - enviado)
+                System.arraycopy(d, enviado, b, off, n)
+                enviado += n
+                return n
+            }
+        }
+        assertEquals(409, codigo { envia("corrida", d, substituir = true, corpo = corrida) })
+        assertTrue(File(raiz, "Download/corrida").isDirectory)
+        assertTrue(lixo().isEmpty())
+    }
 }

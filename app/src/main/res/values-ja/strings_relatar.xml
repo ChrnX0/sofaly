@@ -2,7 +2,6 @@
 <!-- Relatar um problema pelo celular (degrau 3, RelatarProblema.kt). -->
 <resources>
     <string name="rel_titulo">問題を報告</string>
-    <string name="rel_linha_det">起きたことを書いて、Sofaly に非公開で送ります</string>
     <string name="rel_texto">起きたことを書いて送信してください（キーボードのマイクも使えます）。内容は Sofaly だけに届き、公開ページには載りません。名前、アカウント、ネットワーク、地域は送られません。</string>
     <string name="rel_vai_junto">一緒に送られる内容</string>
     <string name="rel_l_oque">起きたこと</string>

@@ -1,7 +1,6 @@
 package br.paulo.tvlauncher
 
 import br.paulo.tvlauncher.network.CasaHA
-import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -36,32 +35,11 @@ class CasaTelaTest {
         assertNull(CasaHA.inverso("script", "off"))
     }
 
-    @Test fun brilhoEmPassosDeDez() {
-        assertEquals(60, CasaHA.proximoBrilho(55, +1))
-        assertEquals(50, CasaHA.proximoBrilho(55, -1))
-        assertEquals(70, CasaHA.proximoBrilho(60, +1))
-        assertEquals(50, CasaHA.proximoBrilho(60, -1))
-        assertEquals(10, CasaHA.proximoBrilho(null, +1))   // apagada: ◀ ▶ acende em 10 %
-        assertEquals(0, CasaHA.proximoBrilho(10, -1))      // 10 % e ◀: apaga
-        assertEquals(100, CasaHA.proximoBrilho(100, +1))
-        assertEquals(0, CasaHA.proximoBrilho(null, -1))
-    }
+    // Passos de brilho, tons e "regulável" (puras) estão no HomeAssistantLightTest (:core, G 10/12/2026).
 
-    @Test fun brilhoDoHomeAssistant() {
-        assertEquals(100, CasaHA.brilhoPct(JSONObject().put("brightness", 255)))
-        assertEquals(50, CasaHA.brilhoPct(JSONObject().put("brightness", 128)))
-        assertEquals(1, CasaHA.brilhoPct(JSONObject().put("brightness", 1)))
-        assertNull(CasaHA.brilhoPct(JSONObject().put("brightness", JSONObject.NULL)))
-        assertNull(CasaHA.brilhoPct(JSONObject()))
-    }
-
-    @Test fun soLuzComBrilhoERegulavel() {
-        fun modos(vararg m: String) = JSONObject().put("supported_color_modes", org.json.JSONArray(m.toList()))   // lambda não aceita vararg
-        assertTrue(CasaHA.regulavel("light.sala", modos("brightness")))
-        assertTrue(CasaHA.regulavel("light.sala", modos("color_temp", "hs")))
-        assertFalse(CasaHA.regulavel("light.sala", modos("onoff")))
-        assertFalse(CasaHA.regulavel("switch.cafeteira", modos("brightness")))
-        assertTrue(CasaHA.regulavel("light.velha", JSONObject().put("brightness", 200)))   // sem a lista de modos
+    @Test fun lerEstadosTrazOsTons() {
+        val json = """[{"entity_id":"light.sala","state":"on","attributes":{"friendly_name":"Sala","supported_color_modes":["color_temp"],"brightness":128}}]"""
+        assertEquals(3, CasaHA.lerEstados(json)[0].cores.size)
     }
 
     @Test fun lerEstadosTrazOBrilho() {

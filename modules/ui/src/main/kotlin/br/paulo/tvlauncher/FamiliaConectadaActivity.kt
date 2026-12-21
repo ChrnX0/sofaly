@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.panel.DestinoPainel
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.settings.Planos
 import br.paulo.tvlauncher.settings.PlanosTv
@@ -72,31 +73,46 @@ class FamiliaConectadaActivity : Activity() {
             }
         }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
         // Validade do link: sem limite (padrão), 7 ou 30 dias. Vencido, o link vale como desligado e a tela faz outro.
+        // OK abre a lista com as 3 escolhas à vista, em vez de girar um valor por toque (simplificação das telas, 15/12/2026).
         val dias = FamiliaConectada.validadeDias(this)
+        val opcoesDias = FamiliaConectada.Regras.VALIDADES   // a mesma lista que o painel oferece (PanelConnectedFamily)
         col.addView(Estilo.linhaOpcao(this, getString(R.string.famc_validade), getString(R.string.famc_validade_det),
             Estilo.valor(this, getString(when (dias) { 7 -> R.string.famc_validade_7; 30 -> R.string.famc_validade_30; else -> R.string.famc_validade_sempre }), seta = false)).apply {
             setOnClickListener {
-                FamiliaConectada.definirValidade(this@FamiliaConectadaActivity, FamiliaConectada.Regras.proximaValidade(dias)); recreateOnce()
+                val a = this@FamiliaConectadaActivity
+                Estilo.lista(a, getString(R.string.famc_validade),
+                    opcoesDias.map { getString(when (it) { 7 -> R.string.famc_validade_7; 30 -> R.string.famc_validade_30; else -> R.string.famc_validade_sempre }) },
+                    marcadas = listOf(opcoesDias.indexOf(dias).coerceAtLeast(0))) { i ->
+                    FamiliaConectada.definirValidade(a, opcoesDias[i]); recreateOnce()
+                }
             }
         }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
-        col.addView(Estilo.linhaOpcao(this, getString(R.string.famc_trocar), getString(R.string.famc_trocar_det)).apply {
-            setOnClickListener { FamiliaConectada.novoLink(this@FamiliaConectadaActivity); recreateOnce() }
+        // Trocar o link e desligar: ações raras (e desligar corta a família), então ficam um degrau abaixo, numa lista só,
+        // em vez de duas linhas sempre à vista (lei de Hick; antes eram 8 linhas na coluna).
+        col.addView(Estilo.linhaOpcao(this, getString(R.string.cont_mais_opcoes)).apply {
+            setOnClickListener {
+                val a = this@FamiliaConectadaActivity
+                Estilo.lista(a, getString(R.string.famc_titulo),
+                    listOf(Estilo.comInfo(getString(R.string.famc_trocar), getString(R.string.famc_trocar_det)), getString(R.string.famc_desligar)),
+                    separarUltimo = true) { i ->
+                    if (i == 0) { FamiliaConectada.novoLink(a); recreateOnce() } else { FamiliaConectada.desligar(a); finish() }
+                }
+            }
         }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
-        col.addView(Estilo.linhaOpcao(this, getString(R.string.famc_desligar)).apply {
-            setOnClickListener { FamiliaConectada.desligar(this@FamiliaConectadaActivity); finish() }
-        }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
+        // Também pelo celular (TV primeiro, celular dentro; Paulo 15/12/2026).
+        col.addView(AjustarNoCelular.linha(this, DestinoPainel.FAMILIA_CONECTADA, getString(R.string.famc_titulo)), LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(16) })
         // Auditoria de telas (27/11/2026): os cartões tinham 300 dp e cortavam o texto ("junto e passar…"), e a coluna
         // passava da altura da tela. Agora ocupam a largura da coluna e a coluna rola.
         val rolagem = android.widget.ScrollView(this).apply { isVerticalScrollBarEnabled = false; isFocusable = false; addView(col) }   // foco nas linhas, não na rolagem sem destaque (04/12/2026)
         raiz.addView(rolagem, LinearLayout.LayoutParams(0, -1, 1f))
         if (link != null) {
             val lado = (resources.displayMetrics.heightPixels * 0.55f).toInt()
-            raiz.addView(ImageView(this).apply { setImageBitmap(QrCodigo.bitmap(link, lado)) },
+            // QR só se lê com a câmera do celular: o leitor de tela não tem o que falar dele (o texto ao lado já explica), então fica fora da leitura.
+            raiz.addView(ImageView(this).apply { setImageBitmap(QrCodigo.bitmap(link, lado)); importantForAccessibility = android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO },
                 LinearLayout.LayoutParams(lado, lado).apply { marginStart = dp(40) })
         }
         setContentView(raiz)
         pronto.requestFocus()
     }
 
-    private fun dp(v: Int) = (v * resources.displayMetrics.density + 0.5f).toInt()
 }

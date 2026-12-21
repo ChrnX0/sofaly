@@ -2,7 +2,7 @@
 <!-- Ligar o Shizuku oficial pelo nosso shell (Play completa, 07/12/2026): OfficialShizuku. -->
 <resources>
     <string name="osh_titulo">Shizuku indítása (hivatalos alkalmazás)</string>
-    <string name="osh_titulo_det">Elindítja a Shizuku alkalmazást a tévé saját hibakeresésén át, hogy más alkalmazások hozzáférést kérhessenek a Shizukun keresztül. Előbb nyisd meg egyszer a Shizuku alkalmazást. PIN-kódot kér.</string>
+    <string name="osh_titulo_det">Elindítja a Shizuku appot a tévé saját Wi-Fi hibakeresésén át, hogy más appok hozzáférést kérhessenek tőle. Előbb nyisd meg egyszer a Shizuku appot. PIN-t kér.</string>
     <string name="osh_sem_app">A Shizuku alkalmazás nincs telepítve. Töltsd le a Play Áruházból.</string>
     <string name="osh_sem_script">Nyisd meg egyszer a Shizuku alkalmazást, majd próbáld újra.</string>
     <string name="osh_sem_shell">Még nincs hibakeresési kapcsolat. Először párosítsd a tévét.</string>

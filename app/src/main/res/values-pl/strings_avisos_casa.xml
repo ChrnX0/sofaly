@@ -9,6 +9,6 @@
     <string name="casa_aviso_alarme">Alarm włączony</string>
     <string name="casa_aviso_alarme_det">Włączył się alarm domu</string>
     <string name="casa_aviso_dlg_titulo">Alerty bezpieczeństwa nad innymi aplikacjami</string>
-    <string name="casa_aviso_dlg_corpo">To powiadomienie pojawia się nad tym, co oglądasz, nawet nad filmem, i odtwarza dźwięk. Działa tylko przy włączonej usłudze dostępności i czujniku Home Assistant wybranym w panelu WWW. Możesz je tu wyłączyć w każdej chwili.</string>
+    <string name="casa_aviso_dlg_corpo">To powiadomienie pojawia się nad wszystkim, co oglądasz, nawet nad filmem, i odtwarza dźwięk. Wymaga włączonej usługi ułatwień dostępu i czujnika Home Assistant wybranego w panelu internetowym. Możesz je tutaj wyłączyć w każdej chwili.</string>
     <string name="casa_aviso_dlg_ligar">Włącz</string>
 </resources>

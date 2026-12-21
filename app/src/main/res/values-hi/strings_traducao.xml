@@ -67,7 +67,7 @@
     <string name="cf_apertar">%1$s दबाएँ</string>
     <string name="cf_digitar">टेक्स्ट टाइप करें</string>
     <string name="cf_abrir">%1$s खोलें</string>
-    <string name="cf_instalar_de">%1$s से APK इंस्टॉल करें</string>
+    <string name="cf_instalar_de">%1$s से ऐप इंस्टॉल करें</string>
     <string name="cf_desinstalar">%1$s अनइंस्टॉल करें</string>
     <string name="cf_atualizar">अभी Sofaly अपडेट करें</string>
     <string name="cf_aviso">स्क्रीन पर सूचना: %1$s</string>
@@ -168,7 +168,8 @@
     <string name="qr_pronto">हो गया</string>
     <string name="qr_entrou">फ़ोन ने पैनल में साइन इन किया।</string>
     <string name="qr_venceu">कोड की अवधि ख़त्म (2 मिनट चलता है)।\nनया दिखाने के लिए “%1$s” दबाएँ।</string>
-    <string name="qr_instrucoes">फ़ोन कैमरा बगल के कोड पर रखें। फ़ोन पैनल खोलकर साइन इन करता है, PIN नहीं चाहिए।\n\nफ़ोन घर के Wi-Fi पर होना चाहिए। कोड सिर्फ़ एक बार चलता है, %1$s और।\nइंस्टॉल, अनइंस्टॉल और बैकअप रीस्टोर अब भी PIN माँगते हैं।</string>
+    <string name="qr_instrucoes">फ़ोन घर के Wi-Fi पर होना चाहिए। फ़ोन कैमरा बगल के कोड पर रखें। फ़ोन पैनल खोलकर साइन इन करता है, PIN नहीं चाहिए।\n\nकोड सिर्फ़ एक बार चलता है, %1$s और।\nइंस्टॉल, अनइंस्टॉल और बैकअप रीस्टोर अब भी PIN माँगते हैं।</string>
+    <string name="qr_destino">फ़ोन सीधे यहाँ खुलेगा: “%1$s”।</string>
     <string name="cc_dica_conta">फ़ोन पर “Google से साइन इन करें” दबाएँ और %1$s (इस TV का खाता) इस्तेमाल करें।</string>
     <string name="cc_pin">पहले, एक PIN</string>
     <string name="cc_pin_det">सेटिंग्स › घर और रिमोट एक्सेस › रिमोट एक्सेस › ब्राउज़र पैनल में PIN सेट करें।\nजब Claude TV में साइन इन करने को कहे तो यही टाइप करें।</string>
@@ -219,14 +220,14 @@
     <string name="pn_procurando">पेयरिंग स्क्रीन ढूँढी जा रही है…</string>
     <string name="pn_apagar">हटाएँ</string>
     <string name="pn_parear">पेयर करें</string>
-    <string name="pn_titulo">लॉन्चर पेयर करें (बिना PC)</string>
+    <string name="pn_titulo">Sofaly पेयर करें (बिना PC)</string>
     <string name="pn_nao_achei">अभी पेयरिंग स्क्रीन नहीं मिली</string>
     <string name="pn_6">कोड में 6 अंक हैं</string>
     <string name="pn_pareado">पेयर हो गया! शेल जाँचा जा रहा है…</string>
     <string name="pn_ok_titulo">सफलतापूर्वक पेयर हुआ ✓</string>
-    <string name="pn_ok_texto">हो गया! लॉन्चर अब TV से जुड़ा है। उसका अपना शेल जुड़ रहा है…</string>
-    <string name="pn_ok_shell">सब तैयार: लॉन्चर का अपना शेल काम कर रहा है।</string>
-    <string name="pn_ok_lento">पेयर हो गया। शेल ने अभी जवाब नहीं दिया; लॉन्चर खुद कोशिश करता रहेगा।</string>
+    <string name="pn_ok_texto">हो गया! Sofaly अब TV से जुड़ा है। उसका अपना शेल जुड़ रहा है…</string>
+    <string name="pn_ok_shell">सब तैयार: Sofaly का अपना शेल काम कर रहा है।</string>
+    <string name="pn_ok_lento">पेयर हो गया। शेल ने अभी जवाब नहीं दिया; Sofaly खुद कोशिश करता रहेगा।</string>
     <string name="pn_codigo">कोड: %1$s</string>
     <string name="pn_achada">पेयरिंग स्क्रीन मिली (पोर्ट %1$d)। कोड टाइप करें:</string>
     <string name="pn_falhou">विफल: %1$s</string>
@@ -297,4 +298,5 @@
     <string name="erro_gravacao">लिखने में त्रुटि</string>
     <string name="erro_inesperado">अनपेक्षित त्रुटि</string>
     <string name="bn_parcial">कॉपी TV पर सेव हो गई; %1$s विफल रहा (%2$s)</string>
+    <string name="tm_marcar_q">%1$s का टाइमर सेट करें?</string>
 </resources>

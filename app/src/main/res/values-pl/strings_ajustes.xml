@@ -4,9 +4,9 @@
     <string name="cfg_extras_secao">Więcej opcji</string>
     <string name="qrd_fotos">Zdjęcia wygaszacza z telefonu</string>
     <string name="qrd_fotos_det">Pokazuje kod: telefon otwiera panel od razu na stronie zdjęć</string>
+    <string name="cfg_no_celular_det">Pokazuje kod: telefon otwiera panel od razu na tym ekranie</string>
     <string name="qrd_mural">Tablica rodzinna z telefonu</string>
     <string name="qrd_mural_det">Lista zakupów i przypięte notatki</string>
-    <string name="qrd_cenas">Sceny z telefonu</string>
     <string name="qrd_cenas_det">Twórz i testuj sceny w panelu WWW</string>
     <string name="qrd_casa">Home Assistant z telefonu</string>
     <string name="qrd_casa_det">Adres i token Twojego Home Assistant, w panelu WWW</string>
@@ -33,7 +33,7 @@
     <string name="cfg2_aba_avancado">Zaawansowane</string>
     <string name="cfg2_aba_avancado_det">Sieć, narzędzia, aplikacje fabryczne, uprawnienia i powłoka. Rzadko potrzebne</string>
     <string name="cfg2_sec_visitas">Goście</string>
-    <string name="cfg2_sec_celular">Z telefonu</string>
+    <string name="cfg_no_celular">Ustaw w telefonie</string>
     <string name="cfg2_sec_ferramentas">Narzędzia</string>
     <string name="cfg2_sec_ocultos_sistema">Aplikacje systemowe ukryte przez Sofaly</string>
     <string name="cfg2_apps_visita_det">Wybierz, które aplikacje znikają w trybie gościa</string>
@@ -93,7 +93,7 @@
     <string name="vq_texto">Zeskanuj go telefonem, aby go zachować lub wysłać komuś z Sofaly.</string>
     <string name="vq_fechar">Zamknij</string>
     <string name="pl_titulo">Plany</string>
-    <string name="pl_texto">Wszystko jest na razie darmowe.</string>
+    <string name="pl_texto">To, co darmowe, pozostanie darmowe.</string>
     <string name="pl_basico">Podstawowy</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
@@ -110,6 +110,4 @@
     <string name="cfg_sec_tema">Motyw i tło</string>
     <string name="cfg_sec_leitura">Czytanie</string>
     <string name="cfg_sec_inicio">Ekran główny</string>
-    <string name="cl_calibrar">Kalibracja obrazu</string>
-    <string name="cl_calibrar_det">Wzorce testowe: szarość, prawie czerń i prawie biel, krawędzie, kolory i linie</string>
 </resources>

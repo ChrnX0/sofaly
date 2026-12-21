@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Os 3 blocos e os 7 grupos das Configurações por tarefa (15/12/2026, ConfigGroups.kt). -->
+<resources>
+    <string name="cfgg_bloco_dia">Arki</string>
+    <string name="cfgg_bloco_casa">Koti</string>
+    <string name="cfgg_bloco_manut">Ylläpito</string>
+    <string name="cfgg_g1">Aloitusnäyttö ja ulkoasu</string>
+    <string name="cfgg_g2">Katselu</string>
+    <string name="cfgg_g3">Perhe ja vieraat</string>
+    <string name="cfgg_g4">Päivä, yö ja ilmoitukset</string>
+    <string name="cfgg_g5">Koti ja puhelin</string>
+    <string name="cfgg_g6">Järjestelmä ja lisäasetukset</string>
+    <string name="cfgg_g7">Ohje</string>
+    <string name="cfgg_g1_det">Teema, tausta, kortit, äänet</string>
+    <string name="cfgg_g2_det">Ääni, tekstitykset, TV ja elokuvat</string>
+    <string name="cfgg_g3_det">PIN, lapsitila, nukkumaanmeno, vieraat</string>
+    <string name="cfgg_g4_det">Näytönsäästäjä, automaattinen sammutus, sää, ovikello</string>
+    <string name="cfgg_g5_det">Tilanteet, kaukosäädin, verkko, paneeli, puhelin</string>
+    <string name="cfgg_g6_det">Kieli, varmuuskopio, päivitykset, Lisät</string>
+    <string name="cfgg_g7_det">Käyttöopas, vianmääritys, ilmoita ongelmasta</string>
+    <string name="cfgg_cartoes">Aloitusnäytön kortit · %1$d/%2$d päällä</string>
+</resources>

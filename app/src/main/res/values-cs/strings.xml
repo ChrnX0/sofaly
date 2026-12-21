@@ -7,7 +7,7 @@
     <string name="cfg_vpn_desconectada">odpojeno</string>
     <string name="cfg_titulo">Nastavení</string>
     <string name="cfg_diag">Diagnostika televizoru</string>
-    <string name="cfg_diag_det">Internet, DNS, VPN a proč se aplikace zastavila — vše najednou</string>
+    <string name="cfg_diag_det">Internet, VPN a proč se aplikace zastavila — vše najednou</string>
     <string name="cfg_tema_det">Přepne na další vzhled</string>
     <string name="cfg_nunca">Nikdy</string>
     <string name="cfg_min">%1$d min</string>
@@ -23,28 +23,28 @@
     <string name="cfg_instalando">stahování a kontrola…</string>
     <string name="cfg_sec_rede">Síť</string>
     <string name="cfg_dns">Soukromé DNS</string>
-    <string name="cfg_dns_caiu">" · %1$s neodpovědělo, přepnuto zpět na automatické"</string>
+    <string name="cfg_dns_reserva">" · %1$s neodpověděl. Používá se: %2$s, dokud se nevrátí"</string>
     <string name="cfg_velocidade">Test rychlosti internetu</string>
     <string name="cfg_velocidade_det">Stáhne 25 MB a změří</string>
     <string name="cfg_testando">Testuje se…</string>
     <string name="cfg_nao_mudou_do">nepodařilo se změnit (Device Owner neaktivní?)</string>
     <string name="cfg_sec_ligado">Co běží — %1$s</string>
     <string name="cfg_ligado">zapnuto</string>
-    <string name="cfg_so_pc">" · jen s počítačem (adb)"</string>
+    <string name="cfg_so_pc">" · jen s počítačem"</string>
     <string name="cfg_perm_fixas">Pevná oprávnění udělena</string>
-    <string name="cfg_shell_estado">Vlastní shell</string>
-    <string name="cfg_shell_pareado">spárováno: launcher se sám znovu připojuje přes Bezdrátové ladění</string>
+    <string name="cfg_shell_estado">Pokročilý přístup</string>
+    <string name="cfg_shell_pareado">spárováno: Sofaly se sám znovu připojuje přes Bezdrátové ladění</string>
     <string name="cfg_shell_nunca">zatím nespárováno: použijte níže \"Párovat bez PC\"</string>
-    <string name="cfg_sec_shizuku">Shell launcheru (Wi-Fi ADB)</string>
+    <string name="cfg_sec_shizuku">Pokročilý přístup Sofaly (Wi-Fi ADB)</string>
     <string name="cfg_parear">Párovat bez PC</string>
-    <string name="cfg_parear_det">Otevře párovací obrazovku Androidu s klávesnicí launcheru navrchu</string>
-    <string name="cfg_acess_off">služba usnadnění launcheru je vypnutá</string>
+    <string name="cfg_parear_det">Otevře párovací obrazovku Androidu s klávesnicí Sofaly navrchu</string>
+    <string name="cfg_acess_off">služba usnadnění Sofaly je vypnutá</string>
     <string name="cfg_versao">Verze Sofaly</string>
     <string name="cfg_desconhecida">neznámá</string>
     <string name="cfg_depuracao">Bezdrátové ladění</string>
-    <string name="cfg_depuracao_on">launcher ho drží zapnuté</string>
+    <string name="cfg_depuracao_on">Sofaly ho drží zapnuté</string>
     <string name="cfg_depuracao_android">jak ho Android nechá</string>
-    <string name="cfg_chave">Klíč vlastního shellu</string>
+    <string name="cfg_chave">Klíč pokročilého přístupu</string>
     <string name="cfg_calculando">počítá se…</string>
     <string name="cfg_erro">chyba: %1$s</string>
     <string name="cfg_licencas">Licence a poděkování</string>
@@ -62,7 +62,7 @@
     <string name="rec_sobre">Překrytí</string>
     <string name="rec_sobre_sem">bez toho: poznámky a párování bez PC se nezobrazí přes aplikace</string>
     <string name="rec_seguras">Zabezpečená nastavení</string>
-    <string name="rec_seguras_sem">bez toho: žádná změna DNS a žádný automatický restart služby tlačítek a bezdrátového ladění (jen s PC nebo shellem launcheru)</string>
+    <string name="rec_seguras_sem">bez toho: nezmění se internetový server a samo se nerestartuje služba kláves a bezdrátové ladění (jen s počítačem nebo pokročilým přístupem Sofaly)</string>
     <string name="rec_teclas">Služba tlačítek</string>
     <string name="rec_teclas_sem">bez toho: HOME může otevřít launcher Google a tlačítka Netflix/YouTube nejsou přemapována</string>
     <string name="rec_tudo">nic nechybí</string>
@@ -71,7 +71,7 @@
     <string name="bv_titulo">Vítejte</string>
     <string name="bv_texto">Domovská obrazovka, hodiny, počasí, budík a spořič obrazovky už fungují. Zbytek zapněte zde, pokud chcete (%1$s).</string>
     <string name="bv_comecar">Začít</string>
-    <string name="bv_comecar_det">Přejde na domovskou obrazovku</string>
+    <string name="bv_comecar_det">Zbytek najdete v Nastavení</string>
     <string name="bv_perm">Zapnout kalendář, polohu a účty</string>
     <string name="bv_perm_det">Události kalendáře, počasí pro vaše město, iniciála účtu na profilu</string>
     <string name="bv_teclas">Zapnout službu tlačítek</string>
@@ -290,7 +290,7 @@
     <string name="som_rampa2">Zesiluje 2 min</string>
     <!-- Velocidade.kt -->
     <string name="vel_resultado">Internet: %1$.0f Mb/s (staženo %2$.0f MB za %3$.1f s)</string>
-    <string name="vel_falhou">Test selhal (žádný internet nebo nefunkční server)</string>
+    <string name="vel_falhou">Test rychlosti se nedokončil. Zkontrolujte internet a zkuste to znovu.</string>
     <!-- Rede.kt -->
     <!-- EscolherAppActivity.kt -->
     <string name="esc_atual">"  ·  aktuální"</string>
@@ -301,20 +301,20 @@
     <string name="fd_por">západ slunce %1$s</string>
     <!-- DnsActivity.kt -->
     <string name="dns_auto">Automaticky</string>
-    <string name="dns_auto_det">Použije DNS routeru a šifruje, když to přijme (výchozí v Androidu)</string>
+    <string name="dns_auto_det">Používá server routeru a chrání spojení, když to dovolí (výchozí v Androidu)</string>
     <string name="dns_desl">Vypnuto</string>
-    <string name="dns_desl_det">Prosté DNS, bez šifrování</string>
+    <string name="dns_desl_det">Běžný server, bez ochrany</string>
     <string name="dns_publicos">Veřejné servery</string>
     <string name="dns_meus">Moje servery</string>
     <string name="dns_adicionar">+  Přidat server</string>
-    <string name="dns_adicionar_det">Adresa DNS-over-TLS, například dns.example.com</string>
-    <string name="dns_sem_permissao">"Bez oprávnění ke změně DNS. Na počítači: "</string>
+    <string name="dns_adicionar_det">Adresa chráněného serveru, např. dns.priklad.com</string>
+    <string name="dns_sem_permissao">Chybí oprávnění ke změně internetového serveru. Webový panel ho zatím udělit neumí: zapněte pokročilý přístup Sofaly v Nastavení › Systém › Pokročilé.</string>
     <string name="dns_troque_antes">před odebráním tohoto serveru přepněte na jiný</string>
     <string name="dns_remover_q">Odebrat %1$s?</string>
     <string name="dns_remover">Odebrat</string>
     <string name="dns_nome_opc">Název (volitelný)</string>
     <string name="dns_endereco_ex">Adresa, např. dns.example.com</string>
-    <string name="dns_adicionar_tit">Přidat DNS server</string>
+    <string name="dns_adicionar_tit">Přidat internetový server</string>
     <string name="dns_salvar_usar">Uložit a použít</string>
     <string name="dns_invalido">Neplatná adresa. Použijte název jako dns.example.com (Android nepřijímá IP adresu).</string>
     <string name="dns_em_uso">Používá se: %1$s</string>
@@ -345,26 +345,26 @@
     <string name="diag_sem_cripto">šifrování NENÍ aktivní</string>
     <string name="diag_resolve">překládá názvy (%1$d ms)</string>
     <string name="diag_nao_resolve">NEpřekládá názvy</string>
-    <string name="diag_caiu">%1$s předtím selhalo a přepnul jsem zpět na automatické</string>
+    <string name="diag_reserva">%1$s selhal. Používá se: %2$s, dokud se nevrátí</string>
     <string name="diag_nenhum_app">žádná aplikace</string>
     <string name="diag_vpn_nada">žádná VPN není připnutá ani zapnutá</string>
     <string name="diag_vpn_desc">%1$s připnuta, ale ODPOJENA (internet funguje i bez VPN)</string>
     <string name="diag_vpn_nao_validada">%1$s připojena, ale Android tunel neověřil</string>
     <string name="diag_vpn_ok">%1$s připojena a funguje</string>
-    <string name="diag_sofaly_ok">api.sofaly.tv odpovídá: počasí, podcasty, přepis a ostatní fungují</string>
-    <string name="diag_sofaly_sem">api.sofaly.tv neodpověděl. Doma vše funguje dál; počasí, hledání podcastů a pluginy počkají</string>
-    <string name="diag_sofaly_desligado">api.sofaly.tv je pozastaven kvůli údržbě. Doma vše funguje dál</string>
-    <string name="diag_sofaly_falta">api.sofaly.tv odpovídá, ale tato část nefunguje: %1$s</string>
+    <string name="diag_sofaly_ok">Sofaly online odpovídá: počasí, podcasty, přepis a ostatní fungují</string>
+    <string name="diag_sofaly_sem">Sofaly online neodpověděl. Doma vše funguje dál; počasí, hledání podcastů a pluginy počkají</string>
+    <string name="diag_sofaly_desligado">Sofaly online je pozastaven kvůli údržbě. Doma vše funguje dál</string>
+    <string name="diag_sofaly_falta">Sofaly online odpovídá, ale tato část nefunguje: %1$s</string>
     <string name="diag_sofaly_clima">počasí</string>
     <string name="diag_sofaly_podcasts">hledání podcastů</string>
     <string name="diag_sofaly_ia">přepisy a shrnutí</string>
     <string name="diag_sofaly_comunidade">pomoc jiným domácnostem</string>
     <string name="diag_sofaly_celular">telefon mimo domov</string>
     <string name="diag_r_sem_wifi">televizor nemá Wi-Fi</string>
-    <string name="diag_r_dns_fora">DNS neodpovídá: zdá se, že internet nefunguje</string>
+    <string name="diag_r_dns_fora">vyhledání adres neodpovídá: internet vypadá nedostupný</string>
     <string name="diag_r_net_fora">internet neprochází (router nebo poskytovatel)</string>
-    <string name="diag_r_dns">DNS nepřekládá názvy: aplikace nenajdou své servery</string>
-    <string name="diag_r_net">DNS funguje, ale internet neodpovídá</string>
+    <string name="diag_r_dns">vyhledání adres selhává: aplikace nenacházejí své servery</string>
+    <string name="diag_r_net">vyhledání adres funguje, ale internet neodpovídá</string>
     <string name="diag_r_vpn">síť v pořádku; jen VPN nefunguje (aplikace fungují i bez ní)</string>
     <string name="diag_r_atencao">síť funguje, s body k pozornosti níže</string>
     <string name="diag_r_ok">síť v pořádku. Pokud se aplikace zastavila, podívejte se níže, co se jí stalo</string>
@@ -392,7 +392,7 @@
     <string name="diag_apps">Aplikace (posledních 7 dní)</string>
     <string name="diag_lendo">Čte se historie aplikací</string>
     <string name="diag_sem_perm">Bez oprávnění číst pády jiných aplikací</string>
-    <string name="diag_sem_perm_det">Launcher si uděluje READ_LOGS a DUMP vlastním shellem; počkejte pár minut nebo restartujte televizor</string>
+    <string name="diag_sem_perm_det">Sofaly si pokročilým přístupem uděluje oprávnění číst protokoly televizoru; počkejte pár minut nebo restartujte televizor</string>
     <string name="diag_nada">nic nezaznamenáno</string>
     <string name="diag_erros">Chyby Sofaly (zaznamenané samotnou Sofaly)</string>
     <string name="diag_sem_erros">Žádné zaznamenané chyby</string>
@@ -405,22 +405,23 @@
     <string name="atu_nunca">zatím nezkontrolováno</string>
     <string name="atu_android9">vyžaduje Android 9 nebo novější</string>
     <string name="atu_ocupado">už se kontroluje</string>
-    <string name="atu_erro">chyba: %1$s %2$s</string>
+    <string name="atu_erro">Aktualizace se nepodařilo vyhledat: %1$s</string>
     <string name="atu_em_dia">aktuální (nainstalováno %1$d, nejnovější %2$d)</string>
     <string name="atu_sem_tag">Nejnovější Release nemá ve značce verzi</string>
-    <string name="atu_sem_apk">Release %1$d nemá APK ani SHA-256</string>
+    <string name="atu_sem_apk">Release %1$d bez souboru aplikace nebo kontrolního kódu</string>
     <string name="atu_sha">Release %1$d: SHA-256 nesouhlasí, nenainstalováno</string>
-    <string name="atu_ilegivel">Release %1$d: nečitelné APK</string>
+    <string name="atu_ilegivel">Release %1$d: soubor aplikace nelze přečíst</string>
     <string name="atu_pacote">Release %1$d: jiný balíček (%2$s)</string>
-    <string name="atu_versao">Release %1$d: verze APK (%2$d) neodpovídá značce</string>
+    <string name="atu_versao">Release %1$d: verze souboru (%2$d) neodpovídá štítku</string>
     <string name="atu_chave">GitHub má verzi %1$d, ale je podepsána jiným klíčem, který tento televizor nepřijímá: tento televizor se aktualizuje z PC</string>
-    <string name="atu_migracao_disponivel">verze %1$d: připraveno přesunout tento televizor do nové aplikace (tv.sofaly.launcher)</string>
+    <string name="atu_migracao_disponivel">verze %1$d: připraveno přesunout tento televizor do nové aplikace</string>
     <string name="atu_migracao_instalando">instaluje se nová aplikace (%1$d); pak převezme tento televizor se všemi nastaveními</string>
     <string name="atu_disponivel">verze %1$d připravena k instalaci (nainstalováno %2$d)</string>
     <string name="atu_trocou">verze se od poslední kontroly změnila</string>
     <string name="atu_instalando">instaluje se %1$d (nainstalováno %2$d)</string>
     <string name="atu_ok">aktualizováno</string>
-    <string name="atu_falhou">instalace selhala (%1$d): %2$s</string>
+    <string name="atu_falhou">Aktualizace se nenainstalovala (kód %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">Verzi %2$s se nepodařilo nainstalovat %1$dkrát, proto Sofaly počká na novější.</string>
     <string name="atu_ruim">verze %1$d na tomto televizoru spadla hned po instalaci: znovu se nenainstaluje</string>
     <string name="atu_segurada">verze %1$d je pozastavena (problémy na jiných televizích): čekám na další</string>
     <string name="atu_sem_espaco">nedostatek místa pro instalaci %1$d: potřebuje %2$s volného, je %3$s</string>
@@ -703,6 +704,8 @@
     <string name="idioma_original">Originál s titulky</string>
     <string name="idioma_dublado">Dabing</string>
     <string name="idioma_legendado">S titulky</string>
+    <string name="player_canal_favorito">oblíbený</string>
+    <string name="filmes_na_lista">na vašem seznamu k zhlédnutí</string>
     <string name="idioma_dublado_curto">Dabované</string>
     <string name="idioma_versao_legendada">Verze s titulky</string>
     <string name="idioma_versao_dublada">Dabovaná verze</string>
@@ -713,7 +716,7 @@
     <string name="legenda_acertada">Titulky sladěné s řečí · %1$s</string>
     <string name="legenda_pronta">Titulky připraveny</string>
     <string name="legenda_nenhuma">Pro toto video nejsou titulky v jazyce televizoru</string>
-    <string name="legenda_erro">Titulky se nepodařilo vyhledat</string>
+    <string name="legenda_erro">Titulky se nepodařilo vyhledat. Zkontrolujte internet a zkuste to znovu.</string>
     <string name="legenda_invalida">Stažený soubor nejsou titulky</string>
     <string name="legenda_sem_conta">Přidejte svůj klíč OpenSubtitles v Nastavení › TV a filmy › Filmy a seriály</string>
     <string name="legenda_escolher">Titulky pro \"%1$s\"</string>
@@ -813,12 +816,12 @@
     <string name="home_instalado_externo">%1$s je nyní na externím úložišti.</string>
     <string name="home_instalado_dispositivo">%1$s je zpět v tomto zařízení.</string>
     <string name="home_instalar_lugar_falhou">%1$s se nepodařilo přesunout: %2$s</string>
-    <string name="home_instalar_lugar_sem_shell">vlastní shell televizoru není aktivní</string>
+    <string name="home_instalar_lugar_sem_shell">pokročilý přístup televizoru není zapnutý</string>
     <string name="home_instalar_lugar_sem_pendrive">žádný USB disk není nastaven jako úložiště televizoru</string>
     <string name="st_titulo">USB disk a úložiště</string>
     <string name="st_explica">Vyberte, jak televizor používá USB disk. Málo místa? Může se stát úložištěm televizoru pro náročné aplikace.</string>
     <string name="st_linha_det">Použít USB disk jako úložiště televizoru</string>
-    <string name="st_sem_shell">Vyžaduje vlastní shell televizoru (Nastavení › Systém › Pokročilé).</string>
+    <string name="st_sem_shell">Vyžaduje pokročilý přístup televizoru (Nastavení › Systém › Pokročilé).</string>
     <string name="st_sem_pen">Není připojen žádný USB disk.</string>
     <string name="st_tv_livre">Úložiště televizoru: volno %1$s z %2$s</string>
     <string name="st_pen">USB disk · %1$s · %2$s</string>
@@ -852,6 +855,10 @@
     <string name="st_formatando">Formátuje se… může to trvat několik minut.</string>
     <string name="st_pronto">Hotovo.</string>
     <string name="st_falhou">Nepovedlo se: %1$s</string>
+    <string name="st_f_sem_espaco">není dost volného místa</string>
+    <string name="st_f_ilegivel">některé složky nešlo přečíst</string>
+    <string name="st_f_medir">rychlost se nepodařilo změřit</string>
+    <string name="st_f_generico">neočekávaná chyba (podrobnosti v protokolu)</string>
     <string name="st_depois">Nyní vyberte, které aplikace půjdou na USB disk.</string>
     <string name="st_pin">PIN panelu pro změnu USB disku</string>
     <string name="st_copiar_titulo">Nejprve zkopírovat jeho obsah? (%1$s)</string>
@@ -897,9 +904,9 @@
     <string name="ief_roteador_travado" formatted="true">Televizor je na Wi-Fi, ale neodpovídá router ani internet%1$s: router možná zamrzl. Vypnutí a zapnutí routeru to obvykle vyřeší.</string>
     <string name="ief_sem_internet" formatted="true">Wi-Fi je v pořádku, ale internet neprochází%1$s; pravděpodobně jde o poskytovatele nebo router%2$s</string>
     <string name="ief_vpn_culpada" formatted="true">" (příčinou může být i zapnutá VPN)."</string>
-    <string name="ief_dns" formatted="true">Internet funguje, ale DNS%1$s neodpovídá%2$s: aplikace nenajdou své servery. Přepnutí DNS na Automaticky to vyřeší.</string>
+    <string name="ief_dns" formatted="true">Internet funguje, ale vyhledání adres%1$s neodpovídá%2$s: aplikace nenacházejí své servery. Nastavení internetového serveru na Automaticky to opraví.</string>
     <string name="ief_entre_parenteses" formatted="true">" (%1$s)"</string>
-    <string name="ief_bloqueio" formatted="true">Internet a DNS odpovídají, ale testovací stránka Googlu %1$s: něco po cestě (VPN, blokování DNS nebo síť vyžadující přihlášení) ji blokuje.</string>
+    <string name="ief_bloqueio" formatted="true">Internet i vyhledání adres odpovídají, ale testovací stránka Googlu %1$s: něco na cestě (VPN, blokování adres nebo síť vyžadující přihlášení) ji blokuje.</string>
     <string name="ief_nao_abriu" formatted="true">se neotevřela</string>
     <string name="ief_codigo_diferente" formatted="true">odpověděla jinak (kód %1$d)</string>
     <string name="ief_vpn_desligada" formatted="true">Internet je v pořádku; jen VPN je vypnutá (aplikace fungují i bez ní).%1$s</string>
@@ -909,11 +916,11 @@
     <string name="ief_lenta_roteador_igual" formatted="true">, a router vidí totéž: jde o poskytovatele</string>
     <string name="ief_lenta_http" formatted="true">otevření testovací stránky trvalo %1$.1f s</string>
     <string name="ief_queda_recente" formatted="true">Internet je teď v pořádku; %1$s.</string>
-    <string name="ief_tudo_ok" formatted="true">Vše v pořádku: Wi-Fi, internet i DNS odpovídají.%1$s%2$s</string>
+    <string name="ief_tudo_ok" formatted="true">Vše v pořádku: Wi-Fi, internet i vyhledání adres odpovídají.%1$s%2$s</string>
     <string name="ief_sem_quedas_24h" formatted="true">" Žádné výpadky za posledních 24 h."</string>
     <string name="ief_sem_quedas_parcial" formatted="true">" Žádné zaznamenané výpadky (televizor měřil jen část posledních 24 h)."</string>
     <string name="ief_roteador_avisa" formatted="true">" (Router hlásí problém s internetem, ale televizor normálně prohlíží.)"</string>
-    <string name="ief_caiu_dns" formatted="true">DNS selhalo</string>
+    <string name="ief_caiu_dns" formatted="true">vyhledání adres selhalo</string>
     <string name="ief_caiu_internet" formatted="true">internet vypadl</string>
     <string name="ief_queda_sem_medir" formatted="true">%1$s %2$s (pak televizor přestal měřit; nelze zjistit, kdy se vrátil)</string>
     <string name="ief_quedas_n" formatted="true">; %1$d výpadků za 24 h</string>
@@ -933,8 +940,8 @@
     <string name="ief_s_wifi_desconectado" formatted="true">Wi-Fi: odpojeno</string>
     <string name="ief_s_wifi_dbm" formatted="true">Wi-Fi: %1$d dBm</string>
     <string name="ief_s_rede_conectada" formatted="true">síť: připojeno</string>
-    <string name="ief_s_internet" formatted="true">internet bez DNS: %1$s</string>
-    <string name="ief_s_dns" formatted="true">DNS bez mezipaměti: %1$s%2$s</string>
+    <string name="ief_s_internet" formatted="true">internet bez vyhledání adres: %1$s</string>
+    <string name="ief_s_dns" formatted="true">vyhledání adres bez mezipaměti: %1$s%2$s</string>
     <string name="ief_s_ms" formatted="true">%1$d ms</string>
     <string name="ief_s_falhou" formatted="true">selhalo</string>
     <string name="ief_s_pagina" formatted="true">testovací stránka: %1$s</string>

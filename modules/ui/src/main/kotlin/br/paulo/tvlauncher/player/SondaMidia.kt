@@ -163,6 +163,6 @@ class SondaMidia(private val uri: Uri, private val dados: DataSource.Factory) {
             if (r == C.RESULT_END_OF_INPUT) -1 else { pos += r; r }
         } catch (e: IOException) { -1 }
 
-        fun fechar() { try { fonte?.close() } catch (_: IOException) {}; fonte = null; pos = -1 }
+        fun fechar() { try { fonte?.close() } catch (_: IOException) {}; fonte = null; pos = -1 }   // limpeza: se já estava fechado/solto, não muda nada
     }
 }

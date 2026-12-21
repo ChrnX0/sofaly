@@ -4,6 +4,11 @@ import android.app.Activity
 import android.os.SystemClock
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.OuvirServico
+import br.paulo.tvlauncher.definirAberturaFim
+import br.paulo.tvlauncher.definirProprio
+import br.paulo.tvlauncher.definirPularSilencio
+import br.paulo.tvlauncher.definirVelocidade
+import br.paulo.tvlauncher.definirVozClara
 import br.paulo.tvlauncher.resources.R
 import java.util.Locale
 

@@ -35,10 +35,8 @@ import br.paulo.tvlauncher.player.Conforto
 import br.paulo.tvlauncher.player.ConfortoRegras
 import br.paulo.tvlauncher.player.ElencoTmdb
 import br.paulo.tvlauncher.player.Episodio
-import br.paulo.tvlauncher.player.HistoricoEstavel
 import br.paulo.tvlauncher.player.EtiquetaSerie
 import br.paulo.tvlauncher.player.FichaSerie
-import br.paulo.tvlauncher.player.FimDoVideo
 import br.paulo.tvlauncher.player.IconePlayer
 import br.paulo.tvlauncher.player.IdadesTmdb
 import br.paulo.tvlauncher.player.Idioma
@@ -62,22 +60,18 @@ import br.paulo.tvlauncher.player.SincronizarFilmes
 import br.paulo.tvlauncher.player.UltimoEpisodio
 import br.paulo.tvlauncher.player.Vod
 import br.paulo.tvlauncher.player.VodFiltro
-import br.paulo.tvlauncher.player.ServidorSaude
-import br.paulo.tvlauncher.player.vazioDoCatalogo
-import br.paulo.tvlauncher.search.BuscaUnica
 import br.paulo.tvlauncher.search.GoogleTvSearch
 import br.paulo.tvlauncher.settings.Fontes
 import java.util.Locale
-import br.paulo.tvlauncher.player.atualizarProgresso
 import br.paulo.tvlauncher.player.avisarProximo
 import br.paulo.tvlauncher.player.desenharFicha
 import br.paulo.tvlauncher.player.menuPoster
 import br.paulo.tvlauncher.player.trazerEpisodiosVistos
 import br.paulo.tvlauncher.player.fichaSerie
 import br.paulo.tvlauncher.player.fichaSerieGuardada
-import br.paulo.tvlauncher.player.seriesParaTela
 import br.paulo.tvlauncher.player.abrirSerie
 import br.paulo.tvlauncher.player.tocar
+import br.paulo.tvlauncher.player.voltarDoVideo
 
 /**
  * Player universal, séries do Xtream (06/11/2026): catálogo de séries (mesma arrumação dos filmes: categorias à esquerda,
@@ -109,7 +103,7 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
     @Volatile private var cacheTitulos: Pair<List<Serie>, List<SincronizarFilmes.Titulo>>? = null
     internal var ultimos: Map<String, UltimoEpisodio> = emptyMap()
     /** Próximo episódio marcado no TMDB (só o que já está guardado), por chave: vira a etiqueta "Novo ep. sex., 20/11". */
-    private var proximos: Map<String, InfoExterna.ProximoEp> = emptyMap()
+    internal var proximos: Map<String, InfoExterna.ProximoEp> = emptyMap()
     internal var progresso: Map<String, ProgressoSerie> = emptyMap()   // episódios vistos / total, por série
     private var soNaoVistas = false          // Filtro: só séries sem episódio visto
 
@@ -131,6 +125,7 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (VigiaAtualizacao.fechada(this)) return   // modo seguro: tela que derrubou esta versão (VigiaAtualizacao)
+        br.paulo.tvlauncher.player.PlayerDrawDebug.carregar(this)   // A/B da rolagem pedido pelo EXTRAS player_pecas (PlayerDrawDebug.kt)
         perfilCarregado = Perfil.chaveDados(this)
         ordem = runCatching { Vod.Ordem.valueOf(getSharedPreferences(Prefs.PLAYER, MODE_PRIVATE).getString("ordem_series", "")!!) }.getOrDefault(Vod.Ordem.RECENTES)
         // Coerência visual parte 2 (12/11/2026): o grafite e a margem da HOME (eram FUNDO liso e 32/26 dp).
@@ -174,7 +169,7 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
     }
 
     /** A tela vazia (sem lista de TV) está à mostra: ao voltar das Configurações, recarrega. */
-    private var vazioMostrado = false
+    internal var vazioMostrado = false
     /** A tela estava vazia quando a pessoa saiu dela (foi a "Adicionar lista"): só então a volta recarrega. Medir no
      *  onPause, e não no onResume, tira a corrida com o carregar() em segundo plano: se ele termina vazio entre o
      *  create e o primeiro onResume, a tela recriava à toa e engolia o VOLTAR (VoltarSaiDeTodaTelaTest, 08/12/2026). */
@@ -213,7 +208,7 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
     private var ponte: View? = null
     private val tirarPonte = Runnable { ponte?.let { (it.parent as? ViewGroup)?.removeView(it) }; ponte = null }
 
-    private fun cobrirPonte() {
+    internal fun cobrirPonte() {
         if (ponte != null) return
         val v = View(this).apply { setBackgroundColor(Estilo.FUNDO) }
         (window.decorView as? ViewGroup)?.addView(v, ViewGroup.LayoutParams(-1, -1)) ?: return
@@ -257,54 +252,6 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
         abrirSerie((preferidas.ifEmpty { g.filter { it.chave !in ultimos }.ifEmpty { g } }).random(), trocar = true)
     }
 
-    private fun carregar() {
-        Fundo.rodar {
-            // Pelo cache na hora (vencido: atualiza em segundo plano) e a tela de Filmes vai para a memória junto.
-            val s = PlayerCarga.seriesParaTela(this) { conferirServidor() }
-            // Categorias ocultas: a mesma regra do player (adultas, escondidas) + as bloqueadas no controle parental.
-            val oc = PlayerArmazem.gruposOcultos(this, s.map { it.grupo })
-            val fi = IdadesTmdb.filtro(this, s.map { it.grupo }, serie = true)
-            val u = PlayerArmazem.ultimosEpisodios(this)
-            val p = PlayerArmazem.posicoes(this)
-            val i = PlayerArmazem.interesses(this, series = true)
-            val pr = PlayerArmazem.progressoSeries(this)
-            val px = proximosGuardados(s)
-            val pi = IdiomaPlayer.prefs(this)
-            val marco = prefsPlayer().getLong(chavePref("marco"), 0L)
-            val ultima = prefsPlayer().getString(chavePref("ultima"), null)
-            conferirServidor()
-            // Lista vazia: se a conta tem o servidor fora do ar, a tela vazia diz isso (e não "adicione uma lista").
-            val fora = if (s.isEmpty()) runCatching { ServidorSaude.avisos(this) }.getOrDefault(emptyList()) else emptyList()
-            tela.post {
-                if (isDestroyed) return@post
-                catalogo = s; ocultas = oc; porIdade = fi; ultimos = u; posicoes = p; interesses = i; progresso = pr; prefsIdioma = pi; proximos = px
-                marcoNovos = marco; ultimaSalva = ultima
-                conferirNovidades()
-                if (s.isEmpty()) {
-                    aviso.visibility = View.GONE
-                    vazioMostrado = true
-                    val vazio = vazioDoCatalogo(this, getString(R.string.series_vazio), fora)
-                    (aviso.parent as FrameLayout).addView(vazio, FrameLayout.LayoutParams(-2, -2, Gravity.CENTER))
-                    vazio.getFocusables(View.FOCUS_DOWN).firstOrNull()?.requestFocus()   // o botão "Adicionar lista" já vem focado
-                    return@post
-                }
-                // Aberta pela busca única da HOME (12/11/2026): já entra com o termo buscado.
-                intent.getStringExtra(BuscaUnica.EXTRA_TERMO)?.trim()?.takeIf { it.isNotEmpty() }?.let { t -> termo = t; chave = BUSCA }
-                // Aberta pelo cartão "Para ver" da HOME (#1583): já entra na lista de interesses.
-                if (intent.getBooleanExtra(br.paulo.tvlauncher.player.ParaVer.EXTRA_INTERESSES, false) && termo.isEmpty()) chave = INTERESSES
-                // A 1ª conta (ocultas, contagens, ordem) também sai da thread da tela; o "Carregando" fica até ela chegar.
-                recalcular(ModoGrade.NOVA, inicialPedido = true) { aviso.visibility = View.GONE; grade.requestFocus() }
-                sincronizarFora(s, forcar = false)
-                classificarIdades(s)
-                // O índice das versões sai depois da grade na tela (é a parte demorada; a ficha funciona sem ele).
-                Fundo.rodar {
-                    val idx = Idioma.indice(s, { it.nome }, { it.grupo })
-                    tela.post { if (!isDestroyed && catalogo === s) indiceVersoes = idx }
-                }
-            }
-        }
-    }
-
     // ---------------------------------------------------------------- Trakt/Simkl e listas de fora (fatia 3)
 
     override fun titulosDoCatalogo(vis: List<Serie>): List<SincronizarFilmes.Titulo> =
@@ -313,29 +260,6 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
         }.also { cacheTitulos = vis to it }
 
     // ---------------------------------------------------------------- catálogo
-
-    /**
-     * Série concluída que o servidor atualizou (last_modified) desde a conta: relê a ficha dela em segundo plano para
-     * dizer QUANTOS episódios novos ("3 episódios novos", "Nova temporada"). Só as dos Interesses e do Continuar, no
-     * máximo [MAX_NOVIDADES] por visita (cada uma é um pedido ao servidor).
-     */
-    /** Fora da tela (a primeira leitura do arquivo de fichas de fora vai ao disco). */
-    private fun proximosGuardados(series: List<Serie>): Map<String, InfoExterna.ProximoEp> {
-        if (!InfoExternaCache.temFicha()) return emptyMap()
-        val r = HashMap<String, InfoExterna.ProximoEp>()
-        for (s in series) InfoExternaCache.guardado(this, s.chave)?.detalhe?.proximo?.let { r[s.chave] = it }
-        return r
-    }
-
-    private fun conferirNovidades() {
-        val alvo = catalogo.filter { s -> (s.chave in interesses || s.chave in ultimos) && Series.etiqueta(s, progresso[s.chave]) == EtiquetaSerie.Novos(0) }
-            .take(MAX_NOVIDADES)
-        if (alvo.isEmpty()) return
-        Fundo.rodar("series-novidades") {
-            val fichas = alvo.mapNotNull { s -> runCatching { PlayerCarga.fichaSerie(this, s) }.getOrNull()?.let { s to it } }
-            tela.post { if (!isDestroyed) fichas.forEach { (s, f) -> atualizarProgresso(s, f) } }
-        }
-    }
 
     /** Resultado de uma conta: tudo que a tela precisa, calculado fora dela. */
     private class Estado(val series: List<Serie>, val resultados: List<Serie>, val acoes: List<ColunaCategorias.Linha>,
@@ -610,43 +534,7 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         @Suppress("DEPRECATION") super.onActivityResult(requestCode, resultCode, data)
         if (requestCode != CODIGO_VIDEO) return
-        // Zero tela preta, parte 2 (20/11/2026): o próximo episódio já foi escolhido no player. Sem isto a ficha da série
-        // piscava entre um episódio e o outro; agora um véu escuro cobre a tela já no primeiro quadro desta volta, e a
-        // cortina do próximo episódio entra por cima. Sai sozinho quando o player cobre a tela (onStop) ou em 4 s.
-        if (resultCode == RESULT_OK && data?.getBooleanExtra(VodActivity.RESULTADO_PROXIMO_JA, false) == true) cobrirPonte()
-        val s = aberta; val f = fichaAberta; val ep = tocando
-        // Posições mudaram: relê e redesenha a ficha (barras e botão principal).
-        Fundo.rodar {
-            // O que se viu agora vai para o livro do histórico (HistoricoEstavel) antes de a tela voltar a ler.
-            if (s != null && f != null) HistoricoEstavel.episodios(this, s, f)
-            val p = PlayerArmazem.posicoes(this)
-            // A troca de versão no player grava a escolha: relê para o próximo episódio já sair na versão escolhida.
-            val pi = IdiomaPlayer.prefs(this)
-            tela.post {
-                if (isDestroyed) return@post
-                posicoes = p; prefsIdioma = pi
-                if (s != null && f != null) atualizarProgresso(s, f)
-                val terminou = resultCode == RESULT_OK && data?.getBooleanExtra(VodActivity.RESULTADO_TERMINOU, false) == true
-                val teclou = data?.getBooleanExtra(VodActivity.RESULTADO_TECLA, true) ?: true
-                val desligou = data?.getBooleanExtra(VodActivity.RESULTADO_DESLIGOU, false) == true
-                seguidos = FimDoVideo.seguidos(seguidos, teclou || !terminou)
-                val prox = if (terminou && s != null && f != null && ep != null) Series.proximo(f, ep) else null
-                // Ideia 19 (14/11/2026): antes o próximo começava na hora. Agora: contagem de 10 s com cancelar; depois de
-                // 3 seguidos sem tecla, pergunta "ainda está assistindo?"; e nada segue se era para desligar ao fim.
-                val contagem = Conforto.contagem(this)
-                val passo = FimDoVideo.depois(terminou, prox != null, desligou, seguidos, contagem)
-                // "Próximo episódio" já escolhido nos créditos (OK ou contagem no player): começa sem contar de novo.
-                val ja = data?.getBooleanExtra(VodActivity.RESULTADO_PROXIMO_JA, false) == true
-                if (prox != null && s != null && ja && passo == FimDoVideo.Passo.PROXIMO_CONTANDO) {
-                    temporada = prox.temporada; desenharFicha(); tocar(s, prox, doComeco = true)
-                }
-                else if (prox != null && s != null && passo != FimDoVideo.Passo.NADA && passo != FimDoVideo.Passo.DESLIGAR) {
-                    temporada = prox.temporada; desenharFicha()
-                    avisarProximo(s, prox, perguntar = passo == FimDoVideo.Passo.PERGUNTAR)
-                }
-                else { adaptadorGrade.notifyDataSetChanged(); recalcular(ModoGrade.IGUAL); if (aberta != null) desenharFicha() }
-            }
-        }
+        voltarDoVideo(resultCode, data)
     }
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {

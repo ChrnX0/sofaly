@@ -3,7 +3,9 @@ package br.paulo.tvlauncher.home
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.MainActivity
 import br.paulo.tvlauncher.atualizarPilulaAlarme
+import br.paulo.tvlauncher.atualizarPilulaComeca
 import br.paulo.tvlauncher.atualizarPilulaJogo
+import br.paulo.tvlauncher.atualizarPilulaVoltar
 import br.paulo.tvlauncher.atualizarPilulasCartoes
 import br.paulo.tvlauncher.recolherBarra
 
@@ -15,12 +17,17 @@ import br.paulo.tvlauncher.recolherBarra
 internal class HomeIslandTasks(private val a: MainActivity) {
     val encolhe = Runnable { a.ilha.dica?.animate()?.alpha(0f)?.translationY(-a.dp(6).toFloat())?.setDuration(br.paulo.tvlauncher.DesignTokens.MS_FAST)?.start() }
 
-    /** Rodízio da fila: troca o evento da vez a cada [BarraIlha.RODIZIO_MS], só com a barra recolhida e a HOME na frente. */
-    val gira = object : Runnable {
+    /**
+     * Volta ao mais importante. A HOME não gira mais a fila sozinha (estudo de vieses, Paulo 10/12/2026: o texto que trocava
+     * a cada 6 s no topo puxava o olho sem ninguém pedir). O que chega aparece na hora e cresce por [BarraIlha.CRESCER_MS];
+     * depois disso a pílula volta ao primeiro da fila. O descanso de tela segue girando (lá é ambiente, ninguém está usando).
+     */
+    val gira: Runnable = object : Runnable {
         override fun run() {
-            if (a.ilha.fila.size < 2 || !a.homeNaFrente) return
-            if (a.barraRecolhida) { a.ilha.passo++; a.aplicarIlha() }
-            a.ui.postDelayed(this, BarraIlha.RODIZIO_MS)
+            if (!a.homeNaFrente || a.ilha.passo == 0) return
+            // Barra aberta (o foco está no botão do evento): não troca debaixo do foco; tenta de novo depois.
+            if (!a.barraRecolhida) { a.ui.postDelayed(this, BarraIlha.CRESCER_MS); return }
+            a.ilha.passo = 0; a.aplicarIlha()
         }
     }
 
@@ -53,6 +60,8 @@ internal class HomeIslandTasks(private val a: MainActivity) {
                 if (diaDasPilulas != 0L) { a.atualizarPilulaJogo(); a.atualizarPilulaAlarme() }
                 diaDasPilulas = dia
             }
+            // IlhaCanal: a volta ao canal vence em 2 min e o "Começa em X min" muda a cada minuto.
+            a.atualizarPilulaVoltar(); a.atualizarPilulaComeca()
             a.filaApps.execute { runCatching { a.lerFontesIlha() }; a.ui.post { a.atualizarIlha() } }
             // Cartões (visto na Sala 19/11/2026): o serviço só era testado ao voltar à HOME, então com a TV parada na
             // tela inicial o "fora do ar" nunca aparecia. Aqui ele e a cotação seguem o próprio intervalo (5 min e 3 h).

@@ -71,6 +71,13 @@
     <string name="elv_aj_kw_voz">parler,parole,voix,narrer,narrateur,lecteur d\'écran,talkback,lire à voix haute,accessibilité</string>
     <string name="elv_aj_kw_placar">score,scores,tableau des scores,football,sport,sports,match,championnat,résultat</string>
     <string name="elv_aj_kw_botoes">bouton d\'app,boutons d\'app,raccourci,raccourcis,touche,touches,réassigner</string>
+    <string name="elv_aj_kw_problema">problème,panne,bug,erreur,ne marche pas,bloqué,figé,lent,internet lent,support,réclamation</string>
+    <string name="elv_aj_kw_automacao">automatisation,automatiser,routine,routines,programmer,planifier</string>
+    <string name="elv_aj_kw_ia">ia,intelligence artificielle,assistant,chatbot,claude,chatgpt,gemini,mcp</string>
+    <string name="elv_aj_kw_espaco">espace,stockage,mémoire pleine,plein,usb,disque externe,libérer de la place</string>
+    <string name="elv_aj_kw_privacidade">confidentialité,vie privée,données,données personnelles,oublier,effacer mes données,souvenirs</string>
+    <string name="elv_aj_kw_cuidar">sos,urgence,médicament,médicaments,personne âgée,aîné,grand-mère,grand-père,aidant</string>
+    <string name="elv_aj_kw_imagem">couleur,couleurs,luminosité,contraste,netteté,qualité image</string>
     <string name="elv_f_titulo">Demande votre attention</string>
     <string name="elv_f_canal_caiu_frase">Cette chaîne n\'arrive pas pour le moment</string>
     <string name="elv_f_canal_caiu_causa">Le fournisseur de la chaîne a cessé d\'émettre. Elle revient souvent d\'elle-même.</string>

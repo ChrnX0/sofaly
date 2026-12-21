@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Motivos de erro em frase simples para a TV (09/12/2026). -->
+<resources>
+    <string name="em_chave_api">مفتاح API يتكوّن من أحرف وأرقام فقط (من 16 إلى 64)</string>
+    <string name="em_falta_login">اسم المستخدم أو كلمة المرور ناقص</string>
+    <string name="em_max_reservas">بحد أقصى 3 خوادم احتياطية</string>
+    <string name="em_link_http">يجب أن يبدأ الرابط بـ http:// أو https://</string>
+    <string name="em_servidor_invalido">عنوان الخادم هذا غير صالح</string>
+    <string name="em_conta_sumiu">هذا الحساب لم يعد موجودًا</string>
+    <string name="em_mesmo_endereco">هذا هو العنوان الحالي بالفعل</string>
+    <string name="em_aceite_termos">وافق على شروط القوائم على التلفزيون قبل الإضافة</string>
+    <string name="em_limite_contas">لديك 8 حسابات بالفعل. احذف واحدًا أولًا</string>
+    <string name="em_cidade_invalida">اكتب اسم مدينة صالحًا</string>
+    <string name="em_cidade_nao_achada">لم يتم العثور على المدينة</string>
+    <string name="em_cep_invalido">CEP غير صالح: يتكوّن من 8 أرقام</string>
+    <string name="em_numero_invalido">هذا الرقم غير صالح</string>
+    <string name="em_cep_nao_achado">لم يتم العثور على CEP (أو لا يوجد إنترنت)</string>
+    <string name="em_endereco_nao_achado">تعذّر العثور على هذا العنوان على الخريطة</string>
+    <string name="pn_adb_ocupado">الاتصال مشغول. حاول مرة أخرى</string>
+    <string name="tn_login">تعذّر تسجيل الدخول إلى Tailscale. تحقق من الإنترنت وحاول مرة أخرى</string>
+    <string name="tn_funnel">فعّل HTTPS وFunnel في لوحة Tailscale ثم حاول مرة أخرى</string>
+    <string name="tn_generico">تعذّر بدء الوصول عن بُعد. حاول مرة أخرى بعد قليل</string>
+</resources>

@@ -6,9 +6,9 @@
     <!-- Ideia 43: QR that opens the right page of the web panel -->
     <string name="qrd_fotos">Fotografii pentru economizor de ecran de pe telefon</string>
     <string name="qrd_fotos_det">Arată un cod: telefonul deschide panoul direct pe pagina de fotografii</string>
+    <string name="cfg_no_celular_det">Arată un cod: telefonul deschide panoul direct pe acest ecran</string>
     <string name="qrd_mural">Panoul familiei de pe telefon</string>
     <string name="qrd_mural_det">Lista de cumpărături și notițe fixate</string>
-    <string name="qrd_cenas">Scene de pe telefon</string>
     <string name="qrd_cenas_det">Creați și testați scene în panoul web</string>
     <string name="qrd_casa">Home Assistant de pe telefon</string>
     <string name="qrd_casa_det">Adresa și tokenul Home Assistant-ului dvs., în panoul web</string>
@@ -37,7 +37,7 @@
     <string name="cfg2_aba_avancado">Avansat</string>
     <string name="cfg2_aba_avancado_det">Rețea, instrumente, aplicații de fabrică, permisiuni și shell. Rareori necesar.</string>
     <string name="cfg2_sec_visitas">Invitați</string>
-    <string name="cfg2_sec_celular">De pe telefon</string>
+    <string name="cfg_no_celular">Setează pe telefon</string>
     <string name="cfg2_sec_ferramentas">Instrumente</string>
     <string name="cfg2_sec_ocultos_sistema">Aplicații de sistem ascunse de Sofaly</string>
     <string name="cfg2_apps_visita_det">Alegeți ce aplicații dispar cât timp modul invitat e activ</string>
@@ -99,7 +99,7 @@
     <string name="vq_texto">Scanați-l cu telefonul pentru a-l păstra sau a-l trimite cuiva cu Sofaly.</string>
     <string name="vq_fechar">Închide</string>
     <string name="pl_titulo">Planuri</string>
-    <string name="pl_texto">Totul e gratuit deocamdată.</string>
+    <string name="pl_texto">Ce e gratuit rămâne gratuit.</string>
     <string name="pl_basico">Basic</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
@@ -116,6 +116,4 @@
     <string name="cfg_sec_tema">Temă și fundal</string>
     <string name="cfg_sec_leitura">Citire</string>
     <string name="cfg_sec_inicio">Ecran de pornire</string>
-    <string name="cl_calibrar">Calibrarea imaginii</string>
-    <string name="cl_calibrar_det">Modele de test: gri, aproape negru și aproape alb, margini, culori și linii</string>
 </resources>

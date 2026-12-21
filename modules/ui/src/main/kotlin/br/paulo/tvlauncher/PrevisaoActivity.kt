@@ -523,7 +523,7 @@ class PrevisaoActivity : Activity() {
         if (fonte != null) typeface = fonte
     }
 
-    internal fun dp(v: Int) = (v * resources.displayMetrics.density + 0.5f).toInt()
+    internal fun dp(v: Int) = Estilo.dp(this, v)
 
     // ---------------------------------------------------------------- desenhos
 

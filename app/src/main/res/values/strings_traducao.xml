@@ -79,7 +79,7 @@
     <string name="cf_apertar">Press %1$s</string>
     <string name="cf_digitar">Type text</string>
     <string name="cf_abrir">Open %1$s</string>
-    <string name="cf_instalar_de">Install APK from %1$s</string>
+    <string name="cf_instalar_de">Install app from %1$s</string>
     <string name="cf_desinstalar">Uninstall %1$s</string>
     <string name="cf_atualizar">Update Sofaly now</string>
     <string name="cf_aviso">On-screen notice: %1$s</string>
@@ -192,7 +192,8 @@
     <string name="qr_pronto">Done</string>
     <string name="qr_entrou">The phone signed in to the panel.</string>
     <string name="qr_venceu">The code expired (it lasts 2 min).\nPress \"%1$s\" to show a new one.</string>
-    <string name="qr_instrucoes">Point the phone\'s camera at the code beside this. The phone opens the panel and signs in, no PIN needed.\n\nThe phone must be on the home Wi-Fi. The code works only once, for %1$s more.\nInstalling, uninstalling and restoring a backup still ask for the PIN.</string>
+    <string name="qr_instrucoes">The phone must be on the home Wi-Fi. Point the phone\'s camera at the code beside this. The phone opens the panel and signs in, no PIN needed.\n\nThe code works only once, for %1$s more.\nInstalling, uninstalling and restoring a backup still ask for the PIN.</string>
+    <string name="qr_destino">The phone opens straight on: “%1$s”.</string>
     <string name="cc_dica_conta">On the phone, tap \"Sign in with Google\" and use %1$s (this TV\'s account).</string>
     <string name="cc_pin">First, a PIN</string>
     <string name="cc_pin_det">Set the PIN in Settings › Home and remote access › Remote access › Browser panel.\nIt\'s what you type when Claude asks to sign in to the TV.</string>
@@ -247,14 +248,14 @@
     <string name="pn_procurando">looking for the pairing screen…</string>
     <string name="pn_apagar">Delete</string>
     <string name="pn_parear">Pair</string>
-    <string name="pn_titulo">Pair the launcher (no PC)</string>
+    <string name="pn_titulo">Pair Sofaly (no PC)</string>
     <string name="pn_nao_achei">haven\'t found the pairing screen yet</string>
     <string name="pn_6">the code has 6 digits</string>
     <string name="pn_pareado">paired! checking the shell…</string>
     <string name="pn_ok_titulo">Paired successfully ✓</string>
-    <string name="pn_ok_texto">Done! The launcher is now connected to the TV. Connecting its own shell…</string>
-    <string name="pn_ok_shell">All set: the launcher\'s own shell is working.</string>
-    <string name="pn_ok_lento">Paired. The shell hasn\'t answered yet; the launcher keeps trying on its own.</string>
+    <string name="pn_ok_texto">Done! Sofaly is now connected to the TV. Connecting its own shell…</string>
+    <string name="pn_ok_shell">All set: Sofaly\'s own shell is working.</string>
+    <string name="pn_ok_lento">Paired. The shell hasn\'t answered yet; Sofaly keeps trying on its own.</string>
     <string name="pn_codigo">Code: %1$s</string>
     <string name="pn_achada">Pairing screen found (port %1$d). Type the code:</string>
     <string name="pn_falhou">failed: %1$s</string>
@@ -297,4 +298,5 @@
     <string name="erro_gravacao">write error</string>
     <string name="erro_inesperado">unexpected error</string>
     <string name="bn_parcial">copy saved on the TV; %1$s failed (%2$s)</string>
+    <string name="tm_marcar_q">Set a timer for %1$s?</string>
 </resources>

@@ -51,7 +51,7 @@ object PonteTunel {
 
     private fun url() = "http://t:$senha@127.0.0.1:$porta"
 
-    @Synchronized fun parar() { try { servidor?.close() } catch (_: IOException) {}; servidor = null }
+    @Synchronized fun parar() { try { servidor?.close() } catch (_: IOException) {}; servidor = null }   // limpeza: se já estava fechado/solto, não muda nada
 
     private fun aceitar(s: ServerSocket) {
         while (!s.isClosed) {
@@ -80,12 +80,12 @@ object PonteTunel {
             c.soTimeout = 0
             c.getOutputStream().apply { write("HTTP/1.1 200 Connection established\r\n\r\n".toByteArray()); flush() }
             val d = destino
-            val ida = Thread({ copiar(entrada, d.getOutputStream()); try { d.shutdownOutput() } catch (_: IOException) {} }, "Ponte-ida")
+            val ida = Thread({ copiar(entrada, d.getOutputStream()); try { d.shutdownOutput() } catch (_: IOException) {} }, "Ponte-ida") // o outro lado já fechou; fechar a escrita é só cortesia
             ida.isDaemon = true; ida.start()
             copiar(d.getInputStream(), c.getOutputStream())
             ida.join(5_000)
         } catch (e: Exception) {
-            try { if (destino == null) responder(c.getOutputStream(), 502) } catch (_: Exception) {}
+            try { if (destino == null) responder(c.getOutputStream(), 502) } catch (_: Exception) {} // o cliente já desistiu; não há quem receba o 502
         } finally { fechar(destino); fechar(c) }
     }
 
@@ -103,19 +103,19 @@ object PonteTunel {
                 val resposta = DnsPonte.responder(pergunta) { nome -> InetAddress.getAllByName(nome).toList() } ?: return
                 saida.write(byteArrayOf((resposta.size shr 8).toByte(), resposta.size.toByte())); saida.write(resposta); saida.flush()
             }
-        } catch (_: IOException) {}
+        } catch (_: IOException) {} // conexão encerrada pelo outro lado é o fim normal da ponte
     }
 
     private fun responder(o: OutputStream, codigo: Int) {
-        try { o.write("HTTP/1.1 $codigo ${if (codigo == 407) "Proxy Authentication Required" else "Recusado"}\r\nContent-Length: 0\r\n\r\n".toByteArray()); o.flush() } catch (_: IOException) {}
+        try { o.write("HTTP/1.1 $codigo ${if (codigo == 407) "Proxy Authentication Required" else "Recusado"}\r\nContent-Length: 0\r\n\r\n".toByteArray()); o.flush() } catch (_: IOException) {} // o cliente já desistiu; não há quem receba a recusa
     }
 
     private fun copiar(de: InputStream, para: OutputStream) {
         val buf = ByteArray(16 * 1024)
-        try { while (true) { val n = de.read(buf); if (n < 0) break; para.write(buf, 0, n); para.flush() } } catch (_: IOException) {}
+        try { while (true) { val n = de.read(buf); if (n < 0) break; para.write(buf, 0, n); para.flush() } } catch (_: IOException) {} // conexão encerrada pelo outro lado é o fim normal da cópia
     }
 
-    private fun fechar(s: Socket?) { try { s?.close() } catch (_: IOException) {} }
+    private fun fechar(s: Socket?) { try { s?.close() } catch (_: IOException) {} }   // limpeza: se já estava fechado/solto, não muda nada
 }
 
 /** As regras da ponte, puras (teste JVM): só CONNECT, só porta 443, senha certa, nome de host comum. */

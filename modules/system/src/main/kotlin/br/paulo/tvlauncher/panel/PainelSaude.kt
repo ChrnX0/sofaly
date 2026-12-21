@@ -42,22 +42,27 @@ object PainelSaude {
             val meminfo = lerMeminfo(File("/proc/meminfo").readText())
             meminfo["SwapTotal"]?.let { o.put("swapTotal", it) }
             meminfo["SwapFree"]?.let { o.put("swapLivre", it) }
-        } catch (_: Exception) {}
+        } catch (_: Exception) {} // sensor opcional: aparelho sem ele só não mostra esse campo
         try {
             val s = StatFs(Environment.getDataDirectory().path)
             o.put("discoLivre", s.availableBytes).put("discoTotal", s.totalBytes)
-        } catch (_: Exception) {}
+        } catch (_: Exception) {} // sensor opcional: aparelho sem ele só não mostra esse campo
         o.put("ligadaHa", SystemClock.elapsedRealtime())
         try {   // ideia 41: quando o armazenamento enche, pela medida de cada dia
             val s = StatFs(Environment.getDataDirectory().path)
             TendenciaDisco.diasAteEncher(DiskTrend.points(ctx), LocalDate.now(), s.totalBytes)?.let { o.put("discoDiasAteEncher", it) }
             o.put("discoMedidas", DiskTrend.points(ctx).size)
-        } catch (_: Exception) {}
-        try { o.put("termico", rotuloTermico(ctx.getSystemService(PowerManager::class.java).currentThermalStatus)) } catch (_: Exception) {}
+        } catch (_: Exception) {} // sensor opcional: aparelho sem ele só não mostra esse campo
+        try { o.put("termico", rotuloTermico(ctx.getSystemService(PowerManager::class.java).currentThermalStatus)) } catch (_: Exception) {} // sensor opcional: aparelho sem ele só não mostra esse campo
 
         var zonas = lerZonasDireto()
         if (zonas.isEmpty() && comShell) zonas = TvShell.run(ctx, CMD_TEMPERATURA)?.let { lerZonas(it) } ?: emptyList()
         if (zonas.isNotEmpty()) o.put("temperaturas", JSONArray().apply { for ((nome, c) in zonas) put(JSONObject().put("nome", nome).put("celsius", c)) })
+
+        // A lista de quem pesa leva ~4 s (dumpsys meminfo com a TV dormindo, Sala 15/12/2026; cpuinfo 60 ms, temperatura
+        // 175 ms): o ?rapido=1 já leva a última lista lida, com a hora dela, e a nova troca quando chega. Mesmo padrão da
+        // tela do Pendrive (#2205). Cache em cacheDir: passageiro, fora do backup.
+        if (!comShell) listaGuardada(ctx)?.let { (quando, apps) -> o.put("apps", apps).put("appsGuardadaEm", quando) }
 
         if (comShell) {
             // "-S" (medido na Sala em 11/11/2026): ~0,15 s com a mesma seção "Total PSS by process" (mais a coluna de swap).
@@ -83,9 +88,27 @@ object PainelSaude {
                         put(j)
                     }
                 })
+                guardarLista(ctx, o.getJSONArray("apps"))
             }
         }
         return o
+    }
+
+    private fun arquivoLista(ctx: Context) = File(ctx.cacheDir, "saude-apps.json")
+
+    /** A última lista de quem pesa e a hora em que foi lida (ms), ou null se nunca leu. */
+    fun listaGuardada(ctx: Context): Pair<Long, JSONArray>? = runCatching {
+        val f = arquivoLista(ctx)
+        if (!f.isFile) null else f.lastModified() to JSONArray(f.readText())
+    }.getOrNull()
+
+    private fun guardarLista(ctx: Context, apps: JSONArray) {
+        runCatching {
+            val f = arquivoLista(ctx)
+            val tmp = File(f.path + ".tmp")
+            tmp.writeText(apps.toString())
+            tmp.renameTo(f)   // troca inteira: o ?rapido=1 nunca lê um arquivo pela metade
+        }
     }
 
     /** Encerra os processos em segundo plano e devolve quanto de RAM livre ganhou (bytes), ou null sem shell. */

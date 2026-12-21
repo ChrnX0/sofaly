@@ -25,9 +25,23 @@ object SharedGuideId {
     /** Até 2 famílias dividindo um id é normal (par regional, "+1"); 3 ou mais diferentes é id de enfeite. */
     const val MAX_FAMILIES = 2
 
+    /**
+     * Versão da regra de [clean]. A cópia binária dos canais guarda com qual versão conferiu que a lista já saiu limpa
+     * (CatalogBin.lerCanaisComGuia) e a abertura pula a limpeza só com a versão igual: MUDOU A REGRA, SOBE ESTE NÚMERO.
+     */
+    const val REGRA = 1
+
     fun clean(canais: List<Canal>): List<Canal> {
+        // Id usado por até MAX_FAMILIES canais não tem como ter mais famílias que isso: nem faz a chave do nome deles
+        // (regex por nome; na Sala, 2792 canais, era a maior parte da montagem da lista, 15/12/2026). Mesmo resultado.
+        val usos = HashMap<String, Int>()
+        for (c in canais) if (c.guiaId.isNotEmpty()) usos[c.guiaId] = (usos[c.guiaId] ?: 0) + 1
         val familias = HashMap<String, MutableSet<String>>()
-        for (c in canais) if (c.guiaId.isNotEmpty()) familias.getOrPut(c.guiaId) { HashSet() } += VariantesCanal.chave(c.nome)
+        for (c in canais) {
+            if ((usos[c.guiaId] ?: 0) <= MAX_FAMILIES) continue
+            val f = familias.getOrPut(c.guiaId) { HashSet() }
+            if (f.size <= MAX_FAMILIES) f += VariantesCanal.chaveGuardada(c.nome)   // já suspeito: o resto não muda nada
+        }
         val suspeitos = familias.filterValues { it.size > MAX_FAMILIES }.keys
         if (suspeitos.isEmpty()) return canais
         // Grupos onde mora algum dono de cada id suspeito

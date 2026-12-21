@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.settings
 
+import br.paulo.tvlauncher.panel.DestinoPainel
 import br.paulo.tvlauncher.explicaAcao
 import br.paulo.tvlauncher.rotuloModo
 import br.paulo.tvlauncher.tituloAcao
@@ -10,7 +11,7 @@ import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.CaixaTv
 import br.paulo.tvlauncher.ConfigLauncherActivity
 import br.paulo.tvlauncher.ConfigLauncherActivity.Companion.PIN_VALE_MS
-import br.paulo.tvlauncher.ConfigLauncherActivity.LinhaCfg
+import br.paulo.tvlauncher.LinhaCfg
 import br.paulo.tvlauncher.ConfirmacoesTv
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.Fundo
@@ -62,7 +63,8 @@ internal fun ConfigLauncherActivity.abaParental(c: LinearLayout) {
     // Canais e categorias só vêm das contas de TV (PlayPolicy.Power.LIVE_TV_LISTS): na Play a escolha abriria uma lista
     // sempre vazia que manda adicionar uma conta que lá não existe.
     val temCanais = PlayPolicy.allowed(PlayPolicy.Power.LIVE_TV_LISTS, BuildConfig.PLAY)
-    if (temCanais) c.addView(linha(getString(R.string.cl_escolher_bloqueados), getString(R.string.cl_escolher_bloqueados_det), seta = true) {
+    // 14/12/2026 (Paulo): o celular é só facilitador; a linha abre a tela da TV, o painel faz o mesmo (linhaCelular).
+    if (temCanais) c.addView(linhaCelular(getString(R.string.cl_escolher_bloqueados), getString(R.string.cl_escolher_bloqueados_det), DestinoPainel.BLOQUEIO_CANAIS) {
         pedirPinParental {
             reconstruirAoVoltar = true
             startActivity(Intent(this, BloqueioCanaisActivity::class.java))
@@ -97,7 +99,7 @@ internal fun ConfigLauncherActivity.abaParental(c: LinearLayout) {
         }
     }
     c.addView(chaveInf, lp())
-    if (temCanais) c.addView(linha(getString(R.string.cfg_infantil_escolher), getString(R.string.cfg_infantil_escolher_det), seta = true) {
+    if (temCanais) c.addView(linhaCelular(getString(R.string.cfg_infantil_escolher), getString(R.string.cfg_infantil_escolher_det), DestinoPainel.BLOQUEIO_CANAIS) {
         pedirPinParental {
             reconstruirAoVoltar = true
             startActivity(Intent(this, BloqueioCanaisActivity::class.java).putExtra(BloqueioCanaisActivity.EXTRA_INFANTIS, true))

@@ -20,7 +20,7 @@
     <string name="cc_tela_previsao">the forecast</string>
     <string name="cc_tela_agenda">the calendar</string>
     <string name="cc_tela_despertador">the alarms</string>
-    <string name="cc_tela_configuracoes">the launcher settings</string>
+    <string name="cc_tela_configuracoes">Sofaly settings</string>
     <string name="cc_tela_inicio">the home screen</string>
     <string name="cc_confirme_na_tv">%1$s: confirm with OK on the TV</string>
     <string name="cc_nao_fiz">%1$s: not done (%2$s)</string>

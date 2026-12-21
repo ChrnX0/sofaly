@@ -32,7 +32,7 @@ internal fun PlayerActivity.ouvinteDoPlayer(): Player.Listener = object : Player
         player?.let { tunel.onState(it, estado) }
         when (estado) {
             Player.STATE_READY -> {
-                tentativas = 0; recusaTentada.clear(); if (android.os.SystemClock.elapsedRealtime() >= avisoReservaAte) esconderAviso()
+                tentativas = 0; recusaTentada.clear(); if (android.os.SystemClock.elapsedRealtime() >= avisoReservaAte) { LiveAnnounce.ready(aviso, getString(R.string.anuncio_pronto)); esconderAviso() }
                 tela.removeCallbacks(travadaLonga)
                 jaTocou = true
                 if (arquivo == null && !deGravacao) ultimoQueToca = atual

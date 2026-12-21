@@ -40,7 +40,7 @@ object PlayerEngine {
             .setConnectTimeoutMs(10_000)
             .setReadTimeoutMs(readTimeoutMs)
             .setDefaultRequestProperties(headers)
-        val fabrica = FontePastas.Fabrica(ctx, DefaultDataSource.Factory(ctx, http))
+        val fabrica = FontePastas.Fabrica(ctx.applicationContext, DefaultDataSource.Factory(ctx.applicationContext, http))
         return if (destinoAceito == null) fabrica else DataSource.Factory { GuardaDeDestino(fabrica.createDataSource(), destinoAceito) }
     }
 

@@ -47,7 +47,7 @@ object SleepingIsland {
         // agora no descanso", SleepingHome.nowPlaying), que antes só valia no Clássico (caça r29).
         val midia = if (!comMidia) null
             else runCatching { TocandoAgoraTv.paraDescanso(ctx, exigeChave = !SleepingHome.nowPlaying(ctx)) }.getOrNull()
-        // As 3 propostas da ilha útil (03/12/2026), só no descanso e cada uma com a sua chave (desligadas por padrão).
+        // As 3 propostas da ilha útil (03/12/2026), só no descanso e cada uma com a sua chave (ligadas por padrão desde 10/12/2026).
         fun opcao(k: String) = idle && runCatching { SleepingHome.islandOption(ctx, k) }.getOrDefault(false)
         val contagem = opcao(SleepingHome.KEY_ISLAND_COUNTDOWN)
         val emMin = { faltaMs: Long, inicio: Long ->

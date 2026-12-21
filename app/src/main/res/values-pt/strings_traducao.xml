@@ -82,7 +82,7 @@
     <string name="cf_apertar">Apertar %1$s</string>
     <string name="cf_digitar">Digitar texto</string>
     <string name="cf_abrir">Abrir %1$s</string>
-    <string name="cf_instalar_de">Instalar APK de %1$s</string>
+    <string name="cf_instalar_de">Instalar app de %1$s</string>
     <string name="cf_desinstalar">Desinstalar %1$s</string>
     <string name="cf_atualizar">Atualizar a Sofaly agora</string>
     <string name="cf_aviso">Aviso na tela: %1$s</string>
@@ -197,8 +197,9 @@
     <string name="qr_painel_fora">O painel não está no ar.\nLigue em Configurações › Casa e acesso remoto › Acesso remoto › Painel no navegador (precisa de um PIN).</string>
     <string name="qr_pronto">Pronto</string>
     <string name="qr_entrou">O celular entrou no painel.</string>
-    <string name="qr_venceu">O código venceu (vale 2 min).\nToque em \"%1$s\" para mostrar um novo.</string>
-    <string name="qr_instrucoes">Aponte a câmera do celular para o código ao lado. O celular abre o painel e já entra, sem digitar o PIN.\n\nO celular precisa estar no Wi-Fi da casa. O código vale uma vez só, por mais %1$s.\nInstalar, desinstalar e restaurar backup continuam pedindo o PIN.</string>
+    <string name="qr_venceu">O código venceu (vale 2 min).\nAperte \"%1$s\" para mostrar um novo.</string>
+    <string name="qr_instrucoes">O celular precisa estar no Wi-Fi da casa. Aponte a câmera do celular para o código ao lado. O celular abre o painel e já entra, sem digitar o PIN.\n\nO código vale uma vez só, por mais %1$s.\nInstalar, desinstalar e restaurar backup continuam pedindo o PIN.</string>
+    <string name="qr_destino">O celular abre direto em: “%1$s”.</string>
     <string name="cc_dica_conta">No celular, toque em \"Sign in with Google\" e use %1$s (a conta desta TV).</string>
     <string name="cc_pin">Primeiro, um PIN</string>
     <string name="cc_pin_det">Defina o PIN em Configurações › Casa e acesso remoto › Acesso remoto › Painel no navegador.\nÉ ele que você digita quando o Claude pedir para entrar na TV.</string>
@@ -254,14 +255,14 @@
     <string name="pn_procurando">procurando a tela de pareamento…</string>
     <string name="pn_apagar">Apagar</string>
     <string name="pn_parear">Parear</string>
-    <string name="pn_titulo">Parear o launcher (sem PC)</string>
+    <string name="pn_titulo">Parear o Sofaly (sem PC)</string>
     <string name="pn_nao_achei">ainda não achei a tela de pareamento</string>
     <string name="pn_6">o código tem 6 dígitos</string>
     <string name="pn_pareado">pareado! conferindo o shell…</string>
     <string name="pn_ok_titulo">Pareado com sucesso ✓</string>
-    <string name="pn_ok_texto">Deu certo! O launcher está ligado à TV. Conectando o shell próprio…</string>
-    <string name="pn_ok_shell">Tudo pronto: o shell próprio do launcher está funcionando.</string>
-    <string name="pn_ok_lento">Pareado. O shell ainda não respondeu; o launcher continua tentando sozinho.</string>
+    <string name="pn_ok_texto">Deu certo! O Sofaly está ligado à TV. Conectando o shell próprio…</string>
+    <string name="pn_ok_shell">Tudo pronto: o shell próprio do Sofaly está funcionando.</string>
+    <string name="pn_ok_lento">Pareado. O shell ainda não respondeu; o Sofaly continua tentando sozinho.</string>
     <string name="pn_codigo">Código: %1$s</string>
     <string name="pn_achada">Tela de pareamento achada (porta %1$d). Digite o código:</string>
     <string name="pn_falhou">falhou: %1$s</string>
@@ -304,4 +305,5 @@
     <string name="erro_gravacao">erro ao gravar</string>
     <string name="erro_inesperado">erro inesperado</string>
     <string name="bn_parcial">cópia salva na TV; %1$s falhou (%2$s)</string>
+    <string name="tm_marcar_q">Marcar um timer de %1$s?</string>
 </resources>

@@ -9,6 +9,6 @@
     <string name="casa_aviso_alarme">警报已触发</string>
     <string name="casa_aviso_alarme_det">家庭警报已触发</string>
     <string name="casa_aviso_dlg_titulo">覆盖在其他应用上的安全提醒</string>
-    <string name="casa_aviso_dlg_corpo">此提醒会显示在你正在观看的内容上方，包括电影，并发出声音。只有在开启无障碍服务并在网页面板中选择了 Home Assistant 传感器时才有效。你可以随时在这里关闭。</string>
+    <string name="casa_aviso_dlg_corpo">这条提醒会盖在你正在看的任何内容上，包括电影，并发出声音。需要先开启无障碍服务，并在网页面板里选好 Home Assistant 传感器。你可以随时在这里关闭。</string>
     <string name="casa_aviso_dlg_ligar">开启</string>
 </resources>

@@ -82,7 +82,7 @@
     <string name="cf_apertar">Apasă %1$s</string>
     <string name="cf_digitar">Tastează text</string>
     <string name="cf_abrir">Deschide %1$s</string>
-    <string name="cf_instalar_de">Instalează APK de la %1$s</string>
+    <string name="cf_instalar_de">Instalează aplicația din %1$s</string>
     <string name="cf_desinstalar">Dezinstalează %1$s</string>
     <string name="cf_atualizar">Actualizează Sofaly acum</string>
     <string name="cf_aviso">Anunț pe ecran: %1$s</string>
@@ -198,7 +198,8 @@
     <string name="qr_pronto">Gata</string>
     <string name="qr_entrou">Telefonul s-a conectat la panou.</string>
     <string name="qr_venceu">Codul a expirat (durează 2 min).\nApăsați \"%1$s\" pentru a afișa unul nou.</string>
-    <string name="qr_instrucoes">Îndreptați camera telefonului spre codul de alături. Telefonul deschide panoul și se conectează, fără PIN.\n\nTelefonul trebuie să fie în Wi-Fi-ul casei. Codul funcționează o singură dată, încă %1$s.\nInstalarea, dezinstalarea și restaurarea unei copii cer în continuare PIN-ul.</string>
+    <string name="qr_instrucoes">Telefonul trebuie să fie în Wi-Fi-ul casei. Îndreptați camera telefonului spre codul de alături. Telefonul deschide panoul și se conectează, fără PIN.\n\nCodul funcționează o singură dată, încă %1$s.\nInstalarea, dezinstalarea și restaurarea unei copii cer în continuare PIN-ul.</string>
+    <string name="qr_destino">Telefonul se deschide direct la: „%1$s”.</string>
     <string name="cc_dica_conta">Pe telefon, atingeți \"Sign in with Google\" și folosiți %1$s (contul acestui TV).</string>
     <string name="cc_pin">Mai întâi, un PIN</string>
     <string name="cc_pin_det">Setați PIN-ul în Setări › Casă și acces la distanță › Acces la distanță › Panou în browser.\nEste ce tastați când Claude cere să se conecteze la TV.</string>
@@ -254,14 +255,14 @@
     <string name="pn_procurando">se caută ecranul de asociere…</string>
     <string name="pn_apagar">Șterge</string>
     <string name="pn_parear">Asociază</string>
-    <string name="pn_titulo">Asociați launcherul (fără PC)</string>
+    <string name="pn_titulo">Asociați Sofaly (fără PC)</string>
     <string name="pn_nao_achei">încă nu am găsit ecranul de asociere</string>
     <string name="pn_6">codul are 6 cifre</string>
     <string name="pn_pareado">asociat! se verifică shellul…</string>
     <string name="pn_ok_titulo">Asociere reușită ✓</string>
-    <string name="pn_ok_texto">Gata! Launcherul este acum conectat la TV. Se conectează shellul propriu…</string>
-    <string name="pn_ok_shell">Totul e gata: shellul propriu al launcherului funcționează.</string>
-    <string name="pn_ok_lento">Asociat. Shellul nu a răspuns încă; launcherul reîncearcă singur.</string>
+    <string name="pn_ok_texto">Gata! Sofaly este acum conectat la TV. Se conectează shellul propriu…</string>
+    <string name="pn_ok_shell">Totul e gata: shellul propriu al Sofaly funcționează.</string>
+    <string name="pn_ok_lento">Asociat. Shellul nu a răspuns încă; Sofaly reîncearcă singur.</string>
     <string name="pn_codigo">Cod: %1$s</string>
     <string name="pn_achada">Ecranul de asociere găsit (portul %1$d). Tastați codul:</string>
     <string name="pn_falhou">eșuat: %1$s</string>
@@ -304,4 +305,5 @@
     <string name="erro_gravacao">eroare la scriere</string>
     <string name="erro_inesperado">eroare neașteptată</string>
     <string name="bn_parcial">copie salvată pe TV; %1$s a eșuat (%2$s)</string>
+    <string name="tm_marcar_q">Setezi un temporizator de %1$s?</string>
 </resources>

@@ -4,9 +4,9 @@
     <string name="cfg_extras_secao">Más opciones</string>
     <string name="qrd_fotos">Fotos del protector desde tu teléfono</string>
     <string name="qrd_fotos_det">Muestra un código: el teléfono abre el panel directo en la página de fotos</string>
+    <string name="cfg_no_celular_det">Muestra un código: el teléfono abre el panel directo en esta pantalla</string>
     <string name="qrd_mural">Mural de la familia desde tu teléfono</string>
     <string name="qrd_mural_det">Lista de compras y notas fijadas</string>
-    <string name="qrd_cenas">Escenas desde tu teléfono</string>
     <string name="qrd_cenas_det">Crea y prueba escenas en el panel web</string>
     <string name="qrd_casa">Home Assistant desde tu teléfono</string>
     <string name="qrd_casa_det">Dirección y token de tu Home Assistant, en el panel web</string>
@@ -33,7 +33,7 @@
     <string name="cfg2_aba_avancado">Avanzado</string>
     <string name="cfg2_aba_avancado_det">Red, herramientas, apps de fábrica, permisos y shell. Rara vez hace falta</string>
     <string name="cfg2_sec_visitas">Invitados</string>
-    <string name="cfg2_sec_celular">Desde tu teléfono</string>
+    <string name="cfg_no_celular">Ajustar en el teléfono</string>
     <string name="cfg2_sec_ferramentas">Herramientas</string>
     <string name="cfg2_sec_ocultos_sistema">Apps del sistema ocultadas por Sofaly</string>
     <string name="cfg2_apps_visita_det">Elige qué apps desaparecen mientras el modo invitado está activo</string>
@@ -93,7 +93,7 @@
     <string name="vq_texto">Escanéalo con el móvil para guardarlo o enviarlo a alguien con Sofaly.</string>
     <string name="vq_fechar">Cerrar</string>
     <string name="pl_titulo">Planes</string>
-    <string name="pl_texto">Todo es gratis por ahora.</string>
+    <string name="pl_texto">Lo que es gratis sigue siendo gratis.</string>
     <string name="pl_basico">Básico</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
@@ -110,6 +110,4 @@
     <string name="cfg_sec_tema">Tema y fondo</string>
     <string name="cfg_sec_leitura">Lectura</string>
     <string name="cfg_sec_inicio">Pantalla de inicio</string>
-    <string name="cl_calibrar">Calibración de imagen</string>
-    <string name="cl_calibrar_det">Patrones de prueba: gris, casi negro y casi blanco, bordes, colores y líneas</string>
 </resources>

@@ -9,6 +9,6 @@
     <string name="casa_aviso_alarme">Riasztás megszólalt</string>
     <string name="casa_aviso_alarme_det">Megszólalt a ház riasztója</string>
     <string name="casa_aviso_dlg_titulo">Biztonsági értesítések más alkalmazások fölött</string>
-    <string name="casa_aviso_dlg_corpo">Ez az értesítés megjelenik minden fölött, amit nézel, filmet is, és hangot ad. Csak bekapcsolt kisegítő szolgáltatással és a webes panelen kiválasztott Home Assistant-érzékelővel működik. Itt bármikor kikapcsolhatod.</string>
+    <string name="casa_aviso_dlg_corpo">Ez az értesítés mindennek a tetején megjelenik, amit nézel, még filmnél is, és hangot játszik le. Bekapcsolt kisegítő szolgáltatás és a webes panelen kiválasztott Home Assistant-érzékelő kell hozzá. Itt bármikor kikapcsolhatod.</string>
     <string name="casa_aviso_dlg_ligar">Bekapcsolás</string>
 </resources>

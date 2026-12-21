@@ -53,8 +53,8 @@ EXTRA = {
     "home": [("A Ilha no alto da tela", "Os avisos se revezam na ilha, no alto da tela: sem internet, lembrete, agenda e despertador. O que é importante cresce por 5 segundos, a campainha da Casa aparece na hora e, ao ligar a TV, vem um resumo do que aconteceu.", "Tela inicial, no alto.", "bell"),
              ("Sugestão na hora certa", "Sem inteligência artificial: pelo uso da semana, a TV sugere o que faz sentido naquela hora.", "Tela inicial.", "bulb")],
     "listen": [("Sons para dormir", "Ruído branco, rosa ou marrom feito na própria TV, sem internet. Começa baixo e some devagar no fim do timer.", "Ouvir › Rádio › Sons para dormir.", "speaker")],
-    "watch": [("Duas legendas ao mesmo tempo", "Por exemplo, português embaixo e a original em cima, para aprender ou para ver junto.", "Menu ▼ do player › Legenda.", "subtitle"),
-              ("Diálogo mais alto", "Quando o som 5.1 vira estéreo, a fala fica na frente e as explosões não abafam a voz.", "Menu ▼ do player.", "speaker"),
+    "watch": [("Duas legendas ao mesmo tempo", "Por exemplo, português embaixo e a original em cima, para aprender ou para ver junto.", "Menu do player › Legenda.", "subtitle"),
+              ("Diálogo mais alto", "Quando o som 5.1 vira estéreo, a fala fica na frente e as explosões não abafam a voz.", "Menu do player.", "speaker"),
               ("Sem spoiler e segundo idioma", "O resumo do episódio que você não viu fica escondido. Sem áudio ou legenda no seu idioma, entra o segundo que você escolheu.", "TV e filmes › Segundo idioma.", "eye-off")],
     "house": [("Liga junto com a TV", "Ligou a TV pelo controle dela? O aparelho acorda junto, sem tela preta. E o volume da LG pela rede; quando o aparelho dorme sozinho, a LG desliga junto.", "Liga sozinho.", "power"),
               ("Não perturbe", "Nas horas que você escolher, avisos e sons esperam.", "Casa e automações.", "moon"),
@@ -82,13 +82,13 @@ SHOT = {"home": "home", "watch": "filmes", "listen": "radio", "play": "jogos", "
 LS = 'stroke="#C7C7C7" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"'
 LO = 'stroke="#FF8A55"'
 ILL = {
-    "apps": f'<svg viewBox="0 0 480 270"><g {LS}><path d="M90 200 H390"/><path d="M110 200 V90 M370 200 V90 M90 90 H390"/>'
+    "apps": f'<svg viewBox="0 0 480 270" aria-hidden="true" focusable="false"><g {LS}><path d="M90 200 H390"/><path d="M110 200 V90 M370 200 V90 M90 90 H390"/>'
             + "".join(f'<rect x="{130 + i * 48}" y="{110 + (i % 2) * 6}" width="36" height="{70 - (i % 2) * 6}" rx="8"/>' for i in range(5))
             + f'<path d="M290 150 h40 v40 h-40z" {LO}/><path d="M300 140 q10-18 20 0" {LO}/></g></svg>',
-    "sky": f'<svg viewBox="0 0 480 270"><g {LS}><rect x="130" y="40" width="220" height="180" rx="14"/><path d="M240 40 V220 M130 130 H350"/>'
+    "sky": f'<svg viewBox="0 0 480 270" aria-hidden="true" focusable="false"><g {LS}><rect x="130" y="40" width="220" height="180" rx="14"/><path d="M240 40 V220 M130 130 H350"/>'
            f'<path d="M300 70 a22 22 0 1 0 22 34 a18 18 0 0 1-22-34z" {LO}/><path d="M160 186 q0-20 22-20 q8-16 26-10 q20 0 20 20 q14 2 14 12 H160z"/>'
            f'<circle cx="175" cy="70" r="2" {LO}/><circle cx="205" cy="95" r="2" {LO}/><circle cx="275" cy="160" r="2" {LO}/><path d="M110 220 H370"/></g></svg>',
-    "privacy": f'<svg viewBox="0 0 480 270"><g {LS}><path d="M150 230 V110 L240 50 L330 110 V230 Z"/><rect x="215" y="160" width="50" height="70" rx="6"/>'
+    "privacy": f'<svg viewBox="0 0 480 270" aria-hidden="true" focusable="false"><g {LS}><path d="M150 230 V110 L240 50 L330 110 V230 Z"/><rect x="215" y="160" width="50" height="70" rx="6"/>'
                f'<circle cx="256" cy="196" r="3" {LO}/><rect x="170" y="125" width="34" height="34" rx="4"/><rect x="276" y="125" width="34" height="34" rx="4"/>'
                f'<path d="M228 140 v-10 a12 12 0 0 1 24 0 v10" {LO}/><rect x="222" y="138" width="36" height="22" rx="5" {LO}/></g></svg>',
 }
@@ -110,7 +110,7 @@ def add_css(s, css):
 
 
 # ---------- the page ----------
-def page_home(L):
+def page_home(L, page="index"):
     F = json.loads((WEB / "features.json").read_text())
     C = json.loads((WEB / "content" / "pt.json").read_text())   # structure in pt; translate() swaps to L
     D = L.d
@@ -212,7 +212,7 @@ def page_home(L):
     # Top bar (brand, menu, language) instead of the preview note
     ui = C["ui"]
     brand = f'<a class="brand" href="{L.url("index")}" aria-label="Sofaly">{B.LOGO.replace("var(--logo-screen)", "#1E1E1E")}<span>Sofa<i>ly</i></span></a>'
-    opts = "".join(f'<option value="{L.url("index", c)}"{" selected" if c == L.code else ""} data-code="{c}">{e(L.langs[c]["label"])}</option>'
+    opts = "".join(f'<option value="{L.url(page, c)}"{" selected" if c == L.code else ""} data-code="{c}">{e(L.langs[c]["label"])}</option>'
                    for c in L.langs)
     lang = f'<label class="lang"><span class="sr">Idioma</span>{ico("globe")}<select id="lang">{opts}</select></label>'
     top = (f'<header class="top"><div class="in">{brand}<nav><a href="#mundos">{e(ui["nav_features"])}</a><a href="#planos">{e(ui["nav_plans"])}</a>'
@@ -266,11 +266,15 @@ def page_home(L):
 
     # Head of the real site (title, description, hreflang, canonical, icons) instead of the preview's
     s = re.sub(r"^<title>.*?</title>\s*<meta name=\"claude:viewport-fit-sides\"[^>]*>\s*", "", s, flags=re.S)
-    hd = B.head(L, "index", D["home"]["title"], D["home"]["description"])
+    hd = B.head(L, page, D["home"]["title"], D["home"]["description"])
     hd = re.sub(r'<link rel="stylesheet" href="[^"]*assets/site.css">\n<script src="[^"]*assets/site.js" defer></script>\n', "", hd)
     hd = hd.replace('<meta name="theme-color" content="#141413">', '<meta name="theme-color" content="#171717">')
     hd = hd.replace("</head>\n<body>\n", "")
-    s = hd + s.replace("<style>", "<style>", 1)
+    # Own fonts (no request to Google; a weight without a file uses the nearest one): this page has no site.css
+    ff = lambda fam, w, f: f"@font-face{{font-family:{fam};font-weight:{w};font-display:swap;src:url({pre}assets/stage/fonts/{fam.lower()}-latin-{f}-normal.woff2) format('woff2')}}\n"
+    fonts = "<style>\n" + "".join(ff(*a) for a in [("Nunito", 400, 400), ("Nunito", 600, 700), ("Nunito", 700, 700), ("Nunito", 800, 900),
+                                                   ("Manrope", 400, 500), ("Manrope", 500, 500), ("Manrope", 600, 700), ("Manrope", 700, 700), ("Manrope", 800, 800)]) + "</style>\n"
+    s = hd + fonts + s.replace("<style>", "<style>", 1)
     s = s.replace("<style>", "</head>\n<body>\n" if False else "<style>", 1)
     i = s.index("</style>") + len("</style>")
     s = s[:i] + "\n</head>\n<body>\n" + s[i:]

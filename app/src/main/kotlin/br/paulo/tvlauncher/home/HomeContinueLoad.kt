@@ -22,12 +22,13 @@ import br.paulo.tvlauncher.player.temVod
  * as capas e a arte dos atalhos ficam lá.
  */
 internal fun MainActivity.preencherContinuar() {
-    filaApps.execute {
+    filaContinuar.execute {
+        marcarBoot("continuar começou")
         val temTv = PlayerArmazem.temContas(this)
         val ultimo = if (temTv) PlayerArmazem.ultimo(this)?.takeIf { ultimoLiberado(it) }?.let { programasDeAgora(it) } else null
         // Séries e Filmes: conta Xtream, ou lista M3U que traz filmes/episódios (ideia 26). fontes() decifra: fora da tela.
         val temVod = temTv && PlayerCarga.temVod(this)
-        continuarCruz.infantil = runCatching { PlayerArmazem.parental(this).infantil }.getOrDefault(false)
+        continuarCruz.infantil = runCatching { PlayerArmazem.parental(this).infantil }.getOrDefault(true)
         extrasCruz.gravando = if (temTv) Gravacoes.resumoParaHome(this) else null
         // Os "apps recentes" saíram desta linha (10/11/2026, dono: "por que esses cards repetem os apps de baixo?").
         // A linha de apps já vem ordenada por uso recente, então os 4 recentes eram sempre os 4 primeiros apps de
@@ -39,6 +40,28 @@ internal fun MainActivity.preencherContinuar() {
         capasDaHome.fichaFilme = filme?.ficha
         capasDaHome.fichaSerie = serie?.ficha
         capasDaHome.posicoes = if (temVod) PlayerArmazem.posicoes(this) else emptyMap()
+        marcarBoot("continuar fichas")
+        // Os cartões dos apps (AppChannels: consulta ao provedor de TV do sistema) ficam para DEPOIS da 1ª entrega à cruz
+        // (14/12/2026): no boot da Sala (log-boot-2080a) "fichas" → "lido" levou 3 s, com o provedor ainda frio, e o 1º
+        // rótulo da cruz esperava. Os cartões entram no FIM da coluna do mundo, então o item em foco não muda.
+        if (cruz != null) lerContinuarCruz(cartoes = false)
+        // Data do ultimo.json lida aqui, fora da tela (DiscoNaTelaTest, 04/12/2026): antes era lida no desenhar.
+        val ultimoEm = runCatching { java.io.File(java.io.File(filesDir, "player"), "ultimo.json").lastModified() }.getOrDefault(0L)
+        marcarBoot("continuar lido")
+        ui.post { if (!isDestroyed) desenharContinuar(temTv, temVod, ultimo, ultimoEm) }
+        // O que só acrescenta um cartão ("Para ver", outros apps) vem DEPOIS da 1ª entrega à cruz (11/12/2026): no boot da
+        // Sala o 1º rótulo da cruz (e a 1ª fala do LER_FOCO) saía 2-5,5 s depois do 1º foco, esperando esta fila inteira.
+        // Só redesenha se algum dos dois mudou.
+        val paraVerAntes = capasDaHome.paraVer; val outrosAntes = capasDaHome.outros
+        // Card não é data class: compara pelo que a cruz mostra, senão toda volta à HOME redesenharia duas vezes.
+        fun chaveCartoes() = deFora.apps.map { listOf(it.id, it.titulo, it.detalhe, it.canal, it.poster) }
+        val cartoesAntes = chaveCartoes()
+        if (cruz != null) {
+            val t0 = android.os.SystemClock.uptimeMillis()
+            deFora.apps = br.paulo.tvlauncher.home.AppChannels.ler(this)
+            br.paulo.tvlauncher.observer.WakeTrace.custo("cartoes_apps", t0)   // só anota dentro de um acordar
+        }
+        marcarBoot("continuar cartões")
         // "Para ver" (#1583): os interesses de filmes e séries do perfil contra o catálogo em cache (soCache: nunca baixa).
         // Modo infantil não mostra o cartão: a lista vem de fora e não passa pelas categorias dos pais.
         capasDaHome.paraVer = if (temVod && !continuarCruz.infantil && br.paulo.tvlauncher.home.CruzOnda3.ligado(this, br.paulo.tvlauncher.home.CruzOnda3.CHAVE_PARAVER)) runCatching {
@@ -57,10 +80,9 @@ internal fun MainActivity.preencherContinuar() {
                 br.paulo.tvlauncher.home.HomeCoverState.OutrosApps(p, app, c.size)
             }
         }.getOrNull() else null
-        if (cruz != null) lerContinuarCruz()
-        // Data do ultimo.json lida aqui, fora da tela (DiscoNaTelaTest, 04/12/2026): antes era lida no desenhar.
-        val ultimoEm = runCatching { java.io.File(java.io.File(filesDir, "player"), "ultimo.json").lastModified() }.getOrDefault(0L)
-        ui.post { if (!isDestroyed) desenharContinuar(temTv, temVod, ultimo, ultimoEm) }
+        marcarBoot("continuar extras")
+        if (capasDaHome.paraVer != paraVerAntes || capasDaHome.outros != outrosAntes || chaveCartoes() != cartoesAntes)
+            ui.post { if (!isDestroyed) desenharContinuar(temTv, temVod, ultimo, ultimoEm) }
         // Plugins (degrau 3, PluginsTv): desenha já com os cartões da última leitura e só redesenha se mudaram. Sem
         // plugin permitido, cartoes() volta na hora; com plugin, cada um tem 2 s de prazo (aqui, fora da tela).
         val novos = PluginsTv.cartoes(this)
@@ -153,3 +175,9 @@ internal fun MainActivity.desenharContinuar(temTv: Boolean, temVod: Boolean, ult
     continuarCruz.ultimoTvEm = ultimoEm
     atualizarCruz()
 }
+
+/**
+ * Etapas da 1ª carga do Continuar no log (`TvLauncher.Voz` "boot: ... em +N ms do processo", uma vez por processo), ao
+ * lado do 1º foco e do 1º rótulo da cruz: dizem qual leitura segura o rótulo no boot.
+ */
+private fun marcarBoot(etapa: String) = br.paulo.tvlauncher.input.VozFoco.marcar(etapa)

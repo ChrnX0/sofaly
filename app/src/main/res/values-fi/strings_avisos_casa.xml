@@ -9,6 +9,6 @@
     <string name="casa_aviso_alarme">Hälytys laukesi</string>
     <string name="casa_aviso_alarme_det">Kodin hälytys laukesi</string>
     <string name="casa_aviso_dlg_titulo">Turvailmoitukset muiden sovellusten päällä</string>
-    <string name="casa_aviso_dlg_corpo">Ilmoitus näkyy katsomasi päällä, myös elokuvan, ja siitä kuuluu ääni. Se toimii vain, kun esteettömyyspalvelu on päällä ja verkkopaneelissa on valittu Home Assistant -anturi. Voit sammuttaa sen tästä milloin tahansa.</string>
+    <string name="casa_aviso_dlg_corpo">Tämä hälytys näkyy kaiken katsomasi päällä, elokuvankin, ja toistaa äänen. Se vaatii, että esteettömyyspalvelu on päällä ja Home Assistant -anturi on valittu verkkopaneelissa. Voit sammuttaa sen tässä milloin tahansa.</string>
     <string name="casa_aviso_dlg_ligar">Ota käyttöön</string>
 </resources>

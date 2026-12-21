@@ -12,4 +12,6 @@
     <string name="cfg3_porta_4_det">Casă, telefon și panou</string>
     <string name="cfg3_porta_5_det">Actualizări, copie de siguranță și ajutor</string>
     <string name="cfg4_fila_portas">Setări</string>
+    <string name="cfg5_grupo_dia">Zi de zi</string>
+    <string name="cfg5_grupo_sistema">Sistem și avansat</string>
 </resources>

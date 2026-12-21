@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Os 3 blocos e os 7 grupos das Configurações por tarefa (15/12/2026, ConfigGroups.kt). -->
+<resources>
+    <string name="cfgg_bloco_dia">रोज़ाना</string>
+    <string name="cfgg_bloco_casa">घर</string>
+    <string name="cfgg_bloco_manut">रखरखाव</string>
+    <string name="cfgg_g1">होम स्क्रीन और रूप</string>
+    <string name="cfgg_g2">देखना</string>
+    <string name="cfgg_g3">परिवार और मेहमान</string>
+    <string name="cfgg_g4">दिन, रात और सूचनाएँ</string>
+    <string name="cfgg_g5">घर और फ़ोन</string>
+    <string name="cfgg_g6">सिस्टम और उन्नत</string>
+    <string name="cfgg_g7">मदद</string>
+    <string name="cfgg_g1_det">थीम, पृष्ठभूमि, कार्ड, आवाज़ें</string>
+    <string name="cfgg_g2_det">ऑडियो, सबटाइटल, टीवी और फ़िल्में</string>
+    <string name="cfgg_g3_det">PIN, बच्चों का मोड, सोने का समय, मेहमान</string>
+    <string name="cfgg_g4_det">स्क्रीनसेवर, अपने-आप बंद, मौसम, दरवाज़े की घंटी</string>
+    <string name="cfgg_g5_det">दृश्य, रिमोट, नेटवर्क, पैनल, फ़ोन</string>
+    <string name="cfgg_g6_det">भाषा, बैकअप, अपडेट, अतिरिक्त</string>
+    <string name="cfgg_g7_det">गाइड, जाँच, समस्या बताएँ</string>
+    <string name="cfgg_cartoes">होम स्क्रीन कार्ड · %2$d में से %1$d चालू</string>
+</resources>

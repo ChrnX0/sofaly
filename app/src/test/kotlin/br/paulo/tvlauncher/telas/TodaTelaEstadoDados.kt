@@ -149,7 +149,7 @@ object TodaTelaEstadoDados {
             }
             "IconPickerActivity" -> i.putExtra(IconPickerActivity.EXTRA_APP, "com.exemplo.videos")
                 .putExtra(IconPickerActivity.EXTRA_PACOTE, "com.exemplo.icones").putExtra(IconPickerActivity.EXTRA_NOME, "Vídeos")
-            "LiveTvActivity" -> i.putExtra(LiveTvActivity.EXTRA_CANAL, "sbt")
+            "LiveTvActivity" -> i.putExtra(LiveTvActivity.EXTRA_CANAL, "tv-aparecida") // canal que embute: SBT abre direto no app do YouTube (10/12/2026)
             "ModoSimplesActivity" -> {
                 Extras.definir(ctx, Extras.Chave.MODO_SIMPLES, true)
                 ModoSimples.definirEscolhidos(ctx, listOf("com.exemplo.videos", "com.exemplo.noticias", "com.exemplo.musica", "com.exemplo.fotos"))

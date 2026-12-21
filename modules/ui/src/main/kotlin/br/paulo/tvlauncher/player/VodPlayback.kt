@@ -27,6 +27,8 @@ import br.paulo.tvlauncher.player.recarregarComLegenda
 import br.paulo.tvlauncher.player.rotuloAtraso
 import br.paulo.tvlauncher.player.vigiarAbertura
 import java.util.Locale
+import br.paulo.tvlauncher.observer.MedidasTv
+import br.paulo.tvlauncher.observer.Placar
 import br.paulo.tvlauncher.CaixaTv
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.VodActivity
@@ -251,4 +253,44 @@ internal fun VodActivity.tentarDeNovo() {
     p.setMediaItem(item(u), pos)
     p.prepare()
     p.playWhenReady = true
+}
+
+// ---------------------------------------------------------------- barra de baixo (era do VodActivity.kt)
+
+/**
+ * A legenda fica a 56 dp do fundo; a barra ocupa ~130 dp. Sem isto, com a barra na tela (pausa, ◀ ▶) a fala ficava
+ * por cima da barra (o comentário do onCreate prometia "acima da barra", mas nada a subia).
+ */
+internal fun VodActivity.posicionarLegenda() {
+    if (!legendaPronta) return
+    if (barra.visibility != View.VISIBLE) { legenda.translationY = 0f; return }
+    barra.post {
+        if (barra.visibility != View.VISIBLE) return@post
+        // topo da barra (altura + margem de 26 dp) mais uma folga de 12 dp, menos onde a legenda já está (56 dp)
+        legenda.translationY = -(barra.height + dp(26) + dp(12) - dp(56)).coerceAtLeast(0).toFloat()
+    }
+}
+
+internal fun VodActivity.mostrarBarra(fixa: Boolean = false) {
+    barra.visibility = View.VISIBLE
+    posicionarLegenda()
+    atualizarBarra()
+    tela.removeCallbacks(tique); tela.postDelayed(tique, 1_000)
+    tela.removeCallbacks(esconderBarra)
+    if (!fixa) tela.postDelayed(esconderBarra, VodActivity.ESCONDER_MS)
+}
+
+/** Fecha o trecho medido (a tela saiu da frente ou o vídeo acabou) e grava as taxas, se tocou o bastante. */
+internal fun VodActivity.medirTrecho() {
+    val r = medida.fechar(android.os.SystemClock.elapsedRealtime(), perdidos - perdidosMedidos)
+    perdidosMedidos = perdidos
+    r ?: return
+    MedidasTv.anotar(this, Placar.Chave.VOD_TRAVADAS, r.travadasPorHora)
+    MedidasTv.anotar(this, Placar.Chave.VOD_PERDIDOS, r.perdidosPorMin)
+}
+
+internal fun VodActivity.relogio(ms: Long): String {
+    val s = (ms / 1000).coerceAtLeast(0)
+    return if (s >= 3600) String.format(Locale.ROOT, "%d:%02d:%02d", s / 3600, s / 60 % 60, s % 60)
+    else String.format(Locale.ROOT, "%d:%02d", s / 60, s % 60)
 }

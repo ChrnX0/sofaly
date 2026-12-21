@@ -204,7 +204,7 @@ object RecadoVideo {
             m.setDataSource(f.absolutePath)
             if (m.extractMetadata(MediaMetadataRetriever.METADATA_KEY_HAS_VIDEO) != "yes") null
             else m.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull()
-        } catch (_: Exception) { null } finally { try { m.release() } catch (_: Exception) {} }
+        } catch (_: Exception) { null } finally { try { m.release() } catch (_: Exception) {} }   // limpeza: se já estava fechado/solto, não muda nada
     }
 
     private fun avisar(app: Context, quem: String, texto: String, arquivo: String) {
@@ -217,7 +217,7 @@ object RecadoVideo {
                 app.startActivity(TvScreens.intent(app, TvScreens.VIDEO_MESSAGE).putExtra(TvScreens.VIDEO_MESSAGE_EXTRA_FILE, arquivo)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 return
-            } catch (_: Exception) {}
+            } catch (_: Exception) {} // limpeza do vídeo do recado; o arquivo temporário é apagado depois
         }
         // Vendo um filme, de madrugada ou com a tela apagada: só o aviso de passagem (que já respeita a tela apagada).
         val calado = FamiliaConectada.Regras.silencioso(hora)   // 23h às 7h: sem som e sem acender a tela (revisão 04/12/2026)

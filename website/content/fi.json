@@ -32,7 +32,7 @@
     "lead": "Sofaly korvaa TV:si aloitusnäytön siistillä ristillä: Katso, Kuuntele, Pelaa ja Sovellukset, isolla tekstillä ja ilman mainoksia. Se myös pitää huolta kodista, herättää sinut ja puhuu puhelimesi kanssa.",
     "hero_note": "Ei tiliä, ei mainoksia, ei katselusi seurantaa.",
     "cross_title": "Yksi näyttö, neljä suuntaa",
-    "cross_lead": "◀ ▶ valitse maailma. ▲ ▼ selaa sen sisältöä. Siinä kaikki, ja kuka tahansa kotona oppii sen minuutissa.",
+    "cross_lead": "Valitse maailma ja selaa sen sisältöä. Siinä kaikki, ja kuka tahansa kotona oppii sen minuutissa.",
     "worlds": {
       "continue": [
         "Jatka",
@@ -282,7 +282,7 @@
   "features": {
     "cross": [
       "Yksi sovelluspalkki",
-      "Sovelluksesi yhdessä palkissa, luokka heti yläpuolella (Työkalut, Katso, Kuuntele, Pelaa ja Sovellukset). ◀ ▶ valitsevat sovelluksen, ▲ ▼ vaihtavat luokkaa. Muu näyttö jää taustallesi, isolla tekstillä.",
+      "Sovelluksesi yhdessä palkissa, luokka heti yläpuolella (Työkalut, Katso, Kuuntele, Pelaa ja Sovellukset). Muu näyttö jää taustallesi, isolla tekstillä.",
       "Se on aloitusnäyttö: se tulee esiin, kun painat HOME."
     ],
     "continue": [
@@ -293,7 +293,7 @@
     "topbar": [
       "Yläpalkki",
       "Haku, ääni, sää yhdellä rivillä ja kello, aina samassa paikassa. Se taittuu pois selatessa, jotta näyttö saa hengittää.",
-      "Nouse sinne ▲:lla."
+      "Nouse sinne."
     ],
     "quick-panel": [
       "Pikapaneeli",
@@ -357,13 +357,13 @@
     ],
     "network-library": [
       "Verkosta",
-      "Videot, musiikki ja kuvat Plexistä, Jellyfinistä, Embystä, PC:n tai NAS:n kansioista (SMB, WebDAV, FTP, SFTP, NFS), OneDrivesta, Dropboxista, Boxista, Google Drivesta, UPnP:stä ja USB-asemilta.",
+      "Videot, musiikki ja kuvat Plexistä, Jellyfinistä, Embystä, PC:n tai NAS:n kansioista, OneDrivesta, Dropboxista, Boxista, Google Drivesta ja USB-asemilta.",
       "Päällä olevat palvelimet ja USB-asemat näkyvät itsestään; muut lisätään kohdassa Lisää."
     ],
     "player": [
       "Soitin, joka toistaa kaiken",
       "Dolby- (AC3, E-AC3), DTS- ja TrueHD-ääni sekä Blu-ray-, DVD- ja anime-tekstitykset ilman Kodin tai VLC:n asentamista.",
-      "Paina ▼ videon aikana: ääni, tekstitykset ja tekstityksen koko."
+      "Videon aikana soittimen valikossa on ääni, tekstitykset ja tekstityksen koko."
     ],
     "resume": [
       "Jatkaa siitä, mihin jäit",
@@ -383,7 +383,7 @@
     "easy-viewing": [
       "Näe ja kuule paremmin",
       "Tekstitykset mustalla taustalla tai keltaisena, “Selkeämpi puhe”, joka nostaa puheen esiin, ja “Tasainen äänenvoimakkuus”, joka hillitsee kovaäänisiä elokuvia ja nostaa hiljaisia.",
-      "Soittimen ▼-valikossa."
+      "Soittimen valikossa."
     ],
     "auto-subtitles": [
       "Automaattiset tekstitykset",
@@ -637,7 +637,7 @@
     ],
     "network-drive": [
       "TV verkkoasemana",
-      "Kopioi tiedostoja TV:hen vetämällä: Windowsissa se näkyy kohdassa Tämä tietokone kuten puhelin; Macilla, Linuxilla ja puhelimilla suojatun WebDAVin kautta.",
+      "Kopioi tiedostoja TV:hen vetämällä: Windowsissa se näkyy kohdassa Tämä tietokone kuten puhelin; Macilla, Linuxilla ja puhelimilla suojatun yhteyden kautta.",
       "Etäkäyttö › Näytä TV verkkoasemana."
     ],
     "windows": [
@@ -677,13 +677,13 @@
     ],
     "diagnose": [
       "TV:n diagnoosi",
-      "Internet, DNS ja miksi sovellus lakkasi toimimasta, kaikki kerralla ja ymmärrettävin lausein.",
+      "Internet-yhteys ja miksi sovellus lakkasi toimimasta, kaikki kerralla ja ymmärrettävin lausein.",
       "“Hey Google, avaa TV:n diagnoosi”."
     ],
     "scoreboard": [
       "Miten tämä TV voi",
       "TV mittaa omat lukunsa (avautumisaika, kaatumiset, herätykset ajallaan) ja näyttää ne yhdellä näytöllä. Mikään ei lähde kodistasi.",
-      "Järjestelmä › Miten tämä TV voi."
+      "Lisäasetukset › Extras › Työkalut › Miten tämä TV voi."
     ],
     "safe-mode": [
       "Vikasietotila",
@@ -698,7 +698,7 @@
     "report": [
       "Ilmoita ongelmasta",
       "Kerro, mitä tapahtui, kaukosäätimellä tai puhelimesta; TV kerää tarvittavan, ei mitään henkilökohtaista.",
-      "Järjestelmä › Ilmoita ongelmasta."
+      "Järjestelmä › Extras › Työkalut › Ilmoita ongelmasta."
     ],
     "languages": [
       "27 kieltä",
@@ -742,7 +742,7 @@
     ],
     "private-dns": [
       "Yksityinen DNS",
-      "Valitse turvallinen DNS (DNS over TLS); jos se ei vastaa, TV palaa edelliseen itsestään.",
+      "Valitse turvallinen DNS; jos se ei vastaa, TV palaa edelliseen itsestään.",
       "Lisäasetukset › Verkko."
     ],
     "usage": [

@@ -2,7 +2,7 @@
 <resources>
     <string name="fc_titulo">Písmo</string>
     <string name="fc_baixando">stahuje se…</string>
-    <string name="fc_falhou">Nepodařilo se stáhnout. Zkontrolujte internet</string>
+    <string name="fc_falhou">Stažení se nepodařilo. Zkontrolujte internet a zkuste to znovu.</string>
     <string name="ck_formato">Formát času</string>
     <string name="ck_auto">Automaticky</string>
     <string name="ck_24">24 h (15:40)</string>

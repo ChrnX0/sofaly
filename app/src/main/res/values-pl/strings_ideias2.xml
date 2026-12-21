@@ -23,7 +23,7 @@
     <string name="dormir_proprio">własny harmonogram</string>
     <string name="dormir_segue">według domyślnego</string>
     <string name="dormir_voltar_padrao">Przywróć domyślne dla tego dnia</string>
-    <string name="extras_VER_TELA">Pozwól Claude widzieć ekran (MCP ver_tela; telewizor pokazuje komunikat)</string>
+    <string name="extras_VER_TELA">Pozwól Claude widzieć ekran (telewizor pokazuje komunikat)</string>
     <string name="casa_titulo">Dom</string>
     <string name="casa_sem_config">Skonfiguruj Home Assistant w panelu na telefonie: Ustawienia › Dom i automatyzacje, karta Dom (Home Assistant).</string>
     <string name="casa_carregando">Ładowanie urządzeń…</string>
@@ -50,8 +50,8 @@
     <string name="casa_dica_brilho">jasność</string>
     <string name="casa_tecla_segurar_ok">PRZYTRZYMAJ OK</string>
     <string name="ca_liberado">Zwolniono %1$s. Wolne teraz: %2$s.</string>
-    <string name="ca_sem_shell">Wbudowana powłoka jest wyłączona, więc pamięć podręczna nie została wyczyszczona.</string>
-    <string name="ca_falhou">Nie udało się wyczyścić pamięci podręcznej: %1$s</string>
+    <string name="ca_sem_shell">Zaawansowany dostęp Sofaly jest wyłączony, więc pliki tymczasowe nie zostały usunięte.</string>
+    <string name="ca_falhou">Nie udało się usunąć plików tymczasowych: %1$s</string>
     <string name="ta_desligado">Wyłączone. Włącz „%1$s” w sekcji %2$s.</string>
     <string name="ta_nada">Nic nie jest odtwarzane.</string>
     <string name="ta_sem_acesso">Brak dostępu do odtwarzania (dostęp do powiadomień jest wyłączony).</string>
@@ -61,6 +61,6 @@
     <string name="cr_ponto">Hotspot</string>
     <string name="cr_servico">System Android (usługa %1$d)</string>
     <string name="cr_nada">Jeszcze nic nie zmierzono.</string>
-    <string name="cr_sem_acesso">Brak dostępu do użycia aplikacji. Samonaprawa powłoki go nadaje.</string>
+    <string name="cr_sem_acesso">Brak dostępu do danych o użyciu aplikacji. Zaawansowany dostęp Sofaly naprawia to sam.</string>
     <string name="noite_teto_casa">Nocny limit głośności dla wszystkich</string>
 </resources>

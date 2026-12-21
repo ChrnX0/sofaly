@@ -9,6 +9,7 @@ import br.paulo.tvlauncher.Config
 import br.paulo.tvlauncher.KeystoreAes
 import br.paulo.tvlauncher.NomeNo
 import br.paulo.tvlauncher.network.EntreTvs
+import br.paulo.tvlauncher.resources.R
 import java.io.File
 import java.net.Inet4Address
 
@@ -181,7 +182,12 @@ object TunelTailscale {
         var espera = 10_000L
         while (querRodando) {
             val inicio = SystemClock.elapsedRealtime()
-            try { rodarUmaVez(app) } catch (e: Exception) { anotarErro(app, "não iniciou: ${e.javaClass.simpleName}") }
+            try { rodarUmaVez(app) } catch (e: Exception) {
+                // Boot da Sala (10/12/2026): "IP de casa mudou" derruba o processo de propósito, a leitura da saída dele
+                // quebra ("erro ao gravar") e isso virava erro mostrado ao usuário, 40 ms depois do reinício pedido.
+                if (reinicioPedido || !querRodando) Log.i(TAG, "túnel derrubado de propósito (${e.javaClass.simpleName})")
+                else anotarErro(app, app.getString(R.string.tn_generico), "não iniciou: ${br.paulo.tvlauncher.ErroClaro.texto(app, e)} (${e.javaClass.simpleName})")
+            }
             if (!querRodando) break
             // Ficou de pé mais de 10 min: era uma queda, não um erro de configuração. Recomeça a espera curta.
             if (SystemClock.elapsedRealtime() - inicio > 10 * 60_000L) espera = 10_000L
@@ -214,6 +220,8 @@ object TunelTailscale {
         }
         // Degrau 4: Sessão junto / Continuar em outra TV precisam só da lista de TVs da conta (sem o painel na rede).
         if (EntreTvs.ligado(app)) env["TUNEL_PARES"] = "1"
+        // Perfil de CPU do túnel sob pedido do adb (tunel/main.go, vigiarPedidoDePerfil): a pasta diag, onde o adb escreve.
+        app.getExternalFilesDir(null)?.let { env["TUNEL_DIAG"] = java.io.File(it, "diag").apply { mkdirs() }.absolutePath }
         val p = pb.start()
         // mcp-10: publica o processo sob a MESMA trava de ajustar/esquecer e confere de novo. Se o MCP foi desligado
         // enquanto o programa subia, o destroy deles pegou "processo" ainda nulo; sem esta conferência o túnel ficava
@@ -240,7 +248,7 @@ object TunelTailscale {
                             Log.i(TAG, "túnel no ar: https://$host")
                         }
                     }
-                    "ERRO" -> anotarErro(app, resto.take(200))
+                    "ERRO" -> anotarErro(app, mensagemDoErro(app, resto), resto.take(200))
                     "LOG" -> Log.i(TAG, "tsnet: " + resto.take(400))
                 }
             }
@@ -274,9 +282,17 @@ object TunelTailscale {
             .flatMap { it.inetAddresses.toList() }.firstOrNull { it is Inet4Address && it.isSiteLocalAddress }?.hostAddress
     } catch (e: Exception) { null }
 
-    private fun anotarErro(app: Context, texto: String) {
-        Log.w(TAG, "túnel: $texto")
-        prefs(app).edit().putString("erro", texto).apply()
+    /** O erro cru do programa em Go (português técnico) vira uma frase clara no idioma do app; o texto cru só vai ao log. */
+    internal fun mensagemDoErro(app: Context, cru: String): String = app.getString(
+        when {
+            cru.startsWith("login no Tailscale") || cru.startsWith("sessão do Tailscale expirou") -> R.string.tn_login
+            cru.startsWith("Funnel (ligue") -> R.string.tn_funnel
+            else -> R.string.tn_generico
+        })
+
+    private fun anotarErro(app: Context, mostrar: String, cru: String = mostrar) {
+        Log.w(TAG, "túnel: $cru")
+        prefs(app).edit().putString("erro", mostrar).apply()
     }
 
     /** O DNS da rede ativa (o Android não tem /etc/resolv.conf para o Go ler). Primeiro IPv4, ou null (o túnel usa 1.1.1.1). */

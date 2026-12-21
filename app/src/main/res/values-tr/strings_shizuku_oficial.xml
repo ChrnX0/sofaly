@@ -2,7 +2,7 @@
 <!-- Ligar o Shizuku oficial pelo nosso shell (Play completa, 07/12/2026): OfficialShizuku. -->
 <resources>
     <string name="osh_titulo">Shizuku\'yu başlat (resmi uygulama)</string>
-    <string name="osh_titulo_det">Shizuku uygulamasını bu TV\'nin kendi hata ayıklamasıyla başlatır; böylece diğer uygulamalar Shizuku üzerinden erişim isteyebilir. Önce Shizuku uygulamasını bir kez açın. PIN ister.</string>
+    <string name="osh_titulo_det">Shizuku uygulamasını bu TV’nin kendi Wi-Fi hata ayıklaması üzerinden başlatır; böylece diğer uygulamalar ondan erişim isteyebilir. Önce Shizuku uygulamasını bir kez aç. PIN ister.</string>
     <string name="osh_sem_app">Shizuku uygulaması yüklü değil. Play Store\'dan edinin.</string>
     <string name="osh_sem_script">Shizuku uygulamasını bir kez açıp tekrar deneyin.</string>
     <string name="osh_sem_shell">Henüz hata ayıklama bağlantısı yok. Önce TV\'yi eşleştirin.</string>

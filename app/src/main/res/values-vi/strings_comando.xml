@@ -20,7 +20,7 @@
     <string name="cc_tela_previsao">dự báo</string>
     <string name="cc_tela_agenda">lịch</string>
     <string name="cc_tela_despertador">báo thức</string>
-    <string name="cc_tela_configuracoes">cài đặt launcher</string>
+    <string name="cc_tela_configuracoes">cài đặt Sofaly</string>
     <string name="cc_tela_inicio">màn hình chính</string>
     <string name="cc_confirme_na_tv">%1$s: xác nhận bằng OK trên TV</string>
     <string name="cc_nao_fiz">%1$s: chưa thực hiện (%2$s)</string>

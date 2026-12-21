@@ -67,7 +67,7 @@
     <string name="cf_apertar">Appuyer sur %1$s</string>
     <string name="cf_digitar">Saisir du texte</string>
     <string name="cf_abrir">Ouvrir %1$s</string>
-    <string name="cf_instalar_de">Installer l’APK depuis %1$s</string>
+    <string name="cf_instalar_de">Installer une app depuis %1$s</string>
     <string name="cf_desinstalar">Désinstaller %1$s</string>
     <string name="cf_atualizar">Mettre à jour Sofaly maintenant</string>
     <string name="cf_aviso">Avis à l’écran : %1$s</string>
@@ -168,7 +168,8 @@
     <string name="qr_pronto">C’est fait</string>
     <string name="qr_entrou">Le téléphone s’est connecté au panneau.</string>
     <string name="qr_venceu">Le code a expiré (il dure 2 min).\nAppuyez sur « %1$s » pour en afficher un nouveau.</string>
-    <string name="qr_instrucoes">Pointez l’appareil photo du téléphone vers le code à côté. Le téléphone ouvre le panneau et se connecte, sans PIN.\n\nLe téléphone doit être sur le Wi-Fi de la maison. Le code ne fonctionne qu’une fois, encore %1$s.\nInstaller, désinstaller et restaurer une sauvegarde demandent toujours le PIN.</string>
+    <string name="qr_instrucoes">Le téléphone doit être sur le Wi-Fi de la maison. Pointez l’appareil photo du téléphone vers le code à côté. Le téléphone ouvre le panneau et se connecte, sans PIN.\n\nLe code ne fonctionne qu’une fois, encore %1$s.\nInstaller, désinstaller et restaurer une sauvegarde demandent toujours le PIN.</string>
+    <string name="qr_destino">Le téléphone s’ouvre directement sur : « %1$s ».</string>
     <string name="cc_dica_conta">Sur le téléphone, touchez « Se connecter avec Google » et utilisez %1$s (le compte de cette TV).</string>
     <string name="cc_pin">D’abord, un PIN</string>
     <string name="cc_pin_det">Définissez le PIN dans Paramètres › Maison et accès à distance › Accès à distance › Panneau du navigateur.\nC’est ce que vous saisissez quand Claude demande à se connecter à la TV.</string>
@@ -219,14 +220,14 @@
     <string name="pn_procurando">recherche de l’écran d’association…</string>
     <string name="pn_apagar">Effacer</string>
     <string name="pn_parear">Appairer</string>
-    <string name="pn_titulo">Appairer le launcher (sans PC)</string>
+    <string name="pn_titulo">Appairer Sofaly (sans PC)</string>
     <string name="pn_nao_achei">écran d’association pas encore trouvé</string>
     <string name="pn_6">le code a 6 chiffres</string>
     <string name="pn_pareado">appairé ! vérification du shell…</string>
     <string name="pn_ok_titulo">Association réussie ✓</string>
-    <string name="pn_ok_texto">C\'est fait ! Le launcher est connecté à la TV. Connexion de son propre shell…</string>
-    <string name="pn_ok_shell">Tout est prêt : le shell du launcher fonctionne.</string>
-    <string name="pn_ok_lento">Associé. Le shell n\'a pas encore répondu ; le launcher réessaie tout seul.</string>
+    <string name="pn_ok_texto">C\'est fait ! Sofaly est connecté à la TV. Connexion de son propre shell…</string>
+    <string name="pn_ok_shell">Tout est prêt : le shell de Sofaly fonctionne.</string>
+    <string name="pn_ok_lento">Associé. Le shell n\'a pas encore répondu ; Sofaly réessaie tout seul.</string>
     <string name="pn_codigo">Code : %1$s</string>
     <string name="pn_achada">Écran d’association trouvé (port %1$d). Saisissez le code :</string>
     <string name="pn_falhou">échec : %1$s</string>
@@ -304,4 +305,5 @@
     <string name="erro_gravacao">erreur d’écriture</string>
     <string name="erro_inesperado">erreur inattendue</string>
     <string name="bn_parcial">copie enregistrée sur la TV ; %1$s a échoué (%2$s)</string>
+    <string name="tm_marcar_q">Régler un minuteur de %1$s ?</string>
 </resources>

@@ -2,7 +2,6 @@
 <!-- Relatar um problema pelo celular (degrau 3, RelatarProblema.kt). -->
 <resources>
     <string name="rel_titulo">Probléma bejelentése</string>
-    <string name="rel_linha_det">Írd le, mi történt, és küldd el privát módon a Sofalynak</string>
     <string name="rel_texto">Írd le, mi történt (a billentyűzet mikrofonja is működik), és küldd el. Privát módon megy a Sofalyhoz, sosem nyilvános oldalra. A neved, fiókod, hálózatod és városod nem kerül bele.</string>
     <string name="rel_vai_junto">Mi megy vele együtt</string>
     <string name="rel_l_oque">Mi történt</string>

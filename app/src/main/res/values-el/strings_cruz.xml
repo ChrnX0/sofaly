@@ -16,6 +16,14 @@
     <string name="cruz_jogo">Παιχνίδι</string>
     <string name="cruz_icones">Εικονίδια αρχικής οθόνης</string>
     <string name="cruz_icones_det">Στυλ σχεδίασης των εικονιδίων κατηγοριών και στοιχείων</string>
+    <string name="cruz_cores">Χρώματα εικονιδίων</string>
+    <string name="cruz_cores_det">Κάθε κόσμος με το δικό του χρώμα ή ένα χρώμα για όλα</string>
+    <string name="cruz_cores_sofaly">Χρώματα Sofaly</string>
+    <string name="cruz_cor_ambar">Κεχριμπάρι</string>
+    <string name="cruz_cor_turquesa">Τιρκουάζ</string>
+    <string name="cruz_cor_violeta">Βιολετί</string>
+    <string name="cruz_cor_verde">Πράσινο</string>
+    <string name="cruz_cor_gelo">Πάγος</string>
     <string name="cruz_objeto">Αντικείμενο</string>
     <string name="cruz_simbolo">Σύμβολο</string>
     <string name="cruz_duotom">Δίχρωμο</string>

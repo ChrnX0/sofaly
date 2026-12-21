@@ -348,6 +348,42 @@ class DavServidorTest {
         assertTrue(r.cab["content-security-policy"]!!.startsWith("sandbox"))
     }
 
+    @Test fun lockComIfForaDeAsciiNaoDerrubaConexao() {
+        for (tok in listOf("opaquelocktoken:café", "opaquelocktoken:a\tb")) {
+            val r = pedir("LOCK", "/dav/Download/ola.txt", mapOf("If" to "(<$tok>)"))
+            assertEquals(200, r.codigo)
+            assertTrue(r.cab["lock-token"]!!.startsWith("<opaquelocktoken:"))
+        }
+    }
+
+    @Test fun putNaoApagaPastaCriadaDuranteEnvio() {
+        Socket(InetAddress.getLoopbackAddress(), porta).use { s ->
+            s.soTimeout = 10_000
+            val out = s.getOutputStream()
+            out.write(("PUT /dav/Download/corrida HTTP/1.1\r\nHost: tv:8444\r\nAuthorization: $auth\r\n" +
+                "Expect: 100-continue\r\nTransfer-Encoding: chunked\r\n\r\n").toByteArray(Charsets.UTF_8))
+            out.flush()
+            val inp = s.getInputStream()
+            // Espera o servidor responder 100 Continue antes de mandar o corpo (quando já passou da checagem inicial).
+            val linha = ByteArrayOutputStream()
+            while (true) {
+                val c = inp.read(); if (c < 0 || c == '\n'.code) break; linha.write(c)
+            }
+            assertTrue(linha.toString("ISO-8859-1").contains("100"))
+            while (true) {
+                val b = ByteArrayOutputStream()
+                while (true) { val c = inp.read(); if (c < 0 || c == '\n'.code) break; b.write(c) }
+                if (b.toString("ISO-8859-1").trimEnd('\r').isEmpty()) break
+            }
+            assertTrue(File(raiz, "Download/corrida").mkdir())
+            out.write("3\r\nabc\r\n0\r\n\r\n".toByteArray(Charsets.UTF_8))
+            out.flush()
+            val resp = ler(inp, false)
+            assertEquals(405, resp.codigo)
+            assertTrue(File(raiz, "Download/corrida").isDirectory)
+        }
+    }
+
     /** Fica no ar para clientes reais. Ver o comentário da classe. */
     @Test fun servirParaClientesReais() {
         val p = System.getenv("ONETV_DAV_SERVIR")?.toIntOrNull()

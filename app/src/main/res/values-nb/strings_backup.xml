@@ -13,7 +13,7 @@
     <string name="bkn_senha_curta">Passordet må ha 12 til 128 tegn.</string>
     <string name="bkn_senha_diferente">De to passordene stemte ikke overens.</string>
     <string name="bkn_senha_gravada">Passordet er lagret. Oppbevar det et trygt sted.</string>
-    <string name="bkn_senha_erro">Kunne ikke lagre passordet.</string>
+    <string name="bkn_senha_erro">Kunne ikke lagre passordet. Prøv igjen.</string>
     <string name="bkn_horario">Tidspunkt</string>
     <string name="bkn_extra">Ekstra kopi</string>
     <string name="bkn_destino_tv">Bare TV-en</string>

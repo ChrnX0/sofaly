@@ -5,7 +5,7 @@
     <string name="l72_tela_previsao">天気予報</string>
     <string name="l72_tela_agenda">カレンダー</string>
     <string name="l72_tela_despertador">目覚まし</string>
-    <string name="l72_tela_configuracoes">ランチャーの設定</string>
+    <string name="l72_tela_configuracoes">Sofalyの設定</string>
     <string name="l72_tela_inicio">ホーム画面</string>
     <string name="l72_despertador">%1$s にアラームを作成（%2$s）</string>
     <string name="l72_dias_uma">1 回のみ</string>

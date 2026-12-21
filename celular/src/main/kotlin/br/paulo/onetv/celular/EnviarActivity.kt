@@ -60,7 +60,6 @@ class EnviarActivity : Activity() {
         super.onCreate(savedInstanceState)
         Visual.atualizar(this)
         window.statusBarColor = Visual.FUNDO; window.navigationBarColor = Visual.FUNDO
-        if (Visual.claro) window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
         val achada = Tvs.porChave(this, intent.getStringExtra(EXTRA_CHAVE))
         @Suppress("DEPRECATION")
         val uris = intent.getParcelableArrayListExtra<Uri>(EXTRA_ARQUIVOS).orEmpty()
@@ -72,7 +71,7 @@ class EnviarActivity : Activity() {
             orientation = LinearLayout.VERTICAL; setBackgroundColor(Visual.FUNDO)
             setPadding(dp(20), dp(28), dp(20), dp(20))
         }
-        raiz.addView(Visual.texto(this, getString(R.string.cel_enviar_titulo, tv.nome.ifEmpty { tv.ip }), 26f, negrito = true))
+        raiz.addView(Visual.texto(this, getString(R.string.cel_enviar_titulo, tv.nome.ifEmpty { tv.ip }), 26f, negrito = true, cabecalho = true))
         situacao = Visual.texto(this, getString(R.string.cel_enviar_lendo), 18f, Visual.TEXTO_2).apply { setPadding(0, dp(12), 0, dp(12)) }
         raiz.addView(situacao)
         barra = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
@@ -109,7 +108,7 @@ class EnviarActivity : Activity() {
 
     private fun oferecer() {
         botoes.removeAllViews()
-        if (itens.isEmpty()) { situacao.text = getString(R.string.cel_enviar_nada); botoes.addView(Visual.botao(this, getString(R.string.cel_enviar_fechar), false) { finish() }); return }
+        if (itens.isEmpty()) { situacao.dizer(getString(R.string.cel_enviar_nada)); botoes.addView(Visual.botao(this, getString(R.string.cel_enviar_fechar), false) { finish() }); return }
         val um = itens.singleOrNull()
         situacao.text = if (um != null) um.nome else getString(R.string.cel_enviar_n, itens.size)
         val mostravel = um != null && (um.tipo == Compartilhar.Tipo.IMAGEM ||
@@ -118,7 +117,27 @@ class EnviarActivity : Activity() {
         if (mostravel) botoes.addView(Visual.botao(this, getString(
             if (um!!.tipo == Compartilhar.Tipo.IMAGEM) R.string.cel_enviar_mostrar else R.string.cel_enviar_tocar)) { comecar { mostrar(um) } }, espaco)
         botoes.addView(Visual.botao(this, getString(R.string.cel_enviar_guardar), primario = !mostravel) { comecar { guardar() } }, espaco)
+        // O "Compartilhar" veio direto para a última TV usada (FirstRun.shareTarget): com outras TVs salvas, a troca fica aqui.
+        if (Tvs.lista(this).size > 1) botoes.addView(Visual.botao(this, getString(R.string.cel_enviar_outra_tv), false) { outraTv() }, espaco)
         botoes.addView(Visual.botao(this, getString(android.R.string.cancel), false) { finish() }, espaco)
+    }
+
+    /**
+     * Devolve os mesmos arquivos à lista de TVs, com [TvsActivity.EXTRA_ESCOLHER] para ela perguntar qual em vez de vir
+     * de novo para esta. A leitura dos arquivos vai junto (clipData + FLAG_GRANT_READ_URI_PERMISSION), como na ida.
+     */
+    private fun outraTv() {
+        if (ocupado) return
+        @Suppress("DEPRECATION")
+        val uris = intent.getParcelableArrayListExtra<Uri>(EXTRA_ARQUIVOS).orEmpty()
+        if (uris.isEmpty()) return
+        val i = Intent(this, TvsActivity::class.java).setAction(Intent.ACTION_SEND_MULTIPLE)
+            .putParcelableArrayListExtra(Intent.EXTRA_STREAM, ArrayList(uris))
+            .putExtra(TvsActivity.EXTRA_ESCOLHER, true)
+            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        i.clipData = android.content.ClipData.newRawUri("", uris[0]).apply { uris.drop(1).forEach { addItem(android.content.ClipData.Item(it)) } }
+        startActivity(i)
+        finish()
     }
 
     private fun comecar(trabalho: () -> Int) {
@@ -218,10 +237,14 @@ class EnviarActivity : Activity() {
     // ------------------------------------------------------------ resultado
 
     private fun terminar(cod: Int) {
+        // Caça 09/12/2026: quem saiu da tela durante o envio (Voltar) não quer o painel do PIN abrindo depois, no meio de outro app.
+        if (isFinishing || isDestroyed) return
         barra.visibility = View.GONE
         ocupado = false
-        situacao.text = getString(textoFinal(cod))
+        situacao.dizer(getString(textoFinal(cod)))
         botoes.removeAllViews()
+        // Envio que deu certo marca esta como a última TV usada: o próximo "Compartilhar" vem direto para ela (FirstRun.shareTarget).
+        if (cod in 200..299) ApiTv.lembrar(this, tv)
         if (cod == 401) {
             startActivity(Intent(this, PainelActivity::class.java)
                 .putExtra(PainelActivity.EXTRA_IP, tv.ip).putExtra(PainelActivity.EXTRA_CHAVE, Pareamento.chave(tv)))

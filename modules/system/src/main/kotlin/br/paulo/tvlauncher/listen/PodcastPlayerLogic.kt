@@ -65,6 +65,10 @@ object PodcastPlayerLogic {
         return (posMs + deltaMs).coerceIn(0L, fim)
     }
 
+    /** O serviço de áudio já está no episódio da tela? Sem um dos dois, não: os controles de tempo só agem num episódio que é o mostrado. */
+    fun noEpisodio(guidDoServico: String?, guidDaTela: String?): Boolean =
+        guidDoServico != null && guidDaTela != null && guidDoServico == guidDaTela
+
     /** Minutos que faltam para o timer dormir (arredonda para cima; 0 = desligado ou já passou). */
     fun minutosParaDormir(dormirAte: Long, agora: Long): Int =
         if (dormirAte <= agora) 0 else (((dormirAte - agora) + 59_999) / 60_000).toInt()

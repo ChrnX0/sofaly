@@ -22,6 +22,7 @@
 //	               e a lista desses aparelhos sai na linha PARES.
 //	TUNEL_ATALHOS  opcional (idem): "8096=nas:8096,..." abre 127.0.0.1:8096 NA TV e repassa, pela rede Tailscale, para
 //	               a porta 8096 do aparelho "nas" da conta (app de mídia alcançando um servidor que está em outro lugar).
+//	TUNEL_DIAG     opcional: pasta onde o adb pede um perfil de CPU do túnel (vigiarPedidoDePerfil, no fim do arquivo).
 //
 // Linhas que o launcher lê na saída (uma por linha, sempre com prefixo):
 //
@@ -47,6 +48,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"runtime/pprof"
 	"strconv"
 	"strings"
 	"sync/atomic"
@@ -58,9 +60,31 @@ import (
 	_ "tailscale.com/feature/androidbin"
 	// Saída pelo proxy do ambiente (HTTPS_PROXY = a ponte Java do launcher, PonteTunel.kt): sem isto o tsnet ignora o proxy.
 	_ "tailscale.com/feature/useproxy"
+	"tailscale.com/ipn/ipnstate"
 	"tailscale.com/tailcfg"
 	"tailscale.com/tsnet"
 )
+
+// gravarPid escreve o número do processo onde o launcher o procura para encerrar um túnel antigo.
+func gravarPid(dir string, pid int) error {
+	return os.WriteFile(filepath.Join(dir, "tunel.pid"), []byte(strconv.Itoa(pid)), 0o600)
+}
+
+// lerPonte lê o HTTPS_PROXY. Vazio = sem ponte (nil, nil). Valor que não é endereço com host é erro: antes o erro era
+// engolido, a ponte sumia e o DNS e o TCP tentavam sair direto.
+func lerPonte(valor string) (*url.URL, error) {
+	if valor == "" {
+		return nil, nil
+	}
+	u, err := url.Parse(valor)
+	if err != nil {
+		return nil, fmt.Errorf("HTTPS_PROXY inválido: %w", err)
+	}
+	if u.Host == "" {
+		return nil, fmt.Errorf("HTTPS_PROXY sem endereço: %q", valor)
+	}
+	return u, nil
+}
 
 func main() {
 	dir := os.Getenv("TUNEL_DIR")
@@ -76,7 +100,10 @@ func main() {
 		os.Exit(2)
 	}
 	// O launcher lê este número para encerrar um túnel antigo que tenha sobrado (dois túneis com o mesmo estado brigam).
-	_ = os.WriteFile(filepath.Join(dir, "tunel.pid"), []byte(strconv.Itoa(os.Getpid())), 0o600)
+	// Sem o pid o launcher não acha um túnel velho para encerrar: avisa em vez de calar (não é fatal, o túnel sobe).
+	if err := gravarPid(dir, os.Getpid()); err != nil {
+		fmt.Println("AVISO sem gravar tunel.pid:", err)
+	}
 
 	// O Android não tem /etc/resolv.conf: sem isto o Go perguntaria a 127.0.0.1:53 e nada resolveria.
 	// Com a ponte (HTTPS_PROXY), o DNS também vai por ela: o UDP direto deste processo não sai da TV, como o TCP
@@ -85,7 +112,12 @@ func main() {
 	if dns == "" {
 		dns = "1.1.1.1"
 	}
-	ponte, _ := url.Parse(os.Getenv("HTTPS_PROXY"))
+	ponte, err := lerPonte(os.Getenv("HTTPS_PROXY"))
+	if err != nil {
+		// Seguir sem a ponte mandaria o tráfego direto, que na TV não sai (medido na Sala, 06/11/2026): melhor parar com o motivo.
+		fmt.Println("ERRO", err)
+		os.Exit(2)
+	}
 	net.DefaultResolver = &net.Resolver{
 		PreferGo: true,
 		Dial: func(ctx context.Context, network, _ string) (net.Conn, error) {
@@ -159,13 +191,19 @@ func main() {
 		fmt.Println("ERRO Funnel (ligue HTTPS e Funnel no console do Tailscale):", err)
 		os.Exit(4)
 	}
-	estado, _ = lc.StatusWithoutPeers(ctx)
-	host := ""
-	if estado != nil && estado.Self != nil {
-		host = strings.TrimSuffix(estado.Self.DNSName, ".")
+	// Sem o nome o launcher não sabe o endereço do túnel (ele só aceita "NOME x.ts.net"); antes o erro era engolido e
+	// saía "NOME " vazio, com o túnel de pé e a TV sem mostrar o endereço. Agora é falha: o launcher religa o programa.
+	estado, errNome := lc.StatusWithoutPeers(ctx)
+	host, errNome := nomeDoHost(estado, errNome)
+	if errNome != nil {
+		fmt.Println("ERRO nome do aparelho no Tailscale:", errNome)
+		os.Exit(4)
 	}
 	fmt.Println("NOME", host)
 	go vigiarSessao(lc)
+	if diag := os.Getenv("TUNEL_DIAG"); diag != "" {
+		go vigiarPedidoDePerfil(diag)
+	}
 
 	if painel := os.Getenv("TUNEL_PAINEL"); painel != "" {
 		if err := abrirPainel(s, painel); err != nil {
@@ -186,7 +224,11 @@ func main() {
 		}
 	}
 
-	destino, _ := url.Parse("http://" + alvo)
+	destino, err := url.Parse("http://" + alvo)
+	if err != nil {
+		fmt.Println("ERRO TUNEL_ALVO inválido:", err)
+		os.Exit(2)
+	}
 	proxy := httputil.NewSingleHostReverseProxy(destino)
 	original := proxy.Director
 	proxy.Director = func(r *http.Request) {
@@ -209,6 +251,10 @@ func main() {
 				limite = 20<<20 + 64<<10
 				prazo = 240 * time.Second
 			}
+			pedidos.Add(1)
+			if r.TLS != nil && r.TLS.DidResume {
+				retomadas.Add(1)
+			}
 			_ = http.NewResponseController(w).SetReadDeadline(time.Now().Add(prazo))
 			r.Body = http.MaxBytesReader(w, r.Body, limite)
 			proxy.ServeHTTP(w, r)
@@ -219,6 +265,12 @@ func main() {
 		// do GuardiaoShizuku. Com 60 s, a resposta de um comando longo se perdia no túnel (o comando já tinha rodado).
 		WriteTimeout:   210 * time.Second,
 		MaxHeaderBytes: 8 << 10,
+		// Contagem para o perfil (vigiarPedidoDePerfil): conexão nova pelo Funnel = um aperto de mão TLS inteiro.
+		ConnState: func(_ net.Conn, st http.ConnState) {
+			if st == http.StateNew {
+				conexoes.Add(1)
+			}
+		},
 	}
 	if err := srv.Serve(ln); err != nil {
 		fmt.Println("ERRO servidor:", err)
@@ -458,4 +510,65 @@ func dnsPelaPonte(ctx context.Context, ponte *url.URL) (net.Conn, error) {
 	}
 	_ = c.SetDeadline(time.Time{})
 	return c, nil
+}
+
+// Contadores do Funnel, lidos pelo perfil: conexões aceitas, pedidos HTTP e pedidos numa sessão TLS retomada.
+var conexoes, pedidos, retomadas atomic.Int64
+
+// Perfil de CPU sob pedido (diagnóstico, 09/12/2026: ~2,9 s de CPU por chamada do MCP na Sala). TUNEL_DIAG é a pasta
+// diag do launcher em /sdcard/Android/data/<pacote>/files, onde o adb escreve. Pedir pelo adb:
+//
+//	echo 60 > .../files/diag/tunel-perfil.pedir
+//
+// Em até 15 s o túnel apaga o pedido, grava o perfil de CPU dos N segundos (5 a 300) em tunel-perfil.pb.gz e os
+// contadores do Funnel do mesmo intervalo em tunel-perfil.txt. Sem o arquivo de pedido, só um stat a cada 15 s.
+// O perfil tem só nomes de funções e tempos (nada de dados); ler com `go tool pprof -top <arquivo>`.
+func vigiarPedidoDePerfil(pasta string) {
+	pedido := filepath.Join(pasta, "tunel-perfil.pedir")
+	for {
+		time.Sleep(15 * time.Second)
+		b, err := os.ReadFile(pedido)
+		if err != nil {
+			continue
+		}
+		_ = os.Remove(pedido)
+		seg, _ := strconv.Atoi(strings.TrimSpace(string(b)))
+		if seg < 5 || seg > 300 {
+			seg = 60
+		}
+		destino := filepath.Join(pasta, "tunel-perfil.pb.gz")
+		f, err := os.Create(destino + ".tmp")
+		if err != nil {
+			continue
+		}
+		c0, p0, r0 := conexoes.Load(), pedidos.Load(), retomadas.Load()
+		inicio := time.Now()
+		if err := pprof.StartCPUProfile(f); err != nil {
+			f.Close()
+			continue
+		}
+		time.Sleep(time.Duration(seg) * time.Second)
+		pprof.StopCPUProfile()
+		f.Close()
+		_ = os.Rename(destino+".tmp", destino)
+		resumo := fmt.Sprintf("inicio=%s segundos=%d conexoes=%d pedidos=%d retomadas=%d\n",
+			inicio.UTC().Format(time.RFC3339), seg, conexoes.Load()-c0, pedidos.Load()-p0, retomadas.Load()-r0)
+		_ = os.WriteFile(filepath.Join(pasta, "tunel-perfil.txt"), []byte(resumo), 0o660)
+	}
+}
+
+// nomeDoHost tira o nome público (x.tailnet.ts.net) do estado do Tailscale. Erro ao ler o estado, estado sem o próprio
+// aparelho ou nome vazio são falhas, nunca um nome em branco.
+func nomeDoHost(estado *ipnstate.Status, err error) (string, error) {
+	if err != nil {
+		return "", err
+	}
+	if estado == nil || estado.Self == nil {
+		return "", fmt.Errorf("estado do Tailscale sem o próprio aparelho")
+	}
+	host := strings.TrimSuffix(estado.Self.DNSName, ".")
+	if host == "" {
+		return "", fmt.Errorf("o Tailscale ainda não deu nome ao aparelho")
+	}
+	return host, nil
 }

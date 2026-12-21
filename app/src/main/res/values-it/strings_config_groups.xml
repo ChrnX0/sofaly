@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Os 3 blocos e os 7 grupos das Configurações por tarefa (15/12/2026, ConfigGroups.kt). -->
+<resources>
+    <string name="cfgg_bloco_dia">Ogni giorno</string>
+    <string name="cfgg_bloco_casa">La casa</string>
+    <string name="cfgg_bloco_manut">Manutenzione</string>
+    <string name="cfgg_g1">Schermata iniziale e aspetto</string>
+    <string name="cfgg_g2">Guardare</string>
+    <string name="cfgg_g3">Famiglia e ospiti</string>
+    <string name="cfgg_g4">Giorno, notte e avvisi</string>
+    <string name="cfgg_g5">Casa e telefono</string>
+    <string name="cfgg_g6">Sistema e avanzate</string>
+    <string name="cfgg_g7">Aiuto</string>
+    <string name="cfgg_g1_det">Tema, sfondo, schede, suoni</string>
+    <string name="cfgg_g2_det">Audio, sottotitoli, TV e film</string>
+    <string name="cfgg_g3_det">PIN, modalità bambini, ora di dormire, ospiti</string>
+    <string name="cfgg_g4_det">Salvaschermo, spegnimento auto, meteo, campanello</string>
+    <string name="cfgg_g5_det">Scene, telecomando, rete, pannello, telefono</string>
+    <string name="cfgg_g6_det">Lingua, backup, aggiornamenti, Extra</string>
+    <string name="cfgg_g7_det">Manuale, diagnosi, segnala un problema</string>
+    <string name="cfgg_cartoes">Schede della schermata Home · %1$d di %2$d attive</string>
+</resources>

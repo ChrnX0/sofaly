@@ -6,7 +6,7 @@
     <string name="cfg_vpn_desconectada">연결 끊김</string>
     <string name="cfg_titulo">설정</string>
     <string name="cfg_diag">TV 진단</string>
-    <string name="cfg_diag_det">인터넷, DNS, VPN, 앱이 멈춘 이유를 한 번에</string>
+    <string name="cfg_diag_det">인터넷, VPN 그리고 앱이 멈춘 이유 — 한 번에</string>
     <string name="cfg_tema_det">다음 스타일로 전환</string>
     <string name="cfg_nunca">사용 안 함</string>
     <string name="cfg_min">%1$d분</string>
@@ -22,28 +22,28 @@
     <string name="cfg_instalando">다운로드 및 확인 중…</string>
     <string name="cfg_sec_rede">네트워크</string>
     <string name="cfg_dns">비공개 DNS</string>
-    <string name="cfg_dns_caiu">" · %1$s 응답 없음, 자동으로 되돌림"</string>
+    <string name="cfg_dns_reserva">" · %1$s 응답 없음. 사용 중: %2$s (복구될 때까지)"</string>
     <string name="cfg_velocidade">인터넷 속도 테스트</string>
     <string name="cfg_velocidade_det">25MB를 다운로드하여 측정</string>
     <string name="cfg_testando">테스트 중…</string>
     <string name="cfg_nao_mudou_do">변경할 수 없음(기기 소유자가 비활성 상태?)</string>
     <string name="cfg_sec_ligado">켜져 있는 항목 — %1$s</string>
     <string name="cfg_ligado">켜짐</string>
-    <string name="cfg_so_pc">" · 컴퓨터(adb)로만 가능"</string>
+    <string name="cfg_so_pc">" · 컴퓨터로만 가능"</string>
     <string name="cfg_perm_fixas">고정 권한 부여됨</string>
-    <string name="cfg_shell_estado">자체 셸</string>
-    <string name="cfg_shell_pareado">페어링됨: 런처가 무선 디버깅으로 자동 재연결</string>
+    <string name="cfg_shell_estado">고급 접근</string>
+    <string name="cfg_shell_pareado">페어링됨: Sofaly가 무선 디버깅으로 자동 재연결</string>
     <string name="cfg_shell_nunca">아직 페어링 안 됨: 아래의 ‘PC 없이 페어링’을 사용하세요</string>
-    <string name="cfg_sec_shizuku">런처 셸(Wi-Fi ADB)</string>
+    <string name="cfg_sec_shizuku">Sofaly 고급 접근(Wi-Fi ADB)</string>
     <string name="cfg_parear">PC 없이 페어링</string>
-    <string name="cfg_parear_det">Android 페어링 화면을 열고 그 위에 런처 키패드를 표시</string>
-    <string name="cfg_acess_off">런처 접근성 서비스가 꺼져 있음</string>
+    <string name="cfg_parear_det">Android 페어링 화면을 열고 그 위에 Sofaly 키패드를 표시</string>
+    <string name="cfg_acess_off">Sofaly 접근성 서비스가 꺼져 있음</string>
     <string name="cfg_versao">Sofaly 버전</string>
     <string name="cfg_desconhecida">알 수 없음</string>
     <string name="cfg_depuracao">무선 디버깅</string>
-    <string name="cfg_depuracao_on">런처가 켜진 상태로 유지</string>
+    <string name="cfg_depuracao_on">Sofaly가 켜진 상태로 유지</string>
     <string name="cfg_depuracao_android">Android 기본 상태</string>
-    <string name="cfg_chave">자체 셸 키</string>
+    <string name="cfg_chave">고급 접근 키</string>
     <string name="cfg_calculando">계산 중…</string>
     <string name="cfg_erro">오류: %1$s</string>
     <string name="cfg_licencas">라이선스 및 크레딧</string>
@@ -60,7 +60,7 @@
     <string name="rec_sobre">다른 앱 위에 표시</string>
     <string name="rec_sobre_sem">없으면: 메모와 PC 없이 페어링이 앱 위에 표시되지 않음</string>
     <string name="rec_seguras">보안 설정</string>
-    <string name="rec_seguras_sem">없으면: DNS 변경 불가, 키 서비스와 무선 디버깅 자동 재시작 불가(PC 또는 런처 셸로만 가능)</string>
+    <string name="rec_seguras_sem">없으면: 인터넷 서버를 바꾸지 못하고 키 서비스와 무선 디버깅이 저절로 다시 켜지지 않습니다(PC 또는 Sofaly 고급 접근으로만 가능)</string>
     <string name="rec_teclas">키 서비스</string>
     <string name="rec_teclas_sem">없으면: 홈 버튼이 Google 런처를 열 수 있으며 Netflix/YouTube 키가 재지정되지 않음</string>
     <string name="rec_tudo">빠진 것 없음</string>
@@ -68,7 +68,7 @@
     <string name="bv_titulo">환영합니다</string>
     <string name="bv_texto">홈 화면, 시계, 날씨, 알람, 화면 보호기는 이미 작동합니다. 원하면 나머지를 여기서 켜세요(%1$s).</string>
     <string name="bv_comecar">시작</string>
-    <string name="bv_comecar_det">홈 화면으로 이동</string>
+    <string name="bv_comecar_det">나머지는 설정에 있어요</string>
     <string name="bv_perm">캘린더, 위치, 계정 켜기</string>
     <string name="bv_perm_det">캘린더 일정, 내 도시 날씨, 프로필의 계정 이니셜</string>
     <string name="bv_teclas">키 서비스 켜기</string>
@@ -242,26 +242,26 @@
     <string name="som_rampa1">1.5분에 걸쳐 커짐</string>
     <string name="som_rampa2">2분에 걸쳐 커짐</string>
     <string name="vel_resultado">인터넷: %1$.0f Mbps(%3$.1f초 동안 %2$.0f MB 다운로드)</string>
-    <string name="vel_falhou">테스트 실패(인터넷 없음 또는 서버 장애)</string>
+    <string name="vel_falhou">속도 테스트가 끝나지 않았습니다. 인터넷을 확인하고 다시 시도하세요.</string>
     <string name="esc_atual">"  ·  현재"</string>
     <string name="esc_botao">%1$s 버튼으로 열기:</string>
     <string name="fd_nascer">일출 %1$s</string>
     <string name="fd_por">일몰 %1$s</string>
     <string name="dns_auto">자동</string>
-    <string name="dns_auto_det">라우터 DNS를 사용하고 가능하면 암호화(Android 기본값)</string>
+    <string name="dns_auto_det">공유기의 서버를 사용하고, 지원하면 연결을 보호합니다(Android 기본값)</string>
     <string name="dns_desl">꺼짐</string>
-    <string name="dns_desl_det">일반 DNS, 암호화 없음</string>
+    <string name="dns_desl_det">일반 서버, 보호 없음</string>
     <string name="dns_publicos">공개 서버</string>
     <string name="dns_meus">내 서버</string>
     <string name="dns_adicionar">+  서버 추가</string>
-    <string name="dns_adicionar_det">DNS-over-TLS 주소(예: dns.example.com)</string>
-    <string name="dns_sem_permissao">"DNS를 변경할 권한이 없습니다. 컴퓨터에서: "</string>
+    <string name="dns_adicionar_det">보호된 서버의 주소(예: dns.example.com)</string>
+    <string name="dns_sem_permissao">인터넷 서버를 바꿀 권한이 없습니다. 웹 패널은 아직 이 권한을 줄 수 없습니다. 설정 › 시스템 › 고급에서 Sofaly 고급 접근을 켜세요.</string>
     <string name="dns_troque_antes">이 서버를 삭제하기 전에 다른 서버로 전환하세요</string>
     <string name="dns_remover_q">%1$s을(를) 삭제할까요?</string>
     <string name="dns_remover">삭제</string>
     <string name="dns_nome_opc">이름(선택 사항)</string>
     <string name="dns_endereco_ex">주소(예: dns.example.com)</string>
-    <string name="dns_adicionar_tit">DNS 서버 추가</string>
+    <string name="dns_adicionar_tit">인터넷 서버 추가</string>
     <string name="dns_salvar_usar">저장 후 사용</string>
     <string name="dns_invalido">잘못된 주소입니다. dns.example.com 같은 이름을 사용하세요(Android는 IP 주소를 허용하지 않음).</string>
     <string name="dns_em_uso">사용 중: %1$s</string>
@@ -290,26 +290,26 @@
     <string name="diag_sem_cripto">암호화 사용 안 함</string>
     <string name="diag_resolve">이름 확인 가능(%1$d ms)</string>
     <string name="diag_nao_resolve">이름을 확인하지 못함</string>
-    <string name="diag_caiu">%1$s이(가) 이전에 실패하여 자동으로 되돌렸습니다</string>
+    <string name="diag_reserva">%1$s 장애. 사용 중: %2$s (복구될 때까지)</string>
     <string name="diag_nenhum_app">앱 없음</string>
     <string name="diag_vpn_nada">고정되었거나 켜진 VPN 없음</string>
     <string name="diag_vpn_desc">%1$s 고정됨, 그러나 연결 끊김(VPN 없이 인터넷은 계속 작동)</string>
     <string name="diag_vpn_nao_validada">%1$s 연결됨, 그러나 Android가 터널을 검증하지 않음</string>
     <string name="diag_vpn_ok">%1$s 연결되어 작동 중</string>
-    <string name="diag_sofaly_ok">api.sofaly.tv 응답 중: 날씨, 팟캐스트, 받아쓰기 등이 작동합니다</string>
-    <string name="diag_sofaly_sem">api.sofaly.tv가 응답하지 않았습니다. 집 안 기능은 계속 작동합니다. 날씨, 팟캐스트 검색, 플러그인은 대기합니다</string>
-    <string name="diag_sofaly_desligado">api.sofaly.tv가 점검으로 일시 중지되었습니다. 집 안 기능은 계속 작동합니다</string>
-    <string name="diag_sofaly_falta">api.sofaly.tv는 응답하지만 이 부분이 멈췄습니다: %1$s</string>
+    <string name="diag_sofaly_ok">Sofaly online 응답 중: 날씨, 팟캐스트, 받아쓰기 등이 작동합니다</string>
+    <string name="diag_sofaly_sem">Sofaly online가 응답하지 않았습니다. 집 안 기능은 계속 작동합니다. 날씨, 팟캐스트 검색, 플러그인은 대기합니다</string>
+    <string name="diag_sofaly_desligado">Sofaly online가 점검으로 일시 중지되었습니다. 집 안 기능은 계속 작동합니다</string>
+    <string name="diag_sofaly_falta">Sofaly online는 응답하지만 이 부분이 멈췄습니다: %1$s</string>
     <string name="diag_sofaly_clima">날씨</string>
     <string name="diag_sofaly_podcasts">팟캐스트 검색</string>
     <string name="diag_sofaly_ia">받아쓰기와 요약</string>
     <string name="diag_sofaly_comunidade">다른 집 돕기</string>
     <string name="diag_sofaly_celular">집 밖의 휴대폰</string>
     <string name="diag_r_sem_wifi">TV에 Wi-Fi가 없음</string>
-    <string name="diag_r_dns_fora">DNS가 응답하지 않음: 인터넷이 끊긴 것 같음</string>
+    <string name="diag_r_dns_fora">주소 조회가 응답하지 않습니다: 인터넷이 끊긴 것 같습니다</string>
     <string name="diag_r_net_fora">인터넷이 연결되지 않음(라우터 또는 통신사)</string>
-    <string name="diag_r_dns">DNS가 이름을 확인하지 못함: 앱이 서버를 찾을 수 없음</string>
-    <string name="diag_r_net">DNS는 작동하지만 인터넷이 응답하지 않음</string>
+    <string name="diag_r_dns">주소 조회가 실패합니다: 앱이 자기 서버를 찾지 못합니다</string>
+    <string name="diag_r_net">주소 조회는 되지만 인터넷이 응답하지 않습니다</string>
     <string name="diag_r_vpn">네트워크 정상, VPN만 끊김(앱은 VPN 없이 작동)</string>
     <string name="diag_r_atencao">네트워크 작동 중, 아래에 주의할 점 있음</string>
     <string name="diag_r_ok">네트워크 정상. 앱이 멈췄다면 아래에서 원인을 확인하세요</string>
@@ -336,7 +336,7 @@
     <string name="diag_apps">앱(최근 7일)</string>
     <string name="diag_lendo">앱 기록을 읽는 중</string>
     <string name="diag_sem_perm">다른 앱의 비정상 종료를 읽을 권한이 없음</string>
-    <string name="diag_sem_perm_det">런처가 자체 셸로 READ_LOGS와 DUMP 권한을 스스로 부여합니다. 몇 분 기다리거나 TV를 다시 시작하세요</string>
+    <string name="diag_sem_perm_det">Sofaly는 고급 접근을 통해 TV 로그를 읽을 권한을 스스로 부여합니다. 몇 분 기다리거나 TV를 다시 시작하세요</string>
     <string name="diag_nada">기록 없음</string>
     <string name="diag_erros">Sofaly 오류(Sofaly가 기록)</string>
     <string name="diag_sem_erros">기록된 오류 없음</string>
@@ -348,20 +348,21 @@
     <string name="atu_nunca">아직 확인 안 함</string>
     <string name="atu_android9">Android 9 이상 필요</string>
     <string name="atu_ocupado">이미 확인 중</string>
-    <string name="atu_erro">오류: %1$s %2$s</string>
+    <string name="atu_erro">업데이트를 확인하지 못했습니다: %1$s</string>
     <string name="atu_em_dia">최신 상태(설치됨 %1$d, 최신 %2$d)</string>
     <string name="atu_sem_tag">최신 릴리스의 태그에 버전이 없음</string>
-    <string name="atu_sem_apk">릴리스 %1$d에 APK 또는 SHA-256이 없음</string>
+    <string name="atu_sem_apk">앱 파일 또는 확인 코드가 없는 Release %1$d</string>
     <string name="atu_sha">릴리스 %1$d: SHA-256이 일치하지 않아 설치하지 않음</string>
-    <string name="atu_ilegivel">릴리스 %1$d: 읽을 수 없는 APK</string>
+    <string name="atu_ilegivel">Release %1$d: 앱 파일을 읽을 수 없음</string>
     <string name="atu_pacote">릴리스 %1$d: 다른 패키지(%2$s)</string>
-    <string name="atu_versao">릴리스 %1$d: APK 버전(%2$d)이 태그와 일치하지 않음</string>
+    <string name="atu_versao">Release %1$d: 파일 버전(%2$d)이 태그와 맞지 않음</string>
     <string name="atu_chave">GitHub에 버전 %1$d이(가) 있지만 이 TV가 허용하지 않는 다른 키로 서명됨: 이 TV는 PC로 업데이트해야 함</string>
     <string name="atu_disponivel">버전 %1$d 설치 준비됨(설치됨 %2$d)</string>
     <string name="atu_trocou">마지막 확인 이후 버전이 바뀜</string>
     <string name="atu_instalando">%1$d 설치 중(설치됨 %2$d)</string>
     <string name="atu_ok">업데이트됨</string>
-    <string name="atu_falhou">설치 실패(%1$d): %2$s</string>
+    <string name="atu_falhou">업데이트가 설치되지 않았습니다(코드 %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">버전 %2$s 설치가 %1$d번 실패해서 Sofaly가 더 새로운 버전을 기다립니다.</string>
     <string name="atu_ruim">버전 %1$d이(가) 설치 직후 이 TV에서 비정상 종료됨: 다시 설치하지 않음</string>
     <string name="atu_segurada">버전 %1$d은(는) 보류 중입니다(다른 TV에서 문제 발생): 다음 버전을 기다립니다</string>
     <string name="atu_sem_espaco">%1$d 설치 공간 부족: %2$s 필요, 남은 공간 %3$s</string>
@@ -624,6 +625,8 @@
     <string name="idioma_original">원어(자막)</string>
     <string name="idioma_dublado">더빙</string>
     <string name="idioma_legendado">자막</string>
+    <string name="player_canal_favorito">즐겨찾기</string>
+    <string name="filmes_na_lista">시청 목록에 있음</string>
     <string name="idioma_dublado_curto">더빙</string>
     <string name="idioma_versao_legendada">자막 버전</string>
     <string name="idioma_versao_dublada">더빙 버전</string>
@@ -633,7 +636,7 @@
     <string name="legenda_acertada">자막을 대사에 맞췄어요 · %1$s</string>
     <string name="legenda_pronta">자막 준비됨</string>
     <string name="legenda_nenhuma">이 동영상에는 TV 언어 자막이 없습니다</string>
-    <string name="legenda_erro">자막을 검색할 수 없습니다</string>
+    <string name="legenda_erro">자막을 검색하지 못했습니다. 인터넷을 확인하고 다시 시도하세요.</string>
     <string name="legenda_invalida">다운로드한 파일은 자막이 아닙니다</string>
     <string name="legenda_sem_conta">설정 › TV 및 영화 › 영화 및 시리즈에서 OpenSubtitles 키를 추가하세요</string>
     <string name="legenda_escolher">‘%1$s’ 자막</string>
@@ -768,12 +771,12 @@
     <string name="home_instalado_externo">%1$s이(가) 외부 저장소로 옮겨졌습니다.</string>
     <string name="home_instalado_dispositivo">%1$s이(가) 기기로 돌아왔습니다.</string>
     <string name="home_instalar_lugar_falhou">%1$s을(를) 옮길 수 없음: %2$s</string>
-    <string name="home_instalar_lugar_sem_shell">TV 자체 셸이 꺼져 있습니다</string>
+    <string name="home_instalar_lugar_sem_shell">TV의 고급 접근이 꺼져 있습니다</string>
     <string name="home_instalar_lugar_sem_pendrive">TV 저장소로 설정된 USB 드라이브가 없습니다</string>
     <string name="st_titulo">USB 드라이브와 저장공간</string>
     <string name="st_explica">TV가 USB 드라이브를 어떻게 쓸지 고르세요. 공간이 부족하면 무거운 앱용 TV 저장공간으로 쓸 수 있습니다.</string>
     <string name="st_linha_det">USB 드라이브를 TV 저장공간으로 사용</string>
-    <string name="st_sem_shell">TV 자체 셸이 필요합니다(설정 › 시스템 › 고급).</string>
+    <string name="st_sem_shell">TV의 고급 접근이 필요합니다(설정 › 시스템 › 고급).</string>
     <string name="st_sem_pen">USB 드라이브가 없습니다.</string>
     <string name="st_tv_livre">TV 저장공간: %2$s 중 %1$s 남음</string>
     <string name="st_pen">USB 드라이브 · %1$s · %2$s</string>
@@ -807,6 +810,10 @@
     <string name="st_formatando">포맷 중… 몇 분 걸릴 수 있습니다.</string>
     <string name="st_pronto">완료.</string>
     <string name="st_falhou">실패: %1$s</string>
+    <string name="st_f_sem_espaco">여유 공간이 부족합니다</string>
+    <string name="st_f_ilegivel">읽지 못한 폴더가 있습니다</string>
+    <string name="st_f_medir">속도를 측정하지 못했습니다</string>
+    <string name="st_f_generico">예기치 않은 오류 (자세한 내용은 로그)</string>
     <string name="st_depois">이제 USB 드라이브로 옮길 앱을 고르세요.</string>
     <string name="st_pin">USB 드라이브를 바꾸기 위한 패널 PIN</string>
     <string name="st_copiar_titulo">먼저 내용을 복사할까요? (%1$s)</string>
@@ -850,7 +857,7 @@
     <string name="ver_nao">아니요</string>
     <string name="ver_respondido_sim">‘예’로 답함</string>
     <string name="ver_respondido_nao">‘아니요’로 답함</string>
-    <string name="atu_migracao_disponivel">버전 %1$d: 이 TV를 새 앱(tv.sofaly.launcher)으로 옮길 준비가 되었습니다</string>
+    <string name="atu_migracao_disponivel">버전 %1$d: 이 TV를 새 앱으로 옮길 준비가 되었습니다</string>
     <string name="atu_migracao_instalando">새 앱 설치 중(%1$d). 이후 모든 설정과 함께 이 TV를 맡습니다</string>
     <string name="dns_nota_familia">가족, 성인 사이트 차단</string>
     <string name="dns_nota_malware">악성코드 차단</string>
@@ -867,9 +874,9 @@
     <string name="ief_roteador_travado" formatted="true">TV는 Wi-Fi에 있지만 공유기도 인터넷도 응답하지 않습니다%1$s. 공유기가 멈췄을 수 있습니다. 공유기를 껐다 켜면 대개 해결됩니다.</string>
     <string name="ief_sem_internet" formatted="true">Wi-Fi는 정상이지만 인터넷이 들어오지 않습니다%1$s. 통신사나 공유기 문제로 보입니다%2$s</string>
     <string name="ief_vpn_culpada" formatted="true">" (켜져 있는 VPN이 원인일 수도 있습니다)."</string>
-    <string name="ief_dns" formatted="true">인터넷은 들어오지만 DNS%1$s가 응답하지 않습니다%2$s. 앱이 서버를 찾지 못합니다. DNS를 자동으로 바꾸면 해결됩니다.</string>
+    <string name="ief_dns" formatted="true">인터넷은 되지만 주소 조회%1$s가 응답하지 않습니다%2$s: 앱이 자기 서버를 찾지 못합니다. 인터넷 서버를 \'자동\'으로 바꾸면 해결됩니다.</string>
     <string name="ief_entre_parenteses" formatted="true">" (%1$s)"</string>
-    <string name="ief_bloqueio" formatted="true">인터넷과 DNS는 응답하지만 Google 테스트 페이지가 %1$s. 중간의 무언가(VPN, DNS 차단, 로그인을 요구하는 네트워크)가 막고 있습니다.</string>
+    <string name="ief_bloqueio" formatted="true">인터넷과 주소 조회는 응답하지만 Google 테스트 페이지 %1$s: 경로상의 무언가(VPN, 주소 차단 또는 로그인을 요구하는 네트워크)가 막고 있습니다.</string>
     <string name="ief_nao_abriu" formatted="true">열리지 않았습니다</string>
     <string name="ief_codigo_diferente" formatted="true">다르게 응답했습니다(코드 %1$d)</string>
     <string name="ief_vpn_desligada" formatted="true">인터넷은 정상입니다. VPN만 꺼져 있습니다(앱은 VPN 없이도 작동).%1$s</string>
@@ -879,11 +886,11 @@
     <string name="ief_lenta_roteador_igual" formatted="true">, 공유기도 같은 상황이라 통신사 문제입니다</string>
     <string name="ief_lenta_http" formatted="true">테스트 페이지가 열리는 데 %1$.1f초 걸렸습니다</string>
     <string name="ief_queda_recente" formatted="true">인터넷은 지금 정상입니다. %1$s.</string>
-    <string name="ief_tudo_ok" formatted="true">모두 정상: Wi-Fi, 인터넷, DNS가 응답합니다.%1$s%2$s</string>
+    <string name="ief_tudo_ok" formatted="true">모두 정상: Wi-Fi, 인터넷, 주소 조회가 응답합니다.%1$s%2$s</string>
     <string name="ief_sem_quedas_24h" formatted="true">" 최근 24시간 동안 끊김 없음."</string>
     <string name="ief_sem_quedas_parcial" formatted="true">" 기록된 끊김 없음(TV가 최근 24시간 중 일부만 측정했습니다)."</string>
     <string name="ief_roteador_avisa" formatted="true">" (공유기가 인터넷 문제를 알리지만 TV는 정상적으로 사용 중입니다.)"</string>
-    <string name="ief_caiu_dns" formatted="true">DNS가 실패했습니다</string>
+    <string name="ief_caiu_dns" formatted="true">주소 조회에 실패했습니다</string>
     <string name="ief_caiu_internet" formatted="true">인터넷이 끊겼습니다</string>
     <string name="ief_queda_sem_medir" formatted="true">%2$s %1$s (그 뒤 TV가 측정을 멈춰 언제 돌아왔는지 알 수 없습니다)</string>
     <string name="ief_quedas_n" formatted="true">; 24시간 동안 %1$d회 끊김</string>
@@ -903,8 +910,8 @@
     <string name="ief_s_wifi_desconectado" formatted="true">Wi-Fi: 연결 안 됨</string>
     <string name="ief_s_wifi_dbm" formatted="true">Wi-Fi: %1$d dBm</string>
     <string name="ief_s_rede_conectada" formatted="true">네트워크: 연결됨</string>
-    <string name="ief_s_internet" formatted="true">DNS 없는 인터넷: %1$s</string>
-    <string name="ief_s_dns" formatted="true">캐시 없는 DNS: %1$s%2$s</string>
+    <string name="ief_s_internet" formatted="true">주소 조회 없는 인터넷: %1$s</string>
+    <string name="ief_s_dns" formatted="true">캐시 없는 주소 조회: %1$s%2$s</string>
     <string name="ief_s_ms" formatted="true">%1$d ms</string>
     <string name="ief_s_falhou" formatted="true">실패</string>
     <string name="ief_s_pagina" formatted="true">테스트 페이지: %1$s</string>

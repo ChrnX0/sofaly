@@ -17,6 +17,8 @@ class VideoSnifferTest {
         assertNull(VideoSniffer.kindOf("https://a.com/seg1.ts"))
         assertNull(VideoSniffer.kindOf("https://a.com/pagina"))
         assertNull(VideoSniffer.kindOf("https://a.com/pagina?arquivo=x.mp4"))
+        assertNull(VideoSniffer.kindOf("https://site.mp4"))
+        assertNull(VideoSniffer.kindOf("https://video.webm?a=1"))
         assertNull(VideoSniffer.kindOf("ftp://a.com/x.mp4"))
         assertNull(VideoSniffer.kindOf("blob:https://a.com/1234"))
     }

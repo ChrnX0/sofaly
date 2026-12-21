@@ -4,9 +4,9 @@
     <string name="cfg_extras_secao">Другие параметры</string>
     <string name="qrd_fotos">Фото заставки с телефона</string>
     <string name="qrd_fotos_det">Показывает код: телефон открывает панель сразу на странице фото</string>
+    <string name="cfg_no_celular_det">Показывает код: телефон открывает панель сразу на этом экране</string>
     <string name="qrd_mural">Семейная доска с телефона</string>
     <string name="qrd_mural_det">Список покупок и заметки</string>
-    <string name="qrd_cenas">Сцены с телефона</string>
     <string name="qrd_cenas_det">Создавайте и проверяйте сцены в веб-панели</string>
     <string name="qrd_casa">Home Assistant с телефона</string>
     <string name="qrd_casa_det">Адрес и токен вашего Home Assistant в веб-панели</string>
@@ -33,7 +33,7 @@
     <string name="cfg2_aba_avancado">Расширенные</string>
     <string name="cfg2_aba_avancado_det">Сеть, инструменты, заводские приложения, разрешения и оболочка. Нужны редко</string>
     <string name="cfg2_sec_visitas">Гости</string>
-    <string name="cfg2_sec_celular">С телефона</string>
+    <string name="cfg_no_celular">Настроить на телефоне</string>
     <string name="cfg2_sec_ferramentas">Инструменты</string>
     <string name="cfg2_sec_ocultos_sistema">Системные приложения, скрытые Sofaly</string>
     <string name="cfg2_apps_visita_det">Какие приложения исчезают в гостевом режиме</string>
@@ -93,7 +93,7 @@
     <string name="vq_texto">Отсканируйте его телефоном, чтобы сохранить или отправить тому, у кого есть Sofaly.</string>
     <string name="vq_fechar">Закрыть</string>
     <string name="pl_titulo">Тарифы</string>
-    <string name="pl_texto">Пока всё бесплатно.</string>
+    <string name="pl_texto">Что бесплатно, то останется бесплатным.</string>
     <string name="pl_basico">Базовый</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
@@ -110,6 +110,4 @@
     <string name="cfg_sec_tema">Тема и фон</string>
     <string name="cfg_sec_leitura">Чтение</string>
     <string name="cfg_sec_inicio">Главный экран</string>
-    <string name="cl_calibrar">Калибровка изображения</string>
-    <string name="cl_calibrar_det">Тестовые таблицы: серый, почти чёрный и почти белый, края, цвета и линии</string>
 </resources>

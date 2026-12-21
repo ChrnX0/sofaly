@@ -9,6 +9,6 @@
     <string name="casa_aviso_alarme">Alarm afgegaan</string>
     <string name="casa_aviso_alarme_det">Het huisalarm is afgegaan</string>
     <string name="casa_aviso_dlg_titulo">Veiligheidsmeldingen over andere apps</string>
-    <string name="casa_aviso_dlg_corpo">Deze melding verschijnt over wat je kijkt, ook een film, en laat een geluid horen. Werkt alleen met de toegankelijkheidsservice aan en een Home Assistant-sensor gekozen in het webpaneel. Je kunt hem hier altijd uitzetten.</string>
+    <string name="casa_aviso_dlg_corpo">Deze melding verschijnt over alles wat je kijkt heen, ook over een film, en speelt een geluid af. Hij heeft de toegankelijkheidsservice nodig en een Home Assistant-sensor die in het webpaneel is gekozen. Je kunt hem hier altijd uitzetten.</string>
     <string name="casa_aviso_dlg_ligar">Aanzetten</string>
 </resources>

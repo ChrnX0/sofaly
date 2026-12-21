@@ -4,9 +4,9 @@
     <string name="cfg_extras_secao">Plus d’options</string>
     <string name="qrd_fotos">Photos de l’économiseur depuis le téléphone</string>
     <string name="qrd_fotos_det">Affiche un code : le téléphone ouvre le panneau directement sur la page des photos</string>
+    <string name="cfg_no_celular_det">Affiche un code : le téléphone ouvre le panneau directement sur cet écran</string>
     <string name="qrd_mural">Tableau familial depuis le téléphone</string>
     <string name="qrd_mural_det">Liste de courses et notes épinglées</string>
-    <string name="qrd_cenas">Scènes depuis le téléphone</string>
     <string name="qrd_cenas_det">Créer et tester des scènes dans le panneau web</string>
     <string name="qrd_casa">Home Assistant depuis le téléphone</string>
     <string name="qrd_casa_det">Adresse et jeton de votre Home Assistant, dans le panneau web</string>
@@ -33,7 +33,7 @@
     <string name="cfg2_aba_avancado">Avancé</string>
     <string name="cfg2_aba_avancado_det">Réseau, outils, apps d’usine, autorisations et shell. Rarement nécessaire</string>
     <string name="cfg2_sec_visitas">Invités</string>
-    <string name="cfg2_sec_celular">Depuis le téléphone</string>
+    <string name="cfg_no_celular">Régler sur le téléphone</string>
     <string name="cfg2_sec_ferramentas">Outils</string>
     <string name="cfg2_sec_ocultos_sistema">Apps système masquées par Sofaly</string>
     <string name="cfg2_apps_visita_det">Choisissez quelles apps disparaissent en mode invité</string>
@@ -93,7 +93,7 @@
     <string name="vq_texto">Scannez-le avec votre téléphone pour le garder ou l’envoyer à quelqu’un qui a Sofaly.</string>
     <string name="vq_fechar">Fermer</string>
     <string name="pl_titulo">Formules</string>
-    <string name="pl_texto">Tout est gratuit pour le moment.</string>
+    <string name="pl_texto">Ce qui est gratuit reste gratuit.</string>
     <string name="pl_basico">Essentiel</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
@@ -110,6 +110,4 @@
     <string name="cfg_sec_tema">Thème et fond</string>
     <string name="cfg_sec_leitura">Lecture</string>
     <string name="cfg_sec_inicio">Écran d’accueil</string>
-    <string name="cl_calibrar">Calibrage de l’image</string>
-    <string name="cl_calibrar_det">Mires de test : gris, quasi-noir et quasi-blanc, bords, couleurs et lignes</string>
 </resources>

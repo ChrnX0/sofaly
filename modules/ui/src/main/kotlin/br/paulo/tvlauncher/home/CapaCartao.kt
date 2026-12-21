@@ -10,6 +10,7 @@ import android.view.ViewOutlineProvider
 import android.widget.ImageView
 import br.paulo.tvlauncher.DesignTokens
 import br.paulo.tvlauncher.Estilo
+import br.paulo.tvlauncher.player.PlayerDrawDebug
 
 /**
  * Pôster de card das grades (Filmes, Séries), com cantos arredondados (13/11/2026).
@@ -23,8 +24,14 @@ import br.paulo.tvlauncher.Estilo
  * sair. Cada pedido subia até a raiz e refazia a grade inteira no quadro seguinte, uma vez por pôster que chegava. O
  * card tem tamanho fixo (a coluna da grade x a altura do pôster) e o CENTER_CROP se ajusta sozinho ao tamanho da View,
  * então a imagem nova só precisa ser redesenhada.
+ *
+ * Cantos sem recorte (10/12/2026): o arredondado vinha de clipToOutline, um recorte por card a cada quadro. Medido na Sala
+ * (v494255, Séries): era o maior gasto da rolagem, "Slow issue draw commands" 24-31 com ele e 6-7 sem ele, p50 16 -> 11 ms.
+ * Agora o pôster é pintado como um retângulo arredondado com um pincel feito da própria foto (BitmapShader), na mesma
+ * posição que o CENTER_CROP daria: um único desenho, sem recorte, e a mesma cara. `EXTRAS --es o player_pecas --es reduzir
+ * capa_recorte_antigo` volta ao recorte para comparar.
  */
-class CapaCartao(ctx: Context, private val raioPx: Float) : ImageView(ctx) {
+class CapaCartao(ctx: Context, val raioPx: Float) : ImageView(ctx) {
     // Pode ser lido antes do init (se o construtor do ImageView chamar setImageDrawable): por isso é anulável.
     private var espera: GradientDrawable? = GradientDrawable().apply { cornerRadius = raioPx; setColor(Estilo.BORDA) }
 
@@ -42,8 +49,17 @@ class CapaCartao(ctx: Context, private val raioPx: Float) : ImageView(ctx) {
         outlineProvider = object : ViewOutlineProvider() {
             override fun getOutline(v: View, o: Outline) { o.setRoundRect(0, 0, v.width, v.height, raioPx) }
         }
-        clipToOutline = true
+        // A/B da rolagem (PlayerDrawDebug): só o recorte antigo usa o contorno; o padrão arredonda no próprio desenho.
+        clipToOutline = recorteAntigo && !semCantos
     }
+
+    // Lidos na hora: o :player relê o arquivo do A/B ao abrir a tela, antes dos cards nascerem.
+    private val semCantos get() = PlayerDrawDebug.tem(PlayerDrawDebug.CAPA_SEM_RECORTE)
+    private val recorteAntigo get() = PlayerDrawDebug.tem(PlayerDrawDebug.CAPA_RECORTE_ANTIGO)
+    private val assada get() = PlayerDrawDebug.capaAssada
+
+    // Pinta a foto arredondada onde o CENTER_CROP a poria (PincelArredondado, também usado em "Todos os apps").
+    private val pincel = PincelArredondado()
 
     // setImageBitmap e setImageResource passam por aqui. O ImageView já chama invalidate(): o quadro seguinte redesenha.
     override fun setImageDrawable(d: Drawable?) {
@@ -68,14 +84,41 @@ class CapaCartao(ctx: Context, private val raioPx: Float) : ImageView(ctx) {
 
     // O cinza de espera é desenhado aqui (e não como fundo) para trocar de estado sem pedir layout.
     override fun onDraw(c: Canvas) {
-        if (drawable != null) { super.onDraw(c); return }
+        val atual = drawable
+        if (atual != null) {
+            // Recorte antigo ligado ou sem cantos (A/B): o desenho normal do ImageView. Algo que não é foto também.
+            // Capa assada (padrão): o pôster já veio assado no tamanho do card (PlayerLogos, fila de fundo), com os cantos
+            // transparentes: o desenho normal do ImageView é uma cópia 1:1, sem pincel nem recorte.
+            if (clipToOutline || semCantos || (assada && jaAssada(atual)) || !pincel.desenhar(this, c, raioPx)) super.onDraw(c)
+            return
+        }
         val s = semente
         val d = if (s.isNullOrBlank()) espera else gerada ?: GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
             intArrayOf(corDe(s), DesignTokens.NIGHT)).apply { cornerRadius = raioPx }.also { gerada = it }
         d?.let { it.setBounds(0, 0, width, height); it.draw(c) }
     }
 
+    private fun jaAssada(d: Drawable): Boolean {
+        val b = (d as? android.graphics.drawable.BitmapDrawable)?.bitmap ?: return false
+        return b.width == width && b.height == height
+    }
+
+    override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
+        super.onSizeChanged(w, h, oldw, oldh)
+        if (w > 0 && h > 0) ultimoTamanho = w to h
+    }
+
     companion object {
+        /**
+         * Tamanho do último card medido (todos os pôsteres de uma grade têm o mesmo). Para assar a capa de um card que
+         * ainda não passou pelo layout (1º preenchimento da grade); se não bater, o card desenha com o pincel.
+         */
+        @Volatile var ultimoTamanho: Pair<Int, Int>? = null
+
+        /** Tamanho para assar a capa de [v]: o dele, ou o do último card medido. */
+        fun tamanhoParaAssar(v: CapaCartao): Pair<Int, Int>? =
+            if (v.width > 0 && v.height > 0) v.width to v.height else ultimoTamanho
+
         /** A cor do título: grafite com um toque de laranja, sempre a mesma para o mesmo nome ([Estilo.corCapa]). */
         fun corDe(titulo: String): Int = Estilo.corCapa(titulo)
     }

@@ -67,7 +67,7 @@
     <string name="cf_apertar">Naciśnij %1$s</string>
     <string name="cf_digitar">Wpisz tekst</string>
     <string name="cf_abrir">Otwórz %1$s</string>
-    <string name="cf_instalar_de">Zainstaluj APK z %1$s</string>
+    <string name="cf_instalar_de">Zainstaluj aplikację z %1$s</string>
     <string name="cf_desinstalar">Odinstaluj %1$s</string>
     <string name="cf_atualizar">Zaktualizuj Sofaly teraz</string>
     <string name="cf_aviso">Komunikat na ekranie: %1$s</string>
@@ -168,7 +168,8 @@
     <string name="qr_pronto">Gotowe</string>
     <string name="qr_entrou">Telefon zalogował się do panelu.</string>
     <string name="qr_venceu">Kod wygasł (jest ważny 2 min).\nNaciśnij „%1$s”, by pokazać nowy.</string>
-    <string name="qr_instrucoes">Skieruj aparat telefonu na kod obok. Telefon otworzy panel i zaloguje się bez PIN-u.\n\nTelefon musi być w domowym Wi-Fi. Kod działa raz, jeszcze przez %1$s.\nInstalowanie, usuwanie i przywracanie kopii nadal wymagają PIN-u.</string>
+    <string name="qr_instrucoes">Telefon musi być w domowym Wi-Fi. Skieruj aparat telefonu na kod obok. Telefon otworzy panel i zaloguje się bez PIN-u.\n\nKod działa raz, jeszcze przez %1$s.\nInstalowanie, usuwanie i przywracanie kopii nadal wymagają PIN-u.</string>
+    <string name="qr_destino">Telefon otworzy od razu: „%1$s”.</string>
     <string name="cc_dica_conta">Na telefonie stuknij „Zaloguj przez Google” i użyj %1$s (konta tego telewizora).</string>
     <string name="cc_pin">Najpierw PIN</string>
     <string name="cc_pin_det">Ustaw PIN w Ustawienia › Dom i dostęp zdalny › Dostęp zdalny › Panel w przeglądarce.\nWpisujesz go, gdy Claude prosi o zalogowanie do telewizora.</string>
@@ -219,14 +220,14 @@
     <string name="pn_procurando">szukanie ekranu parowania…</string>
     <string name="pn_apagar">Wyczyść</string>
     <string name="pn_parear">Sparuj</string>
-    <string name="pn_titulo">Parowanie launchera (bez komputera)</string>
+    <string name="pn_titulo">Parowanie Sofaly (bez komputera)</string>
     <string name="pn_nao_achei">jeszcze nie znaleziono ekranu parowania</string>
     <string name="pn_6">kod ma 6 cyfr</string>
     <string name="pn_pareado">sparowano! sprawdzanie powłoki…</string>
     <string name="pn_ok_titulo">Sparowano pomyślnie ✓</string>
-    <string name="pn_ok_texto">Gotowe! Launcher jest połączony z telewizorem. Łączenie własnej powłoki…</string>
-    <string name="pn_ok_shell">Wszystko gotowe: własna powłoka launchera działa.</string>
-    <string name="pn_ok_lento">Sparowano. Powłoka jeszcze nie odpowiedziała; launcher próbuje dalej sam.</string>
+    <string name="pn_ok_texto">Gotowe! Sofaly jest połączony z telewizorem. Łączenie własnej powłoki…</string>
+    <string name="pn_ok_shell">Wszystko gotowe: własna powłoka Sofaly działa.</string>
+    <string name="pn_ok_lento">Sparowano. Powłoka jeszcze nie odpowiedziała; Sofaly próbuje dalej sam.</string>
     <string name="pn_codigo">Kod: %1$s</string>
     <string name="pn_achada">Znaleziono ekran parowania (port %1$d). Wpisz kod:</string>
     <string name="pn_falhou">nie udało się: %1$s</string>
@@ -311,4 +312,5 @@
     <string name="erro_gravacao">błąd zapisu</string>
     <string name="erro_inesperado">nieoczekiwany błąd</string>
     <string name="bn_parcial">kopia zapisana na telewizorze; %1$s nie powiodło się (%2$s)</string>
+    <string name="tm_marcar_q">Ustawić minutnik na %1$s?</string>
 </resources>

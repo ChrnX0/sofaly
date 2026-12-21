@@ -35,9 +35,9 @@
     <string name="browser_send_phone_msg">Osoita puhelimen kamera koodiin avataksesi %1$s siellä.</string>
     <string name="browser_send_phone_none">Avaa ensin verkkosivu</string>
     <string name="browser_send_phone_long">Osoite on liian pitkä koodiksi</string>
-    <string name="browser_tabs">Tabs (%1$d)</string>
-    <string name="browser_tabs_title">Tabs</string>
-    <string name="browser_tabs_new">New tab</string>
+    <string name="browser_tabs">Välilehdet (%1$d)</string>
+    <string name="browser_tabs_title">Välilehdet</string>
+    <string name="browser_tabs_new">Uusi välilehti</string>
     <string name="browser_tabs_close">Sulje välilehti</string>
     <string name="browser_tabs_max">Enintään %1$d välilehteä. Sulje yksi avataksesi toisen.</string>
     <string name="browser_text_size">Tekstin koko %1$d %%</string>

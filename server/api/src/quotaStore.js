@@ -33,7 +33,9 @@ export class Quota extends DurableObject {
     if (atual == null || atual > whenMs) await this.ctx.storage.setAlarm(whenMs);
   }
 
-  async alarm(agoraMs = Date.now()) {
+  // O runtime chama alarm({retryCount, isRetry}); só um número (teste) vale como relógio. Antes o objeto virava NaN no SQL e o alarme falhava.
+  async alarm(info) {
+    const agoraMs = typeof info === 'number' ? info : Date.now();
     this.sql.exec('DELETE FROM sigs WHERE until < ?', Math.floor(agoraMs / 1000));
     const dia = Math.floor(agoraMs / 86_400_000);
     this.sql.exec('DELETE FROM used WHERE day < ?', dia - 1);

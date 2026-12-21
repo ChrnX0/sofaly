@@ -14,7 +14,7 @@
     <string name="bkn_senha_curta">Hasło musi mieć od 12 do 128 znaków.</string>
     <string name="bkn_senha_diferente">Hasła się nie zgadzają.</string>
     <string name="bkn_senha_gravada">Hasło zapisane. Przechowuj je w bezpiecznym miejscu.</string>
-    <string name="bkn_senha_erro">Nie udało się zapisać hasła.</string>
+    <string name="bkn_senha_erro">Nie udało się zapisać hasła. Spróbuj ponownie.</string>
     <string name="bkn_horario">Godzina</string>
     <string name="bkn_extra">Dodatkowa kopia</string>
     <string name="bkn_destino_tv">Tylko telewizor</string>

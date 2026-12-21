@@ -100,6 +100,13 @@ object SleepNoise {
     }
 
     /** As escolhas da lista do timer, na ordem: "até a noite acabar" primeiro (só dentro da noite), os minutos, e sem timer. */
+    /**
+     * À noite, "Sons para dormir" sobe para logo depois do que toca e ganha o foco ao abrir o Ouvir, mas só para quem já
+     * tocou um som alguma vez (15/12/2026, vieses rodada 2, OK do Paulo): quem nunca usou continua vendo as rádios dele
+     * primeiro (favoritas/recentes), sem uma prateleira estranha roubando o lugar toda noite.
+     */
+    fun dormirPrimeiro(naNoite: Boolean, jaUsouRuido: Boolean): Boolean = naNoite && jaUsouRuido
+
     fun opcoes(naNoite: Boolean): List<Int> = (if (naNoite) listOf(ATE_FIM_DA_NOITE) else emptyList()) + TIMER_MIN + SEM_TIMER
 
     /**

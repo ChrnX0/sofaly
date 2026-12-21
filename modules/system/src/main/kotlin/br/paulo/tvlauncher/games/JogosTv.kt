@@ -188,7 +188,7 @@ object JogosTv {
                 // Só com a chave ligada e a NOSSA HOME na tela: nunca tira a pessoa de um filme ou de um app.
                 if (!Extras.ligado(app, Extras.Chave.CONTROLE_ABRE_JOGOS) || !cardLigado(app)) return
                 if (!ehControle(id) || !JanelaNaFrente.homeNaFrente(app)) return
-                try { app.startActivity(TvScreens.intent(app, TvScreens.GAMES).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (_: Exception) {}
+                try { app.startActivity(TvScreens.intent(app, TvScreens.GAMES).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: Exception) { android.util.Log.w("JogosTv", "não abriu os jogos: ${e::class.java.simpleName}") }
             }
             override fun onInputDeviceRemoved(id: Int) {}
             override fun onInputDeviceChanged(id: Int) {}
@@ -197,13 +197,13 @@ object JogosTv {
             val im = app.getSystemService(android.hardware.input.InputManager::class.java)
             im.registerInputDeviceListener(l, android.os.Handler(android.os.Looper.getMainLooper()))
             ouvinte = l; gerente = im
-        } catch (_: Exception) {}
+        } catch (_: Exception) {} // limpeza do atalho antigo; já estando solto, não muda nada
     }
 
     fun pararControles() {
         val l = ouvinte ?: return
         ouvinte = null
-        try { gerente?.unregisterInputDeviceListener(l) } catch (_: Exception) {}
+        try { gerente?.unregisterInputDeviceListener(l) } catch (_: Exception) {}   // limpeza: se já estava fechado/solto, não muda nada
         gerente = null
     }
 
@@ -226,7 +226,7 @@ object JogosTv {
     // ---------------------------------------------------------------- jogar no PC
 
     /** O PC responde? (porta 47989 do Sunshine/GeForce Experience, 27036 do Steam, ou 3389/445 de qualquer Windows) */
-    fun pcResponde(ip: String): Boolean = listOf(47989, 27036, 445, 3389).any { porta ->
+    fun pcResponde(ip: String): Boolean = Jogos.algumaAbre(Jogos.PORTAS_PC, 1200L) { porta ->
         try { Socket().use { it.connect(InetSocketAddress(ip, porta), 800) }; true } catch (_: Exception) { false }
     }
 

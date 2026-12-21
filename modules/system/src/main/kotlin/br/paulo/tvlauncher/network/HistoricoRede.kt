@@ -114,7 +114,7 @@ object HistoricoRede {
         try {
             Socket().use { it.connect(InetSocketAddress("1.1.1.1", 443), 3000) }
             lat = (SystemClock.elapsedRealtime() - ini).toInt()
-        } catch (_: Exception) {}
+        } catch (_: Exception) {} // histórico é só consulta; falha de leitura de um item não derruba o relatório
 
         // DNS: o mesmo caminho dos apps (rede ativa, com o DNS privado se houver). Pode vir do cache do Android, e
         // isso é o que os apps também veem.
@@ -170,7 +170,7 @@ object HistoricoRede {
             // senão uma queda de 40 s ficava registrada como de 5 min e o ReparoWifi reagia tarde.
             if (!a.internet && proxima?.cancel(false) == true)
                 proxima = exec?.schedule({ amostrar(app) }, INTERVALO_FALHA_MS, TimeUnit.MILLISECONDS)
-        } catch (_: Throwable) {}
+        } catch (e: Throwable) { Log.w(TAG, "amostra avulsa: $e") }
     }
 
     /**
@@ -183,6 +183,7 @@ object HistoricoRede {
         if (antes == false && a.internet) runCatching { avisarVolta(app) }.onFailure { Log.w(TAG, "aviso de volta: $it") }
         runCatching { cuidarDoWifi(app, a) }.onFailure { Log.w(TAG, "reparo do Wi-Fi: $it") }
         runCatching { ObserverStore.onNetworkSample(app, a.internet, a.latMs, a.dbm) }   // a batida do Observador é esta amostra
+            .onFailure { Log.w(TAG, "observador: $it") }
         val hoje = LocalDate.now()
         if (hoje != ultimoDiaDiario) {
             ultimoDiaDiario = hoje
@@ -235,11 +236,11 @@ object HistoricoRede {
                 val ligou = wm.setWifiEnabled(true)
                 if (ligou) religando = false
                 Log.w(TAG, "sem Wi-Fi há $minFora min: religuei o Wi-Fi ($desligou/$ligou)")
-                evento(app, "sem Wi-Fi há $minFora min: o launcher desligou e religou o Wi-Fi")
+                evento(app, "sem Wi-Fi há $minFora min: o Sofaly desligou e religou o Wi-Fi")
             }
             ReparoWifi.Acao.REINICIAR -> {
                 p.edit().putLong("reinicio", agora).putLong("reinicio_min", minFora).commit()   // antes de reiniciar: nunca em ciclo
-                gravar(app, ResumoRede.linhaEvento(agora, "sem Wi-Fi há $minFora min e religar não bastou: o launcher reiniciou a TV"))
+                gravar(app, ResumoRede.linhaEvento(agora, "sem Wi-Fi há $minFora min e religar não bastou: o Sofaly reiniciou a TV"))
                 Log.w(TAG, "sem Wi-Fi há $minFora min: reiniciando a TV")
                 TvOwner.reboot(app)?.let { evento(app, "reiniciar a TV falhou: $it") }
             }

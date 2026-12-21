@@ -35,9 +35,9 @@
     <string name="browser_send_phone_msg">スマホのカメラでコードを読み取ると、%1$s がスマホで開きます。</string>
     <string name="browser_send_phone_none">先にウェブページを開いてください</string>
     <string name="browser_send_phone_long">このアドレスはコードにするには長すぎます</string>
-    <string name="browser_tabs">Tabs (%1$d)</string>
-    <string name="browser_tabs_title">Tabs</string>
-    <string name="browser_tabs_new">New tab</string>
+    <string name="browser_tabs">タブ (%1$d)</string>
+    <string name="browser_tabs_title">タブ</string>
+    <string name="browser_tabs_new">新しいタブ</string>
     <string name="browser_tabs_close">タブを閉じる</string>
     <string name="browser_tabs_max">タブは最大%1$d個です。別のタブを開くには、1つ閉じてください。</string>
     <string name="browser_text_size">文字サイズ %1$d%%</string>

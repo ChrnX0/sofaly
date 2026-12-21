@@ -4,6 +4,9 @@
     <string name="retro_titulo">Deine Spiele</string>
     <string name="retro_portugues">auf Portugiesisch</string>
     <string name="retro_abrindo">Wird in RetroArch geöffnet…</string>
+    <string name="retro_copiando">Kopieren… %1$d %%</string>
+    <string name="retro_cancelado">Kopieren abgebrochen</string>
+    <string name="retro_cancelando">Wird abgebrochen…</string>
     <string name="retro_nao_abriu">RetroArch hat dieses Spiel nicht geöffnet. Öffne RetroArch einmal und lade den Core %1$s herunter.</string>
     <string name="retro_sem_retroarch">Installiere RetroArch (kostenlos im Play Store), um diese Spiele zu spielen.</string>
     <string name="retro_aviso_legal">Sofaly enthält keine Spiele. Nutze deine eigenen.</string>

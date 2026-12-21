@@ -27,6 +27,7 @@ class RadioBrowserJsonTest {
         fun estacoes(json: String?): List<Radio> = runCatching {
             val a = JSONArray(json ?: return emptyList())
             val vistos = HashSet<String>()
+            val estados = HashMap<String, HashSet<String>>()
             (0 until a.length()).mapNotNull { i ->
                 val o = a.optJSONObject(i) ?: return@mapNotNull null
                 if (o.has("lastcheckok") && o.optInt("lastcheckok", 1) != 1) return@mapNotNull null
@@ -34,7 +35,10 @@ class RadioBrowserJsonTest {
                 val nome = o.optString("name").replace(Regex("\\s+"), " ").trim()
                 if (nome.isEmpty() || !Radios.enderecoValido(url)) return@mapNotNull null
                 val n = nome.lowercase()
-                if (!vistos.add("$n|$url") or !vistos.add("$n|pais:" + o.optString("countrycode").lowercase())) return@mapNotNull null
+                // Mudança de propósito (10/12/2026): mesmo nome+país em estados diferentes são rádios diferentes (Radios.homonimaDoMesmoLugar).
+                val repetidaPorUrl = !vistos.add("$n|$url")
+                val repetidaPorNome = Radios.homonimaDoMesmoLugar(estados, "$n|pais:" + o.optString("countrycode").lowercase(), o.optString("state"))
+                if (repetidaPorUrl || repetidaPorNome) return@mapNotNull null
                 Radio(o.optString("stationuuid").ifBlank { "url:" + url.hashCode() }, nome.take(80), url, o.optString("countrycode"),
                     o.optString("tags").split(',').map { it.trim() }.filter { it.isNotEmpty() }.take(3).joinToString(", "),
                     o.optInt("bitrate"), o.optString("codec"), Radios.logoValido(o.optString("favicon")),

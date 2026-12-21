@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="live_tv_title">Official live TV</string>
+    <string name="live_tv_title">Free channels</string>
     <string name="live_tv_sub">Streams the broadcasters publish themselves</string>
     <string name="live_now">Live now</string>
     <string name="live_off">Off air now</string>

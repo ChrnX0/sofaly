@@ -14,7 +14,7 @@
     <string name="bkn_senha_curta">La password deve avere da 12 a 128 caratteri.</string>
     <string name="bkn_senha_diferente">Le due password non coincidono.</string>
     <string name="bkn_senha_gravada">Password salvata. Conservala in un posto sicuro.</string>
-    <string name="bkn_senha_erro">Impossibile salvare la password.</string>
+    <string name="bkn_senha_erro">Impossibile salvare la password. Riprova.</string>
     <string name="bkn_horario">Orario</string>
     <string name="bkn_extra">Copia extra</string>
     <string name="bkn_destino_tv">Solo TV</string>

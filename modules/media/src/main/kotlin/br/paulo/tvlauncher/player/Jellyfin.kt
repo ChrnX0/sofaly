@@ -81,11 +81,16 @@ object Jellyfin {
     fun doRemetente(a: Achado, ip: String, resolver: (String) -> List<String> = ::ipsDe): Achado? {
         if (ip.isEmpty() || !ip.all { it.isDigit() || it == '.' } || !MidiaContas.servidorValido(ip)) return null
         val semEsquema = a.endereco.substringAfter("://")
-        val hostPorta = semEsquema.substringBefore('/')
-        val host = hostPorta.substringBefore(':')
-        if (host == ip) return a
-        if (host.isNotEmpty() && !host.all { it.isDigit() || it == '.' } && ip in resolver(host)) return a
-        val porta = hostPorta.substringAfter(':', "").toIntOrNull()?.takeIf { a.endereco.startsWith("http://") && it in 1..65535 } ?: 8096
+        val fimAut = semEsquema.indexOfFirst { it == '/' || it == '?' || it == '#' || it == '\\' }
+        val hostPorta = if (fimAut < 0) semEsquema else semEsquema.substring(0, fimAut)
+        val limpa = (fimAut < 0 || semEsquema[fimAut] == '/') && '@' !in hostPorta &&
+            '?' !in semEsquema && '#' !in semEsquema && '\\' !in semEsquema && a.endereco.none { it.isWhitespace() || it.code < 32 }
+        if (limpa) {
+            val host = hostPorta.substringBefore(':')
+            if (host == ip) return a
+            if (host.isNotEmpty() && !host.all { it.isDigit() || it == '.' } && ip in resolver(host)) return a
+        }
+        val porta = if ('@' !in hostPorta) hostPorta.substringAfter(':', "").toIntOrNull()?.takeIf { a.endereco.startsWith("http://") && it in 1..65535 } ?: 8096 else 8096
         val novo = "http://$ip:$porta"
         return a.copy(nome = if (a.nome == a.endereco) novo else a.nome, endereco = novo)
     }
@@ -98,7 +103,7 @@ object Jellyfin {
 
     /** Cabeçalho que o Jellyfin exige em todo pedido: quem é o app (e o token, depois do login). */
     fun cabecalho(aparelho: String, token: String = ""): String =
-        "MediaBrowser Client=\"TvLauncher\", Device=\"Android TV\", DeviceId=\"$aparelho\", Version=\"1.0\"" +
+        "MediaBrowser Client=\"Sofaly\", Device=\"Android TV\", DeviceId=\"$aparelho\", Version=\"1.0\"" +
             (if (token.isNotEmpty()) ", Token=\"$token\"" else "")
 
     /**

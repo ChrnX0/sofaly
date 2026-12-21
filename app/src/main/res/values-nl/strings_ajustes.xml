@@ -6,9 +6,9 @@
     <!-- Ideia 43: QR that opens the right page of the web panel -->
     <string name="qrd_fotos">Foto\'s voor de schermbeveiliging vanaf je telefoon</string>
     <string name="qrd_fotos_det">Toont een code: de telefoon opent het paneel direct op de fotopagina</string>
+    <string name="cfg_no_celular_det">Toont een code: de telefoon opent het paneel direct op dit scherm</string>
     <string name="qrd_mural">Gezinsbord vanaf je telefoon</string>
     <string name="qrd_mural_det">Boodschappenlijst en vastgeprikte notities</string>
-    <string name="qrd_cenas">Scènes vanaf je telefoon</string>
     <string name="qrd_cenas_det">Scènes maken en testen in het webpaneel</string>
     <string name="qrd_casa">Home Assistant vanaf je telefoon</string>
     <string name="qrd_casa_det">Adres en token van je Home Assistant, in het webpaneel</string>
@@ -37,7 +37,7 @@
     <string name="cfg2_aba_avancado">Geavanceerd</string>
     <string name="cfg2_aba_avancado_det">Netwerk, gereedschap, fabrieksapps, rechten en shell. Zelden nodig.</string>
     <string name="cfg2_sec_visitas">Gasten</string>
-    <string name="cfg2_sec_celular">Vanaf je telefoon</string>
+    <string name="cfg_no_celular">Instellen op je telefoon</string>
     <string name="cfg2_sec_ferramentas">Gereedschap</string>
     <string name="cfg2_sec_ocultos_sistema">Systeemapps verborgen door Sofaly</string>
     <string name="cfg2_apps_visita_det">Kies welke apps verdwijnen zolang de gastmodus aan staat</string>
@@ -99,7 +99,7 @@
     <string name="vq_texto">Scan hem met je telefoon om hem te bewaren of naar iemand met Sofaly te sturen.</string>
     <string name="vq_fechar">Sluiten</string>
     <string name="pl_titulo">Abonnementen</string>
-    <string name="pl_texto">Voorlopig is alles gratis.</string>
+    <string name="pl_texto">Wat gratis is, blijft gratis.</string>
     <string name="pl_basico">Basis</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
@@ -116,6 +116,4 @@
     <string name="cfg_sec_tema">Thema en achtergrond</string>
     <string name="cfg_sec_leitura">Lezen</string>
     <string name="cfg_sec_inicio">Startscherm</string>
-    <string name="cl_calibrar">Beeldkalibratie</string>
-    <string name="cl_calibrar_det">Testpatronen: grijs, bijna zwart en bijna wit, randen, kleuren en lijnen</string>
 </resources>

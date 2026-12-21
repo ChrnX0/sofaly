@@ -84,7 +84,9 @@ class EntrarPeloQrActivity : Activity() {
         botoes.addView(deOutra, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginStart = dp(16) })
         col.addView(botoes, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(24) })
         raiz.addView(col, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
-        qr = ImageView(this).apply { scaleType = ImageView.ScaleType.FIT_CENTER }
+        // O QR é para a câmera do celular: o leitor de tela não tem o que dizer dele (antes: "imagem sem nome"). O texto ao
+        // lado explica o que fazer e é falado uma vez ao abrir (anunciar()).
+        qr = ImageView(this).apply { scaleType = ImageView.ScaleType.FIT_CENTER; importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO }
         raiz.addView(qr, LinearLayout.LayoutParams(dp(320), dp(320)))
         setContentView(raiz)
         fechar.requestFocus()
@@ -119,7 +121,7 @@ class EntrarPeloQrActivity : Activity() {
             texto.text = getString(if (primeira) R.string.pc_sem_rede else R.string.qr_painel_fora)
             // Sem rede não há código para "gerar outro": o botão diz o que de fato faz (crítica de design 19/11/2026).
             outro.text = getString(R.string.tentar_de_novo)
-            if (pedido) AvisoTv.rapido(this, titulo.text.toString(), texto.text.toString())
+            if (pedido) AvisoTv.rapido(this, titulo.text.toString(), texto.text.toString()) else anunciar()
             return
         }
         outro.text = getString(R.string.qr_gerar_outro)
@@ -127,6 +129,16 @@ class EntrarPeloQrActivity : Activity() {
         qr.setImageBitmap(try { QrCodigo.bitmap(link, dp(320)) } catch (e: Exception) { null })
         qr.visibility = View.VISIBLE
         conferir()
+        anunciar()
+    }
+
+    /**
+     * Fala título e instruções uma vez por código novo. O texto não tem foco (só os botões têm) e muda a cada segundo
+     * por causa da contagem, então sem isto quem usa leitor de tela só ouvia "Fechar" e nunca sabia o que a tela pede.
+     */
+    private fun anunciar() {
+        val am = getSystemService(android.view.accessibility.AccessibilityManager::class.java)
+        if (am?.isEnabled == true) texto.post { texto.announceForAccessibility("${titulo.text}. ${texto.text}") }
     }
 
     private fun conferir() {
@@ -150,11 +162,20 @@ class EntrarPeloQrActivity : Activity() {
         }
         val falta = ((geradoEm + c.validadeMs - System.currentTimeMillis()) / 1000).coerceAtLeast(0)
         val tempo = "%d:%02d".format(falta / 60, falta % 60)
-        texto.text = if (primeira) getString(R.string.pc_instrucoes, tempo) else getString(R.string.qr_instrucoes, tempo)
+        texto.text = if (primeira) getString(R.string.pc_instrucoes, tempo) else getString(R.string.qr_instrucoes, tempo) + paraOnde()
+    }
+
+    /**
+     * Quando o QR leva a um cartão do painel, a instrução diz qual (o título da tela da TV, que é o nome que a pessoa
+     * acabou de ler). Sem isso o texto só falava "abre o painel" e quem não via o celular não sabia onde ia cair.
+     */
+    private fun paraOnde(): String {
+        if (DestinoPainel.porNome(intent.getStringExtra(EXTRA_DESTINO)) == null) return ""
+        val nome = intent.getStringExtra(EXTRA_TITULO)?.takeIf { it.isNotBlank() } ?: return ""
+        return "\n\n" + getString(R.string.qr_destino, nome)
     }
 
     /** Botão padrão do sistema de design (pílula; foco = branco). */
     private fun botao(rotulo: String, acao: () -> Unit) = Estilo.botao(this, rotulo).apply { setOnClickListener { acao() } }
 
-    private fun dp(v: Int) = (v * resources.displayMetrics.density + 0.5f).toInt()
 }

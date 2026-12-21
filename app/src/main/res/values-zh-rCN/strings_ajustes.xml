@@ -4,9 +4,9 @@
     <string name="cfg_extras_secao">更多选项</string>
     <string name="qrd_fotos">从手机设置屏幕保护程序照片</string>
     <string name="qrd_fotos_det">显示代码：手机会直接打开面板的照片页面</string>
+    <string name="cfg_no_celular_det">显示代码：手机会直接打开面板的这个页面</string>
     <string name="qrd_mural">从手机设置家庭留言板</string>
     <string name="qrd_mural_det">购物清单和便签</string>
-    <string name="qrd_cenas">从手机设置场景</string>
     <string name="qrd_cenas_det">在网页面板中创建和测试场景</string>
     <string name="qrd_casa">从手机设置 Home Assistant</string>
     <string name="qrd_casa_det">在网页面板中填写 Home Assistant 的地址和令牌</string>
@@ -33,7 +33,7 @@
     <string name="cfg2_aba_avancado">高级</string>
     <string name="cfg2_aba_avancado_det">网络、工具、预装应用、权限和 Shell。很少需要</string>
     <string name="cfg2_sec_visitas">访客</string>
-    <string name="cfg2_sec_celular">从手机</string>
+    <string name="cfg_no_celular">在手机上设置</string>
     <string name="cfg2_sec_ferramentas">工具</string>
     <string name="cfg2_sec_ocultos_sistema">Sofaly 隐藏的系统应用</string>
     <string name="cfg2_apps_visita_det">选择访客模式开启时要隐藏的应用</string>
@@ -93,7 +93,7 @@
     <string name="vq_texto">用手机扫描即可保存,或发送给使用 Sofaly 的人。</string>
     <string name="vq_fechar">关闭</string>
     <string name="pl_titulo">套餐</string>
-    <string name="pl_texto">目前所有功能都免费。</string>
+    <string name="pl_texto">免费的功能会一直免费。</string>
     <string name="pl_basico">基础版</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
@@ -110,6 +110,4 @@
     <string name="cfg_sec_tema">主题和背景</string>
     <string name="cfg_sec_leitura">阅读</string>
     <string name="cfg_sec_inicio">主屏幕</string>
-    <string name="cl_calibrar">画面校准</string>
-    <string name="cl_calibrar_det">测试图案：灰色、近黑和近白、边缘、颜色和线条</string>
 </resources>

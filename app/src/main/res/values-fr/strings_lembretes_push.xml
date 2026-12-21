@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lpush_titulo">Rappels sur le téléphone</string>
+    <string name="lpush_explica">Envoie les rappels de cette TV au téléphone associé, même TV éteinte. Désactivé par défaut. Seuls des avis déjà chiffrés quittent la TV ; le serveur ne peut pas les lire.</string>
+    <string name="lpush_celular">Téléphone associé</string>
+    <string name="lpush_celular_sim">oui</string>
+    <string name="lpush_celular_nao">aucun (associez-en un dans Avis)</string>
+    <string name="lpush_agendados">Rappels en attente dans le cloud</string>
+</resources>

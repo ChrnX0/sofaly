@@ -4,6 +4,7 @@ import br.paulo.tvlauncher.player.Canal
 import br.paulo.tvlauncher.player.PlayerDados
 import br.paulo.tvlauncher.player.PlayerLista
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -109,5 +110,14 @@ class PlayerListaNovosTest {
     @Test fun reimportacaoInteiraNaoContaComoNovo() {
         val lista = (1..10).map { c("v$it", agora - dia) }
         assertTrue(PlayerLista.novos(lista, agora).isEmpty())
+    }
+}
+
+class PlayerListaAoVivoOficialTest {
+    @Test fun linhaSoApareceOndeODestinoAbre() {
+        assertTrue(PlayerLista.mostraAoVivoOficial(temAcao = true, simples = false, infantil = false))
+        assertFalse("Play: sem catálogo", PlayerLista.mostraAoVivoOficial(temAcao = false, simples = false, infantil = false))
+        assertFalse("modo simples", PlayerLista.mostraAoVivoOficial(temAcao = true, simples = true, infantil = false))
+        assertFalse("modo infantil: a tela da lista se fecha, a linha seria morta", PlayerLista.mostraAoVivoOficial(temAcao = true, simples = false, infantil = true))
     }
 }

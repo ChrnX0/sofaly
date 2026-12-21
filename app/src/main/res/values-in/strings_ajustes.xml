@@ -4,9 +4,9 @@
     <string name="cfg_extras_secao">Opsi lain</string>
     <string name="qrd_fotos">Foto screensaver dari ponsel</string>
     <string name="qrd_fotos_det">Menampilkan kode: ponsel membuka panel langsung di halaman foto</string>
+    <string name="cfg_no_celular_det">Menampilkan kode: ponsel membuka panel langsung di layar ini</string>
     <string name="qrd_mural">Papan keluarga dari ponsel</string>
     <string name="qrd_mural_det">Daftar belanja dan catatan tersemat</string>
-    <string name="qrd_cenas">Adegan dari ponsel</string>
     <string name="qrd_cenas_det">Buat dan uji adegan di panel web</string>
     <string name="qrd_casa">Home Assistant dari ponsel</string>
     <string name="qrd_casa_det">Alamat dan token Home Assistant Anda, di panel web</string>
@@ -33,7 +33,7 @@
     <string name="cfg2_aba_avancado">Lanjutan</string>
     <string name="cfg2_aba_avancado_det">Jaringan, alat, aplikasi bawaan pabrik, izin, dan shell. Jarang diperlukan</string>
     <string name="cfg2_sec_visitas">Tamu</string>
-    <string name="cfg2_sec_celular">Dari ponsel</string>
+    <string name="cfg_no_celular">Atur di ponsel</string>
     <string name="cfg2_sec_ferramentas">Alat</string>
     <string name="cfg2_sec_ocultos_sistema">Aplikasi sistem yang disembunyikan Sofaly</string>
     <string name="cfg2_apps_visita_det">Pilih aplikasi yang hilang saat mode tamu aktif</string>
@@ -93,7 +93,7 @@
     <string name="vq_texto">Pindai dengan ponsel untuk menyimpannya atau mengirimnya ke orang lain yang memakai Sofaly.</string>
     <string name="vq_fechar">Tutup</string>
     <string name="pl_titulo">Paket</string>
-    <string name="pl_texto">Semuanya gratis untuk saat ini.</string>
+    <string name="pl_texto">Yang gratis tetap gratis.</string>
     <string name="pl_basico">Dasar</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
@@ -110,6 +110,4 @@
     <string name="cfg_sec_tema">Tema dan latar</string>
     <string name="cfg_sec_leitura">Membaca</string>
     <string name="cfg_sec_inicio">Layar utama</string>
-    <string name="cl_calibrar">Kalibrasi gambar</string>
-    <string name="cl_calibrar_det">Pola uji: abu-abu, hampir hitam dan hampir putih, tepi, warna, dan garis</string>
 </resources>

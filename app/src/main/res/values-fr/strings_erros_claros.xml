@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Motivos de erro em frase simples para a TV (09/12/2026). -->
+<resources>
+    <string name="em_chave_api">La clé d\'API ne contient que des lettres et des chiffres (16 à 64)</string>
+    <string name="em_falta_login">Nom d\'utilisateur ou mot de passe manquant</string>
+    <string name="em_max_reservas">3 serveurs de secours au maximum</string>
+    <string name="em_link_http">Le lien doit commencer par http:// ou https://</string>
+    <string name="em_servidor_invalido">Cette adresse de serveur n\'est pas valide</string>
+    <string name="em_conta_sumiu">Ce compte n\'existe plus</string>
+    <string name="em_mesmo_endereco">C\'est déjà l\'adresse actuelle</string>
+    <string name="em_aceite_termos">Acceptez les conditions des listes sur la TV avant d\'ajouter</string>
+    <string name="em_limite_contas">Vous avez déjà 8 comptes. Supprimez-en un d\'abord</string>
+    <string name="em_cidade_invalida">Saisissez un nom de ville valide</string>
+    <string name="em_cidade_nao_achada">Ville introuvable</string>
+    <string name="em_cep_invalido">CEP invalide : il compte 8 chiffres</string>
+    <string name="em_numero_invalido">Ce numéro n\'est pas valide</string>
+    <string name="em_cep_nao_achado">CEP introuvable (ou pas d\'internet)</string>
+    <string name="em_endereco_nao_achado">Adresse introuvable sur la carte</string>
+    <string name="pn_adb_ocupado">La connexion est occupée. Réessayez</string>
+    <string name="tn_login">Connexion à Tailscale impossible. Vérifiez internet et réessayez</string>
+    <string name="tn_funnel">Activez HTTPS et Funnel dans la console Tailscale, puis réessayez</string>
+    <string name="tn_generico">L\'accès à distance n\'a pas pu démarrer. Réessayez dans un instant</string>
+</resources>

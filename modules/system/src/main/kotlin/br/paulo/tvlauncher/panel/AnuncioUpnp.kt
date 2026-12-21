@@ -75,7 +75,7 @@ object AnuncioUpnp {
         val t = thread ?: return
         thread = null
         t.interrupt()
-        try { escuta?.close() } catch (_: Exception) {}
+        try { escuta?.close() } catch (_: Exception) {}   // limpeza: se já estava fechado/solto, não muda nada
     }
 
     private fun rodar(app: Context) {
@@ -186,9 +186,9 @@ object AnuncioUpnp {
             // "Saí" só se ninguém tomou o lugar: num desligar+ligar rápido o adeus da thread velha chegava depois do olá
             // da nova e o Windows soltava a TV.
             if (thread == null || thread === eu) mandar(anuncios(false), grupo, Ssdp.PORTA)
-            try { s?.close() } catch (_: Exception) {}
+            try { s?.close() } catch (_: Exception) {}   // limpeza: se já estava fechado/solto, não muda nada
             envio.close()
-            try { trava?.release() } catch (_: Exception) {}
+            try { trava?.release() } catch (_: Exception) {}   // limpeza: se já estava fechado/solto, não muda nada
             synchronized(this) { if (thread === eu) thread = null }
         }
         // Recomeça com o IP novo (o "saí" acima foi com o endereço velho, que o Windows ainda tem guardado).

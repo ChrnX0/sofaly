@@ -2,7 +2,7 @@
 <!-- Delegar escopos do Device Owner (Play completa, 07/12/2026): DelegacaoDono. -->
 <resources>
     <string name="dd_titulo">Device Owner yetkilerini bir uygulamaya devret</string>
-    <string name="dd_titulo_det">Seçtiğiniz uygulamaya Device Owner\'ın uygulama yönetimi yetkilerini Android\'in kendi devretme mekanizmasıyla verir. PIN ister.</string>
+    <string name="dd_titulo_det">Seçtiğin bir uygulamaya, Android’in kendi izin verdiği şekilde, bu TV’nin uygulama yönetimi için sahip yetkilerinin bir kısmını verir. PIN ister.</string>
     <string name="dd_sub">Yetkilerini devretmek veya geri almak için bir uygulamaya dokunun.</string>
     <string name="dd_delegado">devredildi</string>
     <string name="dd_livre">devredilmedi</string>

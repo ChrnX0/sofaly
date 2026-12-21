@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.panel.DestinoPainel
 import br.paulo.tvlauncher.resources.R
 import android.app.Activity
 import android.graphics.drawable.GradientDrawable
@@ -86,6 +87,9 @@ class BloqueioCanaisActivity : Activity() {
         colunas.addView(coluna(getString(R.string.bc_categorias), listaCats), LinearLayout.LayoutParams(0, -1, 0.38f))
         colunas.addView(coluna(if (modoInfantis) getString(R.string.infantil_coluna_itens) else getString(R.string.bc_canais), listaCanais), LinearLayout.LayoutParams(0, -1, 0.62f).apply { marginStart = dp(20) })
         raiz.addView(colunas, LinearLayout.LayoutParams(-1, 0, 1f).apply { topMargin = dp(16) })
+        // O mesmo ajuste também pelo celular (TV primeiro, celular dentro; Paulo 15/12/2026): só facilita, a tela da TV faz tudo.
+        raiz.addView(AjustarNoCelular.linha(this, DestinoPainel.BLOQUEIO_CANAIS, getString(if (modoInfantis) R.string.infantil_titulo else R.string.lbl_canais_bloqueados)),
+            LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(16) })
         setContentView(raiz)
 
         listaCats.adapter = adaptadorCats
@@ -303,5 +307,4 @@ class BloqueioCanaisActivity : Activity() {
     private fun vidro(focado: Boolean): android.graphics.drawable.Drawable =
         if (focado) Estilo.fundo(this, Estilo.SUPERFICIE_ALTA, Estilo.RAIO, Estilo.FOCO, 2) else Estilo.superficie(this, false)
 
-    private fun dp(v: Int) = (v * resources.displayMetrics.density + 0.5f).toInt()
 }

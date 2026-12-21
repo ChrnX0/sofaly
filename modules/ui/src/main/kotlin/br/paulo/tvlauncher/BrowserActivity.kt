@@ -10,6 +10,8 @@ import android.view.KeyEvent
 import android.view.View
 import android.webkit.WebChromeClient
 import android.webkit.WebView
+import androidx.webkit.WebViewCompat
+import androidx.webkit.WebViewStartUpConfig
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -21,7 +23,6 @@ import br.paulo.tvlauncher.web.BrowserStore
 import br.paulo.tvlauncher.web.BrowserKids
 import br.paulo.tvlauncher.web.BrowserTabs
 import br.paulo.tvlauncher.web.BrowserTyping
-import br.paulo.tvlauncher.family.PinNaTela
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.web.BrowserCleaner
 import br.paulo.tvlauncher.web.BrowserReader
@@ -60,8 +61,11 @@ class BrowserActivity : Activity() {
     internal var aoSairDaTelaCheia: WebChromeClient.CustomViewCallback? = null
     // Abas (BrowserTabs): só a página da aba ativa fica viva no WebView; as outras guardam o estado aqui, em memória.
     internal var abas = BrowserTabs.start(BrowserRules.HOME)
-    private val estadosDasAbas = HashMap<Int, Bundle>()
+    internal val estadosDasAbas = HashMap<Int, Bundle>()
     private lateinit var botaoAbas: TextView
+    private var estadoPendente: Bundle? = null
+    private var urlPendente: String? = null
+    private var pausado = false
     internal var cx = 0f
     internal var cy = 0f
 
@@ -71,14 +75,15 @@ class BrowserActivity : Activity() {
         if (VigiaAtualizacao.fechada(this)) return   // modo seguro: tela que derrubou esta versão (VigiaAtualizacao)
         fun dp(v: Int) = Estilo.dp(this, v)
         raiz = FrameLayout(this).apply { background = Estilo.fundoTela(context) }
-        porWebView(criarWebView())
 
         titulo = Estilo.tituloTela(this, "").apply { setTextColor(Estilo.TEXTO_3) }
         botaoVideo = Estilo.botao(this, getString(R.string.browser_play)).apply {
             visibility = View.GONE
-            setOnClickListener { tocarNoSofaly() }
+            setOnClickListener { if (webPronto()) tocarNoSofaly() }
         }
-        botaoAbas = Estilo.botao(this, getString(R.string.browser_tabs, 1), false).apply { setOnClickListener { abrirAbas() } }
+        botaoAbas = Estilo.botao(this, getString(R.string.browser_tabs, 1), false).apply { setOnClickListener { if (webPronto()) abrirAbas() } }
+        // Os botões da barra existem antes da página (a WebView nasce depois de dois post, #2267): sem webPronto() um OK
+        // rápido em Mais/Favoritos/Endereço/Abas/Tocar lia `web` antes de existir e fechava o navegador (Depuração, 16/12/2026).
         barra = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
             // O botão em foco cresce um pouco: sem isto a borda esquerda do "Voltar" saía cortada na margem (TelasTest, 02/12/2026).
@@ -86,14 +91,14 @@ class BrowserActivity : Activity() {
             // Margem segura da TV (varredura de design, 01/12/2026): os botões ficavam a 9 dp do topo e a 24 dp dos lados.
             setPaddingRelative(dp(Estilo.MARGEM_LATERAL), dp(Estilo.MARGEM_VERTICAL), dp(Estilo.MARGEM_LATERAL), dp(8))
             addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_back), false).apply { setOnClickListener { onBackPressed() } })
-            addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_address), false).apply { setOnClickListener { pedirEndereco() } },
+            addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_address), false).apply { setOnClickListener { if (webPronto()) pedirEndereco() } },
                 LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
-            addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_favs), false).apply { setOnClickListener { abrirFavoritos() } },
+            addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_favs), false).apply { setOnClickListener { if (webPronto()) abrirFavoritos() } },
                 LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
             addView(botaoAbas, LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
             // "Mais" (02/12/2026, achado da varredura): 7 botões em fila passavam dos 960 dp ("Reading mode" saía cortado e "Clean page" nem
             // aparecia). Página inicial, modo leitura e limpar página moram nesta janela; o título (erro de SSL) e o botão de vídeo ficam à vista.
-            addView(Estilo.botao(this@BrowserActivity, getString(R.string.ad_mais), false).apply { setOnClickListener { abrirMais() } },
+            addView(Estilo.botao(this@BrowserActivity, getString(R.string.ad_mais), false).apply { setOnClickListener { if (webPronto()) abrirMais() } },
                 LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
             addView(titulo, LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(Estilo.E3); marginEnd = dp(Estilo.E2) })
             addView(botaoVideo, LinearLayout.LayoutParams(-2, -2))
@@ -108,6 +113,41 @@ class BrowserActivity : Activity() {
             cursor.mover(cx, cy)
         }
 
+        // O WebView (Chromium: ~0,35 s só para subir, mais ~1,5 s no 1º desenho dele) nasce DEPOIS do 1º quadro da tela:
+        // fundo, barra e "Carregando…" aparecem na hora (medido 15/12/2026: Displayed 1673 ms com o WebView no onCreate).
+        // Dois post() em fila: o 1º roda no início do 1º traversal, o 2º já depois dele.
+        titulo.text = getString(R.string.ad_carregando)
+        estadoPendente = savedInstanceState?.let { Bundle(it) }
+        aquecerWebView()
+        raiz.post { raiz.post { if (!isFinishing && !isDestroyed) iniciarPagina(savedInstanceState) } }
+        // Lição da Sofy (#1005): uma segunda tela do navegador por cima da primeira escondia as abas.
+        if (vivas++ > 0) br.paulo.tvlauncher.observer.SofyBusTv.emit(applicationContext, br.paulo.tvlauncher.observer.SofyBus.Source.SOFY, "browser_second_screen", ok = false)
+    }
+
+    /**
+     * Sobe o Chromium numa thread de fundo enquanto o 1º quadro sai. Sem isto, `WebView(this)` (em `criarWebView`) carrega
+     * o provedor (`WebViewFactory.getProvider`) NA thread da tela e a tela fica ~0,7 s parada (trace 15/12/2026).
+     * Com `startUpWebView` o carregamento do APK do WebView roda fora da thread da tela. Se o WebView do aparelho for
+     * velho demais para a API, ela lança e a tela segue como antes (cria o WebView na thread da tela).
+     */
+    @androidx.annotation.OptIn(WebViewCompat.ExperimentalAsyncStartUp::class)
+    private fun aquecerWebView() {
+        try {
+            val config = WebViewStartUpConfig.Builder { tarefa -> Fundo.rodar("webview-startup") { tarefa.run() } }.build()
+            val t0 = android.os.SystemClock.elapsedRealtime()
+            WebViewCompat.startUpWebView(applicationContext, config, WebViewCompat.WebViewStartUpCallback { r ->
+                android.util.Log.i("TvLauncher.Browser", "startUpWebView pronto em ${android.os.SystemClock.elapsedRealtime() - t0} ms; " +
+                    "na thread da tela: ${r.totalTimeInUiThreadMillis} ms")
+            })
+        } catch (e: Throwable) {
+            android.util.Log.w("TvLauncher.Browser", "startUpWebView indisponível: ${e.javaClass.simpleName}")
+        }
+    }
+
+    /** O resto do onCreate que precisa do WebView: criado aqui, depois do 1º quadro (ver onCreate). */
+    private fun iniciarPagina(savedInstanceState: Bundle?) {
+        porWebView(criarWebView())
+        titulo.text = ""
         uaPadrao = web.settings.userAgentString
         // Uma leitura aqui, antes da primeira página (ela não pode abrir sem saber do modo infantil); depois, a cópia
         // [infantilDisco]/[sitesDisco] é mantida fora da thread da tela (vigia da pasta, onResume, cada navegação).
@@ -117,26 +157,30 @@ class BrowserActivity : Activity() {
         lerChaveDados()
         // Tela recriada (o Android matou o :browser com o vídeo no player, ou mudou a tela): volta às abas e ao histórico
         // guardados em onSaveInstanceState (achado F4); senão abre o endereço pedido.
-        val salvas = savedInstanceState?.let { BrowserTabs.fromJson(it.getString(ESTADO_ABAS)) }
+        val salvo = estadoPendente ?: savedInstanceState
+        estadoPendente = null
+        val pendente = urlPendente
+        urlPendente = null
+        val salvas = salvo?.let { BrowserTabs.fromJson(it.getString(ESTADO_ABAS)) }
         if (salvas != null) {
             abas = salvas
             // Modo infantil ligado com o :browser morto: o histórico dos pais não volta (revisão 02/12/2026).
-            val salvoInfantil = savedInstanceState?.takeIf { it.containsKey(ESTADO_INFANTIL) }?.getBoolean(ESTADO_INFANTIL)
-            val historicos = savedInstanceState?.getBundle(ESTADO_HISTORICOS)?.takeIf { BrowserKids.keepSavedHistories(salvoInfantil, infantil) }
+            val salvoInfantil = salvo.takeIf { it.containsKey(ESTADO_INFANTIL) }?.getBoolean(ESTADO_INFANTIL)
+            val historicos = salvo.getBundle(ESTADO_HISTORICOS)?.takeIf { BrowserKids.keepSavedHistories(salvoInfantil, infantil) }
             historicos?.keySet()?.forEach { k ->
                 val id = k.toIntOrNull() ?: return@forEach
                 val b = historicos.getBundle(k) ?: return@forEach
                 if (abas.tabs.any { it.id == id }) estadosDasAbas[id] = b
             }
             mostrarAba(novoWebView = false)
+            if (pendente != null) abrirEnderecoDeFora(pendente)
         } else {
-            val inicio = intent.getStringExtra(EXTRA_URL)?.let { BrowserRules.toUrl(it) } ?: BrowserRules.HOME
+            val inicio = pendente ?: intent.getStringExtra(EXTRA_URL)?.let { BrowserRules.toUrl(it) } ?: BrowserRules.HOME
             abas = BrowserTabs.start(inicio)
             irPara(inicio)
         }
         vigiarModoInfantil()
-        // Lição da Sofy (#1005): uma segunda tela do navegador por cima da primeira escondia as abas.
-        if (vivas++ > 0) br.paulo.tvlauncher.observer.SofyBusTv.emit(applicationContext, br.paulo.tvlauncher.observer.SofyBus.Source.SOFY, "browser_second_screen", ok = false)
+        if (pausado) web.onPause()
     }
 
     private var uaPadrao: String = ""
@@ -226,82 +270,15 @@ class BrowserActivity : Activity() {
     /** O último endereço que o modo infantil parou no começo (o onPageFinished dele não é furo). */
     internal var paradoEm = ""
 
-    internal fun bloqueadoParaCrianca(url: String): Boolean = infantil && !BrowserKids.allows(sitesLiberados, url)
-
-    /**
-     * Relê o modo infantil e a lista de sites (achado F1). Acabou de ligar: o WebView é trocado por um novo (nada do histórico
-     * de voltar dos pais fica para trás), as abas guardadas perdem o histórico e só abre [destino] (a navegação que pedia
-     * agora) ou a página atual se estiver na lista. Já estava ligado: a página atual que saiu da lista é parada na hora
-     * (com [destino], quem chamou confere o destino). Devolve true quando acabou de ligar (o WebView já é outro).
-     */
-    private fun atualizarModoInfantil(destino: String? = null): Boolean {
-        if (!::web.isInitialized || isDestroyed) return false
-        val antes = infantil
-        infantil = infantilNoArquivo()
-        sitesLiberados = sitesDisco
-        val mudou = BrowserKids.change(antes, infantil)
-        if (mudou == BrowserKids.Change.OFF) return false
-        val atual = web.url.orEmpty()
-        if (mudou == BrowserKids.Change.JUST_ON) {
-            estadosDasAbas.clear()
-            trocarWebView()
-            val alvo = destino?.takeIf { BrowserRules.allowed(it) } ?: atual
-            val site = BrowserRules.allowed(alvo)
-            if (site && !bloqueadoParaCrianca(alvo)) irPara(alvo)
-            else { web.loadUrl("about:blank"); if (site) { paradoEm = alvo; avisarSiteNaoLiberado(alvo) } }
-            return true
-        }
-        if (destino == null && BrowserRules.allowed(atual) && atual != paradoEm && bloqueadoParaCrianca(atual)) {
-            paradoEm = atual
-            web.stopLoading(); web.loadUrl("about:blank")
-            avisarSiteNaoLiberado(atual)
-        }
-        return false
-    }
+    // Funções do modo infantil: BrowserKidsMode.kt (Refatoração G, fase 5).
 
     /**
      * O modo infantil e a lista de sites como estão no arquivo (o processo principal é quem grava). Era lido do disco a cada
      * navegação, na thread da tela (caça 03/12/2026); agora uma cópia, relida fora dela: pelo vigia da pasta (que já roda
      * numa linha própria), no onResume e a cada navegação ([ligouSemATelaVer]).
      */
-    @Volatile private var infantilDisco = false
-    @Volatile private var sitesDisco: Set<String> = emptySet()
-
-    /** Lê o arquivo (disco): fora da thread da tela, salvo a leitura do onCreate. */
-    private fun lerModoInfantilDoDisco() {
-        infantilDisco = runCatching { PlayerArmazem.parental(this).infantil }.getOrDefault(infantilDisco)
-        sitesDisco = runCatching { PlayerArmazem.kidsSites(this) }.getOrDefault(sitesDisco)
-    }
-
-    /** Relê no fundo e aplica na tela ([atualizarModoInfantil]) quando volta. */
-    private fun releModoInfantil(destino: String? = null) {
-        Fundo.rodar("navegador-infantil") {
-            lerModoInfantilDoDisco()
-            runOnUiThread { atualizarModoInfantil(destino) }
-        }
-    }
-
-    private fun infantilNoArquivo(): Boolean = infantilDisco
-
-    /**
-     * Nos retornos de navegação do WebView (revisão 02/12/2026, achado F1): o modo infantil ligou e a tela ainda não viu?
-     * A troca do WebView não pode acontecer dentro do retorno dele: fica para logo depois, já com o [destino], e quem chamou
-     * cancela esta navegação.
-     */
-    internal fun ligouSemATelaVer(destino: String): Boolean {
-        if (infantil) return false
-        if (!infantilNoArquivo()) {
-            // A cópia diz desligado: confere o disco no fundo. Ligou e o vigia não avisou? A página que passou é parada já
-            // (atualizarModoInfantil troca o WebView e só abre o destino se estiver liberado).
-            Fundo.rodar("navegador-infantil") {
-                lerModoInfantilDoDisco()
-                if (infantilDisco) runOnUiThread { if (!infantil) atualizarModoInfantil(destino) }
-            }
-            return false
-        }
-        raiz.post { atualizarModoInfantil(destino) }
-        return true
-    }
+    @Volatile internal var infantilDisco = false
+    @Volatile internal var sitesDisco: Set<String> = emptySet()
 
     /**
      * Vigia da pasta do player (revisão 02/12/2026, achado F1): a rotina, o painel no celular ou o perfil da criança ligam
@@ -309,36 +286,7 @@ class BrowserActivity : Activity() {
      * renomeação, e o inotify do sistema avisa este processo também; o aviso chega numa linha própria e vai para a tela.
      * Guardado num campo: um FileObserver sem referência para de vigiar quando o coletor o recolhe.
      */
-    private var vigiaParental: android.os.FileObserver? = null
-
-    private fun vigiarModoInfantil() {
-        val pasta = runCatching { PlayerArmazem.pasta(this) }.getOrNull() ?: return
-        val mascara = android.os.FileObserver.CLOSE_WRITE or android.os.FileObserver.MOVED_TO or android.os.FileObserver.DELETE
-        vigiaParental = object : android.os.FileObserver(pasta, mascara) {
-            override fun onEvent(event: Int, path: String?) {
-                if (!BrowserKids.isRulesFile(path)) return
-                lerModoInfantilDoDisco()   // já numa linha própria do vigia, fora da tela
-                runOnUiThread { atualizarModoInfantil() }
-            }
-        }.also { runCatching { it.startWatching() } }
-    }
-
-    internal fun avisarSiteNaoLiberado(url: String) {
-        val site = BrowserKids.host(url) ?: BrowserRules.siteName(url)
-        val d = CaixaTv(this).setTitle(getString(R.string.browser_kids_title))
-            .setMessage(getString(R.string.browser_kids_msg, site))
-            .setPositiveButton(getString(R.string.browser_kids_allow)) { _, _ ->
-                PinNaTela.pedir(this, getString(R.string.browser_kids_pin)) {
-                    // Parte do disco, não da cópia desta tela: um site tirado nas Configurações não volta junto.
-                    sitesLiberados = BrowserKids.add(PlayerArmazem.kidsSites(this), url)
-                    PlayerArmazem.setKidsSites(this, sitesLiberados)
-                    sitesDisco = sitesLiberados
-                    irPara(url)
-                }
-            }
-            .setNegativeButton(android.R.string.cancel, null).create()
-        d.show()
-    }
+    internal var vigiaParental: android.os.FileObserver? = null
 
     /** Letra e identificação certas para a página que vai abrir; usa a versão de TV do site quando ele tem uma. */
     internal fun irPara(url: String) {
@@ -456,11 +404,18 @@ class BrowserActivity : Activity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        atualizarModoInfantil()   // o pedido de fora passa pela regra de agora, não pela de quando a tela abriu (achado F1)
         val pedido = intent.getStringExtra(EXTRA_URL)?.takeIf { it.isNotBlank() }?.let { BrowserRules.toUrl(it) } ?: return
+        if (!webPronto()) { urlPendente = pedido; return }   // ainda subindo: iniciarPagina abre depois de restaurar
+        abrirEnderecoDeFora(pedido)
+    }
+
+    private fun abrirEnderecoDeFora(pedido: String) {
+        val ligouAgora = atualizarModoInfantil()   // o pedido de fora passa pela regra de agora, não pela de quando a tela abriu (achado F1)
+        if (bloqueadoParaCrianca(pedido)) { avisarSiteNaoLiberado(pedido); return }
         val nova = BrowserTabs.open(abas, pedido)
         if (nova == null) { irPara(pedido); return }   // no limite de abas, a página atual troca de endereço
-        guardarAbaAtual(); abas = nova
+        if (!ligouAgora) guardarAbaAtual()
+        abas = nova
         trocarWebView()   // aba nova = WebView novo, sem o histórico de voltar da outra (achado F3)
         irPara(pedido); atualizarBotaoAbas()
     }
@@ -545,9 +500,10 @@ class BrowserActivity : Activity() {
         l.getItemAtIndex(l.currentIndex - 1)?.url
     }.getOrNull()?.takeIf { BrowserRules.allowed(it) }
 
-    override fun onPause() { super.onPause(); if (::web.isInitialized) web.onPause() }
+    override fun onPause() { super.onPause(); pausado = true; if (::web.isInitialized) web.onPause() }
     override fun onResume() {
         super.onResume()
+        pausado = false
         if (!::web.isInitialized) return
         web.onResume()
         atualizarModoInfantil()   // achado F1: os pais podem ter ligado o modo infantil com a tela atrás da HOME ou do player
@@ -562,7 +518,14 @@ class BrowserActivity : Activity() {
      */
     override fun onSaveInstanceState(out: Bundle) {
         super.onSaveInstanceState(out)
-        if (!::web.isInitialized) return
+        if (!::web.isInitialized) {
+            estadoPendente?.let { salvo ->
+                salvo.getString(ESTADO_ABAS)?.let { out.putString(ESTADO_ABAS, it) }
+                if (salvo.containsKey(ESTADO_INFANTIL)) out.putBoolean(ESTADO_INFANTIL, salvo.getBoolean(ESTADO_INFANTIL))
+                salvo.getBundle(ESTADO_HISTORICOS)?.let { out.putBundle(ESTADO_HISTORICOS, Bundle(it)) }
+            }
+            return
+        }
         out.putString(ESTADO_ABAS, BrowserTabs.toJson(abas))
         out.putBoolean(ESTADO_INFANTIL, infantil)
         val atual = Bundle().also { b -> runCatching { web.saveState(b) } }

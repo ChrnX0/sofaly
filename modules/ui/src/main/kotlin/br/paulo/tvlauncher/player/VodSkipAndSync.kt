@@ -204,7 +204,7 @@ internal fun VodActivity.talvezLegendaAuto(t: Tracks) {
 /** Proposta 3: legenda de um add-on no idioma da TV. true = achou e vai usar. Bloqueia: chamar fora da thread da tela. */
 internal fun VodActivity.legendaDeAddon(k: String, tipo: String, id: String): Boolean {
     val (nome, texto) = runCatching { AddonsTv.legendaPara(this, tipo, id, idiomaTv) }.getOrNull() ?: return false
-    val f = LegendaBaixar.gravarDeAddon(this, k, texto)
+    val f = runCatching { LegendaBaixar.gravarDeAddon(this, k, texto) }.getOrNull() ?: return false   // disco cheio: sem legenda, sem aviso falso
     tela.post {
         if (isDestroyed || chave != k || legendaArquivo != null) return@post
         legendaArquivo = f; legendaTraduzida = false; atrasoLegenda = 0; atrasoManual = false; acertosAuto = 0
@@ -368,4 +368,42 @@ internal fun VodActivity.escolherTamanhoLegenda(voltar: (() -> Unit)? = null) {
 internal fun VodActivity.escolherImagem(voltar: (() -> Unit)? = null) = PlayerImagem.escolher(this, modoImagem, voltar) { m ->
     modoImagem = m
     tamanhoVideo?.let { t -> PlayerImagem.aplicar(areaVideo(), modoImagem, t.width, t.height, t.pixelWidthHeightRatio) }
+}
+
+// ---------------------------------------------------------------- ideia 24: os vigias da pílula (eram vals do VodActivity)
+
+internal fun VodActivity.vigiaDaAbertura(): Runnable = object : Runnable {
+    override fun run() {
+        val p = player ?: return
+        val pos = p.currentPosition
+        val dur = p.duration.takeIf { it != C.TIME_UNSET } ?: 0L
+        val creditos = if (proximoContagem >= 0 && !desligarAoFim) EpisodeSegments.inicioCreditos(creditosBanco, capitulos, dur) else null
+        if (EpisodeSegments.mostrarProximo(creditos, pos, dur)) {
+            if (!proximoDispensado && !pilulaProximo) mostrarProximo()
+        } else {
+            if (pilulaProximo) esconderPilula()
+            proximoDispensado = false   // saiu dos créditos (voltou no filme): pode oferecer de novo
+            val m = if (serie || aberturaDoArquivo) EpisodeSegments.pularAgora(resumo, abertura, pos) else null
+            if (m == null) { avisouPulo = false; avisadoTrecho = -1L; if (pularPara >= 0) esconderPilula() }
+            else if (avisadoTrecho != m.fim) {
+                // uma vez por trecho: some depois de 8 s e só volta quando entrar em outro trecho
+                avisouPulo = true; avisadoTrecho = m.fim; pularPara = m.fim
+                pilulaPular.text = getString(if (m === resumo) R.string.seg_pular_resumo else R.string.abertura_pular)
+                pilulaPular.visibility = View.VISIBLE
+                tela.removeCallbacks(esconderPilulaDepois); tela.postDelayed(esconderPilulaDepois, AberturaSerie.AVISO_MS)
+            }
+        }
+        tela.postDelayed(this, 500)
+    }
+}
+
+internal fun VodActivity.contagemDoProximo(): Runnable = object : Runnable {
+    override fun run() {
+        if (!pilulaProximo || proximoResta <= 0) return
+        if (player?.isPlaying != true) { tela.postDelayed(this, 1_000); return }   // pausado: a contagem espera
+        proximoResta--
+        if (proximoResta <= 0) { terminar(proximoJa = true); return }
+        pintarProximo()
+        tela.postDelayed(this, 1_000)
+    }
 }

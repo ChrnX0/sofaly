@@ -67,7 +67,7 @@
     <string name="cf_apertar">%1$s 누르기</string>
     <string name="cf_digitar">텍스트 입력</string>
     <string name="cf_abrir">%1$s 열기</string>
-    <string name="cf_instalar_de">%1$s에서 APK 설치</string>
+    <string name="cf_instalar_de">%1$s에서 앱 설치</string>
     <string name="cf_desinstalar">%1$s 제거</string>
     <string name="cf_atualizar">지금 Sofaly 업데이트</string>
     <string name="cf_aviso">화면 알림: %1$s</string>
@@ -168,7 +168,8 @@
     <string name="qr_pronto">완료</string>
     <string name="qr_entrou">휴대폰이 패널에 로그인했습니다.</string>
     <string name="qr_venceu">코드가 만료되었습니다(유효 시간 2분).\n‘%1$s’을(를) 눌러 새 코드를 표시하세요.</string>
-    <string name="qr_instrucoes">휴대폰 카메라로 옆의 코드를 스캔하세요. 휴대폰에서 패널이 열리고 PIN 없이 로그인됩니다.\n\n휴대폰은 집 Wi-Fi에 연결되어 있어야 합니다. 코드는 한 번만 사용할 수 있으며 %1$s 남았습니다.\n설치, 제거, 백업 복원은 여전히 PIN이 필요합니다.</string>
+    <string name="qr_instrucoes">휴대폰은 집 Wi-Fi에 연결되어 있어야 합니다. 휴대폰 카메라로 옆의 코드를 스캔하세요. 휴대폰에서 패널이 열리고 PIN 없이 로그인됩니다.\n\n코드는 한 번만 사용할 수 있으며 %1$s 남았습니다.\n설치, 제거, 백업 복원은 여전히 PIN이 필요합니다.</string>
+    <string name="qr_destino">휴대폰이 바로 이 화면으로 열립니다: “%1$s”.</string>
     <string name="cc_dica_conta">휴대폰에서 ‘Google로 로그인’을 누르고 %1$s(이 TV의 계정)을(를) 사용하세요.</string>
     <string name="cc_pin">먼저 PIN</string>
     <string name="cc_pin_det">설정 › 홈 및 원격 액세스 › 원격 액세스 › 브라우저 패널에서 PIN을 설정하세요.\nClaude가 TV 로그인을 요청할 때 입력하는 PIN입니다.</string>
@@ -219,14 +220,14 @@
     <string name="pn_procurando">페어링 화면을 찾는 중…</string>
     <string name="pn_apagar">삭제</string>
     <string name="pn_parear">페어링</string>
-    <string name="pn_titulo">런처 페어링(PC 없이)</string>
+    <string name="pn_titulo">Sofaly 페어링(PC 없이)</string>
     <string name="pn_nao_achei">아직 페어링 화면을 찾지 못함</string>
     <string name="pn_6">코드는 6자리입니다</string>
     <string name="pn_pareado">페어링됨! 셸 확인 중…</string>
     <string name="pn_ok_titulo">페어링 성공 ✓</string>
-    <string name="pn_ok_texto">완료! 런처가 TV에 연결되었습니다. 전용 셸을 연결하는 중…</string>
-    <string name="pn_ok_shell">모두 준비됨: 런처 전용 셸이 작동합니다.</string>
-    <string name="pn_ok_lento">페어링됨. 셸이 아직 응답하지 않았습니다. 런처가 계속 자동으로 시도합니다.</string>
+    <string name="pn_ok_texto">완료! Sofaly가 TV에 연결되었습니다. 전용 셸을 연결하는 중…</string>
+    <string name="pn_ok_shell">모두 준비됨: Sofaly 전용 셸이 작동합니다.</string>
+    <string name="pn_ok_lento">페어링됨. 셸이 아직 응답하지 않았습니다. Sofaly가 계속 자동으로 시도합니다.</string>
     <string name="pn_codigo">코드: %1$s</string>
     <string name="pn_achada">페어링 화면을 찾았습니다(포트 %1$d). 코드를 입력하세요:</string>
     <string name="pn_falhou">실패: %1$s</string>
@@ -290,4 +291,5 @@
     <string name="erro_gravacao">쓰기 오류</string>
     <string name="erro_inesperado">예기치 않은 오류</string>
     <string name="bn_parcial">사본을 TV에 저장함, %1$s 실패(%2$s)</string>
+    <string name="tm_marcar_q">%1$s 타이머를 설정할까요?</string>
 </resources>

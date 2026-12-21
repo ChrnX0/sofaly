@@ -13,7 +13,7 @@
     <string name="bkn_senha_curta">A jelszó 12–128 karakter hosszú legyen.</string>
     <string name="bkn_senha_diferente">A két jelszó nem egyezik.</string>
     <string name="bkn_senha_gravada">Jelszó mentve. Tartsa biztonságos helyen.</string>
-    <string name="bkn_senha_erro">Nem sikerült menteni a jelszót.</string>
+    <string name="bkn_senha_erro">Nem sikerült menteni a jelszót. Próbáld újra.</string>
     <string name="bkn_horario">Időpont</string>
     <string name="bkn_extra">Extra másolat</string>
     <string name="bkn_destino_tv">Csak a TV</string>

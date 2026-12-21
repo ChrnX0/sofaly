@@ -14,7 +14,7 @@
     <string name="bkn_senha_curta">يجب أن تكون كلمة المرور من 12 إلى 128 حرفًا.</string>
     <string name="bkn_senha_diferente">كلمتا المرور غير متطابقتين.</string>
     <string name="bkn_senha_gravada">تم حفظ كلمة المرور. احتفظ بها في مكان آمن.</string>
-    <string name="bkn_senha_erro">تعذّر حفظ كلمة المرور.</string>
+    <string name="bkn_senha_erro">تعذّر حفظ كلمة المرور. حاول مرة أخرى.</string>
     <string name="bkn_horario">الوقت</string>
     <string name="bkn_extra">نسخة إضافية</string>
     <string name="bkn_destino_tv">التلفزيون فقط</string>

@@ -121,9 +121,12 @@ object LegendaExterna {
 
     /** Redirecionamento que pode ser seguido: só https e só para o próprio OpenSubtitles (a chave vai no cabeçalho). */
     fun redirecionamentoSeguro(local: String?): String? {
-        val u = local?.trim()?.takeIf { it.isNotEmpty() } ?: return null
+        val u = local?.trim()?.takeIf { it.isNotEmpty() && !it.startsWith("//") } ?: return null
+        if (u.any { it.isWhitespace() || it.code < 0x20 || it.code == 0x7f || it == '\\' }) return null
         val absoluto = if (u.startsWith("/")) "https://api.opensubtitles.com$u" else u
-        val host = Regex("""^https://([^/:?#]+)""").find(absoluto)?.groupValues?.get(1)?.lowercase() ?: return null
+        val parsed = runCatching { java.net.URI(absoluto) }.getOrNull() ?: return null
+        if (!"https".equals(parsed.scheme, ignoreCase = true) || parsed.rawUserInfo != null) return null
+        val host = parsed.host?.lowercase() ?: return null
         return absoluto.takeIf { host == "opensubtitles.com" || host.endsWith(".opensubtitles.com") }
     }
 

@@ -6,13 +6,11 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.graphics.Color
-import android.graphics.PixelFormat
 import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
-import android.view.View
-import android.view.WindowManager
 import br.paulo.tvlauncher.resources.R
+import br.paulo.tvlauncher.ScreenFilm
 import br.paulo.tvlauncher.games.JogosTv
 import br.paulo.tvlauncher.txt
 import java.util.Calendar
@@ -42,7 +40,7 @@ object FiltroNoturno {
     const val MAX_FORCADO_MIN = 12 * 60
 
     private val ui by lazy { Handler(Looper.getMainLooper()) }   // lazy: os testes JVM usam só as regras puras
-    private var pelicula: View? = null
+    private val pelicula = ScreenFilm()
     private var servico: AccessibilityService? = null
     private var vigiaTela: BroadcastReceiver? = null
 
@@ -112,8 +110,8 @@ object FiltroNoturno {
     }
 
     fun parar() {
-        ui.removeCallbacks(relogio); tirar()
-        vigiaTela?.let { r -> try { servico?.unregisterReceiver(r) } catch (_: Exception) {} }
+        ui.removeCallbacks(relogio); pelicula.remove()
+        vigiaTela?.let { r -> try { servico?.unregisterReceiver(r) } catch (_: Exception) {} }   // limpeza: se já estava fechado/solto, não muda nada
         vigiaTela = null; servico = null
     }
 
@@ -129,25 +127,8 @@ object FiltroNoturno {
         // Modo jogo (card Jogos): com um jogo na frente a película sai e volta quando ele fecha (JogosTv.janela).
         // Tela apagada: ninguém vê a película, e ela segura um quadro inteiro na GPU (ver iniciar).
         val telaAcesa = svc.getSystemService(PowerManager::class.java)?.isInteractive ?: true
-        if (mostrar(ligar, telaAcesa, JogosTv.modoJogoAgora(svc))) por(svc, Extras.numero(svc, CHAVE_FORCA, PADRAO_FORCA)) else tirar()
+        if (mostrar(ligar, telaAcesa, JogosTv.modoJogoAgora(svc))) pelicula.put(svc, cor(Extras.numero(svc, CHAVE_FORCA, PADRAO_FORCA))) else pelicula.remove()
     }
 
-    private fun por(svc: AccessibilityService, forca: Int) {
-        pelicula?.let { it.setBackgroundColor(cor(forca)); return }
-        val v = View(svc).apply { setBackgroundColor(cor(forca)) }
-        val p = WindowManager.LayoutParams(
-            WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT,
-            WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
-            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE or
-                WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
-            PixelFormat.TRANSLUCENT,
-        )
-        try { svc.getSystemService(WindowManager::class.java).addView(v, p); pelicula = v } catch (_: Exception) {}
-    }
 
-    private fun tirar() {
-        val v = pelicula ?: return
-        pelicula = null
-        try { v.context.getSystemService(WindowManager::class.java).removeView(v) } catch (_: Exception) {}
-    }
 }

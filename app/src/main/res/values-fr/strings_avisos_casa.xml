@@ -9,6 +9,6 @@
     <string name="casa_aviso_alarme">Alarme déclenchée</string>
     <string name="casa_aviso_alarme_det">L’alarme de la maison s’est déclenchée</string>
     <string name="casa_aviso_dlg_titulo">Alertes de sécurité par-dessus les autres applis</string>
-    <string name="casa_aviso_dlg_corpo">Cette alerte s’affiche par-dessus ce que vous regardez, même un film, et émet un son. Elle ne fonctionne qu’avec le service d’accessibilité activé et un capteur Home Assistant choisi dans le panneau web. Vous pouvez la désactiver ici à tout moment.</string>
+    <string name="casa_aviso_dlg_corpo">Cette alerte s’affiche par-dessus tout ce que vous regardez, même un film, et joue un son. Elle demande le service d’accessibilité activé et un capteur Home Assistant choisi dans le panneau web. Vous pouvez la désactiver ici à tout moment.</string>
     <string name="casa_aviso_dlg_ligar">Activer</string>
 </resources>

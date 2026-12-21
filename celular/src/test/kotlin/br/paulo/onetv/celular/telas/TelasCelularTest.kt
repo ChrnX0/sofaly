@@ -70,6 +70,17 @@ class TelasCelularTest {
         RuntimeEnvironment.setFontScale(1.3f); conferir("en-letra-grande")
     }
 
+    // Celular pequeno (320x568 dp) com a letra do sistema no máximo do Android (caça 09/12/2026, fontScale 1.3 a 2.0).
+    @Config(qualifiers = "pt-w320dp-h568dp-port-night-xhdpi") @Test fun ptPequenoLetra13() {
+        RuntimeEnvironment.setFontScale(1.3f); conferir("pt-pequeno-13")
+    }
+    @Config(qualifiers = "pt-w320dp-h568dp-port-night-xhdpi") @Test fun ptPequenoLetra20() {
+        RuntimeEnvironment.setFontScale(2.0f); conferir("pt-pequeno-20")
+    }
+    @Config(qualifiers = "en-w360dp-h640dp-port-night-xxhdpi") @Test fun enMedioLetra15() {
+        RuntimeEnvironment.setFontScale(1.5f); conferir("en-medio-15")
+    }
+
     private val tv = Pareamento.Tv("Sala de estar", "127.0.0.1", fp = "AA:BB", id = "tv-teste")
 
     private fun conferir(nome: String) {
@@ -134,7 +145,10 @@ class TelasCelularTest {
             val vis = Rect()
             val aparece = v.width > 0 && v.height > 0 && v.getGlobalVisibleRect(vis)
             if (aparece && v is TextView && v.text.isNotBlank()) areaDoTexto(v)?.let { textos += v to it }
-            if (aparece && v.isClickable && v.hasOnClickListeners()) tocaveis += v to vis
+            // Abaixo da dobra de uma tela que rola, o botão alcança-se rolando: vale o tamanho dele, não só o pedaço visível.
+            var rola = false; var p = v.parent
+            while (p is View) { if (p is android.widget.ScrollView) rola = true; p = p.parent }
+            if (aparece && v.isClickable && v.hasOnClickListeners()) tocaveis += v to (if (rola) Rect(0, 0, v.width, v.height) else vis)
             if (v is ViewGroup) for (i in 0 until v.childCount) andar(v.getChildAt(i))
         }
         andar(raiz)

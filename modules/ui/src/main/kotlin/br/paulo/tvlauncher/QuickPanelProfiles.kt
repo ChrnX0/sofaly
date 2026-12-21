@@ -139,6 +139,7 @@ private fun PainelRapidoActivity.linhaPerfilCaixa() = Estilo.texto(this, Estilo.
     ellipsize = TextUtils.TruncateAt.END
     typeface = Estilo.fonte(500)
     setPaddingRelative(dp(Estilo.E2 - 4), dp(7), dp(Estilo.E2 - 4), dp(7))
+    minimumHeight = dp(48); gravity = android.view.Gravity.CENTER_VERTICAL   // alvo mínimo de 48 dp (10/12/2026): tinha 35 dp
     background = Estilo.caixa(this@linhaPerfilCaixa)
     setOnFocusChangeListener { v, foco ->
         // Foco do padrão único (26/11/2026): o jeito escolhido (Anel por padrão), não um branco próprio.

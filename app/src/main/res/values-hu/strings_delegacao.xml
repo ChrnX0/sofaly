@@ -2,7 +2,7 @@
 <!-- Delegar escopos do Device Owner (Play completa, 07/12/2026): DelegacaoDono. -->
 <resources>
     <string name="dd_titulo">Device Owner jogosultságok átadása egy alkalmazásnak</string>
-    <string name="dd_titulo_det">Egy általad választott alkalmazásnak átadja a Device Owner alkalmazáskezelési jogosultságait az Android saját delegálásával. PIN-kódot kér.</string>
+    <string name="dd_titulo_det">A kiválasztott appnak átad a tévé tulajdonosi jogaiból valamennyit az appok kezeléséhez, ahogy maga az Android megengedi. PIN-t kér.</string>
     <string name="dd_sub">Koppints egy alkalmazásra a jogosultságai átadásához vagy visszavonásához.</string>
     <string name="dd_delegado">átadva</string>
     <string name="dd_livre">nincs átadva</string>

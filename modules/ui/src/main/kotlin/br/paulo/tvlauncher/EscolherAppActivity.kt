@@ -5,7 +5,6 @@ import br.paulo.tvlauncher.resources.R
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
-import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -21,7 +20,7 @@ import br.paulo.tvlauncher.input.BotoesControle
 class EscolherAppActivity : Activity() {
     companion object { const val EXTRA_TECLA = "tecla" }
 
-    private fun dp(v: Int) = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v.toFloat(), resources.displayMetrics).toInt()
+    private fun dp(v: Int) = Estilo.dp(this, v)
 
     override fun onCreate(estado: Bundle?) {
         super.onCreate(estado)

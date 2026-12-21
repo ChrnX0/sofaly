@@ -57,6 +57,16 @@ class_name = "Reports"
 name = "FLEET"
 class_name = "Fleet"
 
+# Cofre de backup na nuvem (src/vault.js): um Durable Object por TV, só envelope já cifrado pela TV. Opt-in na TV.
+[[durable_objects.bindings]]
+name = "VAULT"
+class_name = "Vault"
+
+# Lembretes com a TV desligada (src/reminders.js): um Durable Object por casa, só blobs de Web Push já cifrados pela TV.
+[[durable_objects.bindings]]
+name = "REMINDERS"
+class_name = "Reminders"
+
 # SQLite nos Durable Objects: único tipo aceito no plano grátis.
 [[migrations]]
 tag = "v1"
@@ -73,6 +83,14 @@ new_sqlite_classes = ["Quota", "Reports"]
 [[migrations]]
 tag = "v4"
 new_sqlite_classes = ["Fleet"]
+
+[[migrations]]
+tag = "v5"
+new_sqlite_classes = ["Vault"]
+
+[[migrations]]
+tag = "v6"
+new_sqlite_classes = ["Reminders"]
 
 # Limites da previsão do tempo (src/weather.js). Rate Limiting dos Workers: contadores por borda, period 10 ou 60 s.
 # Por IP: uma TV pede no máximo umas poucas vezes por hora; 30/min sobra para uma casa com várias TVs atrás do mesmo IP.
@@ -98,6 +116,15 @@ simple = { limit = 30, period = 60 }
 name = "PODCASTS_UPSTREAM_LIMITER"
 namespace_id = "1004"
 simple = { limit = 60, period = 60 }
+
+# Logs do Worker (15/12/2026): liga o Workers Logs da Cloudflare (painel > Workers > sofaly-api > Observability).
+# Porquê: hoje um erro 502/429 da API só aparece se alguém reclamar; sem log não dá para ver quem falha nem quanto custa.
+# Para quê: consultar erros e latência de cada rota por 7 dias. Os console.* do código (6 hoje) só escrevem mensagem de erro e o
+# id do grupo do Telegram; não verifiquei o que a linha automática da chamada guarda (URL/IP): conferir no painel antes de confiar.
+# Custo: Workers Paid inclui 20 milhões de eventos/mês; acima disso US$ 0,60 por milhão (li em developers.cloudflare.com/workers/observability/logs/workers-logs/).
+# Reverter: tirar este bloco (ou enabled = false). IGUAL nos dois wrangler.toml (config.test.js confere).
+[observability]
+enabled = true
 
 # Texto da fala e resumo (src/transcribe.js, 21/11/2026): Workers AI. No plano Free, 10 mil neurônios/dia e para (não cobra).
 [ai]

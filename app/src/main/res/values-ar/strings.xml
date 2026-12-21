@@ -6,7 +6,7 @@
     <string name="cfg_vpn_desconectada">غير متصل</string>
     <string name="cfg_titulo">الإعدادات</string>
     <string name="cfg_diag">تشخيص التلفزيون</string>
-    <string name="cfg_diag_det">الإنترنت وDNS وVPN وسبب توقف تطبيق — كلها مرة واحدة</string>
+    <string name="cfg_diag_det">الإنترنت وVPN وسبب توقف تطبيق — كل شيء دفعة واحدة</string>
     <string name="cfg_tema_det">ينتقل إلى المظهر التالي</string>
     <string name="cfg_nunca">أبدًا</string>
     <string name="cfg_min">%1$d د</string>
@@ -22,28 +22,28 @@
     <string name="cfg_instalando">جارٍ التنزيل والتحقق…</string>
     <string name="cfg_sec_rede">الشبكة</string>
     <string name="cfg_dns">DNS خاص</string>
-    <string name="cfg_dns_caiu">" · %1$s لم يستجب، تمت العودة إلى التلقائي"</string>
+    <string name="cfg_dns_reserva">" · لم يستجب %1$s. المستخدم الآن: %2$s، حتى يعود"</string>
     <string name="cfg_velocidade">اختبار سرعة الإنترنت</string>
     <string name="cfg_velocidade_det">ينزّل 25 ميغابايت ويقيس</string>
     <string name="cfg_testando">جارٍ الاختبار…</string>
     <string name="cfg_nao_mudou_do">تعذّر التغيير (Device Owner غير نشط؟)</string>
     <string name="cfg_sec_ligado">ما هو مفعّل — %1$s</string>
     <string name="cfg_ligado">مفعّل</string>
-    <string name="cfg_so_pc">" · فقط بكمبيوتر (adb)"</string>
+    <string name="cfg_so_pc">" · فقط بكمبيوتر"</string>
     <string name="cfg_perm_fixas">أذونات ثابتة ممنوحة</string>
-    <string name="cfg_shell_estado">الصدفة الخاصة</string>
-    <string name="cfg_shell_pareado">مقترن: المشغّل يعيد الاتصال وحده عبر تصحيح الأخطاء اللاسلكي</string>
+    <string name="cfg_shell_estado">الوصول المتقدم</string>
+    <string name="cfg_shell_pareado">مقترن: Sofaly يعيد الاتصال وحده عبر تصحيح الأخطاء اللاسلكي</string>
     <string name="cfg_shell_nunca">غير مقترن بعد: استخدم “الإقران بدون كمبيوتر” أدناه</string>
-    <string name="cfg_sec_shizuku">صدفة المشغّل (ADB عبر Wi-Fi)</string>
+    <string name="cfg_sec_shizuku">الوصول المتقدم في Sofaly (ADB عبر Wi-Fi)</string>
     <string name="cfg_parear">الإقران بدون كمبيوتر</string>
-    <string name="cfg_parear_det">يفتح شاشة إقران Android مع لوحة أرقام المشغّل فوقها</string>
+    <string name="cfg_parear_det">يفتح شاشة إقران Android مع لوحة أرقام Sofaly فوقها</string>
     <string name="cfg_acess_off">خدمة إمكانية الوصول للمشغّل متوقفة</string>
     <string name="cfg_versao">إصدار Sofaly</string>
     <string name="cfg_desconhecida">غير معروف</string>
     <string name="cfg_depuracao">تصحيح الأخطاء اللاسلكي</string>
-    <string name="cfg_depuracao_on">يبقيه المشغّل مفعّلًا</string>
+    <string name="cfg_depuracao_on">يبقيه Sofaly مفعّلًا</string>
     <string name="cfg_depuracao_android">كما يتركه Android</string>
-    <string name="cfg_chave">مفتاح الصدفة الخاصة</string>
+    <string name="cfg_chave">مفتاح الوصول المتقدم</string>
     <string name="cfg_calculando">جارٍ الحساب…</string>
     <string name="cfg_erro">خطأ: %1$s</string>
     <string name="cfg_licencas">التراخيص والشكر</string>
@@ -60,7 +60,7 @@
     <string name="rec_sobre">الظهور فوق التطبيقات</string>
     <string name="rec_sobre_sem">بدونه: الملاحظات والإقران بدون كمبيوتر لا تظهر فوق التطبيقات</string>
     <string name="rec_seguras">الإعدادات الآمنة</string>
-    <string name="rec_seguras_sem">بدونه: لا تغيير لـDNS ولا إعادة تشغيل تلقائية لخدمة الأزرار وتصحيح الأخطاء اللاسلكي (فقط بكمبيوتر أو صدفة المشغّل)</string>
+    <string name="rec_seguras_sem">بدونه: لا يتغير خادم الإنترنت ولا تُعاد تلقائيًا خدمة الأزرار والتصحيح اللاسلكي (فقط مع حاسوب أو الوصول المتقدم في Sofaly)</string>
     <string name="rec_teclas">خدمة الأزرار</string>
     <string name="rec_teclas_sem">بدونها: قد يفتح HOME مشغّل Google ولا يُعاد تعيين زرّي Netflix/YouTube</string>
     <string name="rec_tudo">لا شيء ناقص</string>
@@ -68,7 +68,7 @@
     <string name="bv_titulo">مرحبًا</string>
     <string name="bv_texto">الشاشة الرئيسية والساعة والطقس والمنبّه وشاشة التوقف تعمل بالفعل. فعّل الباقي هنا إن أردت (%1$s).</string>
     <string name="bv_comecar">ابدأ</string>
-    <string name="bv_comecar_det">يذهب إلى الشاشة الرئيسية</string>
+    <string name="bv_comecar_det">ما تبقى تجده في الإعدادات</string>
     <string name="bv_perm">تفعيل التقويم والموقع والحسابات</string>
     <string name="bv_perm_det">أحداث التقويم، طقس مدينتك، الحرف الأول من الحساب في الملف الشخصي</string>
     <string name="bv_teclas">تفعيل خدمة الأزرار</string>
@@ -242,26 +242,26 @@
     <string name="som_rampa1">يرتفع خلال دقيقة ونصف</string>
     <string name="som_rampa2">يرتفع خلال دقيقتين</string>
     <string name="vel_resultado">الإنترنت: %1$.0f ميغابت/ث (نزّل %2$.0f ميغابايت في %3$.1f ث)</string>
-    <string name="vel_falhou">فشل الاختبار (لا إنترنت أو الخادم متوقف)</string>
+    <string name="vel_falhou">لم يكتمل اختبار السرعة. تحقّق من الإنترنت وحاول مرة أخرى.</string>
     <string name="esc_atual">"  ·  الحالي"</string>
     <string name="esc_botao">زر %1$s يفتح:</string>
     <string name="fd_nascer">الشروق %1$s</string>
     <string name="fd_por">الغروب %1$s</string>
     <string name="dns_auto">تلقائي</string>
-    <string name="dns_auto_det">يستخدم DNS الراوتر ويشفّر عندما يقبل (الافتراضي في Android)</string>
+    <string name="dns_auto_det">يستخدم خادم الراوتر ويحمي الاتصال عندما يقبل (الإعداد الافتراضي في Android)</string>
     <string name="dns_desl">متوقف</string>
-    <string name="dns_desl_det">DNS عادي، بلا تشفير</string>
+    <string name="dns_desl_det">خادم عادي، بلا حماية</string>
     <string name="dns_publicos">خوادم عامة</string>
     <string name="dns_meus">خوادمي</string>
     <string name="dns_adicionar">+  إضافة خادم</string>
-    <string name="dns_adicionar_det">عنوان DNS-over-TLS، مثل dns.example.com</string>
-    <string name="dns_sem_permissao">"لا يوجد إذن لتغيير DNS. على كمبيوتر: "</string>
+    <string name="dns_adicionar_det">عنوان خادم محمي، مثل dns.example.com</string>
+    <string name="dns_sem_permissao">لا توجد صلاحية لتغيير خادم الإنترنت. لا تستطيع لوحة الويب منحها بعد: فعّل الوصول المتقدم في Sofaly من الإعدادات › النظام › متقدم.</string>
     <string name="dns_troque_antes">بدّل الخادم قبل إزالة هذا</string>
     <string name="dns_remover_q">إزالة %1$s؟</string>
     <string name="dns_remover">إزالة</string>
     <string name="dns_nome_opc">الاسم (اختياري)</string>
     <string name="dns_endereco_ex">العنوان، مثل dns.example.com</string>
-    <string name="dns_adicionar_tit">إضافة خادم DNS</string>
+    <string name="dns_adicionar_tit">إضافة خادم إنترنت</string>
     <string name="dns_salvar_usar">حفظ واستخدام</string>
     <string name="dns_invalido">عنوان غير صالح. استخدم اسمًا مثل dns.example.com (Android لا يقبل رقم IP).</string>
     <string name="dns_em_uso">المستخدم: %1$s</string>
@@ -290,26 +290,26 @@
     <string name="diag_sem_cripto">التشفير غير نشط</string>
     <string name="diag_resolve">يحل الأسماء (%1$d مللي ث)</string>
     <string name="diag_nao_resolve">لا يحل الأسماء</string>
-    <string name="diag_caiu">فشل %1$s سابقًا فعدتُ إلى التلقائي</string>
+    <string name="diag_reserva">تعطّل %1$s. المستخدم الآن: %2$s، حتى يعود</string>
     <string name="diag_nenhum_app">لا تطبيق</string>
     <string name="diag_vpn_nada">لا يوجد VPN مثبّت أو مفعّل</string>
     <string name="diag_vpn_desc">%1$s مثبّت لكنه غير متصل (الإنترنت يعمل بدون VPN)</string>
     <string name="diag_vpn_nao_validada">%1$s متصل، لكن Android لم يتحقق من النفق</string>
     <string name="diag_vpn_ok">%1$s متصل ويعمل</string>
-    <string name="diag_sofaly_ok">api.sofaly.tv يستجيب: الطقس والبودكاست والتفريغ وباقي الخدمات تعمل</string>
-    <string name="diag_sofaly_sem">لم يستجب api.sofaly.tv. كل شيء في البيت يعمل؛ الطقس والبحث عن البودكاست والإضافات تنتظر</string>
-    <string name="diag_sofaly_desligado">api.sofaly.tv متوقف مؤقتاً للصيانة. كل شيء في البيت يعمل</string>
-    <string name="diag_sofaly_falta">api.sofaly.tv يستجيب، لكن هذا الجزء متوقف: %1$s</string>
+    <string name="diag_sofaly_ok">Sofaly online يستجيب: الطقس والبودكاست والتفريغ وباقي الخدمات تعمل</string>
+    <string name="diag_sofaly_sem">لم يستجب Sofaly online. كل شيء في البيت يعمل؛ الطقس والبحث عن البودكاست والإضافات تنتظر</string>
+    <string name="diag_sofaly_desligado">Sofaly online متوقف مؤقتاً للصيانة. كل شيء في البيت يعمل</string>
+    <string name="diag_sofaly_falta">Sofaly online يستجيب، لكن هذا الجزء متوقف: %1$s</string>
     <string name="diag_sofaly_clima">الطقس</string>
     <string name="diag_sofaly_podcasts">البحث عن البودكاست</string>
     <string name="diag_sofaly_ia">التفريغ والملخصات</string>
     <string name="diag_sofaly_comunidade">مساعدة بيوت أخرى</string>
     <string name="diag_sofaly_celular">الهاتف خارج البيت</string>
     <string name="diag_r_sem_wifi">التلفزيون ليس لديه Wi-Fi</string>
-    <string name="diag_r_dns_fora">DNS لا يستجيب: يبدو أن الإنترنت منقطع</string>
+    <string name="diag_r_dns_fora">البحث عن العناوين لا يستجيب: يبدو أن الإنترنت منقطع</string>
     <string name="diag_r_net_fora">الإنترنت لا يصل (الراوتر أو المزوّد)</string>
-    <string name="diag_r_dns">DNS لا يحل الأسماء: التطبيقات لا تجد خوادمها</string>
-    <string name="diag_r_net">DNS يعمل، لكن الإنترنت لا يستجيب</string>
+    <string name="diag_r_dns">البحث عن العناوين يفشل: التطبيقات لا تجد خوادمها</string>
+    <string name="diag_r_net">البحث عن العناوين يعمل، لكن الإنترنت لا يستجيب</string>
     <string name="diag_r_vpn">الشبكة سليمة؛ فقط VPN متوقف (التطبيقات تعمل بدونه)</string>
     <string name="diag_r_atencao">الشبكة تعمل، مع نقاط تستحق الانتباه أدناه</string>
     <string name="diag_r_ok">الشبكة سليمة. إذا توقف تطبيق، انظر ما حدث له أدناه</string>
@@ -336,7 +336,7 @@
     <string name="diag_apps">التطبيقات (آخر 7 أيام)</string>
     <string name="diag_lendo">قراءة سجل التطبيقات</string>
     <string name="diag_sem_perm">لا يوجد إذن لقراءة أعطال التطبيقات الأخرى</string>
-    <string name="diag_sem_perm_det">المشغّل يمنح نفسه READ_LOGS وDUMP عبر صدفته الخاصة؛ انتظر بضع دقائق أو أعد تشغيل التلفزيون</string>
+    <string name="diag_sem_perm_det">يمنح Sofaly نفسه إذن قراءة سجلات التلفزيون عبر الوصول المتقدم؛ انتظر بضع دقائق أو أعد تشغيل التلفزيون</string>
     <string name="diag_nada">لا شيء مسجّل</string>
     <string name="diag_erros">أخطاء Sofaly (سجّلها بنفسه)</string>
     <string name="diag_sem_erros">لا أخطاء مسجّلة</string>
@@ -348,20 +348,21 @@
     <string name="atu_nunca">لم يُفحص بعد</string>
     <string name="atu_android9">يحتاج Android 9 أو أحدث</string>
     <string name="atu_ocupado">جارٍ الفحص بالفعل</string>
-    <string name="atu_erro">خطأ: %1$s %2$s</string>
+    <string name="atu_erro">تعذّر البحث عن تحديثات: %1$s</string>
     <string name="atu_em_dia">محدّث (المثبّت %1$d، الأحدث %2$d)</string>
     <string name="atu_sem_tag">آخر إصدار لا يحمل رقم إصدار في الوسم</string>
-    <string name="atu_sem_apk">الإصدار %1$d بلا APK أو SHA-256</string>
+    <string name="atu_sem_apk">Release %1$d بلا ملف التطبيق أو رمز التحقق</string>
     <string name="atu_sha">الإصدار %1$d: SHA-256 غير مطابق، لم يُثبّت</string>
-    <string name="atu_ilegivel">الإصدار %1$d: ملف APK غير مقروء</string>
+    <string name="atu_ilegivel">Release %1$d: ملف التطبيق غير قابل للقراءة</string>
     <string name="atu_pacote">الإصدار %1$d: حزمة مختلفة (%2$s)</string>
-    <string name="atu_versao">الإصدار %1$d: إصدار APK (%2$d) لا يطابق الوسم</string>
+    <string name="atu_versao">Release %1$d: إصدار الملف (%2$d) لا يطابق الوسم</string>
     <string name="atu_chave">في GitHub الإصدار %1$d، لكنه موقّع بمفتاح آخر لا يقبله هذا التلفزيون: هذا التلفزيون يُحدَّث من كمبيوتر</string>
     <string name="atu_disponivel">الإصدار %1$d جاهز للتثبيت (المثبّت %2$d)</string>
     <string name="atu_trocou">تغيّر الإصدار منذ آخر فحص</string>
     <string name="atu_instalando">جارٍ تثبيت %1$d (المثبّت %2$d)</string>
     <string name="atu_ok">محدّث</string>
-    <string name="atu_falhou">فشل التثبيت (%1$d): %2$s</string>
+    <string name="atu_falhou">لم يتم تثبيت التحديث (الرمز %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">فشل تثبيت الإصدار %2$s %1$d مرات، لذلك سينتظر Sofaly إصدارًا أحدث.</string>
     <string name="atu_ruim">الإصدار %1$d تعطّل على هذا التلفزيون بعد تثبيته مباشرة: لن يُثبّت مجددًا</string>
     <string name="atu_segurada">الإصدار %1$d موقوف (حدثت مشكلات في أجهزة تلفزيون أخرى): بانتظار الإصدار التالي</string>
     <string name="atu_sem_espaco">لا توجد مساحة كافية لتثبيت %1$d: يلزم %2$s فارغة، والمتاح %3$s</string>
@@ -624,6 +625,8 @@
     <string name="idioma_original">الأصلي مع ترجمة</string>
     <string name="idioma_dublado">مدبلج</string>
     <string name="idioma_legendado">مترجم</string>
+    <string name="player_canal_favorito">مفضّلة</string>
+    <string name="filmes_na_lista">في قائمة المشاهدة الخاصة بك</string>
     <string name="idioma_dublado_curto">مدبلج</string>
     <string name="idioma_versao_legendada">النسخة المترجمة</string>
     <string name="idioma_versao_dublada">النسخة المدبلجة</string>
@@ -633,7 +636,7 @@
     <string name="legenda_acertada">تمت مزامنة الترجمة مع الكلام · %1$s</string>
     <string name="legenda_pronta">الترجمة جاهزة</string>
     <string name="legenda_nenhuma">لا توجد ترجمة بلغة التلفزيون لهذا الفيديو</string>
-    <string name="legenda_erro">تعذّر البحث عن ترجمة</string>
+    <string name="legenda_erro">تعذّر البحث عن الترجمات. تحقّق من الإنترنت وحاول مرة أخرى.</string>
     <string name="legenda_invalida">الملف الذي نُزّل ليس ترجمة</string>
     <string name="legenda_sem_conta">أضف مفتاح OpenSubtitles في الإعدادات › التلفزيون والأفلام › أفلام ومسلسلات</string>
     <string name="legenda_escolher">ترجمة لـ\"%1$s\"</string>
@@ -783,12 +786,12 @@
     <string name="home_instalado_externo">أصبح %1$s على التخزين الخارجي.</string>
     <string name="home_instalado_dispositivo">عاد %1$s إلى الجهاز.</string>
     <string name="home_instalar_lugar_falhou">تعذّر نقل %1$s: %2$s</string>
-    <string name="home_instalar_lugar_sem_shell">الصدفة الخاصة بالتلفزيون غير نشطة</string>
+    <string name="home_instalar_lugar_sem_shell">الوصول المتقدم للتلفزيون غير مفعّل</string>
     <string name="home_instalar_lugar_sem_pendrive">لا توجد ذاكرة USB مُعدّة كتخزين للتلفزيون</string>
     <string name="st_titulo">ذاكرة USB والتخزين</string>
     <string name="st_explica">اختر كيف يستخدم التلفزيون ذاكرة USB. المساحة قليلة؟ يمكن أن تصبح تخزينًا للتلفزيون للتطبيقات الكبيرة.</string>
     <string name="st_linha_det">استخدام ذاكرة USB كتخزين للتلفزيون</string>
-    <string name="st_sem_shell">يحتاج إلى الصدفة الخاصة بالتلفزيون (الإعدادات › النظام › متقدم).</string>
+    <string name="st_sem_shell">يحتاج إلى الوصول المتقدم للتلفزيون (الإعدادات › النظام › متقدم).</string>
     <string name="st_sem_pen">لا توجد ذاكرة USB.</string>
     <string name="st_tv_livre">تخزين التلفزيون: %1$s متاحة من %2$s</string>
     <string name="st_pen">ذاكرة USB · %1$s · %2$s</string>
@@ -822,6 +825,10 @@
     <string name="st_formatando">جارٍ التهيئة… قد يستغرق بضع دقائق.</string>
     <string name="st_pronto">تم.</string>
     <string name="st_falhou">لم ينجح: %1$s</string>
+    <string name="st_f_sem_espaco">لا توجد مساحة فارغة كافية</string>
+    <string name="st_f_ilegivel">تعذرت قراءة بعض المجلدات</string>
+    <string name="st_f_medir">تعذر قياس السرعة</string>
+    <string name="st_f_generico">خطأ غير متوقع (التفاصيل في السجل)</string>
     <string name="st_depois">اختر الآن التطبيقات التي ستنتقل إلى ذاكرة USB.</string>
     <string name="st_pin">رمز PIN للوحة لتغيير ذاكرة USB</string>
     <string name="st_copiar_titulo">نسخ ما عليها أولًا؟ (%1$s)</string>
@@ -865,7 +872,7 @@
     <string name="ver_nao">لا</string>
     <string name="ver_respondido_sim">الإجابة «نعم»</string>
     <string name="ver_respondido_nao">الإجابة «لا»</string>
-    <string name="atu_migracao_disponivel">الإصدار %1$d: جاهز لنقل هذا التلفاز إلى التطبيق الجديد (tv.sofaly.launcher)</string>
+    <string name="atu_migracao_disponivel">الإصدار %1$d: جاهز لنقل هذا التلفاز إلى التطبيق الجديد</string>
     <string name="atu_migracao_instalando">جارٍ تثبيت التطبيق الجديد (%1$d)؛ ثم يتولى هذا التلفاز بكل الإعدادات</string>
     <string name="dns_nota_familia">العائلة، يحظر مواقع البالغين</string>
     <string name="dns_nota_malware">يحظر البرامج الضارة</string>
@@ -882,9 +889,9 @@
     <string name="ief_roteador_travado" formatted="true">التلفاز على شبكة Wi-Fi، لكن لا الراوتر ولا الإنترنت يستجيبان%1$s: ربما تجمّد الراوتر. إيقافه وتشغيله يحل المشكلة عادةً.</string>
     <string name="ief_sem_internet" formatted="true">شبكة Wi-Fi سليمة، لكن الإنترنت لا يصل%1$s؛ غالبًا السبب مزوّد الخدمة أو الراوتر%2$s</string>
     <string name="ief_vpn_culpada" formatted="true">" (وقد يكون الـVPN المشغّل هو السبب أيضًا)."</string>
-    <string name="ief_dns" formatted="true">الإنترنت يصل، لكن خادم DNS%1$s لا يستجيب%2$s: التطبيقات لا تجد خوادمها. تحويل DNS إلى تلقائي يحل المشكلة.</string>
+    <string name="ief_dns" formatted="true">الإنترنت يعمل، لكن البحث عن العناوين%1$s لا يستجيب%2$s: التطبيقات لا تجد خوادمها. تغيير خادم الإنترنت إلى تلقائي يحل المشكلة.</string>
     <string name="ief_entre_parenteses" formatted="true">" (%1$s)"</string>
-    <string name="ief_bloqueio" formatted="true">الإنترنت وDNS يستجيبان، لكن صفحة اختبار Google %1$s: شيء ما في الطريق (VPN أو حظر DNS أو شبكة تطلب تسجيل الدخول) يحجبها.</string>
+    <string name="ief_bloqueio" formatted="true">الإنترنت والبحث عن العناوين يستجيبان، لكن صفحة اختبار Google %1$s: شيء في الطريق (VPN أو حظر عناوين أو شبكة تطلب تسجيل الدخول) يعترضها.</string>
     <string name="ief_nao_abriu" formatted="true">لم تفتح</string>
     <string name="ief_codigo_diferente" formatted="true">ردّت بشكل مختلف (الرمز %1$d)</string>
     <string name="ief_vpn_desligada" formatted="true">الإنترنت سليم؛ الـVPN فقط متوقف (التطبيقات تعمل بدونه).%1$s</string>
@@ -894,11 +901,11 @@
     <string name="ief_lenta_roteador_igual" formatted="true">، والراوتر يرى الشيء نفسه: المشكلة من مزوّد الخدمة</string>
     <string name="ief_lenta_http" formatted="true">استغرقت صفحة الاختبار %1$.1f ث لتفتح</string>
     <string name="ief_queda_recente" formatted="true">الإنترنت سليم الآن؛ %1$s.</string>
-    <string name="ief_tudo_ok" formatted="true">كل شيء على ما يرام: Wi-Fi والإنترنت وDNS تستجيب.%1$s%2$s</string>
+    <string name="ief_tudo_ok" formatted="true">كل شيء سليم: Wi-Fi والإنترنت والبحث عن العناوين تستجيب.%1$s%2$s</string>
     <string name="ief_sem_quedas_24h" formatted="true">" لا انقطاعات في آخر 24 ساعة."</string>
     <string name="ief_sem_quedas_parcial" formatted="true">" لم يُسجَّل أي انقطاع (قاس التلفاز جزءًا فقط من آخر 24 ساعة)."</string>
     <string name="ief_roteador_avisa" formatted="true">" (الراوتر يبلّغ عن مشكلة في الإنترنت، لكن التلفاز يتصفح بشكل طبيعي.)"</string>
-    <string name="ief_caiu_dns" formatted="true">فشل DNS</string>
+    <string name="ief_caiu_dns" formatted="true">فشل البحث عن العناوين</string>
     <string name="ief_caiu_internet" formatted="true">انقطع الإنترنت</string>
     <string name="ief_queda_sem_medir" formatted="true">%1$s %2$s (ثم توقف التلفاز عن القياس؛ لا يمكن معرفة متى عاد)</string>
     <string name="ief_quedas_n" formatted="true">؛ %1$d انقطاعات في 24 ساعة</string>
@@ -918,8 +925,8 @@
     <string name="ief_s_wifi_desconectado" formatted="true">Wi-Fi: غير متصل</string>
     <string name="ief_s_wifi_dbm" formatted="true">Wi-Fi: %1$d dBm</string>
     <string name="ief_s_rede_conectada" formatted="true">الشبكة: متصلة</string>
-    <string name="ief_s_internet" formatted="true">الإنترنت دون DNS: %1$s</string>
-    <string name="ief_s_dns" formatted="true">DNS دون ذاكرة مؤقتة: %1$s%2$s</string>
+    <string name="ief_s_internet" formatted="true">إنترنت بلا بحث عن العناوين: %1$s</string>
+    <string name="ief_s_dns" formatted="true">بحث عن العناوين بلا ذاكرة مؤقتة: %1$s%2$s</string>
     <string name="ief_s_ms" formatted="true">%1$d ms</string>
     <string name="ief_s_falhou" formatted="true">فشل</string>
     <string name="ief_s_pagina" formatted="true">صفحة الاختبار: %1$s</string>

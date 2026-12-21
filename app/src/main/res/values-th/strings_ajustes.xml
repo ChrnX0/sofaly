@@ -6,9 +6,9 @@
     <!-- Ideia 43: QR that opens the right page of the web panel -->
     <string name="qrd_fotos">รูปโปรแกรมรักษาหน้าจอจากโทรศัพท์</string>
     <string name="qrd_fotos_det">แสดงรหัส: โทรศัพท์จะเปิดแผงควบคุมที่หน้ารูปภาพโดยตรง</string>
+    <string name="cfg_no_celular_det">แสดงรหัส: โทรศัพท์จะเปิดแผงควบคุมที่หน้าจอนี้โดยตรง</string>
     <string name="qrd_mural">กระดานครอบครัวจากโทรศัพท์</string>
     <string name="qrd_mural_det">รายการซื้อของและโน้ตที่ปักหมุด</string>
-    <string name="qrd_cenas">ฉากจากโทรศัพท์</string>
     <string name="qrd_cenas_det">สร้างและทดสอบฉากในแผงควบคุมเว็บ</string>
     <string name="qrd_casa">Home Assistant จากโทรศัพท์</string>
     <string name="qrd_casa_det">ที่อยู่และโทเค็นของ Home Assistant ในแผงควบคุมเว็บ</string>
@@ -37,7 +37,7 @@
     <string name="cfg2_aba_avancado">ขั้นสูง</string>
     <string name="cfg2_aba_avancado_det">เครือข่าย เครื่องมือ แอปจากโรงงาน สิทธิ์ และเชลล์ ไม่ค่อยจำเป็นต้องใช้</string>
     <string name="cfg2_sec_visitas">ผู้เยี่ยมชม</string>
-    <string name="cfg2_sec_celular">จากโทรศัพท์ของคุณ</string>
+    <string name="cfg_no_celular">ตั้งค่าบนโทรศัพท์</string>
     <string name="cfg2_sec_ferramentas">เครื่องมือ</string>
     <string name="cfg2_sec_ocultos_sistema">แอประบบที่ Sofaly ซ่อนไว้</string>
     <string name="cfg2_apps_visita_det">เลือกแอปที่จะหายไประหว่างที่เปิดโหมดผู้เยี่ยมชม</string>
@@ -99,7 +99,7 @@
     <string name="vq_texto">สแกนด้วยโทรศัพท์เพื่อเก็บไว้หรือส่งให้คนอื่นที่ใช้ Sofaly</string>
     <string name="vq_fechar">ปิด</string>
     <string name="pl_titulo">แพ็กเกจ</string>
-    <string name="pl_texto">ทุกอย่างฟรีในตอนนี้</string>
+    <string name="pl_texto">สิ่งที่ฟรีจะฟรีต่อไป</string>
     <string name="pl_basico">Basic</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
@@ -116,6 +116,4 @@
     <string name="cfg_sec_tema">ธีมและพื้นหลัง</string>
     <string name="cfg_sec_leitura">การอ่าน</string>
     <string name="cfg_sec_inicio">หน้าจอหลัก</string>
-    <string name="cl_calibrar">การปรับเทียบภาพ</string>
-    <string name="cl_calibrar_det">รูปแบบทดสอบ: สีเทา เกือบดำและเกือบขาว ขอบ สี และเส้น</string>
 </resources>

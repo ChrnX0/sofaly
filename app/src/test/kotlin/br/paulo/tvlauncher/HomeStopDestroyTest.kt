@@ -39,6 +39,6 @@ class HomeStopDestroyTest {
             "desligarPrevia()", "Extras.parar(this, tarefasPrevia.ouvinteAjuste)", "BackgroundStyle.proximoFundo = null",
             "telaEstado.vigiaTela = null", "rede.shutdownNow()", "ui.removeCallbacks(tarefasPilulas.tocando)", "ouvintesJanela.soltar()",
             "tarefasPilulas.vigiaTocando.soltar()", "ui.removeCallbacksAndMessages(null)",
-            "filaApps.shutdown()"))
+            "filaApps.shutdown()", "filaContinuar.shutdown()"))
     }
 }

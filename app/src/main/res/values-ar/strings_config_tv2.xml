@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mural e Cenas na TV (15/12/2026): o que só se fazia pelo painel web agora também pelo controle. -->
+<resources>
+    <string name="tvm_mural_titulo">لوحة العائلة</string>
+    <string name="tvm_mostrar">العرض على التلفزيون: %1$s</string>
+    <string name="tvm_mostrar_det">رسائل على شاشة التوقف وعلى الجزيرة</string>
+    <string name="tvm_compras">قائمة التسوق (%1$d)</string>
+    <string name="tvm_recados">رسائل مثبتة (%1$d)</string>
+    <string name="tvm_adicionar">إضافة…</string>
+    <string name="tvm_cheia">القائمة ممتلئة: احذف عنصرًا أولًا</string>
+    <string name="tvm_recado_novo_det">حتى 3؛ تخرج الأقدم</string>
+    <string name="tvm_item_apagar">حذف</string>
+    <string name="tvm_lido">مقروءة</string>
+    <string name="tvm_nao_lido">غير مقروءة</string>
+    <string name="tvm_marcar_lido">وضع علامة مقروءة</string>
+    <string name="tvm_marcar_nao_lido">وضع علامة غير مقروءة</string>
+    <string name="tvm_limpar">إفراغ القائمة</string>
+    <string name="tvm_limpar_pergunta">حذف كل عناصر هذه القائمة؟</string>
+    <string name="tvm_texto_dica">اكتب هنا</string>
+    <string name="tvm_salvo">تم الحفظ</string>
+    <string name="tvm_cena_secao">مشاهدك</string>
+    <string name="tvm_cena_criar">إنشاء مشهد…</string>
+    <string name="tvm_cena_criar_det">حتى 5 إجراءات تختارها بجهاز التحكم</string>
+    <string name="tvm_cena_apagar">حذف مشهد…</string>
+    <string name="tvm_cena_apagar_det">يسأل قبل الحذف</string>
+    <string name="tvm_cena_apagar_sim">حذف</string>
+    <string name="tvm_cena_nome">اسم المشهد</string>
+    <string name="tvm_cena_repetida">يوجد مشهد بهذا الاسم بالفعل</string>
+    <string name="tvm_cena_nova">المشهد: %1$s</string>
+    <string name="tvm_cena_add">إضافة إجراء…</string>
+    <string name="tvm_cena_max">حتى 5 إجراءات</string>
+    <string name="tvm_cena_salvar">حفظ المشهد</string>
+    <string name="tvm_cena_vazia">أضف إجراءً واحدًا على الأقل</string>
+    <string name="tvm_cena_apagar_pergunta">حذف المشهد \"%1$s\"؟</string>
+    <string name="tvm_cena_erro">تعذّر الحفظ: %1$s</string>
+    <string name="tvm_k_app">فتح تطبيق</string>
+    <string name="tvm_k_tela">فتح شاشة</string>
+    <string name="tvm_k_volume">تغيير مستوى الصوت</string>
+    <string name="tvm_k_midia">تشغيل أو إيقاف مؤقت</string>
+    <string name="tvm_k_visita">وضع الزيارة</string>
+    <string name="tvm_k_filtro">المرشح الليلي</string>
+    <string name="tvm_k_desligar">إيقاف التلفزيون لاحقًا</string>
+    <string name="tvm_k_timer">بدء مؤقت</string>
+    <string name="tvm_k_recado">رسالة على الشاشة</string>
+    <string name="tvm_k_canal">قناة تلفزيونية</string>
+    <string name="tvm_k_compras">إضافة إلى قائمة التسوق</string>
+    <string name="tvm_k_titulo">تشغيل فيلم أو مسلسل</string>
+    <string name="tvm_k_continuar">متابعة المشاهدة</string>
+    <string name="cenas_vazio">لا توجد مشاهد بعد. أنشئ واحدًا بالأسفل.</string>
+    <string name="cenas_det">أنشئها واحذفها هنا أو على الهاتف.</string>
+</resources>

@@ -80,5 +80,4 @@ class FilaAppsActivity : Activity() {
         if (!MudarDeTv.abrirNaLoja(this, prox.pacote)) AvisoTv.rapido(this, getString(R.string.mtv_fila_titulo), getString(R.string.jogos_sem_loja))
     }
 
-    private fun dp(v: Int) = (v * resources.displayMetrics.density + 0.5f).toInt()
 }

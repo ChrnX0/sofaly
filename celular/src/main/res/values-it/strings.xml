@@ -3,10 +3,13 @@
 <resources>
     <string name="cel_titulo">Le tue TV</string>
     <string name="cel_mandar_para">A quale TV inviare?</string>
+    <string name="cel_enviar_outra_tv">Invia a un\'altra TV</string>
     <string name="cel_ler_qr">Leggi il codice QR della TV</string>
     <string name="cel_vazio">Ancora nessuna TV. Sulla TV apri Impostazioni › Casa e accesso remoto › Accesso remoto › Accedi dal telefono, poi tocca il pulsante qui sotto e inquadra il codice con la fotocamera.</string>
     <string name="cel_pareada_segura">%1$s · connessione sicura</string>
+    <string name="cel_pareada_segura_curta">Associata · connessione sicura</string>
     <string name="cel_pareada_http">%1$s · rete di casa</string>
+    <string name="cel_pareada_http_curta">Associata · rete di casa</string>
     <string name="cel_na_rede">Trovate in rete</string>
     <string name="cel_achada">%1$s · non ancora associata</string>
     <string name="cel_achada_explica">Per una connessione sicura, leggi il codice QR una volta: sulla TV, Impostazioni › Casa e accesso remoto › Accesso remoto › Accedi dal telefono. Oppure aprila ora e accedi con il PIN.</string>
@@ -15,7 +18,7 @@
     <string name="cel_esquecer_explica">Questo telefono dimentica questa TV. Per usarla di nuovo, leggi il codice QR.</string>
     <string name="cel_aponte">Inquadra il codice sulla TV</string>
     <string name="cel_qr_invalido">Questo non è un codice della TV. Sulla TV apri Impostazioni › Casa e accesso remoto › Accesso remoto › Accedi dal telefono.</string>
-    <string name="cel_cert_outro">La TV ha risposto con un altro certificato. Se lo hai rinnovato, leggi di nuovo il codice QR.</string>
+    <string name="cel_cert_outro">La TV ha cambiato la chiave di sicurezza. Leggi di nuovo il codice QR sulla TV.</string>
     <string name="cel_casa_padrao">Casa</string>
     <string name="cel_casa_qual">In quale casa si trova questa TV?</string>
     <string name="cel_casa_nova">Altra casa…</string>
@@ -38,8 +41,8 @@
     <string name="cel_ctrl_mudo">Muto</string>
     <string name="cel_ctrl_sem_tv">La TV non ha risposto. È accesa e sulla stessa rete?</string>
     <string name="cel_ctrl_fora">Inviato via internet.</string>
-    <string name="cel_ctrl_cert_novo">La TV ha un nuovo certificato di sicurezza. Scansiona di nuovo il QR della TV.</string>
-    <string name="cel_ctrl_recusou">La TV non è riuscita a farlo ora.</string>
+    <string name="cel_ctrl_cert_novo">La TV ha cambiato la chiave di sicurezza. Leggi di nuovo il codice QR sulla TV.</string>
+    <string name="cel_ctrl_recusou">La TV non è riuscita a farlo ora. Riprova tra un attimo.</string>
     <string name="cel_ctrl_entrar">Entra una volta col PIN della TV nel pannello; poi il telecomando funziona.</string>
     <string name="cel_notif_canal">Telecomando</string>
     <string name="cel_notif_texto">Pausa e volume senza aprire l\'app</string>
@@ -47,7 +50,7 @@
     <!-- Foto, vídeo e arquivo pelo Compartilhar (Brainstorm 26/11, item 16) -->
     <string name="cel_enviar_titulo">Invia a %1$s</string>
     <string name="cel_enviar_lendo">Lettura del file…</string>
-    <string name="cel_enviar_nada">Impossibile leggere questo file.</string>
+    <string name="cel_enviar_nada">Impossibile leggere il file. Sceglilo di nuovo o scegline un altro.</string>
     <string name="cel_enviar_fechar">Chiudi</string>
     <string name="cel_enviar_n">%1$d file</string>
     <string name="cel_enviar_mostrar">Mostra sulla TV</string>
@@ -55,7 +58,7 @@
     <string name="cel_enviar_guardar">Salva sulla TV</string>
     <string name="cel_enviar_mandando">Invio… %1$d%%</string>
     <string name="cel_enviar_pronto">Fatto. È sulla TV.</string>
-    <string name="cel_enviar_sem_espaco">La TV non ha abbastanza spazio libero.</string>
+    <string name="cel_enviar_sem_espaco">La TV non ha più spazio libero. Elimina qualcosa e riprova.</string>
     <string name="cel_enviar_demorou">La TV ha impiegato troppo a rispondere. Il file potrebbe essere arrivato comunque: controlla sulla TV.</string>
     <string name="cel_enviar_tipo">La TV non può aprire questo file.</string>
     <string name="cel_enviar_de_novo">Riprova</string>
@@ -84,6 +87,7 @@
     <string name="cel_ctrl_esquerda">Sinistra</string>
     <string name="cel_ctrl_direita">Destra</string>
     <string name="cel_ctrl_selecionar">Seleziona</string>
+    <string name="cel_ctrl_menu">Menu</string>
     <string name="cel_ctrl_apps">App</string>
     <string name="cel_apps_buscar">Cerca app</string>
     <string name="cel_apps_carregando">Caricamento…</string>
@@ -94,13 +98,13 @@
     <string name="cel_cast_procurando">Ricerca di TV sul tuo Wi-Fi…</string>
     <string name="cel_cast_nenhuma">Nessun’altra TV trovata. Controlla che sia accesa e sullo stesso Wi-Fi.</string>
     <string name="cel_cast_so_em_casa">Funziona solo con il Wi-Fi di casa</string>
-    <string name="cel_cast_nada">Su questa TV non c’è nulla da trasmettere.</string>
+    <string name="cel_cast_nada">Su questa TV non è in riproduzione nulla. Avvia qualcosa, poi trasmetti.</string>
     <string name="cel_cast_enviando">Invio a %1$s…</string>
     <string name="cel_cast_tocando">In riproduzione su %1$s</string>
     <string name="cel_cast_falhou">%1$s non è riuscita a riprodurlo. Prova un altro canale o un’altra TV.</string>
     <string name="cel_cast_sem_rede">Questa TV non è nella rete di casa e non può inviare.</string>
     <string name="cel_cast_nao_tocou">%1$s non è riuscita a riprodurlo. Riprova o scegli altro.</string>
-    <string name="cel_cast_perdeu">Connessione con %1$s persa.</string>
+    <string name="cel_cast_perdeu">La connessione con %1$s è caduta. Controlla il Wi-Fi e trasmetti di nuovo.</string>
     <string name="cel_cast_sem_confirmacao">Inviato a %1$s, ma non ancora confermato. Controlla sulla TV.</string>
     <string name="cel_cast_identidade">Questa TV ha cambiato identità. Approvalo prima sulla TV.</string>
     <string name="cel_cast_acabou">La trasmissione è terminata.</string>
@@ -119,4 +123,29 @@
     <string name="cel_ip_invalido">Non è un indirizzo di rete domestica (ad esempio 192.168.1.20).</string>
     <string name="cel_sem_seletor">Nessuna app di questo telefono può scegliere file. Installa un gestore di file e riprova.</string>
     <string name="cel_link_nao_abre">Impossibile aprire questo link: nessuna app di questo telefono sa aprirlo.</string>
+    <string name="cel_outra_tv">Altra TV o codice QR</string>
+    <string name="cel_qr_link_pergunta">Collegare questa app alla TV all\'indirizzo %1$s?</string>
+    <string name="cel_ctrl_mais">Altro</string>
+    <string name="cel_ctrl_grupo_volume">Volume</string>
+    <string name="cel_ctrl_grupo_midia">Riproduzione</string>
+    <string name="cel_ctrl_grupo_canal">Canale</string>
+    <string name="cel_ctrl_canal_mais_fala">Canale successivo</string>
+    <string name="cel_ctrl_canal_menos_fala">Canale precedente</string>
+    <string name="cel_ctrl_grupo_entrada">Ingresso</string>
+    <string name="cel_ctrl_entrada">Cambia ingresso</string>
+    <string name="cel_ctrl_grupo_energia">Accensione</string>
+    <string name="cel_ctrl_ao_vivo">In diretta</string>
+    <string name="cel_ctrl_faltam">Mancano %1$d min</string>
+    <string name="cel_ctrl_pausar">Pausa</string>
+    <string name="cel_ctrl_continuar">Riprendi</string>
+    <string name="cel_ctrl_anterior">Precedente</string>
+    <string name="cel_ctrl_proxima">Successivo</string>
+    <string name="cel_hoje_botao">Oggi sulla TV</string>
+    <string name="cel_hoje_continuar">Continua a guardare</string>
+    <string name="cel_hoje_agenda">Agenda</string>
+    <string name="cel_hoje_apps">Le tue app</string>
+    <string name="cel_hoje_dia_todo">Tutto il giorno</string>
+    <string name="cel_hoje_vazio">Ancora niente per oggi.</string>
+    <string name="cel_hoje_abriu">Aperto sulla TV</string>
+    <string name="cel_hoje_nao_abriu">La TV non è riuscita ad aprirlo.</string>
 </resources>

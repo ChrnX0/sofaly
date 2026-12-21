@@ -33,7 +33,7 @@ object CastFinder {
             override fun onServiceFound(s: NsdServiceInfo) { found += s }
         }
         try { nsd.discoverServices(CastDevices.SERVICE_TYPE, NsdManager.PROTOCOL_DNS_SD, listener) } catch (e: Exception) { return emptyList() }
-        try { Thread.sleep(SCAN_MS) } catch (e: InterruptedException) { }
+        try { Thread.sleep(SCAN_MS) } catch (e: InterruptedException) { Thread.currentThread().interrupt() }   // quem chamou cancelou: devolve o aviso, a varredura segue só com o que achou
         runCatching { nsd.stopServiceDiscovery(listener) }
 
         val out = ArrayList<CastDevice>()

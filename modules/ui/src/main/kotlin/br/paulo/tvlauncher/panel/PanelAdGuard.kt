@@ -50,8 +50,8 @@ internal fun PainelWeb.adguardEstado(): JSONObject {
 internal fun PainelWeb.adguardPausar(token: String?, ip: String): Resposta {
     if (AdGuardStore.familiaLigada(app) && !sessoes.elevada(token)) return precisaPin()
     if (!AdGuardStore.ligada(app)) return erro(400, "a TV ainda não está ligada ao AdGuard")
-    if (!AdGuardTv.dnsAtivo(app)) return erro(409, "a TV não está usando o DNS do AdGuard agora")
-    val ate = try { AdGuardTv.pausar(app) } catch (e: Exception) { null } ?: return erro(500, "não consegui trocar o DNS da TV")
+    if (!AdGuardTv.dnsAtivo(app)) return erro(409, "a TV não está usando o AdGuard agora")
+    val ate = try { AdGuardTv.pausar(app) } catch (e: Exception) { null } ?: return erro(500, "não consegui trocar o servidor de internet da TV")
     PainelArmazem.registrar(app, ip, "adguard: pausar", "até $ate")
     return json(200, adguardEstado())
 }

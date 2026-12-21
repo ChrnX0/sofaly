@@ -40,7 +40,7 @@ object HomeAppArt {
                   doPacote: Drawable?): Bitmap? = runCatching {
         val res = ctx.resources
         val d = res.displayMetrics.density
-        val l = (HomeCruz.ICONE_L * d).toInt()
+        val l = (CrossMeasures.ICONE_L * d).toInt()
         when (estilo) {
             LayoutHome.IconeAppCruz.BANNER -> {
                 val a = l * 9 / 16
@@ -75,10 +75,10 @@ object HomeAppArt {
                 }
                 out
             }
-            LayoutHome.IconeAppCruz.REDONDO -> round(ctx, item.icone, (HomeCruz.ICONE_A * d).toInt())
+            LayoutHome.IconeAppCruz.REDONDO -> round(ctx, item.icone, (CrossMeasures.ICONE_A * d).toInt())
             LayoutHome.IconeAppCruz.SOLTO -> {
                 val traco = DesenhoHome.iconeTraco(res, item.icone, duotom = false)
-                val t = (HomeCruz.ICONE_A * d).toInt()
+                val t = (CrossMeasures.ICONE_A * d).toInt()
                 if (traco == null) round(ctx, item.icone, t)
                 else Images.create("home/HomeAppArt", t, t, Bitmap.Config.ARGB_8888).also { traco.setBounds(0, 0, t, t); traco.draw(Canvas(it)) }
             }

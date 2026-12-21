@@ -11,6 +11,8 @@ import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.MainActivity
 import br.paulo.tvlauncher.Timer
 import br.paulo.tvlauncher.abrirBusca
+import br.paulo.tvlauncher.abrirCanalQueComeca
+import br.paulo.tvlauncher.voltarAoCanal
 import br.paulo.tvlauncher.alarm.Aniversarios
 import br.paulo.tvlauncher.atualizarPilulasCartoes
 import br.paulo.tvlauncher.pilula
@@ -55,6 +57,22 @@ internal fun MainActivity.montarPilulasDeAviso(lpPilula: () -> LinearLayout.Layo
         setOnClickListener { abrirBusca() }
     }
     pilulas.avisos.addView(pilulas.jogo, lpPilula())
+    // IlhaCanal (15/12/2026): saiu do player há pouco = "Voltar para <canal>"; OK volta ao canal.
+    pilulas.txtVoltar = texto(Estilo.Leitura.DICA, Estilo.TEXTO, fonteUi).apply { includeFontPadding = false }
+    pilulas.voltar = pilula(IconeApp(IconeApp.Tipo.TV), vidro = false).apply {
+        visibility = View.GONE
+        addView(pilulas.txtVoltar)
+        setOnClickListener { voltarAoCanal() }
+    }
+    pilulas.avisos.addView(pilulas.voltar, lpPilula())
+    // IlhaCanal: programa de canal favorito/recente começa em até 10 min; OK abre o canal.
+    pilulas.txtComeca = texto(Estilo.Leitura.DICA, Estilo.TEXTO, fonteUi).apply { includeFontPadding = false }
+    pilulas.comeca = pilula(IconeApp(IconeApp.Tipo.TV), vidro = false).apply {
+        visibility = View.GONE
+        addView(pilulas.txtComeca)
+        setOnClickListener { abrirCanalQueComeca() }
+    }
+    pilulas.avisos.addView(pilulas.comeca, lpPilula())
     // Ideia 93: "🎂 Hoje é aniversário de tia Rosa · 80 anos" (véspera e dia, lista do painel). OK mostra todos num aviso.
     pilulas.txtAniversario = texto(Estilo.Leitura.DICA, Estilo.TEXTO, fonteUi).apply { includeFontPadding = false }
     pilulas.aniversario = pilula(vidro = false).apply {

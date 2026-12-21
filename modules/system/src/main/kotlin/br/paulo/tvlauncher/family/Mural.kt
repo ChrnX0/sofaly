@@ -88,7 +88,7 @@ object Mural {
 
     fun deJson(texto: String?): Conteudo {
         val o = try { JSONObject(texto ?: return Conteudo()) } catch (_: Exception) { return Conteudo() }
-        fun lista(k: String, max: Int) = o.optJSONArray(k)?.let { a -> (0 until a.length()).map { limpar(a.optString(it)) }.filter { it.isNotEmpty() } }
+        fun lista(k: String, max: Int) = o.optJSONArray(k)?.let { a -> (0 until a.length()).mapNotNull { if (a.isNull(it)) null else limpar(a.optString(it)).ifEmpty { null } } }
             .orEmpty().takeLast(max)
         val recados = lista("recados", MAX_RECADOS)
         val lidos = lista("lidos", MAX_RECADOS).filter { l -> recados.any { Lembretes.normalizar(it) == Lembretes.normalizar(l) } }

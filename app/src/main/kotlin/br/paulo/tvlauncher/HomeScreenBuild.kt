@@ -55,8 +55,15 @@ internal fun MainActivity.montarTela(): View {
     // microfone (Gemini) e o clima; e uma 2ª cápsula pequena só quando há despertador, timer ou lista vencendo. Direita:
     // a hora solta, sem fundo, com a data em duas linhas ao lado. Tudo continua botão: OK na hora abre o despertador; na
     // data, a agenda; no clima, a previsão; na bolinha, o painel rápido. Foco = pílula branca (Estilo.pilula).
+    // Abertura a frio, parte `relogio` (11/12/2026). Porquê: cada TextClock custa no 1º quadro (criar, registrar o aviso
+    // de minuto, formatar a hora; amostragem da Sala: ~30-40 ms nos relógios da HOME) e 3 dos 6 relógios da HOME nunca
+    // aparecem: a ilha mora sempre no canto (montarCruz, no fim desta função) e montarAsas esconde a hora e a data em duas
+    // linhas desta barra (a hora vai para a ilha, a data vira o número do dia). Para quê: 1º quadro antes, sem mudar o que
+    // se vê. Como: com a parte ligada, as duas cápsulas nascem sem esses relógios (montarAsas só esconde o que existe).
+    // Desliga com `EXTRAS --es o abertura_ab --es desligar relogio` (ColdOpenDefer).
+    val comRelogiosOcultos = !br.paulo.tvlauncher.observer.ColdOpenDefer.ligada("relogio")
     val blocoHora = pilula(vidro = false).apply {
-        addView(RelogioTela(this@montarTela, data = false).apply {
+        if (comRelogiosOcultos) addView(RelogioTela(this@montarTela, data = false).apply {
             format12Hour = "HH:mm"
             format24Hour = "HH:mm"
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 22f)
@@ -70,7 +77,7 @@ internal fun MainActivity.montarTela(): View {
     // Data em duas linhas pequenas ao lado da hora ("Quinta-feira" / "12 de novembro"), no lugar do "| Google TV" do
     // launcher do Google (dono, 12/11/2026: a barra no estilo da do Google, sem sumir com nada nosso).
     val blocoData = pilula(vidro = false).apply {
-        addView(br.paulo.tvlauncher.home.DataDuasLinhas(this@montarTela,
+        if (comRelogiosOcultos) addView(br.paulo.tvlauncher.home.DataDuasLinhas(this@montarTela,
             android.text.format.DateFormat.getBestDateTimePattern(resources.configuration.locales[0], "EEEMMMd")).apply {
             orientation = LinearLayout.VERTICAL
             for (fmt in listOf(R.string.fmt_data_dia, R.string.fmt_data_mes)) addView(RelogioTela(this@montarTela, data = true).apply {

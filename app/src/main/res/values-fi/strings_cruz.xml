@@ -16,6 +16,14 @@
     <string name="cruz_jogo">Peli</string>
     <string name="cruz_icones">Aloitusnäytön kuvakkeet</string>
     <string name="cruz_icones_det">Luokkien ja kohteiden kuvakkeiden piirustustyyli</string>
+    <string name="cruz_cores">Kuvakkeiden värit</string>
+    <string name="cruz_cores_det">Jokainen maailma omalla värillään tai yksi väri kaikelle</string>
+    <string name="cruz_cores_sofaly">Sofalyn värit</string>
+    <string name="cruz_cor_ambar">Meripihka</string>
+    <string name="cruz_cor_turquesa">Turkoosi</string>
+    <string name="cruz_cor_violeta">Violetti</string>
+    <string name="cruz_cor_verde">Vihreä</string>
+    <string name="cruz_cor_gelo">Jää</string>
     <string name="cruz_objeto">Esine</string>
     <string name="cruz_simbolo">Symboli</string>
     <string name="cruz_duotom">Kaksisävy</string>

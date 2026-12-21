@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Motivos de erro em frase simples para a TV (09/12/2026). -->
+<resources>
+    <string name="em_chave_api">De API-sleutel bestaat alleen uit letters en cijfers (16 tot 64)</string>
+    <string name="em_falta_login">Gebruikersnaam of wachtwoord ontbreekt</string>
+    <string name="em_max_reservas">Maximaal 3 reserveservers</string>
+    <string name="em_link_http">De link moet beginnen met http:// of https://</string>
+    <string name="em_servidor_invalido">Dit serveradres is niet geldig</string>
+    <string name="em_conta_sumiu">Dit account bestaat niet meer</string>
+    <string name="em_mesmo_endereco">Dat is al het huidige adres</string>
+    <string name="em_aceite_termos">Accepteer de lijstvoorwaarden op de tv voordat je toevoegt</string>
+    <string name="em_limite_contas">Je hebt al 8 accounts. Verwijder er eerst een</string>
+    <string name="em_cidade_invalida">Typ een geldige plaatsnaam</string>
+    <string name="em_cidade_nao_achada">Plaats niet gevonden</string>
+    <string name="em_cep_invalido">Ongeldige CEP: die heeft 8 cijfers</string>
+    <string name="em_numero_invalido">Dat nummer is niet geldig</string>
+    <string name="em_cep_nao_achado">CEP niet gevonden (of geen internet)</string>
+    <string name="em_endereco_nao_achado">Dat adres is niet gevonden op de kaart</string>
+    <string name="pn_adb_ocupado">De verbinding is bezet. Probeer het opnieuw</string>
+    <string name="tn_login">Inloggen bij Tailscale mislukt. Controleer het internet en probeer opnieuw</string>
+    <string name="tn_funnel">Zet HTTPS en Funnel aan in de Tailscale-console en probeer opnieuw</string>
+    <string name="tn_generico">Toegang op afstand kon niet starten. Probeer het zo weer</string>
+</resources>

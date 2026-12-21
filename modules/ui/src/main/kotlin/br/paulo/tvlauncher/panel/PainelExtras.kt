@@ -11,6 +11,10 @@ import br.paulo.tvlauncher.settings.Desfazer
 import br.paulo.tvlauncher.DesfazerRegras
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.Gatilhos
+import br.paulo.tvlauncher.SoSe
+import br.paulo.tvlauncher.family.Perfil
+import br.paulo.tvlauncher.family.AgendaPerfisTv
+import br.paulo.tvlauncher.alarm.AgendaPerfis
 import br.paulo.tvlauncher.network.Presenca
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.Retrospectiva
@@ -126,7 +130,7 @@ object PainelExtras {
         val get = metodo == "GET"; val post = metodo == "POST"
         return when {
             get && rota == "estado" -> ok(estado(app))
-            // Erros do launcher sem dado pessoal (ErrosFiltrados), para o bloco "Erros do launcher" da aba Saúde (11/11/2026).
+            // Erros do Sofaly sem dado pessoal (ErrosFiltrados), para o bloco "Erros do Sofaly" da aba Saúde (11/11/2026).
             get && rota == "erros" -> ok(ErrosFiltrados.json(app, 5))
             // Item 6 (Brainstorm 26/11): o relato vai assinado para o api.sofaly.tv, em particular (antes: issue pública).
             post && rota == "erros/relatar" -> when (br.paulo.tvlauncher.RelatarProblema.enviar(app,
@@ -211,7 +215,7 @@ object PainelExtras {
             post && rota == "diario/apagar" -> {
                 if (!elevada) return pin()
                 DiarioDns.apagarTudo(app)
-                PainelArmazem.registrar(app, ip, "diário de DNS apagado", "ok")
+                PainelArmazem.registrar(app, ip, "diário de acessos apagado", "ok")
                 ok()
             }
             post && rota == "teclas/armar" -> {
@@ -220,9 +224,48 @@ object PainelExtras {
                 ok()
             }
             get && rota == "teclas" -> ok(TesteTeclas.json())
+            // Agenda da família (mesmo dado da tela da TV): a TV troca de perfil sozinha no horário. Ler é livre; gravar pede PIN.
+            get && rota == "agenda-familia" -> ok(JSONObject().put("max", AgendaPerfis.MAX)
+                .put("entradas", JSONArray().apply {
+                    AgendaPerfisTv.lista(app).forEach {
+                        put(JSONObject().put("conta", it.conta).put("nome", Perfil.nome(app, it.conta)).put("dias", it.dias).put("min", it.minuto))
+                    }
+                })
+                .put("perfis", JSONArray().apply {
+                    runCatching { Perfil.perfis(app) }.getOrDefault(emptyList()).forEach {
+                        put(JSONObject().put("conta", it).put("nome", Perfil.nome(app, it)))
+                    }
+                }))
+            post && rota == "agenda-familia" -> {
+                if (!elevada) return pin()
+                val o = corpo ?: return erro(400, "JSON inválido")
+                val lista = AgendaPerfis.ler(o.optJSONArray("entradas")?.toString())
+                if (lista.size != (o.optJSONArray("entradas")?.length() ?: 0)) return erro(400, "troca inválida")
+                val contas = runCatching { Perfil.perfis(app) }.getOrDefault(emptyList()).toSet()
+                lista.firstOrNull { it.conta !in contas }?.let { return erro(400, "perfil desconhecido") }
+                AgendaPerfisTv.gravar(app, lista)
+                PainelArmazem.registrar(app, ip, "agenda da família: ${lista.size}", "ok")
+                ok(JSONObject().put("total", lista.size))
+            }
             get && rota == "cenas" -> ok(JSONObject().put("cenas", JSONArray().apply {
                 Cenas.lista(app).forEach { put(JSONObject().put("nome", it.nome).put("acoes", it.acoes)) }
-            }).put("gatilhos", JSONObject(Gatilhos.paraJson(Gatilhos.todos(app)))))
+            }).put("gatilhos", JSONObject(Gatilhos.paraJson(Gatilhos.todos(app))))
+                // "Só se" de cada evento (mesmo dado da tela Automações da TV) e as contas que podem ser escolhidas como perfil.
+                .put("so_se", JSONObject(SoSe.paraJson(Gatilhos.soSe(app))))
+                .put("perfis", JSONArray().apply {
+                    runCatching { Perfil.perfis(app) }.getOrDefault(emptyList()).forEach {
+                        put(JSONObject().put("conta", it).put("nome", if (Perfil.ehLocal(it)) Perfil.nome(app, it) else Perfil.usuario(it)))
+                    }
+                }))
+            // "Só se": {"midia_tocou": ["em_casa","noite","dia_util","perfil:conta"]}; vazio tira. PIN, como os gatilhos.
+            post && rota == "cenas/so-se" -> {
+                if (!elevada) return pin()
+                val o = corpo ?: return erro(400, "JSON inválido")
+                val m = SoSe.lerJson(o.toString())
+                Gatilhos.salvarSoSe(app, m)
+                PainelArmazem.registrar(app, ip, "\"só se\" das automações: ${m.size}", "ok")
+                ok(JSONObject(SoSe.paraJson(m)))
+            }
             // Eventos como gatilho (ideia 7): {"midia_tocou": "Cinema", ...}; vazio tira o evento. PIN, como criar cena.
             post && rota == "cenas/gatilhos" -> {
                 if (!elevada) return pin()
@@ -282,7 +325,7 @@ object PainelExtras {
                 val r = RecadoImagem.mostrar(app, o.optString("texto").ifBlank { null }, bytes,
                     if (o.has("segundos")) o.optInt("segundos") else null) ?: return erro(400, "imagem inválida (JPEG, PNG ou WebP até 4 MB)")
                 PainelArmazem.registrar(app, ip, "recado com foto (${bytes.size / 1024} KB)", r.word)
-                if (r == TvNotice.Result.SHOWN) ok() else erro(409, "a acessibilidade do launcher está desligada, ou a TV está dormindo")
+                if (r == TvNotice.Result.SHOWN) ok() else erro(409, "a acessibilidade do Sofaly está desligada, ou a TV está dormindo")
             }
             // ---- 2ª leva (10/11/2026)
             post && rota == "caches/limpar" -> {

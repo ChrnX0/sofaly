@@ -4,9 +4,9 @@
     <string name="cfg_extras_secao">더 많은 옵션</string>
     <string name="qrd_fotos">휴대폰에서 화면 보호기 사진</string>
     <string name="qrd_fotos_det">코드 표시: 휴대폰에서 패널의 사진 페이지가 바로 열림</string>
+    <string name="cfg_no_celular_det">코드 표시: 휴대폰에서 패널의 이 화면이 바로 열림</string>
     <string name="qrd_mural">휴대폰에서 가족 게시판</string>
     <string name="qrd_mural_det">장보기 목록과 고정 메모</string>
-    <string name="qrd_cenas">휴대폰에서 장면</string>
     <string name="qrd_cenas_det">웹 패널에서 장면 만들기 및 테스트</string>
     <string name="qrd_casa">휴대폰에서 Home Assistant</string>
     <string name="qrd_casa_det">웹 패널에서 Home Assistant 주소와 토큰</string>
@@ -33,7 +33,7 @@
     <string name="cfg2_aba_avancado">고급</string>
     <string name="cfg2_aba_avancado_det">네트워크, 도구, 기본 앱, 권한, 셸. 거의 필요 없음</string>
     <string name="cfg2_sec_visitas">게스트</string>
-    <string name="cfg2_sec_celular">휴대폰에서</string>
+    <string name="cfg_no_celular">휴대폰에서 설정</string>
     <string name="cfg2_sec_ferramentas">도구</string>
     <string name="cfg2_sec_ocultos_sistema">Sofaly가 숨긴 시스템 앱</string>
     <string name="cfg2_apps_visita_det">게스트 모드가 켜져 있을 때 사라질 앱 선택</string>
@@ -93,7 +93,7 @@
     <string name="vq_texto">휴대폰으로 스캔해 보관하거나 Sofaly를 쓰는 사람에게 보내세요.</string>
     <string name="vq_fechar">닫기</string>
     <string name="pl_titulo">요금제</string>
-    <string name="pl_texto">지금은 모두 무료입니다.</string>
+    <string name="pl_texto">무료인 기능은 계속 무료입니다.</string>
     <string name="pl_basico">기본</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
@@ -110,6 +110,4 @@
     <string name="cfg_sec_tema">테마 및 배경</string>
     <string name="cfg_sec_leitura">읽기</string>
     <string name="cfg_sec_inicio">홈 화면</string>
-    <string name="cl_calibrar">화면 보정</string>
-    <string name="cl_calibrar_det">테스트 패턴: 회색, 거의 검은색과 거의 흰색, 가장자리, 색상, 선</string>
 </resources>

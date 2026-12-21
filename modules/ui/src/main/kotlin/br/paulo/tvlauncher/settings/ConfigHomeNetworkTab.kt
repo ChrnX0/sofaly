@@ -3,7 +3,7 @@ package br.paulo.tvlauncher.settings
 import br.paulo.tvlauncher.*
 import android.content.Intent
 import android.widget.LinearLayout
-import br.paulo.tvlauncher.ConfigLauncherActivity.LinhaCfg
+import br.paulo.tvlauncher.LinhaCfg
 import br.paulo.tvlauncher.TvOwner
 import br.paulo.tvlauncher.network.CasaHA
 import br.paulo.tvlauncher.network.Dns
@@ -19,7 +19,8 @@ import br.paulo.tvlauncher.settings.ExtrasAbas
 /** Casa e automações (14/11/2026): automações, a tela Casa e o que se configura pelo celular. */
 internal fun ConfigLauncherActivity.abaCasa(c: LinearLayout) {
     // Automações (14/11/2026, ideia 1): o editor único de horários (as antigas Rotinas), botões, eventos e links.
-    c.addView(linha(getString(R.string.aut_titulo), getString(R.string.aut_cfg_det), seta = true) {
+    // 14/12/2026 (Paulo): o celular é só facilitador; a linha abre a tela da TV, o painel faz o mesmo (linhaCelular).
+    c.addView(linhaCelular(getString(R.string.aut_titulo), getString(R.string.aut_cfg_det), DestinoPainel.AUTOMACOES) {
         startActivity(Intent(this, AutomacoesActivity::class.java))
     }, lp())
     // Botões do controle (23/11/2026, Paulo não achava: morava só em Extras): toque, segurar, duplo e triplo.
@@ -29,11 +30,14 @@ internal fun ConfigLauncherActivity.abaCasa(c: LinearLayout) {
     if (CasaHA.configurado(this)) c.addView(linha(getString(R.string.casa_titulo), getString(R.string.cfg2_casa_det), seta = true) {
         startActivity(Intent(this, CasaActivity::class.java))
     }, lp())
-    // Ideia 43: o que só se configura pelo painel web, com o QR que abre a página certa no celular.
-    secao(c, getString(R.string.cfg2_sec_celular))
-    linhaQr(c, DestinoPainel.CENAS, R.string.qrd_cenas, R.string.qrd_cenas_det)
-    linhaQr(c, DestinoPainel.CASA, R.string.qrd_casa, R.string.qrd_casa_det)
-    linhaQr(c, DestinoPainel.TIME, R.string.qrd_time, R.string.qrd_time_det)
+    // Paulo, 14/12/2026: nada do celular pode faltar na TV. Home Assistant e Meu time se ajustam aqui;
+    // dentro de cada caixa, "Ajustar no celular" abre o QR da mesma página do painel.
+    c.addView(linha(getString(R.string.tvc_casa_titulo), getString(R.string.tvc_casa_det), seta = true) { casaNaTv() }, lp())
+    c.addView(linha(getString(R.string.tvc_time_titulo), getString(R.string.qrd_time_det), seta = true) { timeNaTv() }, lp())
+    // Cenas (15/12/2026): criar e apagar agora também na TV; a linha abre a tela, o painel faz o mesmo (linhaCelular).
+    c.addView(linhaCelular(getString(R.string.pr_cenas), getString(R.string.tvm_cena_criar_det), DestinoPainel.CENAS) {
+        startActivity(Intent(this, CenasActivity::class.java))
+    }, lp())
 }
 
 // VPN da casa (01/12/2026, HomeVpn): OK passa por "nenhuma" e cada app de VPN instalado (Rethink, WireGuard, o do
@@ -47,9 +51,10 @@ internal fun ConfigLauncherActivity.vpnAtiva(): Boolean = try {
 
 internal fun ConfigLauncherActivity.abaRede(c: LinearLayout) {
     secao(c, getString(R.string.cl_aba_rede))
-    // Se o DNS fixo caiu e o launcher voltou para o automático (Dns.voltarAoAutomaticoSeQuebrado), avisa aqui.
-    val caiu = Dns.servidorQueCaiu(this)
-    c.addView(linha(getString(R.string.cfg_dns), Dns.rotulo(this) + (if (caiu != null) getString(R.string.cfg_dns_caiu, caiu) else ""), seta = true) {
+    // Se o DNS escolhido caiu (Dns.voltarAoAutomaticoSeQuebrado), avisa qual caiu e qual está no lugar até ele voltar.
+    val queda = Dns.queda(this)
+    // 14/12/2026 (Paulo): o celular é só facilitador; a linha abre a tela da TV, o painel faz o mesmo (linhaCelular).
+    c.addView(linhaCelular(getString(R.string.cfg_dns), Dns.rotulo(this) + (if (queda != null) getString(R.string.cfg_dns_reserva, queda.caiu, queda.emUso) else ""), DestinoPainel.DNS) {
         startActivity(Intent(this, DnsActivity::class.java))
     }, lp())
     val podeFixar = br.paulo.tvlauncher.PlayPolicy.allowed(br.paulo.tvlauncher.PlayPolicy.Power.HOME_VPN, br.paulo.tvlauncher.BuildConfig.PLAY)
@@ -105,6 +110,6 @@ internal fun ConfigLauncherActivity.abaRede(c: LinearLayout) {
         }
     }
     c.addView(linhaVelocidade, lp())
-    linhaQr(c, DestinoPainel.ROTEADOR, R.string.qrd_roteador, R.string.qrd_roteador_det)
+    c.addView(linha(getString(R.string.tvc_roteador_titulo), getString(R.string.tvc_roteador_det), seta = true) { roteadorNaTv() }, lp())
     extrasDaAba(c, ExtrasAbas.Aba.REDE, comSecao = false)
 }

@@ -6,9 +6,9 @@
     <!-- Ideia 43: QR that opens the right page of the web panel -->
     <string name="qrd_fotos">Képernyővédő fotói a telefonjáról</string>
     <string name="qrd_fotos_det">Kódot mutat: a telefon közvetlenül a fotók oldalán nyitja meg a panelt</string>
+    <string name="cfg_no_celular_det">Kódot mutat: a telefon közvetlenül ezen a képernyőn nyitja meg a panelt</string>
     <string name="qrd_mural">Családi tábla a telefonjáról</string>
     <string name="qrd_mural_det">Bevásárlólista és kitűzött jegyzetek</string>
-    <string name="qrd_cenas">Jelenetek a telefonjáról</string>
     <string name="qrd_cenas_det">Jelenetek létrehozása és kipróbálása a webpanelen</string>
     <string name="qrd_casa">Home Assistant a telefonjáról</string>
     <string name="qrd_casa_det">A Home Assistant címe és tokenje a webpanelen</string>
@@ -37,7 +37,7 @@
     <string name="cfg2_aba_avancado">Haladó</string>
     <string name="cfg2_aba_avancado_det">Hálózat, eszközök, gyári alkalmazások, engedélyek és shell. Ritkán kell.</string>
     <string name="cfg2_sec_visitas">Vendégek</string>
-    <string name="cfg2_sec_celular">A telefonjáról</string>
+    <string name="cfg_no_celular">Beállítás telefonon</string>
     <string name="cfg2_sec_ferramentas">Eszközök</string>
     <string name="cfg2_sec_ocultos_sistema">A Sofaly által elrejtett rendszeralkalmazások</string>
     <string name="cfg2_apps_visita_det">Válassza ki, mely alkalmazások tűnjenek el, amíg a vendég mód be van kapcsolva</string>
@@ -99,7 +99,7 @@
     <string name="vq_texto">Olvassa be a telefonjával, hogy megtartsa, vagy elküldje valakinek, akinek Sofaly-ja van.</string>
     <string name="vq_fechar">Bezárás</string>
     <string name="pl_titulo">Csomagok</string>
-    <string name="pl_texto">Egyelőre minden ingyenes.</string>
+    <string name="pl_texto">Ami ingyenes, az ingyenes marad.</string>
     <string name="pl_basico">Alap</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
@@ -116,6 +116,4 @@
     <string name="cfg_sec_tema">Téma és háttér</string>
     <string name="cfg_sec_leitura">Olvasás</string>
     <string name="cfg_sec_inicio">Kezdőképernyő</string>
-    <string name="cl_calibrar">Képkalibráció</string>
-    <string name="cl_calibrar_det">Tesztminták: szürke, majdnem fekete és majdnem fehér, szélek, színek és vonalak</string>
 </resources>

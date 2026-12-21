@@ -20,7 +20,7 @@ class OuvirRegrasTest {
     @Test fun pularOFimMarcaOuvido() {
         val src = fonte("OuvirServico.kt")
         assertTrue(src.contains("terminouEpisodio(pulouFim = true)"))
-        assertTrue(src.contains("Podcasts.fimDeVerdade(pos, dur, durDoPlayer, pulouFim)"))
+        assertTrue(fonte("OuvirEpisodio.kt").contains("Podcasts.fimDeVerdade(pos, dur, durDoPlayer, pulouFim)"))
     }
 
     /** listen-3: a leitura do foco não é "música": senão o serviço achava que outro app tocou e parava o som pausado. */

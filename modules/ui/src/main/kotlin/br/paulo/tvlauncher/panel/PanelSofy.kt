@@ -11,13 +11,32 @@ internal fun PainelWeb.sofyEstado(): Resposta {
     return json(200, SofyMotion.toJson().put("voice_on", SofyVoice.voiceOn(app)).put("screen_reader", SofyVoice.screenReaderOn(app))
         .put("community_share", br.paulo.tvlauncher.observer.SofyCommunityTv.sharing(app))
         // #541: o "Sim" da tela da TV também manda o relato dos consertos; o painel avisa quando está ligado.
-        .put("fleet_consent", br.paulo.tvlauncher.observer.SofyCommunityTv.fleetConsent(app)))
+        .put("fleet_consent", br.paulo.tvlauncher.observer.SofyCommunityTv.fleetConsent(app))
+        // Relatórios de falhas (Sentry): a mesma chave da tela "Ajudar outras casas" da TV (SentryTv.KEY), desligada de fábrica.
+        .put("sentry_available", br.paulo.tvlauncher.observer.SentryTv.available())
+        .put("sentry_on", br.paulo.tvlauncher.observer.SentryTv.on(app)))
 }
 
 internal fun PainelWeb.sofyMudar(req: Requisicao, ip: String): Resposta {
     val o = try { JSONObject(req.corpoTexto()) } catch (e: Exception) { return erro(400, "JSON") }
     // Ideia 41: "Ajudar outras casas" (manda só pacote, versão e tipo das lições desta TV). Desligar desliga também o
-    // relato dos consertos e esquece o que foi (#541); ligar por aqui liga só as fichas.
+    // relato dos consertos e esquece o que foi (#541); ligar por aqui liga só as fichas (o relato dos consertos tem o seu próprio pedido, "fleet_consent").
+    // O 2º consentimento (relato dos consertos): o painel só manda depois de mostrar o que vai e o que nunca sai.
+    if (o.has("fleet_consent")) {
+        val sim = o.optBoolean("fleet_consent")
+        br.paulo.tvlauncher.observer.SofyCommunityTv.setFleet(app, sim)
+        PainelArmazem.registrar(app, ip, "Ajudar outras casas: consertos", if (sim) "ligado" else "desligado")
+        return json(200, JSONObject().put("ok", true).put("community_share", br.paulo.tvlauncher.observer.SofyCommunityTv.sharing(app))
+            .put("fleet_consent", br.paulo.tvlauncher.observer.SofyCommunityTv.fleetConsent(app)))
+    }
+    // Relatórios de falhas: o mesmo consentimento da TV (SentryTv.set), só ligado depois do quadro com o que vai.
+    // Sem DSN neste build (available() = false) não liga: a TV também não mostra a chave.
+    if (o.has("sentry_report")) {
+        val sim = o.optBoolean("sentry_report") && br.paulo.tvlauncher.observer.SentryTv.available()
+        br.paulo.tvlauncher.observer.SentryTv.set(app, sim)
+        PainelArmazem.registrar(app, ip, "Relatórios de falhas", if (sim) "ligado" else "desligado")
+        return sofyEstado()
+    }
     if (o.has("community_share")) {
         val sim = o.optBoolean("community_share")
         br.paulo.tvlauncher.observer.SofyCommunityTv.setSharing(app, sim)
@@ -43,14 +62,17 @@ internal fun PainelWeb.sofyAiMudar(req: Requisicao, ip: String): Resposta {
     if (o.optBoolean("test")) return json(200, JSONObject().put("ok", br.paulo.tvlauncher.observer.SofyAi.test(app, slot)))
     val pronto = br.paulo.tvlauncher.observer.SofyAi.save(app, o.optString("provider"), o.optString("base"), o.optString("model"),
         if (o.has("key")) o.optString("key") else null, slot, if (o.has("model_review")) o.optString("model_review") else null)
-    if (o.has("budget_tokens")) br.paulo.tvlauncher.observer.SofyAi.setBudget(app, o.optLong("budget_tokens"))
+    // Teto do mês em dólares (0 = sem teto); chega em dólares e vira centavos.
+    // Número ilegível (NaN, infinito) não muda nada: NaN viraria 0 = "sem teto" (SofyAiRules.centsFromUsd).
+    if (o.has("budget_usd")) br.paulo.tvlauncher.observer.SofyAiRules.centsFromUsd(o.optDouble("budget_usd", 0.0))
+        ?.let { br.paulo.tvlauncher.observer.SofyAi.setBudgetCents(app, it) }
     PainelArmazem.registrar(app, ip, if (slot.isEmpty()) "IA da Sofy" else "IA reserva da Sofy", o.optString("provider").ifEmpty { "nenhuma" })
     return json(200, JSONObject().put("ok", true).put("ready", pronto))
 }
 
 internal fun PainelWeb.liberarMemoria(ip: String): Resposta {
     val ganho = PainelSaude.liberar(app)
-    PainelArmazem.registrar(app, ip, "liberar memória", if (ganho == null) "sem shell" else "ok, ${ganho / 1048576} MB")
-    return if (ganho == null) erro(503, "o shell do launcher não respondeu (a depuração sem fio está ligada?)")
+    PainelArmazem.registrar(app, ip, "liberar memória", if (ganho == null) "sem acesso avançado" else "ok, ${ganho / 1048576} MB")
+    return if (ganho == null) erro(503, "o acesso avançado do Sofaly não respondeu (a depuração sem fio está ligada?)")
     else json(200, JSONObject().put("ok", true).put("ganho", ganho))
 }

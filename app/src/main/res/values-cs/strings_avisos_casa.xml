@@ -9,6 +9,6 @@
     <string name="casa_aviso_alarme">Alarm spuštěn</string>
     <string name="casa_aviso_alarme_det">Spustil se domácí alarm</string>
     <string name="casa_aviso_dlg_titulo">Bezpečnostní upozornění přes jiné aplikace</string>
-    <string name="casa_aviso_dlg_corpo">Toto upozornění se zobrazí přes to, na co se díváte, i přes film, a ozve se zvuk. Funguje jen se zapnutou službou usnadnění a senzorem Home Assistant vybraným ve webovém panelu. Můžete ho tady kdykoli vypnout.</string>
+    <string name="casa_aviso_dlg_corpo">Toto upozornění se zobrazí přes cokoli, co sleduješ, i přes film, a přehraje zvuk. Vyžaduje zapnutou službu usnadnění a senzor Home Assistant vybraný ve webovém panelu. Můžeš je tady kdykoli vypnout.</string>
     <string name="casa_aviso_dlg_ligar">Zapnout</string>
 </resources>

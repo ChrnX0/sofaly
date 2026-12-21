@@ -32,7 +32,7 @@
     "lead": "Sofaly înlocuiește ecranul principal al televizorului cu o cruce ordonată: Vizionare, Ascultare, Joc și Aplicații, cu text mare și fără reclame. În plus, are grijă de casă, te trezește dimineața și vorbește cu telefonul tău.",
     "hero_note": "Fără cont, fără reclame, fără urmărirea a ceea ce vizionezi.",
     "cross_title": "Un singur ecran, patru direcții",
-    "cross_lead": "◀ ▶ alegi o lume. ▲ ▼ treci prin ce e în ea. Atât, și oricine din casă învață într-un minut.",
+    "cross_lead": "Alege o lume și treci prin ce e în ea. Atât, și oricine din casă învață într-un minut.",
     "worlds": {
       "continue": [
         "Continuă",
@@ -282,7 +282,7 @@
   "features": {
     "cross": [
       "O bară de aplicații",
-      "Aplicațiile dvs. într-o singură bară, cu categoria chiar deasupra (Instrumente, Vizionare, Ascultare, Joc și Aplicații). ◀ ▶ aleg aplicația, ▲ ▼ schimbă categoria. Restul ecranului rămâne liber pentru fundalul dvs., cu litere mari.",
+      "Aplicațiile dvs. într-o singură bară, cu categoria chiar deasupra (Instrumente, Vizionare, Ascultare, Joc și Aplicații). Restul ecranului rămâne liber pentru fundalul dvs., cu litere mari.",
       "Este ecranul principal: apare când apeși HOME."
     ],
     "continue": [
@@ -293,7 +293,7 @@
     "topbar": [
       "Bara de sus",
       "Căutare, voce, vremea pe un rând și ceasul, mereu în același loc. Se strânge cât navighezi, ca ecranul să respire.",
-      "Urci la ea cu ▲."
+      "Urci la ea."
     ],
     "quick-panel": [
       "Panou rapid",
@@ -357,13 +357,13 @@
     ],
     "network-library": [
       "Din rețea",
-      "Videoclipuri, muzică și fotografii din Plex, Jellyfin, Emby, foldere de pe PC sau NAS (SMB, WebDAV, FTP, SFTP, NFS), OneDrive, Dropbox, Box, Google Drive, UPnP și stickuri USB.",
+      "Videoclipuri, muzică și fotografii din Plex, Jellyfin, Emby, foldere de pe PC sau NAS, OneDrive, Dropbox, Box, Google Drive și stickuri USB.",
       "Serverele pornite și stickurile USB apar singure; restul se pun din Adaugă."
     ],
     "player": [
       "Un player care redă orice",
       "Sunet Dolby (AC3, E-AC3), DTS și TrueHD, plus subtitrări Blu-ray, DVD și anime, fără să instalezi Kodi sau VLC.",
-      "Apasă ▼ în timpul unui video pentru audio, subtitrări și mărimea subtitrărilor."
+      "În timpul unui video, meniul playerului are audio, subtitrări și mărimea subtitrărilor."
     ],
     "resume": [
       "Reia de unde ai rămas",
@@ -383,7 +383,7 @@
     "easy-viewing": [
       "Vezi și auzi mai bine",
       "Subtitrări pe fundal negru sau în galben, „Voce mai clară”, care scoate în evidență vorbirea, și „Volum uniform”, care domolește filmele zgomotoase și le ridică pe cele încete.",
-      "În meniul ▼ al playerului."
+      "În meniul playerului."
     ],
     "auto-subtitles": [
       "Subtitrări automate",
@@ -637,7 +637,7 @@
     ],
     "network-drive": [
       "Televizorul ca unitate de rețea",
-      "Copiază fișiere pe televizor trăgându-le: pe Windows apare în This PC ca un telefon; pe Mac, Linux și telefoane, prin WebDAV securizat.",
+      "Copiază fișiere pe televizor trăgându-le: pe Windows apare în This PC ca un telefon; pe Mac, Linux și telefoane, printr-o conexiune securizată.",
       "Acces la distanță › Afișează TV-ul ca unitate de rețea."
     ],
     "windows": [
@@ -677,13 +677,13 @@
     ],
     "diagnose": [
       "Diagnosticul televizorului",
-      "Internet, DNS și de ce s-a oprit o aplicație, totul deodată și în propoziții pe care le înțelegi.",
+      "Conexiunea la internet și de ce s-a oprit o aplicație, totul deodată și în propoziții pe care le înțelegi.",
       "„Hey Google, deschide Diagnosticul televizorului”."
     ],
     "scoreboard": [
       "Cum se simte acest televizor",
       "Televizorul își măsoară singur cifrele (timpul de deschidere, blocările, alarmele la timp) și le arată pe un singur ecran. Nimic nu iese din casă.",
-      "Sistem › Cum se descurcă acest TV."
+      "Avansat › Extra › Instrumente › Cum se descurcă acest TV."
     ],
     "safe-mode": [
       "Mod sigur",
@@ -698,7 +698,7 @@
     "report": [
       "Raportează o problemă",
       "Spune ce s-a întâmplat cu telecomanda sau de pe telefon; televizorul adună ce trebuie, nimic personal.",
-      "Sistem › Raportează o problemă."
+      "Sistem › Extra › Instrumente › Raportează o problemă."
     ],
     "languages": [
       "27 de limbi",
@@ -742,7 +742,7 @@
     ],
     "private-dns": [
       "DNS privat",
-      "Alege un DNS securizat (DNS over TLS); dacă nu răspunde, televizorul revine singur la cel anterior.",
+      "Alege un DNS securizat; dacă nu răspunde, televizorul revine singur la cel anterior.",
       "Avansat › Rețea."
     ],
     "usage": [
@@ -767,7 +767,7 @@
     ],
     "wifi-check": [
       "Test de viteză a internetului",
-      "Îți măsoară viteza internetului dintr-o atingere, în cuvinte simple. Semnalul Wi-Fi și latența sunt în Diagnosticare.",
+      "Îți măsoară viteza internetului dintr-o atingere, în cuvinte simple. Semnalul Wi-Fi și timpul de răspuns sunt în Diagnosticare.",
       "Setări › Sistem › Avansat › Rețea."
     ]
   },

@@ -27,6 +27,7 @@ internal fun MainActivity.teclaEngolida(e: KeyEvent): Boolean {
 /** Paralaxe: a arte anda [CruzOnda3.PARALAXE_DP] para o lado oposto da tecla e volta devagar. */
 internal fun MainActivity.deslizarArte(t: CruzLogica.Tecla) {
     if (!capaPronta || capa.desligada || !CruzOnda3.ligado(this, CruzOnda3.CHAVE_PARALAXE)) return
+    if ("sem_paralaxe" in HomeDrawDebug.reducoes) return   // redução A/B da rolagem ◀▶ (HomeDrawDebug)
     if (android.provider.Settings.Global.getFloat(contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f) return
     val (x, y) = CruzOnda3.paralaxe(t)
     if (x == 0 && y == 0) return
@@ -55,7 +56,7 @@ internal fun MainActivity.vigiarTela() {
                     }
                     abrirIlhaAoAcordar()
                     // "Abrir ao ligar" ao acordar: é o StartupApp (KEY_WAKE) quem abre, com os freios de lá (caça 03/12/2026).
-                    if (homeNaFrente) { ui.removeCallbacks(tarefaQuemVe); ui.postDelayed(tarefaQuemVe, 1500) }
+                    if (homeNaFrente) { ui.removeCallbacks(tarefaQuemVe); ui.postDelayed(tarefaQuemVe, esperaQuemVe(1500L)) }
                 }
             }
         }
@@ -67,6 +68,16 @@ internal fun MainActivity.vigiarTela() {
     }
 }
 
+/**
+ * Quanto esperar para perguntar "Quem está vendo?" ao acordar (14/12/2026). Com a logo na tela (e a parte `quem_depois`
+ * ligada, ColdOpenDefer) a pergunta, que lê as contas do sistema, espera a logo sair: antes ela caía no meio do
+ * esmaecer, junto com as travadas que o WakeTrace mostrou entre 1,0 e 2,3 s. Sem logo: [semLogoMs], como antes.
+ */
+internal fun MainActivity.esperaQuemVe(semLogoMs: Long): Long =
+    if (SplashOverlay.showing(this) && br.paulo.tvlauncher.observer.ColdOpenDefer.ligada("quem_depois"))
+        SplashRules.HOLD_MS + SplashRules.FADE_MS + SplashOverlay.OCIOSO_TETO_MS
+    else semLogoMs
+
 internal fun MainActivity.talvezPerguntarQuemVe() {
     if (telaEstado.perguntouNestaVez || !homeNaFrente || isDestroyed) return
     val desde = android.os.SystemClock.elapsedRealtime() - telaEstado.acendeuEm
@@ -75,7 +86,9 @@ internal fun MainActivity.talvezPerguntarQuemVe() {
     // As contas (getAccountsAsUser no sistema) só quando o resto já deixa perguntar: a cada volta à HOME fora da janela
     // do acordar elas eram lidas à toa na thread da tela (atrace da Sala, 09/12/2026). Mesma regra, em dois passos.
     val semContar = CruzOnda3.perguntaQuemVe(ligado, CruzOnda3.QUEM_MIN_PERFIS, telaEstado.dormiuMs, desde, visita)
+    val t0 = android.os.SystemClock.uptimeMillis()
     val contas = if (semContar) Perfil.perfis(this) else emptyList()   // contas Google + perfis locais (01/12/2026)
+    if (semContar) br.paulo.tvlauncher.observer.WakeTrace.custo("quem_contas", t0)
     if (!semContar || !CruzOnda3.perguntaQuemVe(ligado, contas.size, telaEstado.dormiuMs, desde, visita)) {
         if (desde > CruzOnda3.QUEM_JANELA_MS) telaEstado.perguntouNestaVez = true
         return

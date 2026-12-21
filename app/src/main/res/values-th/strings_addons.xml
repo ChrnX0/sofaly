@@ -20,7 +20,7 @@
     <string name="ad_sem_fontes">ไม่มีแหล่งที่เล่นได้ที่นี่ Sofaly เล่นได้เฉพาะลิงก์วิดีโอโดยตรง (HTTP)</string>
     <string name="ad_fontes_resumo">เลือกแหล่ง</string>
     <string name="ad_dica_voltar">กลับ</string>
-    <string name="ad_cfg_det">ส่วนเสริมที่ติดตั้งแล้ว เลือกเพื่อเพิ่มหรือนำออก</string>
+    <string name="ad_cfg_det">แคตตาล็อกหนังและซีรีส์เพิ่มเติมที่คนอื่นทำ เพิ่มหรือลบได้</string>
     <string name="ad_cfg_remover">%1$s จะถูกนำออกจากทีวีนี้</string>
     <string name="ad_cfg_remover_sim">นำออก</string>
     <string name="ad_add_titulo">เพิ่มส่วนเสริม</string>

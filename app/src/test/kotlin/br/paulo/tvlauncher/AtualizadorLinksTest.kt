@@ -18,3 +18,17 @@ class AtualizadorLinksTest {
         assertEquals(emptyMap<String, String>(), Atualizador.links(JSONObject("""{"tag_name":"v1"}""")))
     }
 }
+
+/**
+ * Sala 10/12/2026: o download (no pen drive) era apagado DEPOIS do commit da sessão; o processo, morto pela instalação no
+ * meio desse I/O, demorou 60 s para morrer e o Android cancelou o reinício. Depois do commit não pode haver disco.
+ */
+class AtualizadorCommitTest {
+    @Test fun apagaODownloadAntesDoCommit() {
+        val t = CodeSource.file("Atualizador.kt").readText()
+        val apaga = t.indexOf("runCatching { apagarAntesDoCommit() }")
+        val commit = t.indexOf("sessao.commit(pi.intentSender)")
+        org.junit.Assert.assertTrue("apagar antes do commit", apaga in 0 until commit)
+        org.junit.Assert.assertTrue("partes apagam a pasta inteira", "apagarAntesDoCommit = { pasta.deleteRecursively() }" in t)
+    }
+}

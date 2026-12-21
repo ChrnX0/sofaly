@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Motivos de erro em frase simples para a TV (09/12/2026). -->
+<resources>
+    <string name="em_chave_api">Το κλειδί API έχει μόνο γράμματα και αριθμούς (16 έως 64)</string>
+    <string name="em_falta_login">Λείπει το όνομα χρήστη ή ο κωδικός</string>
+    <string name="em_max_reservas">Το πολύ 3 εφεδρικοί διακομιστές</string>
+    <string name="em_link_http">Ο σύνδεσμος πρέπει να αρχίζει με http:// ή https://</string>
+    <string name="em_servidor_invalido">Αυτή η διεύθυνση διακομιστή δεν είναι έγκυρη</string>
+    <string name="em_conta_sumiu">Αυτός ο λογαριασμός δεν υπάρχει πια</string>
+    <string name="em_mesmo_endereco">Αυτή είναι ήδη η τρέχουσα διεύθυνση</string>
+    <string name="em_aceite_termos">Αποδεχτείτε τους όρους των λιστών στην τηλεόραση πριν προσθέσετε</string>
+    <string name="em_limite_contas">Έχετε ήδη 8 λογαριασμούς. Διαγράψτε πρώτα έναν</string>
+    <string name="em_cidade_invalida">Πληκτρολογήστε ένα έγκυρο όνομα πόλης</string>
+    <string name="em_cidade_nao_achada">Η πόλη δεν βρέθηκε</string>
+    <string name="em_cep_invalido">Μη έγκυρο CEP: έχει 8 ψηφία</string>
+    <string name="em_numero_invalido">Αυτός ο αριθμός δεν είναι έγκυρος</string>
+    <string name="em_cep_nao_achado">Το CEP δεν βρέθηκε (ή δεν υπάρχει internet)</string>
+    <string name="em_endereco_nao_achado">Η διεύθυνση δεν βρέθηκε στον χάρτη</string>
+    <string name="pn_adb_ocupado">Η σύνδεση είναι κατειλημμένη. Δοκιμάστε ξανά</string>
+    <string name="tn_login">Αποτυχία σύνδεσης στο Tailscale. Ελέγξτε το internet και δοκιμάστε ξανά</string>
+    <string name="tn_funnel">Ενεργοποιήστε το HTTPS και το Funnel στην κονσόλα του Tailscale και δοκιμάστε ξανά</string>
+    <string name="tn_generico">Η απομακρυσμένη πρόσβαση δεν ξεκίνησε. Δοκιμάστε ξανά σε λίγο</string>
+</resources>

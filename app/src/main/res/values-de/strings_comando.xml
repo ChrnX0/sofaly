@@ -20,7 +20,7 @@
     <string name="cc_tela_previsao">die Vorhersage</string>
     <string name="cc_tela_agenda">den Kalender</string>
     <string name="cc_tela_despertador">die Wecker</string>
-    <string name="cc_tela_configuracoes">die Launcher-Einstellungen</string>
+    <string name="cc_tela_configuracoes">die Sofaly-Einstellungen</string>
     <string name="cc_tela_inicio">den Startbildschirm</string>
     <string name="cc_confirme_na_tv">%1$s: mit OK am Fernseher bestätigen</string>
     <string name="cc_nao_fiz">%1$s: nicht ausgeführt (%2$s)</string>

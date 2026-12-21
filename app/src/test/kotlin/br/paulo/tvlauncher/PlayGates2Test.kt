@@ -70,7 +70,7 @@ class PlayGates2Test {
     }
 
     @Test fun catalogoVazioNaPlayNaoMandaAdicionarLista() {
-        val f = fonte("ColunaCategorias.kt")
+        val f = fonte("CatalogEmptyState.kt")
         val corpo = f.substringAfter("fun vazioDoCatalogo(").substringBefore("\n}")
         val gate = corpo.indexOf("if (!PlayPolicy.allowed(PlayPolicy.Power.LIVE_TV_LISTS, BuildConfig.PLAY))")
         assertTrue(gate >= 0)
@@ -108,9 +108,9 @@ class PlayGates2Test {
     @Test fun parentalSoEscolheCanaisComContasDeTv() {
         val f = fonte("ConfigParentalTab.kt")
         assertTrue(f.contains("val temCanais = PlayPolicy.allowed(PlayPolicy.Power.LIVE_TV_LISTS, BuildConfig.PLAY)"))
-        assertTrue(f.contains("if (temCanais) c.addView(linha(getString(R.string.cl_escolher_bloqueados)"))
+        assertTrue(f.contains("if (temCanais) c.addView(linhaCelular(getString(R.string.cl_escolher_bloqueados)"))
         assertTrue(f.contains("if (temCanais && !r.vazio)"))
-        assertTrue(f.contains("if (temCanais) c.addView(linha(getString(R.string.cfg_infantil_escolher)"))
+        assertTrue(f.contains("if (temCanais) c.addView(linhaCelular(getString(R.string.cfg_infantil_escolher)"))
     }
 
     // ---------------------------------------------------------------- 5. ajuda: sem o assunto "tv" na Play
@@ -201,6 +201,6 @@ class PlayGates2Test {
         val recongelar = home.substringAfter("fun MainActivity.recongelarPendentes()").substringBefore("\n}")
         assertTrue(recongelar.indexOf("if (!podeCongelar())") in 0 until recongelar.indexOf("PainelApps.ocultar("))
         assertTrue(fonte("HomeCrossApps.kt").contains("OnDemandTv.available() && OnDemandTv.eligible(this, pacote) -> opcoes += Opcao(getString(R.string.home_sob_demanda))"))
-        assertTrue(fonte("JogosActivity.kt").contains("!OnDemandTv.available() || !OnDemandTv.eligible("))
+        assertTrue(fonte("JogosActions.kt").contains("!OnDemandTv.available() || !OnDemandTv.eligible("))
     }
 }

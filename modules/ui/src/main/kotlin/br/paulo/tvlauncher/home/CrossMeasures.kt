@@ -3,14 +3,13 @@ package br.paulo.tvlauncher.home
 import br.paulo.tvlauncher.Estilo
 
 /**
- * As medidas da cruz (posições, tamanhos, fontes, transparência dos vizinhos, mola e cores) para as telas que desenham
- * uma cruz fora da HOME: Ouvir (CruzOuvir), a coluna de ajustes (CrossColumn), Todos os apps, Alarmes e o player de
- * podcast (refatoração G, 02/12/2026). São as mesmas do companion da HomeCruz, que fica no :app; o CrossMeasuresTest
- * (testes do :app) confere por reflexão, em todo ritmo e com e sem alto contraste, que os dois lados têm os mesmos
- * nomes e os mesmos valores: mudar, criar ou apagar uma medida de um lado só reprova o teste.
+ * As medidas da cruz (posições, tamanhos, fontes, transparência dos vizinhos, mola e cores): o lugar único para refinar,
+ * para a HOME (HomeCruz) e para as telas que desenham uma cruz fora dela: Ouvir (CruzOuvir), a coluna de ajustes
+ * (CrossColumn), Todos os apps, Alarmes e o player de podcast. Até 14/12/2026 o companion da HomeCruz tinha uma cópia
+ * igual (de quando a HomeCruz ficava no :app); o CrossMeasuresTest agora garante que a cópia não volta.
  */
 object CrossMeasures {
-    // ---- posições (dp) e tamanhos: as mesmas da HomeCruz (refinar lá e aqui juntos; o CrossMeasuresTest confere)
+    // ---- posições (dp) e tamanhos
     val LINHA get() = CrossRhythm.atual.linha          // centro vertical da linha de categorias (onde a coluna cruza)
     val COLUNA get() = CrossRhythm.atual.coluna         // centro horizontal da coluna (onde a linha cruza)
     val ICONE_L get() = CrossRhythm.atual.iconeL         // ícone do item escolhido (o grande da cruz)

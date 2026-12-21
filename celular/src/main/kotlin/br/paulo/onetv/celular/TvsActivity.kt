@@ -23,7 +23,8 @@ import java.net.Inet4Address
 
 /**
  * Tela inicial do app: as TVs salvas (toque abre o painel), as achadas na rede (mDNS) e "Ler o QR da TV".
- * Também recebe o "Compartilhar" do Android: com uma TV só, manda direto; com várias, pergunta qual.
+ * Também recebe o "Compartilhar" do Android: vai direto para a única TV ou para a última usada ([FirstRun.shareTarget]);
+ * sem nenhuma das duas, pergunta qual. Sem TV salva, abre a câmera do QR sozinha ([FirstRun.openCamera]).
  */
 class TvsActivity : Activity() {
     companion object {
@@ -33,10 +34,23 @@ class TvsActivity : Activity() {
         private const val TIPO_MDNS = "_tvlauncher._tcp."
         /** O "Compartilhar" que abriu esta tela já foi usado (a tela recriada não manda de novo). */
         private const val USOU_COMPARTILHADO = "usou_compartilhado"
+        /** A [EnviarActivity] devolve o "Compartilhar" com isto quando a pessoa toca "Mandar para outra TV": mostra a lista. */
+        const val EXTRA_ESCOLHER = "escolher_tv"
+        /** A pessoa já negou a câmera uma vez: a 1ª abertura não abre mais o leitor sozinha (o botão fica). */
+        private const val NEGOU_CAMERA = "negou_camera"
+        /**
+         * Resultado do "Juntar TVs" que terminou sem tela na frente (girou, saiu da tela): a Activity nova mostra no onResume.
+         * Antes o aviso era descartado e a pessoa nunca soube se as TVs foram ligadas (caça 09/12/2026).
+         */
+        @Volatile private var avisoPendente: String? = null
+        @Volatile private var ativa: TvsActivity? = null
+        /** Só para teste: o aviso guardado vive no processo e passaria de um teste para o outro. */
+        internal fun esquecerAvisoPendente() { avisoPendente = null; ativa = null }
     }
 
     private val ui = Handler(Looper.getMainLooper())
     private lateinit var lista: LinearLayout
+    private lateinit var titulo: android.widget.TextView
     private val achadas = linkedMapOf<String, Pair<String, String>>()   // ip -> (nome anunciado, id; "" = TV sem id)
     /** Nome do serviço mDNS -> ip em que o achamos: para tirar da lista a TV que saiu da rede ou mudou de IP (09/12/2026). */
     private val ipDoServico = HashMap<String, String>()
@@ -51,7 +65,6 @@ class TvsActivity : Activity() {
         Visual.atualizar(this)
         window.statusBarColor = Visual.FUNDO
         // Ícones escuros na barra de cima quando o fundo é claro (senão somem).
-        if (Visual.claro) window.decorView.systemUiVisibility = android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
         window.navigationBarColor = Visual.FUNDO
         // Recriada (girou, tema, processo voltou) depois de usar o "Compartilhar": a Intent ainda é o ACTION_SEND e armava
         // o mesmo envio de novo (caça 02/12/2026). O estado salvo diz se ele já foi.
@@ -61,22 +74,81 @@ class TvsActivity : Activity() {
             orientation = LinearLayout.VERTICAL; setBackgroundColor(Visual.FUNDO)
             setPadding(dp(20), dp(28), dp(20), dp(20))
         }
-        raiz.addView(Visual.texto(this, getString(if (compartilhado != null) R.string.cel_mandar_para else R.string.cel_titulo), 26f, negrito = true))
+        titulo = Visual.texto(this, getString(if (compartilhado != null) R.string.cel_mandar_para else R.string.cel_titulo), 26f, negrito = true, cabecalho = true)
+        raiz.addView(titulo)
         lista = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         raiz.addView(ScrollView(this).apply { addView(lista) }, LinearLayout.LayoutParams(-1, 0, 1f).apply { topMargin = dp(16) })
         raiz.addView(Visual.botao(this, getString(R.string.cel_ler_qr)) { lerQr() }, LinearLayout.LayoutParams(-1, -2))
         setContentView(raiz)
-        // Uma TV só e veio um "compartilhar": vai direto, sem perguntar.
+        // QR lido pela câmera comum do celular (caça 15/12/2026): o link do QR abre aqui, não no navegador que ficava "carregando".
+        if (savedInstanceState == null && intent?.action == Intent.ACTION_VIEW) { linkDoQr(intent); return }
+        // Veio um "compartilhar": vai direto para a única TV ou para a última usada, sem perguntar (proposta C, vieses
+        // 15/12/2026). "Mandar para outra TV" na tela de envio volta aqui com EXTRA_ESCOLHER e mostra a lista.
         val salvas = Tvs.lista(this)
-        if (compartilhado != null && salvas.size == 1) { abrir(salvas[0]); finish(); return }
+        if (compartilhado != null) destinoDoCompartilhar(salvas, intent)?.let { abrir(it); finish(); return }
+        // Sem TV nenhuma, o único passo útil é ler o QR da TV: aberto pelo ícone, a câmera abre sozinha (proposta C). Não
+        // ao girar e nunca depois de a pessoa negar a câmera (o botão "Ler o QR" continua embaixo).
+        if (FirstRun.openCamera(salvas.isEmpty(), savedInstanceState != null, peloIcone = intent?.action == Intent.ACTION_MAIN,
+                negouCamera = prefsPrimeiroUso().getBoolean(NEGOU_CAMERA, false))) { lerQr(); return }
+        // Viés #22 (estudo de vieses 10/12/2026): com uma TV só, aberto pelo ícone, o uso mais comum é o controle; a lista
+        // no meio era um toque sempre igual. Vai direto, e a lista fica atrás (voltar) para juntar outra TV ou ler um QR.
+        // Só na 1ª abertura: girar ou voltar do controle não repete (savedInstanceState / onResume não chamam isto).
+        if (savedInstanceState == null && compartilhado == null && intent?.action == Intent.ACTION_MAIN
+            && salvas.size == 1 && ApiTv.podeUsar(salvas[0])) abrir(salvas[0])
     }
 
-    override fun onResume() { super.onResume(); desenhar(); procurar() }
+    /**
+     * "Compartilhar" com o app já aberto na lista (singleTop): o Android entrega a Intent aqui, não no onCreate. Sem isto
+     * o compartilhamento era descartado e a pessoa via só a lista, sem nada ter ido para a TV (caça 10/12/2026).
+     */
+    override fun onNewIntent(nova: Intent) {
+        super.onNewIntent(nova)
+        setIntent(nova)
+        if (nova.action == Intent.ACTION_VIEW) { linkDoQr(nova); return }
+        if (nova.action != Intent.ACTION_SEND && nova.action != Intent.ACTION_SEND_MULTIPLE) return
+        compartilhado = nova
+        titulo.setText(R.string.cel_mandar_para)
+        destinoDoCompartilhar(Tvs.lista(this), nova)?.let { abrir(it); finish() }
+    }
+
+    /** A TV que recebe o "Compartilhar" sem perguntar ([FirstRun.shareTarget]); null = mostrar a lista. */
+    private fun destinoDoCompartilhar(salvas: List<Pareamento.Tv>, i: Intent?): Pareamento.Tv? =
+        FirstRun.shareTarget(salvas, ApiTv.ultima(this)?.let { Pareamento.chave(it) }, i?.getBooleanExtra(EXTRA_ESCOLHER, false) == true)
+
+    private fun prefsPrimeiroUso() = getSharedPreferences("primeiro_uso", MODE_PRIVATE)
+
+    /**
+     * Link `http://<ip>:8080/#qr=...` aberto pela câmera comum. Pergunta antes (um link de página não pode parear sozinho) e,
+     * se não for um link de TV, fica na lista (sem o atalho do controle, que só vale para o ícone).
+     */
+    private fun linkDoQr(i: Intent) {
+        val texto = i.dataString
+        val lido = Pareamento.ler(texto)
+        if (lido == null) { intent = Intent(this, TvsActivity::class.java); return }
+        AlertDialog.Builder(this).setMessage(getString(R.string.cel_qr_link_pergunta, lido.ip))
+            .setPositiveButton(android.R.string.ok) { _, _ -> tratarQr(texto) }
+            .setNegativeButton(android.R.string.cancel, null).mostrar()
+    }
+
+    /** Diálogos abertos: dispensados no onDestroy, senão a recriação (girar) vaza a janela. */
+    private val abertos = mutableListOf<AlertDialog>()
+    private var naFrente = false
+    private fun AlertDialog.Builder.mostrar(): AlertDialog = show().also { abertos += it }
+
+    override fun onResume() {
+        super.onResume(); naFrente = true; ativa = this; desenhar(); procurar()
+        avisoPendente?.let { avisoPendente = null; avisar(it) }
+    }
+    override fun onDestroy() {
+        abertos.forEach { runCatching { it.dismiss() } }; abertos.clear()
+        if (ativa === this) ativa = null
+        super.onDestroy()
+    }
     override fun onSaveInstanceState(estado: Bundle) {
         super.onSaveInstanceState(estado)
         estado.putBoolean(USOU_COMPARTILHADO, compartilhado == null)
     }
-    override fun onPause() { parar(); super.onPause() }
+    override fun onPause() { naFrente = false; parar(); super.onPause() }
 
     private fun dp(v: Int) = Visual.dp(this, v)
 
@@ -87,10 +159,24 @@ class TvsActivity : Activity() {
         // Várias casas (degrau 3): com mais de uma casa, as TVs aparecem agrupadas, com o nome da casa em cima.
         val grupos = Pareamento.porCasa(salvas)
         for ((casa, tvs) in grupos) {
-            if (grupos.size > 1) lista.addView(Visual.texto(this, nomeDaCasa(casa), 15f, Visual.TEXTO_2).apply { setPadding(0, dp(10), 0, dp(6)) })
+            if (grupos.size > 1) lista.addView(Visual.texto(this, nomeDaCasa(casa), 15f, Visual.TEXTO_2, cabecalho = true).apply { setPadding(0, dp(10), 0, dp(6)) })
+            // Uma TV só: o IP é texto técnico e não distingue nada, então o cartão diz o estado em palavras (o IP fica ao segurar,
+            // em "Esquecer"). Com várias, o IP é o que separa duas TVs de mesmo nome e continua à vista.
+            val umaSo = salvas.size == 1
             for (tv in tvs) lista.addView(linha(tv.nome.ifEmpty { tv.ip },
-                getString(if (tv.fp.isNotEmpty()) R.string.cel_pareada_segura else R.string.cel_pareada_http, tv.ip),
+                if (umaSo) getString(if (tv.fp.isNotEmpty()) R.string.cel_pareada_segura_curta else R.string.cel_pareada_http_curta)
+                else getString(if (tv.fp.isNotEmpty()) R.string.cel_pareada_segura else R.string.cel_pareada_http, tv.ip),
                 { abrir(tv) }, { esquecer(tv) }))
+        }
+        // Atalhos com uma TV só (o espaço vazio da lista): apps e painel completo a um toque, sem passar pelo controle.
+        if (salvas.size == 1 && ApiTv.podeUsar(salvas[0]) && compartilhado == null) {
+            val tv = salvas[0]; val chave = Pareamento.chave(tv)
+            lista.addView(Visual.botao(this, getString(R.string.cel_ctrl_apps), primario = false) {
+                startActivity(Intent(this, AppsActivity::class.java).putExtra(AppsActivity.EXTRA_CHAVE, chave))
+            }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(6); bottomMargin = dp(10) })
+            lista.addView(Visual.botao(this, getString(R.string.cel_painel_completo), primario = false) {
+                startActivity(Intent(this, PainelActivity::class.java).putExtra(PainelActivity.EXTRA_IP, tv.ip).putExtra(PainelActivity.EXTRA_CHAVE, chave))
+            }, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(10) })
         }
         if (buscaFalhou) {
             lista.addView(Visual.texto(this, getString(R.string.cel_busca_falhou), 15f, Visual.TEXTO_2).apply { setPadding(0, dp(12), 0, dp(8)) })
@@ -107,14 +193,14 @@ class TvsActivity : Activity() {
         // Pelo id anunciado, não só pelo IP: o IP de casa se repete entre casas (caça 02/12/2026, Pareamento.jaSalva).
         val novas = achadas.filter { (ip, a) -> !Pareamento.jaSalva(salvas, ip, a.second) }
         if (novas.isNotEmpty()) {
-            lista.addView(Visual.texto(this, getString(R.string.cel_na_rede), 15f, Visual.TEXTO_2).apply { setPadding(0, dp(18), 0, dp(6)) })
+            lista.addView(Visual.texto(this, getString(R.string.cel_na_rede), 15f, Visual.TEXTO_2, cabecalho = true).apply { setPadding(0, dp(18), 0, dp(6)) })
             for ((ip, a) in novas) lista.addView(linha(a.first, getString(R.string.cel_achada, ip), {
                 val nome = a.first
                 // Achada sem parear: abre o painel por http (entra com o PIN). Para o https fixado, ler o QR.
                 AlertDialog.Builder(this).setTitle(nome).setMessage(R.string.cel_achada_explica)
                     .setPositiveButton(R.string.cel_ler_qr) { _, _ -> lerQr() }
                     .setNegativeButton(R.string.cel_abrir_pin) { _, _ -> abrir(Pareamento.Tv(nome, ip)) }
-                    .show()
+                    .mostrar()
             }, null))
         }
     }
@@ -122,13 +208,38 @@ class TvsActivity : Activity() {
     private fun linha(titulo: String, detalhe: String, toque: () -> Unit, segurar: (() -> Unit)?) = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL; background = Visual.cartao(context)
         setPadding(dp(18), dp(14), dp(18), dp(14))
-        addView(Visual.texto(context, titulo, 19f, negrito = true))
+        // Seta no fim do nome: sem ela o cartão parecia só texto; com ela diz que dá para tocar. Decorativa (o leitor já anuncia
+        // "botão"). Fica como "drawable" do próprio título para o nome continuar filho direto do cartão.
+        addView(Visual.texto(context, titulo, 19f, negrito = true).apply {
+            val seta = Seta(Visual.TEXTO_2, dp(10), dp(2))
+            compoundDrawablePadding = dp(12)
+            setCompoundDrawablesRelativeWithIntrinsicBounds(null, null, seta, null)
+        })
         addView(Visual.texto(context, detalhe, 15f, Visual.TEXTO_2))   // auditoria 27/11: 14 era a única letra abaixo de 15
         isClickable = true; isFocusable = true
         setOnClickListener { toque() }
         if (segurar != null) setOnLongClickListener { segurar(); true }
         Visual.comoBotao(this, if (segurar != null) getString(R.string.cel_esquecer) else null)
         layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(10) }
+    }
+
+    /** Seta "›" desenhada (sem imagem): vira "‹" sozinha em idioma da direita para a esquerda (setLayoutDirection do Android espelha o drawable). */
+    private class Seta(cor: Int, private val lado: Int, espessura: Int) : android.graphics.drawable.Drawable() {
+        private val tinta = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+            color = cor; style = android.graphics.Paint.Style.STROKE; strokeWidth = espessura.toFloat()
+            strokeCap = android.graphics.Paint.Cap.ROUND; strokeJoin = android.graphics.Paint.Join.ROUND
+        }
+        override fun getIntrinsicWidth() = lado
+        override fun getIntrinsicHeight() = lado * 2
+        override fun isAutoMirrored() = true
+        override fun draw(c: android.graphics.Canvas) {
+            val r = bounds; val x = r.left.toFloat(); val y = r.exactCenterY()
+            val p = android.graphics.Path().apply { moveTo(x, y - lado); lineTo(x + lado, y); lineTo(x, y + lado) }
+            c.drawPath(p, tinta)
+        }
+        override fun setAlpha(a: Int) { tinta.alpha = a }
+        override fun setColorFilter(f: android.graphics.ColorFilter?) { tinta.colorFilter = f }
+        @Deprecated("Drawable") override fun getOpacity() = android.graphics.PixelFormat.TRANSLUCENT
     }
 
     /** Escolhe 2 TVs e manda a cada uma a chave da outra (cifrado, pelo api.sofaly.tv). */
@@ -145,25 +256,40 @@ class TvsActivity : Activity() {
                 val app = applicationContext
                 Thread {
                     val ra = RelayCelular.tv(app, a); val rb = RelayCelular.tv(app, b)
-                    val m = if (ra != null && rb != null) RelayCelular.apresentar(ra, nomeA, rb, nomeB, System.currentTimeMillis()) else null
-                    val ok = m != null && RelayCelular.enviar(app, a, m.first) && RelayCelular.enviar(app, b, m.second)
-                    runOnUiThread {
-                        if (!isDestroyed) avisar(getString(if (ok) R.string.cel_juntar_pronto else R.string.cel_juntar_falhou, nomeA, nomeB))
+                    // Caça 10/12/2026: uma exceção aqui (cifrar, Keystore) matava o app em vez de mostrar "falhou".
+                    val ok = runCatching {
+                        val m = if (ra != null && rb != null) RelayCelular.apresentar(ra, nomeA, rb, nomeB, System.currentTimeMillis()) else null
+                        m != null && RelayCelular.enviar(app, a, m.first) && RelayCelular.enviar(app, b, m.second)
+                    }.getOrDefault(false)
+                    val texto = app.getString(if (ok) R.string.cel_juntar_pronto else R.string.cel_juntar_falhou, nomeA, nomeB)
+                    ui.post {
+                        // A tela que pediu pode ter sido recriada: quem está na frente agora mostra; sem tela, fica para o próximo onResume.
+                        val alvo = ativa
+                        if (alvo != null && alvo.naFrente && !alvo.isDestroyed) alvo.avisar(texto) else avisoPendente = texto
                     }
                 }.start()
             }
-            .setNegativeButton(android.R.string.cancel, null).show()
+            .setNegativeButton(android.R.string.cancel, null).mostrar()
     }
 
-    private fun avisar(t: String) = AlertDialog.Builder(this).setMessage(t).setPositiveButton(android.R.string.ok, null).show()
+    private fun avisar(t: String) = AlertDialog.Builder(this).setMessage(t).setPositiveButton(android.R.string.ok, null).mostrar()
 
     private fun esquecer(tv: Pareamento.Tv) {
-        AlertDialog.Builder(this).setTitle(tv.nome.ifEmpty { tv.ip }).setMessage(R.string.cel_esquecer_explica)
+        AlertDialog.Builder(this).setTitle(tv.nome.ifEmpty { tv.ip }).setMessage(getString(R.string.cel_esquecer_explica) + "\n\n" + tv.ip)
             .setPositiveButton(R.string.cel_esquecer) { _, _ -> Tvs.esquecer(this, tv); desenhar() }
-            .setNegativeButton(android.R.string.cancel, null).show()
+            .setNegativeButton(android.R.string.cancel, null).mostrar()
     }
 
-    private fun abrir(tv: Pareamento.Tv, lido: Pareamento.Lido? = null) {
+    private fun abrir(tv: Pareamento.Tv, lido: Pareamento.Lido? = null, peloApp: Boolean = true) {
+        // Viés 11/12/2026: o primeiro QR levava ao painel de ajustes, e o controle só aparecia voltando e tocando na TV.
+        // Agora o app entra com o código e abre o controle; se a TV recusar ou não responder, o painel tenta como antes.
+        if (peloApp && lido != null && compartilhado == null && Pareamento.controleAposQr(lido) && ApiTv.podeUsar(tv)) {
+            ApiTv.emSegundoPlano {
+                val entrou = ApiTv.entrarPeloQr(tv, lido.codigo)
+                runOnUiThread { if (!isDestroyed) { if (entrou) abrir(tv) else abrir(tv, lido, peloApp = false) } }
+            }
+            return
+        }
         // Ideia 14 (estudo global 20/11): TV pareada pelo QR e nada vindo do "Compartilhar" = o controle nativo. O painel
         // completo continua a 1 toque no canto do controle (e abre sozinho quando for preciso entrar com o PIN).
         if (lido == null && compartilhado == null && ApiTv.podeUsar(tv)) {
@@ -218,6 +344,7 @@ class TvsActivity : Activity() {
         // Vazio = a pergunta foi fechada sem resposta (tocou fora): não insiste.
         if (pedido != PEDIDO_CAMERA || resultados.isEmpty()) return
         if (resultados[0] == PackageManager.PERMISSION_GRANTED) { abrirLeitor(); return }
+        prefsPrimeiroUso().edit().putBoolean(NEGOU_CAMERA, true).apply()
         // Depois de "Não permitir" duas vezes o Android não pergunta mais: só os ajustes do app liberam.
         val deVez = !shouldShowRequestPermissionRationale(Manifest.permission.CAMERA)
         val d = AlertDialog.Builder(this).setNegativeButton(android.R.string.cancel, null)
@@ -226,7 +353,7 @@ class TvsActivity : Activity() {
                 startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
             }
         } else d.setMessage(R.string.cel_camera_negada).setPositiveButton(R.string.cel_enviar_de_novo) { _, _ -> lerQr() }
-        d.show()
+        d.mostrar()
     }
 
     private fun abrirLeitor() {
@@ -240,9 +367,14 @@ class TvsActivity : Activity() {
     override fun onActivityResult(pedido: Int, resultado: Int, dados: Intent?) {
         super.onActivityResult(pedido, resultado, dados)
         if (pedido != PEDIDO_QR || resultado != RESULT_OK) return
-        val lido = Pareamento.ler(dados?.getStringExtra(Intents.Scan.RESULT))
+        tratarQr(dados?.getStringExtra(Intents.Scan.RESULT))
+    }
+
+    /** O texto do QR da TV (lido pelo leitor do app ou vindo do link aberto pela câmera comum): guarda a TV e abre o controle. */
+    private fun tratarQr(texto: String?) {
+        val lido = Pareamento.ler(texto)
         if (lido == null) {
-            AlertDialog.Builder(this).setMessage(R.string.cel_qr_invalido).setPositiveButton(android.R.string.ok, null).show()
+            AlertDialog.Builder(this).setMessage(R.string.cel_qr_invalido).setPositiveButton(android.R.string.ok, null).mostrar()
             return
         }
         val salvas = Tvs.lista(this)
@@ -291,19 +423,20 @@ class TvsActivity : Activity() {
                     // cria duas casas com o mesmo título na lista).
                     aoEscolher(Pareamento.casaDigitada(campo.text.toString(), casas, getString(R.string.cel_casa_padrao)))
                 }
-                .setNegativeButton(android.R.string.cancel, null).show()
-        }.setNegativeButton(android.R.string.cancel, null).show()
+                .setNegativeButton(android.R.string.cancel, null).mostrar()
+        }.setNegativeButton(android.R.string.cancel, null).mostrar()
     }
 
     /** Sem a busca na rede: o endereço da TV digitado à mão (só de rede doméstica) abre o painel com o PIN, como a TV achada. */
     private fun digitarIp() {
-        val campo = android.widget.EditText(this).apply { hint = "192.168.1.20"; isSingleLine = true; inputType = android.text.InputType.TYPE_CLASS_PHONE }
+        // O hint é só um exemplo de endereço: sem nome o leitor de tela lia "192.168.1.20" como se fosse o rótulo do campo.
+        val campo = android.widget.EditText(this).apply { hint = "192.168.1.20"; contentDescription = getString(R.string.cel_digitar_ip); isSingleLine = true; inputType = android.text.InputType.TYPE_CLASS_PHONE }
         AlertDialog.Builder(this).setTitle(R.string.cel_digitar_ip).setView(campo)
             .setPositiveButton(R.string.cel_abrir_pin) { _, _ ->
                 val ip = campo.text.toString().trim()
                 if (!Pareamento.privado(ip)) { avisar(getString(R.string.cel_ip_invalido)); return@setPositiveButton }
                 abrir(Pareamento.Tv("TV", ip))
-            }.setNegativeButton(android.R.string.cancel, null).show()
+            }.setNegativeButton(android.R.string.cancel, null).mostrar()
     }
 
     // ---------------------------------------------------------------- mDNS
@@ -383,7 +516,7 @@ class TvsActivity : Activity() {
     private fun parar() {
         val b = busca ?: return
         busca = null
-        try { nsd?.stopServiceDiscovery(b) } catch (_: Exception) {}
+        try { nsd?.stopServiceDiscovery(b) } catch (_: Exception) {} // limpeza: se a busca já parou, não há o que fazer
     }
 }
 

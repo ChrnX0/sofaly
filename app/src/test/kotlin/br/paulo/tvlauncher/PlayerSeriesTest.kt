@@ -6,6 +6,11 @@ import br.paulo.tvlauncher.player.Posicao
 import br.paulo.tvlauncher.player.ProgressoSerie
 import br.paulo.tvlauncher.player.Serie
 import br.paulo.tvlauncher.player.Series
+import br.paulo.tvlauncher.player.registrarUltimo
+import br.paulo.tvlauncher.player.seriesDeJson
+import br.paulo.tvlauncher.player.seriesParaJson
+import br.paulo.tvlauncher.player.ultimosDeJson
+import br.paulo.tvlauncher.player.ultimosParaJson
 import br.paulo.tvlauncher.player.UltimoEpisodio
 import br.paulo.tvlauncher.player.Vod
 import br.paulo.tvlauncher.player.Xtream
@@ -21,6 +26,11 @@ class PlayerSeriesTest {
     private val ficha = Series.lerFicha("""{"info":{"plot":"Sinopse","genre":"Drama"},
         "episodes":{"2":[{"id":"21","episode_num":1,"title":"Volta","container_extension":"mkv","info":{"duration_secs":2700}}],
                     "1":[{"id":"12","episode_num":2,"title":"Dois"},{"id":"11","episode_num":1,"title":"Um","season":1},{"title":"sem id"}]}}""")!!
+
+    @Test fun duracaoZeradaDoEpisodioUsaOTexto() {
+        val f = Series.lerFicha("""{"info":{},"episodes":{"1":[{"id":"1","episode_num":1,"title":"A","info":{"duration_secs":0,"duration":"00:42:00"}}]}}""")!!
+        assertEquals(42, f.temporadas.getValue(1)[0].duracaoMin)
+    }
 
     @Test fun leCatalogo() {
         val s = Series.lerSeries("""[{"series_id":5,"name":"A Série (2021)","cover":"http://img.invalid/c.jpg","rating":"8","category_id":"1","last_modified":"1700000000"},

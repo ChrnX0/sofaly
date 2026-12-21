@@ -67,7 +67,7 @@
     <string name="cf_apertar">按下 %1$s</string>
     <string name="cf_digitar">输入文字</string>
     <string name="cf_abrir">打开 %1$s</string>
-    <string name="cf_instalar_de">从 %1$s 安装 APK</string>
+    <string name="cf_instalar_de">从%1$s安装应用</string>
     <string name="cf_desinstalar">卸载 %1$s</string>
     <string name="cf_atualizar">立即更新 Sofaly</string>
     <string name="cf_aviso">屏幕通知：%1$s</string>
@@ -168,7 +168,8 @@
     <string name="qr_pronto">完成</string>
     <string name="qr_entrou">手机已登录面板。</string>
     <string name="qr_venceu">代码已过期（有效期 2 分钟）。\n按“%1$s”显示新代码。</string>
-    <string name="qr_instrucoes">用手机摄像头扫描旁边的代码。手机会打开面板并登录，无需 PIN。\n\n手机必须连接家庭 Wi-Fi。代码只能使用一次，剩余 %1$s。\n安装、卸载和恢复备份仍需要 PIN。</string>
+    <string name="qr_instrucoes">手机必须连接家庭 Wi-Fi。用手机摄像头扫描旁边的代码。手机会打开面板并登录，无需 PIN。\n\n代码只能使用一次，剩余 %1$s。\n安装、卸载和恢复备份仍需要 PIN。</string>
+    <string name="qr_destino">手机会直接打开：“%1$s”。</string>
     <string name="cc_dica_conta">在手机上点按“使用 Google 账号登录”，并使用 %1$s（此电视的账号）。</string>
     <string name="cc_pin">首先，设置 PIN</string>
     <string name="cc_pin_det">请在 设置 › 家居和远程访问 › 远程访问 › 浏览器面板 中设置 PIN。\n当 Claude 请求登录电视时，你需要输入它。</string>
@@ -219,14 +220,14 @@
     <string name="pn_procurando">正在查找配对界面…</string>
     <string name="pn_apagar">删除</string>
     <string name="pn_parear">配对</string>
-    <string name="pn_titulo">配对启动器（无需电脑）</string>
+    <string name="pn_titulo">配对Sofaly（无需电脑）</string>
     <string name="pn_nao_achei">尚未找到配对界面</string>
     <string name="pn_6">代码为 6 位数字</string>
     <string name="pn_pareado">已配对！正在检查 Shell…</string>
     <string name="pn_ok_titulo">配对成功 ✓</string>
-    <string name="pn_ok_texto">完成！启动器已连接到电视。正在连接它自己的 shell…</string>
-    <string name="pn_ok_shell">一切就绪：启动器自己的 shell 正在运行。</string>
-    <string name="pn_ok_lento">已配对。shell 尚未响应；启动器会自动继续尝试。</string>
+    <string name="pn_ok_texto">完成！Sofaly已连接到电视。正在连接它自己的 shell…</string>
+    <string name="pn_ok_shell">一切就绪：Sofaly自己的 shell 正在运行。</string>
+    <string name="pn_ok_lento">已配对。shell 尚未响应；Sofaly会自动继续尝试。</string>
     <string name="pn_codigo">代码：%1$s</string>
     <string name="pn_achada">已找到配对界面（端口 %1$d）。请输入代码：</string>
     <string name="pn_falhou">失败：%1$s</string>
@@ -290,4 +291,5 @@
     <string name="erro_gravacao">写入错误</string>
     <string name="erro_inesperado">意外错误</string>
     <string name="bn_parcial">副本已保存到电视；%1$s 失败（%2$s）</string>
+    <string name="tm_marcar_q">要设置 %1$s 的定时器吗？</string>
 </resources>

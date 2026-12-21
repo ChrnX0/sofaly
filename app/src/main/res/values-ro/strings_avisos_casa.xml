@@ -9,6 +9,6 @@
     <string name="casa_aviso_alarme">Alarmă declanșată</string>
     <string name="casa_aviso_alarme_det">Alarma casei s-a declanșat</string>
     <string name="casa_aviso_dlg_titulo">Alerte de securitate peste alte aplicații</string>
-    <string name="casa_aviso_dlg_corpo">Această alertă apare peste ce te uiți, chiar și peste un film, și redă un sunet. Funcționează doar cu serviciul de accesibilitate pornit și un senzor Home Assistant ales în panoul web. O poți opri de aici oricând.</string>
+    <string name="casa_aviso_dlg_corpo">Această alertă apare peste tot ce te uiți, chiar și peste un film, și redă un sunet. Are nevoie de serviciul de accesibilitate pornit și de un senzor Home Assistant ales în panoul web. Îl poți opri oricând de aici.</string>
     <string name="casa_aviso_dlg_ligar">Pornește</string>
 </resources>

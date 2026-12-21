@@ -6,9 +6,9 @@
     <!-- Ideia 43: QR that opens the right page of the web panel -->
     <string name="qrd_fotos">Ảnh trình bảo vệ màn hình từ điện thoại</string>
     <string name="qrd_fotos_det">Hiện một mã: điện thoại mở bảng điều khiển thẳng tới trang ảnh</string>
+    <string name="cfg_no_celular_det">Hiện một mã: điện thoại mở bảng điều khiển thẳng tới màn hình này</string>
     <string name="qrd_mural">Bảng gia đình từ điện thoại</string>
     <string name="qrd_mural_det">Danh sách mua sắm và ghi chú đã ghim</string>
-    <string name="qrd_cenas">Cảnh từ điện thoại</string>
     <string name="qrd_cenas_det">Tạo và thử cảnh trong bảng điều khiển web</string>
     <string name="qrd_casa">Home Assistant từ điện thoại</string>
     <string name="qrd_casa_det">Địa chỉ và token Home Assistant của bạn, trong bảng điều khiển web</string>
@@ -37,7 +37,7 @@
     <string name="cfg2_aba_avancado">Nâng cao</string>
     <string name="cfg2_aba_avancado_det">Mạng, công cụ, ứng dụng nhà sản xuất, quyền và shell. Hiếm khi cần.</string>
     <string name="cfg2_sec_visitas">Khách</string>
-    <string name="cfg2_sec_celular">Từ điện thoại</string>
+    <string name="cfg_no_celular">Cài trên điện thoại</string>
     <string name="cfg2_sec_ferramentas">Công cụ</string>
     <string name="cfg2_sec_ocultos_sistema">Ứng dụng hệ thống bị Sofaly ẩn</string>
     <string name="cfg2_apps_visita_det">Chọn ứng dụng nào biến mất khi chế độ khách bật</string>
@@ -99,7 +99,7 @@
     <string name="vq_texto">Quét bằng điện thoại để lưu lại hoặc gửi cho người dùng Sofaly khác.</string>
     <string name="vq_fechar">Đóng</string>
     <string name="pl_titulo">Gói dịch vụ</string>
-    <string name="pl_texto">Hiện tại mọi thứ đều miễn phí.</string>
+    <string name="pl_texto">Những gì miễn phí sẽ luôn miễn phí.</string>
     <string name="pl_basico">Basic</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
@@ -116,6 +116,4 @@
     <string name="cfg_sec_tema">Chủ đề và nền</string>
     <string name="cfg_sec_leitura">Đọc</string>
     <string name="cfg_sec_inicio">Màn hình chính</string>
-    <string name="cl_calibrar">Hiệu chỉnh hình ảnh</string>
-    <string name="cl_calibrar_det">Mẫu thử: xám, gần đen và gần trắng, viền, màu sắc và đường kẻ</string>
 </resources>

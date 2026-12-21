@@ -105,7 +105,7 @@ object PanelStream {
                     WsFrames.CLOSE -> { WsFrames.write(saida, WsFrames.CLOSE, ByteArray(0)); saida.flush(); return }
                 }
             }
-        } catch (_: IOException) {}
+        } catch (_: IOException) {} // o cliente do painel fechou a conexão; não há para quem avisar
     }
 }
 

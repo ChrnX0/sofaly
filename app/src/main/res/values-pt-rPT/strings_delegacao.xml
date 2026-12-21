@@ -2,7 +2,7 @@
 <!-- Delegar escopos do Device Owner (Play completa, 07/12/2026): DelegacaoDono. -->
 <resources>
     <string name="dd_titulo">Delegar âmbitos do Device Owner a uma app</string>
-    <string name="dd_titulo_det">Passa a uma app que escolher âmbitos de gestão de apps do Device Owner, pela delegação do próprio Android. Pede o PIN.</string>
+    <string name="dd_titulo_det">Dá a uma app que escolher parte dos poderes de proprietário desta TV para gerir apps, da forma que o próprio Android permite. Pede o PIN.</string>
     <string name="dd_sub">Toque numa app para delegar ou retirar os âmbitos dela.</string>
     <string name="dd_delegado">delegado</string>
     <string name="dd_livre">não delegado</string>

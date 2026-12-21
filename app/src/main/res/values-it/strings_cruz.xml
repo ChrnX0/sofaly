@@ -16,6 +16,14 @@
     <string name="cruz_jogo">Gioco</string>
     <string name="cruz_icones">Icone della schermata Home</string>
     <string name="cruz_icones_det">Disegno delle icone di categorie ed elementi</string>
+    <string name="cruz_cores">Colori delle icone</string>
+    <string name="cruz_cores_det">Ogni mondo con il suo colore, o un solo colore per tutto</string>
+    <string name="cruz_cores_sofaly">Colori di Sofaly</string>
+    <string name="cruz_cor_ambar">Ambra</string>
+    <string name="cruz_cor_turquesa">Turchese</string>
+    <string name="cruz_cor_violeta">Viola</string>
+    <string name="cruz_cor_verde">Verde</string>
+    <string name="cruz_cor_gelo">Ghiaccio</string>
     <string name="cruz_objeto">Oggetto</string>
     <string name="cruz_simbolo">Simbolo</string>
     <string name="cruz_duotom">Bicolore</string>

@@ -79,7 +79,7 @@
     <string name="cf_apertar">Trykk %1$s</string>
     <string name="cf_digitar">Skriv tekst</string>
     <string name="cf_abrir">Åpne %1$s</string>
-    <string name="cf_instalar_de">Installer APK fra %1$s</string>
+    <string name="cf_instalar_de">Installer app fra %1$s</string>
     <string name="cf_desinstalar">Avinstaller %1$s</string>
     <string name="cf_atualizar">Oppdater Sofaly nå</string>
     <string name="cf_aviso">Melding på skjermen: %1$s</string>
@@ -192,7 +192,8 @@
     <string name="qr_pronto">Ferdig</string>
     <string name="qr_entrou">Telefonen logget inn på panelet.</string>
     <string name="qr_venceu">Koden er utløpt (den varer 2 min).\nTrykk på \"%1$s\" for å vise en ny.</string>
-    <string name="qr_instrucoes">Rett telefonkameraet mot koden ved siden av. Telefonen åpner panelet og logger inn, uten PIN-kode.\n\nTelefonen må være på hjemmets Wi-Fi. Koden virker bare én gang, i %1$s til.\nInstallering, avinstallering og gjenoppretting av en sikkerhetskopi ber fortsatt om PIN-koden.</string>
+    <string name="qr_instrucoes">Telefonen må være på hjemmets Wi-Fi. Rett telefonkameraet mot koden ved siden av. Telefonen åpner panelet og logger inn, uten PIN-kode.\n\nKoden virker bare én gang, i %1$s til.\nInstallering, avinstallering og gjenoppretting av en sikkerhetskopi ber fortsatt om PIN-koden.</string>
+    <string name="qr_destino">Telefonen åpner direkte på: «%1$s».</string>
     <string name="cc_dica_conta">På telefonen, trykk \"Logg på med Google\" og bruk %1$s (denne TV-ens konto).</string>
     <string name="cc_pin">Først en PIN-kode</string>
     <string name="cc_pin_det">Angi PIN-koden i Innstillinger › Hjem og fjerntilgang › Fjerntilgang › Nettleserpanel.\nDet er den du skriver når Claude ber om å logge inn på TV-en.</string>
@@ -247,14 +248,14 @@
     <string name="pn_procurando">ser etter paringsskjermen…</string>
     <string name="pn_apagar">Slett</string>
     <string name="pn_parear">Par</string>
-    <string name="pn_titulo">Par launcheren (uten PC)</string>
+    <string name="pn_titulo">Par Sofaly (uten PC)</string>
     <string name="pn_nao_achei">har ikke funnet paringsskjermen ennå</string>
     <string name="pn_6">koden har 6 sifre</string>
     <string name="pn_pareado">paret! sjekker skallet…</string>
     <string name="pn_ok_titulo">Paret ✓</string>
-    <string name="pn_ok_texto">Ferdig! Launcheren er nå koblet til TV-en. Kobler til sitt eget skall…</string>
-    <string name="pn_ok_shell">Alt klart: launcherens eget skall virker.</string>
-    <string name="pn_ok_lento">Paret. Skallet har ikke svart ennå; launcheren fortsetter å prøve selv.</string>
+    <string name="pn_ok_texto">Ferdig! Sofaly er nå koblet til TV-en. Kobler til sitt eget skall…</string>
+    <string name="pn_ok_shell">Alt klart: Sofalys eget skall virker.</string>
+    <string name="pn_ok_lento">Paret. Skallet har ikke svart ennå; Sofaly fortsetter å prøve selv.</string>
     <string name="pn_codigo">Kode: %1$s</string>
     <string name="pn_achada">Paringsskjerm funnet (port %1$d). Skriv koden:</string>
     <string name="pn_falhou">mislyktes: %1$s</string>
@@ -297,4 +298,5 @@
     <string name="erro_gravacao">skrivefeil</string>
     <string name="erro_inesperado">uventet feil</string>
     <string name="bn_parcial">kopi lagret på TV-en; %1$s mislyktes (%2$s)</string>
+    <string name="tm_marcar_q">Stille inn en timer på %1$s?</string>
 </resources>

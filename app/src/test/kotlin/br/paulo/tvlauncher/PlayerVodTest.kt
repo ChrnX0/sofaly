@@ -33,6 +33,23 @@ class PlayerVodTest {
         assertEquals("O Filme", Vod.nomeLimpo(f[0].nome))
     }
 
+    @Test fun nullDoServidorNaoViraTexto() {
+        // Painel que manda null: o optString do Android devolve o texto "null" (extensão ".null" no endereço, filme "null").
+        val f = Vod.lerFilmes("""[{"name":"Sem extensão","stream_id":20,"container_extension":null},{"name":null,"stream_id":21}]""", "a1")
+        assertEquals(1, f.size)
+        assertEquals("mp4", f[0].extensao)
+        assertEquals("http://servidor.invalid:8080/movie/ana/s%26nh%40/20.mp4", Vod.urlFilme(conta, f[0]))
+    }
+
+    @Test fun filmeChamadoNullContinuaEOCampoNullNaoVira() {
+        // O null do JSON é tratado na origem (isNull): um filme que de fato se chama "null" entra; a capa null fica vazia.
+        val f = Vod.lerFilmes("""[{"name":"null","stream_id":30,"stream_icon":null,"container_extension":"mkv"}]""", "a1")
+        assertEquals(1, f.size)
+        assertEquals("null", f[0].nome)
+        assertEquals("", f[0].capa)
+        assertEquals("mkv", f[0].extensao)
+    }
+
     @Test fun enderecoECacheSemSenha() {
         val f = Vod.lerFilmes(json, "a1", cats)
         assertEquals("http://servidor.invalid:8080/movie/ana/s%26nh%40/10.mkv", Vod.urlFilme(conta, f[0]))
@@ -47,6 +64,14 @@ class PlayerVodTest {
         assertEquals("Uma história.", ficha.sinopse); assertEquals(112, ficha.duracaoMin); assertEquals("http://img.invalid/f.jpg", ficha.fundo)
         assertEquals(112, Vod.lerFicha("""{"info":{"duration":"01:52:00"}}""")!!.duracaoMin)
         assertNull(Vod.lerFicha("<html>"))
+    }
+
+    @Test fun duracaoZeradaNoPainelUsaOTexto() {
+        // duration_secs 0 (ou < 60) com duration em texto: o texto vale (antes a ficha ficava sem duração)
+        assertEquals(45, Vod.lerFicha("""{"info":{"duration_secs":0,"duration":"00:45:00"}}""")!!.duracaoMin)
+        assertEquals(45, Vod.lerFicha("""{"info":{"duration_secs":"30","duration":"00:45:00"}}""")!!.duracaoMin)
+        assertEquals(112, Vod.lerFicha("""{"info":{"duration_secs":6720,"duration":"00:45:00"}}""")!!.duracaoMin)
+        assertNull(Vod.lerFicha("""{"info":{"duration_secs":0,"duration":"00:00:00"}}""")!!.duracaoMin)
     }
 
     @Test fun continuarDeOndeParou() {
@@ -84,6 +109,8 @@ class PlayerVodTest {
         assertEquals(112, Vod.duracaoTexto("1h 52min"))
         assertEquals(120, Vod.duracaoTexto("2h"))
         assertEquals(52, Vod.duracaoTexto("52:30"))
+        assertEquals(130, Vod.duracaoTexto("2 horas e 10 min"))   // o "e" entre horas e minutos não pode perder os minutos
+        assertEquals(130, Vod.duracaoTexto("2h, 10min"))
     }
 
     @Test fun assistidosEPercentual() {
@@ -146,6 +173,19 @@ class PlayerVodTest {
         val ms = (System.nanoTime() - t0) / 1_000_000
         assertEquals(20_000, o.size)
         assertTrue("ordem por nome levou $ms ms", ms < 600)
+    }
+
+    @Test fun fichaDaHomeNaoRepeteOAnoNoTitulo() {
+        val f = br.paulo.tvlauncher.player.PlayerArmazem.FichaHome("Bass ex Machina 2026", ano = 2026)
+        assertEquals("Bass ex Machina", br.paulo.tvlauncher.player.PlayerArmazem.fichaSemAnoNoTitulo(f).titulo)
+        val outro = br.paulo.tvlauncher.player.PlayerArmazem.FichaHome("Mulher-Maravilha 1984", ano = 2020)
+        assertEquals("Mulher-Maravilha 1984", br.paulo.tvlauncher.player.PlayerArmazem.fichaSemAnoNoTitulo(outro).titulo)
+    }
+
+    @Test fun nomeTelaTiraOAnoMesmoComEspacoDuroOuInvisivel() {
+        assertEquals("Bass ex Machina", Vod.nomeTela("Bass ex Machina\u00A02026", 2026))
+        assertEquals("Bass ex Machina", Vod.nomeTela("Bass ex Machina 2026\u200B", 2026))
+        assertEquals("Mulher-Maravilha\u00A01984", Vod.nomeTela("Mulher-Maravilha\u00A01984", 2020))   // outro ano: fica como veio
     }
 
     @Test fun nomeTelaTiraSoOAnoDoProprioTitulo() {

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vlt_titulo">Brankas cloud</string>
+    <string name="vlt_explica">Salinan terenkripsi pengaturan TV ini, disimpan 90 hari. Mati secara bawaan. Hanya berkas yang sudah terenkripsi yang keluar dari TV; kata sandi tidak pernah.</string>
+    <string name="vlt_ligado">aktif</string>
+    <string name="vlt_desligado">mati</string>
+    <string name="vlt_enviar">Kirim salinan sekarang</string>
+    <string name="vlt_restaurar">Pulihkan dari cloud</string>
+    <string name="vlt_apagar">Hapus salinan cloud</string>
+    <string name="vlt_copia">Salinan di cloud</string>
+    <string name="vlt_copia_nenhuma">tidak ada</string>
+    <string name="vlt_copia_tem">%1$d KB · %2$s</string>
+    <string name="vlt_ligue_antes">Aktifkan brankas cloud terlebih dahulu.</string>
+    <string name="vlt_enviado">Salinan terkirim ke cloud.</string>
+    <string name="vlt_vazio">Tidak ada salinan di cloud.</string>
+    <string name="vlt_apagar_pergunta">Hapus salinan yang disimpan di cloud? TV ini tidak berubah.</string>
+    <string name="vlt_apagado">Salinan cloud dihapus.</string>
+    <string name="vlt_apagar_ok">Hapus</string>
+    <string name="vlt_erro_grande">Cadangan melebihi 1 MB, batas cloud.</string>
+    <string name="vlt_erro_limite">Batas harian tercapai. Coba lagi besok.</string>
+    <string name="vlt_erro_indisp">Brankas cloud tidak tersedia saat ini.</string>
+    <string name="vlt_erro_rede">Tidak ada koneksi ke server Sofaly.</string>
+    <string name="vlt_erro_recusado">Server menolak permintaan.</string>
+</resources>

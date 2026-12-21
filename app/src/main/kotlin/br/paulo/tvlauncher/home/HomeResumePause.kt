@@ -2,6 +2,7 @@ package br.paulo.tvlauncher.home
 
 import android.content.Intent
 import br.paulo.tvlauncher.Fundo
+import br.paulo.tvlauncher.LauncherApp
 import br.paulo.tvlauncher.HelpOtherHomesActivity
 import br.paulo.tvlauncher.MainActivity
 import br.paulo.tvlauncher.home.HomeConstants.FOCO_TOPO_VALE_MS
@@ -19,6 +20,7 @@ import br.paulo.tvlauncher.fundoDaCampainha
 import br.paulo.tvlauncher.ligarPrevia
 import br.paulo.tvlauncher.motivoDeRecriar
 import br.paulo.tvlauncher.network.CasaHA
+import br.paulo.tvlauncher.observer.ColdOpenDefer
 import br.paulo.tvlauncher.observer.DesempenhoTv
 import br.paulo.tvlauncher.preencherApps
 import br.paulo.tvlauncher.reorganizar
@@ -64,7 +66,7 @@ internal fun MainActivity.voltarAFrente() {
     CasaHA.aoTocarCampainha = { ui.post { if (ilha.pilula != null) atualizarIlha(); fundoDaCampainha() } }
     if (ilha.pilula != null) {
         ui.removeCallbacks(tarefasIlha.tique); ui.post(tarefasIlha.tique)
-        ui.removeCallbacks(tarefasIlha.gira); if (ilha.fila.size > 1) ui.postDelayed(tarefasIlha.gira, BarraIlha.RODIZIO_MS)
+        ui.removeCallbacks(tarefasIlha.gira); if (ilha.passo != 0) ui.postDelayed(tarefasIlha.gira, BarraIlha.CRESCER_MS)
     }
     // A tela acendeu com a HOME ainda pausada (o Android retoma a HOME logo depois do SCREEN_ON): a logo entra agora.
     if (telaEstado.splashPendenteAte > 0L) {
@@ -77,20 +79,24 @@ internal fun MainActivity.voltarAFrente() {
     ModoHospede.conferirSaida(this)      // e a saída que passou com a TV fora da tomada
     MudarDeTv.abrirFilaSePendente(this)  // elevação 19.7: veio tudo de outra TV; a fila dos apps abre uma vez
     // Agenda da família (degrau 2): a troca de perfil que passou com a TV desligada (o alarme não veio).
-    Fundo.rodar("agenda-perfis") {
-        if (AgendaPerfisTv.conferir(applicationContext)) runOnUiThread { if (!isDestroyed) { atualizarFotoPerfil(); reorganizar() } }
+    // Abertura a frio: espera o 1º quadro da HOME (ColdOpenDefer); nas voltas seguintes roda na hora.
+    ColdOpenDefer.later(LauncherApp.ADIAR_MS) {
+        if (!isDestroyed) Fundo.rodar("agenda-perfis") {
+            if (AgendaPerfisTv.conferir(applicationContext)) runOnUiThread { if (!isDestroyed) { atualizarFotoPerfil(); reorganizar() } }
+        }
     }
     // Tema, idioma, fundo ou layout trocados lá fora (Configurações, Ajuste fino): refaz a HOME (HomePreview).
     motivoDeRecriar()?.let { recriar(it); return }
     // Modo simples (12/11/2026, ideia 10; desligado por padrão): a HOME vira a tela de cards grandes.
     if (ModoSimples.ligado(this)) {
-        try { startActivity(Intent(this, ModoSimplesActivity::class.java)); return } catch (_: Exception) {}
+        try { startActivity(Intent(this, ModoSimplesActivity::class.java)); return } catch (_: Exception) { /* não abriu o modo simples: segue para a home normal logo abaixo */ }
     }
     DesempenhoTv.ligar(this)   // conta o tempo de cada quadro da HOME, numa thread própria (DesempenhoTv)
     ligarMovimento()
     preencherApps()
     preencherContinuar()
-    talvezPerguntarQuemVe()
+    // Acordou com a logo: a pergunta espera a logo sair (esperaQuemVe); sem logo, na hora, como antes.
+    esperaQuemVe(0L).let { ms -> if (ms > 0L) { ui.removeCallbacks(tarefaQuemVe); ui.postDelayed(tarefaQuemVe, ms) } else talvezPerguntarQuemVe() }
     // Foco na barra de cima ao sair: volta nela só se foi um passeio curto (Configurações, perfil). Depois de muito tempo
     // fora (descanso de tela, um filme inteiro) quem volta quer o conteúdo: a cruz (Sala, 18/11/2026: acordou do
     // descanso com o foco na bolinha do perfil, e a 1ª seta andava na barra).

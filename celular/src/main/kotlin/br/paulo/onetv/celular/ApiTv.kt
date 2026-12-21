@@ -63,7 +63,7 @@ object ApiTv {
     /** O controle nativo só existe com a TV pareada pelo QR (certificado fixado). Sem isso, o painel com o PIN. */
     fun podeUsar(tv: Pareamento.Tv): Boolean = tv.fp.isNotEmpty()
 
-    class Resposta(val codigo: Int, val json: JSONObject?, val cookies: List<String> = emptyList())
+    class Resposta(val codigo: Int, val json: JSONObject?, val cookies: List<String> = emptyList(), val bytes: ByteArray? = null)
 
     @Volatile private var app: Context? = null
 
@@ -248,6 +248,22 @@ object ApiTv {
         }.isSuccess
     }
 
+    /**
+     * Entra com o código do QR da TV, como o painel faz com "#qr=" (POST /api/entrar-qr), e guarda o cookie no mesmo
+     * CookieManager do WebView. A sessão nasce sem elevação: o que pede PIN continua pedindo. Bloqueante.
+     * O código só é gasto quando a TV responde 200; qualquer outra resposta deixa o painel tentar com ele.
+     */
+    fun entrarPeloQr(tv: Pareamento.Tv, codigo: String): Boolean {
+        val r = chamarUmaVez(tv, "POST", "/api/entrar-qr", JSONObject().put("codigo", codigo))
+        if (r.codigo != 200 || r.cookies.isEmpty()) return false
+        val base = "https://${tv.ip}:${Pareamento.PORTA_HTTPS}/"
+        return runCatching {
+            val cm = CookieManager.getInstance()
+            r.cookies.forEach { cm.setCookie(base, it) }
+            cm.flush()
+        }.isSuccess
+    }
+
     private fun pedirChave(ctx: Context, tv: Pareamento.Tv) {
         val k = Pareamento.chave(tv)
         val agora = System.currentTimeMillis()
@@ -317,7 +333,7 @@ object ApiTv {
     }
 
     private fun conversar(tv: Pareamento.Tv, metodo: String, caminho: String, espera: Int,
-                          escrever: (HttpsURLConnection) -> Unit): Resposta {
+                          binario: Boolean = false, escrever: (HttpsURLConnection) -> Unit): Resposta {
         if (!podeUsar(tv)) return Resposta(0, null)
         val base = "https://${tv.ip}:${Pareamento.PORTA_HTTPS}"
         var trocou = false
@@ -344,6 +360,8 @@ object ApiTv {
             prepararEConectar(c, escrever); conectou = true
             try {
                 val cod = c.responseCode
+                // Imagem (capa do que toca): lê os bytes do 200 com teto, nunca o corpo inteiro sem limite.
+                if (binario) return Resposta(cod, null, bytes = if (cod == 200) runCatching { lerAte(c.inputStream, CAPA_MAX) }.getOrNull() else null)
                 val txt = runCatching { (if (cod in 200..299) c.inputStream else c.errorStream)?.bufferedReader()?.use { it.readText() } }.getOrNull()
                 val cookies = c.headerFields.entries.filter { it.key.equals("Set-Cookie", ignoreCase = true) }.flatMap { it.value }
                 Resposta(cod, txt?.let { runCatching { JSONObject(it) }.getOrNull() }, cookies)
@@ -360,26 +378,69 @@ object ApiTv {
     fun estado(tv: Pareamento.Tv): Resposta = chamar(tv, "GET", "/api/estado")
 
     /**
+     * "Tocando agora" da TV para o cartão do controle (15/12/2026, viés A): o que toca, posição e duração. Só em casa (o
+     * relay leva teclas e textos, não leituras): fora de casa volta 0 e o cartão some.
+     */
+    fun tocando(tv: Pareamento.Tv): Resposta = chamar(tv, "GET", "/api/extras/tocando")
+
+    /** Pausar/tocar, próxima ou anterior no que toca na TV ("alternar", "proxima", "anterior"). 409 = nada tocando. */
+    fun tocandoAcao(tv: Pareamento.Tv, acao: String): Resposta = chamar(tv, "POST", "/api/extras/tocando", JSONObject().put("acao", acao))
+
+    /** "Hoje na TV" (proposta B): o resumo do dia da HOME. Ver [TodayOnPhone]. */
+    fun hoje(tv: Pareamento.Tv): Resposta = chamar(tv, "GET", "/api/today")
+
+    /** Abre na TV um item do "Hoje na TV" (continuar ou app). 409 = a TV não conseguiu (trava, app sumiu). */
+    fun hojeAbrir(tv: Pareamento.Tv, id: String): Resposta = chamar(tv, "POST", "/api/today/open", JSONObject().put("id", id))
+
+    /** Capa do que toca (JPEG pequeno), pela mesma conexão de certificado fixado. Null sem capa ou fora de casa. */
+    fun capa(tv: Pareamento.Tv): ByteArray? = conversar(tv, "GET", "/api/extras/tocando/capa", 8_000, binario = true) { }.bytes
+
+    /** Teto da capa: a TV manda ~288 px em JPEG (poucas dezenas de KB); acima disso algo está errado. */
+    internal const val CAPA_MAX = 512 * 1024
+
+    /** Lê até [max] bytes; mais que isso = null (não guarda corpo gigante). */
+    internal fun lerAte(ent: java.io.InputStream, max: Int): ByteArray? = ent.use { e ->
+        val saida = java.io.ByteArrayOutputStream()
+        val buf = ByteArray(8192)
+        while (true) {
+            val n = e.read(buf); if (n < 0) break
+            saida.write(buf, 0, n)
+            if (saida.size() > max) return null
+        }
+        saida.toByteArray()
+    }
+
+    /**
      * Roda [bloco] fora da thread da tela. Porquê: uma exceção solta numa Thread derruba o app inteiro, e a tela que esperava
      * a resposta ficava em "procurando" para sempre. Como: pega tudo, registra e avisa uma vez com o texto genérico; quem chama
      * continua tratando as falhas conhecidas por [Resposta]. [aviso] só existe para o teste ver o aviso sem Toast.
      */
     fun emSegundoPlano(bloco: () -> Unit) = Thread({ protegido(bloco) }, "ApiTv").start()
 
-    internal fun protegido(bloco: () -> Unit, aviso: (Context) -> Unit = ::avisarErro) {
+    internal fun protegido(bloco: () -> Unit, aviso: (Context, Throwable) -> Unit = ::avisarErro) {
         try { bloco() } catch (e: Throwable) {
             android.util.Log.w("ApiTv", "falha no trabalho de fundo: $e")
-            app?.let { c -> runCatching { aviso(c) } }
+            app?.let { c -> runCatching { aviso(c, e) } }
         }
     }
 
-    private fun avisarErro(c: Context) {
+    /**
+     * Qual aviso mostrar para uma falha solta (viés #27, estudo de vieses 10/12/2026). Porquê: "Algo deu errado" não diz o
+     * que fazer. Falha de rede (a causa mais comum: TV desligada ou celular fora do Wi-Fi de casa) ganha o mesmo texto
+     * acionável do controle; o resto fica no genérico, que ao menos manda tentar de novo.
+     */
+    internal fun textoDoErro(e: Throwable): Int =
+        if (generateSequence(e) { it.cause }.take(8).any { it is java.io.IOException }) R.string.cel_ctrl_sem_tv
+        else R.string.cel_erro_generico
+
+    private fun avisarErro(c: Context, e: Throwable) {
         android.os.Handler(android.os.Looper.getMainLooper()).post {
-            runCatching { android.widget.Toast.makeText(c, c.getString(R.string.cel_erro_generico), android.widget.Toast.LENGTH_LONG).show() }
+            runCatching { android.widget.Toast.makeText(c, c.getString(textoDoErro(e)), android.widget.Toast.LENGTH_LONG).show() }
         }
     }
 
     /** Teclas e texto numa fila só (revisor 26/11): uma Thread por tecla deixava "baixo, baixo, direita" chegar trocado. */
     private val fila = java.util.concurrent.Executors.newSingleThreadExecutor { Thread(it, "ApiTv-teclas") }
-    fun emOrdem(bloco: () -> Unit) { fila.execute(bloco) }
+    /** Mesma rede de segurança do [emSegundoPlano]: uma exceção num Runnable do executor mata o processo pelo handler da thread. */
+    fun emOrdem(bloco: () -> Unit) { fila.execute { protegido(bloco) } }
 }

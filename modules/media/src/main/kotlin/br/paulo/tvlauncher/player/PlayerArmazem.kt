@@ -53,7 +53,9 @@ object PlayerArmazem {
     fun arquivoCanais(ctx: Context, fonte: FonteTv): File {
         if (PlayerDados.cacheSemSegredo(fonte)) return File(pastaCatalogo(ctx), nomeCanais(fonte))
         if (m3uLimpas.add(fonte.id)) runCatching {
-            pastaCatalogo(ctx).listFiles { f -> f.name == "${fonte.id}.canais.json" || f.name.startsWith("${fonte.id}.canais.json.tmp-") }
+            pastaCatalogo(ctx).listFiles { f -> f.name == "${fonte.id}.canais.json" || f.name.startsWith("${fonte.id}.canais.json.tmp-") ||
+                // e a cópia binária dele (CatalogBin), que também leva os endereços
+                f.name == "${fonte.id}.canais.json.bin" || f.name.startsWith("${fonte.id}.canais.json.bin.tmp-") }
                 ?.forEach { it.delete() }
         }
         return File(pasta(ctx), nomeCanais(fonte))
@@ -65,9 +67,9 @@ object PlayerArmazem {
     fun nomeCanais(fonte: FonteTv): String =
         if (PlayerDados.cacheSemSegredo(fonte)) "${fonte.id}.canais.json" else "${fonte.id}.m3u-canais.json"
 
-    /** Arquivo de catálogo (pode ir para o pen drive), inclusive os temporários de uma gravação que não terminou. */
+    /** Arquivo de catálogo (pode ir para o pen drive), inclusive as cópias binárias (CatalogBin) e os temporários de uma gravação que não terminou. */
     fun ehCatalogo(nome: String): Boolean =
-        Regex("""^[A-Za-z0-9_-]+\.(canais|filmes|series)\.json(\.tmp-[0-9a-f]+)?$""").matches(nome)
+        Regex("""^[A-Za-z0-9_-]+\.(canais|filmes|series)\.json(\.bin)?(\.tmp-[0-9a-f]+)?$""").matches(nome)
 
     // ---------------------------------------------------------------- contas
 
@@ -142,9 +144,22 @@ object PlayerArmazem {
     }.onFailure { Log.w(TAG, "não gravou as contas: ${it.javaClass.simpleName}") }.getOrDefault(false)
 
     /** Troca TODAS as contas pelas da lista (restauração do backup completo; o Keystore desta instalação cifra de novo). */
-    fun substituirContas(ctx: Context, fontes: List<FonteTv>): Boolean =
-        if (!contasExistem()) true   // backup da versão completa restaurado na da Play: as contas de TV ficam de fora
-        else if (fontes.isEmpty()) { arquivoContas(ctx).delete(); true } else gravar(ctx, fontes)
+    fun substituirContas(ctx: Context, fontes: List<FonteTv>): Boolean {
+        if (!contasExistem()) return true   // backup da versão completa restaurado na da Play: as contas de TV ficam de fora
+        return synchronized(this) {
+            runCatching {
+                java.io.RandomAccessFile(File(pasta(ctx), "contas.lock"), "rw").use { r ->
+                    r.channel.lock().use {
+                        if (fontes.isEmpty()) {
+                            contasLidas = null
+                            arquivoContas(ctx).delete()
+                            true
+                        } else gravar(ctx, fontes)
+                    }
+                }
+            }.onFailure { Log.w(TAG, "contas: ${it.javaClass.simpleName}") }.getOrDefault(false)
+        }
+    }
 
     /** Cria uma conta nova (id gerado). Devolve a conta, ou o motivo de não ter criado. */
     fun adicionar(ctx: Context, nome: String, tipo: String, endereco: String, usuario: String = "", senha: String = "", guia: String = "",
@@ -337,6 +352,13 @@ object PlayerArmazem {
         val chave: String = "",
     )
 
+    /**
+     * Tira do título o ano que a HOME já mostra ao lado ("Bass ex Machina 2026" + "2026 · ★ 7,0", visto na Sala, item 619).
+     * Ficha gravada por uma versão antiga ou por outro caminho guarda o título com o ano; a regra vale na leitura, para
+     * cobrir também o que já está no disco. Só tira o ano que é o próprio [FichaHome.ano] (ver [Vod.nomeTela]).
+     */
+    fun fichaSemAnoNoTitulo(f: FichaHome): FichaHome = f.copy(titulo = Vod.nomeTela(Idioma.semMarca(f.titulo), f.ano).ifEmpty { f.titulo })
+
     fun capaHome(ctx: Context, serie: Boolean): CapaHome = runCatching {
         val o = JSONObject(lerArquivo(ctx, "capas_home.json") ?: "{}").optJSONObject(if (serie) "serie" else "filme")
             ?: return CapaHome("", emptyList())
@@ -344,19 +366,20 @@ object PlayerArmazem {
         val f = o.optJSONObject("ficha")?.let {
             FichaHome(it.optString("titulo"), it.optString("ep"), Vod.notaDaLista(it.optDouble("nota").takeIf { n -> !n.isNaN() }),   // 10 redondo guardado antes de 24/11 não aparece
                 it.optInt("ano").takeIf { a -> a > 0 }, it.optString("genero"), it.optInt("dur").takeIf { d -> d > 0 },
-                it.optString("sinopse"), it.optString("chave"))
+                it.optString("sinopse"), it.optString("chave")).let(::fichaSemAnoNoTitulo)
         }?.takeIf { it.titulo.isNotEmpty() }
         CapaHome(o.optString("poster"), if (cs == null) emptyList() else (0 until cs.length()).map { cs.optString(it) }.filter { it.isNotEmpty() }, f)
     }.getOrDefault(CapaHome("", emptyList()))
 
+    @Synchronized
     fun definirCapaHome(ctx: Context, serie: Boolean, poster: String, cenas: List<String>, ficha: FichaHome? = null) {
         if (poster.isEmpty() && cenas.isEmpty() && ficha == null) return
         val o = runCatching { JSONObject(lerArquivo(ctx, "capas_home.json") ?: "{}") }.getOrDefault(JSONObject())
         val item = JSONObject().put("poster", poster.take(500))
             .put("cenas", org.json.JSONArray().apply { cenas.take(Vod.MAX_CENAS).forEach { put(it.take(500)) } })
         if (ficha != null) item.put("ficha", JSONObject().put("titulo", ficha.titulo.takeSafe(120)).put("ep", ficha.episodio.takeSafe(40))
-            .put("nota", ficha.nota?.toDouble() ?: JSONObject.NULL).put("ano", ficha.ano ?: 0).put("genero", ficha.genero.take(80))
-            .put("dur", ficha.duracaoMin ?: 0).put("sinopse", ficha.sinopse.take(400)).put("chave", ficha.chave.take(120)))
+            .put("nota", ficha.nota?.toDouble() ?: JSONObject.NULL).put("ano", ficha.ano ?: 0).put("genero", ficha.genero.takeSafe(80))
+            .put("dur", ficha.duracaoMin ?: 0).put("sinopse", ficha.sinopse.takeSafe(400)).put("chave", ficha.chave.take(120)))
         gravarArquivo(ctx, "capas_home.json", o.put(if (serie) "serie" else "filme", item).toString())
     }
 
@@ -364,6 +387,7 @@ object PlayerArmazem {
      * Tira o destaque da HOME quando ele é deste filme/série (17/11/2026: 20 s de um filme aberto por engano viravam o
      * destaque até o próximo filme, sem jeito de tirar). O card volta ao convite padrão.
      */
+    @Synchronized
     fun tirarCapaHome(ctx: Context, serie: Boolean, chave: String): Boolean {
         val o = runCatching { JSONObject(lerArquivo(ctx, "capas_home.json") ?: "{}") }.getOrDefault(JSONObject())
         val tipo = if (serie) "serie" else "filme"
@@ -397,7 +421,17 @@ object PlayerArmazem {
      * Controle parental (ControleParental): canais e categorias bloqueados, e se está ligado. Arquivo, e não prefs: quem
      * grava são as Configurações (processo do launcher) e quem lê é o player (":player").
      */
-    fun parental(ctx: Context): ControleParental.Regras = ControleParental.deJson(lerArquivo(ctx, "parental.json"))
+    fun parental(ctx: Context): ControleParental.Regras {
+        val f = File(pasta(ctx), "parental.json")
+        val existe = f.exists()
+        val texto = if (existe) runCatching { f.readText() }.getOrNull() else null
+        val r = ControleParental.resolver(existe, texto != null, texto, parentalBoa)
+        if (existe && ControleParental.deJsonOuNull(texto) != null) parentalBoa = r
+        else if (existe) android.util.Log.w("PlayerArmazem", "parental.json existe mas não leu: protegendo (última regra boa ou modo fechado)")
+        return r
+    }
+    // Última regra lida sem erro neste processo: se o arquivo estragar depois, vale ela e não "desligado".
+    @Volatile private var parentalBoa: ControleParental.Regras? = null
 
     /**
      * As categorias de [grupos] que somem das telas (refatoração G, 04/12/2026: a mesma conta estava copiada em seis telas):
@@ -482,22 +516,43 @@ object PlayerArmazem {
         val o = JSONObject(File(File(ctx.filesDir, "player"), "ultimo.json").readText())
         val ps = o.optJSONArray("p")
         val programas = if (ps == null) emptyList() else (0 until minOf(ps.length(), 4)).mapNotNull { i ->
-            ps.optJSONObject(i)?.let { Programa("", it.optLong("i"), it.optLong("f"), it.optString("t").take(80), it.optString("d").take(240)) }
+            ps.optJSONObject(i)?.let { Programa("", it.optLong("i"), it.optLong("f"), it.optString("t").takeSafe(80), it.optString("d").takeSafe(240)) }
         }
-        Ultimo(o.getString("id"), o.optInt("numero"), o.optString("nome").take(60), programas, o.optString("g").take(120))
+        Ultimo(o.getString("id"), o.optInt("numero"), o.optString("nome").takeSafe(60), programas, o.optString("g").take(120))
     }.getOrNull()
+
+    // ---- saída do player (ilha "Voltar para o canal", 15/12/2026)
+    // Fica FORA de files/player: a memória do "ultimoLiberado" da HOME olha os arquivos dessa pasta, e a marca muda
+    // a cada saída. Arquivo (não prefs) porque quem grava é o processo ":player" e quem lê é a HOME.
+    private fun arquivoSaida(ctx: Context) = File(ctx.filesDir, "player_saida.json")
+
+    /** Marca que a pessoa saiu do canal [id] agora (a HOME oferece a volta por alguns minutos). */
+    fun marcarSaida(ctx: Context, id: String, agora: Long = System.currentTimeMillis()) {
+        val destino = arquivoSaida(ctx)
+        val tmp = File.createTempFile("player_saida.", ".tmp", ctx.filesDir)
+        try {
+            tmp.writeText(JSONObject().put("id", id).put("em", agora).toString())
+            if (!tmp.renameTo(destino)) destino.writeText(tmp.readText())
+        } catch (e: Exception) {
+            Log.w(TAG, "saida: ${e.javaClass.simpleName}")
+        } finally { tmp.delete() }
+    }
+
+    /** Canal e instante da última saída do player, ou null. */
+    fun saida(ctx: Context): Pair<String, Long>? = runCatching {
+        val o = JSONObject(arquivoSaida(ctx).readText())
+        o.getString("id").takeIf { it.isNotEmpty() }?.let { it to o.getLong("em") }
+    }.getOrNull()
+
+    fun limparSaida(ctx: Context) { arquivoSaida(ctx).delete() }
 
     fun ultimoCanal(ctx: Context): String? = ultimo(ctx)?.id ?: prefs(ctx).getString("ultimo", null)?.takeUnless(IdCanal::pareceUrl)
 
     /** Grava o canal (e os próximos programas, se o guia já carregou). Escrita atômica: grava ao lado e troca o nome. */
     fun definirUltimoCanal(ctx: Context, c: Canal, programas: List<Programa> = emptyList()) {
-        runCatching {
-            val ps = org.json.JSONArray()
-            programas.take(4).forEach { ps.put(JSONObject().put("i", it.inicio).put("f", it.fim).put("t", it.titulo.takeSafe(80)).put("d", it.descricao.takeSafe(240))) }
-            val tmp = File(pasta(ctx), "ultimo.json.tmp")
-            tmp.writeText(JSONObject().put("id", c.id).put("numero", c.numero).put("nome", c.nome).put("g", c.guiaId).put("p", ps).toString())
-            tmp.renameTo(File(pasta(ctx), "ultimo.json"))
-        }
+        val ps = org.json.JSONArray()
+        programas.take(4).forEach { ps.put(JSONObject().put("i", it.inicio).put("f", it.fim).put("t", it.titulo.takeSafe(80)).put("d", it.descricao.takeSafe(240))) }
+        gravarArquivo(ctx, "ultimo.json", JSONObject().put("id", c.id).put("numero", c.numero).put("nome", c.nome.takeSafe(60)).put("g", c.guiaId).put("p", ps).toString())
     }
 
     // ---------------------------------------------------------------- cifra (mesma receita do IaArmazem)

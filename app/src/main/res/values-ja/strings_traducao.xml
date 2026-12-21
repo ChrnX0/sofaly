@@ -67,7 +67,7 @@
     <string name="cf_apertar">%1$s を押す</string>
     <string name="cf_digitar">テキストを入力</string>
     <string name="cf_abrir">%1$s を開く</string>
-    <string name="cf_instalar_de">%1$s から APK をインストール</string>
+    <string name="cf_instalar_de">%1$sからアプリをインストール</string>
     <string name="cf_desinstalar">%1$s をアンインストール</string>
     <string name="cf_atualizar">今すぐ Sofaly をアップデート</string>
     <string name="cf_aviso">画面上のお知らせ: %1$s</string>
@@ -168,7 +168,8 @@
     <string name="qr_pronto">完了</string>
     <string name="qr_entrou">スマートフォンがパネルにログインしました。</string>
     <string name="qr_venceu">コードの有効期限が切れました（有効期間 2 分）。\n新しいコードを表示するには「%1$s」を押してください。</string>
-    <string name="qr_instrucoes">スマートフォンのカメラを横のコードに向けてください。スマートフォンでパネルが開き、PIN なしでログインします。\n\nスマートフォンはホームの Wi-Fi に接続している必要があります。コードは 1 回限り、あと %1$s 有効です。\nインストール、アンインストール、バックアップの復元では引き続き PIN が必要です。</string>
+    <string name="qr_instrucoes">スマートフォンはホームの Wi-Fi に接続している必要があります。スマートフォンのカメラを横のコードに向けてください。スマートフォンでパネルが開き、PIN なしでログインします。\n\nコードは 1 回限り、あと %1$s 有効です。\nインストール、アンインストール、バックアップの復元では引き続き PIN が必要です。</string>
+    <string name="qr_destino">スマートフォンは次のページを直接開きます：「%1$s」。</string>
     <string name="cc_dica_conta">スマートフォンで「Google でログイン」をタップし、%1$s（この TV のアカウント）を使ってください。</string>
     <string name="cc_pin">まず PIN</string>
     <string name="cc_pin_det">設定 › ホームとリモートアクセス › リモートアクセス › ブラウザのパネル で PIN を設定してください。\nClaude が TV へのログインを求めたときに入力するものです。</string>
@@ -219,14 +220,14 @@
     <string name="pn_procurando">ペアリング画面を探しています…</string>
     <string name="pn_apagar">削除</string>
     <string name="pn_parear">ペアリング</string>
-    <string name="pn_titulo">ランチャーをペアリング（PC なし）</string>
+    <string name="pn_titulo">Sofalyをペアリング（PC なし）</string>
     <string name="pn_nao_achei">まだペアリング画面が見つかりません</string>
     <string name="pn_6">コードは 6 桁です</string>
     <string name="pn_pareado">ペアリングしました！ シェルを確認中…</string>
     <string name="pn_ok_titulo">ペア設定に成功しました ✓</string>
-    <string name="pn_ok_texto">完了！ランチャーがテレビに接続されました。専用シェルに接続しています…</string>
-    <string name="pn_ok_shell">準備完了：ランチャー専用のシェルが動作しています。</string>
-    <string name="pn_ok_lento">ペア設定済み。シェルがまだ応答しません。ランチャーが自動で再試行します。</string>
+    <string name="pn_ok_texto">完了！Sofalyがテレビに接続されました。専用シェルに接続しています…</string>
+    <string name="pn_ok_shell">準備完了：Sofaly専用のシェルが動作しています。</string>
+    <string name="pn_ok_lento">ペア設定済み。シェルがまだ応答しません。Sofalyが自動で再試行します。</string>
     <string name="pn_codigo">コード: %1$s</string>
     <string name="pn_achada">ペアリング画面が見つかりました（ポート %1$d）。コードを入力してください:</string>
     <string name="pn_falhou">失敗: %1$s</string>
@@ -289,5 +290,6 @@
     <string name="erro_sem_rede">接続がありません</string>
     <string name="erro_gravacao">書き込みエラー</string>
     <string name="erro_inesperado">予期しないエラー</string>
-    <string name="bn_parcial">コピーは TV に保存しました。%1$s は失敗しました（%2$s）</string>
+    <string name="bn_parcial">コピーはテレビに保存しました。%1$s は失敗しました（%2$s）</string>
+    <string name="tm_marcar_q">%1$sのタイマーを設定しますか？</string>
 </resources>

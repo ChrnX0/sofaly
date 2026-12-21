@@ -64,8 +64,28 @@ class LiveChannelsTest {
         assertEquals("estado-9", LiveChannels.stateName(9))
     }
 
-    @Test fun soOsSeisComErro150NaSalaAbremDiretoNoApp() {
-        assertEquals(listOf("cnn-brasil", "sbt-news", "jovem-pan-news", "sky-news", "nasa"), LiveChannels.ALL.filter { !it.embeds }.map { it.id })
+    @Test fun canaisQueRecusamIncorporacaoAbremDiretoNoApp() {
+        // Erro 150 (dono bloqueia o player embutido): conferido na Sala em 02/12 (5 canais) e SBT e Record News em 10/12;
+        // o mesmo sinal (embed/live_stream) apontou também Euronews English, ABC News Live, WION e RTVE.
+        val esperados = setOf("sbt", "record-news", "cnn-brasil", "sbt-news", "jovem-pan-news", "euronews", "sky-news", "abc-news-live", "wion", "rtve-noticias", "nasa")
+        assertEquals(esperados, LiveChannels.ALL.filter { !it.embeds }.map { it.id }.toSet())
+        // Quem não embute nunca deve ter o player montado: a tela vai direto ao app do YouTube.
+        for (id in esperados) assertTrue(LiveChannels.youtubeAppUri(LiveChannels.byId(id)!!).startsWith("vnd.youtube://"))
+    }
+
+    @Test fun recusaDoDonoFicaLembradaPorUmaSemana() {
+        val c = LiveChannels.byId("al-jazeera")!!
+        val agora = 1_000_000_000_000L
+        assertTrue(LiveChannels.opensEmbedded(c, 0L, agora))                                    // nunca recusou
+        assertFalse(LiveChannels.opensEmbedded(c, agora - 1_000, agora))                       // recusou há 1 s
+        assertFalse(LiveChannels.opensEmbedded(c, agora - LiveChannels.REFUSAL_TTL_MS + 1, agora))
+        assertTrue(LiveChannels.opensEmbedded(c, agora - LiveChannels.REFUSAL_TTL_MS, agora))  // venceu: tenta de novo
+        assertTrue(LiveChannels.opensEmbedded(c, agora + 3_600_000, agora))                    // relógio voltou atrás (ClockAge)
+        assertFalse(LiveChannels.opensEmbedded(LiveChannels.byId("nasa")!!, 0L, agora))        // lista fixa manda
+        assertEquals("live_recusa_al-jazeera", LiveChannels.refusalKey(c))
+        // Só a recusa do dono fica lembrada; o 153 (Referer, defeito nosso) não.
+        assertTrue(LiveChannels.ownerRefuses(101)); assertTrue(LiveChannels.ownerRefuses(150))
+        assertFalse(LiveChannels.ownerRefuses(153)); assertFalse(LiveChannels.ownerRefuses(2))
     }
 
     @Test fun todoCanalTemPaisELinguaBemFormados() {

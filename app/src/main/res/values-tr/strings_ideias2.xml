@@ -23,7 +23,7 @@
     <string name="dormir_proprio">kendi programı</string>
     <string name="dormir_segue">varsayılanı izler</string>
     <string name="dormir_voltar_padrao">Bu günü varsayılana döndür</string>
-    <string name="extras_VER_TELA">Claude ekranı görebilsin (MCP ver_tela; TV bir uyarı gösterir)</string>
+    <string name="extras_VER_TELA">Claude ekranı görebilsin (TV bir uyarı gösterir)</string>
     <string name="casa_titulo">Ev</string>
     <string name="casa_sem_config">Home Assistant’ı telefon panelinde ayarlayın: Ayarlar › Ev ve otomasyonlar, Ev (Home Assistant) kartı.</string>
     <string name="casa_carregando">Cihazlar yükleniyor…</string>
@@ -50,8 +50,8 @@
     <string name="casa_dica_brilho">parlaklık</string>
     <string name="casa_tecla_segurar_ok">OK’Yİ BASILI TUT</string>
     <string name="ca_liberado">%1$s boşaltıldı. Şu an boş: %2$s.</string>
-    <string name="ca_sem_shell">Yerleşik kabuk kapalı, bu yüzden önbellek temizlenmedi.</string>
-    <string name="ca_falhou">Önbellek temizlenemedi: %1$s</string>
+    <string name="ca_sem_shell">Sofaly\'nin gelişmiş erişimi kapalı, bu yüzden geçici dosyalar temizlenemedi.</string>
+    <string name="ca_falhou">Geçici dosyalar temizlenemedi: %1$s</string>
     <string name="ta_desligado">Kapalı. %2$s içinde “%1$s” seçeneğini açın.</string>
     <string name="ta_nada">Hiçbir şey çalmıyor.</string>
     <string name="ta_sem_acesso">Çalana erişim yok (bildirim erişimi kapalı).</string>
@@ -61,6 +61,6 @@
     <string name="cr_ponto">Erişim noktası</string>
     <string name="cr_servico">Android sistemi (hizmet %1$d)</string>
     <string name="cr_nada">Henüz ölçülen bir şey yok.</string>
-    <string name="cr_sem_acesso">Uygulama kullanımına erişim yok. Kabuğun kendini onarması bunu verir.</string>
+    <string name="cr_sem_acesso">Uygulama kullanımına erişim yok. Sofaly\'nin gelişmiş erişimi bunu kendisi düzeltir.</string>
     <string name="noite_teto_casa">Herkes için gece ses sınırı</string>
 </resources>

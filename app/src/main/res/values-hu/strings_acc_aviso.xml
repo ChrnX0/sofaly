@@ -2,7 +2,7 @@
 <!-- Aviso proeminente antes de abrir a Acessibilidade (política da Play): AcessibilidadeAvisoActivity. -->
 <resources>
     <string name="acc_aviso_titulo">Használja az Android kisegítő szolgáltatását?</string>
-    <string name="acc_aviso_texto">A Sofaly ezt kéri a Kisegítő lehetőségek szolgáltatástól: lássa a távirányító gombjait, hogy a HOME a Sofalyt nyissa; lássa, melyik alkalmazás van elöl (csak a név), PIN-zárakhoz, lefekvési időhöz és gyerekkorlátokhoz; lépjen a kezdőképernyőre vagy vissza, és zárolja a képernyőt. Csak ha te vagy egy összekapcsolt asszisztens kéri: képernyőkép, szöveg olvasása, koppintás és gépelés. PC nélküli párosításkor a párosítási kódot is olvassa. Nem tárolja és nem küldi a gombnyomásokat. Bármikor kikapcsolható a Kisegítő lehetőségek beállításaiban.</string>
+    <string name="acc_aviso_texto">A Sofaly ezt kéri a Kisegítő lehetőségek szolgáltatástól: lássa a távirányító gombjait, hogy a HOME a Sofaly-t nyissa; lássa, melyik alkalmazás van elöl (csak a név), PIN-zárakhoz, lefekvési időhöz és gyerekkorlátokhoz; lépjen a kezdőképernyőre vagy vissza, és zárolja a képernyőt. Csak ha te vagy egy összekapcsolt asszisztens kéri: képernyőkép, szöveg olvasása, koppintás és gépelés. PC nélküli párosításkor a párosítási kódot is olvassa. Nem tárolja és nem küldi a gombnyomásokat. Bármikor kikapcsolható a Kisegítő lehetőségek beállításaiban.</string>
     <string name="acc_aviso_sim">Elfogadom</string>
     <string name="acc_aviso_nao">Most nem</string>
     <string name="acc_aviso_onde">A megnyíló listában görgess le a(z) „%1$s” sorig, és kapcsold be.</string>

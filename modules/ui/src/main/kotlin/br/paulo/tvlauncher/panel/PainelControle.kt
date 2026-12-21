@@ -61,7 +61,7 @@ object PainelControle {
      */
     fun foto(): Pair<ByteArray?, String?> {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return null to "Android antigo demais para foto da tela"
-        val servico = TvAccessibility.service ?: return null to "o serviço de acessibilidade do launcher está desligado"
+        val servico = TvAccessibility.service ?: return null to "o serviço de acessibilidade do Sofaly está desligado"
         synchronized(trava) {
             ultimaFoto?.let { (quando, jpg) -> if (ClockAge.of(quando) < 700) return jpg to null }
             val pronto = CountDownLatch(1)
@@ -101,6 +101,8 @@ object PainelControle {
         "voltar" to 4, "inicio" to 3, "menu" to 82, "play" to 85, "avancar" to 90, "retroceder" to 89,
         "volume+" to 24, "volume-" to 25, "mudo" to 164, "ligar" to 224, "apagar" to 223,
         "apagar_letra" to 67, "entrar" to 66,
+        // Celular, folha "Mais" (15/12/2026): canal e entrada da TV, as teclas raras que o controle do celular agrupa.
+        "canal+" to 166, "canal-" to 167, "entrada" to 178,
     )
 
     /** Teclas de volume que vão direto para a LG pela rede quando ela está pareada ([VolumeLg]). */
@@ -141,7 +143,7 @@ object PainelControle {
 
     /** Roda um comando montado aqui no nosso shell. null = rodou; senão o motivo (sem resposta do shell). */
     private fun shell(ctx: Context, cmd: String): String? =
-        if (TvShell.run(ctx, cmd) == null) "o shell do launcher não respondeu (a depuração sem fio está ligada?)" else null
+        if (TvShell.run(ctx, cmd) == null) "o acesso avançado do Sofaly não respondeu (a depuração sem fio está ligada?)" else null
 
     /** Texto aceito: o ASCII de ChecagensPainel.textoTvValido ou, com acento, TextoNaTv.validoPainel (ideia 56). */
     fun textoValido(t: String) = ChecagensPainel.textoTvValido(t) || TextoNaTv.validoPainel(t)
@@ -231,7 +233,7 @@ object PainelControle {
 
     /** Força a parada (como "Forçar parada" nas Configurações). O app volta a funcionar ao ser aberto de novo. */
     fun parar(ctx: Context, pacote: String): String? {
-        if (PainelApps.protegido(ctx, pacote)) return "este app não se para pelo painel (o sistema ou o launcher dependem dele)"
+        if (PainelApps.protegido(ctx, pacote)) return "este app não se para pelo painel (o sistema ou o Sofaly dependem dele)"
         if (!ChecagensPainel.pacoteValido(pacote)) return "pacote inválido"
         return shell(ctx, "am force-stop $pacote")
     }

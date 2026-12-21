@@ -241,7 +241,7 @@ object HistoricoEstavel {
 
     fun paraJson(entradas: List<Entrada>): String = JSONArray().apply {
         for (e in entradas.take(MAX)) put(JSONObject().apply {
-            put("t", e.tipo.toString()); put("n", e.nomeChave.take(120)); put("a", e.ano ?: 0); put("d", e.tmdb ?: 0)
+            put("t", e.tipo.toString()); put("n", e.nomeChave.takeSafe(120)); put("a", e.ano ?: 0); put("d", e.tmdb ?: 0)
             put("o", e.origem); put("c", e.chaveLocal.take(80)); put("q", e.quando)
             if (e.recebeu.isNotEmpty()) put("r", JSONArray(e.recebeu.toList()))
             e.pos?.let { put("p", JSONArray().put(it.ms).put(it.duracao).put(it.quando)) }

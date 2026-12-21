@@ -20,7 +20,7 @@
     <string name="ad_sem_fontes">Καμία πηγή που να παίζει εδώ. Το Sofaly παίζει μόνο άμεσους συνδέσμους βίντεο (HTTP).</string>
     <string name="ad_fontes_resumo">Επιλέξτε πηγή</string>
     <string name="ad_dica_voltar">πίσω</string>
-    <string name="ad_cfg_det">Εγκατεστημένα πρόσθετα. Επιλέξτε για προσθήκη ή αφαίρεση.</string>
+    <string name="ad_cfg_det">Πρόσθετοι κατάλογοι ταινιών και σειρών από τρίτους. Προσθέστε ή αφαιρέστε.</string>
     <string name="ad_cfg_remover">Το %1$s θα αφαιρεθεί από αυτή την τηλεόραση.</string>
     <string name="ad_cfg_remover_sim">Αφαίρεση</string>
     <string name="ad_add_titulo">Προσθήκη πρόσθετου</string>

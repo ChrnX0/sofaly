@@ -2,6 +2,7 @@ package br.paulo.tvlauncher.telas
 
 import android.content.Context
 import android.content.Intent
+import br.paulo.tvlauncher.settings.Grupo
 import android.content.pm.PackageInfo
 import android.view.View
 import android.view.ViewGroup
@@ -182,7 +183,8 @@ class FilaEModoSeguroFluxoTest {
         assertTrue(bloqueada.isFinishing)
         assertEquals(s(R.string.vig_tela_bloqueada), ShadowToast.getTextOfLatestToast())
 
-        val c = abrirSistema()
+        val c = abrirSistema().apply { abrirGrupo(Grupo.SISTEMA) }   // a linha mora em Sistema e avançado (ConfigGroups)
+        ShadowLooper.idleMainLooper(500, TimeUnit.MILLISECONDS)
         val l = linha(c.window.decorView, s(R.string.cfg_vig_liberar))!!
         assertTrue(textos(l).toString(), textos(l).contains(pausa))
         l.performClick()
@@ -199,7 +201,8 @@ class FilaEModoSeguroFluxoTest {
         assertFalse(deNovo.isFinishing)
         assertTrue(textos(deNovo.window.decorView).contains("Netflix"))
 
-        val c2 = abrirSistema()
+        val c2 = abrirSistema().apply { abrirGrupo(Grupo.SISTEMA) }
+        ShadowLooper.idleMainLooper(500, TimeUnit.MILLISECONDS)
         assertNull("sem modo seguro, sem linha", linha(c2.window.decorView, s(R.string.cfg_vig_liberar)))
         c2.finish()
     }

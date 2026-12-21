@@ -6,9 +6,9 @@
     <!-- Ideia 43: QR that opens the right page of the web panel -->
     <string name="qrd_fotos">Fotky spořiče z telefonu</string>
     <string name="qrd_fotos_det">Ukáže kód: telefon otevře panel přímo na stránce fotek</string>
+    <string name="cfg_no_celular_det">Ukáže kód: telefon otevře panel přímo na této obrazovce</string>
     <string name="qrd_mural">Rodinná nástěnka z telefonu</string>
     <string name="qrd_mural_det">Nákupní seznam a připnuté poznámky</string>
-    <string name="qrd_cenas">Scény z telefonu</string>
     <string name="qrd_cenas_det">Vytvářejte a testujte scény ve webovém panelu</string>
     <string name="qrd_casa">Home Assistant z telefonu</string>
     <string name="qrd_casa_det">Adresa a token vašeho Home Assistantu ve webovém panelu</string>
@@ -37,7 +37,7 @@
     <string name="cfg2_aba_avancado">Pokročilé</string>
     <string name="cfg2_aba_avancado_det">Síť, nástroje, tovární aplikace, oprávnění a shell. Potřeba jen zřídka.</string>
     <string name="cfg2_sec_visitas">Hosté</string>
-    <string name="cfg2_sec_celular">Z vašeho telefonu</string>
+    <string name="cfg_no_celular">Nastavit v telefonu</string>
     <string name="cfg2_sec_ferramentas">Nástroje</string>
     <string name="cfg2_sec_ocultos_sistema">Systémové aplikace skryté Sofaly</string>
     <string name="cfg2_apps_visita_det">Vyberte, které aplikace zmizí, když je zapnutý režim pro hosty</string>
@@ -99,7 +99,7 @@
     <string name="vq_texto">Naskenujte ho telefonem, abyste si ho uložili nebo poslali někomu se Sofaly.</string>
     <string name="vq_fechar">Zavřít</string>
     <string name="pl_titulo">Tarify</string>
-    <string name="pl_texto">Vše je zatím zdarma.</string>
+    <string name="pl_texto">Co je zdarma, zůstane zdarma.</string>
     <string name="pl_basico">Basic</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
@@ -116,6 +116,4 @@
     <string name="cfg_sec_tema">Motiv a pozadí</string>
     <string name="cfg_sec_leitura">Čtení</string>
     <string name="cfg_sec_inicio">Domovská obrazovka</string>
-    <string name="cl_calibrar">Kalibrace obrazu</string>
-    <string name="cl_calibrar_det">Testovací obrazce: šedá, téměř černá a téměř bílá, okraje, barvy a čáry</string>
 </resources>

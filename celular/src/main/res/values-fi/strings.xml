@@ -2,10 +2,13 @@
 <resources>
     <string name="cel_titulo">Televisiosi</string>
     <string name="cel_mandar_para">Mihin televisioon lähetetään?</string>
+    <string name="cel_enviar_outra_tv">Lähetä toiseen televisioon</string>
     <string name="cel_ler_qr">Lue television QR-koodi</string>
     <string name="cel_vazio">Ei vielä televisiota. Avaa televisiossa Asetukset › Koti ja etäkäyttö › Etäkäyttö › Kirjaudu puhelimesta, napauta sitten alla olevaa painiketta ja osoita kamera koodiin.</string>
     <string name="cel_pareada_segura">%1$s · suojattu yhteys</string>
+    <string name="cel_pareada_segura_curta">Yhdistetty · suojattu yhteys</string>
     <string name="cel_pareada_http">%1$s · kotiverkko</string>
+    <string name="cel_pareada_http_curta">Yhdistetty · kotiverkko</string>
     <string name="cel_na_rede">Löytyi verkosta</string>
     <string name="cel_achada">%1$s · ei vielä paritettu</string>
     <string name="cel_achada_explica">Suojattua yhteyttä varten lue QR-koodi kerran: televisiossa Asetukset › Koti ja etäkäyttö › Etäkäyttö › Kirjaudu puhelimesta. Tai avaa se nyt ja kirjaudu PIN-koodilla.</string>
@@ -14,7 +17,7 @@
     <string name="cel_esquecer_explica">Tämä puhelin unohtaa tämän television. Lue QR-koodi, jos haluat käyttää sitä uudelleen.</string>
     <string name="cel_aponte">Osoita televisiossa näkyvää koodia</string>
     <string name="cel_qr_invalido">Tämä ei ole television koodi. Avaa televisiossa Asetukset › Koti ja etäkäyttö › Etäkäyttö › Kirjaudu puhelimesta.</string>
-    <string name="cel_cert_outro">Televisio vastasi eri varmenteella. Jos uusit sen, lue QR-koodi uudelleen.</string>
+    <string name="cel_cert_outro">TV vaihtoi turva-avaimensa. Lue TV:n QR-koodi uudelleen.</string>
     <string name="cel_casa_padrao">Koti</string>
     <string name="cel_casa_qual">Missä kodissa tämä televisio on?</string>
     <string name="cel_casa_nova">Toinen koti…</string>
@@ -37,8 +40,8 @@
     <string name="cel_ctrl_mudo">Mykistä</string>
     <string name="cel_ctrl_sem_tv">Televisio ei vastannut. Onko se päällä ja samassa verkossa?</string>
     <string name="cel_ctrl_fora">Lähetetty internetin kautta.</string>
-    <string name="cel_ctrl_cert_novo">Televisiolla on uusi suojausvarmenne. Lue television QR-koodi uudelleen.</string>
-    <string name="cel_ctrl_recusou">Televisio ei voinut tehdä sitä nyt.</string>
+    <string name="cel_ctrl_cert_novo">TV vaihtoi turva-avaimensa. Lue TV:n QR-koodi uudelleen.</string>
+    <string name="cel_ctrl_recusou">TV ei pystynyt tekemään sitä nyt. Yritä hetken kuluttua uudelleen.</string>
     <string name="cel_ctrl_entrar">Kirjaudu kerran television PIN-koodilla paneelissa; sen jälkeen kaukosäädin toimii.</string>
     <string name="cel_notif_canal">TV-kaukosäädin</string>
     <string name="cel_notif_texto">Tauko ja äänenvoimakkuus avaamatta sovellusta</string>
@@ -46,7 +49,7 @@
     <!-- Foto, vídeo e arquivo pelo Compartilhar (Brainstorm 26/11, item 16) -->
     <string name="cel_enviar_titulo">Lähetä: %1$s</string>
     <string name="cel_enviar_lendo">Luetaan tiedostoa…</string>
-    <string name="cel_enviar_nada">Tiedostoa ei voitu lukea.</string>
+    <string name="cel_enviar_nada">Tiedostoa ei voitu lukea. Valitse se uudelleen tai valitse toinen.</string>
     <string name="cel_enviar_fechar">Sulje</string>
     <string name="cel_enviar_n">%1$d tiedostoa</string>
     <string name="cel_enviar_mostrar">Näytä televisiossa</string>
@@ -54,7 +57,7 @@
     <string name="cel_enviar_guardar">Tallenna televisioon</string>
     <string name="cel_enviar_mandando">Lähetetään… %1$d%%</string>
     <string name="cel_enviar_pronto">Valmis. Se on televisiossa.</string>
-    <string name="cel_enviar_sem_espaco">Televisiossa ei ole tarpeeksi vapaata tilaa.</string>
+    <string name="cel_enviar_sem_espaco">TV:ssä ei ole vapaata tilaa. Poista sieltä jotain ja yritä uudelleen.</string>
     <string name="cel_enviar_demorou">Televisio vastasi liian hitaasti. Tiedosto on voinut silti saapua perille: tarkista televisiosta.</string>
     <string name="cel_enviar_tipo">Televisio ei voi avata tätä tiedostoa.</string>
     <string name="cel_enviar_de_novo">Yritä uudelleen</string>
@@ -88,6 +91,7 @@
     <string name="cel_ctrl_esquerda">Vasen</string>
     <string name="cel_ctrl_direita">Oikea</string>
     <string name="cel_ctrl_selecionar">Valitse</string>
+    <string name="cel_ctrl_menu">Valikko</string>
     <string name="cel_ctrl_apps">Sovellukset</string>
     <string name="cel_apps_buscar">Hae sovelluksia</string>
     <string name="cel_apps_carregando">Ladataan…</string>
@@ -98,13 +102,13 @@
     <string name="cel_cast_procurando">Etsitään televisioita Wi-Fi-verkostasi…</string>
     <string name="cel_cast_nenhuma">Toista televisiota ei löytynyt. Varmista, että se on päällä ja samassa Wi-Fi-verkossa.</string>
     <string name="cel_cast_so_em_casa">Toimii vain kotisi Wi-Fi-verkossa</string>
-    <string name="cel_cast_nada">Tällä televisiolla ei toistu mitään lähetettävää.</string>
+    <string name="cel_cast_nada">Tällä TV:llä ei toisteta mitään. Aloita jotain ja lähetä sitten.</string>
     <string name="cel_cast_enviando">Lähetetään kohteeseen %1$s…</string>
     <string name="cel_cast_tocando">Toistuu laitteella %1$s</string>
     <string name="cel_cast_falhou">%1$s ei voinut toistaa tätä. Kokeile toista kanavaa tai televisiota.</string>
     <string name="cel_cast_sem_rede">Tämä televisio ei ole kotiverkossa, joten se ei voi lähettää.</string>
     <string name="cel_cast_nao_tocou">%1$s ei pystynyt toistamaan tätä. Yritä uudelleen tai valitse jotain muuta.</string>
-    <string name="cel_cast_perdeu">Yhteys laitteeseen %1$s katkesi.</string>
+    <string name="cel_cast_perdeu">Yhteys laitteeseen %1$s katkesi. Tarkista Wi-Fi ja lähetä uudelleen.</string>
     <string name="cel_cast_sem_confirmacao">Lähetetty laitteelle %1$s, mutta ei vielä vahvistettu. Tarkista televisiosta.</string>
     <string name="cel_cast_identidade">Tämän television identiteetti on muuttunut. Hyväksy se ensin televisiossa.</string>
     <string name="cel_cast_acabou">Lähetys päättyi.</string>
@@ -117,4 +121,29 @@
     <string name="cel_ip_invalido">Tämä ei ole kotiverkon osoite (esimerkiksi 192.168.1.20).</string>
     <string name="cel_sem_seletor">Mikään tämän puhelimen sovellus ei voi valita tiedostoja. Asenna tiedostonhallinta ja yritä uudelleen.</string>
     <string name="cel_link_nao_abre">Linkkiä ei voitu avata: mikään tämän puhelimen sovellus ei osaa avata sitä.</string>
+    <string name="cel_outra_tv">Toinen TV tai QR-koodi</string>
+    <string name="cel_qr_link_pergunta">Yhdistetäänkö sovellus televisioon osoitteessa %1$s?</string>
+    <string name="cel_ctrl_mais">Lisää</string>
+    <string name="cel_ctrl_grupo_volume">Äänenvoimakkuus</string>
+    <string name="cel_ctrl_grupo_midia">Toisto</string>
+    <string name="cel_ctrl_grupo_canal">Kanava</string>
+    <string name="cel_ctrl_canal_mais_fala">Seuraava kanava</string>
+    <string name="cel_ctrl_canal_menos_fala">Edellinen kanava</string>
+    <string name="cel_ctrl_grupo_entrada">Tulo</string>
+    <string name="cel_ctrl_entrada">Vaihda tuloa</string>
+    <string name="cel_ctrl_grupo_energia">Virta</string>
+    <string name="cel_ctrl_ao_vivo">Suora</string>
+    <string name="cel_ctrl_faltam">%1$d min jäljellä</string>
+    <string name="cel_ctrl_pausar">Tauko</string>
+    <string name="cel_ctrl_continuar">Jatka</string>
+    <string name="cel_ctrl_anterior">Edellinen</string>
+    <string name="cel_ctrl_proxima">Seuraava</string>
+    <string name="cel_hoje_botao">Tänään TV:ssä</string>
+    <string name="cel_hoje_continuar">Jatka katsomista</string>
+    <string name="cel_hoje_agenda">Kalenteri</string>
+    <string name="cel_hoje_apps">Omat sovellukset</string>
+    <string name="cel_hoje_dia_todo">Koko päivän</string>
+    <string name="cel_hoje_vazio">Ei vielä mitään tälle päivälle.</string>
+    <string name="cel_hoje_abriu">Avattu TV:ssä</string>
+    <string name="cel_hoje_nao_abriu">TV ei voinut avata sitä.</string>
 </resources>

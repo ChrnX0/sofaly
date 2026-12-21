@@ -22,7 +22,7 @@
     <string name="dormir_proprio">eget schema</string>
     <string name="dormir_segue">följer standard</string>
     <string name="dormir_voltar_padrao">Återställ den här dagen till standard</string>
-    <string name="extras_VER_TELA">Låt Claude se skärmen (MCP ver_tela; tv:n visar ett meddelande)</string>
+    <string name="extras_VER_TELA">Låt Claude se skärmen (tv:n visar ett meddelande)</string>
     <!-- Tela Casa (redesenho de 13/11/2026) -->
     <string name="casa_titulo">Hem</string>
     <string name="casa_sem_config">Konfigurera Home Assistant i telefonpanelen: Inställningar › Hem och automatiseringar, kortet Hem (Home Assistant).</string>
@@ -50,8 +50,8 @@
     <string name="casa_dica_brilho">ljusstyrka</string>
     <string name="casa_tecla_segurar_ok">HÅLL OK</string>
     <string name="ca_liberado">Frigjorde %1$s. Ledigt nu: %2$s.</string>
-    <string name="ca_sem_shell">Det inbyggda skalet är av, så cachen kunde inte rensas.</string>
-    <string name="ca_falhou">Kunde inte rensa cachen: %1$s</string>
+    <string name="ca_sem_shell">Sofalys avancerade åtkomst är avstängd, så de tillfälliga filerna rensades inte.</string>
+    <string name="ca_falhou">Det gick inte att rensa tillfälliga filer: %1$s</string>
     <string name="ta_desligado">Av. Slå på ”%1$s” i %2$s.</string>
     <string name="ta_nada">Inget spelas.</string>
     <string name="ta_sem_acesso">Ingen åtkomst till vad som spelas (åtkomst till aviseringar är av).</string>
@@ -61,6 +61,6 @@
     <string name="cr_ponto">Surfzon</string>
     <string name="cr_servico">Android-systemet (tjänst %1$d)</string>
     <string name="cr_nada">Inget mätt än.</string>
-    <string name="cr_sem_acesso">Ingen åtkomst till appanvändning. Skalets självreparation beviljar den.</string>
+    <string name="cr_sem_acesso">Ingen åtkomst till appanvändning. Sofalys avancerade åtkomst fixar det själv.</string>
     <string name="noite_teto_casa">Volymgräns på natten för alla</string>
 </resources>

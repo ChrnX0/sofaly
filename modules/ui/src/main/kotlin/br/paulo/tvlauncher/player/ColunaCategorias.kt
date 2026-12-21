@@ -1,6 +1,5 @@
 package br.paulo.tvlauncher.player
 
-import br.paulo.tvlauncher.TvScreens
 import android.app.Activity
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
@@ -12,7 +11,6 @@ import android.text.TextUtils
 import android.view.Gravity
 import android.view.KeyEvent
 import android.view.View
-import android.view.ViewGroup
 import android.widget.AbsListView
 import android.widget.AdapterView
 import android.widget.BaseAdapter
@@ -21,9 +19,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ListView
 import android.widget.TextView
-import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.Estilo
-import br.paulo.tvlauncher.PlayPolicy
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.Rtl
 import br.paulo.tvlauncher.home.IconeMidia
@@ -56,13 +52,13 @@ import br.paulo.tvlauncher.settings.Fontes
  * @param aoSegurar OK segurado numa linha (null = nada). Na TV, esconde/mostra a categoria.
  */
 class ColunaCategorias(
-    private val act: Activity,
+    internal val act: Activity,
     titulo: String,
     private val aoParar: (String) -> Unit,
     private val aoOk: (String) -> Unit,
     private val aoSegurar: ((String) -> Unit)? = null,
     /** Modo simples no player (PlayerAcessivel.escala): letra e linhas maiores. 1 = como sempre. */
-    private val escala: Float = 1f,
+    internal val escala: Float = 1f,
     /**
      * Linhas mais baixas (TV, 18/11/2026: "os itens estão muito grandes, a lista fica limitada a dois itens"). A letra
      * continua do mesmo tamanho (idosos): só sai o ar entre as linhas.
@@ -81,19 +77,20 @@ class ColunaCategorias(
     )
 
     private val tela = Handler(Looper.getMainLooper())
-    private val papel = Estilo.TEXTO
-    private val apagado = Estilo.TEXTO_3
+    internal val papel = Estilo.TEXTO
+    internal val apagado = Estilo.TEXTO_3
     // A escolhida na cor ÚNICA de acento da marca (18/11/2026, identidade: era o âmbar de "atenção", outra cor só aqui).
-    private val ambar get() = Estilo.ACENTO
-    private val fonteMedia = Fontes.nunito(500)
+    internal val ambar get() = Estilo.ACENTO
+    internal val fonteMedia = Fontes.nunito(500)
 
-    private var grupos: Array<List<Linha>> = arrayOf(emptyList(), emptyList(), emptyList())
+    internal var grupos: Array<List<Linha>> = arrayOf(emptyList(), emptyList(), emptyList())
     /** A categoria cujo catálogo está à direita (cor de atenção). */
     var escolhida: String = ""
         private set
 
-    private val alturaAcao = dp(((if (compacta) 36 else 40) * escala).toInt())
-    private val alturaLinha = dp(((if (compacta) 40 else 46) * escala).toInt())
+    // Linhas com no mínimo 48 dp (10/12/2026, auditoria de alvo): a lista de 1 linha tinha 40 dp.
+    internal val alturaAcao = dp(((if (compacta) 36 else 40) * escala).toInt().coerceAtLeast(48))
+    internal val alturaLinha = dp(((if (compacta) 40 else 46) * escala).toInt().coerceAtLeast(48))
 
     private val listas: Array<ListView> = Array(3) { i -> lista(i) }
     private val acoes get() = listas[0]
@@ -132,18 +129,25 @@ class ColunaCategorias(
             addView(TextView(act).apply {
                 text = titulo; textSize = Estilo.Papel.TITULO.sp; typeface = Fontes.nunito(700); setTextColor(papel); maxLines = 1
                 ellipsize = TextUtils.TruncateAt.END; setPaddingRelative(dp(6), 0, dp(6), 0)
-                // Ao lado da busca e do filtro sobra pouco: "Фильмы" saía "Филь…" e "シリーズ" cortado (telas com dados em
-                // russo e japonês, 02/12/2026). A letra encolhe até caber, no mínimo 70% do título; só então as reticências.
+                br.paulo.tvlauncher.home.WorldMark.marcar(act, this)   // azulejo + traço na cor do mundo (Filmes, Séries, TV)
+                // Ao lado da busca e do filtro sobra pouco: "Фильмы" saía "Филь…" (02/12/2026) e, depois do azulejo do
+                // mundo, até "Filmes" saía "Film…" (telas com dados, 15/12/2026). Letra e azulejo encolhem juntos até
+                // caber (TitleFit, no mínimo 60%); só então as reticências.
                 val cheio = textSize
+                val iconeCheio = compoundDrawablesRelative[0]?.bounds?.width()?.toFloat() ?: 0f
                 addOnLayoutChangeListener { v, l, _, r, _, antesL, _, antesR, _ ->
                     if (r - l == antesR - antesL) return@addOnLayoutChangeListener
                     val tv = v as TextView
-                    val livre = (r - l - tv.totalPaddingLeft - tv.totalPaddingRight).toFloat()
-                    if (livre <= 0f) return@addOnLayoutChangeListener
-                    val medida = android.text.TextPaint(tv.paint).apply { textSize = cheio }.measureText(tv.text.toString())
-                    val alvo = if (medida <= livre) cheio else maxOf(cheio * 0.7f, cheio * livre * 0.97f / medida)
-                    if (alvo != tv.textSize) tv.post {
-                        tv.textSize = alvo / android.util.TypedValue.applyDimension(android.util.TypedValue.COMPLEX_UNIT_SP, 1f, tv.resources.displayMetrics)
+                    val livre = (r - l - tv.paddingLeft - tv.paddingRight).toFloat()
+                    val texto = android.text.TextPaint(tv.paint).apply { textSize = cheio }.measureText(tv.text.toString())
+                    val s = TitleFit.escala(livre, texto, iconeCheio, tv.compoundDrawablePadding.toFloat())
+                    if (cheio * s != tv.textSize) tv.post {
+                        tv.textSize = cheio * s / android.util.TypedValue.applyDimension(android.util.TypedValue.COMPLEX_UNIT_SP, 1f, tv.resources.displayMetrics)
+                        tv.compoundDrawablesRelative[0]?.let { ic ->
+                            val lado = (iconeCheio * s).toInt()
+                            ic.setBounds(0, 0, lado, lado)
+                            tv.setCompoundDrawablesRelative(ic, null, null, null)
+                        }
                     }
                 }
             }, LinearLayout.LayoutParams(0, -2, 1f))
@@ -205,7 +209,8 @@ class ColunaCategorias(
 
     private fun filaDe(parada: Int) = if (parada == PARADA_TITULO) botoes else botoesListas
 
-    private val ladoBotao = dp((44 * escala).toInt())
+    // Alvo mínimo de 48 dp (10/12/2026, auditoria): os botões Buscar/Filtrar/Todos/Guia tinham 44 dp.
+    private val ladoBotao = dp((44 * escala).toInt().coerceAtLeast(48))
 
     // Drawable próprio (fora do cache das linhas): a ImageView muda os limites dele, e um Drawable dividido com
     // as linhas sairia do tamanho certo lá.
@@ -311,81 +316,12 @@ class ColunaCategorias(
 
     // ---------------------------------------------------------------- linhas
 
-    private class Pecas(val icone: ImageView, val etiqueta: TextView, val nome: TextView, val novos: TextView, val numero: TextView)
-
-    private fun adaptador(i: Int) = object : BaseAdapter() {
-        override fun getCount() = grupos[i].size
-        override fun getItem(p: Int) = grupos[i][p]
-        override fun getItemId(p: Int) = p.toLong()
-        override fun getView(p: Int, reuso: View?, pai: ViewGroup?): View {
-            val v = reuso ?: novaLinha(if (i == 0) alturaAcao else alturaLinha)
-            pintar(v, grupos[i][p])
-            return v
-        }
-    }
-
-    private fun novaLinha(altura: Int): View {
-        val linha = LinearLayout(act).apply {
-            orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; setPaddingRelative(dp(12), 0, dp(12), 0)
-            layoutParams = AbsListView.LayoutParams(-1, altura)
-        }
-        val icone = ImageView(act)
-        linha.addView(icone, LinearLayout.LayoutParams(dp((18 * escala).toInt()), dp((18 * escala).toInt())).apply { marginEnd = dp(12) })
-        // Selo do serviço (listas de fora): fundo claro, letra escura, pequeno.
-        val etiqueta = TextView(act).apply {
-            textSize = Estilo.Leitura.DICA * escala; typeface = Fontes.nunito(700); setTextColor(Estilo.FUNDO); setPaddingRelative(dp(6), dp(1), dp(6), dp(1))
-            background = GradientDrawable().apply { cornerRadius = dp(br.paulo.tvlauncher.Estilo.RAIO_PEQUENO).toFloat(); setColor(COR_ETIQUETA) }
-            visibility = View.GONE
-        }
-        linha.addView(etiqueta, LinearLayout.LayoutParams(-2, -2).apply { marginEnd = dp(10) })
-        // Corte no MEIO (teste 100%, 24/11/2026): "Animes/Donghuas - Dublado" e "- Legendado" viravam o mesmo
-        // "Animes/Donghuas -…"; agora "Animes/Don…Dublado" e "Animes/Don…Legendado" se distinguem.
-        val nome = TextView(act).apply { textSize = Estilo.Leitura.CATEGORIA * escala; typeface = fonteMedia; isSingleLine = true; ellipsize = TextUtils.TruncateAt.MIDDLE }
-        linha.addView(nome, LinearLayout.LayoutParams(0, -2, 1f))
-        // "+12": títulos novos desde a última visita, numa caixinha laranja (a cor de destaque; o verde-água fugia da paleta).
-        val novos = TextView(act).apply {
-            textSize = Estilo.Leitura.DICA; typeface = Fontes.nunito(700); setTextColor(Estilo.FUNDO); setPaddingRelative(dp(6), dp(1), dp(6), dp(1))
-            background = GradientDrawable().apply { cornerRadius = dp(br.paulo.tvlauncher.Estilo.RAIO_PEQUENO).toFloat(); setColor(COR_NOVOS) }
-        }
-        linha.addView(novos, LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(6) })
-        // Folga entre o nome cortado e o número (12/11: "Reality show / Program…" encostava no 304).
-        val numero = TextView(act).apply { textSize = Estilo.Leitura.CONTAGEM * escala; setTextColor(apagado); maxLines = 1 }
-        linha.addView(numero, LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(10) })
-        linha.tag = Pecas(icone, etiqueta, nome, novos, numero)
-        return linha
-    }
-
-    private fun pintar(v: View, l: Linha) {
-        val p = v.tag as? Pecas ?: return
-        val cor = if (l.chave == escolhida || l.destaque) ambar else papel
-        p.nome.text = l.nome
-        p.nome.setTextColor(cor)
-        if (l.icone == null) p.icone.visibility = View.GONE else {
-            p.icone.visibility = View.VISIBLE; p.icone.setImageDrawable(icone(l.icone, if (l.chave == escolhida || l.destaque) ambar else corIcone(l.icone)))
-        }
-        p.etiqueta.visibility = if (l.etiqueta.isEmpty()) View.GONE else View.VISIBLE
-        p.etiqueta.text = l.etiqueta
-        // Com etiqueta (lista do MDBList, Trakt...) o nome é uma frase: corte no FIM ("100% on Rot…"), não no meio
-        // ("100%….com", teste 100% 24/11/2026). O corte no meio fica para as categorias da lista ("… - Dublado").
-        p.nome.ellipsize = if (l.etiqueta.isEmpty()) TextUtils.TruncateAt.MIDDLE else TextUtils.TruncateAt.END
-        p.novos.visibility = if (l.novos > 0) View.VISIBLE else View.GONE
-        if (l.novos > 0) p.novos.text = act.getString(R.string.coluna_novos, milhar(l.novos))
-        p.numero.text = when { l.detalhe.isNotEmpty() -> l.detalhe; l.quantos < 0 -> ""; else -> milhar(l.quantos) }
-        p.numero.setTextColor(if (l.detalhe.isNotEmpty()) papel else apagado)   // contagem é valor: sem laranja
-        // "Esportes, 304" para o leitor de tela e a automação (Revisão na Sala, 03/12/2026: a linha vinha sem texto). Direto
-        // na linha: a ListView troca o delegate das linhas pelo dela.
-        v.contentDescription = Estilo.textosAVista(v)
-    }
+    internal class Pecas(val icone: ImageView, val etiqueta: TextView, val nome: TextView, val novos: TextView, val numero: TextView)
 
     // Um Drawable por ícone e cor (as linhas são recicladas; criar um a cada desenho seria lixo à toa na TV de 2 GB).
-    private val icones = HashMap<Pair<Any, Int>, Drawable>()
+    internal val icones = HashMap<Pair<Any, Int>, Drawable>()
 
-    private fun icone(tipo: Any, cor: Int): Drawable = icones.getOrPut(tipo to cor) {
-        when (tipo) {
-            is IconePlayer.Tipo -> IconePlayer(tipo, cor)
-            else -> IconeMidia(tipo as IconeMidia.Tipo, cor)
-        }.apply { setBounds(0, 0, dp(18), dp(18)) }
-    }
+    // O adaptador, a linha e a pintura dela: ColunaCategoriasRows.kt.
 
     // ---------------------------------------------------------------- listas e teclas
 
@@ -452,11 +388,11 @@ class ColunaCategorias(
     }
 
     /** 20975 -> "20.975" (pt) / "20,975" (en): o separador de milhar do idioma da TV. */
-    private fun milhar(n: Int) = String.format(java.util.Locale.getDefault(), "%,d", n)
+    internal fun milhar(n: Int) = String.format(java.util.Locale.getDefault(), "%,d", n)
 
-    private fun dp(v: Int) = (v * act.resources.displayMetrics.density + 0.5f).toInt()
+    internal fun dp(v: Int) = Estilo.dp(act, v)
 
-    private companion object {
+    internal companion object {
         const val ESPERA_MS = 180L
         val COR_NOVOS get() = br.paulo.tvlauncher.Estilo.ACENTO   // padrão único: laranja da marca (Paulo, 26/11/2026)
         const val COR_ETIQUETA = 0xFFCFD6E0.toInt()   // selo das listas de fora: cinza claro (cores de marca ficam fora)
@@ -481,41 +417,4 @@ class ColunaCategorias(
     }
 }
 
-/** Texto de janela (Estilo.lista) com um ícone desenhado na frente, como o olho riscado de "Mostrar ocultas". */
-object JanelaIcones {
-    fun comIcone(ctx: android.content.Context, tipo: IconePlayer.Tipo, texto: String): CharSequence {
-        val lado = (20 * ctx.resources.displayMetrics.density).toInt()
-        val d = IconePlayer(tipo, Estilo.TEXTO).apply { setBounds(0, 0, lado, lado) }
-        return android.text.SpannableString("\u00A0  $texto").apply {
-            setSpan(android.text.style.ImageSpan(d, android.text.style.DynamicDrawableSpan.ALIGN_BOTTOM), 0, 1, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-        }
-    }
-}
-
-/**
- * Tela vazia de Filmes/Séries (crítica de design 19/11/2026): no lugar do aviso "só vêm de conta Xtream" (jargão, sem
- * saída), o estado vazio padrão do sistema com o que fazer e um botão que leva direto à aba Conta das Configurações,
- * onde a lista de TV é adicionada. [titulo] = "Nenhum filme ainda" / "Nenhuma série ainda".
- * [avisos] = contas com o servidor fora do ar (a mesma faixa [FaixaServidorFora]): quem JÁ tem lista e vê a tela vazia
- * não é mandado "adicionar uma lista"; o texto diz que o servidor não responde e o botão leva à troca de endereço.
- */
-fun vazioDoCatalogo(act: Activity, titulo: String, avisos: List<ServidorSaude.Aviso> = emptyList()): View {
-    // Versão da Play (PlayPolicy.Power.LIVE_TV_LISTS): lista de TV não existe lá; nada de mandar adicionar uma.
-    if (!PlayPolicy.allowed(PlayPolicy.Power.LIVE_TV_LISTS, BuildConfig.PLAY))
-        return Estilo.estadoVazio(act, null, titulo, act.getString(R.string.vod_vazio_texto_play))
-    avisos.firstOrNull()?.let { a ->
-        val trocar = Estilo.botao(act, act.getString(R.string.cl_trocar_endereco)).apply {
-            isFocusable = true
-            setOnClickListener { FaixaServidorFora.abrirContas(act, a.fonteId) }
-        }
-        return Estilo.estadoVazio(act, null, titulo, act.getString(R.string.vod_vazio_servidor_fora), trocar)
-    }
-    val botao = Estilo.botao(act, act.getString(R.string.vod_adicionar_lista)).apply {
-        isFocusable = true
-        setOnClickListener {
-            act.startActivity(TvScreens.intent(act, TvScreens.CONFIG)
-                .putExtra(TvScreens.CONFIG_EXTRA_TAB, TvScreens.CONFIG_TAB_ACCOUNT))
-        }
-    }
-    return Estilo.estadoVazio(act, null, titulo, act.getString(R.string.vod_vazio_texto), botao)
-}
+// JanelaIcones: PlayerWindowIcons.kt; vazioDoCatalogo(): CatalogEmptyState.kt (Refatoração G, fase 5).

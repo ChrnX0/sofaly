@@ -20,7 +20,7 @@
     <string name="cc_tela_previsao">พยากรณ์อากาศ</string>
     <string name="cc_tela_agenda">ปฏิทิน</string>
     <string name="cc_tela_despertador">นาฬิกาปลุก</string>
-    <string name="cc_tela_configuracoes">การตั้งค่า Launcher</string>
+    <string name="cc_tela_configuracoes">การตั้งค่า Sofaly</string>
     <string name="cc_tela_inicio">หน้าจอหลัก</string>
     <string name="cc_confirme_na_tv">%1$s: ยืนยันด้วย OK บนทีวี</string>
     <string name="cc_nao_fiz">%1$s: ไม่ได้ทำ (%2$s)</string>

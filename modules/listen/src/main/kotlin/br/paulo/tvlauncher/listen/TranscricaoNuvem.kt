@@ -51,8 +51,11 @@ object TranscricaoNuvem {
         val a = JSONObject(json ?: return emptyList()).optJSONArray("segments") ?: return emptyList()
         (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val t = o.optString("text").trim().takeIf { it.isNotEmpty() } ?: return@mapNotNull null
-            Transcricao.Trecho(inicioMs + (o.optDouble("start") * 1000).toLong(), inicioMs + (o.optDouble("end") * 1000).toLong(), t)
+            val t = Transcricao.texto(o, "text").trim().takeIf { it.isNotEmpty() } ?: return@mapNotNull null
+            // sem "start"/"end" (NaN) o trecho cairia no começo do pedaço: melhor descartar do que mostrar na hora errada
+            val ini = o.optDouble("start", Double.NaN); val fim = o.optDouble("end", Double.NaN)
+            if (!ini.isFinite() || !fim.isFinite() || fim < ini) return@mapNotNull null
+            Transcricao.Trecho(inicioMs + (ini * 1000).toLong(), inicioMs + (fim * 1000).toLong(), t)
         }
     }.getOrDefault(emptyList())
 
@@ -71,10 +74,12 @@ object TranscricaoNuvem {
     fun lerResumo(json: String?): Pair<String, List<LongRange>>? = runCatching {
         val o = JSONObject(json ?: return null)
         val ads = o.optJSONArray("ads")?.let { a ->
-            (0 until a.length()).mapNotNull { i -> a.optJSONArray(i)?.let { (it.getDouble(0) * 1000).toLong()..(it.getDouble(1) * 1000).toLong() } }
+            (0 until a.length()).mapNotNull { i -> a.optJSONArray(i)?.let { par -> // anúncio malformado é ignorado sozinho; o resumo fica
+                val ini = par.optDouble(0, Double.NaN); val fim = par.optDouble(1, Double.NaN)
+                if (ini.isFinite() && fim.isFinite()) (ini * 1000).toLong()..(fim * 1000).toLong() else null } }
                 .filter { it.last > it.first }
         }.orEmpty()
-        o.optString("summary").trim() to ads
+        Transcricao.texto(o, "summary").trim() to ads
     }.getOrNull()
 
     /** A propaganda em que [posMs] está e que ainda não foi pulada, ou null. */

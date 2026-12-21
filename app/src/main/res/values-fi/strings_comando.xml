@@ -20,7 +20,7 @@
     <string name="cc_tela_previsao">ennuste</string>
     <string name="cc_tela_agenda">kalenteri</string>
     <string name="cc_tela_despertador">herätykset</string>
-    <string name="cc_tela_configuracoes">launcherin asetukset</string>
+    <string name="cc_tela_configuracoes">Sofaly-sovelluksen asetukset</string>
     <string name="cc_tela_inicio">aloitusnäyttö</string>
     <string name="cc_confirme_na_tv">%1$s: vahvista OK:lla TV:ssä</string>
     <string name="cc_nao_fiz">%1$s: ei tehty (%2$s)</string>

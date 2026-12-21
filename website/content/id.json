@@ -32,7 +32,7 @@
     "lead": "Sofaly mengganti layar utama TV Anda dengan salib yang rapi: Tonton, Dengar, Main, dan Aplikasi, dengan huruf besar dan tanpa iklan. Ia juga menjaga rumah, membangunkan Anda, dan berbicara dengan ponsel Anda.",
     "hero_note": "Tanpa akun, tanpa iklan, tanpa pelacakan tontonan Anda.",
     "cross_title": "Satu layar, empat arah",
-    "cross_lead": "◀ ▶ pilih dunia. ▲ ▼ telusuri isinya. Itu saja, dan siapa pun di rumah bisa belajar dalam satu menit.",
+    "cross_lead": "Pilih dunia lalu telusuri isinya. Itu saja, dan siapa pun di rumah bisa belajar dalam satu menit.",
     "worlds": {
       "continue": [
         "Lanjutkan",
@@ -282,7 +282,7 @@
   "features": {
     "cross": [
       "Satu bilah aplikasi",
-      "Aplikasi Anda dalam satu bilah, dengan kategori tepat di atasnya (Alat, Tonton, Dengar, Main, dan Aplikasi). ◀ ▶ memilih aplikasi, ▲ ▼ berganti kategori. Sisa layar dibiarkan untuk latar Anda, dengan huruf besar.",
+      "Aplikasi Anda dalam satu bilah, dengan kategori tepat di atasnya (Alat, Tonton, Dengar, Main, dan Aplikasi). Sisa layar dibiarkan untuk latar Anda, dengan huruf besar.",
       "Ini layar utamanya: muncul saat Anda menekan HOME."
     ],
     "continue": [
@@ -293,7 +293,7 @@
     "topbar": [
       "Bilah atas",
       "Pencarian, suara, cuaca dalam satu baris, dan jam, selalu di tempat yang sama. Bilah ini melipat saat Anda menjelajah agar layar lega.",
-      "Naik ke sana dengan ▲."
+      "Naik ke sana."
     ],
     "quick-panel": [
       "Panel cepat",
@@ -357,13 +357,13 @@
     ],
     "network-library": [
       "Dari jaringan",
-      "Video, musik, dan foto dari Plex, Jellyfin, Emby, folder PC atau NAS (SMB, WebDAV, FTP, SFTP, NFS), OneDrive, Dropbox, Box, Google Drive, UPnP, dan flashdisk.",
+      "Video, musik, dan foto dari Plex, Jellyfin, Emby, folder PC atau NAS, OneDrive, Dropbox, Box, Google Drive, dan flashdisk.",
       "Server yang menyala dan flashdisk muncul sendiri; sisanya lewat Tambah."
     ],
     "player": [
       "Pemutar yang memutar apa saja",
       "Suara Dolby (AC3, E-AC3), DTS, dan TrueHD, serta subtitel Blu-ray, DVD, dan anime, tanpa memasang Kodi atau VLC.",
-      "Tekan ▼ saat video untuk audio, subtitel, dan ukuran subtitel."
+      "Saat video diputar, menu pemutar berisi audio, subtitel, dan ukuran subtitel."
     ],
     "resume": [
       "Lanjut dari tempat Anda berhenti",
@@ -383,7 +383,7 @@
     "easy-viewing": [
       "Lihat dan dengar lebih baik",
       "Subtitel di kotak hitam atau kuning, “Suara lebih jelas” yang menonjolkan percakapan, dan “Volume rata” yang meredam film keras dan menaikkan yang pelan.",
-      "Di menu ▼ pemutar."
+      "Di menu pemutar."
     ],
     "auto-subtitles": [
       "Subtitel otomatis",
@@ -637,7 +637,7 @@
     ],
     "network-drive": [
       "TV sebagai drive jaringan",
-      "Salin file ke TV dengan menyeretnya: di Windows muncul di This PC seperti ponsel; di Mac, Linux, dan ponsel lewat WebDAV yang aman.",
+      "Salin file ke TV dengan menyeretnya: di Windows muncul di This PC seperti ponsel; di Mac, Linux, dan ponsel lewat koneksi yang aman.",
       "Akses jarak jauh › Tampilkan TV sebagai drive jaringan."
     ],
     "windows": [
@@ -677,13 +677,13 @@
     ],
     "diagnose": [
       "Diagnosis TV",
-      "Internet, DNS, dan kenapa aplikasi berhenti, semuanya sekaligus dalam kalimat yang mudah dipahami.",
+      "Koneksi internet, dan kenapa aplikasi berhenti, semuanya sekaligus dalam kalimat yang mudah dipahami.",
       "“Hey Google, buka Diagnosis TV”."
     ],
     "scoreboard": [
       "Kondisi TV ini",
       "TV mengukur angkanya sendiri (waktu membuka, crash, alarm tepat waktu) dan menampilkannya di satu layar. Tidak ada yang keluar dari rumah.",
-      "Sistem › Bagaimana kabar TV ini."
+      "Lanjutan › Ekstra › Alat › Bagaimana kabar TV ini."
     ],
     "safe-mode": [
       "Mode aman",
@@ -698,7 +698,7 @@
     "report": [
       "Laporkan masalah",
       "Ceritakan apa yang terjadi dengan remote atau dari ponsel; TV mengumpulkan yang perlu, tidak ada yang pribadi.",
-      "Sistem › Laporkan masalah."
+      "Sistem › Ekstra › Alat › Laporkan masalah."
     ],
     "languages": [
       "27 bahasa",
@@ -742,7 +742,7 @@
     ],
     "private-dns": [
       "DNS pribadi",
-      "Pilih DNS aman (DNS over TLS); jika tidak menjawab, TV kembali sendiri ke yang sebelumnya.",
+      "Pilih DNS aman; jika tidak menjawab, TV kembali sendiri ke yang sebelumnya.",
       "Lanjutan › Jaringan."
     ],
     "usage": [
@@ -767,7 +767,7 @@
     ],
     "wifi-check": [
       "Tes kecepatan",
-      "Mengukur kecepatan internet Anda dengan satu ketukan, dengan kata-kata sederhana. Sinyal Wi-Fi dan latensi ada di Diagnostik.",
+      "Mengukur kecepatan internet Anda dengan satu ketukan, dengan kata-kata sederhana. Sinyal Wi-Fi dan waktu respons ada di Diagnostik.",
       "Setelan › Sistem › Lanjutan › Jaringan."
     ]
   },

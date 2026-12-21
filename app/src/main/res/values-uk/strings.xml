@@ -7,7 +7,7 @@
     <string name="cfg_vpn_desconectada">відключено</string>
     <string name="cfg_titulo">Налаштування</string>
     <string name="cfg_diag">Діагностика телевізора</string>
-    <string name="cfg_diag_det">Інтернет, DNS, VPN і чому зупинився застосунок — усе одразу</string>
+    <string name="cfg_diag_det">Інтернет, VPN і чому зупинився застосунок — усе одразу</string>
     <string name="cfg_tema_det">Перемикає на наступний вигляд</string>
     <string name="cfg_nunca">Ніколи</string>
     <string name="cfg_min">%1$d хв</string>
@@ -23,28 +23,28 @@
     <string name="cfg_instalando">завантаження й перевірка…</string>
     <string name="cfg_sec_rede">Мережа</string>
     <string name="cfg_dns">Приватний DNS</string>
-    <string name="cfg_dns_caiu">" · %1$s не відповів, повернуто на автоматичний"</string>
+    <string name="cfg_dns_reserva">" · %1$s не відповів. Зараз: %2$s, поки він не повернеться"</string>
     <string name="cfg_velocidade">Перевірити швидкість інтернету</string>
     <string name="cfg_velocidade_det">Завантажує 25 МБ і вимірює</string>
     <string name="cfg_testando">Перевірка…</string>
     <string name="cfg_nao_mudou_do">не вдалося змінити (Device Owner неактивний?)</string>
     <string name="cfg_sec_ligado">Що ввімкнено — %1$s</string>
     <string name="cfg_ligado">увімк.</string>
-    <string name="cfg_so_pc">" · лише з комп\'ютера (adb)"</string>
+    <string name="cfg_so_pc">" · лише з комп\'ютера"</string>
     <string name="cfg_perm_fixas">Надано постійні дозволи</string>
-    <string name="cfg_shell_estado">Власна оболонка</string>
-    <string name="cfg_shell_pareado">сполучено: лаунчер сам перепідключається через бездротове налагодження</string>
+    <string name="cfg_shell_estado">Розширений доступ</string>
+    <string name="cfg_shell_pareado">сполучено: Sofaly сам перепідключається через бездротове налагодження</string>
     <string name="cfg_shell_nunca">ще не сполучено: скористайтеся \"Сполучення без ПК\" нижче</string>
-    <string name="cfg_sec_shizuku">Оболонка лаунчера (Wi-Fi ADB)</string>
+    <string name="cfg_sec_shizuku">Розширений доступ Sofaly (Wi-Fi ADB)</string>
     <string name="cfg_parear">Сполучення без ПК</string>
-    <string name="cfg_parear_det">Відкриває екран сполучення Android з клавіатурою лаунчера поверх</string>
-    <string name="cfg_acess_off">службу доступності лаунчера вимкнено</string>
+    <string name="cfg_parear_det">Відкриває екран сполучення Android з клавіатурою Sofaly поверх</string>
+    <string name="cfg_acess_off">службу доступності Sofaly вимкнено</string>
     <string name="cfg_versao">Версія Sofaly</string>
     <string name="cfg_desconhecida">невідомо</string>
     <string name="cfg_depuracao">Бездротове налагодження</string>
-    <string name="cfg_depuracao_on">лаунчер тримає ввімкненим</string>
+    <string name="cfg_depuracao_on">Sofaly тримає ввімкненим</string>
     <string name="cfg_depuracao_android">як залишає Android</string>
-    <string name="cfg_chave">Ключ власної оболонки</string>
+    <string name="cfg_chave">Ключ розширеного доступу</string>
     <string name="cfg_calculando">обчислення…</string>
     <string name="cfg_erro">помилка: %1$s</string>
     <string name="cfg_licencas">Ліцензії та подяки</string>
@@ -62,7 +62,7 @@
     <string name="rec_sobre">Накладання</string>
     <string name="rec_sobre_sem">без цього: нотатки й сполучення без ПК не з\'являються поверх застосунків</string>
     <string name="rec_seguras">Захищені налаштування</string>
-    <string name="rec_seguras_sem">без цього: не можна змінити DNS і немає автоперезапуску служби клавіш і бездротового налагодження (лише з ПК або оболонкою лаунчера)</string>
+    <string name="rec_seguras_sem">без цього: інтернет-сервер не змінюється, а служба кнопок і бездротове налагодження не перезапускаються самі (лише з комп’ютером або розширеним доступом Sofaly)</string>
     <string name="rec_teclas">Служба клавіш</string>
     <string name="rec_teclas_sem">без цього: HOME може відкрити лаунчер Google, а клавіші Netflix/YouTube не перепризначаються</string>
     <string name="rec_tudo">нічого не бракує</string>
@@ -71,7 +71,7 @@
     <string name="bv_titulo">Ласкаво просимо</string>
     <string name="bv_texto">Головний екран, годинник, погода, будильник і заставка вже працюють. Решту ввімкніть тут, якщо хочете (%1$s).</string>
     <string name="bv_comecar">Почати</string>
-    <string name="bv_comecar_det">Переходить на головний екран</string>
+    <string name="bv_comecar_det">Решта — у Налаштуваннях</string>
     <string name="bv_perm">Увімкнути календар, місцезнаходження й облікові записи</string>
     <string name="bv_perm_det">Події календаря, погода для вашого міста, ініціал облікового запису в профілі</string>
     <string name="bv_teclas">Увімкнути службу клавіш</string>
@@ -290,7 +290,7 @@
     <string name="som_rampa2">Наростає за 2 хв</string>
     <!-- Velocidade.kt -->
     <string name="vel_resultado">Інтернет: %1$.0f Мбіт/с (завантажено %2$.0f МБ за %3$.1f с)</string>
-    <string name="vel_falhou">Перевірка не вдалася (немає інтернету або сервер недоступний)</string>
+    <string name="vel_falhou">Тест швидкості не завершився. Перевірте інтернет і повторіть спробу.</string>
     <!-- Rede.kt -->
     <!-- EscolherAppActivity.kt -->
     <string name="esc_atual">"  ·  поточний"</string>
@@ -301,20 +301,20 @@
     <string name="fd_por">захід %1$s</string>
     <!-- DnsActivity.kt -->
     <string name="dns_auto">Автоматично</string>
-    <string name="dns_auto_det">Використовує DNS роутера й шифрує, коли він це підтримує (типово для Android)</string>
+    <string name="dns_auto_det">Використовує сервер роутера й захищає з’єднання, коли той дозволяє (типово в Android)</string>
     <string name="dns_desl">Вимк.</string>
-    <string name="dns_desl_det">Звичайний DNS, без шифрування</string>
+    <string name="dns_desl_det">Звичайний сервер, без захисту</string>
     <string name="dns_publicos">Публічні сервери</string>
     <string name="dns_meus">Мої сервери</string>
     <string name="dns_adicionar">+  Додати сервер</string>
-    <string name="dns_adicionar_det">Адреса DNS-over-TLS, наприклад dns.example.com</string>
-    <string name="dns_sem_permissao">"Немає дозволу змінювати DNS. На комп\'ютері: "</string>
+    <string name="dns_adicionar_det">Адреса захищеного сервера, наприклад dns.pryklad.com</string>
+    <string name="dns_sem_permissao">Немає дозволу змінювати інтернет-сервер. Вебпанель поки не може його надати: увімкніть розширений доступ Sofaly у Налаштування › Система › Додатково.</string>
     <string name="dns_troque_antes">перемкніть сервер, перш ніж видаляти цей</string>
     <string name="dns_remover_q">Видалити %1$s?</string>
     <string name="dns_remover">Видалити</string>
     <string name="dns_nome_opc">Назва (необов\'язково)</string>
     <string name="dns_endereco_ex">Адреса, напр. dns.example.com</string>
-    <string name="dns_adicionar_tit">Додати DNS-сервер</string>
+    <string name="dns_adicionar_tit">Додати інтернет-сервер</string>
     <string name="dns_salvar_usar">Зберегти й використати</string>
     <string name="dns_invalido">Неправильна адреса. Використовуйте назву на зразок dns.example.com (Android не приймає IP-адресу).</string>
     <string name="dns_em_uso">Використовується: %1$s</string>
@@ -345,26 +345,26 @@
     <string name="diag_sem_cripto">шифрування НЕактивне</string>
     <string name="diag_resolve">розпізнає імена (%1$d мс)</string>
     <string name="diag_nao_resolve">НЕ розпізнає імена</string>
-    <string name="diag_caiu">%1$s раніше не спрацював, і я повернувся на автоматичний</string>
+    <string name="diag_reserva">%1$s відмовив. Зараз: %2$s, поки він не повернеться</string>
     <string name="diag_nenhum_app">немає застосунку</string>
     <string name="diag_vpn_nada">VPN не закріплено й не ввімкнено</string>
     <string name="diag_vpn_desc">%1$s закріплено, але ВІДКЛЮЧЕНО (інтернет працює без VPN)</string>
     <string name="diag_vpn_nao_validada">%1$s підключено, але Android не перевірив тунель</string>
     <string name="diag_vpn_ok">%1$s підключено й працює</string>
-    <string name="diag_sofaly_ok">api.sofaly.tv відповідає: погода, подкасти, розшифровка й решта працюють</string>
-    <string name="diag_sofaly_sem">api.sofaly.tv не відповів. Удома все працює; погода, пошук подкастів і плагіни чекають</string>
-    <string name="diag_sofaly_desligado">api.sofaly.tv призупинено на обслуговування. Удома все працює</string>
-    <string name="diag_sofaly_falta">api.sofaly.tv відповідає, але ця частина не працює: %1$s</string>
+    <string name="diag_sofaly_ok">Sofaly online відповідає: погода, подкасти, розшифровка й решта працюють</string>
+    <string name="diag_sofaly_sem">Sofaly online не відповів. Удома все працює; погода, пошук подкастів і плагіни чекають</string>
+    <string name="diag_sofaly_desligado">Sofaly online призупинено на обслуговування. Удома все працює</string>
+    <string name="diag_sofaly_falta">Sofaly online відповідає, але ця частина не працює: %1$s</string>
     <string name="diag_sofaly_clima">погода</string>
     <string name="diag_sofaly_podcasts">пошук подкастів</string>
     <string name="diag_sofaly_ia">розшифровки й підсумки</string>
     <string name="diag_sofaly_comunidade">допомога іншим домам</string>
     <string name="diag_sofaly_celular">телефон поза домом</string>
     <string name="diag_r_sem_wifi">у телевізора немає Wi-Fi</string>
-    <string name="diag_r_dns_fora">DNS не відповідає: схоже, інтернету немає</string>
+    <string name="diag_r_dns_fora">пошук адрес не відповідає: схоже, інтернету немає</string>
     <string name="diag_r_net_fora">інтернет не проходить (роутер або провайдер)</string>
-    <string name="diag_r_dns">DNS не розпізнає імена: застосунки не знаходять свої сервери</string>
-    <string name="diag_r_net">DNS працює, але інтернет не відповідає</string>
+    <string name="diag_r_dns">пошук адрес не працює: застосунки не знаходять свої сервери</string>
+    <string name="diag_r_net">пошук адрес працює, але інтернет не відповідає</string>
     <string name="diag_r_vpn">мережа в порядку; не працює лише VPN (застосунки працюють без нього)</string>
     <string name="diag_r_atencao">мережа працює, нижче є на що звернути увагу</string>
     <string name="diag_r_ok">мережа в порядку. Якщо застосунок зупинився, нижче видно, що з ним сталося</string>
@@ -392,7 +392,7 @@
     <string name="diag_apps">Застосунки (останні 7 днів)</string>
     <string name="diag_lendo">Читання історії застосунків</string>
     <string name="diag_sem_perm">Немає дозволу читати збої інших застосунків</string>
-    <string name="diag_sem_perm_det">Лаунчер сам надає собі READ_LOGS і DUMP через власну оболонку; зачекайте кілька хвилин або перезапустіть телевізор</string>
+    <string name="diag_sem_perm_det">Sofaly сам дає собі дозвіл читати журнали ТВ через розширений доступ; зачекайте кілька хвилин або перезапустіть ТВ</string>
     <string name="diag_nada">нічого не записано</string>
     <string name="diag_erros">Помилки Sofaly (записані самою Sofaly)</string>
     <string name="diag_sem_erros">Помилок не записано</string>
@@ -405,22 +405,23 @@
     <string name="atu_nunca">ще не перевірено</string>
     <string name="atu_android9">потрібен Android 9 або новіший</string>
     <string name="atu_ocupado">вже перевіряється</string>
-    <string name="atu_erro">помилка: %1$s %2$s</string>
+    <string name="atu_erro">Не вдалося перевірити оновлення: %1$s</string>
     <string name="atu_em_dia">актуальна (встановлено %1$d, остання %2$d)</string>
     <string name="atu_sem_tag">Останній Release не має версії в тегу</string>
-    <string name="atu_sem_apk">Release %1$d не має APK або SHA-256</string>
+    <string name="atu_sem_apk">Release %1$d без файлу застосунку або коду перевірки</string>
     <string name="atu_sha">Release %1$d: SHA-256 не збігається, не встановлено</string>
-    <string name="atu_ilegivel">Release %1$d: APK не читається</string>
+    <string name="atu_ilegivel">Release %1$d: файл застосунку нечитабельний</string>
     <string name="atu_pacote">Release %1$d: інший пакет (%2$s)</string>
-    <string name="atu_versao">Release %1$d: версія APK (%2$d) не збігається з тегом</string>
+    <string name="atu_versao">Release %1$d: версія файлу (%2$d) не збігається з тегом</string>
     <string name="atu_chave">На GitHub є версія %1$d, але її підписано іншим ключем, який цей телевізор не приймає: цей телевізор оновлюється з ПК</string>
-    <string name="atu_migracao_disponivel">версія %1$d: готово перевести цей телевізор на новий застосунок (tv.sofaly.launcher)</string>
+    <string name="atu_migracao_disponivel">версія %1$d: готово перевести цей телевізор на новий застосунок</string>
     <string name="atu_migracao_instalando">встановлюється новий застосунок (%1$d); потім він бере цей телевізор з усіма налаштуваннями</string>
     <string name="atu_disponivel">версія %1$d готова до встановлення (встановлено %2$d)</string>
     <string name="atu_trocou">версія змінилася після останньої перевірки</string>
     <string name="atu_instalando">встановлюється %1$d (встановлено %2$d)</string>
     <string name="atu_ok">оновлено</string>
-    <string name="atu_falhou">встановлення не вдалося (%1$d): %2$s</string>
+    <string name="atu_falhou">Оновлення не встановлено (код %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">Версія %2$s не встановилася %1$d разів, тому Sofaly дочекається новішої.</string>
     <string name="atu_ruim">версія %1$d аварійно завершилася на цьому телевізорі одразу після встановлення: більше не встановлюватиметься</string>
     <string name="atu_segurada">версію %1$d притримано (збої на інших ТВ): чекаю наступну</string>
     <string name="atu_sem_espaco">недостатньо місця для встановлення %1$d: потрібно %2$s вільно, є %3$s</string>
@@ -706,6 +707,8 @@
     <string name="idioma_original">Оригінал із субтитрами</string>
     <string name="idioma_dublado">Дубляж</string>
     <string name="idioma_legendado">Із субтитрами</string>
+    <string name="player_canal_favorito">обране</string>
+    <string name="filmes_na_lista">у вашому списку для перегляду</string>
     <string name="idioma_dublado_curto">Дубляж</string>
     <string name="idioma_versao_legendada">Версія із субтитрами</string>
     <string name="idioma_versao_dublada">Дубльована версія</string>
@@ -716,7 +719,7 @@
     <string name="legenda_acertada">Субтитри синхронізовано з мовленням · %1$s</string>
     <string name="legenda_pronta">Субтитри готові</string>
     <string name="legenda_nenhuma">Немає субтитрів мовою телевізора для цього відео</string>
-    <string name="legenda_erro">Не вдалося знайти субтитри</string>
+    <string name="legenda_erro">Не вдалося знайти субтитри. Перевірте інтернет і повторіть спробу.</string>
     <string name="legenda_invalida">Завантажений файл не є субтитрами</string>
     <string name="legenda_sem_conta">Додайте свій ключ OpenSubtitles у Налаштування › ТБ і фільми › Фільми й серіали</string>
     <string name="legenda_escolher">Субтитри для \"%1$s\"</string>
@@ -816,12 +819,12 @@
     <string name="home_instalado_externo">%1$s тепер на зовнішньому сховищі.</string>
     <string name="home_instalado_dispositivo">%1$s знову на цьому пристрої.</string>
     <string name="home_instalar_lugar_falhou">Не вдалося перемістити %1$s: %2$s</string>
-    <string name="home_instalar_lugar_sem_shell">власна оболонка телевізора неактивна</string>
+    <string name="home_instalar_lugar_sem_shell">розширений доступ ТВ не ввімкнено</string>
     <string name="home_instalar_lugar_sem_pendrive">жоден USB-накопичувач не налаштовано як сховище телевізора</string>
     <string name="st_titulo">USB-накопичувач і сховище</string>
     <string name="st_explica">Виберіть, як телевізор використовує USB-накопичувач. Мало місця? Він може стати сховищем телевізора для важких застосунків.</string>
     <string name="st_linha_det">Використовувати USB-накопичувач як сховище телевізора</string>
-    <string name="st_sem_shell">Потрібна власна оболонка телевізора (Налаштування › Система › Додатково).</string>
+    <string name="st_sem_shell">Потрібен розширений доступ ТВ (Налаштування › Система › Додатково).</string>
     <string name="st_sem_pen">USB-накопичувач не підключено.</string>
     <string name="st_tv_livre">Сховище телевізора: вільно %1$s з %2$s</string>
     <string name="st_pen">USB-накопичувач · %1$s · %2$s</string>
@@ -855,6 +858,10 @@
     <string name="st_formatando">Форматування… це може тривати кілька хвилин.</string>
     <string name="st_pronto">Готово.</string>
     <string name="st_falhou">Не вдалося: %1$s</string>
+    <string name="st_f_sem_espaco">недостатньо вільного місця</string>
+    <string name="st_f_ilegivel">не вдалося прочитати деякі теки</string>
+    <string name="st_f_medir">не вдалося виміряти швидкість</string>
+    <string name="st_f_generico">неочікувана помилка (подробиці в журналі)</string>
     <string name="st_depois">Тепер виберіть, які застосунки йдуть на USB-накопичувач.</string>
     <string name="st_pin">PIN панелі для зміни USB-накопичувача</string>
     <string name="st_copiar_titulo">Спершу скопіювати те, що на ньому? (%1$s)</string>
@@ -900,9 +907,9 @@
     <string name="ief_roteador_travado" formatted="true">Телевізор у Wi-Fi, але не відповідають ні роутер, ні інтернет%1$s: роутер міг зависнути. Вимкнення й увімкнення роутера зазвичай допомагає.</string>
     <string name="ief_sem_internet" formatted="true">Wi-Fi у порядку, але інтернет не проходить%1$s; імовірно, це провайдер або роутер%2$s</string>
     <string name="ief_vpn_culpada" formatted="true">" (причиною також може бути ввімкнений VPN)."</string>
-    <string name="ief_dns" formatted="true">Інтернет працює, але DNS%1$s не відповідає%2$s: застосунки не знаходять свої сервери. Перемикання DNS на Автоматично допомагає.</string>
+    <string name="ief_dns" formatted="true">Інтернет працює, але пошук адрес%1$s не відповідає%2$s: застосунки не знаходять свої сервери. Перемикання інтернет-сервера на «Автоматично» це виправляє.</string>
     <string name="ief_entre_parenteses" formatted="true">" (%1$s)"</string>
-    <string name="ief_bloqueio" formatted="true">Інтернет і DNS відповідають, але тестова сторінка Google %1$s: щось на шляху (VPN, блокування DNS або мережа, що вимагає входу) її блокує.</string>
+    <string name="ief_bloqueio" formatted="true">Інтернет і пошук адрес відповідають, але тестова сторінка Google %1$s: щось на шляху (VPN, блокування адрес або мережа, що просить вхід) її блокує.</string>
     <string name="ief_nao_abriu" formatted="true">не відкрилася</string>
     <string name="ief_codigo_diferente" formatted="true">відповіла інакше (код %1$d)</string>
     <string name="ief_vpn_desligada" formatted="true">Інтернет у порядку; вимкнено лише VPN (застосунки працюють без нього).%1$s</string>
@@ -912,11 +919,11 @@
     <string name="ief_lenta_roteador_igual" formatted="true">, і роутер бачить те саме: це провайдер</string>
     <string name="ief_lenta_http" formatted="true">тестова сторінка відкривалася %1$.1f с</string>
     <string name="ief_queda_recente" formatted="true">Зараз інтернет у порядку; %1$s.</string>
-    <string name="ief_tudo_ok" formatted="true">Усе добре: Wi-Fi, інтернет і DNS відповідають.%1$s%2$s</string>
+    <string name="ief_tudo_ok" formatted="true">Усе добре: Wi-Fi, інтернет і пошук адрес відповідають.%1$s%2$s</string>
     <string name="ief_sem_quedas_24h" formatted="true">" Жодних обривів за останні 24 год."</string>
     <string name="ief_sem_quedas_parcial" formatted="true">" Обривів не зафіксовано (телевізор вимірював лише частину останніх 24 год)."</string>
     <string name="ief_roteador_avisa" formatted="true">" (Роутер повідомляє про проблему з інтернетом, але телевізор працює в мережі нормально.)"</string>
-    <string name="ief_caiu_dns" formatted="true">DNS не спрацював</string>
+    <string name="ief_caiu_dns" formatted="true">пошук адрес не вдався</string>
     <string name="ief_caiu_internet" formatted="true">інтернет зник</string>
     <string name="ief_queda_sem_medir" formatted="true">%1$s %2$s (потім телевізор перестав вимірювати; невідомо, коли він повернувся)</string>
     <string name="ief_quedas_n" formatted="true">; обривів за 24 год: %1$d</string>
@@ -936,8 +943,8 @@
     <string name="ief_s_wifi_desconectado" formatted="true">Wi-Fi: відключено</string>
     <string name="ief_s_wifi_dbm" formatted="true">Wi-Fi: %1$d дБм</string>
     <string name="ief_s_rede_conectada" formatted="true">мережа: підключено</string>
-    <string name="ief_s_internet" formatted="true">інтернет без DNS: %1$s</string>
-    <string name="ief_s_dns" formatted="true">DNS без кешу: %1$s%2$s</string>
+    <string name="ief_s_internet" formatted="true">інтернет без пошуку адрес: %1$s</string>
+    <string name="ief_s_dns" formatted="true">пошук адрес без кешу: %1$s%2$s</string>
     <string name="ief_s_ms" formatted="true">%1$d мс</string>
     <string name="ief_s_falhou" formatted="true">помилка</string>
     <string name="ief_s_pagina" formatted="true">тестова сторінка: %1$s</string>

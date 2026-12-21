@@ -51,7 +51,7 @@ internal class AbasQueCabem(ctx: android.content.Context) : LinearLayout(ctx) {
     /** Sem caber, as abas ficam sem o ícone e com margem interna menor ([trocarCompacto]). */
     private var compacto = false
     private val icones = HashMap<android.view.View, android.graphics.drawable.Drawable>()
-    private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
+    private fun dp(v: Int) = Estilo.dp(context, v)
     /** O que o ícone ocupa numa aba: 28 dp do desenho, 10 dp até o nome e 2 × 8 dp de margem interna a mais. */
     private val folgaDoIcone get() = dp(28 + 10 + 16)
 

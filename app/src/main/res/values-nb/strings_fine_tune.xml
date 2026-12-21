@@ -2,7 +2,7 @@
 <resources>
     <string name="fc_titulo">Skrift</string>
     <string name="fc_baixando">laster ned…</string>
-    <string name="fc_falhou">Kunne ikke laste den ned. Sjekk internettet</string>
+    <string name="fc_falhou">Kunne ikke lastes ned. Sjekk internett og prøv igjen.</string>
     <string name="ck_formato">Tidsformat</string>
     <string name="ck_auto">Automatisk</string>
     <string name="ck_24">24 t (15:40)</string>

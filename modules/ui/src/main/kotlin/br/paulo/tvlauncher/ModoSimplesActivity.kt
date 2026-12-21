@@ -83,7 +83,7 @@ class ModoSimplesActivity : Activity() {
     /** VOLTAR não sai daqui: esta é a HOME. */
     @Deprecated("Activity") override fun onBackPressed() {}
 
-    private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
+    private fun dp(v: Int) = Estilo.dp(this, v)
 
     /** O que a faixa de cima diz (fora da thread da tela): tempo agora, despertador das próximas 24 h, recado não lido. */
     private fun lerFaixa(): List<String> {
@@ -116,7 +116,7 @@ class ModoSimplesActivity : Activity() {
     private fun abrirApp(pacote: String) {
         val abrir = {
             val i = packageManager.getLeanbackLaunchIntentForPackage(pacote) ?: packageManager.getLaunchIntentForPackage(pacote)
-            if (i != null) try { startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (_: Exception) {}
+            if (i != null) AbrirOuAvisar.tela(this, i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         }
         if (br.paulo.tvlauncher.home.TravaCartaoTv.travado(this, pacote)) br.paulo.tvlauncher.home.TravaCartaoTv.pedirEAbrir(this, pacote, abrir)
         else abrir()
@@ -131,7 +131,7 @@ class ModoSimplesActivity : Activity() {
         grade.removeAllViews()
         val cards = ArrayList<View>()
         if (temTv) cards += card("TV", null, DesignTokens.WORLD_WATCH) {
-            try { startActivity(Intent(this, PlayerActivity::class.java)) } catch (_: Exception) {}
+            AbrirOuAvisar.tela(this, Intent(this, PlayerActivity::class.java))
         }
         for ((pacote, nome, cor) in apps) cards += card(nome, pacote, cor) { abrirApp(pacote) }
         // Só aparece quando há como avisar (Brainstorm 26/11, item 1): sem celular inscrito o card prometia ajuda que não

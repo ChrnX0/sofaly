@@ -77,6 +77,13 @@
     <string name="elv_aj_kw_voz">говорити,мовлення,голос,читання вголос,озвучення,диктор,екранний диктор,talkback,спеціальні можливості</string>
     <string name="elv_aj_kw_placar">рахунок,результат,результати,футбол,спорт,матч,ліга</string>
     <string name="elv_aj_kw_botoes">кнопка застосунку,кнопки застосунків,ярлик,швидкий доступ,клавіша,клавіші,перепризначити</string>
+    <string name="elv_aj_kw_problema">проблема,несправність,помилка,баг,не працює,зависло,гальмує,повільно,повільний інтернет,підтримка,скарга</string>
+    <string name="elv_aj_kw_automacao">автоматизація,автоматизувати,рутина,сценарій,розклад,запланувати</string>
+    <string name="elv_aj_kw_ia">ші,штучний інтелект,асистент,чат-бот,claude,chatgpt,gemini,mcp</string>
+    <string name="elv_aj_kw_espaco">місце,сховище,заповнено,usb,зовнішній диск,звільнити місце</string>
+    <string name="elv_aj_kw_privacidade">конфіденційність,приватність,дані,особисті дані,забути,видалити мої дані,спогади</string>
+    <string name="elv_aj_kw_cuidar">sos,екстрений,ліки,таблетки,літні,бабуся,дідусь,доглядальниця</string>
+    <string name="elv_aj_kw_imagem">колір,кольори,яскравість,контраст,різкість,якість зображення</string>
     <!-- 2.3 falhas em uma frase -->
     <string name="elv_f_titulo">Потребує уваги</string>
     <string name="elv_f_canal_caiu_frase">Цей канал зараз не приймається</string>

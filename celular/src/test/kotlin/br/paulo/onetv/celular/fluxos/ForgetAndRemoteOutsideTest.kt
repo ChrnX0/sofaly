@@ -178,7 +178,7 @@ class ForgetAndRemoteOutsideTest {
         assertTrue(linha(lista, "Sala").performLongClick())
         val d = ultimoDialogo()
         assertEquals("Sala", shadowOf(d).title.toString())
-        assertEquals(s(R.string.cel_esquecer_explica), shadowOf(d).message.toString())
+        assertEquals(s(R.string.cel_esquecer_explica) + "\n\n127.0.0.1", shadowOf(d).message.toString())
         assertEquals(s(R.string.cel_esquecer), d.getButton(AlertDialog.BUTTON_POSITIVE).text.toString())
         assertEquals(s(android.R.string.cancel), d.getButton(AlertDialog.BUTTON_NEGATIVE).text.toString())
         d.getButton(AlertDialog.BUTTON_NEGATIVE).performClick()
@@ -366,6 +366,20 @@ class ForgetAndRemoteOutsideTest {
         apertar(n, 2)
         assertTrue(TvFalsa.esperar { teclas().size == 3 })
         assertEquals("volume+", JSONObject(teclas()[2].corpo).getString("tecla"))
+    }
+
+    /** Sessão caída (401): o botão da notificação avisa que é preciso entrar de novo, em vez de ficar mudo. */
+    @Test fun notificationButtonWarnsWhenSessionExpired() {
+        val f = tvNoAr()
+        f.responder("/api/tela/tecla", """{"erro":"entrar"}""", 401)
+        val tv = sala()
+        ApiTv.lembrar(app, tv)
+        ControleNotificacao.mostrar(app, tv)
+        apertar(notificacao()!!, 1)
+        assertTrue("a tecla não chegou", TvFalsa.esperar { teclas().size == 1 })
+        assertTrue("o goAsync não terminou", TvFalsa.esperar { terminou() })
+        ShadowLooper.idleMainLooper()
+        assertEquals(s(R.string.cel_ctrl_entrar), org.robolectric.shadows.ShadowToast.getTextOfLatestToast())
     }
 
     /** Só as teclas da notificação passam: outra tecla ou outra ação não mandam nada. */

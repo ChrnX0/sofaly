@@ -82,7 +82,7 @@ dependencies {
     // Relay do api.sofaly.tv (26/11/2026): Ed25519/X25519/HKDF da relay-core (mesma versão do app da TV).
     implementation("org.bouncycastle:bcprov-jdk15to18:1.87")
     testImplementation("junit:junit:4.13.2")
-    testImplementation("org.json:json:20260814")
+    testImplementation(project(":android-json"))
     // Teste de telas do celular (02/12/2026): o Robolectric desenha as telas (gráficos nativos), como no app da TV.
     // Com o conscrypt do Robolectric: o celular não tem a ponte org/conscrypt do app, e sem ele o Robolectric não sobe.
     testImplementation("org.robolectric:robolectric:4.18.1")

@@ -6,9 +6,9 @@
     <!-- Ideia 43: QR that opens the right page of the web panel -->
     <string name="qrd_fotos">Φωτογραφίες προφύλαξης από το κινητό</string>
     <string name="qrd_fotos_det">Δείχνει κωδικό: το κινητό ανοίγει τον πίνακα κατευθείαν στη σελίδα φωτογραφιών</string>
+    <string name="cfg_no_celular_det">Δείχνει κωδικό: το κινητό ανοίγει τον πίνακα κατευθείαν σε αυτή την οθόνη</string>
     <string name="qrd_mural">Οικογενειακός πίνακας από το κινητό</string>
     <string name="qrd_mural_det">Λίστα αγορών και καρφιτσωμένες σημειώσεις</string>
-    <string name="qrd_cenas">Σκηνές από το κινητό</string>
     <string name="qrd_cenas_det">Δημιουργία και δοκιμή σκηνών στον πίνακα web</string>
     <string name="qrd_casa">Home Assistant από το κινητό</string>
     <string name="qrd_casa_det">Διεύθυνση και token του Home Assistant σας, στον πίνακα web</string>
@@ -37,7 +37,7 @@
     <string name="cfg2_aba_avancado">Για προχωρημένους</string>
     <string name="cfg2_aba_avancado_det">Δίκτυο, εργαλεία, εργοστασιακές εφαρμογές, άδειες και shell. Σπάνια χρειάζεται.</string>
     <string name="cfg2_sec_visitas">Επισκέπτες</string>
-    <string name="cfg2_sec_celular">Από το κινητό</string>
+    <string name="cfg_no_celular">Ρύθμιση από το κινητό</string>
     <string name="cfg2_sec_ferramentas">Εργαλεία</string>
     <string name="cfg2_sec_ocultos_sistema">Εφαρμογές συστήματος κρυμμένες από τη Sofaly</string>
     <string name="cfg2_apps_visita_det">Επιλέξτε ποιες εφαρμογές εξαφανίζονται όσο είναι ενεργή η λειτουργία επισκέπτη</string>
@@ -99,7 +99,7 @@
     <string name="vq_texto">Σαρώστε τον με το κινητό για να τον κρατήσετε ή να τον στείλετε σε κάποιον με Sofaly.</string>
     <string name="vq_fechar">Κλείσιμο</string>
     <string name="pl_titulo">Πακέτα</string>
-    <string name="pl_texto">Προς το παρόν όλα είναι δωρεάν.</string>
+    <string name="pl_texto">Ό,τι είναι δωρεάν μένει δωρεάν.</string>
     <string name="pl_basico">Basic</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
@@ -116,6 +116,4 @@
     <string name="cfg_sec_tema">Θέμα και φόντο</string>
     <string name="cfg_sec_leitura">Ανάγνωση</string>
     <string name="cfg_sec_inicio">Αρχική οθόνη</string>
-    <string name="cl_calibrar">Βαθμονόμηση εικόνας</string>
-    <string name="cl_calibrar_det">Μοτίβα δοκιμής: γκρι, σχεδόν μαύρο και σχεδόν λευκό, άκρες, χρώματα και γραμμές</string>
 </resources>

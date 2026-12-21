@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Tradução (tr) de values/strings.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
-    <string name="descricao_autoriza_shizuku">Kumanda tuşları (HOME ve yeniden atanabilir düğmeler); hangi uygulamanın önde olduğu (yalnızca ad), Sofaly’nin ana ekran kalması ve PIN kilitleri, yatma saati ile çocuk sınırlarının çalışması için; HOME, GERİ ve ekranı kilitleme. Yalnızca siz veya bağladığınız bir asistan isterse: ekran görüntüsü, ekran metni, dokunma ve yazma. PC’siz eşleştirmede eşleştirme kodunu okur.</string>
+    <string name="descricao_autoriza_shizuku">Kumanda tuşları (HOME ve yeniden atanabilir düğmeler); hangi uygulamanın önde olduğu (yalnızca ad), Sofaly uygulamasının ana ekran kalması ve PIN kilitleri, yatma saati ile çocuk sınırlarının çalışması için; HOME, GERİ ve ekranı kilitleme. Yalnızca siz veya bağladığınız bir asistan isterse: ekran görüntüsü, ekran metni, dokunma ve yazma. PC’siz eşleştirmede eşleştirme kodunu okur.</string>
     <string name="cfg_vpn_conectada">bağlı</string>
     <string name="cfg_vpn_desconectada">bağlı değil</string>
     <string name="cfg_titulo">Ayarlar</string>
     <string name="cfg_diag">TV’yi teşhis et</string>
-    <string name="cfg_diag_det">İnternet, DNS, VPN ve bir uygulamanın neden durduğu — hepsi birden</string>
+    <string name="cfg_diag_det">İnternet, VPN ve bir uygulamanın neden durduğu — hepsi bir arada</string>
     <string name="cfg_tema_det">Sonraki görünüme geçer</string>
     <string name="cfg_nunca">Asla</string>
     <string name="cfg_min">%1$d dk</string>
@@ -22,28 +22,28 @@
     <string name="cfg_instalando">indiriliyor ve denetleniyor…</string>
     <string name="cfg_sec_rede">Ağ</string>
     <string name="cfg_dns">Özel DNS</string>
-    <string name="cfg_dns_caiu">" · %1$s yanıt vermedi, otomatiğe geri dönüldü"</string>
+    <string name="cfg_dns_reserva">" · %1$s yanıt vermedi. Kullanılan: %2$s, geri gelene kadar"</string>
     <string name="cfg_velocidade">İnternet hızını test et</string>
     <string name="cfg_velocidade_det">25 MB indirir ve ölçer</string>
     <string name="cfg_testando">Test ediliyor…</string>
     <string name="cfg_nao_mudou_do">değiştirilemedi (Device Owner etkin değil mi?)</string>
     <string name="cfg_sec_ligado">Neler açık — %1$s</string>
     <string name="cfg_ligado">açık</string>
-    <string name="cfg_so_pc">" · yalnızca bilgisayarla (adb)"</string>
+    <string name="cfg_so_pc">" · yalnızca bilgisayarla"</string>
     <string name="cfg_perm_fixas">Verilen sabit izinler</string>
-    <string name="cfg_shell_estado">Kendi kabuğu</string>
-    <string name="cfg_shell_pareado">eşleştirildi: launcher Kablosuz hata ayıklama üzerinden kendiliğinden yeniden bağlanır</string>
+    <string name="cfg_shell_estado">Gelişmiş erişim</string>
+    <string name="cfg_shell_pareado">eşleştirildi: Sofaly Kablosuz hata ayıklama üzerinden kendiliğinden yeniden bağlanır</string>
     <string name="cfg_shell_nunca">henüz eşleştirilmedi: aşağıdaki «Bilgisayarsız eşleştir»i kullanın</string>
-    <string name="cfg_sec_shizuku">Launcher kabuğu (Wi-Fi ADB)</string>
+    <string name="cfg_sec_shizuku">Sofaly gelişmiş erişimi (Wi-Fi ADB)</string>
     <string name="cfg_parear">Bilgisayarsız eşleştir</string>
-    <string name="cfg_parear_det">Android eşleştirme ekranını üstünde launcher tuş takımıyla açar</string>
-    <string name="cfg_acess_off">launcher erişilebilirlik hizmeti kapalı</string>
+    <string name="cfg_parear_det">Android eşleştirme ekranını üstünde Sofaly tuş takımıyla açar</string>
+    <string name="cfg_acess_off">Sofaly erişilebilirlik hizmeti kapalı</string>
     <string name="cfg_versao">Sofaly sürümü</string>
     <string name="cfg_desconhecida">bilinmiyor</string>
     <string name="cfg_depuracao">Kablosuz hata ayıklama</string>
-    <string name="cfg_depuracao_on">launcher tarafından açık tutuluyor</string>
+    <string name="cfg_depuracao_on">Sofaly tarafından açık tutuluyor</string>
     <string name="cfg_depuracao_android">Android’in bıraktığı gibi</string>
-    <string name="cfg_chave">Kendi kabuk anahtarı</string>
+    <string name="cfg_chave">Gelişmiş erişim anahtarı</string>
     <string name="cfg_calculando">hesaplanıyor…</string>
     <string name="cfg_erro">hata: %1$s</string>
     <string name="cfg_licencas">Lisanslar ve emeği geçenler</string>
@@ -60,7 +60,7 @@
     <string name="rec_sobre">Üstte gösterim</string>
     <string name="rec_sobre_sem">olmadan: notlar ve bilgisayarsız eşleştirme uygulamaların üstünde görünmez</string>
     <string name="rec_seguras">Güvenli ayarlar</string>
-    <string name="rec_seguras_sem">olmadan: DNS değişikliği yok, tuş hizmeti ve kablosuz hata ayıklama kendiliğinden yeniden başlamaz (yalnızca bilgisayarla veya launcher kabuğuyla)</string>
+    <string name="rec_seguras_sem">bu olmadan: internet sunucusu değişmez, tuş hizmeti ve kablosuz hata ayıklama kendiliğinden yeniden başlamaz (yalnızca bilgisayarla veya Sofaly gelişmiş erişimiyle)</string>
     <string name="rec_teclas">Tuş hizmeti</string>
     <string name="rec_teclas_sem">olmadan: HOME Google launcher’ı açabilir ve Netflix/YouTube tuşları yeniden atanmaz</string>
     <string name="rec_tudo">eksik yok</string>
@@ -68,7 +68,7 @@
     <string name="bv_titulo">Hoş geldiniz</string>
     <string name="bv_texto">Ana ekran, saat, hava durumu, alarm ve ekran koruyucu zaten çalışıyor. İsterseniz gerisini buradan açın (%1$s).</string>
     <string name="bv_comecar">Başla</string>
-    <string name="bv_comecar_det">Ana ekrana gider</string>
+    <string name="bv_comecar_det">Kalanlar Ayarlar\'da</string>
     <string name="bv_perm">Takvim, konum ve hesapları aç</string>
     <string name="bv_perm_det">Takvim etkinlikleri, şehrinizin hava durumu, profilde hesabın baş harfi</string>
     <string name="bv_teclas">Tuş hizmetini aç</string>
@@ -242,26 +242,26 @@
     <string name="som_rampa1">1½ dakikada yükselir</string>
     <string name="som_rampa2">2 dakikada yükselir</string>
     <string name="vel_resultado">İnternet: %1$.0f Mbps (%3$.1f sn’de %2$.0f MB indirildi)</string>
-    <string name="vel_falhou">Test başarısız (internet yok veya sunucu kapalı)</string>
+    <string name="vel_falhou">Hız testi tamamlanmadı. İnterneti kontrol edip tekrar deneyin.</string>
     <string name="esc_atual">"  ·  geçerli"</string>
     <string name="esc_botao">%1$s tuşu şunu açar:</string>
     <string name="fd_nascer">gün doğumu %1$s</string>
     <string name="fd_por">gün batımı %1$s</string>
     <string name="dns_auto">Otomatik</string>
-    <string name="dns_auto_det">Yönlendiricinin DNS’ini kullanır ve kabul ederse şifreler (Android varsayılanı)</string>
+    <string name="dns_auto_det">Yönlendiricinin sunucusunu kullanır ve kabul ettiğinde bağlantıyı korur (Android varsayılanı)</string>
     <string name="dns_desl">Kapalı</string>
-    <string name="dns_desl_det">Düz DNS, şifreleme yok</string>
+    <string name="dns_desl_det">Sıradan sunucu, korumasız</string>
     <string name="dns_publicos">Genel sunucular</string>
     <string name="dns_meus">Sunucularım</string>
     <string name="dns_adicionar">+  Sunucu ekle</string>
-    <string name="dns_adicionar_det">DNS-over-TLS adresi, örn. dns.example.com</string>
-    <string name="dns_sem_permissao">"DNS’i değiştirme izni yok. Bir bilgisayarda: "</string>
+    <string name="dns_adicionar_det">Korumalı bir sunucunun adresi, örneğin dns.ornek.com</string>
+    <string name="dns_sem_permissao">İnternet sunucusunu değiştirme izni yok. Web paneli bu izni henüz veremiyor: Ayarlar › Sistem › Gelişmiş bölümünden Sofaly gelişmiş erişimini açın.</string>
     <string name="dns_troque_antes">bunu kaldırmadan önce sunucu değiştirin</string>
     <string name="dns_remover_q">%1$s kaldırılsın mı?</string>
     <string name="dns_remover">Kaldır</string>
     <string name="dns_nome_opc">Ad (isteğe bağlı)</string>
     <string name="dns_endereco_ex">Adres, örn. dns.example.com</string>
-    <string name="dns_adicionar_tit">DNS sunucusu ekle</string>
+    <string name="dns_adicionar_tit">İnternet sunucusu ekle</string>
     <string name="dns_salvar_usar">Kaydet ve kullan</string>
     <string name="dns_invalido">Geçersiz adres. dns.example.com gibi bir ad kullanın (Android IP numarası kabul etmez).</string>
     <string name="dns_em_uso">Kullanımda: %1$s</string>
@@ -290,26 +290,26 @@
     <string name="diag_sem_cripto">şifreleme etkin DEĞİL</string>
     <string name="diag_resolve">adları çözümlüyor (%1$d ms)</string>
     <string name="diag_nao_resolve">adları ÇÖZÜMLEMİYOR</string>
-    <string name="diag_caiu">%1$s daha önce başarısız oldu ve otomatiğe geri döndüm</string>
+    <string name="diag_reserva">%1$s çöktü. Kullanılan: %2$s, geri gelene kadar</string>
     <string name="diag_nenhum_app">uygulama yok</string>
     <string name="diag_vpn_nada">sabitlenmiş veya açık VPN yok</string>
     <string name="diag_vpn_desc">%1$s sabitli ama BAĞLI DEĞİL (internet VPN olmadan çalışmaya devam eder)</string>
     <string name="diag_vpn_nao_validada">%1$s bağlı ama Android tüneli doğrulamadı</string>
     <string name="diag_vpn_ok">%1$s bağlı ve çalışıyor</string>
-    <string name="diag_sofaly_ok">api.sofaly.tv yanıt veriyor: hava durumu, podcast\'ler, döküm ve diğerleri çalışıyor</string>
-    <string name="diag_sofaly_sem">api.sofaly.tv yanıt vermedi. Evde her şey çalışmaya devam ediyor; hava durumu, podcast arama ve eklentiler bekliyor</string>
-    <string name="diag_sofaly_desligado">api.sofaly.tv bakım için duraklatıldı. Evde her şey çalışmaya devam ediyor</string>
-    <string name="diag_sofaly_falta">api.sofaly.tv yanıt veriyor ama bu bölüm çalışmıyor: %1$s</string>
+    <string name="diag_sofaly_ok">Sofaly online yanıt veriyor: hava durumu, podcast\'ler, döküm ve diğerleri çalışıyor</string>
+    <string name="diag_sofaly_sem">Sofaly online yanıt vermedi. Evde her şey çalışmaya devam ediyor; hava durumu, podcast arama ve eklentiler bekliyor</string>
+    <string name="diag_sofaly_desligado">Sofaly online bakım için duraklatıldı. Evde her şey çalışmaya devam ediyor</string>
+    <string name="diag_sofaly_falta">Sofaly online yanıt veriyor ama bu bölüm çalışmıyor: %1$s</string>
     <string name="diag_sofaly_clima">hava durumu</string>
     <string name="diag_sofaly_podcasts">podcast arama</string>
     <string name="diag_sofaly_ia">döküm ve özetler</string>
     <string name="diag_sofaly_comunidade">diğer evlere yardım</string>
     <string name="diag_sofaly_celular">evden uzaktaki telefon</string>
     <string name="diag_r_sem_wifi">TV’nin Wi-Fi’si yok</string>
-    <string name="diag_r_dns_fora">DNS yanıt vermiyor: internet kesik görünüyor</string>
+    <string name="diag_r_dns_fora">adres arama yanıt vermiyor: internet kesik görünüyor</string>
     <string name="diag_r_net_fora">internet geçmiyor (yönlendirici veya sağlayıcı)</string>
-    <string name="diag_r_dns">DNS adları çözümlemiyor: uygulamalar sunucularını bulamıyor</string>
-    <string name="diag_r_net">DNS çalışıyor ama internet yanıt vermiyor</string>
+    <string name="diag_r_dns">adres arama başarısız: uygulamalar sunucularını bulamıyor</string>
+    <string name="diag_r_net">adres arama çalışıyor, ama internet yanıt vermiyor</string>
     <string name="diag_r_vpn">ağ tamam; yalnızca VPN kapalı (uygulamalar onsuz çalışır)</string>
     <string name="diag_r_atencao">ağ çalışıyor, aşağıda dikkat edilecek noktalar var</string>
     <string name="diag_r_ok">ağ tamam. Bir uygulama durduysa ona ne olduğunu aşağıda görün</string>
@@ -336,7 +336,7 @@
     <string name="diag_apps">Uygulamalar (son 7 gün)</string>
     <string name="diag_lendo">Uygulama geçmişi okunuyor</string>
     <string name="diag_sem_perm">Diğer uygulamaların çökmelerini okuma izni yok</string>
-    <string name="diag_sem_perm_det">Launcher kendi kabuğuyla kendine READ_LOGS ve DUMP verir; birkaç dakika bekleyin veya TV’yi yeniden başlatın</string>
+    <string name="diag_sem_perm_det">Sofaly, gelişmiş erişimi üzerinden TV\'nin kayıtlarını okuma izni verir kendine; birkaç dakika bekleyin veya TV\'yi yeniden başlatın</string>
     <string name="diag_nada">kayıt yok</string>
     <string name="diag_erros">Sofaly hataları (kendi kaydettiği)</string>
     <string name="diag_sem_erros">Kayıtlı hata yok</string>
@@ -348,20 +348,21 @@
     <string name="atu_nunca">henüz denetlenmedi</string>
     <string name="atu_android9">Android 9 veya üstü gerekir</string>
     <string name="atu_ocupado">zaten denetleniyor</string>
-    <string name="atu_erro">hata: %1$s %2$s</string>
+    <string name="atu_erro">Güncellemeler denetlenemedi: %1$s</string>
     <string name="atu_em_dia">güncel (yüklü %1$d, en yeni %2$d)</string>
     <string name="atu_sem_tag">Son sürümün etiketinde sürüm numarası yok</string>
-    <string name="atu_sem_apk">%1$d sürümünde APK veya SHA-256 yok</string>
+    <string name="atu_sem_apk">Uygulama dosyası veya doğrulama kodu olmayan Release %1$d</string>
     <string name="atu_sha">%1$d sürümü: SHA-256 eşleşmiyor, yüklenmedi</string>
-    <string name="atu_ilegivel">%1$d sürümü: okunamayan APK</string>
+    <string name="atu_ilegivel">Release %1$d: uygulama dosyası okunamıyor</string>
     <string name="atu_pacote">%1$d sürümü: farklı paket (%2$s)</string>
-    <string name="atu_versao">%1$d sürümü: APK sürümü (%2$d) etiketle eşleşmiyor</string>
+    <string name="atu_versao">Release %1$d: dosyanın sürümü (%2$d) etiketle uyuşmuyor</string>
     <string name="atu_chave">GitHub’da %1$d sürümü var ama bu TV’nin kabul etmediği başka bir anahtarla imzalanmış: bu TV bilgisayardan güncellenir</string>
     <string name="atu_disponivel">%1$d sürümü yüklemeye hazır (yüklü %2$d)</string>
     <string name="atu_trocou">son denetimden beri sürüm değişti</string>
     <string name="atu_instalando">%1$d yükleniyor (yüklü %2$d)</string>
     <string name="atu_ok">güncellendi</string>
-    <string name="atu_falhou">yükleme başarısız (%1$d): %2$s</string>
+    <string name="atu_falhou">Güncelleme yüklenmedi (kod %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">%2$s sürümü %1$d kez yüklenemedi, bu yüzden Sofaly daha yeni birini bekleyecek.</string>
     <string name="atu_ruim">%1$d sürümü bu TV’de yüklendikten hemen sonra çöktü: yeniden yüklenmeyecek</string>
     <string name="atu_segurada">%1$d sürümü bekletiliyor (başka TV\'lerde sorun çıktı): bir sonrakini bekliyorum</string>
     <string name="atu_sem_espaco">%1$d sürümünü yüklemek için yer yok: %2$s boş alan gerekiyor, %3$s var</string>
@@ -624,6 +625,8 @@
     <string name="idioma_original">Altyazılı orijinal</string>
     <string name="idioma_dublado">Dublaj</string>
     <string name="idioma_legendado">Altyazılı</string>
+    <string name="player_canal_favorito">favori</string>
+    <string name="filmes_na_lista">izleme listenizde</string>
     <string name="idioma_dublado_curto">Dublaj</string>
     <string name="idioma_versao_legendada">Altyazılı sürüm</string>
     <string name="idioma_versao_dublada">Dublajlı sürüm</string>
@@ -633,7 +636,7 @@
     <string name="legenda_acertada">Altyazı konuşmaya göre ayarlandı · %1$s</string>
     <string name="legenda_pronta">Altyazı hazır</string>
     <string name="legenda_nenhuma">Bu video için TV dilinde altyazı yok</string>
-    <string name="legenda_erro">Altyazı aranamadı</string>
+    <string name="legenda_erro">Altyazılar aranamadı. İnterneti kontrol edip tekrar deneyin.</string>
     <string name="legenda_invalida">İndirilen dosya bir altyazı değil</string>
     <string name="legenda_sem_conta">OpenSubtitles anahtarınızı Ayarlar › TV ve filmler › Filmler ve diziler’e ekleyin</string>
     <string name="legenda_escolher">«%1$s» için altyazı</string>
@@ -771,12 +774,12 @@
     <string name="home_instalado_externo">%1$s artık harici depolamada.</string>
     <string name="home_instalado_dispositivo">%1$s cihaza geri döndü.</string>
     <string name="home_instalar_lugar_falhou">%1$s taşınamadı: %2$s</string>
-    <string name="home_instalar_lugar_sem_shell">TV\'nin kendi kabuğu etkin değil</string>
+    <string name="home_instalar_lugar_sem_shell">TV\'nin gelişmiş erişimi açık değil</string>
     <string name="home_instalar_lugar_sem_pendrive">TV depolaması olarak ayarlı USB bellek yok</string>
     <string name="st_titulo">USB bellek ve depolama</string>
     <string name="st_explica">TV\'nin USB belleği nasıl kullanacağını seçin. Yer mi az? Ağır uygulamalar için TV belleği olabilir.</string>
     <string name="st_linha_det">USB belleği TV depolaması olarak kullan</string>
-    <string name="st_sem_shell">TV\'nin kendi kabuğu gerekli (Ayarlar › Sistem › Gelişmiş).</string>
+    <string name="st_sem_shell">TV\'nin gelişmiş erişimi gerekir (Ayarlar › Sistem › Gelişmiş).</string>
     <string name="st_sem_pen">USB bellek takılı değil.</string>
     <string name="st_tv_livre">TV belleği: %2$s içinde %1$s boş</string>
     <string name="st_pen">USB bellek · %1$s · %2$s</string>
@@ -810,6 +813,10 @@
     <string name="st_formatando">Biçimlendiriliyor… birkaç dakika sürebilir.</string>
     <string name="st_pronto">Tamam.</string>
     <string name="st_falhou">Olmadı: %1$s</string>
+    <string name="st_f_sem_espaco">yeterli boş alan yok</string>
+    <string name="st_f_ilegivel">bazı klasörler okunamadı</string>
+    <string name="st_f_medir">hız ölçülemedi</string>
+    <string name="st_f_generico">beklenmeyen hata (ayrıntılar günlükte)</string>
     <string name="st_depois">Şimdi hangi uygulamaların USB belleğe gideceğini seçin.</string>
     <string name="st_pin">USB belleği değiştirmek için panel PIN\'i</string>
     <string name="st_copiar_titulo">Önce içindekiler kopyalansın mı? (%1$s)</string>
@@ -853,7 +860,7 @@
     <string name="ver_nao">Hayır</string>
     <string name="ver_respondido_sim">“evet” yanıtlandı</string>
     <string name="ver_respondido_nao">“hayır” yanıtlandı</string>
-    <string name="atu_migracao_disponivel">sürüm %1$d: bu TV yeni uygulamaya (tv.sofaly.launcher) geçmeye hazır</string>
+    <string name="atu_migracao_disponivel">sürüm %1$d: bu TV yeni uygulamaya geçmeye hazır</string>
     <string name="atu_migracao_instalando">yeni uygulama yükleniyor (%1$d); ardından tüm ayarlarla bu TV\'yi devralacak</string>
     <string name="dns_nota_familia">aile, yetişkin sitelerini engeller</string>
     <string name="dns_nota_malware">kötü amaçlı yazılımı engeller</string>
@@ -870,9 +877,9 @@
     <string name="ief_roteador_travado" formatted="true">Televizyon Wi-Fi’de ama ne router ne de internet yanıt veriyor%1$s: router donmuş olabilir. Router’ı kapatıp açmak genelde çözer.</string>
     <string name="ief_sem_internet" formatted="true">Wi-Fi sorunsuz ama internet gelmiyor%1$s; muhtemelen sağlayıcı ya da router%2$s</string>
     <string name="ief_vpn_culpada" formatted="true">" (açık VPN de neden olabilir)."</string>
-    <string name="ief_dns" formatted="true">İnternet geliyor ama DNS%1$s yanıt vermiyor%2$s: uygulamalar sunucularını bulamıyor. DNS’i Otomatik yapmak çözer.</string>
+    <string name="ief_dns" formatted="true">İnternet çalışıyor, ama adres arama%1$s yanıt vermiyor%2$s: uygulamalar sunucularını bulamıyor. İnternet sunucusunu Otomatik yapmak sorunu çözer.</string>
     <string name="ief_entre_parenteses" formatted="true">" (%1$s)"</string>
-    <string name="ief_bloqueio" formatted="true">İnternet ve DNS yanıt veriyor ama Google test sayfası %1$s: yoldaki bir şey (VPN, DNS engeli ya da giriş isteyen bir ağ) engelliyor.</string>
+    <string name="ief_bloqueio" formatted="true">İnternet ve adres arama yanıt veriyor, ama Google test sayfası %1$s: yolda bir şey (VPN, adres engelleme veya oturum isteyen bir ağ) onu engelliyor.</string>
     <string name="ief_nao_abriu" formatted="true">açılmadı</string>
     <string name="ief_codigo_diferente" formatted="true">farklı yanıt verdi (kod %1$d)</string>
     <string name="ief_vpn_desligada" formatted="true">İnternet sorunsuz; sadece VPN kapalı (uygulamalar onsuz çalışır).%1$s</string>
@@ -882,11 +889,11 @@
     <string name="ief_lenta_roteador_igual" formatted="true">, router da aynısını görüyor: sorun sağlayıcıda</string>
     <string name="ief_lenta_http" formatted="true">test sayfası %1$.1f sn’de açıldı</string>
     <string name="ief_queda_recente" formatted="true">İnternet şimdi sorunsuz; %1$s.</string>
-    <string name="ief_tudo_ok" formatted="true">Her şey yolunda: Wi-Fi, internet ve DNS yanıt veriyor.%1$s%2$s</string>
+    <string name="ief_tudo_ok" formatted="true">Her şey yolunda: Wi-Fi, internet ve adres arama yanıt veriyor.%1$s%2$s</string>
     <string name="ief_sem_quedas_24h" formatted="true">" Son 24 saatte kesinti yok."</string>
     <string name="ief_sem_quedas_parcial" formatted="true">" Kayıtlı kesinti yok (televizyon son 24 saatin yalnızca bir kısmını ölçtü)."</string>
     <string name="ief_roteador_avisa" formatted="true">" (Router internette sorun bildiriyor ama televizyon normal geziniyor.)"</string>
-    <string name="ief_caiu_dns" formatted="true">DNS başarısız oldu</string>
+    <string name="ief_caiu_dns" formatted="true">adres arama başarısız oldu</string>
     <string name="ief_caiu_internet" formatted="true">internet kesildi</string>
     <string name="ief_queda_sem_medir" formatted="true">%1$s %2$s (sonra televizyon ölçmeyi bıraktı; ne zaman geri geldiği bilinmiyor)</string>
     <string name="ief_quedas_n" formatted="true">; 24 saatte %1$d kesinti</string>
@@ -906,8 +913,8 @@
     <string name="ief_s_wifi_desconectado" formatted="true">Wi-Fi: bağlı değil</string>
     <string name="ief_s_wifi_dbm" formatted="true">Wi-Fi: %1$d dBm</string>
     <string name="ief_s_rede_conectada" formatted="true">ağ: bağlı</string>
-    <string name="ief_s_internet" formatted="true">DNS’siz internet: %1$s</string>
-    <string name="ief_s_dns" formatted="true">önbelleksiz DNS: %1$s%2$s</string>
+    <string name="ief_s_internet" formatted="true">adres aramasız internet: %1$s</string>
+    <string name="ief_s_dns" formatted="true">önbelleksiz adres arama: %1$s%2$s</string>
     <string name="ief_s_ms" formatted="true">%1$d ms</string>
     <string name="ief_s_falhou" formatted="true">başarısız</string>
     <string name="ief_s_pagina" formatted="true">test sayfası: %1$s</string>

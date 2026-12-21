@@ -116,6 +116,19 @@ class FullPanelTest {
         }.generate(par.private)
     }
 
+    /** Fechar a tela (recriação por tema, Voltar) fecha a janela do PIN de fora de casa: ela não fica vazando. */
+    @Test fun closingTheScreenClosesTheOutsideDialog() {
+        tvFalsa = TvFalsa().also { it.responder("/api/estado", """{"logado":true}""") }
+        val tv = salvar("c0c0c00c")
+        val ctl = Robolectric.buildActivity(ControleActivity::class.java,
+            Intent(app, ControleActivity::class.java).putExtra(ControleActivity.EXTRA_CHAVE, Pareamento.chave(tv))).setup()
+        TvFalsa.drenar()
+        val d = org.robolectric.shadows.ShadowDialog.getLatestDialog()
+        assertTrue("a janela do PIN devia estar aberta", d != null && d.isShowing)
+        ctl.pause().stop().destroy()
+        assertFalse("a janela devia fechar com a tela", d!!.isShowing)
+    }
+
     // ------------------------------------------------------------------ 406: abrir pelo controle
 
     /** "Painel completo" no controle abre o painel desta TV, que carrega o https fixado com o cookie da sessão. */

@@ -32,7 +32,7 @@
     "lead": "Sofaly sostituisce la home della TV con una croce ordinata: Guarda, Ascolta, Gioca e App, con testo grande e senza pubblicità. E in più si prende cura della casa, ti sveglia e parla con il telefono.",
     "hero_note": "Nessun account, nessuna pubblicità, nessun tracciamento di ciò che guardi.",
     "cross_title": "Una schermata, quattro strade",
-    "cross_lead": "◀ ▶ scegli un mondo. ▲ ▼ scorri quello che contiene. Tutto qui, e chiunque in casa lo impara in un minuto.",
+    "cross_lead": "Scegli un mondo e scorri quello che contiene. Tutto qui, e chiunque in casa lo impara in un minuto.",
     "worlds": {
       "continue": [
         "Continua",
@@ -282,7 +282,7 @@
   "features": {
     "cross": [
       "Una barra di app",
-      "Le tue app in un’unica barra, con la categoria subito sopra (Strumenti, Guarda, Ascolta, Gioca e App). ◀ ▶ scelgono l’app, ▲ ▼ cambiano categoria. Il resto dello schermo resta libero per il tuo sfondo, con caratteri grandi.",
+      "Le tue app in un’unica barra, con la categoria subito sopra (Strumenti, Guarda, Ascolta, Gioca e App). Il resto dello schermo resta libero per il tuo sfondo, con caratteri grandi.",
       "È la schermata home: compare quando premi HOME."
     ],
     "continue": [
@@ -293,7 +293,7 @@
     "topbar": [
       "Barra in alto",
       "Ricerca, voce, il meteo in una riga e l'ora, sempre nello stesso posto. Si ritira mentre navighi per lasciare respirare lo schermo.",
-      "Ci arrivi con ▲."
+      "Ci arrivi salendo."
     ],
     "quick-panel": [
       "Pannello rapido",
@@ -357,13 +357,13 @@
     ],
     "network-library": [
       "Dalla rete",
-      "Video, musica e foto da Plex, Jellyfin, Emby, cartelle del PC o del NAS (SMB, WebDAV, FTP, SFTP, NFS), OneDrive, Dropbox, Box, Google Drive, UPnP e chiavette USB.",
+      "Video, musica e foto da Plex, Jellyfin, Emby, cartelle del PC o del NAS, OneDrive, Dropbox, Box, Google Drive e chiavette USB.",
       "I server accesi e le chiavette appaiono da soli; il resto va in Aggiungi."
     ],
     "player": [
       "Un player che riproduce tutto",
       "Audio Dolby (AC3, E-AC3), DTS e TrueHD, e sottotitoli di Blu-ray, DVD e anime, senza installare Kodi o VLC.",
-      "Premi ▼ durante il video per audio, sottotitoli e dimensione dei sottotitoli."
+      "Durante il video, il menu del player offre audio, sottotitoli e dimensione dei sottotitoli."
     ],
     "resume": [
       "Riprende da dove eri",
@@ -383,7 +383,7 @@
     "easy-viewing": [
       "Vedere e sentire meglio",
       "Sottotitoli su riquadro nero o in giallo, “Voce più chiara” che mette in risalto il parlato e “Volume uniforme” che doma i film rumorosi e alza quelli bassi.",
-      "Nel menu ▼ del player."
+      "Nel menu del player."
     ],
     "auto-subtitles": [
       "Sottotitoli automatici",
@@ -637,7 +637,7 @@
     ],
     "network-drive": [
       "La TV come unità di rete",
-      "Copia file sulla TV trascinandoli: su Windows compare in Questo PC come un telefono; su Mac, Linux e telefoni, via WebDAV sicuro.",
+      "Copia file sulla TV trascinandoli: su Windows compare in Questo PC come un telefono; su Mac, Linux e telefoni, tramite una connessione sicura.",
       "Accesso remoto › Mostra la TV come unità di rete."
     ],
     "windows": [
@@ -677,13 +677,13 @@
     ],
     "diagnose": [
       "Diagnosi della TV",
-      "Internet, DNS e perché un'app si è fermata, tutto insieme e con frasi comprensibili.",
+      "La connessione internet e perché un'app si è fermata, tutto insieme e con frasi comprensibili.",
       "“Hey Google, apri Diagnosi della TV”."
     ],
     "scoreboard": [
       "Come sta questa TV",
       "La TV misura i propri numeri (tempo di apertura, arresti, sveglie puntuali) e li mostra in una schermata. Niente esce da casa.",
-      "Sistema › Come sta andando questa TV."
+      "Avanzate › Extra › Strumenti › Come sta andando questa TV."
     ],
     "safe-mode": [
       "Modalità sicura",
@@ -698,7 +698,7 @@
     "report": [
       "Segnala un problema",
       "Racconta cosa è successo con il telecomando o dal telefono; la TV raccoglie il necessario, niente di personale.",
-      "Sistema › Segnala un problema."
+      "Sistema › Extra › Strumenti › Segnala un problema."
     ],
     "languages": [
       "27 lingue",
@@ -742,7 +742,7 @@
     ],
     "private-dns": [
       "DNS privato",
-      "Scegli un DNS sicuro (DNS over TLS); se non risponde, la TV torna da sola a quello precedente.",
+      "Scegli un DNS sicuro; se non risponde, la TV torna da sola a quello precedente.",
       "Avanzate › Rete."
     ],
     "usage": [
@@ -767,7 +767,7 @@
     ],
     "wifi-check": [
       "Test di velocità",
-      "Misura la velocità di internet con un tocco, a parole semplici. Segnale Wi-Fi e latenza sono in Diagnostica.",
+      "Misura la velocità di internet con un tocco, a parole semplici. Segnale Wi-Fi e tempo di risposta sono in Diagnostica.",
       "Impostazioni › Sistema › Avanzate › Rete."
     ]
   },

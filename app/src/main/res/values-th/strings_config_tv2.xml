@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mural e Cenas na TV (15/12/2026): o que só se fazia pelo painel web agora também pelo controle. -->
+<resources>
+    <string name="tvm_mural_titulo">กระดานครอบครัว</string>
+    <string name="tvm_mostrar">แสดงบนทีวี: %1$s</string>
+    <string name="tvm_mostrar_det">ข้อความบนภาพพักหน้าจอและบนเกาะ</string>
+    <string name="tvm_compras">รายการซื้อของ (%1$d)</string>
+    <string name="tvm_recados">ข้อความที่ปักหมุด (%1$d)</string>
+    <string name="tvm_adicionar">เพิ่ม…</string>
+    <string name="tvm_cheia">รายการเต็ม: ลบออกหนึ่งรายการก่อน</string>
+    <string name="tvm_recado_novo_det">สูงสุด 3 ข้อความ อันเก่าสุดจะออก</string>
+    <string name="tvm_item_apagar">ลบ</string>
+    <string name="tvm_lido">อ่านแล้ว</string>
+    <string name="tvm_nao_lido">ยังไม่อ่าน</string>
+    <string name="tvm_marcar_lido">ทำเครื่องหมายว่าอ่านแล้ว</string>
+    <string name="tvm_marcar_nao_lido">ทำเครื่องหมายว่ายังไม่อ่าน</string>
+    <string name="tvm_limpar">ล้างรายการ</string>
+    <string name="tvm_limpar_pergunta">ลบทุกรายการในรายการนี้ไหม</string>
+    <string name="tvm_texto_dica">เขียนที่นี่</string>
+    <string name="tvm_salvo">บันทึกแล้ว</string>
+    <string name="tvm_cena_secao">ฉากของคุณ</string>
+    <string name="tvm_cena_criar">สร้างฉาก…</string>
+    <string name="tvm_cena_criar_det">สูงสุด 5 การทำงาน เลือกด้วยรีโมต</string>
+    <string name="tvm_cena_apagar">ลบฉาก…</string>
+    <string name="tvm_cena_apagar_det">ถามก่อนลบ</string>
+    <string name="tvm_cena_apagar_sim">ลบ</string>
+    <string name="tvm_cena_nome">ชื่อฉาก</string>
+    <string name="tvm_cena_repetida">มีฉากชื่อนี้อยู่แล้ว</string>
+    <string name="tvm_cena_nova">ฉาก: %1$s</string>
+    <string name="tvm_cena_add">เพิ่มการทำงาน…</string>
+    <string name="tvm_cena_max">สูงสุด 5 การทำงาน</string>
+    <string name="tvm_cena_salvar">บันทึกฉาก</string>
+    <string name="tvm_cena_vazia">เพิ่มอย่างน้อยหนึ่งการทำงาน</string>
+    <string name="tvm_cena_apagar_pergunta">ลบฉาก \"%1$s\" ไหม</string>
+    <string name="tvm_cena_erro">บันทึกไม่ได้: %1$s</string>
+    <string name="tvm_k_app">เปิดแอป</string>
+    <string name="tvm_k_tela">เปิดหน้าจอ</string>
+    <string name="tvm_k_volume">ปรับระดับเสียง</string>
+    <string name="tvm_k_midia">เล่นหรือหยุดชั่วคราว</string>
+    <string name="tvm_k_visita">โหมดแขก</string>
+    <string name="tvm_k_filtro">ตัวกรองกลางคืน</string>
+    <string name="tvm_k_desligar">ปิดทีวีภายหลัง</string>
+    <string name="tvm_k_timer">เริ่มตัวจับเวลา</string>
+    <string name="tvm_k_recado">ข้อความบนหน้าจอ</string>
+    <string name="tvm_k_canal">ช่องทีวี</string>
+    <string name="tvm_k_compras">เพิ่มในรายการซื้อของ</string>
+    <string name="tvm_k_titulo">เล่นภาพยนตร์หรือซีรีส์</string>
+    <string name="tvm_k_continuar">ดูต่อ</string>
+    <string name="cenas_vazio">ยังไม่มีฉาก สร้างได้ด้านล่าง</string>
+    <string name="cenas_det">สร้างและลบได้ที่นี่หรือบนโทรศัพท์</string>
+</resources>

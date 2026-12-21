@@ -67,7 +67,7 @@
     <string name="cf_apertar">%1$s tuşuna bas</string>
     <string name="cf_digitar">Metin yaz</string>
     <string name="cf_abrir">%1$s aç</string>
-    <string name="cf_instalar_de">%1$s kaynağından APK yükle</string>
+    <string name="cf_instalar_de">%1$s kaynağından uygulama yükle</string>
     <string name="cf_desinstalar">%1$s kaldır</string>
     <string name="cf_atualizar">Sofaly’yi şimdi güncelle</string>
     <string name="cf_aviso">Ekranda uyarı: %1$s</string>
@@ -168,7 +168,8 @@
     <string name="qr_pronto">Tamam</string>
     <string name="qr_entrou">Telefon panelde oturum açtı.</string>
     <string name="qr_venceu">Kodun süresi doldu (2 dk geçerlidir).\nYenisini göstermek için «%1$s»e basın.</string>
-    <string name="qr_instrucoes">Telefon kamerasını yandaki koda tutun. Telefon paneli açar ve PIN olmadan oturum açar.\n\nTelefon ev Wi-Fi’sinde olmalı. Kod yalnızca bir kez, %1$s daha çalışır.\nYükleme, kaldırma ve yedek geri yükleme yine PIN ister.</string>
+    <string name="qr_instrucoes">Telefon ev Wi-Fi’sinde olmalı. Telefon kamerasını yandaki koda tutun. Telefon paneli açar ve PIN olmadan oturum açar.\n\nKod yalnızca bir kez, %1$s daha çalışır.\nYükleme, kaldırma ve yedek geri yükleme yine PIN ister.</string>
+    <string name="qr_destino">Telefon doğrudan şuraya açılır: “%1$s”.</string>
     <string name="cc_dica_conta">Telefonda «Google ile oturum aç»a dokunun ve %1$s hesabını (bu TV’nin hesabı) kullanın.</string>
     <string name="cc_pin">Önce bir PIN</string>
     <string name="cc_pin_det">PIN’i şurada belirleyin: Ayarlar › Ev ve uzaktan erişim › Uzaktan erişim › Tarayıcı paneli.\nClaude TV’de oturum açmak istediğinde yazdığınız odur.</string>
@@ -219,14 +220,14 @@
     <string name="pn_procurando">eşleme ekranı aranıyor…</string>
     <string name="pn_apagar">Sil</string>
     <string name="pn_parear">Eşleştir</string>
-    <string name="pn_titulo">Launcher’ı eşleştir (PC olmadan)</string>
+    <string name="pn_titulo">Sofaly uygulamasını eşleştir (PC olmadan)</string>
     <string name="pn_nao_achei">eşleme ekranı henüz bulunamadı</string>
     <string name="pn_6">kod 6 hanelidir</string>
     <string name="pn_pareado">eşleştirildi! kabuk denetleniyor…</string>
     <string name="pn_ok_titulo">Eşleştirme başarılı ✓</string>
-    <string name="pn_ok_texto">Tamam! Başlatıcı TV\'ye bağlandı. Kendi kabuğu bağlanıyor…</string>
-    <string name="pn_ok_shell">Her şey hazır: başlatıcının kendi kabuğu çalışıyor.</string>
-    <string name="pn_ok_lento">Eşleştirildi. Kabuk henüz yanıt vermedi; başlatıcı kendisi denemeye devam ediyor.</string>
+    <string name="pn_ok_texto">Tamam! Sofaly TV\'ye bağlandı. Kendi kabuğu bağlanıyor…</string>
+    <string name="pn_ok_shell">Her şey hazır: Sofaly uygulamasının kendi kabuğu çalışıyor.</string>
+    <string name="pn_ok_lento">Eşleştirildi. Kabuk henüz yanıt vermedi; Sofaly kendisi denemeye devam ediyor.</string>
     <string name="pn_codigo">Kod: %1$s</string>
     <string name="pn_achada">Eşleme ekranı bulundu (port %1$d). Kodu yazın:</string>
     <string name="pn_falhou">başarısız: %1$s</string>
@@ -297,4 +298,5 @@
     <string name="erro_gravacao">yazma hatası</string>
     <string name="erro_inesperado">beklenmeyen hata</string>
     <string name="bn_parcial">kopya TV’ye kaydedildi; %1$s başarısız (%2$s)</string>
+    <string name="tm_marcar_q">%1$s için zamanlayıcı kurulsun mu?</string>
 </resources>

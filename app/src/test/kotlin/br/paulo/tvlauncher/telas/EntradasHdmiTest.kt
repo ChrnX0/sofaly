@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.telas
 
 import android.content.Intent
+import br.paulo.tvlauncher.settings.Grupo
 import android.content.pm.ResolveInfo
 import android.content.pm.ServiceInfo
 import android.media.tv.TvContract
@@ -116,6 +117,8 @@ class EntradasHdmiTest {
         val c = Robolectric.buildActivity(ConfigLauncherActivity::class.java,
             Intent(app, ConfigLauncherActivity::class.java).putExtra(ConfigLauncherActivity.EXTRA_ABA, 0)).setup().get()
         ShadowLooper.idleMainLooper(1500, TimeUnit.MILLISECONDS)
+        if (c.modoGrupos) c.abrirGrupo(Grupo.ASSISTIR)   // a chave das entradas mora em Assistir (ConfigGroups)
+        ShadowLooper.idleMainLooper(500, TimeUnit.MILLISECONDS)
         return c
     }
 

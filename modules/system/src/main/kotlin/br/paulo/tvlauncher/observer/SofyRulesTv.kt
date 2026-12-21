@@ -65,7 +65,7 @@ object SofyRulesTv {
             }
             // Segunda opinião: só entra na sombra a regra com que OUTRA IA concorda (Paulo, 25/11/2026).
             val aceitas = if (review.rules.isEmpty()) emptyList()
-                else SofyRules.agreed(SofyAi.second(app, SofyRules.SECOND_SYSTEM, SofyRules.secondPrompt(screen, seen, review.rules)), review.rules)
+                else SofyRules.agreed(SofyAi.second(app, SofyRules.SECOND_SYSTEM, SofyRules.secondPrompt(screen, seen, review.rules), SofyRules.secondSchema()), review.rules)
             for (r in review.rules - aceitas.toSet()) ObserverStore.logShadow(app, "ai_rule_rejected", "${r.kind.name} ${r.pattern} ($screen): a segunda IA não concordou")
             for (r in aceitas) ObserverStore.logShadow(app, "ai_rule_new", "${r.kind.name} ${r.pattern} ($screen): ${r.why}")
             rules = SofyRules.merge(rules, aceitas)

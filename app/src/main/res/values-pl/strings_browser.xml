@@ -35,9 +35,9 @@
     <string name="browser_send_phone_msg">Skieruj aparat telefonu na kod, aby otworzyć tam %1$s.</string>
     <string name="browser_send_phone_none">Najpierw otwórz stronę</string>
     <string name="browser_send_phone_long">Ten adres jest za długi na kod</string>
-    <string name="browser_tabs">Tabs (%1$d)</string>
-    <string name="browser_tabs_title">Tabs</string>
-    <string name="browser_tabs_new">New tab</string>
+    <string name="browser_tabs">Karty (%1$d)</string>
+    <string name="browser_tabs_title">Karty</string>
+    <string name="browser_tabs_new">Nowa karta</string>
     <string name="browser_tabs_close">Zamknij kartę</string>
     <string name="browser_tabs_max">Maksymalnie %1$d kart. Zamknij jedną, aby otworzyć kolejną.</string>
     <string name="browser_text_size">Rozmiar tekstu %1$d%%</string>

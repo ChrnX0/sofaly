@@ -54,7 +54,7 @@ class LiveTvActivity : Activity() {
         // Modo infantil: live de emissora de notícia não é categoria infantil (caça 02/12/2026; ver LiveTvListActivity).
         // As regras são um arquivo (parental.json): lidas em Fundo (03/12/2026); o canal só abre depois da resposta.
         Fundo.rodar("live-parental") {
-            val infantil = runCatching { br.paulo.tvlauncher.player.PlayerArmazem.parental(this).infantil }.getOrDefault(false)
+            val infantil = runCatching { br.paulo.tvlauncher.player.PlayerArmazem.parental(this).infantil }.getOrDefault(true)
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
                 // Já saiu da tela (HOME, outra tela) antes da resposta: abre ao voltar, sem tocar som nem abrir o
@@ -166,6 +166,12 @@ class LiveTvActivity : Activity() {
         @JavascriptInterface fun erro(codigo: Int) {
             anotarEstado("erro-$codigo")
             if (!LiveChannels.fallsBack(codigo)) return
+            // Recusa do dono (101/150): a lista lembra e abre direto no app da próxima vez (LiveChannels.opensEmbedded).
+            // Thread do JavaScript, não a da tela: commit espera o dono das prefs (CrossProcessPrefs) antes de o processo terminar.
+            val c = canal
+            if (c != null && LiveChannels.ownerRefuses(codigo)) runCatching {
+                getSharedPreferences(Prefs.PLAYER, MODE_PRIVATE).edit().putLong(LiveChannels.refusalKey(c), System.currentTimeMillis()).commit()
+            }
             runOnUiThread { abrirNoYoutube() }
         }
     }

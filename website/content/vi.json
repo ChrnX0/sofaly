@@ -32,7 +32,7 @@
     "lead": "Sofaly thay màn hình chính của TV bằng một hình chữ thập gọn gàng: Xem, Nghe, Chơi và Ứng dụng, chữ lớn và không quảng cáo. Nó còn trông nhà, đánh thức bạn và nói chuyện với điện thoại của bạn.",
     "hero_note": "Không cần tài khoản, không quảng cáo, không theo dõi những gì bạn xem.",
     "cross_title": "Một màn hình, bốn hướng đi",
-    "cross_lead": "◀ ▶ chọn một thế giới. ▲ ▼ duyệt những gì bên trong. Chỉ vậy thôi, và ai trong nhà cũng học được trong một phút.",
+    "cross_lead": "Chọn một thế giới và duyệt những gì bên trong. Chỉ vậy thôi, và ai trong nhà cũng học được trong một phút.",
     "worlds": {
       "continue": [
         "Xem tiếp",
@@ -282,7 +282,7 @@
   "features": {
     "cross": [
       "Một thanh ứng dụng",
-      "Các ứng dụng của bạn trong một thanh duy nhất, danh mục nằm ngay phía trên (Công cụ, Xem, Nghe, Chơi và Ứng dụng). ◀ ▶ chọn ứng dụng, ▲ ▼ đổi danh mục. Phần còn lại của màn hình để dành cho hình nền, với chữ lớn.",
+      "Các ứng dụng của bạn trong một thanh duy nhất, danh mục nằm ngay phía trên (Công cụ, Xem, Nghe, Chơi và Ứng dụng). Phần còn lại của màn hình để dành cho hình nền, với chữ lớn.",
       "Đây chính là màn hình chính: hiện ra khi bạn bấm HOME."
     ],
     "continue": [
@@ -293,7 +293,7 @@
     "topbar": [
       "Thanh trên cùng",
       "Tìm kiếm, giọng nói, thời tiết trong một dòng và đồng hồ, luôn ở cùng một chỗ. Nó thu gọn khi bạn duyệt để màn hình thoáng hơn.",
-      "Đi lên bằng ▲."
+      "Đi lên đó."
     ],
     "quick-panel": [
       "Bảng nhanh",
@@ -357,13 +357,13 @@
     ],
     "network-library": [
       "Từ mạng",
-      "Video, nhạc và ảnh từ Plex, Jellyfin, Emby, thư mục trên PC hoặc NAS (SMB, WebDAV, FTP, SFTP, NFS), OneDrive, Dropbox, Box, Google Drive, UPnP và ổ USB.",
+      "Video, nhạc và ảnh từ Plex, Jellyfin, Emby, thư mục trên PC hoặc NAS, OneDrive, Dropbox, Box, Google Drive và ổ USB.",
       "Máy chủ đang bật và ổ USB tự hiện ra; những nguồn khác thêm trong mục Thêm."
     ],
     "player": [
       "Trình phát phát được mọi thứ",
       "Âm thanh Dolby (AC3, E-AC3), DTS và TrueHD, cùng phụ đề Blu-ray, DVD và anime, không cần cài Kodi hay VLC.",
-      "Nhấn ▼ khi đang xem video để chọn âm thanh, phụ đề và cỡ phụ đề."
+      "Khi đang xem video, menu của trình phát có âm thanh, phụ đề và cỡ phụ đề."
     ],
     "resume": [
       "Xem tiếp từ chỗ bạn dừng",
@@ -383,7 +383,7 @@
     "easy-viewing": [
       "Nhìn và nghe rõ hơn",
       "Phụ đề trên nền đen hoặc màu vàng, “Giọng rõ hơn” làm nổi lời thoại, và “Âm lượng đều” giảm phim quá ồn và tăng phim quá nhỏ.",
-      "Trong menu ▼ của trình phát."
+      "Trong menu của trình phát."
     ],
     "auto-subtitles": [
       "Phụ đề tự động",
@@ -637,7 +637,7 @@
     ],
     "network-drive": [
       "TV làm ổ mạng",
-      "Sao chép tệp vào TV bằng cách kéo thả: trên Windows, TV hiện trong This PC như một chiếc điện thoại; trên Mac, Linux và điện thoại, qua WebDAV bảo mật.",
+      "Sao chép tệp vào TV bằng cách kéo thả: trên Windows, TV hiện trong This PC như một chiếc điện thoại; trên Mac, Linux và điện thoại, qua kết nối bảo mật.",
       "Truy cập từ xa › Hiện TV như một ổ mạng."
     ],
     "windows": [
@@ -677,13 +677,13 @@
     ],
     "diagnose": [
       "Chẩn đoán TV",
-      "Internet, DNS và lý do một ứng dụng ngừng chạy, tất cả cùng lúc và bằng những câu dễ hiểu.",
+      "Kết nối Internet và lý do một ứng dụng ngừng chạy, tất cả cùng lúc và bằng những câu dễ hiểu.",
       "“Ok Google, mở Chẩn đoán TV”."
     ],
     "scoreboard": [
       "Tình trạng của TV này",
       "TV tự đo các chỉ số của mình (thời gian mở, sự cố, báo thức đúng giờ) và hiển thị trên một màn hình. Không có gì rời khỏi nhà bạn.",
-      "Hệ thống › TV này đang thế nào."
+      "Nâng cao › Extras › Công cụ › TV này đang thế nào."
     ],
     "safe-mode": [
       "Chế độ an toàn",
@@ -698,7 +698,7 @@
     "report": [
       "Báo cáo sự cố",
       "Kể lại chuyện gì đã xảy ra bằng điều khiển hoặc từ điện thoại; TV thu thập những gì cần thiết, không có gì cá nhân.",
-      "Hệ thống › Báo cáo sự cố."
+      "Hệ thống › Extras › Công cụ › Báo cáo sự cố."
     ],
     "languages": [
       "27 ngôn ngữ",
@@ -742,7 +742,7 @@
     ],
     "private-dns": [
       "DNS riêng tư",
-      "Chọn một DNS bảo mật (DNS over TLS); nếu nó không phản hồi, TV tự quay lại DNS trước đó.",
+      "Chọn một DNS bảo mật; nếu nó không phản hồi, TV tự quay lại DNS trước đó.",
       "Nâng cao › Mạng."
     ],
     "usage": [

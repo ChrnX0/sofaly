@@ -63,7 +63,7 @@ object CasaHA {
      */
     class Entidade(val id: String, val nome: String, val estado: String,
                    val regulavel: Boolean = false, val brilho: Int? = null,
-                   val cores: List<CorLuz> = emptyList(),   // ideia 50: temperatura e cores que a luz aceita
+                   val cores: List<HomeAssistantLight.Tone> = emptyList(),   // ideia 50: temperatura e cores que a luz aceita
                    val classe: String? = null, val valor: String? = null,   // ideia 51: sensor (classe e "23,5 °C")
                    val clima: Clima? = null) {   // ideia 51: ar-condicionado
         val dominio get() = id.substringBefore('.')
@@ -146,7 +146,7 @@ object CasaHA {
             if (dominio !in DOMINIOS && !leitura && dominio != CAMERA) return@mapNotNull null
             val nome = atr?.optString("friendly_name")?.takeIf { it.isNotBlank() } ?: id
             val estado = o.optString("state")
-            Entidade(id, ShortText.name(nome, 60), estado, regulavel(id, atr), brilhoPct(atr), coresDisponiveis(id, atr),
+            Entidade(id, ShortText.name(nome, 60), estado, HomeAssistantLight.isDimmable(id, atr), HomeAssistantLight.brightnessPct(atr), HomeAssistantLight.tones(id, atr),
                 classe = if (leitura) classe else null,
                 valor = if (dominio == "sensor" && leitura) valorSensor(estado, atr?.optString("unit_of_measurement")) else null,
                 clima = if (dominio == "climate") lerClima(atr) else null)
@@ -197,37 +197,6 @@ object CasaHA {
         (DOMINIOS + LEITURA + "camera").sorted().joinToString(",", "[", "]") { "'$it'" } +
         " -%}{{ [s.entity_id, area_name(s.entity_id)] | tojson }}{{ ',' if not loop.last }}{%- endfor -%}]"
 
-    /** Resposta do template -> entity_id para nome do cômodo (só quem tem cômodo). Null se a resposta não for a lista. Pura. */
-    fun lerAreas(texto: String): Map<String, String>? {
-        val t = texto.trim()
-        // O HA responde o texto puro; se algum dia vier embrulhado como string JSON, desembrulha.
-        val bruto = if (t.startsWith("\"")) (try { org.json.JSONTokener(t).nextValue() as? String } catch (e: Exception) { null } ?: return null) else t
-        val a = try { JSONArray(bruto) } catch (e: Exception) { return null }
-        val m = LinkedHashMap<String, String>()
-        for (i in 0 until a.length()) {
-            val par = a.optJSONArray(i) ?: continue
-            val id = par.optString(0)
-            if (!idValido(id) || par.isNull(1)) continue
-            val area = par.optString(1).trim().take(40)
-            if (area.isNotEmpty()) m[id] = area
-        }
-        return m
-    }
-
-    /**
-     * Agrupa por cômodo: cômodos em ordem alfabética (sem ligar para acento e maiúscula), dentro de cada um os aparelhos
-     * antes das cenas e rotinas, e quem não tem cômodo por último, com nome null (a tela escreve "Sem cômodo"). Pura.
-     */
-    fun agruparPorComodo(lista: List<Entidade>, areas: Map<String, String>): List<Pair<String?, List<Entidade>>> {
-        val cena = { e: Entidade -> e.dominio == "scene" || e.dominio == "script" }
-        val ordem = java.text.Collator.getInstance(java.util.Locale.ROOT).apply { strength = java.text.Collator.PRIMARY }
-        val porArea = lista.groupBy { areas[it.id] }
-        val nomes = porArea.keys.filterNotNull().sortedWith(ordem)
-        return (nomes + listOf<String?>(null)).mapNotNull { n ->
-            porArea[n]?.let { l -> n to (l.filter { !cena(it) } + l.filter(cena)) }
-        }
-    }
-
     // Tela Casa (13/11/2026): ícone e estado de cada cartão. Puras.
     /** Domínio do Home Assistant -> ícone do [IconeCard]. */
     fun iconeDe(dominio: String) = when (dominio) {
@@ -260,79 +229,11 @@ object CasaHA {
         else -> when (estado) { "on" -> "off"; "off" -> "on"; else -> null }
     }
 
-    /**
-     * Luz com brilho: o Home Assistant lista os modos de cor; só "onoff" (ou nada) = só liga e desliga. Pura.
-     * Luz apagada não manda "brightness", por isso a decisão vem dos modos e não do brilho.
-     */
-    fun regulavel(id: String, atr: JSONObject?): Boolean {
-        if (!id.startsWith("light.") || atr == null) return false
-        val modos = atr.optJSONArray("supported_color_modes") ?: return atr.has("brightness")
-        return (0 until modos.length()).any { modos.optString(it) != "onoff" }
-    }
+    // Brilho, cor e temperatura da luz (ideias 50 e da tela Casa): lógica pura no :core, [HomeAssistantLight].
 
-    /** "brightness" do Home Assistant (0-255) em porcentagem, 1-100; null quando não vem (luz apagada). Pura. */
-    fun brilhoPct(atr: JSONObject?): Int? {
-        if (atr == null || !atr.has("brightness") || atr.isNull("brightness")) return null
-        val b = atr.optDouble("brightness", Double.NaN)
-        if (b.isNaN()) return null
-        return Math.round(b * 100 / 255).toInt().coerceIn(1, 100)
-    }
-
-    /** Próximo brilho com ◀ ▶ na tela Casa: passos de 10 %, de 0 (apagada) a 100. Pura. */
-    fun proximoBrilho(atual: Int?, passo: Int): Int {
-        val a = atual ?: 0
-        val alvo = if (passo > 0) (a / 10 + 1) * 10 else ((a + 9) / 10 - 1) * 10
-        return alvo.coerceIn(0, 100)
-    }
-
-    // ---------------------------------------------------------------- cor e temperatura (ideia 50, 14/11/2026)
-
-    /**
-     * Os tons que a tela Casa oferece com ▲ ▼ no ajuste da luz. Temperatura em kelvin (luz branca: quente, neutra,
-     * fria) ou matiz/saturação (luz colorida). Lista curta de propósito: no controle, escolher entre 10 é rápido; uma
-     * roda de cores não seria.
-     */
-    enum class CorLuz(val kelvin: Int? = null, val matiz: Int = 0, val saturacao: Int = 0) {
-        QUENTE(kelvin = 2700), NEUTRA(kelvin = 4000), FRIA(kelvin = 6500),
-        VERMELHO(matiz = 0, saturacao = 100), LARANJA(matiz = 25, saturacao = 100), AMARELO(matiz = 50, saturacao = 100),
-        VERDE(matiz = 120, saturacao = 100), AZUL(matiz = 230, saturacao = 100), ROXO(matiz = 275, saturacao = 100),
-        ROSA(matiz = 320, saturacao = 60);
-        val temperatura get() = kelvin != null
-    }
-
-    /**
-     * Pelos modos de cor que o Home Assistant lista (`supported_color_modes`): "color_temp" = só as 3 temperaturas;
-     * "hs", "xy", "rgb", "rgbw" ou "rgbww" = as temperaturas e as cores (o Home Assistant converte a temperatura em
-     * cor para quem não tem branco ajustável). "brightness", "onoff" ou nada = nenhum tom. Pura.
-     */
-    fun coresDisponiveis(id: String, atr: JSONObject?): List<CorLuz> {
-        if (!id.startsWith("light.") || atr == null) return emptyList()
-        val a = atr.optJSONArray("supported_color_modes") ?: return emptyList()
-        val modos = (0 until a.length()).map { a.optString(it) }.toSet()
-        val cor = modos.any { it in setOf("hs", "xy", "rgb", "rgbw", "rgbww") }
-        return when {
-            cor -> CorLuz.values().toList()
-            "color_temp" in modos -> CorLuz.values().filter { it.temperatura }
-            else -> emptyList()
-        }
-    }
-
-    /** Próximo tom com ▲ ▼ (dá a volta). [atual] -1 = nenhum escolhido ainda: ▼ vai ao 1º, ▲ ao último. Pura. */
-    fun proximaCor(quantas: Int, atual: Int, passo: Int): Int {
-        if (quantas <= 0) return -1
-        if (atual !in 0 until quantas) return if (passo > 0) 0 else quantas - 1
-        return Math.floorMod(atual + passo, quantas)
-    }
-
-    /** Corpo do light.turn_on para o tom (acende a luz junto). Pura. */
-    fun corpoCor(id: String, c: CorLuz): JSONObject = JSONObject().put("entity_id", id).apply {
-        if (c.kelvin != null) put("color_temp_kelvin", c.kelvin)
-        else put("hs_color", JSONArray().put(c.matiz).put(c.saturacao))
-    }
-
-    fun ajustarCor(ctx: Context, id: String, c: CorLuz) {
+    fun ajustarCor(ctx: Context, id: String, c: HomeAssistantLight.Tone) {
         if (!(idValido(id) && id.startsWith("light."))) throw Erro("cor só para luz")
-        pedir(ctx, "POST", "/api/services/light/turn_on", corpoCor(id, c).toString())
+        pedir(ctx, "POST", "/api/services/light/turn_on", HomeAssistantLight.toneBody(id, c).toString())
     }
 
     /** Brilho de uma luz, 0-100 % (0 apaga). */
@@ -516,7 +417,7 @@ object CasaHA {
 
     /** Cômodo de cada aparelho (entity_id -> nome da área). Erra com [Erro] se o token não for de administrador. */
     fun areas(ctx: Context): Map<String, String> =
-        lerAreas(String(pedir(ctx, "POST", "/api/template", JSONObject().put("template", TEMPLATE_AREAS).toString(), limite = 512 * 1024)))
+        HomeAssistantRooms.readAreas(String(pedir(ctx, "POST", "/api/template", JSONObject().put("template", TEMPLATE_AREAS).toString(), limite = 512 * 1024)))
             ?: throw Erro("resposta de áreas inesperada")
 
     /** Liga, desliga ou alterna. Devolve o texto do resultado. */

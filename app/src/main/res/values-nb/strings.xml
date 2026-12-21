@@ -7,7 +7,7 @@
     <string name="cfg_vpn_desconectada">frakoblet</string>
     <string name="cfg_titulo">Innstillinger</string>
     <string name="cfg_diag">Diagnostiser TV-en</string>
-    <string name="cfg_diag_det">Internett, DNS, VPN og hvorfor en app stoppet – alt på én gang</string>
+    <string name="cfg_diag_det">Internett, VPN og hvorfor en app stoppet — alt på en gang</string>
     <string name="cfg_tema_det">Bytter til neste utseende</string>
     <string name="cfg_nunca">Aldri</string>
     <string name="cfg_min">%1$d min</string>
@@ -23,28 +23,28 @@
     <string name="cfg_instalando">laster ned og sjekker…</string>
     <string name="cfg_sec_rede">Nettverk</string>
     <string name="cfg_dns">Privat DNS</string>
-    <string name="cfg_dns_caiu">" · %1$s svarte ikke, byttet tilbake til automatisk"</string>
+    <string name="cfg_dns_reserva">" · %1$s svarte ikke. I bruk: %2$s, til den er tilbake"</string>
     <string name="cfg_velocidade">Test internetthastigheten</string>
     <string name="cfg_velocidade_det">Laster ned 25 MB og måler</string>
     <string name="cfg_testando">Tester…</string>
     <string name="cfg_nao_mudou_do">kunne ikke endre (Device Owner inaktiv?)</string>
     <string name="cfg_sec_ligado">Hva som er på – %1$s</string>
     <string name="cfg_ligado">på</string>
-    <string name="cfg_so_pc">" · bare med en datamaskin (adb)"</string>
+    <string name="cfg_so_pc">" · bare med en datamaskin"</string>
     <string name="cfg_perm_fixas">Faste tillatelser gitt</string>
-    <string name="cfg_shell_estado">Eget skall</string>
-    <string name="cfg_shell_pareado">paret: launcheren kobler til igjen av seg selv via trådløs feilsøking</string>
+    <string name="cfg_shell_estado">Avansert tilgang</string>
+    <string name="cfg_shell_pareado">paret: Sofaly kobler til igjen av seg selv via trådløs feilsøking</string>
     <string name="cfg_shell_nunca">ikke paret ennå: bruk \"Par uten PC\" nedenfor</string>
-    <string name="cfg_sec_shizuku">Launcherens skall (Wi-Fi ADB)</string>
+    <string name="cfg_sec_shizuku">Sofalys avanserte tilgang (Wi-Fi ADB)</string>
     <string name="cfg_parear">Par uten PC</string>
-    <string name="cfg_parear_det">Åpner Androids paringsskjerm med et tastatur fra launcheren øverst</string>
-    <string name="cfg_acess_off">launcherens tilgjengelighetstjeneste er av</string>
+    <string name="cfg_parear_det">Åpner Androids paringsskjerm med et tastatur fra Sofaly øverst</string>
+    <string name="cfg_acess_off">Sofalys tilgjengelighetstjeneste er av</string>
     <string name="cfg_versao">Sofaly-versjon</string>
     <string name="cfg_desconhecida">ukjent</string>
     <string name="cfg_depuracao">Trådløs feilsøking</string>
-    <string name="cfg_depuracao_on">holdes på av launcheren</string>
+    <string name="cfg_depuracao_on">holdes på av Sofaly</string>
     <string name="cfg_depuracao_android">slik Android lar det være</string>
-    <string name="cfg_chave">Nøkkel for eget skall</string>
+    <string name="cfg_chave">Nøkkel til avansert tilgang</string>
     <string name="cfg_calculando">beregner…</string>
     <string name="cfg_erro">feil: %1$s</string>
     <string name="cfg_licencas">Lisenser og kreditter</string>
@@ -62,7 +62,7 @@
     <string name="rec_sobre">Overlegg</string>
     <string name="rec_sobre_sem">uten den: notater og paring uten PC vises ikke over apper</string>
     <string name="rec_seguras">Sikre innstillinger</string>
-    <string name="rec_seguras_sem">uten den: ingen DNS-endring og ingen automatisk omstart av tastetjenesten og trådløs feilsøking (bare med en PC eller launcherens skall)</string>
+    <string name="rec_seguras_sem">uten den: ingen bytte av internettserver og ingen automatisk omstart av tastetjenesten og trådløs feilsøking (bare med PC eller Sofalys avanserte tilgang)</string>
     <string name="rec_teclas">Tastetjeneste</string>
     <string name="rec_teclas_sem">uten den: HOME kan åpne Google-launcheren og Netflix/YouTube-tastene tilordnes ikke på nytt</string>
     <string name="rec_tudo">ingenting mangler</string>
@@ -71,7 +71,7 @@
     <string name="bv_titulo">Velkommen</string>
     <string name="bv_texto">Startskjermen, klokken, været, alarmen og skjermspareren virker allerede. Slå på resten her hvis du vil (%1$s).</string>
     <string name="bv_comecar">Start</string>
-    <string name="bv_comecar_det">Går til startskjermen</string>
+    <string name="bv_comecar_det">Resten finner du i Innstillinger</string>
     <string name="bv_perm">Slå på kalender, posisjon og kontoer</string>
     <string name="bv_perm_det">Kalenderhendelser, vær for byen din, kontoens forbokstav på profilen</string>
     <string name="bv_teclas">Slå på tastetjenesten</string>
@@ -290,7 +290,7 @@
     <string name="som_rampa2">Stiger over 2 min</string>
     <!-- Velocidade.kt -->
     <string name="vel_resultado">Internett: %1$.0f Mbps (lastet ned %2$.0f MB på %3$.1f s)</string>
-    <string name="vel_falhou">Testen mislyktes (ingen internett eller serveren er nede)</string>
+    <string name="vel_falhou">Hastighetstesten ble ikke ferdig. Sjekk internett og prøv igjen.</string>
     <!-- Rede.kt -->
     <!-- EscolherAppActivity.kt -->
     <string name="esc_atual">"  ·  gjeldende"</string>
@@ -301,20 +301,20 @@
     <string name="fd_por">solnedgang %1$s</string>
     <!-- DnsActivity.kt -->
     <string name="dns_auto">Automatisk</string>
-    <string name="dns_auto_det">Bruker ruterens DNS og krypterer når den godtar det (Android-standard)</string>
+    <string name="dns_auto_det">Bruker ruterens server og beskytter tilkoblingen når den tillater det (Androids standard)</string>
     <string name="dns_desl">Av</string>
-    <string name="dns_desl_det">Vanlig DNS, uten kryptering</string>
+    <string name="dns_desl_det">Vanlig server, uten beskyttelse</string>
     <string name="dns_publicos">Offentlige servere</string>
     <string name="dns_meus">Mine servere</string>
     <string name="dns_adicionar">+  Legg til server</string>
-    <string name="dns_adicionar_det">DNS-over-TLS-adresse, som dns.example.com</string>
-    <string name="dns_sem_permissao">"Ingen tillatelse til å endre DNS. På en datamaskin: "</string>
+    <string name="dns_adicionar_det">Adressen til en beskyttet server, for eksempel dns.eksempel.com</string>
+    <string name="dns_sem_permissao">Ingen tillatelse til å bytte internettserver. Nettpanelet kan ikke gi den ennå: slå på Sofalys avanserte tilgang under Innstillinger › System › Avansert.</string>
     <string name="dns_troque_antes">bytt server før du fjerner denne</string>
     <string name="dns_remover_q">Fjerne %1$s?</string>
     <string name="dns_remover">Fjern</string>
     <string name="dns_nome_opc">Navn (valgfritt)</string>
     <string name="dns_endereco_ex">Adresse, f.eks. dns.example.com</string>
-    <string name="dns_adicionar_tit">Legg til DNS-server</string>
+    <string name="dns_adicionar_tit">Legg til internettserver</string>
     <string name="dns_salvar_usar">Lagre og bruk</string>
     <string name="dns_invalido">Ugyldig adresse. Bruk et navn som dns.example.com (Android godtar ikke et IP-nummer).</string>
     <string name="dns_em_uso">I bruk: %1$s</string>
@@ -345,26 +345,26 @@
     <string name="diag_sem_cripto">kryptering IKKE aktiv</string>
     <string name="diag_resolve">slår opp navn (%1$d ms)</string>
     <string name="diag_nao_resolve">slår IKKE opp navn</string>
-    <string name="diag_caiu">%1$s mislyktes tidligere og jeg byttet tilbake til automatisk</string>
+    <string name="diag_reserva">%1$s feilet. I bruk: %2$s, til den er tilbake</string>
     <string name="diag_nenhum_app">ingen app</string>
     <string name="diag_vpn_nada">ingen VPN festet eller på</string>
     <string name="diag_vpn_desc">%1$s festet, men FRAKOBLET (internett virker fortsatt uten VPN)</string>
     <string name="diag_vpn_nao_validada">%1$s tilkoblet, men Android godkjente ikke tunnelen</string>
     <string name="diag_vpn_ok">%1$s tilkoblet og virker</string>
-    <string name="diag_sofaly_ok">api.sofaly.tv svarer: vær, podkaster, transkripsjon og resten fungerer</string>
-    <string name="diag_sofaly_sem">api.sofaly.tv svarte ikke. Alt hjemme fungerer fortsatt; vær, podkastsøk og plugins venter</string>
-    <string name="diag_sofaly_desligado">api.sofaly.tv er satt på pause for vedlikehold. Alt hjemme fungerer fortsatt</string>
-    <string name="diag_sofaly_falta">api.sofaly.tv svarer, men denne delen er nede: %1$s</string>
+    <string name="diag_sofaly_ok">Sofaly online svarer: vær, podkaster, transkripsjon og resten fungerer</string>
+    <string name="diag_sofaly_sem">Sofaly online svarte ikke. Alt hjemme fungerer fortsatt; vær, podkastsøk og plugins venter</string>
+    <string name="diag_sofaly_desligado">Sofaly online er satt på pause for vedlikehold. Alt hjemme fungerer fortsatt</string>
+    <string name="diag_sofaly_falta">Sofaly online svarer, men denne delen er nede: %1$s</string>
     <string name="diag_sofaly_clima">vær</string>
     <string name="diag_sofaly_podcasts">podkastsøk</string>
     <string name="diag_sofaly_ia">transkripsjoner og sammendrag</string>
     <string name="diag_sofaly_comunidade">hjelp andre hjem</string>
     <string name="diag_sofaly_celular">telefon utenfor hjemmet</string>
     <string name="diag_r_sem_wifi">TV-en har ikke Wi-Fi</string>
-    <string name="diag_r_dns_fora">DNS svarer ikke: internett ser ut til å være nede</string>
+    <string name="diag_r_dns_fora">oppslag av adresser svarer ikke: internett ser ut til å være nede</string>
     <string name="diag_r_net_fora">internett kommer ikke gjennom (ruter eller leverandør)</string>
-    <string name="diag_r_dns">DNS slår ikke opp navn: apper finner ikke serverne sine</string>
-    <string name="diag_r_net">DNS virker, men internett svarer ikke</string>
+    <string name="diag_r_dns">oppslag av adresser mislykkes: apper finner ikke serverne sine</string>
+    <string name="diag_r_net">oppslag av adresser fungerer, men internett svarer ikke</string>
     <string name="diag_r_vpn">nettverket er ok; bare VPN er nede (apper virker uten den)</string>
     <string name="diag_r_atencao">nettverket virker, med punkter å se på nedenfor</string>
     <string name="diag_r_ok">nettverket er ok. Hvis en app stoppet, se hva som skjedde med den nedenfor</string>
@@ -392,7 +392,7 @@
     <string name="diag_apps">Apper (siste 7 dager)</string>
     <string name="diag_lendo">Leser apphistorikken</string>
     <string name="diag_sem_perm">Ingen tillatelse til å lese andre appers krasj</string>
-    <string name="diag_sem_perm_det">Launcheren gir seg selv READ_LOGS og DUMP via sitt eget skall; vent noen minutter eller start TV-en på nytt</string>
+    <string name="diag_sem_perm_det">Sofaly gir seg selv tillatelse til å lese loggene til TV-en via den avanserte tilgangen; vent noen minutter eller start TV-en på nytt</string>
     <string name="diag_nada">ingenting registrert</string>
     <string name="diag_erros">Sofaly-feil (registrert av Sofaly selv)</string>
     <string name="diag_sem_erros">Ingen feil registrert</string>
@@ -405,22 +405,23 @@
     <string name="atu_nunca">ikke sjekket ennå</string>
     <string name="atu_android9">krever Android 9 eller nyere</string>
     <string name="atu_ocupado">sjekker allerede</string>
-    <string name="atu_erro">feil: %1$s %2$s</string>
+    <string name="atu_erro">Kunne ikke søke etter oppdateringer: %1$s</string>
     <string name="atu_em_dia">oppdatert (installert %1$d, nyeste %2$d)</string>
     <string name="atu_sem_tag">Den nyeste Release har ingen versjon i taggen</string>
-    <string name="atu_sem_apk">Release %1$d har ingen APK eller SHA-256</string>
+    <string name="atu_sem_apk">Release %1$d uten appfil eller kontrollkode</string>
     <string name="atu_sha">Release %1$d: SHA-256 stemmer ikke, ikke installert</string>
-    <string name="atu_ilegivel">Release %1$d: uleselig APK</string>
+    <string name="atu_ilegivel">Release %1$d: appfilen kan ikke leses</string>
     <string name="atu_pacote">Release %1$d: annen pakke (%2$s)</string>
-    <string name="atu_versao">Release %1$d: APK-versjonen (%2$d) stemmer ikke med taggen</string>
+    <string name="atu_versao">Release %1$d: filens versjon (%2$d) stemmer ikke med taggen</string>
     <string name="atu_chave">GitHub har versjon %1$d, men den er signert med en annen nøkkel som denne TV-en ikke godtar: denne TV-en oppdateres fra en PC</string>
-    <string name="atu_migracao_disponivel">versjon %1$d: klar til å flytte denne TV-en til den nye appen (tv.sofaly.launcher)</string>
+    <string name="atu_migracao_disponivel">versjon %1$d: klar til å flytte denne TV-en til den nye appen</string>
     <string name="atu_migracao_instalando">installerer den nye appen (%1$d); den tar deretter over denne TV-en med alle innstillinger</string>
     <string name="atu_disponivel">versjon %1$d klar til installering (installert %2$d)</string>
     <string name="atu_trocou">versjonen er endret siden forrige sjekk</string>
     <string name="atu_instalando">installerer %1$d (installert %2$d)</string>
     <string name="atu_ok">oppdatert</string>
-    <string name="atu_falhou">installering mislyktes (%1$d): %2$s</string>
+    <string name="atu_falhou">Oppdateringen ble ikke installert (kode %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">Versjon %2$s kunne ikke installeres %1$d ganger, så Sofaly venter på en nyere.</string>
     <string name="atu_ruim">versjon %1$d krasjet på denne TV-en rett etter installering: installeres ikke igjen</string>
     <string name="atu_segurada">versjon %1$d er holdt tilbake (problemer på andre TV-er): venter på neste</string>
     <string name="atu_sem_espaco">ikke nok plass til å installere %1$d: trenger %2$s ledig, har %3$s</string>
@@ -700,6 +701,8 @@
     <string name="idioma_original">Original med undertekster</string>
     <string name="idioma_dublado">Dubbet</string>
     <string name="idioma_legendado">Med undertekster</string>
+    <string name="player_canal_favorito">favoritt</string>
+    <string name="filmes_na_lista">på ønskelisten din</string>
     <string name="idioma_dublado_curto">Dubbet</string>
     <string name="idioma_versao_legendada">Versjon med undertekster</string>
     <string name="idioma_versao_dublada">Dubbet versjon</string>
@@ -710,7 +713,7 @@
     <string name="legenda_acertada">Undertekster tilpasset talen · %1$s</string>
     <string name="legenda_pronta">Undertekstene er klare</string>
     <string name="legenda_nenhuma">Ingen undertekster på TV-ens språk for denne videoen</string>
-    <string name="legenda_erro">Kunne ikke søke etter undertekster</string>
+    <string name="legenda_erro">Kunne ikke søke etter undertekster. Sjekk internett og prøv igjen.</string>
     <string name="legenda_invalida">Den nedlastede filen er ikke en undertekst</string>
     <string name="legenda_sem_conta">Legg til OpenSubtitles-nøkkelen din i Innstillinger › TV og filmer › Filmer og serier</string>
     <string name="legenda_escolher">Undertekster for \"%1$s\"</string>
@@ -810,12 +813,12 @@
     <string name="home_instalado_externo">%1$s er nå på den eksterne lagringen.</string>
     <string name="home_instalado_dispositivo">%1$s er tilbake på denne enheten.</string>
     <string name="home_instalar_lugar_falhou">Kunne ikke flytte %1$s: %2$s</string>
-    <string name="home_instalar_lugar_sem_shell">TV-ens eget skall er ikke aktivt</string>
+    <string name="home_instalar_lugar_sem_shell">TV-ens avanserte tilgang er ikke på</string>
     <string name="home_instalar_lugar_sem_pendrive">ingen USB-stasjon satt opp som TV-lagring</string>
     <string name="st_titulo">USB-stasjon og lagring</string>
     <string name="st_explica">Velg hvordan TV-en bruker en USB-stasjon. Lite plass? Den kan bli TV-lagring for tunge apper.</string>
     <string name="st_linha_det">Bruk en USB-stasjon som TV-lagring</string>
-    <string name="st_sem_shell">Krever TV-ens eget skall (Innstillinger › System › Avansert).</string>
+    <string name="st_sem_shell">Trenger TV-ens avanserte tilgang (Innstillinger › System › Avansert).</string>
     <string name="st_sem_pen">Ingen USB-stasjon tilkoblet.</string>
     <string name="st_tv_livre">TV-lagring: %1$s ledig av %2$s</string>
     <string name="st_pen">USB-stasjon · %1$s · %2$s</string>
@@ -849,6 +852,10 @@
     <string name="st_formatando">Formaterer… dette kan ta noen minutter.</string>
     <string name="st_pronto">Ferdig.</string>
     <string name="st_falhou">Det virket ikke: %1$s</string>
+    <string name="st_f_sem_espaco">ikke nok ledig plass</string>
+    <string name="st_f_ilegivel">noen mapper kunne ikke leses</string>
+    <string name="st_f_medir">hastigheten kunne ikke måles</string>
+    <string name="st_f_generico">uventet feil (detaljer i loggen)</string>
     <string name="st_depois">Velg nå hvilke apper som skal til USB-stasjonen.</string>
     <string name="st_pin">Panelets PIN-kode for å endre USB-stasjonen</string>
     <string name="st_copiar_titulo">Kopiere det som er på den først? (%1$s)</string>
@@ -894,9 +901,9 @@
     <string name="ief_roteador_travado" formatted="true">TV-en er på Wi-Fi, men verken ruteren eller internett svarer%1$s: ruteren kan ha frosset. Å slå ruteren av og på løser det som regel.</string>
     <string name="ief_sem_internet" formatted="true">Wi-Fi er i orden, men internett kommer ikke gjennom%1$s; det er sannsynligvis leverandøren eller ruteren%2$s</string>
     <string name="ief_vpn_culpada" formatted="true">" (at VPN-en er på kan også være årsaken)."</string>
-    <string name="ief_dns" formatted="true">Internett virker, men DNS-en%1$s svarer ikke%2$s: apper finner ikke serverne sine. Å bytte DNS til Automatisk løser det.</string>
+    <string name="ief_dns" formatted="true">Internett fungerer, men oppslag av adresser%1$s svarer ikke%2$s: apper finner ikke serverne sine. Å sette internettserveren til Automatisk løser det.</string>
     <string name="ief_entre_parenteses" formatted="true">" (%1$s)"</string>
-    <string name="ief_bloqueio" formatted="true">Internett og DNS svarer, men Googles testside %1$s: noe underveis (VPN, DNS-blokkering eller et nettverk som ber om innlogging) blokkerer den.</string>
+    <string name="ief_bloqueio" formatted="true">Internett og oppslag av adresser svarer, men Googles testside %1$s: noe på veien (VPN, adresseblokkering eller et nettverk som krever innlogging) blokkerer den.</string>
     <string name="ief_nao_abriu" formatted="true">åpnet ikke</string>
     <string name="ief_codigo_diferente" formatted="true">svarte annerledes (kode %1$d)</string>
     <string name="ief_vpn_desligada" formatted="true">Internett er i orden; bare VPN-en er av (apper virker uten den).%1$s</string>
@@ -906,11 +913,11 @@
     <string name="ief_lenta_roteador_igual" formatted="true">, og ruteren ser det samme: det er leverandøren</string>
     <string name="ief_lenta_http" formatted="true">testsiden brukte %1$.1f s på å åpne</string>
     <string name="ief_queda_recente" formatted="true">Internett er i orden nå; %1$s.</string>
-    <string name="ief_tudo_ok" formatted="true">Alt i orden: Wi-Fi, internett og DNS svarer.%1$s%2$s</string>
+    <string name="ief_tudo_ok" formatted="true">Alt er bra: Wi-Fi, internett og oppslag av adresser svarer.%1$s%2$s</string>
     <string name="ief_sem_quedas_24h" formatted="true">" Ingen brudd de siste 24 t."</string>
     <string name="ief_sem_quedas_parcial" formatted="true">" Ingen brudd registrert (TV-en målte bare en del av de siste 24 t)."</string>
     <string name="ief_roteador_avisa" formatted="true">" (Ruteren melder et internettproblem, men TV-en surfer normalt.)"</string>
-    <string name="ief_caiu_dns" formatted="true">DNS mislyktes</string>
+    <string name="ief_caiu_dns" formatted="true">oppslag av adresser mislyktes</string>
     <string name="ief_caiu_internet" formatted="true">internett gikk ned</string>
     <string name="ief_queda_sem_medir" formatted="true">%1$s %2$s (så sluttet TV-en å måle; det er ingen måte å vite når det kom tilbake)</string>
     <string name="ief_quedas_n" formatted="true">; %1$d brudd på 24 t</string>
@@ -930,8 +937,8 @@
     <string name="ief_s_wifi_desconectado" formatted="true">Wi-Fi: frakoblet</string>
     <string name="ief_s_wifi_dbm" formatted="true">Wi-Fi: %1$d dBm</string>
     <string name="ief_s_rede_conectada" formatted="true">nettverk: tilkoblet</string>
-    <string name="ief_s_internet" formatted="true">internett uten DNS: %1$s</string>
-    <string name="ief_s_dns" formatted="true">DNS uten hurtigbuffer: %1$s%2$s</string>
+    <string name="ief_s_internet" formatted="true">internett uten oppslag av adresser: %1$s</string>
+    <string name="ief_s_dns" formatted="true">oppslag av adresser uten hurtigbuffer: %1$s%2$s</string>
     <string name="ief_s_ms" formatted="true">%1$d ms</string>
     <string name="ief_s_falhou" formatted="true">mislyktes</string>
     <string name="ief_s_pagina" formatted="true">testside: %1$s</string>

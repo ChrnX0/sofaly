@@ -34,4 +34,10 @@ class CastSemBecoSemSaidaTest {
         assertTrue(flow.contains("catch (e: Exception)") && flow.substringAfter("catch (e: Exception)").contains("voltarAqui()"))
         assertTrue(agora.contains("catch (e: Exception)") && agora.substringAfter("catch (e: Exception)").contains("c.voltar()"))
     }
+
+    @Test fun fimOuFalhaEsquecemOCandidatoParaPararNaoReligarARadio() {
+        assertTrue(agora.contains("State.Finished -> { voltouUmaVez(c)") && agora.contains("State.Failed -> { voltouUmaVez(c)"))
+        assertTrue(agora.substringAfter("private fun voltouUmaVez").substringBefore("fun parar").contains("enviado = null"))
+        assertTrue(agora.substringAfter("catch (e: Exception)").substringBefore("return JSONObject().put(\"erro\", \"falhou\")").contains("enviado = null"))
+    }
 }

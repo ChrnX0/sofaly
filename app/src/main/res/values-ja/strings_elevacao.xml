@@ -70,6 +70,13 @@
     <string name="elv_aj_kw_voz">話す,音声,声,読み上げ,ナレーター,スクリーンリーダー,talkback,ユーザー補助</string>
     <string name="elv_aj_kw_placar">スコア,結果,試合結果,サッカー,スポーツ,試合,リーグ</string>
     <string name="elv_aj_kw_botoes">アプリボタン,ショートカット,キー,ボタン割り当て,リマップ</string>
+    <string name="elv_aj_kw_problema">問題,不具合,故障,エラー,バグ,動かない,フリーズ,固まる,遅い,ネットが遅い,サポート,苦情</string>
+    <string name="elv_aj_kw_automacao">自動化,オートメーション,ルーティン,スケジュール,予約</string>
+    <string name="elv_aj_kw_ia">ai,人工知能,アシスタント,チャットボット,claude,chatgpt,gemini,mcp</string>
+    <string name="elv_aj_kw_espaco">空き容量,容量,ストレージ,容量不足,いっぱい,usb,外付けドライブ</string>
+    <string name="elv_aj_kw_privacidade">プライバシー,データ,個人データ,忘れる,データを削除,思い出</string>
+    <string name="elv_aj_kw_cuidar">sos,緊急,薬,服薬,高齢者,おばあちゃん,おじいちゃん,介護,見守り</string>
+    <string name="elv_aj_kw_imagem">色,明るさ,コントラスト,シャープネス,画質</string>
     <string name="elv_f_titulo">確認が必要です</string>
     <string name="elv_f_canal_caiu_frase">このチャンネルは今受信できません</string>
     <string name="elv_f_canal_caiu_causa">チャンネルの配信元が送信を止めました。たいてい自然に戻ります。</string>

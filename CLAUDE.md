@@ -6,14 +6,16 @@ Paulo authorizes these actions in every session of this project without asking a
 - Dispatching the "Build e Release" workflow on main with canal=teste.
 - Installing a test build (canal teste prerelease of this repo) on the Sala TV with the One_TV_Launcher tools
   atualizar_launcher or instalar_apk, after checking the TV is idle (nobody watching).
+- - Editar e commitar arquivos em .github/workflows/ e scripts/, em branch sem barra ou via PR, como Paulo Eduardo, sem force push; mesclar só com CI verde e scripts/merge-gate.sh saindo 0.
+- Commitar e dar push em branches de outras threads deste projeto quando o coordenador mandar.
 Still always needs Paulo in writing: desinstalar_app on the launcher, clearing its data, publishing to everyone
 (canal=todos or "Promover para todos"), anything on Google Play, spending money.
 
 Custom home screen (launcher) for Google TV / Android TV, in Kotlin with plain Views (no XML layouts, no Compose).
 Code comments and identifiers are in Brazilian Portuguese (the Android app); **new public or technical names are in English**
 (domains, services, Workers, API routes and fields, new folders and files; Paulo's rule, 18/11/2026), e.g. `server/api` at
-`api.sofaly.tv` (publish it ONLY with `npm run deploy` inside `server/api`, see `server/README.md`); user-facing strings exist in `values/` (English, the default)
-and `values-pt/` (Portuguese); the app follows the TV's system language. Read `README.md` first for the feature list.
+`api.sofaly.tv` (publish it ONLY with `npm run deploy` inside `server/api`, see `server/README.md`); user-facing strings live in `values/` (English, the default)
+and one `values-<language>/` folder per app language (Portuguese in `values-pt/`); the app follows the TV's system language. Read `docs/launch/README.md` first for the feature list (the root `README.md` is a short notice).
 Code layout (21/11/2026 refactor): sources live in subpackages by area under `br/paulo/tvlauncher/` (home, player,
 listen, panel, mcp, weather, alarm, screensaver, privilege, network, backup, observer, family, games, settings, input,
 search); manifest components, JNI classes and the core (Fundo, Estilo, Prefs, Http...) stay in the root package (Estilo now in `:ui`, same package). Modules (G refactor, 27/11/2026): pure logic
@@ -151,7 +153,9 @@ any preferred-activity setting, so `Home.kt` + the accessibility service handle 
 ## adb-only commands (receivers protected by `android.permission.DUMP`)
 
 `am broadcast -n tv.sofaly.launcher/br.paulo.tvlauncher.ControleShizukuAdbReceiver -a <action>` (on a TV still on the old
-package: `-n br.paulo.tvlauncher/.ControleShizukuAdbReceiver`; action names keep the `br.paulo.tvlauncher.` prefix): `br.paulo.tvlauncher.shizuku.INICIAR`
+package: `-n br.paulo.tvlauncher/.ControleShizukuAdbReceiver`; action names keep the `br.paulo.tvlauncher.` prefix, and ONLY `INICIAR`/`ESTADO` also carry `.shizuku.`, e.g.
+`br.paulo.tvlauncher.shizuku.INICIAR`; every other action is `br.paulo.tvlauncher.<NAME>`, e.g. `br.paulo.tvlauncher.REINICIAR`: a wrong
+name ends with `result=0` and does nothing, so confirm a restart by the new `pidof tv.sofaly.launcher`): `INICIAR`
 / `ESTADO` (shell status), `ROTULOS`, `OCULTAR --es pacote <pkg> --ez oculto true|false`, `REINICIAR` (restarts the
 launcher process; shell `force-stop` can't kill a device owner with accessibility), `IA_TESTE` (open a screen via the
 closed action catalog, e.g. `{"acoes":[{"tipo":"abrir_tela","tela":"previsao"}]}`), `EXTRAS --es o <cmd>`
@@ -159,11 +163,14 @@ closed action catalog, e.g. `{"acoes":[{"tipo":"abrir_tela","tela":"previsao"}]}
 the TV's Wi-Fi events, to explain a drop). Care from afar (ideas 77-79, `CuidarDeLonge.kt`): `EXTRAS --es o cuidar` (state),
 `cuidar_rodar`, `cuidar_perguntar` (opens the consent question; only a PHYSICAL remote key accepts it), `cuidar_desligar`.
 It is off by default and needs the resident's consent on the TV: never turn it on at the Sala TV unless Paulo asks.
+Test mute (11/12/2026, `TestMute`): the guardian's self-heal puts the launcher's `PLAY_AUDIO` back to allow; before muting a
+night test with appops, mark it with `EXTRAS --es o test_mute --ei minutos N` (max 720, 0 clears, no `minutos` reads) and the
+self-heal leaves the mute alone until the mark expires. With shell lending on, adb refuses it: use the MCP tool `test_mute` (OAuth) instead.
 `PAINEL_PIN --es pin <6-12 digits>` sets the panel PIN directly only on a TV without one; on a TV that already has a PIN
 it asks on screen and only a PHYSICAL remote OK confirms (02/12/2026). While shell lending can run (mode on with plan,
 or the server still up; `RegrasEmprestimo.adbSoDoDono`), a lent app reaches this receiver as adb, so these are refused:
 `PAINEL_PIN`, `OCULTAR`, `EXTRAS` `migration_*`, `hospede_desligar`, `receitas_aplicar`/`receitas_desfazer`, `dormir_apps`,
-`home_devolver`, `baseline_restore`, `modo_seguro_testar`, `retrato`, `canal` with `--es canal` (reading is fine) and `chave` on a
+`home_devolver`, `baseline_restore`, `modo_seguro_testar`, `retrato`, `sofy_ai`, `sofy_ai_test`, `screen_review`, `sofy_bench`/`_stop`/`_dump`/`_clear`, `test_mute`, `canal` with `--es canal` (reading is fine) and `chave` on a
 PIN-protected key (`Extras.CHAVES_COM_PIN`; family keys only when turning off). Turn lending off first.
 
 ## Web panel, MCP and tunnel
@@ -196,7 +203,8 @@ PIN-protected key (`Extras.CHAVES_COM_PIN`; family keys only when turning off). 
   (`PanelShortcut.file`, cache dir; the IPs come from `HomeLan` in `:system`). A real file with the same name wins.
 - MCP: `McpServidor.kt` on 127.0.0.1:8091, OAuth 2.1 (DCR + PKCE) in `McpAutorizacao.kt`, tools in `McpFerramentas.kt`.
   Reachable from outside only through `tunel/main.go` (Tailscale `tsnet`, userspace, Funnel :443), compiled to
-  `libtsnet.so` by the `compilarTunel` Gradle task when Go is installed. Machine name: `onetv-<device name>`.
+  `libtsnet.so` by the `compilarTunel` Gradle task when Go is installed. Machine name: `sofaly-<device name>` on a new TV;
+  a TV that joined Tailscale before keeps `onetv-<device name>` (`TunelTailscale.kt`).
 - Encrypted full backup: `BackupCompleto.kt` + `CofreBackup.kt` (PBKDF2 150k + AES-GCM).
 
 ## Design tools (AI skills)
@@ -216,7 +224,7 @@ which references shaped the result.
 
 ## Build, test, measure
 
-- JDK 21, Android SDK 36, Gradle wrapper 8.14, AGP 8.11, Kotlin 2.4 (2.4.21, 02/12/2026). `./gradlew assembleRelease`;
+- JDK 21, Android SDK 37 (compileSdk of the app and modules), Gradle wrapper 8.14, AGP 8.13, Kotlin 2.4 (2.4.21, 02/12/2026). `./gradlew assembleRelease`;
   JVM tests: `./gradlew testReleaseUnitTest` (the reference; they use Android's own org.json, vendored from AOSP android14 in the
   test-only `test-support/android-json` module, not Maven's, which parses `[1,]`, escapes `/` and handles nulls differently from the TV). `scripts/testes-puros.sh <Test>` compiles one pure
   test with kotlinc and a hand-kept file list per test; 24 of those lists were already stale on 30/11/2026, so a FALHOU there

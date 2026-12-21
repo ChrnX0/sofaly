@@ -9,6 +9,6 @@
     <string name="casa_aviso_alarme">Alarm triggered</string>
     <string name="casa_aviso_alarme_det">The home alarm went off</string>
     <string name="casa_aviso_dlg_titulo">Security alerts over other apps</string>
-    <string name="casa_aviso_dlg_corpo">This alert appears over whatever you are watching, even a movie, and plays a sound. It only works with the accessibility service on and a Home Assistant sensor chosen in the web panel. You can turn it off here at any time.</string>
+    <string name="casa_aviso_dlg_corpo">This alert shows over anything you are watching, even a movie, and plays a sound. It needs the accessibility service on and a Home Assistant sensor chosen in the web panel. You can turn it off here at any time.</string>
     <string name="casa_aviso_dlg_ligar">Turn on</string>
 </resources>

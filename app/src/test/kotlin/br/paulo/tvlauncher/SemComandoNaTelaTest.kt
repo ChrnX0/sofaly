@@ -25,4 +25,21 @@ class SemComandoNaTelaTest {
         }
         assertTrue("Texto com comando de adb ou pacote antigo (a pessoa não usa adb):\n" + achados.take(40).joinToString("\n"), achados.isEmpty())
     }
+
+    /**
+     * Os textos que o CÓDIGO monta também não mandam rodar comando de adb (caça às Configurações, 11/12/2026: a tela de DNS
+     * somava "adb shell pm grant ..." à frase). Ajuste pesado é do painel web; a TV só diz o caminho, sem comando.
+     */
+    private val comandoNoCodigo = Regex(""""[^"\n]*\badb\s+shell\s+(pm|am|cmd|settings|dpm|svc|wm)\b""")
+
+    @Test
+    fun nenhumTextoMontadoNoCodigoTemComandoDeAdb() {
+        val achados = CodeSource.all().flatMap { f ->
+            f.readLines().withIndex().filter { (_, l) ->
+                val t = l.trimStart()
+                !t.startsWith("*") && !t.startsWith("//") && !t.startsWith("/*") && comandoNoCodigo.containsMatchIn(l)
+            }.map { (i, l) -> "${f.name}:${i + 1}: ${l.trim()}" }
+        }.toList()
+        assertTrue("Texto montado no código com comando de adb (a TV aponta o painel, sem comando):\n" + achados.joinToString("\n"), achados.isEmpty())
+    }
 }

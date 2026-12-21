@@ -23,8 +23,8 @@ class ExtrasOwnerOnlyTest {
     }
 
     @Test fun aChaveNasConfiguracoesAvisaSemDono() {
-        val tela = CodeSource.file("ConfigLauncherActivity.kt").readText()
-        val funcao = tela.substringAfter("internal fun extrasDaAba(").substringBefore("// ====")
+        val tela = CodeSource.file("ConfigExtrasRows.kt").readText()
+        val funcao = tela.substringAfter("internal fun ConfigLauncherActivity.extrasDaAba(").substringBefore("\n}\n")
         assertTrue(funcao.contains("Extras.needsOwnerNote(k, TvOwner.isOwner(this))"))
         assertTrue(funcao.contains("R.string.cl_vpn_precisa_dono"))
     }

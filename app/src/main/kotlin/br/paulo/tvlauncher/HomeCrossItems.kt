@@ -32,10 +32,14 @@ import br.paulo.tvlauncher.home.recriar
  * ícone), que saiu da MainActivity (Refatoração G, frente A, 02/12/2026). As views e o estado continuam na activity.
  */
 
-/** Lê, na fila dos apps, o que o Continuar da cruz mostra além de TV/série/filme (HomeContinue, HOME passo 5). */
-internal fun MainActivity.lerContinuarCruz() {
-    val l = br.paulo.tvlauncher.home.HomeContinue.load(this, HomeConstants.MIDIA_NO_CONTINUAR)
-    deFora.apps = l.appCards
+/**
+ * Lê, na fila dos apps, o que o Continuar da cruz mostra além de TV/série/filme (HomeContinue, HOME passo 5).
+ * [cartoes] = false deixa os cartões dos apps como estão (a 1ª entrega à cruz não espera o provedor de TV; ver
+ * preencherContinuar).
+ */
+internal fun MainActivity.lerContinuarCruz(cartoes: Boolean = true) {
+    val l = br.paulo.tvlauncher.home.HomeContinue.load(this, HomeConstants.MIDIA_NO_CONTINUAR, readCards = cartoes)
+    if (cartoes) deFora.apps = l.appCards
     continuarCruz.radio = l.radio
     continuarCruz.midiaPorApp = l.mediaByApp
     continuarCruz.assinados = l.followedPodcasts
@@ -138,7 +142,7 @@ internal fun MainActivity.retomarPodcastCruz(p: Podcasts.Posicao) {
     Fundo.rodar("podcast-continuar") {
         val ass = runCatching { Podcasts.assinaturas(this).firstOrNull { it.url == p.feed } }.getOrNull()
         val feed = runCatching { Podcasts.feeds(this)[p.feed] }.getOrNull()
-        val ep = feed?.episodios?.firstOrNull { it.guid == p.guid }
+        val ep = Podcasts.episodioDe(feed?.episodios, p.guid)
         ui.post {
             if (isDestroyed) return@post
             if (ep != null && feed != null) OuvirServico.tocarEpisodio(this, OuvirServico.EpisodioTocando(p.feed,

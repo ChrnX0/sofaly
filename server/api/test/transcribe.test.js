@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cleanLang, looksBase64, cleanSegments, parseSummary, handleTranscribe, MAX_B64 } from '../src/transcribe.js';
+import { cleanLang, looksBase64, cleanSegments, parseSummary, handleTranscribe, gatewayOptions, MAX_B64 } from '../src/transcribe.js';
 
 test('idioma e base64', () => {
   assert.equal(cleanLang('pt-BR'), 'pt');
@@ -38,6 +38,15 @@ test('rota: sem IA, grande demais, base64 ruim, cota', async () => {
   assert.equal((await handleTranscribe('transcribe', req('SUQzBAAA'), url, limitado, { ip: '1' })).status, 429);
 });
 
+test('limitador por IP quebrado recusa a IA paga em vez de ficar sem teto', async () => {
+  const url = new URL('https://api.sofaly.tv/v1/transcribe?lang=pt');
+  const req = (body) => new Request(url, { method: 'POST', body });
+  const ok = { AI: { run: async () => ({ segments: [] }) }, TRANSCRIBE_IP_LIMITER: { limit: async () => { throw new Error('fora'); } } };
+  const log = console.error; console.error = () => {};
+  try { assert.equal((await handleTranscribe('transcribe', req('SUQzBAAA'), url, ok, { ip: '1' })).status, 429); }
+  finally { console.error = log; }
+});
+
 // Caça de defeitos 02/12/2026: JSON válido que não é objeto respondia 500 (body.text com body = null).
 test('resumo: corpo que não é objeto é 400, não 500', async () => {
   const url = new URL('https://api.sofaly.tv/v1/summary?lang=pt');
@@ -62,4 +71,29 @@ test('cota só gasta com pedido válido', async () => {
   assert.equal(gastos, 0);
   assert.equal((await handleTranscribe('summary', req(JSON.stringify({ text: 'a'.repeat(300) })), url, ok, { ip: '1', take })).status, 200);
   assert.equal(gastos, 1);
+});
+
+test('parseSummary: response já vem como objeto (Workers AI com saída em JSON)', () => {
+  const r = parseSummary({ response: { summary: 'Fala de  vacinas.', ads: [[10, 40]] } });
+  assert.deepEqual(r, { summary: 'Fala de vacinas.', ads: [[10, 40]] });
+  assert.deepEqual(parseSummary({ response: null }), { summary: '', ads: [] });
+});
+
+test('AI Gateway: só vai o 3º argumento quando AI_GATEWAY_ID existe', async () => {
+  assert.equal(gatewayOptions({}), undefined);
+  assert.equal(gatewayOptions({ AI_GATEWAY_ID: '  ' }), undefined);
+  assert.deepEqual(gatewayOptions({ AI_GATEWAY_ID: 'sofaly' }), { gateway: { id: 'sofaly' } });
+  const url = new URL('https://api.sofaly.tv/v1/transcribe?lang=pt');
+  const vistos = [];
+  const env = { AI_GATEWAY_ID: 'sofaly', AI: { run: async (m, i, o) => { vistos.push(o); return { segments: [] }; } } };
+  await handleTranscribe('transcribe', new Request(url, { method: 'POST', body: 'SUQzBAAA' }), url, env, { ip: '1' });
+  assert.deepEqual(vistos, [{ gateway: { id: 'sofaly' } }]);
+});
+
+test('parseSummary: formato OpenAI (choices[0].message.content), string ou objeto', () => {
+  const j = '{"summary":"Fala de  vacinas.","ads":[[10,40]]}';
+  assert.deepEqual(parseSummary({ choices: [{ message: { content: j } }] }), { summary: 'Fala de vacinas.', ads: [[10, 40]] });
+  assert.deepEqual(parseSummary({ choices: [{ message: { content: { summary: 'Oi', ads: [] } } }] }), { summary: 'Oi', ads: [] });
+  // sem content, cai em response
+  assert.equal(parseSummary({ choices: [{ message: { content: null } }], response: { summary: 'X', ads: [] } }).summary, 'X');
 });

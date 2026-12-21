@@ -2,7 +2,7 @@
 <resources>
     <string name="fc_titulo">Carattere</string>
     <string name="fc_baixando">download in corso…</string>
-    <string name="fc_falhou">Impossibile scaricare. Controlla internet</string>
+    <string name="fc_falhou">Impossibile scaricarlo. Controlla internet e riprova.</string>
     <string name="ck_formato">Formato dell’ora</string>
     <string name="ck_auto">Automatico</string>
     <string name="ck_24">24 h (15:40)</string>

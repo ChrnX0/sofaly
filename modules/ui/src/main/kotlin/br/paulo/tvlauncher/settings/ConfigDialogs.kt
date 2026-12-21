@@ -5,7 +5,7 @@ import br.paulo.tvlauncher.ConfigLauncherActivity
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.CaixaTv
 import br.paulo.tvlauncher.Rtl
-import br.paulo.tvlauncher.ConfigLauncherActivity.LinhaCfg
+import br.paulo.tvlauncher.LinhaCfg
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import br.paulo.tvlauncher.panel.PainelArmazem

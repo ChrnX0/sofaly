@@ -13,7 +13,7 @@
     <string name="bkn_senha_curta">Heslo musí mít 12 až 128 znaků.</string>
     <string name="bkn_senha_diferente">Hesla se neshodovala.</string>
     <string name="bkn_senha_gravada">Heslo uloženo. Uschovejte ho na bezpečném místě.</string>
-    <string name="bkn_senha_erro">Heslo se nepodařilo uložit.</string>
+    <string name="bkn_senha_erro">Heslo se nepodařilo uložit. Zkuste to znovu.</string>
     <string name="bkn_horario">Čas</string>
     <string name="bkn_extra">Další kopie</string>
     <string name="bkn_destino_tv">Jen televizor</string>

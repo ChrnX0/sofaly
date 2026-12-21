@@ -13,7 +13,6 @@ import android.net.nsd.NsdServiceInfo
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
-import android.util.TypedValue
 import android.view.Gravity
 import android.view.InputDevice
 import android.view.KeyCharacterMap
@@ -95,22 +94,22 @@ object PareamentoNaTv {
         principal.postDelayed(prazo, PRAZO_MS)   // esquecida na tela: fecha sozinha e para o mDNS
         try {
             app.startActivity(Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        } catch (e: Exception) { estado(app.getString(R.string.pn_sem_opcoes, e.javaClass.simpleName)) }
+        } catch (e: Exception) { estado(app.getString(R.string.pn_sem_opcoes, br.paulo.tvlauncher.ErroClaro.texto(app, e))) }
         return true
     }
 
     fun fechar(ctx: Context) {
         val app = ctx.applicationContext
         principal.removeCallbacks(prazo)
-        ouvinte?.let { try { (app.getSystemService(Context.NSD_SERVICE) as NsdManager).stopServiceDiscovery(it) } catch (_: Exception) {} }
+        ouvinte?.let { try { (app.getSystemService(Context.NSD_SERVICE) as NsdManager).stopServiceDiscovery(it) } catch (_: Exception) {} }   // limpeza: se já estava fechado/solto, não muda nada
         ouvinte = null
-        janela?.let { j -> try { j.context.getSystemService(WindowManager::class.java).removeView(j) } catch (_: Exception) {} }
+        janela?.let { j -> try { j.context.getSystemService(WindowManager::class.java).removeView(j) } catch (_: Exception) {} }   // limpeza: se já estava fechado/solto, não muda nada
         janela = null; botaoParear = null
     }
 
     // ---------------------------------------------------------------- janela
 
-    private fun dp(ctx: Context, v: Int) = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v.toFloat(), ctx.resources.displayMetrics).toInt()
+    private fun dp(ctx: Context, v: Int) = Estilo.dp(ctx, v)
 
     private fun mostrarJanela(app: Context) {
         fun texto(t: String, tam: Float, cor: Int = Color.WHITE) = TextView(app).apply { text = t; textSize = tam; setTextColor(cor) }
@@ -205,7 +204,7 @@ object PareamentoNaTv {
         // Vai para baixo à esquerda: na tela "Parear com o dispositivo" da TV o CÓDIGO fica na metade direita, e a
         // esquerda só tem o título. Medido em 04/11/2026: no canto superior direito a janela cobria o código.
         p.gravity = Gravity.BOTTOM or Gravity.START
-        try { j.context.getSystemService(WindowManager::class.java).updateViewLayout(j, p) } catch (_: Exception) {}
+        try { j.context.getSystemService(WindowManager::class.java).updateViewLayout(j, p) } catch (_: Exception) {} // ajuste de posição da janela de ajuda; se falhar, ela fica onde estava
         // Código já lido da tela: o foco vai direto para "Parear" (falta só o OK no controle); senão, para o teclado.
         (if (codigo.length == 6) botaoParear else j.tag as? View)?.requestFocus()
     }
@@ -252,10 +251,10 @@ object PareamentoNaTv {
                 }
             }
             override fun onDiscoveryStopped(t: String) {}
-            override fun onStartDiscoveryFailed(t: String, erro: Int) { estado(app.getString(R.string.pn_mdns_falhou, erro.toString())) }
+            override fun onStartDiscoveryFailed(t: String, erro: Int) { android.util.Log.w("PareamentoNaTv", "mDNS: onStartDiscoveryFailed codigo=$erro"); estado(app.getString(R.string.pn_mdns_falhou, app.getString(R.string.erro_sem_rede))) }
             override fun onStopDiscoveryFailed(t: String, erro: Int) {}
         }
-        try { nsd.discoverServices(SERVICO, NsdManager.PROTOCOL_DNS_SD, o); ouvinte = o } catch (e: Exception) { estado(app.getString(R.string.pn_mdns_falhou, e.javaClass.simpleName)) }
+        try { nsd.discoverServices(SERVICO, NsdManager.PROTOCOL_DNS_SD, o); ouvinte = o } catch (e: Exception) { estado(app.getString(R.string.pn_mdns_falhou, br.paulo.tvlauncher.ErroClaro.texto(app, e))) }
     }
 
     /** Os textos das janelas que NÃO são do launcher (a tela de pareamento das Configurações). */
@@ -272,7 +271,7 @@ object PareamentoNaTv {
             .ifEmpty { listOfNotNull(try { svc.rootInActiveWindow } catch (_: Exception) { null }) }
         for (raiz in raizes) {
             if (raiz.packageName?.toString() == svc.packageName) continue   // a nossa janela tem os dígitos do teclado
-            try { andar(raiz, 0) } catch (_: Exception) {}
+            try { andar(raiz, 0) } catch (_: Exception) {} // a leitura do código pela acessibilidade tenta de novo no próximo evento de tela
         }
         return saida
     }

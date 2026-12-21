@@ -73,6 +73,7 @@ internal object PanelCast {
         val destino = ultimos.firstOrNull { it.id == q["aparelho"] } ?: return 400 to JSONObject().put("erro", "procure as TVs de novo")
         val nome = q["nome"].orEmpty()
         if (q["de"] == "agora") {
+            ultimoEstado = ""   // o "falhou" de um envio de arquivo anterior não vale para este
             // O que toca está no processo :player (canal ao vivo ou rádio): ele monta o plano e envia (CastAgora).
             val r = pedirAoPlayer(app, CastComandoReceiver.ACAO_ENVIAR) {
                 putExtra("host", destino.host); putExtra("porta", destino.port); putExtra("id", destino.id)
@@ -90,6 +91,9 @@ internal object PanelCast {
         val job = runCatching { CastFiles.paraJob(arquivo, arquivo.nameWithoutExtension) }.getOrNull()
             ?: return 409 to JSONObject().put("erro", "a TV está sem rede ou o formato não vale")
         ultimoEstado = "enviando"
+        // CastToTv.enviar para a transmissão do :player: a partir daqui o estado é o deste processo. Com noPlayer ainda true, o fim ou a
+        // falha deste envio saía como o estado velho do :player ("parada"), não como "falhou"/"acabou" (caça 10/12/2026).
+        noPlayer = false
         var tocou = false   // se já tocou antes de falhar: queda no meio × não chegou a tocar (CastFailure)
         CastToTv.enviar(app, destino, job) { st, identidadeMudou ->
             if (st is CastSession.State.Playing) tocou = true

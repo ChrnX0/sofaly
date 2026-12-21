@@ -26,6 +26,8 @@ const PIN = process.env.PAINEL_PIN;
 if (!BASE || !PIN) { console.error('uso: PAINEL_PIN=... node scripts/painel-tv-real.mjs --tv http://<tv>:8080/ [--fotos pasta] [--chrome caminho]'); process.exit(2); }
 if (FOTOS) fs.mkdirSync(FOTOS, { recursive: true });
 
+// --linguas pt,en,ar: repete a passada em cada língua (o painel escolhe a língua pelo navegador). Sem a opção, só pt-BR.
+const LINGUAS = arg('--linguas') ? arg('--linguas').split(',') : ['pt'];
 const VISOES = [
   { nome: 'computador', viewport: { width: 1280, height: 800 } },
   { nome: 'celular', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 },
@@ -36,8 +38,10 @@ const navegador = await pw.chromium.launch(chrome ? { executablePath: chrome } :
 const achados = [];
 let paginasVistas = 0;
 
-for (const v of VISOES) {
-  const ctx = await navegador.newContext({ ...v, locale: 'pt-BR', serviceWorkers: 'block' });
+for (const l of LINGUAS) for (const v0 of VISOES) {
+  const v = { ...v0, nome: `${l}/${v0.nome}` };
+  const { nome: _n, ...opcoes } = v;
+  const ctx = await navegador.newContext({ ...opcoes, locale: l === 'pt' ? 'pt-BR' : l, serviceWorkers: 'block' });
   const page = await ctx.newPage();
   let onde = `${v.nome}/entrada`;
   page.on('pageerror', (e) => achados.push(`${onde}: erro de script: ${e.name}: ${e.message}`.slice(0, 220)));
@@ -52,7 +56,11 @@ for (const v of VISOES) {
   });
   await page.goto(BASE, { waitUntil: 'load' });
   await page.waitForFunction(() => typeof chamar === 'function', null, { timeout: 15000 });
-  await page.evaluate((pin) => chamar('POST', '/api/entrar', { pin }), PIN);
+  // O painel pode recarregar a página sozinho ao abrir; se o contexto some no meio, espera assentar e tenta de novo.
+  for (let t = 0; ; t++) {
+    try { await page.evaluate((pin) => chamar('POST', '/api/entrar', { pin }), PIN); break; }
+    catch (e) { if (t >= 3 || !/context was destroyed|navigation/i.test(e.message)) throw e; await page.waitForLoadState('load'); await page.waitForTimeout(500); }
+  }
   await page.goto(BASE, { waitUntil: 'load' });
   await page.waitForFunction(() => !document.getElementById('telaPainel').hidden, null, { timeout: 20000 });
   const paginas = await page.evaluate(() => Object.keys(PAGINAS));
@@ -63,13 +71,25 @@ for (const v of VISOES) {
     await page.waitForTimeout(600);
     const largura = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     if (largura > 1) achados.push(`${onde}: rolagem para o lado (${largura}px)`);
-    if (FOTOS) await page.screenshot({ path: path.join(FOTOS, `${v.nome}-${p}.png`) });
+    // Língua e direção da página, botão/campo sem nome para o leitor de tela e texto cortado com reticências.
+    const q = await page.evaluate(() => {
+      const vis = (el) => { const s = getComputedStyle(el); const b = el.getBoundingClientRect(); return s.display !== 'none' && s.visibility !== 'hidden' && b.width > 0 && b.height > 0; };
+      const nome = (el) => (el.getAttribute('aria-label') || el.getAttribute('title') || el.textContent || (el.id && document.querySelector(`label[for="${CSS.escape(el.id)}"]`)?.textContent) || el.closest('label')?.textContent || el.getAttribute('placeholder') || el.value || '').trim();
+      const semNome = [...document.querySelectorAll('button, a[href], input:not([type=hidden]), select, textarea, [role=button]')].filter((el) => vis(el) && !(el.matches('input[type=checkbox], input[type=radio]') && el.closest('label')) && !nome(el)).map((el) => el.outerHTML.slice(0, 80));
+      const cortados = [...document.querySelectorAll('body *')].filter((el) => vis(el) && el.textContent.trim() && ![...el.children].some((c) => getComputedStyle(c).display !== 'inline') && getComputedStyle(el).textOverflow === 'ellipsis' && el.clientWidth > 1 && el.scrollWidth > el.clientWidth + 1).map((el) => el.textContent.trim().slice(0, 50));
+      return { lang: document.documentElement.lang, dir: document.documentElement.dir, semNome, cortados };
+    });
+    if (l !== 'pt' && q.lang !== l) achados.push(`${onde}: lang="${q.lang}"`);
+    if ((l === 'ar') !== (q.dir === 'rtl')) achados.push(`${onde}: dir="${q.dir}"`);
+    if (q.semNome.length) achados.push(`${onde}: sem nome acessível: ${q.semNome.slice(0, 3).join(' | ')}`);
+    if (q.cortados.length) achados.push(`${onde}: texto cortado: ${[...new Set(q.cortados)].slice(0, 3).join(' | ')}`);
+    if (FOTOS) await page.screenshot({ path: path.join(FOTOS, `${v.nome.replace('/', '-')}-${p}.png`) });
     paginasVistas++;
   }
   await ctx.close();
 }
 await navegador.close();
 
-console.log(`## Painel da TV de verdade\n\n${paginasVistas} páginas vistas (computador e celular).\n`);
+console.log(`## Painel da TV de verdade\n\n${paginasVistas} páginas vistas (${LINGUAS.length} língua(s), computador e celular).\n`);
 console.log(achados.length ? [...new Set(achados)].map((a) => '- ' + a).join('\n') : 'Nenhum problema.');
 process.exit(achados.length ? 1 : 0);

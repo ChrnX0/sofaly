@@ -2,10 +2,13 @@
 <resources>
     <string name="cel_titulo">Je tv\'s</string>
     <string name="cel_mandar_para">Naar welke tv sturen?</string>
+    <string name="cel_enviar_outra_tv">Naar een andere tv sturen</string>
     <string name="cel_ler_qr">Scan de QR-code van de tv</string>
     <string name="cel_vazio">Nog geen tv. Open op de tv Instellingen › Huis en toegang op afstand › Toegang op afstand › Inloggen vanaf je telefoon, tik dan op de knop hieronder en richt de camera op de code.</string>
     <string name="cel_pareada_segura">%1$s · beveiligde verbinding</string>
+    <string name="cel_pareada_segura_curta">Gekoppeld · beveiligde verbinding</string>
     <string name="cel_pareada_http">%1$s · thuisnetwerk</string>
+    <string name="cel_pareada_http_curta">Gekoppeld · thuisnetwerk</string>
     <string name="cel_na_rede">Gevonden op het netwerk</string>
     <string name="cel_achada">%1$s · nog niet gekoppeld</string>
     <string name="cel_achada_explica">Scan de QR-code één keer voor een beveiligde verbinding: op de tv, Instellingen › Huis en toegang op afstand › Toegang op afstand › Inloggen vanaf je telefoon. Of open hem nu en log in met de pincode.</string>
@@ -14,7 +17,7 @@
     <string name="cel_esquecer_explica">Deze telefoon vergeet deze tv. Scan de QR-code om hem weer te gebruiken.</string>
     <string name="cel_aponte">Richt op de code op de tv</string>
     <string name="cel_qr_invalido">Dit is geen code van de tv. Open op de tv Instellingen › Huis en toegang op afstand › Toegang op afstand › Inloggen vanaf je telefoon.</string>
-    <string name="cel_cert_outro">De tv antwoordde met een ander certificaat. Heb je het vernieuwd, scan dan de QR-code opnieuw.</string>
+    <string name="cel_cert_outro">De tv heeft zijn beveiligingssleutel gewijzigd. Scan de QR-code op de tv opnieuw.</string>
     <string name="cel_casa_padrao">Thuis</string>
     <string name="cel_casa_qual">In welk huis staat deze tv?</string>
     <string name="cel_casa_nova">Een ander huis…</string>
@@ -37,8 +40,8 @@
     <string name="cel_ctrl_mudo">Dempen</string>
     <string name="cel_ctrl_sem_tv">De tv antwoordde niet. Staat hij aan en zit hij op hetzelfde netwerk?</string>
     <string name="cel_ctrl_fora">Verstuurd via internet.</string>
-    <string name="cel_ctrl_cert_novo">De tv heeft een nieuw beveiligingscertificaat. Scan de QR-code op de tv opnieuw.</string>
-    <string name="cel_ctrl_recusou">De tv kon dat nu niet doen.</string>
+    <string name="cel_ctrl_cert_novo">De tv heeft zijn beveiligingssleutel gewijzigd. Scan de QR-code op de tv opnieuw.</string>
+    <string name="cel_ctrl_recusou">De tv kon dat nu niet doen. Probeer het zo meteen opnieuw.</string>
     <string name="cel_ctrl_entrar">Log één keer in met de pincode van de tv in het paneel; daarna werkt de afstandsbediening.</string>
     <string name="cel_notif_canal">Tv-afstandsbediening</string>
     <string name="cel_notif_texto">Pauze en volume zonder de app te openen</string>
@@ -46,7 +49,7 @@
     <!-- Foto, vídeo e arquivo pelo Compartilhar (Brainstorm 26/11, item 16) -->
     <string name="cel_enviar_titulo">Sturen naar %1$s</string>
     <string name="cel_enviar_lendo">Bestand lezen…</string>
-    <string name="cel_enviar_nada">Dat bestand kon niet worden gelezen.</string>
+    <string name="cel_enviar_nada">Dat bestand kon niet worden gelezen. Kies het opnieuw of kies een ander.</string>
     <string name="cel_enviar_fechar">Sluiten</string>
     <string name="cel_enviar_n">%1$d bestanden</string>
     <string name="cel_enviar_mostrar">Tonen op de tv</string>
@@ -54,7 +57,7 @@
     <string name="cel_enviar_guardar">Opslaan op de tv</string>
     <string name="cel_enviar_mandando">Versturen… %1$d%%</string>
     <string name="cel_enviar_pronto">Klaar. Het staat op de tv.</string>
-    <string name="cel_enviar_sem_espaco">De tv heeft niet genoeg vrije ruimte.</string>
+    <string name="cel_enviar_sem_espaco">De tv heeft geen vrije ruimte meer. Verwijder iets op de tv en probeer het opnieuw.</string>
     <string name="cel_enviar_demorou">De tv deed er te lang over om te antwoorden. Het bestand kan toch zijn aangekomen: controleer het op de tv.</string>
     <string name="cel_enviar_tipo">De tv kan dit bestand niet openen.</string>
     <string name="cel_enviar_de_novo">Opnieuw proberen</string>
@@ -88,6 +91,7 @@
     <string name="cel_ctrl_esquerda">Links</string>
     <string name="cel_ctrl_direita">Rechts</string>
     <string name="cel_ctrl_selecionar">Selecteren</string>
+    <string name="cel_ctrl_menu">Menu</string>
     <string name="cel_ctrl_apps">Apps</string>
     <string name="cel_apps_buscar">Apps zoeken</string>
     <string name="cel_apps_carregando">Laden…</string>
@@ -98,13 +102,13 @@
     <string name="cel_cast_procurando">Tv’s zoeken op je wifi…</string>
     <string name="cel_cast_nenhuma">Geen andere tv gevonden. Zorg dat hij aan staat en op hetzelfde wifi zit.</string>
     <string name="cel_cast_so_em_casa">Werkt alleen op je wifi thuis</string>
-    <string name="cel_cast_nada">Er speelt niets op deze tv dat je kunt casten.</string>
+    <string name="cel_cast_nada">Er wordt niets afgespeeld op deze tv. Start iets en cast daarna.</string>
     <string name="cel_cast_enviando">Verzenden naar %1$s…</string>
     <string name="cel_cast_tocando">Speelt op %1$s</string>
     <string name="cel_cast_falhou">%1$s kon dit niet afspelen. Probeer een andere zender of tv.</string>
     <string name="cel_cast_sem_rede">Deze tv zit niet op het thuisnetwerk en kan dus niet verzenden.</string>
     <string name="cel_cast_nao_tocou">%1$s kon dit niet afspelen. Probeer het opnieuw of kies iets anders.</string>
-    <string name="cel_cast_perdeu">De verbinding met %1$s is verbroken.</string>
+    <string name="cel_cast_perdeu">De verbinding met %1$s is verbroken. Controleer de wifi en cast opnieuw.</string>
     <string name="cel_cast_sem_confirmacao">Verstuurd naar %1$s, maar nog niet bevestigd. Controleer het op de tv.</string>
     <string name="cel_cast_identidade">Deze tv heeft een andere identiteit. Keur dat eerst goed op de tv.</string>
     <string name="cel_cast_acabou">Het casten is beëindigd.</string>
@@ -117,4 +121,29 @@
     <string name="cel_ip_invalido">Dit is geen adres van een thuisnetwerk (bijvoorbeeld 192.168.1.20).</string>
     <string name="cel_sem_seletor">Geen enkele app op deze telefoon kan bestanden kiezen. Installeer een bestandsbeheerder en probeer het opnieuw.</string>
     <string name="cel_link_nao_abre">Kan deze link niet openen: geen enkele app op deze telefoon kan hem openen.</string>
+    <string name="cel_outra_tv">Andere tv of QR-code</string>
+    <string name="cel_qr_link_pergunta">Deze app verbinden met de tv op %1$s?</string>
+    <string name="cel_ctrl_mais">Meer</string>
+    <string name="cel_ctrl_grupo_volume">Volume</string>
+    <string name="cel_ctrl_grupo_midia">Afspelen</string>
+    <string name="cel_ctrl_grupo_canal">Zender</string>
+    <string name="cel_ctrl_canal_mais_fala">Volgende zender</string>
+    <string name="cel_ctrl_canal_menos_fala">Vorige zender</string>
+    <string name="cel_ctrl_grupo_entrada">Ingang</string>
+    <string name="cel_ctrl_entrada">Ingang wisselen</string>
+    <string name="cel_ctrl_grupo_energia">Aan/uit</string>
+    <string name="cel_ctrl_ao_vivo">Live</string>
+    <string name="cel_ctrl_faltam">Nog %1$d min</string>
+    <string name="cel_ctrl_pausar">Pauzeren</string>
+    <string name="cel_ctrl_continuar">Hervatten</string>
+    <string name="cel_ctrl_anterior">Vorige</string>
+    <string name="cel_ctrl_proxima">Volgende</string>
+    <string name="cel_hoje_botao">Vandaag op tv</string>
+    <string name="cel_hoje_continuar">Verder kijken</string>
+    <string name="cel_hoje_agenda">Agenda</string>
+    <string name="cel_hoje_apps">Je apps</string>
+    <string name="cel_hoje_dia_todo">Hele dag</string>
+    <string name="cel_hoje_vazio">Nog niets voor vandaag.</string>
+    <string name="cel_hoje_abriu">Geopend op de tv</string>
+    <string name="cel_hoje_nao_abriu">De tv kon het niet openen.</string>
 </resources>

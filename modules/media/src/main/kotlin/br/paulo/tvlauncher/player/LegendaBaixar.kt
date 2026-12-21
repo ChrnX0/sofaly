@@ -173,11 +173,21 @@ object LegendaBaixar {
     val TRAVA = Any()
 
     private fun gravar(ctx: Context, chaveVideo: String, texto: String, original: Boolean): File = synchronized(TRAVA) {
-        if (original) arquivo(ctx, chaveVideo, true).writeText(texto)
-        val destino = arquivo(ctx, chaveVideo, false)
-        val tmp = File(destino.path + ".tmp"); tmp.writeText(texto); tmp.renameTo(destino)
+        val destino = gravarPar(arquivo(ctx, chaveVideo, true), arquivo(ctx, chaveVideo, false), texto, original)
         limpar(ctx)
         destino
+    }
+
+    /**
+     * Pura (LegendaGravarTest). Cada arquivo vai por [PlayerCarga.gravarAtomico] (tmp + fsync + rename): antes o `renameTo`
+     * ignorado deixava a legenda ANTIGA no lugar e devolvia o arquivo como se fosse a nova, e a original era escrita no
+     * lugar (disco cheio = original cortada, e o ajuste de atraso passava a sair dela). Falhou = lança, e quem chama
+     * (todos dentro de runCatching) não mostra "legenda pronta" para uma que não foi gravada.
+     */
+    fun gravarPar(orig: File, destino: File, texto: String, original: Boolean): File {
+        if (original) check(PlayerCarga.gravarAtomico(orig, texto)) { "não consegui gravar a legenda original" }
+        check(PlayerCarga.gravarAtomico(destino, texto)) { "não consegui gravar a legenda" }
+        return destino
     }
 
     /** Proposta 3: a legenda que veio de um add-on vira a deste vídeo (e a "original" do ajuste de atraso). */

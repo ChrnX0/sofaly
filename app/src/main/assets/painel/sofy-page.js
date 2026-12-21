@@ -103,22 +103,11 @@ async function carregarSofy() {
   let r;
   try { r = await chamar('GET', '/api/observer?lang=' + encodeURIComponent(document.documentElement.lang || 'pt')); }
   catch (e) { lista.replaceChildren(Object.assign(document.createElement('p'), { className: 'aviso', textContent: textoErro(e) })); return; }
+  carregarEstadoDasPortas(r);   // em paralelo: não segura os recados
   const agora = Date.now();
   const notas = (r.notes || []).filter((n) => n.title && (!n.expiresAt || n.expiresAt > agora)).sort((a, b) => b.at - a.at);
   contarRecados(notas.length);
-
-  // O rosto: a cara do recado mais sério de agora; sem recado, contente.
   const pior = ['CRITICAL', 'WARNING', 'INFO'].find((s) => notas.some((n) => n.severity === s));
-  const lugar = $('sofyAbaRosto');
-  if (typeof Sofy !== 'undefined' && lugar) {
-    try {
-      await Sofy.carregar();
-      const expr = pior ? CARA_DA_GRAVIDADE[pior] : 'HAPPY';
-      let svg = lugar.querySelector('svg');
-      if (!svg) { svg = Sofy.criar(expr, { tamanho: 72 }); svg.setAttribute('aria-hidden', 'true'); lugar.appendChild(svg); Sofy.tocar(svg, expr); }
-      else if (svg._sofy.expr !== expr) Sofy.tocar(svg, expr);
-    } catch (e) { lugar.hidden = true; }   // versão sem a Sofy desenhada: a página segue sem o rosto
-  }
 
   lista.replaceChildren(...notas.map(linhaRecado));
   if (!notas.length) lista.appendChild(Object.assign(document.createElement('p'), { className: 'aviso', textContent: 'Nada fora do normal hoje.' }));
@@ -141,11 +130,89 @@ async function carregarSofy() {
     for (const a of (typeof apps !== 'undefined' ? apps : [])) nomes[a.pacote] = a.nome;
     $('listaProvas').replaceChildren(...provas.map((t) => linhaProva(t, nomes)));
   }
+  // O rosto vem por último e sem esperar: se /api/sofy demorar, recados, "Hoje" e provas já estão na tela.
+  desenharRostoSofy(pior);
+}
+
+/** O rosto da Sofy: a cara do recado mais sério de agora; sem recado, contente. Não segura nada da página (defeito 678:
+ *  antes os recados esperavam o /api/sofy e ficavam em "Lendo…" até ele responder ou estourar o tempo). */
+async function desenharRostoSofy(pior) {
+  const lugar = $('sofyAbaRosto');
+  if (typeof Sofy === 'undefined' || !lugar) return;
+  try {
+    await Sofy.carregar();
+    const expr = pior ? CARA_DA_GRAVIDADE[pior] : 'HAPPY';
+    let svg = lugar.querySelector('svg');
+    if (!svg) { svg = Sofy.criar(expr, { tamanho: 72 }); svg.setAttribute('aria-hidden', 'true'); lugar.appendChild(svg); Sofy.tocar(svg, expr); }
+    else if (svg._sofy.expr !== expr) Sofy.tocar(svg, expr);
+  } catch (e) { lugar.hidden = true; }   // versão sem a Sofy desenhada: a página segue sem o rosto
+}
+
+/** O estado de agora de cada porta (v10): lê o que a TV já tem e escreve com os textos que o painel já traduz.
+ *  Por quê: a porta só dizia para onde ia; agora diz o que há lá dentro, e a pessoa decide se vale abrir (Hick, Von Restorff).
+ *  Cada parte vai num nó próprio: o i18n traduz texto inteiro de um nó, então rótulo e separador não se misturam.
+ *  Sem resposta da TV a porta fica sem estado (some pelo :empty), nunca com texto de erro. */
+function estadoDaPorta(id, partes, nivel) {
+  const el = $(id);
+  if (!el) return;
+  el.className = 'porta-estado' + (nivel ? ' ' + nivel : '');
+  el.replaceChildren();
+  partes.forEach((t, i) => {
+    if (i) el.append(' · ');
+    const n = document.createElement('span'); n.textContent = t; el.append(n);
+  });
+}
+
+async function carregarEstadoDasPortas(observador) {
+  // Observador: os achados de agora (os mesmos nomes do cartão dele); sem achado, "Tudo normal agora.".
+  const achados = (observador && observador.now) || [];
+  const nomes = typeof ACHADOS_OBSERVADOR !== 'undefined' ? ACHADOS_OBSERVADOR : {};
+  if (observador) estadoDaPorta('estadoPortaObservador', achados.length ? achados.map((f) => nomes[f.kind] || f.kind) : ['Tudo normal agora.'], achados.length ? 'atencao' : 'ok');
+  // Diário: a última coisa que mexeu na TV (hora + ação, como o diário mostra).
+  try {
+    const d = await chamar('GET', '/api/extras/diario-tv');
+    const itens = (d.itens || []).slice().sort((a, b) => new Date(b.quando) - new Date(a.quando));
+    desenharDiarioRecente(itens);
+    if (!itens.length) estadoDaPorta('estadoPortaDiario', ['Nada no diário ainda.'], '');
+    else {
+      const quando = new Date(itens[0].quando).toLocaleString(localPainel(), { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+      estadoDaPorta('estadoPortaDiario', [quando, itens[0].acao], 'ok');
+    }
+  } catch (e) { estadoDaPorta('estadoPortaDiario', [], ''); }
+  // Confirmações: "Liberar tudo" ligado, ou os jeitos que as ações têm hoje (sem repetir).
+  try {
+    const c = (await chamar('GET', '/api/config')).confirmacoes;
+    if (c.liberarTudo) estadoDaPorta('estadoPortaConfirmacoes', ['Liberar tudo ligado.'], 'atencao');
+    else {
+      const nomeDoModo = {};
+      for (const a of c.acoes) for (const m of a.modos) nomeDoModo[m.valor] = m.nome;
+      const usados = [...new Set(c.acoes.map((a) => a.modo))].map((v) => nomeDoModo[v]).filter(Boolean);
+      estadoDaPorta('estadoPortaConfirmacoes', usados, usados.length === 1 && c.acoes[0].modo === 'perguntar' ? 'ok' : '');
+    }
+  } catch (e) { estadoDaPorta('estadoPortaConfirmacoes', [], ''); }
+}
+
+/** As últimas entradas do diário, logo abaixo das portas (v12): a tela alta tinha ~400 px vazios; aqui a pessoa vê o que a
+ *  TV fez por último sem abrir o diário. Mesma fonte e mesmos textos da porta; sem entrada, o cartão some. */
+function desenharDiarioRecente(itens) {
+  const cartao = $('cartaoDiarioRecente');
+  if (!cartao) return;
+  cartao.hidden = !itens.length;
+  $('listaDiarioRecente').replaceChildren(...itens.slice(0, 6).map((i) => {
+    const li = document.createElement('li');
+    const q = document.createElement('time');
+    q.textContent = new Date(i.quando).toLocaleString(localPainel(), { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+    const a = document.createElement('span'); a.textContent = i.acao;
+    li.append(q, a);
+    return li;
+  }));
 }
 
 /** O número ao lado de "Sofy" na barra: quantos recados há agora (some quando não há). */
 function contarRecados(n) {
   for (const c of document.querySelectorAll('.conta-sofy')) { c.textContent = String(n); c.hidden = !n; }
+  // O leitor de tela lê "Sofy, recados: 3" no botão inteiro; o número solto (aria-hidden no HTML) não é lido duas vezes.
+  for (const b of document.querySelectorAll('.aba-sofy')) { if (n) b.setAttribute('aria-label', 'Sofy, recados: ' + n); else b.removeAttribute('aria-label'); }
 }
 
 document.addEventListener('aba', () => { if (paginaAtual === 'sofy') carregarSofy(); });

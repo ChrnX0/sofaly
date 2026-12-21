@@ -2,7 +2,7 @@
 <!-- Ligar o Shizuku oficial pelo nosso shell (Play completa, 07/12/2026): OfficialShizuku. -->
 <resources>
     <string name="osh_titulo">Shizuku 시작(공식 앱)</string>
-    <string name="osh_titulo_det">이 TV 자체의 디버깅으로 Shizuku 앱을 시작해 다른 앱이 Shizuku를 통해 접근을 요청할 수 있게 합니다. 먼저 Shizuku 앱을 한 번 여세요. PIN을 요청합니다.</string>
+    <string name="osh_titulo_det">이 TV 자체의 Wi-Fi 디버깅으로 Shizuku 앱을 시작해서 다른 앱이 접근을 요청할 수 있게 합니다. 먼저 Shizuku 앱을 한 번 열어 두세요. PIN을 묻습니다.</string>
     <string name="osh_sem_app">Shizuku 앱이 설치되어 있지 않습니다. Play 스토어에서 받으세요.</string>
     <string name="osh_sem_script">Shizuku 앱을 한 번 연 다음 다시 시도하세요.</string>
     <string name="osh_sem_shell">아직 디버깅 연결이 없습니다. 먼저 TV를 페어링하세요.</string>

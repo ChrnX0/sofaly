@@ -9,6 +9,6 @@
     <string name="casa_aviso_alarme">Alarm çaldı</string>
     <string name="casa_aviso_alarme_det">Evin alarmı çaldı</string>
     <string name="casa_aviso_dlg_titulo">Diğer uygulamaların üstünde güvenlik uyarıları</string>
-    <string name="casa_aviso_dlg_corpo">Bu uyarı, bir film bile olsa izlediğiniz şeyin üstünde görünür ve ses çalar. Yalnızca erişilebilirlik hizmeti açıkken ve web panelinde bir Home Assistant sensörü seçilmişken çalışır. Buradan istediğiniz zaman kapatabilirsiniz.</string>
+    <string name="casa_aviso_dlg_corpo">Bu uyarı izlediğin her şeyin, bir filmin bile üstünde görünür ve ses çalar. Erişilebilirlik hizmetinin açık olması ve web panelinde seçilmiş bir Home Assistant sensörü gerekir. Buradan istediğin zaman kapatabilirsin.</string>
     <string name="casa_aviso_dlg_ligar">Aç</string>
 </resources>

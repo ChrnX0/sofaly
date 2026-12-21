@@ -2,7 +2,7 @@
 <!-- Delegar escopos do Device Owner (Play completa, 07/12/2026): DelegacaoDono. -->
 <resources>
     <string name="dd_titulo">Ủy quyền phạm vi Device Owner cho một ứng dụng</string>
-    <string name="dd_titulo_det">Trao cho ứng dụng bạn chọn các phạm vi quản lý ứng dụng của Device Owner qua cơ chế ủy quyền riêng của Android. Sẽ hỏi mã PIN.</string>
+    <string name="dd_titulo_det">Trao cho một ứng dụng bạn chọn một phần quyền chủ sở hữu của TV này để quản lý ứng dụng, đúng cách Android cho phép. Sẽ hỏi PIN.</string>
     <string name="dd_sub">Chạm vào một ứng dụng để ủy quyền hoặc thu hồi phạm vi của nó.</string>
     <string name="dd_delegado">đã ủy quyền</string>
     <string name="dd_livre">chưa ủy quyền</string>

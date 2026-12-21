@@ -79,7 +79,7 @@
     <string name="cf_apertar">กด %1$s</string>
     <string name="cf_digitar">พิมพ์ข้อความ</string>
     <string name="cf_abrir">เปิด %1$s</string>
-    <string name="cf_instalar_de">ติดตั้ง APK จาก %1$s</string>
+    <string name="cf_instalar_de">ติดตั้งแอปจาก %1$s</string>
     <string name="cf_desinstalar">ถอนการติดตั้ง %1$s</string>
     <string name="cf_atualizar">อัปเดต Sofaly ตอนนี้</string>
     <string name="cf_aviso">ประกาศบนหน้าจอ: %1$s</string>
@@ -192,7 +192,8 @@
     <string name="qr_pronto">เรียบร้อย</string>
     <string name="qr_entrou">โทรศัพท์ลงชื่อเข้าใช้แผงควบคุมแล้ว</string>
     <string name="qr_venceu">รหัสหมดอายุแล้ว (มีอายุ 2 นาที)\nกด \"%1$s\" เพื่อแสดงรหัสใหม่</string>
-    <string name="qr_instrucoes">ส่องกล้องโทรศัพท์ไปที่รหัสข้างๆ นี้ โทรศัพท์จะเปิดแผงควบคุมและลงชื่อเข้าใช้ ไม่ต้องใช้ PIN\n\nโทรศัพท์ต้องอยู่ใน Wi-Fi ของบ้าน รหัสใช้ได้ครั้งเดียว อีก %1$s\nการติดตั้ง ถอนการติดตั้ง และกู้คืนข้อมูลสำรองยังต้องใช้ PIN</string>
+    <string name="qr_instrucoes">โทรศัพท์ต้องอยู่ใน Wi-Fi ของบ้าน ส่องกล้องโทรศัพท์ไปที่รหัสข้างๆ นี้ โทรศัพท์จะเปิดแผงควบคุมและลงชื่อเข้าใช้ ไม่ต้องใช้ PIN\n\nรหัสใช้ได้ครั้งเดียว อีก %1$s\nการติดตั้ง ถอนการติดตั้ง และกู้คืนข้อมูลสำรองยังต้องใช้ PIN</string>
+    <string name="qr_destino">โทรศัพท์จะเปิดตรงที่: “%1$s”</string>
     <string name="cc_dica_conta">บนโทรศัพท์ แตะ \"ลงชื่อเข้าใช้ด้วย Google\" แล้วใช้ %1$s (บัญชีของทีวีนี้)</string>
     <string name="cc_pin">ก่อนอื่น ตั้ง PIN</string>
     <string name="cc_pin_det">ตั้ง PIN ใน การตั้งค่า › บ้านและการเข้าถึงระยะไกล › การเข้าถึงระยะไกล › แผงควบคุมในเบราว์เซอร์\nเป็นรหัสที่คุณพิมพ์เมื่อ Claude ขอลงชื่อเข้าใช้ทีวี</string>
@@ -247,14 +248,14 @@
     <string name="pn_procurando">กำลังค้นหาหน้าจอจับคู่…</string>
     <string name="pn_apagar">ลบ</string>
     <string name="pn_parear">จับคู่</string>
-    <string name="pn_titulo">จับคู่ Launcher (ไม่ใช้คอมพิวเตอร์)</string>
+    <string name="pn_titulo">จับคู่ Sofaly (ไม่ใช้คอมพิวเตอร์)</string>
     <string name="pn_nao_achei">ยังไม่พบหน้าจอจับคู่</string>
     <string name="pn_6">รหัสมี 6 หลัก</string>
     <string name="pn_pareado">จับคู่แล้ว! กำลังตรวจสอบเชลล์…</string>
     <string name="pn_ok_titulo">จับคู่สำเร็จ ✓</string>
-    <string name="pn_ok_texto">เรียบร้อย! ตอนนี้ Launcher เชื่อมต่อกับทีวีแล้ว กำลังเชื่อมต่อเชลล์ของตัวเอง…</string>
-    <string name="pn_ok_shell">พร้อมแล้ว: เชลล์ของ Launcher ใช้งานได้</string>
-    <string name="pn_ok_lento">จับคู่แล้ว เชลล์ยังไม่ตอบสนอง Launcher จะลองต่อเอง</string>
+    <string name="pn_ok_texto">เรียบร้อย! ตอนนี้ Sofaly เชื่อมต่อกับทีวีแล้ว กำลังเชื่อมต่อเชลล์ของตัวเอง…</string>
+    <string name="pn_ok_shell">พร้อมแล้ว: เชลล์ของ Sofaly ใช้งานได้</string>
+    <string name="pn_ok_lento">จับคู่แล้ว เชลล์ยังไม่ตอบสนอง Sofaly จะลองต่อเอง</string>
     <string name="pn_codigo">รหัส: %1$s</string>
     <string name="pn_achada">พบหน้าจอจับคู่ (พอร์ต %1$d) พิมพ์รหัส:</string>
     <string name="pn_falhou">ล้มเหลว: %1$s</string>
@@ -297,4 +298,5 @@
     <string name="erro_gravacao">เขียนข้อมูลผิดพลาด</string>
     <string name="erro_inesperado">ข้อผิดพลาดที่ไม่คาดคิด</string>
     <string name="bn_parcial">บันทึกสำเนาบนทีวีแล้ว; %1$s ล้มเหลว (%2$s)</string>
+    <string name="tm_marcar_q">ตั้งเวลานับถอยหลัง %1$s ไหม</string>
 </resources>

@@ -79,7 +79,7 @@
     <string name="cf_apertar">%1$s indrukken</string>
     <string name="cf_digitar">Tekst typen</string>
     <string name="cf_abrir">%1$s openen</string>
-    <string name="cf_instalar_de">APK van %1$s installeren</string>
+    <string name="cf_instalar_de">App installeren van %1$s</string>
     <string name="cf_desinstalar">%1$s verwijderen</string>
     <string name="cf_atualizar">Sofaly nu bijwerken</string>
     <string name="cf_aviso">Bericht op het scherm: %1$s</string>
@@ -192,7 +192,8 @@
     <string name="qr_pronto">Klaar</string>
     <string name="qr_entrou">De telefoon is ingelogd op het paneel.</string>
     <string name="qr_venceu">De code is verlopen (hij is 2 min geldig).\nDruk op \"%1$s\" om een nieuwe te tonen.</string>
-    <string name="qr_instrucoes">Richt de camera van de telefoon op de code hiernaast. De telefoon opent het paneel en logt in, zonder pincode.\n\nDe telefoon moet op de thuiswifi zitten. De code werkt maar één keer, nog %1$s.\nInstalleren, verwijderen en een back-up terugzetten vragen nog steeds om de pincode.</string>
+    <string name="qr_instrucoes">De telefoon moet op de thuiswifi zitten. Richt de camera van de telefoon op de code hiernaast. De telefoon opent het paneel en logt in, zonder pincode.\n\nDe code werkt maar één keer, nog %1$s.\nInstalleren, verwijderen en een back-up terugzetten vragen nog steeds om de pincode.</string>
+    <string name="qr_destino">De telefoon opent direct op: “%1$s”.</string>
     <string name="cc_dica_conta">Tik op de telefoon op \"Inloggen met Google\" en gebruik %1$s (het account van deze tv).</string>
     <string name="cc_pin">Eerst een pincode</string>
     <string name="cc_pin_det">Stel de pincode in bij Instellingen › Huis en toegang op afstand › Toegang op afstand › Browserpaneel.\nDie typ je als Claude vraagt om op de tv in te loggen.</string>
@@ -247,14 +248,14 @@
     <string name="pn_procurando">het koppelscherm zoeken…</string>
     <string name="pn_apagar">Wissen</string>
     <string name="pn_parear">Koppelen</string>
-    <string name="pn_titulo">De launcher koppelen (zonder pc)</string>
+    <string name="pn_titulo">Sofaly koppelen (zonder pc)</string>
     <string name="pn_nao_achei">het koppelscherm is nog niet gevonden</string>
     <string name="pn_6">de code heeft 6 cijfers</string>
     <string name="pn_pareado">gekoppeld! de shell controleren…</string>
     <string name="pn_ok_titulo">Koppelen gelukt ✓</string>
-    <string name="pn_ok_texto">Klaar! De launcher is nu met de tv verbonden. Zijn eigen shell verbinden…</string>
-    <string name="pn_ok_shell">Alles klaar: de eigen shell van de launcher werkt.</string>
-    <string name="pn_ok_lento">Gekoppeld. De shell heeft nog niet geantwoord; de launcher blijft het zelf proberen.</string>
+    <string name="pn_ok_texto">Klaar! Sofaly is nu met de tv verbonden. Zijn eigen shell verbinden…</string>
+    <string name="pn_ok_shell">Alles klaar: de eigen shell van Sofaly werkt.</string>
+    <string name="pn_ok_lento">Gekoppeld. De shell heeft nog niet geantwoord; Sofaly blijft het zelf proberen.</string>
     <string name="pn_codigo">Code: %1$s</string>
     <string name="pn_achada">Koppelscherm gevonden (poort %1$d). Typ de code:</string>
     <string name="pn_falhou">mislukt: %1$s</string>
@@ -297,4 +298,5 @@
     <string name="erro_gravacao">schrijffout</string>
     <string name="erro_inesperado">onverwachte fout</string>
     <string name="bn_parcial">kopie opgeslagen op de tv; %1$s mislukt (%2$s)</string>
+    <string name="tm_marcar_q">Timer instellen op %1$s?</string>
 </resources>

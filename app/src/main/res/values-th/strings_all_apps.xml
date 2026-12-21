@@ -43,7 +43,7 @@
     <string name="mo_nao_encontrado">ไม่พบแอป</string>
     <string name="mo_protegido">ระบบหรือ Sofaly ต้องใช้แอปนี้</string>
     <string name="mo_wifi">แอปนี้สร้างเครือข่าย Wi-Fi ที่บันทึกไว้ของบ้าน การซ่อนจะลบเครือข่ายนั้น</string>
-    <string name="mo_sem_dono">ลันเชอร์ไม่ใช่เจ้าของทีวี (Device Owner)</string>
+    <string name="mo_sem_dono">ลันเชอร์ไม่ใช่เจ้าของทีวี</string>
     <string name="mo_sem_dono_shell">ต้องมี Device Owner หรือเชลล์ของลันเชอร์ที่จับคู่แล้ว</string>
     <string name="mo_sem_resposta">Android ไม่ตอบสนอง</string>
     <string name="mo_recusou">Android ปฏิเสธ</string>

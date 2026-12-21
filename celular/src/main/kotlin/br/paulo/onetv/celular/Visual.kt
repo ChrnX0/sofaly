@@ -14,13 +14,10 @@ import android.widget.TextView
 /**
  * As poucas peças das telas nativas do app, com os MESMOS tokens da TV e do painel (design/tokens.json, 20/11/2026).
  * Por quê: antes o celular tinha fundo, letra e botão próprios e parecia outro produto. Para quê: quem passa da TV para
- * o celular reconhece o Sofaly. Como: cores de [DesignTokens]; sempre escuro, mesmo com o celular no modo claro (03/12/2026); alto contraste
+ * o celular reconhece o Sofaly. Como: cores de [DesignTokens]; sempre escuro, mesmo com o celular no modo claro (03/12/2026; código claro removido 15/12/2026); alto contraste
  * quando o Android pede texto de alto contraste; títulos em Nunito (a letra do logo).
  */
 object Visual {
-    /** O celular está no modo claro? (lido a cada tela: a pessoa pode trocar com o app aberto) */
-    var claro = false
-        private set
     /** Alto contraste: "Texto em alto contraste" do Android ligado, ou a chave da TV (vem do painel). */
     var altoContraste = false
 
@@ -39,37 +36,32 @@ object Visual {
 
     fun atualizar(ctx: Context) {
         look = runCatching { ctx.getSharedPreferences("visual", Context.MODE_PRIVATE).getString("look", null) }.getOrNull() ?: look
-        // Sempre escuro (passe de design 03/12/2026): a regra do projeto é grafite escuro sem tema claro, e o painel que o
-        // app embute é sempre escuro (#869). Com o celular no modo claro, as telas nativas ficavam creme e o painel
-        // escuro, e pareciam dois apps. As cores claras ficam no código, mas desligadas.
-        claro = false
-        altoContraste = altoContraste || runCatching {
+        // Sempre escuro (regra do Paulo, 15/12/2026): o painel, o site e o celular não têm tema claro. O código das cores
+        // claras foi tirado; o modo claro do Android não muda nada aqui.
+        // Lido a cada tela, sem "grudar": desligar o "Texto em alto contraste" com o app aberto desliga aqui também
+        // (antes o `||` mantinha o contraste alto até o processo morrer).
+        altoContraste = runCatching {
             Settings.Secure.getInt(ctx.contentResolver, "high_text_contrast_enabled", 0) == 1
         }.getOrDefault(false)
     }
 
-    val FUNDO: Int get() = if (claro) DesignTokens.PAPER else DesignTokens.NIGHT
+    val FUNDO: Int get() = DesignTokens.NIGHT
     /** Cartão: um degrau acima do fundo, como os cartões translúcidos do painel. */
     val SUPERFICIE: Int get() = when {
-        claro && look == "cozy" -> 0xFFFFEFDF.toInt()  // claro: creme quente, o "aconchego" de dia
-        claro && look == "tiles" -> 0xFFF1F0ED.toInt() // claro: azulejo cinza-claro
-        claro -> 0xFFFFFFFF.toInt()
         look == "cozy" -> 0xFF292826.toInt()    // grafite com um toque quente (o mesmo do painel)
         look == "tiles" -> 0xFF282826.toInt()
         else -> 0xFF1F1F1D.toInt()               // vidro: o cartão de sempre, translúcido no painel
     }
-    val TEXTO: Int get() = if (claro) DesignTokens.NIGHT else DesignTokens.CREAM
+    val TEXTO: Int get() = DesignTokens.CREAM
     val TEXTO_2: Int get() = when {
         altoContraste -> TEXTO
-        claro -> 0xFF4D4C48.toInt()
         else -> 0xFFB8B0A7.toInt()
     }
-    /** Botão principal = a cor do foco (branco no escuro, Noite no claro), igual ao painel e à TV. */
-    val PRINCIPAL: Int get() = if (claro) DesignTokens.NIGHT else DesignTokens.FOCUS
-    val TEXTO_PRINCIPAL: Int get() = if (claro) DesignTokens.CREAM else DesignTokens.NIGHT
+    /** Botão principal = a cor do foco (branco), igual ao painel e à TV. */
+    val PRINCIPAL: Int get() = DesignTokens.FOCUS
+    val TEXTO_PRINCIPAL: Int get() = DesignTokens.NIGHT
     /** Laranja: só marca, ligado e progresso (nunca botão comum). */
     val ACENTO: Int get() = when {
-        claro -> DesignTokens.ORANGE_ON_LIGHT
         altoContraste -> DesignTokens.ORANGE_HIGH
         else -> DesignTokens.ORANGE
     }
@@ -88,12 +80,20 @@ object Visual {
     fun fonteTitulo(ctx: Context): Typeface =
         titulo ?: (runCatching { ctx.resources.getFont(R.font.nunito_700) }.getOrNull() ?: Typeface.DEFAULT_BOLD).also { titulo = it }
 
-    fun dp(ctx: Context, v: Int) = (v * ctx.resources.displayMetrics.density + 0.5f).toInt()
+    fun dp(ctx: Context, v: Int) = Dp.px(ctx, v)
 
-    fun texto(ctx: Context, s: String, sp: Float = 17f, cor: Int = TEXTO, negrito: Boolean = false) = TextView(ctx).apply {
+    /**
+     * [cabecalho] marca o texto como título para o TalkBack: quem usa o leitor navega por cabeçalhos e pula direto de uma
+     * seção à outra (título da tela, nome da casa, "Achadas na rede"). Sem isso a tela é uma lista plana (Sofy, 09/12/2026).
+     */
+    fun texto(ctx: Context, s: String, sp: Float = 17f, cor: Int = TEXTO, negrito: Boolean = false, cabecalho: Boolean = false) = TextView(ctx).apply {
         text = s; setTextColor(cor); setTextSize(TypedValue.COMPLEX_UNIT_SP, sp)
+        if (cabecalho) isAccessibilityHeading = true
         if (negrito) typeface = fonteTitulo(ctx)
         setLineSpacing(0f, 1.2f)
+        // Em árabe/hebraico o nome da TV ("Quarto") ficava colado à esquerda e a linha de baixo à direita: o sentido do
+        // parágrafo vinha da 1ª letra. Pelo idioma do aparelho, todo texto da tela alinha do mesmo lado (caça 10/12/2026, captura ar).
+        textDirection = android.view.View.TEXT_DIRECTION_LOCALE
     }
 
     fun botao(ctx: Context, s: String, primario: Boolean = true, acao: () -> Unit) = TextView(ctx).apply {

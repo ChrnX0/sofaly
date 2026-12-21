@@ -14,6 +14,7 @@ import br.paulo.tvlauncher.recreateOnce
 /** O que, mudando em Configurações, faz a HOME se refazer ao voltar (cartões, cruz, alto contraste 16.3, letra). */
 internal fun MainActivity.assinaturaDoLayout() = "${LayoutHome.iconesCruz(this)}|${LayoutHome.arteCruz(this)}|" +
     "${AltoContraste.ligado(this)}|${TamanhoTexto.atual(this)}|${PacoteIcones.versao(this)}|${LayoutHome.iconesTrocados(this)}|" +
+    "${LayoutHome.corIcones(this).ordinal}|" +   // "Cor única" dos ícones: a HOME nova (e o cache da cruz dela) nasce com a cor nova
     "${br.paulo.tvlauncher.settings.FontChoice.currentId(this)}|${br.paulo.tvlauncher.settings.ClockStyle.format(this)}|${br.paulo.tvlauncher.settings.ClockStyle.color(this)}|" +
     "${br.paulo.tvlauncher.settings.CardStyle.assinatura(this)}|${br.paulo.tvlauncher.settings.BackgroundStyle.assinatura(this)}|" +
     "${br.paulo.tvlauncher.home.AppChannels.mode(this)}|" +   // sem o ritmo da cruz: a barra única não o usa (03/12/2026)

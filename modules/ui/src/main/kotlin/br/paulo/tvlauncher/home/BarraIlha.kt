@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.takeSafe
+
 /**
  * Barra de cima "Ilha" (Paulo, 18/11/2026: a mistura A+B+D do estudo da barra). Navegando na cruz ela recolhe, e sobram:
  * no centro, a pílula com o ponto laranja e a hora, que se estica com o que está acontecendo no SISTEMA ([fila]).
@@ -20,7 +22,7 @@ object BarraIlha {
     @Volatile var agora: org.json.JSONArray? = null
 
     /** Em ordem de importância: o primeiro presente abre a fila. */
-    enum class Tipo { SEM_INTERNET, CAMPAINHA, SERVICO_FORA, TIMER, ALARME, LEMBRETE, TOCANDO, SOFY, RECADO, LEMBRETE_CASA, AGENDA, CLIMA, ANIVERSARIO, JOGO, VENCIMENTO, CONTAGEM, CEU, SOL, RESUMO, AMANHA }
+    enum class Tipo { SEM_INTERNET, CAMPAINHA, SERVICO_FORA, TIMER, ALARME, LEMBRETE, VOLTAR, COMECA, TOCANDO, SOFY, RECADO, LEMBRETE_CASA, AGENDA, CLIMA, ANIVERSARIO, JOGO, VENCIMENTO, CONTAGEM, CEU, SOL, RESUMO, AMANHA }
 
     data class Evento(val tipo: Tipo, val texto: String, val tocando: Boolean = false) {
         /** Pede atenção (texto em âmbar e ponto âmbar/vermelho). */
@@ -40,8 +42,14 @@ object BarraIlha {
         /** Programa com lembrete marcado no guia ("Jornal · 20:30"); entra dentro de [LEMBRETE_JANELA_MS]. */
         val lembrete: String? = null,
         val lembreteFaltaMs: Long? = null,
+        /** "Voltar para Globo · Jornal" nos minutos depois de sair da TV ao vivo ([IlhaCanal.voltar]): OK reabre o canal. */
+        val voltar: String? = null,
+        /** "Começa em 8 min · Jornal · Globo" de um canal favorito ou dos mais vistos ([IlhaCanal.comeca]): OK abre o canal. */
+        val comeca: String? = null,
         val tocandoTitulo: String? = null,
         val tocando: Boolean = false,
+        /** Palavra "Pausado" (traduzida): com a mídia pausada, a ilha diz isso em vez de parecer que ainda toca. Null = não marca. */
+        val pausadoRotulo: String? = null,
         /** Próximo compromisso da agenda de hoje ("Dentista · 15:00"); entra dentro de [AGENDA_JANELA_MS]. */
         val agenda: String? = null,
         val agendaFaltaMs: Long? = null,
@@ -95,7 +103,7 @@ object BarraIlha {
      */
     fun corDoPonto(t: Tipo): String? = when (t) {
         Tipo.SEM_INTERNET, Tipo.CAMPAINHA, Tipo.SERVICO_FORA -> null
-        Tipo.TIMER -> "timer"; Tipo.ALARME -> "despertador"; Tipo.LEMBRETE -> "tv"; Tipo.TOCANDO -> "tocando"
+        Tipo.TIMER -> "timer"; Tipo.ALARME -> "despertador"; Tipo.LEMBRETE, Tipo.VOLTAR, Tipo.COMECA -> "tv"; Tipo.TOCANDO -> "tocando"
         Tipo.SOFY -> "ia"; Tipo.RECADO -> "recado"; Tipo.LEMBRETE_CASA -> "casa"; Tipo.AGENDA, Tipo.CONTAGEM -> "calendario"
         Tipo.ANIVERSARIO -> "estrela"; Tipo.JOGO -> "esporte"; Tipo.VENCIMENTO -> "chave"; Tipo.CEU -> "lua"; Tipo.SOL -> "sol"; Tipo.AMANHA, Tipo.CLIMA -> "clima"
         Tipo.RESUMO -> "tv"
@@ -116,6 +124,13 @@ object BarraIlha {
     private fun ok(s: String?) = s?.trim()?.takeIf { it.isNotEmpty() && it != "…" }
     private fun dentro(falta: Long?, janela: Long, atraso: Long = 0L) = falta != null && falta in -atraso..janela
 
+    /** "Radio Classique" tocando; "Radio Classique · Pausado" pausada (sem isso a ilha parecia tocar, Revisão 09/12/2026). */
+    fun textoTocando(e: Estado): String? {
+        val t = ok(e.tocandoTitulo) ?: return null
+        val r = ok(e.pausadoRotulo)
+        return if (!e.tocando && r != null) "$t · $r" else t
+    }
+
     /** Tudo o que pode ir para a pílula agora, do mais importante para o menos; no máximo [MAX_FILA]. */
     fun fila(e: Estado): List<Evento> {
         ok(e.semInternet)?.let { return listOf(Evento(Tipo.SEM_INTERNET, it)) }
@@ -126,7 +141,9 @@ object BarraIlha {
         add(Tipo.TIMER, e.timer)
         if (dentro(e.alarmeFaltaMs, ALARME_JANELA_MS)) add(Tipo.ALARME, e.alarme)
         if (dentro(e.lembreteFaltaMs, LEMBRETE_JANELA_MS, LEMBRETE_ATRASO_MS)) add(Tipo.LEMBRETE, e.lembrete)
-        add(Tipo.TOCANDO, e.tocandoTitulo, e.tocando)
+        add(Tipo.VOLTAR, e.voltar)
+        add(Tipo.COMECA, e.comeca)
+        add(Tipo.TOCANDO, textoTocando(e), e.tocando)
         add(Tipo.SOFY, e.sofy)
         add(Tipo.RECADO, e.recado)
         add(Tipo.LEMBRETE_CASA, e.lembreteCasa)
@@ -182,7 +199,7 @@ object BarraIlha {
     // ------------------------------------------------------------------ Ilha que cresce
 
     /** Tipos que, ao CHEGAR, fazem a Ilha crescer por [CRESCER_MS] com a dica da ação (como a Dynamic Island). */
-    private val CRESCEM = setOf(Tipo.SEM_INTERNET, Tipo.CAMPAINHA, Tipo.LEMBRETE, Tipo.AGENDA, Tipo.ALARME, Tipo.CEU, Tipo.SOL, Tipo.SOFY, Tipo.RECADO)
+    private val CRESCEM = setOf(Tipo.SEM_INTERNET, Tipo.CAMPAINHA, Tipo.LEMBRETE, Tipo.VOLTAR, Tipo.COMECA, Tipo.AGENDA, Tipo.ALARME, Tipo.CEU, Tipo.SOL, Tipo.SOFY, Tipo.RECADO)
     const val CRESCER_MS = 5_000L
 
     /**
@@ -194,7 +211,7 @@ object BarraIlha {
 
     /**
      * Resumo de chegada (como o "enquanto você esteve fora" dos concorrentes): ao acordar a TV, se há 2 ou mais coisas na
-     * fila, a Ilha cresce com todas numa linha só, para quem chega não esperar o rodízio. Com 0 ou 1, nada (a pílula basta).
+     * fila, a Ilha cresce com todas numa linha só (a HOME não gira a fila: é aqui que quem chega vê o resto). Com 0 ou 1, nada (a pílula basta).
      */
     fun resumoChegada(fila: List<Evento>): String? = if (fila.size < 2) null else fila.joinToString("  ·  ") { it.texto }
 
@@ -211,7 +228,7 @@ object BarraIlha {
         val a = org.json.JSONArray()
         for (e in fila) {
             val t = e.texto.replace(Regex("[\\p{Cntrl}\\u2028\\u2029]+"), " ").replace(Regex("\\s+"), " ").trim()
-            a.put(org.json.JSONObject().put("tipo", e.tipo.name.lowercase()).put("texto", if (t.length > MCP_MAX) t.take(MCP_MAX - 1) + "…" else t))
+            a.put(org.json.JSONObject().put("tipo", e.tipo.name.lowercase()).put("texto", if (t.length > MCP_MAX) t.takeSafe(MCP_MAX - 1) + "…" else t))
         }
         return a
     }
@@ -225,6 +242,13 @@ object BarraIlha {
     /** "2/3" quando há mais de um na fila; vazio com um só. */
     fun contador(fila: List<Evento>, passo: Int): String =
         if (fila.size < 2) "" else "${Math.floorMod(passo, fila.size) + 1}/${fila.size}"
+
+    /**
+     * Contador da HOME, que não gira mais sozinha (estudo de vieses, Paulo 10/12/2026: texto que troca sozinho no topo puxa
+     * o olho sem ninguém pedir, e a ilha é uma informação só). Mostra o mais importante e "+N" diz quantos outros esperam
+     * (ao acordar, na gaveta e no leitor de tela). Uma só = vazio.
+     */
+    fun mais(fila: List<Evento>): String = if (fila.size < 2) "" else "+${fila.size - 1}"
 
     /** Texto para o leitor de tela e o MCP: a hora e a fila inteira (quem ouve não espera o rodízio). */
     fun descricao(hora: String, fila: List<Evento>): String = (listOf(hora) + fila.map { it.texto }).joinToString(". ")

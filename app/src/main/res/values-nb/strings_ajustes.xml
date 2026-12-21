@@ -6,9 +6,9 @@
     <!-- Ideia 43: QR that opens the right page of the web panel -->
     <string name="qrd_fotos">Skjermsparerbilder fra telefonen</string>
     <string name="qrd_fotos_det">Viser en kode: telefonen åpner panelet rett på bildesiden</string>
+    <string name="cfg_no_celular_det">Viser en kode: telefonen åpner panelet rett på denne skjermen</string>
     <string name="qrd_mural">Familietavle fra telefonen</string>
     <string name="qrd_mural_det">Handleliste og festede notater</string>
-    <string name="qrd_cenas">Scener fra telefonen</string>
     <string name="qrd_cenas_det">Lag og test scener i nettpanelet</string>
     <string name="qrd_casa">Home Assistant fra telefonen</string>
     <string name="qrd_casa_det">Adresse og token for Home Assistant, i nettpanelet</string>
@@ -37,7 +37,7 @@
     <string name="cfg2_aba_avancado">Avansert</string>
     <string name="cfg2_aba_avancado_det">Nettverk, verktøy, fabrikkapper, tillatelser og skall. Trengs sjelden.</string>
     <string name="cfg2_sec_visitas">Gjester</string>
-    <string name="cfg2_sec_celular">Fra telefonen</string>
+    <string name="cfg_no_celular">Still inn på telefonen</string>
     <string name="cfg2_sec_ferramentas">Verktøy</string>
     <string name="cfg2_sec_ocultos_sistema">Systemapper skjult av Sofaly</string>
     <string name="cfg2_apps_visita_det">Velg hvilke apper som forsvinner mens gjestemodus er på</string>
@@ -99,7 +99,7 @@
     <string name="vq_texto">Skann den med telefonen for å beholde den eller sende den til noen med Sofaly.</string>
     <string name="vq_fechar">Lukk</string>
     <string name="pl_titulo">Abonnementer</string>
-    <string name="pl_texto">Alt er gratis foreløpig.</string>
+    <string name="pl_texto">Det som er gratis, forblir gratis.</string>
     <string name="pl_basico">Basic</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
@@ -116,6 +116,4 @@
     <string name="cfg_sec_tema">Tema og bakgrunn</string>
     <string name="cfg_sec_leitura">Lesing</string>
     <string name="cfg_sec_inicio">Startskjerm</string>
-    <string name="cl_calibrar">Bildekalibrering</string>
-    <string name="cl_calibrar_det">Testmønstre: grått, nesten svart og nesten hvitt, kanter, farger og linjer</string>
 </resources>

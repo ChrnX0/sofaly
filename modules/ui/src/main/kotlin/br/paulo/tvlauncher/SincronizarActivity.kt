@@ -236,5 +236,4 @@ class SincronizarActivity : Activity() {
 
     private fun aviso(t: String) = android.widget.Toast.makeText(this, t, android.widget.Toast.LENGTH_SHORT).show()
 
-    private fun dp(v: Int) = (v * resources.displayMetrics.density + 0.5f).toInt()
 }

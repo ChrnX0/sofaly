@@ -96,7 +96,7 @@ object PainelServicos {
         val s = Servico.de(o.optString("servico")) ?: return Resultado.Erro(400, "serviço desconhecido")
         val semPin = acao == "cancelar" || acao == "listasDisponiveis" || acao == "sincronizar" || (acao == "opcao" && !o.optBoolean("valor"))
         if (!semPin && !elevada) return Resultado.PrecisaPin
-        if (s != Servico.OPENSUBTITLES && !ServicosContas.disponivel(s)) return Resultado.Erro(400, "esta versão do launcher não tem a chave do ${s.nome}")
+        if (s != Servico.OPENSUBTITLES && !ServicosContas.disponivel(s)) return Resultado.Erro(400, "esta versão do Sofaly não tem a chave do ${s.nome}")
         when (acao) {
             "entrar" -> {
                 if (s != Servico.TRAKT && s != Servico.SIMKL) return Resultado.Erro(400, "o ${s.nome} não entra por código")

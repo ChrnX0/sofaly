@@ -32,7 +32,7 @@
     "lead": "Sofaly zastępuje ekran główny telewizora uporządkowanym krzyżem: Oglądaj, Słuchaj, Graj i Aplikacje, dużymi literami i bez reklam. A do tego dba o dom, budzi Cię i rozmawia z telefonem.",
     "hero_note": "Bez konta, bez reklam, bez śledzenia tego, co oglądasz.",
     "cross_title": "Jeden ekran, cztery drogi",
-    "cross_lead": "◀ ▶ wybierz świat. ▲ ▼ przeglądaj, co w nim jest. To wszystko, i każdy w domu nauczy się tego w minutę.",
+    "cross_lead": "Wybierz świat i przeglądaj, co w nim jest. To wszystko, i każdy w domu nauczy się tego w minutę.",
     "worlds": {
       "continue": [
         "Kontynuuj",
@@ -282,7 +282,7 @@
   "features": {
     "cross": [
       "Jeden pasek aplikacji",
-      "Twoje aplikacje w jednym pasku, z kategorią tuż nad nim (Narzędzia, Oglądaj, Słuchaj, Graj i Aplikacje). ◀ ▶ wybierają aplikację, ▲ ▼ zmieniają kategorię. Reszta ekranu zostaje wolna dla Twojego tła, z dużą czcionką.",
+      "Twoje aplikacje w jednym pasku, z kategorią tuż nad nim (Narzędzia, Oglądaj, Słuchaj, Graj i Aplikacje). Reszta ekranu zostaje wolna dla Twojego tła, z dużą czcionką.",
       "To ekran główny: pojawia się po naciśnięciu HOME."
     ],
     "continue": [
@@ -293,7 +293,7 @@
     "topbar": [
       "Górny pasek",
       "Wyszukiwanie, głos, pogoda w jednej linii i zegar, zawsze w tym samym miejscu. Chowa się podczas przeglądania, żeby ekran oddychał.",
-      "Wejdź do niego przyciskiem ▲."
+      "Przejdź do niego w górę."
     ],
     "quick-panel": [
       "Szybki panel",
@@ -357,13 +357,13 @@
     ],
     "network-library": [
       "Z sieci",
-      "Wideo, muzyka i zdjęcia z Plex, Jellyfin, Emby, folderów PC lub NAS (SMB, WebDAV, FTP, SFTP, NFS), OneDrive, Dropbox, Box, Dysku Google, UPnP i pendrive'ów.",
+      "Wideo, muzyka i zdjęcia z Plex, Jellyfin, Emby, folderów PC lub NAS, OneDrive, Dropbox, Box, Dysku Google i pendrive'ów.",
       "Włączone serwery i pendrive'y pojawiają się same; resztę dodasz w Dodaj."
     ],
     "player": [
       "Odtwarzacz, który odtwarza wszystko",
       "Dźwięk Dolby (AC3, E-AC3), DTS i TrueHD oraz napisy z Blu-ray, DVD i anime, bez instalowania Kodi czy VLC.",
-      "Naciśnij ▼ podczas filmu, by wybrać dźwięk, napisy i ich rozmiar."
+      "Podczas filmu w menu odtwarzacza wybierzesz dźwięk, napisy i ich rozmiar."
     ],
     "resume": [
       "Wznawia tam, gdzie skończyłeś",
@@ -383,7 +383,7 @@
     "easy-viewing": [
       "Lepiej widać i słychać",
       "Napisy na czarnym tle lub żółte, „Wyraźniejszy głos”, który wydobywa mowę, i „Równa głośność”, która ucisza głośne filmy i podnosi ciche.",
-      "W menu ▼ odtwarzacza."
+      "W menu odtwarzacza."
     ],
     "auto-subtitles": [
       "Automatyczne napisy",
@@ -637,7 +637,7 @@
     ],
     "network-drive": [
       "Telewizor jako dysk sieciowy",
-      "Kopiuj pliki na telewizor przeciąganiem: w Windows pojawia się w Ten komputer jak telefon; na Macu, Linuksie i telefonach przez bezpieczny WebDAV.",
+      "Kopiuj pliki na telewizor przeciąganiem: w Windows pojawia się w Ten komputer jak telefon; na Macu, Linuksie i telefonach przez bezpieczne połączenie.",
       "Dostęp zdalny › Pokazuj telewizor jako dysk sieciowy."
     ],
     "windows": [
@@ -677,13 +677,13 @@
     ],
     "diagnose": [
       "Diagnoza telewizora",
-      "Internet, DNS i dlaczego aplikacja się zatrzymała, wszystko naraz i zdaniami, które da się zrozumieć.",
+      "Połączenie z internetem i dlaczego aplikacja się zatrzymała, wszystko naraz i zdaniami, które da się zrozumieć.",
       "„Hej Google, otwórz Diagnoza telewizora”."
     ],
     "scoreboard": [
       "Jak się ma ten telewizor",
       "Telewizor sam mierzy swoje liczby (czas otwierania, awarie, budziki na czas) i pokazuje je na jednym ekranie. Nic nie wychodzi z domu.",
-      "System › Jak radzi sobie ten telewizor."
+      "Zaawansowane › Dodatki › Narzędzia › Jak radzi sobie ten telewizor."
     ],
     "safe-mode": [
       "Tryb bezpieczny",
@@ -698,7 +698,7 @@
     "report": [
       "Zgłoś problem",
       "Opowiedz, co się stało, pilotem lub z telefonu; telewizor zbierze, co trzeba, nic osobistego.",
-      "System › Zgłoś problem."
+      "System › Dodatki › Narzędzia › Zgłoś problem."
     ],
     "languages": [
       "27 języków",
@@ -742,7 +742,7 @@
     ],
     "private-dns": [
       "Prywatny DNS",
-      "Wybierz bezpieczny DNS (DNS over TLS); jeśli nie odpowiada, telewizor sam wraca do poprzedniego.",
+      "Wybierz bezpieczny DNS; jeśli nie odpowiada, telewizor sam wraca do poprzedniego.",
       "Zaawansowane › Sieć."
     ],
     "usage": [

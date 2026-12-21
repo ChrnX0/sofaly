@@ -2,7 +2,7 @@
 <!-- Delegar escopos do Device Owner (Play completa, 07/12/2026): DelegacaoDono. -->
 <resources>
     <string name="dd_titulo">Ανάθεση δικαιωμάτων Device Owner σε εφαρμογή</string>
-    <string name="dd_titulo_det">Δίνει σε εφαρμογή της επιλογής σας δικαιώματα διαχείρισης εφαρμογών του Device Owner, μέσω της δικής του ανάθεσης του Android. Ζητά το PIN.</string>
+    <string name="dd_titulo_det">Δίνει σε μια εφαρμογή της επιλογής σου μέρος των δυνάμεων ιδιοκτήτη αυτής της τηλεόρασης για διαχείριση εφαρμογών, όπως το επιτρέπει το ίδιο το Android. Ζητά το PIN.</string>
     <string name="dd_sub">Πατήστε μια εφαρμογή για να αναθέσετε ή να αφαιρέσετε τα δικαιώματά της.</string>
     <string name="dd_delegado">ανατέθηκε</string>
     <string name="dd_livre">δεν ανατέθηκε</string>

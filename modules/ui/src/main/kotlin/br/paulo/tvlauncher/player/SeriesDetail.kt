@@ -157,7 +157,7 @@ internal fun SeriesActivity.desenharFicha(focarEpisodio: Int? = null) {
         FichaAcoes.adicionar(acoes, FichaAcoes.acao(this, getString(R.string.elenco_botao), marca = "elenco") { ElencoActivity.abrir(this, id, serie = true, nome = Vod.nomeLimpo(s.nome)) })
     }
     FichaAcoes.ondeAssistir(this, acoes, s.nome, s.ano, googleTv)
-    FichaAcoes.conviteSimkl(this, acoes)
+    FichaAcoes.conviteSimkl(this, acoes, "s|" + s.chave)
     val acaoSinopse = sinopse?.let { txt ->
         FichaAcoes.acao(this, getString(R.string.series_sinopse_mais), marca = "sinopse") { FichaAcoes.mostrarSinopse(this, Vod.nomeLimpo(s.nome), txt) }
             .also { FichaAcoes.adicionar(acoes, it); it.visibility = if (verEpisodios) View.VISIBLE else View.GONE }
@@ -168,7 +168,7 @@ internal fun SeriesActivity.desenharFicha(focarEpisodio: Int? = null) {
     val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPaddingRelative(if (acoes.childCount > 0) dp(36) else 0, 0, 0, 0) }
     val topo = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
     val texto = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-    texto.addView(TextView(this).apply { text = Vod.nomeTela(s.nome, s.ano); textSize = Estilo.Leitura.TITULO; typeface = fonteMedia; setTextColor(papel); maxLines = if (verEpisodios) 1 else 2; ellipsize = TextUtils.TruncateAt.END })
+    texto.addView(TextView(this).apply { text = Vod.nomeTela(Idioma.semMarca(s.nome), s.ano); textSize = Estilo.Leitura.TITULO; typeface = fonteMedia; setTextColor(papel); maxLines = if (verEpisodios) 1 else 2; ellipsize = TextUtils.TruncateAt.END })
     val dados = listOfNotNull(s.ano?.toString(), f?.temporadas?.size?.takeIf { it > 0 }?.let { resources.getQuantityString(R.plurals.series_temporadas, it, it) },
         (ext?.let { InfoExterna.notasDe(it).media } ?: notaRapida[s.chave] ?: s.nota)?.let { "★ %.1f".format(Locale.getDefault(), it) },   // a mesma da grade (21/11)
         // Gêneros do TMDB primeiro: vêm no idioma da TV; os do servidor vinham em inglês ("Action & Adventure", Sala 16/11).

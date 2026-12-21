@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ajustes que eram só do painel e agora também se fazem na TV (14/12/2026). -->
+<resources>
+    <string name="tvc_casa_det">Adresse og token for din Home Assistant</string>
+    <string name="tvc_endereco_dica">Adresse (f.eks. 192.168.1.10:8123)</string>
+    <string name="tvc_token_dica">Langvarig tilgangstoken</string>
+    <string name="tvc_token_manter">Token (tom beholder den lagrede)</string>
+    <string name="tvc_salvo">Lagret</string>
+    <string name="tvc_time_titulo">Mitt lag og påminnelser</string>
+    <string name="tvc_time_dica">Ord skilt med komma</string>
+    <string name="tvc_roteador_titulo">UniFi-ruter</string>
+    <string name="tvc_roteador_det">Adresse, API-nøkkel og sertifikat for UniFi-ruteren din</string>
+    <string name="tvc_un_endereco">Ruterens adresse</string>
+    <string name="tvc_un_endereco_dica">Ruterens IP, f.eks. 192.168.1.1</string>
+    <string name="tvc_un_endereco_err">Bruk ruterens IP på hjemmenettet, f.eks. 192.168.1.1</string>
+    <string name="tvc_un_chave">API-nøkkel</string>
+    <string name="tvc_un_chave_err">Dette ser ikke ut som en UniFi-API-nøkkel</string>
+    <string name="tvc_un_chave_vazia">API-nøkkel (tom sletter den lagrede)</string>
+    <string name="tvc_un_falta_endereco">Angi ruterens adresse først</string>
+    <string name="tvc_un_cert">Ruterens sertifikat</string>
+    <string name="tvc_un_cert_confirmar">Stole på dette sertifikatet?\n\nFingeravtrykk: %1$s\nUtstedt til: %2$s\nGyldig til: %3$s</string>
+    <string name="tvc_un_cert_falha">Fikk ikke kontakt med ruteren på %1$s</string>
+    <string name="tvc_un_confiar">Stol på</string>
+    <string name="tvc_un_ligado">Bruk ruteren</string>
+    <string name="tvc_un_aviso">Varsle om nye enheter</string>
+    <string name="tvc_nao_definido">Ikke angitt</string>
+    <string name="tvc_confirmado">Bekreftet</string>
+</resources>

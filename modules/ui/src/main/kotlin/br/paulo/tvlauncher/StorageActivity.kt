@@ -1,10 +1,11 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.backup.StorageFailure
+import br.paulo.tvlauncher.panel.DestinoPainel
 import br.paulo.tvlauncher.resources.R
 import android.app.Activity
 import android.os.Bundle
 import android.text.format.Formatter
-import android.view.KeyEvent
 import android.widget.LinearLayout
 import android.widget.TextView
 import br.paulo.tvlauncher.backup.StorageBackup
@@ -43,20 +44,33 @@ class StorageActivity : Activity() {
         val (raiz, col) = Estilo.telaLista(this, getString(R.string.st_titulo), getString(R.string.st_explica))
         coluna = col
         setContentView(raiz)
-        // "Carregando" com o foco enquanto lê o pendrive pelo shell (alguns segundos): na TV não existe tela sem foco,
-        // senão o controle "não anda" (a Sofy achou a tela sem foco de madrugada, #518).
+        // Na hora, o que se sabe sem o shell (memória da TV e o pen da última leitura); o "Carregando" fica com o foco
+        // enquanto o shell lê o resto: na TV não existe tela sem foco, senão o controle "não anda" (#518). Antes a tela
+        // ficava ~3 s só com "Carregando…" (Sala, 15/12/2026).
         linha(getString(R.string.pp_carregando)) {}.requestFocus()
-        recarregar()
+        recarregar(rapido = true)
     }
 
     private fun tam(b: Long) = Formatter.formatShortFileSize(this, b)
 
-    private fun recarregar() {
+    private fun recarregar(rapido: Boolean = false) {
         val app = applicationContext
         Fundo.rodar("Storage") {
+            // statfs + volumes do sistema (binder): fora da thread da tela, mas chega em milissegundos, bem antes do shell.
+            if (rapido) runCatching { StorageMode.rapido(app) }.getOrNull()?.let { r ->
+                runOnUiThread { if (!isDestroyed && estado == null) mostrarRapido(r) }
+            }
             val e = runCatching { StorageMode.ler(app) }.getOrNull()
             runOnUiThread { if (!isDestroyed) { estado = e; montar() } }
         }
+    }
+
+    /** Acima do "Carregando" (que segue com o foco): a memória da TV e o pen como estavam na última leitura. */
+    private fun mostrarRapido(r: StorageMode.Rapido) {
+        var i = 0
+        coluna.addView(Estilo.linhaTexto(this, getString(R.string.st_tv_livre, tam(r.livreTv), tam(r.totalTv))).apply { isFocusable = false },
+            i++, Estilo.lpLinha(this))
+        for ((tamanho, modo) in r.pens) coluna.addView(Estilo.secao(this, getString(R.string.st_pen, tam(tamanho), nomeModo(modo))), i++)
     }
 
     private fun linha(texto: String, ao: (() -> Unit)?): TextView {
@@ -85,6 +99,12 @@ class StorageActivity : Activity() {
     })
 
     private fun montar() {
+        montarConteudo()
+        // Também pelo celular (TV primeiro, celular dentro; Paulo 15/12/2026).
+        coluna.addView(AjustarNoCelular.linha(this, DestinoPainel.STORAGE, getString(R.string.st_titulo)), LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(16) })
+    }
+
+    private fun montarConteudo() {
         coluna.removeAllViews()
         val e = estado
         if (e == null) {
@@ -123,13 +143,15 @@ class StorageActivity : Activity() {
             if (primeira == null) primeira = l
             if (pen.modo != StorageModeRules.Modo.COMUM)
                 linha(getString(if (pen.adotadoUuid != null) R.string.st_voltar_comum else R.string.st_usar_comum)) { confirmarFormatar(pen, StorageModeRules.Modo.COMUM) }
-            val lm = linha(getString(R.string.st_usar_misto, misto)) { confirmarFormatar(pen, StorageModeRules.Modo.MISTO) }
-            lm.setOnKeyListener { v, code, ev ->
-                if (ev.action != KeyEvent.ACTION_DOWN) return@setOnKeyListener false
-                val passo = when (code) { KeyEvent.KEYCODE_DPAD_LEFT -> -25; KeyEvent.KEYCODE_DPAD_RIGHT -> 25; else -> return@setOnKeyListener false }
-                misto = (misto + passo).coerceIn(25, 75)
-                (v as TextView).text = getString(R.string.st_usar_misto, misto)
-                true
+            // Misto: OK abre a lista das 3 divisões (25/50/75% comum), com a atual marcada. Antes a divisão só mudava
+            // com ◀▶ na própria linha, sem nada na tela dizendo isso (regra: sem dicas de teclas), então ninguém achava.
+            linha(getString(R.string.st_usar_misto, misto)) {
+                val partes = listOf(25, 50, 75)
+                Estilo.lista(this, nomeModo(StorageModeRules.Modo.MISTO), partes.map { getString(R.string.st_usar_misto, it) },
+                    marcadas = listOf(partes.indexOf(misto).coerceAtLeast(0))) { i ->
+                    misto = partes[i]
+                    confirmarFormatar(pen, StorageModeRules.Modo.MISTO)
+                }
             }
             if (pen.modo != StorageModeRules.Modo.MEMORIA_TV)
                 linha(getString(R.string.st_usar_tv)) { confirmarFormatar(pen, StorageModeRules.Modo.MEMORIA_TV) }
@@ -145,19 +167,31 @@ class StorageActivity : Activity() {
 
     private fun mostrar(t: String) = AvisoTv.rapido(this, getString(R.string.st_titulo), t)
 
+    /** Motivo cru do backend -> frase clara. O cru só vai para o log (nunca para a tela). */
+    private fun textoDoMotivo(cru: String): String {
+        val tipo = StorageFailure.classificar(cru)
+        if (tipo == StorageFailure.Tipo.GENERICO) android.util.Log.w("Storage", "motivo sem categoria: $cru")
+        return getString(when (tipo) {
+            StorageFailure.Tipo.SEM_SHELL -> R.string.st_sem_shell
+            StorageFailure.Tipo.SEM_PENDRIVE -> R.string.home_instalar_lugar_sem_pendrive
+            StorageFailure.Tipo.SEM_ESPACO -> R.string.st_f_sem_espaco
+            StorageFailure.Tipo.ILEGIVEL -> R.string.st_f_ilegivel
+            StorageFailure.Tipo.MEDIR -> R.string.st_f_medir
+            StorageFailure.Tipo.GENERICO -> R.string.st_f_generico
+        })
+    }
+
     private fun trabalhar(aviso: String, tarefa: () -> String?, aoTerminar: ((String?) -> Unit)? = null) {
         ocupado = true
         mostrar(aviso)
         Fundo.rodar("Storage") {
-            val motivo = runCatching { tarefa() }.getOrElse { ErroClaro.texto(this, it) }
+            // exceção já vira texto claro (ErroClaro); motivo devolvido pelo backend é cru e passa por StorageFailure
+            var excecao: String? = null
+            val motivo = runCatching { tarefa() }.getOrElse { excecao = ErroClaro.texto(this, it); "excecao" }
             runOnUiThread {
                 ocupado = false
                 if (isDestroyed) return@runOnUiThread
-                val legivel = when (motivo) {
-                    "shell" -> getString(R.string.st_sem_shell)
-                    "sem_adotado" -> getString(R.string.home_instalar_lugar_sem_pendrive)
-                    else -> motivo
-                }
+                val legivel = excecao ?: if (motivo == null) "" else textoDoMotivo(motivo)
                 mostrar(if (motivo == null) getString(R.string.st_pronto) else getString(R.string.st_falhou, legivel))
                 aoTerminar?.invoke(motivo)
                 recarregar()
@@ -175,7 +209,7 @@ class StorageActivity : Activity() {
                 ocupado = false
                 medindo -= disco
                 if (isDestroyed) return@runOnUiThread
-                if (v != null) velocidade[disco] = v else mostrar(getString(R.string.st_falhou, "dd"))
+                if (v != null) velocidade[disco] = v else mostrar(getString(R.string.st_falhou, textoDoMotivo(StorageFailure.MEDIR)))
                 montar()
                 if (v != null) depois?.invoke()
             }

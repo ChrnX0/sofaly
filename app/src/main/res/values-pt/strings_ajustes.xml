@@ -6,9 +6,9 @@
     <!-- Ideia 43: QR que abre a página certa do painel web -->
     <string name="qrd_fotos">Fotos do protetor pelo celular</string>
     <string name="qrd_fotos_det">Mostra um código: o celular abre o painel já na página das fotos</string>
+    <string name="cfg_no_celular_det">Mostra um código: o celular abre o painel já nesta tela</string>
     <string name="qrd_mural">Mural da família pelo celular</string>
     <string name="qrd_mural_det">Lista de compras e recados fixos</string>
-    <string name="qrd_cenas">Cenas pelo celular</string>
     <string name="qrd_cenas_det">Criar e testar cenas no painel web</string>
     <string name="qrd_casa">Home Assistant pelo celular</string>
     <string name="qrd_casa_det">Endereço e token do seu Home Assistant, no painel web</string>
@@ -37,7 +37,7 @@
     <string name="cfg2_aba_avancado">Avançado</string>
     <string name="cfg2_aba_avancado_det">Rede, ferramentas, apps de fábrica, permissões e shell. Raramente precisa.</string>
     <string name="cfg2_sec_visitas">Visitas</string>
-    <string name="cfg2_sec_celular">Pelo celular</string>
+    <string name="cfg_no_celular">Ajustar no celular</string>
     <string name="cfg2_sec_ferramentas">Ferramentas</string>
     <string name="cfg2_sec_ocultos_sistema">Apps do sistema escondidos pela Sofaly</string>
     <string name="cfg2_apps_visita_det">Escolha quais apps somem enquanto o modo visita está ligado</string>
@@ -99,7 +99,7 @@
     <string name="vq_texto">Leia com o celular para guardar ou mandar para quem tem a Sofaly.</string>
     <string name="vq_fechar">Fechar</string>
     <string name="pl_titulo">Planos</string>
-    <string name="pl_texto">Tudo é grátis por enquanto.</string>
+    <string name="pl_texto">O que é grátis continua grátis.</string>
     <string name="pl_basico">Básico</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
@@ -116,6 +116,4 @@
     <string name="cfg_sec_tema">Tema e fundo</string>
     <string name="cfg_sec_leitura">Leitura</string>
     <string name="cfg_sec_inicio">Tela inicial</string>
-    <string name="cl_calibrar">Calibração da imagem</string>
-    <string name="cl_calibrar_det">Padrões de teste: cinza, quase preto e quase branco, bordas, cores e linhas</string>
 </resources>

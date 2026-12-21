@@ -2,7 +2,7 @@
 <!-- Delegar escopos do Device Owner (Play completa, 07/12/2026): DelegacaoDono. -->
 <resources>
     <string name="dd_titulo">Device Owner-bevoegdheden delegeren aan een app</string>
-    <string name="dd_titulo_det">Geeft een app naar keuze app-beheerbevoegdheden van de Device Owner, via de eigen delegatie van Android. Vraagt om de pincode.</string>
+    <string name="dd_titulo_det">Geeft een app van jouw keuze een deel van de eigenaarsrechten van deze tv om apps te beheren, zoals Android zelf toestaat. Vraagt om de pincode.</string>
     <string name="dd_sub">Tik op een app om bevoegdheden te delegeren of in te trekken.</string>
     <string name="dd_delegado">gedelegeerd</string>
     <string name="dd_livre">niet gedelegeerd</string>

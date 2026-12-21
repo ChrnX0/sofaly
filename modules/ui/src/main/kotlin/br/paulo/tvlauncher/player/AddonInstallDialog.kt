@@ -29,7 +29,7 @@ object AddonInstallDialog {
 
     /** [aoMudar] roda na thread da tela quando um addon entrou (para a tela atualizar a contagem/lista). */
     fun mostrar(tela: Activity, aoMudar: () -> Unit) {
-        fun dp(v: Int) = (v * tela.resources.displayMetrics.density).toInt()
+        fun dp(v: Int) = Estilo.dp(tela, v)
         val corpo = LinearLayout(tela).apply {
             orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER_HORIZONTAL
             setPaddingRelative(dp(24), dp(8), dp(24), 0)
@@ -40,7 +40,7 @@ object AddonInstallDialog {
         // Endereço do painel: null quando o painel está desligado ou sem rede; aí só sobra digitar.
         HomeLan.panelUrl()?.let { end ->
             val qr = runCatching { QrCodigo.bitmap(end + "#addons", dp(200)) }.getOrNull()
-            if (qr != null) corpo.addView(ImageView(tela).apply { setImageBitmap(qr) },
+            if (qr != null) corpo.addView(ImageView(tela).apply { setImageBitmap(qr); importantForAccessibility = android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO },
                 LinearLayout.LayoutParams(dp(200), dp(200)).apply { topMargin = dp(12) })
             corpo.addView(Estilo.texto(tela, Estilo.Papel.LEGENDA, tela.getString(R.string.ad_add_qr, end.removePrefix("http://").trimEnd('/'))).apply {
                 textSize = Estilo.Leitura.ITEM_DETALHE; gravity = Gravity.CENTER

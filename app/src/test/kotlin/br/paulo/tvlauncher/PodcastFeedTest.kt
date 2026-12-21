@@ -276,9 +276,43 @@ class PodcastFeedTest {
         assertEquals("ab", PodcastFeed.limpar("a&#xD800;b", 100))
     }
 
+    @Test
+    fun limparDecodificaNomesHtmlComuns() {
+        // Descrição em CDATA vem de HTML: &rsquo; &hellip; &eacute; apareciam literais na tela
+        assertEquals("It\u2019s\u2026 caf\u00E9 a\u00E7\u00E3o", PodcastFeed.limpar("It&rsquo;s&hellip; caf&eacute; a&ccedil;&atilde;o", 100))
+        assertEquals("\u00C9 \u00D4", PodcastFeed.limpar("&Eacute; &Ocirc;", 100))
+        // nome desconhecido fica como veio; "&amp;rsquo;" é o texto literal "&rsquo;"
+        assertEquals("a &foo; b", PodcastFeed.limpar("a &foo; b", 100))
+        assertEquals("&rsquo;", PodcastFeed.limpar("&amp;rsquo;", 100))
+    }
+
     @Test fun assuntosDoCanal() {
         val f = PodcastFeed.ler(parser(feed))
         // Do canal, na ordem do feed, com o subassunto junto; os do episódio não entram.
         assertEquals(listOf("News", "Daily News", "Society & Culture"), f!!.categorias)
+    }
+
+    @Test fun entradaReadUmByteRecusaEntidadeNaHora() {
+        val en = PodcastFeed.Entrada("<!ENTITY".byteInputStream(), 1000)
+        repeat(7) { en.read() }
+        assertTrue(runCatching { en.read() }.isFailure)
+        assertTrue(en.recusou)
+    }
+
+    @Test fun episodioVideoIgnoraFragmentoENaoConfundeHost() {
+        fun ep(u: String) = PodcastFeed.Episodio("g", "t", "", 0L, 0, u, "", 0L, "", false, 0, 0, emptyList(), "")
+        assertTrue(ep("https://ex.com/ep.mp4#t=10").video)
+        assertFalse(ep("https://site.mp4").video)
+    }
+
+    @Test fun paraOpmlRemoveControlesInvalidosEmXml10() {
+        val opml = PodcastFeed.paraOpml(listOf(PodcastFeed.ItemOpml("https://a.b/f.xml", "Café\u0000\u0007Novo")), "Lista\u000B")
+        val lidos = PodcastFeed.lerOpml(parser(opml))
+        assertEquals(listOf("CaféNovo"), lidos.map { it.titulo })
+    }
+
+    @Test fun limparComLimiteZeroOuUmNaoLanca() {
+        assertEquals("", PodcastFeed.limpar("abc", 0))
+        assertEquals("a", PodcastFeed.limpar("abc", 1))
     }
 }

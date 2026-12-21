@@ -143,7 +143,16 @@ for (const l of LINGUAS) {
           '<p style="width:90px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">texto plantado bem comprido para passar da caixa</p>' +
           '<div style="width:90px;height:18px;overflow:hidden">outro texto plantado que quebra em varias linhas e perde as de baixo</div>');
       });
+      // Perguntas abertas (Sofy, 09/12/2026): o que está dentro de um <details> fechado é invisível para a guarda; o leitor de tela lê tudo.
+      await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
       const r = await page.evaluate(medir, { letra: LETRA, ingles, lingua: l, igual: IGUAL_DE_VERDADE });
+      // Estrutura da página para quem navega por títulos e regiões: um título principal, uma região principal, títulos sem pular nível.
+      const estr = await page.evaluate(() => {
+        const niveis = [...document.querySelectorAll('h1, h2, h3, h4, h5, h6')].filter((h) => h.getBoundingClientRect().width > 0 || h.closest('details')).map((h) => +h.tagName[1]);
+        const pulos = []; for (let i = 1; i < niveis.length; i++) if (niveis[i] - niveis[i - 1] > 1) pulos.push(`h${niveis[i - 1]}→h${niveis[i]}`);
+        // O bloco da outra língua da política (<div lang="pt-BR">) tem o seu próprio título: conta à parte.
+        return { h1: [...document.querySelectorAll('h1')].filter((h) => h.closest('[lang]') === document.documentElement).length, principal: document.querySelectorAll('main, [role=main]').length, titulo: document.title.trim(), pulos: [...new Set(pulos)] };
+      });
       conferidas++;
       const onde = `${url}/${v.nome}`;
       const leitor = await page.evaluate(auditarLeitor);
@@ -156,6 +165,10 @@ for (const l of LINGUAS) {
       if (r.cortados.length) falhas.push(`${onde}: texto cortado: ${[...new Set(r.cortados)].slice(0, 4).join(' | ')}`);
       if (r.sobra.length) falhas.push(`${onde}: ficou em inglês: ${[...new Set(r.sobra)].slice(0, 3).join(' | ')}`);
       if (!r.lang) falhas.push(`${onde}: sem lang`);
+      if (estr.h1 !== 1) falhas.push(`${onde}: ${estr.h1} títulos principais (h1), deve ser 1`);
+      if (estr.principal !== 1) falhas.push(`${onde}: ${estr.principal} regiões principais (main), deve ser 1`);
+      if (!estr.titulo) falhas.push(`${onde}: sem <title>`);
+      if (estr.pulos.length) falhas.push(`${onde}: títulos pulam nível: ${estr.pulos.slice(0, 3).join(', ')}`);
       if ((l === 'ar') !== (r.dir === 'rtl')) falhas.push(`${onde}: dir="${r.dir}"`);
       for (const e of erros) {
         if (/SyntaxError|ReferenceError/.test(e.name + e.message)) falhas.push(`${onde}: erro de script: ${e.name}: ${e.message}`);

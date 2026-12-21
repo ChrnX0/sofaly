@@ -16,7 +16,7 @@ object AppFailureReason {
         text.startsWith("app não encontrado") -> Kind.NOT_FOUND
         "não pode ser" in text -> Kind.PROTECTED
         "Wi-Fi" in text -> Kind.WIFI
-        "shell próprio" in text -> Kind.NO_OWNER_NOR_SHELL
+        "acesso avançado" in text -> Kind.NO_OWNER_NOR_SHELL
         "Device Owner" in text -> Kind.NO_OWNER
         "não respondeu" in text -> Kind.NO_ANSWER
         else -> Kind.REFUSED

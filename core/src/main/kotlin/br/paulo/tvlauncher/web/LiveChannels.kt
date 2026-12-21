@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.web
 
+import br.paulo.tvlauncher.ClockAge
+
 /**
  * TV ao vivo oficial (02/12/2026): o catálogo e as regras puras da tela que toca a live que a PRÓPRIA emissora publica
  * no YouTube.
@@ -30,8 +32,10 @@ object LiveChannels {
 
     /** Só canais conferidos (02/12/2026) com live no ar naquele dia. TV Brasil, TV Senado, Canção Nova e RedeTV só tinham evento agendado: ficam de fora até terem live contínua. */
     val ALL = listOf(
-        Channel("sbt", "SBT", "UCR3TOnFWDeAlT-Ho6LueDmg", "sbt", country = "br", lang = "pt"),
-        Channel("record-news", "Record News", "UCuiLR4p6wQ3xLEm15pEn1Xw", "recordnews", country = "br", lang = "pt"),
+        // SBT e Record News passaram a recusar o player embutido (erro 150 nas duas, Sala, 10/12/2026): direto no app. O mesmo sinal
+        // (curl em embed/live_stream) apontou Euronews English, ABC News Live, WION e RTVE Noticias.
+        Channel("sbt", "SBT", "UCR3TOnFWDeAlT-Ho6LueDmg", "sbt", embeds = false, country = "br", lang = "pt"),
+        Channel("record-news", "Record News", "UCuiLR4p6wQ3xLEm15pEn1Xw", "recordnews", embeds = false, country = "br", lang = "pt"),
         Channel("cnn-brasil", "CNN Brasil", "UCvdwhh_fDyWccR42-rReZLw", "CNNbrasil", embeds = false, country = "br", lang = "pt"),
         Channel("sbt-news", "SBT News", "UC376n347Ob5Lwzq2WGzF1AA", "SBTNews", embeds = false, country = "br", lang = "pt"),
         Channel("jovem-pan-news", "Jovem Pan News", "UCP391YRAjSOdM_bwievgaZA", "jovempannews", embeds = false, country = "br", lang = "pt"),
@@ -40,7 +44,7 @@ object LiveChannels {
         // Internacionais (em inglês), conferidos no ar em 02/12/2026 pela página /live de cada canal.
         Channel("al-jazeera", "Al Jazeera English", "UCNye-wNBqNL5ZzHSJj3l8Bg", "aljazeeraenglish", country = "qa", lang = "en"),
         Channel("france-24", "France 24 English", "UCCCPCZNChQdGa9EkATeye4g", "france24", country = "fr", lang = "en"),
-        Channel("euronews", "Euronews English", "UCSrZ3UV4jOidv8ppoVuvW9Q", "euronews", country = null, lang = "en"),
+        Channel("euronews", "Euronews English", "UCSrZ3UV4jOidv8ppoVuvW9Q", "euronews", embeds = false, country = null, lang = "en"),
         // Mais países (02/12/2026): a página /live de cada um mostrou, no próprio player, o nome do canal, "assistindo agora" e o mesmo
         // channelId daqui. São emissoras públicas ou jornalísticas que publicam o sinal delas no YouTube; se o dono bloquear o player
         // embutido, a tela cai no app do YouTube sozinha.
@@ -56,14 +60,14 @@ object LiveChannels {
         Channel("euronews-it", "Euronews Italiano", "UC1mX9vuLOYf8fhaXS_KcDRg", "euronewsit", country = null, lang = "it"),
         Channel("euronews-fr", "Euronews Français", "UCW2QcKZiU8aUGg4yxCIditg", "euronewsfr", country = null, lang = "fr"),
         Channel("euronews-de", "Euronews Deutsch", "UCACdxU3VrJIJc7ujxtHWs1w", "euronewsde", country = null, lang = "de"),
-        Channel("abc-news-live", "ABC News Live (EUA)", "UCBi2mrWuNuyYy4gbM6fU18Q", "ABCNews", country = "us", lang = "en"),
+        Channel("abc-news-live", "ABC News Live (EUA)", "UCBi2mrWuNuyYy4gbM6fU18Q", "ABCNews", embeds = false, country = "us", lang = "en"),
         // Mais quatro (02/12/2026, mesma prova): WION (Índia, privado), CBS News 24/7, NBC News NOW e Bloomberg Television (EUA). Fora de propósito:
         // canais controlados por governo sem independência editorial (TRT World, RT, CGTN, Press TV), decisão do coordenador.
-        Channel("wion", "WION", "UC_gUM8rL-Lrg6O3adPW9K1g", "WION", country = "in", lang = "en"),
+        Channel("wion", "WION", "UC_gUM8rL-Lrg6O3adPW9K1g", "WION", embeds = false, country = "in", lang = "en"),
         Channel("cbs-news", "CBS News 24/7", "UC8p1vwvWtl6T73JiExfWs1g", "CBSNews", country = "us", lang = "en"),
         Channel("nbc-news-now", "NBC News NOW", "UCeY0bbntWzzVIaj2z3QigXg", "NBCNews", country = "us", lang = "en"),
         Channel("bloomberg", "Bloomberg Television", "UCIALMKvObZNtJ6AmdCLP7Lg", "markets", country = "us", lang = "en"),
-        Channel("rtve-noticias", "RTVE Noticias (Espanha)", "UC7QZIf0dta-XPXsp9Hv4dTw", "RTVEnoticias", country = "es", lang = "es"),
+        Channel("rtve-noticias", "RTVE Noticias (Espanha)", "UC7QZIf0dta-XPXsp9Hv4dTw", "RTVEnoticias", embeds = false, country = "es", lang = "es"),
         Channel("tv5monde", "TV5MONDE", "UCJsZHPR1jqKu-soDmKNMBFg", "tv5monde", country = "fr", lang = "fr"),
         Channel("africanews", "Africanews", "UC1_E8NeF5QHY2dtdLRBCCLA", "africanews", country = null, lang = "en"),
         Channel("nasa", "NASA", "UCLA_DiR1FfKNvjuUpBHmylQ", "nasa", embeds = false, country = "us", lang = "en"),
@@ -123,6 +127,25 @@ object LiveChannels {
     }
 
     fun fallsBack(code: Int): Boolean = code == 101 || code == 150 || code == 153
+
+    /**
+     * Recusa lembrada (10/12/2026). Porquê: a lista fixa de [Channel.embeds] envelhece (SBT e Record News passaram a dar
+     * 150), e cada OK num canal que recusa custava ~4 s de tela preta: o processo `:browser` nascendo, o WebView subindo
+     * e o YouTube respondendo "não pode embutir" ~2,4 s depois. Para quê: da 2ª vez em diante o canal abre direto no app
+     * do YouTube, da própria lista, sem nem subir o `:browser`. Como: a tela do player grava o instante da recusa
+     * ([refusalKey], prefs do player); a lista lê e decide com [opensEmbedded]. Só 101 e 150 (decisão do dono do canal);
+     * o 153 é defeito nosso (Referer) e não pode ficar escondido. Passados [REFUSAL_TTL_MS], tenta embutido de novo: o
+     * dono pode voltar a liberar.
+     */
+    fun ownerRefuses(code: Int): Boolean = code == 101 || code == 150
+
+    const val REFUSAL_TTL_MS = 7L * 24 * 60 * 60 * 1000
+
+    fun refusalKey(c: Channel): String = "live_recusa_${c.id}"
+
+    /** true = abre no player embutido; false = direto no app do YouTube. Relógio que voltou atrás conta como sem recusa. */
+    fun opensEmbedded(c: Channel, refusedAt: Long, now: Long): Boolean =
+        c.embeds && !(refusedAt > 0 && ClockAge.of(refusedAt, now) < REFUSAL_TTL_MS)
 
     /**
      * A página que a tela carrega com `loadDataWithBaseURL(ORIGIN, html, ...)`. Preta, o player ocupa tudo e NADA fica por

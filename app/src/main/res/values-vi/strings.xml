@@ -7,7 +7,7 @@
     <string name="cfg_vpn_desconectada">đã ngắt kết nối</string>
     <string name="cfg_titulo">Cài đặt</string>
     <string name="cfg_diag">Chẩn đoán TV</string>
-    <string name="cfg_diag_det">Internet, DNS, VPN và lý do một ứng dụng dừng — tất cả cùng lúc</string>
+    <string name="cfg_diag_det">Internet, VPN và lý do một ứng dụng dừng — tất cả cùng lúc</string>
     <string name="cfg_tema_det">Chuyển sang giao diện tiếp theo</string>
     <string name="cfg_nunca">Không bao giờ</string>
     <string name="cfg_min">%1$d phút</string>
@@ -23,28 +23,28 @@
     <string name="cfg_instalando">đang tải và kiểm tra…</string>
     <string name="cfg_sec_rede">Mạng</string>
     <string name="cfg_dns">DNS riêng tư</string>
-    <string name="cfg_dns_caiu">" · %1$s không phản hồi, đã chuyển về tự động"</string>
+    <string name="cfg_dns_reserva">" · %1$s không phản hồi. Đang dùng: %2$s, cho đến khi nó trở lại"</string>
     <string name="cfg_velocidade">Kiểm tra tốc độ internet</string>
     <string name="cfg_velocidade_det">Tải 25 MB và đo</string>
     <string name="cfg_testando">Đang kiểm tra…</string>
     <string name="cfg_nao_mudou_do">không thay đổi được (Device Owner không hoạt động?)</string>
     <string name="cfg_sec_ligado">Những gì đang bật — %1$s</string>
     <string name="cfg_ligado">bật</string>
-    <string name="cfg_so_pc">" · chỉ với máy tính (adb)"</string>
+    <string name="cfg_so_pc">" · chỉ với máy tính"</string>
     <string name="cfg_perm_fixas">Đã cấp quyền cố định</string>
-    <string name="cfg_shell_estado">Shell riêng</string>
-    <string name="cfg_shell_pareado">đã ghép nối: launcher tự kết nối lại qua Gỡ lỗi không dây</string>
+    <string name="cfg_shell_estado">Quyền truy cập nâng cao</string>
+    <string name="cfg_shell_pareado">đã ghép nối: Sofaly tự kết nối lại qua Gỡ lỗi không dây</string>
     <string name="cfg_shell_nunca">chưa ghép nối: dùng \"Ghép nối không cần PC\" bên dưới</string>
-    <string name="cfg_sec_shizuku">Shell của launcher (ADB qua Wi-Fi)</string>
+    <string name="cfg_sec_shizuku">Quyền truy cập nâng cao của Sofaly (ADB qua Wi-Fi)</string>
     <string name="cfg_parear">Ghép nối không cần PC</string>
-    <string name="cfg_parear_det">Mở màn hình ghép nối của Android với bàn phím số của launcher ở trên</string>
-    <string name="cfg_acess_off">dịch vụ hỗ trợ tiếp cận của launcher đang tắt</string>
+    <string name="cfg_parear_det">Mở màn hình ghép nối của Android với bàn phím số của Sofaly ở trên</string>
+    <string name="cfg_acess_off">dịch vụ hỗ trợ tiếp cận của Sofaly đang tắt</string>
     <string name="cfg_versao">Phiên bản Sofaly</string>
     <string name="cfg_desconhecida">không rõ</string>
     <string name="cfg_depuracao">Gỡ lỗi không dây</string>
-    <string name="cfg_depuracao_on">được launcher giữ bật</string>
+    <string name="cfg_depuracao_on">được Sofaly giữ bật</string>
     <string name="cfg_depuracao_android">như Android để mặc định</string>
-    <string name="cfg_chave">Khóa shell riêng</string>
+    <string name="cfg_chave">Khóa quyền truy cập nâng cao</string>
     <string name="cfg_calculando">đang tính…</string>
     <string name="cfg_erro">lỗi: %1$s</string>
     <string name="cfg_licencas">Giấy phép và ghi công</string>
@@ -62,7 +62,7 @@
     <string name="rec_sobre">Hiển thị trên ứng dụng khác</string>
     <string name="rec_sobre_sem">thiếu nó: ghi chú và ghép nối không cần PC không hiện trên ứng dụng</string>
     <string name="rec_seguras">Cài đặt bảo mật</string>
-    <string name="rec_seguras_sem">thiếu nó: không đổi được DNS và không tự khởi động lại dịch vụ phím và gỡ lỗi không dây (chỉ với PC hoặc shell của launcher)</string>
+    <string name="rec_seguras_sem">nếu thiếu: không đổi được máy chủ internet và dịch vụ phím cùng gỡ lỗi không dây không tự bật lại (chỉ dùng được với máy tính hoặc quyền truy cập nâng cao của Sofaly)</string>
     <string name="rec_teclas">Dịch vụ phím</string>
     <string name="rec_teclas_sem">thiếu nó: HOME có thể mở launcher của Google và phím Netflix/YouTube không được gán lại</string>
     <string name="rec_tudo">không thiếu gì</string>
@@ -71,7 +71,7 @@
     <string name="bv_titulo">Chào mừng</string>
     <string name="bv_texto">Màn hình chính, đồng hồ, thời tiết, báo thức và trình bảo vệ màn hình đã hoạt động. Bật phần còn lại ở đây nếu muốn (%1$s).</string>
     <string name="bv_comecar">Bắt đầu</string>
-    <string name="bv_comecar_det">Đi đến màn hình chính</string>
+    <string name="bv_comecar_det">Phần còn lại nằm trong Cài đặt</string>
     <string name="bv_perm">Bật lịch, vị trí và tài khoản</string>
     <string name="bv_perm_det">Sự kiện lịch, thời tiết thành phố của bạn, chữ cái đầu tài khoản trên hồ sơ</string>
     <string name="bv_teclas">Bật dịch vụ phím</string>
@@ -290,7 +290,7 @@
     <string name="som_rampa2">Tăng dần trong 2 phút</string>
     <!-- Velocidade.kt -->
     <string name="vel_resultado">Internet: %1$.0f Mbps (đã tải %2$.0f MB trong %3$.1f giây)</string>
-    <string name="vel_falhou">Kiểm tra thất bại (không có internet hoặc máy chủ lỗi)</string>
+    <string name="vel_falhou">Bài kiểm tra tốc độ chưa hoàn tất. Hãy kiểm tra internet và thử lại.</string>
     <!-- Rede.kt -->
     <!-- EscolherAppActivity.kt -->
     <string name="esc_atual">"  ·  hiện tại"</string>
@@ -301,20 +301,20 @@
     <string name="fd_por">mặt trời lặn %1$s</string>
     <!-- DnsActivity.kt -->
     <string name="dns_auto">Tự động</string>
-    <string name="dns_auto_det">Dùng DNS của router và mã hóa khi được hỗ trợ (mặc định của Android)</string>
+    <string name="dns_auto_det">Dùng máy chủ của bộ định tuyến và bảo vệ kết nối khi nó cho phép (mặc định của Android)</string>
     <string name="dns_desl">Tắt</string>
-    <string name="dns_desl_det">DNS thường, không mã hóa</string>
+    <string name="dns_desl_det">Máy chủ thường, không bảo vệ</string>
     <string name="dns_publicos">Máy chủ công cộng</string>
     <string name="dns_meus">Máy chủ của tôi</string>
     <string name="dns_adicionar">+  Thêm máy chủ</string>
-    <string name="dns_adicionar_det">Địa chỉ DNS-over-TLS, ví dụ dns.example.com</string>
-    <string name="dns_sem_permissao">"Không có quyền đổi DNS. Trên máy tính: "</string>
+    <string name="dns_adicionar_det">Địa chỉ của một máy chủ được bảo vệ, như dns.vidu.com</string>
+    <string name="dns_sem_permissao">Không có quyền đổi máy chủ internet. Bảng điều khiển web chưa cấp được quyền này: hãy bật quyền truy cập nâng cao của Sofaly trong Cài đặt › Hệ thống › Nâng cao.</string>
     <string name="dns_troque_antes">hãy đổi máy chủ trước khi xóa máy chủ này</string>
     <string name="dns_remover_q">Xóa %1$s?</string>
     <string name="dns_remover">Xóa</string>
     <string name="dns_nome_opc">Tên (không bắt buộc)</string>
     <string name="dns_endereco_ex">Địa chỉ, ví dụ dns.example.com</string>
-    <string name="dns_adicionar_tit">Thêm máy chủ DNS</string>
+    <string name="dns_adicionar_tit">Thêm máy chủ internet</string>
     <string name="dns_salvar_usar">Lưu và dùng</string>
     <string name="dns_invalido">Địa chỉ không hợp lệ. Hãy dùng tên như dns.example.com (Android không nhận địa chỉ IP).</string>
     <string name="dns_em_uso">Đang dùng: %1$s</string>
@@ -345,26 +345,26 @@
     <string name="diag_sem_cripto">mã hóa KHÔNG hoạt động</string>
     <string name="diag_resolve">phân giải được tên (%1$d ms)</string>
     <string name="diag_nao_resolve">KHÔNG phân giải được tên</string>
-    <string name="diag_caiu">%1$s đã lỗi trước đó và tôi đã chuyển về tự động</string>
+    <string name="diag_reserva">%1$s bị lỗi. Đang dùng: %2$s, cho đến khi nó trở lại</string>
     <string name="diag_nenhum_app">không có ứng dụng</string>
     <string name="diag_vpn_nada">không có VPN được ghim hoặc bật</string>
     <string name="diag_vpn_desc">%1$s được ghim nhưng ĐÃ NGẮT KẾT NỐI (internet vẫn chạy không qua VPN)</string>
     <string name="diag_vpn_nao_validada">%1$s đã kết nối, nhưng Android chưa xác thực đường hầm</string>
     <string name="diag_vpn_ok">%1$s đã kết nối và đang hoạt động</string>
-    <string name="diag_sofaly_ok">api.sofaly.tv đang phản hồi: thời tiết, podcast, chép lời và phần còn lại hoạt động</string>
-    <string name="diag_sofaly_sem">api.sofaly.tv không phản hồi. Mọi thứ trong nhà vẫn chạy; thời tiết, tìm podcast và plugin tạm chờ</string>
-    <string name="diag_sofaly_desligado">api.sofaly.tv đang tạm dừng để bảo trì. Mọi thứ trong nhà vẫn chạy</string>
-    <string name="diag_sofaly_falta">api.sofaly.tv có phản hồi nhưng phần này đang lỗi: %1$s</string>
+    <string name="diag_sofaly_ok">Sofaly online đang phản hồi: thời tiết, podcast, chép lời và phần còn lại hoạt động</string>
+    <string name="diag_sofaly_sem">Sofaly online không phản hồi. Mọi thứ trong nhà vẫn chạy; thời tiết, tìm podcast và plugin tạm chờ</string>
+    <string name="diag_sofaly_desligado">Sofaly online đang tạm dừng để bảo trì. Mọi thứ trong nhà vẫn chạy</string>
+    <string name="diag_sofaly_falta">Sofaly online có phản hồi nhưng phần này đang lỗi: %1$s</string>
     <string name="diag_sofaly_clima">thời tiết</string>
     <string name="diag_sofaly_podcasts">tìm podcast</string>
     <string name="diag_sofaly_ia">chép lời và tóm tắt</string>
     <string name="diag_sofaly_comunidade">giúp nhà khác</string>
     <string name="diag_sofaly_celular">điện thoại ngoài nhà</string>
     <string name="diag_r_sem_wifi">TV không có Wi-Fi</string>
-    <string name="diag_r_dns_fora">DNS không phản hồi: có vẻ mất internet</string>
+    <string name="diag_r_dns_fora">tra cứu địa chỉ không phản hồi: internet có vẻ bị mất</string>
     <string name="diag_r_net_fora">internet không thông (router hoặc nhà mạng)</string>
-    <string name="diag_r_dns">DNS không phân giải được tên: ứng dụng không tìm thấy máy chủ của chúng</string>
-    <string name="diag_r_net">DNS hoạt động, nhưng internet không phản hồi</string>
+    <string name="diag_r_dns">tra cứu địa chỉ thất bại: ứng dụng không tìm thấy máy chủ của mình</string>
+    <string name="diag_r_net">tra cứu địa chỉ hoạt động, nhưng internet không phản hồi</string>
     <string name="diag_r_vpn">mạng ổn; chỉ VPN bị ngắt (ứng dụng vẫn chạy không cần nó)</string>
     <string name="diag_r_atencao">mạng đang hoạt động, có vài điểm cần chú ý bên dưới</string>
     <string name="diag_r_ok">mạng ổn. Nếu một ứng dụng dừng, xem chuyện gì đã xảy ra bên dưới</string>
@@ -392,7 +392,7 @@
     <string name="diag_apps">Ứng dụng (7 ngày qua)</string>
     <string name="diag_lendo">Đang đọc lịch sử ứng dụng</string>
     <string name="diag_sem_perm">Không có quyền đọc lỗi của ứng dụng khác</string>
-    <string name="diag_sem_perm_det">Launcher tự cấp quyền READ_LOGS và DUMP qua shell riêng; hãy đợi vài phút hoặc khởi động lại TV</string>
+    <string name="diag_sem_perm_det">Sofaly tự cấp cho mình quyền đọc nhật ký của TV qua quyền truy cập nâng cao; chờ vài phút hoặc khởi động lại TV</string>
     <string name="diag_nada">không có ghi nhận nào</string>
     <string name="diag_erros">Lỗi của Sofaly (do chính Sofaly ghi)</string>
     <string name="diag_sem_erros">Không có lỗi nào được ghi</string>
@@ -405,22 +405,23 @@
     <string name="atu_nunca">chưa kiểm tra</string>
     <string name="atu_android9">cần Android 9 trở lên</string>
     <string name="atu_ocupado">đang kiểm tra</string>
-    <string name="atu_erro">lỗi: %1$s %2$s</string>
+    <string name="atu_erro">Không kiểm tra được bản cập nhật: %1$s</string>
     <string name="atu_em_dia">đã mới nhất (đã cài %1$d, mới nhất %2$d)</string>
     <string name="atu_sem_tag">Bản Release mới nhất không có phiên bản trong tag</string>
-    <string name="atu_sem_apk">Release %1$d không có APK hoặc SHA-256</string>
+    <string name="atu_sem_apk">Release %1$d không có tệp ứng dụng hoặc mã xác minh</string>
     <string name="atu_sha">Release %1$d: SHA-256 không khớp, không cài</string>
-    <string name="atu_ilegivel">Release %1$d: APK không đọc được</string>
+    <string name="atu_ilegivel">Release %1$d: không đọc được tệp ứng dụng</string>
     <string name="atu_pacote">Release %1$d: gói khác (%2$s)</string>
-    <string name="atu_versao">Release %1$d: phiên bản APK (%2$d) không khớp với tag</string>
+    <string name="atu_versao">Release %1$d: phiên bản tệp (%2$d) không khớp với thẻ</string>
     <string name="atu_chave">GitHub có phiên bản %1$d, nhưng được ký bằng khóa khác mà TV này không chấp nhận: TV này được cập nhật từ PC</string>
-    <string name="atu_migracao_disponivel">phiên bản %1$d: sẵn sàng chuyển TV này sang ứng dụng mới (tv.sofaly.launcher)</string>
+    <string name="atu_migracao_disponivel">phiên bản %1$d: sẵn sàng chuyển TV này sang ứng dụng mới</string>
     <string name="atu_migracao_instalando">đang cài ứng dụng mới (%1$d); sau đó nó sẽ tiếp quản TV này với mọi cài đặt</string>
     <string name="atu_disponivel">phiên bản %1$d sẵn sàng để cài (đã cài %2$d)</string>
     <string name="atu_trocou">phiên bản đã thay đổi từ lần kiểm tra trước</string>
     <string name="atu_instalando">đang cài %1$d (đã cài %2$d)</string>
     <string name="atu_ok">đã cập nhật</string>
-    <string name="atu_falhou">cài đặt thất bại (%1$d): %2$s</string>
+    <string name="atu_falhou">Bản cập nhật chưa được cài (mã %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">Phiên bản %2$s cài đặt thất bại %1$d lần, nên Sofaly sẽ chờ bản mới hơn.</string>
     <string name="atu_ruim">phiên bản %1$d bị lỗi trên TV này ngay sau khi cài: sẽ không cài lại</string>
     <string name="atu_segurada">phiên bản %1$d đang bị giữ lại (lỗi trên TV khác): chờ bản tiếp theo</string>
     <string name="atu_sem_espaco">không đủ dung lượng để cài %1$d: cần trống %2$s, hiện có %3$s</string>
@@ -700,6 +701,8 @@
     <string name="idioma_original">Bản gốc có phụ đề</string>
     <string name="idioma_dublado">Lồng tiếng</string>
     <string name="idioma_legendado">Phụ đề</string>
+    <string name="player_canal_favorito">yêu thích</string>
+    <string name="filmes_na_lista">trong danh sách xem của bạn</string>
     <string name="idioma_dublado_curto">Lồng tiếng</string>
     <string name="idioma_versao_legendada">Bản phụ đề</string>
     <string name="idioma_versao_dublada">Bản lồng tiếng</string>
@@ -710,7 +713,7 @@
     <string name="legenda_acertada">Phụ đề đã khớp với lời thoại · %1$s</string>
     <string name="legenda_pronta">Phụ đề đã sẵn sàng</string>
     <string name="legenda_nenhuma">Không có phụ đề theo ngôn ngữ của TV cho video này</string>
-    <string name="legenda_erro">Không tìm được phụ đề</string>
+    <string name="legenda_erro">Không tìm được phụ đề. Hãy kiểm tra internet và thử lại.</string>
     <string name="legenda_invalida">Tệp đã tải không phải phụ đề</string>
     <string name="legenda_sem_conta">Thêm khóa OpenSubtitles của bạn trong Cài đặt › TV và phim › Phim và phim bộ</string>
     <string name="legenda_escolher">Phụ đề cho \"%1$s\"</string>
@@ -810,12 +813,12 @@
     <string name="home_instalado_externo">%1$s hiện đã ở bộ nhớ ngoài.</string>
     <string name="home_instalado_dispositivo">%1$s đã quay lại thiết bị này.</string>
     <string name="home_instalar_lugar_falhou">Không chuyển được %1$s: %2$s</string>
-    <string name="home_instalar_lugar_sem_shell">shell riêng của TV chưa hoạt động</string>
+    <string name="home_instalar_lugar_sem_shell">quyền truy cập nâng cao của TV chưa bật</string>
     <string name="home_instalar_lugar_sem_pendrive">không có ổ USB nào được thiết lập làm bộ nhớ TV</string>
     <string name="st_titulo">Ổ USB và bộ nhớ</string>
     <string name="st_explica">Chọn cách TV dùng ổ USB. Thiếu dung lượng? Nó có thể làm bộ nhớ TV cho các ứng dụng nặng.</string>
     <string name="st_linha_det">Dùng ổ USB làm bộ nhớ TV</string>
-    <string name="st_sem_shell">Cần shell riêng của TV (Cài đặt › Hệ thống › Nâng cao).</string>
+    <string name="st_sem_shell">Cần quyền truy cập nâng cao của TV (Cài đặt › Hệ thống › Nâng cao).</string>
     <string name="st_sem_pen">Chưa cắm ổ USB.</string>
     <string name="st_tv_livre">Bộ nhớ TV: trống %1$s trên %2$s</string>
     <string name="st_pen">Ổ USB · %1$s · %2$s</string>
@@ -849,6 +852,10 @@
     <string name="st_formatando">Đang định dạng… có thể mất vài phút.</string>
     <string name="st_pronto">Xong.</string>
     <string name="st_falhou">Không thành công: %1$s</string>
+    <string name="st_f_sem_espaco">không đủ dung lượng trống</string>
+    <string name="st_f_ilegivel">không đọc được một số thư mục</string>
+    <string name="st_f_medir">không đo được tốc độ</string>
+    <string name="st_f_generico">lỗi không mong muốn (chi tiết trong nhật ký)</string>
     <string name="st_depois">Bây giờ hãy chọn ứng dụng nào chuyển sang ổ USB.</string>
     <string name="st_pin">PIN bảng điều khiển để thay đổi ổ USB</string>
     <string name="st_copiar_titulo">Sao chép dữ liệu trên ổ trước? (%1$s)</string>
@@ -894,9 +901,9 @@
     <string name="ief_roteador_travado" formatted="true">TV đã vào Wi-Fi, nhưng cả router lẫn internet đều không phản hồi%1$s: router có thể bị treo. Tắt rồi bật lại router thường sẽ khắc phục.</string>
     <string name="ief_sem_internet" formatted="true">Wi-Fi ổn, nhưng internet không thông%1$s; có thể do nhà mạng hoặc router%2$s</string>
     <string name="ief_vpn_culpada" formatted="true">" (VPN đang bật cũng có thể là nguyên nhân)."</string>
-    <string name="ief_dns" formatted="true">Internet hoạt động, nhưng DNS%1$s không phản hồi%2$s: ứng dụng không tìm thấy máy chủ. Chuyển DNS sang Tự động sẽ khắc phục.</string>
+    <string name="ief_dns" formatted="true">Internet hoạt động, nhưng tra cứu địa chỉ%1$s không phản hồi%2$s: ứng dụng không tìm thấy máy chủ của mình. Đổi máy chủ internet sang Tự động sẽ khắc phục.</string>
     <string name="ief_entre_parenteses" formatted="true">" (%1$s)"</string>
-    <string name="ief_bloqueio" formatted="true">Internet và DNS đều phản hồi, nhưng trang kiểm tra của Google %1$s: có gì đó trên đường đi (VPN, chặn DNS hoặc mạng yêu cầu đăng nhập) đang chặn nó.</string>
+    <string name="ief_bloqueio" formatted="true">Internet và tra cứu địa chỉ đều phản hồi, nhưng trang kiểm tra của Google %1$s: có thứ gì trên đường truyền (VPN, chặn địa chỉ hoặc mạng yêu cầu đăng nhập) đang chặn nó.</string>
     <string name="ief_nao_abriu" formatted="true">không mở được</string>
     <string name="ief_codigo_diferente" formatted="true">phản hồi khác thường (mã %1$d)</string>
     <string name="ief_vpn_desligada" formatted="true">Internet ổn; chỉ có VPN đang tắt (ứng dụng vẫn chạy không cần nó).%1$s</string>
@@ -906,11 +913,11 @@
     <string name="ief_lenta_roteador_igual" formatted="true">, và router cũng thấy như vậy: do nhà mạng</string>
     <string name="ief_lenta_http" formatted="true">trang kiểm tra mất %1$.1f giây để mở</string>
     <string name="ief_queda_recente" formatted="true">Internet hiện đã ổn; %1$s.</string>
-    <string name="ief_tudo_ok" formatted="true">Mọi thứ đều tốt: Wi-Fi, internet và DNS đều phản hồi.%1$s%2$s</string>
+    <string name="ief_tudo_ok" formatted="true">Mọi thứ ổn: Wi-Fi, internet và tra cứu địa chỉ đều phản hồi.%1$s%2$s</string>
     <string name="ief_sem_quedas_24h" formatted="true">" Không bị mất kết nối trong 24 giờ qua."</string>
     <string name="ief_sem_quedas_parcial" formatted="true">" Không ghi nhận mất kết nối (TV chỉ đo một phần của 24 giờ qua)."</string>
     <string name="ief_roteador_avisa" formatted="true">" (Router báo lỗi internet, nhưng TV vẫn duyệt web bình thường.)"</string>
-    <string name="ief_caiu_dns" formatted="true">DNS bị lỗi</string>
+    <string name="ief_caiu_dns" formatted="true">tra cứu địa chỉ thất bại</string>
     <string name="ief_caiu_internet" formatted="true">internet bị mất</string>
     <string name="ief_queda_sem_medir" formatted="true">%1$s %2$s (sau đó TV ngừng đo; không biết khi nào có lại)</string>
     <string name="ief_quedas_n" formatted="true">; %1$d lần mất kết nối trong 24 giờ</string>
@@ -930,8 +937,8 @@
     <string name="ief_s_wifi_desconectado" formatted="true">Wi-Fi: đã ngắt kết nối</string>
     <string name="ief_s_wifi_dbm" formatted="true">Wi-Fi: %1$d dBm</string>
     <string name="ief_s_rede_conectada" formatted="true">mạng: đã kết nối</string>
-    <string name="ief_s_internet" formatted="true">internet không qua DNS: %1$s</string>
-    <string name="ief_s_dns" formatted="true">DNS không bộ nhớ đệm: %1$s%2$s</string>
+    <string name="ief_s_internet" formatted="true">internet không có tra cứu địa chỉ: %1$s</string>
+    <string name="ief_s_dns" formatted="true">tra cứu địa chỉ không có bộ nhớ đệm: %1$s%2$s</string>
     <string name="ief_s_ms" formatted="true">%1$d ms</string>
     <string name="ief_s_falhou" formatted="true">thất bại</string>
     <string name="ief_s_pagina" formatted="true">trang kiểm tra: %1$s</string>

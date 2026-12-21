@@ -238,13 +238,13 @@ object PainelWeb {
                 s.bind(InetSocketAddress(InetAddress.getByAddress(byteArrayOf(0, 0, 0, 0)), Config.PAINEL_PORTA), 16)
             } catch (e: IOException) {
                 Log.w(TAG, "não consegui abrir a porta ${Config.PAINEL_PORTA}: $e")
-                try { s.close() } catch (_: IOException) {}
+                try { s.close() } catch (_: IOException) {}   // limpeza: se já estava fechado/solto, não muda nada
                 synchronized(this) { if (geracao == minha) iniciando = false }
                 return@Thread
             }
             synchronized(this) {
                 // Desligaram (ou religaram) enquanto abria? Então esta porta não vale mais: fecha já.
-                if (geracao != minha || !iniciando) { try { s.close() } catch (_: IOException) {}; return@Thread }
+                if (geracao != minha || !iniciando) { try { s.close() } catch (_: IOException) {}; return@Thread }   // limpeza: se já estava fechado/solto, não muda nada
                 servidor = s
                 iniciando = false
             }
@@ -255,16 +255,16 @@ object PainelWeb {
             aceitar(s, https = false)
             // Saiu do laço: se não foi um parar() (a porta ainda é a atual), limpa para o próximo ajustar() religar.
             synchronized(this) { if (servidor === s) servidor = null }
-            try { s.close() } catch (_: IOException) {}
+            try { s.close() } catch (_: IOException) {}   // limpeza: se já estava fechado/solto, não muda nada
         }, "Painel-aceita").apply { priority = Thread.MIN_PRIORITY; isDaemon = true }.start()
     }
 
     @Synchronized private fun parar() {
         iniciando = false
         geracao++
-        try { servidor?.close() } catch (_: IOException) {}
+        try { servidor?.close() } catch (_: IOException) {}   // limpeza: se já estava fechado/solto, não muda nada
         servidor = null
-        try { servidorTls?.close() } catch (_: IOException) {}
+        try { servidorTls?.close() } catch (_: IOException) {}   // limpeza: se já estava fechado/solto, não muda nada
         servidorTls = null
         sessoes.encerrarTodas()
         PainelVizinhos.desligar()
@@ -291,7 +291,7 @@ object PainelWeb {
         }
     }
 
-    private fun fechar(c: Socket) = try { c.close() } catch (_: IOException) {}
+    private fun fechar(c: Socket) = try { c.close() } catch (_: IOException) {}   // limpeza: se já estava fechado/solto, não muda nada
 
     // ---------------------------------------------------------------- de onde vem a conexão
 
@@ -569,6 +569,11 @@ object PainelWeb {
         "/sofy.js" to ("sofy.js" to "text/javascript; charset=utf-8"),   // a Sofy desenhada em SVG (20/11/2026)
         "/ideias.js" to ("ideias.js" to "text/javascript; charset=utf-8"),   // ideias de 12/11/2026 (aba Extras)
         "/cuidar.js" to ("cuidar.js" to "text/javascript; charset=utf-8"),   // Cuidar de longe (ideias 77-79)
+        "/rotinas.js" to ("rotinas.js" to "text/javascript; charset=utf-8"),   // Rotinas (horário que liga/abre/desliga)
+        "/alarms.js" to ("alarms.js" to "text/javascript; charset=utf-8"),   // Despertador (alarmes completos do painel)
+        "/remote-keys.js" to ("remote-keys.js" to "text/javascript; charset=utf-8"),   // Botões do controle remoto (remapeamento completo)
+        "/connected-family.js" to ("connected-family.js" to "text/javascript; charset=utf-8"),   // Família conectada (link, vídeos e TVs da família)
+        "/app-choices.js" to ("app-choices.js" to "text/javascript; charset=utf-8"),   // Listas de apps da TV (ocultos, visita, Jogar, hóspede, delegar)
         "/sw.js" to ("sw.js" to "text/javascript; charset=utf-8"),   // avisos no celular (Web Push): o service worker
         // Fonte Manrope (a mesma da TV), só as letras latinas: 12 KB cada (visual de 13/11/2026).
         "/manrope-400.woff2" to ("manrope-400.woff2" to "font/woff2"),

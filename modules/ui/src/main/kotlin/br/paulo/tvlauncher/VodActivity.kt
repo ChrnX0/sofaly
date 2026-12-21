@@ -26,8 +26,6 @@ import br.paulo.tvlauncher.alarm.Cronometros
 import br.paulo.tvlauncher.input.AvancoSegurado
 import br.paulo.tvlauncher.input.EfeitosSom
 import br.paulo.tvlauncher.input.SpeechTap
-import br.paulo.tvlauncher.observer.MedidasTv
-import br.paulo.tvlauncher.observer.Placar
 import br.paulo.tvlauncher.player.AberturaProntaTv
 import br.paulo.tvlauncher.player.AberturaSerie
 import br.paulo.tvlauncher.player.AddonsProtocolo
@@ -36,7 +34,6 @@ import br.paulo.tvlauncher.player.Capitulos
 import br.paulo.tvlauncher.player.Conforto
 import br.paulo.tvlauncher.player.ConfortoRegras
 import br.paulo.tvlauncher.player.CortinaVideo
-import br.paulo.tvlauncher.player.EpisodeSegments
 import br.paulo.tvlauncher.player.Filme
 import br.paulo.tvlauncher.player.FimDoVideo
 import br.paulo.tvlauncher.player.VodSettings
@@ -73,18 +70,19 @@ import br.paulo.tvlauncher.player.VodLoadPolicy
 import br.paulo.tvlauncher.player.acharAoLado
 import br.paulo.tvlauncher.player.avisar
 import br.paulo.tvlauncher.player.buscaLegenda
+import br.paulo.tvlauncher.player.contagemDoProximo
 import br.paulo.tvlauncher.player.esconderPilula
+import br.paulo.tvlauncher.player.medirTrecho
+import br.paulo.tvlauncher.player.mostrarBarra
+import br.paulo.tvlauncher.player.posicionarLegenda
+import br.paulo.tvlauncher.player.vigiaDaAbertura
 import br.paulo.tvlauncher.player.item
-import br.paulo.tvlauncher.player.mostrarProximo
 import br.paulo.tvlauncher.player.pintarLegenda
-import br.paulo.tvlauncher.player.pintarProximo
 import br.paulo.tvlauncher.player.prepararProximo
 import br.paulo.tvlauncher.player.recarregarComLegenda
 import br.paulo.tvlauncher.player.rotuloAtraso
 import br.paulo.tvlauncher.player.salvar
-import br.paulo.tvlauncher.player.terminar
 import br.paulo.tvlauncher.player.vigiarAbertura
-import java.util.Locale
 import br.paulo.tvlauncher.player.JuntoNoPlayer
 import br.paulo.tvlauncher.player.atualizarBarra
 import br.paulo.tvlauncher.player.buscarAberturaPronta
@@ -126,11 +124,11 @@ class VodActivity : Activity() {
         const val EXTRA_TITULO = TvScreens.VOD_EXTRA_TITLE
         internal const val EXTRA_TIPO = TvScreens.VOD_EXTRA_TYPE
         internal const val EXTRA_URL = "url"
-        private const val EXTRA_CHAVE_POS = "chave_pos"     // addons: a posição guardada por esta chave, não pelo endereço
-        private const val EXTRA_CABECALHOS = "cabecalhos"   // addons: User-Agent/Referer que o addon pediu
+        internal const val EXTRA_CHAVE_POS = "chave_pos"     // addons: a posição guardada por esta chave, não pelo endereço
+        internal const val EXTRA_CABECALHOS = "cabecalhos"   // addons: User-Agent/Referer que o addon pediu
         internal const val EXTRA_ADDON_TIPO = "addon_tipo"  // addons: tipo e id do vídeo, para pedir legenda aos add-ons
         internal const val EXTRA_ADDON_ID = "addon_id"
-        private const val EXTRA_DE_ADDON = "de_addon"   // stream escolhido num add-on: o destino de redirect passa pelo filtro de URL
+        internal const val EXTRA_DE_ADDON = "de_addon"   // stream escolhido num add-on: o destino de redirect passa pelo filtro de URL
         // De quem é a escolha de áudio (Idioma): o filme, ou a SÉRIE inteira (o próximo episódio segue a mesma escolha).
         internal const val EXTRA_IDIOMA = "idioma"
         // O que procurar no OpenSubtitles (LegendaExterna): nome limpo, ano, e temporada/episódio nas séries.
@@ -156,14 +154,10 @@ class VodActivity : Activity() {
          * AAC estéreo; "Sem Deixar Vestígios LEG": inglês). O dublado e o legendado são arquivos diferentes. Com isto o ▼
          * do player oferece a outra versão e troca na hora, no mesmo ponto do filme.
          */
-        fun comOutraVersao(i: Intent, fonteId: String, id: String, extensao: String, titulo: String, versao: Idioma.Versao): Intent =
-            i.putExtra(EXTRA_ALT_FONTE, fonteId).putExtra(EXTRA_ALT_ID, id).putExtra(EXTRA_ALT_EXT, extensao)
-                .putExtra(EXTRA_ALT_TITULO, titulo).putExtra(EXTRA_ALT_VERSAO, versao.name)
+        fun comOutraVersao(i: Intent, fonteId: String, id: String, extensao: String, titulo: String, versao: Idioma.Versao): Intent = VodLaunch.comOutraVersao(i, fonteId, id, extensao, titulo, versao)
 
         /** Põe no Intent o que a busca de legenda precisa (sem nada, a busca usa o título da tela). */
-        fun comBusca(i: Intent, b: LegendaExterna.Busca?): Intent = if (b == null) i else i.putExtra(EXTRA_LEG_NOME, b.nome)
-            .putExtra(EXTRA_LEG_ANO, b.ano ?: 0).putExtra(EXTRA_LEG_TEMP, b.temporada ?: 0).putExtra(EXTRA_LEG_EP, b.episodio ?: 0).putExtra(EXTRA_TMDB, b.tmdb ?: 0)
-            .putExtra(EXTRA_LEG_VERSAO, b.versao.name)
+        fun comBusca(i: Intent, b: LegendaExterna.Busca?): Intent = VodLaunch.comBusca(i, b)
         const val TIPO_FILME = Vod.TYPE_MOVIE   // o valor mora no :media (Vod), para o catálogo da IA (:system) usar
         const val TIPO_EPISODIO = Vod.TYPE_EPISODE
         const val RESULTADO_TERMINOU = "terminou"
@@ -186,29 +180,18 @@ class VodActivity : Activity() {
         const val EXTRA_CORTINA_TITULO = "cortina_titulo"
 
         /** Põe a cortina de abertura no pedido (imagem pode faltar: aí só o título sobre o fundo). */
-        fun comCortina(i: Intent, imagem: String?, linha: String, titulo: String): Intent =
-            i.putExtra(EXTRA_CORTINA_IMAGEM, imagem).putExtra(EXTRA_CORTINA_LINHA, linha).putExtra(EXTRA_CORTINA_TITULO, titulo)
+        fun comCortina(i: Intent, imagem: String?, linha: String, titulo: String): Intent = VodLaunch.comCortina(i, imagem, linha, titulo)
         private const val SALVAR_MS = 15_000L
-        private const val ESCONDER_MS = 4_000L
+        internal const val ESCONDER_MS = 4_000L
 
         fun abrir(ctx: Context, tipo: String, fonteId: String, id: String, extensao: String, titulo: String, doComeco: Boolean = false,
-                  busca: LegendaExterna.Busca? = null, mexer: (Intent) -> Intent = { it }) {
-            ctx.startActivity(mexer(comBusca(intent(ctx, tipo, fonteId, id, extensao, titulo, doComeco), busca)))
-        }
+                  busca: LegendaExterna.Busca? = null, mexer: (Intent) -> Intent = { it }) = VodLaunch.abrir(ctx, tipo, fonteId, id, extensao, titulo, doComeco, busca, mexer)
 
         /** Mídia da rede (07/11/2026): toca um endereço da rede (http do DLNA, smb://, jellyfin://, plex://, webdav://; ver FontesMidia). */
-        fun abrirUrl(ctx: Context, url: String, titulo: String) {
-            ctx.startActivity(Intent(ctx, VodActivity::class.java)
-                .putExtra(EXTRA_TIPO, TIPO_FILME).putExtra(EXTRA_URL, url).putExtra(EXTRA_TITULO, titulo))
-        }
+        fun abrirUrl(ctx: Context, url: String, titulo: String) = VodLaunch.abrirUrl(ctx, url, titulo)
 
         /** Vídeo achado no navegador (01/12/2026): leva o Referer e o User-Agent da página, que muitos servidores exigem. */
-        fun abrirUrlComCabecalhos(ctx: Context, url: String, titulo: String, cabecalhos: Map<String, String>) {
-            val b = android.os.Bundle()
-            cabecalhos.filterKeys { AddonsProtocolo.cabecalhoPermitido(it) }.forEach { (k, v) -> b.putString(k, v) }
-            ctx.startActivity(Intent(ctx, VodActivity::class.java)
-                .putExtra(EXTRA_TIPO, TIPO_FILME).putExtra(EXTRA_URL, url).putExtra(EXTRA_TITULO, titulo).putExtra(EXTRA_CABECALHOS, b))
-        }
+        fun abrirUrlComCabecalhos(ctx: Context, url: String, titulo: String, cabecalhos: Map<String, String>) = VodLaunch.abrirUrlComCabecalhos(ctx, url, titulo, cabecalhos)
 
         /**
          * Fonte de um addon (16/11/2026, AddonsActivity): endereço http(s) direto, a posição guardada pelo id do vídeo no
@@ -216,52 +199,26 @@ class VodActivity : Activity() {
          * (só os de [AddonsProtocolo.cabecalhoPermitido]). Com resultado: o fim do episódio decide o próximo.
          */
         fun abrirAddon(act: Activity, codigo: Int, url: String, titulo: String, chavePos: String, episodio: Boolean,
-                       cabecalhos: Map<String, String>, addonTipo: String? = null, addonId: String? = null) {
-            val b = android.os.Bundle()
-            cabecalhos.filterKeys { AddonsProtocolo.cabecalhoPermitido(it) }.forEach { (k, v) -> b.putString(k, v) }
-            act.startActivityForResult(Intent(act, VodActivity::class.java)
-                .putExtra(EXTRA_TIPO, if (episodio) TIPO_EPISODIO else TIPO_FILME).putExtra(EXTRA_URL, url).putExtra(EXTRA_TITULO, titulo)
-                .putExtra(EXTRA_CHAVE_POS, chavePos).putExtra(EXTRA_CABECALHOS, b)
-                .putExtra(EXTRA_ADDON_TIPO, addonTipo).putExtra(EXTRA_ADDON_ID, addonId).putExtra(EXTRA_DE_ADDON, true), codigo)
-        }
+                       cabecalhos: Map<String, String>, addonTipo: String? = null, addonId: String? = null) = VodLaunch.abrirAddon(act, codigo, url, titulo, chavePos, episodio, cabecalhos, addonTipo, addonId)
 
         /** "Continuar de onde parou?" vindo de outra TV da casa (degrau 4): o mesmo endereço, a partir de [posMs]. */
-        fun abrirUrlEm(ctx: Context, url: String, titulo: String, posMs: Long) {
-            ctx.startActivity(Intent(ctx, VodActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                .putExtra(EXTRA_TIPO, TIPO_FILME).putExtra(EXTRA_URL, url).putExtra(EXTRA_TITULO, titulo).putExtra("inicio_ms", posMs))
-        }
+        fun abrirUrlEm(ctx: Context, url: String, titulo: String, posMs: Long) = VodLaunch.abrirUrlEm(ctx, url, titulo, posMs)
 
         /** Endereço da rede com resultado (ideia 29: a pasta do "Na rede" emenda o próximo arquivo). */
-        fun abrirUrlComResultado(act: Activity, codigo: Int, url: String, titulo: String) {
-            act.startActivityForResult(Intent(act, VodActivity::class.java)
-                .putExtra(EXTRA_TIPO, TIPO_FILME).putExtra(EXTRA_URL, url).putExtra(EXTRA_TITULO, titulo), codigo)
-        }
+        fun abrirUrlComResultado(act: Activity, codigo: Int, url: String, titulo: String) = VodLaunch.abrirUrlComResultado(act, codigo, url, titulo)
 
         /** Para quem quer saber se o vídeo foi até o fim (séries: próximo episódio). */
         fun abrirComResultado(act: Activity, codigo: Int, tipo: String, fonteId: String, id: String, extensao: String, titulo: String,
                               doComeco: Boolean = false, chaveIdioma: String = "", busca: LegendaExterna.Busca? = null,
-                              extra: (Intent) -> Intent = { it }) {
-            act.startActivityForResult(extra(comBusca(intent(act, tipo, fonteId, id, extensao, titulo, doComeco).putExtra(EXTRA_IDIOMA, chaveIdioma), busca)), codigo)
-        }
+                              extra: (Intent) -> Intent = { it }) = VodLaunch.abrirComResultado(act, codigo, tipo, fonteId, id, extensao, titulo, doComeco, chaveIdioma, busca, extra)
 
-        /** Um construtor só para o pedido do título (TvScreens.vodIntent): o VodTv, no :system, abre pelo mesmo. */
-        private fun intent(ctx: Context, tipo: String, fonteId: String, id: String, extensao: String, titulo: String, doComeco: Boolean) =
-            TvScreens.vodIntent(ctx, tipo, fonteId, id, extensao, titulo, doComeco)
 
         /**
          * Trailer no app do YouTube (11/11/2026; 18/11/2026: TrailerTv). Aceita qualquer forma de link do YouTube
          * (TrailerLink.codigo). Antes de abrir, avisa o processo principal (VigiaTrailer): VOLTAR ou o fim do trailer
          * fecham o YouTube e devolvem esta ficha. Sem o app do YouTube para TV, o Android escolhe quem abre o link.
          */
-        fun abrirTrailer(ctx: Context, link: String) {
-            val codigo = TrailerLink.codigo(link) ?: return
-            val i = Intent(Intent.ACTION_VIEW, android.net.Uri.parse(TrailerLink.link(codigo))).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            val noApp = Intent(i).setPackage(TrailerLink.YOUTUBE_TV)
-            val temApp = runCatching { ctx.packageManager.getPackageInfo(TrailerLink.YOUTUBE_TV, 0) }.isSuccess
-            if (temApp) TrailerReceiver.avisar(ctx, (ctx as? Activity)?.javaClass?.name)
-            runCatching { ctx.startActivity(if (temApp) noApp else i) }.recoverCatching { ctx.startActivity(i) }
-                .onFailure { android.widget.Toast.makeText(ctx, R.string.trailer_sem_app, android.widget.Toast.LENGTH_SHORT).show() }
-        }
+        fun abrirTrailer(ctx: Context, link: String) = VodLaunch.abrirTrailer(ctx, link)
 
         /** Chave da posição salva (a mesma que Filme.chave / Episodio.chave usam). */
         fun chave(tipo: String, fonteId: String, id: String) = if (tipo == TIPO_EPISODIO) "$fonteId:e$id" else "$fonteId:f$id"
@@ -301,6 +258,8 @@ class VodActivity : Activity() {
         override fun run() { vigiarLegenda(); tela.postDelayed(this, 5_000) }
     }
     internal lateinit var legenda: TextView
+    /** lateinit só se confere dentro da classe; as extensões (VodPlayback.kt) perguntam aqui. */
+    internal val legendaPronta: Boolean get() = ::legenda.isInitialized
     internal lateinit var legendaImg: LegendaImagem.Vista   // PGS, VobSub, DVB e ASS (libass): legenda que chega como imagem
     // Jellyfin, Emby ou Plex: a quem contar onde parou (é assim que o "Continuar assistindo" deles anda).
     internal var relato: FontesMidia.Relato? = null
@@ -316,7 +275,12 @@ class VodActivity : Activity() {
     internal var tentativas = 0
     // O vídeo já tocou (1º STATE_READY): daí em diante um 404 é de um pedaço do HLS e merece as tentativas
     // (PlaybackFailure, VodLoadPolicy, que lê isto na thread de carga do Media3).
-    @Volatile internal var jaTocou = false
+    // Fica num AtomicBoolean à parte (15/12/2026, TelasComDadosSoltaTest): a VodLoadPolicy vai para o Loader do Media3,
+    // cujo ReleaseTask sobrevive à tela até a leitura de rede expirar; um lambda lendo o campo da tela prendia a VodActivity.
+    internal val tocouSinal = java.util.concurrent.atomic.AtomicBoolean(false)
+    internal var jaTocou: Boolean
+        get() = tocouSinal.get()
+        set(v) = tocouSinal.set(v)
     // Pendrive, pasta da rede, FTP, WebDAV (PlaybackFailure.localSource): a caixa de falha não fala de provedor nem de conta.
     internal var fonteLocal = false
     internal var tamLegendaSp = FimDoVideo.LEGENDA_PADRAO   // ideia 21
@@ -340,7 +304,7 @@ class VodActivity : Activity() {
     internal var perdidos = 0
     // Medidas do player (proposta C, item 14): primeiro quadro, travadas e quadros perdidos (Cronometros.SessaoVod).
     internal val medida = Cronometros.SessaoVod()
-    private var perdidosMedidos = 0
+    internal var perdidosMedidos = 0
     // Ideia 24: abertura marcada na série (AberturaSerie) e a pílula "Pular abertura · OK".
     internal var serie = false              // episódio aberto pela tela de séries (com a chave da série)
     /** Elevação 6.4: o que a pessoa escolheu para esta série (legenda, velocidade, atraso da legenda). */
@@ -492,6 +456,7 @@ class VodActivity : Activity() {
         junto?.desligar()
         pararTraducao.set(true); tela.removeCallbacksAndMessages(null)
         sonda?.fechar(); sonda = null
+        JanelaTv.fecharDe(this)   // ficha, legendas ou pergunta ainda abertas não seguram esta tela fechada
         super.onDestroy()
     }
 
@@ -511,7 +476,8 @@ class VodActivity : Activity() {
         val dados = PlayerEngine.data(this, headers = cabecalhos,
             destinoAceito = if (intent.getBooleanExtra(EXTRA_DE_ADDON, false)) AddonsProtocolo::urlDeMidiaPermitida else null)
         // 404/410 antes de tocar, 401 e 512 não são pedidos de novo pelo Media3 (VodLoadPolicy): a caixa vem na hora.
-        val fontes = FontesPlayer.fabrica(dados).setLoadErrorHandlingPolicy(VodLoadPolicy { jaTocou })
+        val sinal = tocouSinal   // só o sinal vai para o Media3, nunca a tela (ver tocouSinal)
+        val fontes = FontesPlayer.fabrica(dados).setLoadErrorHandlingPolicy(VodLoadPolicy { sinal.get() })
         val sel = SegundaLegenda.Seletor(this, segunda).also { seletor = it }
         val saida2 = androidx.media3.exoplayer.text.TextOutput { cg -> mostrarSegunda(cg) }
         val p = PlayerEngine.build(this, EfeitosSom.fabrica(this, assAjustes, segunda to saida2)) {
@@ -637,43 +603,11 @@ class VodActivity : Activity() {
 
     internal var junto: JuntoNoPlayer? = null
 
-    // ---------------------------------------------------------------- ideia 24: pular abertura
+    // ---------------------------------------------------------------- ideia 24: pular abertura (player/VodSkipAndSync.kt)
 
-    internal val vigiaAbertura: Runnable = object : Runnable {
-        override fun run() {
-            val p = player ?: return
-            val pos = p.currentPosition
-            val dur = p.duration.takeIf { it != C.TIME_UNSET } ?: 0L
-            val creditos = if (proximoContagem >= 0 && !desligarAoFim) EpisodeSegments.inicioCreditos(creditosBanco, capitulos, dur) else null
-            if (EpisodeSegments.mostrarProximo(creditos, pos, dur)) {
-                if (!proximoDispensado && !pilulaProximo) mostrarProximo()
-            } else {
-                if (pilulaProximo) esconderPilula()
-                proximoDispensado = false   // saiu dos créditos (voltou no filme): pode oferecer de novo
-                val m = if (serie || aberturaDoArquivo) EpisodeSegments.pularAgora(resumo, abertura, pos) else null
-                if (m == null) { avisouPulo = false; avisadoTrecho = -1L; if (pularPara >= 0) esconderPilula() }
-                else if (avisadoTrecho != m.fim) {
-                    // uma vez por trecho: some depois de 8 s e só volta quando entrar em outro trecho
-                    avisouPulo = true; avisadoTrecho = m.fim; pularPara = m.fim
-                    pilulaPular.text = getString(if (m === resumo) R.string.seg_pular_resumo else R.string.abertura_pular)
-                    pilulaPular.visibility = View.VISIBLE
-                    tela.removeCallbacks(esconderPilulaDepois); tela.postDelayed(esconderPilulaDepois, AberturaSerie.AVISO_MS)
-                }
-            }
-            tela.postDelayed(this, 500)
-        }
-    }
+    internal val vigiaAbertura: Runnable = vigiaDaAbertura()
 
-    internal val contaProximo: Runnable = object : Runnable {
-        override fun run() {
-            if (!pilulaProximo || proximoResta <= 0) return
-            if (player?.isPlaying != true) { tela.postDelayed(this, 1_000); return }   // pausado: a contagem espera
-            proximoResta--
-            if (proximoResta <= 0) { terminar(proximoJa = true); return }
-            pintarProximo()
-            tela.postDelayed(this, 1_000)
-        }
-    }
+    internal val contaProximo: Runnable = contagemDoProximo()
 
     internal val esconderPilulaDepois = Runnable { esconderPilula() }
 
@@ -698,49 +632,12 @@ class VodActivity : Activity() {
     internal var modoImagem = PlayerImagem.Modo.AJUSTAR
     internal var tamanhoVideo: androidx.media3.common.VideoSize? = null
 
-    // ---------------------------------------------------------------- barra de baixo
+    // ---------------------------------------------------------------- barra de baixo (funções em player/VodPlayback.kt)
 
     internal val esconderBarra = Runnable { if (player?.isPlaying == true) { barra.visibility = View.GONE; posicionarLegenda() } }
 
-    /**
-     * A legenda fica a 56 dp do fundo; a barra ocupa ~130 dp. Sem isto, com a barra na tela (pausa, ◀ ▶) a fala ficava
-     * por cima da barra (o comentário do onCreate prometia "acima da barra", mas nada a subia).
-     */
-    internal fun posicionarLegenda() {
-        if (!::legenda.isInitialized) return
-        if (barra.visibility != View.VISIBLE) { legenda.translationY = 0f; return }
-        barra.post {
-            if (barra.visibility != View.VISIBLE) return@post
-            // topo da barra (altura + margem de 26 dp) mais uma folga de 12 dp, menos onde a legenda já está (56 dp)
-            legenda.translationY = -(barra.height + dp(26) + dp(12) - dp(56)).coerceAtLeast(0).toFloat()
-        }
-    }
     internal val tique: Runnable = object : Runnable {
         override fun run() { atualizarBarra(); if (barra.visibility == View.VISIBLE) tela.postDelayed(this, 1_000) }
-    }
-
-    internal fun mostrarBarra(fixa: Boolean = false) {
-        barra.visibility = View.VISIBLE
-        posicionarLegenda()
-        atualizarBarra()
-        tela.removeCallbacks(tique); tela.postDelayed(tique, 1_000)
-        tela.removeCallbacks(esconderBarra)
-        if (!fixa) tela.postDelayed(esconderBarra, ESCONDER_MS)
-    }
-
-    /** Fecha o trecho medido (a tela saiu da frente ou o vídeo acabou) e grava as taxas, se tocou o bastante. */
-    private fun medirTrecho() {
-        val r = medida.fechar(android.os.SystemClock.elapsedRealtime(), perdidos - perdidosMedidos)
-        perdidosMedidos = perdidos
-        r ?: return
-        MedidasTv.anotar(this, Placar.Chave.VOD_TRAVADAS, r.travadasPorHora)
-        MedidasTv.anotar(this, Placar.Chave.VOD_PERDIDOS, r.perdidosPorMin)
-    }
-
-    internal fun relogio(ms: Long): String {
-        val s = (ms / 1000).coerceAtLeast(0)
-        return if (s >= 3600) String.format(Locale.ROOT, "%d:%02d:%02d", s / 3600, s / 60 % 60, s % 60)
-        else String.format(Locale.ROOT, "%d:%02d", s / 60, s % 60)
     }
 
     // ---------------------------------------------------------------- o vídeo não abre (caça 02/12/2026)
@@ -749,6 +646,7 @@ class VodActivity : Activity() {
 
     // Com a cortina na frente o aviso vai para dentro dela, embaixo do título (no meio da tela ficava por cima dele).
     internal fun mostrarAviso(t: String) {
+        br.paulo.tvlauncher.player.LiveAnnounce.say(aviso, t)
         cortina?.let { CortinaVideo.aviso(it, t); aviso.visibility = View.GONE; return }
         aviso.text = t; aviso.visibility = View.VISIBLE
     }
@@ -759,5 +657,5 @@ class VodActivity : Activity() {
         cornerRadius = dp(raio).toFloat(); setColor(0xD9121212.toInt())
     }
 
-    internal fun dp(v: Int) = (v * resources.displayMetrics.density + 0.5f).toInt()
+    internal fun dp(v: Int) = Estilo.dp(this, v)
 }

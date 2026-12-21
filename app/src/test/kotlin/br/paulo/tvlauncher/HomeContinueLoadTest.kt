@@ -28,7 +28,8 @@ class HomeContinueLoadTest {
     @Test fun aCargaRodaForaDaTela() {
         val continuar = CodeSource.file("HomeContinueLoad.kt").readText()
         val corpo = continuar.substringAfter("internal fun MainActivity.preencherContinuar() {").substringBefore("\n}\n")
-        assertTrue("preencherContinuar lê na fila dos apps", corpo.trimStart().startsWith("filaApps.execute {"))
+        // Fila própria desde 11/12/2026: na fila dos apps esperava a lista inteira e atrasava o 1º rótulo da cruz no boot.
+        assertTrue("preencherContinuar lê na fila do Continuar", corpo.trimStart().startsWith("filaContinuar.execute {"))
         assertTrue("o desenho volta à thread da tela", "ui.post { if (!isDestroyed) desenharContinuar(" in corpo)
     }
 }

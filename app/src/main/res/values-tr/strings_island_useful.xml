@@ -10,4 +10,7 @@
     <string name="sh_em_min">%1$d dk sonra</string>
     <string name="sh_chuva_as">Yağmur %1$s civarı</string>
     <string name="sh_chuva_para">Yağmur %1$s civarı dinecek</string>
+    <string name="ilha_voltar_canal">%1$s kanalına dön</string>
+    <string name="ilha_voltar_canal_prog">%1$s kanalına dön · %2$s</string>
+    <string name="ilha_comeca">%1$d dk sonra başlıyor · %2$s · %3$s</string>
 </resources>

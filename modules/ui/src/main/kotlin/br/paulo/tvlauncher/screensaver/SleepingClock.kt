@@ -39,7 +39,7 @@ class SleepingClock(
     private val movimento: Boolean,
 ) {
     private val d = ctx.resources.displayMetrics.density
-    private fun dp(v: Int) = (v * d + 0.5f).toInt()
+    private fun dp(v: Int) = Estilo.dp(ctx, v)
     private val ui = Handler(Looper.getMainLooper())
     private val animados = mutableListOf<View>()
 
@@ -162,7 +162,7 @@ class SleepingClock(
             if (frases.size < 2) return
             iFrase = (iFrase + 1) % frases.size
             if (!movimento) t.text = frases[iFrase]
-            else t.animate().alpha(0f).setDuration(700).withEndAction { t.text = frases[iFrase]; t.animate().alpha(1f).setDuration(700).start() }.start()
+            else t.animate().alpha(0f).setDuration(700).withEndAction { t.text = FraseDoRelogio.em(frases, iFrase); t.animate().alpha(1f).setDuration(700).start() }.start()
             ui.postDelayed(this, TROCA_FRASE_MS)
         }
     }
@@ -316,4 +316,10 @@ object ReguaConta {
         }
         return saida
     }
+}
+
+/** Escolha da frase do relógio, pura para ser testada: a lista pode esvaziar entre o início e o fim do fade (700 ms). */
+object FraseDoRelogio {
+    /** A frase na posição [i]; lista vazia ou posição que já não existe dá texto vazio, nunca exceção. */
+    fun em(frases: List<String>, i: Int): String = frases.getOrNull(i) ?: ""
 }

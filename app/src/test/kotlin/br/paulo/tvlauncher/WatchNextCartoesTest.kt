@@ -60,7 +60,7 @@ class WatchNextCartoesTest {
     /** A HOME liga a lógica à cruz de Assistir: chave própria (desligada de fábrica), fora do modo infantil, e o OK abre o app do programa. */
     @Test fun aHomeLigaOCartaoAChaveDoParaVer() {
         val covers = CodeSource.file("HomeContinueLoad.kt").readText()
-        val refresh = CodeSource.file("HomeCrossRefresh.kt").readText()
+        val refresh = CodeSource.file("HomeCrossWorlds.kt").readText()   // os mundos saíram da atualizarCruz (14/12/2026)
         val bloco = covers.substringAfter("capasDaHome.outros = ").substringBefore("}.getOrNull() else null")
         assertTrue(bloco.contains("!continuarCruz.infantil"))
         assertTrue(bloco.contains("CruzOnda3.CHAVE_OUTROS"))

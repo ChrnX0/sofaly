@@ -41,10 +41,21 @@ export function cleanSegments(res) {
 
 /** Lê a resposta do modelo de texto: {"summary": "...", "ads": [[ini, fim]]}; o que vier fora disso é descartado. */
 export function parseSummary(raw) {
-  const t = typeof raw === 'string' ? raw : String(raw?.response ?? '');
-  const m = t.match(/\{[\s\S]*\}/);
+  // O Workers AI devolve `response` JÁ COMO OBJETO quando a saída do modelo é um JSON válido (doc "JSON Mode"); antes
+  // String(objeto) virava "[object Object]" e o resumo saía sempre vazio.
+  // Formato OpenAI (chat-completion): o texto está em choices[0].message.content; `response` é só um getter de
+  // compatibilidade que pode sumir. Lemos o formato oficial primeiro e caímos em `response` (formato antigo).
+  let r = raw;
+  if (raw && typeof raw === 'object') {
+    const c = raw.choices?.[0]?.message?.content;
+    r = c !== undefined && c !== null && c !== '' ? c : raw.response;
+  }
   let o = {};
-  try { o = m ? JSON.parse(m[0]) : {}; } catch { o = {}; }
+  if (r && typeof r === 'object') o = r;
+  else {
+    const m = String(r ?? '').match(/\{[\s\S]*\}/);
+    try { o = m ? JSON.parse(m[0]) : {}; } catch { o = {}; }
+  }
   const summary = String(o.summary ?? '').replace(/\s+/g, ' ').trim().slice(0, 1200);
   const ads = (Array.isArray(o.ads) ? o.ads : [])
     .map((a) => (Array.isArray(a) ? [Number(a[0]), Number(a[1])] : null))
@@ -67,12 +78,27 @@ export function summaryPrompt(title, text, lang) {
   ];
 }
 
+// Limite por minuto por IP da IA paga. Sem binding (teste, dev) deixa passar; se o limitador falhar, RECUSA (mesma regra do
+// limitador da WeatherAPI): deixar passar sem teto era gasto aberto no Workers AI. Registra o erro.
 async function allowed(limiter, key) {
   if (!limiter) return true;
-  try { return (await limiter.limit({ key })).success === true; } catch { return true; }
+  try { return (await limiter.limit({ key })).success === true; } catch (e) {
+    console.error('transcribe: limitador por IP fora do ar, pedido recusado:', String(e?.message ?? e));
+    return false;
+  }
 }
 
 const quotaError = (e) => /quota|limit|neuron|429|capacity/i.test(String(e?.message ?? e));
+
+// AI Gateway da Cloudflare (opcional). Porquê: o Workers AI direto não mostra quantos pedidos, quanto custo nem quanto
+// cache. Para quê: o gateway dá painel de uso, limite e cache sem mudar o resultado. Como: o Paulo cria o gateway no painel
+// e coloca o id em AI_GATEWAY_ID (fora de [vars], como DISABLED). Ausente = chamada direta, igual a antes.
+// ATENÇÃO: o gateway guarda prompt e resposta (aqui: áudio e texto de podcast) enquanto "Logging" estiver ligado nele;
+// desligar o log de conteúdo no painel do gateway antes de pôr o id.
+export function gatewayOptions(env) {
+  const id = String(env?.AI_GATEWAY_ID ?? '').trim();
+  return id ? { gateway: { id } } : undefined;
+}
 
 export async function handleTranscribe(kind, req, url, env, { ip, take = async () => true }) {
   if (!env.AI) return reply({ error: 'unavailable' }, 503);
@@ -88,7 +114,7 @@ export async function handleTranscribe(kind, req, url, env, { ip, take = async (
     if (!looksBase64(audio)) return reply({ error: 'bad audio' }, 400);
     if (!(await take(kind))) return reply({ error: 'quota' }, 429);
     try {
-      const res = await env.AI.run(WHISPER, { audio, task: 'transcribe', vad_filter: true, ...(lang ? { language: lang } : {}) });
+      const res = await env.AI.run(WHISPER, { audio, task: 'transcribe', vad_filter: true, ...(lang ? { language: lang } : {}) }, gatewayOptions(env));
       return reply({ segments: cleanSegments(res) });
     } catch (e) {
       return quotaError(e) ? reply({ error: 'quota' }, 429) : reply({ error: 'failed' }, 502);
@@ -105,8 +131,11 @@ export async function handleTranscribe(kind, req, url, env, { ip, take = async (
   if (text.length < 200) return reply({ error: 'too short' }, 400);
   if (!(await take(kind))) return reply({ error: 'quota' }, 429);
   try {
-    const res = await env.AI.run(LLM, { messages: summaryPrompt(String(body.title ?? '').slice(0, 200), text, lang || 'en'), max_tokens: 500 });
-    return reply(parseSummary(res));
+    const res = await env.AI.run(LLM, { messages: summaryPrompt(String(body.title ?? '').slice(0, 200), text, lang || 'en'), max_tokens: 500 }, gatewayOptions(env));
+    const out = parseSummary(res);
+    // Diagnóstico (Observability): forma real da resposta da IA; sem texto de podcast nem do resumo, só tipos e tamanhos.
+    console.log(JSON.stringify({ ev: 'summary_ai', rawType: typeof res, responseType: res?.response === null ? 'null' : typeof res?.response, keys: res && typeof res === 'object' ? Object.keys(res).slice(0, 8) : [], emptySummary: !out.summary }));
+    return reply(out);
   } catch (e) {
     return quotaError(e) ? reply({ error: 'quota' }, 429) : reply({ error: 'failed' }, 502);
   }

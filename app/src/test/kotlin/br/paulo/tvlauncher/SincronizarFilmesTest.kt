@@ -11,6 +11,21 @@ import br.paulo.tvlauncher.player.SincronizarFilmes.Item
 import br.paulo.tvlauncher.player.SincronizarFilmes.Tipo
 import br.paulo.tvlauncher.player.SincronizarFilmes.Titulo
 import br.paulo.tvlauncher.player.Vod
+import br.paulo.tvlauncher.player.assumeDono
+import br.paulo.tvlauncher.player.baseAposEnvio
+import br.paulo.tvlauncher.player.cruzar
+import br.paulo.tvlauncher.player.decidirFim
+import br.paulo.tvlauncher.player.deveSincronizar
+import br.paulo.tvlauncher.player.donoCerto
+import br.paulo.tvlauncher.player.donoDepoisDeApagar
+import br.paulo.tvlauncher.player.idsPorNome
+import br.paulo.tvlauncher.player.mesclarInteresses
+import br.paulo.tvlauncher.player.pausaVale
+import br.paulo.tvlauncher.player.podeEnviar
+import br.paulo.tvlauncher.player.posicaoDaPausa
+import br.paulo.tvlauncher.player.progresso
+import br.paulo.tvlauncher.player.vistosParaEnviar
+import br.paulo.tvlauncher.player.vistosParaTrazer
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -361,4 +376,47 @@ class SincronizarFilmesTest {
         assertEquals(11121, k["S1396"])   // a biblioteca da pessoa vale mais que o guardado
         assertEquals(1727566, k[InfoExterna.chaveTmdb(872585, false)])
     }
+
+    @Test fun simklLerIdsAceitaSimklIdEFallbackDeIdsNoItem() {
+        val ids = SincronizarFilmes.simklLerIds("""{
+            "movies":[{"movie":{"ids":{"simkl_id":101}}},{"movie":{},"ids":{"simkl":202}}],
+            "shows":[{"show":{"ids":{"simkl_id":303}}}],
+            "anime":[{"ids":{"simkl_id":404}}]
+        }""")
+        assertEquals(setOf(101, 202, 303, 404), ids)
+    }
+
+    @Test fun mdblistLerItensAparaEspacosNoImdbId() {
+        val itens = SincronizarFilmes.mdblistLerItens("""{"movies":[{"rank":1,"title":"Filme","imdb_id":" tt0111161 ","release_year":1994}],"shows":[]}""")
+        assertEquals(1, itens.size)
+        assertEquals("tt0111161", itens.single().ids.imdb)
+    }
+
+    @Test fun leitoresDeCacheLocalNaoTransformamJsonNullEmTextoNull() {
+        val listas = SincronizarFilmes.listasDeJson(org.json.JSONArray("""[{"s":"trakt","id":"1","n":null,"t":3,"d":null}]"""))
+        assertEquals("", listas.single().nome)
+        assertEquals("", listas.single().dono)
+
+        val itens = SincronizarFilmes.itensDeJson(org.json.JSONArray("""[{"f":true,"ids":{"tmdb":5},"n":null}]"""))
+        assertEquals("", itens.single().titulo)
+
+        val bib = SincronizarFilmes.simklBibliotecaDeJson(org.json.JSONArray("""[{"t":"F","ids":{"simkl":7},"n":null,"s":null,"q":0}]"""))
+        val ent = bib["s7"]!!
+        assertEquals("", ent.item.titulo)
+        assertEquals("", ent.status)
+    }
+
+    @Test fun traktLerItensIgnoraTemporadaEEpisodioMesmoComShow() {
+        val json = """[
+            {"type":"season","season":{"number":1},"show":{"title":"Série Temporada","year":2022,"ids":{"tmdb":501}}},
+            {"type":"episode","episode":{"season":1,"number":2},"show":{"title":"Série Episódio","year":2023,"ids":{"tmdb":502}}},
+            {"type":"list","movie":{"title":"Lista","year":2020,"ids":{"tmdb":503}}},
+            {"movie":{"title":"Sem Tipo Filme","year":2021,"ids":{"tmdb":504}}},
+            {"type":"movie","movie":{"title":"Com Tipo Filme","year":2024,"ids":{"tmdb":505}}},
+            {"type":"show","show":{"title":"Com Tipo Série","year":2025,"ids":{"tmdb":506}}}
+        ]"""
+        val itens = SincronizarFilmes.traktLerItens(json)!!
+        assertEquals(listOf("Sem Tipo Filme", "Com Tipo Filme", "Com Tipo Série"), itens.map { it.titulo })
+    }
 }
+

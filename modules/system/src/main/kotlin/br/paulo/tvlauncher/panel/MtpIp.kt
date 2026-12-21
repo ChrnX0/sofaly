@@ -91,7 +91,7 @@ class MtpServico(
             val c = try { ss.accept() } catch (_: IOException) { break }
             val ip = c.inetAddress?.hostAddress ?: ""
             // Só esta thread soma (as de conexão só subtraem), então conferir e somar em seguida não passa do teto.
-            if (vivas.get() >= MAX_CONEXOES || (porIp[ip] ?: 0) >= MAX_POR_IP || !aceitaRede(c)) { try { c.close() } catch (_: IOException) {}; continue }
+            if (vivas.get() >= MAX_CONEXOES || (porIp[ip] ?: 0) >= MAX_POR_IP || !aceitaRede(c)) { try { c.close() } catch (_: IOException) {}; continue }   // limpeza: se já estava fechado/solto, não muda nada
             vivas.incrementAndGet()
             porIp.merge(ip, 1, Int::plus)
             abertas.add(c)
@@ -100,7 +100,7 @@ class MtpServico(
                 finally {
                     abertas.remove(c); vivas.decrementAndGet()
                     porIp.computeIfPresent(ip) { _, n -> if (n <= 1) null else n - 1 }   // null = apaga a chave
-                    try { c.close() } catch (_: IOException) {}
+                    try { c.close() } catch (_: IOException) {}   // limpeza: se já estava fechado/solto, não muda nada
                 }
             }, "Mtp-conexao").apply { isDaemon = true }.start()
         }
@@ -115,14 +115,14 @@ class MtpServico(
         val corpo = Mtp.Escritor().u16(if (entrou) Mtp.EV_ARMAZEM_ENTROU else Mtp.EV_ARMAZEM_SAIU).u32(-1).u32(id).bytes()
         for (a in sessoes.values) {
             val s = a.saida ?: continue
-            try { synchronized(s) { PtpIp.escrever(s, PtpIp.EVENTO, corpo); s.flush() } } catch (_: IOException) {}
+            try { synchronized(s) { PtpIp.escrever(s, PtpIp.EVENTO, corpo); s.flush() } } catch (_: IOException) {} // o computador desconectou; evento perdido não tem a quem ser entregue
         }
         registro("armazenamento %X %s".format(id, if (entrou) "entrou" else "saiu"))
     }
 
     fun parar() {
-        try { ss.close() } catch (_: IOException) {}
-        for (c in abertas) try { c.close() } catch (_: IOException) {}
+        try { ss.close() } catch (_: IOException) {}   // limpeza: se já estava fechado/solto, não muda nada
+        for (c in abertas) try { c.close() } catch (_: IOException) {}   // limpeza: se já estava fechado/solto, não muda nada
     }
 
     private fun atender(c: Socket) {
@@ -147,8 +147,8 @@ class MtpServico(
                 // O mesmo computador abrindo de novo: a conexão antiga morreu sem FIN (notebook dormiu, Wi-Fi caiu) e ficaria
                 // presa em read() para sempre (keepalive do Android só testa depois de ~2 h), ocupando vaga até lotar.
                 for (velha in sessoes.values) if (velha.pc == id) {
-                    try { velha.comando.close() } catch (_: IOException) {}
-                    velha.evento.get()?.let { try { it.close() } catch (_: IOException) {} }
+                    try { velha.comando.close() } catch (_: IOException) {}   // limpeza: se já estava fechado/solto, não muda nada
+                    velha.evento.get()?.let { try { it.close() } catch (_: IOException) {} }   // limpeza: se já estava fechado/solto, não muda nada
                 }
                 val sessao = MtpSessao(loja, ap, e, s)
                 val aberta = Aberta(sessao, ip, id, c)
@@ -163,7 +163,7 @@ class MtpServico(
                     // Junto com a entrada de uma sessão nova (mesma trava): sem ninguém conectado, os handles recomeçam.
                     synchronized(sessoes) { sessoes.remove(n); if (sessoes.isEmpty()) loja.recomecar() }
                     // A conexão de eventos só vive junto com a de comandos: o computador saiu, ela fecha também.
-                    aberta.evento.get()?.let { try { it.close() } catch (_: IOException) {} }
+                    aberta.evento.get()?.let { try { it.close() } catch (_: IOException) {} }   // limpeza: se já estava fechado/solto, não muda nada
                     registro("saiu: $nome ($ip)")
                 }
             }

@@ -42,11 +42,33 @@ class SegundoPlanoTest {
         assertEquals(app.getString(br.paulo.onetv.celular.R.string.cel_erro_generico), ShadowToast.getTextOfLatestToast())
     }
 
+    @Test fun filaDeTeclasTambemNaoDerruba() {
+        val app = RuntimeEnvironment.getApplication()
+        ApiTv.iniciar(app)
+        val soltas = AtomicInteger()
+        val antes = Thread.getDefaultUncaughtExceptionHandler()
+        Thread.setDefaultUncaughtExceptionHandler { _, _ -> soltas.incrementAndGet() }
+        try {
+            val fim = CountDownLatch(2)
+            ApiTv.emOrdem { try { throw IllegalStateException("falha de teste") } finally { fim.countDown() } }
+            ApiTv.emOrdem { fim.countDown() }   // a fila segue viva depois da falha
+            assertTrue("a fila parou", fim.await(5, TimeUnit.SECONDS))
+        } finally { Thread.setDefaultUncaughtExceptionHandler(antes) }
+        assertEquals("a exceção escapou da fila", 0, soltas.get())
+    }
+
     @Test fun blocoQueFuncionaNaoAvisa() {
         val app = RuntimeEnvironment.getApplication()
         ApiTv.iniciar(app)
         var avisos = 0
-        ApiTv.protegido({ }, { avisos++ })
+        ApiTv.protegido({ }, { _, _ -> avisos++ })
         assertEquals(0, avisos)
+    }
+
+    /** Viés #27: falha de rede (mesmo embrulhada) diz o que fazer; o resto fica no genérico. */
+    @Test fun falhaDeRedeDizOQueFazer() {
+        assertEquals(br.paulo.onetv.celular.R.string.cel_ctrl_sem_tv, ApiTv.textoDoErro(java.net.SocketTimeoutException("t")))
+        assertEquals(br.paulo.onetv.celular.R.string.cel_ctrl_sem_tv, ApiTv.textoDoErro(RuntimeException(java.net.ConnectException("c"))))
+        assertEquals(br.paulo.onetv.celular.R.string.cel_erro_generico, ApiTv.textoDoErro(IllegalStateException("x")))
     }
 }

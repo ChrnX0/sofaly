@@ -3,10 +3,13 @@
 <resources>
     <string name="cel_titulo">Twoje telewizory</string>
     <string name="cel_mandar_para">Na który telewizor wysłać?</string>
+    <string name="cel_enviar_outra_tv">Wyślij na inny telewizor</string>
     <string name="cel_ler_qr">Zeskanuj kod QR z telewizora</string>
     <string name="cel_vazio">Nie ma jeszcze telewizora. Na telewizorze otwórz Ustawienia › Dom i dostęp zdalny › Dostęp zdalny › Logowanie z telefonu, potem dotknij przycisku poniżej i skieruj aparat na kod.</string>
     <string name="cel_pareada_segura">%1$s · bezpieczne połączenie</string>
+    <string name="cel_pareada_segura_curta">Sparowany · bezpieczne połączenie</string>
     <string name="cel_pareada_http">%1$s · sieć domowa</string>
+    <string name="cel_pareada_http_curta">Sparowany · sieć domowa</string>
     <string name="cel_na_rede">Znalezione w sieci</string>
     <string name="cel_achada">%1$s · jeszcze nie sparowany</string>
     <string name="cel_achada_explica">Aby połączenie było bezpieczne, zeskanuj kod QR raz: na telewizorze Ustawienia › Dom i dostęp zdalny › Dostęp zdalny › Logowanie z telefonu. Albo otwórz teraz i zaloguj się PIN-em.</string>
@@ -15,7 +18,7 @@
     <string name="cel_esquecer_explica">Ten telefon zapomni ten telewizor. Aby znów go używać, zeskanuj kod QR.</string>
     <string name="cel_aponte">Skieruj na kod na telewizorze</string>
     <string name="cel_qr_invalido">To nie jest kod z telewizora. Na telewizorze otwórz Ustawienia › Dom i dostęp zdalny › Dostęp zdalny › Logowanie z telefonu.</string>
-    <string name="cel_cert_outro">Telewizor odpowiedział innym certyfikatem. Jeśli go odnowiłeś, zeskanuj kod QR ponownie.</string>
+    <string name="cel_cert_outro">Telewizor zmienił klucz bezpieczeństwa. Zeskanuj ponownie kod QR na telewizorze.</string>
     <string name="cel_casa_padrao">Dom</string>
     <string name="cel_casa_qual">W którym domu jest ten telewizor?</string>
     <string name="cel_casa_nova">Inny dom…</string>
@@ -38,8 +41,8 @@
     <string name="cel_ctrl_mudo">Wycisz</string>
     <string name="cel_ctrl_sem_tv">Telewizor nie odpowiada. Czy jest włączony i w tej samej sieci?</string>
     <string name="cel_ctrl_fora">Wysłano przez internet.</string>
-    <string name="cel_ctrl_cert_novo">Telewizor ma nowy certyfikat bezpieczeństwa. Zeskanuj ponownie kod QR z telewizora.</string>
-    <string name="cel_ctrl_recusou">Telewizor nie mógł teraz tego zrobić.</string>
+    <string name="cel_ctrl_cert_novo">Telewizor zmienił klucz bezpieczeństwa. Zeskanuj ponownie kod QR na telewizorze.</string>
+    <string name="cel_ctrl_recusou">Telewizor nie mógł tego teraz zrobić. Spróbuj ponownie za chwilę.</string>
     <string name="cel_ctrl_entrar">Zaloguj się raz PIN-em telewizora w panelu; potem pilot działa.</string>
     <string name="cel_notif_canal">Pilot TV</string>
     <string name="cel_notif_texto">Pauza i głośność bez otwierania aplikacji</string>
@@ -47,7 +50,7 @@
     <!-- Foto, vídeo e arquivo pelo Compartilhar (Brainstorm 26/11, item 16) -->
     <string name="cel_enviar_titulo">Wyślij do %1$s</string>
     <string name="cel_enviar_lendo">Czytam plik…</string>
-    <string name="cel_enviar_nada">Nie udało się odczytać pliku.</string>
+    <string name="cel_enviar_nada">Nie udało się odczytać pliku. Wybierz go ponownie lub wybierz inny.</string>
     <string name="cel_enviar_fechar">Zamknij</string>
     <string name="cel_enviar_n">Pliki: %1$d</string>
     <string name="cel_enviar_mostrar">Pokaż na telewizorze</string>
@@ -55,7 +58,7 @@
     <string name="cel_enviar_guardar">Zapisz na telewizorze</string>
     <string name="cel_enviar_mandando">Wysyłanie… %1$d%%</string>
     <string name="cel_enviar_pronto">Gotowe. Jest na telewizorze.</string>
-    <string name="cel_enviar_sem_espaco">Telewizor nie ma dość wolnego miejsca.</string>
+    <string name="cel_enviar_sem_espaco">W telewizorze brakuje wolnego miejsca. Usuń coś z niego i spróbuj ponownie.</string>
     <string name="cel_enviar_demorou">Telewizor odpowiadał zbyt długo. Plik mógł mimo to dotrzeć: sprawdź na telewizorze.</string>
     <string name="cel_enviar_tipo">Telewizor nie otworzy tego pliku.</string>
     <string name="cel_enviar_de_novo">Spróbuj ponownie</string>
@@ -84,6 +87,7 @@
     <string name="cel_ctrl_esquerda">W lewo</string>
     <string name="cel_ctrl_direita">W prawo</string>
     <string name="cel_ctrl_selecionar">Wybierz</string>
+    <string name="cel_ctrl_menu">Menu</string>
     <string name="cel_ctrl_apps">Aplikacje</string>
     <string name="cel_apps_buscar">Szukaj aplikacji</string>
     <string name="cel_apps_carregando">Ładowanie…</string>
@@ -94,13 +98,13 @@
     <string name="cel_cast_procurando">Szukam telewizorów w Twojej sieci Wi-Fi…</string>
     <string name="cel_cast_nenhuma">Nie znaleziono innego telewizora. Sprawdź, czy jest włączony i w tej samej sieci Wi-Fi.</string>
     <string name="cel_cast_so_em_casa">Działa tylko w domowej sieci Wi-Fi</string>
-    <string name="cel_cast_nada">Na tym telewizorze nic nie gra, więc nie ma czego przesłać.</string>
+    <string name="cel_cast_nada">Na tym telewizorze nic nie jest odtwarzane. Włącz coś, a potem prześlij.</string>
     <string name="cel_cast_enviando">Wysyłanie do: %1$s…</string>
     <string name="cel_cast_tocando">Odtwarzanie na: %1$s</string>
     <string name="cel_cast_falhou">%1$s nie mógł tego odtworzyć. Spróbuj innego kanału lub telewizora.</string>
     <string name="cel_cast_sem_rede">Ten telewizor nie jest w sieci domowej, więc nie może nadawać.</string>
     <string name="cel_cast_nao_tocou">%1$s nie mógł tego odtworzyć. Spróbuj ponownie lub wybierz coś innego.</string>
-    <string name="cel_cast_perdeu">Utracono połączenie z urządzeniem %1$s.</string>
+    <string name="cel_cast_perdeu">Utracono połączenie z %1$s. Sprawdź Wi-Fi i prześlij ponownie.</string>
     <string name="cel_cast_sem_confirmacao">Wysłano do %1$s, ale jeszcze bez potwierdzenia. Sprawdź na telewizorze.</string>
     <string name="cel_cast_identidade">Ten telewizor zmienił tożsamość. Zatwierdź to najpierw na telewizorze.</string>
     <string name="cel_cast_acabou">Przesyłanie zakończone.</string>
@@ -119,4 +123,29 @@
     <string name="cel_ip_invalido">To nie jest adres sieci domowej (np. 192.168.1.20).</string>
     <string name="cel_sem_seletor">Żadna aplikacja na tym telefonie nie potrafi wybierać plików. Zainstaluj menedżer plików i spróbuj ponownie.</string>
     <string name="cel_link_nao_abre">Nie udało się otworzyć linku: żadna aplikacja na tym telefonie nie potrafi go otworzyć.</string>
+    <string name="cel_outra_tv">Inny telewizor lub kod QR</string>
+    <string name="cel_qr_link_pergunta">Połączyć aplikację z telewizorem pod adresem %1$s?</string>
+    <string name="cel_ctrl_mais">Więcej</string>
+    <string name="cel_ctrl_grupo_volume">Głośność</string>
+    <string name="cel_ctrl_grupo_midia">Odtwarzanie</string>
+    <string name="cel_ctrl_grupo_canal">Kanał</string>
+    <string name="cel_ctrl_canal_mais_fala">Następny kanał</string>
+    <string name="cel_ctrl_canal_menos_fala">Poprzedni kanał</string>
+    <string name="cel_ctrl_grupo_entrada">Wejście</string>
+    <string name="cel_ctrl_entrada">Zmień wejście</string>
+    <string name="cel_ctrl_grupo_energia">Zasilanie</string>
+    <string name="cel_ctrl_ao_vivo">Na żywo</string>
+    <string name="cel_ctrl_faltam">Zostało %1$d min</string>
+    <string name="cel_ctrl_pausar">Wstrzymaj</string>
+    <string name="cel_ctrl_continuar">Wznów</string>
+    <string name="cel_ctrl_anterior">Poprzedni</string>
+    <string name="cel_ctrl_proxima">Następny</string>
+    <string name="cel_hoje_botao">Dziś w TV</string>
+    <string name="cel_hoje_continuar">Oglądaj dalej</string>
+    <string name="cel_hoje_agenda">Kalendarz</string>
+    <string name="cel_hoje_apps">Twoje aplikacje</string>
+    <string name="cel_hoje_dia_todo">Cały dzień</string>
+    <string name="cel_hoje_vazio">Na dziś jeszcze nic.</string>
+    <string name="cel_hoje_abriu">Otwarto w TV</string>
+    <string name="cel_hoje_nao_abriu">Telewizor nie mógł tego otworzyć.</string>
 </resources>

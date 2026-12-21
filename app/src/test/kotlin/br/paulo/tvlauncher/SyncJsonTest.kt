@@ -22,7 +22,8 @@ import org.junit.Test
  * Leitura tipada da sincronização com Trakt, Simkl e MDBList (SyncModels, refatoração G, 02/12/2026): a mesma saída do
  * leitor antigo (JSONObject campo a campo, copiado aqui como [Antigo]) nas respostas de exemplo de resources/sync (no
  * formato das documentações, valores inventados) e nelas com cada campo usado trocado por um tipo errado, apagado ou
- * null. Diferença de propósito, testada à parte: null num campo de texto conta como ausente.
+ * null. Diferença de propósito, testada à parte: null num campo de texto conta como ausente, e type explícito
+ * diferente de "movie"/"show" em traktLerItens é rejeitado em vez de cair no fallback por presença de movie/show.
  */
 class SyncJsonTest {
     private fun recurso(n: String) = javaClass.getResource("/sync/$n")!!.readText()
@@ -57,10 +58,11 @@ class SyncJsonTest {
             val a = arranjo(json) ?: return null
             return (0 until a.length()).mapNotNull { i ->
                 val o = a.optJSONObject(i) ?: return@mapNotNull null
-                when (o.optString("type")) {
+                when (o.optString("type").trim()) {
                     "movie" -> lerItem(o.optJSONObject("movie"), Tipo.FILME)
                     "show" -> lerItem(o.optJSONObject("show"), Tipo.SERIE)
-                    else -> o.optJSONObject("movie")?.let { lerItem(it, Tipo.FILME) } ?: o.optJSONObject("show")?.let { lerItem(it, Tipo.SERIE) }
+                    "" -> o.optJSONObject("movie")?.let { lerItem(it, Tipo.FILME) } ?: o.optJSONObject("show")?.let { lerItem(it, Tipo.SERIE) }
+                    else -> null
                 }
             }
         }

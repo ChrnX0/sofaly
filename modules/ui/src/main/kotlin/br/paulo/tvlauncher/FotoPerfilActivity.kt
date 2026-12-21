@@ -101,5 +101,4 @@ class FotoPerfilActivity : Activity() {
         super.onDestroy()
     }
 
-    private fun dp(v: Int) = (v * resources.displayMetrics.density + 0.5f).toInt()
 }

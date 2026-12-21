@@ -70,6 +70,13 @@
     <string name="elv_aj_kw_voz">konuşmak,konuşma,ses,sesli okuma,anlatıcı,ekran okuyucu,talkback,erişilebilirlik</string>
     <string name="elv_aj_kw_placar">skor,sonuç,sonuçlar,futbol,spor,maç,lig</string>
     <string name="elv_aj_kw_botoes">uygulama düğmesi,uygulama düğmeleri,kısayol,kısayollar,tuş,tuşlar,yeniden atama</string>
+    <string name="elv_aj_kw_problema">sorun,arıza,hata,bug,çalışmıyor,dondu,takıldı,yavaş,yavaş internet,destek,şikayet</string>
+    <string name="elv_aj_kw_automacao">otomasyon,otomatikleştir,rutin,rutinler,zamanla,program</string>
+    <string name="elv_aj_kw_ia">yz,yapay zeka,asistan,chatbot,claude,chatgpt,gemini,mcp</string>
+    <string name="elv_aj_kw_espaco">alan,depolama,hafıza dolu,dolu,usb,harici disk,yer aç</string>
+    <string name="elv_aj_kw_privacidade">gizlilik,veri,veriler,kişisel veriler,unut,verilerimi sil,anılar</string>
+    <string name="elv_aj_kw_cuidar">sos,acil,ilaç,ilaçlar,yaşlı,büyükanne,büyükbaba,nine,dede,bakıcı</string>
+    <string name="elv_aj_kw_imagem">renk,renkler,parlaklık,kontrast,keskinlik,görüntü kalitesi</string>
     <string name="elv_f_titulo">Dikkat gerekiyor</string>
     <string name="elv_f_canal_caiu_frase">Bu kanal şu anda gelmiyor</string>
     <string name="elv_f_canal_caiu_causa">Kanalın sağlayıcısı yayını durdurdu. Genelde kendiliğinden geri gelir.</string>

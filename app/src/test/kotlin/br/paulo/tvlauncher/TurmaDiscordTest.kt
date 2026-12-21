@@ -44,6 +44,22 @@ class TurmaDiscordTest {
         assertEquals(2, t.online)
     }
 
+    @Test fun camposNullNaoViramTextoNull() {
+        val t = TurmaDiscord.ler("""
+            {"name":null,"channels":[{"id":"1","name":null,"position":0}],
+             "members":[
+               {"username":null,"status":"online"},
+               {"username":"Ana","status":"online","channel_id":"1","activity":{"name":null}}
+             ]}
+        """.trimIndent())
+        assertEquals("", t.servidor)
+        assertEquals(1, t.salas.size)
+        assertEquals("", t.salas[0].nome)
+        assertEquals(listOf("Ana"), t.salas[0].membros.map { it.nome })
+        assertNull(t.salas[0].membros[0].jogo)
+        assertTrue(t.outros.isEmpty())
+    }
+
     @Test(expected = TurmaDiscord.WidgetDesligado::class) fun widgetDesligado() {
         TurmaDiscord.ler("""{"message": "Widget Disabled", "code": 50004}""")
     }
@@ -57,6 +73,15 @@ class TurmaDiscordTest {
         assertEquals(listOf("Lucas", "Mari"), TurmaDiscord.noApp(t, " fortnite "))
         assertEquals(emptyList<String>(), TurmaDiscord.noApp(t, "GeForce NOW"))
         assertEquals(emptyList<String>(), TurmaDiscord.noApp(t, ""))
+    }
+
+    @Test fun limparNaoPartePar() {
+        // 5 letras + emoji (par substituto) + resto: cortar em 7 cairia no meio do emoji
+        val r = TurmaDiscord.limpar("abcde\uD83C\uDFC6fghij", 7)
+        assertTrue(r.length <= 7)
+        assertTrue(r.endsWith("…"))
+        val soltos = r.indices.count { k -> (r[k].isHighSurrogate() && !(k + 1 < r.length && r[k + 1].isLowSurrogate())) || (r[k].isLowSurrogate() && !(k > 0 && r[k - 1].isHighSurrogate())) }
+        assertEquals(0, soltos)
     }
 
     @Test fun limparTextoDeOutraPessoa() {
@@ -100,5 +125,54 @@ class TurmaDiscordTest {
         // O número do servidor também não conta o bot ("2 online" com só o Paulo de gente).
         val n = TurmaDiscord.ler("""{"name":"S","presence_count":2,"members":[{"username":"Midjourney Bot","status":"online"},{"username":"Paulo","status":"idle"}]}""")
         assertEquals(1, n.online)
+    }
+
+    @Test fun cacheSoServeOServidorQueGuardou() {
+        val c = TurmaDiscord.PorServidor<String>(60_000)
+        c.guardar("111", "turma velha", agora = 1_000)
+        assertEquals("turma velha", c.recente("111", agora = 30_000))
+        // Trocou o ID do servidor: a resposta do ID antigo, mesmo recente, não vale para o novo.
+        assertNull(c.recente("222", agora = 30_000))
+        assertNull(c.qualquer("222"))
+        // Uma busca do ID antigo que chega depois da troca grava com o ID antigo e não aparece para o novo.
+        c.guardar("111", "chegou atrasada", agora = 31_000)
+        assertNull(c.qualquer("222"))
+    }
+
+    @Test fun cacheVenceDepoisDaValidade() {
+        val c = TurmaDiscord.PorServidor<String>(60_000)
+        c.guardar("111", "x", agora = 1_000)
+        assertEquals("x", c.recente("111", agora = 60_999))
+        assertNull(c.recente("111", agora = 61_000))
+        assertEquals("x", c.qualquer("111"))   // para a tela abrir desenhada, qualquer idade
+    }
+
+    @Test fun doisChamadosSeguidosPassamSoUm() {
+        val j = TurmaDiscord.UmPorJanela(60_000)
+        assertTrue(j.reservar(100_000))
+        assertFalse(j.reservar(100_001))
+        assertFalse(j.reservar(159_999))
+        assertTrue(j.reservar(160_000))
+    }
+
+    @Test fun envioQueFalhaSoltaAVaga() {
+        val j = TurmaDiscord.UmPorJanela(60_000)
+        assertTrue(j.reservar(100_000))
+        j.devolver(100_000)
+        assertTrue(j.reservar(100_500))
+        // Devolver uma reserva que já não é a última não apaga a mais nova.
+        j.devolver(100_000)
+        assertFalse(j.reservar(100_600))
+    }
+
+    @Test fun cliquesEmParaleloReservamUmaVez() {
+        val j = TurmaDiscord.UmPorJanela(60_000)
+        val ok = java.util.concurrent.atomic.AtomicInteger()
+        val largada = java.util.concurrent.CountDownLatch(1)
+        val ts = List(8) { Thread { largada.await(); if (j.reservar(500_000)) ok.incrementAndGet() } }
+        ts.forEach { it.start() }
+        largada.countDown()
+        ts.forEach { it.join() }
+        assertEquals(1, ok.get())
     }
 }

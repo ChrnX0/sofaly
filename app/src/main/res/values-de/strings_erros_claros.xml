@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Motivos de erro em frase simples para a TV (09/12/2026). -->
+<resources>
+    <string name="em_chave_api">Der API-Schlüssel besteht nur aus Buchstaben und Ziffern (16 bis 64)</string>
+    <string name="em_falta_login">Benutzername oder Passwort fehlt</string>
+    <string name="em_max_reservas">Höchstens 3 Ersatzserver</string>
+    <string name="em_link_http">Der Link muss mit http:// oder https:// beginnen</string>
+    <string name="em_servidor_invalido">Diese Serveradresse ist ungültig</string>
+    <string name="em_conta_sumiu">Dieses Konto gibt es nicht mehr</string>
+    <string name="em_mesmo_endereco">Das ist bereits die aktuelle Adresse</string>
+    <string name="em_aceite_termos">Akzeptiere vor dem Hinzufügen die Listenbedingungen am Fernseher</string>
+    <string name="em_limite_contas">Du hast schon 8 Konten. Lösche zuerst eines</string>
+    <string name="em_cidade_invalida">Gib einen gültigen Städtenamen ein</string>
+    <string name="em_cidade_nao_achada">Stadt nicht gefunden</string>
+    <string name="em_cep_invalido">Ungültige CEP: sie hat 8 Ziffern</string>
+    <string name="em_numero_invalido">Diese Nummer ist ungültig</string>
+    <string name="em_cep_nao_achado">CEP nicht gefunden (oder kein Internet)</string>
+    <string name="em_endereco_nao_achado">Diese Adresse wurde auf der Karte nicht gefunden</string>
+    <string name="pn_adb_ocupado">Die Verbindung ist belegt. Versuche es erneut</string>
+    <string name="tn_login">Anmeldung bei Tailscale fehlgeschlagen. Prüfe das Internet und versuche es erneut</string>
+    <string name="tn_funnel">Aktiviere HTTPS und Funnel in der Tailscale-Konsole und versuche es erneut</string>
+    <string name="tn_generico">Der Fernzugriff konnte nicht starten. Versuche es gleich noch einmal</string>
+</resources>

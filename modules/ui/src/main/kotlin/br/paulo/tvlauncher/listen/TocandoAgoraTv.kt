@@ -75,10 +75,40 @@ object TocandoAgoraTv {
         val m = c.metadata
         val rotulo = try { ctx.packageManager.getApplicationLabel(ctx.packageManager.getApplicationInfo(c.packageName, 0)).toString() }
             catch (e: Exception) { c.packageName }
-        return JSONObject().put("ligado", true).put("app", rotulo)
+        val estado = c.playbackState
+        val tocando = estado?.state == PlaybackState.STATE_PLAYING
+        // Celular (15/12/2026, cartão "Tocando agora"): quanto falta e a capa. Duração 0 ou ausente = não se sabe (live).
+        val duracao = m?.getLong(MediaMetadata.METADATA_KEY_DURATION)?.takeIf { it > 0 } ?: -1L
+        val posicao = if (estado == null || estado.position == PlaybackState.PLAYBACK_POSITION_UNKNOWN) -1L
+            else TocandoAgora.posicaoAgora(estado.position, estado.lastPositionUpdateTime, estado.playbackSpeed, tocando, duracao,
+                android.os.SystemClock.elapsedRealtime())
+        return JSONObject().put("ligado", true).put("app", rotulo).put("pacote", c.packageName)
             .put("titulo", m?.getString(MediaMetadata.METADATA_KEY_TITLE).orEmpty())
             .put("artista", (m?.getString(MediaMetadata.METADATA_KEY_ARTIST) ?: m?.getString(MediaMetadata.METADATA_KEY_ALBUM_ARTIST)).orEmpty())
-            .put("tocando", c.playbackState?.state == PlaybackState.STATE_PLAYING)
+            .put("tocando", tocando)
+            .put("posicao_ms", posicao).put("duracao_ms", duracao)
+            .put("capa", capaBitmap(m) != null)
+    }
+
+    /** A arte da sessão (capa do álbum, pôster do episódio, ícone do conteúdo), na ordem em que os apps costumam pôr. */
+    private fun capaBitmap(m: MediaMetadata?) = m?.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART)
+        ?: m?.getBitmap(MediaMetadata.METADATA_KEY_ART) ?: m?.getBitmap(MediaMetadata.METADATA_KEY_DISPLAY_ICON)
+
+    /**
+     * A capa do que está tocando em JPEG pequeno ([TocandoAgora.CAPA_LADO] no lado maior), para o cartão do celular.
+     * Null = sem capa (nada tocando, chave desligada, a nossa rádio, ou o app não publica arte).
+     */
+    fun capa(ctx: Context): ByteArray? {
+        if (nosso(ctx) != null || !Extras.ligado(ctx, Extras.Chave.TOCANDO_AGORA)) return null
+        val b = capaBitmap(atual(ctx)?.metadata) ?: return null
+        if (b.isRecycled || b.width <= 0 || b.height <= 0) return null
+        val lado = TocandoAgora.CAPA_LADO
+        val escala = minOf(1f, lado.toFloat() / maxOf(b.width, b.height))
+        val pequena = if (escala >= 1f) b else br.paulo.tvlauncher.image.Images.scaled("listen/TocandoAgoraTv",
+            b, maxOf(1, (b.width * escala).toInt()), maxOf(1, (b.height * escala).toInt()), true)
+        return java.io.ByteArrayOutputStream().use { out ->
+            if (pequena.compress(android.graphics.Bitmap.CompressFormat.JPEG, 82, out)) out.toByteArray() else null
+        }
     }
 
     /** O que está tocando, para o painel rápido (vale mesmo com a chave do Tocando agora desligada): null = nada. */
@@ -205,7 +235,7 @@ object TocandoAgoraTv {
                     val m = ctx.getSystemService(MediaSessionManager::class.java) ?: return@rodar
                     m.addOnActiveSessionsChangedListener(sessoes, componente(ctx), ui)
                     trocar(m.getActiveSessions(componente(ctx)).orEmpty())
-                } catch (e: SecurityException) { }
+                } catch (e: SecurityException) { /* sem acesso às notificações: fica sem "tocando agora", avisar() mostra o estado */ }
                 ui.post(avisar)
             }
         }

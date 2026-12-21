@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.alarm
 
+import br.paulo.tvlauncher.dpf
 import android.content.Context
 import android.graphics.drawable.GradientDrawable
 import android.text.TextUtils
@@ -110,6 +111,6 @@ class OptionList(ctx: Context) : LinearLayout(ctx) {
         return Linha(raiz, barra, rotulo, valor)
     }
 
-    private fun dp(v: Float) = v * resources.displayMetrics.density
-    private fun dpi(v: Int) = (v * resources.displayMetrics.density + 0.5f).toInt()
+    private fun dp(v: Float) = context.dpf(v)
+    private fun dpi(v: Int) = Estilo.dp(context, v)
 }

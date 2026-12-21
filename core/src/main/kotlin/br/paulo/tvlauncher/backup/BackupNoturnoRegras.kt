@@ -137,4 +137,56 @@ object BackupNoturnoRegras {
         val i = opcoes.indexOf(atual)
         return opcoes[(i + 1) % opcoes.size]   // destino que sumiu (conta apagada): i = -1, volta ao começo
     }
+
+    // ---------------------------------------------------------------- motivo para a Sofy (#1910)
+
+    /**
+     * Porquê: o barramento da Sofy recebia só "night_backup falhou", sem detalhe, e o caso de reparo ficava aberto sem
+     * pista (o texto da tela pode ter o nome da pasta do NAS ou da conta, dado da casa, e não vai para o barramento).
+     * Para quê: o Observador e o diagnóstico sabem em que etapa e por que falhou, sem adivinhar.
+     * Como: só códigos fixos: etapa + tipo do destino + motivo de [ErroMotivo] (não o nome da classe, que o R8 troca,
+     * nem a mensagem, que pode ter caminho). Ex.: "parcial:pendrive:sem_destino", "montar:sem_espaco", "sem_senha".
+     */
+    fun motivoBus(etapa: String, destino: String? = null, erro: Throwable? = null, motivo: String? = null): String =
+        listOfNotNull(etapa, destino?.let { tipoDestino(it) },
+            erro?.let { br.paulo.tvlauncher.ErroMotivo.classificar(it).name.lowercase() },
+            motivo?.let { slug(it) }?.ifEmpty { null }).joinToString(":")
+
+    /** Erros que só acontecem quando a chave do Keystore sumiu, foi trocada ou invalidada (por nome: o último é classe do Android). */
+    private val ERROS_DE_CHAVE_PERDIDA = setOf(
+        "javax.crypto.BadPaddingException",   // inclui AEADBadTagException: a chave foi recriada e a tag GCM da senha antiga não confere
+        "java.security.UnrecoverableKeyException",
+        "android.security.keystore.KeyPermanentlyInvalidatedException")
+
+    /**
+     * Depois que o Keystore não abriu a senha guardada: apagar a senha (e desligar o backup) ou só pular esta noite?
+     * Só apaga quando a chave foi perdida de fato ([erro] de chave perdida, ou null = a senha guardada está incompleta).
+     * Qualquer outra falha (Keystore ocupado, serviço reiniciando, E/S) é passageira: apagar aqui obrigaria o dono a
+     * criar a senha de novo, e a cópia de uma noite se refaz na seguinte. Pura (BackupNoturnoTest).
+     */
+    fun apagarSenhaGuardada(erro: Throwable?): Boolean {
+        if (erro == null) return true
+        var e: Throwable? = erro
+        var voltas = 0
+        while (e != null && voltas++ < 8) {
+            var c: Class<*>? = e.javaClass
+            while (c != null) { if (c.name in ERROS_DE_CHAVE_PERDIDA) return true; c = c.superclass }
+            e = e.cause
+        }
+        return false
+    }
+
+    /** O tipo do destino sem o id da conta: "tv", "pendrive", "drive", "smb" ou "nuvem". */
+    fun tipoDestino(destino: String): String = when {
+        destino == PENDRIVE -> "pendrive"
+        destino == DRIVE -> "drive"
+        idSmb(destino) != null -> "smb"
+        idNuvem(destino) != null -> "nuvem"
+        else -> "tv"
+    }
+
+    /** Só a parte antes de ":" do motivo do ensaio ("arquivo estragado: <caminho>" vira "arquivo_estragado"), sem acento. */
+    private fun slug(s: String): String =
+        java.text.Normalizer.normalize(s.substringBefore(':'), java.text.Normalizer.Form.NFD)
+            .replace(Regex("\\p{M}+"), "").lowercase().replace(Regex("[^a-z0-9]+"), "_").trim('_').take(40)
 }

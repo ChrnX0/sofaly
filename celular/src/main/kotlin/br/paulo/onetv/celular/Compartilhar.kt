@@ -88,7 +88,11 @@ object Compartilhar {
     /** "foto.jpg" → "foto (2).jpg", "foto (3).jpg"... para não apagar o que já está na TV (o envio dá 409). */
     fun alternativo(nome: String, n: Int): String {
         val ponto = nome.lastIndexOf('.')
-        return if (ponto <= 0) "$nome ($n)" else nome.substring(0, ponto) + " ($n)" + nome.substring(ponto)
+        val base = if (ponto <= 0) nome else nome.substring(0, ponto)
+        val ext = if (ponto <= 0) "" else nome.substring(ponto)
+        val sufixo = " ($n)"
+        // Nome já no teto de 200 letras: o sufixo faria a TV recusar o envio; encurta o começo para o total caber.
+        return cortar(base, maxOf(1, 200 - sufixo.length - ext.length)) + sufixo + ext
     }
 
     /**

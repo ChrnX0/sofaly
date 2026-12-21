@@ -23,7 +23,7 @@
     <string name="dormir_proprio">eigener Zeitplan</string>
     <string name="dormir_segue">folgt dem Standard</string>
     <string name="dormir_voltar_padrao">Diesen Tag auf Standard zurücksetzen</string>
-    <string name="extras_VER_TELA">Claude den Bildschirm sehen lassen (MCP ver_tela; der Fernseher zeigt einen Hinweis)</string>
+    <string name="extras_VER_TELA">Claude den Bildschirm sehen lassen (der Fernseher zeigt einen Hinweis)</string>
     <string name="casa_titulo">Zuhause</string>
     <string name="casa_sem_config">Richte Home Assistant im Handy-Panel ein: Einstellungen › Zuhause und Automationen, Karte Zuhause (Home Assistant).</string>
     <string name="casa_carregando">Geräte werden geladen …</string>
@@ -50,8 +50,8 @@
     <string name="casa_dica_brilho">Helligkeit</string>
     <string name="casa_tecla_segurar_ok">OK HALTEN</string>
     <string name="ca_liberado">%1$s freigegeben. Jetzt frei: %2$s.</string>
-    <string name="ca_sem_shell">Die eigene Shell ist aus, daher wurde der Cache nicht geleert.</string>
-    <string name="ca_falhou">Cache konnte nicht geleert werden: %1$s</string>
+    <string name="ca_sem_shell">Der erweiterte Zugriff von Sofaly ist aus, deshalb konnten die temporären Dateien nicht gelöscht werden.</string>
+    <string name="ca_falhou">Temporäre Dateien konnten nicht gelöscht werden: %1$s</string>
     <string name="ta_desligado">Aus. Schalte „%1$s“ in %2$s ein.</string>
     <string name="ta_nada">Gerade läuft nichts.</string>
     <string name="ta_sem_acesso">Kein Zugriff auf die Wiedergabe (Benachrichtigungszugriff ist aus).</string>
@@ -61,6 +61,6 @@
     <string name="cr_ponto">Hotspot</string>
     <string name="cr_servico">Android-System (Dienst %1$d)</string>
     <string name="cr_nada">Noch nichts gemessen.</string>
-    <string name="cr_sem_acesso">Kein Zugriff auf die App-Nutzung. Die Selbstreparatur der Shell erteilt ihn.</string>
+    <string name="cr_sem_acesso">Kein Zugriff auf die App-Nutzung. Der erweiterte Zugriff von Sofaly behebt das von selbst.</string>
     <string name="noite_teto_casa">Nachtlimit für die Lautstärke, für alle</string>
 </resources>

@@ -1,6 +1,5 @@
 package br.paulo.tvlauncher.games
 
-import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.DeviceName
 import android.content.Context
 import br.paulo.tvlauncher.Http
@@ -27,8 +26,9 @@ object TurmaDiscordTv {
         class Pronta(val turma: TurmaDiscord.Turma) : Estado()
     }
 
-    @Volatile private var ultimo: Pair<Long, Estado>? = null   // (quando, o quê) da última busca, para voltar à tela sem esperar
-    @Volatile private var ultimoChamado = 0L
+    // A última busca, com o ID do servidor de onde veio: trocar o ID no meio de uma busca não mistura as turmas.
+    private val ultimo = TurmaDiscord.PorServidor<Estado>(INTERVALO_MS)
+    private val vagaDoChamado = TurmaDiscord.UmPorJanela(ESPERA_CHAMADO_MS)
 
     private fun prefs(ctx: Context) = ctx.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
@@ -40,7 +40,6 @@ object TurmaDiscordTv {
         val t = id.trim()
         if (t.isNotEmpty() && !TurmaDiscord.idValido(t)) return false
         prefs(ctx).edit().putString(CHAVE_ID, t).apply()
-        ultimo = null
         return true
     }
 
@@ -53,13 +52,13 @@ object TurmaDiscordTv {
     }
 
     /** O último estado conhecido, sem rede (para a tela abrir já desenhada). null = nunca buscou. */
-    fun guardado(ctx: Context): Estado? = if (servidor(ctx).isEmpty()) Estado.SemServidor else ultimo?.second
+    fun guardado(ctx: Context): Estado? = if (servidor(ctx).isEmpty()) Estado.SemServidor else ultimo.qualquer(servidor(ctx))
 
     /** Busca a turma. Fora da thread da tela. Repete o último resultado se ele tem menos de um minuto. */
     fun buscar(ctx: Context): Estado {
         val id = servidor(ctx)
         if (id.isEmpty()) return Estado.SemServidor
-        ultimo?.let { (quando, e) -> if (ClockAge.of(quando) < INTERVALO_MS) return e }
+        ultimo.recente(id, System.currentTimeMillis())?.let { return it }
         val e = try {
             Http.call(Http.Request(TurmaDiscord.urlWidget(id), headers = mapOf("Accept" to "application/json"),
                 connectMs = 6000, readMs = 8000)) { r ->
@@ -73,13 +72,13 @@ object TurmaDiscordTv {
             // Sem rede, servidor que não existe, resposta estranha: a tela mostra "sem conexão" e tenta no próximo minuto.
             Estado.SemRede
         }
-        ultimo = System.currentTimeMillis() to e
+        ultimo.guardar(id, e, System.currentTimeMillis())
         return e
     }
 
     /** Para o teste de tela (JogosTurmaTelaTest): a turma como se tivesse acabado de chegar do Discord. */
     @androidx.annotation.VisibleForTesting
-    fun lembrar(e: Estado) { ultimo = System.currentTimeMillis() to e }
+    fun lembrar(id: String, e: Estado) { ultimo.guardar(id, e, System.currentTimeMillis()) }
 
     enum class Chamado { ENVIADO, ESPERE, SEM_WEBHOOK, FALHOU }
 
@@ -88,14 +87,14 @@ object TurmaDiscordTv {
         val url = prefs(ctx).getString(CHAVE_WEBHOOK, "") ?: ""
         if (url.isEmpty() || !TurmaDiscord.webhookValido(url)) return Chamado.SEM_WEBHOOK
         val agora = System.currentTimeMillis()
-        if (ClockAge.of(ultimoChamado, agora) < ESPERA_CHAMADO_MS) return Chamado.ESPERE
+        if (!vagaDoChamado.reservar(agora)) return Chamado.ESPERE   // confere e marca num passo: dois OK seguidos mandam um só
         val nomeTv = DeviceName.of(ctx) ?: ""
         return try {
             Http.call(Http.Request(url.trim(), method = "POST", body = TurmaDiscord.corpoChamado(texto, nomeTv).toByteArray(),
                 contentType = "application/json; charset=utf-8", connectMs = 6000, readMs = 8000,
                 redirects = Http.Redirects.None)) { r ->   // o POST vai só ao endereço validado
-                if (r.code in 200..299) { ultimoChamado = agora; Chamado.ENVIADO } else Chamado.FALHOU
+                if (r.code in 200..299) Chamado.ENVIADO else { vagaDoChamado.devolver(agora); Chamado.FALHOU }
             }
-        } catch (_: Exception) { Chamado.FALHOU }
+        } catch (_: Exception) { vagaDoChamado.devolver(agora); Chamado.FALHOU }
     }
 }

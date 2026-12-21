@@ -20,7 +20,7 @@
     <string name="ad_sem_fontes">Nenhuma fonte que funcione aqui. A Sofaly só reproduz vídeo por ligação direta (HTTP).</string>
     <string name="ad_fontes_resumo">Escolhe uma fonte</string>
     <string name="ad_dica_voltar">voltar</string>
-    <string name="ad_cfg_det">Addons instalados. Escolha para adicionar ou remover.</string>
+    <string name="ad_cfg_det">Catálogos extra de filmes e séries feitos por terceiros. Adicione ou remova.</string>
     <string name="ad_cfg_remover">%1$s vai sair desta TV.</string>
     <string name="ad_cfg_remover_sim">Remover</string>
     <string name="ad_add_titulo">Adicionar addon</string>

@@ -10,4 +10,7 @@
     <string name="sh_em_min">%1$d perc múlva</string>
     <string name="sh_chuva_as">Eső %1$s körül</string>
     <string name="sh_chuva_para">Az eső %1$s körül eláll</string>
+    <string name="ilha_voltar_canal">Vissza: %1$s</string>
+    <string name="ilha_voltar_canal_prog">Vissza: %1$s · %2$s</string>
+    <string name="ilha_comeca">%1$d perc múlva kezdődik · %2$s · %3$s</string>
 </resources>

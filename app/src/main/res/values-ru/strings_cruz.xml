@@ -16,6 +16,14 @@
     <string name="cruz_jogo">Игра</string>
     <string name="cruz_icones">Значки главного экрана</string>
     <string name="cruz_icones_det">Стиль значков категорий и пунктов</string>
+    <string name="cruz_cores">Цвета значков</string>
+    <string name="cruz_cores_det">У каждого мира свой цвет или один цвет для всего</string>
+    <string name="cruz_cores_sofaly">Цвета Sofaly</string>
+    <string name="cruz_cor_ambar">Янтарный</string>
+    <string name="cruz_cor_turquesa">Бирюзовый</string>
+    <string name="cruz_cor_violeta">Фиолетовый</string>
+    <string name="cruz_cor_verde">Зелёный</string>
+    <string name="cruz_cor_gelo">Лёд</string>
     <string name="cruz_objeto">Предмет</string>
     <string name="cruz_simbolo">Символ</string>
     <string name="cruz_duotom">Двухцветный</string>

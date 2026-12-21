@@ -102,5 +102,4 @@ class ConhecerProActivity : Activity() {
 
     private fun promessa() = Estilo.texto(this, Estilo.Papel.LEGENDA, getString(R.string.pl_promessa))
 
-    private fun dp(v: Int) = (v * resources.displayMetrics.density + 0.5f).toInt()
 }

@@ -20,7 +20,7 @@
     <string name="ad_sem_fontes">Ingen kilde som kan spilles av her. Sofaly spiller bare av direkte videolenker (HTTP).</string>
     <string name="ad_fontes_resumo">Velg en kilde</string>
     <string name="ad_dica_voltar">tilbake</string>
-    <string name="ad_cfg_det">Installerte tillegg. Velg for å legge til eller fjerne.</string>
+    <string name="ad_cfg_det">Ekstra film- og seriekataloger laget av andre. Legg til eller fjern.</string>
     <string name="ad_cfg_remover">%1$s blir fjernet fra denne TV-en.</string>
     <string name="ad_cfg_remover_sim">Fjern</string>
     <string name="ad_add_titulo">Legg til et tillegg</string>

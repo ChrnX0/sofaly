@@ -2,7 +2,6 @@
 <!-- Relatar um problema pelo celular (degrau 3, RelatarProblema.kt). -->
 <resources>
     <string name="rel_titulo">문제 신고</string>
-    <string name="rel_linha_det">무슨 일이 있었는지 적어 Sofaly에 비공개로 보내세요</string>
     <string name="rel_texto">무슨 일이 있었는지 적고 보내세요(키보드 마이크도 쓸 수 있어요). Sofaly에만 비공개로 전달되며 공개 페이지에는 올라가지 않아요. 이름, 계정, 네트워크, 도시는 함께 보내지 않아요.</string>
     <string name="rel_vai_junto">함께 보내는 내용</string>
     <string name="rel_l_oque">무슨 일이 있었나요</string>

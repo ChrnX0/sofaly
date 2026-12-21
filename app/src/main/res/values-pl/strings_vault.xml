@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vlt_titulo">Sejf w chmurze</string>
+    <string name="vlt_explica">Zaszyfrowana kopia ustawień tego telewizora, przechowywana 90 dni. Domyślnie wyłączone. Z telewizora wychodzi tylko już zaszyfrowany plik; hasło nigdy.</string>
+    <string name="vlt_ligado">włączony</string>
+    <string name="vlt_desligado">wyłączony</string>
+    <string name="vlt_enviar">Wyślij kopię teraz</string>
+    <string name="vlt_restaurar">Przywróć z chmury</string>
+    <string name="vlt_apagar">Usuń kopię z chmury</string>
+    <string name="vlt_copia">Kopia w chmurze</string>
+    <string name="vlt_copia_nenhuma">brak</string>
+    <string name="vlt_copia_tem">%1$d KB · %2$s</string>
+    <string name="vlt_ligue_antes">Najpierw włącz sejf w chmurze.</string>
+    <string name="vlt_enviado">Kopia wysłana do chmury.</string>
+    <string name="vlt_vazio">W chmurze nie ma kopii.</string>
+    <string name="vlt_apagar_pergunta">Usunąć kopię zapisaną w chmurze? Ten telewizor się nie zmieni.</string>
+    <string name="vlt_apagado">Kopia z chmury usunięta.</string>
+    <string name="vlt_apagar_ok">Usuń</string>
+    <string name="vlt_erro_grande">Kopia zapasowa ma ponad 1 MB, limit chmury.</string>
+    <string name="vlt_erro_limite">Osiągnięto dzienny limit. Spróbuj jutro.</string>
+    <string name="vlt_erro_indisp">Sejf w chmurze jest teraz niedostępny.</string>
+    <string name="vlt_erro_rede">Brak połączenia z serwerem Sofaly.</string>
+    <string name="vlt_erro_recusado">Serwer odrzucił żądanie.</string>
+</resources>

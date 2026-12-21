@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lpush_titulo">Lembretes no telemóvel</string>
+    <string name="lpush_explica">Envia os lembretes desta TV para o telemóvel que ligou, mesmo com a TV desligada. Desligado por predefinição. Só avisos já cifrados saem da TV; o servidor não os consegue ler.</string>
+    <string name="lpush_celular">Telemóvel ligado</string>
+    <string name="lpush_celular_sim">sim</string>
+    <string name="lpush_celular_nao">nenhum (ligue um em Avisos)</string>
+    <string name="lpush_agendados">Lembretes à espera na nuvem</string>
+</resources>

@@ -9,6 +9,6 @@
     <string name="casa_aviso_alarme">Alarme disparou</string>
     <string name="casa_aviso_alarme_det">O alarme da casa disparou</string>
     <string name="casa_aviso_dlg_titulo">Avisos de segurança por cima dos apps</string>
-    <string name="casa_aviso_dlg_corpo">Este aviso aparece por cima do que você estiver vendo, até de um filme, e toca um som. Só funciona com o serviço de acessibilidade ligado e um sensor do Home Assistant escolhido no painel web. Você pode desligar aqui quando quiser.</string>
+    <string name="casa_aviso_dlg_corpo">Este aviso aparece por cima de tudo o que você estiver vendo, até de um filme, e toca um som. Precisa do serviço de acessibilidade ligado e de um sensor do Home Assistant escolhido no painel web. Você pode desligar aqui quando quiser.</string>
     <string name="casa_aviso_dlg_ligar">Ligar</string>
 </resources>

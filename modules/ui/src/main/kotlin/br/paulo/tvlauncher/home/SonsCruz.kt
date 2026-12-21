@@ -53,20 +53,31 @@ object SonsCruz {
 
     /**
      * Toca [som]. Com [categoria], GRUPO e ABRIR saem na nota dela ([tom]): cada categoria tem a sua, e todas são da mesma
-     * escala pentatônica, que soa bem em qualquer ordem (estudo da HOME, 18/11/2026). De noite ([volume]) sai mais baixo.
+     * escala pentatônica, que soa bem em qualquer ordem (estudo da HOME, 18/11/2026). Na noite da casa ([volume]) sai mais baixo.
      */
     fun tocar(ctx: Context, som: Som, categoria: CruzLogica.Categoria? = null) {
         if (!ligado(ctx)) return
         val app = ctx.applicationContext
-        val v = volume(java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY))
+        val v = volumeAgora(app)
         val t = tom(som, categoria)
         mao.post { tocarAqui(app, som, v, t) }
     }
 
+    /**
+     * Toca [som] mesmo com os sons da cruz desligados: é aviso, não enfeite. Hoje só o leitor de foco usa ([VozFoco]):
+     * no boot a voz do Google demora ~35 s para a 1ª fala (Sala, 09/12/2026), e quem não enxerga ficava esse tempo sem
+     * saber se a TV tinha ligado.
+     */
+    fun avisar(ctx: Context, som: Som) {
+        val app = ctx.applicationContext
+        val v = volumeAgora(app)
+        mao.post { tocarAqui(app, som, v, 1f, aviso = true) }
+    }
+
     /** Na linha [mao]: mudo se outro áudio toca; senão recomeça a faixa do som do início, no tom e volume pedidos. */
-    private fun tocarAqui(app: Context, som: Som, volume: Float, tom: Float) {
+    private fun tocarAqui(app: Context, som: Som, volume: Float, tom: Float, aviso: Boolean = false) {
         val am = app.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
-        if (am?.isMusicActive == true || !ligado(app)) return
+        if (am?.isMusicActive == true || (!aviso && !ligado(app))) return
         val f = faixas[som] ?: criar(som)?.also { faixas[som] = it } ?: return
         try {
             if (f.playState != AudioTrack.PLAYSTATE_STOPPED) f.stop()
@@ -116,8 +127,20 @@ object SonsCruz {
      */
     private val NA_CRUZ = CruzLogica.Categoria.entries - CruzLogica.Categoria.CONTINUAR
 
-    /** 40% mais baixo das 22 h às 7 h (casa dormindo). */
-    fun volume(hora: Int): Float = if (hora >= 22 || hora < 7) VOLUME * 0.6f else VOLUME
+    /**
+     * 40% mais baixo na noite da casa (casa dormindo). Porquê (vieses fase 1, item 5, 11/12/2026): era um relógio fixo
+     * 22 h-7 h, um quarto horário de noite além do Não perturbe, do filtro e do teto de volume, que já seguem a
+     * [br.paulo.tvlauncher.alarm.NoiteCasa]. Quem muda a noite da casa num lugar muda também os sons. [minuto] desde 0h.
+     */
+    fun volume(minuto: Int, inicio: Int, fim: Int): Float =
+        if (br.paulo.tvlauncher.alarm.NightVolume.naNoite(minuto, inicio, fim)) VOLUME * 0.6f else VOLUME
+
+    /** [volume] agora, com a noite da casa deste aparelho. */
+    private fun volumeAgora(ctx: Context): Float {
+        val c = java.util.Calendar.getInstance()
+        val minuto = c.get(java.util.Calendar.HOUR_OF_DAY) * 60 + c.get(java.util.Calendar.MINUTE)
+        return volume(minuto, br.paulo.tvlauncher.alarm.NoiteCasa.inicio(ctx), br.paulo.tvlauncher.alarm.NoiteCasa.fim(ctx))
+    }
 
     /** Fora da HOME (ou sons desligados): solta as faixas (na linha delas; se ela nunca existiu, não há o que soltar). */
     fun soltar() {

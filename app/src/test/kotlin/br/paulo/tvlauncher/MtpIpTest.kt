@@ -534,4 +534,22 @@ class MtpIpTest {
         val erro = try { repeat(100) { e.write(ByteArray(1024)) }; e.close(); null } catch (x: java.io.IOException) { x }
         assertTrue(erro?.cause is IllegalStateException)
     }
+
+    @Test fun linkSimbolicoParaArquivoForaNaoVazaNaListaDePropriedades() {
+        val fora = Files.createTempDirectory("fora").toFile()
+        try {
+            val segredo = File(fora, "segredo.txt").apply { writeText("123456789012") }
+            Files.createSymbolicLink(File(raiz, "Download/atalho.txt").toPath(), segredo.toPath())
+            val pc = Pc(); pc.entrar(); pc.op(Mtp.OP_ABRIR_SESSAO, 1)
+            val d = pc.achar(Mtp.TODOS, "Download")
+            assertFalse("atalho.txt" in pc.handles(d).map { pc.nome(it) })
+            val props = pc.op(Mtp.OP_LISTA_PROPS, d, 0, Mtp.P_ARQUIVO, 0, 1)
+            assertEquals(Mtp.OK, props.first)
+            val l = Mtp.Leitor(props.third)
+            val n = l.u32()
+            val nomes = List(n) { l.u32(); l.u16(); l.u16(); l.texto() }
+            assertFalse("atalho.txt" in nomes)
+            pc.fechar()
+        } finally { fora.deleteRecursively() }
+    }
 }

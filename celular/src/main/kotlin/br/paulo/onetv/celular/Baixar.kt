@@ -80,9 +80,9 @@ object Baixar {
     }
 
     private fun fechar(ctx: Context, uri: Uri, s: OutputStream, ok: Boolean) {
-        try { s.close() } catch (_: Exception) {}
+        try { s.close() } catch (_: Exception) {} // limpeza do fluxo já terminado
         if (ok) ctx.contentResolver.update(uri, ContentValues().apply { put(MediaStore.Downloads.IS_PENDING, 0) }, null, null)
-        else try { ctx.contentResolver.delete(uri, null, null) } catch (_: Exception) {}
+        else try { ctx.contentResolver.delete(uri, null, null) } catch (_: Exception) {} // limpeza do arquivo parcial; se não apagar, o sistema recolhe depois
     }
 
     /** Arquivo servido pela TV: baixa aqui, em segundo plano. */
@@ -167,6 +167,15 @@ OneTvBaixar.fim(id,true);}catch(e){OneTvBaixar.fim(id,false);}})()"""
         @JavascriptInterface @Synchronized fun parte(id: Int, base64: String?) {
             val a = abertos[id] ?: return
             try { a.second.write(Base64.decode(base64 ?: "", Base64.DEFAULT)) } catch (_: Exception) { fim(id, false) }
+        }
+
+        /**
+         * A tela fechou (ou a página foi embora) com um blob pela metade: fecha o fluxo e apaga o arquivo pendente, senão
+         * ele ficava em Downloads como "pendente" e o fluxo aberto vazava (caça 09/12/2026).
+         */
+        @Synchronized fun abandonar() {
+            for ((_, a) in abertos) fechar(ctx, a.first, a.second, false)
+            abertos.clear()
         }
 
         @JavascriptInterface @Synchronized fun fim(id: Int, ok: Boolean) {

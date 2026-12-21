@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.panel.DestinoPainel
 import br.paulo.tvlauncher.resources.R
 import android.app.Activity
 import android.graphics.Typeface
@@ -121,6 +122,8 @@ class DnsActivity : Activity() {
                 aoSegurar = { pedirRemocao(s, emUso(s.host)) }))
         }
         adicionar(linha(getString(R.string.dns_adicionar), getString(R.string.dns_adicionar_det), false, { dialogoAdicionar() }))
+        // Também pelo celular (TV primeiro, celular dentro; Paulo 15/12/2026).
+        adicionar(AjustarNoCelular.linha(this, DestinoPainel.DNS, getString(R.string.cfg_dns)))
 
         lista.post { linhaMarcada?.requestFocus() }
         mostrarStatus("")
@@ -182,8 +185,7 @@ class DnsActivity : Activity() {
     private fun escolher(modo: Dns.Modo, host: String?) {
         val anterior = Dns.atual(this)   // para a rede de segurança (DnsSeguro): voltar a ele se o novo não resolver
         if (!Dns.aplicar(this, modo, host)) {
-            txtStatus.text = getString(R.string.dns_sem_permissao) +
-                "adb shell pm grant br.paulo.tvlauncher android.permission.WRITE_SECURE_SETTINGS"
+            txtStatus.text = getString(R.string.dns_sem_permissao)   // frase curta, sem comando: ajuste pesado é do painel, a TV só aponta o caminho
             return
         }
         Dns.esquecerQueCaiu(this)   // a pessoa escolheu de novo: o aviso de "voltou para o automático" deixa de valer
@@ -292,7 +294,6 @@ class DnsActivity : Activity() {
 
     // ---------------------------------------------------------------- utilidades
 
-    private fun dp(valor: Int): Int = (valor * resources.displayMetrics.density + 0.5f).toInt()
 
     private fun texto(sp: Float, cor: Int, fonte: Typeface? = null): TextView = TextView(this).apply {
         setTextSize(TypedValue.COMPLEX_UNIT_SP, sp)

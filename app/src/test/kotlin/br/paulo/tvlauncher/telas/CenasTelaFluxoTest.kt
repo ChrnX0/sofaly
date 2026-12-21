@@ -57,6 +57,9 @@ class CenasTelaFluxoTest {
         return a
     }
 
+    /** Os apps são lidos no fundo (comApps): espera a volta à thread da tela. */
+    private fun esperarCena() = repeat(100) { if (Cenas.lista(app).isEmpty()) { Thread.sleep(50); ShadowLooper.idleMainLooper(50, TimeUnit.MILLISECONDS) } }
+
     private fun textos(v: View): List<TextView> = when (v) {
         is TextView -> listOf(v)
         is ViewGroup -> (0 until v.childCount).flatMap { textos(v.getChildAt(it)) }
@@ -75,12 +78,15 @@ class CenasTelaFluxoTest {
         assertTrue("seção das prontas", todos.any { it.equals(app.getString(R.string.cpr_secao), ignoreCase = true) })
         val l = linhas(a)
         val dormir = app.getString(R.string.cpr_dormir)
-        assertEquals("as 3 prontas", setOf(dormir, app.getString(R.string.cpr_novela), app.getString(R.string.cpr_jogo)), l.keys)
+        // Desde 15/12/2026 a tela também tem "Criar cena…" e "Ajustar no celular" (TV primeiro, celular dentro).
+        assertEquals("as 3 prontas + criar + celular", setOf(dormir, app.getString(R.string.cpr_novela), app.getString(R.string.cpr_jogo),
+            app.getString(R.string.tvm_cena_criar), app.getString(R.string.cfg_no_celular)), l.keys)
         assertEquals("a primeira linha do controle", dormir, textos(a.window.decorView).first { it.isFocusable }.text.toString().substringBefore("\n"))
         assertTrue("diz o que faz", l.getValue(dormir).text.toString().contains(app.getString(R.string.cpr_dormir_det)))
 
         l.getValue(dormir).performClick()
         ShadowLooper.idleMainLooper(1, TimeUnit.SECONDS)
+        esperarCena()
         assertEquals("a cena foi criada", listOf(dormir), Cenas.lista(app).map { it.nome })
         // A tela se refaz: a nova em cima, a pronta sai da seção.
         val b = abrir()
@@ -101,6 +107,7 @@ class CenasTelaFluxoTest {
         campo.setText("Globo")
         d.getButton(DialogInterface.BUTTON_POSITIVE)!!.performClick()
         ShadowLooper.idleMainLooper(1, TimeUnit.SECONDS)
+        esperarCena()
         val c = Cenas.lista(app).single()
         assertEquals(novela, c.nome)
         assertTrue("a cena guarda o canal: ${c.acoes}", c.acoes.contains("Globo"))
@@ -110,6 +117,7 @@ class CenasTelaFluxoTest {
         val a0 = abrir()
         linhas(a0).getValue(app.getString(R.string.cpr_dormir)).performClick()
         ShadowLooper.idleMainLooper(1, TimeUnit.SECONDS)
+        esperarCena()
         val a = abrir()
         val nome = app.getString(R.string.cpr_dormir)
         val antes = PedidoIa.ultimo()
