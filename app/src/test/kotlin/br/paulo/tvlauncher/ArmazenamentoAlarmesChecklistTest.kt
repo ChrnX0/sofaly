@@ -80,6 +80,7 @@ class ArmazenamentoAlarmesChecklistTest {
 
     @Test fun desligadoNaoSeguraNada() {
         Extras.definir(ctx, Extras.Chave.NAO_PERTURBE, false)
+        Extras.definir(ctx, Extras.Chave.NAO_PERTURBE_FILME, false)
         JanelaNaFrente.apareceu(NaoPerturbe.APPS_FILME.first())
         assertNull(NaoPerturbeTv.motivoAgora(ctx))
         assertFalse(NaoPerturbeTv.segurar(ctx, "Aviso", "texto", NaoPerturbe.Tipo.COMUM))

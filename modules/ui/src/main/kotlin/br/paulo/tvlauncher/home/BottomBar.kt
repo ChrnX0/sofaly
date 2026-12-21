@@ -21,7 +21,7 @@ object BottomBar {
     }
 
     /** A cor da categoria (a mesma das prateleiras de "Todos os apps"); Ferramentas fica com o âmbar. */
-    fun cor(c: CruzLogica.Categoria?): Int = when (c) {
+    fun cor(c: CruzLogica.Categoria?): Int = IconeCruz.corUnica ?: when (c) {   // com "Cor única", o tom escolhido
         CruzLogica.Categoria.ASSISTIR -> br.paulo.tvlauncher.DesignTokens.WORLD_WATCH
         CruzLogica.Categoria.OUVIR -> br.paulo.tvlauncher.DesignTokens.WORLD_LISTEN
         CruzLogica.Categoria.JOGAR -> br.paulo.tvlauncher.DesignTokens.WORLD_PLAY

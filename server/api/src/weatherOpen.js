@@ -16,6 +16,7 @@
 // ECMWF IFS (o de menor erro na temperatura no teste: 1,2 °C na máxima) e a CHANCE DE CHUVA = fração dos modelos que
 // preveem chuva (dia: >= 1 mm, a regra testada; hora: >= 0,1 mm), em voto suave (ver SOFT_DAY). O UV vem do GFS (o ECMWF aberto não tem).
 // Cache: grade de 0,1° (~11 km), 30 min na borda: o custo é por lugar, não por TV.
+import { homeNet } from './community.js';
 
 export const MODELS = ['ecmwf_ifs', 'ecmwf_aifs025_single', 'gfs_seamless', 'icon_global'];
 export const BASE_MODEL = 'ecmwf_ifs';
@@ -177,7 +178,7 @@ export async function handleWeatherOpen(url, env, { fetchFn = fetch, cache = glo
   if (!base || (base.includes('customer-api.open-meteo.com') && !env.OPEN_MODELS_KEY)) {
     return reply({ error: 'open models not configured' }, 503, 0);
   }
-  if (!(await allowed(env.WEATHER_IP_LIMITER, `ip:${ip}`, true))) return reply({ error: 'rate limited' }, 429, 0);
+  if (!(await allowed(env.WEATHER_IP_LIMITER, `ip:${homeNet(ip)}`, true))) return reply({ error: 'rate limited' }, 429, 0);
   const lat = snap(url.searchParams.get('lat'), 90);
   const lon = snap(url.searchParams.get('lon'), 180);
   if (lat === null || lon === null) return reply({ error: 'bad request' }, 400, 0);

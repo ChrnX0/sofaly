@@ -30,7 +30,7 @@
     <string name="rede_volta_porta">Порт %1$d на ТВ занят. Закройте другие приложения и попробуйте снова.</string>
     <string name="rede_gd_explica">Один раз, на компьютере, в вашем проекте Google Cloud (console.cloud.google.com): API и сервисы › Библиотека › включите «Google Drive API». В Google Auth Platform › Доступ к данным добавьте область …/auth/drive.readonly. В Клиенты › Создать клиент › Веб-приложение в разрешённых URI перенаправления укажите %1$s. Скопируйте сюда Client ID и Client secret.</string>
     <string name="rede_gd_id">Client ID (…apps.googleusercontent.com)</string>
-    <string name="rede_gd_segredo">Client secret</string>
+    <string name="rede_gd_segredo">Секрет клиента</string>
     <string name="rede_gd_erro">Скопируйте оба со страницы клиента: ID заканчивается на .apps.googleusercontent.com, а секрет обычно начинается с GOCSPX-.</string>
     <string name="rede_gd_aviso">Если Google пишет, что приложение не проверено, нажмите «Дополнительно» › «Перейти» (это ваше собственное приложение).</string>
 </resources>

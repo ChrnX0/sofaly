@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.web
 
+import br.paulo.tvlauncher.optText
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -61,9 +62,11 @@ object BrowserTabs {
             val a = o.getJSONArray("tabs")
             val tabs = (0 until minOf(a.length(), MAX)).map {
                 val t = a.getJSONObject(it)
-                Tab(t.getInt("id"), t.getString("url"), t.optString("title").ifEmpty { BrowserRules.siteName(t.getString("url")) })
+                val url = t.getString("url")
+                val titulo = t.optText("title").trim().ifEmpty { BrowserRules.siteName(url) }
+                Tab(t.getInt("id"), url, titulo)
             }
-            if (tabs.isEmpty() || tabs.any { it.id <= 0 || !BrowserRules.allowed(it.url) }) return null
+            if (tabs.isEmpty() || tabs.any { it.id <= 0 || it.id == Int.MAX_VALUE || !BrowserRules.allowed(it.url) }) return null
             if (tabs.map { it.id }.toSet().size != tabs.size) return null
             val ativa = o.getInt("active")
             if (tabs.none { it.id == ativa }) return null

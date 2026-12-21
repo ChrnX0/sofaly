@@ -12,8 +12,9 @@
 6. Aprovar textos da loja (docs/play/loja.md) para eu traduzir a descrição completa nos outros 14 idiomas.
 
 ## Técnico, ainda não feito (eu faço depois)
-- **Arquivos / unidade de rede sem MANAGE_EXTERNAL_STORAGE**: no build da Play a aba Arquivos, WebDAV e MTP só veem
-  o que o shell próprio alcança; precisa revisar tela por tela.
+- **MANAGE_EXTERNAL_STORAGE na Play** (decidido 08/12/2026: fica declarada): preencher a Declaração de acesso a todos os
+  arquivos no Console (gerenciador de arquivos + backup e restauração, com vídeo). Se a Google negar, o #1576 mantém o
+  backup no pendrive pela pasta do app e a aba Arquivos/unidade de rede perdem o pendrive.
 - **targetSdk**: o app está em 34 (não verifiquei a exigência da Play para TV em 2026; conferir antes do envio).
 - **Bibliotecas nativas alinhadas a 16 KB** (libtsnet.so, conscrypt): não verificado.
 - **Atualização dentro do app** (In-App Updates API): não feito; hoje o build da Play só diz "atualize pela Play".

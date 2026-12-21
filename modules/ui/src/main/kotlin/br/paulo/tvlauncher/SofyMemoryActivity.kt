@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher
 
 import br.paulo.tvlauncher.resources.R
+import br.paulo.tvlauncher.panel.DestinoPainel
 import android.app.Activity
 import android.os.Bundle
 import android.view.View
@@ -53,10 +54,13 @@ class SofyMemoryActivity : Activity() {
         }
         linha(t, lista, getString(R.string.smem_tudo), null, getString(R.string.smem_tudo_det)) { esquecer(memorias, memorias.size) }
         // Rede de Sofys (27/11/2026): o que ela compartilha com outras casas fica junto do que ela sabe, com o desligar.
+        // O painel também faz o ajuste (cartão Ajudar outras casas), mas a linha abre sempre a tela da TV (regra do
+        // Paulo, 14/12/2026: o celular é só um facilitador, nada pode faltar na TV).
         linha(t, lista, getString(R.string.hoh_title_short), null, getString(R.string.hoh_row_det)) {
             startActivity(android.content.Intent(this, HelpOtherHomesActivity::class.java)
                 .putExtra(HelpOtherHomesActivity.EXTRA_MODE, HelpOtherHomesActivity.MODE_SETTINGS))
         }
+        AjustarNoCelular.naColuna(this, t, lista, DestinoPainel.SOFY_MEMORY, getString(R.string.smem_titulo))
         setContentView(t.root)
         t.start(linhas.getOrNull(focar.coerceIn(0, linhas.size - 1)))
     }

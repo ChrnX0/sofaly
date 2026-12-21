@@ -8,6 +8,7 @@ import br.paulo.tvlauncher.PackageMigrationRules
 import br.paulo.tvlauncher.Rotinas
 import br.paulo.tvlauncher.Timer
 import br.paulo.tvlauncher.alarm.Despertador
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.panel.ChecagensPainel
 import java.io.File
 import org.json.JSONArray
@@ -70,7 +71,7 @@ object BackupConfig {
         "despertador" to mapOf("alarmes" to "s", "soneca_em" to "l", "soneca_id" to "i", "sonecas" to "s", "volume_minimo" to "i"),
         "launcher" to mapOf("ordem" to "s", "pilhas" to "s", "ocultos" to "ss", "tema" to "s", "perfil_ativo" to "s",
             "protetor_estilo" to "s", "pilhas_auto" to "b", "auto_fora" to "ss", "frente_auto" to "s"),
-        "dns" to mapOf("salvos" to "ss", "caiu_de" to "s"),
+        "dns" to mapOf("salvos" to "ss", "caiu_de" to "s", "caiu_reserva" to "s", "caiu_tentou_em" to "l", "caiu_tentativas" to "i"),
     )
 
     /**
@@ -113,7 +114,7 @@ object BackupConfig {
      */
     fun validar(ctx: Context, json: JSONObject): JSONObject {
         if (json.optInt("versao") != 2) throw IllegalArgumentException("versão de backup desconhecida: ${json.opt("versao")}")
-        if (json.optString("pacote") != ctx.packageName) throw IllegalArgumentException("backup de outro app: ${json.optString("pacote")}")
+        if (json.optText("pacote") != ctx.packageName) throw IllegalArgumentException("backup de outro app: ${json.optText("pacote")}")
         val arquivos = json.optJSONObject("arquivos") ?: throw IllegalArgumentException("sem \"arquivos\"")
         for (nome in arquivos.keys()) {
             if (nome !in ARQUIVOS) throw IllegalArgumentException("arquivo desconhecido no backup: $nome")
@@ -121,15 +122,24 @@ object BackupConfig {
             val prefs = arquivos.optJSONObject(nome) ?: throw IllegalArgumentException("\"$nome\" não é um objeto")
             for (chave in prefs.keys()) {
                 val item = prefs.optJSONObject(chave) ?: throw IllegalArgumentException("$nome/$chave não é um objeto")
-                val t = item.optString("t")
+                val t = item.optText("t")
                 if (t !in setOf("b", "i", "l", "f", "s", "ss")) throw IllegalArgumentException("$nome/$chave: tipo '$t' desconhecido")
-                if (!item.has("v")) throw IllegalArgumentException("$nome/$chave: sem valor")
+                if (!item.has("v") || item.isNull("v")) throw IllegalArgumentException("$nome/$chave: sem valor")
                 // Confere que o valor é do tipo dito (getX lança JSONException se não for).
                 try {
                     when (t) {
                         "b" -> item.getBoolean("v"); "i" -> item.getInt("v"); "l" -> item.getLong("v")
-                        "f" -> item.getDouble("v"); "s" -> item.getString("v")
-                        "ss" -> { val a = item.getJSONArray("v"); for (i in 0 until a.length()) a.getString(i) }
+                        "f" -> {
+                            val d = item.getDouble("v")
+                            if (!d.isFinite() || !d.toFloat().isFinite()) throw IllegalArgumentException("$nome/$chave: número inválido")
+                        }
+                        "s" -> if (item.opt("v") !is String) throw IllegalArgumentException("$nome/$chave: o valor não é do tipo '$t'")
+                        "ss" -> {
+                            val a = item.getJSONArray("v")
+                            for (i in 0 until a.length()) {
+                                if (a.isNull(i) || a.opt(i) !is String) throw IllegalArgumentException("$nome/$chave: o valor não é do tipo '$t'")
+                            }
+                        }
                     }
                 } catch (e: org.json.JSONException) {
                     throw IllegalArgumentException("$nome/$chave: o valor não é do tipo '$t'")
@@ -154,17 +164,38 @@ object BackupConfig {
      * aberto, do mesmo jeito que a migração faz com as prefs. Nomes de classe (br.paulo.tvlauncher.X) não mudam.
      */
     fun doPacoteDeHoje(ctx: Context, texto: String): String {
-        val pacote = runCatching { JSONObject(texto).optString("pacote") }.getOrNull() ?: return texto
+        val pacote = runCatching { JSONObject(texto).optText("pacote") }.getOrNull() ?: return texto
         if (pacote == ctx.packageName || !AppIdentity.ours(pacote)) return texto
         return PackageMigrationRules.rewritePackage(texto, de = pacote, para = ctx.packageName)
     }
 
+    fun salvarAnterior(ctx: Context, anterior: String = exportar(ctx)) {
+        val destAnterior = arquivoAnterior(ctx)
+        destAnterior.parentFile?.mkdirs()
+        val tmpAnterior = File(destAnterior.parentFile, ".backup-antes-de-restaurar.json.tmp")
+        try {
+            java.io.FileOutputStream(tmpAnterior).use { os ->
+                os.write(anterior.toByteArray(Charsets.UTF_8))
+                os.fd.sync()
+            }
+            if (!tmpAnterior.renameTo(destAnterior)) {
+                tmpAnterior.delete()
+                destAnterior.writeText(anterior)
+            }
+        } catch (e: Exception) {
+            tmpAnterior.delete()
+            throw e
+        }
+    }
+
     fun importar(ctx: Context, texto: String): Int {
-        if (texto.length > LIMITE_BYTES || !ChecagensPainel.jsonRaso(texto)) throw IllegalArgumentException("arquivo grande ou aninhado demais")
+        if (texto.length > LIMITE_BYTES || texto.toByteArray(Charsets.UTF_8).size > LIMITE_BYTES || !ChecagensPainel.jsonRaso(texto)) {
+            throw IllegalArgumentException("arquivo grande ou aninhado demais")
+        }
         val json = try { JSONObject(doPacoteDeHoje(ctx, texto)) } catch (e: org.json.JSONException) { throw IllegalArgumentException("não é um JSON válido") }
         val arquivos = validar(ctx, json)
         val anterior = exportar(ctx)
-        arquivoAnterior(ctx).writeText(anterior)   // o estado de agora, para desfazer
+        salvarAnterior(ctx, anterior)
         try {
             val n = aplicar(ctx, arquivos)
             Despertador.agendar(ctx)   // os alarmes restaurados precisam ser agendados de novo

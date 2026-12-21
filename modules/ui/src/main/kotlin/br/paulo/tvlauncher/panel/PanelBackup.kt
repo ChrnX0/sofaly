@@ -1,5 +1,8 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.player.MidiaArmazem
+import br.paulo.tvlauncher.ErroMotivo
+
 import android.os.Handler
 import android.os.Looper
 import android.os.Process
@@ -14,6 +17,7 @@ import br.paulo.tvlauncher.backup.CofreBackup
 import br.paulo.tvlauncher.backup.DriveBackup
 import br.paulo.tvlauncher.backup.DriveRegras
 import br.paulo.tvlauncher.backup.MudarDeTv
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.panel.PainelWeb.Resposta
 import java.util.concurrent.ArrayBlockingQueue
 import java.util.concurrent.TimeUnit
@@ -29,11 +33,11 @@ internal fun PainelWeb.restaurar(req: Requisicao, token: String?, ip: String): R
 
 internal fun PainelWeb.backupCompleto(req: Requisicao, token: String?, ip: String): Resposta {
     if (!sessoes.elevada(token)) return precisaPin()
-    val senha = corpoJson(req)?.optString("senha") ?: return erro(400, "JSON inválido")
+    val senha = corpoJson(req)?.optText("senha") ?: return erro(400, "JSON inválido")
     if (!CofreBackup.senhaNovaValida(senha)) return erro(400, "a senha nova do backup precisa ter de 12 a 128 caracteres")
     val texto = try { BackupCompleto.exportar(app, senha) } catch (e: Exception) {
-        PainelArmazem.registrar(app, ip, "baixar backup completo", "falhou: ${e.javaClass.simpleName}")
-        return erro(500, "não consegui montar o backup (${e.javaClass.simpleName})")
+        PainelArmazem.registrar(app, ip, "baixar backup completo", "falhou: ${ErroMotivo.fraseEmPt(e)}")
+        return erro(500, "não consegui montar o backup (${ErroMotivo.fraseEmPt(e)})")
     }
     PainelArmazem.registrar(app, ip, "baixar backup completo", "ok")
     return Resposta(200, "application/json; charset=utf-8", texto.toByteArray(),
@@ -65,7 +69,7 @@ internal fun PainelWeb.recuperacao(req: Requisicao, token: String?, ip: String):
 internal fun PainelWeb.restaurarCompleto(req: Requisicao, token: String?, ip: String): Resposta {
     if (!sessoes.elevada(token)) return precisaPin()
     val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-    val senha = o.optString("senha"); val arquivo = o.optString("arquivo")
+    val senha = o.optText("senha"); val arquivo = o.optText("arquivo")
     return try {
         restaurarTexto(arquivo, token, ip, "restaurar backup completo", completo = true) { BackupCompleto.importar(app, it, senha) }
     } catch (e: CofreBackup.SenhaErrada) {
@@ -80,8 +84,9 @@ internal fun PainelWeb.restaurarCompleto(req: Requisicao, token: String?, ip: St
  */
 internal fun PainelWeb.backupNoturnoEstado(): JSONObject {
     val destino = BackupNoturno.destino(app)
+    val lidas = MidiaArmazem.contasOuNull(app)
     val nas = JSONArray().apply {
-        for (c in runCatching { BackupNoturno.contasSmb(app) }.getOrDefault(emptyList()))
+        for (c in BackupNoturno.contasSmb(lidas.orEmpty()))
             put(JSONObject().put("valor", BackupNoturnoRegras.destinoSmb(c.id)).put("nome", c.nome))
     }
     val copias = JSONArray().apply {
@@ -95,13 +100,14 @@ internal fun PainelWeb.backupNoturnoEstado(): JSONObject {
         .put("destinoRotulo", BackupNoturno.rotuloDestino(app, destino))
         .put("nas", nas)
         .put("nuvens", JSONArray().apply {   // OneDrive, Dropbox e Box de "Na rede" (ideia 98)
-            for (c in runCatching { BackupNoturno.contasNuvem(app) }.getOrDefault(emptyList()))
+            for (c in BackupNoturno.contasNuvem(lidas.orEmpty()))
                 put(JSONObject().put("valor", BackupNoturnoRegras.destinoNuvem(c.id)).put("nome", BackupNoturno.nomeNuvem(c)))
         })
         .put("drive", DriveBackup.email(app) ?: "")   // conta do Google Drive conectada na TV (só o e-mail)
         .put("google", LoginGoogle.configurado(app))   // sem o cliente OAuth do dono não há login do Drive
         .put("ultimo", BackupNoturno.ultimo(app))
         .put("copias", copias)
+        .put("contasIlegiveis", lidas == null)
 }
 
 /**
@@ -117,7 +123,7 @@ internal fun PainelWeb.backupNoturnoConfig(req: Requisicao, token: String?, ip: 
         ?: return erro(400, "horário inválido") else null
     var destinoNome = ""
     val destino = if (o.has("destino")) {
-        val d = o.optString("destino")
+        val d = o.optText("destino")
         when {
             d == BackupNoturnoRegras.SO_TV || d == BackupNoturnoRegras.PENDRIVE -> d
             // Google Drive: só com a conta já conectada NA TV (o login é pelo código no celular, na tela da TV).
@@ -125,7 +131,7 @@ internal fun PainelWeb.backupNoturnoConfig(req: Requisicao, token: String?, ip: 
                 else return erro(400, "conecte a conta do Google Drive primeiro (botão Conectar, logo acima)")
             // Nuvem: só uma conta OneDrive/Dropbox/Box já cadastrada em "Na rede".
             BackupNoturnoRegras.idNuvem(d) != null -> {
-                val conta = runCatching { BackupNoturno.contasNuvem(app) }.getOrDefault(emptyList())
+                val conta = BackupNoturno.contasNuvem(MidiaArmazem.contasOuNull(app) ?: return erro(503, "não consegui ler as contas agora"))
                     .firstOrNull { it.id == BackupNoturnoRegras.idNuvem(d) } ?: return erro(400, "destino desconhecido")
                 destinoNome = BackupNoturno.nomeNuvem(conta)
                 d
@@ -133,14 +139,14 @@ internal fun PainelWeb.backupNoturnoConfig(req: Requisicao, token: String?, ip: 
             // NAS: só uma pasta SMB que já está cadastrada em "Mídias na rede" (nada de endereço digitado aqui).
             else -> {
                 val conta = BackupNoturnoRegras.idSmb(d)?.let { id ->
-                    runCatching { BackupNoturno.contasSmb(app) }.getOrDefault(emptyList()).firstOrNull { it.id == id }
+                    BackupNoturno.contasSmb(MidiaArmazem.contasOuNull(app) ?: return erro(503, "não consegui ler as contas agora")).firstOrNull { it.id == id }
                 } ?: return erro(400, "destino desconhecido")
                 destinoNome = conta.nome
                 d
             }
         }
     } else null
-    val senha = if (o.has("senha")) o.optString("senha").takeIf { CofreBackup.senhaNovaValida(it) }
+    val senha = if (o.has("senha")) o.optText("senha").takeIf { CofreBackup.senhaNovaValida(it) }
         ?: return erro(400, "a senha nova do backup precisa ter de 12 a 128 caracteres") else null
     if (senha != null) {
         if (!BackupNoturno.definirSenha(app, senha)) return erro(500, "não consegui guardar a senha na TV")
@@ -182,7 +188,7 @@ internal fun PainelWeb.driveConectar(token: String?, ip: String): Resposta {
     if (!LoginGoogle.configurado(app)) return erro(400, "falta o login Google da TV (Acesso remoto › Login pela conta Google)")
     loginDrive?.let { if (it.estado == LoginGoogle.Estado.ESPERANDO) it.estado = LoginGoogle.Estado.ERRO }
     val s = try { LoginGoogle.iniciar(app, emptyMap(), LoginGoogle.Finalidade.DRIVE) } catch (e: Exception) {
-        PainelArmazem.registrar(app, ip, "Google Drive: conectar", "falhou: ${e.javaClass.simpleName}")
+        PainelArmazem.registrar(app, ip, "Google Drive: conectar", "falhou: ${ErroMotivo.fraseEmPt(e)}")
         return erro(502, e.message ?: "o Google não respondeu")
     }
     loginDrive = s
@@ -207,12 +213,12 @@ internal fun PainelWeb.driveLoginEstado(): JSONObject {
 internal fun PainelWeb.driveRestaurar(req: Requisicao, token: String?, ip: String): Resposta {
     if (!sessoes.elevada(token)) return precisaPin()
     val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-    val id = o.optString("id").takeIf { DriveRegras.idValido(it) } ?: return erro(400, "cópia inválida")
-    val senha = o.optString("senha")
+    val id = o.optText("id").takeIf { DriveRegras.idValido(it) } ?: return erro(400, "cópia inválida")
+    val senha = o.optText("senha")
     if (!CofreBackup.senhaValida(senha)) return erro(400, "a senha do backup precisa ter de 8 a 128 caracteres")
     val texto = try { DriveBackup.baixar(app, id) } catch (e: Exception) {
-        PainelArmazem.registrar(app, ip, "restaurar do Google Drive", "falhou: ${e.javaClass.simpleName}")
-        return erro(502, "o Drive não entregou a cópia: ${e.message ?: e.javaClass.simpleName}")
+        PainelArmazem.registrar(app, ip, "restaurar do Google Drive", "falhou: ${ErroMotivo.fraseEmPt(e)}")
+        return erro(502, "o Drive não entregou a cópia: ${ErroMotivo.fraseEmPt(e)}")
     }
     return try {
         restaurarTexto(texto, token, ip, "restaurar do Google Drive", completo = true) { BackupCompleto.importar(app, it, senha) }
@@ -243,7 +249,7 @@ internal fun PainelWeb.restaurarTexto(texto: String, token: String?, ip: String,
             else "a restauração falhou na TV (${e.cause?.javaClass?.simpleName}) e nem tudo voltou como estava: baixe a cópia de antes em Backup")
     } catch (e: Exception) {
         PainelArmazem.registrar(app, ip, acao, "falhou: $e")
-        return erro(500, "a restauração falhou na TV (${e.javaClass.simpleName}); as configurações de antes foram mantidas")
+        return erro(500, "a restauração falhou na TV (${ErroMotivo.fraseEmPt(e)}); as configurações de antes foram mantidas")
     }
     PainelArmazem.registrar(app, ip, acao, "ok, $n chaves")
     // Reinicia o launcher depois de a resposta sair (várias telas leem as preferências só ao abrir). É o mesmo
@@ -259,13 +265,13 @@ internal fun PainelWeb.restaurarTexto(texto: String, token: String?, ip: String,
  */
 internal fun PainelWeb.enviarParaTvNova(req: Requisicao, token: String?, ip: String): Resposta {
     if (!sessoes.elevada(token)) return precisaPin()
-    val codigo = corpoJson(req)?.optString("codigo").orEmpty()
+    val codigo = corpoJson(req)?.optText("codigo").orEmpty()
     val de = try { MudarDeTv.enviar(app, codigo) } catch (e: IllegalArgumentException) {
         PainelArmazem.registrar(app, ip, "levar para TV nova", "recusado: ${e.message}")
         return erro(400, e.message ?: "não deu")
     } catch (e: Exception) {
         PainelArmazem.registrar(app, ip, "levar para TV nova", "falhou: $e")
-        return erro(500, "não deu para montar o envio (${e.javaClass.simpleName})")
+        return erro(500, "não deu para montar o envio (${ErroMotivo.fraseEmPt(e)})")
     }
     PainelArmazem.registrar(app, ip, "levar para TV nova", "ok")
     return json(200, JSONObject().put("ok", true).put("de", de))
@@ -286,7 +292,7 @@ internal fun PainelWeb.receberDeOutraTv(req: Requisicao, ip: String): Resposta {
         return erro(500, "a restauração falhou na TV (${e.cause?.javaClass?.simpleName}) e nem tudo voltou como estava: confira as configurações ou restaure de novo um backup completo")
     } catch (e: Exception) {
         PainelArmazem.registrar(app, ip, "trazer de outra TV", "falhou: $e")
-        return erro(500, "a restauração falhou na TV nova (${e.javaClass.simpleName}); nada mudou")
+        return erro(500, "a restauração falhou na TV nova (${ErroMotivo.fraseEmPt(e)}); nada mudou")
     }
     PainelArmazem.registrar(app, ip, "trazer de outra TV", "ok")
     Handler(Looper.getMainLooper()).postDelayed({ Process.killProcess(Process.myPid()) }, 4000)   // a tela mostra "Pronto" antes
@@ -342,7 +348,7 @@ internal fun PainelWeb.driveDesconectar(token: String?, ip: String): Resposta {
 internal fun PainelWeb.driveCopias(): Resposta {
     if (!DriveBackup.conectado(app)) return erro(400, "conecte a conta do Google Drive primeiro")
     val copias = try { DriveBackup.listar(app) } catch (e: Exception) {
-        return erro(502, "o Drive não respondeu: ${e.message ?: e.javaClass.simpleName}")
+        return erro(502, "o Drive não respondeu: ${ErroMotivo.fraseEmPt(e)}")
     }
     return json(200, JSONObject().put("copias", JSONArray().apply {
         for (c in copias) put(JSONObject().put("id", c.id).put("nome", c.nome).put("tamanho", c.tamanho))
@@ -367,8 +373,8 @@ internal fun PainelWeb.backupNoturnoCopia(req: Requisicao, token: String?, ip: S
 internal fun PainelWeb.backupNoturnoRestaurar(req: Requisicao, token: String?, ip: String): Resposta {
     if (!sessoes.elevada(token)) return precisaPin()
     val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-    val nome = o.optString("nome")
-    val senha = o.optString("senha")
+    val nome = o.optText("nome")
+    val senha = o.optText("senha")
     if (!CofreBackup.senhaValida(senha)) return erro(400, "a senha do backup precisa ter de 8 a 128 caracteres")
     val f = BackupNoturno.localCopy(app, nome) ?: return erro(404, "essa cópia não existe")
     return try {

@@ -26,7 +26,7 @@ class AcessibilidadeAvisoActivity : Activity() {
         setContentView(Estilo.dialogo(this, null, getString(R.string.acc_aviso_titulo),
             // O caminho em texto: o Google TV abre a lista no topo (foco no TalkBack) e ignora o destaque da nossa linha, e
             // não tem a página do serviço (Revisão na Sala, 03/12/2026, play-test-485028).
-            getString(R.string.acc_aviso_texto) + "\n\n" + getString(R.string.acc_aviso_onde, getString(R.string.lbl_teclas)),
+            getString(if (BuildConfig.PLAY) R.string.acc_aviso_texto_play else R.string.acc_aviso_texto) + "\n\n" + getString(R.string.acc_aviso_onde, getString(R.string.lbl_teclas)),
             listOf(agoraNao, concordo), larguraDp = 720))
         agoraNao.requestFocus()
     }

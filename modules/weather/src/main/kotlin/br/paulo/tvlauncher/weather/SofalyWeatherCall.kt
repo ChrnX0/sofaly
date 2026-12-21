@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.weather
 
+import br.paulo.tvlauncher.ClockAge
 import android.util.Log
 import br.paulo.tvlauncher.Http
 
@@ -38,7 +39,7 @@ class SofalyWeatherCall(private val urlBase: String, private val tag: String) {
         if (emPausa()) return null
         val chave = ClimaMet.grade(lat) + "," + ClimaMet.grade(lon)   // só o ponto da grade sai da TV (ClimaMet.grade)
         val agora = System.currentTimeMillis()
-        guardado?.takeIf { it.chave == chave && agora - it.em < GUARDA_MS }?.let { return it.corpo }
+        guardado?.takeIf { it.chave == chave && ClockAge.of(it.em, agora) < GUARDA_MS }?.let { return it.corpo }
         return try {
             Http.call(Http.Request("$urlBase?lat=${ClimaMet.grade(lat)}&lon=${ClimaMet.grade(lon)}",
                 connectMs = 8000, readMs = 8000, userAgent = ClimaMet.AGENTE,

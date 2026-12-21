@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.weather.CidadesOffline
 import br.paulo.tvlauncher.weather.LocalClima
 import java.net.URLEncoder
@@ -34,9 +35,9 @@ object Endereco {
     /** Resposta do ViaCEP -> Cep. Null quando o CEP não existe ({"erro": true}) ou falta a cidade. */
     fun lerViaCep(json: String): Cep? = try {
         val o = JSONObject(json)
-        if (o.optBoolean("erro", false) || o.optString("erro") == "true") null
-        else o.optString("localidade").takeIf { it.isNotBlank() }?.let { cidade ->
-            Cep(o.optString("cep"), o.optString("logradouro"), o.optString("bairro"), cidade, o.optString("uf"))
+        if (o.optBoolean("erro", false) || o.optText("erro") == "true") null
+        else o.optText("localidade").takeIf { it.isNotBlank() }?.let { cidade ->
+            Cep(o.optText("cep"), o.optText("logradouro"), o.optText("bairro"), cidade, o.optText("uf"))
         }
     } catch (e: Exception) { null }
 

@@ -1,9 +1,13 @@
 package br.paulo.tvlauncher.mcp
 
+import br.paulo.tvlauncher.ClockAge
+import br.paulo.tvlauncher.optText
 import java.net.URI
 import java.security.MessageDigest
 import java.security.SecureRandom
 import java.util.Base64
+import java.util.logging.Level
+import java.util.logging.Logger
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -34,6 +38,10 @@ class McpAutorizacao(
     private val hostsExtras: () -> Set<String> = { emptySet() },
 ) {
     companion object {
+        /** Nome do logger (java.util.logging: no Android vai para o logcat, na JVM dos testes dá para capturar; Log.w estoura "not mocked"). */
+        const val LOG_NOME = "McpAutorizacao"
+        private val LOG: Logger = Logger.getLogger(LOG_NOME)
+
         const val CODIGO_MS = 2 * 60_000L
         const val ACESSO_MS = 60 * 60_000L
         const val RENOVAR_MS = 30L * 24 * 60 * 60_000L
@@ -139,20 +147,20 @@ class McpAutorizacao(
 
     @Synchronized fun registrar(pedido: JSONObject): JSONObject {
         val agora = relogio()
-        while (registrosRecentes.isNotEmpty() && agora - registrosRecentes.first() > 60_000L) registrosRecentes.removeFirst()
+        while (registrosRecentes.isNotEmpty() && ClockAge.of(registrosRecentes.first(), agora) > 60_000L) registrosRecentes.removeFirst()
         if (registrosRecentes.size >= MAX_REGISTROS_MIN) throw Erro("temporarily_unavailable", "registros demais; tente em 1 minuto")
         val lista = pedido.optJSONArray("redirect_uris") ?: throw Erro("invalid_redirect_uri", "faltam redirect_uris")
-        val redirects = (0 until lista.length()).map { lista.optString(it) }
+        val redirects = (0 until lista.length()).map { lista.optText(it) }
         if (redirects.isEmpty() || redirects.size > 5 || !redirects.all { redirectPermitido(it, hostsExtras()) })
             throw Erro("invalid_redirect_uri", "endereço de volta não permitido")
-        val nome = pedido.optString("client_name").filter { it.isLetterOrDigit() || it in " .-_()" }.take(60).ifBlank { "cliente" }
+        val nome = pedido.optText("client_name").filter { it.isLetterOrDigit() || it in " .-_()" }.take(60).ifBlank { "cliente" }
         // Cheio: sai o registro mais antigo SEM login vivo. O /register é aberto na internet (o OAuth exige): antes, 10
         // registros de qualquer um expulsavam o do Claude (revisão 09/11/2026). Só se todos tiverem login sai o mais antigo.
         limpar()
         while (clientes.size >= MAX_CLIENTES) {
             val comLogin = tokens.values.map { it.clienteId }.toSet()
             // Sem login e mais velho que 10 min sai primeiro; quem acabou de registrar (está digitando o PIN) fica.
-            val sai = clientes.values.firstOrNull { it.id !in comLogin && agora - it.criado > PROTEGE_NOVO_MS }?.id
+            val sai = clientes.values.firstOrNull { it.id !in comLogin && ClockAge.of(it.criado, agora) > PROTEGE_NOVO_MS }?.id
                 ?: clientes.keys.firstOrNull { it !in comLogin } ?: clientes.keys.first()
             clientes.remove(sai)
         }
@@ -222,14 +230,17 @@ class McpAutorizacao(
      */
     @Synchronized fun renovar(refresh: String?, clienteId: String?): Par {
         val chave = refresh?.let { resumo(it) } ?: throw Erro("invalid_grant", "falta refresh_token")
+        val atual = tokens[chave]
+        if (atual != null && !atual.renovar) throw Erro("invalid_grant", "refresh token inválido")
         val t = tokens.remove(chave)
+        val agora = relogio()
         if (t == null) {
             val u = usados[chave]
             // Reenvio logo depois (resposta perdida): o mesmo cliente, dentro da tolerância, e o par que entregamos
             // ainda sem uso. Aí o par anterior morre (vira "usado" SEM tolerância: se aparecer depois, é cópia e
             // derruba a família) e sai um par novo.
             val filho = u?.filho?.let { tokens[it] }
-            if (u != null && filho != null && u.usadoEm > 0 && u.clienteId == clienteId && relogio() - u.usadoEm <= TOLERANCIA_MS) {
+            if (u != null && filho != null && u.usadoEm > 0 && u.expira >= agora && u.clienteId == clienteId && agora >= u.usadoEm && ClockAge.elapsed(u.usadoEm, agora) <= TOLERANCIA_MS) {
                 tokens.values.removeAll { it.familia == u.familia }
                 usados[u.filho!!] = Usado(u.familia, filho.expira, 0L, u.clienteId, null)
                 return trocar(chave, u.familia, u.expira, u.usadoEm, u.clienteId)
@@ -237,9 +248,9 @@ class McpAutorizacao(
             usados.remove(chave)?.let { v -> tokens.values.removeAll { it.familia == v.familia }; gravar() }
             throw Erro("invalid_grant", "refresh token inválido")
         }
-        if (!t.renovar || t.expira < relogio() || t.clienteId != clienteId) { gravar(); throw Erro("invalid_grant", "refresh token inválido") }
+        if (!t.renovar || t.expira < agora || t.clienteId != clienteId) { gravar(); throw Erro("invalid_grant", "refresh token inválido") }
         tokens.values.removeAll { it.familia == t.familia }   // o token de acesso antigo também sai
-        return trocar(chave, t.familia, t.expira, relogio(), t.clienteId)
+        return trocar(chave, t.familia, t.expira, agora, t.clienteId)
     }
 
     /** Emite o par novo e anota o refresh [chave] como usado, lembrando qual refresh nasceu no lugar dele. */
@@ -308,7 +319,7 @@ class McpAutorizacao(
             for (i in 0 until cs.length()) {
                 val c = cs.getJSONObject(i)
                 val r = c.getJSONArray("redirects")
-                clientes[c.getString("id")] = Cliente(c.getString("id"), c.optString("nome"), (0 until r.length()).map { r.getString(it) }, c.optLong("criado"))
+                clientes[c.getString("id")] = Cliente(c.getString("id"), c.optText("nome"), (0 until r.length()).map { r.getString(it) }, c.optLong("criado"))
             }
             val ts = o.optJSONArray("tokens") ?: JSONArray()
             for (i in 0 until ts.length()) {
@@ -319,12 +330,16 @@ class McpAutorizacao(
             for (i in 0 until us.length()) {
                 val u = us.getJSONObject(i)
                 // "u", "c" e "n" vieram em 10/11/2026: arquivo antigo fica sem tolerância (usadoEm 0).
-                usados[u.getString("h")] = Usado(u.getString("f"), u.getLong("e"), u.optLong("u", 0L), u.optString("c"),
+                usados[u.getString("h")] = Usado(u.getString("f"), u.getLong("e"), u.optLong("u", 0L), u.optText("c"),
                     if (u.has("n")) u.getString("n") else null)
             }
         } catch (e: Exception) {
-            // Arquivo estragado: começa do zero (o pior caso é o Claude pedir o login de novo).
+            // Arquivo estragado: começa do zero (o pior caso é o Claude pedir o login de novo). Falha fechada de propósito:
+            // melhor perder os logins do que aceitar um estado meio lido. Mas o apagamento tem de aparecer: sem aviso, um
+            // arquivo corrompido toda vez (disco ruim, escrita cortada) parece "o Claude pede login do nada".
+            // Só o NOME da exceção vai ao log: a mensagem do JSON cita pedaços do texto, que tem hashes de token.
             clientes.clear(); tokens.clear(); usados.clear()
+            LOG.log(Level.WARNING, "estado do MCP ilegível (${e::class.java.simpleName}): logins apagados, o Claude vai pedir login de novo")
         }
     }
 }

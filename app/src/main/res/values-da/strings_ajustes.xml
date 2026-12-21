@@ -4,11 +4,9 @@
     <!-- Ideia 46: Extras dentro das abas -->
     <string name="cfg_extras_secao">Flere muligheder</string>
     <!-- Ideia 43: QR that opens the right page of the web panel -->
-    <string name="qrd_fotos">Pauseskærmsbilleder fra din telefon</string>
-    <string name="qrd_fotos_det">Viser en kode: telefonen åbner panelet direkte på billedsiden</string>
+    <string name="cfg_no_celular_det">Viser en kode: telefonen åbner panelet direkte på denne skærm</string>
     <string name="qrd_mural">Familietavle fra din telefon</string>
     <string name="qrd_mural_det">Indkøbsliste og fastgjorte noter</string>
-    <string name="qrd_cenas">Scener fra din telefon</string>
     <string name="qrd_cenas_det">Opret og test scener i webpanelet</string>
     <string name="qrd_casa">Home Assistant fra din telefon</string>
     <string name="qrd_casa_det">Adresse og token til din Home Assistant, i webpanelet</string>
@@ -37,9 +35,9 @@
     <string name="cfg2_aba_avancado">Avanceret</string>
     <string name="cfg2_aba_avancado_det">Netværk, værktøjer, fabriksapps, tilladelser og shell. Sjældent nødvendigt.</string>
     <string name="cfg2_sec_visitas">Gæster</string>
-    <string name="cfg2_sec_celular">Fra din telefon</string>
+    <string name="cfg_no_celular">Indstil på telefonen</string>
     <string name="cfg2_sec_ferramentas">Værktøjer</string>
-    <string name="cfg2_sec_ocultos_sistema">Systemapps skjult af launcheren</string>
+    <string name="cfg2_sec_ocultos_sistema">Systemapps skjult af Sofaly</string>
     <string name="cfg2_apps_visita_det">Vælg, hvilke apps der forsvinder, mens gæstetilstand er slået til</string>
     <string name="cfg2_apps_visita_sub">disse forsvinder, mens gæstetilstand er slået til</string>
     <string name="cfg2_some_visita">skjult for gæster</string>
@@ -53,7 +51,7 @@
     <string name="oc_aparece">på startskærmen</string>
     <string name="oc_aviso_titulo">App skjult</string>
     <string name="oc_aviso">For at vise den igen: Indstillinger › Startskærm › Skjulte apps</string>
-    <string name="extras_LER_FOCO">Læs højt, hvad der har fokus, på alle launcherens skærme</string>
+    <string name="extras_LER_FOCO">Læs højt, hvad der har fokus, på alle skærme i Sofaly</string>
     <!-- Ideia 44: sugestões -->
     <string name="sug_desligar_titulo">Slukke tv\'et af sig selv?</string>
     <string name="sug_desligar">Tv\'et var tændt efter midnat %1$d nætter i denne uge. Slukke det efter 2 timer, hvor ingen bruger fjernbetjeningen? (Det advarer 60 sekunder før.)</string>
@@ -66,7 +64,7 @@
     <string name="sug_feito">For at ændre det senere: Indstillinger › Skærm og strøm</string>
     <!-- Ideia 47: tamanho do texto -->
     <string name="tt_titulo">Tekststørrelse</string>
-    <string name="tt_det">På alle launcherens skærme. Film, serier og live-tv var allerede større og vokser med</string>
+    <string name="tt_det">På alle skærme i Sofaly. Film, serier og live-tv var allerede større og vokser med</string>
     <string name="tt_normal">Normal</string>
     <string name="tt_grande">Stor</string>
     <string name="tt_maior">Større</string>
@@ -99,14 +97,14 @@
     <string name="vq_texto">Scan den med din telefon for at gemme den eller sende den til nogen med Sofaly.</string>
     <string name="vq_fechar">Luk</string>
     <string name="pl_titulo">Abonnementer</string>
-    <string name="pl_texto">Alt er gratis indtil videre.</string>
+    <string name="pl_texto">Det, der er gratis, forbliver gratis.</string>
     <string name="pl_basico">Basic</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
     <string name="pl_basico_itens">• Startskærm, pauseskærm\n• Alarm, nem skærm\n• Afspiller og radio\n• 1 IPTV-liste\n• 3 temaer og dit eget foto</string>
     <string name="pl_pro_itens">• Alt i Basic\n• Mange IPTV-lister, optagelse\n• Fuldt webpanel\n• Claude, rutiner, Home Assistant\n• Alle temaer, sikkerhedskopi i skyen</string>
     <string name="pl_ultra_itens">• Alt i Pro\n• Bedre vejr (3 modeller)\n• Omsorg på afstand\n• Automatiske undertekster\n• Op til 3 tv</string>
-    <string name="pl_qr">Scan med din telefon for at se priser og købe.</string>
+    <string name="pl_qr">Scan med din telefon for at læse mere.</string>
     <string name="pl_assinar">Abonner</string>
     <string name="pl_assinar_preco">Abonner · %1$s</string>
     <string name="pl_seu_plano">Dit abonnement</string>
@@ -116,6 +114,4 @@
     <string name="cfg_sec_tema">Tema og baggrund</string>
     <string name="cfg_sec_leitura">Læsning</string>
     <string name="cfg_sec_inicio">Startskærm</string>
-    <string name="cl_calibrar">Billedkalibrering</string>
-    <string name="cl_calibrar_det">Testmønstre: grå, næsten sort og næsten hvid, kanter, farver og linjer</string>
 </resources>

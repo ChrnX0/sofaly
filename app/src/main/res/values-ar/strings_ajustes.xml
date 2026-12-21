@@ -2,11 +2,9 @@
 <!-- Tradução (ar) de values/strings_ajustes.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
     <string name="cfg_extras_secao">خيارات أخرى</string>
-    <string name="qrd_fotos">صور شاشة التوقف من هاتفك</string>
-    <string name="qrd_fotos_det">يعرض رمزًا: يفتح الهاتف اللوحة مباشرة على صفحة الصور</string>
+    <string name="cfg_no_celular_det">يعرض رمزًا: يفتح الهاتف اللوحة مباشرة على هذه الشاشة</string>
     <string name="qrd_mural">لوحة العائلة من هاتفك</string>
     <string name="qrd_mural_det">قائمة التسوق والملاحظات المثبتة</string>
-    <string name="qrd_cenas">المشاهد من هاتفك</string>
     <string name="qrd_cenas_det">أنشئ المشاهد واختبرها في لوحة الويب</string>
     <string name="qrd_casa">Home Assistant من هاتفك</string>
     <string name="qrd_casa_det">عنوان Home Assistant الخاص بك ورمزه، في لوحة الويب</string>
@@ -33,9 +31,9 @@
     <string name="cfg2_aba_avancado">متقدم</string>
     <string name="cfg2_aba_avancado_det">الشبكة، الأدوات، تطبيقات المصنع، الأذونات والصدفة. نادرًا ما تحتاجها</string>
     <string name="cfg2_sec_visitas">الضيوف</string>
-    <string name="cfg2_sec_celular">من هاتفك</string>
+    <string name="cfg_no_celular">الضبط من الهاتف</string>
     <string name="cfg2_sec_ferramentas">الأدوات</string>
-    <string name="cfg2_sec_ocultos_sistema">تطبيقات النظام التي أخفاها المشغّل</string>
+    <string name="cfg2_sec_ocultos_sistema">تطبيقات النظام التي أخفاها Sofaly</string>
     <string name="cfg2_apps_visita_det">اختر التطبيقات التي تختفي أثناء تفعيل وضع الضيوف</string>
     <string name="cfg2_apps_visita_sub">هذه تختفي أثناء تفعيل وضع الضيوف</string>
     <string name="cfg2_some_visita">مخفي عن الضيوف</string>
@@ -49,7 +47,7 @@
     <string name="oc_aparece">في الشاشة الرئيسية</string>
     <string name="oc_aviso_titulo">تم إخفاء التطبيق</string>
     <string name="oc_aviso">لإظهاره مجددًا: الإعدادات › الشاشة الرئيسية › التطبيقات المخفية</string>
-    <string name="extras_LER_FOCO">قراءة ما عليه التركيز بصوت عالٍ، في كل شاشات المشغّل</string>
+    <string name="extras_LER_FOCO">قراءة ما عليه التركيز بصوت عالٍ، في كل شاشات Sofaly</string>
     <string name="sug_desligar_titulo">إطفاء التلفزيون وحده؟</string>
     <string name="sug_desligar">كان التلفزيون يعمل بعد منتصف الليل في %1$d ليالٍ هذا الأسبوع. هل يُطفأ بعد ساعتين دون أن يستخدم أحد جهاز التحكم؟ (ينبّه قبل 60 ثانية.)</string>
     <string name="sug_filtro_titulo">تفعيل الفلتر الليلي؟</string>
@@ -60,7 +58,7 @@
     <string name="sug_feito_titulo">تم</string>
     <string name="sug_feito">لتغييره لاحقًا: الإعدادات › الشاشة والطاقة</string>
     <string name="tt_titulo">حجم النص</string>
-    <string name="tt_det">في كل شاشات المشغّل. الأفلام والمسلسلات والتلفزيون المباشر كانت أكبر بالفعل وتكبر معها</string>
+    <string name="tt_det">في كل شاشات Sofaly. الأفلام والمسلسلات والتلفزيون المباشر كانت أكبر بالفعل وتكبر معها</string>
     <string name="tt_normal">عادي</string>
     <string name="tt_grande">كبير</string>
     <string name="tt_maior">أكبر</string>
@@ -93,14 +91,14 @@
     <string name="vq_texto">امسحه بهاتفك للاحتفاظ به أو إرساله إلى شخص يستخدم Sofaly.</string>
     <string name="vq_fechar">إغلاق</string>
     <string name="pl_titulo">الخطط</string>
-    <string name="pl_texto">كل شيء مجاني حاليًا.</string>
+    <string name="pl_texto">ما هو مجاني سيبقى مجانيًا.</string>
     <string name="pl_basico">الأساسية</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
     <string name="pl_basico_itens">• الشاشة الرئيسية، شاشة التوقف\n• المنبّه، الشاشة السهلة\n• المشغّل والراديو\n• قائمة IPTV واحدة\n• 3 سمات وصورتك الخاصة</string>
     <string name="pl_pro_itens">• كل ما في الأساسية\n• قوائم IPTV كثيرة، التسجيل\n• لوحة ويب كاملة\n• Claude والروتينات وHome Assistant\n• كل السمات، نسخ احتياطي سحابي</string>
     <string name="pl_ultra_itens">• كل ما في Pro\n• طقس أدق (3 نماذج)\n• الرعاية عن بُعد\n• ترجمات تلقائية\n• حتى 3 أجهزة تلفزيون</string>
-    <string name="pl_qr">امسح بهاتفك لرؤية الأسعار والشراء.</string>
+    <string name="pl_qr">امسح بهاتفك لمعرفة المزيد.</string>
     <string name="pl_assinar">اشترك</string>
     <string name="pl_assinar_preco">اشترك · %1$s</string>
     <string name="pl_seu_plano">خطتك</string>
@@ -110,6 +108,4 @@
     <string name="cfg_sec_tema">السمة والخلفية</string>
     <string name="cfg_sec_leitura">القراءة</string>
     <string name="cfg_sec_inicio">الشاشة الرئيسية</string>
-    <string name="cl_calibrar">معايرة الصورة</string>
-    <string name="cl_calibrar_det">أنماط اختبار: رمادي وأسود شبه تام وأبيض شبه تام، والحواف والألوان والخطوط</string>
 </resources>

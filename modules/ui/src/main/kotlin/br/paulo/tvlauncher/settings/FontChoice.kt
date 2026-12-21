@@ -9,6 +9,7 @@ import android.view.ViewGroup
 import android.widget.TextView
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.Http
+import br.paulo.tvlauncher.resources.R
 import java.io.File
 
 /**
@@ -145,7 +146,12 @@ object FontChoice {
     fun aplicarNaTela(a: Activity) {
         if (current(a).id == NUNITO) return
         val raiz = a.window?.decorView ?: return
-        raiz.viewTreeObserver.addOnGlobalLayoutListener { trocar(a, raiz) }
+        // Uma vez por janela, sem segurar a Activity: recreate() preserva a janela, e um ouvinte por Activity nova (com a
+        // Activity dentro) prendia cada tela recriada para sempre (retrato da Sala, 04/12/2026, WindowListeners).
+        if (raiz.getTag(R.id.font_choice_listener) != null) return
+        raiz.setTag(R.id.font_choice_listener, true)
+        val app = a.applicationContext
+        raiz.viewTreeObserver.addOnGlobalLayoutListener { trocar(app, raiz) }
     }
 
     private val MARCA = "font_choice".hashCode()

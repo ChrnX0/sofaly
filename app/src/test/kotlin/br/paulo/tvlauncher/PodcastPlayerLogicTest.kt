@@ -76,4 +76,19 @@ class PodcastPlayerLogicTest {
         assertEquals(15, PodcastPlayerLogic.minutosParaDormir(15 * 60_000L + 1_000, 1_000))
         assertEquals(listOf(0, 15, 30, 45, 60, 90), PodcastPlayerLogic.DORMIR_MIN)
     }
+
+    @Test fun controlesDeTempoSoNoEpisodioMostrado() {
+        assertEquals(true, PodcastPlayerLogic.noEpisodio("e1", "e1"))
+        // Trocou para o e2 e o serviço ainda toca o e1: ⏪ ⏩ e a barra não podem agir.
+        assertEquals(false, PodcastPlayerLogic.noEpisodio("e1", "e2"))
+        assertEquals(false, PodcastPlayerLogic.noEpisodio(null, "e2"))
+        assertEquals(false, PodcastPlayerLogic.noEpisodio("e1", null))
+    }
+
+    @Test fun atividadeLigaTempoAoEpisodioMostrado() {
+        val src = CodeSource.file("PodcastPlayerActivity.kt").readText()
+        // Nenhum pular/irPara direto no serviço cru: tudo passa por servicoDoEpisodio().
+        assertEquals(false, Regex("""\bs\?\.pular\(""").containsMatchIn(src))
+        assertEquals(true, src.contains("servicoDoEpisodio()?.pular("))
+    }
 }

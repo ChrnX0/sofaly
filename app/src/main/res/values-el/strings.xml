@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Shown in the TV's accessibility settings. -->
-    <string name="descricao_autoriza_shizuku">Κουμπιά τηλεχειριστηρίου του launcher (κουμπιά Netflix/YouTube με νέα αντιστοίχιση) και το παράθυρο σύζευξης χωρίς υπολογιστή.</string>
+    <string name="descricao_autoriza_shizuku">Πλήκτρα τηλεχειριστηρίου (HOME και κουμπιά που αντιστοιχίζονται); ποια εφαρμογή είναι μπροστά (μόνο το όνομα) για να μένει το Sofaly αρχική οθόνη και να ισχύουν τα κλειδώματα PIN, η ώρα ύπνου και τα όρια για παιδιά; HOME, ΠΙΣΩ και κλείδωμα οθόνης. Μόνο όταν το ζητήσετε εσείς ή βοηθός που συνδέσατε: στιγμιότυπο, κείμενο οθόνης, πάτημα και πληκτρολόγηση. Διαβάζει τον κωδικό σύζευξης στη σύζευξη χωρίς υπολογιστή.</string>
     <!-- ConfigLauncherActivity.kt -->
     <string name="cfg_vpn_conectada">συνδεδεμένο</string>
     <string name="cfg_vpn_desconectada">αποσυνδεδεμένο</string>
     <string name="cfg_titulo">Ρυθμίσεις</string>
     <string name="cfg_diag">Διάγνωση τηλεόρασης</string>
-    <string name="cfg_diag_det">Internet, DNS, VPN και γιατί σταμάτησε μια εφαρμογή — όλα μαζί</string>
+    <string name="cfg_diag_det">Ίντερνετ, VPN και γιατί σταμάτησε μια εφαρμογή — όλα μαζί</string>
     <string name="cfg_tema_det">Αλλάζει στην επόμενη εμφάνιση</string>
     <string name="cfg_nunca">Ποτέ</string>
     <string name="cfg_min">%1$d λεπ.</string>
@@ -19,32 +19,32 @@
     <string name="cfg_atualizar_det">Έκδοση %1$s · %2$s</string>
     <string name="cfg_procurando">έλεγχος στο GitHub…</string>
     <string name="cfg_instalar">Εγκατάσταση της έκδοσης %1$d τώρα</string>
-    <string name="cfg_instalar_det">Ο launcher κλείνει και επιστρέφει μόνος του σε λίγα δευτερόλεπτα</string>
+    <string name="cfg_instalar_det">Η Sofaly κλείνει και επιστρέφει μόνη της σε λίγα δευτερόλεπτα</string>
     <string name="cfg_instalando">λήψη και έλεγχος…</string>
     <string name="cfg_sec_rede">Δίκτυο</string>
     <string name="cfg_dns">Ιδιωτικό DNS</string>
-    <string name="cfg_dns_caiu">" · ο %1$s δεν απάντησε, επιστροφή στο αυτόματο"</string>
+    <string name="cfg_dns_reserva">" · Το %1$s δεν απάντησε. Σε χρήση: %2$s, μέχρι να επιστρέψει"</string>
     <string name="cfg_velocidade">Δοκιμή ταχύτητας internet</string>
     <string name="cfg_velocidade_det">Κατεβάζει 25 MB και μετράει</string>
     <string name="cfg_testando">Δοκιμή…</string>
     <string name="cfg_nao_mudou_do">δεν άλλαξε (ο Device Owner ανενεργός;)</string>
     <string name="cfg_sec_ligado">Τι είναι ενεργό — %1$s</string>
     <string name="cfg_ligado">ενεργό</string>
-    <string name="cfg_so_pc">" · μόνο με υπολογιστή (adb)"</string>
+    <string name="cfg_so_pc">" · μόνο με υπολογιστή"</string>
     <string name="cfg_perm_fixas">Μόνιμες άδειες δόθηκαν</string>
-    <string name="cfg_shell_estado">Δικό του shell</string>
-    <string name="cfg_shell_pareado">σε σύζευξη: ο launcher επανασυνδέεται μόνος του μέσω Ασύρματου εντοπισμού σφαλμάτων</string>
+    <string name="cfg_shell_estado">Προηγμένη πρόσβαση</string>
+    <string name="cfg_shell_pareado">σε σύζευξη: ο Sofaly επανασυνδέεται μόνος του μέσω Ασύρματου εντοπισμού σφαλμάτων</string>
     <string name="cfg_shell_nunca">χωρίς σύζευξη ακόμα: χρησιμοποιήστε \"Σύζευξη χωρίς υπολογιστή\" παρακάτω</string>
-    <string name="cfg_sec_shizuku">Shell του launcher (Wi-Fi ADB)</string>
+    <string name="cfg_sec_shizuku">Προηγμένη πρόσβαση Sofaly (Wi-Fi ADB)</string>
     <string name="cfg_parear">Σύζευξη χωρίς υπολογιστή</string>
-    <string name="cfg_parear_det">Ανοίγει την οθόνη σύζευξης του Android με ένα πληκτρολόγιο του launcher από πάνω</string>
-    <string name="cfg_acess_off">η υπηρεσία προσβασιμότητας του launcher είναι ανενεργή</string>
-    <string name="cfg_versao">Έκδοση launcher</string>
+    <string name="cfg_parear_det">Ανοίγει την οθόνη σύζευξης του Android με ένα πληκτρολόγιο του Sofaly από πάνω</string>
+    <string name="cfg_acess_off">η υπηρεσία προσβασιμότητας του Sofaly είναι ανενεργή</string>
+    <string name="cfg_versao">Έκδοση της Sofaly</string>
     <string name="cfg_desconhecida">άγνωστη</string>
     <string name="cfg_depuracao">Ασύρματος εντοπισμός σφαλμάτων</string>
-    <string name="cfg_depuracao_on">διατηρείται ενεργός από τον launcher</string>
+    <string name="cfg_depuracao_on">διατηρείται ενεργός από τον Sofaly</string>
     <string name="cfg_depuracao_android">όπως τον αφήνει το Android</string>
-    <string name="cfg_chave">Κλειδί του δικού του shell</string>
+    <string name="cfg_chave">Κλειδί της προηγμένης πρόσβασης</string>
     <string name="cfg_calculando">υπολογισμός…</string>
     <string name="cfg_erro">σφάλμα: %1$s</string>
     <string name="cfg_licencas">Άδειες χρήσης και αναφορές</string>
@@ -62,16 +62,16 @@
     <string name="rec_sobre">Επικάλυψη</string>
     <string name="rec_sobre_sem">χωρίς αυτό: οι σημειώσεις και η σύζευξη χωρίς υπολογιστή δεν εμφανίζονται πάνω από εφαρμογές</string>
     <string name="rec_seguras">Ασφαλείς ρυθμίσεις</string>
-    <string name="rec_seguras_sem">χωρίς αυτό: καμία αλλαγή DNS και καμία αυτόματη επανεκκίνηση της υπηρεσίας κουμπιών και του ασύρματου εντοπισμού σφαλμάτων (μόνο με υπολογιστή ή το shell του launcher)</string>
+    <string name="rec_seguras_sem">χωρίς αυτό: δεν αλλάζει ο διακομιστής ίντερνετ ούτε επανεκκινούν μόνες τους η υπηρεσία πλήκτρων και ο ασύρματος εντοπισμός σφαλμάτων (μόνο με υπολογιστή ή με την προηγμένη πρόσβαση του Sofaly)</string>
     <string name="rec_teclas">Υπηρεσία κουμπιών</string>
     <string name="rec_teclas_sem">χωρίς αυτό: η ΑΡΧΙΚΗ μπορεί να ανοίξει τον launcher της Google και τα κουμπιά Netflix/YouTube δεν αντιστοιχίζονται ξανά</string>
-    <string name="rec_tudo">όλα ενεργά</string>
+    <string name="rec_tudo">δεν λείπει τίποτα</string>
     <string name="rec_faltam">λείπουν %1$d από %2$d λειτουργίες</string>
     <!-- BoasVindasActivity.kt -->
     <string name="bv_titulo">Καλώς ήρθατε</string>
     <string name="bv_texto">Η αρχική οθόνη, το ρολόι, ο καιρός, το ξυπνητήρι και η προφύλαξη οθόνης ήδη λειτουργούν. Ενεργοποιήστε τα υπόλοιπα εδώ αν θέλετε (%1$s).</string>
     <string name="bv_comecar">Έναρξη</string>
-    <string name="bv_comecar_det">Πηγαίνει στην αρχική οθόνη</string>
+    <string name="bv_comecar_det">Ό,τι λείπει βρίσκεται στις Ρυθμίσεις</string>
     <string name="bv_perm">Ενεργοποίηση ημερολογίου, τοποθεσίας και λογαριασμών</string>
     <string name="bv_perm_det">Συμβάντα ημερολογίου, καιρός για την πόλη σας, αρχικό λογαριασμού στο προφίλ</string>
     <string name="bv_teclas">Ενεργοποίηση υπηρεσίας κουμπιών</string>
@@ -290,7 +290,7 @@
     <string name="som_rampa2">Δυναμώνει σε 2 λεπ.</string>
     <!-- Velocidade.kt -->
     <string name="vel_resultado">Internet: %1$.0f Mbps (λήφθηκαν %2$.0f MB σε %3$.1f δ.)</string>
-    <string name="vel_falhou">Η δοκιμή απέτυχε (χωρίς internet ή ο διακομιστής εκτός λειτουργίας)</string>
+    <string name="vel_falhou">Η δοκιμή ταχύτητας δεν ολοκληρώθηκε. Ελέγξτε το διαδίκτυο και δοκιμάστε ξανά.</string>
     <!-- Rede.kt -->
     <!-- EscolherAppActivity.kt -->
     <string name="esc_atual">"  ·  τρέχον"</string>
@@ -301,20 +301,20 @@
     <string name="fd_por">δύση %1$s</string>
     <!-- DnsActivity.kt -->
     <string name="dns_auto">Αυτόματο</string>
-    <string name="dns_auto_det">Χρησιμοποιεί το DNS του router και κρυπτογραφεί όταν το δέχεται (προεπιλογή Android)</string>
+    <string name="dns_auto_det">Χρησιμοποιεί τον διακομιστή του router και προστατεύει τη σύνδεση όταν το δέχεται (προεπιλογή του Android)</string>
     <string name="dns_desl">Ανενεργό</string>
-    <string name="dns_desl_det">Απλό DNS, χωρίς κρυπτογράφηση</string>
+    <string name="dns_desl_det">Κανονικός διακομιστής, χωρίς προστασία</string>
     <string name="dns_publicos">Δημόσιοι διακομιστές</string>
     <string name="dns_meus">Οι διακομιστές μου</string>
     <string name="dns_adicionar">+  Προσθήκη διακομιστή</string>
-    <string name="dns_adicionar_det">Διεύθυνση DNS-over-TLS, όπως dns.example.com</string>
-    <string name="dns_sem_permissao">"Χωρίς άδεια αλλαγής DNS. Σε υπολογιστή: "</string>
+    <string name="dns_adicionar_det">Διεύθυνση προστατευμένου διακομιστή, όπως dns.paradeigma.com</string>
+    <string name="dns_sem_permissao">Δεν υπάρχει άδεια για αλλαγή του διακομιστή ίντερνετ. Ο πίνακας ιστού δεν μπορεί ακόμη να την δώσει: ενεργοποιήστε την προηγμένη πρόσβαση του Sofaly στις Ρυθμίσεις › Σύστημα › Για προχωρημένους.</string>
     <string name="dns_troque_antes">αλλάξτε διακομιστή πριν αφαιρέσετε αυτόν</string>
     <string name="dns_remover_q">Αφαίρεση του %1$s;</string>
     <string name="dns_remover">Αφαίρεση</string>
     <string name="dns_nome_opc">Όνομα (προαιρετικό)</string>
     <string name="dns_endereco_ex">Διεύθυνση, π.χ. dns.example.com</string>
-    <string name="dns_adicionar_tit">Προσθήκη διακομιστή DNS</string>
+    <string name="dns_adicionar_tit">Προσθήκη διακομιστή ίντερνετ</string>
     <string name="dns_salvar_usar">Αποθήκευση και χρήση</string>
     <string name="dns_invalido">Μη έγκυρη διεύθυνση. Χρησιμοποιήστε όνομα όπως dns.example.com (το Android δεν δέχεται αριθμό IP).</string>
     <string name="dns_em_uso">Σε χρήση: %1$s</string>
@@ -345,26 +345,26 @@
     <string name="diag_sem_cripto">κρυπτογράφηση ΑΝΕΝΕΡΓΗ</string>
     <string name="diag_resolve">επιλύει ονόματα (%1$d ms)</string>
     <string name="diag_nao_resolve">ΔΕΝ επιλύει ονόματα</string>
-    <string name="diag_caiu">ο %1$s απέτυχε νωρίτερα και επέστρεψα στο αυτόματο</string>
+    <string name="diag_reserva">Το %1$s απέτυχε. Σε χρήση: %2$s, μέχρι να επιστρέψει</string>
     <string name="diag_nenhum_app">καμία εφαρμογή</string>
     <string name="diag_vpn_nada">κανένα VPN κλειδωμένο ή ενεργό</string>
     <string name="diag_vpn_desc">%1$s κλειδωμένο, αλλά ΑΠΟΣΥΝΔΕΔΕΜΕΝΟ (το internet λειτουργεί χωρίς VPN)</string>
     <string name="diag_vpn_nao_validada">%1$s συνδεδεμένο, αλλά το Android δεν επικύρωσε τη σήραγγα</string>
     <string name="diag_vpn_ok">%1$s συνδεδεμένο και λειτουργεί</string>
-    <string name="diag_sofaly_ok">Το api.sofaly.tv απαντά: καιρός, podcast, απομαγνητοφώνηση και τα υπόλοιπα λειτουργούν</string>
-    <string name="diag_sofaly_sem">Το api.sofaly.tv δεν απάντησε. Όλα στο σπίτι συνεχίζουν να λειτουργούν· καιρός, αναζήτηση podcast και πρόσθετα περιμένουν</string>
-    <string name="diag_sofaly_desligado">Το api.sofaly.tv είναι σε παύση για συντήρηση. Όλα στο σπίτι συνεχίζουν να λειτουργούν</string>
-    <string name="diag_sofaly_falta">Το api.sofaly.tv απαντά, αλλά αυτό το μέρος δεν λειτουργεί: %1$s</string>
+    <string name="diag_sofaly_ok">Το Sofaly online απαντά: καιρός, podcast, απομαγνητοφώνηση και τα υπόλοιπα λειτουργούν</string>
+    <string name="diag_sofaly_sem">Το Sofaly online δεν απάντησε. Όλα στο σπίτι συνεχίζουν να λειτουργούν· καιρός, αναζήτηση podcast και πρόσθετα περιμένουν</string>
+    <string name="diag_sofaly_desligado">Το Sofaly online είναι σε παύση για συντήρηση. Όλα στο σπίτι συνεχίζουν να λειτουργούν</string>
+    <string name="diag_sofaly_falta">Το Sofaly online απαντά, αλλά αυτό το μέρος δεν λειτουργεί: %1$s</string>
     <string name="diag_sofaly_clima">καιρός</string>
     <string name="diag_sofaly_podcasts">αναζήτηση podcast</string>
     <string name="diag_sofaly_ia">απομαγνητοφωνήσεις και περιλήψεις</string>
     <string name="diag_sofaly_comunidade">βοήθεια σε άλλα σπίτια</string>
     <string name="diag_sofaly_celular">κινητό εκτός σπιτιού</string>
     <string name="diag_r_sem_wifi">η τηλεόραση δεν έχει Wi-Fi</string>
-    <string name="diag_r_dns_fora">το DNS δεν απαντά: το internet φαίνεται εκτός λειτουργίας</string>
+    <string name="diag_r_dns_fora">η αναζήτηση διευθύνσεων δεν απαντά: το ίντερνετ φαίνεται εκτός λειτουργίας</string>
     <string name="diag_r_net_fora">το internet δεν περνά (router ή πάροχος)</string>
-    <string name="diag_r_dns">το DNS δεν επιλύει ονόματα: οι εφαρμογές δεν βρίσκουν τους διακομιστές τους</string>
-    <string name="diag_r_net">το DNS λειτουργεί, αλλά το internet δεν απαντά</string>
+    <string name="diag_r_dns">η αναζήτηση διευθύνσεων αποτυγχάνει: οι εφαρμογές δεν βρίσκουν τους διακομιστές τους</string>
+    <string name="diag_r_net">η αναζήτηση διευθύνσεων δουλεύει, αλλά το ίντερνετ δεν απαντά</string>
     <string name="diag_r_vpn">δίκτυο εντάξει· μόνο το VPN είναι εκτός (οι εφαρμογές λειτουργούν χωρίς αυτό)</string>
     <string name="diag_r_atencao">το δίκτυο λειτουργεί, με σημεία προσοχής παρακάτω</string>
     <string name="diag_r_ok">δίκτυο εντάξει. Αν σταμάτησε μια εφαρμογή, δείτε παρακάτω τι της συνέβη</string>
@@ -392,12 +392,12 @@
     <string name="diag_apps">Εφαρμογές (τελευταίες 7 ημέρες)</string>
     <string name="diag_lendo">Ανάγνωση ιστορικού εφαρμογών</string>
     <string name="diag_sem_perm">Χωρίς άδεια ανάγνωσης των καταρρεύσεων άλλων εφαρμογών</string>
-    <string name="diag_sem_perm_det">Ο launcher δίνει στον εαυτό του READ_LOGS και DUMP μέσω του δικού του shell· περιμένετε λίγα λεπτά ή επανεκκινήστε την τηλεόραση</string>
+    <string name="diag_sem_perm_det">Ο Sofaly δίνει στον εαυτό του άδεια να διαβάζει τα αρχεία καταγραφής της τηλεόρασης μέσω της προηγμένης πρόσβασης· περιμένετε λίγα λεπτά ή επανεκκινήστε την τηλεόραση</string>
     <string name="diag_nada">τίποτα καταγεγραμμένο</string>
-    <string name="diag_erros">Σφάλματα launcher (καταγεγραμμένα από αυτόν)</string>
+    <string name="diag_erros">Σφάλματα της Sofaly (που κατέγραψε η ίδια)</string>
     <string name="diag_sem_erros">Κανένα καταγεγραμμένο σφάλμα</string>
-    <string name="diag_sem_erros_det">Ο launcher κρατά εδώ τις τελευταίες %1$d καταρρεύσεις του</string>
-    <string name="diag_erro">Σφάλμα launcher</string>
+    <string name="diag_sem_erros_det">Η Sofaly κρατά εδώ τις τελευταίες %1$d καταρρεύσεις της</string>
+    <string name="diag_erro">Σφάλμα της Sofaly</string>
     <string name="diag_apagar">Διαγραφή καταγεγραμμένων σφαλμάτων</string>
     <string name="diag_apagar_det">Καθαρίζει την παραπάνω λίστα (δεν αγγίζει τίποτα άλλο)</string>
     <string name="diag_app_ok">Καμία κατάρρευση, πάγωμα ή μη κανονική έξοδος τις τελευταίες 7 ημέρες.\n\nΑν η εφαρμογή ανοίγει αλλά δεν φορτώνει τίποτα, το πρόβλημα συνήθως είναι το δίκτυο: δείτε την ενότητα Δίκτυο στην προηγούμενη οθόνη.</string>
@@ -405,29 +405,30 @@
     <string name="atu_nunca">δεν ελέγχθηκε ακόμα</string>
     <string name="atu_android9">χρειάζεται Android 9 ή νεότερο</string>
     <string name="atu_ocupado">ήδη σε έλεγχο</string>
-    <string name="atu_erro">σφάλμα: %1$s %2$s</string>
+    <string name="atu_erro">Δεν ήταν δυνατός ο έλεγχος για ενημερώσεις: %1$s</string>
     <string name="atu_em_dia">ενημερωμένο (εγκατεστημένη %1$d, τελευταία %2$d)</string>
     <string name="atu_sem_tag">Το τελευταίο Release δεν έχει έκδοση στην ετικέτα του</string>
-    <string name="atu_sem_apk">Το Release %1$d δεν έχει APK ή SHA-256</string>
+    <string name="atu_sem_apk">Release %1$d χωρίς αρχείο εφαρμογής ή κωδικό επαλήθευσης</string>
     <string name="atu_sha">Release %1$d: το SHA-256 δεν ταιριάζει, δεν εγκαταστάθηκε</string>
-    <string name="atu_ilegivel">Release %1$d: μη αναγνώσιμο APK</string>
+    <string name="atu_ilegivel">Release %1$d: το αρχείο της εφαρμογής δεν διαβάζεται</string>
     <string name="atu_pacote">Release %1$d: διαφορετικό πακέτο (%2$s)</string>
-    <string name="atu_versao">Release %1$d: η έκδοση του APK (%2$d) δεν ταιριάζει με την ετικέτα</string>
+    <string name="atu_versao">Release %1$d: η έκδοση του αρχείου (%2$d) δεν ταιριάζει με την ετικέτα</string>
     <string name="atu_chave">Το GitHub έχει την έκδοση %1$d, αλλά είναι υπογεγραμμένη με άλλο κλειδί που αυτή η τηλεόραση δεν δέχεται: αυτή η τηλεόραση ενημερώνεται από υπολογιστή</string>
-    <string name="atu_migracao_disponivel">έκδοση %1$d: έτοιμη να μεταφέρει αυτή την τηλεόραση στη νέα εφαρμογή (tv.sofaly.launcher)</string>
+    <string name="atu_migracao_disponivel">έκδοση %1$d: έτοιμη να μεταφέρει αυτή την τηλεόραση στη νέα εφαρμογή</string>
     <string name="atu_migracao_instalando">εγκατάσταση της νέας εφαρμογής (%1$d)· μετά αναλαμβάνει αυτή την τηλεόραση με όλες τις ρυθμίσεις</string>
     <string name="atu_disponivel">η έκδοση %1$d είναι έτοιμη για εγκατάσταση (εγκατεστημένη %2$d)</string>
     <string name="atu_trocou">η έκδοση άλλαξε από τον τελευταίο έλεγχο</string>
     <string name="atu_instalando">εγκατάσταση %1$d (εγκατεστημένη %2$d)</string>
     <string name="atu_ok">ενημερώθηκε</string>
-    <string name="atu_falhou">η εγκατάσταση απέτυχε (%1$d): %2$s</string>
+    <string name="atu_falhou">Η ενημέρωση δεν εγκαταστάθηκε (κωδικός %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">Η έκδοση %2$s απέτυχε να εγκατασταθεί %1$d φορές, οπότε το Sofaly θα περιμένει νεότερη.</string>
     <string name="atu_ruim">η έκδοση %1$d κατέρρευσε σε αυτή την τηλεόραση αμέσως μετά την εγκατάσταση: δεν θα εγκατασταθεί ξανά</string>
     <string name="atu_segurada">η έκδοση %1$d είναι σε αναμονή (προβλήματα σε άλλες τηλεοράσεις): περιμένω την επόμενη</string>
     <string name="atu_sem_espaco">δεν υπάρχει αρκετός χώρος για την εγκατάσταση της %1$d: χρειάζεται %2$s ελεύθερα, υπάρχουν %3$s</string>
     <string name="vig_aviso_titulo">Η ενημέρωση σε παύση</string>
     <string name="vig_pausada">η έκδοση %1$d κατέρρευσε δύο φορές αμέσως μετά την εγκατάσταση · η αυτόματη ενημέρωση περιμένει την επόμενη</string>
     <string name="vig_pausada_tela">η έκδοση %1$d κατέρρευσε δύο φορές αμέσως μετά την εγκατάσταση · το \"%2$s\" μένει ανενεργό ως την επόμενη</string>
-    <string name="vig_tela_bloqueada">Αυτή η οθόνη είναι ανενεργή ως την επόμενη ενημέρωση (έριξε τον launcher)</string>
+    <string name="vig_tela_bloqueada">Αυτή η οθόνη είναι ανενεργή ως την επόμενη ενημέρωση (έριξε τη Sofaly)</string>
     <string name="cfg_vig_liberar">Ασφαλής λειτουργία</string>
     <!-- Universal player (06/11/2026) -->
     <string name="home_voz_indisponivel">Η φωνητική αναζήτηση δεν άνοιξε σε αυτή την τηλεόραση</string>
@@ -652,7 +653,7 @@
     <string name="pr_dispensar">Απόρριψη</string>
     <string name="pr_ontem">χθες</string>
     <string name="pr_agora">τώρα</string>
-    <string name="pr_configuracoes">Ρυθμίσεις launcher</string>
+    <string name="pr_configuracoes">Ρυθμίσεις της Sofaly</string>
     <string name="pr_tocar_pausar">Αναπαραγωγή ή παύση</string>
     <string name="pr_proxima">Επόμενο</string>
     <string name="pr_tocando">αναπαράγεται</string>
@@ -672,7 +673,7 @@
     <string name="pr_limpar_tudo">Καθαρισμός όλων</string>
     <!-- Catch-up TV, aspect ratio and speed (11/11/2026) -->
     <string name="tvv_abrir">Catch-up: προηγούμενα προγράμματα</string>
-    <string name="tvv_titulo">Catch-up · %1$s</string>
+    <string name="tvv_titulo">Επανάληψη · %1$s</string>
     <string name="tvv_do_inicio">Τώρα · από την αρχή: %1$s</string>
     <string name="tvv_carregando">Λήψη προηγούμενων προγραμμάτων…</string>
     <string name="tvv_sem_resposta">Ο διακομιστής δεν απάντησε. Δοκιμάστε ξανά σε λίγο.</string>
@@ -700,6 +701,8 @@
     <string name="idioma_original">Πρωτότυπο με υπότιτλους</string>
     <string name="idioma_dublado">Μεταγλωττισμένο</string>
     <string name="idioma_legendado">Με υπότιτλους</string>
+    <string name="player_canal_favorito">αγαπημένο</string>
+    <string name="filmes_na_lista">στη λίστα παρακολούθησής σας</string>
     <string name="idioma_dublado_curto">Μεταγλωττισμένο</string>
     <string name="idioma_versao_legendada">Έκδοση με υπότιτλους</string>
     <string name="idioma_versao_dublada">Μεταγλωττισμένη έκδοση</string>
@@ -710,7 +713,7 @@
     <string name="legenda_acertada">Υπότιτλοι συγχρονισμένοι με την ομιλία · %1$s</string>
     <string name="legenda_pronta">Οι υπότιτλοι είναι έτοιμοι</string>
     <string name="legenda_nenhuma">Δεν υπάρχουν υπότιτλοι στη γλώσσα της τηλεόρασης για αυτό το βίντεο</string>
-    <string name="legenda_erro">Δεν ήταν δυνατή η αναζήτηση υποτίτλων</string>
+    <string name="legenda_erro">Δεν ήταν δυνατή η αναζήτηση υποτίτλων. Ελέγξτε το διαδίκτυο και δοκιμάστε ξανά.</string>
     <string name="legenda_invalida">Το αρχείο που κατέβηκε δεν είναι υπότιτλος</string>
     <string name="legenda_sem_conta">Προσθέστε το κλειδί OpenSubtitles στις Ρυθμίσεις › TV και ταινίες › Ταινίες και σειρές</string>
     <string name="legenda_escolher">Υπότιτλοι για \"%1$s\"</string>
@@ -810,12 +813,12 @@
     <string name="home_instalado_externo">Το %1$s είναι τώρα στον εξωτερικό χώρο αποθήκευσης.</string>
     <string name="home_instalado_dispositivo">Το %1$s επέστρεψε σε αυτή τη συσκευή.</string>
     <string name="home_instalar_lugar_falhou">Δεν ήταν δυνατή η μετακίνηση του %1$s: %2$s</string>
-    <string name="home_instalar_lugar_sem_shell">το δικό shell της τηλεόρασης δεν είναι ενεργό</string>
+    <string name="home_instalar_lugar_sem_shell">η προηγμένη πρόσβαση της τηλεόρασης δεν είναι ενεργή</string>
     <string name="home_instalar_lugar_sem_pendrive">κανένα USB στικ ρυθμισμένο ως χώρος αποθήκευσης TV</string>
     <string name="st_titulo">USB στικ και αποθήκευση</string>
     <string name="st_explica">Επιλέξτε πώς χρησιμοποιεί η τηλεόραση ένα USB στικ. Λίγος χώρος; Μπορεί να γίνει χώρος αποθήκευσης TV για βαριές εφαρμογές.</string>
     <string name="st_linha_det">Χρήση USB στικ ως χώρου αποθήκευσης TV</string>
-    <string name="st_sem_shell">Χρειάζεται το δικό shell της τηλεόρασης (Ρυθμίσεις › Σύστημα › Για προχωρημένους).</string>
+    <string name="st_sem_shell">Χρειάζεται την προηγμένη πρόσβαση της τηλεόρασης (Ρυθμίσεις › Σύστημα › Για προχωρημένους).</string>
     <string name="st_sem_pen">Κανένα USB στικ συνδεδεμένο.</string>
     <string name="st_tv_livre">Αποθήκευση TV: %1$s ελεύθερα από %2$s</string>
     <string name="st_pen">USB στικ · %1$s · %2$s</string>
@@ -849,6 +852,10 @@
     <string name="st_formatando">Διαμόρφωση… μπορεί να πάρει λίγα λεπτά.</string>
     <string name="st_pronto">Έγινε.</string>
     <string name="st_falhou">Δεν πέτυχε: %1$s</string>
+    <string name="st_f_sem_espaco">δεν υπάρχει αρκετός ελεύθερος χώρος</string>
+    <string name="st_f_ilegivel">ορισμένοι φάκελοι δεν διαβάστηκαν</string>
+    <string name="st_f_medir">δεν μετρήθηκε η ταχύτητα</string>
+    <string name="st_f_generico">απροσδόκητο σφάλμα (λεπτομέρειες στο αρχείο καταγραφής)</string>
     <string name="st_depois">Τώρα επιλέξτε ποιες εφαρμογές πάνε στο USB στικ.</string>
     <string name="st_pin">PIN του πίνακα για αλλαγή του USB στικ</string>
     <string name="st_copiar_titulo">Αντιγραφή του περιεχομένου πρώτα; (%1$s)</string>
@@ -894,9 +901,9 @@
     <string name="ief_roteador_travado" formatted="true">Η τηλεόραση είναι στο Wi-Fi, αλλά ούτε ο router ούτε το internet απαντούν%1$s: ο router ίσως κόλλησε. Συνήθως διορθώνεται κλείνοντας και ανοίγοντας τον router.</string>
     <string name="ief_sem_internet" formatted="true">Το Wi-Fi είναι εντάξει, αλλά το internet δεν περνά%1$s· μάλλον φταίει ο πάροχος ή ο router%2$s</string>
     <string name="ief_vpn_culpada" formatted="true">" (μπορεί να φταίει και το ενεργό VPN)."</string>
-    <string name="ief_dns" formatted="true">Το internet λειτουργεί, αλλά το DNS%1$s δεν απαντά%2$s: οι εφαρμογές δεν βρίσκουν τους διακομιστές τους. Η αλλαγή του DNS σε Αυτόματο το διορθώνει.</string>
+    <string name="ief_dns" formatted="true">Το ίντερνετ δουλεύει, αλλά η αναζήτηση διευθύνσεων%1$s δεν απαντά%2$s: οι εφαρμογές δεν βρίσκουν τους διακομιστές τους. Η αλλαγή του διακομιστή ίντερνετ σε Αυτόματο το διορθώνει.</string>
     <string name="ief_entre_parenteses" formatted="true">" (%1$s)"</string>
-    <string name="ief_bloqueio" formatted="true">Το internet και το DNS απαντούν, αλλά η δοκιμαστική σελίδα της Google %1$s: κάτι στη διαδρομή (VPN, αποκλεισμός DNS ή δίκτυο που ζητά σύνδεση) τη μπλοκάρει.</string>
+    <string name="ief_bloqueio" formatted="true">Το ίντερνετ και η αναζήτηση διευθύνσεων απαντούν, αλλά η δοκιμαστική σελίδα της Google %1$s: κάτι στη διαδρομή (VPN, φραγή διευθύνσεων ή δίκτυο που ζητά σύνδεση) την εμποδίζει.</string>
     <string name="ief_nao_abriu" formatted="true">δεν άνοιξε</string>
     <string name="ief_codigo_diferente" formatted="true">απάντησε διαφορετικά (κωδικός %1$d)</string>
     <string name="ief_vpn_desligada" formatted="true">Το internet είναι εντάξει· μόνο το VPN είναι ανενεργό (οι εφαρμογές λειτουργούν χωρίς αυτό).%1$s</string>
@@ -906,11 +913,11 @@
     <string name="ief_lenta_roteador_igual" formatted="true">, και ο router βλέπει το ίδιο: φταίει ο πάροχος</string>
     <string name="ief_lenta_http" formatted="true">η δοκιμαστική σελίδα χρειάστηκε %1$.1f δ. για να ανοίξει</string>
     <string name="ief_queda_recente" formatted="true">Το internet είναι εντάξει τώρα· %1$s.</string>
-    <string name="ief_tudo_ok" formatted="true">Όλα καλά: Wi-Fi, internet και DNS απαντούν.%1$s%2$s</string>
+    <string name="ief_tudo_ok" formatted="true">Όλα καλά: το Wi-Fi, το ίντερνετ και η αναζήτηση διευθύνσεων απαντούν.%1$s%2$s</string>
     <string name="ief_sem_quedas_24h" formatted="true">" Καμία διακοπή τις τελευταίες 24 ώ."</string>
     <string name="ief_sem_quedas_parcial" formatted="true">" Καμία καταγεγραμμένη διακοπή (η τηλεόραση μέτρησε μόνο μέρος των τελευταίων 24 ώ.)."</string>
     <string name="ief_roteador_avisa" formatted="true">" (Ο router αναφέρει πρόβλημα internet, αλλά η τηλεόραση περιηγείται κανονικά.)"</string>
-    <string name="ief_caiu_dns" formatted="true">το DNS απέτυχε</string>
+    <string name="ief_caiu_dns" formatted="true">η αναζήτηση διευθύνσεων απέτυχε</string>
     <string name="ief_caiu_internet" formatted="true">το internet έπεσε</string>
     <string name="ief_queda_sem_medir" formatted="true">%1$s %2$s (μετά η τηλεόραση σταμάτησε να μετρά· δεν μπορούμε να ξέρουμε πότε επανήλθε)</string>
     <string name="ief_quedas_n" formatted="true">· %1$d διακοπές σε 24 ώ.</string>
@@ -930,8 +937,8 @@
     <string name="ief_s_wifi_desconectado" formatted="true">Wi-Fi: αποσυνδεδεμένο</string>
     <string name="ief_s_wifi_dbm" formatted="true">Wi-Fi: %1$d dBm</string>
     <string name="ief_s_rede_conectada" formatted="true">δίκτυο: συνδεδεμένο</string>
-    <string name="ief_s_internet" formatted="true">internet χωρίς DNS: %1$s</string>
-    <string name="ief_s_dns" formatted="true">DNS χωρίς cache: %1$s%2$s</string>
+    <string name="ief_s_internet" formatted="true">ίντερνετ χωρίς αναζήτηση διευθύνσεων: %1$s</string>
+    <string name="ief_s_dns" formatted="true">αναζήτηση διευθύνσεων χωρίς προσωρινή μνήμη: %1$s%2$s</string>
     <string name="ief_s_ms" formatted="true">%1$d ms</string>
     <string name="ief_s_falhou" formatted="true">απέτυχε</string>
     <string name="ief_s_pagina" formatted="true">δοκιμαστική σελίδα: %1$s</string>

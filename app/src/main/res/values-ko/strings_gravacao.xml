@@ -88,4 +88,7 @@
     <string name="grv_apagar_depois_explica">클라우드 복사가 끝나면 USB나 폴더 공간을 비웁니다</string>
     <string name="grv_sem_nuvem">네트워크에서 OneDrive, Dropbox 또는 Box에 로그인하거나 자동 백업에서 Google Drive를 연결하세요.</string>
     <string name="grv_memoria_tv">TV 저장공간</string>
+    <string name="grv_nao_leu">지금 %1$s을(를) 읽지 못했어요. 그곳의 녹화는 목록에 없어요.</string>
+    <string name="contas_nao_leu">지금 계정을 읽지 못했어요</string>
+    <string name="grv_nao_apagou">삭제하지 못했어요. 드라이브나 네트워크 폴더를 확인하세요.</string>
 </resources>

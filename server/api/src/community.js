@@ -84,6 +84,11 @@ export async function homeKey(ip, salt) {
 // "ser" 5 casas trocando o fim do endereço. A casa vira o prefixo /64; o IPv4 fica inteiro.
 export function homeNet(ip) {
   if (!ip || !ip.includes(':')) return ip || 'none';
+  // IPv4 mapeado em IPv6 (::ffff:1.2.3.4 ou ::ffff:0102:0304) é um IPv4: sem isto todos cairiam na mesma chave ::/64.
+  const dotted = /^::ffff:(\d{1,3}(?:\.\d{1,3}){3})$/i.exec(ip);
+  if (dotted) return dotted[1];
+  const hex = /^::ffff:([0-9a-f]{1,4}):([0-9a-f]{1,4})$/i.exec(ip);
+  if (hex) { const n = (parseInt(hex[1], 16) << 16) | parseInt(hex[2], 16); return [n >>> 24, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join('.'); }
   const [head, tail = ''] = ip.toLowerCase().split('::');
   const a = head ? head.split(':') : [];
   const b = tail ? tail.split(':') : [];
@@ -116,7 +121,7 @@ export async function handleCommunity(req, env, { ip, take = async () => true })
   }
   if (req.method !== 'POST') return json({ error: 'method' }, 405);
   if (env.COMMUNITY_IP_LIMITER) {
-    const { success } = await env.COMMUNITY_IP_LIMITER.limit({ key: ip || 'none' });
+    const { success } = await env.COMMUNITY_IP_LIMITER.limit({ key: homeNet(ip) });
     if (!success) return json({ error: 'slow down' }, 429);
   }
   // Corpo grande recusado sem ler além do teto (declarado ou chunked).

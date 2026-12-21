@@ -51,8 +51,10 @@ class ConfigAbaPedidaTest {
         val intent = Intent(app, ConfigLauncherActivity::class.java).putExtra(ConfigLauncherActivity.EXTRA_ABA, 6)
         val a = Robolectric.buildActivity(ConfigLauncherActivity::class.java, intent).setup().get()
         ShadowLooper.idleMainLooper(1500, TimeUnit.MILLISECONDS)
-        val visiveis = a.itensMenu.filter { it.visibility == android.view.View.VISIBLE && it.isShown }
-        org.junit.Assert.assertTrue("a porta Sistema tem mais de uma aba", visiveis.size > 1)
+        // No modo grupos (padrão desde 15/12/2026) a coluna estreita mostra os grupos no lugar das abas: vale o mesmo.
+        val itens: List<android.widget.TextView> = if (a.modoGrupos) a.itensGrupo.values.toList() else a.itensMenu
+        val visiveis = itens.filter { it.visibility == android.view.View.VISIBLE && it.isShown }
+        org.junit.Assert.assertTrue("a coluna estreita tem mais de um item", visiveis.size > 1)
         for (t in visiveis) {
             val l = t.layout ?: continue
             val texto = t.text.toString()

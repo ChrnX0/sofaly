@@ -8,7 +8,7 @@
     <string name="dormir_fim">Termina</string>
     <string name="dormir_teto">Volume máximo</string>
     <string name="recado_link_titulo">Recado</string>
-    <string name="extras_HORA_DORMIR">Hora de dormir (só apps liberados, volume com teto)</string>
+    <string name="extras_HORA_DORMIR">Hora de dormir (só apps liberados, volume máximo)</string>
     <string name="extras_TOCANDO_AGORA">A tocar agora (lê o que está a tocar)</string>
     <string name="extras_MODO_LEVE">Modo leve (animações mais curtas)</string>
     <string name="extras_SOM_NAVEGACAO">Clique ao navegar nos outros ecrãs</string>
@@ -23,7 +23,7 @@
     <string name="dormir_proprio">horário próprio</string>
     <string name="dormir_segue">segue o padrão</string>
     <string name="dormir_voltar_padrao">Voltar este dia ao padrão</string>
-    <string name="extras_VER_TELA">Ver o ecrã pelo Claude (MCP ver_tela; a TV avisa)</string>
+    <string name="extras_VER_TELA">Ver o ecrã pelo Claude (a TV avisa)</string>
     <string name="casa_titulo">Casa</string>
     <string name="casa_sem_config">Configure o Home Assistant no painel do telemóvel: Definições › Casa e automações, cartão Casa (Home Assistant).</string>
     <string name="casa_carregando">A buscar os aparelhos…</string>
@@ -50,8 +50,8 @@
     <string name="casa_dica_brilho">brilho</string>
     <string name="casa_tecla_segurar_ok">SEGURE OK</string>
     <string name="ca_liberado">Libertou %1$s. Livre agora: %2$s.</string>
-    <string name="ca_sem_shell">O shell próprio está desligado, por isso a cache não foi limpa.</string>
-    <string name="ca_falhou">Não foi possível limpar a cache: %1$s</string>
+    <string name="ca_sem_shell">O acesso avançado do Sofaly está desligado, por isso os ficheiros temporários não foram limpos.</string>
+    <string name="ca_falhou">Não foi possível limpar os ficheiros temporários: %1$s</string>
     <string name="ta_desligado">Desligado. Ligue “%1$s” em %2$s.</string>
     <string name="ta_nada">Nada está a tocar.</string>
     <string name="ta_sem_acesso">Sem acesso ao que está a tocar (o acesso às notificações está desligado).</string>
@@ -61,6 +61,6 @@
     <string name="cr_ponto">Ponto de acesso</string>
     <string name="cr_servico">Sistema Android (serviço %1$d)</string>
     <string name="cr_nada">Nada medido ainda.</string>
-    <string name="cr_sem_acesso">Sem acesso à utilização das apps. A autorreparação do shell concede-o.</string>
+    <string name="cr_sem_acesso">Sem acesso à utilização das apps. O acesso avançado do Sofaly corrige isto sozinho.</string>
     <string name="noite_teto_casa">Limite de volume à noite, para todos</string>
 </resources>

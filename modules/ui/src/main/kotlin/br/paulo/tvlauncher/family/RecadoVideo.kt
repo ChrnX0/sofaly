@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.family
 
+import br.paulo.tvlauncher.StoredFile
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.settings.Planos
 import android.app.Activity
@@ -122,15 +124,16 @@ object RecadoVideo {
         val a = try { JSONArray(prefs(ctx).getString("lista", "[]")) } catch (_: Exception) { JSONArray() }
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val n = o.optString("a")
+            val n = o.optText("a")
             if (!Regras.nomeValido(n) || !File(dir, n).isFile) null
-            else Video(n, o.optString("q"), o.optString("t"), o.optLong("w"), o.optLong("b"), o.optBoolean("v"))
+            else Video(n, o.optText("q"), o.optText("t"), o.optLong("w"), o.optLong("b"), o.optBoolean("v"))
         }.sortedByDescending { it.quando }
     }
 
     private fun gravarLista(ctx: Context, l: List<Video>) {
         val a = JSONArray()
         l.forEach { a.put(JSONObject().put("a", it.arquivo).put("q", it.quem).put("t", it.texto).put("w", it.quando).put("b", it.bytes).put("v", it.visto)) }
+        StoredFile.keepUnreadable(prefs(ctx), "lista")
         prefs(ctx).edit().putString("lista", a.toString()).apply()
     }
 
@@ -204,7 +207,7 @@ object RecadoVideo {
             m.setDataSource(f.absolutePath)
             if (m.extractMetadata(MediaMetadataRetriever.METADATA_KEY_HAS_VIDEO) != "yes") null
             else m.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull()
-        } catch (_: Exception) { null } finally { try { m.release() } catch (_: Exception) {} }
+        } catch (_: Exception) { null } finally { try { m.release() } catch (_: Exception) {} }   // limpeza: se já estava fechado/solto, não muda nada
     }
 
     private fun avisar(app: Context, quem: String, texto: String, arquivo: String) {
@@ -217,7 +220,7 @@ object RecadoVideo {
                 app.startActivity(TvScreens.intent(app, TvScreens.VIDEO_MESSAGE).putExtra(TvScreens.VIDEO_MESSAGE_EXTRA_FILE, arquivo)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 return
-            } catch (_: Exception) {}
+            } catch (_: Exception) {} // limpeza do vídeo do recado; o arquivo temporário é apagado depois
         }
         // Vendo um filme, de madrugada ou com a tela apagada: só o aviso de passagem (que já respeita a tela apagada).
         val calado = FamiliaConectada.Regras.silencioso(hora)   // 23h às 7h: sem som e sem acender a tela (revisão 04/12/2026)

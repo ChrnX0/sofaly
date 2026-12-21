@@ -4,17 +4,12 @@ import br.paulo.tvlauncher.resources.R
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
-import android.graphics.Canvas
-import android.graphics.Paint
-import android.graphics.RectF
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.os.SystemClock
-import android.text.TextUtils
 import android.text.format.DateFormat
 import android.util.TypedValue
-import android.view.Gravity
 import android.view.KeyEvent
 import android.view.View
 import android.view.ViewGroup
@@ -23,7 +18,6 @@ import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
-import br.paulo.tvlauncher.home.CrossMeasures
 import br.paulo.tvlauncher.listen.CapaOuvir
 import br.paulo.tvlauncher.listen.Capitulos
 import br.paulo.tvlauncher.listen.CruzOuvir
@@ -33,7 +27,6 @@ import br.paulo.tvlauncher.listen.MenuSom
 import br.paulo.tvlauncher.listen.PodcastPlayerLogic
 import br.paulo.tvlauncher.listen.Transcricao
 import br.paulo.tvlauncher.listen.Podcasts
-import br.paulo.tvlauncher.player.BarraTempo
 import br.paulo.tvlauncher.player.Episodio
 import br.paulo.tvlauncher.player.PlayerLogos
 import br.paulo.tvlauncher.settings.Fontes
@@ -90,45 +83,45 @@ class PodcastPlayerActivity : Activity() {
         const val VEU_L = 192; const val VEU_A = 108
     }
 
-    private enum class Acao { VOLTAR, ALTERNAR, AVANCAR, TEXTO, VELOCIDADE, SOM, DORMIR }
+    internal enum class Acao { VOLTAR, ALTERNAR, AVANCAR, TEXTO, VELOCIDADE, SOM, DORMIR }
 
-    private val ui = android.os.Handler(android.os.Looper.getMainLooper())
-    private val relogio = object : Runnable {
+    internal val ui = android.os.Handler(android.os.Looper.getMainLooper())
+    internal val relogio = object : Runnable {
         // Com o texto da fala aberto, 4x por segundo: a frase troca junto com a voz.
         override fun run() { atualizarTempo(); if (palcoAberto) desenharPalco(); ui.postDelayed(this, if (palcoAberto) 250 else 500) }
     }
     private val mudou: () -> Unit = { ui.post { atualizar() } }
 
     private lateinit var fonte: Typeface
-    private lateinit var fonteForte: Typeface
-    private lateinit var arte: ImageView
-    private lateinit var capa: CapaOuvir
-    private lateinit var rotulo: TextView
-    private lateinit var podcast: TextView
-    private lateinit var titulo: TextView
-    private lateinit var info: TextView
-    private lateinit var barra: BarraTempo
-    private lateinit var passou: TextView
-    private lateinit var termina: TextView
-    private lateinit var falta: TextView
-    private lateinit var botoes: LinearLayout
-    private lateinit var rotuloBotao: TextView
-    private lateinit var dica: TextView
-    private lateinit var painel: LinearLayout
-    private lateinit var fila: LinearLayout
-    private val vistas = LinkedHashMap<Acao, Botao>()
+    internal lateinit var fonteForte: Typeface
+    internal lateinit var arte: ImageView
+    internal lateinit var capa: CapaOuvir
+    internal lateinit var rotulo: TextView
+    internal lateinit var podcast: TextView
+    internal lateinit var titulo: TextView
+    internal lateinit var info: TextView
+    internal lateinit var barra: PodcastTimeBar
+    internal lateinit var passou: TextView
+    internal lateinit var termina: TextView
+    internal lateinit var falta: TextView
+    internal lateinit var botoes: LinearLayout
+    internal lateinit var rotuloBotao: TextView
+    internal lateinit var dica: TextView
+    internal lateinit var painel: LinearLayout
+    internal lateinit var fila: LinearLayout
+    internal val vistas = LinkedHashMap<Acao, PodcastButton>()
 
     private var andar = ANDAR_BOTOES
     /** A raiz que guarda o foco; é ela que fala ao leitor de tela (antes do 1º foco também, auditoria 02/12/2026). */
-    private var raizFoco: View? = null
+    internal var raizFoco: View? = null
     private var botao = 1
     private var naFila = 0
     private var aSeguir: List<PodcastFeed.Episodio> = emptyList()
-    private var filaDe = ""
+    internal var filaDe = ""
     /** Onde o episódio parou da última vez: a barra já mostra isso enquanto o som não começa. */
-    private var guardadaMs = 0L
+    internal var guardadaMs = 0L
     /** O episódio desta tela: o do serviço quando ele já começou, senão o que veio no Intent. */
-    private var ep: OuvirServico.EpisodioTocando? = null
+    internal var ep: OuvirServico.EpisodioTocando? = null
     private var jaTocou = false
     /** O episódio que acabou de ser pedido: até o serviço trocar para ele, o anterior ainda toca e não vale. */
     private var esperado: String? = null
@@ -139,8 +132,8 @@ class PodcastPlayerActivity : Activity() {
     private var capVisto = -2
 
     private val dm by lazy { resources.displayMetrics }
-    private fun dp(v: Float) = v * dm.density
-    private fun dpi(v: Int) = (v * dm.density).toInt()
+    internal fun dp(v: Float) = dpf(v)
+    internal fun dpi(v: Int) = Estilo.dp(this, v)
 
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
@@ -187,102 +180,10 @@ class PodcastPlayerActivity : Activity() {
 
     // ---------------------------------------------------------------- montagem
 
-    private fun texto(sp: Float, cor: Int, forte: Boolean = false, linhas: Int = 1) = TextView(this).apply {
+    internal fun texto(sp: Float, cor: Int, forte: Boolean = false, linhas: Int = 1) = TextView(this).apply {
         setTextSize(TypedValue.COMPLEX_UNIT_SP, sp); setTextColor(cor); typeface = if (forte) fonteForte else fonte
         includeFontPadding = false; maxLines = linhas
         setShadowLayer(dp(6f), 0f, 0f, 0x99000000.toInt())
-    }
-
-    /**
-     * Os dois véus da tela (da esquerda para a direita e de cima para baixo) pintados uma vez numa imagem pequena e
-     * esticada (30/11/2026, otimização geral). Antes eram duas Views de tela cheia com GradientDrawable: no Mali da TV
-     * cada degradê de tela cheia custa ~15 ms de placa de vídeo por quadro (Fileiras, #699), e esta tela redesenha 2 a 4
-     * vezes por segundo enquanto toca. Uma imagem pronta esticada é o mesmo desenho (degradês lisos) com o custo de uma.
-     */
-    private fun veusProntos(): android.graphics.drawable.Drawable {
-        fun noite(a: Int) = (a shl 24) or (br.paulo.tvlauncher.DesignTokens.NIGHT and 0xFFFFFF)
-        val b = br.paulo.tvlauncher.image.Images.create("PodcastPlayerActivity", VEU_L, VEU_A, android.graphics.Bitmap.Config.ARGB_8888)
-        val c = Canvas(b)
-        GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, intArrayOf(noite(0x88), noite(0xCC), noite(0xE6)))
-            .apply { setBounds(0, 0, VEU_L, VEU_A) }.draw(c)
-        GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(noite(0), noite(0), noite(0xF0)))
-            .apply { setBounds(0, 0, VEU_L, VEU_A) }.draw(c)
-        return android.graphics.drawable.BitmapDrawable(resources, b).apply { isFilterBitmap = true }
-    }
-
-    private fun montar(): View {
-        // A raiz guarda o foco (as teclas são tratadas no dispatchKeyEvent; nenhuma view do Android anda com elas).
-        val raiz = FrameLayout(this).apply {
-            background = Estilo.fundoTela(this@PodcastPlayerActivity); clipChildren = false
-            isFocusable = true; isFocusableInTouchMode = true; descendantFocusability = android.view.ViewGroup.FOCUS_BLOCK_DESCENDANTS
-        }
-        raizFoco = raiz
-        raiz.contentDescription = getString(R.string.pod_titulo)   // até o episódio chegar (depois o desenharFoco fala o botão)
-        raiz.post { raiz.requestFocus() }
-
-        arte = ImageView(this).apply {
-            scaleType = ImageView.ScaleType.CENTER_CROP; alpha = 0f
-            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-        }
-        raiz.addView(arte, FrameLayout.LayoutParams(-1, -1))
-        // Véus: a capa desfocada dá a cor da tela, mas o texto e os botões ficam sempre legíveis.
-        raiz.addView(View(this).apply { background = veusProntos() }, FrameLayout.LayoutParams(-1, -1))
-
-        capa = CapaOuvir(this, 22f).apply { fonte(fonteForte); cobrir = true; elevation = dp(14f) }
-        raiz.addView(capa, FrameLayout.LayoutParams(dpi(CAPA), dpi(CAPA)).apply { marginStart = dpi(MARGEM); topMargin = dpi(TOPO) })
-
-        rotulo = texto(18f, Estilo.TEXTO_2, forte = true)
-        podcast = texto(FONTE_PODCAST, CrossMeasures.COR_SUB, forte = true)
-        titulo = texto(FONTE_TITULO, Estilo.TEXTO, forte = true, linhas = 2).apply { setLineSpacing(dp(3f), 1f) }
-        info = texto(FONTE_INFO, CrossMeasures.COR_SUB)
-        barra = BarraTempo(this)
-        passou = texto(FONTE_TEMPO, Estilo.TEXTO)
-        termina = texto(FONTE_TEMPO, CrossMeasures.COR_SUB).apply { gravity = Gravity.CENTER_HORIZONTAL }
-        falta = texto(FONTE_TEMPO, Estilo.TEXTO).apply { gravity = Gravity.END }
-        val tempos = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            addView(passou, LinearLayout.LayoutParams(0, -2, 1f))
-            addView(termina, LinearLayout.LayoutParams(0, -2, 2f))
-            addView(falta, LinearLayout.LayoutParams(0, -2, 1f))
-        }
-        botoes = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; clipChildren = false; clipToPadding = false }
-        for (a in Acao.entries) {
-            val v = Botao(this, if (a == Acao.ALTERNAR) BOTAO_GRANDE else BOTAO, a == Acao.ALTERNAR)
-            vistas[a] = v
-            botoes.addView(v, LinearLayout.LayoutParams(dpi(v.lado), dpi(v.lado)).apply { if (a != Acao.VOLTAR) marginStart = dpi(ESPACO_BOTOES) })
-        }
-        rotuloBotao = texto(FONTE_ROTULO_BOTAO, Estilo.TEXTO, forte = true)
-
-        val coluna = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL; clipChildren = false; clipToPadding = false
-            addView(rotulo, LinearLayout.LayoutParams(-1, -2))
-            addView(podcast, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dpi(12) })
-            addView(titulo, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dpi(8) })
-            addView(info, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dpi(8) })
-            addView(barra, LinearLayout.LayoutParams(-1, dpi(26)).apply { topMargin = dpi(20) })
-            addView(tempos, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dpi(4) })
-            addView(botoes, LinearLayout.LayoutParams(-2, dpi(BOTAO_GRANDE + 8)).apply { topMargin = dpi(16) })
-            addView(rotuloBotao, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dpi(8) })
-        }
-        raiz.addView(coluna, FrameLayout.LayoutParams(dpi(TEXTO_L), -2).apply { marginStart = dpi(TEXTO_X); topMargin = dpi(TOPO) })
-
-        // Pé: "▼ A seguir: <próximo>" enquanto a fila está fechada.
-        dica = texto(FONTE_INFO, CrossMeasures.COR_SUB)
-        raiz.addView(dica, FrameLayout.LayoutParams(dpi(960 - 2 * MARGEM), -2, Gravity.BOTTOM or Gravity.START).apply { marginStart = dpi(MARGEM); bottomMargin = dpi(28) })
-
-        // A fila "A seguir": sobe do pé com ▼.
-        fila = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; clipChildren = false; clipToPadding = false }
-        painel = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL; clipChildren = false; clipToPadding = false
-            setPaddingRelative(dpi(MARGEM), dpi(14), dpi(MARGEM), dpi(22))
-            background = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(0xE6121212.toInt(), 0xFA121212.toInt()))
-            addView(texto(18f, Estilo.TEXTO_2).apply { text = getString(R.string.pl_a_seguir) },
-                LinearLayout.LayoutParams(-1, -2))
-            addView(fila, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dpi(10) })
-            visibility = View.INVISIBLE
-        }
-        raiz.addView(painel, FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM))
-        return raiz
     }
 
     // ---------------------------------------------------------------- estado
@@ -332,8 +233,17 @@ class PodcastPlayerActivity : Activity() {
         desenharFoco(animar = true)
     }
 
+    /**
+     * O serviço, só se ele já está no episódio que a tela mostra. Ao trocar de episódio o serviço ainda toca o antigo
+     * até o novo carregar: ⏪, ⏩ e a busca na barra agiam nele (a tela mostrava um e o som andava no outro).
+     */
+    private fun servicoDoEpisodio(): OuvirServico? {
+        val s = OuvirServico.instancia ?: return null
+        return if (PodcastPlayerLogic.noEpisodio(s.episodio?.ep?.guid, ep?.ep?.guid)) s else null
+    }
+
     /** A cada meio segundo: a barra, os tempos e o timer (sem medir de novo a tela: os textos têm largura fixa). */
-    private fun atualizarTempo() {
+    internal fun atualizarTempo() {
         val s = OuvirServico.instancia
         val e = ep ?: return
         val tocando = s?.episodio?.ep?.guid == e.ep.guid
@@ -392,23 +302,7 @@ class PodcastPlayerActivity : Activity() {
         }
     }
 
-    /** Lê o feed do podcast (disco, fora da tela) e monta a fila "A seguir". */
-    private fun carregarFila(e: OuvirServico.EpisodioTocando) {
-        val chave = e.feed + "\u0001" + e.ep.guid
-        if (filaDe == chave) return
-        filaDe = chave
-        guardadaMs = 0L
-        val app = applicationContext
-        Podcasts.naFila {
-            val f = Podcasts.feed(app, e.feed)
-            val pos = Podcasts.posicoes(app)
-            val prot = Podcasts.protegido(app)
-            val l = PodcastPlayerLogic.aSeguir(f?.episodios.orEmpty().filter { Podcasts.visivel(it, prot) }, e.ep.guid,
-                { x -> pos[Podcasts.chave(e.feed, x.guid)]?.ouvido == true })
-            val g = pos[Podcasts.chave(e.feed, e.ep.guid)]?.takeIf { !it.ouvido }?.ms ?: 0L
-            runOnUiThread { if (!isDestroyed && filaDe == chave) { guardadaMs = g; mostrarFila(l); atualizarTempo() } }
-        }
-    }
+    // carregarFila(), cartaoSeguir(), dataCurta() e caber(): PodcastQueue.kt (Refatoração G, fase 5).
 
     @androidx.annotation.VisibleForTesting
     fun mostrarFila(l: List<PodcastFeed.Episodio>) {
@@ -422,46 +316,9 @@ class PodcastPlayerActivity : Activity() {
         desenharFoco(animar = false)
     }
 
-    private fun cartaoSeguir(x: PodcastFeed.Episodio, e: OuvirServico.EpisodioTocando?): View = LinearLayout(this).apply {
-        orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
-        setPaddingRelative(dpi(6), dpi(6), dpi(10), dpi(6))
-        val c = CapaOuvir(this@PodcastPlayerActivity, 12f).apply {
-            fonte(fonteForte); cobrir = true; monograma = CapaOuvir.iniciais(e?.podcast.orEmpty())
-            cor = IconeOuvir.cor(IconeOuvir.Tipo.PODCAST); carregar(e?.capaPodcast?.ifEmpty { x.capa } ?: x.capa, 160)
-        }
-        addView(c, LinearLayout.LayoutParams(dpi(SEGUIR_CAPA), dpi(SEGUIR_CAPA)))
-        val t = texto(18f, Estilo.TEXTO, forte = true, linhas = 2)
-        val d = texto(18f, CrossMeasures.COR_SUB)
-        addView(LinearLayout(this@PodcastPlayerActivity).apply {
-            orientation = LinearLayout.VERTICAL
-            addView(t, LinearLayout.LayoutParams(-1, -2))
-            addView(d, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dpi(4) })
-        }, LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dpi(12) })
-        val larguraTexto = dpi(SEGUIR_L - SEGUIR_CAPA - 6 - 10 - 12)
-        t.text = caber(x.titulo, t, larguraTexto, 2)
-        d.text = caber(listOfNotNull(
-            x.dataMs.takeIf { it > 0 }?.let { dataCurta(it) },
-            x.duracaoS.takeIf { it > 0 }?.let { getString(R.string.pod_minutos, maxOf(1, (it + 59) / 60)) },
-        ).joinToString(" · "), d, larguraTexto, 1)
-        background = GradientDrawable().apply { cornerRadius = dp(br.paulo.tvlauncher.Estilo.RAIO.toFloat()); setColor(0x00000000) }
-    }
-
-    /** "13 de nov." / "Nov 13": dia e mês na ordem da língua, sem o ano. */
-    private fun dataCurta(ms: Long): String =
-        DateFormat.format(DateFormat.getBestDateTimePattern(java.util.Locale.getDefault(), "dMMM"), ms).toString()
-
-    /** Corta para caber sem as reticências do layout (a mesma regra da cruz). */
-    private fun caber(texto: String, tv: TextView, largura: Int, linhas: Int): String {
-        if (texto.isEmpty() || largura <= 0) return texto
-        val l = android.text.StaticLayout.Builder.obtain(texto, 0, texto.length, tv.paint, largura).setIncludePad(false).build()
-        if (l.lineCount <= linhas) return texto
-        val inicio = l.getLineStart(linhas - 1)
-        return texto.substring(0, inicio) + TextUtils.ellipsize(texto.substring(inicio), tv.paint, largura.toFloat(), TextUtils.TruncateAt.END)
-    }
-
     // ---------------------------------------------------------------- foco e teclas
 
-    private fun desenharFoco(animar: Boolean) {
+    internal fun desenharFoco(animar: Boolean) {
         val abrir = andar == ANDAR_SEGUIR
         if (abrir != (painel.visibility == View.VISIBLE)) {
             if (abrir) {
@@ -523,8 +380,8 @@ class PodcastPlayerActivity : Activity() {
         val s = OuvirServico.instancia
         if (palcoAberto && teclaNoPalco(e)) return true
         when (e.keyCode) {
-            KeyEvent.KEYCODE_MEDIA_REWIND -> { s?.pular(-OuvirServico.VOLTAR_MS); atualizarTempo(); return true }
-            KeyEvent.KEYCODE_MEDIA_FAST_FORWARD -> { s?.pular(OuvirServico.AVANCAR_MS); atualizarTempo(); return true }
+            KeyEvent.KEYCODE_MEDIA_REWIND -> { servicoDoEpisodio()?.pular(-OuvirServico.VOLTAR_MS); atualizarTempo(); return true }
+            KeyEvent.KEYCODE_MEDIA_FAST_FORWARD -> { servicoDoEpisodio()?.pular(OuvirServico.AVANCAR_MS); atualizarTempo(); return true }
             // ▶ e ⏸ separados (controle da LG pelo HDMI) fazem o que dizem; só a tecla ⏯ alterna.
             KeyEvent.KEYCODE_MEDIA_PLAY -> { if (e.repeatCount == 0) s?.continuar(); return true }
             KeyEvent.KEYCODE_MEDIA_PAUSE -> { if (e.repeatCount == 0) s?.pausar(); return true }
@@ -538,7 +395,7 @@ class PodcastPlayerActivity : Activity() {
         when (andar) {
             ANDAR_BARRA -> when (e.keyCode) {
                 KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_RIGHT -> {
-                    val sv = s ?: return true
+                    val sv = servicoDoEpisodio() ?: return true
                     val d = if (e.keyCode == KeyEvent.KEYCODE_DPAD_LEFT) -PodcastPlayerLogic.PASSO_BARRA_MS else PodcastPlayerLogic.PASSO_BARRA_MS
                     // Segurando a seta, o passo cresce (10 s, 20 s, 30 s...): atravessar um episódio longo não leva minutos.
                     val vezes = 1 + minOf(e.repeatCount / 5, 5)
@@ -568,8 +425,8 @@ class PodcastPlayerActivity : Activity() {
     private fun acionar(a: Acao) {
         val s = OuvirServico.instancia
         when (a) {
-            Acao.VOLTAR -> { s?.pular(-OuvirServico.VOLTAR_MS); atualizarTempo() }
-            Acao.AVANCAR -> { s?.pular(OuvirServico.AVANCAR_MS); atualizarTempo() }
+            Acao.VOLTAR -> { servicoDoEpisodio()?.pular(-OuvirServico.VOLTAR_MS); atualizarTempo() }
+            Acao.AVANCAR -> { servicoDoEpisodio()?.pular(OuvirServico.AVANCAR_MS); atualizarTempo() }
             Acao.ALTERNAR -> s?.alternar()
             Acao.VELOCIDADE -> {
                 val v = OuvirServico.efetivo(this, ep?.feed).velocidade
@@ -621,126 +478,16 @@ class PodcastPlayerActivity : Activity() {
      * agora em destaque, a anterior apagada em cima e as próximas embaixo. ◀ ▶ vão à frase anterior/seguinte, ▼ busca
      * na fala, OK ou VOLTAR fecham. Só existe quando o feed traz a transcrição ([OuvirServico.texto]).
      */
-    private var palco: FrameLayout? = null
-    private val palcoAberto get() = palco?.visibility == View.VISIBLE
-    private val linhasPalco = ArrayList<TextView>()
-    private var palcoVisto = -2
+    internal var palco: FrameLayout? = null
+    internal val palcoAberto get() = palco?.visibility == View.VISIBLE
+    internal val linhasPalco = ArrayList<TextView>()
+    internal var palcoVisto = -2
     /** Resultado da busca na fala: os trechos achados e em qual deles se está (◀ ▶ andam neles). */
-    private var achados: List<Int> = emptyList()
-    private var noAchado = -1
-
-    private fun abrirPalco() {
-        val p = palco ?: FrameLayout(this).apply {
-            background = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(0xF5121212.toInt(), 0xFA0E0E0D.toInt()))
-            val col = LinearLayout(this@PodcastPlayerActivity).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER_VERTICAL }
-            val topo = texto(18f, Estilo.TEXTO_2, forte = true).apply { tag = "topo" }
-            col.addView(topo, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dpi(26) })
-            linhasPalco.clear()
-            // 0 = anterior, 1 = agora, 2 e 3 = próximas.
-            for (i in 0..3) {
-                val tv = texto(if (i == 1) 38f else 26f, if (i == 1) Estilo.TEXTO else CrossMeasures.COR_SUB, forte = i == 1, linhas = if (i == 1) 3 else 2)
-                    .apply { alpha = if (i == 1) 1f else if (i == 0) 0.4f else 0.6f; setLineSpacing(dp(4f), 1f) }
-                linhasPalco += tv
-                col.addView(tv, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dpi(if (i == 1 || i == 2) 22 else 12) })
-            }
-            addView(col, FrameLayout.LayoutParams(dpi(960 - 2 * MARGEM - 60), -1).apply { marginStart = dpi(MARGEM) })
-            val pe = texto(FONTE_INFO, CrossMeasures.COR_SUB).apply { tag = "pe" }
-            addView(pe, FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM or Gravity.START).apply { marginStart = dpi(MARGEM); bottomMargin = dpi(28) })
-            (window.decorView.findViewById<ViewGroup>(android.R.id.content)).addView(this, FrameLayout.LayoutParams(-1, -1))
-            palco = this
-        }
-        achados = emptyList(); noAchado = -1; palcoVisto = -2
-        p.visibility = View.VISIBLE; p.alpha = 0f; p.animate().alpha(1f).setDuration(br.paulo.tvlauncher.DesignTokens.MS_FAST).start()
-        desenharPalco()
-        ui.removeCallbacks(relogio); ui.post(relogio)
-    }
-
-    private fun fecharPalco() {
-        val p = palco ?: return
-        p.animate().alpha(0f).setDuration(br.paulo.tvlauncher.DesignTokens.MS_QUICK).withEndAction { p.visibility = View.GONE }.start()
-        p.visibility = View.GONE
-        // Fechar o texto sempre fala o botão de novo: com o texto ainda sendo gerado a raiz guardava a fala do botão, e o
-        // desenharFoco (que só fala quando a fala muda) ficava mudo ao fechar.
-        raizFoco?.contentDescription = null
-        desenharFoco(true)
-    }
-
-    private fun desenharPalco() {
-        val p = palco ?: return
-        val s = OuvirServico.instancia ?: return
-        val l = s.texto
-        val pos = s.posicaoMs
-        if (l.isEmpty() && !s.textoGerando) { fecharPalco(); return }
-        // Gerando na nuvem e a parte de agora ainda não chegou (ou o texto todo): "Gerando o texto…" no lugar da frase.
-        val longe = l.isEmpty() || Transcricao.atual(l, pos).let { k -> k < 0 || pos - l[k].fimMs > 15_000 }
-        if (longe && s.textoGerando) {
-            if (palcoVisto != -3) {
-                palcoVisto = -3
-                linhasPalco.forEachIndexed { k, tv -> tv.text = if (k == 1) getString(R.string.tx_gerando_det) else "" }
-                p.findViewWithTag<TextView>("topo")?.text = (getString(R.string.tx_titulo) + " · " + (ep?.podcast ?: ""))
-            }
-            return
-        }
-        if (l.isEmpty()) { fecharPalco(); return }
-        val i = Transcricao.atual(l, pos)
-        p.findViewWithTag<TextView>("topo")?.text = (getString(R.string.tx_titulo) + " · " + (ep?.podcast ?: ""))
-        p.findViewWithTag<TextView>("pe")?.text = if (achados.isNotEmpty()) "${noAchado + 1} / ${achados.size}" else ""   // sem as teclas: Paulo, 26/11/2026: "essas dicas são absolutamente idiotas. remove de tudo" (as teclas ficam em Configurações > Ajuda)
-        if (i == palcoVisto) return
-        palcoVisto = i
-        fun frase(k: Int): String = l.getOrNull(k)?.let { x -> if (x.quem.isNotEmpty() && (k == 0 || l[k - 1].quem != x.quem)) x.quem + ": " + x.texto else x.texto }.orEmpty()
-        linhasPalco.getOrNull(0)?.text = frase(i - 1)
-        linhasPalco.getOrNull(1)?.let { tv -> tv.text = if (i < 0) "…" else frase(i); tv.translationY = dp(10f); tv.animate().translationY(0f).setDuration(br.paulo.tvlauncher.DesignTokens.MS_QUICK).start() }
-        linhasPalco.getOrNull(2)?.text = frase(i + 1)
-        linhasPalco.getOrNull(3)?.text = frase(i + 2)
-        val raiz = window.decorView.findFocus()
-        raiz?.contentDescription = linhasPalco.getOrNull(1)?.text
-    }
-
-    /** Teclas com o texto da fala aberto. true = tratada. */
-    private fun teclaNoPalco(e: KeyEvent): Boolean {
-        val s = OuvirServico.instancia ?: return false
-        val l = s.texto
-        when (e.keyCode) {
-            KeyEvent.KEYCODE_BACK, KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER -> {
-                if (e.repeatCount == 0) fecharPalco(); return true
-            }
-            KeyEvent.KEYCODE_DPAD_UP -> { if (e.repeatCount == 0) mostrarResumo(); return true }
-            KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_RIGHT -> {
-                val frente = e.keyCode == KeyEvent.KEYCODE_DPAD_RIGHT
-                val alvo = if (achados.isNotEmpty()) {
-                    noAchado = (noAchado + if (frente) 1 else -1).coerceIn(0, achados.size - 1); achados[noAchado]
-                } else (Transcricao.atual(l, s.posicaoMs) + if (frente) 1 else -1).coerceIn(0, maxOf(0, l.size - 1))
-                l.getOrNull(alvo)?.let { s.irPara(it.inicioMs) }
-                palcoVisto = -2; desenharPalco(); atualizarTempo(); return true
-            }
-            KeyEvent.KEYCODE_DPAD_DOWN -> { if (e.repeatCount == 0) buscarNaFala(); return true }
-        }
-        return false
-    }
-
-    /**
-     * ▲ no texto da fala: o resumo da Sofy (3 a 5 frases) do que já há de texto, e de quebra as propagandas, que o player
-     * passa a pular. Uma chamada ao servidor por episódio, só quando alguém pede (cota grátis).
-     */
-    private fun mostrarResumo() {
-        val s = OuvirServico.instancia ?: return
-        if (s.texto.isEmpty()) return
-        if (s.resumo.isEmpty()) AvisoTv.rapido(this, getString(R.string.tx_resumo), getString(R.string.tx_resumindo), 4)
-        s.pedirResumo { erro ->
-            if (isDestroyed) return@pedirResumo
-            val r = OuvirServico.instancia?.resumo.orEmpty()
-            when {
-                r.isNotEmpty() -> CaixaTv(this).setTitle(getString(R.string.tx_resumo_de, ep?.ep?.titulo.orEmpty()))
-                    .setView(texto(24f, Estilo.TEXTO, linhas = 12).apply { text = r; setPaddingRelative(dpi(24), dpi(8), dpi(24), dpi(8)); setLineSpacing(dp(4f), 1f) })
-                    .setPositiveButton(android.R.string.ok, null).create().show()
-                erro == "cota" -> AvisoTv.rapido(this, getString(R.string.tx_resumo), getString(R.string.tx_cota_det), 6)
-                else -> AvisoTv.rapido(this, getString(R.string.tx_resumo), getString(R.string.tx_resumo_falhou), 5)
-            }
-        }
-    }
+    internal var achados: List<Int> = emptyList()
+    internal var noAchado = -1
 
     /** "Onde falaram de…?": acha as frases com todas as palavras e vai à primeira; ◀ ▶ andam entre as achadas. */
-    private fun buscarNaFala() {
+    internal fun buscarNaFala() {
         val campo = android.widget.EditText(this).apply { inputType = android.text.InputType.TYPE_CLASS_TEXT; isSingleLine = true; textSize = 20f }
         val moldura = FrameLayout(this).apply { setPaddingRelative(dpi(20), dpi(8), dpi(20), 0); addView(campo) }
         val d = CaixaTv(this, android.R.style.Theme_Material_Dialog_Alert).setTitle(getString(R.string.tx_buscar)).setView(moldura)
@@ -757,78 +504,5 @@ class PodcastPlayerActivity : Activity() {
         d.show()
     }
 
-    // ---------------------------------------------------------------- peças
-
-    /** A barra de tempo: trilho largo, parte ouvida na cor da marca e, com foco, um pino e o trilho mais alto. */
-    private inner class BarraTempo(c: Context) : View(c) {
-        var valor = 0f
-            set(v) { if (field != v) { field = v; invalidate() } }
-        var focada = false
-            set(v) { if (field != v) { field = v; invalidate() } }
-        /** Onde começa cada capítulo (0..1): um corte fino no trilho. */
-        var marcas = FloatArray(0)
-            set(v) { if (!field.contentEquals(v)) { field = v; invalidate() } }
-        private val corte = Paint().apply { color = 0xFF121212.toInt() }
-        private val trilho = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0x40FFFFFF }
-        private val cheio = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Estilo.ACENTO }
-        private val pino = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Estilo.TEXTO }
-        private val r = RectF()
-        override fun onDraw(c: Canvas) {
-            val a = dp(if (focada) 10f else 6f)
-            val y = height / 2f
-            r.set(0f, y - a / 2, width.toFloat(), y + a / 2); c.drawRoundRect(r, a / 2, a / 2, trilho)
-            val x = width * valor
-            if (valor > 0f) { r.right = maxOf(a, x); c.drawRoundRect(r, a / 2, a / 2, cheio) }
-            for (m in marcas) if (m > 0.005f && m < 0.995f) { val mx = width * m; c.drawRect(mx - dp(1.5f), y - a, mx + dp(1.5f), y + a, corte) }
-            if (focada) c.drawCircle(x.coerceIn(dp(10f), width - dp(10f)), y, dp(10f), pino)
-        }
-    }
-
-    /** Um botão redondo da fileira: ícone Linha (ou um texto, como "1,2x"); com foco, círculo claro e um pouco maior. */
-    private inner class Botao(c: Context, val lado: Int, val grande: Boolean) : View(c) {
-        private var ic: IconeOuvir? = null
-        private var escrita: String? = null
-        var focado = false
-            set(v) { if (field != v) { field = v; animate().scaleX(if (v) 1.12f else 1f).scaleY(if (v) 1.12f else 1f).setDuration(br.paulo.tvlauncher.DesignTokens.MS_QUICK).start(); invalidate() } }
-        var ligado = true
-            set(v) { if (field != v) { field = v; invalidate() } }
-        private val fundo = Paint(Paint.ANTI_ALIAS_FLAG)
-        private val letra = Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.CENTER; typeface = fonteForte }
-        private val ponto = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Estilo.ACENTO }
-        // O ícone do botão grande vai escuro sobre o laranja (o traço Linha claro sumia nele).
-        private val escuro = android.graphics.PorterDuffColorFilter(0xFF161615.toInt(), android.graphics.PorterDuff.Mode.SRC_IN)
-
-        init { importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO }
-
-        fun icone(t: IconeOuvir.Tipo) { if (ic?.tipo != t) { ic = IconeOuvir(t); escrita = null; invalidate() } }
-        fun escrito(t: String) { if (escrita != t) { escrita = t; ic = null; invalidate() } }
-
-        override fun onDraw(cv: Canvas) {
-            val w = width.toFloat(); val h = height.toFloat(); val raio = minOf(w, h) / 2f
-            fundo.color = when {
-                grande && !focado -> 0x33FFFFFF   // ⏯ maior, mas sem laranja: um só destaque na tela, o foco branco
-                // Pente fino 19/11/2026: o foco era branco 25% (~1,6:1 contra o botão sem foco, abaixo dos 3:1 da WCAG
-                // 1.4.11) e na Sala não dava para saber onde estava. Regra da casa: foco é BRANCO, ícone escuro em cima.
-                focado -> Estilo.FOCO
-                else -> 0x14FFFFFF
-            }
-            cv.drawCircle(w / 2, h / 2, raio, fundo)
-            if (grande && focado) { fundo.color = Estilo.FOCO; fundo.style = Paint.Style.STROKE; fundo.strokeWidth = dp(3f); cv.drawCircle(w / 2, h / 2, raio - dp(1.5f), fundo); fundo.style = Paint.Style.FILL }
-            val m = (raio * if (grande) 0.48f else 0.52f).toInt()
-            ic?.let {
-                it.setBounds(m, m, width - m, height - m)
-                it.alpha = if (ligado || focado || grande) 255 else 140
-                it.colorFilter = if (focado) escuro else null
-                it.draw(cv)
-            }
-            escrita?.let {
-                letra.color = if (focado) 0xFF161615.toInt() else Estilo.TEXTO; letra.textSize = h * 0.3f
-                cv.drawText(it, w / 2, h / 2 - (letra.descent() + letra.ascent()) / 2, letra)
-            }
-            // Ligado (pular silêncios, timer): um ponto laranja embaixo, como o ponto do item escolhido da cruz.
-            if (!grande && ic != null && ligado && (ic?.tipo == IconeOuvir.Tipo.SILENCIO || ic?.tipo == IconeOuvir.Tipo.DORMIR)) {
-                cv.drawCircle(w / 2, h - dp(7f), dp(3.5f), ponto)
-            }
-        }
-    }
+    // As peças desenhadas (barra de tempo e botão redondo): PodcastPlayerParts.kt.
 }

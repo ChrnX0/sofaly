@@ -20,8 +20,9 @@ import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.player.PlayerCarga
 import br.paulo.tvlauncher.player.PlayerLogos
 import br.paulo.tvlauncher.player.Vod
-import br.paulo.tvlauncher.player.VodFiltro
 import br.paulo.tvlauncher.search.BuscaUnica
+import br.paulo.tvlauncher.player.filmes
+import br.paulo.tvlauncher.player.series
 
 /**
  * Ideia 84 "Quem é esse ator?" (14/11/2026): o elenco do filme ou da série com foto e personagem (TMDB). Com o foco numa
@@ -83,8 +84,7 @@ class ElencoActivity : Activity() {
     private fun montarCatalogo(): List<ElencoTmdb.NaLista> {
         val filmes = PlayerCarga.filmes(this, soCache = true)
         val series = PlayerCarga.series(this, soCache = true)
-        val ocultas = VodFiltro.ocultas(filmes.map { it.grupo } + series.map { it.grupo }, PlayerArmazem.gruposEscondidos(this),
-            PlayerArmazem.gruposLiberados(this), PlayerArmazem.parental(this))
+        val ocultas = PlayerArmazem.gruposOcultos(this, filmes.map { it.grupo } + series.map { it.grupo })
         val r = ArrayList<ElencoTmdb.NaLista>()
         // Também os sem id do TMDB (a maioria): o encontro é pelo nome+ano (ElencoTmdb.naLista).
         for (f in filmes) if (f.grupo.trim() !in ocultas) r += ElencoTmdb.NaLista(false, f.tmdb ?: InfoExternaCache.guardado(this, f.chave)?.tmdb, Vod.nomeLimpo(f.nome), f.ano)
@@ -124,6 +124,7 @@ class ElencoActivity : Activity() {
                 }
             }
             card.setOnClickListener { titulos.getChildAt(0)?.takeIf { it.isFocusable }?.requestFocus() }
+            Estilo.comoBotao(card)
             fileira.addView(card, LinearLayout.LayoutParams(-2, -2).apply { marginEnd = dp(10) })
             if (i == 0) card.requestFocus()
         }
@@ -158,5 +159,4 @@ class ElencoActivity : Activity() {
 
     override fun onDestroy() { rede.shutdownNow(); ui.removeCallbacksAndMessages(null); super.onDestroy() }
 
-    private fun dp(v: Int) = (v * resources.displayMetrics.density + 0.5f).toInt()
 }

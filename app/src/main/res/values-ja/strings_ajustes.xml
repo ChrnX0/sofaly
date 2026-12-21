@@ -2,11 +2,9 @@
 <!-- Tradução (ja) de values/strings_ajustes.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
     <string name="cfg_extras_secao">その他のオプション</string>
-    <string name="qrd_fotos">スマートフォンからスクリーンセーバーの写真</string>
-    <string name="qrd_fotos_det">コードを表示: スマートフォンでパネルの写真ページが直接開きます</string>
+    <string name="cfg_no_celular_det">コードを表示: スマートフォンでパネルのこの画面が直接開きます</string>
     <string name="qrd_mural">スマートフォンから家族ボード</string>
     <string name="qrd_mural_det">買い物リストと貼ったメモ</string>
-    <string name="qrd_cenas">スマートフォンからシーン</string>
     <string name="qrd_cenas_det">ウェブパネルでシーンを作成・テスト</string>
     <string name="qrd_casa">スマートフォンから Home Assistant</string>
     <string name="qrd_casa_det">Home Assistant のアドレスとトークンをウェブパネルで</string>
@@ -33,9 +31,9 @@
     <string name="cfg2_aba_avancado">詳細</string>
     <string name="cfg2_aba_avancado_det">ネットワーク、ツール、プリインストールアプリ、権限、シェル。ほとんど不要です</string>
     <string name="cfg2_sec_visitas">ゲスト</string>
-    <string name="cfg2_sec_celular">スマートフォンから</string>
+    <string name="cfg_no_celular">スマホで設定</string>
     <string name="cfg2_sec_ferramentas">ツール</string>
-    <string name="cfg2_sec_ocultos_sistema">ランチャーが隠したシステムアプリ</string>
+    <string name="cfg2_sec_ocultos_sistema">Sofaly が隠したシステムアプリ</string>
     <string name="cfg2_apps_visita_det">ゲストモード中に隠すアプリを選びます</string>
     <string name="cfg2_apps_visita_sub">これらはゲストモード中に隠れます</string>
     <string name="cfg2_some_visita">ゲストには非表示</string>
@@ -49,7 +47,7 @@
     <string name="oc_aparece">ホーム画面に表示</string>
     <string name="oc_aviso_titulo">アプリを非表示にしました</string>
     <string name="oc_aviso">再表示するには: 設定 › ホーム画面 › 非表示のアプリ</string>
-    <string name="extras_LER_FOCO">ランチャーのすべての画面で、フォーカスのある項目を読み上げる</string>
+    <string name="extras_LER_FOCO">Sofaly のすべての画面で、フォーカスのある項目を読み上げる</string>
     <string name="sug_desligar_titulo">TV を自動で消しますか？</string>
     <string name="sug_desligar">今週は %1$d 晩、深夜 0 時を過ぎても TV がついていました。リモコン操作が 2 時間なければ消しますか？（60 秒前に警告します。）</string>
     <string name="sug_filtro_titulo">夜間フィルターをオンにしますか？</string>
@@ -60,7 +58,7 @@
     <string name="sug_feito_titulo">完了</string>
     <string name="sug_feito">後で変更するには: 設定 › 画面と電源</string>
     <string name="tt_titulo">文字サイズ</string>
-    <string name="tt_det">ランチャーのすべての画面に適用。映画、シリーズ、ライブ TV はもともと大きく、さらに大きくなります</string>
+    <string name="tt_det">Sofaly のすべての画面に適用。映画、シリーズ、ライブ TV はもともと大きく、さらに大きくなります</string>
     <string name="tt_normal">標準</string>
     <string name="tt_grande">大</string>
     <string name="tt_maior">特大</string>
@@ -93,14 +91,14 @@
     <string name="vq_texto">スマホで読み取って保存したり、Sofaly を使っている人に送ったりできます。</string>
     <string name="vq_fechar">閉じる</string>
     <string name="pl_titulo">プラン</string>
-    <string name="pl_texto">今のところ、すべて無料です。</string>
+    <string name="pl_texto">無料の機能は、これからも無料です。</string>
     <string name="pl_basico">ベーシック</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
     <string name="pl_basico_itens">• ホーム画面、スクリーンセーバー\n• アラーム、かんたん画面\n• プレーヤーとラジオ\n• IPTV リスト 1 件\n• テーマ 3 種と自分の写真</string>
     <string name="pl_pro_itens">• ベーシックの全機能\n• 複数の IPTV リスト、録画\n• Web パネルの全機能\n• Claude、ルーティン、Home Assistant\n• 全テーマ、クラウドバックアップ</string>
     <string name="pl_ultra_itens">• Pro の全機能\n• より正確な天気(3 モデル)\n• 離れて見守る\n• 自動字幕\n• テレビ 3 台まで</string>
-    <string name="pl_qr">スマホで読み取って、価格の確認と購入ができます。</string>
+    <string name="pl_qr">スマホで読み取ると詳しく見られます。</string>
     <string name="pl_assinar">登録する</string>
     <string name="pl_assinar_preco">登録する · %1$s</string>
     <string name="pl_seu_plano">ご利用中のプラン</string>
@@ -110,6 +108,4 @@
     <string name="cfg_sec_tema">テーマと背景</string>
     <string name="cfg_sec_leitura">読みやすさ</string>
     <string name="cfg_sec_inicio">ホーム画面</string>
-    <string name="cl_calibrar">画質キャリブレーション</string>
-    <string name="cl_calibrar_det">テストパターン：グレー、黒に近い色と白に近い色、端、色、線</string>
 </resources>

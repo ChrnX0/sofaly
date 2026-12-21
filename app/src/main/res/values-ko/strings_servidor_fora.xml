@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_fora_dns">“%1$s”의 서버 주소를 인터넷에서 찾을 수 없습니다(%2$s부터 응답 없음). 제공업체에 새 주소를 문의하세요.</string>
+    <string name="iptv_fora_sem_resposta">“%1$s”의 서버가 %2$s부터 응답하지 않습니다. 제공업체에 새 주소를 문의하세요.</string>
+    <string name="iptv_fora_reservas_nenhum">팁: 계정에 예비 서버를 추가하면 TV가 알아서 전환합니다.</string>
+    <string name="iptv_fora_reservas_sim">예비 서버도 응답하지 않습니다.</string>
+</resources>

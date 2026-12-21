@@ -16,7 +16,10 @@ class CatalogoAcoesTest {
     @Test fun recadoLimpaTextoEPrendeDuracao() {
         val a = um("""{"tipo":"recado","texto":"  Jantar   pronto! ","segundos":999}""").acoes.single() as ComandosIa.Acao.Recado
         assertEquals("Jantar pronto!", a.texto)
-        assertEquals(60, a.segundos)
+        assertEquals(300, a.segundos)
+        // Cena com recado de 8 s ficava 60 s na tela (Revisão, 07/12/2026): o número pedido vale de 5 a 300.
+        assertEquals(8, (um("""{"tipo":"recado","texto":"oi","segundos":8}""").acoes.single() as ComandosIa.Acao.Recado).segundos)
+        assertEquals(60, (um("""{"tipo":"recado","texto":"oi"}""").acoes.single() as ComandosIa.Acao.Recado).segundos)
         assertEquals(300, (um("""{"tipo":"recado","texto":"oi","segundos":300}""").acoes.single() as ComandosIa.Acao.Recado).segundos)
         assertTrue(um("""{"tipo":"recado","texto":"   "}""").acoes.isEmpty())
         assertTrue(um("""{"tipo":"recado","texto":"${"x".repeat(201)}"}""").acoes.isEmpty())

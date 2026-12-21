@@ -17,6 +17,12 @@ class PausaAoVivoTest {
         assertEquals(16 * mb, PausaAoVivo.tetoBytes(20 * mb))     // heap minúsculo: piso
     }
 
+    @Test fun inicioDoAoVivoEMenorQueOPadraoDoMedia3() {
+        // Padrão do Media3: 2500 ms para começar. No ao vivo, 1 s basta; o tempo de religar depois de travar não muda.
+        assertTrue(PausaAoVivo.INICIO_MS in 500L..2_000L)
+        assertTrue(PausaAoVivo.INICIO_MS < PausaAoVivo.NORMAL_MS)
+    }
+
     @Test fun tetoDeTempoPeloBitrate() {
         assertEquals(96_000L, PausaAoVivo.tetoMs(8_000_000, 96_000_000))           // 8 Mbps = 1 MB/s
         assertEquals(PausaAoVivo.TETO_MS, PausaAoVivo.tetoMs(3_000_000, 96 * mb))  // canal leve: o teto é 2 min

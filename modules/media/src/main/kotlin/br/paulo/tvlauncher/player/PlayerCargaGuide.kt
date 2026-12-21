@@ -1,0 +1,116 @@
+package br.paulo.tvlauncher.player
+
+import android.content.Context
+import android.util.Log
+import android.util.Xml
+import br.paulo.tvlauncher.games.MeuTimeAdiante
+import java.io.File
+
+/*
+ * O download do guia (XMLTV) para o banco SQLite: saiu do PlayerCarga.kt (refatoração G, fase 5) sem mudar nada.
+ * [PlayerCarga.guia] decide se precisa baixar (guia fresco, 1 tentativa por hora, canais com tvg-id) e chama
+ * [baixarGuia]. Rede e disco: FORA da thread da tela.
+ */
+
+/** Link do guia de uma conta: o cadastrado, senão o do Xtream, senão o que a lista anuncia. */
+private fun PlayerCarga.linkGuia(fonte: FonteTv): String? {
+    if (fonte.guia.isNotEmpty()) return fonte.guia
+    fonte.xtream?.let { return Xtream.urlGuiaXmltv(it) }
+    // O link do guia está só na 1ª linha da lista: lê essa linha e fecha (antes baixava a lista inteira para isso).
+    return runCatching {
+        abrir(fonte.endereco, MAX_LISTA).bufferedReader(Charsets.UTF_8).use { M3u.linhas(it).firstOrNull() }?.let { M3u.guiaDaLista(it) }
+    }.getOrNull()
+}
+
+/** Baixa o guia de todas as contas para [arquivo] (via um temporário em [pasta]) e o abre; sem guia novo, fica o antigo. */
+internal fun PlayerCarga.baixarGuia(ctx: Context, canais: List<Canal>, ids: Set<String>, pasta: File, arquivo: File, agora: Long, guardar: Boolean): Guia {
+    // Grava num arquivo temporário com nome único (o player e a HOME são processos diferentes e podem baixar ao
+    // mesmo tempo) e só no fim troca o nome: quem estiver lendo o guia antigo continua lendo, sem ver nada pela metade.
+    val tmp = File(pasta, "guia.db.${android.os.Process.myPid()}.${System.nanoTime()}.tmp")
+    var total = 0
+    val gravador = runCatching { GuiaBanco.criar(tmp) }
+        .onFailure { Log.w(TAG, "guia: não criou o banco (${it.javaClass.simpleName})") }.getOrNull()
+    if (gravador != null) {
+        val (desde, ate) = GuiaConsulta.janela(agora)
+        var discoFalhou = false
+        // Segundo guia (ideia 15): os canais (guiaId) que receberam programa do guia principal. Só os ids (texto curto),
+        // do tamanho da lista de canais com guia; some no fim do download.
+        val comPrograma = HashSet<String>()
+        val fontes = PlayerArmazem.fontes(ctx)
+        // "Meu time" com alcance de dias (ideia 16): além da janela, só as partidas que casam com as palavras.
+        val palavras = MediaHost.guideWords(ctx)
+        val adiante = palavras.takeIf { it.isNotEmpty() }?.let { MeuTimeAdiante.Coletor(it, agora) }
+        val alem = if (adiante != null) agora + MeuTimeAdiante.JANELA_MS else Long.MIN_VALUE
+        val aoLerAlem: ((Programa) -> Unit)? = adiante?.let { c -> { p -> c.oferecer(p.guiaId, p.inicio, p.fim, p.titulo) } }
+        try {
+            for (fonte in fontes) {
+                if (total >= Xmltv.MAX_PROGRAMAS_BANCO || discoFalhou) break
+                val link = linkGuia(fonte) ?: continue
+                // O xmltv.php do Xtream monta o guia inteiro antes de mandar o 1º byte: com milhares de canais isso passa de
+                // 30 s (visto na Sala: SocketTimeoutException). Por isso 120 s de espera e até 3 tentativas (5 s e 15 s entre elas).
+                for (tentativa in 0 until 3) {
+                    if (tentativa > 0) Thread.sleep(if (tentativa == 1) 5_000L else 15_000L)
+                    val r = runCatching {
+                        abrir(link, MAX_GUIA, leitura = 120_000).use { entrada ->
+                            // Cada tentativa é um lote: se a rede cair no meio, o lote é desfeito (sem programa repetido).
+                            val vistos = HashSet<String>()   // desta tentativa: só valem se o lote for gravado
+                            gravador.lote { inserir ->
+                                Xmltv.lerEmFluxo(Xml.newPullParser(), Xmltv.abrir(entrada), ids, desde, ate,
+                                    Xmltv.MAX_PROGRAMAS_BANCO - total, alem, aoLerAlem) { p -> inserir(p); vistos += p.guiaId }
+                            }.also { comPrograma += vistos }
+                        }
+                    }.onFailure { Log.w(TAG, "guia de ${fonte.servidorVisivel} (tentativa ${tentativa + 1}): ${it.javaClass.simpleName}") }
+                    val lidos = r.getOrNull()
+                    if (lidos != null) { total += lidos; break }
+                    // Erro do banco (disco cheio, por exemplo) não é da rede: baixar de novo (até 150 MB) não resolve.
+                    if (r.exceptionOrNull() is android.database.SQLException) { discoFalhou = true; break }
+                    // XML com defeito é erro fixo: baixar de novo (até 150 MB) daria o mesmo erro. Só a rede merece nova tentativa.
+                    // Mas tenta UMA vez mais: servidor de IPTV às vezes devolve uma página de erro (HTML) com status 200.
+                    if (r.exceptionOrNull() is org.xmlpull.v1.XmlPullParserException && tentativa >= 1) break
+                }
+            }
+            // Segundo guia (ideia 15): depois do principal de TODAS as contas, o extra de cada conta preenche só os
+            // canais dela que ficaram sem nenhum programa. Uma tentativa só: é complemento, não vale segurar o player.
+            for (fonte in fontes) {
+                if (fonte.guiaExtra.isEmpty() || total >= Xmltv.MAX_PROGRAMAS_BANCO || discoFalhou) continue
+                val prefixo = "${fonte.id}:"
+                val mescla = GuiaExtra.Mescla(GuiaExtra.faltando(
+                    canais.filter { it.id.startsWith(prefixo) }.map { it.guiaId to it.nome }, comPrograma))
+                if (mescla.vazia) continue
+                val r = runCatching {
+                    abrir(fonte.guiaExtra, MAX_GUIA, leitura = 120_000).use { entrada ->
+                        val vistos = HashSet<String>()
+                        gravador.lote { inserir ->
+                            Xmltv.lerExtraEmFluxo(Xml.newPullParser(), Xmltv.abrir(entrada), mescla, desde, ate,
+                                Xmltv.MAX_PROGRAMAS_BANCO - total) { p -> inserir(p); vistos += p.guiaId }
+                        }.also { comPrograma += vistos; Log.i(TAG, "guia extra de ${fonte.servidorVisivel}: ${vistos.size} canais preenchidos") }
+                    }
+                }.onFailure { Log.w(TAG, "guia extra de ${fonte.servidorVisivel}: ${it.javaClass.simpleName}") }
+                r.getOrNull()?.let { total += it }
+                if (r.exceptionOrNull() is android.database.SQLException) discoFalhou = true
+            }
+            // Grava a lista à parte já agora (antes de trocar o banco): o varrerDepois logo abaixo a usa.
+            if (total > 0) gravarAtomico(arquivoAdiante(ctx), MeuTimeAdiante.paraJson(adiante?.partidas().orEmpty()))
+        } finally {
+            // Disco cheio no índice: o banco novo fica sem versão (inútil) e não pode tomar o lugar do antigo.
+            if (!gravador.concluir(indexar = total > 0)) total = 0
+        }
+    }
+    if (total > 0) {
+        // Trocar o nome é tudo ou nada: ou fica o guia antigo inteiro, ou o novo inteiro.
+        for (fim in listOf("-journal", "-wal", "-shm")) File(arquivo.path + fim).delete()
+        if (tmp.renameTo(arquivo)) {
+            GuiaBanco.apagar(tmp)
+            MediaHost.onGuideUpdated(ctx)   // guia novo: os lembretes do "Meu time" se refazem com ele
+            abrirGuia(arquivo, guardar)?.let { return it }
+        }
+    }
+    GuiaBanco.apagar(tmp)
+    if (arquivo.exists()) {
+        // Ficou com o guia antigo: marca o arquivo como de 5 h atrás, para a próxima abertura do player não repetir
+        // os 3 downloads na hora (tenta de novo daqui a 1 h).
+        runCatching { arquivo.setLastModified(agora - VALIDADE_GUIA + 3_600_000L) }
+        return abrirGuia(arquivo, guardar) ?: Guia(emptyList())
+    }
+    return Guia(emptyList())
+}

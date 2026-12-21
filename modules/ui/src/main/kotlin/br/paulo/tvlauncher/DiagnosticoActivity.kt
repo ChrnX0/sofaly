@@ -101,6 +101,9 @@ class DiagnosticoActivity : Activity() {
         raiz.addView(ScrollView(this).apply {
             isVerticalScrollBarEnabled = false
             clipChildren = false
+            // A rolagem não pega o foco (caça de D-pad, 07/12/2026): sem altura ainda, ela ficava com o foco no lugar do
+            // "Verificar de novo", sem destaque, e as linhas que chegam depois não eram alcançadas pelas setas.
+            isFocusable = false
             addView(lista)
         }, LinearLayout.LayoutParams(MATCH, 0, 1f).apply { topMargin = dp(16) })
         return raiz
@@ -148,7 +151,7 @@ class DiagnosticoActivity : Activity() {
                 linha.mostrar(r)
                 // Wi-Fi com falha vira botão que abre o Wi-Fi do sistema: o erro passa a ter saída (crítica de design 19/11/2026).
                 if (i == 0 && r.nivel == 2) virarAcao(linha) {
-                    try { startActivity(android.content.Intent(android.provider.Settings.ACTION_WIFI_SETTINGS)) } catch (e: Exception) {}
+                    try { startActivity(android.content.Intent(android.provider.Settings.ACTION_WIFI_SETTINGS)) } catch (e: Exception) { /* TV sem tela de Wi-Fi: o botão só não abre nada, o erro já está na linha */ }
                 }
             }
         }
@@ -288,7 +291,7 @@ class DiagnosticoActivity : Activity() {
         }
         adicionar(linha(getString(R.string.diag_apagar), getString(R.string.diag_apagar_det), -1) {
             val app = applicationContext
-            trabalho.execute { RegistroErros.apagarTodos(app); ui.post { if (!isDestroyed) verificar() } }
+            trabalho.execute { RegistroErros.apagarTodos(app); br.paulo.tvlauncher.observer.ErrosTratados.apagar(app); ui.post { if (!isDestroyed) verificar() } }
         })
     }
 
@@ -353,6 +356,7 @@ class DiagnosticoActivity : Activity() {
         montarLinha(titulo, detalhe, nivel)
         isFocusable = true
         isClickable = true
+        Estilo.comoBotao(this)
         background = Estilo.superficie(context, false)
         setOnClickListener { aoClicar() }
         // Foco igual ao das outras telas: pílula branca e texto escuro. As cores do texto vêm de spans, então a linha
@@ -373,6 +377,7 @@ class DiagnosticoActivity : Activity() {
         if (t.isFocusable) return
         t.isFocusable = true
         t.isClickable = true
+        Estilo.comoBotao(t)
         t.background = Estilo.superficie(this, false)
         t.setOnClickListener { aoClicar() }
         t.setOnFocusChangeListener { v, temFoco ->
@@ -418,7 +423,6 @@ class DiagnosticoActivity : Activity() {
         setPaddingRelative(dp(20), dp(14), dp(20), dp(14))
     }
 
-    private fun dp(valor: Int): Int = (valor * resources.displayMetrics.density + 0.5f).toInt()
 
     private fun texto(sp: Float, cor: Int, fonte: Typeface? = null): TextView = TextView(this).apply {
         setTextSize(TypedValue.COMPLEX_UNIT_SP, sp)

@@ -2,7 +2,7 @@
 <resources>
     <string name="fc_titulo">Γραμματοσειρά</string>
     <string name="fc_baixando">λήψη…</string>
-    <string name="fc_falhou">Δεν κατέβηκε. Ελέγξτε το internet</string>
+    <string name="fc_falhou">Δεν ήταν δυνατή η λήψη. Ελέγξτε το διαδίκτυο και δοκιμάστε ξανά.</string>
     <string name="ck_formato">Μορφή ώρας</string>
     <string name="ck_auto">Αυτόματα</string>
     <string name="ck_24">24 ώρες (15:40)</string>

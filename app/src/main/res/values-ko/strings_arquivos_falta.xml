@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso (TvNotice e painel web) de que falta o acesso a todos os arquivos na Play; ver PainelArquivos.avisarFalta. -->
+<resources>
+    <string name="arq_falta">Sofaly가 아직 모든 파일에 접근할 수 없습니다. TV에서 설정 › USB 드라이브 및 저장공간을 열어 허용해 주세요.</string>
+</resources>

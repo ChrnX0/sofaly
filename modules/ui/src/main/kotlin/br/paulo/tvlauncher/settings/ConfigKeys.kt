@@ -2,10 +2,11 @@ package br.paulo.tvlauncher.settings
 
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.ConfigLauncherActivity
+import br.paulo.tvlauncher.ConfigLauncherActivity.Companion.BUSCA
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.CaixaTv
 import br.paulo.tvlauncher.Rtl
-import br.paulo.tvlauncher.ConfigLauncherActivity.LinhaCfg
+import br.paulo.tvlauncher.LinhaCfg
 import android.view.KeyEvent
 import android.view.View
 import android.view.ViewGroup
@@ -34,7 +35,8 @@ internal fun ConfigLauncherActivity.ehAncestral(pai: View, filho: View): Boolean
 
 internal fun ConfigLauncherActivity.entrarNoConteudo() {
     ui.removeCallbacks(trocarAba)
-    if (abaMontada != abaAtual) mostrarAba(abaAtual)
+    if (modoGrupos) { ui.removeCallbacks(trocarGrupo); if (grupoMontado != grupoAtual || abaMontada == BUSCA) mostrarGrupo(grupoAtual); esquecerGrupos() }
+    else if (abaMontada != abaAtual) mostrarAba(abaAtual)
     primeiroFocavel(conteudo)?.requestFocus()
 }
 
@@ -46,14 +48,20 @@ internal fun ConfigLauncherActivity.primeiroFocavel(v: View): View? {
 }
 
 internal fun ConfigLauncherActivity.mostrarDica(noMenu: Boolean) {
+    // Cada foco chamava isto e refazia a barra de dicas (views novas + layout) mesmo sem mudar nada (Depuração, 16/12/2026).
+    // A barra montada leva a sua chave na tag; a das portas (mostrarDicaDasPortas) não leva, então sempre é trocada.
+    val chave = "dica|$painel|$noMenu"
+    if (dica.childCount == 1 && dica.getChildAt(0).tag == chave) return
     dica.removeAllViews()
-    if (painel) {   // painel: abas em cima (◀▶), opções embaixo; ◀▶ também mudam o valor da linha
-        dica.addView(if (noMenu) Estilo.barraDicas(this, "◀▶" to getString(R.string.cl_dica_aba), "▼ OK" to getString(R.string.cl_dica_entrar), getString(R.string.cl_tecla_voltar) to getString(R.string.cl_dica_voltar))
-            else Estilo.barraDicas(this, "▲▼" to getString(R.string.cl_dica_escolher), "◀▶ OK" to getString(R.string.cl_dica_mudar), getString(R.string.cl_tecla_voltar) to getString(R.string.cl_dica_voltar)))
-        return
+    val barra = if (painel) {   // painel: abas em cima (◀▶), opções embaixo; ◀▶ também mudam o valor da linha
+        if (noMenu) Estilo.barraDicas(this, "◀▶" to getString(R.string.cl_dica_aba), "▼ OK" to getString(R.string.cl_dica_entrar), getString(R.string.cl_tecla_voltar) to getString(R.string.cl_dica_voltar))
+        else Estilo.barraDicas(this, "▲▼" to getString(R.string.cl_dica_escolher), "◀▶ OK" to getString(R.string.cl_dica_mudar), getString(R.string.cl_tecla_voltar) to getString(R.string.cl_dica_voltar))
+    } else {
+        if (noMenu) Estilo.barraDicas(this, "▲▼" to getString(R.string.cl_dica_aba), "▶ OK" to getString(R.string.cl_dica_entrar), getString(R.string.cl_tecla_voltar) to getString(R.string.cl_dica_sair))
+        else Estilo.barraDicas(this, "▲▼" to getString(R.string.cl_dica_escolher), "OK" to getString(R.string.cl_dica_mudar), "◀ " + getString(R.string.cl_tecla_voltar) to getString(R.string.cl_dica_voltar))
     }
-    dica.addView(if (noMenu) Estilo.barraDicas(this, "▲▼" to getString(R.string.cl_dica_aba), "▶ OK" to getString(R.string.cl_dica_entrar), getString(R.string.cl_tecla_voltar) to getString(R.string.cl_dica_sair))
-        else Estilo.barraDicas(this, "▲▼" to getString(R.string.cl_dica_escolher), "OK" to getString(R.string.cl_dica_mudar), "◀ " + getString(R.string.cl_tecla_voltar) to getString(R.string.cl_dica_voltar)))
+    barra.tag = chave
+    dica.addView(barra)
 }
 
 /**

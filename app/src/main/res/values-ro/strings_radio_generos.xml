@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rg_news">Știri</string>
+    <string name="rg_talk">Dialog</string>
+    <string name="rg_classical">Clasică</string>
+    <string name="rg_electronic">Electronică</string>
+    <string name="rg_80s">Anii \'80</string>
+    <string name="rg_latin">Latino</string>
+    <string name="rg_sports">Sport</string>
+    <string name="rg_kids">Pentru copii</string>
+    <string name="rg_entertainment">Divertisment</string>
+    <string name="rg_journalism">Jurnalism</string>
+    <string name="rg_relax">Relaxare</string>
+    <string name="rg_hits">Hituri</string>
+</resources>

@@ -4,7 +4,7 @@
      when a menu path or a key changes, change it here too. -->
 <resources>
     <string name="aj_aba">Довідка</string>
-    <string name="aj_aba_det">Посібник: що робить лаунчер і як користуватися й налаштовувати кожну частину</string>
+    <string name="aj_aba_det">Посібник: що робить Sofaly і як користуватися й налаштовувати кожну частину</string>
     <string name="aj_dica_assunto">інша тема</string>
     <string name="aj_dica_rolar">прокрутка</string>
     <string name="aj_posicao">%1$d з %2$d</string>

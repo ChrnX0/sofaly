@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.logFailure
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.TvShell
 import br.paulo.tvlauncher.TvOwner
 import android.app.ActivityManager
@@ -8,11 +10,9 @@ import android.os.SystemClock
 import android.util.Log
 import br.paulo.tvlauncher.ComunidadeApps
 import br.paulo.tvlauncher.Fundo
-import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.Rotinas
-import br.paulo.tvlauncher.TimeText
 import br.paulo.tvlauncher.family.Diario
-import br.paulo.tvlauncher.player.OnDemand
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.player.OnDemandTv
 import br.paulo.tvlauncher.network.HistoricoRede
 import org.json.JSONObject
@@ -34,10 +34,12 @@ import java.util.concurrent.atomic.AtomicBoolean
  * adb: `EXTRAS --es o observer`; MCP: ferramenta `observer` ([reportJson]).
  */
 object ObserverTv {
-    private const val TAG = "TvLauncher.Observer"
+    internal const val TAG = "TvLauncher.Observer"
     private const val MIN_JUDGE_GAP_MS = 10_000L
 
     @Volatile private var app: Context? = null
+    /** Se o Observador está de pé neste processo (para o relatório em ObserverReport.kt). */
+    internal val running: Boolean get() = app != null
     @Volatile private var lastJudge = 0L
     private val judging = AtomicBoolean(false)
     private val active = LinkedHashSet<ObserverCore.Kind>()
@@ -98,7 +100,7 @@ object ObserverTv {
         val a = app ?: return
         ObserverStore.blackBox.put(signal, value, System.currentTimeMillis())
         val agora = SystemClock.elapsedRealtime()
-        if (agora - lastJudge < MIN_JUDGE_GAP_MS || !judging.compareAndSet(false, true)) return
+        if (ClockAge.of(lastJudge, agora) < MIN_JUDGE_GAP_MS || !judging.compareAndSet(false, true)) return
         lastJudge = agora
         Fundo.rodar("observer-judge") {
             try { judgeNow(a) } catch (e: Throwable) { Log.w(TAG, "juiz: $e") } finally { judging.set(false) }
@@ -168,7 +170,7 @@ object ObserverTv {
         for (f in change.appeared) {
             // Pico em sombra (fase 2): a nota de "vale avisar?" vai ao registro; quem decide ainda é a regra (severidade ≥ WARNING).
             val vezes = ObserverCore.readLog(log, agora).let { a ->
-                (0 until a.length()).count { i -> a.getJSONObject(i).let { it.optString("event") == "appeared" && it.optString("kind") == f.kind.name && agora - it.optLong("at") < 86_400_000L } }
+                (0 until a.length()).count { i -> a.getJSONObject(i).let { it.optText("event") == "appeared" && it.optText("kind") == f.kind.name && ClockAge.of(it.optLong("at"), agora) < 86_400_000L } }
             }
             val x = ObserverCore.tellingFeatures(f, snap, base, hw, hd, use, 0.0, vezes)
             val nota = pico.score(ObserverPico.Task.WORTH_TELLING, x)
@@ -214,13 +216,13 @@ object ObserverTv {
         var learned = false
         for (s in ObserverBaseline.LEARNED) {
             val r = snap[s] ?: continue
-            if (agora - r.at > ObserverCore.STALE_MS || r.at - (lastLearned[s] ?: 0L) < LEARN_GAP_MS) continue
+            if (ClockAge.of(r.at, agora) > ObserverCore.STALE_MS || r.at - (lastLearned[s] ?: 0L) < LEARN_GAP_MS) continue
             if (s == ObserverCore.Signal.WIFI_DBM && r.value !in -126L..-1L) continue   // sem Wi-Fi (cabo): não é um sinal
             b.learn(s, r.value, hw, hd)
             lastLearned[s] = r.at
             learned = true
         }
-        if (learned && agora - lastBaseSave > BASE_SAVE_GAP_MS) {
+        if (learned && ClockAge.of(lastBaseSave, agora) > BASE_SAVE_GAP_MS) {
             lastBaseSave = agora
             p.edit().putString("baseline", b.toJson().toString()).apply()
         }
@@ -304,13 +306,13 @@ object ObserverTv {
 
     /** Em uso = tela acesa e controle tocado há menos de 1 h (TV esquecida ligada na madrugada não conta como hábito). */
     @Synchronized private fun learnHabit(ctx: Context, agora: Long) {
-        if (agora - lastHabitAt < LEARN_GAP_MS) return
+        if (ClockAge.of(lastHabitAt, agora) < LEARN_GAP_MS) return
         lastHabitAt = agora
         val inUse = ctx.getSystemService(android.os.PowerManager::class.java)?.isInteractive == true && Rotinas.minutosSemTecla() < 60
         val h = ObserverStore.habit(ctx)
         h.learn(ObserverStore.hours(agora).second, inUse)
         runCatching { SofyHabitsTv.sampleVolume(ctx, inUse, ObserverStore.hours(agora).second) }   // ideia 16: o volume de cada hora, por pessoa
-        if (agora - lastHabitSave > BASE_SAVE_GAP_MS) {
+        if (ClockAge.of(lastHabitSave, agora) > BASE_SAVE_GAP_MS) {
             lastHabitSave = agora
             ObserverStore.learning(ctx).edit().putString("habit", h.toJson().toString()).apply()
         }
@@ -331,7 +333,7 @@ object ObserverTv {
             ObserverStore.blackBox.put(ObserverCore.Signal.MEMORY_AVAILABLE_MB, mi.availMem / 1_048_576, agora)
         }
         runCatching { ObserverStore.blackBox.put(ObserverCore.Signal.DISK_FREE_MB, app.filesDir.usableSpace / 1_048_576, agora) }
-        val snap = ObserverStore.blackBox.snapshot().filterValues { agora - it.at <= ObserverCore.STALE_MS }
+        val snap = ObserverStore.blackBox.snapshot().filterValues { ClockAge.of(it.at, agora) <= ObserverCore.STALE_MS }
         val usable = ObserverMorning.usableNight(snap)
         synchronized(this) {
             val why = "${ObserverStore.quietStart(app)}h" + if (usable) "" else "; sem internet: fora da comparação"
@@ -368,7 +370,7 @@ object ObserverTv {
             ObserverPackages.Pkg(a.packageName, (a.flags and android.content.pm.ApplicationInfo.FLAG_SYSTEM) != 0,
                 !a.enabled || TvOwner.isHidden(ctx, a.packageName))
         }
-        val fichas = runCatching { org.json.JSONObject(ComunidadeApps.fichasJuntas(ctx)) }.getOrDefault(org.json.JSONObject())
+        val fichas = runCatching { org.json.JSONObject(ComunidadeApps.fichasJuntas(ctx)) }.logFailure("TvLauncher.Observer", "fichas").getOrDefault(org.json.JSONObject())
         // Versão da Play: sem QUERY_ALL_PACKAGES o Android filtra a lista; o inventário diz que está incompleto.
         val completo = ctx.checkSelfPermission(android.Manifest.permission.QUERY_ALL_PACKAGES) == android.content.pm.PackageManager.PERMISSION_GRANTED
         return ObserverPackages.inventory(lista, fichas, completo)
@@ -376,104 +378,10 @@ object ObserverTv {
 
     // ---------------------------------------------------------------- prova de congelamento (fase 3)
 
-    @Volatile private var trialsPending = true   // até a 1ª leitura das prefs: pode haver prova de antes do reinício
+    @Volatile internal var trialsPending = true   // até a 1ª leitura das prefs: pode haver prova de antes do reinício
 
-    /** Estado de um pacote: null = não existe nesta TV; true = instalado, visível e ligado; false = oculto ou congelado. */
-    private fun pkgOk(ctx: Context, pkg: String): Boolean? {
-        @Suppress("DEPRECATION")
-        val ai = try { ctx.packageManager.getApplicationInfo(pkg, android.content.pm.PackageManager.MATCH_UNINSTALLED_PACKAGES or android.content.pm.PackageManager.MATCH_DISABLED_COMPONENTS) }
-            catch (_: Exception) { return null }
-        if (ai.flags and android.content.pm.ApplicationInfo.FLAG_INSTALLED == 0) return null
-        return ai.enabled && !TvOwner.isHidden(ctx, pkg)
-    }
+    // pkgOk, checks, beforeFreeze, startTrial, checkTrials e checkLabel: ObserverTrials.kt (fase 5 da refatoração G).
 
-    /** As conferências de agora. A que não se aplica nesta TV (sem Cast, por exemplo) fica fora do mapa. */
-    fun checks(ctx: Context): Map<ObserverTrial.Check, Boolean> {
-        val pm = ctx.packageManager
-        fun abre(i: android.content.Intent) = runCatching { pm.resolveActivity(i, 0) != null }.getOrDefault(false)
-        val m = LinkedHashMap<ObserverTrial.Check, Boolean>()
-        m[ObserverTrial.Check.VOICE] = abre(android.content.Intent(android.content.Intent.ACTION_ASSIST)) ||
-            abre(android.content.Intent("android.speech.action.WEB_SEARCH"))
-        pkgOk(ctx, "com.android.vending")?.let { v ->
-            m[ObserverTrial.Check.PLAY_STORE] = v && (pm.getLeanbackLaunchIntentForPackage("com.android.vending") ?: pm.getLaunchIntentForPackage("com.android.vending")) != null
-        }
-        m[ObserverTrial.Check.SETTINGS] = abre(android.content.Intent(android.provider.Settings.ACTION_SETTINGS))
-        pkgOk(ctx, "com.google.android.apps.mediashell")?.let { cast ->
-            // O Cast precisa do setupwraith (credenciais de fábrica, 06/11/2026); onde ele não existe, não conta.
-            m[ObserverTrial.Check.CAST] = cast && pkgOk(ctx, "com.google.android.tungsten.setupwraith") != false
-        }
-        val net = ObserverStore.blackBox.snapshot()[ObserverCore.Signal.INTERNET]
-        if (net != null && System.currentTimeMillis() - net.at <= ObserverCore.STALE_MS) m[ObserverTrial.Check.INTERNET] = net.value == 1L
-        return m
-    }
-
-    /** O painel congelou [pkg]: guarda as conferências de antes. Chamar logo DEPOIS de congelar não serve: chamar antes. */
-    fun beforeFreeze(ctx: Context): Map<ObserverTrial.Check, Boolean> = checks(ctx.applicationContext)
-
-    @Synchronized fun startTrial(ctx: Context, pkg: String, before: Map<ObserverTrial.Check, Boolean>) {
-        val p = ctx.getSharedPreferences(ObserverStore.PREFS, Context.MODE_PRIVATE)
-        val agora = System.currentTimeMillis()
-        val lista = ObserverTrial.add(ObserverTrial.fromJson(p.getString("trials", null)), ObserverTrial.start(pkg, agora, before))
-        val log = ObserverCore.appendLog(p.getString("log", null), ObserverCore.logEntry(agora, "trial_start", null, null, pkg, ObserverStore.blackBox.snapshot()), agora)
-        p.edit().putString("trials", ObserverTrial.toJson(lista)).putString("log", log).apply()
-        trialsPending = true
-    }
-
-    /** Na batida da rede (5 min): decide as provas vencidas. Desfaz o congelamento que quebrou algo que funcionava. */
-    @Synchronized fun checkTrials(ctx: Context) {
-        val p = ctx.getSharedPreferences(ObserverStore.PREFS, Context.MODE_PRIVATE)
-        val lista = ObserverTrial.fromJson(p.getString("trials", null))
-        if (lista.isEmpty()) { trialsPending = false; return }
-        val agora = System.currentTimeMillis()
-        val agoraChecks by lazy { checks(ctx) }
-        var log = p.getString("log", null)
-        val restantes = ArrayList<ObserverTrial.Trial>()
-        var avisarSofy = false
-        for (t in lista) {
-            if (agora - t.at > ObserverTrial.EXPIRE_MS) continue
-            // Alguém já descongelou à mão: a prova acabou.
-            if (pkgOk(ctx, t.pkg) != false) continue
-            when (val v = ObserverTrial.decide(t, agora, agoraChecks)) {
-                ObserverTrial.Verdict.Wait -> restantes += t
-                ObserverTrial.Verdict.Keep -> {
-                    runCatching { SofyLearnTv.record(ctx, SofyScore.Action.FREEZE_TRIAL, SofyScore.Outcome.HIT) }
-                    log = ObserverCore.appendLog(log, ObserverCore.logEntry(agora, "trial_kept", null, null, t.pkg, ObserverStore.blackBox.snapshot()), agora)
-                    runCatching { Diario.anotar(ctx, "tv", "Observer: ${t.pkg}", "congelado e conferido") }
-                }
-                is ObserverTrial.Verdict.Undo -> {
-                    TvOwner.hide(ctx, t.pkg, false)
-                    runCatching { OnDemandTv.forget(ctx, t.pkg) }   // quebrou algo: não volta a congelar sozinho depois de usado
-                    val voltou = pkgOk(ctx, t.pkg) == true
-                    // O Android recusou (shell fora do ar, DPM disse não): a prova fica para tentar na próxima batida (Codex, #335).
-                    if (!voltou) { restantes += t; Log.w(TAG, "prova: ${t.pkg} quebrou ${v.broke}; descongelar falhou, tenta de novo"); continue }
-                    runCatching { SofyLearnTv.record(ctx, SofyScore.Action.FREEZE_TRIAL, SofyScore.Outcome.UNDONE) }
-                    log = ObserverCore.appendLog(log, ObserverCore.logEntry(agora, "trial_undone", null, null, t.pkg, ObserverStore.blackBox.snapshot())
-                        .put("broke", org.json.JSONArray(v.broke.map { it.name })).put("restored", voltou), agora)
-                    runCatching { Diario.anotar(ctx, "tv", "Observer: ${t.pkg}", "congelamento desfeito: parou ${v.broke.joinToString { it.name }}") }
-                    // Recado para a Sofy: ela agiu sozinha e desfez (ACTED_FELT). Nome e o que parou já no idioma da TV.
-                    runCatching {
-                        val nome = runCatching { ctx.packageManager.getApplicationInfo(t.pkg, 0).loadLabel(ctx.packageManager).toString() }.getOrDefault(t.pkg)
-                        val parou = v.broke.joinToString(", ") { checkLabel(ctx, it) }
-                        p.edit().putString("notes", ObserverCore.enqueue(p.getString("notes", null), ObserverCore.freezeUndoneNote(agora, nome, parou), agora)).apply()
-                        avisarSofy = true
-                    }
-                    Log.w(TAG, "prova: ${t.pkg} quebrou ${v.broke}; descongelado=$voltou")
-                }
-            }
-        }
-        p.edit().putString("trials", ObserverTrial.toJson(restantes)).putString("log", log).apply()
-        trialsPending = restantes.isNotEmpty()
-        if (avisarSofy) Fundo.rodar { runCatching { SofyTv.present(ctx) } }   // fora do lock do Observador
-    }
-
-    /** O nome da conferência no idioma da TV, para o recado da Sofy. */
-    private fun checkLabel(ctx: Context, c: ObserverTrial.Check): String = ctx.getString(when (c) {
-        ObserverTrial.Check.VOICE -> R.string.observer_check_voice
-        ObserverTrial.Check.PLAY_STORE -> R.string.observer_check_play_store
-        ObserverTrial.Check.SETTINGS -> R.string.observer_check_settings
-        ObserverTrial.Check.CAST -> R.string.observer_check_cast
-        ObserverTrial.Check.INTERNET -> R.string.observer_check_internet
-    })
 
     // ---------------------------------------------------------------- recados (para o rosto do Observador, fase do mascote)
 
@@ -485,10 +393,10 @@ object ObserverTv {
     private fun trackDrop(ctx: Context, internet: Boolean, dbm: Int, now: Long) {
         val (open, closed) = DropCause.step(drop, internet, dbm, now)
         drop = open
-        if (closed == null || now - closed.start < DropCause.MIN_DROP_MS) return
+        if (closed == null || ClockAge.of(closed.start, now) < DropCause.MIN_DROP_MS) return
         val app = ctx.applicationContext
         Fundo.rodar("drop-cause") {
-            val ups = runCatching { br.paulo.tvlauncher.network.UnifiCliente.tempoLigado(app) }.getOrDefault(emptyList())
+            val ups = runCatching { br.paulo.tvlauncher.network.UnifiCliente.tempoLigado(app) }.logFailure("TvLauncher.Observer", "unifi").getOrDefault(emptyList())
             val r = DropCause.classify(closed, now, ups, System.currentTimeMillis()) ?: return@rodar
             val why = "${r.cause.name}: ${r.why}"
             ObserverStore.logShadow(app, "drop_cause", why)
@@ -500,131 +408,6 @@ object ObserverTv {
     }
 
     // ---------------------------------------------------------------- autoexame e contexto (ideias 38 e 6)
-
-    private const val SELF_CHECK_GAP_MS = 6 * 3_600_000L
-    @Volatile private var lastSelfCheck = 0L
-
-    /** Quanto tempo o processo principal está de pé (o que a Sofy pode cobrar de cada peça). */
-    private fun upSince(now: Long): Long = runCatching {
-        now - (SystemClock.elapsedRealtime() - android.os.Process.getStartElapsedRealtime())
-    }.getOrDefault(now)
-
-    private fun pulse(ctx: Context, now: Long): SofySelfCheck.Pulse {
-        val p = ctx.getSharedPreferences(ObserverStore.PREFS, Context.MODE_PRIVATE)
-        val log = ObserverCore.readLog(p.getString("log", null), now)
-        var night = 0L
-        for (i in 0 until log.length()) {
-            val o = log.getJSONObject(i)
-            if (o.optString("event") == "night" || o.optString("event") == "night_skipped") { night = maxOf(night, o.optLong("at")) }
-        }
-        return SofySelfCheck.Pulse(
-            now = now, upSince = upSince(now),
-            interactive = ctx.getSystemService(android.os.PowerManager::class.java)?.isInteractive == true,
-            lastReadingAt = ObserverStore.blackBox.snapshot().values.maxOfOrNull { it.at } ?: 0L,
-            appsEventsAt = p.getLong("apps_events_at", 0L),
-            startsTries = p.getInt("apps_starts_tries", 0), startsAt = p.getLong("apps_starts_at", 0L),
-            startsLastResult = p.getString("apps_starts_last", "").orEmpty(),
-            lastNightAt = night, lastEventAt = SofyBusTv.events(ctx).lastOrNull { it.source != SofyBus.Source.SOFY }?.at ?: 0L)
-    }
-
-    /**
-     * A Sofy se acusa (ideia 38): a cada [SELF_CHECK_GAP_MS], na batida da rede. Defeito NOVO (que não estava na
-     * conferência anterior) vai ao registro ("self_defect"), ao Diário e ao barramento; o que sumiu, "self_ok".
-     */
-    fun selfCheck(ctx: Context) {
-        val now = System.currentTimeMillis()
-        if (!selfCheckLocked(ctx, now)) return
-        val app = ctx.applicationContext
-        // Fora da trava do ObserverTv (revisor, 25/11/2026): estas vão à rede (até dezenas de segundos sem internet) e
-        // leem as fichas dos apps; com a trava presa, o juiz e o logShadow do funil de teclas ficavam esperando.
-        runCatching { SofyHouseTv.daily(app, now) }.onFailure { Log.w(TAG, "casa: $it") }   // ideias 27, 29 e 31
-        runCatching { SofyGuardTv.daily(app, now) }.onFailure { Log.w(TAG, "guarda: $it") }   // ideias 46 e 48
-        runCatching { SofyShareTv.daily(app, now) }.onFailure { Log.w(TAG, "lições entre TVs: $it") }   // ideia 40
-        runCatching { SofyCommunityTv.daily(app, now) }.onFailure { Log.w(TAG, "fichas comunitárias: $it") }   // ideia 41
-        runCatching { SofyFleetTv.daily(app, now) }.onFailure { Log.w(TAG, "rede de Sofys: $it") }   // B+, 27/11/2026
-        runCatching { SofyRecipesTv.daily(app, now) }.onFailure { Log.w(TAG, "receitas: $it") }   // rede de Sofys, passo 4 (sombra)
-        runCatching { SofyNormsTv.daily(app, now) }.onFailure { Log.w(TAG, "padrões da casa: $it") }   // plano D, passo 2
-        SofyLessonsTv.scanExits(app)   // lições da caça: travou sem foco, processo que não subiu, auxiliar morto por memória
-        SofyLessonsTv.scanBus(app)     // lições da caça: contador do PIN que volta para trás (#936)
-        SofyLessonsTv.scanStores(app)   // lições da caça: lista guardada que pulou itens ao ler (#974/#975)
-        FrameSpinWatch.medir(app)       // lição da caça: quadros pedidos sem desenhar, animação sem fim (#996)
-    }
-
-    /** A parte do autoexame que mexe no estado do ObserverTv. false = ainda não era hora. */
-    @Synchronized private fun selfCheckLocked(ctx: Context, now: Long): Boolean {
-        if (now - lastSelfCheck < SELF_CHECK_GAP_MS) return false
-        lastSelfCheck = now
-        val app = ctx.applicationContext
-        val p = app.getSharedPreferences(ObserverStore.PREFS, Context.MODE_PRIVATE)
-        val found = SofySelfCheck.check(pulse(app, now))
-        val before = p.getString("self_defects", "").orEmpty().split(',').filter { it.isNotEmpty() }.toSet()
-        val nowSet = found.map { it.defect.name }.toSet()
-        for (f in found) if (f.defect.name !in before) {
-            ObserverStore.logShadow(app, "self_defect", "${f.defect.name}: ${f.why}")
-            runCatching { Diario.anotar(app, "tv", "Sofy: defeito meu", f.why) }
-            SofyBusTv.emit(app, SofyBus.Source.SOFY, "self_defect", ok = false, detail = f.defect.name.lowercase())
-            Log.w(TAG, "autoexame: ${f.defect} ${f.why}")
-        }
-        for (d in before - nowSet) ObserverStore.logShadow(app, "self_ok", "$d: voltou a funcionar")
-        p.edit().putString("self_defects", nowSet.joinToString(",")).apply()
-        runCatching { versionGuard(app, p, now) }.onFailure { Log.w(TAG, "guarda da versão: $it") }
-        return true
-    }
-
-    /**
-     * Guarda de cada versão (ideia 5, [SofyVersionGuard]): na troca de versão congela os números da anterior (quedas no
-     * barramento, que guarda 7 dias); depois compara. Cada piora é contada uma vez por versão; a Ilha só ouve da HOME lenta.
-     */
-    private fun versionGuard(app: Context, p: android.content.SharedPreferences, now: Long) {
-        val v = br.paulo.tvlauncher.BuildConfig.VERSION_CODE.toLong()
-        val g = p.getString("version_guard", null)?.let { runCatching { JSONObject(it) }.getOrNull() } ?: JSONObject()
-        val ev = SofyBusTv.events(app)
-        fun stats(ver: Long, since: Long, to: Long, open: Pair<Int?, Int>): SofyVersionGuard.Stats {
-            val from = maxOf(since, to - SofyBus.KEEP_MS)
-            val (c, d) = SofyVersionGuard.count(ev, from, to)
-            return SofyVersionGuard.Stats(ver, (to - from) / 3_600_000.0, c, d, open.first, open.second)
-        }
-        val curV = g.optLong("v")
-        if (curV != v) {
-            if (curV != 0L) {
-                val s = stats(curV, g.optLong("since"), now, null to 0)
-                g.put("prev", JSONObject().put("v", s.version).put("hours", s.hours).put("crashes", s.crashes).put("drops", s.drops))
-            }
-            g.put("v", v).put("since", now).remove("told")
-            p.edit().putString("version_guard", g.toString()).apply()
-            return
-        }
-        val pv = g.optJSONObject("prev") ?: return
-        val home = runCatching { DesempenhoTv.aberturasPorVersao(app) }.getOrNull()
-        fun openOf(ver: Long): Pair<Int?, Int> = home?.firstOrNull { it.first == ver }?.second?.let { Desempenho.mediana(it) to it.size } ?: (null to 0)
-        val prev = SofyVersionGuard.Stats(pv.optLong("v"), pv.optDouble("hours", 0.0), pv.optInt("crashes"), pv.optInt("drops"), openOf(pv.optLong("v")).first, openOf(pv.optLong("v")).second)
-        val cur = stats(v, g.optLong("since"), now, openOf(v))
-        val told = g.optString("told").split(',').filter { it.isNotEmpty() }.toMutableSet()
-        for (w in SofyVersionGuard.compare(prev, cur)) {
-            if (!told.add(w.what.name)) continue
-            ObserverStore.logShadow(app, "version_worse", w.why)
-            runCatching { Diario.anotar(app, "tv", "Sofy: a versão nova piorou", w.why) }
-            SofyBusTv.emit(app, SofyBus.Source.SOFY, "version_worse", ok = false, detail = w.what.name.lowercase())
-            if (w.what == SofyVersionGuard.What.HOME_SLOWER) {
-                fun s(ms: Int?) = String.format(java.util.Locale.getDefault(), "%.1f", (ms ?: 0) / 1000.0)
-                ObserverStore.enqueueNote(app, ObserverCore.sofyNote(ObserverCore.Kind.VERSION_SLOWER, now, ObserverCore.Step.SUGGESTS, listOf(s(cur.homeOpenMs), s(prev.homeOpenMs))))
-            }
-        }
-        g.put("told", told.joinToString(","))
-        g.put("last", JSONObject().put("prev_v", prev.version).put("prev_open_ms", prev.homeOpenMs ?: JSONObject.NULL).put("cur_open_ms", cur.homeOpenMs ?: JSONObject.NULL)
-            .put("prev_crashes_day", if (prev.hours > 0) prev.crashes / (prev.hours / 24) else JSONObject.NULL)
-            .put("cur_crashes_day", if (cur.hours > 0) cur.crashes / (cur.hours / 24) else JSONObject.NULL).put("cur_hours", cur.hours))
-        p.edit().putString("version_guard", g.toString()).apply()
-    }
-
-    private fun selfCheckJson(ctx: Context): org.json.JSONObject {
-        val now = System.currentTimeMillis()
-        val pu = pulse(ctx.applicationContext, now)
-        val arr = org.json.JSONArray()
-        for (f in SofySelfCheck.check(pu)) arr.put(org.json.JSONObject().put("defect", f.defect.name).put("why", f.why))
-        return org.json.JSONObject().put("defects", arr).put("up_min", (now - pu.upSince) / 60_000)
-            .put("starts_tries", pu.startsTries).put("starts_last", pu.startsLastResult)
-    }
 
     /**
      * O contexto de um episódio de HOME lenta (ideia 6): há quanto tempo o processo está de pé (abriu a frio?), quanto
@@ -639,99 +422,11 @@ object ObserverTv {
             .put("native_heap_mb", android.os.Debug.getNativeHeapAllocatedSize() / 1_048_576)
             .put("recent_events", org.json.JSONArray(antes.takeLast(10).map { it.key }))
             .put("version", br.paulo.tvlauncher.BuildConfig.VERSION_CODE)
-            .put("aot", runCatching { aotState(ctx) }.getOrDefault("unknown"))
+            .put("aot", runCatching { aotState(ctx) }.logFailure("TvLauncher.Observer", "aot").getOrDefault("unknown"))
             // #714 (30/11/2026): como foi a rodada de 600 quadros e o que esteve na tela antes (mundos e telas, com ms).
             .put("round", DesempenhoTv.ultimaRodada)
             .put("trail", ScreenTrail.texto())
     }
 
-    // ---------------------------------------------------------------- adb e MCP
-
-    /**
-     * O mesmo retrato do [report], em JSON, para a ferramenta MCP `observer`: sinais (valor, unidade, idade), o que o
-     * juiz vê agora (limites fixos + linha de base), o normal desta hora de cada sinal ("normal", quando já aprendido), recados na fila e as [logMax] linhas mais novas do registro. Só leitura.
-     */
-    fun reportJson(ctx: Context, logMax: Int = 30): org.json.JSONObject {
-        val agora = System.currentTimeMillis()
-        val snap = ObserverStore.blackBox.snapshot()
-        val sinais = org.json.JSONObject()
-        val (hw, hd) = ObserverStore.hours(agora)
-        val b = runCatching { ObserverStore.baseline(ctx.getSharedPreferences(ObserverStore.PREFS, Context.MODE_PRIVATE)) }.getOrNull()
-        for ((s, r) in snap.entries.sortedBy { it.key.ordinal })
-            sinais.put(s.name, org.json.JSONObject().put("value", r.value).put("unit", s.unit)
-                .put("age_s", (agora - r.at) / 1000).put("in_black_box", ObserverStore.blackBox.series(s).size)
-                .apply { b?.expected(s, hw, hd)?.let { c -> put("normal", Math.round(c.mean)).put("normal_samples", c.n) } })
-        val agoraJson = org.json.JSONArray()
-        for (f in ObserverCore.judge(snap, agora, b, hw, hd))
-            agoraJson.put(org.json.JSONObject().put("kind", f.kind.name).put("severity", f.severity.name).put("why", f.why))
-        val log = ObserverCore.readLog(ctx.getSharedPreferences(ObserverStore.PREFS, Context.MODE_PRIVATE).getString("log", null), agora)
-        val logNovo = org.json.JSONArray()
-        for (i in 0 until minOf(logMax, log.length())) logNovo.put(log.get(i))
-        return org.json.JSONObject()
-            .put("phase", 3).put("acts", true).put("running", app != null)
-            .put("quiet_start_hour", runCatching { ObserverStore.quietStart(ctx) }.getOrDefault(ObserverHabit.DEFAULT_HOUR))
-            .put("signals", sinais).put("now", agoraJson)
-            .put("notes", ObserverCore.toJson(ObserverStore.notes(ctx)))
-            .put("morning", runCatching { morning(ctx).toJson() }.getOrNull() ?: org.json.JSONObject.NULL)
-            .put("packages", runCatching { packages(ctx).toJson() }.getOrNull() ?: org.json.JSONObject.NULL)
-            .put("trials", runCatching { org.json.JSONArray(ObserverTrial.toJson(ObserverTrial.fromJson(ctx.getSharedPreferences(ObserverStore.PREFS, Context.MODE_PRIVATE).getString("trials", null)))) }.getOrNull() ?: org.json.JSONArray())
-            .put("checks", runCatching { org.json.JSONObject().apply { checks(ctx).forEach { (c, v) -> put(c.name, v) } } }.getOrNull() ?: org.json.JSONObject.NULL)
-            .put("on_demand", runCatching { org.json.JSONArray(OnDemand.toJson(OnDemandTv.entries(ctx))) }.getOrNull() ?: org.json.JSONArray())
-            .put("google_home_trim", runCatching { GoogleHomeTrimTv.json(ctx) }.getOrNull() ?: org.json.JSONObject.NULL)
-            .put("apps", runCatching { AppProfileTv.report(ctx) }.getOrNull() ?: org.json.JSONObject.NULL)
-            .put("self_check", runCatching { selfCheckJson(ctx) }.getOrNull() ?: org.json.JSONObject.NULL)
-            .put("house_norms", runCatching { SofyNormsTv.json(ctx) }.getOrNull() ?: org.json.JSONObject.NULL)
-            .put("ai_rules", runCatching { SofyRulesTv.json(ctx) }.getOrNull() ?: org.json.JSONObject.NULL)
-            .put("learning", runCatching { SofyLearnTv.json(ctx) }.getOrNull() ?: org.json.JSONObject.NULL)
-            .put("habits", runCatching { SofyHabitsTv.json(ctx) }.getOrNull() ?: org.json.JSONObject.NULL)
-            .put("today", runCatching { SofyAnswersTv.todayJson(ctx) }.getOrNull() ?: org.json.JSONArray())
-            .put("repair", runCatching { SofyRepairTv.reportJson(ctx) }.getOrNull() ?: org.json.JSONObject())
-            .put("lessons", runCatching { SofyLessonsTv.json(ctx) }.getOrNull() ?: org.json.JSONObject())
-            .put("version_guard", runCatching { JSONObject(ctx.getSharedPreferences(ObserverStore.PREFS, Context.MODE_PRIVATE).getString("version_guard", null)!!) }.getOrNull() ?: org.json.JSONObject.NULL)
-            .put("events", runCatching { SofyBusTv.json(ctx) }.getOrNull() ?: org.json.JSONObject.NULL)
-            .put("last_drop", runCatching { org.json.JSONObject(ctx.getSharedPreferences(ObserverStore.PREFS, Context.MODE_PRIVATE).getString("last_drop", null)!!) }.getOrNull() ?: org.json.JSONObject.NULL)
-            .put("controllers", runCatching { ControllerBatteryTv.json() }.getOrNull() ?: org.json.JSONArray())
-            .put("night_plan", runCatching { org.json.JSONArray(SofyNight.plan(ObserverStore.quietStart(ctx), br.paulo.tvlauncher.backup.BackupNoturno.horarioEscolhido(ctx)).map {
-                org.json.JSONObject().put("task", it.task.name).put("at", TimeText.minuteOfDay24(it.minuteOfDay)).put("learned", it.learned) }) }.getOrNull() ?: org.json.JSONArray())
-            .put("log_total", log.length()).put("log", logNovo)
-    }
-
-    fun report(ctx: Context): String = buildString {
-        val agora = System.currentTimeMillis()
-        appendLine("Observer (fase 3: observa, aprende, registra e desfaz congelamento que quebrou algo). ativa=${app != null}")
-        val hab = ObserverStore.habit(ctx)
-        appendLine("madrugada começa às ${hab.quietStart()}h; uso por hora (0-23): " +
-            (0 until 24).joinToString(" ") { h -> hab.hour(h)?.let { "${Math.round(it.use * 100)}%" } ?: "-" })
-        appendLine("sinais (último valor, idade):")
-        val snap = ObserverStore.blackBox.snapshot()
-        if (snap.isEmpty()) appendLine("  nenhum ainda (o primeiro chega com a amostra de rede, até 5 min)")
-        for ((s, r) in snap.entries.sortedBy { it.key.ordinal })
-            appendLine("  ${s.name} = ${r.value} ${s.unit} (${(agora - r.at) / 1000} s, ${ObserverStore.blackBox.series(s).size} na caixa-preta)")
-        val (hw, hd) = ObserverStore.hours(agora)
-        val f = ObserverCore.judge(snap, agora, ObserverStore.base, hw, hd)
-        appendLine("agora: " + if (f.isEmpty()) "tudo normal" else f.joinToString("; ") { "${it.kind} [${it.severity}] ${it.why}" })
-        val m = morning(ctx)
-        appendLine("manhã: " + if (m.night == null) "sem sonda nas últimas 20 h" else
-            "noite de ${java.text.SimpleDateFormat("dd/MM HH:mm", java.util.Locale.ROOT).format(m.night!!.at)} contra ${m.compared} anteriores; " +
-            m.items.joinToString("; ") { "${it.signal.name} ${it.tonight} (normal ${it.usual}) ${it.change}" } +
-            "; achados 24 h: ${m.events24h.ifEmpty { null } ?: "nenhum"}")
-        runCatching { packages(ctx) }.getOrNull()?.let { inv ->
-            appendLine("pacotes${if (inv.complete) "" else " (só os visíveis: versão sem QUERY_ALL_PACKAGES)"}: ${inv.total} (${inv.system} de sistema, ${inv.frozen.size} congelados); por risco ${inv.byRisk}; " +
-                "sem ficha ${inv.unknown.size}" + inv.unknown.take(20).joinToString("") { "\n  ? ${it.name}${if (it.system) " (sistema)" else ""}" })
-        }
-        val provas = ObserverTrial.fromJson(ctx.getSharedPreferences(ObserverStore.PREFS, Context.MODE_PRIVATE).getString("trials", null))
-        appendLine("provas: " + if (provas.isEmpty()) "nenhuma" else provas.joinToString("; ") { "${it.pkg} há ${(agora - it.at) / 60_000} min" })
-        appendLine("conferências: " + runCatching { checks(ctx).entries.joinToString(" ") { "${it.key.name}=${it.value}" } }.getOrDefault("?"))
-        appendLine(runCatching { OnDemandTv.report(ctx) }.getOrDefault("sob demanda: ?"))
-        appendLine(runCatching { GoogleHomeTrimTv.report(ctx) }.getOrDefault("launcher do Google: ?"))
-        val n = ObserverStore.notes(ctx)
-        appendLine("recados na fila: ${n.size}" + n.joinToString("") { "\n  ${it.kind} ${it.severity}${if (it.seen) " (visto)" else ""}" })
-        val log = ObserverCore.readLog(ctx.getSharedPreferences(ObserverStore.PREFS, Context.MODE_PRIVATE).getString("log", null), agora)
-        appendLine("registro (${log.length()} linhas, as 10 mais novas):")
-        for (i in 0 until minOf(10, log.length())) {
-            val o = log.getJSONObject(i)
-            appendLine("  ${java.text.SimpleDateFormat("dd/MM HH:mm", java.util.Locale.ROOT).format(o.getLong("at"))} " +
-                "${o.optString("event")} ${o.optString("kind")}: ${o.optString("why")}")
-        }
-    }
+    // reportJson() e report() (adb e MCP): ObserverReport.kt (Refatoração G, fase 5).
 }

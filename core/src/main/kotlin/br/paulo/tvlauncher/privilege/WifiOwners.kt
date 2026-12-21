@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.privilege
 
+import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.TvShell
@@ -75,8 +76,8 @@ object WifiOwners {
      */
     @Synchronized fun donos(ctx: Context): Set<String>? {
         val agora = System.currentTimeMillis()
-        lido?.let { (quando, d) -> if (agora - quando < CACHE_MS) return d }
-        if (agora - falhouEm < ESPERA_FALHA_MS) return conhecidos(ctx)
+        lido?.let { (quando, d) -> if (ClockAge.of(quando, agora) < CACHE_MS) return d }
+        if (ClockAge.of(falhouEm, agora) < ESPERA_FALHA_MS) return conhecidos(ctx)
         val antigos = conhecidos(ctx)
         val novo = leitura(TvShell.run(ctx, COMANDO), antigos)
         if (novo == null) { falhouEm = agora; return antigos }

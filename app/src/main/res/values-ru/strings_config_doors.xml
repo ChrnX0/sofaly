@@ -12,4 +12,6 @@
     <string name="cfg3_porta_4_det">Дом, телефон и панель</string>
     <string name="cfg3_porta_5_det">Обновления, копия, помощь</string>
     <string name="cfg4_fila_portas">Настройки</string>
+    <string name="cfg5_grupo_dia">Повседневное</string>
+    <string name="cfg5_grupo_sistema">Система и дополнительно</string>
 </resources>

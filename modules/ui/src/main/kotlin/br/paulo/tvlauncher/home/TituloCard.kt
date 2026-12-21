@@ -8,9 +8,9 @@ import android.widget.TextView
 /**
  * Título do card do catálogo (Filmes/Séries). O TextView quebra no meio da palavra quando uma palavra sozinha não
  * cabe na largura do card ("Desaparecid / a"). Aqui, antes de medir, a fonte desce de 0,5 em 0,5 sp até a palavra
- * mais larga caber, com piso em [minimoSp]; abaixo disso aceita a quebra (título absurdo de longo).
+ * mais larga caber, com piso em [minimoSp] (14 sp, a régua de letra do projeto; era 9 e a letra a 130% saía com 13 sp); abaixo disso aceita a quebra (título absurdo de longo).
  */
-class TituloCard(ctx: Context, private val tamanhoSp: Float, private val minimoSp: Float = 9f) : TextView(ctx) {
+class TituloCard(ctx: Context, private val tamanhoSp: Float, private val minimoSp: Float = 14f) : TextView(ctx) {
 
     private val medidor = Paint()
 

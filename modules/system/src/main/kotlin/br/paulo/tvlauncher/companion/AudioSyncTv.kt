@@ -12,6 +12,7 @@ import android.os.Handler
 import android.os.Looper
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.listen.SomNoFoneRegras
+import br.paulo.tvlauncher.optText
 import org.json.JSONObject
 import kotlin.math.PI
 import kotlin.math.sin
@@ -122,7 +123,7 @@ object AudioSyncTv {
     /** O atraso medido para [route] nesta TV (ms), ou null se nunca medido. */
     fun forRoute(ctx: Context, route: String = route(ctx)): Int? {
         val o = audio(ctx).optJSONObject(route) ?: return null
-        return o.optInt("delay", -1).takeIf { it.toDouble() in AudioSyncMath.RANGE_MS && o.optString("verdict") == "GOOD" }
+        return o.optInt("delay", -1).takeIf { it.toDouble() in AudioSyncMath.RANGE_MS && o.optText("verdict") == "GOOD" }
     }
 
     /** O atraso que o Som no fone usa agora: o medido nesta saída, ou o chute padrão. */

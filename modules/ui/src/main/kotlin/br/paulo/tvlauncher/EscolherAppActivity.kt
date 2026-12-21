@@ -5,7 +5,6 @@ import br.paulo.tvlauncher.resources.R
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
-import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -21,7 +20,7 @@ import br.paulo.tvlauncher.input.BotoesControle
 class EscolherAppActivity : Activity() {
     companion object { const val EXTRA_TECLA = "tecla" }
 
-    private fun dp(v: Int) = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v.toFloat(), resources.displayMetrics).toInt()
+    private fun dp(v: Int) = Estilo.dp(this, v)
 
     override fun onCreate(estado: Bundle?) {
         super.onCreate(estado)
@@ -51,6 +50,7 @@ class EscolherAppActivity : Activity() {
                     LinearLayout.LayoutParams(dp(40), dp(40)).apply { marginEnd = dp(16) })
                 addView(nome)
                 Estilo.focoLinha(this, nome to Estilo.Papel.CORPO)
+                Estilo.comoBotao(this)
                 setOnClickListener {
                     BotoesControle.salvar(this@EscolherAppActivity, botao, pacote)
                     BotoesControle.abrirApp(this@EscolherAppActivity, pacote)
@@ -68,7 +68,8 @@ class EscolherAppActivity : Activity() {
             background = Estilo.fundo(context, 0xF2121212.toInt(), Estilo.RAIO, Estilo.VIDRO_BORDA)
             addView(Estilo.texto(this@EscolherAppActivity, Estilo.Papel.TITULO, getString(R.string.esc_botao, botao.nome)),
                 LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(12) })
-            addView(ScrollView(this@EscolherAppActivity).apply { clipChildren = false; isVerticalScrollBarEnabled = false; addView(lista) })
+            // foco nas linhas, não na rolagem sem destaque (rodada de D-pad, 09/12/2026: abria com o foco na ScrollView)
+            addView(ScrollView(this@EscolherAppActivity).apply { clipChildren = false; isVerticalScrollBarEnabled = false; isFocusable = false; addView(lista) })
         }
 
         setContentView(LinearLayout(this).apply {

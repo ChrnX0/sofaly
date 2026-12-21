@@ -48,6 +48,28 @@ object LegendaExterna {
     fun nomeLegivel(nome: String): String =
         nome.replace(Regex("[._]+"), " ").replace(Regex("(?<=[A-Za-z]\\d) (?=\\d(?!\\d))"), ".").replace(Regex("\\s+"), " ").trim()
 
+    private val RESOLUCAO = Regex("(?i)\\b(2160p|4k|1080p|720p|576p|480p)\\b")
+    private val ORIGEM = Regex("(?i)\\b(blu-?ray|bdrip|brrip|web-?dl|webrip|web|hdtv|dvdrip|hdrip|remux)\\b")
+
+    /**
+     * O que a pessoa precisa para escolher: resolução e origem ("1080p · WEB-DL"). O nome cru do lançamento trazia codec,
+     * áudio e o nome do grupo (às vezes um palavrão, auditoria de 24/11/2026). Sem nenhuma das duas marcas, fica o nome
+     * legível sem o grupo do fim, cortado em 40 letras.
+     */
+    fun versaoCurta(nome: String): String {
+        val n = nomeLegivel(nome)
+        val res = RESOLUCAO.find(n)?.value?.lowercase()?.let { if (it == "4k") "4K" else it }
+        val origem = ORIGEM.find(n)?.value?.lowercase()?.let {
+            when (it.replace("-", "")) {
+                "bluray", "bdrip", "brrip" -> "Blu-ray"; "webdl" -> "WEB-DL"; "webrip" -> "WEBRip"; "web" -> "WEB"
+                "hdtv" -> "HDTV"; "dvdrip" -> "DVD"; "hdrip" -> "HDRip"; else -> "Remux"
+            }
+        }
+        val partes = listOfNotNull(res, origem)
+        if (partes.isNotEmpty()) return partes.joinToString(" · ")
+        return n.replace(Regex("-[A-Za-z0-9]+$"), "").trim().take(40)
+    }
+
     /** "pt-BR" -> "Português (Brasil)", no idioma da TV. Código desconhecido fica como veio, em maiúsculas. */
     fun nomeIdioma(codigo: String, tv: java.util.Locale = java.util.Locale.getDefault()): String {
         val l = java.util.Locale.forLanguageTag(codigo.replace('_', '-'))
@@ -121,9 +143,12 @@ object LegendaExterna {
 
     /** Redirecionamento que pode ser seguido: só https e só para o próprio OpenSubtitles (a chave vai no cabeçalho). */
     fun redirecionamentoSeguro(local: String?): String? {
-        val u = local?.trim()?.takeIf { it.isNotEmpty() } ?: return null
+        val u = local?.trim()?.takeIf { it.isNotEmpty() && !it.startsWith("//") } ?: return null
+        if (u.any { it.isWhitespace() || it.code < 0x20 || it.code == 0x7f || it == '\\' }) return null
         val absoluto = if (u.startsWith("/")) "https://api.opensubtitles.com$u" else u
-        val host = Regex("""^https://([^/:?#]+)""").find(absoluto)?.groupValues?.get(1)?.lowercase() ?: return null
+        val parsed = runCatching { java.net.URI(absoluto) }.getOrNull() ?: return null
+        if (!"https".equals(parsed.scheme, ignoreCase = true) || parsed.rawUserInfo != null) return null
+        val host = parsed.host?.lowercase() ?: return null
         return absoluto.takeIf { host == "opensubtitles.com" || host.endsWith(".opensubtitles.com") }
     }
 

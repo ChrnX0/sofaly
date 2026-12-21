@@ -11,6 +11,7 @@
 // limite global só para as chamadas à WeatherAPI (bindings de Rate Limiting no wrangler.toml; sem eles, sem limite).
 // Estourou: 429, e a TV fica 15 min no MET Norway.
 // Atribuição pedida no plano Free: a TV mostra "Powered by WeatherAPI.com" na tela de Previsão.
+import { homeNet } from './community.js';
 
 export const WA_BASE = 'https://api.weatherapi.com/v1/forecast.json';
 export const GRID = 0.1;
@@ -44,7 +45,7 @@ export function shape(data) {
 export async function handleWeather(url, env, { fetchFn = fetch, cache = globalThis.caches?.default, ip = '', take = async () => true } = {}) {
   const key = env.WEATHERAPI_KEY;
   if (!key) return reply({ error: 'weather not configured' }, 503, 0);
-  if (!(await allowed(env.WEATHER_IP_LIMITER, `ip:${ip}`, true))) return reply({ error: 'rate limited' }, 429, 0);
+  if (!(await allowed(env.WEATHER_IP_LIMITER, `ip:${homeNet(ip)}`, true))) return reply({ error: 'rate limited' }, 429, 0);
   const lat = snap(url.searchParams.get('lat'), 90);
   const lon = snap(url.searchParams.get('lon'), 180);
   if (lat === null || lon === null) return reply({ error: 'bad request' }, 400, 0);

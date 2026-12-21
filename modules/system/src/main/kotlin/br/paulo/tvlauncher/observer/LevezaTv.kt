@@ -52,6 +52,8 @@ object LevezaTv {
             .put("processos", processos(ctx, am))
             // Imagens vivas por origem (etapa de imagens da G): quanto do heap nativo é bitmap, e de quem.
             .put("imagens", runCatching { br.paulo.tvlauncher.image.ImageLedger.json() }.getOrNull() ?: JSONObject.NULL)
+            // De qual arquivo vem a memória de código (04/12/2026): dex, vdex, odex, .so e apk do smaps deste processo.
+            .put("codigo", runCatching { File("/proc/self/smaps").bufferedReader().useLines { CodeMaps.json(CodeMaps.parse(it)) } }.getOrNull() ?: JSONObject.NULL)
     }
 
     /** As partes do resumo do Android ("summary.java-heap" etc., em KB) que a régua guarda, com nome curto em MB. */

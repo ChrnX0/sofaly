@@ -12,5 +12,5 @@
     <string name="rede_erro_nfs_porta">เซิร์ฟเวอร์ NFS ปฏิเสธทีวี บน NAS ให้อนุญาตการเชื่อมต่อจากพอร์ตที่ไม่มีสิทธิ์พิเศษ (Linux: ตัวเลือก \"insecure\" ใน /etc/exports)</string>
     <string name="rede_erro_nfs_ip">เซิร์ฟเวอร์ NFS ไม่อนุญาตทีวีนี้ บน NAS ให้เพิ่ม IP ของทีวี (หรือเครือข่ายในบ้าน) ในกฎ NFS ของโฟลเดอร์นี้</string>
     <string name="rede_erro_chave_mudou">คีย์ของเซิร์ฟเวอร์นี้เปลี่ยนไปตั้งแต่ที่เพิ่มไว้ ถ้าคุณติดตั้งเซิร์ฟเวอร์ใหม่ ให้นำออกที่นี่แล้วเพิ่มอีกครั้ง ถ้าไม่ใช่ อาจมีคนแอบอ้างเป็นเซิร์ฟเวอร์นี้</string>
-    <string name="rede_erro_usb_acesso">ทีวีไม่ได้ให้ Launcher เข้าถึงไดรฟ์ USB ลองอีกครั้งในอีกสักครู่</string>
+    <string name="rede_erro_usb_acesso">ทีวีไม่ได้ให้ Sofaly เข้าถึงไดรฟ์ USB ลองอีกครั้งในอีกสักครู่</string>
 </resources>

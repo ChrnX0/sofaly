@@ -16,6 +16,14 @@
     <string name="cruz_jogo">ゲーム</string>
     <string name="cruz_icones">ホーム画面のアイコン</string>
     <string name="cruz_icones_det">カテゴリと項目のアイコンの絵柄</string>
+    <string name="cruz_cores">アイコンの色</string>
+    <string name="cruz_cores_det">ワールドごとの色、またはすべて同じ色</string>
+    <string name="cruz_cores_sofaly">Sofalyの色</string>
+    <string name="cruz_cor_ambar">アンバー</string>
+    <string name="cruz_cor_turquesa">ターコイズ</string>
+    <string name="cruz_cor_violeta">バイオレット</string>
+    <string name="cruz_cor_verde">グリーン</string>
+    <string name="cruz_cor_gelo">アイス</string>
     <string name="cruz_objeto">オブジェクト</string>
     <string name="cruz_simbolo">シンボル</string>
     <string name="cruz_duotom">ツートン</string>
@@ -31,7 +39,6 @@
     <string name="cruz_soltar">固定を解除</string>
     <string name="cruz_tocando">再生中: %1$s</string>
     <string name="cruz_precisa_internet">インターネットが必要です</string>
-    <string name="cruz_ambiente">スクリーンセーバー</string>
     <string name="cruz_paralaxe">アートの動き</string>
     <string name="cruz_paralaxe_det">移動するとアートが少しスライドします</string>
     <string name="cruz_paralaxe_so_tema">背景が「%1$s」のときだけ</string>
@@ -87,4 +94,11 @@
     <string name="cruz_icone_seguir">セットに合わせる（%1$s）</string>
     <string name="cruz_icone_de">アイコン：%1$s</string>
     <string name="strip_selo_ao_vivo">ライブ</string>
+    <string name="cruz_paraver">あとで見る</string>
+    <string name="cruz_paraver_n">%1$d 件</string>
+    <string name="cruz_paraver_cfg">「あとで見る」カード</string>
+    <string name="cruz_paraver_cfg_det">「見る」に、最後に保存した作品を表示します</string>
+    <string name="cruz_outros_cfg">他のアプリから再開</string>
+    <string name="cruz_outros_cfg_det">「見る」に、他のアプリで途中まで見た作品を表示します</string>
+    <string name="ra_zapear">局: %1$s</string>
 </resources>

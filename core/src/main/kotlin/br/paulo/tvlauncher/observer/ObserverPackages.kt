@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.optText
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -42,7 +43,7 @@ object ObserverPackages {
         val porRisco = sortedMapOf<String, Int>()
         val desconhecidos = ArrayList<Pkg>()
         for (p in installed) {
-            val r = fichas.optJSONObject(p.name)?.optString("r")?.takeIf { it.isNotEmpty() }
+            val r = fichas.optJSONObject(p.name)?.optText("r")?.takeIf { it.isNotEmpty() }
             if (r == null) desconhecidos += p else porRisco[r] = (porRisco[r] ?: 0) + 1
         }
         return Inventory(

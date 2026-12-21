@@ -12,9 +12,34 @@ enum class DestinoPainel(val aba: String, val cartao: String = "") {
     CENAS("casa", "cartaoCenas"),
     TIME("casa", "cartaoTime"),
     MURAL("energia", "cartaoMural"),
+    ANIVERSARIOS("familia", "cartaoAniversarios"),   // 21/12/2026: a TV edita as mesmas listas (ConfigOnTvLists.kt)
+    CARTOES_HOME("familia", "cartaoCartoesHome"),
     CUIDAR("familia", "cartaoCuidar"),   // Cuidar de longe (15/11/2026): lembretes e quem recebe
+    CASAS("familia", "cartaoCasas"),   // Outras casas (14/12/2026): código, ligar, lista e remover
     FOTOS("energia", "cartaoFotosDoProtetorDeTela"),
-    ROTEADOR("avancado", "cartaoRoteadorUniFi");
+    ROTEADOR("avancado", "cartaoRoteadorUniFi"),
+    // Vieses fase 2, proposta Forte (11/12/2026): telas de muitas escolhas viram "Ajustar no celular" (QR até o cartão).
+    BACKUP("sistema", "cartaoBackupNoturnoCifrado"),
+    PLUGINS("telainicial", "cartaoPlugins"),
+    ADDONS("tvfilmes", "cartaoAddons"),
+    SERVICOS("tvfilmes", "cartaoServicos"),
+    SOFY_MEMORY("sofy", "cartaoMemoriaSofy"),   // O que a Sofy sabe (14/12/2026): as 5 memórias, Esquecer e Esquecer tudo
+    AJUDAR_CASAS("sistema", "cartaoObservador"),
+    // 14/12/2026 (Paulo): o painel faz estas telas por inteiro, mas a TV também (o celular é só facilitador).
+    FAMILIA_CONECTADA("familia", "cartaoFamiliaConectada"),
+    STORAGE("sistema", "cartaoStorage"),
+    // As listas de apps (ocultos, visita, hóspede) vão ao cartão;
+    // o modo se escolhe nos chips do cartão (o QR leva só aba.cartão).
+    APPS_ESCOLHA("apps", "cartaoAppsEscolha"),
+    AGENDA_FAMILIA("familia", "cartaoAgendaFamilia"),
+    ROTINAS("casa", "cartaoRotinas"),
+    // As 4 telas parciais (14/12/2026): o painel faz a função inteira, então saem da TV como as de cima.
+    DNS("avancado", "cartaoDns"),
+    ADGUARD("avancado", "cartaoAdGuard"),   // 21/12/2026: a mesma conta, também configurada na TV (AdGuardOnTv.kt)
+    // Vai direto à lista (um <details>, que o painel abre ao chegar); o "Ver mais" cobre categorias de mais de 300 canais.
+    BLOQUEIO_CANAIS("familia", "detBloqueio"),
+    // Automações = rotinas, botões do controle, eventos e "só se": os cartões ficam juntos na aba Casa, a partir das Rotinas.
+    AUTOMACOES("casa", "cartaoRotinas");
 
     /** O pedaço `ir=` do endereço: "extras.cartaoCasa" ou só "fotos". */
     val ir: String get() = if (cartao.isEmpty()) aba else "$aba.$cartao"

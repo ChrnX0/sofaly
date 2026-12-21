@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.listen
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.settings.Planos
 import br.paulo.tvlauncher.settings.PlanosTv
 import android.app.Activity
@@ -99,7 +100,7 @@ object SomNoFone {
     fun parar() {
         val s = servidor ?: return
         servidor = null; token = null
-        try { s.close() } catch (_: Exception) {}
+        try { s.close() } catch (_: Exception) {}   // limpeza: se já estava fechado/solto, não muda nada
         ouvintes.forEach { it.fila.clear(); it.fila.offer(ByteArray(0)) }   // pedaço vazio = fim (a thread do celular sai)
         ouvintes.clear()
         aoMudar?.invoke()
@@ -123,7 +124,7 @@ object SomNoFone {
         for (o in ouvintes) {
             while (!o.fila.offerLast(p)) o.fila.pollFirst()
             val desde = o.escrevendoDesde
-            if (desde > 0 && agora - desde > ESCRITA_PRESA_MS && !o.fechando) {
+            if (desde > 0 && ClockAge.of(desde, agora) > ESCRITA_PRESA_MS && !o.fechando) {
                 o.fechando = true
                 val c = o.conexao
                 Fundo.rodar("Fone-fechar") { runCatching { c?.close() } }   // o write() preso lança e a TV volta a ter som
@@ -136,7 +137,7 @@ object SomNoFone {
     private fun aceitar(s: ServerSocket) {
         while (!s.isClosed) {
             val c = try { s.accept() } catch (_: Exception) { break }
-            if (conexoes >= SomNoFoneRegras.MAX_CELULARES * 3) { try { c.close() } catch (_: Exception) {}; continue }
+            if (conexoes >= SomNoFoneRegras.MAX_CELULARES * 3) { try { c.close() } catch (_: Exception) {}; continue }   // limpeza: se já estava fechado/solto, não muda nada
             Thread({ atender(c) }, "fone-conexao").apply { isDaemon = true }.start()
         }
     }
@@ -170,7 +171,7 @@ object SomNoFone {
         } catch (_: Exception) {
         } finally {
             synchronized(this) { conexoes-- }
-            try { c.close() } catch (_: Exception) {}
+            try { c.close() } catch (_: Exception) {}   // limpeza: se já estava fechado/solto, não muda nada
         }
     }
 
@@ -243,8 +244,8 @@ object SomNoFone {
         val url = ligar(a) ?: run {
             android.widget.Toast.makeText(a, a.getString(R.string.fone_sem_rede), android.widget.Toast.LENGTH_LONG).show(); return
         }
-        val d = Dialog(a)
-        fun dp(v: Int) = (v * a.resources.displayMetrics.density).toInt()
+        val d = br.paulo.tvlauncher.JanelaTv(a)
+        fun dp(v: Int) = Estilo.dp(a, v)
         val ouvindoTxt = TextView(a).apply { textSize = 20f; setTextColor(Estilo.TEXTO_2); gravity = Gravity.CENTER }
         fun atualizar() { ouvindoTxt.text = a.getString(R.string.fone_ouvindo, ouvindo, SomNoFoneRegras.MAX_CELULARES) }
         val col = LinearLayout(a).apply {
@@ -254,7 +255,8 @@ object SomNoFone {
             addView(TextView(a).apply { text = a.getString(R.string.fone_titulo); textSize = 30f; setTextColor(Estilo.TEXTO); typeface = Fontes.nunito(700); gravity = Gravity.CENTER })
             addView(TextView(a).apply { text = a.getString(R.string.fone_texto, SomNoFoneRegras.MAX_CELULARES); textSize = 20f; setTextColor(Estilo.TEXTO_2); gravity = Gravity.CENTER },
                 LinearLayout.LayoutParams(dp(560), -2).apply { topMargin = dp(12) })
-            addView(ImageView(a).apply { setImageBitmap(QrCodigo.bitmap(url, 480)) }, LinearLayout.LayoutParams(dp(220), dp(220)).apply { topMargin = dp(20) })
+            addView(ImageView(a).apply { setImageBitmap(QrCodigo.bitmap(url, 480)); importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO },   // QR é para a câmera; o endereço em texto vem logo abaixo
+                LinearLayout.LayoutParams(dp(220), dp(220)).apply { topMargin = dp(20) })
             addView(TextView(a).apply { text = url.substringBefore("/fone/") + "/fone/…"; textSize = 18f; setTextColor(Estilo.TEXTO_2); gravity = Gravity.CENTER },
                 LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(10) })
             addView(ouvindoTxt, LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(10) })

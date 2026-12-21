@@ -1,9 +1,11 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.StoredFile
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.Avisos
 import br.paulo.tvlauncher.Http
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.backup.DriveBackup
 import br.paulo.tvlauncher.backup.DriveRegras
@@ -71,7 +73,7 @@ object CloudCopyRules {
         val a = runCatching { JSONArray(s ?: return emptyList()) }.getOrNull() ?: return emptyList()
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            Copia(o.optString("d"), o.optString("a"), o.optString("n"), o.optBoolean("x"), o.optInt("t"))
+            Copia(o.optText("d"), o.optText("a"), o.optText("n"), o.optBoolean("x"), o.optInt("t"))
                 .takeIf { it.destino.isNotEmpty() && it.alvo.isNotEmpty() && nomeValido(it.arquivo) }
         }
     }
@@ -128,6 +130,7 @@ object RecordingCloudCopy {
         CloudCopyRules.deJson(arquivoFila(ctx).takeIf { it.exists() }?.readText())
     }
     private fun salvar(ctx: Context, l: List<CloudCopyRules.Copia>) = synchronized(this) {
+        if (!StoredFile.mayReplace(arquivoFila(ctx))) return@synchronized
         if (l.isEmpty()) arquivoFila(ctx).delete() else PlayerCarga.gravarAtomico(arquivoFila(ctx), CloudCopyRules.paraJson(l))
     }
 

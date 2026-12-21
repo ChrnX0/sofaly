@@ -17,7 +17,7 @@
     <string name="wp_sem_cert">Nie udało się odczytać podpisu tej wtyczki.</string>
     <string name="wp_nenhum_fundo">Brak wtyczki tła. Poniżej zobaczysz, skąd ją wziąć.</string>
     <string name="wp_nenhum_icone">Brak pakietu ikon. Poniżej zobaczysz, skąd go wziąć.</string>
-    <string name="wp_icones_det">Pozostaje zamrożony: launcher trzyma kopię używanych ikon.</string>
+    <string name="wp_icones_det">Pozostaje zamrożony: Sofaly trzyma kopię używanych ikon.</string>
     <string name="wp_usar_icones">Użyj</string>
     <string name="wp_instalado">Zainstalowano</string>
     <string name="wp_instalar">Zainstaluj</string>

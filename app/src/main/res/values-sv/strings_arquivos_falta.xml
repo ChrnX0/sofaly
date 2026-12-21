@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso (TvNotice e painel web) de que falta o acesso a todos os arquivos na Play; ver PainelArquivos.avisarFalta. -->
+<resources>
+    <string name="arq_falta">Sofaly har ännu inte åtkomst till alla filer. Öppna Inställningar › USB-minne och lagring på tv:n och tillåt det.</string>
+</resources>

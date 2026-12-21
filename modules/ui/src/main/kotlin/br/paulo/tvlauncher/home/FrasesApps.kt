@@ -1,12 +1,13 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.optText
 import org.json.JSONObject
 
 /**
  * A frase do destaque de um app na HOME (ideia 13, 14/11/2026: "frase do destaque para todos os apps").
  *
  * Ordem de escolha:
- *  1. a frase escrita à mão (MainActivity.DESCRICAO_APPS, já no idioma da TV);
+ *  1. a frase escrita à mão (HomeConstants.DESCRICAO_APPS, já no idioma da TV);
  *  2. a ficha do app em `assets/fichas-apps.json` (a mesma tabela do painel, PainelFicha.kt). A tabela é em português
  *     ("d"); o inglês é opcional ("en"). TV em inglês sem "en": pula a ficha (nunca mostra português para ela);
  *  3. a categoria que o app declara, no idioma da TV;
@@ -31,7 +32,7 @@ object FrasesApps {
         val m = HashMap<String, Ficha>()
         for (p in o.keys()) {
             val x = o.optJSONObject(p) ?: continue
-            m[p] = Ficha(x.optString("d").takeIf { it.isNotBlank() }, x.optString("en").takeIf { it.isNotBlank() })
+            m[p] = Ficha(x.optText("d").takeIf { it.isNotBlank() }, x.optText("en").takeIf { it.isNotBlank() })
         }
         m
     } catch (e: Exception) { emptyMap() }

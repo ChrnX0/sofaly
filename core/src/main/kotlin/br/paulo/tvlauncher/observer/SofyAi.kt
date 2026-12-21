@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.optText
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -109,7 +110,22 @@ object SofyAiRules {
      * revisão (outro modelo ainda é outro olhar); sem nada diferente, ninguém (a regra espera a próxima noite).
      */
     fun chain(task: Task, primary: Settings?, backup: Settings?, reviewPrimary: String?, reviewBackup: String?,
-              availPrimary: Set<String> = emptySet(), availBackup: Set<String> = emptySet()): List<Settings> = when (task) {
+              availPrimary: Set<String> = emptySet(), availBackup: Set<String> = emptySet(), cheap: Boolean = false): List<Settings> {
+        val all = chainAll(task, primary, backup, reviewPrimary, reviewBackup, availPrimary, availBackup)
+        return if (cheap) cheapOnly(task, all, availPrimary + availBackup) else all
+    }
+
+    /**
+     * Na faixa dos 80% do teto: conserto e revisão trocam um modelo caro pelo mais barato indicado (o que o dono ESCREVEU
+     * como modelo próprio fica, é escolha dele; aos 100% tudo para de qualquer jeito); a segunda opinião só vale com uma
+     * IA barata (senão espera: "ninguém diferente", como já é sem reserva).
+     */
+    fun cheapOnly(task: Task, list: List<Settings>, available: Set<String> = emptySet()): List<Settings> =
+        if (task == Task.SECOND) list.filter { it.ownModel || isCheap(it.model) }
+        else list.map { s -> if (s.ownModel || isCheap(s.model)) s else s.copy(model = pick(s.provider, Task.REPAIR, available) ?: s.model) }
+
+    private fun chainAll(task: Task, primary: Settings?, backup: Settings?, reviewPrimary: String?, reviewBackup: String?,
+              availPrimary: Set<String>, availBackup: Set<String>): List<Settings> = when (task) {
         Task.REPAIR -> listOfNotNull(primary?.let { forRepair(it, availPrimary) }, backup?.let { forRepair(it, availBackup) })
         Task.REVIEW -> listOfNotNull(primary?.let { forReview(it, reviewPrimary, availPrimary) }, backup?.let { forReview(it, reviewBackup, availBackup) })
         Task.SECOND -> {
@@ -128,7 +144,7 @@ object SofyAiRules {
 
     /** Os ids da lista de modelos (os dois formatos usam {"data":[{"id":...}]}). */
     fun modelIds(response: JSONObject): Set<String> = response.optJSONArray("data")?.let { a ->
-        (0 until a.length()).mapNotNull { a.optJSONObject(it)?.optString("id")?.trim()?.ifEmpty { null } }.toSet() }.orEmpty()
+        (0 until a.length()).mapNotNull { a.optJSONObject(it)?.optText("id")?.trim()?.ifEmpty { null } }.toSet() }.orEmpty()
 
     /** O endereço escolhido (o de fábrica do provedor, ou o que o dono escreveu) e o modelo. Null = não dá para usar. */
     fun resolve(provider: Provider?, base: String?, model: String?, key: String?): Settings? {
@@ -173,15 +189,32 @@ object SofyAiRules {
         return "Case: ${SofyRepair.brief(c)}\nTools: $tools"
     }
 
-    fun body(s: Settings, c: SofyRepair.Case): JSONObject = bodyFor(s, SYSTEM, prompt(c))
+    fun body(s: Settings, c: SofyRepair.Case): JSONObject = bodyFor(s, SYSTEM, prompt(c), repairSchema())
 
-    /** Qualquer pergunta (conserto, revisor noturno): instrução de sistema + texto do usuário, nos dois formatos. */
-    fun bodyFor(s: Settings, system: String, user: String): JSONObject = when (s.provider.format) {
+    /**
+     * O formato da resposta do conserto, garantido pela API do Claude (structured outputs): só nomes da caixa. O texto
+     * "Answer ONLY with a JSON object" do [SYSTEM] fica para as IAs compatíveis com OpenAI; [plan] continua tolerante.
+     */
+    fun repairSchema(): JSONObject = JSONObject().put("type", "object")
+        .put("properties", JSONObject()
+            .put("tools", JSONObject().put("type", "array").put("items", JSONObject().put("type", "string")
+                .put("enum", JSONArray(SofyRepair.Tool.entries.filter { it != SofyRepair.Tool.ASK_AI }.map { it.name }))))
+            .put("cause", JSONObject().put("type", "string")))
+        .put("required", JSONArray().put("tools").put("cause")).put("additionalProperties", false)
+
+    /**
+     * Qualquer pergunta (conserto, revisor noturno): instrução de sistema + texto do usuário, nos dois formatos.
+     * [schema]: o formato garantido da resposta, só no Claude e só com o modelo de fábrica (um modelo que o dono escreveu
+     * pode não aceitar o campo; numa organização com CMEK o Fable também não aceita).
+     */
+    fun bodyFor(s: Settings, system: String, user: String, schema: JSONObject? = null): JSONObject = when (s.provider.format) {
         // Modelos Claude atuais pensam por padrão (pensamento adaptativo). Com 300 tokens o pensamento gastava tudo e a
         // resposta vinha sem texto (Sala 25/11: "resposta sem texto" num caso real, o teste curto passava). Espaço
         // folgado; sem mexer no esforço (modelos antigos que o dono escolher recusam o campo).
         Format.CLAUDE -> JSONObject().put("model", s.model).put("max_tokens", 4096).put("system", system)
             .put("messages", JSONArray().put(JSONObject().put("role", "user").put("content", user)))
+            .also { b -> if (schema != null && !s.ownModel)
+                b.put("output_config", JSONObject().put("format", JSONObject().put("type", "json_schema").put("schema", schema))) }
         Format.OPENAI -> JSONObject().put("model", s.model).put("max_tokens", 2048) // modelos que "pensam" gastam parte disso antes de responder
             .put("messages", JSONArray().put(JSONObject().put("role", "system").put("content", system))
                 .put(JSONObject().put("role", "user").put("content", user)))
@@ -190,9 +223,9 @@ object SofyAiRules {
     /** O texto da resposta, nos dois formatos. */
     fun text(format: Format, response: JSONObject): String? = when (format) {
         Format.CLAUDE -> response.optJSONArray("content")?.let { a ->
-            (0 until a.length()).mapNotNull { a.optJSONObject(it)?.takeIf { o -> o.optString("type") == "text" }?.optString("text") }.joinToString("").ifEmpty { null }
+            (0 until a.length()).mapNotNull { a.optJSONObject(it)?.takeIf { o -> o.optText("type") == "text" }?.optText("text") }.joinToString("").ifEmpty { null }
         }
-        Format.OPENAI -> response.optJSONArray("choices")?.optJSONObject(0)?.optJSONObject("message")?.optString("content")?.ifEmpty { null }
+        Format.OPENAI -> response.optJSONArray("choices")?.optJSONObject(0)?.optJSONObject("message")?.optText("content")?.ifEmpty { null }
     }
 
     /** Tokens gastos (entrada + saída) que a própria resposta informa; 0 se ela não diz. */
@@ -205,7 +238,9 @@ object SofyAiRules {
     /** O esforço do pensamento (low, medium, high...), só no formato do Claude; vazio = o padrão do modelo. */
     fun withEffort(s: Settings, body: JSONObject, effort: String?): JSONObject {
         if (effort.isNullOrBlank() || s.provider.format != Format.CLAUDE) return body
-        return body.put("output_config", JSONObject().put("effort", effort.trim()))
+        // Junta com o que já está em output_config (o formato da resposta), sem apagar.
+        val oc = body.optJSONObject("output_config") ?: JSONObject()
+        return body.put("output_config", oc.put("effort", effort.trim()))
     }
 
     /** O mês corrente como número (202611), para zerar o contador na virada. */
@@ -214,13 +249,99 @@ object SofyAiRules {
         return c.get(java.util.Calendar.YEAR) * 100 + c.get(java.util.Calendar.MONTH) + 1
     }
 
-    /** Ainda cabe perguntar? [budget] 0 = sem teto (o dono escolheu). */
-    fun withinBudget(used: Long, budget: Long) = budget <= 0 || used < budget
+    // ---- Teto do mês em dólares (Paulo 09/12/2026: "tenho até 200 dólares de crédito por mês"; decidido US$ 20) ----
+    // Porquê: o teto em tokens não protege a chave, porque o mesmo token custa ~80x mais no Fable que no Haiku. Para quê:
+    // o dono diz quanto aceita gastar por mês e a Sofy se ajusta (barata aos 80%, para aos 100%). Como: o gasto vem dos
+    // contadores por modelo que o SofyAiTv já grava (entrada e saída separadas), vezes a tabela de preços abaixo.
+
+    /** Preço em dólares por MILHÃO de tokens. */
+    data class Price(val input: Double, val output: Double)
+
+    /**
+     * Tabela de preços (claude-api, lida em 09/12/2026; o Haiku 5.5 vale até 100 mil tokens de prompt, acima disso é 5x:
+     * os prompts da Sofy são pequenos, então usamos a faixa de baixo). Modelo desconhecido paga o preço do mais caro
+     * ([UNKNOWN_PRICE]): errar para cima faz o teto parar cedo demais, errar para baixo gasta o que o dono não quis.
+     * Os do formato OpenAI não foram verificados (só os padrões da Sofy).
+     */
+    val UNKNOWN_PRICE = Price(10.0, 50.0)
+    private val PRICES: List<Pair<String, Price>> = listOf(
+        "fable-5-2" to Price(8.0, 40.0), "fable" to Price(10.0, 50.0),
+        "opus-5-5" to Price(4.0, 20.0), "opus" to Price(5.0, 25.0),
+        "sonnet-5" to Price(2.0, 10.0), "sonnet" to Price(3.0, 15.0),
+        "haiku-5-5" to Price(0.10, 0.50), "haiku" to Price(1.0, 5.0),
+        "gpt-4o-mini" to Price(0.15, 0.60), "gpt-4o" to Price(2.5, 10.0),
+    )
+
+    fun price(model: String): Price {
+        val m = model.lowercase()
+        return PRICES.firstOrNull { m.contains(it.first) }?.second ?: UNKNOWN_PRICE
+    }
+
+    fun costUsd(model: String, inputTokens: Long, outputTokens: Long): Double {
+        val p = price(model)
+        return (inputTokens * p.input + outputTokens * p.output) / 1_000_000.0
+    }
+
+    /** "Barato" = a saída custa até US$ 5 por milhão (Haiku, gpt-4o-mini). É o único que a Sofy usa na faixa dos 80%. */
+    const val CHEAP_OUTPUT_MAX = 5.0
+    fun isCheap(model: String) = price(model).output <= CHEAP_OUTPUT_MAX
+
+    /**
+     * Dólares -> centavos do teto, de 0 a US$ 100 mil. Null se não for um número de verdade (NaN, infinito): NaN daria 0
+     * e 0 quer dizer "sem teto", então quem chama mantém o teto de agora em vez de apagá-lo.
+     */
+    fun centsFromUsd(usd: Double): Long? = if (usd.isFinite()) Math.round(usd.coerceIn(0.0, 100_000.0) * 100) else null
+
+    /** Teto de fábrica: US$ 20 por mês, em centavos. 0 = sem teto. */
+    const val DEFAULT_BUDGET_CENTS = 2_000L
+    /** A partir de 80% do teto a Sofy só usa o modelo barato. */
+    const val CHEAP_FROM = 0.8
+
+    /** Como a Sofy se comporta no mês: normal; só o modelo barato (80%); parada (100%). */
+    enum class Mode { NORMAL, CHEAP, STOPPED }
+
+    fun mode(spentUsd: Double, capCents: Long): Mode {
+        if (capCents <= 0) return Mode.NORMAL
+        val cap = capCents / 100.0
+        return when {
+            spentUsd >= cap -> Mode.STOPPED
+            spentUsd >= cap * CHEAP_FROM -> Mode.CHEAP
+            else -> Mode.NORMAL
+        }
+    }
+
+    /**
+     * Gasto do mês em dólares. [perModel]: modelo -> (entrada, saída) em tokens, do mês. [unattributedTokens]: tokens
+     * contados no mês antes dos contadores por modelo existirem (versão antiga); entram a US$ 5 por milhão, sem esconder.
+     */
+    fun monthCostUsd(perModel: Map<String, Pair<Long, Long>>, unattributedTokens: Long = 0): Double =
+        perModel.entries.sumOf { costUsd(it.key, it.value.first, it.value.second) } +
+            maxOf(0L, unattributedTokens) * UNATTRIBUTED_USD_PER_MTOK / 1_000_000.0
+    const val UNATTRIBUTED_USD_PER_MTOK = 5.0
+
+    /** Lê dos contadores gravados (chaves "m<mês>_<modelo>_in" e "_out") o que é do mês [month]. */
+    fun perModel(all: Map<String, Any?>, month: Int): Map<String, Pair<Long, Long>> {
+        val pre = "m${month}_"
+        val out = LinkedHashMap<String, Pair<Long, Long>>()
+        for ((k, v) in all) {
+            if (!k.startsWith(pre) || v !is Number) continue
+            val rest = k.removePrefix(pre)
+            val (model, isIn) = when {
+                rest.endsWith("_in") -> rest.removeSuffix("_in") to true
+                rest.endsWith("_out") -> rest.removeSuffix("_out") to false
+                else -> continue
+            }
+            if (model.isEmpty()) continue
+            val cur = out[model] ?: (0L to 0L)
+            out[model] = if (isIn) v.toLong() to cur.second else cur.first to v.toLong()
+        }
+        return out
+    }
 
     /** Por que veio sem texto (para o relatório): o motivo de parada e os tipos de bloco, sem conteúdo. */
     fun shape(response: JSONObject): String {
-        val stop = response.optString("stop_reason").ifEmpty { response.optJSONArray("choices")?.optJSONObject(0)?.optString("finish_reason").orEmpty() }
-        val tipos = response.optJSONArray("content")?.let { a -> (0 until a.length()).map { a.optJSONObject(it)?.optString("type").orEmpty() } }.orEmpty()
+        val stop = response.optText("stop_reason").ifEmpty { response.optJSONArray("choices")?.optJSONObject(0)?.optText("finish_reason").orEmpty() }
+        val tipos = response.optJSONArray("content")?.let { a -> (0 until a.length()).map { a.optJSONObject(it)?.optText("type").orEmpty() } }.orEmpty()
         return "parada=${stop.ifEmpty { "?" }} blocos=${tipos.joinToString(",").ifEmpty { "-" }}"
     }
 
@@ -230,7 +351,7 @@ object SofyAiRules {
         val i = answer.indexOf('{'); val j = answer.lastIndexOf('}')
         if (i < 0 || j <= i) return emptyList<SofyRepair.Tool>() to ""
         val o = runCatching { JSONObject(answer.substring(i, j + 1)) }.getOrNull() ?: return emptyList<SofyRepair.Tool>() to ""
-        val names = o.optJSONArray("tools")?.let { a -> (0 until a.length()).map { a.optString(it) } }.orEmpty()
-        return SofyRepair.parseAiPlan(names) to o.optString("cause").take(160)
+        val names = o.optJSONArray("tools")?.let { a -> (0 until a.length()).map { a.optText(it) } }.orEmpty()
+        return SofyRepair.parseAiPlan(names) to o.optText("cause").take(160)
     }
 }

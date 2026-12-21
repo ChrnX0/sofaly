@@ -63,6 +63,10 @@ val campos = linkedMapOf<String, Pair<String, String>>().apply {
     // não aceita (atualizador do GitHub, instalar APK). A fonte do clima não depende mais do build (19/11/2026): é o
     // plano e a licença que escolhem, em DataSources.kt (MET Norway no Básico).
     put("PLAY", "boolean" to play.toString())
+    // Versão reserva da Play (07/12/2026, riscos-play-completo.md item 16): `-Pplay -PplayReserva` sai SEM as listas de TV
+    // do usuário (PlayPolicy.reserve), pronta caso a Play reclame do player de listas. Nunca liga sozinha nem à distância:
+    // é outro build, que o Paulo manda publicar.
+    put("PLAY_RESERVA", "boolean" to (play && project.hasProperty("playReserva")).toString())
     // Venda da Play (03/12/2026, Paulo: ainda não decidiu planos nem preços): a build da Play sai SEM venda e com tudo
     // liberado (Planos.atual = Ultra). Para religar quando os planos estiverem decididos: `-Pplay -Pvenda`.
     put("VENDA_PLAY", "boolean" to (play && project.hasProperty("venda")).toString())

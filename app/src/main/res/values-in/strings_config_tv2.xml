@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mural e Cenas na TV (15/12/2026): o que só se fazia pelo painel web agora também pelo controle. -->
+<resources>
+    <string name="tvm_mural_titulo">Papan keluarga</string>
+    <string name="tvm_mostrar">Tampilkan di TV: %1$s</string>
+    <string name="tvm_mostrar_det">Pesan di screensaver dan di Pulau</string>
+    <string name="tvm_compras">Daftar belanja (%1$d)</string>
+    <string name="tvm_recados">Pesan tersemat (%1$d)</string>
+    <string name="tvm_adicionar">Tambah…</string>
+    <string name="tvm_cheia">Daftar penuh: hapus satu dulu</string>
+    <string name="tvm_recado_novo_det">Hingga 3; yang terlama keluar</string>
+    <string name="tvm_item_apagar">Hapus</string>
+    <string name="tvm_lido">Dibaca</string>
+    <string name="tvm_nao_lido">Belum dibaca</string>
+    <string name="tvm_marcar_lido">Tandai sudah dibaca</string>
+    <string name="tvm_marcar_nao_lido">Tandai belum dibaca</string>
+    <string name="tvm_limpar">Kosongkan daftar</string>
+    <string name="tvm_limpar_pergunta">Hapus semua item di daftar ini?</string>
+    <string name="tvm_texto_dica">Tulis di sini</string>
+    <string name="tvm_salvo">Tersimpan</string>
+    <string name="tvm_cena_secao">Adegan Anda</string>
+    <string name="tvm_cena_criar">Buat adegan…</string>
+    <string name="tvm_cena_criar_det">Hingga 5 tindakan, dipilih dengan remote</string>
+    <string name="tvm_cena_apagar">Hapus adegan…</string>
+    <string name="tvm_cena_apagar_det">Bertanya sebelum menghapus</string>
+    <string name="tvm_cena_apagar_sim">Hapus</string>
+    <string name="tvm_cena_nome">Nama adegan</string>
+    <string name="tvm_cena_repetida">Sudah ada adegan dengan nama ini</string>
+    <string name="tvm_cena_nova">Adegan: %1$s</string>
+    <string name="tvm_cena_add">Tambah tindakan…</string>
+    <string name="tvm_cena_max">Hingga 5 tindakan</string>
+    <string name="tvm_cena_salvar">Simpan adegan</string>
+    <string name="tvm_cena_vazia">Tambahkan setidaknya satu tindakan</string>
+    <string name="tvm_cena_apagar_pergunta">Hapus adegan \"%1$s\"?</string>
+    <string name="tvm_cena_erro">Tidak dapat menyimpan: %1$s</string>
+    <string name="tvm_k_app">Buka aplikasi</string>
+    <string name="tvm_k_tela">Buka layar</string>
+    <string name="tvm_k_volume">Ubah volume</string>
+    <string name="tvm_k_midia">Putar atau jeda</string>
+    <string name="tvm_k_visita">Mode tamu</string>
+    <string name="tvm_k_filtro">Filter malam</string>
+    <string name="tvm_k_desligar">Matikan TV nanti</string>
+    <string name="tvm_k_timer">Mulai timer</string>
+    <string name="tvm_k_recado">Pesan di layar</string>
+    <string name="tvm_k_canal">Saluran TV</string>
+    <string name="tvm_k_compras">Tambah ke daftar belanja</string>
+    <string name="tvm_k_titulo">Putar film atau serial</string>
+    <string name="tvm_k_continuar">Lanjutkan menonton</string>
+    <string name="cenas_vazio">Belum ada adegan. Buat satu di bawah.</string>
+    <string name="cenas_det">Buat dan hapus di sini atau di ponsel.</string>
+</resources>

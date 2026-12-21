@@ -53,12 +53,12 @@ class BrandNamesTest {
     @Test fun arquivosDoReleaseComONomeSofaly() {
         val yml = File(raiz, ".github/workflows/release.yml").readText()
         val nomes = Regex("""publicar/([A-Za-z0-9._-]+?)\.apk\b""").findAll(yml).map { it.groupValues[1] }.toSet()
-        // Exceções com prazo: a ponte para TVs no pacote antigo (o Atualizador delas só conhece esse nome) e a cópia do
-        // app do celular com o nome que os painéis até a v475825 ainda pedem.
-        val transicao = setOf("one-tv-launcher", "one-tv-launcher-arm64", "one-tv-celular")
+        // Exceção com prazo: a ponte para TVs no pacote antigo (o Atualizador delas só conhece esse nome).
+        val transicao = setOf("one-tv-launcher", "one-tv-launcher-arm64")
         val ruins = nomes.filter { !it.startsWith("sofaly-") && it !in transicao && !it.startsWith("app-") && it != "celular-release" && !it.startsWith("\$") }
         assertEquals("arquivo do Release fora do padrão sofaly-*.apk", emptyList<String>(), ruins)
         assertTrue("o app do celular sai como sofaly-phone.apk", "sofaly-phone" in nomes)
+        assertTrue("a cópia one-tv-celular.apk saiu do Release", "one-tv-celular" !in yml)
         val titulo = Regex("""--title "([^"]+)"""").find(yml)?.groupValues?.get(1) ?: ""
         assertTrue(titulo, titulo.startsWith("Sofaly ") && proibido.find(titulo) == null)
         assertTrue("o painel baixa o app do celular pelo nome novo",

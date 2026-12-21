@@ -6,6 +6,7 @@ import java.nio.file.Files
 import java.util.Calendar
 import java.util.TimeZone
 import org.junit.Assert.assertEquals
+import org.junit.Assert.fail
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -135,6 +136,51 @@ class BackupNoturnoTest {
         } finally { dir.deleteRecursively() }
     }
 
+    @Test fun escritaQueFalhaNaoDeixaTmpNemPerdeACopiaDoDia() {
+        val dir = Files.createTempDirectory("bkn").toFile()
+        try {
+            BackupNoturno.gravarLocal(dir, "onetv-backup-20261108.json", "boa".toByteArray())
+            val cheio: (File, ByteArray) -> Unit = { f, _ -> f.writeText("meio"); throw java.io.IOException("No space left on device") }
+            try { BackupNoturno.gravarLocal(dir, "onetv-backup-20261108.json", "nova".toByteArray(), cheio); fail() } catch (_: java.io.IOException) {}
+            assertEquals(listOf("onetv-backup-20261108.json"), dir.list()!!.sorted())
+            assertEquals("boa", File(dir, "onetv-backup-20261108.json").readText())
+        } finally { dir.deleteRecursively() }
+    }
+
+    @Test fun restoDeTmpDeQuedaAnteriorELimpo() {
+        val dir = Files.createTempDirectory("bkn").toFile()
+        try {
+            File(dir, "onetv-backup-20261101.json.tmp").writeText("lixo")
+            File(dir, "outro.tmp").writeText("de outro programa")
+            BackupNoturno.gravarLocal(dir, "onetv-backup-20261102.json", "ok".toByteArray())
+            assertEquals(listOf("onetv-backup-20261102.json", "outro.tmp"), dir.list()!!.sorted())
+        } finally { dir.deleteRecursively() }
+    }
+
+    @Test fun discoCheioComSeteCopiasLiberaAMaisVelhaETentaDeNovo() {
+        val dir = Files.createTempDirectory("bkn").toFile()
+        try {
+            for (d in 1..7) BackupNoturno.gravarLocal(dir, "onetv-backup-202611%02d.json".format(d), "c$d".toByteArray())
+            var tentativas = 0
+            val umaFalha: (File, ByteArray) -> Unit = { f, b ->
+                if (tentativas++ == 0) throw java.io.IOException("No space left on device") else f.writeBytes(b)
+            }
+            BackupNoturno.gravarLocal(dir, "onetv-backup-20261108.json", "nova".toByteArray(), umaFalha)
+            assertEquals((2..8).map { "onetv-backup-202611%02d.json".format(it) }, dir.list()!!.sorted())
+            assertEquals("nova", File(dir, "onetv-backup-20261108.json").readText())
+        } finally { dir.deleteRecursively() }
+    }
+
+    @Test fun discoCheioSemOutraCopiaNaoApagaNada() {
+        val dir = Files.createTempDirectory("bkn").toFile()
+        try {
+            BackupNoturno.gravarLocal(dir, "onetv-backup-20261101.json", "unica".toByteArray())
+            val cheio: (File, ByteArray) -> Unit = { _, _ -> throw java.io.IOException("No space left on device") }
+            try { BackupNoturno.gravarLocal(dir, "onetv-backup-20261102.json", "n".toByteArray(), cheio); fail() } catch (_: java.io.IOException) {}
+            assertEquals(listOf("onetv-backup-20261101.json"), dir.list()!!.sorted())
+        } finally { dir.deleteRecursively() }
+    }
+
     @Test fun destinoDaAVoltaEConhecidoSumido() {
         val ids = listOf("a1", "b2")
         assertEquals("smb:a1", Rg.proximoDestino("", ids))
@@ -156,5 +202,62 @@ class BackupNoturnoTest {
         assertEquals("", Rg.proximoDestino("nuvem:n2", ids, idsNuvem = listOf("n1", "n2")))
         assertEquals("nuvem:n1", Rg.proximoDestino("pendrive", ids, idsNuvem = listOf("n1")))
         assertEquals("n1", Rg.idNuvem("nuvem:n1")); assertNull(Rg.idNuvem("smb:n1")); assertNull(Rg.idNuvem("nuvem:"))
+    }
+
+    // ---------------------------------------------------------------- motivo para a Sofy (#1910)
+
+    @Test fun motivoBusDizEtapaDestinoEMotivoSemNomeDaCasa() {
+        assertEquals("sem_senha", Rg.motivoBus("sem_senha"))
+        assertEquals("montar:sem_espaco", Rg.motivoBus("montar", erro = java.io.IOException("write failed: ENOSPC (No space left on device)")))
+        assertEquals("parcial:pendrive:sem_destino",
+            Rg.motivoBus("parcial", Rg.PENDRIVE, br.paulo.tvlauncher.ErroMotivo.SemDestino("pendrive ausente")))
+        // A conta do NAS e o nome da pasta nunca entram: só o tipo do destino e o motivo classificado.
+        val nas = Rg.motivoBus("parcial", Rg.destinoSmb("conta-123"), java.net.SocketTimeoutException("\\\\NAS-DA-CASA\\fotos"))
+        assertEquals("parcial:smb:sem_rede", nas)
+        assertFalse(nas.contains("NAS-DA-CASA") || nas.contains("conta-123"))
+        assertEquals("parcial:nuvem:inesperado", Rg.motivoBus("parcial", Rg.destinoNuvem("x"), IllegalStateException("?")))
+        assertEquals("parcial:drive:sem_permissao", Rg.motivoBus("parcial", Rg.DRIVE, SecurityException("negado")))
+        // Ensaio: só o começo do motivo, sem acento nem o caminho de dentro do arquivo.
+        assertEquals("ensaio:arquivo_estragado", Rg.motivoBus("ensaio", motivo = "arquivo estragado: files/x.json"))
+        assertEquals("ensaio:nao_abre_com_a_senha_guardada", Rg.motivoBus("ensaio", motivo = "não abre com a senha guardada"))
+        assertEquals("ensaio", Rg.motivoBus("ensaio", motivo = "   "))
+    }
+
+    // ---------------------------------------------------------------- Keystore: perdida de fato x falha passageira
+
+    @Test fun chavePerdidaApagaASenhaGuardada() {
+        // A chave foi recriada: a tag GCM da senha antiga não confere. Também embrulhada por outra exceção.
+        assertTrue(Rg.apagarSenhaGuardada(javax.crypto.AEADBadTagException("tag mismatch")))
+        assertTrue(Rg.apagarSenhaGuardada(javax.crypto.BadPaddingException("x")))
+        assertTrue(Rg.apagarSenhaGuardada(java.security.UnrecoverableKeyException("Key blob corrupted")))
+        assertTrue(Rg.apagarSenhaGuardada(RuntimeException("falhou", javax.crypto.AEADBadTagException("tag"))))
+        assertTrue(Rg.apagarSenhaGuardada(null))   // senha guardada incompleta (sem o IV): nunca abrirá
+    }
+
+    @Test fun falhaPassageiraDoKeystoreNaoApagaASenha() {
+        assertFalse(Rg.apagarSenhaGuardada(java.security.ProviderException("Keystore busy")))
+        assertFalse(Rg.apagarSenhaGuardada(java.security.KeyStoreException("serviço reiniciando")))
+        assertFalse(Rg.apagarSenhaGuardada(java.io.IOException("binder morreu")))
+        assertFalse(Rg.apagarSenhaGuardada(IllegalStateException("Keystore ocupado")))
+        assertFalse(Rg.apagarSenhaGuardada(RuntimeException("falhou", java.io.IOException("x"))))
+    }
+
+    @Test fun soApagaASenhaSeADecisaoMandar() {
+        // O único lugar que apaga senha_dados fica depois do "if (apagarSenhaGuardada(...))" e antes do pulo da noite.
+        val fonte = CodeSource.file("BackupNoturno.kt").readText()
+        val apaga = fonte.indexOf("remove(\"senha_dados\")")
+        assertTrue(apaga > 0)
+        assertEquals("só um lugar apaga a senha", apaga, fonte.lastIndexOf("remove(\"senha_dados\")"))
+        val decide = fonte.lastIndexOf("if (BackupNoturnoRegras.apagarSenhaGuardada(", apaga)
+        assertTrue("a decisão vem antes de apagar", decide in 1 until apaga)
+        assertFalse("não decifra com runCatching e apaga em qualquer falha", "runCatching { PlayerArmazem.decifrar" in fonte)
+    }
+
+    @Test fun todaFalhaDoBackupNoturnoMandaMotivoParaASofy() {
+        val fonte = CodeSource.file("BackupNoturno.kt").readText()
+        val falhas = fonte.lines().filter { "registrar(app, false" in it }
+        assertTrue("achou as falhas", falhas.size >= 7)
+        falhas.forEach { assertTrue("sem motivo: ${it.trim()}", "motivoBus(" in it) }
+        assertTrue("o motivo chega ao barramento", Regex("""SofyBus\.Source\.BACKUP, "night_backup", ok, motivo\)""").containsMatchIn(fonte))
     }
 }

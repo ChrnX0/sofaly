@@ -57,7 +57,7 @@ object SoSe {
         val o = JSONObject(t ?: return emptyMap())
         Gatilhos.Evento.entries.mapNotNull { ev ->
             val a = o.optJSONArray(ev.chave) ?: return@mapNotNull null
-            val l = (0 until a.length()).mapNotNull { Condicao.de(a.optString(it)) }.distinct()
+            val l = (0 until a.length()).mapNotNull { Condicao.de(a.optText(it)) }.distinct()
             if (l.isEmpty()) null else ev to l
         }.toMap()
     }.getOrDefault(emptyMap())

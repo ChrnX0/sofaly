@@ -19,8 +19,6 @@ import br.paulo.tvlauncher.observer.ManutencaoNoturna
 import br.paulo.tvlauncher.family.ModoHospede
 import br.paulo.tvlauncher.ModoSeguro
 import br.paulo.tvlauncher.PackageMigration
-import br.paulo.tvlauncher.panel.PainelApps
-import br.paulo.tvlauncher.PlacarActivity
 import br.paulo.tvlauncher.family.RecadoVideo
 import br.paulo.tvlauncher.RecadoVideoActivity
 import br.paulo.tvlauncher.ReceitasActivity
@@ -28,7 +26,6 @@ import br.paulo.tvlauncher.settings.ReceitasTv
 import br.paulo.tvlauncher.player.SessaoJunto
 import br.paulo.tvlauncher.TesteTeclasActivity
 import br.paulo.tvlauncher.listen.TocandoAgoraTv
-import br.paulo.tvlauncher.TvOwner
 import br.paulo.tvlauncher.alarm.HoraDormir
 import br.paulo.tvlauncher.family.LocalProfileStore
 import br.paulo.tvlauncher.family.LocalProfiles
@@ -38,38 +35,24 @@ import br.paulo.tvlauncher.family.RecadoImagem
 import br.paulo.tvlauncher.family.TravaRelogio
 import br.paulo.tvlauncher.games.TurmaDiscordTv
 import br.paulo.tvlauncher.home.LayoutHome
-import br.paulo.tvlauncher.home.MovimentoAdaptativo
 import br.paulo.tvlauncher.home.WatchNextTv
 import br.paulo.tvlauncher.input.TeclaFalsa
 import br.paulo.tvlauncher.input.TesteTeclas
 import br.paulo.tvlauncher.listen.OuvirEstado
-import br.paulo.tvlauncher.network.AcordarComLg
 import br.paulo.tvlauncher.network.AcordarPc
 import br.paulo.tvlauncher.network.CasaHA
 import br.paulo.tvlauncher.network.Cenas
 import br.paulo.tvlauncher.network.ConsumoRedeTv
 import br.paulo.tvlauncher.network.DiarioDns
 import br.paulo.tvlauncher.network.EntreTvs
-import br.paulo.tvlauncher.network.LgNetcast
-import br.paulo.tvlauncher.network.VolumeLg
 import br.paulo.tvlauncher.observer.Caches
-import br.paulo.tvlauncher.observer.FalhasTv
-import br.paulo.tvlauncher.observer.LeakWatch
-import br.paulo.tvlauncher.observer.LevezaTv
-import br.paulo.tvlauncher.observer.LimpezaMedida
-import br.paulo.tvlauncher.observer.MedidasTv
-import br.paulo.tvlauncher.observer.ObserverStore
-import br.paulo.tvlauncher.observer.ObserverTv
 import br.paulo.tvlauncher.observer.SofyDrawable
 import br.paulo.tvlauncher.observer.SofyPolicy
 import br.paulo.tvlauncher.observer.SofyTv
 import br.paulo.tvlauncher.observer.SofyVoice
-import br.paulo.tvlauncher.observer.VitaisTv
 import br.paulo.tvlauncher.panel.PainelExtras
 import br.paulo.tvlauncher.player.IdadesTmdb
 import br.paulo.tvlauncher.player.InfoExternaCache
-import br.paulo.tvlauncher.player.MatrizAmostrasTv
-import br.paulo.tvlauncher.player.OnDemandTv
 import br.paulo.tvlauncher.privilege.ExtrasDO
 import br.paulo.tvlauncher.privilege.PrivilegioDO
 import br.paulo.tvlauncher.privilege.SaudeAcesso
@@ -99,7 +82,7 @@ import java.io.File
  *  - caches                limpa o cache de todos os apps
  *  - consumo [--ei dias N]  internet por app desde a meia-noite (ou N dias)
  *  - tocando · tocando_acao --es acao alternar|proxima|anterior · ouvir_parar (a nossa rádio, Ouvir)
- *  - chave --es nome <CHAVE> --ez ligado true|false   (pelo adb não pede PIN: o adb já é o dono)
+ *  - chave --es nome <CHAVE> [--ez ligado true|false]   (sem "ligado" só lê; pelo adb não pede PIN: o adb já é o dono)
  *  - dormir_apps --es apps "pacote1,pacote2"
  *  - recado_link           cria (ou troca) o link do recado; devolve o token (só aparece agora)
  * Saúde (10/11/2026):
@@ -206,6 +189,10 @@ object ComandosExtras {
         "saude" -> SaudeAcesso.json(ctx).toString()   // estado do shell próprio e do túnel + última manutenção
         // Roda a manutenção noturna agora. Numa thread própria: pode passar de 90 s (shell + limpeza de cache), mais que o
         // limite de um broadcast; o relatório sai depois por "saude" (campo "manutencao").
+        // Diagnóstico do 403 no stream (07/12/2026): .ts e .m3u8 do canal N, 1 pedido de cada; só código, host e tempo (sem senha).
+        "iptv_teste" -> { val app = ctx.applicationContext; val n = i.getIntExtra("canal", 1)
+            Fundo.rodar("iptv-teste-adb") { br.paulo.tvlauncher.player.IptvTeste.rodar(app, n) }; "testando o canal $n; ver depois com iptv_teste_ver" }
+        "iptv_teste_ver" -> br.paulo.tvlauncher.player.IptvTeste.ultimo
         "manutencao" -> { val app = ctx.applicationContext; Fundo.rodar("Manutencao-adb") { ManutencaoNoturna.rodar(app) }; "iniciado; ver depois com saude" }
         // Modo infantil por idade: quantos títulos já têm classificação; "--ez rodar true" classifica agora (a mesma
         // rotina da madrugada, numa thread própria; o fim sai no log TvLauncher.Idades).
@@ -223,7 +210,9 @@ object ComandosExtras {
         "ouvir_parar" -> if (OuvirEstado.ler(ctx) != null && OuvirEstado.comandar(ctx, OuvirEstado.PARAR)) "ok" else "nada tocando"
         "perfis" -> perfisJson(ctx)
         "perfil_local_criar" -> criarPerfilLocal(ctx, i.getStringExtra("nome"))
+        // Sem --ez ligado só LÊ (10/12/2026: ler sem o extra gravava false e desligou NAO_PERTURBE_FILME na Sala, duas vezes).
         "chave" -> Extras.Chave.values().firstOrNull { it.name == i.getStringExtra("nome") }?.let { c ->
+            if (!i.hasExtra("ligado")) return@let "${c.name}=${Extras.ligado(ctx, c)} (só leitura: para mudar use --ez ligado true|false)"
             Extras.definir(ctx, c, i.getBooleanExtra("ligado", false))
             when (c) {
                 Extras.Chave.FILTRO_NOTURNO -> android.os.Handler(android.os.Looper.getMainLooper()).post { FiltroNoturno.avaliar() }
@@ -238,76 +227,8 @@ object ComandosExtras {
         // Teste do Cast (03/12/2026): uma TV com Google TV se oferece a si mesma na lista de "Transmitir" (a Sala não tem outro receptor).
         "cast_propria" -> { val on = i.getBooleanExtra("ligado", false); Extras.definirNumero(ctx, "cast_propria", if (on) 1 else 0); "cast_propria=$on" }
         "tecla" -> teclaFalsa(i)
-        // O movimento dos ícones (MovimentoAdaptativo).
-        "movimento" -> MovimentoAdaptativo.comando(ctx, i.getStringExtra("nivel"))
-        // Medição da HOME (03/12/2026): desliga peças do desenho (fundo, sombra, recorte...) ou liga reduções candidatas
-        // (--es reduzir sombra_texto_leve,sombra_foco...) para medir uma por vez; as duas listas vazias = volta tudo.
-        "home_pecas" -> br.paulo.tvlauncher.home.HomeDrawDebug.comando(i.getStringExtra("desligar"), i.getStringExtra("reduzir"))
-        // Jeito da HOME (26/11/2026): cross, bar, strip, rows (Fileiras, clone do Projectivy). Aperte HOME depois.
-        // Medição das telas de entrada (30/11/2026, #714): o mesmo para a CruzOuvir (Rádio, Podcasts, Jogos); reabra a tela.
-        // Jeito dos cards da barra única (24/11/2026): wide, classic, square, logo, grid, round, only (aperte HOME).
-        "cards" -> (i.getStringExtra("nome") ?: "").let { n ->
-            val F = br.paulo.tvlauncher.home.StripHome.Format.entries
-            F.firstOrNull { it.name.equals(n, true) }?.let { Extras.definirNumero(ctx, br.paulo.tvlauncher.home.StripHome.KEY_FORMAT, it.ordinal); "cards=${it.name} (aperte HOME)" }
-                ?: "cards=${br.paulo.tvlauncher.home.StripHome.options(ctx).format}; opções: ${F.joinToString { it.name.lowercase() }}"
-        }
-        // Placa dos cards nossos da barra (25/11/2026): white, glass, dark (aperte HOME).
-        "proprios" -> (i.getStringExtra("nome") ?: "").let { n ->
-            val O = br.paulo.tvlauncher.home.StripHome.Own.entries
-            O.firstOrNull { it.name.equals(n, true) }?.let { Extras.definirNumero(ctx, br.paulo.tvlauncher.home.StripHome.KEY_OWN, it.ordinal); "proprios=${it.name} (aperte HOME)" }
-                ?: "proprios=${br.paulo.tvlauncher.home.StripHome.options(ctx).own} icones=${br.paulo.tvlauncher.home.LayoutHome.iconesCruz(ctx)}; opções: ${O.joinToString { it.name.lowercase() }}"
-        }
-        // Personalidade dos ícones dos cards nossos (25/11/2026): `--es nome color|glow|tile`.
-        "animacao_mundo" -> (i.getStringExtra("nome") ?: "").let { n ->
-            val M = br.paulo.tvlauncher.home.StripHome.WorldAnim.entries
-            M.firstOrNull { it.name.equals(n, true) }?.let { Extras.definirNumero(ctx, br.paulo.tvlauncher.home.StripHome.KEY_WORLD_ANIM, it.ordinal); "animacao_mundo=${it.name} (aperte HOME)" }
-                ?: "animacao_mundo=${br.paulo.tvlauncher.home.StripHome.options(ctx).worldAnim}; opções: ${M.joinToString { it.name.lowercase() }}"
-        }
-        // Home que vai escurecendo × descanso de tela (28/11/2026): EXTRAS --es o parada [--es modo dim|saver]
-        "parada" -> {
-            when (i.getStringExtra("modo")?.lowercase()) {
-                // HomeDimmer fica no :app: os mesmos valores (DIM = "dim", SAVER = "saver") pelo SettingsHost.
-                "dim" -> SettingsHost.setHomeDims(ctx, true)
-                "saver" -> SettingsHost.setHomeDims(ctx, false)
-            }
-            "parada modo=" + (if (SettingsHost.homeDims(ctx)) "dim" else "saver") +
-                " ambiente_ms=" + br.paulo.tvlauncher.home.CruzOnda3.ambienteMs(ctx) + " descanso_ms=" + br.paulo.tvlauncher.privilege.PrivilegioDO.tempoDescanso(ctx)
-        }
-        // Jeito dos widgets do descanso: EXTRAS --es o descanso_look [--es hora ring] [--es cartao card] [--es lugar top_end] [--es ilha center]
-        "descanso_look" -> {
-            val L = br.paulo.tvlauncher.screensaver.SleepingLook
-            fun gravar(extra: String, chave: String, nomes: List<String>) = i.getStringExtra(extra)?.let { n ->
-                nomes.firstOrNull { it.equals(n, true) }?.let { L.set(ctx, chave, it) }
-            }
-            gravar("hora", L.KEY_CLOCK, br.paulo.tvlauncher.screensaver.SleepingLook.Clock.entries.map { it.name })
-            gravar("cartao", L.KEY_CARD, br.paulo.tvlauncher.screensaver.SleepingLook.Card.entries.map { it.name })
-            gravar("lugar", L.KEY_PLACE, br.paulo.tvlauncher.screensaver.SleepingLook.Place.entries.map { it.name })
-            gravar("ilha", L.KEY_ISLAND, br.paulo.tvlauncher.screensaver.SleepingLook.Island.entries.map { it.name })
-            "descanso_look hora=${L.clock(ctx)} cartao=${L.card(ctx)} lugar=${L.place(ctx)} ilha=${L.island(ctx)}; " +
-                "ilhas: ${br.paulo.tvlauncher.screensaver.SleepingLook.Island.entries.joinToString { it.name.lowercase() }}; horas: ${br.paulo.tvlauncher.screensaver.SleepingLook.Clock.entries.joinToString { it.name.lowercase() }}; " +
-                "cartões: ${br.paulo.tvlauncher.screensaver.SleepingLook.Card.entries.joinToString { it.name.lowercase() }}; lugares: ${br.paulo.tvlauncher.screensaver.SleepingLook.Place.entries.joinToString { it.name.lowercase() }}"
-        }
-        "personalidade" -> (i.getStringExtra("nome") ?: "").let { n ->
-            val M = br.paulo.tvlauncher.home.StripHome.Mood.entries
-            M.firstOrNull { it.name.equals(n, true) }?.let { Extras.definirNumero(ctx, br.paulo.tvlauncher.home.StripHome.KEY_MOOD, it.ordinal); "personalidade=${it.name} (aperte HOME)" }
-                ?: "personalidade=${br.paulo.tvlauncher.home.StripHome.options(ctx).mood}; opções: ${M.joinToString { it.name.lowercase() }}"
-        }
-        // Jeito das telas (Gaveta/Vidro/Barra) e forma do foco, para fotos e testes na TV: `--es nome drawer|glass|strip`.
-        "telas" -> (i.getStringExtra("nome") ?: "").let { n ->
-            val J = br.paulo.tvlauncher.home.ScreenStyle.entries
-            J.firstOrNull { it.name.equals(n, true) }?.let { br.paulo.tvlauncher.home.ScreenStyle.set(ctx, it); "telas=${it.name}" }
-                ?: "telas=${br.paulo.tvlauncher.home.ScreenStyle.of(ctx)}; opções: ${J.joinToString { it.name.lowercase() }}"
-        }
-        // Tema do sistema (28/11/2026): `EXTRAS --es o visual --es nome cozy|tiles|glass` (ou aconchego|azulejos|vidro).
-        "visual" -> (i.getStringExtra("nome") ?: "").let { n ->
-            SystemLook.deNome(n)?.let { SystemLook.gravar(ctx, it); "visual=${it.name}" }
-                ?: "visual=${SystemLook.ler(ctx)}; opções: ${SystemLook.entries.joinToString { it.name.lowercase() }}"
-        }
-        "foco" -> (i.getStringExtra("nome") ?: "").let { n ->
-            val F = FocusStyle.entries
-            F.firstOrNull { it.name.equals(n, true) }?.let { FocusStyle.gravar(ctx, it); "foco=${it.name}" }
-                ?: "foco=${FocusStyle.ler(ctx)}; opções: ${F.joinToString { it.name.lowercase() }}"
-        }
+        // Movimento e jeito da HOME, das telas e do descanso (movimento, home_pecas, home_textos, home_quadros, cards, proprios, animacao_mundo, parada,
+        // descanso_look, personalidade, telas, visual, foco): HomeLookCommands.kt.
         // Casa (Home Assistant): sem endereço mostra o atual; com endereço troca só ele (o token fica).
         "casa_procurar" -> CasaHA.procurarNaRede(ctx)   // procura o Home Assistant na rede (HomeAssistantFinder), ~6 s
         "casa_endereco" -> i.getStringExtra("endereco").let { e ->
@@ -333,95 +254,6 @@ object ComandosExtras {
         // Modo de segurança da HOME (degrau 2): ligar à mão para ver a HOME mínima; sair; estado.
         "modo_seguro_testar" -> { ModoSeguro.ligarParaTeste(ctx); "modo de segurança ligado: aperte HOME" }
         "modo_seguro_sair" -> { ModoSeguro.sair(ctx); "modo de segurança desligado" }
-        // Refatoração G: partes sob demanda. "partes" = o que está instalado e o último resultado de cada parte;
-        // "partes_pedir --es parte translate|tunnel" = pede como a função pediria; "partes_local --es pasta <pasta>" =
-        // instala os part-*.apk de uma pasta (aparelho de teste, sem Release).
-        "partes" -> br.paulo.tvlauncher.parts.Parts.probe(ctx).put("ultimo", br.paulo.tvlauncher.parts.PartsInstall.status(ctx))
-            .apply { i.getStringExtra("arquivo")?.let { put("arquivo", br.paulo.tvlauncher.parts.Parts.readApk(ctx, it)) } }.toString()
-        "partes_pedir" -> i.getStringExtra("parte").orEmpty().let { br.paulo.tvlauncher.parts.PartsInstall.request(ctx, it); "pedido: $it (veja em partes)" }
-        "partes_local" -> br.paulo.tvlauncher.parts.PartsInstall.installLocal(ctx, java.io.File(i.getStringExtra("pasta").orEmpty()))
-        // Etapa 4b da G: `gpu` = último pedido de soltar GPU; `gpu_soltar --ei nivel 20|40` pede agora (teste).
-        "gpu" -> br.paulo.tvlauncher.home.GpuTrim.ultimo
-        "gpu_soltar" -> { br.paulo.tvlauncher.home.GpuTrim.soltar(i.getIntExtra("nivel", 20), "adb"); "pedido" }
-        // Pen drive (29/11/2026): quanto o Sofaly ocupa em cada pasta (KB), no interno e no pen drive. Só leitura.
-        "storage_usage" -> br.paulo.tvlauncher.backup.StorageUsage.json(ctx).toString()
-        "leveza" -> LevezaTv.json(ctx).toString()   // degrau 2: memória e tempo da HOME (volte à HOME umas vezes antes)
-        "observer" -> ObserverTv.report(ctx)
-        "observer_notes" -> ObserverStore.notesRaw(ctx)   // diagnóstico só de leitura: a fila de recados como está no disco
-        // Desfazer dos limites que a Sofy ajusta sozinha (ideia 35, 24/11/2026): voltam todos ao de fábrica.
-        "sofy_limits_reset" -> br.paulo.tvlauncher.observer.SofyLearnTv.resetLimits(ctx)
-        // Energia na Retrospectiva (Sofy, ideia 30): watts da TV + Chromecast e a tarifa em centavos por kWh (0 = apaga).
-        // Ideia 41: "Ajudar outras casas" (fichas comunitárias): --ez on true|false; sem --ez, só o estado.
-        // A Sofy conserta sozinha (25/11/2026): `repair` = os casos e o que ela aprendeu; `repair_signal --es type ERROR
-        // --es subject data:teste` injeta um sinal (teste); `repair_tick` roda uma batida agora.
-        "repair" -> br.paulo.tvlauncher.observer.SofyRepairTv.reportJson(ctx).toString()
-        // Lições da caça de defeitos (02/12/2026): o que voltou a acontecer nesta TV e o placar das apostas em sombra.
-        "lessons" -> br.paulo.tvlauncher.observer.SofyLessonsTv.report(ctx)
-        "repair_tick" -> { br.paulo.tvlauncher.observer.SofyRepairBeat.tick(ctx); "batida pedida" }
-        "repair_signal" -> {
-            val t = br.paulo.tvlauncher.observer.SofyRepair.Type.entries.firstOrNull { it.name == i.getStringExtra("type") }
-            val sub = i.getStringExtra("subject")
-            if (t == null || sub.isNullOrBlank()) "use --es type <TIPO> --es subject <assunto>"
-            else { br.paulo.tvlauncher.observer.SofyRepairTv.signal(ctx, t, sub, br.paulo.tvlauncher.observer.SofyRepair.TEST_MARK + " " +
-                (i.getStringExtra("detail")?.take(150) ?: "pelo adb")); "sinal ${t.name} $sub (teste)" }
-        }
-        // A IA do dono: `sofy_ai` = o estado (sem a chave); `sofy_ai --es provider claude|openai|perplexity|gemini|groq|
-        // openrouter|custom [--es base http://192.168.x.x:11434/v1] [--es model nome] [--es key CHAVE]` grava; `sofy_ai_test` testa.
-        "sofy_ai" -> {
-            // --el budget N: teto do mês em tokens (0 = sem teto).
-            if (i.hasExtra("budget")) br.paulo.tvlauncher.observer.SofyAi.setBudget(ctx, i.getLongExtra("budget", br.paulo.tvlauncher.observer.SofyAi.DEFAULT_BUDGET))
-            // --ez backup true: grava a IA RESERVA; --es model_review nome: modelo da revisão das telas.
-            val slot = if (i.getBooleanExtra("backup", false)) br.paulo.tvlauncher.observer.SofyAi.BACKUP else ""
-            if (i.hasExtra("provider")) br.paulo.tvlauncher.observer.SofyAi.save(ctx, i.getStringExtra("provider"), i.getStringExtra("base"), i.getStringExtra("model"), i.getStringExtra("key"), slot, i.getStringExtra("model_review"))
-            br.paulo.tvlauncher.observer.SofyAi.json(ctx).toString()
-        }
-        // `screen_review [--es telas previsao,agenda]`: confere agora as telas (revisão da IA + segunda opinião), só com a TV parada.
-        "screen_review" -> br.paulo.tvlauncher.observer.SofyScreenCheckTv.agora(ctx,
-            i.getStringExtra("telas").orEmpty().split(',').map { it.trim() }.filter { it.isNotEmpty() })
-        "sofy_ai_test" -> { val c = ctx.applicationContext; val slot = if (i.getBooleanExtra("backup", false)) br.paulo.tvlauncher.observer.SofyAi.BACKUP else ""
-            br.paulo.tvlauncher.Fundo.rodar("sofy-ia-teste") { android.util.Log.i("TvLauncher.SofyAi", "teste${if (slot.isEmpty()) "" else " (reserva)"}: " + br.paulo.tvlauncher.observer.SofyAi.test(c, slot)) }; "testando (veja o logcat TvLauncher.SofyAi)" }
-        "community" -> {
-            // --ez fleet true = também o consentimento da rede de Sofys (#541), como o "Sim" da tela do sofáTV.
-            if (i.hasExtra("on")) br.paulo.tvlauncher.observer.SofyCommunityTv.setSharing(ctx, i.getBooleanExtra("on", false), i.getBooleanExtra("fleet", false))
-            "ajudar outras casas=${br.paulo.tvlauncher.observer.SofyCommunityTv.sharing(ctx)} rede de Sofys=${br.paulo.tvlauncher.observer.SofyCommunityTv.fleetConsent(ctx)} perguntar de novo=${br.paulo.tvlauncher.observer.SofyCommunityTv.needsReask(ctx)}"
-        }
-        "energy" -> {
-            val w = i.getIntExtra("watts", -1); val c = i.getIntExtra("centavos", -1)
-            if (Extras.energyWattsOk(w)) Extras.definirNumero(ctx, br.paulo.tvlauncher.observer.SofyHouseTv.KEY_WATTS, w)
-            if (Extras.energyCentsOk(c)) Extras.definirNumero(ctx, br.paulo.tvlauncher.observer.SofyHouseTv.KEY_CENTS_KWH, c)
-            "watts=${Extras.numero(ctx, br.paulo.tvlauncher.observer.SofyHouseTv.KEY_WATTS, 0)} " +
-                "centavos/kWh=${Extras.numero(ctx, br.paulo.tvlauncher.observer.SofyHouseTv.KEY_CENTS_KWH, 0)}"
-        }
-        // Congelar sob demanda (OnDemandTv) e a prova do Observador: estado; marcar/desmarcar um app; congelar com prova (teste da fase 3).
-        "ondemand" -> OnDemandTv.report(ctx)
-        "ondemand_mark" -> i.getStringExtra("pacote")?.let { OnDemandTv.mark(ctx, it) ?: "ok: $it sob demanda" } ?: "falta --es pacote"
-        "ondemand_unmark" -> i.getStringExtra("pacote")?.let { OnDemandTv.unmark(ctx, it) ?: "ok: $it descongelado" } ?: "falta --es pacote"
-        "freeze_trial" -> i.getStringExtra("pacote")?.let { p ->
-            if (PainelApps.protegido(ctx, p)) "protegido" else {
-                val antes = ObserverTv.beforeFreeze(ctx)
-                if (TvOwner.hide(ctx, p, true)) { ObserverTv.startTrial(ctx, p, antes); "congelado; prova aberta: $antes" } else "não congelou"
-            }
-        } ?: "falta --es pacote"   // Observador: sinais, o que está fora do normal, recados e registro
-        "abertura" -> br.paulo.tvlauncher.observer.StartupTrace.relatorio()   // abertura a frio em etapas (StartupTrace.kt)
-        "vazamentos" -> LeakWatch.relatorio()   // telas fechadas que continuam na memória (LeakWatch.kt)
-        // Retrato da memória (heap dump comprimido em Android/data/<pacote>/files/diag): quem segura a tela presa. Tem dados
-        // privados: um adb pull e depois retrato_apagar. Só com a TV parada (trava o processo alguns segundos).
-        "retrato" -> LeakWatch.retrato(ctx)
-        "retrato_apagar" -> LeakWatch.apagarRetrato(ctx)
-        "vitais" -> VitaisTv.textoAdb(ctx)   // degrau 2: quedas e travadas do launcher por dia (VitaisLocais.kt)
-        // Elevação, onda 0: placar dos 7 pilares (JSON + séries cruas); a tela "Como esta TV está indo"; antes e depois da limpeza.
-        "placar" -> MedidasTv.textoAdb(ctx)
-        "falhas" -> FalhasTv.textoAdb(ctx)   // elevação 2.3: estados de falha de agora (frase + botão)
-        "placar_tela" -> abrir(ctx, PlacarActivity::class.java)
-        "limpeza_medir" -> { Fundo.rodar("limpeza-medir") { LimpezaMedida.medirAgora(ctx) }; "medindo (abre os 3 apps mais usados)" }
-        // Bancada da madrugada (elevação 2.2, scripts/bancada.py): só roda em aparelho marcado. NUNCA marcar a Sala.
-        "bancada" -> if (MedidasTv.bancada(ctx)) "sim" else "nao"
-        // Elevação 6.1: matriz "toca tudo" (scripts/amostras.py). Só na bancada; base = a pasta servida pelo PC.
-        "matriz" -> MatrizAmostrasTv.iniciar(ctx, i.getStringExtra("base"))
-        "matriz_resultado" -> MatrizAmostrasTv.resultado(ctx)
-        "bancada_marcar" -> { MedidasTv.marcarBancada(ctx, true); "marcado como bancada" }
-        "bancada_desmarcar" -> { MedidasTv.marcarBancada(ctx, false); "desmarcado" }
-        "modo_seguro" -> if (ModoSeguro.ativo(ctx)) "ligado" else "desligado"
         // Modo hóspede (degrau 2). O adb já é autenticado: desligar aqui não pede o PIN.
         // Degrau 4: receitas prontas (Receitas.kt). receitas_aplicar --es receita VO|CRIANCAS|GAMER|ALUGUEL (adb já é do dono: sem PIN).
         "receitas" -> ReceitasTv.estado(ctx)
@@ -446,26 +278,7 @@ object ComandosExtras {
         "visual_link" -> VisualCodigoTv.link(ctx)   // tema por QR (era "visual", que o ramo de cima já pegava: nunca rodava): o link com o código do visual desta TV
         "visual_aplicar" -> VisualCodigoTv.aplicar(ctx, i.getStringExtra("codigo") ?: "")?.joinToString("\n") ?: "código inválido"
         "watchnext" -> WatchNextTv.diagnostico(ctx).toString(2)   // dá para ler o "continuar" dos outros apps aqui?
-        "lg_procurar" -> VolumeLg.procurar(i.getStringExtra("ip") ?: "").joinToString("\n") { (ip, m) -> "$ip ${m.nome} ${m.modelo}" }
-            .ifEmpty { "nenhuma LG respondeu (ligada? mesmo /24?)" }
-        "lg_pedir_codigo" -> VolumeLg.pedirCodigo(i.getStringExtra("ip") ?: "")
-        "lg_parear" -> VolumeLg.parear(ctx, i.getStringExtra("ip") ?: "", i.getStringExtra("codigo") ?: "")
-        "lg_estado" -> VolumeLg.estado(ctx)
-        "lg_alarme" -> if (i.hasExtra("ligado")) { VolumeLg.definirAlarme(ctx, i.getBooleanExtra("ligado", false)); "alarme_lg=${VolumeLg.alarmeLigado(ctx)}" }
-            else "alarme_lg=${VolumeLg.alarmeLigado(ctx)} (mude com --ez ligado true|false)"
-        "lg_desligar" -> if (i.hasExtra("ligado")) { VolumeLg.definirDesligarJunto(ctx, i.getBooleanExtra("ligado", true)); "desligar_lg=${VolumeLg.desligarJunto(ctx)}" }
-            else "desligar_lg=${VolumeLg.desligarJunto(ctx)} (mude com --ez ligado true|false)"
-        "lg_acordar" -> if (i.hasExtra("entrada")) {
-                val e = i.getStringExtra("entrada").orEmpty().trim()
-                if (Regex("HDMI[0-9]", RegexOption.IGNORE_CASE).matches(e)) { VolumeLg.aprenderEntrada(ctx, e.uppercase()); "entrada do Chromecast = ${e.uppercase()}" }
-                else "entrada: HDMI1, HDMI2..."
-            } else if (i.hasExtra("ligado")) { VolumeLg.definirAcordarJunto(ctx, i.getBooleanExtra("ligado", true)); "acordar_com_lg=${VolumeLg.acordarJunto(ctx)}" }
-            else "acordar_com_lg=${VolumeLg.acordarJunto(ctx)}; ${AcordarComLg.estado(ctx)}"
-        "lg_esquecer" -> { VolumeLg.esquecer(ctx); "esquecida" }
-        "lg_tecla" -> when (i.getStringExtra("tecla")) {
-            "subir" -> LgNetcast.TECLA_SUBIR; "descer" -> LgNetcast.TECLA_DESCER; "mudo" -> LgNetcast.TECLA_MUDO; else -> null
-        }?.let { if (VolumeLg.tecla(ctx, it, i.getIntExtra("vezes", 1))) "ok" else "a LG não aceitou (pareada? ligada?)" }
-            ?: "tecla: subir, descer ou mudo"
+        // Volume da LG pela rede (lg_*): LgVolumeCommands.kt.
         // Troca de pacote (19/11/2026, PackageMigration.kt). "migration" = estado. "migration_start" (no antigo) e
         // "migration_rollback" (no novo) rodam em fundo: o resultado aparece no "migration" uns segundos depois.
         // "migration_remove_legacy" (no novo) DESINSTALA o antigo: irreversível, some o caminho de volta.
@@ -496,7 +309,11 @@ object ComandosExtras {
         "estado" -> Extras.Chave.values().joinToString("\n") { "${it.name}=${Extras.ligado(ctx, it)}" } +
             "\ndiario_dns_erro=${DiarioDns.erro(ctx)}" + "\nrelogio_travado=${TravaRelogio.travado(ctx)}" +
             "\ncanal=${if (Atualizador.canalTeste(ctx)) "teste" else "normal"}"
-        else -> "comando desconhecido; ver ComandosExtras.kt"
+        // Diagnóstico, medidas e a Sofy (partes, gpu, observador, conserto, IA, placar, bancada...): DiagnosticsCommands.kt.
+        else -> i.getStringExtra("o").let { o ->
+            HomeLookCommands.handle(ctx, i, o) ?: LgVolumeCommands.handle(ctx, i, o) ?: DiagnosticsCommands.handle(ctx, i, o)
+                ?: "comando desconhecido; ver ComandosExtras.kt"
+        }
     }
 
     /** "perfis": a lista unida (Perfil.perfis), na ordem do painel rápido. */
@@ -561,7 +378,7 @@ object ComandosExtras {
         try { "widevine nivel=${d.getPropertyString("securityLevel")} versao=${d.getPropertyString("version")}" } finally { d.release() }
     }.getOrElse { "sem Widevine: ${it.javaClass.simpleName}" }
 
-    private fun abrir(ctx: Context, c: Class<*>): String {
+    internal fun abrir(ctx: Context, c: Class<*>): String {
         ctx.startActivity(Intent(ctx, c).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         return "aberto"
     }

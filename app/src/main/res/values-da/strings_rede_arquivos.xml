@@ -12,5 +12,5 @@
     <string name="rede_erro_nfs_porta">NFS-serveren afviste tv\'et. På NAS\'en, tillad forbindelser fra ikke-privilegerede porte (Linux: indstillingen \"insecure\" i /etc/exports).</string>
     <string name="rede_erro_nfs_ip">NFS-serveren tillod ikke dette tv. På NAS\'en, tilføj tv\'ets IP (eller dit hjemmenetværk) til denne mappes NFS-regel.</string>
     <string name="rede_erro_chave_mudou">Denne servers nøgle er ændret, siden den blev tilføjet. Hvis du har geninstalleret serveren, fjern den her, og tilføj den igen; hvis ikke, udgiver nogen sig måske for at være den.</string>
-    <string name="rede_erro_usb_acesso">Tv\'et gav ikke launcheren adgang til USB-drevet. Prøv igen om et øjeblik.</string>
+    <string name="rede_erro_usb_acesso">Tv\'et gav ikke Sofaly adgang til USB-drevet. Prøv igen om et øjeblik.</string>
 </resources>

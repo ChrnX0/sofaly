@@ -186,8 +186,8 @@ class FamiliaRodada2Test {
         assertEquals(listOf(b), l)
     }
 
-    // ---- 80 desligar sozinha: 3 h de padrão (só a constante: o objeto usa o Looper do Android)
-    @Test fun desligarPadraoTresHoras() {
-        assertEquals(180, AutoDesligar.PADRAO_MIN)
+    // ---- 80 desligar sozinha: 1 h parada de padrão, 3 h com som pelo teto (só a constante: o objeto usa o Looper)
+    @Test fun desligarPadraoUmaHoraParada() {
+        assertEquals(60, AutoDesligar.PADRAO_MIN)
     }
 }

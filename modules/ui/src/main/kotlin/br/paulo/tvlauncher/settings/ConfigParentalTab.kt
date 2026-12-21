@@ -1,5 +1,9 @@
 package br.paulo.tvlauncher.settings
 
+import br.paulo.tvlauncher.panel.DestinoPainel
+import br.paulo.tvlauncher.explicaAcao
+import br.paulo.tvlauncher.rotuloModo
+import br.paulo.tvlauncher.tituloAcao
 import android.content.Intent
 import android.widget.LinearLayout
 import br.paulo.tvlauncher.BloqueioCanaisActivity
@@ -7,9 +11,10 @@ import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.CaixaTv
 import br.paulo.tvlauncher.ConfigLauncherActivity
 import br.paulo.tvlauncher.ConfigLauncherActivity.Companion.PIN_VALE_MS
-import br.paulo.tvlauncher.ConfigLauncherActivity.LinhaCfg
+import br.paulo.tvlauncher.LinhaCfg
 import br.paulo.tvlauncher.ConfirmacoesTv
 import br.paulo.tvlauncher.Estilo
+import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.PlayPolicy
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.family.Classificacao
@@ -58,7 +63,8 @@ internal fun ConfigLauncherActivity.abaParental(c: LinearLayout) {
     // Canais e categorias só vêm das contas de TV (PlayPolicy.Power.LIVE_TV_LISTS): na Play a escolha abriria uma lista
     // sempre vazia que manda adicionar uma conta que lá não existe.
     val temCanais = PlayPolicy.allowed(PlayPolicy.Power.LIVE_TV_LISTS, BuildConfig.PLAY)
-    if (temCanais) c.addView(linha(getString(R.string.cl_escolher_bloqueados), getString(R.string.cl_escolher_bloqueados_det), seta = true) {
+    // 14/12/2026 (Paulo): o celular é só facilitador; a linha abre a tela da TV, o painel faz o mesmo (linhaCelular).
+    if (temCanais) c.addView(linhaCelular(getString(R.string.cl_escolher_bloqueados), getString(R.string.cl_escolher_bloqueados_det), DestinoPainel.BLOQUEIO_CANAIS) {
         pedirPinParental {
             reconstruirAoVoltar = true
             startActivity(Intent(this, BloqueioCanaisActivity::class.java))
@@ -93,7 +99,7 @@ internal fun ConfigLauncherActivity.abaParental(c: LinearLayout) {
         }
     }
     c.addView(chaveInf, lp())
-    if (temCanais) c.addView(linha(getString(R.string.cfg_infantil_escolher), getString(R.string.cfg_infantil_escolher_det), seta = true) {
+    if (temCanais) c.addView(linhaCelular(getString(R.string.cfg_infantil_escolher), getString(R.string.cfg_infantil_escolher_det), DestinoPainel.BLOQUEIO_CANAIS) {
         pedirPinParental {
             reconstruirAoVoltar = true
             startActivity(Intent(this, BloqueioCanaisActivity::class.java).putExtra(BloqueioCanaisActivity.EXTRA_INFANTIS, true))
@@ -188,9 +194,23 @@ internal fun ConfigLauncherActivity.pinFamilia() {
     }
 }
 
+/**
+ * PIN em TODA vez (08/12/2026, delegar poderes do Device Owner): não usa os 2 min de [pinValidoAte] e, sem PIN cadastrado,
+ * obriga a criar um antes (definirNovoPin liga o painel junto, como em Configurações). Só segue com [acao] depois de acertar.
+ */
+internal fun ConfigLauncherActivity.pedirPinSempre(titulo: String, acao: () -> Unit) {
+    if (!PainelArmazem.temPin(this)) { definirNovoPin(null) { pinValidoAte = 0L; acao() }; return }
+    pinValidoAte = 0L
+    pedirPinParental(titulo) { pinValidoAte = 0L; acao() }
+}
+
 /** Ação que exige o PIN quando o controle parental está valendo (ex.: apagar ou cadastrar conta). */
 internal fun ConfigLauncherActivity.exigirPinSeParental(acao: () -> Unit) {
-    if (PlayerArmazem.parental(this).ativo) pedirPinParental(acao = acao) else acao()
+    // O parental.json é lido fora da thread da tela (DiscoNasTelasTest, 04/12/2026). Erro de leitura = pede o PIN.
+    Fundo.rodar("config-parental") {
+        val ativo = runCatching { PlayerArmazem.parental(this).ativo }.getOrDefault(true)
+        runOnUiThread { if (!isDestroyed) { if (ativo) pedirPinParental(acao = acao) else acao() } }
+    }
 }
 
 /**
@@ -250,6 +270,38 @@ internal fun ConfigLauncherActivity.confirmacoes(c: LinearLayout) {
  * o PIN (liberar mais); desligar não. Cada app ainda pede na TV, com PIN, na primeira vez.
  */
 internal fun ConfigLauncherActivity.emprestimoShell(c: LinearLayout) {
+    // Play completa (07/12/2026): delegar escopos do Device Owner a um app, pelo mecanismo oficial (DelegacaoDono), depois do
+    // PIN. Fica de fora do LEND_POWERS (servidor Dhizuku embutido) logo abaixo.
+    if (PlayPolicy.allowed(PlayPolicy.Power.DELEGATE_OWNER_SCOPES, BuildConfig.PLAY)) {
+        c.addView(linha(getString(R.string.dd_titulo), getString(R.string.dd_titulo_det)) {
+            pedirPinSempre(getString(R.string.cl_pin_liberar)) {
+                startActivity(Intent(this, br.paulo.tvlauncher.AppsEscolhaActivity::class.java)
+                    .putExtra(br.paulo.tvlauncher.AppsEscolhaActivity.EXTRA_MODO, br.paulo.tvlauncher.AppsEscolhaActivity.MODO_DELEGAR)
+                    .putExtra(br.paulo.tvlauncher.AppsEscolhaActivity.EXTRA_PIN_ATE, android.os.SystemClock.elapsedRealtime() + br.paulo.tvlauncher.AppsEscolhaActivity.PIN_DELEGAR_MS))
+            }
+        }, lp())
+    }
+    // Play completa (07/12/2026): ligar o app Shizuku OFICIAL pelo nosso shell, depois do PIN (OfficialShizuku). Quem
+    // autoriza cada app é o Shizuku; aqui só se dá a partida. Fica de fora do LEND_POWERS logo abaixo.
+    if (PlayPolicy.allowed(PlayPolicy.Power.OFFICIAL_SHIZUKU_START, BuildConfig.PLAY)) {
+        c.addView(linha(getString(R.string.osh_titulo), getString(R.string.osh_titulo_det)) {
+            pedirPinParental(getString(R.string.cl_pin_liberar)) {
+                val app = applicationContext
+                Fundo.rodar("shizuku-oficial") {
+                    val r = br.paulo.tvlauncher.privilege.OfficialShizuku.iniciar(app)
+                    runOnUiThread {
+                        if (!isDestroyed) android.widget.Toast.makeText(this, getString(when (r) {
+                            br.paulo.tvlauncher.privilege.OfficialShizuku.Resultado.SEM_APP -> R.string.osh_sem_app
+                            br.paulo.tvlauncher.privilege.OfficialShizuku.Resultado.SEM_SCRIPT -> R.string.osh_sem_script
+                            br.paulo.tvlauncher.privilege.OfficialShizuku.Resultado.SEM_SHELL -> R.string.osh_sem_shell
+                            br.paulo.tvlauncher.privilege.OfficialShizuku.Resultado.INICIADO -> R.string.osh_iniciado
+                            br.paulo.tvlauncher.privilege.OfficialShizuku.Resultado.ANDROID_ANTIGO -> R.string.osh_android_antigo
+                        }), android.widget.Toast.LENGTH_LONG).show()
+                    }
+                }
+            }
+        }, lp())
+    }
     // Versão da Play enxuta (PlayPolicy.Power.LEND_POWERS): emprestar o shell e o dono não existe lá; sem as linhas, a
     // tela não oferece (nem vende como plano pago) o que os servidores parados nunca vão fazer.
     if (!PlayPolicy.allowed(PlayPolicy.Power.LEND_POWERS, BuildConfig.PLAY)) return

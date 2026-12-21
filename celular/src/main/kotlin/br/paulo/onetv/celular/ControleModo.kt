@@ -26,7 +26,11 @@ object ControleTeclas {
     val SETAS = listOf("cima", "baixo", "esquerda", "direita", "ok")
     const val RETROCEDER = "retroceder"
     const val AVANCAR = "avancar"
-    val TODAS = SETAS + listOf(LIGAR, DORMIR, RETROCEDER, AVANCAR)
+    // Folha "Mais" (15/12/2026): as teclas raras, agrupadas em Volume, Canal, Energia e Entrada.
+    const val CANAL_MAIS = "canal+"
+    const val CANAL_MENOS = "canal-"
+    const val ENTRADA = "entrada"
+    val TODAS = SETAS + listOf(LIGAR, DORMIR, RETROCEDER, AVANCAR, CANAL_MAIS, CANAL_MENOS, ENTRADA)
 
     /**
      * Botão de volume do celular segurado: o Android repete a tecla ~20 vezes por segundo e cada uma virava um pedido na

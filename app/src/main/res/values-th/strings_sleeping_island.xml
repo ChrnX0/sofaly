@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="slk_ilha">รูปแบบภาพพักหน้าจอ</string>
+    <string name="slk_ilha">รูปแบบโปรแกรมรักษาหน้าจอ</string>
     <string name="slk_ilha_det">แบบคลาสสิก หรือองค์ประกอบอัจฉริยะเดียวแบบไอแลนด์: เวลา สภาพอากาศ และสิ่งที่สำคัญตอนนี้</string>
     <string name="slk_i_classic">คลาสสิก</string>
     <string name="slk_i_corner">ไอแลนด์ที่มุม</string>

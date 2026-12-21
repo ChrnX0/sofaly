@@ -2,6 +2,7 @@ package br.paulo.tvlauncher.mcp
 
 import android.content.Context
 import br.paulo.tvlauncher.companion.FindRemote
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.panel.PainelArmazem
 import br.paulo.tvlauncher.panel.PanelCompanion
 import org.json.JSONArray
@@ -23,7 +24,7 @@ object McpCompanion {
                 "O controle remoto da TV não treme (não tem motor); para ele, celular_tv diz quando foi usado por último.", JSONObject(), emptyList(), readOnly = false),
     )
 
-    fun conhece(nome: String) = LISTA.any { it.optString("name") == nome }
+    fun conhece(nome: String) = LISTA.any { it.optText("name") == nome }
 
     fun chamar(ctx: Context, nome: String, a: JSONObject): String = when (nome) {
         "celular_tv" -> PanelCompanion.estado(ctx).put("remotes", JSONArray().apply {

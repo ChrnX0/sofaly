@@ -29,11 +29,15 @@ object HomeContinue {
                  val mediaByApp: Map<String, MidiaRecente.Registro>, val followedPodcasts: Int, val podcast: Podcasts.Posicao?,
                  val media: List<Media>)
 
-    /** Lê tudo de uma vez, fora da thread da tela. [maxMedia] = quantos apps de mídia entram no Continuar. */
-    fun load(ctx: Context, maxMedia: Int): Loaded {
+    /**
+     * Lê tudo de uma vez, fora da thread da tela. [maxMedia] = quantos apps de mídia entram no Continuar.
+     * [readCards] = false pula os cartões dos apps ([AppChannels.ler], consulta ao provedor de TV do sistema, que no boot
+     * ainda está frio): [Loaded.appCards] volta vazio e quem chama mantém os que já tinha (14/12/2026, depuração do boot).
+     */
+    fun load(ctx: Context, maxMedia: Int, readCards: Boolean = true): Loaded {
         // Os canais dos apps também alimentam o painel de "Todos os apps" na forma Pastas e canais (B, 22/11/2026).
         // Barra única (24/11/2026, Paulo: "sim" aos cards com o conteúdo dos apps, como no Projectivy): lê sempre.
-        val cards = AppChannels.ler(ctx)
+        val cards = if (readCards) AppChannels.ler(ctx) else emptyList()
         val radio = runCatching { Radios.ultima(ctx) }.getOrNull()
         val perfilDados = runCatching { Perfil.chaveDados(ctx) }.getOrDefault("")
         val recentes = runCatching { MidiaRecente.validos(MidiaRecente.ler(ctx), System.currentTimeMillis(), perfilDados) }.getOrNull()

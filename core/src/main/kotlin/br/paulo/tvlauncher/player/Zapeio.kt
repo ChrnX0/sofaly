@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.ClockAge
+
 /**
  * Zapear sem sair (elevação 5.14, onda 1, 17/11/2026): a conta do ▲▼ segurado, sem Android (ZapeioTest).
  *
@@ -25,7 +27,7 @@ class Zapeio(private val intervaloMs: Long = INTERVALO_MS) {
         if (repeticao == 0) { passos = passo; ultimo = agora; segurando = false; return null }
         // Primeira repetição: a faixa mostra o canal que o toque já ia trocar (o próximo), sem andar mais um.
         if (!segurando) { segurando = true; ultimo = agora; return passos }
-        if (agora - ultimo < intervaloMs) return null
+        if (ClockAge.of(ultimo, agora) < intervaloMs) return null
         // Mudou de direção segurando (soltou ▲ e já segurou ▼): continua do ponto em que a faixa está.
         passos += passo; ultimo = agora
         return passos

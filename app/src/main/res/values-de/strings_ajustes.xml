@@ -2,11 +2,9 @@
 <!-- Tradução (de) de values/strings_ajustes.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
     <string name="cfg_extras_secao">Weitere Optionen</string>
-    <string name="qrd_fotos">Fotos für den Bildschirmschoner vom Handy</string>
-    <string name="qrd_fotos_det">Zeigt einen Code: das Handy öffnet das Panel direkt auf der Fotoseite</string>
+    <string name="cfg_no_celular_det">Zeigt einen Code: das Handy öffnet das Panel direkt auf diesem Bildschirm</string>
     <string name="qrd_mural">Familienpinnwand vom Handy</string>
     <string name="qrd_mural_det">Einkaufsliste und angeheftete Notizen</string>
-    <string name="qrd_cenas">Szenen vom Handy</string>
     <string name="qrd_cenas_det">Szenen im Web-Panel erstellen und testen</string>
     <string name="qrd_casa">Home Assistant vom Handy</string>
     <string name="qrd_casa_det">Adresse und Token deines Home Assistant, im Web-Panel</string>
@@ -33,9 +31,9 @@
     <string name="cfg2_aba_avancado">Erweitert</string>
     <string name="cfg2_aba_avancado_det">Netzwerk, Werkzeuge, Werks-Apps, Berechtigungen und Shell. Selten nötig</string>
     <string name="cfg2_sec_visitas">Gäste</string>
-    <string name="cfg2_sec_celular">Vom Handy</string>
+    <string name="cfg_no_celular">Am Handy einstellen</string>
     <string name="cfg2_sec_ferramentas">Werkzeuge</string>
-    <string name="cfg2_sec_ocultos_sistema">Vom Launcher ausgeblendete System-Apps</string>
+    <string name="cfg2_sec_ocultos_sistema">Von Sofaly ausgeblendete System-Apps</string>
     <string name="cfg2_apps_visita_det">Wähle, welche Apps verschwinden, solange der Gastmodus an ist</string>
     <string name="cfg2_apps_visita_sub">diese verschwinden, solange der Gastmodus an ist</string>
     <string name="cfg2_some_visita">für Gäste ausgeblendet</string>
@@ -49,7 +47,7 @@
     <string name="oc_aparece">auf dem Startbildschirm</string>
     <string name="oc_aviso_titulo">App ausgeblendet</string>
     <string name="oc_aviso">Zum erneuten Anzeigen: Einstellungen › Startbildschirm › Ausgeblendete Apps</string>
-    <string name="extras_LER_FOCO">Vorlesen, was den Fokus hat, auf allen Launcher-Bildschirmen</string>
+    <string name="extras_LER_FOCO">Vorlesen, was den Fokus hat, auf allen Sofaly-Bildschirmen</string>
     <string name="sug_desligar_titulo">Fernseher selbst ausschalten?</string>
     <string name="sug_desligar">Der Fernseher lief diese Woche in %1$d Nächten nach Mitternacht. Nach 2 Stunden ohne Bedienung ausschalten? (Er warnt 60 Sekunden vorher.)</string>
     <string name="sug_filtro_titulo">Nachtfilter einschalten?</string>
@@ -60,7 +58,7 @@
     <string name="sug_feito_titulo">Fertig</string>
     <string name="sug_feito">Zum späteren Ändern: Einstellungen › Bildschirm und Energie</string>
     <string name="tt_titulo">Textgröße</string>
-    <string name="tt_det">Auf allen Launcher-Bildschirmen. Filme, Serien und Live-TV waren schon größer und wachsen mit</string>
+    <string name="tt_det">Auf allen Sofaly-Bildschirmen. Filme, Serien und Live-TV waren schon größer und wachsen mit</string>
     <string name="tt_normal">Normal</string>
     <string name="tt_grande">Groß</string>
     <string name="tt_maior">Größer</string>
@@ -93,14 +91,14 @@
     <string name="vq_texto">Scanne ihn mit dem Handy, um ihn zu behalten oder an jemanden mit Sofaly zu schicken.</string>
     <string name="vq_fechar">Schließen</string>
     <string name="pl_titulo">Tarife</string>
-    <string name="pl_texto">Vorerst ist alles kostenlos.</string>
+    <string name="pl_texto">Was kostenlos ist, bleibt kostenlos.</string>
     <string name="pl_basico">Basis</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
     <string name="pl_basico_itens">• Startbildschirm, Bildschirmschoner\n• Wecker, einfache Ansicht\n• Player und Radiosender\n• 1 IPTV-Liste\n• 3 Designs und eigenes Foto</string>
     <string name="pl_pro_itens">• Alles aus Basis\n• Viele IPTV-Listen, Aufnahme\n• Volles Web-Panel\n• Claude, Routinen, Home Assistant\n• Alle Designs, Cloud-Backup</string>
     <string name="pl_ultra_itens">• Alles aus Pro\n• Besseres Wetter (3 Modelle)\n• Fürsorge aus der Ferne\n• Automatische Untertitel\n• Bis zu 3 Fernseher</string>
-    <string name="pl_qr">Mit dem Handy scannen, um Preise zu sehen und zu kaufen.</string>
+    <string name="pl_qr">Mit dem Handy scannen, um mehr zu erfahren.</string>
     <string name="pl_assinar">Abonnieren</string>
     <string name="pl_assinar_preco">Abonnieren · %1$s</string>
     <string name="pl_seu_plano">Ihr Tarif</string>
@@ -110,6 +108,4 @@
     <string name="cfg_sec_tema">Design und Hintergrund</string>
     <string name="cfg_sec_leitura">Lesen</string>
     <string name="cfg_sec_inicio">Startbildschirm</string>
-    <string name="cl_calibrar">Bildkalibrierung</string>
-    <string name="cl_calibrar_det">Testbilder: Grau, Fast-Schwarz und Fast-Weiß, Ränder, Farben und Linien</string>
 </resources>

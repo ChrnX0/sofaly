@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.ClockAge
 import org.json.JSONArray
 import org.json.JSONObject
 import java.security.MessageDigest
@@ -41,7 +42,7 @@ object SofyFleet {
      * e o segundo do mesmo dia apagaria o primeiro. [okAt] = último envio aceito; [triedAt] = última tentativa.
      */
     fun shouldSend(now: Long, okAt: Long, triedAt: Long): Boolean =
-        (okAt <= 0L || now / DAY_MS != okAt / DAY_MS) && now - triedAt >= RETRY_MS
+        (okAt <= 0L || now / DAY_MS != okAt / DAY_MS) && ClockAge.of(triedAt, now) >= RETRY_MS
 
     /** Desde quando vão os casos: desde o último envio aceito (até 48 h para trás); sem envio recente, 24 h. */
     fun since(now: Long, okAt: Long): Long = if (okAt in (now - MAX_WINDOW_MS)..now) okAt else now - WINDOW_MS

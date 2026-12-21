@@ -2,7 +2,7 @@
 <resources>
     <string name="fc_titulo">フォント</string>
     <string name="fc_baixando">ダウンロード中…</string>
-    <string name="fc_falhou">ダウンロードできませんでした。インターネットを確認してください</string>
+    <string name="fc_falhou">ダウンロードできませんでした。インターネットを確認して、もう一度お試しください。</string>
     <string name="ck_formato">時刻の形式</string>
     <string name="ck_auto">自動</string>
     <string name="ck_24">24 時間 (15:40)</string>

@@ -204,7 +204,7 @@ object CruzLogica {
 
     /**
      * A linha de baixo de qualquer item da cruz (dono, 18/11/2026: "a regra da TV em toda a HOME"): uma informação útil
-     * por linha, até [HomeCruz.SUB_LINHAS]; as vazias somem (nunca um campo em branco) e as repetidas também.
+     * por linha, até CrossMeasures.SUB_LINHAS; as vazias somem (nunca um campo em branco) e as repetidas também.
      */
     fun linhas(vararg partes: String?): String =
         partes.mapNotNull { it?.trim()?.takeIf { t -> t.isNotEmpty() } }.distinct().take(4).joinToString("\n")

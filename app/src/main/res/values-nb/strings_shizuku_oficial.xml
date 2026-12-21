@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ligar o Shizuku oficial pelo nosso shell (Play completa, 07/12/2026): OfficialShizuku. -->
+<resources>
+    <string name="osh_titulo">Start Shizuku (offisiell app)</string>
+    <string name="osh_titulo_det">Starter Shizuku-appen via denne TV-ens egen Wi-Fi-feilsøking, slik at andre apper kan be om tilgang. Åpne Shizuku-appen én gang først. Spør etter PIN-koden.</string>
+    <string name="osh_sem_app">Shizuku-appen er ikke installert. Hent den i Play Store.</string>
+    <string name="osh_sem_script">Åpne Shizuku-appen én gang og prøv igjen.</string>
+    <string name="osh_sem_shell">Ingen feilsøkingstilkobling ennå. Koble sammen TV-en først.</string>
+    <string name="osh_iniciado">Shizuku er startet. Gi apper tillatelse i Shizuku-appen.</string>
+    <string name="osh_android_antigo">Krever Android 11 eller nyere for å starte Shizuku trygt.</string>
+</resources>

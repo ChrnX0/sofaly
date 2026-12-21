@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cl_trocar_endereco">Schimbă adresa serverului</string>
+    <string name="cl_trocar_endereco_det">Favoritele, Continuă vizionarea și ordinea rămân. Utilizatorul și parola nu se schimbă.</string>
+    <string name="cl_trocar_endereco_titulo">Adresă nouă pentru „%1$s”</string>
+    <string name="cl_trocar_endereco_ok">Schimbă</string>
+    <string name="cl_trocar_endereco_erro">Adresa nu a fost schimbată: %1$s</string>
+</resources>

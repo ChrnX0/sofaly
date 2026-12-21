@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher
 
 import br.paulo.tvlauncher.resources.R
+import br.paulo.tvlauncher.panel.DestinoPainel
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
@@ -53,13 +54,12 @@ class AutomacoesActivity : Activity() {
         val cenas = Cenas.lista(this).map { it.nome }
 
         val hora = t.section(getString(R.string.aut_horario))
-        linha(t, hora, "nova-rotina", getString(R.string.rot_nova_mais), "", getString(R.string.rot_nova_det)) {
-            startActivity(Intent(this, RotinasActivity::class.java).putExtra(RotinasActivity.EXTRA_ROTINA, -1))
-        }
+        linha(t, hora, "nova-rotina", getString(R.string.rot_nova_mais), "",
+            getString(R.string.rot_nova_det)) { abrirRotina(-1) }
         for (r in Rotinas.listar(this)) {
             val dias = Despertador.diasTexto(this, r.dias) + if (r.ativa) "" else getString(R.string.rot_desligada_sufixo)
             linha(t, hora, "rotina:${r.id}", TimeText.hourMinute(r.hora, r.minuto) + "  ·  " + Rotinas.descricao(this, r), dias, null) {
-                startActivity(Intent(this, RotinasActivity::class.java).putExtra(RotinasActivity.EXTRA_ROTINA, r.id))
+                abrirRotina(r.id)
             }
         }
 
@@ -122,6 +122,8 @@ class AutomacoesActivity : Activity() {
         linha(t, link, "links", resources.getQuantityString(R.plurals.aut_links, cenas.size, cenas.size), "", getString(R.string.aut_link_det)) {
             startActivity(Intent(this, CenasActivity::class.java))
         }
+        // TV primeiro, celular dentro (Paulo 15/12/2026): o painel é atalho, a tela da TV faz tudo.
+        AjustarNoCelular.naColuna(this, t, link, DestinoPainel.AUTOMACOES, getString(R.string.aut_titulo))
 
         setContentView(t.root)
         // Volta ao item que estava em foco (os editores voltam para cá e a tela se redesenha no onResume).
@@ -184,6 +186,11 @@ class AutomacoesActivity : Activity() {
 
     // ---------------------------------------------------------------- peças
 
+    /** Abre o editor de rotina da TV ([id] -1 = nova). O painel também edita rotinas, mas a TV faz tudo sem o celular. */
+    private fun abrirRotina(id: Int) {
+        startActivity(Intent(this, RotinasActivity::class.java).putExtra(RotinasActivity.EXTRA_ROTINA, id))
+    }
+
     /**
      * Linha do molde ([ColumnsScreen.valueRow]): [titulo] à esquerda, [valor] à direita, [explica] na coluna da direita.
      * [recuo]: a linha "só se", que pertence ao evento de cima. Devolve a linha, o texto do valor e o do título.
@@ -207,5 +214,5 @@ class AutomacoesActivity : Activity() {
         return Triple(row, value, label)
     }
 
-    private fun dp(valor: Int): Int = (valor * resources.displayMetrics.density + 0.5f).toInt()
+    private fun dp(valor: Int): Int = Estilo.dp(this, valor)
 }

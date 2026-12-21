@@ -26,14 +26,14 @@ object AppDataClear {
         // o painel continua recusando. ProtectedApps acima segura os essenciais nos dois casos.
         if (!deSistemaTambem && ai.flags and android.content.pm.ApplicationInfo.FLAG_SYSTEM != 0) return "app do sistema: limpe pelas Configurações da TV"
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return "Android antigo demais"
-        if (!TvOwner.isOwner(ctx)) return "o launcher não é mais o dono do aparelho (Device Owner)"
+        if (!TvOwner.isOwner(ctx)) return "o Sofaly não é mais o dono do aparelho (Device Owner)"
         val pronto = CountDownLatch(1)
         var ok = false
         try {
             ctx.getSystemService(DevicePolicyManager::class.java).clearApplicationUserData(
                 AppIdentity.admin(ctx), pacote, executor
             ) { _, sucesso -> ok = sucesso; pronto.countDown() }
-        } catch (e: Exception) { return "o Android recusou: ${e.javaClass.simpleName}" }
+        } catch (e: Exception) { android.util.Log.w("AppDataClear", "clearApplicationUserData recusado", e); return "o Android recusou" }
         if (!pronto.await(30, TimeUnit.SECONDS)) return "o Android não respondeu em 30 s"
         return if (ok) null else "o Android recusou"
     }

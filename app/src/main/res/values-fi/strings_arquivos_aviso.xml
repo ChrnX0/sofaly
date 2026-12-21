@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso antes da tela do Android "acesso a todos os arquivos" (só na Play): ArquivosAvisoActivity. -->
+<resources>
+    <string name="arq_aviso_titulo">Sallitaanko Sofalyn hallita kaikkia tiedostoja?</string>
+    <string name="arq_aviso_texto">Sofalyn tiedostonhallinta, varmuuskopiot ja USB-asema tarvitsevat pääsyn kaikkiin tämän television ja USB-asemiesi tiedostoihin. Sofaly käyttää sitä vain, kun pyydät: luetteloida, avata, kopioida, siirtää tai poistaa valitsemasi tiedostot, tallentaa ja palauttaa varmuuskopiosi (myös USB:lle) sekä lukea omat videosi ja pelitiedostosi tallennustilasta. Voit poistaa käytön milloin tahansa Androidin erityisoikeuksista.</string>
+    <string name="arq_aviso_onde">Kytke seuraavassa näytössä Sofalyn kytkin päälle.</string>
+</resources>

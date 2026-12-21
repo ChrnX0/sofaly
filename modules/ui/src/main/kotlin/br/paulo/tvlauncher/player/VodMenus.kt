@@ -309,6 +309,11 @@ internal fun VodActivity.menuMais(): Unit = PlayerMenu.abrir(this, getString(R.s
             p.pause(); ElencoActivity.abrir(this, id, serie, intent.getStringExtra(VodActivity.EXTRA_TITULO).orEmpty().substringBefore(" · "))
         }
     }
+    // Arquivo de pasta da rede/pendrive: segue no Chromecast de outra TV, no mesmo ponto, com a legenda ao lado.
+    if (p != null && podeTransmitir()) {
+        val d = br.paulo.tvlauncher.network.CastToTv.destino
+        itens += PlayerMenu.acao(if (br.paulo.tvlauncher.network.CastToTv.transmitindo && d != null) getString(R.string.cast_parar, d.name) else getString(R.string.cast_menu)) { transmitirParaTv() }
+    }
     itens += PlayerMenu.chave(this, getString(R.string.vod_desligar_ao_fim), desligarAoFim) { desligarAoFim = !desligarAoFim }
     // Ideia 8: informações técnicas por cima do vídeo.
     itens += PlayerMenu.chave(this, getString(R.string.vod_info_opcao), EfeitosSom.ligado(this, InfoTecnica.PREF)) { alternarInfo() }

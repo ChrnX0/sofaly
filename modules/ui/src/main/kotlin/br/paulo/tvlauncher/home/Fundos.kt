@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.dpf
 import br.paulo.tvlauncher.Fundo
 import android.content.Context
 import android.graphics.Bitmap
@@ -20,6 +21,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import br.paulo.tvlauncher.Config
 import br.paulo.tvlauncher.Http
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.screensaver.WallpaperPluginView
 import br.paulo.tvlauncher.settings.BordaEscura
@@ -54,7 +56,6 @@ interface FundoVivo {
     fun soltar() {}
 }
 
-private fun Context.dpf(v: Float) = v * resources.displayMetrics.density
 
 /** Desenha a lua com a fase de [agoraMs]: fração iluminada e lado (no hemisfério sul a lua crescente acende à esquerda). */
 fun desenharLua(c: Canvas, x: Float, y: Float, r: Float, agoraMs: Long, lat: Double, brilho: Paint) {
@@ -368,7 +369,7 @@ class FundoGaleria(ctx: Context, private val emSegundoPlano: (() -> Unit) -> Uni
     /** Pergunta ao Met o endereço da imagem, baixa e reduz para ~1920 px de largura. */
     private fun baixar(o: Obra, destino: File): Bitmap? = try {
         val meta = JSONObject(ler("https://collectionapi.metmuseum.org/public/collection/v1/objects/${o.id}"))
-        val url = meta.optString("primaryImage").ifEmpty { meta.optString("primaryImageSmall") }
+        val url = meta.optText("primaryImage").ifEmpty { meta.optText("primaryImageSmall") }
         val bruto = File(context.cacheDir, "galeria-bruto.jpg")
         // Sem User-Agent nosso, como sempre foi (o do sistema).
         Http.call(Http.Request(url, connectMs = 15000, readMs = 60000, userAgent = null)) { r ->

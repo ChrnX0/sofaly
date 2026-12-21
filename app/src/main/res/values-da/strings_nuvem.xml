@@ -32,7 +32,7 @@
     <!-- Google Drive as a source (14/11/2026): drive.readonly needs a "Web application" client, same return as Box. -->
     <string name="rede_gd_explica">Én gang, på en computer, i dit Google Cloud-projekt (console.cloud.google.com): APIs &amp; Services › Library › slå “Google Drive API” til. I Google Auth Platform › Data Access, tilføj scope …/auth/drive.readonly. I Clients › Create client › Web application, under Authorized redirect URIs, indsæt %1$s. Kopier Client ID og Client secret hertil.</string>
     <string name="rede_gd_id">Client ID (…apps.googleusercontent.com)</string>
-    <string name="rede_gd_segredo">Client secret</string>
+    <string name="rede_gd_segredo">Klienthemmelighed</string>
     <string name="rede_gd_erro">Kopier begge fra klientsiden: ID\'et ender på .apps.googleusercontent.com, og hemmeligheden starter som regel med GOCSPX-.</string>
     <string name="rede_gd_aviso">Hvis Google siger, at appen ikke er verificeret, tryk på Avanceret › Gå til (det er din egen app).</string>
 </resources>

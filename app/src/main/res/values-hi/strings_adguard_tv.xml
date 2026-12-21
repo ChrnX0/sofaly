@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adgt_det">आपके AdGuard DNS खाते से टीवी पर विज्ञापन रोकना और पैरेंटल कंट्रोल।</string>
+    <string name="adgt_sobre">टीवी अपना अलग सर्वर बनाता है (\"Sofaly · टीवी का नाम\") और खाते के बाकी सर्वरों को नहीं छूता। कुंजी टीवी पर एन्क्रिप्टेड रहती है।</string>
+    <string name="adgt_dica_chave">AdGuard DNS में सेटिंग्स → API कुंजियाँ में बनाई गई</string>
+    <string name="adgt_ligar">टीवी को AdGuard से जोड़ें</string>
+    <string name="adgt_pais">AdGuard में पैरेंटल कंट्रोल</string>
+    <string name="adgt_youtube">सुरक्षित YouTube</string>
+    <string name="adgt_busca">सुरक्षित खोज</string>
+    <string name="adgt_adulto">वयस्क साइटें रोकें</string>
+    <string name="adgt_servicos">रोकी गई सेवाएँ</string>
+    <string name="adgt_salvar_pais">पैरेंटल कंट्रोल सहेजें</string>
+    <string name="adgt_dia">पिछले 24 घंटे</string>
+    <string name="adgt_falta_ligar">कुंजी सहेज ली गई। टीवी को जोड़ना बाकी है।</string>
+    <string name="adgt_ativo">चालू: टीवी का इंटरनेट AdGuard से होकर जा रहा है।</string>
+    <string name="adgt_fora">खाते से जुड़ा है, लेकिन अभी टीवी का इंटरनेट AdGuard से होकर नहीं जा रहा।</string>
+    <string name="adgt_nao_gravou">पिछली बार पैरेंटल कंट्रोल AdGuard में सहेजा नहीं गया।</string>
+    <string name="adgt_ligando">जोड़ा जा रहा है… (30 सेकंड तक)</string>
+    <string name="adgt_voltou">AdGuard ने जवाब नहीं दिया; टीवी पिछले इंटरनेट सर्वर पर लौट गया।</string>
+    <string name="adgt_desligar_q">टीवी पर AdGuard बंद करें?</string>
+    <string name="adgt_desligar_msg">टीवी का इंटरनेट सर्वर पहले जैसा हो जाएगा और कुंजी टीवी से मिटा दी जाएगी। आपके AdGuard खाते में कुछ नहीं बदलता: चाहें तो साइट पर \"Sofaly · …\" सर्वर हटा दें।</string>
+    <string name="adgt_err_chave">AdGuard ने कुंजी अस्वीकार कर दी (जाँचें कि पूरी कॉपी हुई है)</string>
+    <string name="adgt_err_plano">AdGuard खाते का प्लान इसकी अनुमति नहीं देता</string>
+    <string name="adgt_err_limite">AdGuard खाता डिवाइस या सर्वर की सीमा तक पहुँच गया</string>
+    <string name="adgt_err_espere">AdGuard ने रुकने को कहा; 1 मिनट बाद फिर कोशिश करें</string>
+    <string name="adgt_err_servidor">AdGuard में टीवी का सर्वर बदला या हटाया गया; फिर से जोड़ें</string>
+    <string name="adgt_err_rede">टीवी AdGuard तक नहीं पहुँच सका (इंटरनेट?)</string>
+    <string name="adgt_err_outro">AdGuard ने अनपेक्षित जवाब दिया</string>
+    <string name="adgt_chave_invalida">अमान्य कुंजी (AdGuard DNS में बनी पूरी कुंजी चिपकाएँ)</string>
+    <string name="adgt_nao_guardou">एन्क्रिप्टेड कुंजी रखी नहीं जा सकी</string>
+    <string name="adgt_desligar">टीवी पर AdGuard बंद करें</string>
+    <string name="adgt_desligar_det">इंटरनेट सर्वर पहले जैसा हो जाएगा</string>
+    <string name="adgt_dominio">%1$s: %2$d (%3$d रोकी गईं)</string>
+</resources>

@@ -29,7 +29,7 @@
     <string name="sync_sair">Odhlásit se z %1$s</string>
     <string name="sync_bloqueado">Pozastaveno: je zapnutý režim pro hosty nebo dětský profil.</string>
     <string name="sync_outro_perfil">Pozastaveno: synchronizace patří jinému profilu.</string>
-    <string name="sync_trakt_cheia">Váš seznam na Traktu je plný (bezplatné účty pojmou 100). Launcher pokračuje jen na televizoru.</string>
+    <string name="sync_trakt_cheia">Váš seznam na Traktu je plný (bezplatné účty pojmou 100). Sofaly pokračuje jen na televizoru.</string>
     <string name="sync_ligado">Zapnuto</string>
     <string name="sync_desligado">Vypnuto</string>
     <string name="sync_fonte_trakt">Data z Traktu (trakt.tv)</string>

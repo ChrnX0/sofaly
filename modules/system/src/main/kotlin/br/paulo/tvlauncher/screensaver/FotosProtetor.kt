@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.screensaver
 
+import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -56,7 +57,7 @@ object FotosProtetor {
         val dir = pasta(ctx).apply { mkdirs() }
         // Restos de envios que caíram no meio (processo morto antes do finally): apaga os de mais de 1 h.
         dir.listFiles { f -> f.name.startsWith(".envio") && f.name.endsWith(".tmp") &&
-            System.currentTimeMillis() - f.lastModified() > 3_600_000L }?.forEach { it.delete() }
+            ClockAge.of(f.lastModified()) > 3_600_000L }?.forEach { it.delete() }
         // Temporário com nome único: dois envios ao mesmo tempo (duas abas) não escrevem no mesmo arquivo. Começa com
         // "." de propósito, então listar() o ignora.
         val tmp = File.createTempFile(".envio", ".tmp", dir)

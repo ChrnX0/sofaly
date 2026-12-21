@@ -6,6 +6,7 @@ import android.os.Looper
 import android.util.Log
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.TvAccessibility
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.privilege.JanelaNaFrente
 import br.paulo.tvlauncher.observer.SofyRepair.Need
 import br.paulo.tvlauncher.observer.SofyRepair.Signal
@@ -108,14 +109,14 @@ object SofyRepairTv {
         .put("tried", JSONArray().apply { c.tried.forEach { put(JSONObject().put("tool", it.tool.name).put("at", it.at).put("result", it.result.name)) } })
 
     fun caseOf(o: JSONObject): SofyRepair.Case? {
-        val type = Type.entries.firstOrNull { it.name == o.optString("type") } ?: return null
-        val subject = o.optString("subject").ifEmpty { return null }
-        fun strings(k: String) = o.optJSONArray(k)?.let { a -> (0 until a.length()).map { a.optString(it) } }.orEmpty()
+        val type = Type.entries.firstOrNull { it.name == o.optText("type") } ?: return null
+        val subject = o.optText("subject").ifEmpty { return null }
+        fun strings(k: String) = o.optJSONArray(k)?.let { a -> (0 until a.length()).map { a.optText(it) } }.orEmpty()
         val tried = o.optJSONArray("tried")?.let { a ->
             (0 until a.length()).mapNotNull { i ->
                 val t = a.getJSONObject(i)
-                val tool = Tool.entries.firstOrNull { it.name == t.optString("tool") } ?: return@mapNotNull null
-                val r = SofyRepair.Result.entries.firstOrNull { it.name == t.optString("result") } ?: SofyRepair.Result.FAILED
+                val tool = Tool.entries.firstOrNull { it.name == t.optText("tool") } ?: return@mapNotNull null
+                val r = SofyRepair.Result.entries.firstOrNull { it.name == t.optText("result") } ?: SofyRepair.Result.FAILED
                 SofyRepair.Attempt(tool, t.optLong("at"), r)
             }
         }.orEmpty()
@@ -123,8 +124,8 @@ object SofyRepairTv {
             SofyRepair.key(type, subject), type, subject,
             strings("needs").mapNotNull { n -> Need.entries.firstOrNull { it.name == n } }.toSet(),
             o.optLong("first"), o.optLong("last"), o.optInt("count", 1), tried,
-            SofyRepair.State.entries.firstOrNull { it.name == o.optString("state") } ?: SofyRepair.State.OPEN,
-            strings("context"), strings("ai").mapNotNull { n -> Tool.entries.firstOrNull { it.name == n } }, o.optString("detail"),
+            SofyRepair.State.entries.firstOrNull { it.name == o.optText("state") } ?: SofyRepair.State.OPEN,
+            strings("context"), strings("ai").mapNotNull { n -> Tool.entries.firstOrNull { it.name == n } }, o.optText("detail"),
             o.optJSONObject("banned")?.let { b -> b.keys().asSequence().mapNotNull { k -> Tool.entries.firstOrNull { it.name == k }?.let { it to b.optLong(k) } }.toMap() }.orEmpty(),
         )
     }

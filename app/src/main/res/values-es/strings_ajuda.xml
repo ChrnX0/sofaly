@@ -2,7 +2,7 @@
 <!-- Tradução (es) de values/strings_ajuda.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
     <string name="aj_aba">Ayuda</string>
-    <string name="aj_aba_det">Manual: qué hace el launcher y cómo usar y configurar cada parte</string>
+    <string name="aj_aba_det">Manual: qué hace Sofaly y cómo usar y configurar cada parte</string>
     <string name="aj_dica_assunto">otro tema</string>
     <string name="aj_dica_rolar">desplazar</string>
     <string name="aj_posicao">%1$d de %2$d</string>
@@ -18,7 +18,7 @@
     <string name="aj_clima_titulo">Clima, pronóstico y calendario</string>
     <string name="aj_clima_resumo">OK en el clima para el pronóstico, OK en la fecha para el calendario</string>
     <string name="aj_protetor_titulo">Pantalla y energía</string>
-    <string name="aj_protetor_resumo">Salvapantallas, Sonido para dormir, Apagar sin uso</string>
+    <string name="aj_protetor_resumo">Protector de pantalla, Sonido para dormir, Apagar sin uso</string>
     <string name="aj_relogio_titulo">Despertador y temporizadores</string>
     <string name="aj_relogio_resumo">Alarmas, temporizadores con aviso, cronómetro, apagado</string>
     <string name="aj_tv_titulo">TV en vivo</string>

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.Estilo
 import android.content.Context
 import android.graphics.Typeface
 import android.graphics.drawable.Drawable
@@ -22,7 +23,7 @@ import android.widget.TextView
  */
 class AppShowcase(ctx: Context, fonte: Typeface, fonteForte: Typeface) : LinearLayout(ctx) {
     private val d = ctx.resources.displayMetrics.density
-    private fun dp(v: Int) = (v * d + 0.5f).toInt()
+    private fun dp(v: Int) = Estilo.dp(context, v)
     private val titulo = TextView(ctx).apply {
         typeface = fonteForte; textSize = 18f; setTextColor(0xFFFFF3E6.toInt()); maxLines = 1; ellipsize = TextUtils.TruncateAt.END
         setShadowLayer(6f, 0f, 1f, 0xCC000000.toInt())

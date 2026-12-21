@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvl_titulo">Termine und Listen für zu Hause</string>
+    <string name="tvl_titulo_det">Geburtstage, Countdowns, Erinnerungen, deine Dienste und Währungen</string>
+    <string name="tvl_aniversarios">Geburtstage (%1$d)</string>
+    <string name="tvl_contagens">Countdowns bis zum Termin (%1$d)</string>
+    <string name="tvl_lembretes">Erinnerungen für zu Hause (%1$d)</string>
+    <string name="tvl_servicos">Deine Dienste (%1$d)</string>
+    <string name="tvl_nome">Welcher Name?</string>
+    <string name="tvl_mes">Welcher Monat?</string>
+    <string name="tvl_dia">Welcher Tag?</string>
+    <string name="tvl_ano">Welches Jahr?</string>
+    <string name="tvl_ano_escrever">Jahr eingeben</string>
+    <string name="tvl_ano_det">Mit dem Geburtsjahr zeigt der Fernseher auch das Alter</string>
+    <string name="tvl_sem_ano">Ohne Jahr</string>
+    <string name="tvl_dia_todo">Den ganzen Tag</string>
+    <string name="tvl_mudar">Ändern</string>
+    <string name="tvl_texto">Woran soll der Fernseher erinnern?</string>
+    <string name="tvl_url">Adresse des Dienstes</string>
+    <string name="tvl_invalido">Speichern nicht möglich. Prüfe Text, Datum oder Adresse</string>
+    <string name="tvl_moedas_max">Bis zu %1$d Währungen</string>
+    <string name="tvl_lembrete_novo">Erinnerung schreiben</string>
+    <string name="tvl_lembrete_novo_det">Woran, an welchen Tagen und um wie viel Uhr</string>
+</resources>

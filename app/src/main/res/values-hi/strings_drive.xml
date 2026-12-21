@@ -17,5 +17,5 @@
     <string name="drv_escolha">कौन सी कॉपी?</string>
     <string name="drv_senha">बैकअप का पासवर्ड</string>
     <string name="drv_senha_errada">ग़लत बैकअप पासवर्ड (या फ़ाइल बदली गई)। कुछ रीस्टोर नहीं हुआ।</string>
-    <string name="drv_restaurado">रीस्टोर हो गया। लॉन्चर थोड़ी देर में फिर शुरू होगा।</string>
+    <string name="drv_restaurado">रीस्टोर हो गया। Sofaly थोड़ी देर में फिर शुरू होगा।</string>
 </resources>

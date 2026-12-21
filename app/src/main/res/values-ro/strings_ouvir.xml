@@ -2,7 +2,7 @@
 <!-- Ouvir parte 1 (17/11/2026): rádio que continua fora da tela (OuvirServico, RadioActivity, pílula da HOME). -->
 <resources>
     <string name="ra_parar">Oprește</string>
-    <string name="ra_parar_det">Radioul continuă pe ecranul principal și în screensaver până îl opriți</string>
+    <string name="ra_parar_det">Radioul continuă pe ecranul principal și în economizor de ecran până îl opriți</string>
     <string name="ra_parar_det_antigo">Ieșirea din acest ecran îl oprește și ea</string>
     <string name="ouv_canal">Radio în redare</string>
     <string name="ouv_abrir">Deschide ecranul radio</string>

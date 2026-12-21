@@ -39,18 +39,30 @@ object LembretesTv {
     private fun arquivo(ctx: Context) = File(ctx.filesDir, "lembretes.json")
     private fun trava(ctx: Context) = File(ctx.filesDir, "lembretes.lock")
 
-    fun listar(ctx: Context): List<Lembretes.Lembrete> =
-        Lembretes.deJson(runCatching { arquivo(ctx).readText() }.getOrNull())
+    /** Para mostrar: sem arquivo OU sem conseguir ler = vazia. Quem decide algo pela lista vazia usa [listarOuNull]. */
+    fun listar(ctx: Context): List<Lembretes.Lembrete> = listarOuNull(ctx).orEmpty()
 
-    /** Lê, aplica [mudar] e grava, trancando o arquivo contra o outro processo. Devolve a lista nova. */
-    fun editar(ctx: Context, mudar: (List<Lembretes.Lembrete>) -> List<Lembretes.Lembrete>): List<Lembretes.Lembrete> {
+    /** Null = o arquivo existe e não deu para ler agora. */
+    fun listarOuNull(ctx: Context): List<Lembretes.Lembrete>? {
+        val f = arquivo(ctx)
+        val texto = StoredFile.read(f)
+        return if (texto == null && f.exists()) null else Lembretes.deJson(texto)
+    }
+
+    /**
+     * Lê, aplica [mudar] e grava, trancando o arquivo contra o outro processo. Devolve a lista nova, ou null se não leu
+     * ou não gravou (então o arquivo fica como estava).
+     */
+    fun editar(ctx: Context, mudar: (List<Lembretes.Lembrete>) -> List<Lembretes.Lembrete>): List<Lembretes.Lembrete>? {
         val app = ctx.applicationContext
         return synchronized(this) {
             RandomAccessFile(trava(app), "rw").use { raf ->
                 raf.channel.lock().use {
-                    val nova = mudar(listar(app))
-                    PlayerCarga.gravarAtomico(arquivo(app), Lembretes.paraJson(nova))
-                    nova
+                    val f = arquivo(app)
+                    val antes = listarOuNull(app)
+                    if (antes == null || !StoredFile.mayReplace(f)) return@use null
+                    val nova = mudar(antes)
+                    nova.takeIf { PlayerCarga.gravarAtomico(f, Lembretes.paraJson(it)) }
                 }
             }
         }
@@ -79,35 +91,36 @@ object LembretesTv {
 
     /**
      * OK num programa futuro do guia em grade: marca ou desmarca. Chamar FORA da thread da tela (disco).
-     * Devolve true se ficou marcado.
+     * Devolve true se ficou marcado, false se desmarcou, null se não deu para salvar.
      */
-    fun alternar(ctx: Context, canal: Canal, p: Programa): Boolean {
+    fun alternar(ctx: Context, canal: Canal, p: Programa): Boolean? {
         var marcou = false
-        editar(ctx) { l ->
+        val salvo = editar(ctx) { l ->
             val (nova, sim) = Lembretes.alternar(Lembretes.limpar(l, System.currentTimeMillis()),
                 Lembretes.Lembrete(canal.id, canal.nome, p.titulo, p.inicio, p.fim))
             marcou = sim; nova
         }
         agendar(ctx)
-        return marcou
+        return if (salvo == null) null else marcou
     }
 
     /**
      * Guia (ideia 85): "Me avise" ([Lembretes.MODO_AVISAR]), "Troque sozinho na hora" ([Lembretes.MODO_TROCAR]) ou
-     * nada. FORA da thread da tela (disco).
+     * nada. FORA da thread da tela (disco). False = não deu para salvar.
      */
-    fun definir(ctx: Context, canal: Canal, p: Programa, modo: Int) {
-        editar(ctx) { l -> Lembretes.definir(Lembretes.limpar(l, System.currentTimeMillis()),
+    fun definir(ctx: Context, canal: Canal, p: Programa, modo: Int): Boolean {
+        val salvo = editar(ctx) { l -> Lembretes.definir(Lembretes.limpar(l, System.currentTimeMillis()),
             Lembretes.Lembrete(canal.id, canal.nome, p.titulo, p.inicio, p.fim), modo) }
         agendar(ctx)
+        return salvo != null
     }
 
     /** Apaga um lembrete (painel, MCP). */
     fun apagar(ctx: Context, chave: String): Boolean {
         var achou = false
-        editar(ctx) { l -> achou = l.any { it.chave == chave }; l.filterNot { it.chave == chave } }
+        val salvo = editar(ctx) { l -> achou = l.any { it.chave == chave }; l.filterNot { it.chave == chave } }
         agendar(ctx)
-        return achou
+        return achou && salvo != null
     }
 
     /**
@@ -152,8 +165,8 @@ object LembretesTv {
         }
         val nova = editar(app) { l -> Lembretes.gerar(l, candidatos.asSequence(), palavras, agora) }
         agendar(app)
-        Log.i(TAG, "varredura: ${palavras.size} palavras, ${candidatos.size} programas, ${nova.size} lembretes")
-        return nova.count { !it.manual }
+        Log.i(TAG, "varredura: ${palavras.size} palavras, ${candidatos.size} programas, ${nova?.size ?: "sem salvar"} lembretes")
+        return nova.orEmpty().count { !it.manual }
     }
 
     private fun pendente(ctx: Context) = PendingIntent.getBroadcast(
@@ -164,7 +177,10 @@ object LembretesTv {
     /** (Re)agenda o próximo aviso. Sem nada por avisar, cancela. Idempotente. */
     fun agendar(ctx: Context) {
         val am = ctx.getSystemService(AlarmManager::class.java) ?: return
-        val quando = Lembretes.proximoAviso(listar(ctx), System.currentTimeMillis())
+        // Sem conseguir ler não se sabe se há lembrete: o alarme já armado (e o plano no servidor) ficam como estão.
+        val lista = listarOuNull(ctx) ?: return
+        val quando = Lembretes.proximoAviso(lista, System.currentTimeMillis())
+        LembretesPush.sincronizarDepois(ctx)   // 15/12: o servidor avisa o celular mesmo com a TV desligada (desligado por padrão)
         if (quando == null) { am.cancel(pendente(ctx)); return }
         try {
             am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, quando, pendente(ctx))
@@ -194,7 +210,12 @@ object LembretesTv {
             devidos.filter { it !== primeiro }.forEach {
                 if (acesa) TvNotice.quick(app, txt(R.string.lb_comeca_as, TimeText.clock(it.inicio)), "${it.titulo} · ${it.canalNome}", 12)
             }
-            if (!primeiro.trocar) Avisos.enviar(app, Avisos.Tipo.LEMBRETE, txt(R.string.lb_comeca_as, TimeText.clock(primeiro.inicio)), "${primeiro.titulo} · ${primeiro.canalNome}")
+            // Se o servidor já cobre um aviso (LembretesPush), ele manda ao celular: a TV não manda de novo.
+            Lembretes.paraOCelular(devidos) { LembretesPush.cobre(app, it) }.forEach {
+                Avisos.enviar(app, Avisos.Tipo.LEMBRETE, txt(R.string.lb_comeca_as, TimeText.clock(it.inicio)), "${it.titulo} · ${it.canalNome}", marca = LembretesPush.idDe(it.chave))
+            }
+            // Espera mais que o normal: o servidor dispara na mesma hora e um plano novo não pode tirar o aviso antes.
+            LembretesPush.sincronizarDepois(app, 90_000)
         }
         agendar(app)
     }

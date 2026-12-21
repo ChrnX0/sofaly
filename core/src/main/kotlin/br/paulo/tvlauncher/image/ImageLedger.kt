@@ -68,7 +68,10 @@ object ImageLedger {
         items.mapNotNull { item ->
             val b = item.ref.get()?.takeIf { !it.isRecycled } ?: return@mapNotNull null
             if (seen.put(b, true) != null) return@mapNotNull null
-            ImageTally.Entry(item.origin, b.width, b.height, runCatching { b.allocationByteCount.toLong() }.getOrDefault(0L))
+            // HARDWARE (04/12/2026): vive só na placa de vídeo, não na memória do app; à parte no relatório para não somar
+            // com o que pesa no PSS.
+            val origem = if (b.config == Bitmap.Config.HARDWARE) item.origin + " (gpu)" else item.origin
+            ImageTally.Entry(origem, b.width, b.height, runCatching { b.allocationByteCount.toLong() }.getOrDefault(0L))
         }
     }
 

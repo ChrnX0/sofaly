@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.takeSafe
 import java.security.MessageDigest
 import java.util.Base64
 
@@ -59,7 +60,7 @@ object ConectorWindows {
      * letra): o .cmd só aceita ASCII e assim nenhum caractere do nome da TV vira comando.
      */
     fun linhaDoRotulo(rotulo: String): String {
-        val codigos = rotulo.take(60).map { it.code }.joinToString(",")
+        val codigos = rotulo.takeSafe(60).map { it.code }.joinToString(",")
         val d = '$'
         return "powershell -NoProfile -Command \"${d}n=New-Object -ComObject WScript.Network;${d}d=${d}n.EnumNetworkDrives();" +
             "for(${d}i=0;${d}i -lt ${d}d.Count();${d}i+=2){if(${d}d.Item(${d}i) -and ${d}d.Item(${d}i+1) -eq '%ALVO%'){" +

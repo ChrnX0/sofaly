@@ -4,11 +4,9 @@
     <!-- Ideia 46: Extras dentro das abas -->
     <string name="cfg_extras_secao">Další možnosti</string>
     <!-- Ideia 43: QR that opens the right page of the web panel -->
-    <string name="qrd_fotos">Fotky spořiče z telefonu</string>
-    <string name="qrd_fotos_det">Ukáže kód: telefon otevře panel přímo na stránce fotek</string>
+    <string name="cfg_no_celular_det">Ukáže kód: telefon otevře panel přímo na této obrazovce</string>
     <string name="qrd_mural">Rodinná nástěnka z telefonu</string>
     <string name="qrd_mural_det">Nákupní seznam a připnuté poznámky</string>
-    <string name="qrd_cenas">Scény z telefonu</string>
     <string name="qrd_cenas_det">Vytvářejte a testujte scény ve webovém panelu</string>
     <string name="qrd_casa">Home Assistant z telefonu</string>
     <string name="qrd_casa_det">Adresa a token vašeho Home Assistantu ve webovém panelu</string>
@@ -37,9 +35,9 @@
     <string name="cfg2_aba_avancado">Pokročilé</string>
     <string name="cfg2_aba_avancado_det">Síť, nástroje, tovární aplikace, oprávnění a shell. Potřeba jen zřídka.</string>
     <string name="cfg2_sec_visitas">Hosté</string>
-    <string name="cfg2_sec_celular">Z vašeho telefonu</string>
+    <string name="cfg_no_celular">Nastavit v telefonu</string>
     <string name="cfg2_sec_ferramentas">Nástroje</string>
-    <string name="cfg2_sec_ocultos_sistema">Systémové aplikace skryté launcherem</string>
+    <string name="cfg2_sec_ocultos_sistema">Systémové aplikace skryté Sofaly</string>
     <string name="cfg2_apps_visita_det">Vyberte, které aplikace zmizí, když je zapnutý režim pro hosty</string>
     <string name="cfg2_apps_visita_sub">tyto zmizí, když je zapnutý režim pro hosty</string>
     <string name="cfg2_some_visita">skryto pro hosty</string>
@@ -53,7 +51,7 @@
     <string name="oc_aparece">na domovské obrazovce</string>
     <string name="oc_aviso_titulo">Aplikace skryta</string>
     <string name="oc_aviso">Znovu zobrazit: Nastavení › Domovská obrazovka › Skryté aplikace</string>
-    <string name="extras_LER_FOCO">Číst nahlas to, co má fokus, na každé obrazovce launcheru</string>
+    <string name="extras_LER_FOCO">Číst nahlas to, co má fokus, na každé obrazovce Sofaly</string>
     <!-- Ideia 44: sugestões -->
     <string name="sug_desligar_titulo">Vypínat televizor samočinně?</string>
     <string name="sug_desligar">Televizor byl tento týden zapnutý po půlnoci %1$d nocí. Vypnout ho po 2 hodinách, kdy nikdo nepoužívá ovladač? (Varuje 60 sekund předem.)</string>
@@ -66,7 +64,7 @@
     <string name="sug_feito">Pro pozdější změnu: Nastavení › Obrazovka a napájení</string>
     <!-- Ideia 47: tamanho do texto -->
     <string name="tt_titulo">Velikost textu</string>
-    <string name="tt_det">Na každé obrazovce launcheru. Filmy, seriály a živá TV už byly větší a rostou s ním</string>
+    <string name="tt_det">Na každé obrazovce Sofaly. Filmy, seriály a živá TV už byly větší a rostou s tím</string>
     <string name="tt_normal">Normální</string>
     <string name="tt_grande">Velký</string>
     <string name="tt_maior">Větší</string>
@@ -99,14 +97,14 @@
     <string name="vq_texto">Naskenujte ho telefonem, abyste si ho uložili nebo poslali někomu se Sofaly.</string>
     <string name="vq_fechar">Zavřít</string>
     <string name="pl_titulo">Tarify</string>
-    <string name="pl_texto">Vše je zatím zdarma.</string>
+    <string name="pl_texto">Co je zdarma, zůstane zdarma.</string>
     <string name="pl_basico">Basic</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
     <string name="pl_basico_itens">• Domovská obrazovka, spořič\n• Budík, snadná obrazovka\n• Přehrávač a rádia\n• 1 seznam IPTV\n• 3 motivy a vlastní fotka</string>
     <string name="pl_pro_itens">• Vše z Basic\n• Mnoho seznamů IPTV, nahrávání\n• Úplný webový panel\n• Claude, rutiny, Home Assistant\n• Všechny motivy, záloha v cloudu</string>
     <string name="pl_ultra_itens">• Vše z Pro\n• Lepší počasí (3 modely)\n• Péče na dálku\n• Automatické titulky\n• Až 3 televizory</string>
-    <string name="pl_qr">Naskenujte telefonem pro zobrazení cen a nákup.</string>
+    <string name="pl_qr">Naskenujte telefonem a dozvíte se více.</string>
     <string name="pl_assinar">Předplatit</string>
     <string name="pl_assinar_preco">Předplatit · %1$s</string>
     <string name="pl_seu_plano">Váš tarif</string>
@@ -116,6 +114,4 @@
     <string name="cfg_sec_tema">Motiv a pozadí</string>
     <string name="cfg_sec_leitura">Čtení</string>
     <string name="cfg_sec_inicio">Domovská obrazovka</string>
-    <string name="cl_calibrar">Kalibrace obrazu</string>
-    <string name="cl_calibrar_det">Testovací obrazce: šedá, téměř černá a téměř bílá, okraje, barvy a čáry</string>
 </resources>

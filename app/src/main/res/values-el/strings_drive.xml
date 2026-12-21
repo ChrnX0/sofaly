@@ -17,5 +17,5 @@
     <string name="drv_escolha">Ποιο αντίγραφο;</string>
     <string name="drv_senha">Κωδικός του αντιγράφου</string>
     <string name="drv_senha_errada">Λάθος κωδικός αντιγράφου (ή το αρχείο άλλαξε). Δεν επαναφέρθηκε τίποτα.</string>
-    <string name="drv_restaurado">Επαναφέρθηκε. Ο launcher επανεκκινεί σε λίγο.</string>
+    <string name="drv_restaurado">Επαναφέρθηκε. Η Sofaly επανεκκινεί σε λίγο.</string>
 </resources>

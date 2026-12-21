@@ -29,7 +29,7 @@
     <string name="sync_sair">Esci da %1$s</string>
     <string name="sync_bloqueado">In pausa: è attiva la modalità ospiti o un profilo bambino.</string>
     <string name="sync_outro_perfil">In pausa: la sincronizzazione appartiene a un altro profilo.</string>
-    <string name="sync_trakt_cheia">La tua lista Trakt è piena (gli account gratuiti ne tengono 100). Il launcher continua solo sulla TV.</string>
+    <string name="sync_trakt_cheia">La tua lista Trakt è piena (gli account gratuiti ne tengono 100). Sofaly continua solo sulla TV.</string>
     <string name="sync_ligado">Attivo</string>
     <string name="sync_desligado">Disattivo</string>
     <string name="sync_fonte_trakt">Dati da Trakt (trakt.tv)</string>

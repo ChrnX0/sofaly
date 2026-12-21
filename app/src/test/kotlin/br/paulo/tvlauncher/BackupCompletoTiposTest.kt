@@ -78,4 +78,37 @@ class BackupCompletoTiposTest {
     @Test fun perfisCabemNoBackup() {
         assertTrue(LocalProfiles.MAX_TOTAL * PerfilDados.ARQUIVOS_POR_PERFIL.size <= BackupCompleto.MAX_COPIAS_PERFIL)
     }
+
+    @Test fun conferirTiposRecusaNuloTipoErradoEFloatInfinito() {
+        val invalidos = listOf(
+            "s_null" to item("s", JSONObject.NULL),
+            "s_num" to item("s", 123),
+            "ss_null" to item("ss", org.json.JSONArray().put("ok").put(JSONObject.NULL)),
+            "ss_num" to item("ss", org.json.JSONArray().put(123)),
+            "f_inf" to item("f", 1e308),
+        )
+        for ((caso, v) in invalidos) {
+            val falha = runCatching { BackupCompleto.conferirTipos("extras", JSONObject().put(caso, v)) {} }.exceptionOrNull()
+            assertTrue("devia recusar $caso, mas veio $falha", falha is IllegalArgumentException)
+        }
+    }
+
+    @Test fun conferirTiposExigeInteiroEmIteracoesDoPin() {
+        for (chave in listOf("pin_iteracoes", "fam_iteracoes")) {
+            for (v in listOf(item("s", "100000"), item("l", 100_000L))) {
+                val falha = runCatching { BackupCompleto.conferirTipos("painel_seguro", JSONObject().put(chave, v)) {} }.exceptionOrNull()
+                assertTrue("$chave/$v devia falhar, veio $falha", falha is IllegalArgumentException)
+            }
+            val ok = BackupCompleto.conferirTipos("painel_seguro", JSONObject().put(chave, item("i", 100_000))) {}
+            assertEquals(100_000, ok.getJSONObject(chave).getInt("v"))
+        }
+    }
+
+    @Test fun conferirTamanhoContaBytesUtf8() {
+        val texto = "é".repeat(BackupCompleto.LIMITE_BYTES / 2 + 10)
+        assertTrue(texto.length <= BackupCompleto.LIMITE_BYTES)
+        assertTrue(texto.toByteArray(Charsets.UTF_8).size > BackupCompleto.LIMITE_BYTES)
+        val falha = runCatching { BackupCompleto.conferirTamanho(texto) }.exceptionOrNull()
+        assertTrue("devia recusar excesso de bytes UTF-8, veio $falha", falha is IllegalStateException)
+    }
 }

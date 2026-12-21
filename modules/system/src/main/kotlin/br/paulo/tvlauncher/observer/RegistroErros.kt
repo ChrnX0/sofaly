@@ -27,6 +27,12 @@ object RegistroErros {
     const val MAXIMO = 10
     private const val LIMITE_CHARS = 32_000   // uma pilha enorme (StackOverflow) não enche a pasta
 
+    /** A mensagem do erro de mentira do adb (TESTE_ERRO): é por ela que ele não conta como queda (#2249). */
+    const val MENSAGEM_TESTE = "teste do registro de erros (adb)"
+
+    /** O arquivo gravado é o erro de teste? Puro (ErrosFiltradosTest). */
+    fun deTeste(texto: String): Boolean = texto.lineSequence().any { it == "Erro: IllegalStateException: $MENSAGEM_TESTE" }
+
     fun pasta(ctx: Context) = File(ctx.filesDir, "erros")
 
     /**
@@ -43,11 +49,11 @@ object RegistroErros {
     private class Tratador(val app: Context, val anterior: Thread.UncaughtExceptionHandler?) : Thread.UncaughtExceptionHandler {
         override fun uncaughtException(t: Thread, e: Throwable) {
             // try/catch amplo de propósito: um erro aqui dentro não pode esconder o erro original.
-            try { gravar(app, t.name, e) } catch (_: Throwable) {}
+            try { gravar(app, t.name, e) } catch (_: Throwable) {} // dentro do tratador de queda nada pode lançar de novo, senão perde-se a queda original
             // Atualização vigiada: conta a queda (2 em 10 min logo depois de atualizar = versão ruim).
-            try { VigiaAtualizacao.aoCair(app, e) } catch (_: Throwable) {}
+            try { VigiaAtualizacao.aoCair(app, e) } catch (_: Throwable) {} // dentro do tratador de queda nada pode lançar de novo, senão perde-se a queda original
             // Modo de segurança da HOME (degrau 2): 3 quedas seguidas antes de a HOME firmar = HOME mínima.
-            try { ModoSeguro.aoCair(app) } catch (_: Throwable) {}
+            try { ModoSeguro.aoCair(app) } catch (_: Throwable) {} // dentro do tratador de queda nada pode lançar de novo, senão perde-se a queda original
             anterior?.uncaughtException(t, e)
         }
     }
@@ -121,8 +127,10 @@ object RegistroErros {
     class Entrada(val arquivo: File, val quando: Long, val resumo: String, val texto: String) {
         /** O erro foi gravado por esta versão ([codigo] = versionCode)? */
         fun daVersao(codigo: Long) = daVersao(texto, codigo)
-        /** Conta como queda da versão (compatibilidade, Relatar)? Saída do :player por memória ou sinal não (PlayerExitRules). */
-        val queda: Boolean get() = PlayerExitRules.contaComoQueda(resumo)
+        /** Erro de mentira do adb, para provar que o registro e o envio funcionam. */
+        val teste: Boolean get() = deTeste(texto)
+        /** Conta como queda da versão (compatibilidade, Relatar)? Teste não; saída do :player por memória ou sinal também não (PlayerExitRules). */
+        val queda: Boolean get() = !teste && PlayerExitRules.contaComoQueda(resumo)
     }
 
     /**

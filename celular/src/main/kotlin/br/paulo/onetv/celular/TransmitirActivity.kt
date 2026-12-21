@@ -36,12 +36,11 @@ class TransmitirActivity : Activity() {
         Visual.atualizar(this)
         tv = Tvs.porChave(this, intent.getStringExtra(EXTRA_CHAVE)) ?: ApiTv.ultima(this) ?: run { finish(); return }
         window.statusBarColor = Visual.FUNDO; window.navigationBarColor = Visual.FUNDO
-        if (Visual.claro) window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
         val raiz = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL; setBackgroundColor(Visual.FUNDO)
             setPadding(Visual.dp(this@TransmitirActivity, 20), Visual.dp(this@TransmitirActivity, 24), Visual.dp(this@TransmitirActivity, 20), Visual.dp(this@TransmitirActivity, 20))
         }
-        raiz.addView(Visual.texto(this, getString(R.string.cel_cast_titulo), 24f, negrito = true))
+        raiz.addView(Visual.texto(this, getString(R.string.cel_cast_titulo), 24f, negrito = true, cabecalho = true))
         situacao = Visual.texto(this, "", 16f, Visual.TEXTO_2)
             .apply { setPadding(0, Visual.dp(this@TransmitirActivity, 8), 0, Visual.dp(this@TransmitirActivity, 8)) }
         raiz.addView(situacao)
@@ -70,7 +69,7 @@ class TransmitirActivity : Activity() {
             ui.post {
                 if (!vivo(minha)) return@post
                 denovo.visibility = View.VISIBLE
-                if (a.codigo != 200) { situacao.text = textoDeFalha(TransmitirRegras.envio(a.codigo)); return@post }
+                if (a.codigo != 200) { situacao.dizer(textoDeFalha(TransmitirRegras.envio(a.codigo))); return@post }
                 val achados = TransmitirRegras.aparelhos(a.json)
                 mostrarEstado(TransmitirRegras.estado(e?.json), achados.isEmpty())
                 achados.forEach { ap ->
@@ -83,13 +82,13 @@ class TransmitirActivity : Activity() {
 
     private fun enviar(ap: TransmitirRegras.Aparelho) {
         val minha = ++rodada
-        situacao.text = getString(R.string.cel_cast_enviando, ap.nome)
+        situacao.dizer(getString(R.string.cel_cast_enviando, ap.nome))
         ApiTv.emSegundoPlano {
             val r = ApiTv.chamar(tv, "POST", TransmitirRegras.caminhoEnviar(ap.id))
             ui.post {
                 if (!vivo(minha)) return@post
                 val e = TransmitirRegras.envio(r.codigo)
-                if (e != TransmitirRegras.Envio.OK) { situacao.text = textoDeFalha(e); return@post }
+                if (e != TransmitirRegras.Envio.OK) { situacao.dizer(textoDeFalha(e)); return@post }
                 parar.visibility = View.VISIBLE
                 perguntar(minha, ap.nome, PERGUNTAS)
             }
@@ -103,8 +102,10 @@ class TransmitirActivity : Activity() {
             val e = TransmitirRegras.estado(if (r.codigo == 200) r.json else null)
             ui.post {
                 if (!vivo(minha)) return@post
+                // Sessão caída (401): perguntar de novo só repetiria o 401 até o prazo e acabaria em "sem confirmação". Pede o PIN já.
+                if (r.codigo == 401) { parar.visibility = View.GONE; situacao.dizer(textoDeFalha(TransmitirRegras.envio(401))); return@post }
                 if (TransmitirRegras.definitivo(e.situacao) || restantes <= 1) mostrarEstado(e, false, nome)
-                else { situacao.text = getString(R.string.cel_cast_enviando, nome); ui.postDelayed({ if (vivo(minha)) perguntar(minha, nome, restantes - 1) }, PERGUNTA_MS) }
+                else { situacao.dizer(getString(R.string.cel_cast_enviando, nome)); ui.postDelayed({ if (vivo(minha)) perguntar(minha, nome, restantes - 1) }, PERGUNTA_MS) }
             }
         }
     }
@@ -112,17 +113,21 @@ class TransmitirActivity : Activity() {
     private fun mostrarEstado(e: TransmitirRegras.Estado, semAparelhos: Boolean, nome: String? = null) {
         val destino = e.destino ?: nome ?: ""
         val tocando = e.situacao == TransmitirRegras.Situacao.TOCANDO
-        parar.visibility = if (tocando || e.situacao == TransmitirRegras.Situacao.ENVIANDO) View.VISIBLE else View.GONE
-        situacao.text = when (e.situacao) {
+        val semConfirmacao = TransmitirRegras.semConfirmacao(e.situacao, nome != null)
+        parar.visibility = if (tocando || semConfirmacao || e.situacao == TransmitirRegras.Situacao.ENVIANDO) View.VISIBLE else View.GONE
+        situacao.dizer(when (e.situacao) {
             TransmitirRegras.Situacao.TOCANDO -> getString(R.string.cel_cast_tocando, destino)
             TransmitirRegras.Situacao.ENVIANDO -> getString(R.string.cel_cast_enviando, destino)
             TransmitirRegras.Situacao.FALHOU -> getString(R.string.cel_cast_falhou, destino)
+            TransmitirRegras.Situacao.SEM_REDE -> getString(R.string.cel_cast_sem_rede)
+            TransmitirRegras.Situacao.NAO_TOCOU -> getString(R.string.cel_cast_nao_tocou, destino)
+            TransmitirRegras.Situacao.PERDEU -> getString(R.string.cel_cast_perdeu, destino)
             TransmitirRegras.Situacao.IDENTIDADE -> getString(R.string.cel_cast_identidade)
             TransmitirRegras.Situacao.ACABOU -> getString(R.string.cel_cast_acabou)
-            TransmitirRegras.Situacao.DESCONHECIDA -> if (semAparelhos) getString(R.string.cel_cast_nenhuma) else ""
+            TransmitirRegras.Situacao.DESCONHECIDA -> if (semConfirmacao) getString(R.string.cel_cast_sem_confirmacao, destino) else if (semAparelhos) getString(R.string.cel_cast_nenhuma) else ""
             // Logo depois de enviar (nome != null), "parada" é o fim da transmissão; ao abrir a tela, é só "nada transmitindo".
             TransmitirRegras.Situacao.PARADA -> if (nome != null) getString(R.string.cel_cast_parada) else if (semAparelhos) getString(R.string.cel_cast_nenhuma) else ""
-        }
+        })
     }
 
     private fun pararTransmissao() {
@@ -131,13 +136,30 @@ class TransmitirActivity : Activity() {
             val r = ApiTv.chamar(tv, "POST", TransmitirRegras.PARAR)
             ui.post {
                 if (!vivo(minha)) return@post
-                if (r.codigo in 200..299) { parar.visibility = View.GONE; situacao.text = getString(R.string.cel_cast_parada) }
-                else situacao.text = textoDeFalha(TransmitirRegras.envio(r.codigo))
+                if (r.codigo in 200..299) { parar.visibility = View.GONE; situacao.dizer(getString(R.string.cel_cast_parada)) }
+                else situacao.dizer(textoDeFalha(TransmitirRegras.envio(r.codigo)))
             }
         }
     }
 
-    private fun textoDeFalha(e: TransmitirRegras.Envio) = getString(when (e) {
+    /** Sessão caída (401): o painel abre para o PIN, igual ao controle (ControleActivity.entrarPrimeiro), uma vez por volta à tela. */
+    private var abriuPainel = false
+    // Só abre o painel com a tela na frente: a resposta 401 pode chegar depois de a pessoa sair (o pedido leva segundos), e
+    // abrir o PIN por cima de outro app é abrir uma tela que ela não pediu (caça de 09/12/2026, igual ao EnviarActivity).
+    private var ativo = false
+    override fun onResume() { super.onResume(); abriuPainel = false; ativo = true }
+    override fun onPause() { ativo = false; super.onPause() }
+
+    private fun textoDeFalha(e: TransmitirRegras.Envio): String {
+        if (e == TransmitirRegras.Envio.ENTRAR && !abriuPainel && ativo && !isFinishing) {
+            abriuPainel = true
+            startActivity(android.content.Intent(this, PainelActivity::class.java)
+                .putExtra(PainelActivity.EXTRA_IP, tv.ip).putExtra(PainelActivity.EXTRA_CHAVE, Pareamento.chave(tv)))
+        }
+        return textoDaFalha(e)
+    }
+
+    private fun textoDaFalha(e: TransmitirRegras.Envio) = getString(when (e) {
         TransmitirRegras.Envio.NADA_TOCANDO -> R.string.cel_cast_nada
         TransmitirRegras.Envio.PROCURE_DE_NOVO -> R.string.cel_cast_nenhuma
         TransmitirRegras.Envio.ENTRAR -> R.string.cel_ctrl_entrar

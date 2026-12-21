@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rg_news">Berita</string>
+    <string name="rg_talk">Obrolan</string>
+    <string name="rg_classical">Klasik</string>
+    <string name="rg_electronic">Elektronik</string>
+    <string name="rg_80s">Era 80-an</string>
+    <string name="rg_oldies">Lawas</string>
+    <string name="rg_sports">Olahraga</string>
+    <string name="rg_kids">Anak-anak</string>
+    <string name="rg_entertainment">Hiburan</string>
+    <string name="rg_journalism">Jurnalisme</string>
+    <string name="rg_relax">Santai</string>
+</resources>

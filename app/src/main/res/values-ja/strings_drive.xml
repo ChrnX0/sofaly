@@ -17,5 +17,5 @@
     <string name="drv_escolha">どのコピーにしますか？</string>
     <string name="drv_senha">バックアップのパスワード</string>
     <string name="drv_senha_errada">バックアップのパスワードが違います（またはファイルが変更されています）。何も復元されませんでした。</string>
-    <string name="drv_restaurado">復元しました。まもなくランチャーが再起動します。</string>
+    <string name="drv_restaurado">復元しました。まもなく Sofaly が再起動します。</string>
 </resources>

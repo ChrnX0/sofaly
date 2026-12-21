@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.ClockAge
+
 /**
  * Toda falha em uma frase e um botão (elevação 2.3, onda 1, 17/11/2026): o catálogo, puro (FalhasTest). A parte que
  * olha a TV e mostra é o FalhasTv.
@@ -55,7 +57,7 @@ object Falhas {
         if (s.livreMb != null && s.livreMb < DISCO_MINIMO_MB) add(Tipo.DISCO_CHEIO)
         if (s.shellOk == false) add(Tipo.SHELL_PARADO)
         if (s.tunelFaltaLogin) add(Tipo.TUNEL_SEM_LOGIN)
-        if (s.backupLigado && s.agora - maxOf(s.ultimoBackupOk, s.backupDesde) > BACKUP_ATRASO_MS) add(Tipo.BACKUP_FALHOU)
+        if (s.backupLigado && ClockAge.of(maxOf(s.ultimoBackupOk, s.backupDesde), s.agora) > BACKUP_ATRASO_MS) add(Tipo.BACKUP_FALHOU)
     }.sortedBy { it.ordinal }
 
     fun relogioErrado(s: Sinais): Boolean =
@@ -65,10 +67,17 @@ object Falhas {
     /**
      * O canal não tocou nem na reserva. Lista do canal vencida, ou o servidor recusando (401/403 = conta), é a LISTA;
      * o resto (404, 5xx, sem resposta, arquivo ruim) é o CANAL que caiu no provedor.
+     *
+     * [contaEmOrdem] (07/12/2026, Sala: 403 em todos os canais com a conta Ativa, validade em 2027, e o app dizia "sua lista
+     * venceu"): a conta respondeu e está ativa, no prazo e com tela livre. Então o 403 é do provedor recusando ESTE canal
+     * agora (limite de conexões, bloqueio passageiro), não da lista: vira "o canal não está chegando". null = não sei.
      */
-    fun doPlayer(codigoHttp: Int?, listaVencida: Boolean): Tipo =
-        if (listaVencida || codigoHttp == 401 || codigoHttp == 403 || codigoHttp == 458 || codigoHttp == 512) Tipo.LISTA_VENCEU
-        else Tipo.CANAL_CAIU
+    fun doPlayer(codigoHttp: Int?, listaVencida: Boolean, contaEmOrdem: Boolean? = null): Tipo = when {
+        listaVencida -> Tipo.LISTA_VENCEU
+        codigoHttp == 403 && contaEmOrdem == true -> Tipo.CANAL_CAIU
+        codigoHttp == 401 || codigoHttp == 403 || codigoHttp == 458 || codigoHttp == 512 -> Tipo.LISTA_VENCEU
+        else -> Tipo.CANAL_CAIU
+    }
 
     private val CODIGO_CRU = Regex("""\b(?:HTTP|errno|E[A-Z]{3,}|[A-Za-z]+Exception|ERR_[A-Z_]+|0x[0-9a-fA-F]+)\b|\b[45]\d\d\b""")
 

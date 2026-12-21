@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import br.paulo.tvlauncher.player.VariantesCanal.Nivel
 
@@ -29,7 +30,7 @@ object QualidadeTv {
     /** A maior banda (bits/s) medida nas últimas 24 h, ou null. */
     fun banda(ctx: Context, agora: Long = System.currentTimeMillis()): Long? {
         val p = prefs(ctx)
-        if (agora - p.getLong("banda_em", 0L) > BANDA_VALE_MS) return null
+        if (ClockAge.of(p.getLong("banda_em", 0L), agora) > BANDA_VALE_MS) return null
         return p.getLong("banda", 0L).takeIf { it > 0 }
     }
 

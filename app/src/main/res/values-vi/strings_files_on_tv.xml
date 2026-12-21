@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvf_fotos">Ảnh trình bảo vệ màn hình</string>
+    <string name="tvf_videos">Video trình bảo vệ màn hình</string>
+    <string name="tvf_foto_perfil">Ảnh hồ sơ</string>
+    <string name="tvf_escolher">Chọn ảnh</string>
+    <string name="tvf_foto_tirada">Đã gỡ ảnh: vòng tròn lại hiện chữ cái đầu.</string>
+    <string name="tvf_foto_ok">Đã đổi ảnh. Ảnh hiện trên TV khi màn hình chính mở lại.</string>
+    <string name="tvf_mais">Xem thêm</string>
+    <string name="tvf_opml_importar">Nhập danh sách (OPML)</string>
+    <string name="tvf_opml_exportar">Xuất danh sách (OPML)</string>
+    <string name="tvf_opml_grande">Danh sách quá lớn.</string>
+    <string name="tvf_acessos">Quyền truy cập cho người khác</string>
+    <string name="tvf_celulares">Điện thoại có quyền truy cập</string>
+    <string name="tvf_sem_celular">Không có điện thoại nào có quyền truy cập.</string>
+    <string name="tvf_uso">Lần dùng cuối</string>
+    <string name="tvf_de_fora">Điều khiển TV khi ở ngoài nhà</string>
+    <string name="tvf_convite_familia">Lời mời cho gia đình</string>
+    <string name="tvf_convite_dia">Lời mời một ngày (khách)</string>
+    <string name="tvf_familia">Gia đình</string>
+    <string name="tvf_visita">Khách một ngày</string>
+    <string name="tvf_familia_det">Người mở liên kết có thể dùng điều khiển, mở ứng dụng và gửi tin nhắn, ảnh, cho đến khi bạn thu hồi.</string>
+    <string name="tvf_visita_det">Người mở liên kết có thể dùng điều khiển và mở ứng dụng cho đến giờ này ngày mai.</string>
+    <string name="tvf_criar">Tạo lời mời?</string>
+    <string name="tvf_revogar">Thu hồi</string>
+    <string name="tvf_revogar_convite">Thu hồi lời mời?</string>
+    <string name="tvf_revogar_convite_det">Người vào bằng lời mời sẽ rời bảng điều khiển ngay.</string>
+    <string name="tvf_revogar_celular">Thu hồi quyền truy cập của điện thoại này?</string>
+    <string name="tvf_revogar_celular_det">Nó rời bảng điều khiển và chỉ quay lại khi quét mã QR của TV.</string>
+    <string name="tvf_vence">Lời mời hết hạn %1$s</string>
+    <string name="tvf_criado">Lời mời được tạo ngày %1$s</string>
+    <string name="tvf_todos">Thêm tất cả (%1$d)</string>
+    <string name="tvf_contagem">Đã thêm: %1$d/%2$d</string>
+    <string name="tvf_fora">Không thêm được: tệp quá lớn, định dạng khác hoặc TV hết chỗ.</string>
+    <string name="tvf_de_onde">Chọn từ bộ nhớ TV, ổ USB hoặc thư mục mạng</string>
+    <string name="tvf_acessos_det">Điện thoại có quyền truy cập · Lời mời cho gia đình</string>
+</resources>

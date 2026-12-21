@@ -55,6 +55,26 @@ class ContaIptvTest {
         assertEquals("venceu há 5 dias", ContaIptv.prazo((agora - 4 * dia - 3_600_000) / 1000, agora))
     }
 
+    /** A Conta e a pílula da HOME contam os mesmos dias (de calendário) perto da meia-noite, e avisam no mesmo limite. */
+    @Test fun contaEPilulaConcordam() {
+        val dia = 86_400_000L
+        val meiaNoite = 1_800_000_000_000L - 1_800_000_000_000L % dia + dia   // 00:00 UTC de um dia qualquer
+        val agora = meiaNoite - 60_000L                                        // 23:59 do dia anterior
+        val expira = (meiaNoite + 3_600_000L) / 1000                           // 01:00 do dia seguinte: 2 h depois, mas "amanhã"
+        assertEquals("falta 1 dia", ContaIptv.prazo(expira, agora, fuso = utc))
+        assertEquals("Casa vence amanhã", ContaIptv.avisoVencimento(listOf("Casa" to expira), agora, utc))
+        // 23:00 -> 22:00 dois dias depois: 47 h, mas dois dias de calendário (e a divisão por 24 h dava 1).
+        val tarde = meiaNoite - 3_600_000L
+        val e2 = (meiaNoite + dia + 22 * 3_600_000L) / 1000
+        assertEquals("faltam 2 dias", ContaIptv.prazo(e2, tarde, fuso = utc))
+        assertEquals("Casa vence em 2 dias", ContaIptv.avisoVencimento(listOf("Casa" to e2), tarde, utc))
+        // Limite do amarelo: a pílula avisa com 7 dias, a Conta pinta o valor também.
+        val s = Xtream.Situacao(true, "Active", (meiaNoite + 7 * dia + 3_600_000L) / 1000, 2, 0, usuario = "ana")
+        val l = ContaIptv.linhas(xtream, s, true, agoraMs = meiaNoite + 3_600_000L, fuso = utc).first { it.rotulo == "Vence em" }
+        assertEquals("Casa vence em 7 dias", ContaIptv.avisoVencimento(listOf("Casa" to s.expiraEm!!), meiaNoite + 3_600_000L, utc))
+        assertTrue(l.alerta)
+    }
+
     @Test fun linhasDaContaXtream() {
         val s = Xtream.Situacao(true, "Active", 1798761600L, 2, 0, usuario = "ana", criadaEm = 1735689600L)
         val l = ContaIptv.linhas(xtream, s, consultou = true, agoraMs = 1_790_000_000_000L, fuso = utc)

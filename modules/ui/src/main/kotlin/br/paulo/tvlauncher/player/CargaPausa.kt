@@ -24,7 +24,7 @@ class CargaPausa(val tetoBytes: Long) : LoadControl {
 
     private val base: DefaultLoadControl = DefaultLoadControl.Builder()
         .setBufferDurationsMs(PausaAoVivo.NORMAL_MS.toInt(), PausaAoVivo.TETO_MS.toInt(),
-            DefaultLoadControl.DEFAULT_BUFFER_FOR_PLAYBACK_MS, DefaultLoadControl.DEFAULT_BUFFER_FOR_PLAYBACK_AFTER_REBUFFER_MS)
+            PausaAoVivo.INICIO_MS.toInt(), DefaultLoadControl.DEFAULT_BUFFER_FOR_PLAYBACK_AFTER_REBUFFER_MS)
         .setTargetBufferBytes(tetoBytes.toInt())
         .build()
 

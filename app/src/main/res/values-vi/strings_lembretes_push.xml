@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lpush_titulo">Lời nhắc trên điện thoại</string>
+    <string name="lpush_explica">Gửi lời nhắc của TV này đến điện thoại đã ghép nối, kể cả khi TV tắt. Mặc định tắt. Chỉ thông báo đã được mã hóa mới rời khỏi TV; máy chủ không thể đọc được.</string>
+    <string name="lpush_celular">Điện thoại đã ghép nối</string>
+    <string name="lpush_celular_sim">có</string>
+    <string name="lpush_celular_nao">chưa có (ghép nối trong Thông báo)</string>
+    <string name="lpush_agendados">Lời nhắc đang chờ trên đám mây</string>
+</resources>

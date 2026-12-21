@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vod_vazio_servidor_fora">خادم قائمتك لا يستجيب، لذا لا يوجد ما يُعرض بعد. غيّر عنوانه أو حاول مرة أخرى لاحقًا.</string>
+</resources>

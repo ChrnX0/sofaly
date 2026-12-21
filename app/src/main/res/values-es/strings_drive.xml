@@ -17,5 +17,5 @@
     <string name="drv_escolha">¿Qué copia?</string>
     <string name="drv_senha">Contraseña de la copia</string>
     <string name="drv_senha_errada">Contraseña de la copia incorrecta (o el archivo se modificó). No se restauró nada.</string>
-    <string name="drv_restaurado">Restaurado. El launcher se reinicia en un momento.</string>
+    <string name="drv_restaurado">Restaurado. Sofaly se reinicia en un momento.</string>
 </resources>

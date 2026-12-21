@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.screensaver
 
+import br.paulo.tvlauncher.optText
+import br.paulo.tvlauncher.takeSafe
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -57,7 +59,7 @@ object WallpaperPlugins {
                 fun txt(k: String) = md?.get(k)?.toString()
                 val nome = txt("name")?.takeIf { it.isNotBlank() }
                     ?: runCatching { s.loadLabel(pm).toString() }.getOrNull() ?: s.packageName
-                Provider(s.packageName, s.name, nome.take(40), txt("uuid"), txt("apiVersion")?.toIntOrNull() ?: 1,
+                Provider(s.packageName, s.name, nome.takeSafe(40), txt("uuid"), txt("apiVersion")?.toIntOrNull() ?: 1,
                     WallpaperPluginContract.classeConfig(s.packageName, txt("settingsActivity")),
                     WallpaperPluginContract.cacheMs(txt("itemsCacheDurationMillis")?.toLongOrNull()),
                     txt("updateMode")?.toIntOrNull() ?: WallpaperPluginContract.EV_TIME_ELAPSED)
@@ -180,12 +182,12 @@ object WallpaperPlugins {
     /** Fundos guardados de [p] ainda dentro do prazo do cache, ou null. */
     fun doCache(ctx: Context, p: Provider, agora: Long = System.currentTimeMillis()): List<WallpaperPluginContract.Item>? = runCatching {
         val j = JSONObject(File(ctx.filesDir, CACHE).readText())
-        if (j.optString("id") != p.id || WallpaperPluginContract.vencido(j.optLong("em"), agora, p.cacheMs)) return null
+        if (j.optText("id") != p.id || WallpaperPluginContract.vencido(j.optLong("em"), agora, p.cacheMs)) return null
         val a = j.getJSONArray("itens")
         (0 until a.length()).mapNotNull { k ->
             val o = a.getJSONObject(k)
-            WallpaperPluginContract.limpar(WallpaperPluginContract.Item(o.optString("uri"), o.optInt("type"), o.optInt("mode"),
-                o.optString("title").ifEmpty { null }, o.optString("source").ifEmpty { null }, o.optString("author").ifEmpty { null }), { true })
+            WallpaperPluginContract.limpar(WallpaperPluginContract.Item(o.optText("uri"), o.optInt("type"), o.optInt("mode"),
+                o.optText("title").ifEmpty { null }, o.optText("source").ifEmpty { null }, o.optText("author").ifEmpty { null }), { true })
         }.takeIf { it.isNotEmpty() }
     }.getOrNull()
 

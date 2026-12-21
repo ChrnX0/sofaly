@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adgt_det">Chặn quảng cáo và kiểm soát của phụ huynh trên TV, qua tài khoản AdGuard DNS của bạn.</string>
+    <string name="adgt_sobre">TV tạo một máy chủ riêng (\"Sofaly · tên TV\") và không đụng đến các máy chủ khác trong tài khoản. Khóa được mã hóa trên TV.</string>
+    <string name="adgt_dica_chave">Tạo trong AdGuard DNS, tại Cài đặt → Khóa API</string>
+    <string name="adgt_ligar">Kết nối TV với AdGuard</string>
+    <string name="adgt_pais">Kiểm soát của cha mẹ trong AdGuard</string>
+    <string name="adgt_youtube">YouTube an toàn</string>
+    <string name="adgt_busca">Tìm kiếm an toàn</string>
+    <string name="adgt_adulto">Chặn trang web người lớn</string>
+    <string name="adgt_servicos">Dịch vụ bị chặn</string>
+    <string name="adgt_salvar_pais">Lưu kiểm soát của phụ huynh</string>
+    <string name="adgt_dia">24 giờ qua</string>
+    <string name="adgt_falta_ligar">Đã lưu khóa. Còn phải kết nối TV.</string>
+    <string name="adgt_ativo">Đang bật: internet của TV đi qua AdGuard.</string>
+    <string name="adgt_fora">Đã liên kết với tài khoản, nhưng internet của TV hiện không đi qua AdGuard.</string>
+    <string name="adgt_nao_gravou">Lần trước kiểm soát của phụ huynh chưa được lưu vào AdGuard.</string>
+    <string name="adgt_ligando">Đang kết nối… (tối đa 30 giây)</string>
+    <string name="adgt_voltou">AdGuard không phản hồi; TV đã quay về máy chủ internet trước đó.</string>
+    <string name="adgt_desligar_q">Tắt AdGuard trên TV?</string>
+    <string name="adgt_desligar_msg">Máy chủ internet của TV trở về như trước và khóa bị xóa khỏi TV. Tài khoản AdGuard của bạn không thay đổi gì: nếu muốn, hãy xóa máy chủ \"Sofaly · …\" trên trang web.</string>
+    <string name="adgt_err_chave">AdGuard từ chối khóa (kiểm tra đã sao chép đầy đủ chưa)</string>
+    <string name="adgt_err_plano">Gói của tài khoản AdGuard không cho phép điều này</string>
+    <string name="adgt_err_limite">Tài khoản AdGuard đã đạt giới hạn thiết bị hoặc máy chủ</string>
+    <string name="adgt_err_espere">AdGuard yêu cầu chờ; thử lại sau 1 phút</string>
+    <string name="adgt_err_servidor">Máy chủ của TV trong AdGuard đã bị đổi tên hoặc xóa; hãy kết nối lại</string>
+    <string name="adgt_err_rede">TV không liên lạc được với AdGuard (internet?)</string>
+    <string name="adgt_err_outro">AdGuard trả lời điều không mong đợi</string>
+    <string name="adgt_chave_invalida">Khóa không hợp lệ (dán toàn bộ khóa tạo trong AdGuard DNS)</string>
+    <string name="adgt_nao_guardou">Không lưu được khóa đã mã hóa</string>
+    <string name="adgt_desligar">Tắt AdGuard trên TV</string>
+    <string name="adgt_desligar_det">Máy chủ internet trở về như trước</string>
+    <string name="adgt_dominio">%1$s: %2$d (%3$d bị chặn)</string>
+</resources>

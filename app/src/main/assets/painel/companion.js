@@ -58,7 +58,7 @@
       if (r.aspect > 1) document.documentElement.style.setProperty('--tela-tv', String(r.aspect));
       mostrar($('celularTvNome'), nome);
       desenharResultado(r.picture || {});
-    } catch (e) { mostrar($('statusCelularImagem'), e.message); }
+    } catch (e) { mostrar($('statusCelularImagem'), textoErro(e)); }
   }
 
   function desenharResultado(pic) {
@@ -293,7 +293,7 @@
       ultimaCaixa = tv;
       aviso('Medição pronta.', 'ok');
     } catch (e) {
-      if (e.message !== 'cancelada') mostrar($('statusCelularImagem'), e.message);
+      if (e.message !== 'cancelada') mostrar($('statusCelularImagem'), textoErro(e));
     } finally {
       await chamar('POST', '/api/companion/stop').catch(() => {});
       visor.hidden = true;
@@ -335,7 +335,7 @@
       // Terminar grava a última leitura (a Sofy fica sabendo como a cor ficou); Cancelar não grava nada.
       if (cor && !cancelada) await julgar({ part: 'color', save: true, r: cor.r, g: cor.g, b: cor.b, wbLocked: travou.wb }).catch(() => {});
     } catch (e) {
-      if (e.message !== 'cancelada') mostrar($('statusCelularImagem'), e.message);
+      if (e.message !== 'cancelada') mostrar($('statusCelularImagem'), textoErro(e));
     } finally {
       aoVivo = false;
       await chamar('POST', '/api/companion/stop').catch(() => {});
@@ -494,7 +494,7 @@
           : 'A medida variou demais (Wi-Fi lento ou barulho na sala). Tente de novo em silêncio.');
       }
     } catch (e) {
-      mostrar(status, e.message);
+      mostrar(status, textoErro(e));
     } finally {
       if (fluxo) fluxo.getTracks().forEach((t) => t.stop());
       if (ac) ac.close().catch(() => {});
@@ -550,7 +550,7 @@
 
   async function carregar() {
     if (!$('listaControles')) return;
-    try { desenhar(await chamar('GET', '/api/companion/remotes')); } catch (e) { mostrar($('statusCelularControle'), e.message); }
+    try { desenhar(await chamar('GET', '/api/companion/remotes')); } catch (e) { mostrar($('statusCelularControle'), textoErro(e)); }
   }
 
   $('btnTremerControle')?.addEventListener('click', async () => {
@@ -560,7 +560,7 @@
       mostrar($('statusCelularControle'), r.vibrated && r.vibrated.length
         ? 'Tremendo por 8 segundos: procure pelo barulho.'
         : 'Nenhum controle conseguiu tremer agora.');
-    } catch (e) { mostrar($('statusCelularControle'), e.message); }
+    } catch (e) { mostrar($('statusCelularControle'), textoErro(e)); }
   });
   document.addEventListener('aba', (ev) => { if (ev.detail === 'celular') carregar(); });
 })();
@@ -625,7 +625,7 @@
       botao.textContent = 'Desligar';
       manterAcesa();
       mostrar(status, 'Microfone ligado: sua voz está saindo na TV. Deixe a tela do celular acesa.');
-    } catch (e) { pararMic(); mostrar(status, e.message); }
+    } catch (e) { pararMic(); mostrar(status, textoErro(e)); }
     finally { ligandoMic = false; }
   }
   function pararMic() {
@@ -688,7 +688,7 @@
       // Celular em pé = faixa fina no meio da TV. Deitado enche a tela.
       const deitado = video.videoWidth >= video.videoHeight || screen.orientation?.type?.startsWith('landscape');
       mostrar(status, deitado ? 'Ao vivo na TV. Deixe a tela do celular acesa.' : 'Ao vivo na TV. Deite o celular para encher a tela da TV.');
-    } catch (e) { pararCam(); mostrar(status, e.message); }
+    } catch (e) { pararCam(); mostrar(status, textoErro(e)); }
     finally { ligandoCam = false; }
   }
   function pararCam() {
@@ -718,7 +718,7 @@
       cam.fluxo = novo;
       const video = $('camPrevia'); video.srcObject = novo; await video.play().catch(() => {});
       velho.getTracks().forEach((t) => t.stop());
-    } catch (e) { mostrar($('statusCelularCam'), e.message); }
+    } catch (e) { mostrar($('statusCelularCam'), textoErro(e)); }
     finally { ligandoCam = false; }
   });
 

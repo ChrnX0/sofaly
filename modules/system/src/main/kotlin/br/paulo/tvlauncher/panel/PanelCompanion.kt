@@ -6,6 +6,7 @@ import br.paulo.tvlauncher.companion.AudioSyncTv
 import br.paulo.tvlauncher.companion.CompanionTv
 import br.paulo.tvlauncher.companion.FindRemote
 import br.paulo.tvlauncher.companion.PictureMath
+import br.paulo.tvlauncher.optText
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -37,13 +38,13 @@ object PanelCompanion {
         val c = corpo ?: JSONObject()
         return when (rota) {
             "/pattern" -> {
-                val p = PictureMath.Pattern.entries.firstOrNull { it.name == c.optString("pattern") } ?: return erro(400, "padrão desconhecido")
+                val p = PictureMath.Pattern.entries.firstOrNull { it.name == c.optText("pattern") } ?: return erro(400, "padrão desconhecido")
                 CompanionTv.showPattern(app, p)
                 ok()
             }
             "/stop" -> { CompanionTv.stopPattern(); ok() }
             "/picture" -> {
-                val parte = c.optString("part")
+                val parte = c.optText("part")
                 val r = PanelCompanionRules.judge(parte, c) ?: return erro(400, "medida incompleta")
                 if (c.optBoolean("save")) CompanionTv.savePicture(app, parte, r)
                 ok(PanelCompanionRules.toJson(r))

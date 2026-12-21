@@ -1,7 +1,9 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import br.paulo.tvlauncher.Http
+import br.paulo.tvlauncher.optText
 import org.json.JSONObject
 
 /**
@@ -24,7 +26,7 @@ object SofyRecipesTv {
     fun daily(ctx: Context, now: Long) {
         val app = ctx.applicationContext
         val p = prefs(app)
-        if (now - p.getLong("fetched_at", 0L) >= GAP_MS) {
+        if (ClockAge.of(p.getLong("fetched_at", 0L), now) >= GAP_MS) {
             p.edit().putLong("fetched_at", now).apply()
             Http.getTextOrNull(URL_RECIPES, maxBytes = 256 * 1024)?.let { text ->
                 // Só guarda o que passou pela assinatura; sem ela (ou velha) fica a lista anterior.
@@ -48,7 +50,7 @@ object SofyRecipesTv {
         if (recipes.isEmpty()) return
         val p = prefs(app)
         val judged = runCatching { org.json.JSONArray(p.getString("judged", "[]")) }.getOrDefault(org.json.JSONArray())
-        val seen = (0 until judged.length()).map { judged.optString(it) }.toMutableList()
+        val seen = (0 until judged.length()).map { judged.optText(it) }.toMutableList()
         val score = runCatching { JSONObject(p.getString("score", null) ?: "{}") }.getOrDefault(JSONObject())
         var mudou = false
         for (c in SofyRepairTv.cases(app)) {

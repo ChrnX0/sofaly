@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.ClockAge
+import br.paulo.tvlauncher.optText
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -56,7 +58,7 @@ object OnDemand {
 
     /** Os que já podem voltar a congelar: descongelados, fora da frente há [GRACE_MS] e sem tocar mídia. */
     fun due(entries: List<Entry>, foreground: String?, playing: Set<String>, now: Long): List<String> =
-        entries.filter { it.thawed && it.pkg != foreground && it.pkg !in playing && it.leftAt > 0L && now - it.leftAt >= GRACE_MS }
+        entries.filter { it.thawed && it.pkg != foreground && it.pkg !in playing && it.leftAt > 0L && ClockAge.of(it.leftAt, now) >= GRACE_MS }
             .map { it.pkg }
 
     fun toJson(entries: List<Entry>): String = JSONArray().apply {
@@ -67,8 +69,8 @@ object OnDemand {
         val a = try { JSONArray(s ?: "[]") } catch (_: Exception) { return emptyList() }
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val p = o.optString("pkg").takeIf { it.contains('.') } ?: return@mapNotNull null
-            Entry(p, o.optString("label").ifEmpty { p }, o.optLong("thawed_at"), o.optLong("left_at"))
+            val p = o.optText("pkg").takeIf { it.contains('.') } ?: return@mapNotNull null
+            Entry(p, o.optText("label").ifEmpty { p }, o.optLong("thawed_at"), o.optLong("left_at"))
         }.distinctBy { it.pkg }
     }
 

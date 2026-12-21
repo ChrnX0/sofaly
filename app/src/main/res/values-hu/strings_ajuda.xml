@@ -4,7 +4,7 @@
      when a menu path or a key changes, change it here too. -->
 <resources>
     <string name="aj_aba">Súgó</string>
-    <string name="aj_aba_det">Kézikönyv: mit csinál a launcher, és hogyan használható és állítható be az egyes része</string>
+    <string name="aj_aba_det">Kézikönyv: mit csinál a Sofaly, és hogyan használható és állítható be az egyes része</string>
     <string name="aj_dica_assunto">másik téma</string>
     <string name="aj_dica_rolar">görgetés</string>
     <string name="aj_posicao">%1$d / %2$d</string>

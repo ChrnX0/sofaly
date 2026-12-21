@@ -20,7 +20,7 @@
     <string name="ad_sem_fontes">여기서 재생되는 소스가 없습니다. Sofaly는 직접 동영상 링크(HTTP)만 재생합니다.</string>
     <string name="ad_fontes_resumo">소스 선택</string>
     <string name="ad_dica_voltar">뒤로</string>
-    <string name="ad_cfg_det">설치된 애드온. 선택해 추가하거나 제거합니다.</string>
+    <string name="ad_cfg_det">다른 사람이 만든 영화·시리즈 추가 카탈로그입니다. 추가하거나 제거하세요.</string>
     <string name="ad_cfg_remover">%1$s이(가) 이 TV에서 삭제됩니다.</string>
     <string name="ad_cfg_remover_sim">삭제</string>
     <string name="ad_add_titulo">애드온 추가</string>

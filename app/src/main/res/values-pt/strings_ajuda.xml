@@ -4,7 +4,7 @@
      ao mudar um caminho de menu ou uma tecla, mude aqui também. -->
 <resources>
     <string name="aj_aba">Ajuda</string>
-    <string name="aj_aba_det">Manual: o que o launcher faz e como usar e configurar cada parte</string>
+    <string name="aj_aba_det">Manual: o que a Sofaly faz e como usar e configurar cada parte</string>
     <string name="aj_dica_assunto">outro assunto</string>
     <string name="aj_dica_rolar">rolar</string>
     <string name="aj_posicao">%1$d de %2$d</string>
@@ -26,7 +26,7 @@
     <string name="aj_clima_resumo">OK no clima para a previsão, OK na data para a agenda</string>
 
     <string name="aj_protetor_titulo">Tela e energia</string>
-    <string name="aj_protetor_resumo">Descanso de tela, Som para dormir, Desligar a TV sem uso</string>
+    <string name="aj_protetor_resumo">Protetor de tela, Som para dormir, Desligar a TV sem uso</string>
 
     <string name="aj_relogio_titulo">Despertador e timers</string>
     <string name="aj_relogio_resumo">Alarmes, timers com aviso, cronômetro, desligar</string>
@@ -50,7 +50,7 @@
     <string name="aj_celular_resumo">Controle a TV pelo celular ou computador da casa</string>
 
     <string name="aj_claude_titulo">Claude e outras IAs</string>
-    <string name="aj_claude_resumo">Peça em português; você escolhe o que a IA pode fazer</string>
+    <string name="aj_claude_resumo">Peça em linguagem comum; você escolhe o que a IA pode fazer</string>
 
     <string name="aj_unidade_titulo">Arquivos pela rede</string>
     <string name="aj_unidade_resumo">A TV como unidade de rede no Windows, Mac, Linux e celular</string>

@@ -4,6 +4,7 @@ import br.paulo.tvlauncher.TvNotice
 import android.content.Context
 import android.util.Base64
 import br.paulo.tvlauncher.ConfirmacoesTv
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.TextoTela
 import br.paulo.tvlauncher.VigiaAtualizacao
@@ -33,7 +34,7 @@ object McpExtras {
         ferramenta("ver_tela", "Foto da tela da TV agora (JPEG) e os textos que aparecem nela (títulos, menus). Use para " +
             "responder perguntas sobre o que está passando. Vídeo de apps com DRM sai preto na foto, mas os textos vêm. " +
             "A TV avisa na tela que foi vista. Só funciona com a opção 'Ver a tela pelo Claude' ligada em Extras."),
-        ferramenta("erros_recentes", "Erros recentes do launcher da TV (tipo, onde no código, versão), sem dados pessoais. " +
+        ferramenta("erros_recentes", "Erros recentes do Sofaly da TV (tipo, onde no código, versão), sem dados pessoais. " +
             "Para diagnosticar e propor correção no repositório ChrnX0/sofaly.",
             JSONObject().put("quantos", JSONObject().put("type", "integer").put("minimum", 1).put("maximum", 20))),
         ferramenta("casa_listar", "Luzes, tomadas, ventiladores, cortinas, ar-condicionado, cenas, scripts, câmeras e sensores " +
@@ -45,7 +46,7 @@ object McpExtras {
             listOf("id", "acao"), leitura = false),
     )
 
-    fun conhece(nome: String) = LISTA.any { it.optString("name") == nome }
+    fun conhece(nome: String) = LISTA.any { it.optText("name") == nome }
 
     /** Qual regra das Confirmações vale para a ferramenta [nome] (null = só leitura, não pergunta). Puro, testado. */
     fun confirmacao(nome: String): Confirmacoes.Acao? = if (nome == "casa_acionar") Confirmacoes.Acao.MCP_ACOES else null
@@ -58,7 +59,7 @@ object McpExtras {
             .put("vigia", VigiaAtualizacao.textoPausa(ctx) ?: "ok").toString())
         "casa_listar" -> texto(guardado { JSONArray().apply { CasaHA.listar(ctx).forEach { put(it.json()) } } }.toString())
         "casa_acionar" -> texto(guardado {
-            val id = a.optString("id"); val acao = a.optString("acao")
+            val id = a.optText("id"); val acao = a.optText("acao")
             // mcp-7: mexer na casa é AÇÃO, e passa pelas mesmas Confirmações do pedir_acoes ("Ações pedidas pela IA").
             // Antes ia direto ao Home Assistant, mesmo com a regra em Perguntar ou Bloqueado.
             confirmacao(nome)?.let { acaoConf ->

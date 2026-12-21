@@ -1,9 +1,12 @@
 package br.paulo.tvlauncher.relay
 
+import br.paulo.tvlauncher.StoredFile
+import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.KeystoreAes
+import br.paulo.tvlauncher.optText
 import java.io.IOException
 import java.net.URL
 import org.json.JSONArray
@@ -100,14 +103,15 @@ object RelayTv {
         val a = runCatching { JSONArray(prefs(ctx).getString("pareados", "[]")) }.getOrNull() ?: return emptyList()
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val id = o.optString("id"); val x = runCatching { RelayCrypto.deB64(o.optString("x")) }.getOrNull()
+            val id = o.optText("id"); val x = runCatching { RelayCrypto.deB64(o.optText("x")) }.getOrNull()
             if (!RelayCrypto.ID_RE.matches(id) || x?.size != 32) null
-            else Pareado(id, x, o.optString("nome"), o.optString("aparelho").ifEmpty { null }, o.optBoolean("tv"))
+            else Pareado(id, x, o.optText("nome"), o.optText("aparelho").ifEmpty { null }, o.optBoolean("tv"))
         }
     }
 
     private fun guardar(ctx: Context, lista: List<Pareado>) {
         val antes = pareados(ctx).map { it.id }.toSet()
+        StoredFile.keepUnreadable(prefs(ctx), "pareados")
         prefs(ctx).edit().putString("pareados", JSONArray().apply {
             for (q in lista) put(JSONObject().put("id", q.id).put("x", RelayCrypto.b64(q.xPub)).put("nome", q.nome)
                 .apply { q.aparelho?.let { put("aparelho", it) }; if (q.tv) put("tv", true) })
@@ -175,7 +179,8 @@ object RelayTv {
         val comCorpo = corpo.isNotEmpty()
         return Http.call(Http.Request(SERVIDOR + caminho, method = metodo, body = if (comCorpo) corpo else null, fixedLength = true,
             contentType = if (comCorpo) "application/octet-stream" else null,
-            headers = RelayCrypto.cabecalhos(eu.ed, metodo, caminho, System.currentTimeMillis() / 1000, corpo),
+            headers = RelayCrypto.cabecalhos(eu.ed, metodo, caminho.substringBefore('?'), System.currentTimeMillis() / 1000, corpo,
+                nonce = RelayCrypto.novoNonce()),   // o servidor assina só o caminho, sem a consulta; o nonce evita o 409 falso de dois pedidos iguais no mesmo segundo
             connectMs = 8_000, readMs = 15_000, redirects = Http.Redirects.None)) { r ->
             Resposta(r.code, r.bytes(2_000_000, cut = false)?.toString(Charsets.UTF_8) ?: "")
         }
@@ -197,6 +202,8 @@ object RelayTv {
      * (MainActivity.onCreate, BootReceiver, remover uma casa) e por isso só cobre trabalho curto.
      */
     private val caixa = Any()
+    private const val TAMANHO_PAGINA = 25
+    private const val PAGINAS_POR_RODADA = 10
 
     /**
      * Busca e processa a caixa postal. [tratar] recebe cada mensagem nova (aberta, de um pareado, não repetida).
@@ -207,26 +214,39 @@ object RelayTv {
     private fun receberJa(ctx: Context, tratar: (RelayEnvelope.Aberto, Long) -> Unit): Int {
         val eu = identidade(ctx) ?: return -1
         if (!vistosCarregados) { vistos.carregar(prefs(ctx).getString("vistos", null)); vistosCarregados = true }
-        val r = runCatching { pedir(ctx, "GET", "/v1/inbox/pending") }.getOrNull() ?: return -1
-        if (r.codigo != 200) { Log.w(TAG, "caixa: HTTP ${r.codigo}"); return -1 }
-        val lista = RelayEnvelope.lerPendentes(r.corpo)
-        if (lista.isEmpty()) return 0
         val chaves = pareados(ctx).associate { it.id to it.xPub }
-        val agora = System.currentTimeMillis()
         var n = 0
-        for (e in lista) {
-            if (RelayCasas.chegou(ctx, e.de, e.dados)) continue   // apresentação de outra TV (código de 8 letras)
-            if (!RelayEnvelope.remetenteConfere(e)) { Log.w(TAG, "envelope ${e.caixaId}: remetente não confere"); continue }
-            val a = RelayEnvelope.abrir(eu.id, eu.x, e.dados, agora) { chaves[it] }
-            if (a == null) { Log.w(TAG, "envelope ${e.caixaId} de ${e.de}: não abriu"); continue }
-            if (!vistos.primeiraVez(a.mensagem.id, a.mensagem.t, agora)) continue
-            runCatching { tratar(a, e.criado) }.onFailure { Log.w(TAG, "tratar ${a.mensagem.tipo}: ${it.javaClass.simpleName}") }
-            n++
+        var falou = false
+        // Em páginas de 25 (?limit=): a caixa pode ter até 200 envelopes de 64 KB e a leitura de uma resposta só passa de
+        // 2 MB, que o pedido corta (e a TV não leria nada). Cada página é confirmada antes de pedir a próxima; o servidor
+        // não aceita dois pedidos assinados no mesmo segundo, então espera 1,1 s entre elas. Teto de 10 páginas por rodada.
+        for (pagina in 0 until PAGINAS_POR_RODADA) {
+            if (pagina > 0) Thread.sleep(1_100)
+            val r = runCatching { pedir(ctx, "GET", "/v1/inbox/pending?limit=$TAMANHO_PAGINA") }.getOrNull()
+            if (r == null || r.codigo != 200) {
+                if (r != null) Log.w(TAG, "caixa: HTTP ${r.codigo}")
+                return if (falou) n else -1
+            }
+            falou = true
+            val lista = RelayEnvelope.lerPendentes(r.corpo)
+            if (lista.isEmpty()) break
+            val agora = System.currentTimeMillis()
+            for (e in lista) {
+                if (RelayCasas.chegou(ctx, e.de, e.dados)) continue   // apresentação de outra TV (código de 8 letras)
+                if (!RelayEnvelope.remetenteConfere(e)) { Log.w(TAG, "envelope ${e.caixaId}: remetente não confere"); continue }
+                val a = RelayEnvelope.abrir(eu.id, eu.x, e.dados, agora) { chaves[it] }
+                if (a == null) { Log.w(TAG, "envelope ${e.caixaId} de ${e.de}: não abriu"); continue }
+                if (!vistos.primeiraVez(a.mensagem.id, a.mensagem.t, agora)) continue
+                runCatching { tratar(a, e.criado) }.onFailure { Log.w(TAG, "tratar ${a.mensagem.tipo}: ${it.javaClass.simpleName}") }
+                n++
+            }
+            prefs(ctx).edit().putString("vistos", vistos.paraJson()).apply()
+            // Confirma tudo, até o que não abriu: lixo de quem não é pareado não pode ficar 7 dias ocupando a caixa.
+            val ids = JSONArray(lista.map { it.caixaId })
+            val ack = runCatching { pedir(ctx, "POST", "/v1/inbox/ack", JSONObject().put("ids", ids).toString().toByteArray()) }.getOrNull()
+            // Sem ack a próxima página repetiria os mesmos envelopes: para aqui e tenta de novo no próximo gatilho.
+            if (ack == null || ack.codigo != 200 || !RelayEnvelope.temMais(r.corpo)) break
         }
-        prefs(ctx).edit().putString("vistos", vistos.paraJson()).apply()
-        // Confirma tudo, até o que não abriu: lixo de quem não é pareado não pode ficar 7 dias ocupando a caixa.
-        val ids = JSONArray(lista.map { it.caixaId })
-        runCatching { pedir(ctx, "POST", "/v1/inbox/ack", JSONObject().put("ids", ids).toString().toByteArray()) }
         return n
     }
 
@@ -298,7 +318,7 @@ object RelayTv {
                             // Revisor 26/11: depois de a internet cair e voltar (NAT novo) o socket fica "ligado" sem
                             // receber nada por até meia hora, e os comandos vencem na caixa. Sem nem o pong do último
                             // ping (~90 s em silêncio), fecha e reconecta.
-                            if (System.currentTimeMillis() - ws.ultimoQuadro > 90_000L) { Log.w(TAG, "escuta sem resposta: reconectando"); break }
+                            if (ClockAge.of(ws.ultimoQuadro) > 90_000L) { Log.w(TAG, "escuta sem resposta: reconectando"); break }
                             ws.ping(); continue
                         } ?: break
                         processar(app, eu, msg)?.let { id -> ws.enviar(JSONObject().put("ack", JSONArray().put(id)).toString()) }

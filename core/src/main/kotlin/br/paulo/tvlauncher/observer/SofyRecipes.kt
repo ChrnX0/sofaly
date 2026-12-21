@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.optText
 import org.json.JSONObject
 
 /**
@@ -42,8 +43,8 @@ object SofyRecipes {
      */
     fun open(o: JSONObject?, now: Long, key: String = PUBLIC_KEY): JSONObject? {
         if (o == null || o.optInt("v") != VERSION) return null
-        val data = o.optString("data").takeIf { it.isNotEmpty() } ?: return null
-        val sig = o.optString("sig").takeIf { it.isNotEmpty() && it != "null" } ?: return null
+        val data = o.optText("data").takeIf { it.isNotEmpty() } ?: return null
+        val sig = o.optText("sig").takeIf { it.isNotEmpty() && it != "null" } ?: return null
         val ok = runCatching {
             val pub = java.security.KeyFactory.getInstance("EC")
                 .generatePublic(java.security.spec.X509EncodedKeySpec(java.util.Base64.getDecoder().decode(key)))
@@ -84,7 +85,7 @@ object SofyRecipes {
         val type = SofyRepair.Type.entries.firstOrNull { it.name == m.getString("type") } ?: return null
         val area = m.getString("area").takeIf { it in SofyFleet.AREAS } ?: return null
         val cause = m.getString("cause").takeIf { it in SofyFleet.CAUSES } ?: return null
-        val target = m.optString("target")
+        val target = m.optText("target")
         if (target.isNotEmpty() && !(if (area == "app") PKG.matches(target) && target.length <= 150 else NAME.matches(target))) return null
         val ta = r.getJSONArray("tools")
         if (ta.length() !in 1..MAX_TOOLS) return null

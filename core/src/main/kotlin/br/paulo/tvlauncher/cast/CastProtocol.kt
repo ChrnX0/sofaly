@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.cast
 
+import br.paulo.tvlauncher.optText
 import org.json.JSONObject
 
 /**
@@ -40,6 +41,7 @@ object CastProtocol {
         id: Int, transport: String, url: String, contentType: String,
         live: Boolean = false, title: String? = null, imageUrl: String? = null,
         startSeconds: Double? = null, autoplay: Boolean = true,
+        subtitle: CastSession.Subtitle? = null,
     ): CastMessage {
         val info = JSONObject().put("contentId", url).put("contentType", contentType)
             .put("streamType", if (live) "LIVE" else "BUFFERED")
@@ -49,7 +51,16 @@ object CastProtocol {
             if (imageUrl != null) md.put("images", org.json.JSONArray().put(JSONObject().put("url", imageUrl)))
             info.put("metadata", md)
         }
+        // Legenda externa: uma faixa de texto WebVTT, já ligada (activeTrackIds), para quem mandou o arquivo não ter de ligar na outra TV.
+        if (subtitle != null) {
+            val t = JSONObject().put("trackId", 1).put("type", "TEXT").put("subtype", "SUBTITLES")
+                .put("trackContentId", subtitle.url).put("trackContentType", "text/vtt")
+            t.put("name", subtitle.name ?: "Legenda")
+            subtitle.language?.let { t.put("language", it) }
+            info.put("tracks", org.json.JSONArray().put(t))
+        }
         val m = JSONObject().put("type", "LOAD").put("media", info).put("autoplay", autoplay).put("requestId", id)
+        if (subtitle != null) m.put("activeTrackIds", org.json.JSONArray().put(1))
         if (startSeconds != null) m.put("currentTime", startSeconds)
         return msg(transport, NS_MEDIA, m)
     }
@@ -87,7 +98,7 @@ object CastProtocol {
 
     fun parse(m: CastMessage): Incoming {
         val j = try { JSONObject(m.payload) } catch (e: Exception) { return Incoming.Other }
-        return when (j.optString("type")) {
+        return when (j.optText("type")) {
             "PING" -> Incoming.Ping
             "PONG" -> Incoming.Pong
             "CLOSE" -> Incoming.Closed
@@ -96,9 +107,9 @@ object CastProtocol {
                 val app = st?.optJSONArray("applications")?.optJSONObject(0)
                 val vol = st?.optJSONObject("volume")
                 Incoming.Receiver(
-                    app?.optString("appId")?.ifEmpty { null },
-                    app?.optString("transportId")?.ifEmpty { null },
-                    app?.optString("sessionId")?.ifEmpty { null },
+                    app?.optText("appId")?.ifEmpty { null },
+                    app?.optText("transportId")?.ifEmpty { null },
+                    app?.optText("sessionId")?.ifEmpty { null },
                     if (vol != null && vol.has("level")) vol.optDouble("level") else null,
                     if (vol != null && vol.has("muted")) vol.optBoolean("muted") else null,
                 )
@@ -107,16 +118,16 @@ object CastProtocol {
                 val s = j.optJSONArray("status")?.optJSONObject(0) ?: return Incoming.Other
                 val media = s.optJSONObject("media")
                 Incoming.Media(
-                    s.optLong("mediaSessionId"), s.optString("playerState", "IDLE"),
-                    s.optString("idleReason").ifEmpty { null },
+                    s.optLong("mediaSessionId"), s.optText("playerState", "IDLE"),
+                    s.optText("idleReason").ifEmpty { null },
                     if (s.has("currentTime")) s.optDouble("currentTime") else null,
                     if (media != null && media.has("duration")) media.optDouble("duration") else null,
                     if (j.has("requestId")) j.optInt("requestId") else null,
-                    media?.optString("contentId")?.ifEmpty { null },
+                    media?.optText("contentId")?.ifEmpty { null },
                 )
             }
             "LOAD_FAILED", "LOAD_CANCELLED", "INVALID_REQUEST", "INVALID_PLAYER_STATE", "LAUNCH_ERROR" ->
-                Incoming.Failure(j.optString("type"), if (j.has("requestId")) j.optInt("requestId") else null)
+                Incoming.Failure(j.optText("type"), if (j.has("requestId")) j.optInt("requestId") else null)
             else -> Incoming.Other
         }
     }

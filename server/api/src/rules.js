@@ -63,10 +63,13 @@ export function newCode(random = (n) => crypto.getRandomValues(new Uint8Array(n)
 }
 
 // Texto que o aparelho assina. Muda o método, o caminho, a hora ou o corpo = assinatura não confere.
-export async function signedText(method, path, timeSec, body /* Uint8Array */) {
+// `nonce` é opcional (X-Sofaly-Nonce): quem manda dois pedidos idênticos no mesmo segundo ganha assinaturas diferentes e o
+// anti-replay não confunde um com repetição. Sem nonce o texto é o de sempre, então as TVs já instaladas seguem valendo.
+export const NONCE_RE = /^[A-Za-z0-9_-]{8,32}$/;
+export async function signedText(method, path, timeSec, body /* Uint8Array */, nonce = '') {
   const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', body));
   const hex = [...hash].map((b) => b.toString(16).padStart(2, '0')).join('');
-  return new TextEncoder().encode(`${method}\n${path}\n${timeSec}\n${hex}`);
+  return new TextEncoder().encode(`${method}\n${path}\n${timeSec}\n${hex}${nonce ? `\n${nonce}` : ''}`);
 }
 
 export function fromBase64url(text) {
@@ -86,7 +89,9 @@ export async function verifySignature({ method, path, headers, body, nowSec }) {
   try { keyBytes = fromBase64url(key); sigBytes = fromBase64url(signature); } catch { return { error: 'invalid base64' }; }
   if (keyBytes.length !== 32 || sigBytes.length !== 64) return { error: 'invalid length' };
   const publicKey = await crypto.subtle.importKey('raw', keyBytes, { name: 'Ed25519' }, false, ['verify']);
-  const text = await signedText(method, path, time, body);
+  const nonce = headers.get('x-sofaly-nonce') ?? '';
+  if (nonce && !NONCE_RE.test(nonce)) return { error: 'invalid nonce' };
+  const text = await signedText(method, path, time, body, nonce);
   const ok = await crypto.subtle.verify({ name: 'Ed25519' }, publicKey, sigBytes, text);
   if (!ok) return { error: 'bad signature' };
   return { id: await idFromKey(keyBytes), key };

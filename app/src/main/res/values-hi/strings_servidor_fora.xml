@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_fora_dns">“%1$s” के सर्वर का पता इंटरनेट पर नहीं मिल रहा (%2$s से कोई जवाब नहीं)। अपने प्रदाता से नया पता माँगें।</string>
+    <string name="iptv_fora_sem_resposta">“%1$s” का सर्वर %2$s से जवाब नहीं दे रहा। अपने प्रदाता से नया पता माँगें।</string>
+    <string name="iptv_fora_reservas_nenhum">सुझाव: खाते में बैकअप सर्वर जोड़ें, टीवी अपने आप बदल लेगा।</string>
+    <string name="iptv_fora_reservas_sim">बैकअप सर्वर भी जवाब नहीं दे रहे।</string>
+</resources>

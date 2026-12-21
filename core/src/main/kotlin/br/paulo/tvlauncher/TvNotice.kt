@@ -17,7 +17,9 @@ object TvNotice {
      * resposta 409 do webhook do recado, resultado do adb): a de sempre, em português, para quem já lê essas respostas.
      */
     enum class Result(val word: String) {
-        SHOWN("mostrado"), KEPT("guardado"), DROPPED("descartado"), NO_ACCESSIBILITY("sem_acessibilidade")
+        SHOWN("mostrado"), KEPT("guardado"), DROPPED("descartado"), NO_ACCESSIBILITY("sem_acessibilidade"),
+        /** O Não perturbe (filme, madrugada, visita) segurou o aviso: sai num resumo quando o motivo acabar (checklist 261). */
+        HELD("segurado"),
     }
 
     /** Quem desenha o aviso (o AvisoTv). */

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso (TvNotice e painel web) de que falta o acesso a todos os arquivos na Play; ver PainelArquivos.avisarFalta. -->
+<resources>
+    <string name="arq_falta">Sofaly chưa có quyền truy cập tất cả tệp. Trên TV, hãy mở Cài đặt › Ổ USB và bộ nhớ rồi cho phép.</string>
+</resources>

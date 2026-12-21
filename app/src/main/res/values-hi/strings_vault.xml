@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vlt_titulo">क्लाउड तिजोरी</string>
+    <string name="vlt_explica">इस टीवी की सेटिंग्स की एन्क्रिप्टेड कॉपी, 90 दिन तक रखी जाती है। डिफ़ॉल्ट रूप से बंद। टीवी से केवल पहले से एन्क्रिप्टेड फ़ाइल बाहर जाती है; पासवर्ड कभी नहीं।</string>
+    <string name="vlt_ligado">चालू</string>
+    <string name="vlt_desligado">बंद</string>
+    <string name="vlt_enviar">अभी कॉपी भेजें</string>
+    <string name="vlt_restaurar">क्लाउड से रीस्टोर करें</string>
+    <string name="vlt_apagar">क्लाउड की कॉपी हटाएँ</string>
+    <string name="vlt_copia">क्लाउड में कॉपी</string>
+    <string name="vlt_copia_nenhuma">कोई नहीं</string>
+    <string name="vlt_copia_tem">%1$d KB · %2$s</string>
+    <string name="vlt_ligue_antes">पहले क्लाउड तिजोरी चालू करें।</string>
+    <string name="vlt_enviado">कॉपी क्लाउड में भेज दी गई।</string>
+    <string name="vlt_vazio">क्लाउड में कोई कॉपी नहीं है।</string>
+    <string name="vlt_apagar_pergunta">क्लाउड में रखी कॉपी हटाएँ? यह टीवी नहीं बदलेगा।</string>
+    <string name="vlt_apagado">क्लाउड की कॉपी हटा दी गई।</string>
+    <string name="vlt_apagar_ok">हटाएँ</string>
+    <string name="vlt_erro_grande">बैकअप 1 MB से बड़ा है, जो क्लाउड की सीमा है।</string>
+    <string name="vlt_erro_limite">आज की सीमा पूरी हो गई। कल फिर कोशिश करें।</string>
+    <string name="vlt_erro_indisp">क्लाउड तिजोरी अभी उपलब्ध नहीं है।</string>
+    <string name="vlt_erro_rede">Sofaly सर्वर से कनेक्शन नहीं हो पाया।</string>
+    <string name="vlt_erro_recusado">सर्वर ने अनुरोध अस्वीकार कर दिया।</string>
+</resources>

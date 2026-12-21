@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvf_fotos">屏保照片</string>
+    <string name="tvf_videos">屏保视频</string>
+    <string name="tvf_foto_perfil">头像</string>
+    <string name="tvf_escolher">选择照片</string>
+    <string name="tvf_foto_tirada">照片已移除:圆圈重新显示首字母。</string>
+    <string name="tvf_foto_ok">照片已更换。主屏幕再次打开时在电视上显示。</string>
+    <string name="tvf_mais">查看更多</string>
+    <string name="tvf_opml_importar">导入列表（OPML）</string>
+    <string name="tvf_opml_exportar">导出列表（OPML）</string>
+    <string name="tvf_opml_grande">列表太大。</string>
+    <string name="tvf_acessos">其他人的访问</string>
+    <string name="tvf_celulares">有访问权限的手机</string>
+    <string name="tvf_sem_celular">没有有访问权限的手机。</string>
+    <string name="tvf_uso">上次使用</string>
+    <string name="tvf_de_fora">在外面也能控制电视</string>
+    <string name="tvf_convite_familia">邀请家人</string>
+    <string name="tvf_convite_dia">一日邀请（访客）</string>
+    <string name="tvf_familia">家庭</string>
+    <string name="tvf_visita">一日访客</string>
+    <string name="tvf_familia_det">打开链接的人可以使用遥控、打开应用并发送留言和照片，直到你撤销。</string>
+    <string name="tvf_visita_det">打开链接的人可以使用遥控并打开应用，直到明天此时。</string>
+    <string name="tvf_criar">创建邀请？</string>
+    <string name="tvf_revogar">撤销</string>
+    <string name="tvf_revogar_convite">撤销邀请？</string>
+    <string name="tvf_revogar_convite_det">通过邀请进入的人现在会退出面板。</string>
+    <string name="tvf_revogar_celular">撤销这部手机的访问权限？</string>
+    <string name="tvf_revogar_celular_det">它会退出面板，只有扫描电视上的二维码才能回来。</string>
+    <string name="tvf_vence">邀请失效时间 %1$s</string>
+    <string name="tvf_criado">邀请创建于 %1$s</string>
+    <string name="tvf_todos">全部添加（%1$d）</string>
+    <string name="tvf_contagem">已添加：%1$d / %2$d</string>
+    <string name="tvf_fora">未添加：文件过大、格式不符或电视空间不足。</string>
+    <string name="tvf_de_onde">从电视存储、U 盘或网络文件夹中选择</string>
+    <string name="tvf_acessos_det">有访问权限的手机 · 邀请家人</string>
+</resources>

@@ -35,7 +35,9 @@ object Upnp {
     data class Servidor(val nome: String, val pastas: String)   // pastas = endereço completo do ContentDirectory
     data class Entrada(val id: String, val titulo: String, val pasta: Boolean, val url: String?, val tipo: Tipo, val capa: String?,
         /** Sinopse/resumo do servidor (Jellyfin, Emby, Plex), para a ficha ao lado da lista (ideia 29). */
-        val sinopse: String? = null)
+        val sinopse: String? = null,
+        /** Versões do mesmo arquivo no servidor (4K, 1080p...), só quando há 2 ou mais; vazio = toca [url] direto (VersoesArquivo). */
+        val versoes: List<br.paulo.tvlauncher.player.VersoesArquivo.Versao> = emptyList())
     enum class Tipo { PASTA, VIDEO, AUDIO, FOTO, OUTRO }
 
     // ---------------------------------------------------------------- 1. procurar (rede)

@@ -2,6 +2,7 @@ package br.paulo.tvlauncher.player
 
 import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.network.Endereco
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.panel.Upnp
 import java.io.InputStream
 import java.net.DatagramPacket
@@ -35,6 +36,8 @@ object Plex {
     const val BUSCA = "*busca:"
     private const val PORTA_GDM = 32414
     private const val MAX_BYTES = 8 * 1024 * 1024
+    /** Como o Sofaly se apresenta ao Plex (cabeçalhos e página do código). */
+    const val PRODUTO = "Sofaly"
     private const val PLEX_TV = "https://plex.tv/api/v2"
 
     data class Achado(val nome: String, val endereco: String, val id: String)
@@ -84,7 +87,7 @@ object Plex {
 
     /** Cabeçalhos que o Plex exige de todo app. [aparelho] = identificador fixo desta TV. */
     fun cabecalhos(aparelho: String, token: String = ""): Map<String, String> = buildMap {
-        put("X-Plex-Product", "Sofaly")
+        put("X-Plex-Product", PRODUTO)
         put("X-Plex-Version", "1.0")
         put("X-Plex-Client-Identifier", aparelho)
         put("X-Plex-Platform", "Android")
@@ -101,20 +104,21 @@ object Plex {
 
     fun lerCodigo(texto: String): Codigo {
         val o = JSONObject(texto)
-        val codigo = o.optString("code")
+        val codigo = o.optText("code")
         require(o.optLong("id") > 0 && codigo.length in 4..32 && codigo.all { it.isLetterOrDigit() }) { "código inválido" }
         return Codigo(o.getLong("id"), codigo.uppercase(), o.optInt("expiresIn", 900))
     }
 
     fun lerTokenDoCodigo(texto: String): String? =
-        runCatching { JSONObject(texto).optString("authToken") }.getOrNull()?.takeIf { it.isNotBlank() && it != "null" }
+        runCatching { JSONObject(texto).optText("authToken") }.getOrNull()?.takeIf { it.isNotBlank() && it != "null" }
 
     /**
      * Página que a pessoa abre no celular (QR code): já vem com o código preenchido. Quem não quiser ler o QR digita o
-     * código em plex.tv/link, que é o caminho que o Plex documenta para TV.
+     * código em plex.tv/link, que é o caminho que o Plex documenta para TV. O nome do produto na página é o mesmo que
+     * vai no cabeçalho X-Plex-Product ([PRODUTO]): antes a página mostrava o nome antigo ("One TV Launcher").
      */
     fun paginaDoCodigo(aparelho: String, codigo: String): String =
-        "https://app.plex.tv/auth#?clientID=${enc(aparelho)}&code=${enc(codigo)}&context%5Bdevice%5D%5Bproduct%5D=One%20TV%20Launcher"
+        "https://app.plex.tv/auth#?clientID=${enc(aparelho)}&code=${enc(codigo)}&context%5Bdevice%5D%5Bproduct%5D=${enc(PRODUTO)}"
 
     // ---------------------------------------------------------------- 3. servidores da conta
 
@@ -212,7 +216,7 @@ object Plex {
                     "photo" -> Upnp.Tipo.FOTO
                     else -> Upnp.Tipo.VIDEO
                 }
-                lista += Upnp.Entrada(rk, nome, false, uri(c.id, rk, parte), tipo, capa, sinopse)
+                lista += Upnp.Entrada(rk, nome, false, uri(c.id, rk, parte), tipo, capa, sinopse, versoesDe(o, c.id, rk))
             } else {
                 val chave = o.key.orEmpty()
                 if (caminhoValido(chave)) lista += Upnp.Entrada(chave, nome, true, null, Upnp.Tipo.PASTA, capa, sinopse)
@@ -225,6 +229,22 @@ object Plex {
         }
         val recebidos = mc.metadata.orEmpty().size + mc.directories.orEmpty().size
         return MediaPaging.Page(lista.filter { it.pasta } + lista.filter { !it.pasta }, recebidos, mc.totalSize)
+    }
+
+    /**
+     * As versões do mesmo item (vários "Media": 4K e 1080p, por exemplo), cada uma com o primeiro arquivo dela. Vazio com
+     * menos de duas versões tocáveis (VersoesArquivo.perguntar). Só vídeo: música e foto têm um "Media" só.
+     */
+    fun versoesDe(o: PlexMetadata, conta: String, rk: String): List<VersoesArquivo.Versao> {
+        val medias = o.media.orEmpty().filterNotNull()
+        if (medias.size < 2 || o.type == "track" || o.type == "photo") return emptyList()
+        val l = medias.mapNotNull { m ->
+            val parte = m.parts?.firstOrNull()?.key.orEmpty().takeIf { parteValida(it) } ?: return@mapNotNull null
+            val res = VersoesArquivo.resolucao(m.height) ?: VersoesArquivo.resolucaoPlex(m.videoResolution)
+            val kbps = m.bitrate?.toLong()?.takeIf { it > 0 }?.times(1000)
+            VersoesArquivo.Versao(VersoesArquivo.rotulo(res, m.videoCodec, m.container, VersoesArquivo.taxa(kbps), null, "?"), uri(conta, rk, parte))
+        }
+        return if (VersoesArquivo.perguntar(l)) VersoesArquivo.distintas(l) else emptyList()
     }
 
     /** "T2E5 · Episódio" (com a série na frente no Continuar), "Filme (2021)", "Álbum" etc. */

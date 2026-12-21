@@ -2,11 +2,9 @@
 <!-- Tradução (es) de values/strings_ajustes.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
     <string name="cfg_extras_secao">Más opciones</string>
-    <string name="qrd_fotos">Fotos del protector desde tu teléfono</string>
-    <string name="qrd_fotos_det">Muestra un código: el teléfono abre el panel directo en la página de fotos</string>
+    <string name="cfg_no_celular_det">Muestra un código: el teléfono abre el panel directo en esta pantalla</string>
     <string name="qrd_mural">Mural de la familia desde tu teléfono</string>
     <string name="qrd_mural_det">Lista de compras y notas fijadas</string>
-    <string name="qrd_cenas">Escenas desde tu teléfono</string>
     <string name="qrd_cenas_det">Crea y prueba escenas en el panel web</string>
     <string name="qrd_casa">Home Assistant desde tu teléfono</string>
     <string name="qrd_casa_det">Dirección y token de tu Home Assistant, en el panel web</string>
@@ -33,9 +31,9 @@
     <string name="cfg2_aba_avancado">Avanzado</string>
     <string name="cfg2_aba_avancado_det">Red, herramientas, apps de fábrica, permisos y shell. Rara vez hace falta</string>
     <string name="cfg2_sec_visitas">Invitados</string>
-    <string name="cfg2_sec_celular">Desde tu teléfono</string>
+    <string name="cfg_no_celular">Ajustar en el teléfono</string>
     <string name="cfg2_sec_ferramentas">Herramientas</string>
-    <string name="cfg2_sec_ocultos_sistema">Apps del sistema ocultadas por el launcher</string>
+    <string name="cfg2_sec_ocultos_sistema">Apps del sistema ocultadas por Sofaly</string>
     <string name="cfg2_apps_visita_det">Elige qué apps desaparecen mientras el modo invitado está activo</string>
     <string name="cfg2_apps_visita_sub">estas desaparecen mientras el modo invitado está activo</string>
     <string name="cfg2_some_visita">oculta para invitados</string>
@@ -49,7 +47,7 @@
     <string name="oc_aparece">en el inicio</string>
     <string name="oc_aviso_titulo">App oculta</string>
     <string name="oc_aviso">Para volver a mostrarla: Ajustes › Pantalla de inicio › Apps ocultas</string>
-    <string name="extras_LER_FOCO">Leer en voz alta lo que tiene el foco, en todas las pantallas del launcher</string>
+    <string name="extras_LER_FOCO">Leer en voz alta lo que tiene el foco, en todas las pantallas de Sofaly</string>
     <string name="sug_desligar_titulo">¿Apagar la TV sola?</string>
     <string name="sug_desligar">La TV estuvo encendida después de medianoche %1$d noches esta semana. ¿Apagarla tras 2 horas sin que nadie use el control? (Avisa 60 segundos antes.)</string>
     <string name="sug_filtro_titulo">¿Activar el filtro nocturno?</string>
@@ -60,7 +58,7 @@
     <string name="sug_feito_titulo">Listo</string>
     <string name="sug_feito">Para cambiarlo después: Ajustes › Pantalla y energía</string>
     <string name="tt_titulo">Tamaño del texto</string>
-    <string name="tt_det">En todas las pantallas del launcher. Películas, series y TV en vivo ya eran más grandes y crecen también</string>
+    <string name="tt_det">En todas las pantallas de Sofaly. Películas, series y TV en vivo ya eran más grandes y crecen también</string>
     <string name="tt_normal">Normal</string>
     <string name="tt_grande">Grande</string>
     <string name="tt_maior">Más grande</string>
@@ -93,14 +91,14 @@
     <string name="vq_texto">Escanéalo con el móvil para guardarlo o enviarlo a alguien con Sofaly.</string>
     <string name="vq_fechar">Cerrar</string>
     <string name="pl_titulo">Planes</string>
-    <string name="pl_texto">Todo es gratis por ahora.</string>
+    <string name="pl_texto">Lo que es gratis sigue siendo gratis.</string>
     <string name="pl_basico">Básico</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
-    <string name="pl_basico_itens">• Pantalla de inicio, salvapantallas\n• Alarma, modo sencillo\n• Reproductor y radios\n• 1 lista IPTV\n• 3 temas y tu propia foto</string>
+    <string name="pl_basico_itens">• Pantalla de inicio, protector de pantalla\n• Alarma, modo sencillo\n• Reproductor y radios\n• 1 lista IPTV\n• 3 temas y tu propia foto</string>
     <string name="pl_pro_itens">• Todo lo de Básico\n• Muchas listas IPTV, grabación\n• Panel web completo\n• Claude, rutinas, Home Assistant\n• Todos los temas, copia en la nube</string>
     <string name="pl_ultra_itens">• Todo lo de Pro\n• Mejor pronóstico (3 modelos)\n• Cuidar a distancia\n• Subtítulos automáticos\n• Hasta 3 TV</string>
-    <string name="pl_qr">Escanea con el móvil para ver precios y comprar.</string>
+    <string name="pl_qr">Escanea con el móvil para saber más.</string>
     <string name="pl_assinar">Suscribirse</string>
     <string name="pl_assinar_preco">Suscribirse · %1$s</string>
     <string name="pl_seu_plano">Tu plan</string>
@@ -110,6 +108,4 @@
     <string name="cfg_sec_tema">Tema y fondo</string>
     <string name="cfg_sec_leitura">Lectura</string>
     <string name="cfg_sec_inicio">Pantalla de inicio</string>
-    <string name="cl_calibrar">Calibración de imagen</string>
-    <string name="cl_calibrar_det">Patrones de prueba: gris, casi negro y casi blanco, bordes, colores y líneas</string>
 </resources>

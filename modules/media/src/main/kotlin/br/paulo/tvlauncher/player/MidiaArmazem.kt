@@ -2,6 +2,7 @@ package br.paulo.tvlauncher.player
 
 import android.content.Context
 import android.util.Log
+import br.paulo.tvlauncher.optText
 import org.json.JSONObject
 import java.io.File
 import java.util.UUID
@@ -9,7 +10,7 @@ import java.util.UUID
 /**
  * Onde ficam as contas de mídia da rede (SMB e Jellyfin): files/player/midia.json, CIFRADO com a mesma chave do
  * Android Keystore das contas de TV (PlayerArmazem). Senha e token nunca vão para o log, o Intent ou o endereço do vídeo.
- * Fica fora do backup completo; na troca de pacote vai em claro e é trancada de novo no app novo (BackupCompleto.migrationSecrets).
+ * Fica fora do backup completo; na troca de pacote vai em claro e é trancada de novo no app novo (MigrationSecrets.export).
  */
 object MidiaArmazem {
     private const val TAG = "TvLauncher.Midia"
@@ -20,8 +21,13 @@ object MidiaArmazem {
      * checklist, 03/12/2026: a Sala, migrada antes da cópia em claro, registrava "contas de mídia ilegíveis" a cada
      * leitura, para sempre). Fica guardado como midia.json.ilegivel; soluço do Keystore continua sem apagar nada.
      */
+    fun contas(ctx: Context): List<ContaMidia> = contasOuNull(ctx).orEmpty()
+
+    /**
+     * Null = há contas guardadas e não deu para ler agora. Tela e painel usam esta: lista vazia parecia conta removida.
+     */
     @Synchronized
-    fun contas(ctx: Context): List<ContaMidia> = runCatching { lerParaGravar(ctx) }.getOrDefault(emptyList())
+    fun contasOuNull(ctx: Context): List<ContaMidia>? = runCatching { lerParaGravar(ctx) }.getOrNull()
 
     /**
      * Como [contas], mas lança se o arquivo existe e não deu para ler/decifrar (soluço do Keystore). Quem vai GRAVAR usa
@@ -31,7 +37,7 @@ object MidiaArmazem {
         val f = arquivo(ctx)
         if (!f.exists()) return emptyList()
         val o = JSONObject(f.readText())
-        val claro = try { PlayerArmazem.decifrar(o.optString("dados"), o.optString("iv")) }
+        val claro = try { PlayerArmazem.decifrar(o.optText("dados"), o.optText("iv")) }
             catch (e: Exception) { Log.w(TAG, "contas de mídia ilegíveis: ${e.javaClass.simpleName}"); throw e }
         return MidiaContas.deJson(claro)
     }
@@ -71,9 +77,7 @@ object MidiaArmazem {
     @Synchronized
     private fun gravar(ctx: Context, contas: List<ContaMidia>): Boolean = runCatching {
         val (dados, iv) = PlayerArmazem.cifrar(MidiaContas.paraJson(contas))
-        val tmp = File(PlayerArmazem.pasta(ctx), "midia.json.tmp")
-        tmp.writeText(JSONObject().put("dados", dados).put("iv", iv).toString())
-        tmp.renameTo(arquivo(ctx))
+        PlayerCarga.gravarAtomico(arquivo(ctx), JSONObject().put("dados", dados).put("iv", iv).toString())
     }.onFailure { Log.w(TAG, "não gravou as contas de mídia: ${it.javaClass.simpleName}") }.getOrDefault(false)
 
     /**

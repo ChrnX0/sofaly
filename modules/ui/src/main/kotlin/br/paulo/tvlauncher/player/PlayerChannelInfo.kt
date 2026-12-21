@@ -25,6 +25,7 @@ import java.util.Date
 import java.util.Locale
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.Fundo
+import br.paulo.tvlauncher.TvDeVolta
 import br.paulo.tvlauncher.PlayerActivity
 import br.paulo.tvlauncher.TimeText
 
@@ -33,7 +34,15 @@ import br.paulo.tvlauncher.TimeText
 internal fun PlayerActivity.carregar() {
     recarregandoGuia = true   // o guia já vem logo abaixo: a troca de canal não dispara outro download junto
     Fundo.rodar {
-        val lidos = PlayerCarga.canais(this)   // "lidos", não "lista": lista é a tela de canais
+        // Quem espera é a pessoa olhando "Carregando os canais…": o Fundo.rodar põe a thread em prioridade de segundo
+        // plano, e na TV de 4 núcleos fracos ela só roda quando a thread da tela (montando o player) dá folga. #1595:
+        // ~1,3 s da abertura a frio sem dono nos logs. Volta ao normal só nesta tarefa (o Fundo põe de novo a cada uma).
+        runCatching { android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_DEFAULT) }
+        val t0 = android.os.SystemClock.elapsedRealtime()
+        // Abre com a lista do cache mesmo vencida e atualiza depois, em segundo plano (#1595: baixar parava a abertura por segundos).
+        val vencida = PlayerCarga.listaVencida(this)
+        val lidos = PlayerCarga.canais(this, aceitarVencida = true)   // "lidos", não "lista": lista é a tela de canais
+        android.util.Log.i("TvLauncher.Player", "carregar: ${lidos.size} canais em ${android.os.SystemClock.elapsedRealtime() - t0} ms")   // #1595: onde vai a espera do "Carregando os canais…"
         PlayerArmazem.migrarIdsAntigos(this, lidos)   // player-8: favoritos com a URL como id viram o id estável
         val perfil = Perfil.chaveDados(this)
         val fav = PlayerArmazem.favoritos(this)
@@ -42,7 +51,11 @@ internal fun PlayerActivity.carregar() {
         val esc = PlayerArmazem.gruposEscondidos(this)
         val lib = PlayerArmazem.gruposLiberados(this)
         val par = PlayerArmazem.parental(this)
+        val ultimo = PlayerArmazem.ultimoCanal(this)   // lido aqui, fora da tela (DiscoNasTelasTest, 04/12/2026)
+        val t1 = android.os.SystemClock.elapsedRealtime()
         tela.post {
+            val t2 = android.os.SystemClock.elapsedRealtime()
+            android.util.Log.i("TvLauncher.Player", "abrir: preparo ${t1 - t0} ms, fila da tela ${t2 - t1} ms")
             if (isDestroyed) return@post
             canais = lidos
             favoritos = fav; perfilCarregado = perfil; recentes = rec
@@ -58,13 +71,18 @@ internal fun PlayerActivity.carregar() {
             // Canal pedido de fora que não pode tocar: avisa em vez de cair em outro canal.
             val externo = intent.getStringExtra(PlayerActivity.EXTRA_CANAL)?.ifEmpty { null }
             if (externo != null) { if (!tocarPedido(externo)) mostrarAviso(getString(R.string.player_bloqueado)); return@post }
-            val pedido = (Gravacoes.atual?.canalId ?: PlayerArmazem.ultimoCanal(this))?.let { familias.representante(it) }   // gravando: abre no que grava
+            val pedido = (Gravacoes.atual?.canalId ?: ultimo)?.let { familias.representante(it) }   // gravando: abre no que grava
             sintonizar(visiveis.firstOrNull { it.id == pedido } ?: visiveis.first(), guardarAnterior = false)
             juntoPendente?.let { juntoPendente = null; juntoCanal(it) }
         }
         // O guia vem depois: pode levar alguns segundos (arquivo grande) e o canal já está tocando.
         val g = PlayerCarga.guia(this, lidos)
         tela.post { recarregandoGuia = false; if (!isDestroyed) usarGuia(g) }
+        // Lista vencida: baixa a nova agora que o canal já toca; só troca se algo mudou (mesmos ids na mesma ordem = nada a fazer).
+        if (vencida) {
+            val novos = PlayerCarga.canais(this)
+            if (novos.map { it.id } != lidos.map { it.id }) tela.post { if (!isDestroyed) { canais = novos; refiltrar() } }
+        }
     }
 }
 
@@ -77,10 +95,17 @@ internal fun PlayerActivity.avisarFalha(c: Canal, erro: PlaybackException) {
     Fundo.rodar("falha-canal") {
         val agora = System.currentTimeMillis()
         val v = runCatching { PlayerArmazem.vencimentos(this) }.getOrDefault(emptyList())
-        val tipo = Falhas.doPlayer(codigo, v.isNotEmpty() && v.all { it.second * 1000 < agora })
+        val vencida = v.isNotEmpty() && v.all { it.second * 1000 < agora }
+        // 403 com a conta em ordem (ativa, no prazo, tela livre) é recusa do provedor, não lista vencida (1 pergunta, só no 403).
+        val contaEmOrdem = if (codigo == 403 && !vencida) runCatching {
+            TvDeVolta.origem(emCurso(c).url)?.let { o ->
+                PlayerCarga.situacaoDaConta(o.conta)?.let { s -> Xtream.motivoSemSinal(s, agora / 1000) == null }
+            }
+        }.getOrNull() else null
+        val tipo = Falhas.doPlayer(codigo, vencida, contaEmOrdem)
         tela.post {
             if (isDestroyed || atual?.id != c.id) return@post
-            FalhasTv.mostrar(this, tipo) { abrirLista() }
+            caixaFalha = FalhasTv.mostrar(this, tipo) { abrirLista() }
         }
     }
 }

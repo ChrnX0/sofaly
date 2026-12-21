@@ -105,10 +105,11 @@ object ExternalStore {
 
     private fun raiz(ctx: Context, arquivos: Boolean): File? {
         val agora = SystemClock.elapsedRealtime()
-        (if (arquivos) cacheFiles else cache)?.let { (em, f) -> if (agora - em < ExternalStoreRules.VALIDADE_MS) return f }
+        (if (arquivos) cacheFiles else cache)?.let { (em, f) -> if (ClockAge.of(em, agora) < ExternalStoreRules.VALIDADE_MS) return f }
         val dirs = runCatching {
             (if (arquivos) ctx.getExternalFilesDirs(null) else ctx.externalCacheDirs).filterNotNull()
         }.getOrDefault(emptyList())
+        val tDirs = SystemClock.elapsedRealtime() - agora
         val candidatos = dirs.mapNotNull { d ->
             runCatching {
                 ExternalStoreRules.Candidato(d.absolutePath,
@@ -118,6 +119,8 @@ object ExternalStore {
             }.getOrNull()
         }
         val f = ExternalStoreRules.melhor(candidatos)?.let { File(it.caminho) }
+        // #1595: olhar os volumes custa na primeira vez do processo (a abertura da TV ao vivo pede a pasta do catálogo).
+        Log.i(TAG, "volumes: ${dirs.size} pastas, listar $tDirs ms, total ${SystemClock.elapsedRealtime() - agora} ms")
         if (arquivos) cacheFiles = agora to f else cache = agora to f
         return f
     }

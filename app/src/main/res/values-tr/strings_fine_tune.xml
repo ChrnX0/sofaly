@@ -2,7 +2,7 @@
 <resources>
     <string name="fc_titulo">Yazı tipi</string>
     <string name="fc_baixando">indiriliyor…</string>
-    <string name="fc_falhou">İndirilemedi. İnterneti kontrol edin</string>
+    <string name="fc_falhou">İndirilemedi. İnterneti kontrol edip tekrar deneyin.</string>
     <string name="ck_formato">Saat biçimi</string>
     <string name="ck_auto">Otomatik</string>
     <string name="ck_24">24 sa (15:40)</string>

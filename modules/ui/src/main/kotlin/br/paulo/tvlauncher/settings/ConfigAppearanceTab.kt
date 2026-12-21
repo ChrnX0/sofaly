@@ -1,12 +1,13 @@
 package br.paulo.tvlauncher.settings
 
+import br.paulo.tvlauncher.panel.DestinoPainel
 import br.paulo.tvlauncher.recreateOnce
 
 import android.content.Intent
 import android.widget.LinearLayout
 import br.paulo.tvlauncher.AppsEscolhaActivity
 import br.paulo.tvlauncher.ConfigLauncherActivity
-import br.paulo.tvlauncher.ConfigLauncherActivity.LinhaCfg
+import br.paulo.tvlauncher.LinhaCfg
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.PainelBlocosActivity
 import br.paulo.tvlauncher.PluginsActivity
@@ -37,7 +38,8 @@ internal fun ConfigLauncherActivity.abaAparencia(c: LinearLayout) {
         startActivity(Intent(this, VindoDoProjectivyActivity::class.java))
     }, lp())
     // Plugins (degrau 3, PluginsTv): cartões de outros apps na linha Assistir. Ligar um plugin pede o PIN parental.
-    c.addView(linha(getString(R.string.plg_titulo), getString(R.string.wp_cfg_det), seta = true) {
+    // 14/12/2026 (Paulo): o celular é só facilitador; a linha abre a tela da TV, o painel faz o mesmo (linhaCelular).
+    c.addView(linhaCelular(getString(R.string.plg_titulo), getString(R.string.wp_cfg_det), DestinoPainel.PLUGINS) {
         // Título padrão ("PIN do controle parental"): só "Plugins" sobre um campo vazio não dizia o que digitar (Sala, 17/11).
         pedirPinParental {
             reconstruirAoVoltar = true
@@ -132,6 +134,14 @@ internal fun ConfigLauncherActivity.abaAparencia(c: LinearLayout) {
     // (28-29/11/2026), e no Azulejo (Serra) são a peça das Configurações; a linha mudava o valor e a barra ficava igual
     // (varredura de 03/12/2026). Fica com todos os desenhos, inclusive o Símbolo: o conjunto vale também no painel.
     if (StripHome.iconStyleApplies(this)) c.addView(linhaIcones, lp())
+    // Cores dos ícones (10/12/2026): "Cores do Sofaly" (cada mundo com a sua) ou um tom só. Vale em qualquer pele.
+    fun rotuloCor() = getString(LayoutHome.corIcones(this).nome)
+    lateinit var linhaCor: LinhaCfg
+    linhaCor = linha(getString(R.string.cruz_cores), getString(R.string.cruz_cores_det), valor = rotuloCor()) {
+        LayoutHome.proximaCorIcones(this)
+        linhaCor.valor(rotuloCor())
+    }
+    c.addView(linhaCor, lp())
     // Como os apps aparecem na cruz (18/11/2026): banner de TV, redondo ou solto.
     fun rotuloApps() = getString(when (LayoutHome.iconeAppCruz(this)) {
         LayoutHome.IconeAppCruz.BANNER -> R.string.cruz_app_banner
@@ -202,23 +212,33 @@ internal fun ConfigLauncherActivity.abaAparencia(c: LinearLayout) {
             getString(R.string.st_fundo_tema)))
     }, lp())
     linhaOnda3(R.string.cruz_quem, R.string.cruz_quem_det, CruzOnda3.CHAVE_QUEM)
+    linhaOnda3(R.string.cruz_paraver_cfg, R.string.cruz_paraver_cfg_det, CruzOnda3.CHAVE_PARAVER)
+    linhaOnda3(R.string.cruz_outros_cfg, R.string.cruz_outros_cfg_det, CruzOnda3.CHAVE_OUTROS)
     // "Dormir em 30 min à noite" saiu daqui (teste 100%, 24/11/2026): o Dormir fica o dia todo em Ferramentas.
     // Pacote de ícones (degrau 1, 15/11/2026): desligado de fábrica; cada OK passa ao próximo instalado e volta a "Nenhum".
-    val pacotes = PacoteIcones.instalados(this)
+    // A lista dos pacotes instalados são 6 consultas ao PackageManager (binder): vem pela fila `trabalho`, não segura a
+    // abertura da aba (caça de esperas, 09/12/2026). Um OK antes de ela chegar busca na hora, como antes.
+    var pacotes: List<Pair<String, String>>? = null
     fun rotuloPacote() = PacoteIcones.escolhido(this).let { if (it.isEmpty()) getString(R.string.pi_nenhum) else PacoteIcones.nome(this, it) }
+    fun detalhePacote(l: List<Pair<String, String>>?) = getString(if (l != null && l.isEmpty()) R.string.pi_det_vazio else R.string.pi_det)
     lateinit var linhaPacote: LinhaCfg
-    linhaPacote = linha(getString(R.string.pi_titulo), getString(if (pacotes.isEmpty()) R.string.pi_det_vazio else R.string.pi_det),
-        valor = rotuloPacote()) {
-        PacoteIcones.escolher(this, PacoteIconesRegras.proximo(PacoteIcones.escolhido(this), pacotes.map { it.first }))
+    linhaPacote = linha(getString(R.string.pi_titulo), detalhePacote(null), valor = rotuloPacote()) {
+        val l = pacotes ?: PacoteIcones.instalados(this).also { pacotes = it }
+        PacoteIcones.escolher(this, PacoteIconesRegras.proximo(PacoteIcones.escolhido(this), l.map { it.first }))
         linhaPacote.valor(rotuloPacote())   // a HOME redesenha sozinha ao voltar: o pacote entra na chave do cache
     }
     c.addView(linhaPacote, lp())
+    trabalho.execute {
+        val l = PacoteIcones.instalados(this)
+        ui.post { if (!isDestroyed) { pacotes = l; linhaPacote.detalhe(detalhePacote(l)) } }
+    }
     // Tema por QR (degrau 1, 15/11/2026): mostra o código do visual desta TV num QR; o celular abre a página pública.
     c.addView(linha(getString(R.string.vq_titulo), getString(R.string.vq_det), seta = true) { mostrarQrVisual() }, lp())
     // Apps ocultos (14/11/2026): o card "Ocultos (N)" saiu da HOME; mostrar de volta é aqui.
     val nOcultos = Organizacao.ocultos(this).size
-    c.addView(linha(getString(R.string.oc_titulo), if (nOcultos == 0) getString(R.string.oc_nenhum) else
-        getString(R.string.oc_quantos, nOcultos), seta = true) {
+    // 14/12/2026 (Paulo): o celular é só facilitador; a linha abre a tela da TV, o painel faz o mesmo (linhaCelular).
+    c.addView(linhaCelular(getString(R.string.oc_titulo), if (nOcultos == 0) getString(R.string.oc_nenhum) else
+        getString(R.string.oc_quantos, nOcultos), DestinoPainel.APPS_ESCOLHA) {
         reconstruirAoVoltar = true
         startActivity(Intent(this, AppsEscolhaActivity::class.java).putExtra(AppsEscolhaActivity.EXTRA_MODO, AppsEscolhaActivity.MODO_OCULTOS))
     }, lp())
@@ -236,7 +256,7 @@ internal fun ConfigLauncherActivity.abaAparencia(c: LinearLayout) {
             linhaEndereco.detalhe(getString(R.string.cl_procurando_end))
             trabalho.execute {
                 val r = LocalClima.definirPorCep(this, cep, numero)
-                ui.post { if (!isDestroyed) linhaEndereco.detalhe(r.fold({ detalheEndereco() }, { getString(R.string.cl_nao_deu, it.message.toString()) })) }
+                ui.post { if (!isDestroyed) linhaEndereco.detalhe(r.fold({ detalheEndereco() }, { getString(R.string.cl_nao_deu, br.paulo.tvlauncher.ErroClaro.mensagem(this, it)) })) }
             }
         }
     }

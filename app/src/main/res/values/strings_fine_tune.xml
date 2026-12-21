@@ -2,7 +2,7 @@
 <resources>
     <string name="fc_titulo">Font</string>
     <string name="fc_baixando">downloading…</string>
-    <string name="fc_falhou">Couldn\'t download it. Check the internet</string>
+    <string name="fc_falhou">Couldn\'t download it. Check the internet and try again.</string>
     <string name="ck_formato">Time format</string>
     <string name="ck_auto">Automatic</string>
     <string name="ck_24">24 h (15:40)</string>

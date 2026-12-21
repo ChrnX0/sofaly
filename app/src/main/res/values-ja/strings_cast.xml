@@ -12,4 +12,7 @@
     <string name="cast_falhou">%1$sに送信できませんでした。電源が入っていて、同じネットワークにありますか？</string>
     <string name="cast_identidade">%1$sは前回から変わっています。安全のため、何も送信しませんでした。</string>
     <string name="cast_nao_da">このチャンネルはここからキャストできません。</string>
+    <string name="cast_sem_rede">このテレビは家庭内ネットワークに接続されていないため、送信できません。</string>
+    <string name="cast_nao_tocou">%1$sで再生できませんでした。もう一度試すか、別のものを選んでください。</string>
+    <string name="cast_perdeu">%1$sとの接続が切れました。</string>
 </resources>

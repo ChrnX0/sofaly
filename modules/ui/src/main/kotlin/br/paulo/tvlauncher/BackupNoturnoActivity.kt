@@ -1,6 +1,8 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.player.MidiaArmazem
 import br.paulo.tvlauncher.resources.R
+import br.paulo.tvlauncher.panel.DestinoPainel
 import android.app.Activity
 import android.os.Bundle
 import android.text.InputType
@@ -46,7 +48,7 @@ class BackupNoturnoActivity : Activity() {
 
     override fun onResume() { super.onResume(); atualizar() }
 
-    private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
+    private fun dp(v: Int) = Estilo.dp(this, v)
 
     private fun montar() {
         linha(getString(R.string.bkn_titulo), { getString(if (BackupNoturno.ligado(this)) R.string.bkn_ligado else R.string.bkn_desligado) }) {
@@ -74,10 +76,13 @@ class BackupNoturnoActivity : Activity() {
                 // Ler as contas decifra pelo Keystore: fora da thread da tela, e aplica o resultado nela.
                 val app = applicationContext
                 Fundo.rodar {
-                    val contas = runCatching { BackupNoturno.contasSmb(app) }.getOrDefault(emptyList())
-                    val nuvens = runCatching { BackupNoturno.contasNuvem(app) }.getOrDefault(emptyList())
+                    val lidas = MidiaArmazem.contasOuNull(app)
                     runOnUiThread {
                         if (isDestroyed) return@runOnUiThread
+                        // Sem ler as contas, passar ao próximo destino trocaria o que está escolhido.
+                        if (lidas == null) { AvisoTv.rapido(this, getString(R.string.contas_nao_leu), "", 8); return@runOnUiThread }
+                        val contas = BackupNoturno.contasSmb(lidas)
+                        val nuvens = BackupNoturno.contasNuvem(lidas)
                         val novo = BackupNoturnoRegras.proximoDestino(BackupNoturno.destino(app), contas.map { it.id },
                             comDrive = DriveBackup.conectado(app), idsNuvem = nuvens.map { it.id })
                         val nome = contas.firstOrNull { it.id == BackupNoturnoRegras.idSmb(novo) }?.nome
@@ -116,6 +121,7 @@ class BackupNoturnoActivity : Activity() {
         linha(getString(R.string.bkn_ultimo), { BackupNoturno.ultimo(this).ifEmpty { getString(R.string.bkn_nunca) } }) {
             AvisoTv.rapido(this, getString(R.string.bkn_titulo), getString(R.string.bkn_ultimo) + ": " + BackupNoturno.ultimo(this).ifEmpty { getString(R.string.bkn_nunca) })
         }
+        AjustarNoCelular.naColuna(this, tela, coluna, DestinoPainel.BACKUP, getString(R.string.bkn_titulo))
     }
 
     private fun mudarHorario(delta: Int) =

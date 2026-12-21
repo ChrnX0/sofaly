@@ -88,4 +88,7 @@
     <string name="grv_apagar_depois_explica">Felszabadítja az USB-meghajtót vagy a mappát, ha a felhőmásolat elkészült</string>
     <string name="grv_sem_nuvem">Jelentkezzen be a OneDrive-ba, Dropboxba vagy Boxba a „Hálózat” képernyőn, vagy csatlakoztassa a Google Drive-ot az Automatikus biztonsági mentésben.</string>
     <string name="grv_memoria_tv">TV-tárhely</string>
+    <string name="grv_nao_leu">Most nem sikerült olvasni: %1$s. Az ottani felvételek nincsenek a listában.</string>
+    <string name="contas_nao_leu">Most nem sikerült olvasni a fiókokat</string>
+    <string name="grv_nao_apagou">Nem sikerült törölni. Ellenőrizd a meghajtót vagy a hálózati mappát.</string>
 </resources>

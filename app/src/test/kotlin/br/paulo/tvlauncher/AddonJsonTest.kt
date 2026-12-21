@@ -73,7 +73,7 @@ class AddonJsonTest {
             val m = Manifesto(id, o.optString("version"), nome, o.optString("description"), o.optString("logo"), tipos, prefixos,
                 recursos, catalogos, p2p = false, adulto = false, configuracaoObrigatoria = false)
             // Só eventos (player/library) ou nada que a Sofaly use: não instala.
-            // Na versão da Play (PlayPolicy.Power.ADDON_STREAMS) um add-on só de `stream` também não tem o que fazer.
+            // Na reserva da Play (PlayPolicy.Power.ADDON_STREAMS) um add-on só de `stream` também não tem o que fazer.
             if (AddonsProtocolo.recursosUteis(BuildConfig.PLAY).none { m.tem(it) }) return Leitura.Recusado(Motivo.SEM_RECURSO_UTIL)
             return Leitura.Ok(m)
         }

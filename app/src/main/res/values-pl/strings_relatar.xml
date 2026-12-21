@@ -2,7 +2,6 @@
 <!-- Relatar um problema pelo celular (degrau 3, RelatarProblema.kt). -->
 <resources>
     <string name="rel_titulo">Zgłoś problem</string>
-    <string name="rel_linha_det">Napisz, co się stało, i wyślij prywatnie do Sofaly</string>
     <string name="rel_texto">Napisz, co się stało (mikrofon klawiatury też działa), i wyślij. Trafia prywatnie do Sofaly, nigdy na publiczną stronę. Imię, konto, sieć i miasto nie są dołączane.</string>
     <string name="rel_vai_junto">Co zostanie dołączone</string>
     <string name="rel_l_oque">Co się stało</string>

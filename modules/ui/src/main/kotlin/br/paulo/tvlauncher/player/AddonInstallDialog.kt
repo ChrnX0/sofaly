@@ -10,6 +10,7 @@ import android.widget.EditText
 import android.widget.ImageView
 import android.widget.LinearLayout
 import br.paulo.tvlauncher.CaixaTv
+import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.family.PinNaTela
@@ -28,7 +29,7 @@ object AddonInstallDialog {
 
     /** [aoMudar] roda na thread da tela quando um addon entrou (para a tela atualizar a contagem/lista). */
     fun mostrar(tela: Activity, aoMudar: () -> Unit) {
-        fun dp(v: Int) = (v * tela.resources.displayMetrics.density).toInt()
+        fun dp(v: Int) = Estilo.dp(tela, v)
         val corpo = LinearLayout(tela).apply {
             orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER_HORIZONTAL
             setPaddingRelative(dp(24), dp(8), dp(24), 0)
@@ -39,7 +40,7 @@ object AddonInstallDialog {
         // Endereço do painel: null quando o painel está desligado ou sem rede; aí só sobra digitar.
         HomeLan.panelUrl()?.let { end ->
             val qr = runCatching { QrCodigo.bitmap(end + "#addons", dp(200)) }.getOrNull()
-            if (qr != null) corpo.addView(ImageView(tela).apply { setImageBitmap(qr) },
+            if (qr != null) corpo.addView(ImageView(tela).apply { setImageBitmap(qr); importantForAccessibility = android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO },
                 LinearLayout.LayoutParams(dp(200), dp(200)).apply { topMargin = dp(12) })
             corpo.addView(Estilo.texto(tela, Estilo.Papel.LEGENDA, tela.getString(R.string.ad_add_qr, end.removePrefix("http://").trimEnd('/'))).apply {
                 textSize = Estilo.Leitura.ITEM_DETALHE; gravity = Gravity.CENTER
@@ -63,7 +64,7 @@ object AddonInstallDialog {
     /** Termos uma vez por TV (o mesmo aceite do painel, prefs `addons`); depois [seguir]. */
     private fun termos(tela: Activity, seguir: () -> Unit) {
         if (AddonsTv.aceitou(tela)) { seguir(); return }
-        CaixaTv(tela).setTitle(tela.getString(R.string.ad_add_termos_titulo)).setMessage(tela.getString(R.string.ad_add_termos))
+        CaixaTv(tela).setTitle(tela.getString(R.string.ad_add_termos_titulo)).setMessage(tela.getString(R.string.ad_add_termos) + "\n\n" + tela.getString(R.string.listas_termos_denuncia, BuildConfig.SUPORTE_EMAIL))
             .setPositiveButton(tela.getString(R.string.ad_add_aceito)) { _, _ -> AddonsTv.aceitar(tela); seguir() }
             .setNegativeButton(tela.getString(R.string.sv_cancelar), null)
             .show()

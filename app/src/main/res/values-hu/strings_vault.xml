@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vlt_titulo">Felhős széf</string>
+    <string name="vlt_explica">A tévé beállításainak titkosított másolata, 90 napig tárolva. Alapból kikapcsolva. Csak az már titkosított fájl hagyja el a tévét; a jelszó soha.</string>
+    <string name="vlt_ligado">be</string>
+    <string name="vlt_desligado">ki</string>
+    <string name="vlt_enviar">Másolat küldése most</string>
+    <string name="vlt_restaurar">Visszaállítás a felhőből</string>
+    <string name="vlt_apagar">Felhőmásolat törlése</string>
+    <string name="vlt_copia">Másolat a felhőben</string>
+    <string name="vlt_copia_nenhuma">nincs</string>
+    <string name="vlt_copia_tem">%1$d KB · %2$s</string>
+    <string name="vlt_ligue_antes">Előbb kapcsold be a felhős széfet.</string>
+    <string name="vlt_enviado">A másolat elküldve a felhőbe.</string>
+    <string name="vlt_vazio">Nincs másolat a felhőben.</string>
+    <string name="vlt_apagar_pergunta">Törlöd a felhőben tárolt másolatot? Ez a tévé nem változik.</string>
+    <string name="vlt_apagado">A felhőmásolat törölve.</string>
+    <string name="vlt_apagar_ok">Törlés</string>
+    <string name="vlt_erro_grande">A mentés 1 MB-nál nagyobb, ez a felhő korlátja.</string>
+    <string name="vlt_erro_limite">Elérted a napi korlátot. Próbáld holnap.</string>
+    <string name="vlt_erro_indisp">A felhős széf most nem érhető el.</string>
+    <string name="vlt_erro_rede">Nincs kapcsolat a Sofaly szerverével.</string>
+    <string name="vlt_erro_recusado">A szerver elutasította a kérést.</string>
+</resources>

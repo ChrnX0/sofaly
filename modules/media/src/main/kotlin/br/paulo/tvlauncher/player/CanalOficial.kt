@@ -71,6 +71,9 @@ object CanalOficiais {
      * acento e maiúscula) não aparece duas vezes: vale o do usuário. Os do catálogo vêm depois, numerados em seguida.
      */
     fun juntar(doUsuario: List<Canal>, catalogo: List<CanalOficial>): List<Canal> {
+        // Sem catálogo (a lista de fábrica começa vazia): nada a juntar. Antes normalizava os nomes das 2.779 canais do
+        // usuário à toa (Normalizer + Regex novo a cada nome): 830 ms na Sala 32 bits (#1595).
+        if (catalogo.isEmpty()) return doUsuario
         val guias = doUsuario.mapNotNull { it.guiaId.takeIf(String::isNotBlank) }.toSet()
         val nomes = doUsuario.map { normalizar(it.nome) }.toSet()
         var numero = (doUsuario.maxOfOrNull { it.numero } ?: 0)
@@ -82,6 +85,8 @@ object CanalOficiais {
 
     private fun ehHttp(u: String) = u.startsWith("http://", true) || u.startsWith("https://", true)
 
+    private val MARCAS = Regex("\\p{Mn}+")
+
     private fun normalizar(s: String): String =
-        Normalizer.normalize(s, Normalizer.Form.NFD).replace(Regex("\\p{Mn}+"), "").lowercase().trim()
+        Normalizer.normalize(s, Normalizer.Form.NFD).replace(MARCAS, "").lowercase().trim()
 }

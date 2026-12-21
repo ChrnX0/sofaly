@@ -1,10 +1,14 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.optText
+import br.paulo.tvlauncher.takeSafe
 import android.content.Context
 import br.paulo.tvlauncher.CastComandoReceiver
 import br.paulo.tvlauncher.cast.CastDevice
+import br.paulo.tvlauncher.cast.CastFailure
 import br.paulo.tvlauncher.cast.CastSession
 import br.paulo.tvlauncher.network.CastFiles
+import br.paulo.tvlauncher.network.CastOutroProcesso
 import br.paulo.tvlauncher.network.CastToTv
 import br.paulo.tvlauncher.screensaver.FotosProtetor
 import br.paulo.tvlauncher.screensaver.VideosProtetor
@@ -34,21 +38,25 @@ internal object PanelCast {
             get && rota == "aparelhos" -> aparelhos(app)
             get && rota == "agora" -> pedirAoPlayer(app, CastComandoReceiver.ACAO_CONSULTA)
             get && rota == "estado" -> 200 to estado(app)
-            post && rota == "parar" -> { CastToTv.parar(); ultimoEstado = ""; if (noPlayer) { pedirAoPlayer(app, CastComandoReceiver.ACAO_PARAR); noPlayer = false }; PainelArmazem.registrar(app, ip, "transmitir: parar", "ok"); 200 to JSONObject().put("ok", true) }
+            post && rota == "parar" -> { CastToTv.parar(); ultimoEstado = ""; if (noPlayer || CastOutroProcesso.playerVivo(app)) { pedirAoPlayer(app, CastComandoReceiver.ACAO_PARAR); noPlayer = false }; PainelArmazem.registrar(app, ip, "transmitir: parar", "ok"); 200 to JSONObject().put("ok", true) }
             post && rota == "enviar" -> enviar(app, consulta, ip)
             else -> null
         }
     }
 
+    /** O estado das DUAS transmissões (principal e `:player`): vale a que está ativa; as duas nunca ficam ativas juntas ([CastOutroProcesso]). */
     private fun estado(app: Context): JSONObject {
-        if (noPlayer) {
+        if (!CastToTv.transmitindo && (noPlayer || CastOutroProcesso.playerVivo(app))) {
             val r = pedirAoPlayer(app, CastComandoReceiver.ACAO_ESTADO)
-            // O :player não respondeu (congelado ou morto): diz que não sabe em vez de afirmar que parou.
-            return if (r.first == 200) r.second else JSONObject().put("transmitindo", JSONObject.NULL).put("destino", JSONObject.NULL).put("situacao", "desconhecido")
+            if (r.first == 200 && (r.second.optBoolean("transmitindo") || noPlayer)) { if (r.second.optBoolean("transmitindo")) noPlayer = true; return r.second }
+            // O :player não respondeu (congelado ou morto) e era a ele que o painel mandou: diz que não sabe em vez de afirmar que parou.
+            if (r.first != 200 && noPlayer) return JSONObject().put("transmitindo", JSONObject.NULL).put("destino", JSONObject.NULL).put("situacao", "desconhecido")
         }
+        // Parada de fora (outro celular, o menu do player): o último estado guardado não pode seguir dizendo "tocando".
+        val situacao = if (!CastToTv.transmitindo && ultimoEstado in setOf("tocando", "enviando")) "acabou" else ultimoEstado
         return JSONObject().put("transmitindo", CastToTv.transmitindo)
             .put("destino", CastToTv.destino?.takeIf { CastToTv.transmitindo }?.name ?: JSONObject.NULL)
-            .put("situacao", ultimoEstado)
+            .put("situacao", situacao)
     }
 
     private fun aparelhos(app: Context): Pair<Int, JSONObject> {
@@ -66,32 +74,38 @@ internal object PanelCast {
         val destino = ultimos.firstOrNull { it.id == q["aparelho"] } ?: return 400 to JSONObject().put("erro", "procure as TVs de novo")
         val nome = q["nome"].orEmpty()
         if (q["de"] == "agora") {
+            ultimoEstado = ""   // o "falhou" de um envio de arquivo anterior não vale para este
             // O que toca está no processo :player (canal ao vivo ou rádio): ele monta o plano e envia (CastAgora).
             val r = pedirAoPlayer(app, CastComandoReceiver.ACAO_ENVIAR) {
                 putExtra("host", destino.host); putExtra("porta", destino.port); putExtra("id", destino.id)
                 putExtra("nome", destino.name); putExtra("modelo", destino.model)
             }
             if (!r.second.has("erro")) noPlayer = true
-            PainelArmazem.registrar(app, ip, "transmitir o que toca para ${destino.name.take(40)}", if (r.second.has("erro")) r.second.optString("erro") else "ok")
-            return if (r.second.optString("erro") == "nada") 409 to JSONObject().put("erro", "nada está tocando para transmitir") else r
+            PainelArmazem.registrar(app, ip, "transmitir o que toca para ${destino.name.takeSafe(40)}", if (r.second.has("erro")) r.second.optText("erro") else "ok")
+            return if (r.second.optText("erro") == "nada") 409 to JSONObject().put("erro", "nada está tocando para transmitir") else r
         }
         val arquivo = when (q["de"]) {
             "foto" -> FotosProtetor.listar(app).firstOrNull { it.name == nome }
             "video" -> VideosProtetor.listar(app).firstOrNull { it.name == nome }
             else -> null
         } ?: return 404 to JSONObject().put("erro", "esse arquivo não existe")
-        val job = CastFiles.paraJob(arquivo, arquivo.nameWithoutExtension)
+        val job = runCatching { CastFiles.paraJob(arquivo, arquivo.nameWithoutExtension) }.getOrNull()
             ?: return 409 to JSONObject().put("erro", "a TV está sem rede ou o formato não vale")
         ultimoEstado = "enviando"
+        // CastToTv.enviar para a transmissão do :player: a partir daqui o estado é o deste processo. Com noPlayer ainda true, o fim ou a
+        // falha deste envio saía como o estado velho do :player ("parada"), não como "falhou"/"acabou" (caça 10/12/2026).
+        noPlayer = false
+        var tocou = false   // se já tocou antes de falhar: queda no meio × não chegou a tocar (CastFailure)
         CastToTv.enviar(app, destino, job) { st, identidadeMudou ->
+            if (st is CastSession.State.Playing) tocou = true
             ultimoEstado = when {
                 st is CastSession.State.Playing -> "tocando"
-                st is CastSession.State.Failed -> if (identidadeMudou) "identidade" else "falhou"
+                st is CastSession.State.Failed -> if (identidadeMudou) "identidade" else CastFailure.situacao(CastFailure.of(st.reason, tocou))
                 st == CastSession.State.Ended || st == CastSession.State.Finished -> "acabou"
                 else -> ultimoEstado
             }
         }
-        PainelArmazem.registrar(app, ip, "transmitir ${q["de"]} ${nome.take(60)} para ${destino.name.take(40)}", "ok")
+        PainelArmazem.registrar(app, ip, "transmitir ${q["de"]} ${nome.takeSafe(60)} para ${destino.name.takeSafe(40)}", "ok")
         return 200 to JSONObject().put("ok", true)
     }
 

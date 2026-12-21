@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.takeSafe
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -147,7 +148,7 @@ object PlayerExitRules {
         append('\n')
         append("Importância: ").append(s.importancia).append(if (s.importancia in 1..IMPORTANCE_PERCEPTIBLE) " (à vista ou tocando)" else " (no fundo)").append('\n')
         append("Memória: pss ").append(mb(s.pssKb)).append(" · rss ").append(mb(s.rssKb)).append('\n')
-        if (!s.descricao.isNullOrBlank()) append("Descrição: ").append(s.descricao.take(500).replace('\n', ' ')).append('\n')
+        if (!s.descricao.isNullOrBlank()) append("Descrição: ").append(s.descricao.takeSafe(500).replace('\n', ' ')).append('\n')
     }
 
     private fun mb(kb: Long) = if (kb <= 0) "?" else "${(kb + 512) / 1024} MB"

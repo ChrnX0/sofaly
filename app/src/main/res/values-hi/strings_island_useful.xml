@@ -10,4 +10,7 @@
     <string name="sh_em_min">%1$d मिनट में</string>
     <string name="sh_chuva_as">लगभग %1$s बारिश</string>
     <string name="sh_chuva_para">बारिश लगभग %1$s रुकेगी</string>
+    <string name="ilha_voltar_canal">%1$s पर वापस जाएँ</string>
+    <string name="ilha_voltar_canal_prog">%1$s पर वापस जाएँ · %2$s</string>
+    <string name="ilha_comeca">%1$d मिनट में शुरू · %2$s · %3$s</string>
 </resources>

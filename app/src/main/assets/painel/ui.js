@@ -13,6 +13,7 @@ function aviso(texto, tipo) {
   if (!texto) return;
   const t = document.createElement('div');
   t.className = 'toast' + (tipo ? ' ' + tipo : '');
+  t.setAttribute('role', tipo === 'erro' ? 'alert' : 'status');   // o #toasts não é mais região viva: o papel vai em cada aviso
   t.textContent = texto;
   $('toasts').appendChild(t);
   // Dois quadros depois, a classe "visivel" liga a transição de entrada (sem ela o navegador pula a animação).
@@ -79,34 +80,43 @@ async function carregarInicio() {
   carregarPoderes();
   if (typeof desenharAtalhos === 'function') desenharAtalhos();   // PR 4: Seus atalhos (shortcuts.js)
 
-  // Uso de hoje: os 5 apps com mais minutos, com uma barra proporcional ao primeiro.
+  desenharUso('inicioUso');
+}
+
+/** Uso de hoje: os 5 apps com mais minutos, com uma barra proporcional ao primeiro. Serve à Início e à Na TV (v13: mesma lista, mesmo endpoint, zero texto novo). */
+async function desenharUso(id) {
+  const caixa = $(id);
+  if (!caixa) return;
   try {
     const u = (await chamar('GET', '/api/uso')).minutos || {};
     const top = Object.entries(u).filter(([p]) => p !== 'tv.sofaly.launcher' && p !== 'br.paulo.tvlauncher').sort((a, b) => b[1] - a[1]).slice(0, 5);
-    const caixa = $('inicioUso');
+    // Espera os nomes antes de desenhar: sem isso o leitor de tela lia "com.netflix.ninja" e só depois "Netflix".
+    const nomes = await Promise.all(top.map(([pacote]) => nomeDe(pacote)));
     caixa.replaceChildren();
+    caixa.removeAttribute('role');
     if (!top.length) { listaVazia(caixa, 'Nenhum app usado hoje.'); return; }
+    caixa.setAttribute('role', 'list');   // lista de verdade para o leitor ("lista, 5 itens"), sem mudar o visual
     const maior = top[0][1];
-    for (const [pacote, min] of top) {
+    top.forEach(([pacote, min], i) => {
       const linha = document.createElement('div');
       linha.className = 'linha-uso';
+      linha.setAttribute('role', 'listitem');
       const img = document.createElement('img');
       img.alt = ''; img.loading = 'lazy';
       img.onerror = () => { img.style.visibility = 'hidden'; };   // sem ícone: fica o quadrado vazio, sem o ícone de imagem quebrada
       img.src = '/api/apps/' + encodeURIComponent(pacote) + '/icone';
       const info = document.createElement('div');
       info.className = 'info';
-      const nome = document.createElement('span'); nome.className = 'nome'; nome.textContent = pacote;
-      const barra = document.createElement('span'); barra.className = 'barra';
+      const nome = document.createElement('span'); nome.className = 'nome'; nome.textContent = nomes[i];
+      const barra = document.createElement('span'); barra.className = 'barra'; barra.setAttribute('aria-hidden', 'true');
       barra.style.setProperty('--p', Math.max(4, Math.round(min * 100 / maior)) + '%');
       info.append(nome, barra);
       const t = document.createElement('span'); t.className = 'tempo'; t.textContent = minutosLegiveis(min);
       linha.append(img, info, t);
       caixa.appendChild(linha);
-      nomeDe(pacote).then((n) => { nome.textContent = n; });
-    }
+    });
   } catch (e) {
-    $('inicioUso').replaceChildren(Object.assign(document.createElement('p'), { className: 'aviso', textContent: textoErro(e) }));
+    caixa.replaceChildren(Object.assign(document.createElement('p'), { className: 'aviso', textContent: textoErro(e) }));
   }
 }
 
@@ -141,8 +151,8 @@ async function carregarFaixaSofy() {
 const PODERES_TV = [
   { chave: 'teclas', nome: 'Acessibilidade', passo: 'teclas',
     sem: 'A acessibilidade da TV está desligada. Sem ela, o botão HOME do controle e os recados por cima dos apps param.' },
-  { chave: 'shell', nome: 'Shell', passo: 'parear',
-    sem: 'O shell próprio da TV caiu. Sem ele, congelar apps e os comandos avançados param.' },
+  { chave: 'shell', nome: 'Acesso avançado', passo: 'parear',
+    sem: 'O acesso avançado do Sofaly caiu. Sem ele, congelar apps e os comandos avançados param.' },
   { chave: 'dono', nome: 'Dono do aparelho', passo: null,
     sem: 'A TV não é dona do aparelho. Esconder apps e o HOME fixo usam o modo simples.' },
 ];
@@ -153,9 +163,9 @@ async function carregarPoderes() {
   if (!linha) return;
   let e;
   try {
-    const r = await fetch('/api/primeira/poderes', { headers: { 'X-Painel': '1' }, credentials: 'same-origin', cache: 'no-store' });
+    const r = await fetch('/api/primeira/poderes', { headers: { 'X-Painel': '1' }, credentials: 'same-origin', cache: 'no-store', signal: prazo(8000) });
     if (!r.ok) throw new Error(String(r.status));
-    e = await r.json();
+    e = (await r.json()) || {};
   } catch (_) { linha.hidden = true; return; }
   const faltam = PODERES_TV.filter((p) => !e[p.chave]);
   // "Caiu" é acessibilidade ou shell (ligam e caem sozinhos, por atualização ou reinício). Sem dono é escolha da casa:
@@ -274,7 +284,7 @@ async function miniaturaInicio() {
   if (!img) return;
   if (ultimoEstado && ultimoEstado.naTela === 'em espera') { img.hidden = true; return; }
   try {
-    const r = await fetch('/api/tela/foto', { credentials: 'same-origin', cache: 'no-store' });
+    const r = await fetch('/api/tela/foto', { credentials: 'same-origin', cache: 'no-store', signal: prazo(8000) });
     if (!r.ok) throw new Error(String(r.status));
     const url = URL.createObjectURL(await r.blob());
     img.onload = () => { img.hidden = false; };

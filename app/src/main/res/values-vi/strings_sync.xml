@@ -29,7 +29,7 @@
     <string name="sync_sair">Đăng xuất khỏi %1$s</string>
     <string name="sync_bloqueado">Tạm dừng: đang bật chế độ Khách hoặc hồ sơ trẻ em.</string>
     <string name="sync_outro_perfil">Tạm dừng: việc đồng bộ thuộc về hồ sơ khác.</string>
-    <string name="sync_trakt_cheia">Danh sách Trakt của bạn đã đầy (tài khoản miễn phí chứa 100). Launcher chỉ tiếp tục trên TV.</string>
+    <string name="sync_trakt_cheia">Danh sách Trakt của bạn đã đầy (tài khoản miễn phí chứa 100). Sofaly chỉ tiếp tục trên TV.</string>
     <string name="sync_ligado">Bật</string>
     <string name="sync_desligado">Tắt</string>
     <string name="sync_fonte_trakt">Dữ liệu từ Trakt (trakt.tv)</string>

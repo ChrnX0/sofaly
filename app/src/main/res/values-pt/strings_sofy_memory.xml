@@ -11,7 +11,7 @@
     <string name="smem_pessoas">Hábitos de cada pessoa</string>
     <string name="smem_pessoas_det">Perfis com hábitos: %1$d</string>
     <string name="smem_casa">O dia normal desta casa</string>
-    <string name="smem_casa_det">Dias de história: %1$d</string>
+    <string name="smem_casa_det">Dias de histórico: %1$d</string>
     <string name="smem_regras">Regras que ela descobriu</string>
     <string name="smem_regras_det">Regras conferindo as telas: %1$d</string>
     <string name="smem_vazio">Nada aprendido ainda</string>

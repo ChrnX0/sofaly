@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.observer.SofyBusTv
 import br.paulo.tvlauncher.observer.SofyHabits
 import br.paulo.tvlauncher.observer.SofyHabitsTv
@@ -51,7 +52,7 @@ object SugestoesTv {
         val p = prefs(a)
         val agora = System.currentTimeMillis()
         talvezTrocarPerfil(a, agora, aoTrocarPerfil)
-        if (agora - p.getLong(CONFERIDO, 0) < DIA_MS) return   // leitura barata antes de qualquer consulta
+        if (ClockAge.of(p.getLong(CONFERIDO, 0), agora) < DIA_MS) return   // leitura barata antes de qualquer consulta
         if (ModoVisita.ativo(a) || Extras.ligado(a, Extras.Chave.MODO_SIMPLES)) return
         p.edit().putLong(CONFERIDO, agora).apply()
         val app = a.applicationContext
@@ -176,7 +177,7 @@ object SugestoesTv {
      */
     private fun talvezTrocarPerfil(a: Activity, agora: Long, aoTrocarPerfil: () -> Unit) {
         val p = prefs(a)
-        if (agora - p.getLong(PERFIL_EM, 0) < PERFIL_GAP_MS) return
+        if (ClockAge.of(p.getLong(PERFIL_EM, 0), agora) < PERFIL_GAP_MS) return
         if (ModoVisita.ativo(a) || Extras.ligado(a, Extras.Chave.MODO_SIMPLES)) return
         if ("TROCAR_PERFIL" in (p.getStringSet(DISPENSADAS, emptySet()) ?: emptySet())) return
         p.edit().putLong(PERFIL_EM, agora).apply()

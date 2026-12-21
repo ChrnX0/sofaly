@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.ClockAge
+import br.paulo.tvlauncher.optText
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -98,7 +100,7 @@ object ObserverCore {
     const val STALE_MS = 15 * 60_000L
 
     fun judge(snapshot: Map<Signal, Reading>, now: Long): List<Finding> = buildList {
-        fun v(s: Signal): Long? = snapshot[s]?.takeIf { now - it.at <= STALE_MS }?.value
+        fun v(s: Signal): Long? = snapshot[s]?.takeIf { ClockAge.of(it.at, now) <= STALE_MS }?.value
         v(Signal.INTERNET)?.let { if (it == 0L) add(Finding(Kind.NO_INTERNET, Severity.CRITICAL, "a conexão até 1.1.1.1 não abriu")) }
         if (v(Signal.INTERNET) != 0L) v(Signal.LATENCY_MS)?.let {
             if (it > SLOW_LATENCY_MS) add(Finding(Kind.SLOW_INTERNET, Severity.WARNING, "latência de $it ms (limite $SLOW_LATENCY_MS)"))
@@ -110,7 +112,7 @@ object ObserverCore {
             if (it < LOW_MEMORY_MB) add(Finding(Kind.LOW_MEMORY, Severity.WARNING, "só $it MB de memória livre (limite $LOW_MEMORY_MB)"))
         }
         v(Signal.MEMORY_PRESSURE)?.let {
-            if (it >= PRESSURE_LEVEL && it < 20) add(Finding(Kind.MEMORY_PRESSURE, Severity.WARNING, "o Android pediu memória com o launcher na frente (nível $it)"))
+            if (it >= PRESSURE_LEVEL && it < 20) add(Finding(Kind.MEMORY_PRESSURE, Severity.WARNING, "o Android pediu memória com o Sofaly na frente (nível $it)"))
         }
         v(Signal.SLOW_FRAMES_PCT)?.let {
             if (it > SLOW_FRAMES_PCT) add(Finding(Kind.SLOW_HOME, Severity.INFO, "$it% dos quadros da HOME saíram lentos"))
@@ -142,7 +144,7 @@ object ObserverCore {
                 val (kind, covering) = pair
                 if (covering in kinds) continue
                 if (offline && (s == Signal.LATENCY_MS || s == Signal.WIFI_DBM)) continue
-                val r = snapshot[s]?.takeIf { now - it.at <= STALE_MS } ?: continue
+                val r = snapshot[s]?.takeIf { ClockAge.of(it.at, now) <= STALE_MS } ?: continue
                 if (s == Signal.WIFI_DBM && r.value !in -126L..-1L) continue
                 val z = base.badness(s, r.value, hourOfWeek, hourOfDay) ?: continue
                 if (z < ObserverBaseline.UNUSUAL_Z) continue
@@ -166,7 +168,7 @@ object ObserverCore {
      */
     fun confirmedCleared(cleared: List<Kind>, snapshot: Map<Signal, Reading>, now: Long): List<Kind> = cleared.filter { k ->
         val s = if (k == Kind.NO_INTERNET) Signal.INTERNET else signalOf(k)
-        s == null || snapshot[s]?.let { now - it.at <= STALE_MS } == true
+        s == null || snapshot[s]?.let { ClockAge.of(it.at, now) <= STALE_MS } == true
     }
 
     // ---------------------------------------------------------------- política de degraus (usada a partir da fase 3)
@@ -194,10 +196,10 @@ object ObserverCore {
         if (needed <= Level.SUGGEST) return null
         val interrupts = needed == Level.FULL
         val interval = if (interrupts) MIN_INTERVAL_INTERRUPTING_MS else MIN_INTERVAL_REVERSIBLE_MS
-        if (c.lastSameActionAt > 0 && c.now - c.lastSameActionAt < interval) return "a mesma ação rodou há ${(c.now - c.lastSameActionAt) / 60_000} min"
+        if (c.lastSameActionAt > 0 && ClockAge.elapsed(c.lastSameActionAt, c.now) < interval) return "a mesma ação rodou há ${(c.now - c.lastSameActionAt) / 60_000} min"
         if (interrupts) {
             if (c.soundPlaying) return "tem som tocando"
-            if (c.screenOn && c.now - c.lastKeyAt < IDLE_WITH_SCREEN_MS) return "alguém mexeu no controle há ${(c.now - c.lastKeyAt) / 60_000} min"
+            if (c.screenOn && ClockAge.elapsed(c.lastKeyAt, c.now) < IDLE_WITH_SCREEN_MS) return "alguém mexeu no controle há ${(c.now - c.lastKeyAt) / 60_000} min"
         }
         return null
     }
@@ -382,7 +384,7 @@ object ObserverCore {
                     Step.valueOf(o.getString("step")), State.valueOf(o.getString("state")),
                     o.getString("titleKey"), o.getString("textKey"),
                     if (args == null) emptyList() else (0 until args.length()).map { args.getString(it) },
-                    if (o.isNull("undoKey")) null else o.optString("undoKey"), o.getString("typeKey"),
+                    if (o.isNull("undoKey")) null else o.optText("undoKey"), o.getString("typeKey"),
                     o.getLong("expiresAt"), o.optBoolean("seen"))
             }.getOrNull()
         }.filter { it.expiresAt > now }

@@ -2,7 +2,7 @@
 <resources>
     <string name="fc_titulo">Schrift</string>
     <string name="fc_baixando">wird geladen…</string>
-    <string name="fc_falhou">Laden fehlgeschlagen. Internet prüfen</string>
+    <string name="fc_falhou">Download nicht möglich. Prüfe das Internet und versuche es erneut.</string>
     <string name="ck_formato">Uhrzeitformat</string>
     <string name="ck_auto">Automatisch</string>
     <string name="ck_24">24 h (15:40)</string>

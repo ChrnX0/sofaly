@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.ErroMotivo
+
 import br.paulo.tvlauncher.BuildConfig
 import android.app.PendingIntent
 import android.app.usage.UsageEvents
@@ -34,6 +36,7 @@ import br.paulo.tvlauncher.image.Images
 import br.paulo.tvlauncher.AppFacts
 import br.paulo.tvlauncher.ComunidadeApps
 import br.paulo.tvlauncher.Config
+import br.paulo.tvlauncher.PlayListing
 import br.paulo.tvlauncher.PlayPolicy
 import br.paulo.tvlauncher.ProtectedApps
 import br.paulo.tvlauncher.ResultadoDesinstalarReceiver
@@ -113,7 +116,7 @@ object PainelApps {
         val papeis = PainelFicha.papeis(ctx)   // uma vez para a lista inteira (teclado, HOME, VPN...)
         // Prateleira de cada app (AppShelf, 20/11/2026): a mesma da tela Todos os apps da TV, para o painel agrupar igual.
         val fichas = AppShelf.sheetCats ?: runCatching { AppShelf.sheetCategories(ComunidadeApps.fichasJuntas(ctx)) }.getOrDefault(emptyMap())
-        val prefsCruz = ctx.getSharedPreferences("cruz_apps", Context.MODE_PRIVATE)   // MainActivity.PREFS_CRUZ_APPS
+        val prefsCruz = ctx.getSharedPreferences("cruz_apps", Context.MODE_PRIVATE)   // HomeConstants.PREFS_CRUZ_APPS
         val manuais = AppShelf.fromJson(prefsCruz.getString("shelves", null))
         val mundos = CategoriaApps.escolhas(ctx)
         val saida = JSONArray()
@@ -178,14 +181,14 @@ object PainelApps {
         val ai = infoApp(ctx, pacote) ?: return "app não encontrado"
         if (oculto) {
             val abrivel = pacote in abriveis(ctx.packageManager)
-            if (!podeOcultar(ctx, ai, abrivel)) return "este app não pode ser ocultado (o sistema ou o launcher dependem dele)"
+            if (!podeOcultar(ctx, ai, abrivel)) return "este app não pode ser ocultado (o sistema ou o Sofaly dependem dele)"
         }
         // Sem Device Owner, o PrivilegioDO congela pelo shell próprio (Congelar.kt); se nem o shell estiver pareado, falha.
         TvOwner.hide(ctx, pacote, oculto)
         return if (TvOwner.isHidden(ctx, pacote) == oculto) null
         else if (oculto && WifiOwners.donoConhecido(ctx, pacote)) "este app criou a rede Wi-Fi salva da casa: ocultar apagaria a rede"
         else if (TvOwner.isOwner(ctx)) "o Android recusou"
-        else "o Android recusou (sem Device Owner, precisa do shell próprio pareado)"
+        else "o Android recusou (sem Device Owner, precisa do acesso avançado pareado)"
     }
 
     // ---------------------------------------------------------------- desinstalar
@@ -203,7 +206,7 @@ object PainelApps {
     fun desinstalar(ctx: Context, pacote: String): String? {
         val ai = infoApp(ctx, pacote) ?: return "app não encontrado"
         if (!podeDesinstalar(ctx, ai)) return "este app não pode ser desinstalado (é do sistema ou protegido)"
-        if (!TvOwner.isOwner(ctx)) return "o launcher não é mais o dono do aparelho (Device Owner)"
+        if (!TvOwner.isOwner(ctx)) return "o Sofaly não é mais o dono do aparelho (Device Owner)"
         val id = proximoId.getAndIncrement()
         val espera = Espera()
         esperas[id] = espera
@@ -216,12 +219,12 @@ object PainelApps {
             if (!espera.pronto.await(60, TimeUnit.SECONDS)) return "o Android não respondeu em 60 s"
             return when (espera.status) {
                 PackageInstaller.STATUS_SUCCESS -> null
-                PackageInstaller.STATUS_PENDING_USER_ACTION -> "o Android pediu confirmação na TV (o launcher deixou de ser Device Owner?)"
+                PackageInstaller.STATUS_PENDING_USER_ACTION -> "o Android pediu confirmação na TV (o Sofaly deixou de ser Device Owner?)"
                 else -> "o Android recusou: ${espera.mensagem ?: "status ${espera.status}"}"
             }
         } catch (e: Exception) {
             Log.w(TAG, "desinstalar $pacote falhou: $e")
-            return "erro: ${e.javaClass.simpleName}"
+            return "erro: ${ErroMotivo.fraseEmPt(e)}"
         } finally {
             esperas.remove(id)
         }
@@ -235,19 +238,41 @@ object PainelApps {
     class Instalado(val pacote: String?, val nome: String?, val versao: String?, val motivo: String?)
 
     /**
+     * Versão da Play: não instala o APK; só lê o pacote dele e abre a ficha na Play Store da TV, para a pessoa instalar
+     * por lá (o app aberto é o da loja, nunca o arquivo enviado). Sem pacote legível ou sem Play Store, a recusa de sempre.
+     */
+    private fun abrirFichaNaPlay(ctx: Context, entrada: java.io.InputStream, tamanho: Long): Instalado {
+        val recusa = Instalado(null, null, null, "nesta versão os apps são instalados pela Play Store")
+        if (ctx.cacheDir.usableSpace < tamanho * 2 + (200L shl 20)) return recusa
+        val tmp = java.io.File.createTempFile("painel-ficha", ".apk", ctx.cacheDir)
+        try {
+            java.io.FileOutputStream(tmp).use { saida -> entrada.copyTo(saida, 64 * 1024) }
+            val info = ctx.packageManager.getPackageArchiveInfo(tmp.path, 0) ?: return recusa
+            val pacote = info.packageName
+            val nome = try { info.applicationInfo?.let { it.sourceDir = tmp.path; it.publicSourceDir = tmp.path; it.loadLabel(ctx.packageManager).toString() } } catch (e: Exception) { null } ?: pacote
+            for (endereco in listOfNotNull(PlayListing.market(pacote), PlayListing.web(pacote))) {
+                try {
+                    ctx.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(endereco)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                    return Instalado(pacote, nome, info.versionName ?: "", recusa.motivo)
+                } catch (e: Exception) { Log.w("PainelApps", "ficha $endereco: ${e.javaClass.simpleName}") }
+            }
+            return recusa
+        } finally { tmp.delete() }
+    }
+
+    /**
      * Instala o APK que chega em [entrada] ([tamanho] bytes), em silêncio (Device Owner). Primeiro grava num arquivo
      * temporário para LER o APK antes de instalar: pacote, nome e versão vão para o registro, e o próprio launcher
      * é recusado (atualizar o launcher por aqui mataria o painel no meio; isso fica com o build3.ps1). Depois manda
      * para o PackageInstaller e espera o resultado de verdade, como no [desinstalar]. Bloqueia: fora da tela.
      */
     fun instalar(ctx: Context, entrada: java.io.InputStream, tamanho: Long): Instalado {
-        if (tamanho <= 0 || tamanho > LIMITE_APK) return Instalado(null, null, null, "tamanho de APK inválido")
+        if (tamanho <= 0 || tamanho > LIMITE_APK) return Instalado(null, null, null, "tamanho do arquivo inválido")
         // Versão da Play enxuta (18/11/2026, PlayPolicy): instalar APK de fora não existe; apps vêm da Play Store.
-        if (!PlayPolicy.allowed(PlayPolicy.Power.INSTALL_APK, BuildConfig.PLAY))
-            return Instalado(null, null, null, "nesta versão os apps são instalados pela Play Store")
+        if (!PlayPolicy.allowed(PlayPolicy.Power.INSTALL_APK, BuildConfig.PLAY)) return abrirFichaNaPlay(ctx, entrada, tamanho)
         // Build da Play: sem REQUEST_INSTALL_PACKAGES (a loja só aceita para quem instala apps como função principal);
         // instala pelo shell próprio (`pm install`, alternativa aprovada 16/11/2026). Com dono ou sem dono.
-        if (!BuildConfig.PLAY && !TvOwner.isOwner(ctx)) return Instalado(null, null, null, "o launcher não é mais o dono do aparelho (Device Owner)")
+        if (!BuildConfig.PLAY && !TvOwner.isOwner(ctx)) return Instalado(null, null, null, "o Sofaly não é mais o dono do aparelho (Device Owner)")
         if (ctx.cacheDir.usableSpace < tamanho * 2 + (200L shl 20)) return Instalado(null, null, null, "falta espaço na TV para instalar")
         // Nome único: duas instalações ao mesmo tempo (duas abas) não escrevem no mesmo arquivo.
         val tmp = java.io.File.createTempFile("painel-instalar", ".apk", ctx.cacheDir)
@@ -261,7 +286,7 @@ object PainelApps {
             var partes: List<Pair<String, java.io.File>> = listOf("base.apk" to tmp)
             if (info == null) {
                 val d = abrirDividido(ctx, tmp, pastaPartes) ?: return Instalado(null, null, null,
-                    "não é um APK nem um pacote dividido (.apks/.xapk) que esta TV rode")
+                    "não é um app (nem pacote .apks/.xapk) que esta TV rode")
                 if (d.second.isNotEmpty()) return Instalado(null, null, null, d.second)
                 partes = d.first
                 val nomeBase = PacoteDividido.escolherBase(partes.map { it.first })
@@ -273,7 +298,7 @@ object PainelApps {
             val pacote = info.packageName
             val nome = try { info.applicationInfo?.loadLabel(pm)?.toString() } catch (e: Exception) { null } ?: pacote
             val versao = info.versionName ?: ""
-            if (pacote == ctx.packageName) return Instalado(pacote, nome, versao, "o próprio launcher não se atualiza pelo painel (use o build3.ps1 no PC)")
+            if (pacote == ctx.packageName) return Instalado(pacote, nome, versao, "o próprio Sofaly não se atualiza pelo painel (use o build3.ps1 no PC)")
 
             if (BuildConfig.PLAY) return Instalado(pacote, nome, versao, instalarPeloShell(ctx, partes))
 
@@ -305,9 +330,9 @@ object PainelApps {
                 if (!espera.pronto.await(120, TimeUnit.SECONDS)) return Instalado(pacote, nome, versao, "o Android não respondeu em 2 min")
                 val motivo = when (espera.status) {
                     PackageInstaller.STATUS_SUCCESS -> null
-                    PackageInstaller.STATUS_PENDING_USER_ACTION -> "o Android pediu confirmação na TV (o launcher deixou de ser Device Owner?)"
+                    PackageInstaller.STATUS_PENDING_USER_ACTION -> "o Android pediu confirmação na TV (o Sofaly deixou de ser Device Owner?)"
                     PackageInstaller.STATUS_FAILURE_CONFLICT -> "já existe uma versão deste app com outra assinatura (desinstale a antiga antes)"
-                    PackageInstaller.STATUS_FAILURE_INCOMPATIBLE -> "o APK não é compatível com esta TV (ex.: feito só para 64 bits)"
+                    PackageInstaller.STATUS_FAILURE_INCOMPATIBLE -> "o app não é compatível com esta TV (ex.: feito só para 64 bits)"
                     PackageInstaller.STATUS_FAILURE_STORAGE -> "falta espaço na TV"
                     else -> "o Android recusou: ${espera.mensagem ?: "status ${espera.status}"}"
                 }
@@ -318,7 +343,7 @@ object PainelApps {
             }
         } catch (e: Exception) {
             Log.w(TAG, "instalar falhou: $e")
-            return Instalado(null, null, null, "erro: ${e.javaClass.simpleName}")
+            return Instalado(null, null, null, "erro: ${ErroMotivo.fraseEmPt(e)}")
         } finally {
             tmp.delete()
             pastaPartes.deleteRecursively()
@@ -331,7 +356,7 @@ object PainelApps {
      * null = instalou; senão o motivo. Apaga as cópias no fim.
      */
     private fun instalarPeloShell(ctx: Context, partes: List<Pair<String, java.io.File>>): String? {
-        val pasta = java.io.File(ctx.getExternalFilesDir(null) ?: return "sem armazenamento para o shell ler", "instalar")
+        val pasta = java.io.File(ctx.getExternalFilesDir(null) ?: return "sem armazenamento para o Sofaly ler o arquivo", "instalar")
         pasta.mkdirs()
         try {
             val copias = partes.mapIndexed { i, (nomeParte, arq) ->
@@ -339,7 +364,7 @@ object PainelApps {
             }
             val total = copias.sumOf { it.second.length() }
             val criada = TvShell.run(ctx, "pm install-create -r -S $total")
-                ?: return "o shell do launcher não está ligado (Configurações › Sistema › Avançado › Shell do launcher)"
+                ?: return "o acesso avançado do Sofaly não está ligado (Configurações › Sistema › Avançado › Acesso avançado do Sofaly)"
             val sessao = Regex("\\[(\\d+)]").find(criada)?.groupValues?.get(1) ?: return "o Android recusou: ${criada.trim().take(120)}"
             for ((i, par) in copias.withIndex()) {
                 val (nomeParte, arq) = par
@@ -350,11 +375,11 @@ object PainelApps {
                     return "o Android recusou: ${r.trim().take(120)}"
                 }
             }
-            val fim = TvShell.run(ctx, "pm install-commit $sessao", 180_000) ?: return "o shell caiu no meio da instalação"
+            val fim = TvShell.run(ctx, "pm install-commit $sessao", 180_000) ?: return "o acesso avançado caiu no meio da instalação"
             return when {
                 fim.contains("Success") -> null
                 fim.contains("INSTALL_FAILED_UPDATE_INCOMPATIBLE") -> "já existe uma versão deste app com outra assinatura (desinstale a antiga antes)"
-                fim.contains("INSTALL_FAILED_NO_MATCHING_ABIS") -> "o APK não é compatível com esta TV (ex.: feito só para 64 bits)"
+                fim.contains("INSTALL_FAILED_NO_MATCHING_ABIS") -> "o app não é compatível com esta TV (ex.: feito só para 64 bits)"
                 fim.contains("INSTALL_FAILED_INSUFFICIENT_STORAGE") -> "falta espaço na TV"
                 else -> "o Android recusou: ${fim.trim().take(120)}"
             }

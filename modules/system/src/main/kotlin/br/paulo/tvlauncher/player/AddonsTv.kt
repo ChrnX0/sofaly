@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.Http
@@ -131,7 +132,7 @@ object AddonsTv {
     /** Pergunta ao servidor no máximo 1 vez por dia (fora da thread da tela). Falhou: fica a lista que já havia. */
     fun atualizarSugeridos(ctx: Context) {
         val p = prefs(ctx)
-        if (System.currentTimeMillis() - p.getLong(REC_QUANDO, 0) < RecommendedAddons.REFRESH_MS) return
+        if (ClockAge.of(p.getLong(REC_QUANDO, 0)) < RecommendedAddons.REFRESH_MS) return
         p.edit().putLong(REC_QUANDO, System.currentTimeMillis()).apply()
         val texto = baixar(RecommendedAddons.URL) ?: return
         if (RecommendedAddons.parse(texto) != null) p.edit().putString(REC_JSON, texto).apply()
@@ -222,8 +223,8 @@ object AddonsTv {
 
     /** Fontes HTTP de todos os addons que atendem esse vídeo, com o nome do addon. */
     fun fontes(ctx: Context, tipo: String, videoId: String): List<Pair<AddonsProtocolo.Instalado, AddonsProtocolo.Fonte>> =
-        // Versão da Play enxuta (PlayPolicy.Power.ADDON_STREAMS): add-on não diz de onde tocar; catálogo e ficha ficam.
-        if (!PlayPolicy.allowed(PlayPolicy.Power.ADDON_STREAMS, BuildConfig.PLAY)) emptyList()
+        // Play (PlayPolicy.Power.ADDON_STREAMS): só na versão completa e só depois do aceite dos termos dos add-ons; na reserva, nada.
+        if (!PlayPolicy.allowed(PlayPolicy.Power.ADDON_STREAMS, BuildConfig.PLAY) || (BuildConfig.PLAY && !aceitou(ctx))) emptyList()
         else instalados(ctx).filter { it.m.atende("stream", tipo, videoId) }.flatMap { a ->
             baixar(AddonsProtocolo.url(a.base, "stream", tipo, videoId))?.let { AddonsProtocolo.lerFontes(it) }.orEmpty().map { a to it }
         }

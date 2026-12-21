@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.family
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.TvAccessibility
 import br.paulo.tvlauncher.TvNotice
 import android.accessibilityservice.AccessibilityService
@@ -113,7 +114,7 @@ object TempoTelaTv {
         if (!TempoTela.acabou(estado(servico), hoje(servico), cota(servico))) return
         servico.performGlobalAction(AccessibilityService.GLOBAL_ACTION_HOME)
         val agora = SystemClock.elapsedRealtime()
-        if (agora - ultimoAviso > 10_000) {
+        if (ClockAge.of(ultimoAviso, agora) > 10_000) {
             ultimoAviso = agora
             TvNotice.show(servico, servico.getString(R.string.tela_titulo), servico.getString(R.string.tela_acabou), 8,
                 sound = false, keepIfScreenOff = false, priority = NaoPerturbe.Tipo.REGRA)

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.home.HomeConstants
 import br.paulo.tvlauncher.home.AppsEmDisco
 import android.util.Log
 import br.paulo.tvlauncher.family.Uso
@@ -27,26 +28,32 @@ internal fun MainActivity.preencherApps() {
     val t0 = android.os.SystemClock.elapsedRealtime()
     filaApps.execute {
         // Abertura a frio (item 27, Brainstorm 26/11): desenha já com a lista guardada em disco e troca depois.
-        if (MainActivity.cacheApps.isEmpty()) runCatching { desenharDoDisco(t0) }
+        if (HomeConstants.cacheApps.isEmpty()) runCatching { desenharDoDisco(t0) }
         val carga = HomeAppLoader.load(this)   // cacheApps é compartilhado com a fila de uma HOME recriada: ConcurrentHashMap
         val todos = carga.apps
         // APK novo: a capa e o ícone da cruz guardados podem ser a arte antiga (home-6); app desinstalado sai também.
         // O banner da grade Todos os apps também (caça 02/12/2026): o loadBanner dela lê bannersTodos antes das capas.
-        for (p in carga.staleArt) { capas.remove(p); iconeCruzApp.remove(p); bannersTodos.remove(p) }
+        for (p in carga.staleArt) { capasDaHome.porPacote.remove(p); iconesDaCruz.bitmapApp.remove(p); bannersTodos.remove(p) }
         val pacotes = todos.map { it.pacote }.toSet()
-        capas.keys.retainAll(pacotes)
+        capasDaHome.porPacote.keys.retainAll(pacotes)
         bannersTodos.keys.retainAll(pacotes)
-        jogosNaTv = carga.gamesOnTv   // a frase do card Jogos (resumoJogos) e da coluna Jogar
         val doJogos = todos.filter { JogosTv.ehJogo(this, it.pacote) }
         // Uso recente também aqui fora (04/11/2026): antes rodava na thread da tela.
         val uso = if (Config.ORDENAR_POR_USO_RECENTE) Uso.ultimoUso(this) else emptyMap()
         // Card Jogos em foco (esboço A, 14/11/2026): o fundo é o banner oficial do jogo usado por último.
-        ultimoJogo = Jogos.ultimoUsado(doJogos.map { it.pacote }, uso)?.let { p -> p to doJogos.first { it.pacote == p }.nome }
-        // Os retângulos mostram o banner de cada app: lê os que faltam ANTES de desenhar (só na 1ª vez do processo).
-        for (app in todos) if (!capas.containsKey(app.pacote)) runCatching { lerCapa(app.pacote, app.icone) }
+        extrasCruz.ultimoJogo = Jogos.ultimoUsado(doJogos.map { it.pacote }, uso)?.let { p -> p to doJogos.first { it.pacote == p }.nome }
+        // Lê ANTES de desenhar as capas que faltam: as que ficam à mão (CoverKeep: mais usados, últimos em foco, jogo do
+        // card Jogos) e as de quem ainda não tem o ícone da cruz neste estilo, que desenha o banner a partir dela.
+        // As outras (04/12/2026) não são lidas a cada volta à HOME: a do app em foco vem por mostrarCapaDoApp.
+        capasDaHome.porUso = todos.sortedByDescending { uso[it.pacote] ?: 0L }.map { it.pacote }
+        val aMao = synchronized(capasDaHome.recentes) { br.paulo.tvlauncher.home.CoverKeep.keep(capasDaHome.recentes.toList(), capasDaHome.porUso, extrasCruz.ultimoJogo?.first) }
+        for (app in todos) if (!capasDaHome.porPacote.containsKey(app.pacote) && (app.pacote in aMao || precisaIconeCruz(app)))
+            runCatching { lerCapa(app.pacote, app.icone) }
         // Ícones da cruz no estilo escolhido (banner, redondo, solto): feitos aqui, fora da tela, uma vez por app.
         for (app in todos) prepararIconeCruz(app)
-        iconeCruzApp.keys.retainAll(todos.map { it.pacote }.toSet())
+        iconesDaCruz.bitmapApp.keys.retainAll(todos.map { it.pacote }.toSet())
+        // As capas já serviram aos ícones da cruz: ficam só as mais à mão (memória da HOME, 04/12/2026).
+        apararCapas()
         val t1 = android.os.SystemClock.elapsedRealtime()
         // Depois do desenho, na mesma fila. Se a HOME já foi destruída (recriar() no meio da carga), a fila está
         // fechada e execute() jogaria RejectedExecutionException nesta thread, derrubando o processo: grava aqui mesmo.
@@ -69,10 +76,10 @@ internal fun MainActivity.preencherApps() {
             // Placar (elevação 2.1, pilar 1): volta à HOME até os apps desenhados; e, na 1ª vez do processo, desde
             // o processo nascer (a TV ligou ou o launcher reiniciou).
             MedidasTv.anotar(this, Placar.Chave.HOME, t1 - t0 + desenhou)
-            val fria = !MainActivity.homeFriaMedida
+            val fria = !HomeConstants.homeFriaMedida
             Fundo.rodar("prehome") { runCatching { br.paulo.tvlauncher.observer.AppProfileTv.homeShown(this, fria) } }
-            if (!MainActivity.homeFriaMedida) {
-                MainActivity.homeFriaMedida = true
+            if (!HomeConstants.homeFriaMedida) {
+                HomeConstants.homeFriaMedida = true
                 MedidasTv.anotar(this, Placar.Chave.HOME_FRIA, android.os.SystemClock.uptimeMillis() - android.os.Process.getStartUptimeMillis())
             }
         }
@@ -86,14 +93,14 @@ internal fun MainActivity.preencherApps() {
 internal fun MainActivity.desenharDoDisco(t0: Long) {
     val (estilo, lidos) = AppsEmDisco.ler(this) ?: return
     if (lidos.isEmpty()) return
-    val mesmoEstilo = estilo == estiloAppCruz.name
+    val mesmoEstilo = estilo == iconesDaCruz.estiloApp.name
     val itens = lidos.map { l ->
         val r = l.registro
         HomeAppLoader.rememberCategory(r.pacote, r.categoria)
         if (!r.pacote.startsWith("entrada:")) JogosTv.primar(this, r.pacote, r.categoria)
-        if (r.doPacote) MainActivity.iconeDePacote += r.pacote
-        if (mesmoEstilo && l.cruz != null) iconeCruzApp[r.pacote] = estiloAppCruz to l.cruz!!
-        Item(r.pacote, r.nome, android.graphics.drawable.BitmapDrawable(resources, l.icone)).also { MainActivity.cacheApps[r.pacote] = r.chave to it }
+        if (r.doPacote) HomeConstants.iconeDePacote += r.pacote
+        if (mesmoEstilo && l.cruz != null) iconesDaCruz.bitmapApp[r.pacote] = iconesDaCruz.estiloApp to l.cruz!!
+        Item(r.pacote, r.nome, android.graphics.drawable.BitmapDrawable(resources, l.icone)).also { HomeConstants.cacheApps[r.pacote] = r.chave to it }
     }
     val uso = lidos.filter { it.registro.uso > 0 }.associate { it.registro.pacote to it.registro.uso }
     val t1 = android.os.SystemClock.elapsedRealtime()
@@ -109,14 +116,14 @@ internal fun MainActivity.desenharDoDisco(t0: Long) {
 
 internal fun MainActivity.guardarNoDisco(todos: List<Item>, uso: Map<String, Long>) {
     val regs = todos.mapNotNull { item ->
-        val chave = MainActivity.cacheApps[item.pacote]?.first ?: return@mapNotNull null
-        Triple(AppsEmDisco.Registro(item.pacote, item.nome, chave, HomeAppLoader.knownCategory(item.pacote) ?: -1, item.pacote in MainActivity.iconeDePacote,
-            uso[item.pacote] ?: 0L), item.icone, iconeCruzApp[item.pacote]?.takeIf { it.first == estiloAppCruz }?.second)
+        val chave = HomeConstants.cacheApps[item.pacote]?.first ?: return@mapNotNull null
+        Triple(AppsEmDisco.Registro(item.pacote, item.nome, chave, HomeAppLoader.knownCategory(item.pacote) ?: -1, item.pacote in HomeConstants.iconeDePacote,
+            uso[item.pacote] ?: 0L), item.icone, iconesDaCruz.bitmapApp[item.pacote]?.takeIf { it.first == iconesDaCruz.estiloApp }?.second)
     }
-    val ass = AppsEmDisco.assinatura(regs.map { it.first }, estiloAppCruz.name, regs.filter { it.third != null }.map { it.first.pacote }.toSet())
+    val ass = AppsEmDisco.assinatura(regs.map { it.first }, iconesDaCruz.estiloApp.name, regs.filter { it.third != null }.map { it.first.pacote }.toSet())
     if (ass == assinaturaDisco) return
     // Só marca como gravado se gravou (disco cheio, por exemplo): senão a próxima volta à HOME tenta de novo.
-    if (AppsEmDisco.gravar(this, estiloAppCruz.name, regs)) assinaturaDisco = ass
+    if (AppsEmDisco.gravar(this, iconesDaCruz.estiloApp.name, regs)) assinaturaDisco = ass
 }
 
 /** Só reorganiza (ordem, ocultos) com os apps já carregados: síncrono, quem chama lê [visiveis] em seguida. */

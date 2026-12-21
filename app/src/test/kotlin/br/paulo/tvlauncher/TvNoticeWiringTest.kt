@@ -27,7 +27,7 @@ class TvNoticeWiringTest {
      * "shown"/"dropped" sem querer, ao usar o nome do enum.
      */
     @Test fun palavrasDoResultadoSaoAsDeSempre() {
-        assertEquals(listOf("mostrado", "guardado", "descartado", "sem_acessibilidade"), TvNotice.Result.entries.map { it.word })
+        assertEquals(listOf("mostrado", "guardado", "descartado", "sem_acessibilidade", "segurado"), TvNotice.Result.entries.map { it.word })
         assertEquals(AvisoTv.Resultado.entries.map { it.name.lowercase() }, TvNotice.Result.entries.map { it.word })
         // Revisão, 30/11/2026: o CHUVA do adb ainda respondia "(SHOWN)" porque AvisoChuva/AvisoTemperatura interpolavam o enum.
         val fora = listOf("panel/PainelExtras.kt", "panel/PainelWeb.kt", "panel/PanelScreen.kt", "ControleShizukuReceiver.kt", "network/UnifiCliente.kt",

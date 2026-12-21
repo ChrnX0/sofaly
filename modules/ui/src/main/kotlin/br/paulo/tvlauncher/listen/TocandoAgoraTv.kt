@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.listen
 
 import br.paulo.tvlauncher.NotificationConsent
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.resources.R
 import android.content.Context
 import android.media.MediaMetadata
@@ -75,10 +76,40 @@ object TocandoAgoraTv {
         val m = c.metadata
         val rotulo = try { ctx.packageManager.getApplicationLabel(ctx.packageManager.getApplicationInfo(c.packageName, 0)).toString() }
             catch (e: Exception) { c.packageName }
-        return JSONObject().put("ligado", true).put("app", rotulo)
+        val estado = c.playbackState
+        val tocando = estado?.state == PlaybackState.STATE_PLAYING
+        // Celular (15/12/2026, cartão "Tocando agora"): quanto falta e a capa. Duração 0 ou ausente = não se sabe (live).
+        val duracao = m?.getLong(MediaMetadata.METADATA_KEY_DURATION)?.takeIf { it > 0 } ?: -1L
+        val posicao = if (estado == null || estado.position == PlaybackState.PLAYBACK_POSITION_UNKNOWN) -1L
+            else TocandoAgora.posicaoAgora(estado.position, estado.lastPositionUpdateTime, estado.playbackSpeed, tocando, duracao,
+                android.os.SystemClock.elapsedRealtime())
+        return JSONObject().put("ligado", true).put("app", rotulo).put("pacote", c.packageName)
             .put("titulo", m?.getString(MediaMetadata.METADATA_KEY_TITLE).orEmpty())
             .put("artista", (m?.getString(MediaMetadata.METADATA_KEY_ARTIST) ?: m?.getString(MediaMetadata.METADATA_KEY_ALBUM_ARTIST)).orEmpty())
-            .put("tocando", c.playbackState?.state == PlaybackState.STATE_PLAYING)
+            .put("tocando", tocando)
+            .put("posicao_ms", posicao).put("duracao_ms", duracao)
+            .put("capa", capaBitmap(m) != null)
+    }
+
+    /** A arte da sessão (capa do álbum, pôster do episódio, ícone do conteúdo), na ordem em que os apps costumam pôr. */
+    private fun capaBitmap(m: MediaMetadata?) = m?.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART)
+        ?: m?.getBitmap(MediaMetadata.METADATA_KEY_ART) ?: m?.getBitmap(MediaMetadata.METADATA_KEY_DISPLAY_ICON)
+
+    /**
+     * A capa do que está tocando em JPEG pequeno ([TocandoAgora.CAPA_LADO] no lado maior), para o cartão do celular.
+     * Null = sem capa (nada tocando, chave desligada, a nossa rádio, ou o app não publica arte).
+     */
+    fun capa(ctx: Context): ByteArray? {
+        if (nosso(ctx) != null || !Extras.ligado(ctx, Extras.Chave.TOCANDO_AGORA)) return null
+        val b = capaBitmap(atual(ctx)?.metadata) ?: return null
+        if (b.isRecycled || b.width <= 0 || b.height <= 0) return null
+        val lado = TocandoAgora.CAPA_LADO
+        val escala = minOf(1f, lado.toFloat() / maxOf(b.width, b.height))
+        val pequena = if (escala >= 1f) b else br.paulo.tvlauncher.image.Images.scaled("listen/TocandoAgoraTv",
+            b, maxOf(1, (b.width * escala).toInt()), maxOf(1, (b.height * escala).toInt()), true)
+        return java.io.ByteArrayOutputStream().use { out ->
+            if (pequena.compress(android.graphics.Bitmap.CompressFormat.JPEG, 82, out)) out.toByteArray() else null
+        }
     }
 
     /** O que está tocando, para o painel rápido (vale mesmo com a chave do Tocando agora desligada): null = nada. */
@@ -144,11 +175,13 @@ object TocandoAgoraTv {
      * Sem acesso às sessões (ouvinte desligado), não faz nada. [exigeChave] false: vale sem a chave da pílula da HOME
      * (a linha do descanso, que tem a opção dela e antes perguntava a cada 20 s).
      */
-    class Vigia(private val ctx: Context, private val exigeChave: Boolean = true, private val aoMudar: () -> Unit) {
+    class Vigia(private val ctx: Context, private val exigeChave: Boolean = true, aoMudar: () -> Unit) {
+        /** Solto em [soltar]: um binder nosso que o sistema ainda guarde não segura mais quem pediu o aviso. */
+        @Volatile private var aoMudar: (() -> Unit)? = aoMudar
         private val ui = android.os.Handler(android.os.Looper.getMainLooper())
         private var vigiados: List<MediaController> = emptyList()
-        private val avisar = Runnable { aoMudar() }
-        private val prazo = Runnable { aoMudar() }
+        private val avisar = Runnable { this.aoMudar?.invoke() }
+        private val prazo = Runnable { this.aoMudar?.invoke() }
         private fun pedir() { ui.removeCallbacks(avisar); ui.postDelayed(avisar, 250) }   // junta rajadas de eventos
         private val cb = object : MediaController.Callback() {
             override fun onPlaybackStateChanged(state: PlaybackState?) {
@@ -164,40 +197,64 @@ object TocandoAgoraTv {
         /** O nosso som avisa por broadcast ([OuvirEstado.ACAO_MUDOU]); vale com ou sem o Tocando agora ligado. */
         private val nossoMudou = object : android.content.BroadcastReceiver() {
             override fun onReceive(c: Context, i: android.content.Intent) {
+                if (!ativo) return   // fica registrado entre as voltas à HOME (ver [ligar]); parado = não avisa
                 pedir()
                 // Pausou: confere de novo depois do prazo (a pílula some sozinha, como a dos outros apps).
                 ui.removeCallbacks(prazo); ui.postDelayed(prazo, TocandoAgora.PAUSADA_MAX_MS + 1000)
             }
         }
         private var nossoLigado = false
+        /** Entre [ligar] e [desligar]: o receiver do nosso som fica registrado, mas só avisa enquanto isto vale. */
+        @Volatile private var ativo = false
+        /**
+         * As chamadas às sessões de mídia (addOnActiveSessionsChangedListener, getActiveSessions, registerCallback de cada
+         * uma) iam na thread da tela a cada volta à HOME (atrace da Sala, 09/12/2026). Uma fila por vigia: ligar e
+         * desligar chegam ao sistema na ordem em que foram pedidos.
+         */
+        private val fila = br.paulo.tvlauncher.Fundo.Fila("tocando-vigia")
 
-        private fun trocar(l: List<MediaController>) {
+        @Synchronized private fun trocar(l: List<MediaController>) {
             vigiados.forEach { runCatching { it.unregisterCallback(cb) } }
             vigiados = l
             l.forEach { runCatching { it.registerCallback(cb, ui) } }
         }
 
         fun ligar() {
+            ativo = true
+            // Registrado uma vez e solto só em [soltar]: registerReceiver a cada volta à HOME era outra chamada ao sistema
+            // na thread da tela (atrace da Sala, 09/12/2026).
             if (!nossoLigado) runCatching {
                 val f = android.content.IntentFilter(OuvirEstado.ACAO_MUDOU)
                 if (android.os.Build.VERSION.SDK_INT >= 33) ctx.registerReceiver(nossoMudou, f, Context.RECEIVER_NOT_EXPORTED)
                 else ctx.registerReceiver(nossoMudou, f)
                 nossoLigado = true
             }
-            if (exigeChave && !Extras.ligado(ctx, Extras.Chave.TOCANDO_AGORA)) { aoMudar(); return }
-            try {
-                val m = ctx.getSystemService(MediaSessionManager::class.java) ?: return
-                m.addOnActiveSessionsChangedListener(sessoes, componente(ctx), ui)
-                trocar(m.getActiveSessions(componente(ctx)).orEmpty())
-            } catch (e: SecurityException) { }
-            aoMudar()
+            if (exigeChave && !Extras.ligado(ctx, Extras.Chave.TOCANDO_AGORA)) { aoMudar?.invoke(); return }
+            fila.rodar {
+                if (!ativo) return@rodar   // desligou antes de a fila chegar aqui
+                try {
+                    val m = ctx.getSystemService(MediaSessionManager::class.java) ?: return@rodar
+                    m.addOnActiveSessionsChangedListener(sessoes, componente(ctx), ui)
+                    trocar(m.getActiveSessions(componente(ctx)).orEmpty())
+                } catch (e: SecurityException) { /* sem acesso às notificações: fica sem "tocando agora", avisar() mostra o estado */ }
+                ui.post(avisar)
+            }
         }
 
         fun desligar() {
+            ativo = false
             ui.removeCallbacks(avisar); ui.removeCallbacks(prazo)
+            fila.rodar {
+                runCatching { ctx.getSystemService(MediaSessionManager::class.java)?.removeOnActiveSessionsChangedListener(sessoes) }
+                trocar(emptyList())
+            }
+        }
+
+        /** Para sempre: desliga e esquece o aviso (onDestroy de quem criou: o binder que o sistema guardar segura só um objeto vazio). */
+        fun soltar() {
+            desligar()
             if (nossoLigado) { runCatching { ctx.unregisterReceiver(nossoMudou) }; nossoLigado = false }
-            runCatching { ctx.getSystemService(MediaSessionManager::class.java)?.removeOnActiveSessionsChangedListener(sessoes) }
-            trocar(emptyList())
+            aoMudar = null
         }
     }
 
@@ -205,7 +262,7 @@ object TocandoAgoraTv {
         when {
             !it.optBoolean("ligado") -> ctx.getString(R.string.ta_desligado, ctx.getString(R.string.extras_tocando), ctx.getString(R.string.extras_titulo))
             it.optBoolean("nada") -> ctx.getString(if (it.optBoolean("acesso")) R.string.ta_nada else R.string.ta_sem_acesso)
-            else -> "${if (it.optBoolean("tocando")) "▶" else "⏸"} ${it.optString("titulo")} — ${it.optString("artista")} (${it.optString("app")})"
+            else -> "${if (it.optBoolean("tocando")) "▶" else "⏸"} ${it.optText("titulo")} — ${it.optText("artista")} (${it.optText("app")})"
         }
     }
 

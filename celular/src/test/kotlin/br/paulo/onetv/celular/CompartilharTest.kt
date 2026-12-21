@@ -86,4 +86,13 @@ class CompartilharTest {
         assertEquals(8, Compartilhar.amostra(8000, 6000))   // lê 1000 px, depois reduz para 960
         assertTrue(8000 / Compartilhar.amostra(8000, 6000) >= 960)
     }
+
+    @Test fun nomeLivreDeNomeNoTetoContinuaCabendoNaTv() {
+        val longo = Compartilhar.nomeSeguro("a".repeat(300) + ".jpg", null)
+        assertEquals(200, longo.length)
+        val novo = Compartilhar.nomeLivre(longo, setOf(longo))
+        assertTrue("passou de 200 letras: ${novo.length}", novo.length <= 200)
+        assertTrue(novo.endsWith(" (2).jpg"))
+        assertEquals(longo, Compartilhar.nomeLivre(longo, emptySet()))
+    }
 }

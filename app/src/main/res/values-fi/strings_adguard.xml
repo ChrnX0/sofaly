@@ -6,7 +6,7 @@
     <string name="adg_pausado">Esto keskeytetty klo %1$s asti</string>
     <string name="adg_retomar">Estä taas nyt</string>
     <string name="adg_pin">Vanhempien PIN eston keskeyttämiseen</string>
-    <string name="adg_falhou">TV:n DNS:ää ei voitu vaihtaa</string>
+    <string name="adg_falhou">Television internetpalvelinta ei voitu vaihtaa</string>
     <string name="adg_volta_falhou">AdGuard ei vastannut, joten esto on yhä tauolla. Televisio yrittää uudelleen itsestään.</string>
     <string name="adg_tentando">Esto ei ole vielä palannut. Televisio yrittää edelleen itse</string>
     <string name="adg_sem_rede">Ei internetiä nyt. Televisio yrittää uudelleen itse.</string>

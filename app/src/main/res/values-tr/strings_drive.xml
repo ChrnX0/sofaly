@@ -17,5 +17,5 @@
     <string name="drv_escolha">Hangi kopya?</string>
     <string name="drv_senha">Yedeğin şifresi</string>
     <string name="drv_senha_errada">Yanlış yedek şifresi (veya dosya değiştirilmiş). Hiçbir şey geri yüklenmedi.</string>
-    <string name="drv_restaurado">Geri yüklendi. Launcher birazdan yeniden başlar.</string>
+    <string name="drv_restaurado">Geri yüklendi. Sofaly birazdan yeniden başlar.</string>
 </resources>

@@ -72,7 +72,9 @@ object VigiaAtualizacao {
         val data = arq.lastModified()   // 0 = não existe
         if (data == 0L) return VigiaRegras.Estado()
         cache?.let { (d, e) -> if (d == data) return e }
-        val e = ler(ctx)
+        // Sem a trava (DiscoNaTelaTest, 04/12/2026: era a trava + leitura na thread da tela de toda 1ª tela do processo).
+        // Quem grava troca o arquivo inteiro (temporário + rename), então esta leitura nunca pega um arquivo pela metade.
+        val e = runCatching { VigiaRegras.deTexto(arq.readText()) }.getOrElse { ler(ctx) }
         cache = data to e
         return e
     }
@@ -109,8 +111,16 @@ object VigiaAtualizacao {
         // cache das prefs do principal apagaria a linha; e lá o AvisoTv nunca tem a acessibilidade.
         if (!processoPrincipal(ctx)) return
         val app = ctx.applicationContext ?: ctx
-        Fundo.rodar("vigia-iniciar") { anotarAbertura(app) }
+        inicio = Fundo.rodar("vigia-iniciar") { anotarAbertura(app) }
     }
+
+    /**
+     * A tarefa da última abertura ([aoIniciar]). Só para testes esperarem a vigia terminar de ler e regravar o arquivo
+     * de estado: o [Fundo.escopo] é do processo inteiro e guarda também tarefas longas de outras partes (no Robolectric,
+     * até as deixadas por outras classes de teste), então esperar o escopo todo estourava o tempo (15/12/2026).
+     */
+    @Volatile var inicio: kotlinx.coroutines.Job? = null
+        private set
 
     private fun anotarAbertura(ctx: Context) {
         val saidas = saidas(ctx)
@@ -188,12 +198,12 @@ object VigiaAtualizacao {
     /** Configurações > Modo seguro > OK: religa a tela bloqueada e a atualização (a versão ruim continua proibida). */
     fun liberar(ctx: Context) {
         mexer(ctx) { VigiaRegras.liberar(it) to Unit }
-        try { PainelArmazem.registrar(ctx, "tv", "atualização: modo seguro desligado pelo dono", "ok") } catch (_: Exception) {}
+        try { PainelArmazem.registrar(ctx, "tv", "atualização: modo seguro desligado pelo dono", "ok") } catch (e: Exception) { android.util.Log.w("Painel", "registro no painel falhou: ${e::class.java.simpleName}") }
     }
 
     /** Texto para as Configurações / estado do Atualizador, ou null se não há pausa nem modo seguro. */
     fun textoPausa(ctx: Context): String? {
-        val e = ler(ctx)
+        val e = lerRapido(ctx)   // a aba Sistema chama na thread da tela: a cópia em memória, sem a trava
         if (!e.pausada && e.seguroVersao != versao()) return null
         val v = if (e.pausada) e.pausaPor else e.seguroVersao
         val tela = if (e.seguroVersao == versao() && e.telaSuspeita.isNotEmpty()) nomeDaTela(ctx, e.telaSuspeita) else null
@@ -204,23 +214,34 @@ object VigiaAtualizacao {
      * Mostra o aviso na TV e escreve no registro do painel, se a última queda marcou a versão como ruim.
      * true = nada mais pendente. Chamado na abertura e pelo relógio de 10 min (Atualizador.talvezVerificar).
      */
-    fun avisarSePendente(ctx: Context): Boolean {
+    fun avisarSePendente(ctx: Context): Boolean = avisarSePendente(ctx, PainelArmazem::registrar)
+
+    /**
+     * [registrar] é separado só para o teste provar o que acontece quando o registro do painel falha: a marca
+     * `registroPendente` só sai se o registro foi gravado (antes saía de qualquer jeito e a queda sumia do painel).
+     */
+    fun avisarSePendente(ctx: Context, registrar: (Context, String, String, String) -> Unit): Boolean {
         if (!processoPrincipal(ctx)) return true
         val e = ler(ctx)
         if (!e.avisoPendente && !e.registroPendente) return true
         val v = e.pausaPor.takeIf { it != 0L } ?: versao()
         val texto = textoPausa(ctx) ?: txt(R.string.vig_pausada, v)
+        var gravou = true
         if (e.registroPendente) {
-            try { PainelArmazem.registrar(ctx, "tv", "atualização: versão $v caiu ${VigiaRegras.QUEDAS_PARA_RUIM} vezes", texto) } catch (_: Exception) {}
-            mexer(ctx) { it.copy(registroPendente = false) to Unit }
+            gravou = try {
+                registrar(ctx, "tv", "atualização: versão $v caiu ${VigiaRegras.QUEDAS_PARA_RUIM} vezes", texto)
+                true
+            } catch (ex: Exception) { Log.w(TAG, "registro no painel falhou, tenta de novo no próximo ciclo: ${ex::class.java.simpleName}"); false }
+            // Falhou: a marca fica e o relógio de 10 min (Atualizador.talvezVerificar) tenta de novo; limpar aqui perderia o registro.
+            if (gravou) mexer(ctx) { it.copy(registroPendente = false) to Unit }
         }
-        if (!e.avisoPendente) return true
+        if (!e.avisoPendente) return !e.registroPendente || gravou
         val r = try {
             TvNotice.show(ctx, txt(R.string.vig_aviso_titulo), texto, seconds = 20, sound = false, keepIfScreenOff = true)
         } catch (ex: Exception) { TvNotice.Result.NO_ACCESSIBILITY }
-        if (r == TvNotice.Result.SHOWN || r == TvNotice.Result.KEPT) {
+        if (r == TvNotice.Result.SHOWN || r == TvNotice.Result.KEPT || r == TvNotice.Result.HELD) {
             mexer(ctx) { it.copy(avisoPendente = false) to Unit }
-            return true
+            return gravou
         }
         return false
     }
@@ -239,14 +260,19 @@ object VigiaAtualizacao {
      * precisa do [fechada] logo depois do super.onCreate (todas as do launcher têm, menos as que nunca bloqueiam).
      */
     fun vigiarTelas(app: Application) {
+        // A 1ª tela do processo já acha a cópia em memória: na thread da tela fica só a data do arquivo.
+        Fundo.rodar("vigia-aquecer") { runCatching { lerRapido(app) } }
         app.registerActivityLifecycleCallbacks(object : Application.ActivityLifecycleCallbacks {
             override fun onActivityCreated(a: Activity, salvo: Bundle?) {
                 val classe = a.javaClass.name.removePrefix("${AppIdentity.NAMESPACE}.")
                 if (classe.contains('.')) return   // tela de biblioteca, não nossa
+                // A HOME e as outras que nunca fecham não pagam a trava + leitura do arquivo na thread da tela (era o 1º
+                // onCreate da HOME, logo ao ligar; DiscoNaTelaTest, 04/12/2026).
+                if (classe in VigiaRegras.NUNCA_BLOQUEAR) return
                 if (!VigiaRegras.telaBloqueada(lerRapido(app), versao(), classe)) return
                 Log.w(TAG, "modo seguro: $classe não abre nesta versão")
                 fechadas += a
-                try { Toast.makeText(app, txt(R.string.vig_tela_bloqueada), Toast.LENGTH_LONG).show() } catch (_: Exception) {}
+                try { Toast.makeText(app, txt(R.string.vig_tela_bloqueada), Toast.LENGTH_LONG).show() } catch (_: Exception) {} // o toast é só reforço; o aviso principal já foi dado
                 a.finish()
             }
             override fun onActivityStarted(a: Activity) {}

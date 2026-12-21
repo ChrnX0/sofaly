@@ -40,7 +40,7 @@ class PlayerIslandTelaTest {
         val a = Robolectric.buildActivity(Activity::class.java).setup().get()
         android.provider.Settings.Global.putFloat(a.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 0f)
         val d = a.resources.displayMetrics.density
-        fun dp(v: Int) = (v * d + 0.5f).toInt()
+        fun dp(v: Int) = Estilo.dp(a, v)
         val raiz = FrameLayout(a).apply { setBackgroundColor(Estilo.FUNDO) }
         val b = PlayerBar.montar(a, "")
         b.titulo.text = "Interestelar"; b.detalhe.text = "1:02:10 de 2:49:00 · termina às 23:40"; b.progresso.progress = 370

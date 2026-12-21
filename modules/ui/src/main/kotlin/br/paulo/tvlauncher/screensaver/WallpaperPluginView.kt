@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.screensaver
 
+import br.paulo.tvlauncher.takeSafe
 import br.paulo.tvlauncher.recreateOnce
 
 import br.paulo.tvlauncher.Fundo
@@ -113,7 +114,7 @@ class WallpaperPluginView(ctx: Context, @Suppress("UNUSED_PARAMETER") filaDaHome
 
     override fun atualizar(e: EstadoCeu) {}   // o fundo é do plugin: não muda com o céu
 
-    private fun dp(v: Int) = (v * dm.density + 0.5f).toInt()
+    private fun dp(v: Int) = Estilo.dp(context, v)
 
     private fun imagem() = ImageView(context).apply { scaleType = ImageView.ScaleType.CENTER_CROP; alpha = 0f }
 
@@ -173,7 +174,7 @@ class WallpaperPluginView(ctx: Context, @Suppress("UNUSED_PARAMETER") filaDaHome
         val r = Runnable {
             emSegundoPlano {
                 val l = WallpaperPlugins.buscar(app, p, WallpaperPluginContract.Event(WallpaperPluginContract.EV_CARD_FOCUSED,
-                    titulo?.take(80), pacote), WallpaperPlugins.PRAZO_FOCO_MS)
+                    titulo?.takeSafe(80), pacote), WallpaperPlugins.PRAZO_FOCO_MS)
                 val primeiro = l?.firstOrNull() ?: return@emSegundoPlano
                 post { if (ultimoFoco == chave) mostrar(primeiro) }
             }
@@ -196,7 +197,7 @@ class WallpaperPluginView(ctx: Context, @Suppress("UNUSED_PARAMETER") filaDaHome
         val r = Runnable {
             emSegundoPlano {
                 val l = WallpaperPlugins.buscar(app, p, WallpaperPluginContract.Event(WallpaperPluginContract.EV_PROGRAM_CARD_FOCUSED,
-                    titulo?.take(80), programType = tipo, iconUri = poster?.take(2048)), WallpaperPlugins.PRAZO_FOCO_MS)
+                    titulo?.takeSafe(80), programType = tipo, iconUri = poster?.take(2048)), WallpaperPlugins.PRAZO_FOCO_MS)
                 val primeiro = l?.firstOrNull() ?: return@emSegundoPlano
                 post { if (ultimoFoco == chave) mostrar(primeiro) }
             }
@@ -219,18 +220,7 @@ class WallpaperPluginView(ctx: Context, @Suppress("UNUSED_PARAMETER") filaDaHome
         ultimoTocando = chave
         emSegundoPlano {
             val l = WallpaperPlugins.buscar(app, p, WallpaperPluginContract.Event(WallpaperPluginContract.EV_NOW_PLAYING_CHANGED,
-                titulo?.take(120), playing = tocandoAgora, artist = artista?.take(120)), WallpaperPlugins.PRAZO_FOCO_MS)
-            l?.firstOrNull()?.let { post { mostrar(it) } }
-        }
-    }
-
-    /** Modo ambiente da cruz ligou/desligou: só para plugins que pediram esse evento. */
-    fun ocioso(sim: Boolean) {
-        val p = provider ?: return
-        if (!WallpaperPluginContract.quer(p.updateMode, WallpaperPluginContract.EV_LAUNCHER_IDLE_MODE_CHANGED)) return
-        emSegundoPlano {
-            val l = WallpaperPlugins.buscar(app, p, WallpaperPluginContract.Event(WallpaperPluginContract.EV_LAUNCHER_IDLE_MODE_CHANGED,
-                idle = sim), WallpaperPlugins.PRAZO_FOCO_MS)
+                titulo?.takeSafe(120), playing = tocandoAgora, artist = artista?.takeSafe(120)), WallpaperPlugins.PRAZO_FOCO_MS)
             l?.firstOrNull()?.let { post { mostrar(it) } }
         }
     }

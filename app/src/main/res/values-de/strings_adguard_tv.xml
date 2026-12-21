@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adgt_det">Werbeblocker und Kindersicherung auf dem Fernseher, über dein AdGuard-DNS-Konto.</string>
+    <string name="adgt_sobre">Der Fernseher legt einen eigenen Server an („Sofaly · Name des Fernsehers“) und ändert die anderen Server im Konto nicht. Der Schlüssel bleibt verschlüsselt auf dem Fernseher.</string>
+    <string name="adgt_dica_chave">In AdGuard DNS erstellt, unter Einstellungen → API-Schlüssel</string>
+    <string name="adgt_ligar">Fernseher mit AdGuard verbinden</string>
+    <string name="adgt_pais">Kindersicherung in AdGuard</string>
+    <string name="adgt_youtube">Sicheres YouTube</string>
+    <string name="adgt_busca">Sichere Suche</string>
+    <string name="adgt_adulto">Seiten für Erwachsene sperren</string>
+    <string name="adgt_servicos">Gesperrte Dienste</string>
+    <string name="adgt_salvar_pais">Kindersicherung speichern</string>
+    <string name="adgt_dia">Letzte 24 h</string>
+    <string name="adgt_falta_ligar">Schlüssel gespeichert. Der Fernseher muss noch verbunden werden.</string>
+    <string name="adgt_ativo">An: Das Internet des Fernsehers läuft über AdGuard.</string>
+    <string name="adgt_fora">Mit dem Konto verbunden, aber das Internet des Fernsehers läuft gerade nicht über AdGuard.</string>
+    <string name="adgt_nao_gravou">Die Kindersicherung wurde beim letzten Mal nicht in AdGuard gespeichert.</string>
+    <string name="adgt_ligando">Verbinde… (bis zu 30 s)</string>
+    <string name="adgt_voltou">AdGuard hat nicht geantwortet; der Fernseher ist zum früheren Internet-Server zurückgekehrt.</string>
+    <string name="adgt_desligar_q">AdGuard auf dem Fernseher ausschalten?</string>
+    <string name="adgt_desligar_msg">Der Internet-Server des Fernsehers wird wieder der frühere und der Schlüssel wird vom Fernseher gelöscht. In Ihrem AdGuard-Konto ändert sich nichts: Löschen Sie den Server „Sofaly · …“ auf der Website, wenn Sie möchten.</string>
+    <string name="adgt_err_chave">AdGuard hat den Schlüssel abgelehnt (prüfe, ob er vollständig kopiert wurde)</string>
+    <string name="adgt_err_plano">Der Tarif des AdGuard-Kontos erlaubt das nicht</string>
+    <string name="adgt_err_limite">Das AdGuard-Konto hat sein Limit an Geräten oder Servern erreicht</string>
+    <string name="adgt_err_espere">AdGuard bittet zu warten; versuche es in 1 Minute erneut</string>
+    <string name="adgt_err_servidor">Der Server des Fernsehers bei AdGuard wurde umbenannt oder gelöscht; verbinde neu</string>
+    <string name="adgt_err_rede">Der Fernseher erreicht AdGuard nicht (Internet?)</string>
+    <string name="adgt_err_outro">AdGuard hat etwas Unerwartetes geantwortet</string>
+    <string name="adgt_chave_invalida">Ungültiger Schlüssel (füge den ganzen in AdGuard DNS erstellten Schlüssel ein)</string>
+    <string name="adgt_nao_guardou">Der verschlüsselte Schlüssel konnte nicht abgelegt werden</string>
+    <string name="adgt_desligar">AdGuard am Fernseher ausschalten</string>
+    <string name="adgt_desligar_det">Der Internet-Server wird wieder der frühere</string>
+    <string name="adgt_dominio">%1$s: %2$d (%3$d gesperrt)</string>
+</resources>

@@ -26,6 +26,7 @@
     <string name="st_redondos">Arrotondati</string>
     <string name="st_placa">Lastra di vetro dietro</string>
     <string name="st_nome">Nome sulla scheda attiva</string>
+    <string name="st_esconder_nomes">Nascondi i nomi delle app</string>
     <string name="st_sem">No</string>
     <string name="st_com">Sì</string>
     <string name="st_fundo">Sfondo</string>

@@ -26,6 +26,7 @@
     <string name="st_redondos">Rond</string>
     <string name="st_placa">Glazen plaat erachter</string>
     <string name="st_nome">Naam op de kaart in focus</string>
+    <string name="st_esconder_nomes">App-namen verbergen</string>
     <string name="st_sem">Uit</string>
     <string name="st_com">Aan</string>
     <string name="st_fundo">Achtergrond</string>

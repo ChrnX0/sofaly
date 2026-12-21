@@ -37,7 +37,6 @@ import br.paulo.tvlauncher.player.ElencoTmdb
 import br.paulo.tvlauncher.player.Episodio
 import br.paulo.tvlauncher.player.EtiquetaSerie
 import br.paulo.tvlauncher.player.FichaSerie
-import br.paulo.tvlauncher.player.FimDoVideo
 import br.paulo.tvlauncher.player.IconePlayer
 import br.paulo.tvlauncher.player.IdadesTmdb
 import br.paulo.tvlauncher.player.Idioma
@@ -45,7 +44,6 @@ import br.paulo.tvlauncher.player.IdiomaPlayer
 import br.paulo.tvlauncher.player.InfoExterna
 import br.paulo.tvlauncher.player.InfoExternaCache
 import br.paulo.tvlauncher.player.JanelaIcones
-import br.paulo.tvlauncher.player.LegendaExterna
 import br.paulo.tvlauncher.player.OndeAssistir
 import br.paulo.tvlauncher.player.PlayerAcessivel
 import br.paulo.tvlauncher.player.PlayerArmazem
@@ -62,16 +60,18 @@ import br.paulo.tvlauncher.player.SincronizarFilmes
 import br.paulo.tvlauncher.player.UltimoEpisodio
 import br.paulo.tvlauncher.player.Vod
 import br.paulo.tvlauncher.player.VodFiltro
-import br.paulo.tvlauncher.player.vazioDoCatalogo
-import br.paulo.tvlauncher.search.BuscaUnica
 import br.paulo.tvlauncher.search.GoogleTvSearch
 import br.paulo.tvlauncher.settings.Fontes
 import java.util.Locale
-import br.paulo.tvlauncher.player.atualizarProgresso
 import br.paulo.tvlauncher.player.avisarProximo
 import br.paulo.tvlauncher.player.desenharFicha
 import br.paulo.tvlauncher.player.menuPoster
 import br.paulo.tvlauncher.player.trazerEpisodiosVistos
+import br.paulo.tvlauncher.player.fichaSerie
+import br.paulo.tvlauncher.player.fichaSerieGuardada
+import br.paulo.tvlauncher.player.abrirSerie
+import br.paulo.tvlauncher.player.tocar
+import br.paulo.tvlauncher.player.voltarDoVideo
 
 /**
  * Player universal, séries do Xtream (06/11/2026): catálogo de séries (mesma arrumação dos filmes: categorias à esquerda,
@@ -103,17 +103,19 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
     @Volatile private var cacheTitulos: Pair<List<Serie>, List<SincronizarFilmes.Titulo>>? = null
     internal var ultimos: Map<String, UltimoEpisodio> = emptyMap()
     /** Próximo episódio marcado no TMDB (só o que já está guardado), por chave: vira a etiqueta "Novo ep. sex., 20/11". */
-    private var proximos: Map<String, InfoExterna.ProximoEp> = emptyMap()
+    internal var proximos: Map<String, InfoExterna.ProximoEp> = emptyMap()
     internal var progresso: Map<String, ProgressoSerie> = emptyMap()   // episódios vistos / total, por série
     private var soNaoVistas = false          // Filtro: só séries sem episódio visto
 
     // Ficha aberta
     internal var aberta: Serie? = null
     internal var fichaAberta: FichaSerie? = null
+    /** O servidor não mandou a ficha (rede caiu, sem cópia no disco): a ficha diz isso em vez de ficar em "Carregando" para sempre. */
+    internal var fichaFalhou = false
     // A outra versão da série aberta, com os episódios dela, para o ▼ do player trocar no mesmo ponto (18/11/2026).
-    private var outraFicha: Pair<Serie, FichaSerie>? = null
+    internal var outraFicha: Pair<Serie, FichaSerie>? = null
     internal var temporada = 1
-    private var tocando: Episodio? = null   // o episódio que foi para a VodActivity (para o "próximo")
+    internal var tocando: Episodio? = null   // o episódio que foi para a VodActivity (para o "próximo")
     internal var seguidos = 0   // ideia 19: episódios seguidos que terminaram sem ninguém apertar tecla
     internal var avisoProximo: android.app.Dialog? = null
 
@@ -123,6 +125,7 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (VigiaAtualizacao.fechada(this)) return   // modo seguro: tela que derrubou esta versão (VigiaAtualizacao)
+        br.paulo.tvlauncher.player.PlayerDrawDebug.carregar(this)   // A/B da rolagem pedido pelo EXTRAS player_pecas (PlayerDrawDebug.kt)
         perfilCarregado = Perfil.chaveDados(this)
         ordem = runCatching { Vod.Ordem.valueOf(getSharedPreferences(Prefs.PLAYER, MODE_PRIVATE).getString("ordem_series", "")!!) }.getOrDefault(Vod.Ordem.RECENTES)
         // Coerência visual parte 2 (12/11/2026): o grafite e a margem da HOME (eram FUNDO liso e 32/26 dp).
@@ -137,6 +140,7 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
         painelInfo = PainelCatalogo(this)
         direita.addView(painelInfo.topo)
         direita.addView(painelInfo.faixa, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(10) })
+        montarFaixaServidor(direita, direita.childCount)
         painelInfo.alinharCom(coluna.caixaAcoes)
         grade = novaGrade()
         direita.addView(grade, LinearLayout.LayoutParams(-1, 0, 1f))
@@ -165,20 +169,29 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
     }
 
     /** A tela vazia (sem lista de TV) está à mostra: ao voltar das Configurações, recarrega. */
-    private var vazioMostrado = false
+    internal var vazioMostrado = false
+    /** A tela estava vazia quando a pessoa saiu dela (foi a "Adicionar lista"): só então a volta recarrega. Medir no
+     *  onPause, e não no onResume, tira a corrida com o carregar() em segundo plano: se ele termina vazio entre o
+     *  create e o primeiro onResume, a tela recriava à toa e engolia o VOLTAR (VoltarSaiDeTodaTelaTest, 08/12/2026). */
+    private var vazioAoPausar = false
+
+    override fun onPause() {
+        super.onPause()
+        vazioAoPausar = vazioMostrado
+    }
 
     override fun onResume() {
         super.onResume()
         // Perfis de verdade (ideia 11): os interesses na memória são do perfil de antes; gravar com eles misturaria os dois.
         if (Perfil.chaveDados(this) != perfilCarregado) { recreateOnce(); return }
         // Voltou de "Adicionar lista" (tela vazia): a lista nova só aparece recarregando a tela inteira.
-        if (vazioMostrado) { recreateOnce(); return }
+        if (vazioAoPausar) { recreateOnce(); return }
         indoAoVideo = false
+        conferirServidor()   // voltou de Gerenciar contas: o endereço pode ter mudado
         // O controle parental pode ter mudado nas Configurações (igual à tela de Filmes): relê as categorias ocultas.
         val lista = catalogo
         if (lista.isNotEmpty()) Fundo.rodar {
-            val oc = VodFiltro.ocultas(lista.map { it.grupo }, PlayerArmazem.gruposEscondidos(this),
-                PlayerArmazem.gruposLiberados(this), PlayerArmazem.parental(this))
+            val oc = PlayerArmazem.gruposOcultos(this, lista.map { it.grupo })
             val pi = IdiomaPlayer.prefs(this)   // trocar o áudio num episódio muda a escolha da série
             val fi = IdadesTmdb.filtro(this, lista.map { it.grupo }, serie = true)
             tela.post {
@@ -195,7 +208,7 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
     private var ponte: View? = null
     private val tirarPonte = Runnable { ponte?.let { (it.parent as? ViewGroup)?.removeView(it) }; ponte = null }
 
-    private fun cobrirPonte() {
+    internal fun cobrirPonte() {
         if (ponte != null) return
         val v = View(this).apply { setBackgroundColor(Estilo.FUNDO) }
         (window.decorView as? ViewGroup)?.addView(v, ViewGroup.LayoutParams(-1, -1)) ?: return
@@ -239,55 +252,6 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
         abrirSerie((preferidas.ifEmpty { g.filter { it.chave !in ultimos }.ifEmpty { g } }).random(), trocar = true)
     }
 
-    private fun carregar() {
-        Fundo.rodar {
-            // Abre pelo cache na hora; vencido, atualiza em segundo plano para a próxima vez (mesma regra de Filmes).
-            val cache = PlayerCarga.series(this, soCache = true)
-            val s = cache.ifEmpty { PlayerCarga.series(this) }
-            if (cache.isNotEmpty() && PlayerCarga.catalogoVelho(this, series = true))
-                Fundo.rodar("series-atualizar") { runCatching { PlayerCarga.series(this) } }
-            // A outra tela do catálogo (Filmes/Séries) vai para a memória agora: trocar de uma para a outra abre sem espera.
-            Fundo.rodar("catalogo-aquecer") { PlayerCarga.aquecer(applicationContext) }
-            // Categorias ocultas: a mesma regra do player (adultas, escondidas) + as bloqueadas no controle parental.
-            val oc = VodFiltro.ocultas(s.map { it.grupo }, PlayerArmazem.gruposEscondidos(this),
-                PlayerArmazem.gruposLiberados(this), PlayerArmazem.parental(this))
-            val fi = IdadesTmdb.filtro(this, s.map { it.grupo }, serie = true)
-            val u = PlayerArmazem.ultimosEpisodios(this)
-            val p = PlayerArmazem.posicoes(this)
-            val i = PlayerArmazem.interesses(this, series = true)
-            val pr = PlayerArmazem.progressoSeries(this)
-            val px = proximosGuardados(s)
-            val pi = IdiomaPlayer.prefs(this)
-            val marco = prefsPlayer().getLong(chavePref("marco"), 0L)
-            val ultima = prefsPlayer().getString(chavePref("ultima"), null)
-            tela.post {
-                if (isDestroyed) return@post
-                catalogo = s; ocultas = oc; porIdade = fi; ultimos = u; posicoes = p; interesses = i; progresso = pr; prefsIdioma = pi; proximos = px
-                marcoNovos = marco; ultimaSalva = ultima
-                conferirNovidades()
-                if (s.isEmpty()) {
-                    aviso.visibility = View.GONE
-                    vazioMostrado = true
-                    val vazio = vazioDoCatalogo(this, getString(R.string.series_vazio))
-                    (aviso.parent as FrameLayout).addView(vazio, FrameLayout.LayoutParams(-2, -2, Gravity.CENTER))
-                    vazio.getFocusables(View.FOCUS_DOWN).firstOrNull()?.requestFocus()   // o botão "Adicionar lista" já vem focado
-                    return@post
-                }
-                // Aberta pela busca única da HOME (12/11/2026): já entra com o termo buscado.
-                intent.getStringExtra(BuscaUnica.EXTRA_TERMO)?.trim()?.takeIf { it.isNotEmpty() }?.let { t -> termo = t; chave = BUSCA }
-                // A 1ª conta (ocultas, contagens, ordem) também sai da thread da tela; o "Carregando" fica até ela chegar.
-                recalcular(ModoGrade.NOVA, inicialPedido = true) { aviso.visibility = View.GONE; grade.requestFocus() }
-                sincronizarFora(s, forcar = false)
-                classificarIdades(s)
-                // O índice das versões sai depois da grade na tela (é a parte demorada; a ficha funciona sem ele).
-                Fundo.rodar {
-                    val idx = Idioma.indice(s, { it.nome }, { it.grupo })
-                    tela.post { if (!isDestroyed && catalogo === s) indiceVersoes = idx }
-                }
-            }
-        }
-    }
-
     // ---------------------------------------------------------------- Trakt/Simkl e listas de fora (fatia 3)
 
     override fun titulosDoCatalogo(vis: List<Serie>): List<SincronizarFilmes.Titulo> =
@@ -296,29 +260,6 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
         }.also { cacheTitulos = vis to it }
 
     // ---------------------------------------------------------------- catálogo
-
-    /**
-     * Série concluída que o servidor atualizou (last_modified) desde a conta: relê a ficha dela em segundo plano para
-     * dizer QUANTOS episódios novos ("3 episódios novos", "Nova temporada"). Só as dos Interesses e do Continuar, no
-     * máximo [MAX_NOVIDADES] por visita (cada uma é um pedido ao servidor).
-     */
-    /** Fora da tela (a primeira leitura do arquivo de fichas de fora vai ao disco). */
-    private fun proximosGuardados(series: List<Serie>): Map<String, InfoExterna.ProximoEp> {
-        if (!InfoExternaCache.temFicha()) return emptyMap()
-        val r = HashMap<String, InfoExterna.ProximoEp>()
-        for (s in series) InfoExternaCache.guardado(this, s.chave)?.detalhe?.proximo?.let { r[s.chave] = it }
-        return r
-    }
-
-    private fun conferirNovidades() {
-        val alvo = catalogo.filter { s -> (s.chave in interesses || s.chave in ultimos) && Series.etiqueta(s, progresso[s.chave]) == EtiquetaSerie.Novos(0) }
-            .take(MAX_NOVIDADES)
-        if (alvo.isEmpty()) return
-        Fundo.rodar("series-novidades") {
-            val fichas = alvo.mapNotNull { s -> runCatching { PlayerCarga.fichaSerie(this, s) }.getOrNull()?.let { s to it } }
-            tela.post { if (!isDestroyed) fichas.forEach { (s, f) -> atualizarProgresso(s, f) } }
-        }
-    }
 
     /** Resultado de uma conta: tudo que a tela precisa, calculado fora dela. */
     private class Estado(val series: List<Serie>, val resultados: List<Serie>, val acoes: List<ColunaCategorias.Linha>,
@@ -382,7 +323,7 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
                 if (termoS.isNotEmpty()) fixas += linha(BUSCA, getString(R.string.player_cat_busca, termoS), res.size, IconeMidia.Tipo.LUPA, 0, false, "")
                 val todasChaves = (acoes + fixas + rola + botoesListas).mapTo(HashSet()) { it.chave }
                 val ch0 = if (inicial && simples) PlayerAcessivel.entradaSimples(listOf(CONTINUAR to cont.size, INTERESSES to ints.size), TODOS)
-                    else if (inicial && chaveS != BUSCA) ColunaRegras.categoriaInicial(ultimaS?.takeIf { it != BUSCA }, todasChaves,
+                    else if (inicial && chaveS != BUSCA && chaveS != INTERESSES) ColunaRegras.categoriaInicial(ultimaS?.takeIf { it != BUSCA }, todasChaves,
                     if (cont.isNotEmpty()) CONTINUAR else TODOS) else chaveS
                 val ch = if (ch0 !in todasChaves || ch0 == BUSCAR || ch0 == FILTRO) TODOS else ch0
                 val g = if (modo == ModoGrade.IGUAL && ch == chaveS) null else {
@@ -441,7 +382,7 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
      */
     override fun mostrarFocado(s: Serie?) {
         tela.removeCallbacks(lerFichaRapida)
-        if (s == null) { painelInfo.mostrarFoco(""); return }
+        if (s == null) { painelInfo.mostrarFoco(if (soNaoVistas && chave != INTERESSES) getString(R.string.series_filtro_vazio) else ""); return }
         val info = fichasRapidas[s.chave]
         painelInfo.mostrarFoco(Estilo.infoFoco(Idioma.tituloCurto(Vod.nomeTela(Idioma.semMarca(s.nome), s.ano)), notaRapida[s.chave] ?: s.nota, listOfNotNull(
             s.ano?.toString(),
@@ -465,7 +406,7 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
     }
     /** A média das notas de fora (a estrela), quando há; sem ela, a estrela é a da lista de canais. */
     /** A nota que a ficha mostra (fora > cache da grade > servidor): a HOME leva a MESMA ("Parou em ★ 10,0" x ficha ★ 7,6, Sala 24/11/2026). */
-    private fun notaMostrada(s: Serie): Float? =
+    internal fun notaMostrada(s: Serie): Float? =
         externo?.takeIf { it.first === s }?.second?.let { InfoExterna.notasDe(it).media } ?: notaRapida[s.chave] ?: s.nota
 
     internal val notaRapida = object : LinkedHashMap<String, Float>(64, 0.75f, true) {
@@ -501,31 +442,16 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
         return listOfNotNull(notas, prox).joinToString("  ·  ")
     }
 
-    private class Card(val capa: ImageView, val nome: TextView, val estrela: TextView, val etiqueta: TextView, val barra: BarraTempo.Barra,
-                       val moldura: View, val selo: TextView)
-
     override val adaptadorGrade = object : BaseAdapter() {
         override fun getCount() = naGrade.size
         override fun getItem(p: Int) = naGrade[p]
         override fun getItemId(p: Int) = p.toLong()
         override fun getView(p: Int, reuso: View?, pai: ViewGroup?): View {
-            val v = reuso ?: novoCard()
-            val c = v.tag as Card
+            val (v, c) = posterCard(reuso)
             val s = naGrade[p]
-            // Card reaproveitado de antes de a grade mudar de tamanho: acerta a altura (só muda quando a medida muda).
-            val alturaCard = dp(medidaGrade.alturaCard)
-            if (v.layoutParams.height != alturaCard) {
-                v.layoutParams.height = alturaCard
-                c.moldura.layoutParams.height = dp(medidaGrade.alturaPoster)
-            }
-            // O nome só aparece enquanto o pôster não chega ou quando ele não existe (CapaCartao.aoTrocar). O "T2E5"
-            // saiu do card (19/11/2026, igual a Filmes): fica na linha do topo, junto da série em foco.
-            c.nome.text = Vod.nomeTela(Idioma.semMarca(s.nome), s.ano)
-            c.selo.visibility = if (soLegendado(s)) View.VISIBLE else View.GONE
-            // Etiqueta: "20 de 62" episódios vistos (sem número de %) ou "Finalizado". Sem conta ainda (ficha nunca aberta
-            // depois desta versão) mas com episódio visto: "Assistido".
-            // 14/11/2026: verde "Concluída"; amarela "Nova temporada" / "3 episódios novos" quando a concluída ganhou
-            // episódio; senão "20 de 62" (episódios concluídos) enquanto está em andamento.
+            // O "T2E5" saiu do card (19/11/2026, igual a Filmes): fica na linha do topo, junto da série em foco.
+            // Etiqueta: verde "Concluída"; amarela "Nova temporada" / "3 episódios novos" quando a concluída ganhou
+            // episódio (14/11/2026); o "20 de 62" saiu do pôster (a barra já mostra o andamento).
             val pct = Series.percentual(s, progresso[s.chave])
             val etq = Series.etiqueta(s, progresso[s.chave])
             val texto = when (etq) {
@@ -554,60 +480,9 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
             if (pct != null && pct in 1..99 && prog != null && prog.total > 0) {
                 c.barra.visibility = View.VISIBLE; c.barra.fracao = BarraTempo.fracao(prog.vistos.toLong(), prog.total.toLong())
             } else c.barra.visibility = View.GONE
-            c.estrela.visibility = if (s.chave in interesses) View.VISIBLE else View.GONE
-            // Leitor de tela (03/12/2026, Sala): o nome some quando o pôster chega, e a célula era lida vazia. O card inteiro
-            // diz o nome, o selo LEG e a etiqueta visível ("Concluída", "3 episódios novos"...).
-            v.contentDescription = listOfNotNull(c.nome.text,
-                if (c.selo.visibility == View.VISIBLE) getString(R.string.idioma_legendado) else null,
-                if (c.etiqueta.visibility == View.VISIBLE) c.etiqueta.text else null).joinToString(", ")
-            (c.capa as? CapaCartao)?.semente = Idioma.semMarca(s.nome)   // capa gerada quando não há pôster (ideia 8)
-            PlayerLogos.carregar(this@SeriesActivity, s.capa, c.capa, lado = 360)
-            // Nome do pôster para o leitor de tela: título, legendado e etiqueta. O nome escrito some quando o pôster
-            // chega, e o item da grade ficava sem nome no nó (árvore de acessibilidade da Sala, 03/12/2026).
-            v.contentDescription = PosterName.of(c.nome, c.selo, c.etiqueta)
+            preencherPosterCard(v, c, s.nome, s.ano, soLegendado(s), s.chave in interesses, s.capa)
             return v
         }
-    }
-
-    private fun novoCard(): View {
-        val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPaddingRelative(dp(4), dp(4), dp(4), dp(6)) }
-        val capa = CapaCartao(this, dp(8).toFloat())   // cinza só enquanto o pôster não chega (CapaCartao.kt)
-        // Capa num FrameLayout para a estrela dos interesses ficar por cima (canto de cima, à direita).
-        val moldura = FrameLayout(this)
-        moldura.addView(capa, FrameLayout.LayoutParams(-1, -1))
-        val estrela = TextView(this).apply {
-            text = "★"; textSize = 18f; setTextColor(ambar); setPaddingRelative(dp(6), dp(1), dp(6), dp(2))
-            background = vidro(Estilo.RAIO_PEQUENO)
-        }
-        moldura.addView(estrela, FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.END).apply { setMargins(0, dp(5), dp(5), 0) })
-        val etiqueta = TextView(this).apply {
-            textSize = Estilo.Leitura.DICA; typeface = fonteMedia; setTextColor(papel); setPaddingRelative(dp(7), dp(2), dp(7), dp(2))
-            background = vidro(Estilo.RAIO_PEQUENO)
-            maxLines = 1; ellipsize = TextUtils.TruncateAt.END   // selo de uma linha: nunca cobre metade do pôster
-        }
-        moldura.addView(etiqueta, FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM or Gravity.START).apply { setMargins(dp(5), 0, 0, dp(5)) })
-        // 19/11/2026, o mesmo de Filmes: nada de nome em cima do pôster (repetia a arte e gastava espaço). O nome fica
-        // POR CIMA do cinza de espera, centrado, e some quando o pôster chega.
-        val nome = TituloCard(this, Estilo.Leitura.CARD).apply {
-            setTextColor(papel); maxLines = 4; ellipsize = TextUtils.TruncateAt.END; gravity = Gravity.CENTER
-            setPaddingRelative(dp(6), dp(6), dp(6), dp(6))
-        }
-        moldura.addView(nome, 1, FrameLayout.LayoutParams(-1, -2, Gravity.CENTER))
-        capa.aoTrocar = { tem -> nome.visibility = if (tem) View.INVISIBLE else View.VISIBLE }
-        // Selo LEG em cima, à esquerda (a estrela dos interesses fica à direita).
-        val selo = TextView(this).apply {
-            text = getString(R.string.filmes_selo_leg); textSize = Estilo.Leitura.DICA; typeface = fonteMedia; setTextColor(papel)
-            setPaddingRelative(dp(6), dp(1), dp(6), dp(2)); visibility = View.GONE
-            background = vidro(Estilo.RAIO_PEQUENO)
-        }
-        moldura.addView(selo, FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.START).apply { setMargins(dp(5), dp(5), 0, 0) })
-        col.addView(moldura, LinearLayout.LayoutParams(-1, dp(medidaGrade.alturaPoster)))
-        val barra = BarraTempo.Barra(this)
-        col.addView(barra, LinearLayout.LayoutParams(-1, dp(BarraTempo.ESPESSURA_DP)).apply { topMargin = dp(5) })
-        // 4 + pôster + barra (5 + 5) + 6 = PosterGridSize.EXTRA_CARD
-        col.layoutParams = AbsListView.LayoutParams(-1, dp(medidaGrade.alturaCard))
-        col.tag = Card(capa, nome, estrela, etiqueta, barra, moldura, selo)
-        return col
     }
 
     // ---------------------------------------------------------------- ficha da série
@@ -615,54 +490,6 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
     /** A mesma série na outra versão (dublada x legendada), só entre as que a tela pode mostrar (parental). */
     override fun outraVersao(s: Serie): Serie? = Idioma.outraVersao(s, indiceVersoes, { it.nome }, { it.grupo }, { it.ano })
         ?.takeIf { mostrarOcultas || it.grupo.trim() !in ocultas }
-
-    /**
-     * [trocar]: veio da grade. Se a pessoa prefere a outra versão e ela existe, a ficha já abre nela (com um botão para
-     * voltar). Não troca série já começada: quem vinha vendo dublada continua nela.
-     */
-    internal fun abrirSerie(s0: Serie, trocar: Boolean = false) {
-        val s = if (!trocar || ultimos[s0.chave] != null) s0 else outraVersao(s0)
-            ?.takeIf { Idioma.versaoComPar(it.nome, it.grupo, s0.nome, s0.grupo) == Idioma.versaoDesejada(prefsIdioma.para(s0.chave)) } ?: s0
-        if (aberta !== s) verEpisodios = false
-        aberta = s; fichaAberta = null; outraFicha = null
-        // A ficha abre já com o foco nela (a grade de trás não mexe mais), mas o "carregando" só aparece se a ficha do
-        // servidor demorar: antes eram 3 desenhos seguidos ao abrir (carregando, servidor, TMDB), cada um com quadros
-        // de 50-110 ms na TV (medido em 15/11/2026). Agora os que chegam juntos viram um só.
-        // O painel segura o foco enquanto a ficha carrega (e fica com ele se a ficha não tem ação): o nó leva o nome da
-        // série, senão o TalkBack não dizia nada (árvore de acessibilidade, caça de 03/12/2026).
-        painel.contentDescription = Vod.nomeTela(Idioma.semMarca(s.nome), s.ano)
-        painel.removeAllViews(); painel.visibility = View.VISIBLE; painel.requestFocus()
-        telaDeTras.visibility = View.INVISIBLE
-        pedirDesenho(250)
-        val externoVem = InfoExternaCache.temFicha()
-        Fundo.rodar {
-            val f = PlayerCarga.fichaSerie(this, s)
-            tela.post {
-                if (isDestroyed || aberta !== s) return@post
-                fichaAberta = f
-                atualizarProgresso(s, f)
-                temporada = ultimos[s.chave]?.temporada?.takeIf { f?.temporadas?.containsKey(it) == true } ?: f?.temporadas?.keys?.firstOrNull() ?: 1
-                // A ficha de fora chega 50-400 ms depois (mais com MDBList/Simkl): espera por ela para desenhar uma vez só.
-                pedirDesenho(if (externoVem && externo?.first !== s) ESPERA_EXTERNO_MS else 0)
-            }
-            // Ficha de fora, depois da do servidor; sem chave nenhuma, não faz nada.
-            if (externoVem) {
-                val g = InfoExternaCache.resolver(this, s.chave, s.nome, s.ano, true, f?.tmdb ?: s.tmdb)
-                tela.post {
-                    if (isDestroyed || aberta !== s) return@post
-                    // Reaberta (volta do vídeo): a mesma ficha de fora de antes não muda nada na tela, não redesenha.
-                    val mudou = externo?.let { it.first !== s || it.second != g } ?: true
-                    externo = s to g
-                    if (mudou || desenhoMarcado) pedirDesenho()
-                }
-                val id = g.tmdb
-                if (f != null && id != null) tela.post { if (!isDestroyed && aberta === s) trazerEpisodiosVistos(s, f, id) }
-            }
-            // A outra versão (dublada/legendada): os episódios dela, para trocar no player sem voltar à ficha. Por último:
-            // antes vinha antes da ficha de fora e a ida ao servidor atrasava ela (a ficha piscava; debug 20/11/2026).
-            outraVersao(s)?.let { o -> PlayerCarga.fichaSerie(this, o)?.let { fo -> tela.post { if (!isDestroyed && aberta === s) outraFicha = o to fo } } }
-        }
-    }
 
     /**
      * Um desenho da ficha no próximo giro da tela (ou daqui a [espera] ms); vários pedidos seguidos viram um só.
@@ -702,121 +529,12 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
     /** Tem a busca do Google TV? (botão "Onde assistir" da ficha; conferido uma vez por tela.) */
     internal val googleTv by lazy { GoogleTvSearch.installed(this) }
 
-    /** "Trocar temporada": a lista das temporadas com onde parou ("✓" toda vista, "6/13" começada); escolher abre os episódios. */
-    internal fun escolherTemporada(s: Serie, f: FichaSerie) {
-        val ts = f.temporadas.keys.toList()
-        val rotulos = ts.map { t ->
-            val daTemp = f.temporadas[t].orEmpty()
-            val vistosT = daTemp.count { Vod.finalizado(posicoes[it.chave(s.fonteId)], episodio = true) }
-            getString(R.string.series_temporada, t) + when { daTemp.isEmpty() || vistosT == 0 -> ""; vistosT >= daTemp.size -> "   ✓"; else -> "   $vistosT/${daTemp.size}" }
-        }
-        Estilo.lista(this, getString(R.string.series_trocar_temporada), rotulos, listOf(ts.indexOf(temporada)).filter { it >= 0 }) { i ->
-            temporada = ts[i]; desenharFicha(focarEpisodio = 0)
-        }
-    }
-
-    internal fun tmdbDe(s: Serie, f: FichaSerie?): Int? = s.tmdb ?: f?.tmdb ?: externo?.takeIf { it.first.chave == s.chave }?.second?.tmdb
-
-    internal fun tocar(s: Serie, ep: Episodio, doComeco: Boolean) {
-        tocando = ep
-        indoAoVideo = true
-        val agora = System.currentTimeMillis()
-        // Começar um episódio conclui o anterior, se ele estava começado (14/11/2026).
-        fichaAberta?.let { f ->
-            val novas = Series.concluirAnterior(f, s.fonteId, ep, posicoes, agora)
-            if (novas !== posicoes) {
-                val mudou = novas.keys.firstOrNull { novas[it] != posicoes[it] }
-                posicoes = novas
-                if (mudou != null) { val p = novas[mudou]; Fundo.rodar { PlayerArmazem.definirPosicao(this, mudou, p) } }
-            }
-        }
-        ultimos = Series.registrarUltimo(ultimos, s.chave, UltimoEpisodio(ep.id, ep.temporada, ep.numero, ep.titulo, ep.extensao, agora))
-        val copia = ultimos
-        // Capa e cena do card Séries na HOME: só de série de categoria visível (nada de adulto/oculto na HOME).
-        val paraHome = s.grupo.trim() !in ocultas
-        val capa = s.capa
-        val cenas = fichaAberta?.cenas.orEmpty()
-        // A ficha curta vai junto, para o destaque da HOME: série, "T1 E4" e a sinopse do episódio (12/11/2026).
-        val fichaHome = PlayerArmazem.FichaHome(Vod.nomeLimpo(s.nome), episodio = "T${ep.temporada} E${ep.numero}", nota = notaMostrada(s),
-            ano = s.ano, genero = fichaAberta?.genero.orEmpty(), duracaoMin = ep.duracaoMin,
-            sinopse = ep.sinopse.ifEmpty { fichaAberta?.sinopse.orEmpty() }, chave = ep.chave(s.fonteId))
-        Fundo.rodar {
-            PlayerArmazem.definirUltimosEpisodios(this, copia)
-            if (paraHome) PlayerArmazem.definirCapaHome(this, serie = true, poster = capa, cenas = cenas, ficha = fichaHome)
-        }
-        // Dublado x legendado: com a outra versão carregada, o ▼ do player troca no mesmo ponto. Se a pessoa já trocou
-        // nesta série (a escolha fica guardada na chave dela), os próximos episódios abrem direto na versão escolhida.
-        val titulo = "${Vod.nomeLimpo(s.nome)} · ${ep.rotulo} · ${Series.tituloCurto(s.nome, ep.titulo)}"
-        val outra = outraFicha?.takeIf { it.first.chave == outraVersao(s)?.chave }
-        val epOutra = outra?.let { Series.mesmoEpisodio(it.second, ep) }
-        val vOutra = outra?.let { Idioma.versaoComPar(it.first.nome, it.first.grupo, s.nome, s.grupo) } ?: Idioma.Versao.DESCONHECIDA
-        val vEsta = outra?.let { Idioma.versaoComPar(s.nome, s.grupo, it.first.nome, it.first.grupo) } ?: Idioma.versao(s.nome, s.grupo)
-        val naOutra = epOutra != null && prefsIdioma.titulos[s.chave]?.let { Idioma.versaoDesejada(it) == vOutra } == true
-        val (srcSerie, srcEp) = if (naOutra) outra!!.first to epOutra!! else s to ep
-        val prox = fichaAberta?.let { Series.proximo(it, ep) }
-        val temProximo = prox != null
-        // Na outra versão (dublado/legendado), o id do seguinte é o daquela ficha: sem ele à mão, não prepara.
-        val proximoEp = prox?.takeIf { !naOutra }
-        val contagem = Conforto.contagem(this)
-        VodActivity.abrirComResultado(this, CODIGO_VIDEO, VodActivity.TIPO_EPISODIO, srcSerie.fonteId, srcEp.id, srcEp.extensao,
-            titulo, doComeco, chaveIdioma = s.chave,
-            busca = LegendaExterna.Busca(LegendaExterna.nomeDeBusca(s.nome), temporada = ep.temporada, episodio = ep.numero,
-                tmdb = s.tmdb ?: externo?.takeIf { it.first.chave == s.chave }?.second?.tmdb, versao = if (naOutra) vOutra else vEsta)) { i ->
-            // Proposta C, etapa 1: com episódio seguinte, o player oferece "Próximo episódio" já nos créditos.
-            if (temProximo) i.putExtra(VodActivity.EXTRA_PROXIMO_CONTAGEM, contagem)
-            // Item 11: o seguinte vai junto para o player preparar marcas e legenda antes do fim (mesma versão/fonte).
-            proximoEp?.let { n -> i.putExtra(VodActivity.EXTRA_PROXIMO_EP, "${n.id}|${n.temporada}|${n.numero}") }
-            // Zero tela preta: abre sobre a cena da série com "Série · T1 E2" e o nome do episódio, não sobre o preto.
-            VodActivity.comCortina(i, cenas.firstOrNull() ?: capa, "${Vod.nomeLimpo(s.nome)} · T${ep.temporada} E${ep.numero}",
-                Series.tituloCurto(s.nome, ep.titulo))
-            when {
-                epOutra == null -> i
-                naOutra -> VodActivity.comOutraVersao(i, s.fonteId, ep.id, ep.extensao, titulo, vEsta)
-                else -> VodActivity.comOutraVersao(i, outra!!.first.fonteId, epOutra.id, epOutra.extensao, titulo, vOutra)
-            }
-        }
-    }
-
     // API antiga (deprecated), mas é a que existe numa Activity comum, sem AndroidX.
     @Suppress("OVERRIDE_DEPRECATION")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         @Suppress("DEPRECATION") super.onActivityResult(requestCode, resultCode, data)
         if (requestCode != CODIGO_VIDEO) return
-        // Zero tela preta, parte 2 (20/11/2026): o próximo episódio já foi escolhido no player. Sem isto a ficha da série
-        // piscava entre um episódio e o outro; agora um véu escuro cobre a tela já no primeiro quadro desta volta, e a
-        // cortina do próximo episódio entra por cima. Sai sozinho quando o player cobre a tela (onStop) ou em 4 s.
-        if (resultCode == RESULT_OK && data?.getBooleanExtra(VodActivity.RESULTADO_PROXIMO_JA, false) == true) cobrirPonte()
-        val s = aberta; val f = fichaAberta; val ep = tocando
-        // Posições mudaram: relê e redesenha a ficha (barras e botão principal).
-        Fundo.rodar {
-            val p = PlayerArmazem.posicoes(this)
-            // A troca de versão no player grava a escolha: relê para o próximo episódio já sair na versão escolhida.
-            val pi = IdiomaPlayer.prefs(this)
-            tela.post {
-                if (isDestroyed) return@post
-                posicoes = p; prefsIdioma = pi
-                if (s != null && f != null) atualizarProgresso(s, f)
-                val terminou = resultCode == RESULT_OK && data?.getBooleanExtra(VodActivity.RESULTADO_TERMINOU, false) == true
-                val teclou = data?.getBooleanExtra(VodActivity.RESULTADO_TECLA, true) ?: true
-                val desligou = data?.getBooleanExtra(VodActivity.RESULTADO_DESLIGOU, false) == true
-                seguidos = FimDoVideo.seguidos(seguidos, teclou || !terminou)
-                val prox = if (terminou && s != null && f != null && ep != null) Series.proximo(f, ep) else null
-                // Ideia 19 (14/11/2026): antes o próximo começava na hora. Agora: contagem de 10 s com cancelar; depois de
-                // 3 seguidos sem tecla, pergunta "ainda está assistindo?"; e nada segue se era para desligar ao fim.
-                val contagem = Conforto.contagem(this)
-                val passo = FimDoVideo.depois(terminou, prox != null, desligou, seguidos, contagem)
-                // "Próximo episódio" já escolhido nos créditos (OK ou contagem no player): começa sem contar de novo.
-                val ja = data?.getBooleanExtra(VodActivity.RESULTADO_PROXIMO_JA, false) == true
-                if (prox != null && s != null && ja && passo == FimDoVideo.Passo.PROXIMO_CONTANDO) {
-                    temporada = prox.temporada; desenharFicha(); tocar(s, prox, doComeco = true)
-                }
-                else if (prox != null && s != null && passo != FimDoVideo.Passo.NADA && passo != FimDoVideo.Passo.DESLIGAR) {
-                    temporada = prox.temporada; desenharFicha()
-                    avisarProximo(s, prox, perguntar = passo == FimDoVideo.Passo.PERGUNTAR)
-                }
-                else { adaptadorGrade.notifyDataSetChanged(); recalcular(ModoGrade.IGUAL); if (aberta != null) desenharFicha() }
-            }
-        }
+        voltarDoVideo(resultCode, data)
     }
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
@@ -825,7 +543,12 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
             verEpisodios = false; desenharFicha(); painel.findViewWithTag<View>("episodios")?.requestFocus(); return true
         }
         if (painel.visibility == View.VISIBLE && keyCode == KeyEvent.KEYCODE_BACK) { fecharFicha(); return true }
-        if (painel.visibility != View.VISIBLE && keyCode == KeyEvent.KEYCODE_BACK && !coluna.temFoco() && itens.isNotEmpty()) { coluna.focar(); return true }
+        if (painel.visibility != View.VISIBLE && keyCode == KeyEvent.KEYCODE_BACK &&
+            ColunaRegras.voltarVaiParaColuna(telaDeTras.hasFocus() && !coluna.temFoco(), coluna.temFoco(), itens.isNotEmpty())) {
+            // Só segura o VOLTAR se a coluna pegou mesmo o foco (caça de D-pad, 04/12/2026): sem categoria focável (catálogo
+            // ainda vazio na coluna) cada VOLTAR era engolido e a tela não tinha saída. Foco perdido = fecha (07/12/2026).
+            coluna.focar(); if (coluna.temFoco()) return true
+        }
         return super.onKeyDown(keyCode, event)
     }
 
@@ -834,7 +557,7 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
     private fun botao(texto: String, pequeno: Boolean = false, marcado: Boolean = false, aoApertar: () -> Unit) = TextView(this).apply {
         text = texto; textSize = if (pequeno) Estilo.Leitura.BOTAO_PEQUENO else Estilo.Leitura.BOTAO; typeface = fonteMedia
         setPaddingRelative(dp(if (pequeno) 18 else 26), dp(if (pequeno) 8 else 12), dp(if (pequeno) 18 else 26), dp(if (pequeno) 8 else 12))
-        isFocusable = true; isClickable = true
+        isFocusable = true; isClickable = true; Estilo.comoBotao(this)
         background = StateListDrawable().apply {
             addState(intArrayOf(android.R.attr.state_focused), GradientDrawable().apply { cornerRadius = dp(br.paulo.tvlauncher.Estilo.RAIO).toFloat(); setColor(papel) })
             // Sem foco: mais apagado (6% + fio, texto a 70%), para o botão branco com foco saltar aos olhos a 3 m (15/11/2026).

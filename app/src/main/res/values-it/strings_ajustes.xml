@@ -2,11 +2,9 @@
 <!-- Tradução (it) de values/strings_ajustes.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
     <string name="cfg_extras_secao">Altre opzioni</string>
-    <string name="qrd_fotos">Foto del salvaschermo dal telefono</string>
-    <string name="qrd_fotos_det">Mostra un codice: il telefono apre il pannello direttamente sulla pagina delle foto</string>
+    <string name="cfg_no_celular_det">Mostra un codice: il telefono apre il pannello direttamente su questa schermata</string>
     <string name="qrd_mural">Bacheca di famiglia dal telefono</string>
     <string name="qrd_mural_det">Lista della spesa e note appese</string>
-    <string name="qrd_cenas">Scene dal telefono</string>
     <string name="qrd_cenas_det">Crea e prova le scene nel pannello web</string>
     <string name="qrd_casa">Home Assistant dal telefono</string>
     <string name="qrd_casa_det">Indirizzo e token del tuo Home Assistant, nel pannello web</string>
@@ -33,9 +31,9 @@
     <string name="cfg2_aba_avancado">Avanzate</string>
     <string name="cfg2_aba_avancado_det">Rete, strumenti, app di fabbrica, permessi e shell. Raramente necessario</string>
     <string name="cfg2_sec_visitas">Ospiti</string>
-    <string name="cfg2_sec_celular">Dal telefono</string>
+    <string name="cfg_no_celular">Imposta dal telefono</string>
     <string name="cfg2_sec_ferramentas">Strumenti</string>
-    <string name="cfg2_sec_ocultos_sistema">App di sistema nascoste dal launcher</string>
+    <string name="cfg2_sec_ocultos_sistema">App di sistema nascoste da Sofaly</string>
     <string name="cfg2_apps_visita_det">Scegli quali app spariscono quando la modalità ospiti è attiva</string>
     <string name="cfg2_apps_visita_sub">queste spariscono quando la modalità ospiti è attiva</string>
     <string name="cfg2_some_visita">nascosta agli ospiti</string>
@@ -49,7 +47,7 @@
     <string name="oc_aparece">nella schermata Home</string>
     <string name="oc_aviso_titulo">App nascosta</string>
     <string name="oc_aviso">Per mostrarla di nuovo: Impostazioni › Schermata Home › App nascoste</string>
-    <string name="extras_LER_FOCO">Leggi ad alta voce ciò che ha il focus, in ogni schermata del launcher</string>
+    <string name="extras_LER_FOCO">Leggi ad alta voce ciò che ha il focus, in ogni schermata di Sofaly</string>
     <string name="sug_desligar_titulo">Spegnere la TV da sola?</string>
     <string name="sug_desligar">Questa settimana la TV è rimasta accesa dopo mezzanotte per %1$d notti. Spegnerla dopo 2 ore senza che nessuno usi il telecomando? (Avvisa 60 secondi prima.)</string>
     <string name="sug_filtro_titulo">Attivare il filtro notturno?</string>
@@ -60,7 +58,7 @@
     <string name="sug_feito_titulo">Fatto</string>
     <string name="sug_feito">Per cambiarlo in seguito: Impostazioni › Schermo ed energia</string>
     <string name="tt_titulo">Dimensione del testo</string>
-    <string name="tt_det">In ogni schermata del launcher. Film, serie e TV in diretta erano già più grandi e crescono insieme</string>
+    <string name="tt_det">In ogni schermata di Sofaly. Film, serie e TV in diretta erano già più grandi e crescono insieme</string>
     <string name="tt_normal">Normale</string>
     <string name="tt_grande">Grande</string>
     <string name="tt_maior">Più grande</string>
@@ -93,14 +91,14 @@
     <string name="vq_texto">Scansionalo con il telefono per conservarlo o inviarlo a chi ha Sofaly.</string>
     <string name="vq_fechar">Chiudi</string>
     <string name="pl_titulo">Piani</string>
-    <string name="pl_texto">Per ora è tutto gratis.</string>
+    <string name="pl_texto">Ciò che è gratis resta gratis.</string>
     <string name="pl_basico">Base</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
     <string name="pl_basico_itens">• Schermata Home, salvaschermo\n• Sveglia, schermata facile\n• Lettore e radio\n• 1 lista IPTV\n• 3 temi e la tua foto</string>
     <string name="pl_pro_itens">• Tutto di Base\n• Più liste IPTV, registrazione\n• Pannello web completo\n• Claude, routine, Home Assistant\n• Tutti i temi, backup nel cloud</string>
     <string name="pl_ultra_itens">• Tutto di Pro\n• Meteo migliore (3 modelli)\n• Assistenza a distanza\n• Sottotitoli automatici\n• Fino a 3 TV</string>
-    <string name="pl_qr">Scansiona con il telefono per vedere i prezzi e acquistare.</string>
+    <string name="pl_qr">Scansiona con il telefono per saperne di più.</string>
     <string name="pl_assinar">Abbonati</string>
     <string name="pl_assinar_preco">Abbonati · %1$s</string>
     <string name="pl_seu_plano">Il tuo piano</string>
@@ -110,6 +108,4 @@
     <string name="cfg_sec_tema">Tema e sfondo</string>
     <string name="cfg_sec_leitura">Lettura</string>
     <string name="cfg_sec_inicio">Schermata Home</string>
-    <string name="cl_calibrar">Calibrazione dell’immagine</string>
-    <string name="cl_calibrar_det">Immagini di test: grigio, quasi nero e quasi bianco, bordi, colori e linee</string>
 </resources>

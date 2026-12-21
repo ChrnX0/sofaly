@@ -12,7 +12,7 @@ workflows da Sala quebrariam. O `-Pplay` muda (ver `app/build.gradle.kts`):
 |---|---|---|
 | applicationId | `br.paulo.tvlauncher` | `tv.sofaly.launcher` |
 | `REQUEST_INSTALL_PACKAGES` | sim (atualizador, painel) | **não**: painel instala pelo shell (`pm install`) |
-| `MANAGE_EXTERNAL_STORAGE` | sim | **não** (ver pendências: aba Arquivos e unidade de rede) |
+| `MANAGE_EXTERNAL_STORAGE` | sim | **sim** (08/12/2026): declarada como gerenciador de arquivos e backup; reserva = #1576 |
 | `QUERY_ALL_PACKAGES` | sim | **não**: `<queries>` LAUNCHER + LEANBACK_LAUNCHER + plugins |
 | `USE_EXACT_ALARM` | sim | **não**: `SCHEDULE_EXACT_ALARM` (o shell libera; sem ela o alarme toca com folga) |
 | Atualização | GitHub (Atualizador.kt) | a própria Play |

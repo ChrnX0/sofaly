@@ -33,7 +33,7 @@ class SessaoJuntoActivity : Activity() {
                 // Canal: abre a TV ao vivo; ela procura o canal pelo nome (o id muda de lista para lista).
                 if (canal) try {
                     startActivity(Intent(this@SessaoJuntoActivity, PlayerActivity::class.java))
-                } catch (_: Exception) {}
+                } catch (_: Exception) {} // leitura opcional do convite; sem ele a tela abre vazia e pede de novo
                 finish()
             }
         }

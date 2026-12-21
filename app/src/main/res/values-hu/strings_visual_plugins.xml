@@ -17,7 +17,7 @@
     <string name="wp_sem_cert">Nem sikerült beolvasni ennek a pluginnek az aláírását.</string>
     <string name="wp_nenhum_fundo">Még nincs háttérplugin. Lent láthatja, hol talál egyet.</string>
     <string name="wp_nenhum_icone">Még nincs ikoncsomag. Lent láthatja, hol talál egyet.</string>
-    <string name="wp_icones_det">Fagyasztva marad: a launcher másolatot őriz a használt ikonokról.</string>
+    <string name="wp_icones_det">Fagyasztva marad: a Sofaly másolatot őriz a használt ikonokról.</string>
     <string name="wp_usar_icones">Használat</string>
     <string name="wp_instalado">Telepítve</string>
     <string name="wp_instalar">Telepítés</string>

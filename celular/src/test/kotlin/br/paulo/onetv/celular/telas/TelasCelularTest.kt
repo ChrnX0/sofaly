@@ -16,6 +16,7 @@ import br.paulo.onetv.celular.ControleActivity
 import br.paulo.onetv.celular.EnviarActivity
 import br.paulo.onetv.celular.Pareamento
 import br.paulo.onetv.celular.Tvs
+import br.paulo.onetv.celular.TransmitirActivity
 import br.paulo.onetv.celular.TvsActivity
 import java.io.File
 import java.util.concurrent.TimeUnit
@@ -32,7 +33,7 @@ import org.robolectric.shadows.ShadowLooper
 
 /**
  * Teste de telas do celular (02/12/2026, varredura de design: o app do celular nunca tinha sido desenhado no CI).
- * Desenha as telas nativas (lista de TVs vazia e cheia, controle nos 2 modos, apps, enviar arquivo) num celular de 411x891 dp, claro e escuro, em pt e en, salva
+ * Desenha as telas nativas (lista de TVs vazia e cheia, controle nos 2 modos, apps, transmitir para outra TV, enviar arquivo) num celular de 411x891 dp, claro e escuro, em pt e en, salva
  * as fotos em celular/build/telas/ e REPROVA o que foge do padrão de acessibilidade:
  *  - CONTRASTE (WCAG 2.1 AA): letra contra o fundo de verdade atrás dela (segunda foto com as letras transparentes);
  *    letra grande (24 sp, ou 18,7 sp em negrito) pede 3:1, o resto 4,5:1;
@@ -58,6 +59,27 @@ class TelasCelularTest {
     @Config(qualifiers = "pt-w411dp-h891dp-port-night-xxhdpi") @Test fun ptLetraGrande() {
         RuntimeEnvironment.setFontScale(1.3f); conferir("pt-letra-grande")
     }
+    // Letra grande também nas línguas de palavra longa e da direita para a esquerda (Sofy, 09/12/2026): o português sozinho não pega "Fernbedienung".
+    @Config(qualifiers = "de-w411dp-h891dp-port-night-xxhdpi") @Test fun deLetraGrande() {
+        RuntimeEnvironment.setFontScale(1.3f); conferir("de-letra-grande")
+    }
+    @Config(qualifiers = "ar-w411dp-h891dp-port-night-xxhdpi") @Test fun arLetraGrande() {
+        RuntimeEnvironment.setFontScale(1.3f); conferir("ar-letra-grande")
+    }
+    @Config(qualifiers = "en-w411dp-h891dp-port-night-xxhdpi") @Test fun enLetraGrande() {
+        RuntimeEnvironment.setFontScale(1.3f); conferir("en-letra-grande")
+    }
+
+    // Celular pequeno (320x568 dp) com a letra do sistema no máximo do Android (caça 09/12/2026, fontScale 1.3 a 2.0).
+    @Config(qualifiers = "pt-w320dp-h568dp-port-night-xhdpi") @Test fun ptPequenoLetra13() {
+        RuntimeEnvironment.setFontScale(1.3f); conferir("pt-pequeno-13")
+    }
+    @Config(qualifiers = "pt-w320dp-h568dp-port-night-xhdpi") @Test fun ptPequenoLetra20() {
+        RuntimeEnvironment.setFontScale(2.0f); conferir("pt-pequeno-20")
+    }
+    @Config(qualifiers = "en-w360dp-h640dp-port-night-xxhdpi") @Test fun enMedioLetra15() {
+        RuntimeEnvironment.setFontScale(1.5f); conferir("en-medio-15")
+    }
 
     private val tv = Pareamento.Tv("Sala de estar", "127.0.0.1", fp = "AA:BB", id = "tv-teste")
 
@@ -77,6 +99,7 @@ class TelasCelularTest {
             "tvs" to Intent(app, TvsActivity::class.java),
             "controle" to Intent(app, ControleActivity::class.java).putExtra("chave", chave),
             "apps" to Intent(app, AppsActivity::class.java).putExtra("chave", chave),
+            "transmitir" to Intent(app, TransmitirActivity::class.java).putExtra(TransmitirActivity.EXTRA_CHAVE, chave),
             "enviar" to Intent(app, EnviarActivity::class.java).putExtra(EnviarActivity.EXTRA_CHAVE, chave)
                 .putParcelableArrayListExtra(EnviarActivity.EXTRA_ARQUIVOS, arrayListOf(Uri.fromFile(arq))),
         )
@@ -87,7 +110,7 @@ class TelasCelularTest {
         app.getSharedPreferences("controle", Context.MODE_PRIVATE).edit().clear().commit()
         File(saida, "celular-$nome.md").writeText(md.toString())
         assertTrue("Telas do celular fora do padrão (contraste WCAG AA, letra < 12 sp, texto cortado, alvo < 48 dp, sem nome " +
-            "para o TalkBack):\n" + achados.joinToString("\n"), achados.isEmpty())
+            "para o TalkBack, nome só símbolo ou repetido):\n" + achados.joinToString("\n"), achados.isEmpty())
     }
 
     private fun abrirEMedir(tela: String, intent: Intent, nome: String, md: StringBuilder, achados: MutableList<String>) {
@@ -122,7 +145,10 @@ class TelasCelularTest {
             val vis = Rect()
             val aparece = v.width > 0 && v.height > 0 && v.getGlobalVisibleRect(vis)
             if (aparece && v is TextView && v.text.isNotBlank()) areaDoTexto(v)?.let { textos += v to it }
-            if (aparece && v.isClickable && v.hasOnClickListeners()) tocaveis += v to vis
+            // Abaixo da dobra de uma tela que rola, o botão alcança-se rolando: vale o tamanho dele, não só o pedaço visível.
+            var rola = false; var p = v.parent
+            while (p is View) { if (p is android.widget.ScrollView) rola = true; p = p.parent }
+            if (aparece && v.isClickable && v.hasOnClickListeners()) tocaveis += v to (if (rola) Rect(0, 0, v.width, v.height) else vis)
             if (v is ViewGroup) for (i in 0 until v.childCount) andar(v.getChildAt(i))
         }
         andar(raiz)
@@ -152,6 +178,17 @@ class TelasCelularTest {
             val w = (r.width() / dp).roundToInt(); val h = (r.height() / dp).roundToInt()
             if (w < 48 || h < 48) achados += "ALVO PEQUENO ${rot(nome.ifBlank { v.javaClass.simpleName })} com ${w}x${h} dp (mínimo 48x48)"
             if (nome.isBlank()) achados += "SEM NOME PARA O TALKBACK ${v.javaClass.simpleName} em ${w}x${h} dp"
+            // O leitor só diz "botão" para quem se anuncia como botão; sem isso ele fala o texto e a pessoa não sabe que toca.
+            val papel = v.createAccessibilityNodeInfo().className?.toString()
+            if (papel != android.widget.Button::class.java.name) achados += "SEM PAPEL DE BOTÃO ${rot(nome)} (${papel ?: "sem classe"})"
+        }
+        // Nome que o leitor de tela fala: só símbolo ("⏯", "▲") vira "triângulo preto" ou nada; e dois controles com o mesmo
+        // nome na mesma tela não dizem qual é qual (Sofy, 09/12/2026).
+        val falados = tocaveis.map { (v, _) -> v to nomeFalado(v).trim() }.filter { it.second.isNotEmpty() }
+        for ((v, nome) in falados) if (nome.none { it.isLetterOrDigit() })
+            achados += "NOME SÓ SÍMBOLO ${rot(nome)} em ${v.javaClass.simpleName}: o leitor de tela não fala nada útil"
+        falados.groupBy { it.second }.filter { it.value.size > 1 }.forEach { (nome, lista) ->
+            achados += "NOME REPETIDO ${rot(nome)} em ${lista.size} controles da mesma tela"
         }
         f.recycle(); fundo.recycle()
         return achados

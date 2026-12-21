@@ -506,6 +506,7 @@ class AlarmeTocandoActivity : Activity() {
         setPaddingRelative(dp(18), dp(16), dp(18), dp(16))
         isFocusable = true
         isClickable = true
+        Estilo.comoBotao(this)
         val normal = Estilo.fundo(context, Estilo.SUPERFICIE_ALTA, Estilo.RAIO)
         val focado = Estilo.fundo(context, Estilo.FOCO, Estilo.RAIO)
         background = normal
@@ -524,5 +525,4 @@ class AlarmeTocandoActivity : Activity() {
         setTextColor(cor)
     }
 
-    private fun dp(v: Int) = (v * resources.displayMetrics.density + 0.5f).toInt()
 }

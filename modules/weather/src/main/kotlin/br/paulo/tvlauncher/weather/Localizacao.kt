@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.weather
 
+import br.paulo.tvlauncher.ClockAge
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
@@ -8,6 +9,7 @@ import android.location.LocationManager
 import android.util.Log
 import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.Prefs
+import br.paulo.tvlauncher.optText
 import org.json.JSONObject
 
 /**
@@ -57,7 +59,7 @@ object Localizacao {
         // "fused" junta todas as fontes; "network" é a do Wi-Fi; "passive" é a última que qualquer app recebeu.
         val melhor: Location = listOf("fused", LocationManager.NETWORK_PROVIDER, LocationManager.PASSIVE_PROVIDER)
             .mapNotNull { provedor -> try { lm.getLastKnownLocation(provedor) } catch (e: Exception) { null } }
-            .filter { it.accuracy in 0f..2000f && System.currentTimeMillis() - it.time < semana }
+            .filter { it.accuracy in 0f..2000f && ClockAge.of(it.time) < semana }
             .minByOrNull { it.accuracy } ?: return null
         return Ponto(melhor.latitude, melhor.longitude, "Wi-Fi do Android, ±${melhor.accuracy.toInt()} m")
     }
@@ -76,7 +78,7 @@ object Localizacao {
         return try {
             val j = JSONObject(httpGet("https://ipwho.is/") ?: return null)
             if (!j.optBoolean("success")) return null
-            Ponto(j.getDouble("latitude"), j.getDouble("longitude"), "IP (${j.optString("city")})").also { guardadoIp = it }
+            Ponto(j.getDouble("latitude"), j.getDouble("longitude"), "IP (${j.optText("city")})").also { guardadoIp = it }
         } catch (e: Exception) {
             null
         }

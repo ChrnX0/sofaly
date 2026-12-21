@@ -20,6 +20,7 @@ import br.paulo.tvlauncher.family.AgendaPerfisTv
 import br.paulo.tvlauncher.backup.BackupNoturno
 import br.paulo.tvlauncher.observer.CompatibilidadeTv
 import br.paulo.tvlauncher.family.ModoHospede
+import br.paulo.tvlauncher.home.preencherContinuar
 
 /**
  * Classe do app (05/11/2026). Roda uma vez em cada processo do launcher, antes de qualquer tela ou receiver.
@@ -37,6 +38,9 @@ class LauncherApp : Application() {
         /** O app, para as frases traduzidas de quem não tem Context (Textos.kt). Vale desde o onCreate do processo. */
         lateinit var instancia: LauncherApp
             private set
+
+        /** Teto da espera pelo 1º quadro da HOME para ligar o que não desenha a tela (ligarDepoisDaHome). */
+        const val ADIAR_MS = 3_000L
     }
 
     /**
@@ -67,13 +71,31 @@ class LauncherApp : Application() {
     override fun attachBaseContext(base: android.content.Context) {
         super.attachBaseContext(base)
         DebugStrictMode.install()
+        br.paulo.tvlauncher.observer.StartupTrace.marcar("app_attach")
+        // Cortina do boot (BootCurtain): o mais cedo possível, antes dos ContentProviders e do onCreate (v491728: postada
+        // no pedido cedo, chegou 0,7 s depois de o Google desenhar). Só no processo principal aberto no boot; o resto
+        // (permissão, 1ª vez no boot, janela) roda na thread dela.
+        try {
+            if (android.os.Build.VERSION.SDK_INT >= 28 && getProcessName() == base.packageName && bootNovo(base))
+                br.paulo.tvlauncher.home.BootCurtain.show(base)
+        } catch (e: Exception) { android.util.Log.w("TvLauncher.Cortina", "cortina do boot: $e") }
     }
 
+    /** Processo aberto no boot? Relógio dentro da janela do boot e BOOT_COUNT lido (uma leitura do Settings, ~1 ms). */
+    private fun bootNovo(c: android.content.Context = this): Boolean =
+        android.os.SystemClock.elapsedRealtime() < br.paulo.tvlauncher.home.HomeDesvio.JANELA_BOOT_MS &&
+            try { android.provider.Settings.Global.getInt(c.contentResolver, android.provider.Settings.Global.BOOT_COUNT, -1) >= 0 }
+            catch (_: Exception) { false }
+
     override fun onCreate() {
+        android.util.Log.i("TvLauncher.Player", "abertura: app_onCreate +${android.os.SystemClock.elapsedRealtime() - android.os.Process.getStartElapsedRealtime()} ms do processo")
         br.paulo.tvlauncher.observer.StartupTrace.marcar("app_onCreate")   // abertura a frio em etapas (EXTRAS abertura)
         super.onCreate()
+        // Abertura a frio (ColdOpenDefer): o trabalho de fundo que não desenha espera o 1º quadro da HOME. Lido antes de tudo.
+        br.paulo.tvlauncher.observer.ColdOpenDefer.ler(this)
         instancia = this
         AppContext.app = this   // txt/txtN e os módulos de área (refatoração G)
+        PlayPolicy.reserve = BuildConfig.PLAY_RESERVA   // versão reserva da Play: sem as listas do usuário (só com -PplayReserva)
         // Módulos de área: a assinatura do relay (cota do dia por TV) usa a chave da TV, que mora no app.
         RelaySign.headers = { m, p, b -> br.paulo.tvlauncher.relay.RelayTv.assinatura(m, p, b) }
         // Módulos de área: o aviso na tela (TvNotice, no :core) é desenhado pelo AvisoTv, que mora no app.
@@ -82,6 +104,9 @@ class LauncherApp : Application() {
         TimeText.patternSource = { br.paulo.tvlauncher.settings.ClockStyle.shortPattern(this) }
         // Módulos de área: shell, acessibilidade e Device Owner (ganchos do :core) moram no app.
         CoreHooks.connect()
+        // Delegação de escopos do Device Owner (DelegacaoDono): desinstalou o app delegado, a delegação sai; varre ao abrir.
+        br.paulo.tvlauncher.privilege.DelegacaoDono.vigiarRemocoes(this)
+        depoisDaHome { Fundo.rodar("delegacao-varrer") { br.paulo.tvlauncher.privilege.DelegacaoDono.varrer(this) } }
         // Módulo :weather: a fonte pelo plano mora no app.
         br.paulo.tvlauncher.weather.WeatherHost.kind = { c -> br.paulo.tvlauncher.weather.DataSources.weather(c) }
         // Módulo :media: fichas pelo TMDB conforme contrato, plano e chave (DataSources, no app).
@@ -99,7 +124,24 @@ class LauncherApp : Application() {
         if (android.os.Build.VERSION.SDK_INT >= 28 && getProcessName().endsWith(":migration")) return
         br.paulo.tvlauncher.observer.StartupTrace.marcar("app_ganchos")
         // Abertura a frio: o que a fila principal faz até o 1º quadro da HOME (só o processo principal desenha a HOME).
-        if (android.os.Build.VERSION.SDK_INT < 28 || getProcessName() == packageName) br.paulo.tvlauncher.observer.StartupTrace.vigiarFila()
+        if (android.os.Build.VERSION.SDK_INT < 28 || getProcessName() == packageName) {
+            // Abertura a frio (RenderWarmUp): a RenderThread prepara a GPU já, em vez de só quando a HOME ganha a janela.
+            br.paulo.tvlauncher.observer.RenderWarmUp.start()
+            br.paulo.tvlauncher.observer.StartupTrace.vigiarFila()
+            // Só para medir (EXTRAS abertura_amostrar): fotos da pilha da thread principal até o 1º quadro da HOME.
+            br.paulo.tvlauncher.observer.StartupTrace.amostrar(this)
+            // Boot: a nossa HOME já, sem esperar o serviço de teclas ligar (~2 s depois daqui). Fora da fila principal: o
+            // pedido leva 0,4-0,9 s no boot. Os ganchos (TvOwner) já estão ligados aqui. A tarefa só nasce num processo
+            // aberto no boot (relógio dentro da janela e BOOT_COUNT legível): no caso comum (reinício do launcher) e nos
+            // testes Robolectric (sem BOOT_COUNT) ela nem existe. Criada em todo onCreate, a suíte JVM ficou vermelha
+            // (5 testes que esperam trabalho de fundo venceram o prazo, 08/12).
+            if (bootNovo()) br.paulo.tvlauncher.Fundo.rodar("home-cedo") {
+                br.paulo.tvlauncher.home.Home.pedirCedoNoBoot(this) { br.paulo.tvlauncher.home.BootCurtain.cancel() }
+            }
+            // Boot: o serviço de teclas lê o marcador da devolução antes de pedir a HOME (Home.conferirFrente). Abrir a prefs
+            // aqui começa a leitura do disco numa thread do sistema enquanto o resto do onCreate roda (não espera nada).
+            getSharedPreferences(br.paulo.tvlauncher.home.HomeHandoverRules.PREFS, MODE_PRIVATE)
+        }
         RegistroErros.instalar(this)
         br.paulo.tvlauncher.home.BottomBar.migrarParaBarraUnica(this)   // HOME só barra única (01/12/2026)
         br.paulo.tvlauncher.home.CardMenu.migrateLegacyBootApp(this)   // "Abrir ao ligar" do card vira "Ao ligar a TV" (03/12/2026)
@@ -130,53 +172,61 @@ class LauncherApp : Application() {
                 CrossProcessPrefs.refresh()   // no :player, antes de ler qualquer ajuste: busca de novo no dono (CrossProcessPrefs.kt)
                 TamanhoTexto.aplicar(a)
                 AltoContraste.aplicar(a)   // elevação 16.3
+                br.paulo.tvlauncher.home.LayoutHome.aplicarCorIcones(a)   // "Cor única" dos ícones (Aparência > Início)
                 br.paulo.tvlauncher.settings.CardStyle.aplicar(a)   // cor de destaque e cantos (Ajuste fino)
                 br.paulo.tvlauncher.settings.FocusStyle.ler(a)   // forma do foco: as cores "no foco" do Estilo dependem dela
             }
             override fun onActivityCreated(a: android.app.Activity, salvo: android.os.Bundle?) {
                 if (salvo == null) UsoLocal.contarTela(a)   // ideia 67
                 br.paulo.tvlauncher.settings.FontChoice.aplicarNaTela(a)   // fonte escolhida também nos textos que só herdam a do tema
+                ScreenLanguage.aoCriar(a)   // idioma em que a tela foi montada (ScreenLanguage.kt)
+                if (a !is MainActivity) br.paulo.tvlauncher.input.FocusMemory.restore(a, salvo)   // volta ao mesmo ponto (FocusMemory.kt)
             }
             override fun onActivityResumed(a: android.app.Activity) {
+                ScreenLanguage.aoVoltar(a)   // a TV mudou de idioma com esta tela aberta: refaz (ScreenLanguage.kt)
+                if (a is MainActivity) br.paulo.tvlauncher.home.Home.nossaHomeRetomada = true   // Home.anotarAntesDeInstalar
                 VozFoco.aoRetomar(a)   // ideia 48 (VozFoco.kt)
                 // ideia 44 (SugestoesTv.kt): no máximo 1 vez por dia; aceita a troca de perfil, a HOME se refaz.
                 if (a is MainActivity) SugestoesTv.aoRetomarHome(a) { a.atualizarFotoPerfil(); a.reorganizar(); a.preencherContinuar() }
             }
-            override fun onActivityPaused(a: android.app.Activity) {}
+            override fun onActivityPaused(a: android.app.Activity) {
+                if (a is MainActivity) br.paulo.tvlauncher.home.Home.nossaHomeRetomada = false
+            }
             override fun onActivityStopped(a: android.app.Activity) { if (telasAbertas > 0) telasAbertas-- }
-            override fun onActivitySaveInstanceState(a: android.app.Activity, s: android.os.Bundle) {}
-            override fun onActivityDestroyed(a: android.app.Activity) = LeakWatch.aoDestruir(a)   // adb: EXTRAS --es o vazamentos
+            override fun onActivitySaveInstanceState(a: android.app.Activity, s: android.os.Bundle) {
+                if (a !is MainActivity) br.paulo.tvlauncher.input.FocusMemory.save(a, s)   // foco e texto digitado
+            }
+            override fun onActivityDestroyed(a: android.app.Activity) {
+                LeakWatch.aoDestruir(a)   // adb: EXTRAS --es o vazamentos
+            }
         })
+        br.paulo.tvlauncher.observer.StartupTrace.marcar("app_telas")   // boot da Sala: app_vigias -> app_pronto levou 1,2 s; estas marcas dizem onde (08/12/2026)
         // A IA na nuvem saiu em 05/11/2026: apaga a chave cifrada que ela tenha deixado (fora da thread da tela).
-        Fundo.rodar("limpa-ia") { PedidoIa.apagarRestosDaNuvem(this) }
-        // Celular como parceiro (24/11/2026): a Sofy percebe a troca de saída de som e passa a usar o atraso medido nela.
-        // Só no processo principal: no :player o mesmo aviso sairia em dobro.
+        depoisDaHome { Fundo.rodar("limpa-ia") { PedidoIa.apagarRestosDaNuvem(this) } }
+        // Boot da Sala (08/12/2026): enquanto este onCreate roda, o serviço de teclas não conecta e a HOME do Google fica
+        // na tela. O que não é da primeira tela sobe depois do 1º quadro da HOME (teto ADIAR_MS, AfterFirstFrame).
         if (android.os.Build.VERSION.SDK_INT < 28 || getProcessName() == packageName)
-            runCatching { br.paulo.tvlauncher.companion.AudioSyncTv.watch(this) }
-        // Fone caiu = o que tocava pausa (HeadphonesRules, ideia do cleanyourtv, 01/12/2026). Só no processo principal.
-        if (android.os.Build.VERSION.SDK_INT < 28 || getProcessName() == packageName)
-            runCatching { br.paulo.tvlauncher.network.HeadphonesGuard.start(this) }
-        // Vigia do controle Bluetooth travado, em modo sombra: só registra (RemoteWatchRules). Só no processo principal.
-        if (android.os.Build.VERSION.SDK_INT < 28 || getProcessName() == packageName)
-            runCatching { br.paulo.tvlauncher.observer.RemoteWatch.start(this) { br.paulo.tvlauncher.privilege.SaudeAcesso.shellEsperado(it) } }
+            br.paulo.tvlauncher.observer.AfterFirstFrame.run(ADIAR_MS) { ligarDepoisDaHome() }
+        br.paulo.tvlauncher.observer.StartupTrace.marcar("app_som_controle")
         // Backup noturno: reagenda a cada processo novo (uma atualização do app apaga os alarmes dele). Só no processo
         // principal (o player roda em ":player") e fora da thread da tela (lê preferências do disco).
         if (android.os.Build.VERSION.SDK_INT < 28 || getProcessName() == packageName) {
-            Fundo.rodar("backup-noturno") { runCatching { BackupNoturno.agendar(this) } }
-            // Versão nova ainda sem AOT: compila quando a tela apagar (CompilarAot.kt). Só registra um receiver.
-            CompilarAot.iniciar(this)
-            CobrancaPlay.atualizar(this)   // build da Play: confere com a loja o plano comprado (no-op no APK do site)
-            ObserverTv.start(this)   // Observador (ObserverCore.kt): só neste processo os sensores publicam
-            CompatibilidadeTv.vigiar(this)   // mede o "acordar" do relatório de compatibilidade (CompatibilidadeTv.kt)
+            depoisDaHome { Fundo.rodar("backup-noturno") { runCatching { BackupNoturno.agendar(this) } } }
+            // Observador (ObserverCore.kt): só neste processo os sensores publicam. Fica antes da HOME: o FrameSpinWatch
+            // dele precisa ver a 1ª tela retomada.
+            ObserverTv.start(this)
+            br.paulo.tvlauncher.observer.StartupTrace.marcar("app_observador")
             // Ideias de 12/11/2026: lembretes reagendados (atualizar o app apaga os alarmes), aviso no celular de versão
             // nova e de erro novo, e a guarda de desempenho (anota a versão para comparar os quadros com a anterior).
-            Fundo.rodar("ideias-12-11") { runCatching { IdeiasInicio.aoIniciar(this) } }
+            depoisDaHome { Fundo.rodar("ideias-12-11") { runCatching { IdeiasInicio.aoIniciar(this) } } }
             // Modo hóspede (degrau 2): atualizar o app apaga os alarmes; reagenda a hora da saída.
-            Fundo.rodar("vitais") { runCatching { VitaisTv.aoIniciar(this) } }   // degrau 2: quedas e travadas por dia
-            Fundo.rodar("hospede") { runCatching { ModoHospede.agendar(this) }; runCatching { AgendaPerfisTv.agendar(this) } }
+            depoisDaHome {
+                Fundo.rodar("vitais") { runCatching { VitaisTv.aoIniciar(this) } }   // degrau 2: quedas e travadas por dia
+                Fundo.rodar("hospede") { runCatching { ModoHospede.agendar(this) }; runCatching { AgendaPerfisTv.agendar(this) } }
+            }
             // Pausa de 5 min do AdGuard DNS: boot, atualização ou parada forçada apagam o alarme que devolve o bloqueio.
             // Vencida volta a bloquear já (ou assim que houver rede); senão reagenda (AdGuardTv.conferirPausa).
-            Fundo.rodar("adguard-pausa") { runCatching { br.paulo.tvlauncher.network.AdGuardTv.conferirPausa(this) } }
+            depoisDaHome { Fundo.rodar("adguard-pausa") { runCatching { br.paulo.tvlauncher.network.AdGuardTv.conferirPausa(this) } } }
             // Pen drive (ExternalStore, Paulo 29/11/2026): 2 min depois de abrir, pede as pastas uma vez. Com pen drive,
             // isso apaga o catálogo velho do interno e MOVE as fotos do descanso, sem esperar alguém abrir o player,
             // o protetor ou o painel. Sem isso, a Sala ficou com 7,4 MB de fotos e 6,9 MB de catálogo no interno depois
@@ -189,6 +239,37 @@ class LauncherApp : Application() {
                 }
             }, 120_000L)
         }
+        android.util.Log.i("TvLauncher.Player", "abertura: app_pronto +${android.os.SystemClock.elapsedRealtime() - android.os.Process.getStartElapsedRealtime()} ms do processo")
         br.paulo.tvlauncher.observer.StartupTrace.marcar("app_pronto")
+    }
+
+    /**
+     * Abertura a frio (ColdOpenDefer, 11/12/2026): só no processo principal (o único que desenha a HOME) o [bloco] espera o
+     * 1º quadro dela; nos outros (:player etc.) roda na hora, como antes. O bloco só põe tarefas na fila do Fundo: as
+     * threads delas disputavam a CPU com a abertura neste aparelho.
+     */
+    private fun depoisDaHome(bloco: () -> Unit) {
+        if (android.os.Build.VERSION.SDK_INT < 28 || getProcessName() == packageName)
+            br.paulo.tvlauncher.observer.ColdOpenDefer.later(ADIAR_MS, bloco)
+        else bloco()
+    }
+
+    /** O que o processo principal liga depois do 1º quadro da HOME (ou do teto [ADIAR_MS]): nada disso desenha a tela. */
+    private fun ligarDepoisDaHome() {
+        // Celular como parceiro (24/11/2026): a Sofy percebe a troca de saída de som e passa a usar o atraso medido nela.
+        runCatching { br.paulo.tvlauncher.companion.AudioSyncTv.watch(this) }
+        // Fone caiu = o que tocava pausa (HeadphonesRules, ideia do cleanyourtv, 01/12/2026).
+        runCatching { br.paulo.tvlauncher.network.HeadphonesGuard.start(this) }
+        // Vigia do controle Bluetooth travado, em modo sombra: só registra (RemoteWatchRules).
+        runCatching { br.paulo.tvlauncher.observer.RemoteWatch.start(this) { br.paulo.tvlauncher.privilege.SaudeAcesso.shellEsperado(it) } }
+        // Versão nova ainda sem AOT: compila quando a tela apagar (CompilarAot.kt). Só registra um receiver.
+        runCatching { CompilarAot.iniciar(this) }
+        runCatching { CobrancaPlay.atualizar(this) }   // build da Play: confere com a loja o plano comprado (no-op no APK do site)
+        runCatching { CompatibilidadeTv.vigiar(this) }   // mede o "acordar" do relatório de compatibilidade (CompatibilidadeTv.kt)
+        // As outras telas não esperam a 1ª leitura das preferências do disco (PrefsWarmup.kt).
+        PrefsWarmup.aquecerNoFundo(this)
+        // Nem a pergunta "tem entrada HDMI?" das Configurações (binder ao system_server, EntradasTv.kt).
+        Fundo.rodar("entradas-aquecer") { EntradasTv.aquecer(this) }
+        br.paulo.tvlauncher.observer.StartupTrace.marcar("app_depois_da_home")
     }
 }

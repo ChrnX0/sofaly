@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vlt_titulo">Cassaforte nel cloud</string>
+    <string name="vlt_explica">Una copia cifrata delle impostazioni di questa TV, conservata per 90 giorni. Disattivata di default. Dalla TV esce solo il file già cifrato; la password mai.</string>
+    <string name="vlt_ligado">attiva</string>
+    <string name="vlt_desligado">disattiva</string>
+    <string name="vlt_enviar">Invia una copia ora</string>
+    <string name="vlt_restaurar">Ripristina dal cloud</string>
+    <string name="vlt_apagar">Elimina la copia nel cloud</string>
+    <string name="vlt_copia">Copia nel cloud</string>
+    <string name="vlt_copia_nenhuma">nessuna</string>
+    <string name="vlt_copia_tem">%1$d KB · %2$s</string>
+    <string name="vlt_ligue_antes">Attiva prima la cassaforte nel cloud.</string>
+    <string name="vlt_enviado">Copia inviata al cloud.</string>
+    <string name="vlt_vazio">Non c\'è nessuna copia nel cloud.</string>
+    <string name="vlt_apagar_pergunta">Eliminare la copia salvata nel cloud? Questa TV non cambia.</string>
+    <string name="vlt_apagado">Copia nel cloud eliminata.</string>
+    <string name="vlt_apagar_ok">Elimina</string>
+    <string name="vlt_erro_grande">Il backup supera 1 MB, il limite del cloud.</string>
+    <string name="vlt_erro_limite">Limite giornaliero raggiunto. Riprova domani.</string>
+    <string name="vlt_erro_indisp">La cassaforte nel cloud non è disponibile ora.</string>
+    <string name="vlt_erro_rede">Nessuna connessione al server di Sofaly.</string>
+    <string name="vlt_erro_recusado">Il server ha rifiutato la richiesta.</string>
+</resources>

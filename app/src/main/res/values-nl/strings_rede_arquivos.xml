@@ -12,5 +12,5 @@
     <string name="rede_erro_nfs_porta">De NFS-server weigerde de tv. Sta op de NAS verbindingen vanaf niet-geprivilegieerde poorten toe (Linux: de optie \"insecure\" in /etc/exports).</string>
     <string name="rede_erro_nfs_ip">De NFS-server liet deze tv niet toe. Voeg op de NAS het IP van de tv (of je thuisnetwerk) toe aan de NFS-regel van deze map.</string>
     <string name="rede_erro_chave_mudou">De sleutel van deze server is veranderd sinds hij werd toegevoegd. Als je de server opnieuw hebt geïnstalleerd, verwijder hem hier en voeg hem opnieuw toe; zo niet, dan doet iemand zich misschien voor als de server.</string>
-    <string name="rede_erro_usb_acesso">De tv gaf de launcher geen toegang tot de usb-stick. Probeer het zo meteen opnieuw.</string>
+    <string name="rede_erro_usb_acesso">De tv gaf Sofaly geen toegang tot de usb-stick. Probeer het zo meteen opnieuw.</string>
 </resources>

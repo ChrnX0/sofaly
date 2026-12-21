@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vod_vazio_servidor_fora">リストのサーバーが応答しないため、まだ表示できるものがありません。アドレスを変更するか、しばらくしてからもう一度お試しください。</string>
+</resources>

@@ -17,7 +17,7 @@
     <string name="wp_sem_cert">इस प्लगइन का हस्ताक्षर नहीं पढ़ा जा सका।</string>
     <string name="wp_nenhum_fundo">अभी कोई बैकग्राउंड प्लगइन नहीं। नीचे देखें कहाँ मिलेगा।</string>
     <string name="wp_nenhum_icone">अभी कोई आइकन पैक नहीं। नीचे देखें कहाँ मिलेगा।</string>
-    <string name="wp_icones_det">फ़्रीज़ रहता है: लॉन्चर इस्तेमाल होने वाले आइकन की कॉपी रखता है।</string>
+    <string name="wp_icones_det">फ़्रीज़ रहता है: Sofaly इस्तेमाल होने वाले आइकन की कॉपी रखता है।</string>
     <string name="wp_usar_icones">इस्तेमाल करें</string>
     <string name="wp_instalado">इंस्टॉल है</string>
     <string name="wp_instalar">इंस्टॉल करें</string>

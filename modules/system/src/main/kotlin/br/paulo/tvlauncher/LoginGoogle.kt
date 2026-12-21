@@ -92,7 +92,7 @@ object LoginGoogle {
 
     /** Até [max] inícios por [janelaMs]; registra este se couber. Pura (com a fila de fora) para o teste JVM. */
     fun cabeNoRitmo(fila: ArrayDeque<Long>, agora: Long, max: Int = 6, janelaMs: Long = 60_000): Boolean {
-        while (fila.isNotEmpty() && agora - fila.first() >= janelaMs) fila.removeFirst()
+        while (fila.isNotEmpty() && ClockAge.of(fila.first(), agora) >= janelaMs) fila.removeFirst()
         if (fila.size >= max) return false
         fila.addLast(agora)
         return true

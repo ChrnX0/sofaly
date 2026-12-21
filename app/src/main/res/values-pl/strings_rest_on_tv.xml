@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvr_simples">Aplikacje Łatwego ekranu</string>
+    <string name="tvr_simples_sub">Do 6 dużych kafelków. Bez wyboru trafiają najczęściej używane.</string>
+    <string name="tvr_cartao">kafelek %1$d</string>
+    <string name="tvr_roteador">Telefony widziane przez router UniFi</string>
+    <string name="tvr_ha">Osoby w Home Assistant</string>
+    <string name="tvr_presenca">Telefony, które oznaczają, że ktoś jest w domu</string>
+    <string name="tvr_sem_resposta">%1$s nie odpowiada lub nie ma w nim nikogo. Sprawdź w Ustawieniach.</string>
+    <string name="tvr_pc_roteador">Wybierz z listy routera</string>
+    <string name="tvr_loja">Wybrany sklep</string>
+    <string name="tvr_somar">Dodaj repozytorium</string>
+    <string name="tvr_somar_dica">właściciel/nazwa lub link GitHub</string>
+    <string name="tvr_somar_det">Dowolny projekt, który publikuje aplikację w GitHub Releases. Telewizor wybiera odpowiedni plik dla siebie.</string>
+    <string name="tvr_mac">MAC komputera (AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip">IP komputera (opcjonalnie, do Graj na komputerze)</string>
+    <string name="tvr_mac_invalido">Nieprawidłowy MAC (np. AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip_invalido">Nieprawidłowy IP (np. 192.168.1.10)</string>
+    <string name="tvr_ips">IP telefonów</string>
+    <string name="tvr_acordar">Obudź komputer</string>
+    <string name="tvr_tirar">Usuń</string>
+    <string name="tvr_loja_sobre">Aplikacje open source, pobierane z oficjalnego GitHuba każdego projektu. Przy 1. instalacji telewizor zapamiętuje, kto ją podpisał; potem akceptuje tylko ten sam podpis.</string>
+</resources>

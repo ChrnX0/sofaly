@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.player
 
 import br.paulo.tvlauncher.PlayPolicy
+import br.paulo.tvlauncher.optText
 import org.json.JSONObject
 
 /**
@@ -102,13 +103,13 @@ object RecommendedAddons {
         val out = ArrayList<Entry>()
         for (i in 0 until a.length()) {
             val o = a.optJSONObject(i) ?: continue
-            val id = o.optString("id").trim(); val url = o.optString("url").trim()
-            val kind = o.optString("kind").trim().ifEmpty { "catalog" }
+            val id = o.optText("id").trim(); val url = o.optText("url").trim()
+            val kind = o.optText("kind").trim().ifEmpty { "catalog" }
             if (id.isEmpty() || id.length > 100 || out.any { it.id == id }) continue
-            if (!url.startsWith("https://") || !url.endsWith("/manifest.json") || url.length > 500) continue
+            if (!url.startsWith("https://") || !url.endsWith("/manifest.json") || url.length > 500 || url.any { it.isWhitespace() || it.isISOControl() }) continue
             if (url.contains("torrent", ignoreCase = true) || id.contains("torrent", ignoreCase = true)) continue
             if (kind !in setOf("catalog", "subtitles", "stream")) continue
-            val group = o.optString("group").trim().takeIf { it in GROUPS } ?: groupOfKind(kind)
+            val group = o.optText("group").trim().takeIf { it in GROUPS } ?: groupOfKind(kind)
             out += Entry(id, url, kind, group)
             if (out.size >= MAX) break
         }
@@ -117,12 +118,13 @@ object RecommendedAddons {
 
     /**
      * O que mostrar: a lista menos o que já está instalado (pelo id do manifesto ou pelo mesmo endereço). Na versão da
-     * Play ([play]) somem os de [Entry.kind] "stream": lá o recurso `stream` não existe (PlayPolicy.Power.ADDON_STREAMS)
-     * e o Paulo decidiu em 19/11/2026 que os canais (Pluto TV via Live Channels) ficam só fora da Play.
+     * Play ([play]) somem os de [Entry.kind] "stream": o recurso `stream` existe lá (PlayPolicy.Power.ADDON_STREAMS), mas
+     * só para o que a pessoa instala por conta própria; o Sofaly não sugere add-on que toca vídeo (o Paulo decidiu em
+     * 19/11/2026 que os canais, Pluto TV via Live Channels, ficam só fora da Play; Play completa, 08/12/2026: player vazio).
      */
     fun toShow(list: List<Entry>, installedIds: Set<String>, installedBases: Set<String>, play: Boolean = false): List<Entry> =
         list.filter { e ->
             e.id !in installedIds && AddonsProtocolo.base(e.url) !in installedBases &&
-                (e.kind != "stream" || PlayPolicy.allowed(PlayPolicy.Power.ADDON_STREAMS, play))
+                (e.kind != "stream" || !play)
         }
 }

@@ -2,7 +2,7 @@
 <!-- Tradução (hi) de values/strings_jogos.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
     <string name="extras_CARD_JOGOS">होम स्क्रीन पर खेलें श्रेणी (बंद होने पर गेम ऐप्स में रहते हैं)</string>
-    <string name="extras_MODO_JOGO">गेम मोड: गेम खुला रहने तक स्क्रीन सेवर, नाइट फ़िल्टर और सूचनाएँ इंतज़ार करते हैं</string>
+    <string name="extras_MODO_JOGO">गेम मोड: गेम खुला रहने तक स्क्रीनसेवर, नाइट फ़िल्टर और सूचनाएँ इंतज़ार करते हैं</string>
     <string name="extras_CONTROLE_ABRE_JOGOS">गेम कंट्रोलर चालू करने पर गेम स्क्रीन खुलती है</string>
     <string name="jogos_titulo">गेम</string>
     <string name="jogos_medindo">नेटवर्क जाँचा जा रहा है…</string>
@@ -34,7 +34,7 @@
     <string name="jogos_loja_tudo">सुझाए ऐप पहले से इस TV पर हैं।</string>
     <string name="jogos_loja_explica">Play Store में ऐप का पेज खोलता है। अगर Play Store कहे कि यह इस TV पर नहीं चलता, तो यह ऐप की सीमा है।</string>
     <string name="jogos_sem_loja">Play Store नहीं खुला।</string>
-    <string name="jogos_pc_sem_mac">PC जगाने के लिए उसका MAC पता वेब पैनल में सेव करें: सेटिंग्स › घर और ऑटोमेशन, कंप्यूटर जगाएँ कार्ड। PC पर Wake-on-LAN भी चालू होना चाहिए और आम तौर पर नेटवर्क केबल भी।</string>
+    <string name="jogos_pc_sem_mac">PC पर Wake-on-LAN भी चालू होना चाहिए और आम तौर पर नेटवर्क केबल भी।</string>
     <string name="jogos_pc_sem_app">PC पर खेलने के लिए TV पर Moonlight या Steam Link इंस्टॉल करें।</string>
     <string name="jogos_pc_qual_app">कौन सा ऐप PC पर खेलता है?</string>
     <string name="jogos_pc_acordando">PC जगाया जा रहा है… %1$d s</string>

@@ -17,5 +17,5 @@
     <string name="drv_escolha">Ce copie?</string>
     <string name="drv_senha">Parola copiei</string>
     <string name="drv_senha_errada">Parolă greșită a copiei (sau fișierul a fost modificat). Nu s-a restaurat nimic.</string>
-    <string name="drv_restaurado">Restaurat. Launcherul repornește imediat.</string>
+    <string name="drv_restaurado">Restaurat. Sofaly repornește imediat.</string>
 </resources>

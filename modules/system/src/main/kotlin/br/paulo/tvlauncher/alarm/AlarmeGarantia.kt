@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.alarm
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.TvNotice
 import android.content.Context
 import android.content.Intent
@@ -193,7 +194,7 @@ object AlarmeGarantia {
     private fun reenviarPendente(app: Context, p: android.content.SharedPreferences) {
         if (avisando) return
         val texto = p.getString("aviso_pendente", null) ?: return
-        if (System.currentTimeMillis() - p.getLong("aviso_em", 0) > AVISO_VALIDADE_MS) {
+        if (ClockAge.of(p.getLong("aviso_em", 0)) > AVISO_VALIDADE_MS) {
             p.edit().remove("aviso_pendente").remove("aviso_em").apply(); return
         }
         avisando = true

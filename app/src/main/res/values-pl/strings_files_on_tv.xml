@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvf_fotos">Zdjęcia wygaszacza</string>
+    <string name="tvf_videos">Filmy wygaszacza ekranu</string>
+    <string name="tvf_foto_perfil">Zdjęcie profilowe</string>
+    <string name="tvf_escolher">Wybierz zdjęcie</string>
+    <string name="tvf_foto_tirada">Zdjęcie usunięte: kółko znów pokazuje inicjał.</string>
+    <string name="tvf_foto_ok">Zdjęcie zmienione. Pojawi się na telewizorze, gdy ekran główny otworzy się ponownie.</string>
+    <string name="tvf_mais">Zobacz więcej</string>
+    <string name="tvf_opml_importar">Importuj listę (OPML)</string>
+    <string name="tvf_opml_exportar">Eksportuj listę (OPML)</string>
+    <string name="tvf_opml_grande">Lista jest za duża.</string>
+    <string name="tvf_acessos">Dostęp dla innych osób</string>
+    <string name="tvf_celulares">Telefony z dostępem</string>
+    <string name="tvf_sem_celular">Brak telefonów z dostępem.</string>
+    <string name="tvf_uso">Ostatnie użycie</string>
+    <string name="tvf_de_fora">Steruje telewizorem spoza domu</string>
+    <string name="tvf_convite_familia">Zaproszenie dla rodziny</string>
+    <string name="tvf_convite_dia">Zaproszenie na jeden dzień (wizyta)</string>
+    <string name="tvf_familia">Rodzina</string>
+    <string name="tvf_visita">Jednodniowa wizyta</string>
+    <string name="tvf_familia_det">Kto otworzy link, używa pilota, otwiera aplikacje i wysyła wiadomości oraz zdjęcia, dopóki go nie odwołasz.</string>
+    <string name="tvf_visita_det">Kto otworzy link, używa pilota i otwiera aplikacje do jutra o tej porze.</string>
+    <string name="tvf_criar">Utworzyć zaproszenie?</string>
+    <string name="tvf_revogar">Cofnij</string>
+    <string name="tvf_revogar_convite">Odwołać zaproszenie?</string>
+    <string name="tvf_revogar_convite_det">Osoby, które weszły z zaproszenia, opuszczają panel teraz.</string>
+    <string name="tvf_revogar_celular">Odwołać dostęp tego telefonu?</string>
+    <string name="tvf_revogar_celular_det">Wychodzi z panelu i wraca tylko po zeskanowaniu kodu QR z telewizora.</string>
+    <string name="tvf_vence">Zaproszenie wygasa %1$s</string>
+    <string name="tvf_criado">Zaproszenie utworzone %1$s</string>
+    <string name="tvf_todos">Dodaj wszystkie (%1$d)</string>
+    <string name="tvf_contagem">Dodano: %1$d z %2$d</string>
+    <string name="tvf_fora">Pominięto: plik jest za duży, w innym formacie lub brak miejsca na TV.</string>
+    <string name="tvf_de_onde">Wybierz z pamięci TV, pendrive’a lub folderu sieciowego</string>
+    <string name="tvf_acessos_det">Telefony z dostępem · Zaproszenie dla rodziny</string>
+</resources>

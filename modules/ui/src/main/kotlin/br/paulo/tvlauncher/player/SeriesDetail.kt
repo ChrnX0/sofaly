@@ -50,9 +50,17 @@ internal fun SeriesActivity.trazerEpisodiosVistos(s: Serie, f: FichaSerie, tmdb:
     Fundo.rodar {
         val fora = ServicosSync.episodiosVistosFora(this, tmdb)
         if (fora.isEmpty()) return@rodar
+        val tirada = PlayerArmazem.seriesTiradas(this)[s.chave]
         tela.post {
             if (isDestroyed || aberta !== s) return@post
             val agora = System.currentTimeMillis()
+            // Série vista só no Trakt/Simkl: o último episódio visto lá vira o "Continuar" daqui (sem pedido extra: a ficha
+            // já está aberta e o que foi visto fora já está guardado). Quem já tem Continuar aqui não muda.
+            if (s.chave !in ultimos) Series.ultimoVisto(f, { t, n -> SincronizarFilmes.Ep(t, n) in fora }, agora, tirada)?.let { u ->
+                ultimos = ultimos + (s.chave to u)
+                val copia = ultimos
+                Fundo.rodar { PlayerArmazem.definirUltimosEpisodios(this, copia) }
+            }
             val novas = HashMap(posicoes)
             var mudou = false
             for ((t, eps) in f.temporadas) for (ep in eps) {
@@ -91,9 +99,13 @@ internal fun SeriesActivity.menuPoster(s: Serie) {
     val opcoes = ArrayList<Pair<String, () -> Unit>>()
     opcoes += getString(if (s.chave in interesses) R.string.coluna_menu_tirar_interesse else R.string.coluna_menu_por_interesse) to { alternarInteresse(s) }
     if (s.chave in ultimos) opcoes += getString(R.string.coluna_menu_tirar_continuar) to {
+        val tirado = ultimos[s.chave]
         ultimos = ultimos - s.chave
         val copia = ultimos
-        Fundo.rodar { PlayerArmazem.definirUltimosEpisodios(this, copia) }
+        Fundo.rodar {
+            tirado?.let { PlayerArmazem.lembrarTirada(this, s.chave, it) }   // o Trakt só a traz de volta se for além
+            PlayerArmazem.definirUltimosEpisodios(this, copia)
+        }
         adaptadorGrade.notifyDataSetChanged(); recalcular(ModoGrade.MANTER_LUGAR)
         avisoBreve(getString(R.string.coluna_tirado_continuar, Vod.nomeLimpo(s.nome)))
     }
@@ -145,7 +157,7 @@ internal fun SeriesActivity.desenharFicha(focarEpisodio: Int? = null) {
         FichaAcoes.adicionar(acoes, FichaAcoes.acao(this, getString(R.string.elenco_botao), marca = "elenco") { ElencoActivity.abrir(this, id, serie = true, nome = Vod.nomeLimpo(s.nome)) })
     }
     FichaAcoes.ondeAssistir(this, acoes, s.nome, s.ano, googleTv)
-    FichaAcoes.conviteSimkl(this, acoes)
+    FichaAcoes.conviteSimkl(this, acoes, "s|" + s.chave)
     val acaoSinopse = sinopse?.let { txt ->
         FichaAcoes.acao(this, getString(R.string.series_sinopse_mais), marca = "sinopse") { FichaAcoes.mostrarSinopse(this, Vod.nomeLimpo(s.nome), txt) }
             .also { FichaAcoes.adicionar(acoes, it); it.visibility = if (verEpisodios) View.VISIBLE else View.GONE }
@@ -156,7 +168,7 @@ internal fun SeriesActivity.desenharFicha(focarEpisodio: Int? = null) {
     val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPaddingRelative(if (acoes.childCount > 0) dp(36) else 0, 0, 0, 0) }
     val topo = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
     val texto = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-    texto.addView(TextView(this).apply { text = Vod.nomeTela(s.nome, s.ano); textSize = Estilo.Leitura.TITULO; typeface = fonteMedia; setTextColor(papel); maxLines = if (verEpisodios) 1 else 2; ellipsize = TextUtils.TruncateAt.END })
+    texto.addView(TextView(this).apply { text = Vod.nomeTela(Idioma.semMarca(s.nome), s.ano); textSize = Estilo.Leitura.TITULO; typeface = fonteMedia; setTextColor(papel); maxLines = if (verEpisodios) 1 else 2; ellipsize = TextUtils.TruncateAt.END })
     val dados = listOfNotNull(s.ano?.toString(), f?.temporadas?.size?.takeIf { it > 0 }?.let { resources.getQuantityString(R.plurals.series_temporadas, it, it) },
         (ext?.let { InfoExterna.notasDe(it).media } ?: notaRapida[s.chave] ?: s.nota)?.let { "★ %.1f".format(Locale.getDefault(), it) },   // a mesma da grade (21/11)
         // Gêneros do TMDB primeiro: vêm no idioma da TV; os do servidor vinham em inglês ("Action & Adventure", Sala 16/11).
@@ -207,7 +219,7 @@ internal fun SeriesActivity.desenharFicha(focarEpisodio: Int? = null) {
 
     var lista: ListView? = null
     when {
-        f == null -> col.addView(TextView(this).apply { text = getString(R.string.filmes_ficha_carregando); textSize = Estilo.Leitura.AVISO; setTextColor(apagado); setPaddingRelative(0, dp(14), 0, 0) })
+        f == null -> col.addView(TextView(this).apply { text = getString(if (fichaFalhou) R.string.rede_erro else R.string.filmes_ficha_carregando); textSize = Estilo.Leitura.AVISO; setTextColor(apagado); setPaddingRelative(0, dp(14), 0, 0) })
         !temEps -> col.addView(TextView(this).apply { text = getString(R.string.series_sem_episodios); textSize = Estilo.Leitura.AVISO; setTextColor(suave); setPaddingRelative(0, dp(14), 0, 0) })
         verEpisodios -> {
             // "Temporada 2 · 6 de 13 vistos" e os episódios dela.
@@ -324,7 +336,7 @@ internal fun SeriesActivity.talvezAnteriormente(s: Serie, f: FichaSerie, ep: Epi
 }
 
 internal fun SeriesActivity.mostrarAnteriormente(s: Serie, ep: Episodio, doComeco: Boolean, titulo: String, resumo: String) {
-    val d = android.app.Dialog(this)
+    val d = br.paulo.tvlauncher.JanelaTv(this)
     val nunca = Estilo.botao(this, getString(R.string.anteriormente_pular_sempre), primario = false)
     val ver = Estilo.botao(this, getString(R.string.anteriormente_assistir, ep.rotulo))
     nunca.setOnClickListener {
@@ -344,7 +356,7 @@ internal fun SeriesActivity.mostrarAnteriormente(s: Serie, ep: Episodio, doComec
  */
 internal fun SeriesActivity.avisarProximo(s: Serie, prox: Episodio, perguntar: Boolean) {
     avisoProximo?.dismiss()
-    val d = android.app.Dialog(this)
+    val d = br.paulo.tvlauncher.JanelaTv(this)
     var resta = Conforto.contagem(this).takeIf { it > 0 } ?: FimDoVideo.CONTAGEM_S
     val parar = Estilo.botao(this, getString(R.string.vod_proximo_cancelar), primario = false)
     val ver = Estilo.botao(this, if (perguntar) getString(R.string.vod_proximo_continuar) else getString(R.string.vod_proximo_agora, resta))

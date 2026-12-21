@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.parts
 
+import br.paulo.tvlauncher.ClockAge
+
 import br.paulo.tvlauncher.GitHubFiles
 import android.app.PendingIntent
 import android.content.Context
@@ -36,8 +38,12 @@ object PartsInstall {
     const val ACTION = "br.paulo.tvlauncher.PARTE_RESULTADO"
     const val EXTRA_PART = "parte"
 
-    /** Atualizar por partes: só no canal de teste até a prova na Sala. Depois, vale para todas as TVs. */
-    fun enabled(testChannel: Boolean): Boolean = testChannel
+    /**
+     * Atualizar por partes vale para todas as TVs desde 10/12/2026 (provado na Sala, canal de teste, desde 29/11). O
+     * site continua entregando o APK cheio na primeira instalação; a primeira atualização já troca para base + partes
+     * em uso. Release sem parts.json ou falha por partes: o Atualizador volta ao APK cheio sozinho.
+     */
+    fun enabled(): Boolean = true
 
     /** Funções que esta TV usa e que moram numa parte: a atualização leva essas mesmo vindo do APK cheio. */
     fun inUse(ctx: Context): Set<String> = buildSet {
@@ -70,7 +76,7 @@ object PartsInstall {
         val app = ctx.applicationContext
         if (part !in Parts.ALL || Parts.has(app, part)) return
         val agora = System.currentTimeMillis()
-        if (agora - prefs(app).getLong("tentou_$part", 0L) < INTERVALO_MS) return
+        if (ClockAge.of(prefs(app).getLong("tentou_$part", 0L), agora) < INTERVALO_MS) return
         if (!ocupado.compareAndSet(false, true)) return
         prefs(app).edit().putLong("tentou_$part", agora).apply()
         Fundo.rodar("parte-$part") {
@@ -129,7 +135,7 @@ object PartsInstall {
                     sessao.fsync(saida)
                 }
             } catch (e: Exception) {
-                try { sessao.abandon() } catch (_: Exception) {}
+                try { sessao.abandon() } catch (_: Exception) {} // limpeza: abandonar uma sessão já fechada não muda nada
                 throw e
             }
             val aviso = TvScreens.intent(app, TvScreens.PART_INSTALL_RECEIVER).setAction(ACTION).putExtra(EXTRA_PART, part)

@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.optText
+import br.paulo.tvlauncher.takeSafe
 import br.paulo.tvlauncher.Prefs
 import java.text.Normalizer
 import org.json.JSONObject
@@ -54,8 +56,8 @@ object Idioma {
         fun pref(s: String?) = Pref.entries.firstOrNull { it.name == s }
         val t = o.optJSONObject("titulos")
         val titulos = LinkedHashMap<String, Pref>()
-        t?.keys()?.forEach { k -> pref(t.optString(k))?.let { titulos[k] = it } }
-        return Prefs(pref(o.optString("padrao")) ?: Pref.DUBLADO, titulos, o.optBoolean("audiodescricao"), o.optBoolean("surdos"))
+        t?.keys()?.forEach { k -> pref(t.optText(k))?.let { titulos[k] = it } }
+        return Prefs(pref(o.optText("padrao")) ?: Pref.DUBLADO, titulos, o.optBoolean("audiodescricao"), o.optBoolean("surdos"))
     }
 
     // ---------------------------------------------------------------- 2. faixas do arquivo
@@ -301,7 +303,7 @@ object Idioma {
     fun tituloCurto(nome: String, max: Int = 34): String {
         if (nome.length <= max) return nome
         val corte = nome.lastIndexOf(' ', max - 1).takeIf { it >= max / 2 } ?: (max - 1)
-        return nome.substring(0, corte).trimEnd(' ', '-', ':', '·', ',', '–') + "…"
+        return nome.takeSafe(corte).trimEnd(' ', '-', ':', '·', ',', '–') + "…"
     }
 
     /** O título sem marca, ano, acento nem pontuação: "Duna: Parte 2 (2024) [L]" e "Duna - Parte 2 (2024)" dão o mesmo. */

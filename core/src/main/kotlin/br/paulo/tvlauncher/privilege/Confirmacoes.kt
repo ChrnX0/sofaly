@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.privilege
 
+import br.paulo.tvlauncher.optText
 import org.json.JSONObject
 
 /**
@@ -27,20 +28,20 @@ object Confirmacoes {
     enum class Acao(val chave: String, val titulo: String, val explicacao: String, val padrao: Modo,
                     val modos: List<Modo> = Modo.entries) {
         MCP_CLIENTE("mcp_cliente", "Novo login de IA pela internet",
-            "Claude, ChatGPT e outros se conectando à TV pelo MCP (além do PIN ou da conta Google).", Modo.PERGUNTAR),
+            "Claude, ChatGPT e outros se conectando à TV pelo MCP, o jeito de uma IA falar com ela (além do PIN ou da conta Google).", Modo.PERGUNTAR),
         MCP_ACOES("mcp_acoes", "Ações pedidas pela IA",
             "Abrir app, volume, despertador e outras do catálogo fechado.", Modo.PERGUNTAR),
-        MCP_SHELL("mcp_shell", "Comandos de shell pela IA",
-            "Comando livre no shell da TV, como o adb. O mais perigoso.", Modo.BLOQUEAR),
+        MCP_SHELL("mcp_shell", "Comandos avançados pela IA",
+            "Qualquer comando na TV, como um técnico faria no computador. O mais perigoso.", Modo.BLOQUEAR),
         INSTALAR("instalar", "Instalar app",
-            "APK enviado pelo painel (além do PIN).", Modo.PERGUNTAR),
+            "App enviado pelo painel (além do PIN).", Modo.PERGUNTAR),
         REMOVER("remover", "Desinstalar, parar ou limpar dados de app",
             "Pelo painel (além do PIN).", Modo.PERGUNTAR),
         PERMISSOES("permissoes", "Dar permissão ou acesso especial a app",
             "Pelo painel. Tirar permissão nunca pergunta.", Modo.PERGUNTAR),
         ABRIR_FORA("abrir_fora", "Abrir a TV para fora de casa",
             "Ligar o acesso pela internet (MCP) ou a rede Tailscale.", Modo.PERGUNTAR),
-        ATUALIZACAO("atualizacao", "Atualização automática do launcher",
+        ATUALIZACAO("atualizacao", "Atualização automática do Sofaly",
             "Instala a versão nova sozinha com a tela apagada. Bloqueado = só avisa.", Modo.PERMITIR,
             listOf(Modo.PERMITIR, Modo.BLOQUEAR));
         companion object { fun de(chave: String?): Acao? = entries.firstOrNull { it.chave == chave } }
@@ -99,7 +100,7 @@ object Confirmacoes {
         o.optJSONObject("modos")?.let { m ->
             for (k in m.keys()) {
                 val a = Acao.de(k) ?: continue
-                val modo = Modo.de(m.optString(k)) ?: continue
+                val modo = Modo.de(m.optText(k)) ?: continue
                 if (modo in a.modos) modos[a] = modo
             }
         }

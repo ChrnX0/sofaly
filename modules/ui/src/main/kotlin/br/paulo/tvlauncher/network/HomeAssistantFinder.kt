@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
@@ -71,7 +72,7 @@ object HomeAssistantFinder {
      */
     @Synchronized fun reencontrar(ctx: Context, token: String, atual: String?, forcar: Boolean = false): String? {
         val agora = System.currentTimeMillis()
-        if (!forcar && agora - ultimaProcura < INTERVALO_MS) return null
+        if (!forcar && ClockAge.of(ultimaProcura, agora) < INTERVALO_MS) return null
         ultimaProcura = agora
         val app = ctx.applicationContext
         val ipTv = UnifiCliente.ipDaTv(app) ?: return null.also { Log.i(TAG, "procura: TV fora do Wi-Fi") }
@@ -141,7 +142,7 @@ object HomeAssistantFinder {
             override fun onServiceFound(s: NsdServiceInfo) { achados += s }
         }
         try { nsd.discoverServices("_home-assistant._tcp", NsdManager.PROTOCOL_DNS_SD, ouvinte) } catch (e: Exception) { return emptyList() }
-        try { Thread.sleep(ANUNCIO_MS) } catch (e: InterruptedException) {}
+        try { Thread.sleep(ANUNCIO_MS) } catch (e: InterruptedException) { Thread.currentThread().interrupt() }   // cancelado: devolve o aviso e segue só com o que já achou
         runCatching { nsd.stopServiceDiscovery(ouvinte) }
         val saida = java.util.Collections.synchronizedList(ArrayList<Triple<String, Int, String?>>())
         for (s in achados.toList().take(4)) {   // um resolve por vez (Android antigo não aceita dois juntos)

@@ -36,6 +36,7 @@ async function carregarAddons() {
   mostrar(status, '');
   let r;
   try { r = await chamar('GET', '/api/addons'); } catch (e) { mostrar(status, textoErro(e)); return; }
+  if (faltaLista(r, 'addons')) { mostrar(status, textoErro(RESPOSTA_INCOMPLETA())); return; }
   $('termosAddons').textContent = TERMOS_ADDON;
   $('aceiteAddons').checked = !!r.aceite;
   ultimoAddons = r;

@@ -97,6 +97,16 @@ function pintarEstrela(b) {
   b.title = b.getAttribute('aria-label');
 }
 
+/** Leitor de tela: "Fixar na Início" repetido 16 vezes não diz o quê. O nome do botão passa a ser o rótulo dele
+ *  (já traduzido) mais o texto do bloco ou da linha onde ele está (aria-labelledby: nenhum texto novo a traduzir). */
+let contaNomes = 0;
+function nomearPor(btn, alvo) {
+  if (!btn.id) btn.id = 'estrela-' + (++contaNomes);
+  if (!alvo.id) alvo.id = 'estrela-alvo-' + (++contaNomes);
+  btn.setAttribute('aria-labelledby', btn.id + ' ' + alvo.id);
+  return btn;
+}
+
 function botaoEstrela(atalho) {
   const b = document.createElement('button');
   b.type = 'button';
@@ -113,10 +123,10 @@ function porEstrelas() {
   for (const h of document.querySelectorAll('.painel-aba:not(#abaInicio):not(#abaTudo):not(#abaSofy) .cartao[id] > h2')) {
     // Só id escrito no index.html: o "bloco-..." que o navigation.js gera muda se a página ganhar um bloco.
     if (h.parentElement.id.startsWith('bloco-') || h.parentElement.parentElement.closest('.cartao') || h.querySelector('.estrela')) continue;
-    h.appendChild(botaoEstrela('bloco:' + h.parentElement.id));
+    h.appendChild(nomearPor(botaoEstrela('bloco:' + h.parentElement.id), h));
   }
   for (const l of document.querySelectorAll('[data-atalho]:not(.estrela)')) {
-    if (!l.querySelector(':scope > .estrela')) l.appendChild(botaoEstrela(l.dataset.atalho));
+    if (!l.querySelector(':scope > .estrela')) l.appendChild(nomearPor(botaoEstrela(l.dataset.atalho), l));
   }
   document.querySelectorAll('.estrela').forEach(pintarEstrela);
 }
@@ -210,6 +220,8 @@ async function desenharAtalhos() {
   }
   lista.replaceChildren(...linhas);
   $('vazioAtalhos').hidden = linhas.length > 0;
+  // vieses rodada 4 (15/12/2026): cartão vazio no topo do Início rouba o lugar nobre; some até a 1ª estrela
+  $('cartaoSeusAtalhos').hidden = linhas.length === 0;
   porEstrelas();
 }
 
@@ -218,7 +230,7 @@ async function desenharAtalhos() {
 let desfazendo = false;
 
 /**
- * Aviso de uma mudança feita, com "Desfazer" (8 s). [nome] é o que mudou (ou a frase pronta, com [ligado] null);
+ * Aviso de uma mudança feita, com "Desfazer" (8 s, parados enquanto o mouse ou o foco estiver nele: WCAG 2.2.1). [nome] é o que mudou (ou a frase pronta, com [ligado] null);
  * [desfazer] volta como era, pelo mesmo caminho (o aviso da volta é só "Desfeito.").
  */
 function avisoDesfazer(nome, ligado, desfazer) {
@@ -226,6 +238,7 @@ function avisoDesfazer(nome, ligado, desfazer) {
   const t = document.createElement('div');
   t.className = 'toast ok toast-desfazer';
   t.setAttribute('role', 'status');
+  t.setAttribute('aria-atomic', 'true');   // o leitor lê nome + estado + "Desfazer" de uma vez, não só o pedaço que mudou
   const n = document.createElement('strong');
   n.textContent = ligado === null ? nome : nome.replace(/\s*\(.*\)\s*$/, '');   // o nome curto da chave, sem a explicação
   const e = document.createElement('span');
@@ -239,7 +252,18 @@ function avisoDesfazer(nome, ligado, desfazer) {
   t.append(n, e, b);
   $('toasts').appendChild(t);
   requestAnimationFrame(() => requestAnimationFrame(() => t.classList.add('visivel')));
-  setTimeout(fechar, 8000);
+  // Quem usa leitor de tela ou teclado precisa de mais de 8 s: o relógio pára com o mouse em cima ou o foco dentro
+  // do aviso e recomeça (8 s cheios) quando os dois saem.
+  let relogio = null;
+  let mouseDentro = false;
+  const armar = () => { clearTimeout(relogio); relogio = setTimeout(fechar, 8000); };
+  const parar = () => clearTimeout(relogio);
+  const soltou = () => { if (!mouseDentro && !t.contains(document.activeElement)) armar(); };
+  t.addEventListener('mouseenter', () => { mouseDentro = true; parar(); });
+  t.addEventListener('mouseleave', () => { mouseDentro = false; soltou(); });
+  t.addEventListener('focusin', parar);
+  t.addEventListener('focusout', () => setTimeout(soltou, 0));   // activeElement só muda depois do focusout
+  armar();
 }
 
 // ---------- quando montar ----------

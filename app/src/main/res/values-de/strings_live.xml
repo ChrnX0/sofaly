@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="live_tv_title">Offizielles Live-TV</string>
+    <string name="live_tv_title">Gratis-Sender</string>
     <string name="live_tv_sub">Streams, die die Sender selbst veröffentlichen</string>
     <string name="live_now">Jetzt live</string>
     <string name="live_off">Gerade nicht auf Sendung</string>
     <string name="live_checking">Prüfe…</string>
     <string name="live_via_youtube">Offizieller Livestream auf YouTube</string>
-    <string name="live_via_direct">Offizielles Signal</string>
-    <string name="live_via_youtube_app">Opens in the YouTube app</string>
+    <string name="live_via_youtube_app">Öffnet sich in der YouTube-App</string>
     <string name="live_country">Land</string>
     <string name="live_country_all">Alle Länder</string>
     <string name="live_country_intl">International</string>

@@ -16,5 +16,5 @@
     <string name="rw_travar_sem_acesso">Bloqueada no ecrã inicial. Para a bloquear também na pesquisa e noutros sítios, ligue o serviço de acessibilidade da Sofaly.</string>
     <string name="rw_destravar">Desbloquear</string>
     <string name="rw_travado">Esta app está bloqueada</string>
-    <string name="rw_voltar2">Premir Voltar 2 vezes abre a proteção de ecrã</string>
+    <string name="rw_voltar2">Premir Voltar 2 vezes abre a protetor de ecrã</string>
 </resources>

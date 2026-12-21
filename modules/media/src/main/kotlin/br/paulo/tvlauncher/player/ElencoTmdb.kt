@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.ClockAge
+
 /**
  * Ideias 83 e 84 (14/11/2026), só lógica pura (testada em ElencoTmdbTest); a rede fica no InfoExternaCache. As respostas
  * do TMDB são lidas pelos modelos de TmdbModels.kt (refatoração G, 02/12/2026; golden em TmdbCastJsonTest).
@@ -28,7 +30,7 @@ object ElencoTmdb {
      * [vai] é o primeiro, ou se a série foi vista há menos de [PARADA_MS] ([ultimaVez] = 0: nunca vista, nada a lembrar).
      */
     fun anterior(todos: List<Episodio>, vai: Episodio, ultimaVez: Long, agora: Long): Episodio? {
-        if (ultimaVez <= 0 || agora - ultimaVez < PARADA_MS) return null
+        if (ultimaVez <= 0 || ClockAge.of(ultimaVez, agora) < PARADA_MS) return null
         val i = todos.indexOfFirst { it.id == vai.id }
         return if (i <= 0) null else todos[i - 1]
     }

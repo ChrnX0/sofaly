@@ -2,7 +2,7 @@
 <resources>
     <string name="fc_titulo">Typsnitt</string>
     <string name="fc_baixando">laddar ner…</string>
-    <string name="fc_falhou">Kunde inte ladda ner det. Kontrollera internet</string>
+    <string name="fc_falhou">Det gick inte att ladda ner. Kontrollera internet och försök igen.</string>
     <string name="ck_formato">Tidsformat</string>
     <string name="ck_auto">Automatiskt</string>
     <string name="ck_24">24 h (15:40)</string>

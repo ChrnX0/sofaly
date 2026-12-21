@@ -17,5 +17,5 @@
     <string name="drv_escolha">어떤 사본?</string>
     <string name="drv_senha">백업 비밀번호</string>
     <string name="drv_senha_errada">백업 비밀번호가 틀렸습니다(또는 파일이 변경됨). 아무것도 복원되지 않았습니다.</string>
-    <string name="drv_restaurado">복원되었습니다. 잠시 후 런처가 다시 시작됩니다.</string>
+    <string name="drv_restaurado">복원되었습니다. 잠시 후 Sofaly가 다시 시작됩니다.</string>
 </resources>

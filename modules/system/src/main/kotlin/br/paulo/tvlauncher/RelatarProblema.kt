@@ -82,7 +82,7 @@ object RelatarProblema {
         })
 
     /**
-     * O relato do painel (Erros do launcher): os erros já filtrados da TV (ErrosFiltrados: tipo, dia, versão e só os
+     * O relato do painel (Erros do Sofaly): os erros já filtrados da TV (ErrosFiltrados: tipo, dia, versão e só os
      * quadros da pilha, sem a mensagem). [erros] é o JSON de ErrosFiltrados.json.
      */
     /** O dia do erro vem como "26/11/2026" (ErrosFiltrados); o servidor quer "2026-11-26". Outro formato: vazio. */
@@ -99,10 +99,10 @@ object RelatarProblema {
             for (i in 0 until minOf(a.length(), 5)) {
                 val e = a.optJSONObject(i) ?: continue
                 val pilha = e.optJSONArray("pilha") ?: JSONArray()
-                put(JSONObject().put("type", e.optString("tipo").takeIf { Regex("^[A-Za-z_$][\\w$]*$").matches(it) } ?: "error")
-                    .put("day", diaIso(e.optString("dia")))
-                    .put("version", codigoDe(e.optString("versao")))
-                    .put("stack", JSONArray().apply { for (j in 0 until minOf(pilha.length(), 15)) put(pilha.optString(j)) }))
+                put(JSONObject().put("type", e.optText("tipo").takeIf { Regex("^[A-Za-z_$][\\w$]*$").matches(it) } ?: "error")
+                    .put("day", diaIso(e.optText("dia")))
+                    .put("version", codigoDe(e.optText("versao")))
+                    .put("stack", JSONArray().apply { for (j in 0 until minOf(pilha.length(), 15)) put(pilha.optText(j)) }))
             }
         })
 

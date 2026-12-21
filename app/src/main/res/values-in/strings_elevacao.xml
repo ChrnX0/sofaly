@@ -70,6 +70,13 @@
     <string name="elv_aj_kw_voz">bicara,ucapan,suara,bacakan,baca keras,narator,pembaca layar,talkback,aksesibilitas</string>
     <string name="elv_aj_kw_placar">skor,hasil,hasil pertandingan,sepak bola,olahraga,pertandingan,liga</string>
     <string name="elv_aj_kw_botoes">tombol aplikasi,pintasan,tombol,petakan ulang</string>
+    <string name="elv_aj_kw_problema">masalah,rusak,error,bug,tidak berfungsi,macet,hang,lambat,internet lambat,dukungan,keluhan</string>
+    <string name="elv_aj_kw_automacao">otomatisasi,otomatis,rutinitas,jadwal,menjadwalkan</string>
+    <string name="elv_aj_kw_ia">ai,kecerdasan buatan,asisten,chatbot,claude,chatgpt,gemini,mcp</string>
+    <string name="elv_aj_kw_espaco">ruang,penyimpanan,memori penuh,penuh,usb,hardisk eksternal,kosongkan ruang</string>
+    <string name="elv_aj_kw_privacidade">privasi,data,data pribadi,lupakan,hapus data saya,kenangan</string>
+    <string name="elv_aj_kw_cuidar">sos,darurat,obat,lansia,nenek,kakek,pengasuh,perawatan</string>
+    <string name="elv_aj_kw_imagem">warna,kecerahan,kontras,ketajaman,kualitas gambar</string>
     <string name="elv_f_titulo">Perlu perhatian</string>
     <string name="elv_f_canal_caiu_frase">Saluran ini sedang tidak masuk</string>
     <string name="elv_f_canal_caiu_causa">Penyedia saluran berhenti mengirim. Biasanya kembali sendiri.</string>

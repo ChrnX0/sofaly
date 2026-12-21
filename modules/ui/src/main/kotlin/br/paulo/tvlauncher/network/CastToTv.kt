@@ -45,11 +45,18 @@ object CastToTv {
         val teste = Extras.numero(app, "cast_propria", 0) == 1
         val proprios = if (teste) emptySet() else meusIps()
         Fundo.rodar("cast-procurar") {
-            val todos = CastFinder.scan(app)
-            android.util.Log.i("TvLauncher.Cast", "achou ${todos.size}: " + todos.joinToString { "${it.name}@${it.host}" } + " | ignorando próprios=$proprios")
-            val lista = todos.filter { it.host !in proprios && it.hasVideoOut }.toMutableList()
-            // O mDNS do Android não devolve o que o próprio aparelho anuncia (Sala, 03/12/2026: achou 0): no teste, a porta 8009 da TV é o destino.
-            if (teste && lista.none { it.host in meusIps() }) lista += propriaPorPorta().take(1)
+            // Erro na busca vira "nenhum aparelho": sem isto o [pronto] nunca rodava e a tela ficava em "Procurando…" para sempre.
+            val lista = try {
+                val todos = CastFinder.scan(app)
+                android.util.Log.i("TvLauncher.Cast", "achou ${todos.size}: " + todos.joinToString { "${it.name}@${it.host}" } + " | ignorando próprios=$proprios")
+                val l = todos.filter { it.host !in proprios && it.hasVideoOut }.toMutableList()
+                // O mDNS do Android não devolve o que o próprio aparelho anuncia (Sala, 03/12/2026: achou 0): no teste, a porta 8009 da TV é o destino.
+                if (teste && l.none { it.host in meusIps() }) l += propriaPorPorta().take(1)
+                l
+            } catch (e: Exception) {
+                android.util.Log.w("TvLauncher.Cast", "procurar: $e")
+                mutableListOf()
+            }
             pronto(lista)
         }
     }
@@ -65,15 +72,24 @@ object CastToTv {
             .filterIsInstance<java.net.Inet4Address>().mapNotNull { it.hostAddress }.toSet()
     }.getOrDefault(emptySet())
 
-    /** Para a anterior (se houver), conecta e envia. [aoMudar] roda em thread de fundo a cada estado novo. */
-    fun enviar(ctx: Context, d: CastDevice, enviado: CastSession.Job, aoMudar: (CastSession.State, identidadeMudou: Boolean) -> Unit) {
+    /**
+     * Para a anterior (se houver), conecta e envia; [aoMudar] roda em thread de fundo a cada estado novo. É @Synchronized: dois celulares mandando ao mesmo tempo pelo painel chegam em
+     * threads diferentes do servidor, e sem a trava os dois paravam "a anterior" (nenhuma) e ambos viravam [ativa]: o primeiro
+     * ficava tocando na TV sem ninguém que pudesse pará-lo (04/12/2026).
+     */
+    @Synchronized fun enviar(ctx: Context, d: CastDevice, enviado: CastSession.Job, aoMudar: (CastSession.State, identidadeMudou: Boolean) -> Unit) {
         pararEnvio()   // não fecha CastFiles: o arquivo deste envio já foi publicado antes de chamar
+        CastOutroProcesso.pararOutro(ctx)   // a transmissão do outro processo (painel x "que toca agora") também para: uma só por vez
         // Usuário e senha da lista nunca vão ao aparelho de destino (ele grava a URL no log): a TV repassa por um endereço curto.
-        val job = CastFiles.semCredencial(enviado) ?: run { aoMudar(CastSession.State.Failed("SEM_REDE_DA_CASA"), false); return }
+        val job = CastFiles.semCredencial(enviado) ?: run {
+            // Sem rede da casa o arquivo já publicado para este envio (porta e ficha) ficava aberto sem transmissão.
+            CastFiles.fechar(); aoMudar(CastSession.State.Failed("SEM_REDE_DA_CASA"), false); return
+        }
         app = ctx.applicationContext
         br.paulo.tvlauncher.CastServico.segurar(ctx.applicationContext, d.name)   // o :player congela sem isto e a sessão cai
         val pins = PrefsPins(ctx)
         lateinit var sender: CastSender
+        try {
         sender = CastSender(job, { onMsg: (CastMessage) -> Unit, onClosed: (String) -> Unit ->
             val c = CastConnection(d.host, d.port, d.id, pins, onMsg, onClosed, requireCastChain = true)
             object : CastSender.Dial {
@@ -89,10 +105,16 @@ object CastToTv {
         })   // a parada pelo menu ou uma transmissão trocada não avisa mais a tela
         ativa = sender; destino = d
         sender.start()
+        } catch (e: Exception) {
+            // Criar ou iniciar o envio falhou: sem isto o serviço de primeiro plano ficava preso e a tela sem resposta nenhuma.
+            android.util.Log.w("TvLauncher.Cast", "enviar: $e")
+            ativa = null; CastFiles.fechar(); soltarServico()
+            aoMudar(CastSession.State.Failed(e.message ?: e.javaClass.simpleName), false)
+        }
     }
 
     /** Esquece a transmissão ANTES de parar: o fim que o stop publica (às vezes na hora, nesta thread) não volta à tela como "acabou lá". */
-    fun parar() { pararEnvio(); CastFiles.fechar(); soltarServico() }
+    @Synchronized fun parar() { pararEnvio(); CastFiles.fechar(); soltarServico() }
     private fun soltarServico() { app?.let { br.paulo.tvlauncher.CastServico.soltar(it) } }
     private fun pararEnvio() {
         val a = ativa; ativa = null

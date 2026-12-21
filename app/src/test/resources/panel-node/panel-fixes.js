@@ -104,6 +104,9 @@ function contexto(extra) {
     Uint8Array, atob: (b) => Buffer.from(b, 'base64').toString('binary'),
     mostrar: (e, t) => { e.textContent = t; e.hidden = !t; },
     textoErro: (e) => (e && e.message) || String(e),
+    faltaLista: (r, ...campos) => !r || campos.some((c) => !Array.isArray(r[c])),
+    RESPOSTA_INCOMPLETA: () => new TypeError('resposta sem os campos esperados'),
+    TypeError,
     ...relogio,
     ...extra,
   };
@@ -259,7 +262,7 @@ for (const papel of ['convidado', 'familia', 'dono']) {
       localPainel: () => 'pt-BR', mostrarEntrar: () => {}, erroAmigavel: (s, e) => e || String(s),
     });
     rodar(ctx, 'let fotoTimer = null, fotoUrl = null, fotoPedindo = false, fotoRapidaAte = 0;\n' +
-      funcoes('pararFoto', 'veATela', 'atualizarFoto'));
+      funcoes('prazo', 'pararFoto', 'veATela', 'atualizarFoto'));
     await ctx.atualizarFoto();
     await andar(5000);
     return { pedidos: pedidos.length, semFoto: $('semFoto').textContent, pendentes: timers.length };

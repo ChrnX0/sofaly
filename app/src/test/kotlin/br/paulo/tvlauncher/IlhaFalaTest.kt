@@ -32,7 +32,8 @@ class IlhaFalaTest {
         assertEquals("1:10. 14:50", BarraIlha.falaDaPilula(b, "14:50"))
     }
 
-    private val ilha get() = CodeSource.file("HomeIsland.kt").readText()
+    // A montagem fica em HomeIsland.kt e a atualização em HomeIslandUpdate.kt (refatoração G, 08/12/2026): lidas juntas.
+    private val ilha get() = CodeSource.file("HomeIsland.kt").readText() + "\n" + CodeSource.file("HomeIslandUpdate.kt").readText()
 
     /** O corpo de uma função, do cabeçalho até a próxima função de topo. */
     private fun corpo(cabecalho: String): String {
@@ -48,7 +49,7 @@ class IlhaFalaTest {
         assertTrue("montarIlha instala o que o leitor diz da pílula, antes da primeira fila", i >= 0)
         assertTrue("antes do primeiro atualizarIlha()", i < montar.lastIndexOf("atualizarIlha()"))
         val fala = montar.substring(i).lineSequence().first()
-        assertTrue("lê a fila atual", fala.contains("BarraIlha.falaDaPilula(ilhaFila"))
+        assertTrue("lê a fila atual", fala.contains("BarraIlha.falaDaPilula(ilha.fila"))
         assertFalse("não lê a descrição gravada", fala.contains("contentDescription"))
         assertFalse("só um lugar instala o delegado da pílula", corpo("fun MainActivity.atualizarIlha(").contains("falaNaHora(pilula)"))
     }

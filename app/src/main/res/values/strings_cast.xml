@@ -12,4 +12,7 @@
     <string name="cast_falhou">Couldn\'t send to %1$s. Is it on and on the same network?</string>
     <string name="cast_identidade">%1$s has changed since last time. For safety, nothing was sent.</string>
     <string name="cast_nao_da">This channel can\'t be cast from here.</string>
+    <string name="cast_sem_rede">This TV isn\'t on your home network, so it can\'t send.</string>
+    <string name="cast_nao_tocou">%1$s couldn\'t play this. Try again or choose something else.</string>
+    <string name="cast_perdeu">Lost the connection to %1$s.</string>
 </resources>

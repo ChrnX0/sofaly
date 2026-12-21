@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.web
 
+import br.paulo.tvlauncher.optText
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -16,7 +17,7 @@ object BrowserFavorites {
 
     /** Chave para achar "a mesma página": sem #trecho, sem "/" no fim, esquema e site em minúscula. */
     fun key(url: String): String {
-        val u = url.substringBefore('#').trimEnd('/')
+        val u = url.trim().substringBefore('#').trimEnd('/')
         val i = u.indexOf("://")
         if (i < 0) return u
         val j = u.indexOf('/', i + 3)
@@ -27,9 +28,10 @@ object BrowserFavorites {
 
     /** Entra no começo; se a página já estava, só sobe e atualiza o título. Endereço que não é http/https é ignorado. */
     fun add(list: List<Fav>, url: String, title: String): List<Fav> {
-        if (!BrowserRules.allowed(url)) return list
-        val nome = title.trim().ifEmpty { BrowserRules.siteName(url) }
-        return (listOf(Fav(url, nome)) + list.filter { key(it.url) != key(url) }).take(MAX)
+        val u = url.trim()
+        if (!BrowserRules.allowed(u)) return list
+        val nome = title.trim().ifEmpty { BrowserRules.siteName(u) }
+        return (listOf(Fav(u, nome)) + list.filter { key(it.url) != key(u) }).take(MAX)
     }
 
     fun remove(list: List<Fav>, url: String): List<Fav> = list.filter { key(it.url) != key(url) }
@@ -44,8 +46,9 @@ object BrowserFavorites {
             val a = JSONArray(json)
             (0 until a.length()).mapNotNull { i ->
                 val o = a.optJSONObject(i) ?: return@mapNotNull null
-                val u = o.optString("u")
-                if (!BrowserRules.allowed(u)) null else Fav(u, o.optString("t").ifBlank { BrowserRules.siteName(u) })
+                val u = o.optText("u").trim()
+                val t = o.optText("t").trim()
+                if (!BrowserRules.allowed(u)) null else Fav(u, t.ifBlank { BrowserRules.siteName(u) })
             }.take(MAX)
         }.getOrDefault(emptyList())
     }

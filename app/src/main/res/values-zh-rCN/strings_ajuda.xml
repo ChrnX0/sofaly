@@ -2,7 +2,7 @@
 <!-- Tradução (zh-rCN) de values/strings_ajuda.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
     <string name="aj_aba">帮助</string>
-    <string name="aj_aba_det">手册：启动器能做什么，以及各部分的使用和设置方法</string>
+    <string name="aj_aba_det">手册：Sofaly 能做什么，以及各部分的使用和设置方法</string>
     <string name="aj_dica_assunto">其他主题</string>
     <string name="aj_dica_rolar">滚动</string>
     <string name="aj_posicao">%1$d / %2$d</string>
@@ -18,7 +18,7 @@
     <string name="aj_clima_titulo">天气、预报和日历</string>
     <string name="aj_clima_resumo">在天气上按 OK 看预报，在日期上按 OK 看日历</string>
     <string name="aj_protetor_titulo">屏幕和电源</string>
-    <string name="aj_protetor_resumo">屏幕保护、助眠声音、空闲时关机</string>
+    <string name="aj_protetor_resumo">屏幕保护程序、助眠声音、空闲时关机</string>
     <string name="aj_relogio_titulo">闹钟和定时器</string>
     <string name="aj_relogio_resumo">闹钟、带提醒的定时器、秒表、关机</string>
     <string name="aj_tv_titulo">电视直播</string>

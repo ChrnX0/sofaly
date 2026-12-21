@@ -19,7 +19,7 @@
     <string name="mu_nao_lido_desc">Recado: %s. OK marca como lido.</string>
     <string name="mu_apagar">Apagar recado: %s</string>
     <string name="extras_RETROSPECTIVA_ANO">Sua TV no ano (em dezembro, no protetor)</string>
-    <string name="extras_ENTRADAS_TV">Entradas HDMI em Aplicativos (só em TV com entrada)</string>
+    <string name="extras_ENTRADAS_TV">Entradas HDMI em Apps (só em TV com entrada)</string>
     <string name="ra_titulo">Sua TV em %d</string>
     <string name="ra_canal">Canal favorito: %1$s (%2$s)</string>
     <string name="ra_coluna">Rádio</string>
@@ -36,7 +36,7 @@
     <string name="ra_buscar_det">Qualquer rádio do mundo</string>
     <string name="ra_generos">Gêneros</string>
     <string name="ra_perto">Perto</string>
-    <string name="ra_mundo">Pelo mundo</string>
+    <string name="ra_mundo">Mundo</string>
     <string name="ra_resultado">Busca: %s</string>
     <string name="ra_favoritada">Entrou nas favoritas</string>
     <string name="ra_desfavoritada">Saiu das favoritas</string>

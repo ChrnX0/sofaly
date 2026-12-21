@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_fora_dns">Het serveradres van “%1$s” is niet te vinden op internet (geen antwoord sinds %2$s). Vraag je provider om het nieuwe adres.</string>
+    <string name="iptv_fora_sem_resposta">De server van “%1$s” reageert niet meer sinds %2$s. Vraag je provider om het nieuwe adres.</string>
+    <string name="iptv_fora_reservas_nenhum">Tip: voeg reserveservers toe aan het account, dan schakelt de tv zelf over.</string>
+    <string name="iptv_fora_reservas_sim">De reserveservers reageren ook niet.</string>
+</resources>

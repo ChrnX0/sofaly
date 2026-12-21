@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.games
 
+import br.paulo.tvlauncher.optText
+import br.paulo.tvlauncher.takeSafe
 import java.text.Normalizer
 import org.json.JSONArray
 import org.json.JSONObject
@@ -62,7 +64,7 @@ object MeuTimeAdiante {
             if (inicio <= agora || inicio > agora + JANELA_MS) return false
             if (palavras.none { casa(titulo, it) }) return false
             if (!chaves.add("$guiaId|$inicio")) return false
-            lista += Partida(guiaId, inicio, fim, titulo.take(MAX_TITULO))
+            lista += Partida(guiaId, inicio, fim, titulo.takeSafe(MAX_TITULO))
             if (lista.size > 2 * max) aparar()
             return true
         }
@@ -93,7 +95,7 @@ object MeuTimeAdiante {
         val saida = ArrayList<Partida>()
         for (i in 0 until minOf(a.length(), MAX)) {
             val o = a.optJSONObject(i) ?: continue
-            val c = o.optString("c"); val t = o.optString("t"); val ini = o.optLong("i"); val fim = o.optLong("f")
+            val c = o.optText("c"); val t = o.optText("t"); val ini = o.optLong("i"); val fim = o.optLong("f")
             if (c.isEmpty() || t.isEmpty() || ini <= 0 || fim <= ini) continue
             saida += Partida(c, ini, fim, t)
         }

@@ -47,4 +47,12 @@ class BrowserFavoritesTest {
         assertEquals(BrowserFavorites.MAX, l.size)
         assertEquals("S${BrowserFavorites.MAX + 10}", l.first().title)
     }
+
+    @Test fun tituloNullEEspacosNaUrl() {
+        val parsed = BrowserFavorites.parse("""[{"u":"https://g1.globo.com/","t":null}]""")
+        assertEquals("g1.globo.com", parsed.single().title)
+        val l = BrowserFavorites.add(BrowserFavorites.add(emptyList(), " https://a.com/ ", "A1"), "https://a.com", "A2")
+        assertEquals(1, l.size)
+        assertEquals("https://a.com", l.single().url)
+    }
 }

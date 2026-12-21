@@ -32,7 +32,7 @@
     "lead": "Sofaly nahradí domovskou obrazovku vaší TV přehledným křížem: Sledovat, Poslouchat, Hrát a Aplikace, velkým písmem a bez reklam. Navíc se stará o domácnost, budí vás a mluví s vaším telefonem.",
     "hero_note": "Žádný účet, žádné reklamy, žádné sledování toho, na co se díváte.",
     "cross_title": "Jedna obrazovka, čtyři směry",
-    "cross_lead": "◀ ▶ vyberte svět. ▲ ▼ procházejte jeho obsah. To je vše a naučí se to každý doma za minutu.",
+    "cross_lead": "Vyberte svět a procházejte jeho obsah. To je vše a naučí se to každý doma za minutu.",
     "worlds": {
       "continue": [
         "Pokračovat",
@@ -282,7 +282,7 @@
   "features": {
     "cross": [
       "Jeden pruh aplikací",
-      "Vaše aplikace v jednom pruhu, kategorie hned nad ním (Nástroje, Sledovat, Poslouchat, Hrát a Aplikace). ◀ ▶ vybírají aplikaci, ▲ ▼ mění kategorii. Zbytek obrazovky zůstává volný pro vaše pozadí, s velkým písmem.",
+      "Vaše aplikace v jednom pruhu, kategorie hned nad ním (Nástroje, Sledovat, Poslouchat, Hrát a Aplikace). Zbytek obrazovky zůstává volný pro vaše pozadí, s velkým písmem.",
       "Je to domovská obrazovka: objeví se po stisknutí HOME."
     ],
     "continue": [
@@ -293,7 +293,7 @@
     "topbar": [
       "Horní lišta",
       "Hledání, hlas, počasí na jednom řádku a hodiny, vždy na stejném místě. Při procházení se složí, aby obrazovka mohla dýchat.",
-      "Dostanete se k ní pomocí ▲."
+      "Přejděte k ní nahoru."
     ],
     "quick-panel": [
       "Rychlý panel",
@@ -357,13 +357,13 @@
     ],
     "network-library": [
       "Ze sítě",
-      "Videa, hudba a fotky z Plexu, Jellyfinu, Emby, složek na PC nebo NAS (SMB, WebDAV, FTP, SFTP, NFS), OneDrive, Dropboxu, Boxu, Google Drive, UPnP a USB disků.",
+      "Videa, hudba a fotky z Plexu, Jellyfinu, Emby, složek na PC nebo NAS, OneDrive, Dropboxu, Boxu, Google Drive a USB disků.",
       "Zapnuté servery a USB disky se objeví samy; ostatní přidáte v Přidat."
     ],
     "player": [
       "Přehrávač, který přehraje všechno",
       "Zvuk Dolby (AC3, E-AC3), DTS a TrueHD a titulky z Blu-ray, DVD a anime, bez instalace Kodi nebo VLC.",
-      "Během videa stiskněte ▼: zvuk, titulky a velikost titulků."
+      "Během videa najdete v nabídce přehrávače zvuk, titulky a velikost titulků."
     ],
     "resume": [
       "Pokračuje, kde jste skončili",
@@ -383,7 +383,7 @@
     "easy-viewing": [
       "Lépe vidět i slyšet",
       "Titulky na černém podkladu nebo žluté, „Čistší hlas“, který zvýrazní řeč, a „Vyrovnaná hlasitost“, která zkrotí hlasité filmy a zesílí tiché.",
-      "V nabídce ▼ přehrávače."
+      "V nabídce přehrávače."
     ],
     "auto-subtitles": [
       "Automatické titulky",
@@ -637,7 +637,7 @@
     ],
     "network-drive": [
       "TV jako síťový disk",
-      "Kopírujte soubory do TV přetažením: ve Windows se objeví v Tento počítač jako telefon; na Macu, Linuxu a telefonech přes zabezpečený WebDAV.",
+      "Kopírujte soubory do TV přetažením: ve Windows se objeví v Tento počítač jako telefon; na Macu, Linuxu a telefonech přes zabezpečené připojení.",
       "Vzdálený přístup › Zobrazit televizor jako síťový disk."
     ],
     "windows": [
@@ -677,13 +677,13 @@
     ],
     "diagnose": [
       "Diagnostika TV",
-      "Internet, DNS a proč aplikace přestala fungovat, vše najednou a srozumitelnými větami.",
+      "Připojení k internetu a proč aplikace přestala fungovat, vše najednou a srozumitelnými větami.",
       "„Hey Google, otevři Diagnostika TV“."
     ],
     "scoreboard": [
       "Jak se této TV daří",
       "TV měří vlastní čísla (čas otevření, pády, budíky včas) a ukazuje je na jedné obrazovce. Nic neopouští váš domov.",
-      "Systém › Jak se tomuto televizoru daří."
+      "Pokročilé › Extras › Nástroje › Jak se tomuto televizoru daří."
     ],
     "safe-mode": [
       "Nouzový režim",
@@ -698,7 +698,7 @@
     "report": [
       "Nahlásit problém",
       "Popište, co se stalo, ovladačem nebo z telefonu; TV shromáždí potřebné, nic osobního.",
-      "Systém › Nahlásit problém."
+      "Systém › Extras › Nástroje › Nahlásit problém."
     ],
     "languages": [
       "27 jazyků",
@@ -742,7 +742,7 @@
     ],
     "private-dns": [
       "Soukromé DNS",
-      "Zvolte bezpečné DNS (DNS over TLS); pokud neodpovídá, TV se sama vrátí k předchozímu.",
+      "Zvolte bezpečné DNS; pokud neodpovídá, TV se sama vrátí k předchozímu.",
       "Pokročilé › Síť."
     ],
     "usage": [
@@ -767,7 +767,7 @@
     ],
     "wifi-check": [
       "Test rychlosti internetu",
-      "Změří váš internet jedním klepnutím, srozumitelnými slovy. Signál Wi-Fi a latenci najdete v Diagnostice.",
+      "Změří váš internet jedním klepnutím, srozumitelnými slovy. Signál Wi-Fi a dobu odezvy najdete v Diagnostice.",
       "Nastavení › Systém › Pokročilé › Síť."
     ]
   },

@@ -52,7 +52,7 @@ object UsoLocal {
     fun mostrar(a: Activity) {
         val agora = System.currentTimeMillis()
         val itens = UsoLocalRegras.itens(prefs(a).getString("mapa", null))
-        val texto = if (itens.isEmpty()) a.getString(R.string.l51_uso_vazio) else itens.joinToString("\n") {
+        val linhas = if (itens.isEmpty()) listOf(a.getString(R.string.l51_uso_vazio)) else itens.map {
             val tela = it.nome.startsWith("tela:")
             val cru = it.nome.removePrefix("tela:").removePrefix("opcao:")
             // Nome da classe ("Main", "Dream") vira o nome que a pessoa conhece; tela nova sem nome fica com o da classe.
@@ -65,8 +65,14 @@ object UsoLocal {
             }
             a.getString(R.string.l51_uso_linha, nome, tipo, vezes, quando)
         }
+        // Uma linha por item, cada uma focável: o D-pad anda linha a linha (a rolagem segue o foco) e qualquer seta
+        // chega a todas; um texto único maior que a janela ficava fora do alcance das setas que vêm dos botões.
+        val lista = LinearLayout(a).apply { orientation = LinearLayout.VERTICAL }
+        linhas.forEach { l -> lista.addView(Estilo.texto(a, Estilo.Papel.LEGENDA, l).apply { setPaddingRelative(48, 6, 48, 6); isFocusable = true }) }
         val corpo = android.widget.ScrollView(a).apply {
-            addView(Estilo.texto(a, Estilo.Papel.LEGENDA, texto).apply { setPaddingRelative(48, 8, 48, 8); isFocusable = true })
+            // A rolagem não pega o foco: ele abre na primeira linha, que fica destacada.
+            isFocusable = false
+            addView(lista)
         }
         CaixaTv(a, android.R.style.Theme_Material_Dialog_Alert)
             .setTitle(a.getString(R.string.l51_uso_titulo))
@@ -74,5 +80,6 @@ object UsoLocal {
             .setPositiveButton("OK", null)
             .setNegativeButton(a.getString(R.string.l51_uso_zerar)) { _, _ -> zerar(a) }
             .show()
+        lista.getChildAt(0)?.requestFocus()
     }
 }

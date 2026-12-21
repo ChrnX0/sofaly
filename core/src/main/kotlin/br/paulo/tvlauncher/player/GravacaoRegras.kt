@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.optText
 import org.json.JSONArray
 import org.json.JSONObject
 import java.util.Calendar
@@ -146,8 +147,8 @@ object GravacaoRegras {
         val a = runCatching { JSONArray(texto ?: return emptyList()) }.getOrNull() ?: return emptyList()
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            Agendada(o.optString("id"), o.optString("canal"), o.optString("canalNome"), o.optString("programa"),
-                o.optLong("inicio"), o.optLong("fim"), o.optBoolean("semanal"), o.optString("destino")).takeIf { valida(it) }
+            Agendada(o.optText("id"), o.optText("canal"), o.optText("canalNome"), o.optText("programa"),
+                o.optLong("inicio"), o.optLong("fim"), o.optBoolean("semanal"), o.optText("destino")).takeIf { valida(it) }
         }.take(MAX_AGENDADAS)
     }
 
@@ -164,6 +165,18 @@ object GravacaoRegras {
     fun <T> mesclarPastas(novas: List<T>, antigas: List<T>, nome: (T) -> String): List<T> {
         val vistos = novas.map(nome).toHashSet()
         return novas + antigas.filter { vistos.add(nome(it)) }
+    }
+
+    /**
+     * Reads the current and the legacy recordings folders of a network account. A folder that does not exist yet also
+     * throws, so one failing means "empty"; with both failing, [root] tells the two cases apart: if not even the account
+     * root lists, the place is unreachable and the error goes up (instead of showing "nothing recorded").
+     */
+    fun <T> readFolders(current: () -> List<T>, legacy: () -> List<T>, root: () -> Unit): Pair<List<T>, List<T>> {
+        val c = runCatching(current).getOrNull()
+        val l = runCatching(legacy).getOrNull()
+        if (c == null && l == null) root()
+        return c.orEmpty() to l.orEmpty()
     }
 
     /** Só pergunta quando há escolha de verdade. */

@@ -10,6 +10,7 @@ import br.paulo.tvlauncher.ModoSimples
 import br.paulo.tvlauncher.Retrospectiva
 import br.paulo.tvlauncher.family.Mural
 import br.paulo.tvlauncher.observer.DesempenhoTv
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.player.PlayerCarga
 import br.paulo.tvlauncher.player.PlayerFiltro
@@ -18,6 +19,8 @@ import br.paulo.tvlauncher.search.BuscaUnica
 import br.paulo.tvlauncher.settings.Extras
 import org.json.JSONArray
 import org.json.JSONObject
+import br.paulo.tvlauncher.player.filmes
+import br.paulo.tvlauncher.player.series
 
 /**
  * Ferramentas MCP das ideias de 12/11/2026 (arquivo próprio, como o McpExtras): "põe leite na lista da TV", "me lembra
@@ -41,31 +44,31 @@ object McpIdeias {
         ferramenta("semana_tv", "A última retrospectiva da semana (horas de TV, apps mais vistos, internet, quedas) o desempenho da HOME por versão e o relatório de compatibilidade do aparelho."),
     )
 
-    fun conhece(nome: String) = LISTA.any { it.optString("name") == nome }
+    fun conhece(nome: String) = LISTA.any { it.optText("name") == nome }
 
     private fun erro(t: String): Nothing = throw McpProtocolo.ErroFerramenta(t)
 
     fun chamar(ctx: Context, nome: String, a: JSONObject): String {
         val app = ctx.applicationContext
         return when (nome) {
-            "lembretes" -> when (a.optString("acao")) {
+            "lembretes" -> when (a.optText("acao")) {
                 "listar" -> LembretesTv.json(app).toString()
-                "meu_time" -> { LembretesTv.definirPalavras(app, a.optString("palavras")); LembretesTv.json(app).put("aviso", "a TV procura no guia em alguns segundos").toString() }
-                "apagar" -> if (LembretesTv.apagar(app, a.optString("chave"))) LembretesTv.json(app).toString() else erro("lembrete não encontrado")
+                "meu_time" -> { LembretesTv.definirPalavras(app, a.optText("palavras")); LembretesTv.json(app).put("aviso", "a TV procura no guia em alguns segundos").toString() }
+                "apagar" -> if (LembretesTv.apagar(app, a.optText("chave"))) LembretesTv.json(app).toString() else erro("lembrete não encontrado")
                 else -> erro("acao: listar, meu_time ou apagar")
             }
             "mural" -> {
-                val acao = a.optString("acao")
+                val acao = a.optText("acao")
                 if (acao == "ver") return Mural.paraIa(Mural.ler(app), BuildConfig.PLAY).toString()
-                val l = Mural.lista(a.optString("lista").ifEmpty { "compras" }) ?: erro("lista: compras ou recados")
+                val l = Mural.lista(a.optText("lista").ifEmpty { "compras" }) ?: erro("lista: compras ou recados")
                 Mural.paraJson(when (acao) {
-                    "adicionar" -> Mural.editar(app) { Mural.adicionar(it, l, a.optString("texto")) }
-                    "remover" -> Mural.editar(app) { Mural.remover(it, l, a.optString("texto")) }
+                    "adicionar" -> Mural.editar(app) { Mural.adicionar(it, l, a.optText("texto")) }
+                    "remover" -> Mural.editar(app) { Mural.remover(it, l, a.optText("texto")) }
                     "limpar" -> Mural.editar(app) { Mural.limparLista(it, l) }
                     else -> erro("acao: ver, adicionar, remover ou limpar")
                 }).put("mural_no_protetor", Extras.ligado(app, Extras.Chave.MURAL)).toString()
             }
-            "buscar_tv" -> buscar(app, a.optString("termo")).toString()
+            "buscar_tv" -> buscar(app, a.optText("termo")).toString()
             "semana_tv" -> JSONObject()
                 .put("semana", Retrospectiva.ultimaMedida(app)?.let { Retrospectiva.paraJson(it) } ?: JSONObject.NULL)
                 .put("desempenho", DesempenhoTv.json(app))
@@ -81,8 +84,7 @@ object McpIdeias {
             val oc = PlayerFiltro.ocultasEfetivas(t, PlayerArmazem.gruposEscondidos(app), PlayerArmazem.gruposLiberados(app))
             t.filter { PlayerFiltro.podeIrParaHome(it, oc, parental) }
         }
-        fun <T> semOcultas(l: List<T>, grupo: (T) -> String) = VodFiltro.visiveis(l, VodFiltro.ocultas(l.map(grupo),
-            PlayerArmazem.gruposEscondidos(app), PlayerArmazem.gruposLiberados(app), parental), grupo)
+        fun <T> semOcultas(l: List<T>, grupo: (T) -> String) = VodFiltro.visiveis(l, PlayerArmazem.gruposOcultos(app, l.map(grupo), parental), grupo)
         val filmes = semOcultas(runCatching { PlayerCarga.filmes(app, soCache = true) }.getOrDefault(emptyList())) { it.grupo }
         val series = semOcultas(runCatching { PlayerCarga.series(app, soCache = true) }.getOrDefault(emptyList())) { it.grupo }
         val apps = ModoSimples.instalados(app).entries.map { it.key to it.value }

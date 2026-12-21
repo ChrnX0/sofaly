@@ -2,6 +2,7 @@
 <!-- Recado em vídeo (degrau 4, 17/11/2026). Gerado por gerar.py; tradução por IA, sem revisão de nativo. -->
 <resources>
     <string name="vid_de">Βίντεο από %1$s</string>
+    <string name="vid_novo">Νέο</string>
     <string name="vid_mural">έστειλε ένα βίντεο</string>
     <string name="vid_onde">Για προβολή: %1$s.</string>
     <string name="vid_depois">Αργότερα</string>

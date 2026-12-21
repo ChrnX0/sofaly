@@ -19,7 +19,7 @@ class CastFileServer(
     private val share: CastShare = CastShare(),
     private val hostFor: () -> String?,
     /** Busca o endereço real do repasse ([CastRelay]); null = sem repasse (o :ui liga ao Http.call). O bloco roda com a resposta aberta. */
-    private val fetch: ((url: String, headers: Map<String, String>, use: (CastRelay.Upstream) -> Unit) -> Unit)? = null,
+    private val fetch: ((url: String, headers: Map<String, String>, parent: String?, use: (CastRelay.Upstream) -> Unit) -> Unit)? = null,
     private val relay: CastRelay = CastRelay(),
 ) {
     /** Como abrir cada arquivo cadastrado, a partir de [CastShare.Entry.path] (um id opaco, nunca um caminho vindo do pedido). */
@@ -123,7 +123,7 @@ class CastFileServer(
         }
         var answered = false
         try {
-            f(target.url, headers) { up ->
+            f(target.url, headers, target.parent) { up ->
                 val ok = up.code in 200..299
                 if (!ok) { plain(502); answered = true; return@f }
                 val ct = up.header("Content-Type")
@@ -131,7 +131,7 @@ class CastFileServer(
                     val text = up.stream()?.use { CastRelay.readPlaylist(it) }
                     if (text == null) { plain(502); answered = true; return@f }
                     val me = "http://" + (hostFor() ?: "0.0.0.0") + ":" + (server?.localPort ?: 0)
-                    val body = CastRelay.rewritePlaylist(text, up.url) { u -> me + relay.add(u, target.userAgent) }
+                    val body = CastRelay.rewritePlaylist(text, up.url) { u -> me + relay.add(u, target.userAgent, up.url) }
                         .toByteArray(Charsets.UTF_8)
                     val sb = StringBuilder("HTTP/1.1 200 OK\r\nContent-Type: application/vnd.apple.mpegurl\r\nContent-Length: ${body.size}\r\nCache-Control: no-store\r\n${CORS}Connection: close\r\n\r\n")
                     out.write(sb.toString().toByteArray(Charsets.ISO_8859_1))

@@ -16,6 +16,7 @@
     <string name="filmes_filtro_nao_vistos_curto">未視聴</string>
     <string name="filmes_filtro_sem_genero">このリストのカテゴリにはジャンル名がありません</string>
     <string name="filmes_filtro_vazio">このカテゴリにはフィルターに合う映画がありません</string>
+    <string name="series_filtro_vazio">このカテゴリにはフィルターに合うシリーズがありません</string>
     <string name="filmes_sorteio_vazio">ここには選べる映画がありません</string>
     <string name="filmes_colecao">この映画のコレクション</string>
     <string name="filmes_colecao_cat">コレクション: %1$s</string>

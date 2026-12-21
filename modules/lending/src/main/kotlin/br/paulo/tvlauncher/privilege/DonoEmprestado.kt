@@ -7,6 +7,7 @@ import android.os.Build
 import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.PlayPolicy
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.settings.Planos
 import org.json.JSONObject
 
@@ -77,10 +78,10 @@ object DonoEmprestado {
             val o = JSONObject(prefs(ctx).getString("apps", "{}") ?: "{}")
             for (k in o.keys()) {
                 val a = o.getJSONObject(k)
-                val app = App(k, a.getInt("uid"), a.optBoolean("total", false), a.optString("assinatura", ""))
+                val app = App(k, a.getInt("uid"), a.optBoolean("total", false), a.optText("assinatura", ""))
                 r[app.uid] = app
             }
-        } catch (_: Exception) {}
+        } catch (_: Exception) {} // limpeza ao desligar o empréstimo; já estando solto, não muda nada
         cache = r
         return r
     }

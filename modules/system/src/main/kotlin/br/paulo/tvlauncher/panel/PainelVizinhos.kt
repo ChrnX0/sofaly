@@ -92,8 +92,8 @@ object PainelVizinhos {
 
     @Synchronized fun desligar() {
         val m = nsd ?: return
-        try { registro?.let { m.unregisterService(it) } } catch (_: Exception) {}
-        try { busca?.let { m.stopServiceDiscovery(it) } } catch (_: Exception) {}
+        try { registro?.let { m.unregisterService(it) } } catch (_: Exception) {}   // limpeza: se já estava fechado/solto, não muda nada
+        try { busca?.let { m.stopServiceDiscovery(it) } } catch (_: Exception) {}   // limpeza: se já estava fechado/solto, não muda nada
         registro = null; busca = null; achadas.clear(); filaResolver.clear(); resolvendo = false
     }
 

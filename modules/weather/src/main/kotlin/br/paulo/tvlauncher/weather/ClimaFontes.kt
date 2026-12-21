@@ -1,10 +1,12 @@
 package br.paulo.tvlauncher.weather
 
+import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.DicasClima
 import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.Prefs
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.alarm.FaixaDias
 import org.json.JSONObject
@@ -52,7 +54,7 @@ object ClimaFontes {
         // o METAR deu timeout e o modelo mostrou 24 C e "chovendo agora" com o aeroporto em 31 C, CAVOK.
         val nova = medidaAeroporto(ponto) ?: medidaAeroporto(ponto)   // uma segunda tentativa
         if (nova != null) { ultimaMedida = nova; ultimaMedidaMs = System.currentTimeMillis() }
-        val medida = nova ?: ultimaMedida?.takeIf { System.currentTimeMillis() - ultimaMedidaMs < 60 * 60_000L }
+        val medida = nova ?: ultimaMedida?.takeIf { ClockAge.of(ultimaMedidaMs) < 60 * 60_000L }
         // O teste de fontes (CSV a cada 30 min, 01/11) já decidiu o consenso de modelos (#434); some o arquivo que ficou.
         if (!limpouComparacao) { limpouComparacao = true; runCatching { java.io.File(ctx.getExternalFilesDir(null), "comparacao_clima.csv").delete() } }
         // Umidade: a do aeroporto (calculada da temperatura e do ponto de orvalho medidos); sem ela, a do modelo.
@@ -103,16 +105,16 @@ object ClimaFontes {
             horasChuva = (0 until hc.length()).map { hc.optInt(it, 0) }
             horasData = (0 until ht.length()).map { ht.getString(it) }
         }
-        val hoje = atual.optString("time", "").take(10)   // "2026-11-01"
+        val hoje = atual.optText("time", "").take(10)   // "2026-11-01"
         // A chuva anunciada pela MESMA regra da frase do Clima e do protetor (DicasClima.chuvaAnunciada, 25/11/2026): antes a
         // pílula usava 40% e só o resto de hoje, e as telas discordavam ("Chuva 45% em 2 h" aqui, "talvez" no Clima).
-        val anunciada = DicasClima.chuvaAnunciada(entradaDaChuva(json, atual.optString("time", ""), horasData, horasChuva, eDia))
+        val anunciada = DicasClima.chuvaAnunciada(entradaDaChuva(json, atual.optText("time", ""), horasData, horasChuva, eDia))
         val primeira = anunciada?.first ?: -1   // horas até a chuva anunciada (0 = agora); -1 = nenhuma
         val picoChuva = anunciada?.second ?: 0
         // A maior chance de chuva no RESTO de hoje (da hora atual até meia-noite). É o "Hoje · X% de chuva" do protetor e o
         // chance_chuva_pct do MCP; antes eles recebiam o picoChuva (a 1ª hora >= 40%, ou 0), e o protetor dizia "0% de
         // chuva" num dia com 47% à tarde (visto na Sala, 17/11/2026).
-        val horaAgora = atual.optString("time", "").take(13)   // "2026-11-17T09"
+        val horaAgora = atual.optText("time", "").take(13)   // "2026-11-17T09"
         val chuvaHoje = horasChuva.indices.filter { it < horasData.size && horasData[it].startsWith(hoje) && horasData[it].take(13) >= horaAgora }
             .maxOfOrNull { horasChuva[it] } ?: picoChuva
         val textoLinha = when {
@@ -133,7 +135,7 @@ object ClimaFontes {
         // IconesClima.aparar na pilha da thread principal). Na tela, bitmap() já acha pronto no cache.
         if (IconesClima.ehIcone(icone)) IconesClima.bitmap(ctx, icone)
         return Resultado(ponto, temp, umidade, max, min, amanha, codigo, chovendoAgora, eDia, picoChuva, textoLinha, icone,
-            proximasHoras(json, atual.optString("time", ""), horasData, horasChuva), chuvaHoje = chuvaHoje,
+            proximasHoras(json, atual.optText("time", ""), horasData, horasChuva), chuvaHoje = chuvaHoje,
             uvAviso = uvAviso(json, horaAgora, codigo, chovendoAgora, eDia), chuvaAgora = primeira == 0)
     }
 
@@ -155,7 +157,7 @@ object ClimaFontes {
      * andavam horas. Sem o campo (ou desconhecido): o da TV.
      */
     fun fusoDe(json: JSONObject): java.util.TimeZone {
-        val id = json.optString("timezone")
+        val id = json.optText("timezone")
         if (id.isEmpty()) return java.util.TimeZone.getDefault()
         val z = java.util.TimeZone.getTimeZone(id)
         return if (z.id == "GMT" && id != "GMT") java.util.TimeZone.getDefault() else z
@@ -179,8 +181,8 @@ object ClimaFontes {
         val dias = d?.optJSONArray("time"); val nasc = d?.optJSONArray("sunrise"); val por = d?.optJSONArray("sunset")
         fun eDia(t: String, primeira: Boolean): Boolean {
             if (primeira) return eDiaAgora
-            if (dias != null && nasc != null && por != null) for (k in 0 until dias.length()) if (t.startsWith(dias.optString(k))) {
-                val n = nasc.optString(k); val p = por.optString(k)
+            if (dias != null && nasc != null && por != null) for (k in 0 until dias.length()) if (t.startsWith(dias.optText(k))) {
+                val n = nasc.optText(k); val p = por.optText(k)
                 if (n.length >= 13 && p.length >= 13) return t >= n && t < p
             }
             return t.substring(11, 13).toIntOrNull()?.let { it in 6..17 } ?: true

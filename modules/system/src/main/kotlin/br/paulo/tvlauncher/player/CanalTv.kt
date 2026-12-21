@@ -64,5 +64,5 @@ object CanalTv {
     const val ORIGEM_VOZ = "voz"
 
     fun avisar(ctx: Context, texto: String) =
-        try { Toast.makeText(ctx.applicationContext, texto, Toast.LENGTH_LONG).show() } catch (_: Exception) {}
+        try { Toast.makeText(ctx.applicationContext, texto, Toast.LENGTH_LONG).show() } catch (_: Exception) {} // o toast é só reforço; o canal já mudou
 }

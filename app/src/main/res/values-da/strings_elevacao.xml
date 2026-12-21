@@ -75,6 +75,13 @@
     <string name="elv_aj_kw_voz">tale,tale op,stemme,oplæsning,læs højt,skærmlæser,talkback,tilgængelighed</string>
     <string name="elv_aj_kw_placar">score,stilling,resultat,resultater,fodbold,sport,kamp,liga</string>
     <string name="elv_aj_kw_botoes">app-knap,app-knapper,genvej,genveje,tast,taster,omkortlæg</string>
+    <string name="elv_aj_kw_problema">problem,fejl,bug,virker ikke,hænger,frosset,langsom,langsomt internet,support,klage</string>
+    <string name="elv_aj_kw_automacao">automatisering,automatisere,rutine,rutiner,planlæg,tidsplan</string>
+    <string name="elv_aj_kw_ia">ai,kunstig intelligens,assistent,chatbot,claude,chatgpt,gemini,mcp</string>
+    <string name="elv_aj_kw_espaco">plads,lagerplads,lager,fuld,hukommelse fuld,usb,ekstern disk,frigør plads</string>
+    <string name="elv_aj_kw_privacidade">privatliv,data,persondata,glem,slet mine data,minder</string>
+    <string name="elv_aj_kw_cuidar">sos,nødsituation,medicin,piller,ældre,bedstemor,bedstefar,omsorg</string>
+    <string name="elv_aj_kw_imagem">farve,farver,lysstyrke,kontrast,skarphed,billedkvalitet</string>
     <!-- 2.3 falhas em uma frase -->
     <string name="elv_f_titulo">Kræver opmærksomhed</string>
     <string name="elv_f_canal_caiu_frase">Denne kanal kommer ikke ind lige nu</string>

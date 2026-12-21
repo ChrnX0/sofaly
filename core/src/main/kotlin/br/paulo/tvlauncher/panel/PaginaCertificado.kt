@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.panel
 
 import br.paulo.tvlauncher.Markup
+import br.paulo.tvlauncher.optText
 import org.json.JSONObject
 import java.util.Date
 import java.util.Locale
@@ -50,9 +51,9 @@ object PaginaCertificado {
         val validoAte = estado.optLong("validoAte", 0L).takeIf { it > 0 }
             ?.let { java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM, localDoNavegador(idioma)).format(Date(it)) } ?: ""
         val valores = mapOf(
-            "ENDERECO" to estado.optString("endereco", "https://$nome:${estado.optInt("porta", 8444)}/"),
-            "ENDERECO_IP" to (if (estado.isNull("enderecoIp")) "" else estado.optString("enderecoIp", "")),
-            "IMPRESSAO" to estado.optString("impressao", ""),
+            "ENDERECO" to estado.optText("endereco", "https://$nome:${estado.optInt("porta", 8444)}/"),
+            "ENDERECO_IP" to (estado.optText("enderecoIp")),
+            "IMPRESSAO" to estado.optText("impressao", ""),
             "VALIDO_ATE" to validoAte,
             "DIAS" to (if (dias == Long.MAX_VALUE) "" else dias.toString()),
             "NOME" to nome,

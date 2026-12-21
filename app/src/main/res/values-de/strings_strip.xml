@@ -26,6 +26,7 @@
     <string name="st_redondos">Rund</string>
     <string name="st_placa">Glasplatte dahinter</string>
     <string name="st_nome">Name auf fokussierter Karte</string>
+    <string name="st_esconder_nomes">App-Namen ausblenden</string>
     <string name="st_sem">Aus</string>
     <string name="st_com">An</string>
     <string name="st_fundo">Hintergrund</string>

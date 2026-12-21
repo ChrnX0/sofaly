@@ -21,20 +21,20 @@ class CastRelay(
     private val random: SecureRandom = SecureRandom(),
     private val maxEntries: Int = 512,
 ) {
-    class Target(val url: String, val userAgent: String?) { internal var expiresAt: Long = 0 }
+    class Target(val url: String, val userAgent: String?, val parent: String? = null) { internal var expiresAt: Long = 0 }
 
     /** Ordem de acesso: quem é lido de novo (lista de segmentos que o aparelho atualiza) fica; segmento lido uma vez sai primeiro. */
     private val tokens = LinkedHashMap<String, Target>(16, 0.75f, true)
     private val byUrl = HashMap<String, String>()
 
     /** Cadastra [url] e devolve `/relay/<ficha>/<nome>`; o mesmo endereço volta com a mesma ficha. */
-    @Synchronized fun add(url: String, userAgent: String? = null): String {
+    @Synchronized fun add(url: String, userAgent: String? = null, parent: String? = null): String {
         purge()
-        val key = (userAgent ?: "") + "\n" + url
+        val key = (userAgent ?: "") + "\n" + (parent ?: "") + "\n" + url
         byUrl[key]?.let { t -> tokens[t]?.let { it.expiresAt = clock() + ttlMs; return "/relay/$t/${nameOf(url)}" } }
         while (tokens.size >= maxEntries) removeOldest()
         val token = ByteArray(16).also(random::nextBytes).joinToString("") { "%02x".format(it) }
-        tokens[token] = Target(url, userAgent).also { it.expiresAt = clock() + ttlMs }
+        tokens[token] = Target(url, userAgent, parent).also { it.expiresAt = clock() + ttlMs }
         byUrl[key] = token
         return "/relay/$token/${nameOf(url)}"
     }
@@ -97,6 +97,19 @@ class CastRelay(
         fun allowedTarget(url: String): Boolean {
             val l = url.trim().lowercase()
             return (l.startsWith("http://") || l.startsWith("https://")) && !CastCompat.isLocalHost(l)
+        }
+
+        /**
+         * O mesmo, pelo ENDEREÇO IP que o nome do salto resolveu (Http.Redirects.Checked.acceptAddress): loopback, "este aparelho",
+         * link-local e multicast nunca; rede de casa (10/8, 172.16/12, 192.168/16, fc00::/7, 100.64/10) só quando [from] já é de casa.
+         */
+        fun allowedAddress(from: String, to: java.net.InetAddress): Boolean {
+            if (to.isLoopbackAddress || to.isAnyLocalAddress || to.isLinkLocalAddress || to.isMulticastAddress) return false
+            val b = to.address
+            val ula = b.size == 16 && (b[0].toInt() and 0xFE) == 0xFC
+            val cgnat = b.size == 4 && (b[0].toInt() and 255) == 100 && (b[1].toInt() and 0xC0) == 64
+            val privado = to.isSiteLocalAddress || ula || cgnat
+            return !privado || CastCompat.isPrivateHost(from.trim().lowercase())
         }
 
         /**

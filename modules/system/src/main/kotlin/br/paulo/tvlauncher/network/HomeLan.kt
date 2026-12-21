@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.ClockAge
 import android.util.Log
 import br.paulo.tvlauncher.Config
 import br.paulo.tvlauncher.panel.ChecagensPainel
@@ -20,7 +21,7 @@ object HomeLan {
 
     fun networks(): Map<String, Int> {
         val (quando, atual) = cache
-        if (System.currentTimeMillis() - quando < 30_000 && atual.isNotEmpty()) return atual
+        if (ClockAge.of(quando) < 30_000 && atual.isNotEmpty()) return atual
         val novas = HashMap<String, Int>()
         try {
             for (ni in NetworkInterface.getNetworkInterfaces() ?: return emptyMap()) {

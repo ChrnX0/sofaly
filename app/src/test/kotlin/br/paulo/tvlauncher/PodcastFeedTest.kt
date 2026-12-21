@@ -238,6 +238,11 @@ class PodcastFeedTest {
         assertEquals(1_763_370_000_000L, PodcastFeed.data("2025-11-17T09:00:00Z"))
         assertEquals(0L, PodcastFeed.data("ontem"))
         assertTrue(PodcastFeed.data("Mon, 17 Nov 2025") > 0)
+        // Dia da semana errado no feed (17/11/2025 é segunda): a data vale. Antes dava 0 (09/12/2026).
+        assertEquals(1_763_370_000_000L, PodcastFeed.data("Thu, 17 Nov 2025 09:00:00 GMT"))
+        assertEquals(1_763_370_000_000L, PodcastFeed.data("17 Nov 2025 09:00:00 GMT"))
+        assertEquals(1_763_370_000_000L, PodcastFeed.data("Tue, 17 Nov 2025 06:00:00 -0300"))
+        assertEquals(0L, PodcastFeed.data("Mon, 32 Nov 2025 09:00:00 GMT"))
     }
 
     @Test
@@ -261,9 +266,53 @@ class PodcastFeedTest {
         assertNotNull(PodcastFeed.limpar("", 10))
     }
 
+    @Test
+    fun limparNaoDecodificaDuasVezes() {
+        // "&amp;lt;" é o texto literal "&lt;", não um "<"
+        assertEquals("a &lt; b", PodcastFeed.limpar("a &amp;lt; b", 100))
+        assertEquals("Tom & Jerry", PodcastFeed.limpar("Tom &amp; Jerry", 100))
+        // hexadecimal (aspas curvas) e surrogate solto descartado
+        assertEquals("It\u2019s", PodcastFeed.limpar("It&#x2019;s", 100))
+        assertEquals("ab", PodcastFeed.limpar("a&#xD800;b", 100))
+    }
+
+    @Test
+    fun limparDecodificaNomesHtmlComuns() {
+        // Descrição em CDATA vem de HTML: &rsquo; &hellip; &eacute; apareciam literais na tela
+        assertEquals("It\u2019s\u2026 caf\u00E9 a\u00E7\u00E3o", PodcastFeed.limpar("It&rsquo;s&hellip; caf&eacute; a&ccedil;&atilde;o", 100))
+        assertEquals("\u00C9 \u00D4", PodcastFeed.limpar("&Eacute; &Ocirc;", 100))
+        // nome desconhecido fica como veio; "&amp;rsquo;" é o texto literal "&rsquo;"
+        assertEquals("a &foo; b", PodcastFeed.limpar("a &foo; b", 100))
+        assertEquals("&rsquo;", PodcastFeed.limpar("&amp;rsquo;", 100))
+    }
+
     @Test fun assuntosDoCanal() {
         val f = PodcastFeed.ler(parser(feed))
         // Do canal, na ordem do feed, com o subassunto junto; os do episódio não entram.
         assertEquals(listOf("News", "Daily News", "Society & Culture"), f!!.categorias)
+    }
+
+    @Test fun entradaReadUmByteRecusaEntidadeNaHora() {
+        val en = PodcastFeed.Entrada("<!ENTITY".byteInputStream(), 1000)
+        repeat(7) { en.read() }
+        assertTrue(runCatching { en.read() }.isFailure)
+        assertTrue(en.recusou)
+    }
+
+    @Test fun episodioVideoIgnoraFragmentoENaoConfundeHost() {
+        fun ep(u: String) = PodcastFeed.Episodio("g", "t", "", 0L, 0, u, "", 0L, "", false, 0, 0, emptyList(), "")
+        assertTrue(ep("https://ex.com/ep.mp4#t=10").video)
+        assertFalse(ep("https://site.mp4").video)
+    }
+
+    @Test fun paraOpmlRemoveControlesInvalidosEmXml10() {
+        val opml = PodcastFeed.paraOpml(listOf(PodcastFeed.ItemOpml("https://a.b/f.xml", "Café\u0000\u0007Novo")), "Lista\u000B")
+        val lidos = PodcastFeed.lerOpml(parser(opml))
+        assertEquals(listOf("CaféNovo"), lidos.map { it.titulo })
+    }
+
+    @Test fun limparComLimiteZeroOuUmNaoLanca() {
+        assertEquals("", PodcastFeed.limpar("abc", 0))
+        assertEquals("a", PodcastFeed.limpar("abc", 1))
     }
 }

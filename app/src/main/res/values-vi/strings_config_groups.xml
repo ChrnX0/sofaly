@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Os 3 blocos e os 7 grupos das Configurações por tarefa (15/12/2026, ConfigGroups.kt). -->
+<resources>
+    <string name="cfgg_bloco_dia">Hằng ngày</string>
+    <string name="cfgg_bloco_casa">Ngôi nhà</string>
+    <string name="cfgg_bloco_manut">Bảo trì</string>
+    <string name="cfgg_g1">Màn hình chính và giao diện</string>
+    <string name="cfgg_g2">Xem</string>
+    <string name="cfgg_g3">Gia đình và khách</string>
+    <string name="cfgg_g4">Ngày, đêm và thông báo</string>
+    <string name="cfgg_g5">Nhà và điện thoại</string>
+    <string name="cfgg_g6">Hệ thống và nâng cao</string>
+    <string name="cfgg_g7">Trợ giúp</string>
+    <string name="cfgg_g1_det">Chủ đề, hình nền, thẻ, âm thanh</string>
+    <string name="cfgg_g2_det">Âm thanh, phụ đề, TV và phim</string>
+    <string name="cfgg_g3_det">PIN, chế độ trẻ em, giờ ngủ, khách</string>
+    <string name="cfgg_g4_det">Bảo vệ màn hình, tự tắt, thời tiết, chuông cửa</string>
+    <string name="cfgg_g5_det">Cảnh, điều khiển, mạng, bảng điều khiển, điện thoại</string>
+    <string name="cfgg_g6_det">Ngôn ngữ, sao lưu, cập nhật, Tiện ích thêm</string>
+    <string name="cfgg_g7_det">Hướng dẫn, chẩn đoán, báo lỗi</string>
+    <string name="cfgg_cartoes">Thẻ màn hình chính · bật %1$d/%2$d</string>
+</resources>

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.privilege
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.ScreenOn
 import br.paulo.tvlauncher.TvAccessibility
 import br.paulo.tvlauncher.TvShell
@@ -176,7 +177,7 @@ object SaudeAcesso {
         if (!shellEsperado(app)) synchronized(this) { shell = SaudeRegras.Item() }
         // Revisão 10/11/2026: conta também a última SONDA, senão com o shell fora ela rodava a cada tick (2 min) e
         // ocupava a fila única do adb ~30% do tempo (comandos do painel e do MCP descartados pela FilaComPrazo).
-        else if (agora - maxOf(ultimoOkShell, ultimaSonda) >= SONDA_SHELL_MS && !sondando) {
+        else if (ClockAge.elapsed(maxOf(ultimoOkShell, ultimaSonda), agora) >= SONDA_SHELL_MS && !sondando) {
             sondando = true
             ultimaSonda = agora
             // O comando espera até 35 s (conexão + resposta): fora da thread da tela.
@@ -281,7 +282,7 @@ object SaudeRegras {
      */
     fun precisaAvisar(item: Item, agora: Long, limiteMs: Long, ultimoAvisoParede: Long, agoraParede: Long, intervaloMs: Long,
                       acordouEm: Long = 0): Boolean =
-        item.ok == false && !item.avisado && agora - maxOf(item.foraDesde, acordouEm) >= limiteMs &&
+        item.ok == false && !item.avisado && ClockAge.elapsed(maxOf(item.foraDesde, acordouEm), agora) >= limiteMs &&
             (ultimoAvisoParede <= 0 || agoraParede - ultimoAvisoParede >= intervaloMs || agoraParede < ultimoAvisoParede)
 
     /**

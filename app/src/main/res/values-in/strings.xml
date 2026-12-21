@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Tradução (in) de values/strings.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
-    <string name="descricao_autoriza_shizuku">Tombol remote launcher (tombol Netflix/YouTube bisa diatur ulang) dan jendela pemasangan tanpa PC.</string>
+    <string name="descricao_autoriza_shizuku">Tombol remote (HOME dan tombol yang dapat dipetakan ulang); aplikasi mana yang di depan (hanya nama) agar Sofaly tetap jadi layar utama dan penguncian PIN, waktu tidur, serta batas anak berlaku; HOME, KEMBALI, dan kunci layar. Hanya saat Anda atau asisten yang Anda hubungkan memintanya: tangkapan layar, teks layar, mengetuk dan mengetik. Membaca kode pemasangan saat memasangkan tanpa PC.</string>
     <string name="cfg_vpn_conectada">terhubung</string>
     <string name="cfg_vpn_desconectada">terputus</string>
     <string name="cfg_titulo">Setelan</string>
     <string name="cfg_diag">Diagnosis TV</string>
-    <string name="cfg_diag_det">Internet, DNS, VPN, dan alasan aplikasi berhenti — sekaligus</string>
+    <string name="cfg_diag_det">Internet, VPN, dan mengapa sebuah aplikasi berhenti — semuanya sekaligus</string>
     <string name="cfg_tema_det">Beralih ke tampilan berikutnya</string>
     <string name="cfg_nunca">Tidak pernah</string>
     <string name="cfg_min">%1$d mnt</string>
@@ -18,32 +18,32 @@
     <string name="cfg_atualizar_det">Versi %1$s · %2$s</string>
     <string name="cfg_procurando">memeriksa GitHub…</string>
     <string name="cfg_instalar">Pasang versi %1$d sekarang</string>
-    <string name="cfg_instalar_det">Launcher tertutup dan kembali sendiri dalam beberapa detik</string>
+    <string name="cfg_instalar_det">Sofaly tertutup dan kembali sendiri dalam beberapa detik</string>
     <string name="cfg_instalando">mengunduh dan memeriksa…</string>
     <string name="cfg_sec_rede">Jaringan</string>
     <string name="cfg_dns">DNS pribadi</string>
-    <string name="cfg_dns_caiu">" · %1$s tidak menjawab, kembali ke otomatis"</string>
+    <string name="cfg_dns_reserva">" · %1$s tidak merespons. Dipakai: %2$s, sampai kembali"</string>
     <string name="cfg_velocidade">Uji kecepatan internet</string>
     <string name="cfg_velocidade_det">Mengunduh 25 MB lalu mengukur</string>
     <string name="cfg_testando">Menguji…</string>
     <string name="cfg_nao_mudou_do">tidak bisa diubah (Device Owner tidak aktif?)</string>
     <string name="cfg_sec_ligado">Yang aktif — %1$s</string>
     <string name="cfg_ligado">aktif</string>
-    <string name="cfg_so_pc">" · hanya dengan komputer (adb)"</string>
+    <string name="cfg_so_pc">" · hanya dengan komputer"</string>
     <string name="cfg_perm_fixas">Izin tetap diberikan</string>
-    <string name="cfg_shell_estado">Shell sendiri</string>
-    <string name="cfg_shell_pareado">dipasangkan: launcher tersambung lagi sendiri lewat Debugging nirkabel</string>
+    <string name="cfg_shell_estado">Akses lanjutan</string>
+    <string name="cfg_shell_pareado">dipasangkan: Sofaly tersambung lagi sendiri lewat Debugging nirkabel</string>
     <string name="cfg_shell_nunca">belum dipasangkan: gunakan “Pasangkan tanpa PC” di bawah</string>
-    <string name="cfg_sec_shizuku">Shell launcher (ADB Wi-Fi)</string>
+    <string name="cfg_sec_shizuku">Akses lanjutan Sofaly (ADB Wi-Fi)</string>
     <string name="cfg_parear">Pasangkan tanpa PC</string>
-    <string name="cfg_parear_det">Membuka layar pemasangan Android dengan keypad launcher di atasnya</string>
-    <string name="cfg_acess_off">layanan aksesibilitas launcher nonaktif</string>
-    <string name="cfg_versao">Versi launcher</string>
+    <string name="cfg_parear_det">Membuka layar pemasangan Android dengan keypad Sofaly di atasnya</string>
+    <string name="cfg_acess_off">layanan aksesibilitas Sofaly nonaktif</string>
+    <string name="cfg_versao">Versi Sofaly</string>
     <string name="cfg_desconhecida">tidak diketahui</string>
     <string name="cfg_depuracao">Debugging nirkabel</string>
-    <string name="cfg_depuracao_on">dijaga tetap aktif oleh launcher</string>
+    <string name="cfg_depuracao_on">dijaga tetap aktif oleh Sofaly</string>
     <string name="cfg_depuracao_android">sesuai bawaan Android</string>
-    <string name="cfg_chave">Kunci shell sendiri</string>
+    <string name="cfg_chave">Kunci akses lanjutan</string>
     <string name="cfg_calculando">menghitung…</string>
     <string name="cfg_erro">galat: %1$s</string>
     <string name="cfg_licencas">Lisensi dan kredit</string>
@@ -60,15 +60,15 @@
     <string name="rec_sobre">Tampil di atas</string>
     <string name="rec_sobre_sem">tanpa ini: catatan dan pemasangan tanpa PC tidak tampil di atas aplikasi</string>
     <string name="rec_seguras">Setelan aman</string>
-    <string name="rec_seguras_sem">tanpa ini: DNS tidak bisa diubah dan layanan tombol serta debugging nirkabel tidak bisa dimulai ulang otomatis (hanya dengan PC atau shell launcher)</string>
+    <string name="rec_seguras_sem">tanpa ini: server internet tidak bisa diganti dan layanan tombol serta debugging nirkabel tidak menyala ulang sendiri (hanya dengan PC atau akses lanjutan Sofaly)</string>
     <string name="rec_teclas">Layanan tombol</string>
     <string name="rec_teclas_sem">tanpa ini: HOME bisa membuka launcher Google dan tombol Netflix/YouTube tidak diatur ulang</string>
-    <string name="rec_tudo">semua aktif</string>
+    <string name="rec_tudo">tidak ada yang kurang</string>
     <string name="rec_faltam">%1$d dari %2$d fitur belum aktif</string>
     <string name="bv_titulo">Selamat datang</string>
     <string name="bv_texto">Layar utama, jam, cuaca, alarm, dan screensaver sudah berfungsi. Aktifkan sisanya di sini jika mau (%1$s).</string>
     <string name="bv_comecar">Mulai</string>
-    <string name="bv_comecar_det">Ke layar utama</string>
+    <string name="bv_comecar_det">Sisanya ada di Setelan</string>
     <string name="bv_perm">Aktifkan kalender, lokasi, dan akun</string>
     <string name="bv_perm_det">Acara kalender, cuaca kota Anda, inisial akun di profil</string>
     <string name="bv_teclas">Aktifkan layanan tombol</string>
@@ -141,7 +141,7 @@
     <string name="al_ligado">Aktif</string>
     <string name="al_desligado">Nonaktif</string>
     <string name="al_novo">Alarm baru</string>
-    <string name="al_editar">Edit alarm</string>
+    <string name="al_editar">Ubah alarm</string>
     <string name="al_apagar">Hapus</string>
     <string name="al_hoje">hari ini</string>
     <string name="al_amanha">besok</string>
@@ -242,26 +242,26 @@
     <string name="som_rampa1">Naik dalam 1½ mnt</string>
     <string name="som_rampa2">Naik dalam 2 mnt</string>
     <string name="vel_resultado">Internet: %1$.0f Mbps (mengunduh %2$.0f MB dalam %3$.1f dtk)</string>
-    <string name="vel_falhou">Uji gagal (tanpa internet atau server mati)</string>
+    <string name="vel_falhou">Tes kecepatan tidak selesai. Periksa internet dan coba lagi.</string>
     <string name="esc_atual">"  ·  saat ini"</string>
     <string name="esc_botao">Tombol %1$s membuka:</string>
     <string name="fd_nascer">terbit %1$s</string>
     <string name="fd_por">terbenam %1$s</string>
     <string name="dns_auto">Otomatis</string>
-    <string name="dns_auto_det">Memakai DNS router dan mengenkripsi jika diterima (bawaan Android)</string>
+    <string name="dns_auto_det">Memakai server router dan melindungi koneksi bila didukung (default Android)</string>
     <string name="dns_desl">Nonaktif</string>
-    <string name="dns_desl_det">DNS biasa, tanpa enkripsi</string>
+    <string name="dns_desl_det">Server biasa, tanpa perlindungan</string>
     <string name="dns_publicos">Server publik</string>
     <string name="dns_meus">Server saya</string>
     <string name="dns_adicionar">+  Tambah server</string>
-    <string name="dns_adicionar_det">Alamat DNS-over-TLS, misalnya dns.example.com</string>
-    <string name="dns_sem_permissao">"Tidak ada izin untuk mengubah DNS. Di komputer: "</string>
+    <string name="dns_adicionar_det">Alamat server yang terlindungi, seperti dns.contoh.com</string>
+    <string name="dns_sem_permissao">Tidak ada izin untuk mengganti server internet. Panel web belum bisa memberikannya: aktifkan akses lanjutan Sofaly di Setelan › Sistem › Lanjutan.</string>
     <string name="dns_troque_antes">ganti server sebelum menghapus yang ini</string>
     <string name="dns_remover_q">Hapus %1$s?</string>
     <string name="dns_remover">Hapus</string>
     <string name="dns_nome_opc">Nama (opsional)</string>
     <string name="dns_endereco_ex">Alamat, mis. dns.example.com</string>
-    <string name="dns_adicionar_tit">Tambah server DNS</string>
+    <string name="dns_adicionar_tit">Tambah server internet</string>
     <string name="dns_salvar_usar">Simpan dan gunakan</string>
     <string name="dns_invalido">Alamat tidak valid. Gunakan nama seperti dns.example.com (Android tidak menerima nomor IP).</string>
     <string name="dns_em_uso">Dipakai: %1$s</string>
@@ -290,26 +290,26 @@
     <string name="diag_sem_cripto">enkripsi TIDAK aktif</string>
     <string name="diag_resolve">meresolusi nama (%1$d ms)</string>
     <string name="diag_nao_resolve">TIDAK meresolusi nama</string>
-    <string name="diag_caiu">%1$s gagal sebelumnya dan saya kembali ke otomatis</string>
+    <string name="diag_reserva">%1$s gagal. Dipakai: %2$s, sampai kembali</string>
     <string name="diag_nenhum_app">tidak ada aplikasi</string>
     <string name="diag_vpn_nada">tidak ada VPN yang dikunci atau aktif</string>
     <string name="diag_vpn_desc">%1$s dikunci, tetapi TERPUTUS (internet tetap jalan tanpa VPN)</string>
     <string name="diag_vpn_nao_validada">%1$s terhubung, tetapi Android tidak memvalidasi terowongan</string>
     <string name="diag_vpn_ok">%1$s terhubung dan berfungsi</string>
-    <string name="diag_sofaly_ok">api.sofaly.tv menjawab: cuaca, podcast, transkrip, dan lainnya berjalan</string>
-    <string name="diag_sofaly_sem">api.sofaly.tv tidak menjawab. Semua di rumah tetap berjalan; cuaca, pencarian podcast, dan plugin menunggu</string>
-    <string name="diag_sofaly_desligado">api.sofaly.tv dijeda untuk pemeliharaan. Semua di rumah tetap berjalan</string>
-    <string name="diag_sofaly_falta">api.sofaly.tv menjawab, tapi bagian ini mati: %1$s</string>
+    <string name="diag_sofaly_ok">Sofaly online menjawab: cuaca, podcast, transkrip, dan lainnya berjalan</string>
+    <string name="diag_sofaly_sem">Sofaly online tidak menjawab. Semua di rumah tetap berjalan; cuaca, pencarian podcast, dan plugin menunggu</string>
+    <string name="diag_sofaly_desligado">Sofaly online dijeda untuk pemeliharaan. Semua di rumah tetap berjalan</string>
+    <string name="diag_sofaly_falta">Sofaly online menjawab, tapi bagian ini mati: %1$s</string>
     <string name="diag_sofaly_clima">cuaca</string>
     <string name="diag_sofaly_podcasts">pencarian podcast</string>
     <string name="diag_sofaly_ia">transkrip dan ringkasan</string>
     <string name="diag_sofaly_comunidade">bantu rumah lain</string>
     <string name="diag_sofaly_celular">ponsel di luar rumah</string>
     <string name="diag_r_sem_wifi">TV tidak memiliki Wi-Fi</string>
-    <string name="diag_r_dns_fora">DNS tidak menjawab: internet sepertinya mati</string>
+    <string name="diag_r_dns_fora">pencarian alamat tidak menjawab: internet tampaknya mati</string>
     <string name="diag_r_net_fora">internet tidak tembus (router atau penyedia)</string>
-    <string name="diag_r_dns">DNS tidak meresolusi nama: aplikasi tidak bisa menemukan servernya</string>
-    <string name="diag_r_net">DNS berfungsi, tetapi internet tidak menjawab</string>
+    <string name="diag_r_dns">pencarian alamat gagal: aplikasi tidak menemukan servernya</string>
+    <string name="diag_r_net">pencarian alamat berfungsi, tetapi internet tidak menjawab</string>
     <string name="diag_r_vpn">jaringan baik; hanya VPN yang mati (aplikasi berjalan tanpanya)</string>
     <string name="diag_r_atencao">jaringan berfungsi, ada hal yang perlu diperhatikan di bawah</string>
     <string name="diag_r_ok">jaringan baik. Jika ada aplikasi yang berhenti, lihat apa yang terjadi di bawah</string>
@@ -336,39 +336,40 @@
     <string name="diag_apps">Aplikasi (7 hari terakhir)</string>
     <string name="diag_lendo">Membaca riwayat aplikasi</string>
     <string name="diag_sem_perm">Tidak ada izin untuk membaca crash aplikasi lain</string>
-    <string name="diag_sem_perm_det">Launcher memberi dirinya READ_LOGS dan DUMP lewat shell sendiri; tunggu beberapa menit atau mulai ulang TV</string>
+    <string name="diag_sem_perm_det">Sofaly memberi dirinya izin membaca catatan TV lewat akses lanjutan; tunggu beberapa menit atau mulai ulang TV</string>
     <string name="diag_nada">tidak ada catatan</string>
-    <string name="diag_erros">Galat launcher (dicatat olehnya)</string>
+    <string name="diag_erros">Galat Sofaly (dicatat oleh Sofaly sendiri)</string>
     <string name="diag_sem_erros">Tidak ada galat tercatat</string>
-    <string name="diag_sem_erros_det">Launcher menyimpan %1$d crash terakhirnya di sini</string>
-    <string name="diag_erro">Galat launcher</string>
+    <string name="diag_sem_erros_det">Sofaly menyimpan %1$d crash terakhirnya di sini</string>
+    <string name="diag_erro">Galat Sofaly</string>
     <string name="diag_apagar">Hapus galat tercatat</string>
     <string name="diag_apagar_det">Mengosongkan daftar di atas (tidak menyentuh yang lain)</string>
     <string name="diag_app_ok">Tidak ada crash, macet, atau keluar tidak normal dalam 7 hari terakhir.\n\nJika aplikasi terbuka tetapi tidak memuat apa pun, masalahnya biasanya jaringan: lihat bagian Jaringan di layar sebelumnya.</string>
     <string name="atu_nunca">belum diperiksa</string>
     <string name="atu_android9">perlu Android 9 atau lebih baru</string>
     <string name="atu_ocupado">sedang memeriksa</string>
-    <string name="atu_erro">galat: %1$s %2$s</string>
+    <string name="atu_erro">Tidak bisa memeriksa pembaruan: %1$s</string>
     <string name="atu_em_dia">terbaru (terpasang %1$d, terbaru %2$d)</string>
     <string name="atu_sem_tag">Rilis terbaru tidak punya versi di tag-nya</string>
-    <string name="atu_sem_apk">Rilis %1$d tidak punya APK atau SHA-256</string>
+    <string name="atu_sem_apk">Release %1$d tanpa berkas aplikasi atau kode verifikasi</string>
     <string name="atu_sha">Rilis %1$d: SHA-256 tidak cocok, tidak dipasang</string>
-    <string name="atu_ilegivel">Rilis %1$d: APK tidak terbaca</string>
+    <string name="atu_ilegivel">Release %1$d: berkas aplikasi tidak terbaca</string>
     <string name="atu_pacote">Rilis %1$d: paket berbeda (%2$s)</string>
-    <string name="atu_versao">Rilis %1$d: versi APK (%2$d) tidak cocok dengan tag</string>
+    <string name="atu_versao">Release %1$d: versi berkas (%2$d) tidak cocok dengan tag</string>
     <string name="atu_chave">GitHub punya versi %1$d, tetapi ditandatangani dengan kunci lain yang tidak diterima TV ini: TV ini diperbarui dari PC</string>
     <string name="atu_disponivel">versi %1$d siap dipasang (terpasang %2$d)</string>
     <string name="atu_trocou">versi berubah sejak pemeriksaan terakhir</string>
     <string name="atu_instalando">memasang %1$d (terpasang %2$d)</string>
     <string name="atu_ok">diperbarui</string>
-    <string name="atu_falhou">pemasangan gagal (%1$d): %2$s</string>
+    <string name="atu_falhou">Pembaruan tidak terpasang (kode %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">Versi %2$s gagal terpasang %1$d kali, jadi Sofaly menunggu versi yang lebih baru.</string>
     <string name="atu_ruim">versi %1$d crash di TV ini tepat setelah dipasang: tidak akan dipasang lagi</string>
     <string name="atu_segurada">versi %1$d ditahan (bermasalah di TV lain): menunggu versi berikutnya</string>
     <string name="atu_sem_espaco">ruang tidak cukup untuk memasang %1$d: perlu %2$s kosong, tersedia %3$s</string>
     <string name="vig_aviso_titulo">Pembaruan dijeda</string>
     <string name="vig_pausada">versi %1$d crash dua kali tepat setelah dipasang · pembaruan otomatis menunggu versi berikutnya</string>
     <string name="vig_pausada_tela">versi %1$d crash dua kali tepat setelah dipasang · “%2$s” tetap nonaktif sampai versi berikutnya</string>
-    <string name="vig_tela_bloqueada">Layar ini nonaktif sampai pembaruan berikutnya (membuat launcher crash)</string>
+    <string name="vig_tela_bloqueada">Layar ini nonaktif sampai pembaruan berikutnya (membuat Sofaly crash)</string>
     <string name="cfg_vig_liberar">Mode aman</string>
     <string name="home_voz_indisponivel">Pencarian suara tidak terbuka di TV ini</string>
     <string name="home_alarme_hoje">hari ini</string>
@@ -578,7 +579,7 @@
     <string name="pr_dispensar">Tutup</string>
     <string name="pr_ontem">kemarin</string>
     <string name="pr_agora">sekarang</string>
-    <string name="pr_configuracoes">Setelan launcher</string>
+    <string name="pr_configuracoes">Setelan Sofaly</string>
     <string name="pr_tocar_pausar">Putar atau jeda</string>
     <string name="pr_proxima">Berikutnya</string>
     <string name="pr_tocando">diputar</string>
@@ -624,6 +625,8 @@
     <string name="idioma_original">Asli dengan subtitle</string>
     <string name="idioma_dublado">Sulih suara</string>
     <string name="idioma_legendado">Bersubtitle</string>
+    <string name="player_canal_favorito">favorit</string>
+    <string name="filmes_na_lista">di daftar tontonan Anda</string>
     <string name="idioma_dublado_curto">Sulih suara</string>
     <string name="idioma_versao_legendada">Versi bersubtitle</string>
     <string name="idioma_versao_dublada">Versi sulih suara</string>
@@ -633,7 +636,7 @@
     <string name="legenda_acertada">Subtitle disesuaikan dengan ucapan · %1$s</string>
     <string name="legenda_pronta">Subtitle siap</string>
     <string name="legenda_nenhuma">Tidak ada subtitle dalam bahasa TV untuk video ini</string>
-    <string name="legenda_erro">Tidak bisa mencari subtitle</string>
+    <string name="legenda_erro">Tidak bisa mencari subtitel. Periksa internet dan coba lagi.</string>
     <string name="legenda_invalida">File yang diunduh bukan subtitle</string>
     <string name="legenda_sem_conta">Tambahkan kunci OpenSubtitles Anda di Setelan › TV dan film › Film dan serial</string>
     <string name="legenda_escolher">Subtitle untuk \"%1$s\"</string>
@@ -768,12 +771,12 @@
     <string name="home_instalado_externo">%1$s kini di penyimpanan eksternal.</string>
     <string name="home_instalado_dispositivo">%1$s kembali ke perangkat.</string>
     <string name="home_instalar_lugar_falhou">Tidak bisa memindahkan %1$s: %2$s</string>
-    <string name="home_instalar_lugar_sem_shell">shell bawaan TV tidak aktif</string>
+    <string name="home_instalar_lugar_sem_shell">akses lanjutan TV tidak aktif</string>
     <string name="home_instalar_lugar_sem_pendrive">tidak ada flashdisk yang diatur sebagai penyimpanan TV</string>
     <string name="st_titulo">Flashdisk dan penyimpanan</string>
     <string name="st_explica">Pilih cara TV memakai flashdisk. Ruang kurang? Bisa jadi penyimpanan TV untuk aplikasi berat.</string>
     <string name="st_linha_det">Gunakan flashdisk sebagai penyimpanan TV</string>
-    <string name="st_sem_shell">Butuh shell bawaan TV (Setelan › Sistem › Lanjutan).</string>
+    <string name="st_sem_shell">Butuh akses lanjutan TV (Setelan › Sistem › Lanjutan).</string>
     <string name="st_sem_pen">Tidak ada flashdisk.</string>
     <string name="st_tv_livre">Penyimpanan TV: %1$s kosong dari %2$s</string>
     <string name="st_pen">Flashdisk · %1$s · %2$s</string>
@@ -807,6 +810,10 @@
     <string name="st_formatando">Memformat… bisa beberapa menit.</string>
     <string name="st_pronto">Selesai.</string>
     <string name="st_falhou">Gagal: %1$s</string>
+    <string name="st_f_sem_espaco">ruang kosong tidak cukup</string>
+    <string name="st_f_ilegivel">beberapa folder tidak dapat dibaca</string>
+    <string name="st_f_medir">kecepatan tidak dapat diukur</string>
+    <string name="st_f_generico">kesalahan tak terduga (detail ada di log)</string>
     <string name="st_depois">Sekarang pilih aplikasi yang dipindah ke flashdisk.</string>
     <string name="st_pin">PIN panel untuk mengubah flashdisk</string>
     <string name="st_copiar_titulo">Salin isinya dulu? (%1$s)</string>
@@ -850,7 +857,7 @@
     <string name="ver_nao">Tidak</string>
     <string name="ver_respondido_sim">dijawab “ya”</string>
     <string name="ver_respondido_nao">dijawab “tidak”</string>
-    <string name="atu_migracao_disponivel">versi %1$d: siap memindahkan TV ini ke aplikasi baru (tv.sofaly.launcher)</string>
+    <string name="atu_migracao_disponivel">versi %1$d: siap memindahkan TV ini ke aplikasi baru</string>
     <string name="atu_migracao_instalando">memasang aplikasi baru (%1$d); lalu aplikasi itu mengambil alih TV ini dengan semua pengaturan</string>
     <string name="dns_nota_familia">keluarga, memblokir situs dewasa</string>
     <string name="dns_nota_malware">memblokir malware</string>
@@ -867,9 +874,9 @@
     <string name="ief_roteador_travado" formatted="true">TV ada di Wi-Fi, tetapi router dan internet tidak menjawab%1$s: router mungkin macet. Mematikan dan menyalakan router biasanya mengatasinya.</string>
     <string name="ief_sem_internet" formatted="true">Wi-Fi baik, tetapi internet tidak sampai%1$s; mungkin penyedia atau router%2$s</string>
     <string name="ief_vpn_culpada" formatted="true">" (VPN yang menyala juga bisa jadi penyebabnya)."</string>
-    <string name="ief_dns" formatted="true">Internet sampai, tetapi DNS%1$s tidak menjawab%2$s: aplikasi tidak menemukan servernya. Mengubah DNS ke Otomatis mengatasinya.</string>
+    <string name="ief_dns" formatted="true">Internet berfungsi, tetapi pencarian alamat%1$s tidak menjawab%2$s: aplikasi tidak menemukan servernya. Mengubah server internet ke Otomatis akan memperbaikinya.</string>
     <string name="ief_entre_parenteses" formatted="true">" (%1$s)"</string>
-    <string name="ief_bloqueio" formatted="true">Internet dan DNS menjawab, tetapi halaman uji Google %1$s: ada yang menghalangi di jalan (VPN, blokir DNS, atau jaringan yang meminta login).</string>
+    <string name="ief_bloqueio" formatted="true">Internet dan pencarian alamat menjawab, tetapi halaman uji Google %1$s: ada sesuatu di jalur (VPN, pemblokiran alamat, atau jaringan yang meminta login) yang menghalanginya.</string>
     <string name="ief_nao_abriu" formatted="true">tidak terbuka</string>
     <string name="ief_codigo_diferente" formatted="true">menjawab berbeda (kode %1$d)</string>
     <string name="ief_vpn_desligada" formatted="true">Internet baik; hanya VPN yang mati (aplikasi tetap jalan tanpanya).%1$s</string>
@@ -879,11 +886,11 @@
     <string name="ief_lenta_roteador_igual" formatted="true">, dan router melihat hal yang sama: masalahnya di penyedia</string>
     <string name="ief_lenta_http" formatted="true">halaman uji butuh %1$.1f dtk untuk terbuka</string>
     <string name="ief_queda_recente" formatted="true">Internet baik sekarang; %1$s.</string>
-    <string name="ief_tudo_ok" formatted="true">Semua baik: Wi-Fi, internet, dan DNS menjawab.%1$s%2$s</string>
+    <string name="ief_tudo_ok" formatted="true">Semua baik: Wi-Fi, internet, dan pencarian alamat menjawab.%1$s%2$s</string>
     <string name="ief_sem_quedas_24h" formatted="true">" Tidak ada gangguan dalam 24 jam terakhir."</string>
     <string name="ief_sem_quedas_parcial" formatted="true">" Tidak ada gangguan tercatat (TV hanya mengukur sebagian dari 24 jam terakhir)."</string>
     <string name="ief_roteador_avisa" formatted="true">" (Router melaporkan masalah internet, tetapi TV berjalan normal.)"</string>
-    <string name="ief_caiu_dns" formatted="true">DNS gagal</string>
+    <string name="ief_caiu_dns" formatted="true">pencarian alamat gagal</string>
     <string name="ief_caiu_internet" formatted="true">internet mati</string>
     <string name="ief_queda_sem_medir" formatted="true">%1$s %2$s (lalu TV berhenti mengukur; tidak diketahui kapan kembali)</string>
     <string name="ief_quedas_n" formatted="true">; %1$d gangguan dalam 24 jam</string>
@@ -903,8 +910,8 @@
     <string name="ief_s_wifi_desconectado" formatted="true">Wi-Fi: terputus</string>
     <string name="ief_s_wifi_dbm" formatted="true">Wi-Fi: %1$d dBm</string>
     <string name="ief_s_rede_conectada" formatted="true">jaringan: tersambung</string>
-    <string name="ief_s_internet" formatted="true">internet tanpa DNS: %1$s</string>
-    <string name="ief_s_dns" formatted="true">DNS tanpa cache: %1$s%2$s</string>
+    <string name="ief_s_internet" formatted="true">internet tanpa pencarian alamat: %1$s</string>
+    <string name="ief_s_dns" formatted="true">pencarian alamat tanpa cache: %1$s%2$s</string>
     <string name="ief_s_ms" formatted="true">%1$d ms</string>
     <string name="ief_s_falhou" formatted="true">gagal</string>
     <string name="ief_s_pagina" formatted="true">halaman uji: %1$s</string>

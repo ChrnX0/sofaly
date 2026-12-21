@@ -154,11 +154,13 @@ object DesempenhoTv {
     }
 
     fun ligar(a: Activity) {
+        RenderHint.ligar(a)
         if (ouvinte != null) return
         val app = a.applicationContext
         contarDesde = SystemClock.uptimeMillis() + MovimentoAdaptativo.IGNORAR_INICIO_MS
         val o = Window.OnFrameMetricsAvailableListener { _, m, _ ->
             CompatibilidadeTv.quadroDaHome(app)   // relatório de compatibilidade: 1º quadro depois da tela acender
+            RenderHint.quadro(m)   // CPU mais rápida para os quadros da HOME (Android 12+)
             val ms = m.getMetric(FrameMetrics.TOTAL_DURATION) / 1_000_000.0
             val abriu = abriuEm
             julgar(ms, (m.getMetric(FrameMetrics.COMMAND_ISSUE_DURATION) / 1_000).toInt().coerceAtLeast(0), app)
@@ -166,6 +168,7 @@ object DesempenhoTv {
                 parcial.quadro(ms)
                 if (abriu != 0L) {
                     abriuEm = 0L
+                    StartupTrace.partesDoQuadro(m)   // em que fase do 1º quadro foi o tempo (animação, layout, desenho, sync)
                     StartupTrace.primeiroQuadro()   // a abertura a frio em etapas termina aqui (só a primeira conta)
                     val abertura = (SystemClock.uptimeMillis() - abriu).toInt()
                     parcial.abertura(abertura)
@@ -174,17 +177,18 @@ object DesempenhoTv {
                 }
             }
         }
-        try { a.window.addOnFrameMetricsAvailableListener(o, Handler(fio.looper)); ouvinte = o } catch (_: Exception) {}
+        try { a.window.addOnFrameMetricsAvailableListener(o, Handler(fio.looper)); ouvinte = o } catch (_: Exception) {} // medição de desempenho é opcional; sem ela o app roda igual
     }
 
     fun desligar(a: Activity) {
+        RenderHint.desligar()   // fora da HOME o sistema não segura a CPU alta por nós
         val o = ouvinte ?: return
         ouvinte = null
         // Quadro de antes da saída (a animação de abrir o app) pode chegar à thread dos quadros DEPOIS do fecharTrechoObs()
         // e reabrir o trecho: a próxima visita somaria o tempo fora da HOME (revisão do #764). Fechado, nada conta até o
         // próximo ligar(), que volta a marcar o início.
         contarDesde = Long.MAX_VALUE
-        try { a.window.removeOnFrameMetricsAvailableListener(o) } catch (_: Exception) {}
+        try { a.window.removeOnFrameMetricsAvailableListener(o) } catch (_: Exception) {} // limpeza: se o ouvinte já foi solto, não há o que fazer
         // Rodada começada no aquecimento do processo e não fechada: sem zerar, ela terminaria horas depois e seria jogada
         // fora como aquecimento. Só essa é zerada: as outras seguem somando visitas curtas à HOME (uma ida de 5-10 s
         // nunca chega a 600 quadros sozinha; revisão 30/11/2026). Na thread dos quadros, a mesma do julgar().
@@ -246,6 +250,9 @@ object DesempenhoTv {
 
     /** Mediana do tempo de abertura da HOME na versão atual (relatório de compatibilidade). Null sem medida. */
     fun aberturaMediana(ctx: Context): Int? = Desempenho.mediana(medidas(ctx).second.aberturas)
+
+    /** Para o Sentry: (quadro lento de agora, o da versão anterior) só se a versão atual piorou; senão null. */
+    fun lentoParaSentry(ctx: Context): Pair<Int, Int>? = comparacao(ctx)?.takeIf { it.piorou }?.let { it.p90Agora to it.p90Antes }
 
     fun comparacao(ctx: Context): Desempenho.Comparacao? = medidas(ctx).let { (a, b) -> Desempenho.comparar(a, b) }
 

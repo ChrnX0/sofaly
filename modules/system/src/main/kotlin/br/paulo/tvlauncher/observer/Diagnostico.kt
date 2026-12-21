@@ -38,7 +38,7 @@ object Diagnostico {
     private const val JANELA_MS = 7L * 24 * 60 * 60 * 1000
 
     /** [nivel]: 0 = ok, 1 = atenção, 2 = falha. */
-    class Item(val titulo: String, val detalhe: String, val nivel: Int)
+    class Item(val titulo: String, val detalhe: String, val nivel: Int, val dnsCaiu: Boolean = false)
 
     // ---------------------------------------------------------------- rede
 
@@ -79,17 +79,17 @@ object Diagnostico {
         val e = Dns.atual(ctx)
         val tls = Dns.situacaoDaRede(ctx)
         val ms = Dns.testarResolucao(ctx)
-        val caiu = Dns.servidorQueCaiu(ctx)
+        val queda = Dns.queda(ctx)
         val partes = mutableListOf(rotulo)
         if (e.modo == Dns.Modo.HOST) partes += if (tls.tlsAtivo) txt(R.string.diag_cripto) else txt(R.string.diag_sem_cripto)
         partes += if (ms != null) txt(R.string.diag_resolve, ms) else txt(R.string.diag_nao_resolve)
-        if (caiu != null) partes += txt(R.string.diag_caiu, caiu)
+        if (queda != null) partes += txt(R.string.diag_reserva, queda.caiu, queda.emUso)
         val nivel = when {
             ms == null -> 2
             e.modo == Dns.Modo.HOST && !tls.tlsAtivo -> 1
             else -> 0
         }
-        return Item("DNS", partes.joinToString(" · "), nivel)
+        return Item("DNS", partes.joinToString(" · "), nivel, dnsCaiu = queda != null)
     }
 
     /** VPN: qual app está fixado como "sempre ativa" e se o túnel está de pé (e validado). */
@@ -136,7 +136,7 @@ object Diagnostico {
     fun veredito(wifi: Item, internet: Item, dns: Item, vpn: Item): Item = when {
         wifi.nivel == 2 && wifi.detalhe == txt(R.string.diag_wifi_desc) -> Item(R_, txt(R.string.diag_r_sem_wifi), 2)
         internet.nivel == 2 && dns.nivel == 2 -> Item(R_,
-            if (dns.detalhe.contains(txt(R.string.diag_caiu, ""))) txt(R.string.diag_r_dns_fora) else txt(R.string.diag_r_net_fora), 2)
+            if (dns.dnsCaiu) txt(R.string.diag_r_dns_fora) else txt(R.string.diag_r_net_fora), 2)
         dns.nivel == 2 -> Item(R_, txt(R.string.diag_r_dns), 2)
         internet.nivel == 2 -> Item(R_, txt(R.string.diag_r_net), 2)
         vpn.nivel == 1 -> Item(R_, txt(R.string.diag_r_vpn), 1)

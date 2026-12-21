@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Contato para denunciar conteúdo (Play completa, 07/12/2026): ListasTermosActivity. -->
+<resources>
+    <string name="listas_termos_denuncia">किसी सामग्री की शिकायत के लिए %1$s पर लिखें।</string>
+</resources>

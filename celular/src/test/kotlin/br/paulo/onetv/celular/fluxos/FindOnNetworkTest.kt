@@ -235,7 +235,7 @@ class FindOnNetworkTest {
         anunciar("Quarto 2b3c4d5e", "192.168.1.60", "Quarto", "2b3c4d5e")
         assertEquals(listOf(Pareamento.Tv("Quarto", "192.168.1.60", fpA, "", "2b3c4d5e", "")), Tvs.lista(app))
         comTexto(a, "Quarto")
-        comTexto(a, s(R.string.cel_pareada_segura, "192.168.1.60"))
+        comTexto(a, s(R.string.cel_pareada_segura_curta))
         assertFalse(s(R.string.cel_na_rede) in todos(a))
     }
 
@@ -295,5 +295,110 @@ class FindOnNetworkTest {
         ShadowLooper.idleMainLooper()
         val (_, web) = painel(shadowOf(a).nextStartedActivity ?: error("o painel não abriu"))
         assertEquals("http://192.168.1.60:8080/", shadowOf(web).lastLoadedUrl)
+    }
+
+    // ------------------------------------------------------------------ 09/12/2026: TV some da rede, muda de IP, serviço renomeado
+
+    /** A TV achada que desliga some da lista (onServiceLost), sem esperar fechar a tela. */
+    @Test fun foundTvThatLeavesTheNetworkDisappears() {
+        val a = lista()
+        val quarto = servico("Quarto 2b3c4d5e")
+        achar(quarto); resolver(quarto, "192.168.1.60", "Quarto", "2b3c4d5e")
+        comTexto(a, "Quarto")
+        buscas().single().onServiceLost(quarto)
+        ShadowLooper.idleMainLooper()
+        assertTrue("a TV desligada ficou na lista: ${todos(a)}", todos(a).none { it == "Quarto" })
+        comTexto(a, s(R.string.cel_vazio))
+    }
+
+    /** A TV achada que volta com outro IP aparece uma vez só, no IP novo. */
+    @Test fun foundTvThatChangesIpShowsOnce() {
+        val a = lista()
+        val quarto = servico("Quarto 2b3c4d5e")
+        achar(quarto); resolver(quarto, "192.168.1.60", "Quarto", "2b3c4d5e")
+        buscas().single().onServiceLost(quarto)
+        ShadowLooper.idleMainLooper()
+        val volta = servico("Quarto 2b3c4d5e (2)")   // o Android renomeia o serviço que volta
+        achar(volta); resolver(volta, "192.168.1.70", "Quarto", "2b3c4d5e")
+        assertEquals(1, textos(a.window.decorView).count { it.text.toString() == "Quarto" })
+        comTexto(a, s(R.string.cel_achada, "192.168.1.70"))
+        assertTrue(todos(a).none { it == s(R.string.cel_achada, "192.168.1.60") })
+    }
+
+    /** Mesmo sem aviso de "perdeu", a TV com o mesmo id em outro IP troca de linha em vez de duplicar. */
+    @Test fun sameIdOnNewIpReplacesTheLine() {
+        val a = lista()
+        val um = servico("Quarto 2b3c4d5e"); val dois = servico("Quarto 2b3c4d5e (2)")
+        achar(um); resolver(um, "192.168.1.60", "Quarto", "2b3c4d5e")
+        achar(dois); resolver(dois, "192.168.1.70", "Quarto", "2b3c4d5e")
+        assertEquals(1, textos(a.window.decorView).count { it.text.toString() == "Quarto" })
+        comTexto(a, s(R.string.cel_achada, "192.168.1.70"))
+    }
+
+    /** Duas TVs: uma sai, a outra fica. */
+    @Test fun oneOfTwoTvsLeavesTheOtherStays() {
+        val a = lista()
+        val quarto = servico("Quarto 2b3c4d5e"); val sala = servico("Sala 1a2b3c4d")
+        achar(quarto); resolver(quarto, "192.168.1.60", "Quarto", "2b3c4d5e")
+        achar(sala); resolver(sala, "192.168.1.61", "Sala", "1a2b3c4d")
+        buscas().single().onServiceLost(quarto)
+        ShadowLooper.idleMainLooper()
+        comTexto(a, "Sala")
+        assertTrue(todos(a).none { it == "Quarto" })
+    }
+
+    // ------------------------------------------------------------------ a busca não começa
+
+    /** Wi-Fi desligado ou serviço do sistema ocupado: o aviso diz o que fazer, em vez de só a lista vazia. */
+    @Test fun searchThatFailsToStartSaysSoAndOffersRetryAndTypingTheAddress() {
+        val a = lista()
+        assertTrue(todos(a).none { it == s(R.string.cel_busca_falhou) })
+        buscas().single().onStartDiscoveryFailed(tipo, 0)
+        ShadowLooper.idleMainLooper()
+        comTexto(a, s(R.string.cel_busca_falhou))
+        comTexto(a, s(R.string.cel_enviar_de_novo))
+        comTexto(a, s(R.string.cel_digitar_ip))
+    }
+
+    @Test fun retryStartsANewSearchAndClearsTheNotice() {
+        val a = lista()
+        val morta = buscas().single()
+        morta.onStartDiscoveryFailed(tipo, 0)
+        ShadowLooper.idleMainLooper()
+        (comTexto(a, s(R.string.cel_enviar_de_novo))).performClick()
+        ShadowLooper.idleMainLooper()
+        assertTrue(todos(a).none { it == s(R.string.cel_busca_falhou) })
+        // A que falhou nunca foi registrada no sistema (não se para): o Robolectric só a deixa na lista. Há uma nova, diferente.
+        assertTrue("sem busca nova: ${buscas().size}", buscas().size == 2 && buscas().last() !== morta)
+    }
+
+    @Test fun typedHomeAddressOpensThePanelWithThePin() {
+        val a = lista()
+        buscas().single().onStartDiscoveryFailed(tipo, 0)
+        ShadowLooper.idleMainLooper()
+        comTexto(a, s(R.string.cel_digitar_ip)).performClick()
+        ShadowLooper.idleMainLooper()
+        val d = ultimoDialogo()
+        val campo = acharNa(d.window!!.decorView, android.widget.EditText::class.java) ?: error("sem campo de endereço")
+        campo.setText(" 192.168.1.77 ")
+        d.getButton(AlertDialog.BUTTON_POSITIVE).performClick()
+        ShadowLooper.idleMainLooper()
+        val i = shadowOf(a).nextStartedActivity ?: error("o painel não abriu")
+        assertEquals(PainelActivity::class.java.name, i.component?.className)
+        assertEquals("192.168.1.77", i.getStringExtra(PainelActivity.EXTRA_IP))
+    }
+
+    @Test fun typedAddressOutsideTheHomeNetworkIsRefused() {
+        val a = lista()
+        buscas().single().onStartDiscoveryFailed(tipo, 0)
+        ShadowLooper.idleMainLooper()
+        comTexto(a, s(R.string.cel_digitar_ip)).performClick()
+        ShadowLooper.idleMainLooper()
+        val d = ultimoDialogo()
+        acharNa(d.window!!.decorView, android.widget.EditText::class.java)!!.setText("8.8.8.8")
+        d.getButton(AlertDialog.BUTTON_POSITIVE).performClick()
+        ShadowLooper.idleMainLooper()
+        assertNull("não abre nada", shadowOf(a).nextStartedActivity)
+        assertEquals(s(R.string.cel_ip_invalido), shadowOf(ultimoDialogo()).message.toString())
     }
 }

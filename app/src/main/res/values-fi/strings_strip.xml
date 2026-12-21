@@ -26,6 +26,7 @@
     <string name="st_redondos">Pyöreä</string>
     <string name="st_placa">Lasilevy takana</string>
     <string name="st_nome">Nimi kohdistetussa kortissa</string>
+    <string name="st_esconder_nomes">Piilota sovellusten nimet</string>
     <string name="st_sem">Pois</string>
     <string name="st_com">Päällä</string>
     <string name="st_telas">Näyttöjen tyyli</string>

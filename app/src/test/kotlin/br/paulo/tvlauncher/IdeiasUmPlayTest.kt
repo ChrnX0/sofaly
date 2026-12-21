@@ -48,6 +48,7 @@ class IdeiasUmPlayTest {
 
     @Test fun diasComTeto() {
         assertEquals(0, TvDeVolta.dias(null)); assertEquals(0, TvDeVolta.dias("x")); assertEquals(3, TvDeVolta.dias(" 3 "))
+        assertEquals(7, TvDeVolta.dias("7.0")); assertEquals(3, TvDeVolta.dias("3,0")); assertEquals(0, TvDeVolta.dias("NaN"))
         assertEquals(7, TvDeVolta.dias(7)); assertEquals(TvDeVolta.MAX_DIAS, TvDeVolta.dias("60")); assertEquals(0, TvDeVolta.dias(-2))
     }
 

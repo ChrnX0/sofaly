@@ -59,7 +59,8 @@ object TvDeVolta {
     fun dias(valor: Any?): Int {
         val n = when (valor) {
             is Number -> valor.toInt()
-            is String -> valor.trim().toIntOrNull() ?: 0
+            // "7.0" e "7,0" aparecem em painéis que guardam o número como texto de decimal
+            is String -> valor.trim().replace(',', '.').let { t -> t.toIntOrNull() ?: t.toDoubleOrNull()?.takeIf { it.isFinite() }?.toInt() } ?: 0
             else -> 0
         }
         return n.coerceIn(0, MAX_DIAS)
@@ -71,7 +72,7 @@ object TvDeVolta {
 
     /** O fuso que o servidor informa no login (server_info.timezone). Desconhecido = o da TV, que costuma ser o mesmo. */
     fun fuso(jsonLogin: String?, padrao: TimeZone = TimeZone.getDefault()): TimeZone {
-        val nome = runCatching { JSONObject(jsonLogin ?: return padrao).optJSONObject("server_info")?.optString("timezone") }
+        val nome = runCatching { JSONObject(jsonLogin ?: return padrao).optJSONObject("server_info")?.optText("timezone") }
             .getOrNull()?.trim().orEmpty()
         if (nome.isEmpty() || nome == "null") return padrao
         val tz = TimeZone.getTimeZone(nome)
@@ -108,8 +109,8 @@ object TvDeVolta {
             val ini = seg(o, "start_timestamp") ?: return@mapNotNull null
             val fim = seg(o, "stop_timestamp") ?: return@mapNotNull null
             if (fim <= ini) return@mapNotNull null
-            Programa(ini * 1000, fim * 1000, base64(o.optString("title")).take(120).ifEmpty { txt(R.string.cal_sem_titulo) },
-                base64(o.optString("description")).take(Xmltv.MAX_DESCRICAO), o.optString("has_archive", "0").trim() == "1")
+            Programa(ini * 1000, fim * 1000, base64(o.optText("title")).take(120).ifEmpty { txt(R.string.cal_sem_titulo) },
+                base64(o.optText("description")).take(Xmltv.MAX_DESCRICAO), o.optText("has_archive", "0").trim() == "1")
         }.distinctBy { it.inicio }.sortedBy { it.inicio }
     }
 

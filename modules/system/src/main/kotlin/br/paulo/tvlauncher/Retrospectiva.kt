@@ -116,7 +116,7 @@ object Retrospectiva {
         val o = JSONObject(texto ?: return null)
         val a = o.optJSONArray("apps") ?: JSONArray()
         Resumo(o.getLong("desde"), o.getLong("ate"), o.optLong("minutosTv"),
-            (0 until a.length()).mapNotNull { a.optJSONObject(it)?.let { j -> App(j.optString("nome"), j.optLong("minutos")) } },
+            (0 until a.length()).mapNotNull { a.optJSONObject(it)?.let { j -> App(j.optText("nome"), j.optLong("minutos")) } },
             if (o.isNull("bytes")) null else o.optLong("bytes"), if (o.isNull("quedas")) null else o.optInt("quedas"),
             if (o.isNull("foraMin")) null else o.optLong("foraMin"))
     } catch (_: Exception) { null }

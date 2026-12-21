@@ -88,4 +88,7 @@
     <string name="grv_apagar_depois_explica">Maakt de usb-stick of map vrij zodra de kopie in de cloud compleet is</string>
     <string name="grv_sem_nuvem">Log in bij OneDrive, Dropbox of Box in Netwerk, of verbind Google Drive in Automatische back-up.</string>
     <string name="grv_memoria_tv">Tv-opslag</string>
+    <string name="grv_nao_leu">%1$s kan nu niet worden gelezen. De opnamen daar staan niet in de lijst.</string>
+    <string name="contas_nao_leu">De accounts kunnen nu niet worden gelezen</string>
+    <string name="grv_nao_apagou">Verwijderen mislukt. Controleer de schijf of netwerkmap.</string>
 </resources>

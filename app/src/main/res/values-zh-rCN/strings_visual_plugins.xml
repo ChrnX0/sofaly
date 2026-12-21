@@ -17,7 +17,7 @@
     <string name="wp_sem_cert">无法读取此插件的签名。</string>
     <string name="wp_nenhum_fundo">还没有背景插件。下方可查看获取途径。</string>
     <string name="wp_nenhum_icone">还没有图标包。下方可查看获取途径。</string>
-    <string name="wp_icones_det">保持冻结：启动器会保存所用图标的副本。</string>
+    <string name="wp_icones_det">保持冻结：Sofaly 会保存所用图标的副本。</string>
     <string name="wp_usar_icones">使用</string>
     <string name="wp_instalado">已安装</string>
     <string name="wp_instalar">安装</string>

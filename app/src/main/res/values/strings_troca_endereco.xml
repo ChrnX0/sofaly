@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cl_trocar_endereco">Change server address</string>
+    <string name="cl_trocar_endereco_det">Keeps favorites, Continue watching and order. Username and password stay the same.</string>
+    <string name="cl_trocar_endereco_titulo">New address for “%1$s”</string>
+    <string name="cl_trocar_endereco_ok">Change</string>
+    <string name="cl_trocar_endereco_erro">Address not changed: %1$s</string>
+</resources>

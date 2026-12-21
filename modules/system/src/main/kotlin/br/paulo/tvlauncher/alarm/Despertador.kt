@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.alarm
 
+import br.paulo.tvlauncher.StoredFile
 import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Context
@@ -8,6 +9,7 @@ import android.util.Log
 import br.paulo.tvlauncher.TvScreens
 import br.paulo.tvlauncher.Prefs
 import br.paulo.tvlauncher.TimeText
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.resources.R
 import org.json.JSONArray
 import org.json.JSONObject
@@ -47,7 +49,7 @@ object Despertador {
         // Um item estragado (sem id/hora/minuto) é pulado, em vez de derrubar a HOME inteira (revisão do painel, 04/11/2026).
         return (0 until arr.length()).mapNotNull { arr.optJSONObject(it) }.mapNotNull {
             try {
-                Alarme(it.getInt("id"), it.getInt("hora"), it.getInt("minuto"), it.optInt("dias"), it.optString("nome"), it.optBoolean("ativo", true), it.optInt("som", 0), it.optInt("rampa", 0), it.optBoolean("bom_dia", true), it.optString("cena"))
+                Alarme(it.getInt("id"), it.getInt("hora"), it.getInt("minuto"), it.optInt("dias"), it.optText("nome"), it.optBoolean("ativo", true), it.optInt("som", 0), it.optInt("rampa", 0), it.optBoolean("bom_dia", true), it.optText("cena"))
             } catch (e: org.json.JSONException) { null }
         }.sortedWith(compareBy({ it.hora }, { it.minuto }))
     }
@@ -58,6 +60,7 @@ object Despertador {
             arr.put(JSONObject().put("id", it.id).put("hora", it.hora).put("minuto", it.minuto)
                 .put("dias", it.dias).put("nome", it.nome).put("ativo", it.ativo).put("som", it.som).put("rampa", it.rampa).put("bom_dia", it.bomDia).put("cena", it.cena))
         }
+        StoredFile.keepUnreadable(ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE), "alarmes")
         ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("alarmes", arr.toString()).apply()
         if (reagendar) agendar(ctx)
     }

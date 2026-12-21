@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.listen
 
+import br.paulo.tvlauncher.optText
 import org.json.JSONObject
 
 /**
@@ -44,7 +45,8 @@ object Capitulos {
                 if (o.has("toc") && !o.optBoolean("toc", true)) return@mapNotNull null
                 val s = o.optDouble("startTime", Double.NaN)
                 if (s.isNaN() || s < 0) return@mapNotNull null
-                Capitulo((s * 1000).toLong(), o.optString("title"))
+                // "title": null no JSON viraria o texto "null" (optString); título nulo = sem título (some em [arrumar]).
+                Capitulo((s * 1000).toLong(), o.optText("title"))
             })
         }.getOrDefault(emptyList())
     }
@@ -61,7 +63,8 @@ object Capitulos {
         val p = t.trim().split(':')
         if (p.isEmpty() || p.size > 3) return null
         val nums = p.map { it.toDoubleOrNull() ?: return null }
-        if (nums.any { it < 0 }) return null
+        // "NaN" e "Infinity" também passam em toDoubleOrNull: um capítulo de feed não pode virar tempo infinito.
+        if (nums.any { it < 0 || !it.isFinite() }) return null
         val s = nums.fold(0.0) { acc, n -> acc * 60 + n }
         return (s * 1000).toLong()
     }

@@ -29,10 +29,10 @@
     "description": "Sofaly é a tela inicial para Google TV e Android TV: uma barra de apps por categoria, letra grande e sem anúncios.",
     "eyebrow": "Tela inicial para Google TV e Android TV",
     "h1": "Aconchego na sua TV.",
-    "lead": "A Sofaly troca a tela inicial da sua TV por uma cruz organizada: Assistir, Ouvir, Jogar e Aplicativos, com letra grande e nenhuma propaganda. E ainda cuida da casa, acorda você e conversa com o seu celular.",
+    "lead": "A Sofaly troca a tela inicial da sua TV por uma cruz organizada: Assistir, Ouvir, Jogar e Apps, com letra grande e nenhuma propaganda. E ainda cuida da casa, acorda você e conversa com o seu celular.",
     "hero_note": "Sem conta, sem propaganda, sem rastrear o que você assiste.",
     "cross_title": "Uma tela, quatro caminhos",
-    "cross_lead": "◀ ▶ escolhem o mundo. ▲ ▼ descem pelo que tem dentro. É só isso, e qualquer pessoa da casa aprende em um minuto.",
+    "cross_lead": "Escolha um mundo e desça pelo que tem dentro. É só isso, e qualquer pessoa da casa aprende em um minuto.",
     "worlds": {
       "continue": [
         "Continuar",
@@ -51,7 +51,7 @@
         "Jogos na nuvem, do PC e retrô num lugar só, com o controle já pareado."
       ],
       "apps": [
-        "Aplicativos",
+        "Apps",
         "Os 8 que você mais usa na frente, e todos os outros a um clique."
       ]
     },
@@ -88,7 +88,7 @@
         "Prime Video",
         "Todos os apps"
       ],
-      "apps_title": "Aplicativos",
+      "apps_title": "Apps",
       "apps_detail": "Os 8 que você mais usa",
       "continue_items": [
         "Episódio 4",
@@ -247,7 +247,7 @@
       "Todos os jogos num lugar só, prontos para o controle."
     ],
     "apps": [
-      "Aplicativos",
+      "Apps",
       "Seus apps na ordem que faz sentido."
     ],
     "house": [
@@ -282,7 +282,7 @@
   "features": {
     "cross": [
       "Uma barra de apps",
-      "Seus apps numa barra única, com a categoria logo acima (Ferramentas, Assistir, Ouvir, Jogar e Aplicativos). ◀ ▶ escolhem o app, ▲ ▼ trocam de categoria. O resto da tela fica livre para o seu fundo, com letra grande.",
+      "Seus apps numa barra única, com a categoria logo acima (Ferramentas, Assistir, Ouvir, Jogar e Apps). O resto da tela fica livre para o seu fundo, com letra grande.",
       "É a tela inicial: aparece ao apertar HOME."
     ],
     "continue": [
@@ -293,7 +293,7 @@
     "topbar": [
       "Barra do topo",
       "Busca, voz, o clima numa linha e a hora, sempre no mesmo lugar. Ela se recolhe enquanto você navega para a tela respirar.",
-      "Suba até ela com ▲."
+      "Suba até ela."
     ],
     "quick-panel": [
       "Painel rápido",
@@ -357,13 +357,13 @@
     ],
     "network-library": [
       "Da rede",
-      "Vídeos, músicas e fotos do Plex, Jellyfin, Emby, pastas do PC ou do NAS (SMB, WebDAV, FTP, SFTP, NFS), OneDrive, Dropbox, Box, Google Drive, UPnP e pendrive.",
+      "Vídeos, músicas e fotos do Plex, Jellyfin, Emby, pastas do PC ou do NAS, OneDrive, Dropbox, Box, Google Drive e pendrive.",
       "Os servidores ligados e o pendrive aparecem sozinhos; os outros entram em Adicionar."
     ],
     "player": [
       "Um player que toca de tudo",
       "Som Dolby (AC3, E-AC3), DTS e TrueHD, e legendas de Blu-ray, DVD e de anime, sem instalar Kodi nem VLC.",
-      "Aperte ▼ durante o vídeo para áudio, legenda e tamanho da legenda."
+      "Durante o vídeo, o menu do player tem áudio, legenda e tamanho da legenda."
     ],
     "resume": [
       "Continua de onde parou",
@@ -383,7 +383,7 @@
     "easy-viewing": [
       "Ver e ouvir melhor",
       "Legenda com fundo preto ou amarela, “Voz mais clara” que realça a fala e “Volume parecido” que segura o filme alto e sobe o baixo.",
-      "No menu ▼ do player."
+      "No menu do player."
     ],
     "auto-subtitles": [
       "Legenda automática",
@@ -432,7 +432,7 @@
     ],
     "games-hub": [
       "Todos os jogos num lugar",
-      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch e os jogos da TV saem de Aplicativos e ficam em Jogar, agrupados em Nuvem, Do PC, Retrô e Na TV.",
+      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch e os jogos da TV saem de Apps e ficam em Jogar, agrupados em Nuvem, Do PC, Retrô e Na TV.",
       "Segure OK num jogo para mudar de grupo."
     ],
     "pc-games": [
@@ -546,9 +546,9 @@
       "Tela inicial › Clima."
     ],
     "screensaver": [
-      "Um descanso de tela que vale a pena",
+      "Um protetor de tela que vale a pena",
       "Com a TV parada, a tela inicial some e fica o papel de parede com a ilha: a hora, o tempo e o que importa agora. Depois ele escurece devagar até a TV dormir. Qualquer tecla volta.",
-      "Tela e energia › Descanso de tela."
+      "Tela e energia › Protetor de tela."
     ],
     "photos": [
       "Suas fotos no protetor",
@@ -637,7 +637,7 @@
     ],
     "network-drive": [
       "A TV como unidade de rede",
-      "Copie arquivos para a TV arrastando: no Windows ela aparece em Este Computador como um celular; no Mac, no Linux e no celular, por WebDAV seguro.",
+      "Copie arquivos para a TV arrastando: no Windows ela aparece em Este Computador como um celular; no Mac, no Linux e no celular, por uma conexão segura.",
       "Acesso remoto › Mostrar a TV como unidade de rede."
     ],
     "windows": [
@@ -677,13 +677,13 @@
     ],
     "diagnose": [
       "Diagnóstico da TV",
-      "Internet, DNS e por que um app parou, tudo de uma vez e em frases que dá para entender.",
+      "A conexão com a internet e por que um app parou, tudo de uma vez e em frases que dá para entender.",
       "“Ok Google, abrir Diagnóstico da TV”."
     ],
     "scoreboard": [
       "Como esta TV está indo",
       "A TV mede os próprios números (tempo para abrir, quedas, alarmes no horário) e mostra numa tela só. Nada sai da sua casa.",
-      "Sistema › Como esta TV está indo."
+      "Avançado › Extras › Ferramentas › Como esta TV está indo."
     ],
     "safe-mode": [
       "Modo seguro",
@@ -698,7 +698,7 @@
     "report": [
       "Relatar um problema",
       "Conte o que aconteceu com o controle ou pelo celular; a TV junta o que precisa, sem nada pessoal.",
-      "Sistema › Relatar um problema."
+      "Sistema › Extras › Ferramentas › Relatar um problema."
     ],
     "languages": [
       "27 línguas",
@@ -742,7 +742,7 @@
     ],
     "private-dns": [
       "DNS privado",
-      "Escolha um DNS seguro (DNS sobre TLS); se ele não responder, a TV volta para o anterior sozinha.",
+      "Escolha um DNS seguro; se ele não responder, a TV volta para o anterior sozinha.",
       "Avançado › Rede."
     ],
     "usage": [
@@ -767,7 +767,7 @@
     ],
     "wifi-check": [
       "Teste de velocidade",
-      "Mede a velocidade da sua internet com um toque, em palavras simples. O sinal do Wi-Fi e a latência ficam no Diagnóstico.",
+      "Mede a velocidade da sua internet com um toque, em palavras simples. O sinal do Wi-Fi e o tempo de resposta ficam no Diagnóstico.",
       "Configurações › Sistema › Avançado › Rede."
     ]
   },

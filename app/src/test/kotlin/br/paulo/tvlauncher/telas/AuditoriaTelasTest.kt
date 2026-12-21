@@ -95,11 +95,18 @@ class AuditoriaTelasTest {
      * e PALAVRA PARTIDA reprovam (finlandês desde 03/12/2026: "Nukkumaanmenoaik|a" sem hífen no Extras).
      */
     @Config(qualifiers = "de-w960dp-h540dp-land-television-xhdpi")
-    @Test fun alemao() = auditar("de", so = listOf("TEXTO CORTADO ", "PALAVRA PARTIDA "))
+    @Test fun alemao() = auditar("de", so = listOf("TEXTO CORTADO ", "PALAVRA PARTIDA ", "PORTUGUÊS NO TEXTO "))
     @Config(qualifiers = "fi-w960dp-h540dp-land-television-xhdpi")
-    @Test fun finlandes() = auditar("fi", so = listOf("TEXTO CORTADO ", "PALAVRA PARTIDA "))
+    @Test fun finlandes() = auditar("fi", so = listOf("TEXTO CORTADO ", "PALAVRA PARTIDA ", "PORTUGUÊS NO TEXTO "))
     @Config(qualifiers = "ar-w960dp-h540dp-land-television-xhdpi")
-    @Test fun arabe() = auditar("ar", so = listOf("TEXTO CORTADO "))
+    @Test fun arabe() = auditar("ar", so = listOf("TEXTO CORTADO ", "PORTUGUÊS NO TEXTO "))
+
+    /**
+     * Russo (09/12/2026): palavras longas em cirílico, o outro texto que mais estoura. Relatório limpo na CI (116 telas, 0
+     * corte, 0 palavra partida, 0 português), então reprova TEXTO CORTADO, PALAVRA PARTIDA e PORTUGUÊS NO TEXTO.
+     */
+    @Config(qualifiers = "ru-w960dp-h540dp-land-television-xhdpi")
+    @Test fun russo() = auditar("ru", so = listOf("TEXTO CORTADO ", "PALAVRA PARTIDA ", "PORTUGUÊS NO TEXTO "))
 
     private fun auditar(idioma0: String, tema: br.paulo.tvlauncher.settings.SystemLook? = null, rotulo: String? = null,
                         so: List<String> = REPROVAM) {
@@ -146,7 +153,7 @@ class AuditoriaTelasTest {
         for (n in naoAbriu) md.append("- ").append(n).append('\n')
         File(saida, "auditoria-$idioma.json").writeText(tudo.toString(1))
         File(saida, "auditoria-$idioma.md").writeText(md.toString())
-        org.junit.Assert.assertTrue("Fora do padrão visual (contraste WCAG AA, letra < 14 sp, texto cortado, foco invisível, alvo menor que 32 dp ou sem nome para o TalkBack). Corrija a tela ou, se for de " +
+        org.junit.Assert.assertTrue("Fora do padrão visual (contraste WCAG AA, letra < 14 sp, texto cortado, foco invisível, alvo menor que 48 dp ou sem nome para o TalkBack). Corrija a tela ou, se for de " +
             "propósito, ponha uma regex com o motivo em app/src/test/telas/padrao-excecoes.txt:\n" + reprovados.joinToString("\n"),
             reprovados.isEmpty())
     }
@@ -249,6 +256,10 @@ class AuditoriaTelasTest {
                 if (e in 1 until tx.length && alfabetica(tx[e - 1]) && alfabetica(tx[e]) && !hifenNoFim(lay, ln, t))
                     achados += "PALAVRA PARTIDA em ${rot(t)}: \"${tx.substring(maxOf(0, e - 12), e)}|${tx.substring(e, minOf(tx.length, e + 12))}\""
             }
+            // Português que sobrou numa tela de outro idioma (09/12/2026): letras que só o português usa (ã, õ, ç) ou
+            // palavras que só ele tem. Só em idiomas que não usam essas letras (en, de, fi, ar, ru); o nome de app ou de
+            // canal que vem de fora também pode aparecer aqui: confira antes de achar que é texto nosso.
+            if (idiomaDaTela(a) in SEM_LETRAS_PT && PORTUGUES.containsMatchIn(t.text)) achados += "PORTUGUÊS NO TEXTO em ${rot(t)}"
             if (tam < 14f) achados += "LETRA PEQUENA ${tam}sp em ${rot(t)} (mínimo 14 sp para ler a 3 m)"
             if (tam !in ESCALA) achados += "FORA DA ESCALA ${tam}sp em ${rot(t)} (escala: ${ESCALA.joinToString()})"
             if (r.left < 48 * dp || r.right > w - 48 * dp || r.top < 27 * dp || r.bottom > h - 27 * dp)
@@ -261,8 +272,8 @@ class AuditoriaTelasTest {
             // quando o item está meio fora da lista que rola, e aí 5 dp seria engano). Só no relatório por enquanto; tela
             // inteira (lista desenhada à mão num focável só) não é um alvo.
             val telaInteira = v.width >= w * 0.9f && v.height >= h * 0.9f
-            if (!telaInteira && minOf(v.width, v.height) < 32 * dp)
-                achados += "ALVO PEQUENO \"$nome\" com ${(v.width / dp).roundToInt()}x${(v.height / dp).roundToInt()} dp (mínimo 32 dp no lado menor)"
+            if (!telaInteira && minOf(v.width, v.height) < 48 * dp)
+                achados += "ALVO PEQUENO \"$nome\" com ${(v.width / dp).roundToInt()}x${(v.height / dp).roundToInt()} dp (mínimo 48 dp no lado menor)"
             else if (!telaInteira && minOf(v.width, v.height) < 48 * dp)
                 achados += "ALVO ABAIXO DE 48 dp \"$nome\" com ${(v.width / dp).roundToInt()}x${(v.height / dp).roundToInt()} dp (só relatório: o botão padrão do app tem 44 dp)"
             if (r.left < 48 * dp || r.right > w - 48 * dp || r.top < 27 * dp || r.bottom > h - 27 * dp)
@@ -295,6 +306,18 @@ class AuditoriaTelasTest {
         // TalkBack: o que o leitor de tela fala ao chegar em cada focável.
         for ((v, r) in focaveis) if (nomeFalado(v).isBlank())
             achados += "SEM NOME PARA O TALKBACK ${v.javaClass.simpleName} em ${caixa(r, dp)} (sem texto nem contentDescription)"
+        // Nome só símbolo, nome repetido e papel (Sofy, 09/12/2026; o celular tem a mesma régua no TelasCelularTest): o leitor
+        // fala "triângulo preto" para ▶, não diz qual de dois "Remover" é qual, e só diz "botão" a quem se anuncia como tal.
+        val falados = focaveis.map { (v, r) -> Triple(v, r, nomeFalado(v).replace('\n', ' ').trim()) }.filter { it.third.isNotEmpty() }
+        for ((v, r, n) in falados) if (n.none { it.isLetterOrDigit() })
+            achados += "NOME SÓ SÍMBOLO \"${n.take(20)}\" em ${v.javaClass.simpleName} ${caixa(r, dp)}: o leitor de tela não fala nada útil"
+        falados.groupBy { it.third }.filter { it.value.size > 1 }.forEach { (n, l) ->
+            achados += "NOME REPETIDO \"${n.take(28)}\" em ${l.size} focáveis da mesma tela"
+        }
+        for ((v, r) in focaveis) if (v.isClickable) {
+            val papel = v.createAccessibilityNodeInfo().className?.toString() ?: ""
+            if (papel in PAPEL_GENERICO) achados += "SEM PAPEL \"${nomeFalado(v).take(24)}\" (${papel.substringAfterLast('.')}) em ${caixa(r, dp)}"
+        }
         val medidos = IntArray(1)
         if (moverFoco) achados += alcanceEOrdem(raiz, focaveis.map { it.first }, dp, w, h)
         if (moverFoco) achados += focoInvisivel(raiz, focaveis.map { it.first }, dp, medidos)
@@ -499,7 +522,15 @@ class AuditoriaTelasTest {
         fun alfabetica(c: Char): Boolean = c.isLetter() && Character.UnicodeScript.of(c.code) in
             setOf(Character.UnicodeScript.LATIN, Character.UnicodeScript.CYRILLIC, Character.UnicodeScript.GREEK)
 
-        val REPROVAM = listOf("CONTRASTE ", "LETRA PEQUENA ", "FOCO INVISÍVEL ", "SEM NOME PARA O TALKBACK ", "TEXTO CORTADO ", "PALAVRA PARTIDA ", "ALVO PEQUENO ")
+        val SEM_LETRAS_PT = setOf("en", "de", "fi", "ar", "ru")
+        val PORTUGUES = Regex("[ãõçÃÕÇ]|\\b(não|você|também|então|nenhum|nenhuma|agora|ligar|desligar|configurações|ajuda)\\b", RegexOption.IGNORE_CASE)
+        fun idiomaDaTela(a: Activity): String = a.resources.configuration.locales[0].language
+
+        val REPROVAM = listOf("CONTRASTE ", "LETRA PEQUENA ", "FOCO INVISÍVEL ", "SEM NOME PARA O TALKBACK ", "TEXTO CORTADO ", "PALAVRA PARTIDA ", "ALVO PEQUENO ",
+            "NOME SÓ SÍMBOLO ", "NOME REPETIDO ", "SEM PAPEL ", "PORTUGUÊS NO TEXTO ")
+        /** Classes que o leitor de tela fala como "nada em especial": um clicável assim não diz que é botão. */
+        val PAPEL_GENERICO = setOf("android.widget.TextView", "android.view.View", "android.widget.LinearLayout",
+            "android.widget.FrameLayout", "android.widget.RelativeLayout", "android.widget.ImageView", "android.view.ViewGroup")
         /** Quantos focáveis de cada tela recebem o foco na medida (o resto da lista usa o mesmo desenho). */
         private const val MAX_FOCO = 10
         /** Menos pontos que isso mudando com o foco = invisível (2x: 150 pontos são ~37 dp², um risco de 1 dp por 37 dp). */

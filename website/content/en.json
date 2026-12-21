@@ -32,7 +32,7 @@
     "lead": "Sofaly replaces your TV's home screen with a tidy cross: Watch, Listen, Play and Apps, in large text and with no ads. It also looks after the house, wakes you up and talks to your phone.",
     "hero_note": "No account, no ads, no tracking of what you watch.",
     "cross_title": "One screen, four ways to go",
-    "cross_lead": "◀ ▶ pick a world. ▲ ▼ go through what's inside. That's it, and anyone at home learns it in a minute.",
+    "cross_lead": "Pick a world and go through what's inside. That's it, and anyone at home learns it in a minute.",
     "worlds": {
       "continue": [
         "Continue",
@@ -56,7 +56,7 @@
       ]
     },
     "mock": {
-      "weather": "77° · Partly cloudy",
+      "weather": "25° · Partly cloudy",
       "day": "Wednesday",
       "date": "November 18",
       "watch_items": [
@@ -282,7 +282,7 @@
   "features": {
     "cross": [
       "One bar of apps",
-      "Your apps in a single bar, with the category above it (Tools, Watch, Listen, Play and Apps). ◀ ▶ pick the app, ▲ ▼ switch category. The rest of the screen is left for your wallpaper, in large text.",
+      "Your apps in a single bar, with the category above it (Tools, Watch, Listen, Play and Apps). The rest of the screen is left for your wallpaper, in large text.",
       "It's the home screen: it shows up when you press HOME."
     ],
     "continue": [
@@ -293,7 +293,7 @@
     "topbar": [
       "Top bar",
       "Search, voice, the weather in one line and the clock, always in the same place. It folds away while you browse so the screen can breathe.",
-      "Go up to it with ▲."
+      "Go up to it."
     ],
     "quick-panel": [
       "Quick panel",
@@ -357,13 +357,13 @@
     ],
     "network-library": [
       "From the network",
-      "Videos, music and photos from Plex, Jellyfin, Emby, PC or NAS folders (SMB, WebDAV, FTP, SFTP, NFS), OneDrive, Dropbox, Box, Google Drive, UPnP and USB drives.",
+      "Videos, music and photos from Plex, Jellyfin, Emby, PC or NAS folders, OneDrive, Dropbox, Box, Google Drive and USB drives.",
       "Servers that are on and USB drives show up by themselves; the rest go in Add."
     ],
     "player": [
       "A player that plays everything",
       "Dolby (AC3, E-AC3), DTS and TrueHD sound, and Blu-ray, DVD and anime subtitles, without installing Kodi or VLC.",
-      "Press ▼ during a video for audio, subtitles and subtitle size."
+      "During a video, the player menu has audio, subtitles and subtitle size."
     ],
     "resume": [
       "Picks up where you stopped",
@@ -383,7 +383,7 @@
     "easy-viewing": [
       "See and hear better",
       "Subtitles on a black box or in yellow, “Clearer voice” that brings out speech, and “Even volume” that tames loud movies and lifts quiet ones.",
-      "In the player's ▼ menu."
+      "In the player's menu."
     ],
     "auto-subtitles": [
       "Automatic subtitles",
@@ -637,7 +637,7 @@
     ],
     "network-drive": [
       "The TV as a network drive",
-      "Copy files to the TV by dragging them: on Windows it shows up in This PC like a phone; on Mac, Linux and phones, over secure WebDAV.",
+      "Copy files to the TV by dragging them: on Windows it shows up in This PC like a phone; on Mac, Linux and phones, over a secure connection.",
       "Remote access › Show the TV as a network drive."
     ],
     "windows": [
@@ -677,13 +677,13 @@
     ],
     "diagnose": [
       "TV diagnosis",
-      "Internet, DNS and why an app stopped, all at once and in sentences you can understand.",
+      "Your internet connection and why an app stopped, all at once and in sentences you can understand.",
       "“Hey Google, open TV diagnosis”."
     ],
     "scoreboard": [
       "How this TV is doing",
       "The TV measures its own numbers (time to open, crashes, alarms on time) and shows them on one screen. Nothing leaves your home.",
-      "System › How this TV is doing."
+      "Advanced › Extras › Tools › How this TV is doing."
     ],
     "safe-mode": [
       "Safe mode",
@@ -698,7 +698,7 @@
     "report": [
       "Report a problem",
       "Tell what happened with the remote or from the phone; the TV gathers what's needed, nothing personal.",
-      "System › Report a problem."
+      "System › Extras › Tools › Report a problem."
     ],
     "languages": [
       "27 languages",
@@ -742,7 +742,7 @@
     ],
     "private-dns": [
       "Private DNS",
-      "Pick a secure DNS (DNS over TLS); if it doesn't answer, the TV goes back to the previous one by itself.",
+      "Pick a secure DNS; if it doesn't answer, the TV goes back to the previous one by itself.",
       "Advanced › Network."
     ],
     "usage": [
@@ -767,7 +767,7 @@
     ],
     "wifi-check": [
       "Internet speed test",
-      "Measures your internet speed in one tap, in plain words. Wi-Fi signal and latency are in Diagnostics.",
+      "Measures your internet speed in one tap, in plain words. Wi-Fi signal and response time are in Diagnostics.",
       "Settings › System › Advanced › Network."
     ]
   },

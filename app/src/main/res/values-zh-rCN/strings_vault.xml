@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vlt_titulo">云保险箱</string>
+    <string name="vlt_explica">这台电视设置的加密副本，保存90天。默认关闭。离开电视的只有已加密的文件，密码绝不会离开。</string>
+    <string name="vlt_ligado">开</string>
+    <string name="vlt_desligado">关</string>
+    <string name="vlt_enviar">立即发送副本</string>
+    <string name="vlt_restaurar">从云端恢复</string>
+    <string name="vlt_apagar">删除云端副本</string>
+    <string name="vlt_copia">云端副本</string>
+    <string name="vlt_copia_nenhuma">无</string>
+    <string name="vlt_copia_tem">%1$d KB · %2$s</string>
+    <string name="vlt_ligue_antes">请先开启云保险箱。</string>
+    <string name="vlt_enviado">副本已发送到云端。</string>
+    <string name="vlt_vazio">云端没有副本。</string>
+    <string name="vlt_apagar_pergunta">要删除保存在云端的副本吗？这台电视不会改变。</string>
+    <string name="vlt_apagado">云端副本已删除。</string>
+    <string name="vlt_apagar_ok">删除</string>
+    <string name="vlt_erro_grande">备份超过1 MB，这是云端的上限。</string>
+    <string name="vlt_erro_limite">已达到每日上限，请明天再试。</string>
+    <string name="vlt_erro_indisp">云保险箱目前不可用。</string>
+    <string name="vlt_erro_rede">无法连接 Sofaly 服务器。</string>
+    <string name="vlt_erro_recusado">服务器拒绝了请求。</string>
+</resources>

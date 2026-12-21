@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.ClockAge
+import br.paulo.tvlauncher.optText
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -25,13 +27,13 @@ object SofyExperiment {
 
     /** Esta noite roda a ação? Decidido e dentro do prazo: a decisão. Senão alterna com a noite anterior (começa sem). */
     fun armFor(s: State, now: Long): Boolean {
-        if (s.keepOn != null && now - s.decidedAt < RECHECK_MS) return s.keepOn
+        if (s.keepOn != null && ClockAge.of(s.decidedAt, now) < RECHECK_MS) return s.keepOn
         return s.nights.lastOrNull()?.on?.not() ?: false
     }
 
     /** A noite rodou (com ou sem a ação). Decisão vencida: recomeça o experimento. */
     fun startNight(s: State, now: Long, on: Boolean): State {
-        val base = if (s.keepOn != null && now - s.decidedAt >= RECHECK_MS) State(s.name) else s
+        val base = if (s.keepOn != null && ClockAge.of(s.decidedAt, now) >= RECHECK_MS) State(s.name) else s
         if (base.keepOn != null) return base   // decidido: não mede mais
         return base.copy(nights = (base.nights + Night(now, on)).takeLast(MAX_NIGHTS))
     }
@@ -64,12 +66,12 @@ object SofyExperiment {
         })
 
     fun fromJson(o: JSONObject?, name: String): State {
-        if (o == null || o.optString("name") != name) return State(name)
+        if (o == null || o.optText("name") != name) return State(name)
         val arr = o.optJSONArray("nights") ?: JSONArray()
         val nights = (0 until arr.length()).mapNotNull { i -> arr.optJSONObject(i)?.let { n ->
             val ms = n.optJSONArray("ms") ?: JSONArray()
             Night(n.optLong("at"), n.optBoolean("on"), (0 until ms.length()).map { ms.optInt(it) })
         } }
-        return State(name, nights, if (o.isNull("keep_on") || !o.has("keep_on")) null else o.optBoolean("keep_on"), o.optLong("decided_at"), o.optString("why"))
+        return State(name, nights, if (o.isNull("keep_on") || !o.has("keep_on")) null else o.optBoolean("keep_on"), o.optLong("decided_at"), o.optText("why"))
     }
 }

@@ -29,7 +29,7 @@
     <string name="sync_sair">Logga ut från %1$s</string>
     <string name="sync_bloqueado">Pausat: Gästläge eller en barnprofil är på.</string>
     <string name="sync_outro_perfil">Pausat: synken hör till en annan profil.</string>
-    <string name="sync_trakt_cheia">Din Trakt-lista är full (gratiskonton rymmer 100). Launchern fortsätter bara på tv:n.</string>
+    <string name="sync_trakt_cheia">Din Trakt-lista är full (gratiskonton rymmer 100). Sofaly fortsätter bara på tv:n.</string>
     <string name="sync_ligado">På</string>
     <string name="sync_desligado">Av</string>
     <string name="sync_fonte_trakt">Data från Trakt (trakt.tv)</string>

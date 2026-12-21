@@ -4,7 +4,7 @@
      when a menu path or a key changes, change it here too. -->
 <resources>
     <string name="aj_aba">Hjelp</string>
-    <string name="aj_aba_det">Brukerhåndbok: hva launcheren gjør og hvordan du bruker og setter opp hver del</string>
+    <string name="aj_aba_det">Brukerhåndbok: hva Sofaly gjør og hvordan du bruker og setter opp hver del</string>
     <string name="aj_dica_assunto">et annet emne</string>
     <string name="aj_dica_rolar">rull</string>
     <string name="aj_posicao">%1$d av %2$d</string>

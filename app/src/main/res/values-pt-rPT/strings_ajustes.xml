@@ -2,11 +2,9 @@
 <!-- Tradução (pt-rPT) de values/strings_ajustes.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
     <string name="cfg_extras_secao">Mais opções</string>
-    <string name="qrd_fotos">Fotos do protetor pelo telemóvel</string>
-    <string name="qrd_fotos_det">Mostra um código: o telemóvel abre o painel já na página das fotos</string>
+    <string name="cfg_no_celular_det">Mostra um código: o telemóvel abre o painel já neste ecrã</string>
     <string name="qrd_mural">Mural da família pelo telemóvel</string>
     <string name="qrd_mural_det">Lista de compras e recados fixos</string>
-    <string name="qrd_cenas">Cenas pelo telemóvel</string>
     <string name="qrd_cenas_det">Criar e testar cenas no painel web</string>
     <string name="qrd_casa">Home Assistant pelo telemóvel</string>
     <string name="qrd_casa_det">Endereço e token do seu Home Assistant, no painel web</string>
@@ -33,9 +31,9 @@
     <string name="cfg2_aba_avancado">Avançado</string>
     <string name="cfg2_aba_avancado_det">Rede, ferramentas, apps de fábrica, permissões e shell. Raramente precisa.</string>
     <string name="cfg2_sec_visitas">Visitas</string>
-    <string name="cfg2_sec_celular">Pelo telemóvel</string>
+    <string name="cfg_no_celular">Ajustar no telemóvel</string>
     <string name="cfg2_sec_ferramentas">Ferramentas</string>
-    <string name="cfg2_sec_ocultos_sistema">Apps do sistema escondidos pelo launcher</string>
+    <string name="cfg2_sec_ocultos_sistema">Apps do sistema escondidos pela Sofaly</string>
     <string name="cfg2_apps_visita_det">Escolha quais apps somem enquanto o modo visita está ligado</string>
     <string name="cfg2_apps_visita_sub">estes somem enquanto o modo visita está ligado</string>
     <string name="cfg2_some_visita">some na visita</string>
@@ -49,7 +47,7 @@
     <string name="oc_aparece">no ecrã inicial</string>
     <string name="oc_aviso_titulo">App escondido</string>
     <string name="oc_aviso">Para mostrar de volta: Definições › Ecrã inicial › Apps escondidos</string>
-    <string name="extras_LER_FOCO">Ler em voz alta o que está em foco, em todas os ecrãs do launcher</string>
+    <string name="extras_LER_FOCO">Ler em voz alta o que está em foco, em todos os ecrãs da Sofaly</string>
     <string name="sug_desligar_titulo">Desligar a TV sozinha?</string>
     <string name="sug_desligar">A TV ficou ligada depois da meia-noite em %1$d noites esta semana. Desligar depois de 2 horas sem ninguém mexer no comando? (Ela avisa 60 segundos antes.)</string>
     <string name="sug_filtro_titulo">Ligar o filtro noturno?</string>
@@ -60,7 +58,7 @@
     <string name="sug_feito_titulo">Pronto</string>
     <string name="sug_feito">Para mudar depois: Definições › Ecrã e energia</string>
     <string name="tt_titulo">Tamanho do texto</string>
-    <string name="tt_det">Em todas os ecrãs do launcher. Filmes, séries e TV em direto já eram maiores e crescem junto</string>
+    <string name="tt_det">Em todos os ecrãs da Sofaly. Filmes, séries e TV em direto já eram maiores e crescem também</string>
     <string name="tt_normal">Normal</string>
     <string name="tt_grande">Grande</string>
     <string name="tt_maior">Maior</string>
@@ -93,14 +91,14 @@
     <string name="vq_texto">Leia com o telemóvel para guardar ou mandar para quem tem a Sofaly.</string>
     <string name="vq_fechar">Fechar</string>
     <string name="pl_titulo">Planos</string>
-    <string name="pl_texto">Tudo é grátis por enquanto.</string>
+    <string name="pl_texto">O que é grátis continua grátis.</string>
     <string name="pl_basico">Básico</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
     <string name="pl_basico_itens">• Ecrã inicial, protetor\n• Despertador, ecrã fácil\n• Player e rádios\n• 1 lista de IPTV\n• 3 temas e a sua própria foto</string>
     <string name="pl_pro_itens">• Tudo do Básico\n• Várias listas de IPTV, gravação\n• Painel web completo\n• Claude, rotinas, Home Assistant\n• Todos os temas, backup na nuvem</string>
     <string name="pl_ultra_itens">• Tudo do Pro\n• Clima melhor (3 modelos)\n• Cuidar de longe\n• Legenda automática\n• Até 3 TVs</string>
-    <string name="pl_qr">Leia com o telemóvel para ver preços e comprar.</string>
+    <string name="pl_qr">Leia com o telemóvel para saber mais.</string>
     <string name="pl_assinar">Subscrever</string>
     <string name="pl_assinar_preco">Subscrever · %1$s</string>
     <string name="pl_seu_plano">O seu plano</string>
@@ -110,6 +108,4 @@
     <string name="cfg_sec_tema">Tema e fundo</string>
     <string name="cfg_sec_leitura">Leitura</string>
     <string name="cfg_sec_inicio">Ecrã inicial</string>
-    <string name="cl_calibrar">Calibração da imagem</string>
-    <string name="cl_calibrar_det">Padrões de teste: cinzento, quase preto e quase branco, limites, cores e linhas</string>
 </resources>

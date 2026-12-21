@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Shown in the TV's accessibility settings. -->
-    <string name="descricao_autoriza_shizuku">Butoanele telecomenzii pentru launcher (butoane Netflix/YouTube reconfigurabile) și fereastra de asociere fără PC.</string>
+    <string name="descricao_autoriza_shizuku">Butoanele telecomenzii (HOME și butoane reconfigurabile); ce aplicație este în față (doar numele) pentru a păstra Sofaly ca ecran principal și a aplica blocări cu PIN, ora de culcare și limite pentru copii; HOME, ÎNAPOI și blocarea ecranului. Doar când ceri tu sau un asistent conectat: captură de ecran, textul ecranului, atingere și scriere. Citește codul de asociere la asocierea fără PC.</string>
     <!-- ConfigLauncherActivity.kt -->
     <string name="cfg_vpn_conectada">conectat</string>
     <string name="cfg_vpn_desconectada">deconectat</string>
     <string name="cfg_titulo">Setări</string>
     <string name="cfg_diag">Diagnosticare TV</string>
-    <string name="cfg_diag_det">Internet, DNS, VPN și de ce s-a oprit o aplicație — totul deodată</string>
+    <string name="cfg_diag_det">Internet, VPN și de ce s-a oprit o aplicație — totul deodată</string>
     <string name="cfg_tema_det">Trece la următorul aspect</string>
     <string name="cfg_nunca">Niciodată</string>
     <string name="cfg_min">%1$d min</string>
@@ -19,38 +19,38 @@
     <string name="cfg_atualizar_det">Versiunea %1$s · %2$s</string>
     <string name="cfg_procurando">se verifică GitHub…</string>
     <string name="cfg_instalar">Instalează acum versiunea %1$d</string>
-    <string name="cfg_instalar_det">Launcherul se închide și revine singur în câteva secunde</string>
+    <string name="cfg_instalar_det">Sofaly se închide și revine singură în câteva secunde</string>
     <string name="cfg_instalando">se descarcă și se verifică…</string>
     <string name="cfg_sec_rede">Rețea</string>
     <string name="cfg_dns">DNS privat</string>
-    <string name="cfg_dns_caiu">" · %1$s nu a răspuns, s-a revenit la automat"</string>
+    <string name="cfg_dns_reserva">" · %1$s nu a răspuns. În uz: %2$s, până revine"</string>
     <string name="cfg_velocidade">Testează viteza internetului</string>
     <string name="cfg_velocidade_det">Descarcă 25 MB și măsoară</string>
     <string name="cfg_testando">Se testează…</string>
     <string name="cfg_nao_mudou_do">nu s-a putut schimba (Device Owner inactiv?)</string>
     <string name="cfg_sec_ligado">Ce este activat — %1$s</string>
     <string name="cfg_ligado">activat</string>
-    <string name="cfg_so_pc">" · doar cu un computer (adb)"</string>
+    <string name="cfg_so_pc">" · doar cu un computer"</string>
     <string name="cfg_perm_fixas">Permisiuni fixe acordate</string>
-    <string name="cfg_shell_estado">Shell propriu</string>
-    <string name="cfg_shell_pareado">asociat: launcherul se reconectează singur prin Depanarea wireless</string>
+    <string name="cfg_shell_estado">Acces avansat</string>
+    <string name="cfg_shell_pareado">asociat: Sofaly se reconectează singur prin Depanarea wireless</string>
     <string name="cfg_shell_nunca">încă neasociat: folosiți \"Asociere fără PC\" mai jos</string>
-    <string name="cfg_sec_shizuku">Shell launcher (ADB Wi-Fi)</string>
+    <string name="cfg_sec_shizuku">Acces avansat Sofaly (ADB Wi-Fi)</string>
     <string name="cfg_parear">Asociere fără PC</string>
-    <string name="cfg_parear_det">Deschide ecranul de asociere Android cu o tastatură a launcherului deasupra</string>
-    <string name="cfg_acess_off">serviciul de accesibilitate al launcherului este dezactivat</string>
-    <string name="cfg_versao">Versiunea launcherului</string>
+    <string name="cfg_parear_det">Deschide ecranul de asociere Android cu o tastatură a Sofaly deasupra</string>
+    <string name="cfg_acess_off">serviciul de accesibilitate al Sofaly este dezactivat</string>
+    <string name="cfg_versao">Versiunea Sofaly</string>
     <string name="cfg_desconhecida">necunoscută</string>
     <string name="cfg_depuracao">Depanare wireless</string>
-    <string name="cfg_depuracao_on">menținută activă de launcher</string>
+    <string name="cfg_depuracao_on">menținută activă de Sofaly</string>
     <string name="cfg_depuracao_android">cum o lasă Android</string>
-    <string name="cfg_chave">Cheia shellului propriu</string>
+    <string name="cfg_chave">Cheia accesului avansat</string>
     <string name="cfg_calculando">se calculează…</string>
     <string name="cfg_erro">eroare: %1$s</string>
     <string name="cfg_licencas">Licențe și credite</string>
     <string name="cfg_licencas_det">Cod, fonturi, pictograme și date de la terți folosite aici</string>
     <!-- Recursos.kt -->
-    <string name="rec_do_sem">fără ea: nu se pot ascunde aplicații, nu există HOME sau VPN fixat, nici timp pentru screensaver</string>
+    <string name="rec_do_sem">fără ea: nu se pot ascunde aplicații, nu există HOME sau VPN fixat, nici timp pentru economizor de ecran</string>
     <string name="rec_agenda">Calendar</string>
     <string name="rec_agenda_sem">fără ea: calendarul nu afișează evenimente</string>
     <string name="rec_local">Locație</string>
@@ -62,16 +62,16 @@
     <string name="rec_sobre">Suprapunere</string>
     <string name="rec_sobre_sem">fără ea: notițele și asocierea fără PC nu apar peste aplicații</string>
     <string name="rec_seguras">Setări securizate</string>
-    <string name="rec_seguras_sem">fără ea: nu se schimbă DNS-ul și nu se repornesc automat serviciul de taste și depanarea wireless (doar cu un PC sau shellul launcherului)</string>
+    <string name="rec_seguras_sem">fără aceasta: nu se schimbă serverul de internet și nu repornește singur serviciul de taste și depanarea wireless (doar cu un PC sau cu accesul avansat Sofaly)</string>
     <string name="rec_teclas">Serviciul de taste</string>
     <string name="rec_teclas_sem">fără el: HOME poate deschide launcherul Google, iar tastele Netflix/YouTube nu sunt reconfigurate</string>
-    <string name="rec_tudo">totul activat</string>
+    <string name="rec_tudo">nu lipsește nimic</string>
     <string name="rec_faltam">lipsesc %1$d din %2$d funcții</string>
     <!-- BoasVindasActivity.kt -->
     <string name="bv_titulo">Bun venit</string>
     <string name="bv_texto">Ecranul principal, ceasul, vremea, alarma și screensaverul funcționează deja. Activați restul aici dacă doriți (%1$s).</string>
     <string name="bv_comecar">Start</string>
-    <string name="bv_comecar_det">Merge la ecranul principal</string>
+    <string name="bv_comecar_det">Restul rămâne în Setări</string>
     <string name="bv_perm">Activați calendarul, locația și conturile</string>
     <string name="bv_perm_det">Evenimente din calendar, vremea din orașul dvs., inițiala contului pe profil</string>
     <string name="bv_teclas">Activați serviciul de taste</string>
@@ -290,7 +290,7 @@
     <string name="som_rampa2">Crește în 2 min</string>
     <!-- Velocidade.kt -->
     <string name="vel_resultado">Internet: %1$.0f Mbps (descărcat %2$.0f MB în %3$.1f s)</string>
-    <string name="vel_falhou">Test eșuat (fără internet sau server indisponibil)</string>
+    <string name="vel_falhou">Testul de viteză nu s-a încheiat. Verifică internetul și încearcă din nou.</string>
     <!-- Rede.kt -->
     <!-- EscolherAppActivity.kt -->
     <string name="esc_atual">"  ·  curent"</string>
@@ -301,20 +301,20 @@
     <string name="fd_por">apus %1$s</string>
     <!-- DnsActivity.kt -->
     <string name="dns_auto">Automat</string>
-    <string name="dns_auto_det">Folosește DNS-ul routerului și criptează când acesta acceptă (implicit Android)</string>
+    <string name="dns_auto_det">Folosește serverul routerului și protejează conexiunea când acesta acceptă (implicit în Android)</string>
     <string name="dns_desl">Dezactivat</string>
-    <string name="dns_desl_det">DNS simplu, fără criptare</string>
+    <string name="dns_desl_det">Server obișnuit, fără protecție</string>
     <string name="dns_publicos">Servere publice</string>
     <string name="dns_meus">Serverele mele</string>
     <string name="dns_adicionar">+  Adaugă server</string>
-    <string name="dns_adicionar_det">Adresă DNS-over-TLS, de ex. dns.example.com</string>
-    <string name="dns_sem_permissao">"Nicio permisiune pentru schimbarea DNS-ului. Pe un computer: "</string>
+    <string name="dns_adicionar_det">Adresa unui server protejat, precum dns.exemplu.com</string>
+    <string name="dns_sem_permissao">Nu ai permisiunea de a schimba serverul de internet. Panoul web încă nu o poate acorda: activează accesul avansat Sofaly în Setări › Sistem › Avansat.</string>
     <string name="dns_troque_antes">schimbați serverul înainte de a-l elimina pe acesta</string>
     <string name="dns_remover_q">Eliminați %1$s?</string>
     <string name="dns_remover">Elimină</string>
     <string name="dns_nome_opc">Nume (opțional)</string>
     <string name="dns_endereco_ex">Adresă, de ex. dns.example.com</string>
-    <string name="dns_adicionar_tit">Adaugă server DNS</string>
+    <string name="dns_adicionar_tit">Adaugă server de internet</string>
     <string name="dns_salvar_usar">Salvează și folosește</string>
     <string name="dns_invalido">Adresă nevalidă. Folosiți un nume precum dns.example.com (Android nu acceptă un număr IP).</string>
     <string name="dns_em_uso">În uz: %1$s</string>
@@ -345,26 +345,26 @@
     <string name="diag_sem_cripto">criptare NEACTIVĂ</string>
     <string name="diag_resolve">rezolvă nume (%1$d ms)</string>
     <string name="diag_nao_resolve">NU rezolvă nume</string>
-    <string name="diag_caiu">%1$s a eșuat mai devreme și am revenit la automat</string>
+    <string name="diag_reserva">%1$s a căzut. În uz: %2$s, până revine</string>
     <string name="diag_nenhum_app">nicio aplicație</string>
     <string name="diag_vpn_nada">niciun VPN fixat sau activ</string>
     <string name="diag_vpn_desc">%1$s fixat, dar DECONECTAT (internetul funcționează și fără VPN)</string>
     <string name="diag_vpn_nao_validada">%1$s conectat, dar Android nu a validat tunelul</string>
     <string name="diag_vpn_ok">%1$s conectat și funcțional</string>
-    <string name="diag_sofaly_ok">api.sofaly.tv răspunde: vremea, podcasturile, transcrierea și restul funcționează</string>
-    <string name="diag_sofaly_sem">api.sofaly.tv nu a răspuns. Totul acasă funcționează în continuare; vremea, căutarea de podcasturi și pluginurile așteaptă</string>
-    <string name="diag_sofaly_desligado">api.sofaly.tv este în pauză pentru întreținere. Totul acasă funcționează în continuare</string>
-    <string name="diag_sofaly_falta">api.sofaly.tv răspunde, dar această parte nu merge: %1$s</string>
+    <string name="diag_sofaly_ok">Sofaly online răspunde: vremea, podcasturile, transcrierea și restul funcționează</string>
+    <string name="diag_sofaly_sem">Sofaly online nu a răspuns. Totul acasă funcționează în continuare; vremea, căutarea de podcasturi și pluginurile așteaptă</string>
+    <string name="diag_sofaly_desligado">Sofaly online este în pauză pentru întreținere. Totul acasă funcționează în continuare</string>
+    <string name="diag_sofaly_falta">Sofaly online răspunde, dar această parte nu merge: %1$s</string>
     <string name="diag_sofaly_clima">vremea</string>
     <string name="diag_sofaly_podcasts">căutare de podcasturi</string>
     <string name="diag_sofaly_ia">transcrieri și rezumate</string>
     <string name="diag_sofaly_comunidade">ajută alte case</string>
     <string name="diag_sofaly_celular">telefon în afara casei</string>
     <string name="diag_r_sem_wifi">TV-ul nu are Wi-Fi</string>
-    <string name="diag_r_dns_fora">DNS-ul nu răspunde: internetul pare căzut</string>
+    <string name="diag_r_dns_fora">căutarea adreselor nu răspunde: internetul pare căzut</string>
     <string name="diag_r_net_fora">internetul nu trece (router sau furnizor)</string>
-    <string name="diag_r_dns">DNS-ul nu rezolvă nume: aplicațiile nu își găsesc serverele</string>
-    <string name="diag_r_net">DNS-ul funcționează, dar internetul nu răspunde</string>
+    <string name="diag_r_dns">căutarea adreselor eșuează: aplicațiile nu își găsesc serverele</string>
+    <string name="diag_r_net">căutarea adreselor merge, dar internetul nu răspunde</string>
     <string name="diag_r_vpn">rețea ok; doar VPN-ul e căzut (aplicațiile merg fără el)</string>
     <string name="diag_r_atencao">rețeaua funcționează, cu puncte de atenție mai jos</string>
     <string name="diag_r_ok">rețea ok. Dacă o aplicație s-a oprit, vedeți mai jos ce s-a întâmplat cu ea</string>
@@ -392,12 +392,12 @@
     <string name="diag_apps">Aplicații (ultimele 7 zile)</string>
     <string name="diag_lendo">Se citește istoricul aplicațiilor</string>
     <string name="diag_sem_perm">Nicio permisiune pentru a citi blocările altor aplicații</string>
-    <string name="diag_sem_perm_det">Launcherul își acordă singur READ_LOGS și DUMP prin propriul shell; așteptați câteva minute sau reporniți TV-ul</string>
+    <string name="diag_sem_perm_det">Sofaly își dă singur permisiunea de a citi jurnalele televizorului prin accesul avansat; așteaptă câteva minute sau repornește televizorul</string>
     <string name="diag_nada">nimic înregistrat</string>
-    <string name="diag_erros">Erori ale launcherului (înregistrate de el)</string>
+    <string name="diag_erros">Erori ale Sofaly (înregistrate chiar de Sofaly)</string>
     <string name="diag_sem_erros">Nicio eroare înregistrată</string>
-    <string name="diag_sem_erros_det">Launcherul își păstrează aici ultimele %1$d blocări</string>
-    <string name="diag_erro">Eroare launcher</string>
+    <string name="diag_sem_erros_det">Sofaly își păstrează aici ultimele %1$d blocări</string>
+    <string name="diag_erro">Eroare Sofaly</string>
     <string name="diag_apagar">Șterge erorile înregistrate</string>
     <string name="diag_apagar_det">Golește lista de mai sus (nu atinge nimic altceva)</string>
     <string name="diag_app_ok">Nicio blocare, înghețare sau ieșire anormală în ultimele 7 zile.\n\nDacă aplicația se deschide dar nu încarcă nimic, problema este de obicei rețeaua: vedeți secțiunea Rețea de pe ecranul anterior.</string>
@@ -405,29 +405,30 @@
     <string name="atu_nunca">încă neverificat</string>
     <string name="atu_android9">necesită Android 9 sau mai nou</string>
     <string name="atu_ocupado">se verifică deja</string>
-    <string name="atu_erro">eroare: %1$s %2$s</string>
+    <string name="atu_erro">Nu s-au putut căuta actualizări: %1$s</string>
     <string name="atu_em_dia">la zi (instalată %1$d, cea mai nouă %2$d)</string>
     <string name="atu_sem_tag">Cel mai nou Release nu are versiune în etichetă</string>
-    <string name="atu_sem_apk">Release-ul %1$d nu are APK sau SHA-256</string>
+    <string name="atu_sem_apk">Release %1$d fără fișierul aplicației sau codul de verificare</string>
     <string name="atu_sha">Release %1$d: SHA-256 nu se potrivește, nu a fost instalat</string>
-    <string name="atu_ilegivel">Release %1$d: APK ilizibil</string>
+    <string name="atu_ilegivel">Release %1$d: fișierul aplicației nu poate fi citit</string>
     <string name="atu_pacote">Release %1$d: pachet diferit (%2$s)</string>
-    <string name="atu_versao">Release %1$d: versiunea APK (%2$d) nu se potrivește cu eticheta</string>
+    <string name="atu_versao">Release %1$d: versiunea fișierului (%2$d) nu se potrivește cu eticheta</string>
     <string name="atu_chave">GitHub are versiunea %1$d, dar e semnată cu altă cheie pe care acest TV nu o acceptă: acest TV se actualizează de pe un PC</string>
-    <string name="atu_migracao_disponivel">versiunea %1$d: gata să mute acest TV în noua aplicație (tv.sofaly.launcher)</string>
+    <string name="atu_migracao_disponivel">versiunea %1$d: gata să mute acest TV în noua aplicație</string>
     <string name="atu_migracao_instalando">se instalează noua aplicație (%1$d); apoi preia acest TV cu toate setările</string>
     <string name="atu_disponivel">versiunea %1$d e gata de instalare (instalată %2$d)</string>
     <string name="atu_trocou">versiunea s-a schimbat de la ultima verificare</string>
     <string name="atu_instalando">se instalează %1$d (instalată %2$d)</string>
     <string name="atu_ok">actualizat</string>
-    <string name="atu_falhou">instalarea a eșuat (%1$d): %2$s</string>
+    <string name="atu_falhou">Actualizarea nu a fost instalată (cod %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">Versiunea %2$s nu s-a instalat de %1$d ori, așa că Sofaly așteaptă una mai nouă.</string>
     <string name="atu_ruim">versiunea %1$d s-a blocat pe acest TV imediat după instalare: nu va fi instalată din nou</string>
     <string name="atu_segurada">versiunea %1$d este reținută (probleme pe alte televizoare): aștept următoarea</string>
     <string name="atu_sem_espaco">spațiu insuficient pentru a instala %1$d: necesită %2$s liber, are %3$s</string>
     <string name="vig_aviso_titulo">Actualizare în pauză</string>
     <string name="vig_pausada">versiunea %1$d s-a blocat de două ori imediat după instalare · actualizarea automată așteaptă următoarea</string>
     <string name="vig_pausada_tela">versiunea %1$d s-a blocat de două ori imediat după instalare · \"%2$s\" rămâne dezactivat până la următoarea</string>
-    <string name="vig_tela_bloqueada">Acest ecran e dezactivat până la următoarea actualizare (a blocat launcherul)</string>
+    <string name="vig_tela_bloqueada">Acest ecran e dezactivat până la următoarea actualizare (a blocat Sofaly)</string>
     <string name="cfg_vig_liberar">Mod sigur</string>
     <!-- Universal player (06/11/2026) -->
     <string name="home_voz_indisponivel">Căutarea vocală nu s-a deschis pe acest TV</string>
@@ -648,14 +649,14 @@
     <string name="pr_sem_notificacoes">Nicio notificare</string>
     <string name="pr_notificacoes_desligadas">Se activează accesul la notificări…</string>
     <string name="pr_perfis">Profiluri</string>
-    <string name="pr_protetor">Screensaver</string>
+    <string name="pr_protetor">Economizor de ecran</string>
     <string name="pr_timer">Temporizator</string>
     <string name="pr_timer_as">Până la %1$s</string>
     <string name="pr_audio_arc">Receiver (HDMI ARC)</string>
     <string name="pr_dispensar">Închide</string>
     <string name="pr_ontem">ieri</string>
     <string name="pr_agora">acum</string>
-    <string name="pr_configuracoes">Setările launcherului</string>
+    <string name="pr_configuracoes">Setările Sofaly</string>
     <string name="pr_tocar_pausar">Redare sau pauză</string>
     <string name="pr_proxima">Următorul</string>
     <string name="pr_tocando">se redă</string>
@@ -675,7 +676,7 @@
     <string name="pr_limpar_tudo">Șterge tot</string>
     <!-- Catch-up TV, aspect ratio and speed (11/11/2026) -->
     <string name="tvv_abrir">Catch-up: programe trecute</string>
-    <string name="tvv_titulo">Catch-up · %1$s</string>
+    <string name="tvv_titulo">Revezi · %1$s</string>
     <string name="tvv_do_inicio">Acum · de la început: %1$s</string>
     <string name="tvv_carregando">Se aduc programele trecute…</string>
     <string name="tvv_sem_resposta">Serverul nu a răspuns. Încercați din nou peste puțin timp.</string>
@@ -703,6 +704,8 @@
     <string name="idioma_original">Original cu subtitrări</string>
     <string name="idioma_dublado">Dublat</string>
     <string name="idioma_legendado">Subtitrat</string>
+    <string name="player_canal_favorito">favorit</string>
+    <string name="filmes_na_lista">în lista ta de vizionare</string>
     <string name="idioma_dublado_curto">Dublat</string>
     <string name="idioma_versao_legendada">Versiune subtitrată</string>
     <string name="idioma_versao_dublada">Versiune dublată</string>
@@ -713,7 +716,7 @@
     <string name="legenda_acertada">Subtitrări sincronizate cu vorbirea · %1$s</string>
     <string name="legenda_pronta">Subtitrările sunt gata</string>
     <string name="legenda_nenhuma">Nicio subtitrare în limba TV-ului pentru acest videoclip</string>
-    <string name="legenda_erro">Nu s-au putut căuta subtitrări</string>
+    <string name="legenda_erro">Nu s-au putut căuta subtitrările. Verifică internetul și încearcă din nou.</string>
     <string name="legenda_invalida">Fișierul descărcat nu este o subtitrare</string>
     <string name="legenda_sem_conta">Adăugați cheia OpenSubtitles în Setări › TV și filme › Filme și seriale</string>
     <string name="legenda_escolher">Subtitrări pentru \"%1$s\"</string>
@@ -813,12 +816,12 @@
     <string name="home_instalado_externo">%1$s este acum pe stocarea externă.</string>
     <string name="home_instalado_dispositivo">%1$s este din nou pe acest dispozitiv.</string>
     <string name="home_instalar_lugar_falhou">Nu s-a putut muta %1$s: %2$s</string>
-    <string name="home_instalar_lugar_sem_shell">shellul propriu al TV-ului nu este activ</string>
+    <string name="home_instalar_lugar_sem_shell">accesul avansat al televizorului nu este activ</string>
     <string name="home_instalar_lugar_sem_pendrive">niciun stick USB configurat ca stocare TV</string>
     <string name="st_titulo">Stick USB și stocare</string>
     <string name="st_explica">Alegeți cum folosește TV-ul un stick USB. Spațiu puțin? Poate deveni stocare TV pentru aplicațiile mari.</string>
     <string name="st_linha_det">Folosește un stick USB ca stocare TV</string>
-    <string name="st_sem_shell">Necesită shellul propriu al TV-ului (Setări › Sistem › Avansat).</string>
+    <string name="st_sem_shell">Are nevoie de accesul avansat al televizorului (Setări › Sistem › Avansat).</string>
     <string name="st_sem_pen">Niciun stick USB conectat.</string>
     <string name="st_tv_livre">Stocare TV: %1$s libere din %2$s</string>
     <string name="st_pen">Stick USB · %1$s · %2$s</string>
@@ -852,6 +855,10 @@
     <string name="st_formatando">Se formatează… poate dura câteva minute.</string>
     <string name="st_pronto">Gata.</string>
     <string name="st_falhou">Nu a funcționat: %1$s</string>
+    <string name="st_f_sem_espaco">spațiu liber insuficient</string>
+    <string name="st_f_ilegivel">unele foldere nu au putut fi citite</string>
+    <string name="st_f_medir">viteza nu a putut fi măsurată</string>
+    <string name="st_f_generico">eroare neașteptată (detalii în jurnal)</string>
     <string name="st_depois">Acum alegeți ce aplicații merg pe stickul USB.</string>
     <string name="st_pin">PIN-ul panoului pentru a schimba stickul USB</string>
     <string name="st_copiar_titulo">Copiați mai întâi ce conține? (%1$s)</string>
@@ -897,9 +904,9 @@
     <string name="ief_roteador_travado" formatted="true">TV-ul e pe Wi-Fi, dar nici routerul, nici internetul nu răspund%1$s: routerul s-ar putea să fie blocat. De obicei ajută oprirea și pornirea routerului.</string>
     <string name="ief_sem_internet" formatted="true">Wi-Fi-ul e în regulă, dar internetul nu trece%1$s; probabil e furnizorul sau routerul%2$s</string>
     <string name="ief_vpn_culpada" formatted="true">" (și VPN-ul activ poate fi cauza)."</string>
-    <string name="ief_dns" formatted="true">Internetul funcționează, dar DNS-ul%1$s nu răspunde%2$s: aplicațiile nu își găsesc serverele. Trecerea DNS-ului pe Automat rezolvă problema.</string>
+    <string name="ief_dns" formatted="true">Internetul merge, dar căutarea adreselor%1$s nu răspunde%2$s: aplicațiile nu își găsesc serverele. Setarea serverului de internet pe Automat rezolvă problema.</string>
     <string name="ief_entre_parenteses" formatted="true">" (%1$s)"</string>
-    <string name="ief_bloqueio" formatted="true">Internetul și DNS-ul răspund, dar pagina de test Google %1$s: ceva pe drum (VPN, blocare DNS sau o rețea care cere autentificare) o blochează.</string>
+    <string name="ief_bloqueio" formatted="true">Internetul și căutarea adreselor răspund, dar pagina de test Google %1$s: ceva pe traseu (VPN, blocare de adrese sau o rețea care cere autentificare) o blochează.</string>
     <string name="ief_nao_abriu" formatted="true">nu s-a deschis</string>
     <string name="ief_codigo_diferente" formatted="true">a răspuns diferit (cod %1$d)</string>
     <string name="ief_vpn_desligada" formatted="true">Internetul e în regulă; doar VPN-ul e oprit (aplicațiile merg fără el).%1$s</string>
@@ -909,11 +916,11 @@
     <string name="ief_lenta_roteador_igual" formatted="true">, iar routerul vede același lucru: e furnizorul</string>
     <string name="ief_lenta_http" formatted="true">pagina de test s-a deschis în %1$.1f s</string>
     <string name="ief_queda_recente" formatted="true">Internetul e în regulă acum; %1$s.</string>
-    <string name="ief_tudo_ok" formatted="true">Totul e bine: Wi-Fi-ul, internetul și DNS-ul răspund.%1$s%2$s</string>
+    <string name="ief_tudo_ok" formatted="true">Totul e bine: Wi-Fi, internet și căutarea adreselor răspund.%1$s%2$s</string>
     <string name="ief_sem_quedas_24h" formatted="true">" Nicio cădere în ultimele 24 h."</string>
     <string name="ief_sem_quedas_parcial" formatted="true">" Nicio cădere înregistrată (TV-ul a măsurat doar o parte din ultimele 24 h)."</string>
     <string name="ief_roteador_avisa" formatted="true">" (Routerul raportează o problemă de internet, dar TV-ul navighează normal.)"</string>
-    <string name="ief_caiu_dns" formatted="true">DNS-ul a eșuat</string>
+    <string name="ief_caiu_dns" formatted="true">căutarea adreselor a eșuat</string>
     <string name="ief_caiu_internet" formatted="true">internetul a căzut</string>
     <string name="ief_queda_sem_medir" formatted="true">%1$s %2$s (apoi TV-ul a oprit măsurarea; nu se știe când a revenit)</string>
     <string name="ief_quedas_n" formatted="true">; %1$d căderi în 24 h</string>
@@ -933,8 +940,8 @@
     <string name="ief_s_wifi_desconectado" formatted="true">Wi-Fi: deconectat</string>
     <string name="ief_s_wifi_dbm" formatted="true">Wi-Fi: %1$d dBm</string>
     <string name="ief_s_rede_conectada" formatted="true">rețea: conectată</string>
-    <string name="ief_s_internet" formatted="true">internet fără DNS: %1$s</string>
-    <string name="ief_s_dns" formatted="true">DNS fără cache: %1$s%2$s</string>
+    <string name="ief_s_internet" formatted="true">internet fără căutarea adreselor: %1$s</string>
+    <string name="ief_s_dns" formatted="true">căutarea adreselor fără cache: %1$s%2$s</string>
     <string name="ief_s_ms" formatted="true">%1$d ms</string>
     <string name="ief_s_falhou" formatted="true">eșuat</string>
     <string name="ief_s_pagina" formatted="true">pagina de test: %1$s</string>

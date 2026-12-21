@@ -1,10 +1,11 @@
 package br.paulo.tvlauncher.settings
 
+import br.paulo.tvlauncher.panel.DestinoPainel
 import android.content.Intent
 import android.widget.LinearLayout
 import br.paulo.tvlauncher.AutomacoesActivity
 import br.paulo.tvlauncher.ConfigLauncherActivity
-import br.paulo.tvlauncher.ConfigLauncherActivity.LinhaCfg
+import br.paulo.tvlauncher.LinhaCfg
 import br.paulo.tvlauncher.EntradasTv
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.resources.R
@@ -76,7 +77,7 @@ internal fun ConfigLauncherActivity.linhasAoLigar(c: LinearLayout) {
     c.addView(linhaEsperar, lp())
 
     // Por horário não se repete aqui: as Automações já fazem ("TV ligou" + "Só se"), com feriados e dias da semana.
-    c.addView(linha(getString(R.string.su_horario), getString(R.string.su_horario_det), seta = true) {
+    c.addView(linhaCelular(getString(R.string.su_horario), getString(R.string.su_horario_det), DestinoPainel.AUTOMACOES) {
         startActivity(Intent(this, AutomacoesActivity::class.java))
     }, lp())
 }

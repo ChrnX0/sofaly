@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_fora_dns">「%1$s」のサーバーアドレスがインターネット上で見つかりません（%2$sから応答なし）。プロバイダーに新しいアドレスを確認してください。</string>
+    <string name="iptv_fora_sem_resposta">「%1$s」のサーバーが%2$sから応答していません。プロバイダーに新しいアドレスを確認してください。</string>
+    <string name="iptv_fora_reservas_nenhum">ヒント：アカウントに予備サーバーを追加すると、テレビが自動で切り替えます。</string>
+    <string name="iptv_fora_reservas_sim">予備サーバーも応答していません。</string>
+</resources>

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.resources.R
 import android.content.Context
@@ -115,7 +116,7 @@ object SessaoJunto {
         if (partes.size == 4) receberEvento(app, partes[2], partes[3], corpo, de)
     }
 
-    fun convitePendente(): JuntoRegras.Convite? = convitePendente?.takeIf { System.currentTimeMillis() - it.quando < JuntoRegras.CONVITE_MS }
+    fun convitePendente(): JuntoRegras.Convite? = convitePendente?.takeIf { ClockAge.of(it.quando) < JuntoRegras.CONVITE_MS }
 
     /** O convidado disse OK: guarda a sessão; quando o player começar o mesmo título, entra sozinho. */
     fun aceitar(ctx: Context) {

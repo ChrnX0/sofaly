@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.optText
 import org.json.JSONArray
 
 /**
@@ -27,6 +28,7 @@ object PlayerLista {
     const val ACAO_FILTROS = "*acao:filtros"
     const val ACAO_GUIA = "*acao:guia"
     const val ACAO_GRAVACOES = "*acao:gravacoes"   // 14/11/2026: a tela de gravações (feita em outra frente)
+    const val ACAO_AO_VIVO_OFICIAL = "*acao:ao_vivo_oficial"   // 14/12/2026: a TV ao vivo oficial (YouTube das emissoras) entra pela coluna da TV, não por um 2º card na HOME
     const val MAX_RECENTES = 30
     const val MAX_FAVORITOS = 500
 
@@ -128,6 +130,13 @@ object PlayerLista {
     /** Posição do canal na lista (para a lista abrir já no canal que está passando), ou 0. */
     fun posicao(lista: List<Canal>, id: String?): Int = lista.indexOfFirst { it.id == id }.coerceAtLeast(0)
 
+    /**
+     * A linha "TV ao vivo oficial" aparece na coluna? Só se a versão tem o catálogo ([temAcao]: na Play não tem), fora do modo
+     * simples e fora do modo infantil: lá a tela da lista se fecha sozinha (as lives são de emissoras de notícia), então a linha
+     * seria um botão que não faz nada (caça 15/12/2026).
+     */
+    fun mostraAoVivoOficial(temAcao: Boolean, simples: Boolean, infantil: Boolean): Boolean = temAcao && !simples && !infantil
+
     // ---------------------------------------------------------------- arquivo (lista de ids em JSON)
 
     fun idsParaJson(ids: Collection<String>): String = JSONArray().apply { ids.forEach { put(it) } }.toString()
@@ -136,7 +145,7 @@ object PlayerLista {
         val a = runCatching { JSONArray(texto ?: return emptyList()) }.getOrNull() ?: return emptyList()
         val saida = LinkedHashSet<String>()
         for (i in 0 until a.length()) {
-            val s = a.optString(i).trim()
+            val s = a.optText(i).trim()
             if (s.isNotEmpty() && s.length <= 300) saida += s
             if (saida.size >= max) break
         }

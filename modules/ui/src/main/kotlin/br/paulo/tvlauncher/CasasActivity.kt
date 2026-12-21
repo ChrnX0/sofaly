@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.panel.DestinoPainel
 import br.paulo.tvlauncher.resources.R
 import android.app.Activity
 import android.os.Bundle
@@ -75,6 +76,8 @@ class CasasActivity : Activity() {
         for (c in casas) col.addView(Estilo.linhaOpcao(this, c.nome, getString(R.string.casas_remover_det)).apply {
             setOnClickListener { remover(c) }
         }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
+        // Também pelo celular (TV primeiro, celular dentro; Paulo 15/12/2026).
+        col.addView(AjustarNoCelular.linha(this, DestinoPainel.CASAS, getString(R.string.casas_titulo)), LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(16) })
 
         // Direita: o código grande e o que está acontecendo.
         val lado = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER }
@@ -90,7 +93,9 @@ class CasasActivity : Activity() {
             setPaddingRelative(dp(Estilo.MARGEM_LATERAL), dp(Estilo.MARGEM_VERTICAL + 9), dp(Estilo.MARGEM_LATERAL), dp(Estilo.MARGEM_VERTICAL))
             // Auditoria de telas (27/11/2026): os cartões tinham 420 dp numa coluna de ~412 dp e a borda direita do
             // focado sumia; agora ocupam a coluna, que rola quando há muitas casas.
-            addView(android.widget.ScrollView(context).apply { isVerticalScrollBarEnabled = false; addView(col) }, LinearLayout.LayoutParams(0, -1, 1f))
+            // A rolagem não pega o foco (caça de D-pad, 04/12/2026): sem altura ainda, ela não achava as linhas e ficava com o
+            // foco ela mesma, sem destaque; o leitor lia a coluna inteira e só a 1ª seta chegava às linhas.
+            addView(android.widget.ScrollView(context).apply { isVerticalScrollBarEnabled = false; isFocusable = false; addView(col) }, LinearLayout.LayoutParams(0, -1, 1f))
             addView(lado, LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(40) })
         }
         setContentView(raiz)
@@ -154,10 +159,14 @@ class CasasActivity : Activity() {
         val app = applicationContext
         estado.text = getString(R.string.casas_conectando); codigoGrande.text = ""
         Fundo.rodar("casas-usar") {
-            val ok = RelayCasas.usarCodigo(app, texto)
+            val uso = RelayCasas.usarCodigo(app, texto)
             runOnUiThread {
                 if (isDestroyed) return@runOnUiThread
-                if (!ok) estado.text = getString(R.string.casas_codigo_errado) else atualizar()
+                when (uso) {
+                    RelayCasas.Uso.OK -> atualizar()
+                    RelayCasas.Uso.SEM_REDE -> estado.text = getString(R.string.casas_sem_rede)
+                    RelayCasas.Uso.ERRADO -> estado.text = getString(R.string.casas_codigo_errado)
+                }
             }
         }
     }
@@ -166,7 +175,7 @@ class CasasActivity : Activity() {
         if (conferir?.isShowing == true) return
         val cancelar = Estilo.botao(this, getString(android.R.string.cancel), primario = false)
         val conectar = Estilo.botao(this, getString(R.string.casas_conectar))
-        val d = android.app.Dialog(this)
+        val d = br.paulo.tvlauncher.JanelaTv(this)
         Estilo.vestir(d, Estilo.dialogo(this, null, getString(R.string.casas_conferir_titulo, p.pedido.nome),
             getString(R.string.casas_conferir_texto, p.numeros), listOf(cancelar, conectar)))
         cancelar.setOnClickListener { d.dismiss(); RelayCasas.recusar(); estado.text = ""; codigoGrande.text = "" }
@@ -192,5 +201,4 @@ class CasasActivity : Activity() {
         }
     }
 
-    private fun dp(v: Int) = (v * resources.displayMetrics.density + 0.5f).toInt()
 }

@@ -2,7 +2,6 @@
 <!-- Relatar um problema pelo celular (degrau 3, RelatarProblema.kt). -->
 <resources>
     <string name="rel_titulo">Nahlásit problém</string>
-    <string name="rel_linha_det">Napište, co se stalo, a pošlete to soukromě Sofaly</string>
     <string name="rel_texto">Napište, co se stalo (funguje i mikrofon klávesnice), a odešlete. Jde soukromě do Sofaly, nikdy na veřejnou stránku. Jméno, účet, síť a město se neposílají.</string>
     <string name="rel_vai_junto">Co se přikládá</string>
     <string name="rel_l_oque">Co se stalo</string>

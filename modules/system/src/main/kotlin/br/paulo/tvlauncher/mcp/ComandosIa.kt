@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.mcp
 
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.Timer
 import br.paulo.tvlauncher.alarm.Despertador
@@ -184,7 +185,7 @@ object ComandosIa {
                 .put("ligado", JSONObject().put("type", t("BOOLEAN")).put("description", "modo_visita e filtro_noturno: true liga, false desliga"))
                 .put("canal", texto("tocar_canal e o_que_passa: nome ou número do canal, como a pessoa falou (ex.: globo, 5)"))
                 .put("texto", texto("recado: a mensagem na tela (até 200 letras, 3 linhas); mural: o item"))
-                .put("segundos", inteiro("recado: quanto tempo fica na tela, 30, 60 ou 300 (padrão 60)"))
+                .put("segundos", inteiro("recado: quanto tempo fica na tela, em segundos, de 5 a 300 (padrão 60)"))
                 .put("minutos", inteiro("timer: de 1 a $MAX_TIMER_MIN; desligar_em: de 1 a $MAX_DESLIGAR_MIN, 0 cancela"))
                 .put("cena", texto("rodar_cena: o nome da cena, como foi criada no painel"))
                 .put("lista", texto("mural: compras ou recados", listOf("compras", "recados")))
@@ -210,7 +211,7 @@ object ComandosIa {
             val i = texto.indexOf('{'); val f = texto.lastIndexOf('}')
             try { if (i >= 0 && f > i) JSONObject(texto.substring(i, f + 1)) else null } catch (e2: Exception) { null }
         } ?: return Plano(emptyList(), "", listOf("a IA respondeu algo que não é JSON"))
-        val resposta = raiz.optString("resposta").take(300)
+        val resposta = raiz.optText("resposta").take(300)
         val lista = raiz.optJSONArray("acoes") ?: JSONArray()
         val acoes = ArrayList<Acao>()
         val recusadas = ArrayList<String>()
@@ -230,14 +231,14 @@ object ComandosIa {
         fun inteiro(nome: String): Int? = if (o.has(nome) && o.opt(nome) is Number) (o.get(nome) as Number).let {
             if (it.toDouble() != it.toInt().toDouble()) null else it.toInt()
         } else null
-        return when (val tipo = o.optString("tipo")) {
+        return when (val tipo = o.optText("tipo")) {
             "abrir_app" -> {
-                val p = o.optString("pacote")
+                val p = o.optText("pacote")
                 val nome = apps[p] ?: return "abrir_app: \"${p.take(60)}\" não é um app desta TV"
                 Acao.AbrirApp(p, nome)
             }
             "abrir_tela" -> {
-                val t = o.optString("tela")
+                val t = o.optText("tela")
                 if (t in TELAS) Acao.AbrirTela(t) else "abrir_tela: tela \"${t.take(30)}\" não existe"
             }
             "despertador" -> {
@@ -251,18 +252,18 @@ object ComandosIa {
                     dias = dias or (1 shl d.toInt())
                 }
                 // Nome: só o texto simples, curto (aparece na tela do alarme).
-                val nome = o.optString("nome").filter { it.isLetterOrDigit() || it == ' ' }.trim().take(30)
+                val nome = o.optText("nome").filter { it.isLetterOrDigit() || it == ' ' }.trim().take(30)
                 Acao.Despertador(h, m, dias, nome)
             }
             "volume" -> {
-                val a = o.optString("acao")
+                val a = o.optText("acao")
                 if (a !in VOLUME) return "volume: \"${a.take(20)}\" não existe"
                 val v = (inteiro("vezes") ?: 1)
                 if (v !in 1..10) return "volume: vezes fora de 1 a 10"
                 Acao.Volume(a, v)
             }
             "midia" -> {
-                val a = o.optString("acao")
+                val a = o.optText("acao")
                 if (a in MIDIA) Acao.Midia(a) else "midia: \"${a.take(20)}\" não existe"
             }
             "modo_visita" -> {
@@ -270,24 +271,24 @@ object ComandosIa {
             }
             "tocar_canal", "o_que_passa" -> {
                 // Aqui só confere o texto (curto, sem caracteres de controle). Qual canal é, a TV decide na lista dela.
-                val c = o.optString("canal").filter { !it.isISOControl() }.trim().take(CanalBusca.MAX_TERMO)
+                val c = o.optText("canal").filter { !it.isISOControl() }.trim().take(CanalBusca.MAX_TERMO)
                 if (c.isEmpty()) "$tipo: falta o canal (nome ou número)"
                 else if (tipo == "tocar_canal") Acao.TocarCanal(c) else Acao.OQuePassa(c)
             }
             "casa" -> {
                 // Só os domínios e serviços do HomeAssistantRules.service (o mesmo catálogo de casa_acionar). Nada de serviço livre.
-                val e = o.optString("entidade").trim(); val a = o.optString("acao")
+                val e = o.optText("entidade").trim(); val a = o.optText("acao")
                 if (a !in CASA) return "casa: ação \"${a.take(20)}\" não existe"
                 if (HomeAssistantRules.service(e, a) == null) "casa: \"${e.take(60)}\" não é aparelho aceito, ou a ação não vale para ele" else Acao.Casa(e, a)
             }
             "recado" -> {
-                val txt = br.paulo.tvlauncher.family.Recado.limpar(o.optString("texto")) ?: return "recado: texto vazio ou longo demais"
+                val txt = br.paulo.tvlauncher.family.Recado.limpar(o.optText("texto")) ?: return "recado: texto vazio ou longo demais"
                 Acao.Recado(txt, br.paulo.tvlauncher.family.Recado.duracao(inteiro("segundos")))
             }
             "timer" -> {
                 val m = inteiro("minutos")
                 if (m == null || m !in 1..MAX_TIMER_MIN) return "timer: minutos de 1 a $MAX_TIMER_MIN"
-                Acao.Timer(m, o.optString("nome").filter { it.isLetterOrDigit() || it == ' ' }.trim().take(30))
+                Acao.Timer(m, o.optText("nome").filter { it.isLetterOrDigit() || it == ' ' }.trim().take(30))
             }
             "desligar_em" -> {
                 val m = inteiro("minutos")
@@ -297,28 +298,28 @@ object ComandosIa {
                 if (o.opt("ligado") !is Boolean) "filtro_noturno: falta ligado true/false" else Acao.FiltroNoturno(o.getBoolean("ligado"))
             }
             "rodar_cena" -> {
-                val c = o.optString("cena").trim()
+                val c = o.optText("cena").trim()
                 if (SceneNames.valid(c)) Acao.RodarCena(c) else "rodar_cena: nome de cena inválido"
             }
             "mural" -> {
-                val l = br.paulo.tvlauncher.family.Mural.lista(o.optString("lista")) ?: return "mural: lista compras ou recados"
-                val txt = br.paulo.tvlauncher.family.Mural.limpar(o.optString("texto").filter { !it.isISOControl() })
+                val l = br.paulo.tvlauncher.family.Mural.lista(o.optText("lista")) ?: return "mural: lista compras ou recados"
+                val txt = br.paulo.tvlauncher.family.Mural.limpar(o.optText("texto").filter { !it.isISOControl() })
                 if (txt.isEmpty()) "mural: texto vazio" else Acao.Mural(l, txt)
             }
             "tocar_titulo", "proximo_episodio" -> {
                 // Como no canal: aqui só o texto. Qual filme ou série é, a TV decide nas listas dela.
-                val tt = o.optString("titulo").filter { !it.isISOControl() }.trim().take(MAX_TITULO)
+                val tt = o.optText("titulo").filter { !it.isISOControl() }.trim().take(MAX_TITULO)
                 if (tipo == "proximo_episodio") Acao.ProximoEpisodio(tt)
                 else if (tt.isEmpty()) "tocar_titulo: falta o titulo" else Acao.TocarTitulo(tt)
             }
             "continuar" -> Acao.Continuar()
             "tirar_do_continuar" -> {
-                val tt = o.optString("titulo").filter { !it.isISOControl() }.trim().take(MAX_TITULO)
+                val tt = o.optText("titulo").filter { !it.isISOControl() }.trim().take(MAX_TITULO)
                 if (tt.isEmpty()) "tirar_do_continuar: falta o titulo" else Acao.TirarDoContinuar(tt)
             }
             "o_que_estava_vendo" -> Acao.OQueEstavaVendo()
             "plugin_button" -> {
-                val p = o.optString("pacote").trim()
+                val p = o.optText("pacote").trim()
                 if (p.length > 150 || !PACOTE.matches(p)) "plugin_button: pacote inválido" else Acao.PluginButton(p, apps[p] ?: p)
             }
             else -> "tipo \"${tipo.take(30)}\" não está no catálogo"

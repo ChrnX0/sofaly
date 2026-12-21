@@ -89,6 +89,7 @@ class TvFalsa(porta: Int = Pareamento.PORTA_HTTPS) {
         val tam = cab["content-length"]?.toIntOrNull() ?: 0
         val corpo = ByteArray(tam).also { var n = 0; while (n < tam) { val r = ent.read(it, n, tam - n); if (r < 0) break; n += r } }
         pedidos += Pedido(metodo, caminho, cab, corpo.toString(Charsets.UTF_8))
+        if (atrasoMs > 0) Thread.sleep(atrasoMs)
         val (codigo, json) = respostas[caminho.substringBefore('?')] ?: (404 to """{"erro":"nao_achado"}""")
         val b = json.toByteArray()
         val saida = s.getOutputStream()
@@ -97,6 +98,9 @@ class TvFalsa(porta: Int = Pareamento.PORTA_HTTPS) {
             "Connection: close\r\n\r\n").toByteArray())
         saida.write(b); saida.flush()
     }
+
+    /** Demora de cada resposta, para o teste ver um pedido ainda no ar quando acaba. */
+    @Volatile var atrasoMs = 0L
 
     /** Resposta combinada para um caminho (sem a consulta). */
     fun responder(caminho: String, json: String, codigo: Int = 200, cabecalhos: Map<String, String> = emptyMap()) {
@@ -107,6 +111,25 @@ class TvFalsa(porta: Int = Pareamento.PORTA_HTTPS) {
     fun parar() { runCatching { servidor.close() }; threads.shutdownNow() }
 
     companion object {
+        /**
+         * Espera as threads "ApiTv" (ApiTv.emSegundoPlano) que o teste deixou no ar e roda o que elas puseram na fila da
+         * tela, ainda com o app de pé. Sem isso, a resposta de um pedido do teste anterior (ex.: a pergunta de 2 s da
+         * ControleActivity) chegava depois do fim do teste e o Robolectric a rodava ao montar o PRÓXIMO teste, antes de
+         * existir ActivityThread: NPE em ShadowActivityThread.currentApplication, culpando um teste inocente
+         * (FullPanelTest.reentersWithDeviceKey na main, 07/12/2026; 1 em 10 rodadas aqui). Chamar no @After, antes de
+         * parar a TvFalsa (o pedido em curso ainda tem resposta).
+         */
+        fun drenar(ms: Long = 15_000) {
+            val fim = System.currentTimeMillis() + ms
+            while (true) {
+                val vivas = Thread.getAllStackTraces().keys.filter { it.name == "ApiTv" && it.isAlive }
+                if (vivas.isEmpty() || System.currentTimeMillis() >= fim) break
+                ShadowLooper.idleMainLooper()
+                vivas.forEach { it.join(50) }
+            }
+            ShadowLooper.idleMainLooper()
+        }
+
         /**
          * O ApiTv usa threads de verdade e a tela recebe a resposta pela fila da thread principal (pausada no
          * Robolectric): roda a fila até [condicao] valer, no máximo [ms].

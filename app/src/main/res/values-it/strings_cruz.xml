@@ -16,6 +16,14 @@
     <string name="cruz_jogo">Gioco</string>
     <string name="cruz_icones">Icone della schermata Home</string>
     <string name="cruz_icones_det">Disegno delle icone di categorie ed elementi</string>
+    <string name="cruz_cores">Colori delle icone</string>
+    <string name="cruz_cores_det">Ogni mondo con il suo colore, o un solo colore per tutto</string>
+    <string name="cruz_cores_sofaly">Colori di Sofaly</string>
+    <string name="cruz_cor_ambar">Ambra</string>
+    <string name="cruz_cor_turquesa">Turchese</string>
+    <string name="cruz_cor_violeta">Viola</string>
+    <string name="cruz_cor_verde">Verde</string>
+    <string name="cruz_cor_gelo">Ghiaccio</string>
     <string name="cruz_objeto">Oggetto</string>
     <string name="cruz_simbolo">Simbolo</string>
     <string name="cruz_duotom">Bicolore</string>
@@ -31,7 +39,6 @@
     <string name="cruz_soltar">Togli dall’alto</string>
     <string name="cruz_tocando">In riproduzione: %1$s</string>
     <string name="cruz_precisa_internet">Serve internet</string>
-    <string name="cruz_ambiente">Salvaschermo</string>
     <string name="cruz_paralaxe">Immagine in movimento</string>
     <string name="cruz_paralaxe_det">L’immagine scorre un po’ mentre ti muovi</string>
     <string name="cruz_paralaxe_so_tema">Solo con lo sfondo «%1$s»</string>
@@ -87,4 +94,11 @@
     <string name="cruz_icone_seguir">Segui il set (%1$s)</string>
     <string name="cruz_icone_de">Icona: %1$s</string>
     <string name="strip_selo_ao_vivo">IN DIRETTA</string>
+    <string name="cruz_paraver">Da vedere</string>
+    <string name="cruz_paraver_n">%1$d da vedere</string>
+    <string name="cruz_paraver_cfg">Scheda Da vedere</string>
+    <string name="cruz_paraver_cfg_det">Mostra l’ultimo titolo salvato da vedere nella riga Guarda</string>
+    <string name="cruz_outros_cfg">Riprendi da altre app</string>
+    <string name="cruz_outros_cfg_det">Mostra nella riga Guarda ciò che hai lasciato a metà in altre app</string>
+    <string name="ra_zapear">Stazione: %1$s</string>
 </resources>

@@ -59,7 +59,7 @@ class ParearPeloQrTest {
     /** PackageManager.ACTION_REQUEST_PERMISSIONS (escondida no SDK): a pergunta de permissão do Android. */
     private val PEDIR_PERMISSAO = "android.content.pm.action.REQUEST_PERMISSIONS"
 
-    @After fun parar() { tvFalsa?.parar() }
+    @After fun parar() { TvFalsa.drenar(); tvFalsa?.parar() }
 
     // ------------------------------------------------------------------ ajudas
 
@@ -160,7 +160,7 @@ class ParearPeloQrTest {
         assertEquals("192.168.1.50", painel.getStringExtra(PainelActivity.EXTRA_IP))
         // Volta para a lista: a TV aparece com a conexão segura; tocar abre o controle, segurar oferece esquecer.
         c.pause().resume()
-        comTexto(a, s(R.string.cel_pareada_segura, "192.168.1.50"))
+        comTexto(a, s(R.string.cel_pareada_segura_curta))
         val l = linha(a, "TV")
         assertTrue(l.hasOnLongClickListeners())
         l.performClick()
@@ -182,7 +182,7 @@ class ParearPeloQrTest {
         assertNull("sem certificado fixado, sem ponte de downloads", shadowOf(web).getJavascriptInterface("OneTvBaixar"))
         // Na lista ela fica "rede de casa"; tocar abre o painel (entrar com o PIN), não o controle nativo.
         c.pause().resume()
-        comTexto(a, s(R.string.cel_pareada_http, "192.168.1.50"))
+        comTexto(a, s(R.string.cel_pareada_http_curta))
         linha(a, "TV").performClick()
         val depois = proximaTela(a) ?: error("tocar na TV não abriu nada")
         assertEquals(PainelActivity::class.java.name, depois.component?.className)
@@ -405,6 +405,40 @@ class ParearPeloQrTest {
         assertEquals(listOf("Casa", "Outra casa…"), shadowOf(d).items.map { it.toString() })
         shadowOf(d).clickOnItem(1); ShadowLooper.idleMainLooper()
         assertEquals("ex.: Praia, Casa da mãe", acharNa(ultimoDialogo().window!!.decorView, EditText::class.java)!!.hint.toString())
+    }
+
+    // ------------------------------------------------------------------ proposta C (vieses 15/12): 1ª abertura
+
+    /** Aberto pelo ícone do app, como o Android abre (ACTION_MAIN). */
+    private fun peloIcone(): TvsActivity = Robolectric.buildActivity(TvsActivity::class.java, Intent(Intent.ACTION_MAIN)).setup().get()
+
+    @Test fun primeiraAberturaPeloIconeJaAbreOLeitor() {
+        shadowOf(app).grantPermissions(Manifest.permission.CAMERA)
+        val a = peloIcone()
+        val r = proximoPedido(a) ?: error("sem TV, aberto pelo ícone, o leitor não abriu sozinho")
+        assertEquals(7, r.requestCode)
+        assertNull("abre uma vez só", proximoPedido(a))
+    }
+
+    @Test fun primeiraAberturaSemCameraPedeACamera() {
+        shadowOf(app).denyPermissions(Manifest.permission.CAMERA)
+        val a = peloIcone()
+        assertEquals(8, shadowOf(a).lastRequestedPermission?.requestCode)
+        pedidoPermissao = proximoPedido(a)?.intent
+        assertEquals(PEDIR_PERMISSAO, pedidoPermissao?.action)
+        responder(a, arrayOf(Manifest.permission.CAMERA), intArrayOf(PackageManager.PERMISSION_DENIED))
+        // Negou: na próxima abertura não insiste, só mostra a lista com o botão.
+        val b = peloIcone()
+        assertNull("negou a câmera: não pede de novo sozinho", shadowOf(b).nextStartedActivityForResult)
+        comTexto(b, s(R.string.cel_ler_qr))
+    }
+
+    @Test fun comTvSalvaOIconeNaoAbreOLeitor() {
+        shadowOf(app).grantPermissions(Manifest.permission.CAMERA)
+        Tvs.guardar(app, Pareamento.Tv("Sala", "192.168.1.50", "", "", "aaaa0001", ""))
+        Tvs.guardar(app, Pareamento.Tv("Quarto", "192.168.1.51", "", "", "aaaa0002", ""))
+        val a = peloIcone()
+        assertNull("já tem TV: mostra a lista", shadowOf(a).nextStartedActivityForResult)
     }
 
     // ------------------------------------------------------------------ 416: câmera negada

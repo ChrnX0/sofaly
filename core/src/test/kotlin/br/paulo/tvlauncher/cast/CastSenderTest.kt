@@ -12,14 +12,14 @@ class CastSenderTest {
     private val job = CastSession.Job("http://cdn.exemplo.com/f.mp4", "video/mp4", title = "Filme")
 
     /** Aparelho de mentira: guarda o que recebeu e deixa o teste "responder" como se fosse o Chromecast. */
-    private class FakeDial(private val failWith: Exception? = null) : CastSender.Dial {
+    private class FakeDial(private val failWith: Exception? = null, private val sendFails: Boolean = false) : CastSender.Dial {
         val sent = CopyOnWriteArrayList<CastMessage>()
         @Volatile var closed = false
         lateinit var deliver: (CastMessage) -> Unit
         lateinit var dropped: (String) -> Unit
         override fun connect() { failWith?.let { throw it } }
         val sentOn = CopyOnWriteArrayList<String>()
-        override fun send(m: CastMessage) { sent += m; sentOn += Thread.currentThread().name }
+        override fun send(m: CastMessage) { if (sendFails) throw IOException("conexão reiniciada pelo aparelho"); sent += m; sentOn += Thread.currentThread().name }
         override fun close() { if (!closed) { closed = true; dropped("fechado") } }
         fun types() = sent.map { JSONObject(it.payload).getString("type") }
     }
@@ -37,6 +37,15 @@ class CastSenderTest {
 
     private fun make(d: FakeDial, states: MutableList<CastSession.State>): CastSender =
         CastSender(job, { onMsg, onClosed -> d.deliver = onMsg; d.dropped = onClosed; d }, { states += it }, tickMs = 10)
+
+    @Test fun conexaoQueCaiLogoDepoisDeConectarFalhaEmVezDeFicarPresa() {
+        // Conectou, mas o primeiro envio já dá erro (o Chromecast largou a conexão): o estado vira falha e a conexão fecha.
+        val d = FakeDial(sendFails = true); val st = CopyOnWriteArrayList<CastSession.State>()
+        val s = make(d, st); s.start()
+        until { s.state is CastSession.State.Failed }
+        until { d.closed }
+        assertTrue("a tela é avisada da falha", st.last() is CastSession.State.Failed)
+    }
 
     @Test fun caminhoFelizAteOFim() {
         val d = FakeDial(); val st = CopyOnWriteArrayList<CastSession.State>()
@@ -124,5 +133,56 @@ class CastSenderTest {
         s.stop(); s.start()
         Thread.sleep(150)
         assertTrue(d.closed); assertFalse(d.types().contains("LAUNCH"))
+    }
+
+    @Test fun aparelhoSomeAindaSubindoViraFalhaEPararDepoisNaoQuebra() {
+        val d = FakeDial(); val st = CopyOnWriteArrayList<CastSession.State>()
+        val s = make(d, st); s.start()
+        until { d.types().contains("LAUNCH") }
+        d.dropped("sem resposta")                      // o Chromecast some antes de dizer que o app subiu
+        until { s.state is CastSession.State.Failed }
+        s.stop(); s.stop()                             // o dono ainda aperta "Parar": não lança, não manda nada a uma conexão morta
+        assertFalse(d.types().contains("LOAD"))
+        assertEquals("só uma falha publicada", 1, st.count { it is CastSession.State.Failed })
+    }
+
+    @Test fun aparelhoSomeCarregandoViraFalhaSemLoadDuplo() {
+        val d = FakeDial(); val st = CopyOnWriteArrayList<CastSession.State>()
+        val s = make(d, st); s.start()
+        until { d.types().contains("LAUNCH") }
+        d.deliver(rodando)
+        until { d.types().contains("LOAD") }
+        d.dropped("rede trocou")                       // Wi-Fi mudou no meio do carregamento
+        until { s.state is CastSession.State.Failed }
+        assertEquals(1, d.types().count { it == "LOAD" })
+        assertEquals(CastSession.State.Failed("rede trocou"), s.state)
+    }
+
+    @Test fun depoisDaFalhaUmEnvioNovoFuncionaDoZero() {
+        val d1 = FakeDial(); val st1 = CopyOnWriteArrayList<CastSession.State>()
+        val s1 = make(d1, st1); s1.start()
+        until { d1.types().contains("LAUNCH") }
+        d1.dropped("rede trocou"); until { s1.state is CastSession.State.Failed }
+        // Nova tentativa (outro IP, outra conexão): sessão nova, sem herdar nada da anterior.
+        val d2 = FakeDial(); val st2 = CopyOnWriteArrayList<CastSession.State>()
+        val s2 = make(d2, st2); s2.start()
+        until { d2.types().contains("LAUNCH") }
+        d2.deliver(rodando); d2.deliver(media("PLAYING"))
+        until { s2.state is CastSession.State.Playing }
+        assertTrue(s1.state is CastSession.State.Failed)
+    }
+
+    @Test fun doisEnviosAoMesmoTempoSaoIndependentes() {
+        // Dois celulares, dois remetentes: parar um não toca no outro.
+        val da = FakeDial(); val db = FakeDial()
+        val sa = make(da, CopyOnWriteArrayList()); val sb = make(db, CopyOnWriteArrayList())
+        sa.start(); sb.start()
+        until { da.types().contains("LAUNCH") && db.types().contains("LAUNCH") }
+        da.deliver(rodando); db.deliver(rodando); da.deliver(media("PLAYING")); db.deliver(media("PLAYING"))
+        until { sa.state is CastSession.State.Playing && sb.state is CastSession.State.Playing }
+        sa.stop()
+        until { da.types().contains("STOP") }
+        assertFalse("o outro não recebeu STOP", db.types().contains("STOP"))
+        assertTrue(sb.state is CastSession.State.Playing)
     }
 }

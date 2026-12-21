@@ -3,13 +3,12 @@
 <resources>
     <string name="rec_titulo">Pentru cine este acest TV?</string>
     <string name="rec_subtitulo">Puteți anula oricând.</string>
-    <string name="rec_cfg_det">Setări gata făcute pentru bunica, copii, gameri sau închiriere. Se pot anula.</string>
     <string name="rec_vo">TV-ul bunicii</string>
     <string name="rec_vo_det">Carduri mari cu nume citite cu voce tare, text mai mare și un buton \"Cere ajutor\".</string>
     <string name="rec_criancas">TV-ul copiilor</string>
     <string name="rec_criancas_det">Doar conținut pentru copii, ora de culcare și categoria Joc.</string>
     <string name="rec_gamer">TV-ul gamerului</string>
-    <string name="rec_gamer_det">Categoria Joc, mod joc (fără screensaver sau alerte în timpul unui joc) și controlerul deschide Jocuri.</string>
+    <string name="rec_gamer_det">Categoria Joc, mod joc (fără economizor de ecran sau alerte în timpul unui joc) și controlerul deschide Jocuri.</string>
     <string name="rec_aluguel">TV de închiriat</string>
     <string name="rec_aluguel_det">Mod invitat: ecran de bun venit, nimic personal pe ecranul principal și curățare la plecare.</string>
     <string name="rec_desfazer">Anulează</string>

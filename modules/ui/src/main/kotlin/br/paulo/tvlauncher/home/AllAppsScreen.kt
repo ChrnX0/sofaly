@@ -54,7 +54,7 @@ class AllAppsScreen(ctx: Context, private val host: Host, val mode: AllAppsLayou
     class Info(val title: String, val lines: List<String>, val tip: String?, val hint: String)
 
     private val d = resources.displayMetrics.density
-    private fun dp(v: Int) = (v * d + 0.5f).toInt()
+    private fun dp(v: Int) = Estilo.dp(context, v)
     private fun sp(t: TextView, v: Float) = t.setTextSize(TypedValue.COMPLEX_UNIT_SP, v)
     private val forte: Typeface = Fontes.nunito(800)
     private val medio: Typeface = Fontes.nunito(600)
@@ -155,6 +155,7 @@ class AllAppsScreen(ctx: Context, private val host: Host, val mode: AllAppsLayou
             typeface = medio; sp(this, 20f); maxLines = 1; ellipsize = TextUtils.TruncateAt.END
             setPaddingRelative(dp(18), dp(10), dp(8), dp(10))
             val marcado = f == current
+            isSelected = marcado // o leitor de tela anuncia "selecionado" no filtro ativo (a cor sozinha não diz)
             setTextColor(if (marcado) Estilo.TEXTO else CrossMeasures.COR_SUB)
             val fio = GradientDrawable().apply { cornerRadius = dp(2).toFloat(); setColor(DesignTokens.FOCUS) }
             fun pintar(foco: Boolean) {
@@ -222,7 +223,7 @@ class AllAppsScreen(ctx: Context, private val host: Host, val mode: AllAppsLayou
         painelNome.text = info.title
         painelLinhas.removeAllViews()
         for (l in info.lines) painelLinhas.addView(TextView(context).apply {
-            text = l; setTextColor(Estilo.TEXTO_2); typeface = medio; sp(this, 17f); maxLines = 4; ellipsize = TextUtils.TruncateAt.END
+            text = l; setTextColor(Estilo.TEXTO_2); typeface = medio; sp(this, 18f); maxLines = 4; ellipsize = TextUtils.TruncateAt.END
         }, LinearLayout.LayoutParams(MATCH, WRAP).apply { topMargin = dp(4) })
         painelDica.text = info.tip ?: ""; painelDica.visibility = if (info.tip == null) GONE else VISIBLE
         painelAjuda.text = ""; painelAjuda.visibility = View.GONE   // Paulo, 26/11/2026: "essas dicas são absolutamente idiotas. remove de tudo" (as teclas ficam em Configurações > Ajuda)
@@ -268,10 +269,11 @@ class AllAppsScreen(ctx: Context, private val host: Host, val mode: AllAppsLayou
             tag = c
             isFocusable = true; isFocusableInTouchMode = true
             background = GradientDrawable().apply { cornerRadius = raio; setColor(0x26FFFFFF) }
-            clipToOutline = true
+            // Cantos do banner sem recorte (10/12/2026): o banner se pinta arredondado (BannerArredondado). O recorte por
+            // cartão custava a cada quadro (medido nos pôsteres de Séries).
             if (c.kind == Kind.HIDDEN || c.kind == Kind.FROZEN) alpha = 0.6f
         }
-        val img = ImageView(context).apply { scaleType = ImageView.ScaleType.CENTER_CROP }
+        val img = BannerArredondado(context, raio).apply { scaleType = ImageView.ScaleType.CENTER_CROP }
         val nome = TextView(context).apply {
             text = c.name; setTextColor(Estilo.TEXTO); typeface = forte; sp(this, 16f); gravity = Gravity.CENTER
             maxLines = 2; ellipsize = TextUtils.TruncateAt.END; setPaddingRelative(dp(8), 0, dp(8), 0)

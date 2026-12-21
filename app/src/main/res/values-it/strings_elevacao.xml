@@ -71,6 +71,13 @@
     <string name="elv_aj_kw_voz">parlare,parla,voce,narrare,narratore,lettore dello schermo,talkback,leggere ad alta voce,accessibilità</string>
     <string name="elv_aj_kw_placar">punteggio,risultato,risultati,calcio,sport,partita,campionato</string>
     <string name="elv_aj_kw_botoes">tasto app,tasti app,scorciatoia,scorciatoie,tasto,tasti,rimappare</string>
+    <string name="elv_aj_kw_problema">problema,guasto,bug,errore,non funziona,bloccato,lento,internet lenta,assistenza,supporto,reclamo</string>
+    <string name="elv_aj_kw_automacao">automazione,automatizzare,routine,programmare,pianificare</string>
+    <string name="elv_aj_kw_ia">ia,intelligenza artificiale,assistente,chatbot,claude,chatgpt,gemini,mcp</string>
+    <string name="elv_aj_kw_espaco">spazio,archiviazione,memoria piena,pieno,usb,disco esterno,liberare spazio</string>
+    <string name="elv_aj_kw_privacidade">privacy,riservatezza,dati,dati personali,dimenticare,cancellare i miei dati,ricordi</string>
+    <string name="elv_aj_kw_cuidar">sos,emergenza,medicina,farmaco,farmaci,anziano,anziani,nonna,nonno,badante</string>
+    <string name="elv_aj_kw_imagem">colore,colori,luminosità,contrasto,nitidezza,qualità immagine</string>
     <string name="elv_f_titulo">Richiede attenzione</string>
     <string name="elv_f_canal_caiu_frase">Questo canale non arriva in questo momento</string>
     <string name="elv_f_canal_caiu_causa">Il fornitore del canale ha smesso di trasmettere. Di solito torna da solo.</string>

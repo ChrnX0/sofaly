@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvf_fotos">A képernyővédő fotói</string>
+    <string name="tvf_videos">Képernyővédő videói</string>
+    <string name="tvf_foto_perfil">Profilkép</string>
+    <string name="tvf_escolher">Fotó kiválasztása</string>
+    <string name="tvf_foto_tirada">Fotó eltávolítva: a kör ismét a kezdőbetűt mutatja.</string>
+    <string name="tvf_foto_ok">Fotó módosítva. A TV-n akkor jelenik meg, amikor a kezdőképernyő újra megnyílik.</string>
+    <string name="tvf_mais">Továbbiak</string>
+    <string name="tvf_opml_importar">Lista importálása (OPML)</string>
+    <string name="tvf_opml_exportar">Lista exportálása (OPML)</string>
+    <string name="tvf_opml_grande">A lista túl nagy.</string>
+    <string name="tvf_acessos">Hozzáférés más személyeknek</string>
+    <string name="tvf_celulares">Hozzáféréssel rendelkező telefonok</string>
+    <string name="tvf_sem_celular">Nincs hozzáféréssel rendelkező telefon.</string>
+    <string name="tvf_uso">Utoljára használva</string>
+    <string name="tvf_de_fora">Otthonon kívülről vezérli a tévét</string>
+    <string name="tvf_convite_familia">Meghívó a családnak</string>
+    <string name="tvf_convite_dia">Egynapos meghívó (látogatás)</string>
+    <string name="tvf_familia">Család</string>
+    <string name="tvf_visita">Egynapos látogatás</string>
+    <string name="tvf_familia_det">Aki megnyitja a linket, használhatja a távirányítót, alkalmazásokat nyithat meg, üzeneteket és fotókat küldhet, amíg vissza nem vonja.</string>
+    <string name="tvf_visita_det">Aki megnyitja a linket, holnap ugyaneddig használhatja a távirányítót és nyithat meg alkalmazásokat.</string>
+    <string name="tvf_criar">Létrehozza a meghívót?</string>
+    <string name="tvf_revogar">Visszavonás</string>
+    <string name="tvf_revogar_convite">Visszavonja a meghívót?</string>
+    <string name="tvf_revogar_convite_det">Aki meghívóval lépett be, most kilép a panelből.</string>
+    <string name="tvf_revogar_celular">Visszavonod a telefon hozzáférését?</string>
+    <string name="tvf_revogar_celular_det">Kilép a panelből, és csak a tévé QR-kódjának beolvasásával tér vissza.</string>
+    <string name="tvf_vence">A meghívó lejár: %1$s</string>
+    <string name="tvf_criado">Meghívó létrehozva: %1$s</string>
+    <string name="tvf_todos">Összes hozzáadása (%1$d)</string>
+    <string name="tvf_contagem">Hozzáadva: %1$d / %2$d</string>
+    <string name="tvf_fora">Kimaradt: a fájl túl nagy, más formátumú, vagy nincs hely a tévén.</string>
+    <string name="tvf_de_onde">Válasszon a tévé tárhelyéről, USB-meghajtóról vagy hálózati mappából</string>
+    <string name="tvf_acessos_det">Hozzáféréssel rendelkező telefonok · Meghívó a családnak</string>
+</resources>

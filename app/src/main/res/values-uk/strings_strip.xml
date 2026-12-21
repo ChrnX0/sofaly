@@ -26,6 +26,7 @@
     <string name="st_redondos">Круглі</string>
     <string name="st_placa">Скляна пластина позаду</string>
     <string name="st_nome">Назва на вибраній картці</string>
+    <string name="st_esconder_nomes">Приховати назви застосунків</string>
     <string name="st_sem">Вимк.</string>
     <string name="st_com">Увімк.</string>
 

@@ -52,7 +52,7 @@ class CastServico : Service() {
         private const val NOTIF_ID = 8708
         private const val EXTRA_DESTINO = "destino"
 
-        private fun noPlayer(): Boolean = Build.VERSION.SDK_INT >= 28 && android.app.Application.getProcessName().endsWith(":player")
+        fun noPlayer(): Boolean = Build.VERSION.SDK_INT >= 28 && android.app.Application.getProcessName().endsWith(":player")
 
         /** Liga ao começar a transmitir. Fora do `:player` não faz nada. Nunca lança: sem isso a transmissão só fica sujeita ao congelamento. */
         fun segurar(ctx: Context, destino: String) {

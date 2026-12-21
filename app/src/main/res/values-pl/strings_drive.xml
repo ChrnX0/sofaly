@@ -17,5 +17,5 @@
     <string name="drv_escolha">Która kopia?</string>
     <string name="drv_senha">Hasło kopii</string>
     <string name="drv_senha_errada">Błędne hasło kopii (lub plik został zmieniony). Nic nie przywrócono.</string>
-    <string name="drv_restaurado">Przywrócono. Launcher za chwilę uruchomi się ponownie.</string>
+    <string name="drv_restaurado">Przywrócono. Sofaly za chwilę uruchomi się ponownie.</string>
 </resources>

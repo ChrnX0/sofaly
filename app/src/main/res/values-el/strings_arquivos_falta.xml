@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso (TvNotice e painel web) de que falta o acesso a todos os arquivos na Play; ver PainelArquivos.avisarFalta. -->
+<resources>
+    <string name="arq_falta">Το Sofaly δεν έχει ακόμη πρόσβαση σε όλα τα αρχεία. Στην τηλεόραση ανοίξτε Ρυθμίσεις › Μονάδα USB και αποθήκευση και επιτρέψτε το.</string>
+</resources>

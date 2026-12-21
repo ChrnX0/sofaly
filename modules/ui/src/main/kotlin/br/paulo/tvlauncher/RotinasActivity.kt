@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.panel.DestinoPainel
 import br.paulo.tvlauncher.resources.R
 import android.app.Activity
 import android.content.Intent
@@ -74,7 +75,8 @@ class RotinasActivity : Activity() {
         raiz.addView(Estilo.tituloTela(this, titulo))
         if (subtitulo != null) raiz.addView(Estilo.texto(this, Estilo.Papel.LEGENDA, subtitulo), LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(4) })
         val lista = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPaddingRelative(dp(8), dp(4), dp(8), dp(4)); clipChildren = false; clipToPadding = false }
-        raiz.addView(ScrollView(this).apply { isVerticalScrollBarEnabled = false; clipChildren = false; addView(lista) },
+        // A rolagem não pega o foco (mesma correção de Casas, 04/12/2026): com a linha do celular, ela ficava com o foco ao abrir.
+        raiz.addView(ScrollView(this).apply { isVerticalScrollBarEnabled = false; isFocusable = false; clipChildren = false; addView(lista) },
             LinearLayout.LayoutParams(MATCH, 0, 1f).apply { topMargin = dp(16) })
         return raiz to lista
     }
@@ -91,8 +93,11 @@ class RotinasActivity : Activity() {
             adicionar(lista, linha(TimeText.hourMinute(r.hora, r.minuto) + "  ·  " + Rotinas.descricao(this, r),
                 Despertador.diasTexto(this, r.dias) + if (r.ativa) "" else getString(R.string.rot_desligada_sufixo)) { mostrarEditor(r) })
         }
+        // Também pelo celular (TV primeiro, celular dentro; Paulo 15/12/2026).
+        adicionar(lista, AjustarNoCelular.linha(this, DestinoPainel.ROTINAS, getString(R.string.cfg_rotinas)))
         setContentView(raiz)
-        (lista.getChildAt(1) ?: nova).requestFocus()
+        // Foco na 1ª rotina; sem rotina, em "Nova" (a linha do celular, no fim, não conta).
+        (if (lista.childCount > 2) lista.getChildAt(1) else nova).requestFocus()
     }
 
     private fun mostrarEditor(original: Rotinas.Rotina?) {
@@ -193,6 +198,7 @@ class RotinasActivity : Activity() {
         titulo(titulo)
         isFocusable = true
         isClickable = true
+        Estilo.comoBotao(this)
         background = vidro(false)
         setOnClickListener { aoClicar() }
         setOnFocusChangeListener { v, temFoco ->
@@ -225,7 +231,6 @@ class RotinasActivity : Activity() {
         setPaddingRelative(dp(20), dp(12), dp(20), dp(12))
     }
 
-    private fun dp(valor: Int): Int = (valor * resources.displayMetrics.density + 0.5f).toInt()
 
     private fun texto(sp: Float, cor: Int, fonte: Typeface? = null): TextView = TextView(this).apply {
         setTextSize(TypedValue.COMPLEX_UNIT_SP, sp)

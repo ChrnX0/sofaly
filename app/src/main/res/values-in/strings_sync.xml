@@ -29,7 +29,7 @@
     <string name="sync_sair">Keluar dari %1$s</string>
     <string name="sync_bloqueado">Dijeda: mode Tamu atau profil anak aktif.</string>
     <string name="sync_outro_perfil">Dijeda: sinkronisasi milik profil lain.</string>
-    <string name="sync_trakt_cheia">Daftar Trakt Anda penuh (akun gratis memuat 100). Launcher melanjutkan hanya di TV.</string>
+    <string name="sync_trakt_cheia">Daftar Trakt Anda penuh (akun gratis memuat 100). Sofaly melanjutkan hanya di TV.</string>
     <string name="sync_ligado">Aktif</string>
     <string name="sync_desligado">Nonaktif</string>
     <string name="sync_fonte_trakt">Data dari Trakt (trakt.tv)</string>

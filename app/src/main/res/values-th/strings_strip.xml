@@ -26,6 +26,7 @@
     <string name="st_redondos">มน</string>
     <string name="st_placa">แผ่นกระจกด้านหลัง</string>
     <string name="st_nome">ชื่อบนการ์ดที่เลือก</string>
+    <string name="st_esconder_nomes">ซ่อนชื่อแอป</string>
     <string name="st_sem">ปิด</string>
     <string name="st_com">เปิด</string>
     <string name="st_fundo">พื้นหลัง</string>

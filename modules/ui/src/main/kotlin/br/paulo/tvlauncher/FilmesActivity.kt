@@ -46,16 +46,19 @@ import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.player.PlayerCarga
 import br.paulo.tvlauncher.player.PlayerLista
 import br.paulo.tvlauncher.player.PlayerLogos
-import br.paulo.tvlauncher.player.Posicao
 import br.paulo.tvlauncher.player.PosterGridSize
 import br.paulo.tvlauncher.player.SincronizarFilmes
 import br.paulo.tvlauncher.player.Vod
 import br.paulo.tvlauncher.player.VodFiltro
+import br.paulo.tvlauncher.player.ServidorSaude
 import br.paulo.tvlauncher.player.vazioDoCatalogo
 import br.paulo.tvlauncher.search.BuscaUnica
 import br.paulo.tvlauncher.search.GoogleTvSearch
 import java.util.Locale
 import br.paulo.tvlauncher.player.FichaAcoes
+import br.paulo.tvlauncher.player.fichaFilme
+import br.paulo.tvlauncher.player.fichaFilmeGuardada
+import br.paulo.tvlauncher.player.filmesParaTela
 
 /**
  * Player universal, filmes do Xtream (06/11/2026): o catálogo de filmes, com pôsteres, categorias, ordem, busca,
@@ -75,7 +78,7 @@ import br.paulo.tvlauncher.player.FichaAcoes
  * Processo ":player" (manifesto), como o resto do player.
  */
 class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
-    private companion object {
+    internal companion object {
         const val COLECAO = "*colecao"     // ideia 23: "Coleção deste filme" (aberta pela ficha)
     }
 
@@ -89,25 +92,27 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
     override fun addedOf(t: Filme) = t.adicionado
     override fun lembrarCategoria(k: String) = k != BUSCA && k != COLECAO
 
-    private var filmes: List<Filme> = emptyList()      // o que a tela mostra (sem as categorias ocultas, até o PIN)
+    internal var filmes: List<Filme> = emptyList()      // o que a tela mostra (sem as categorias ocultas, até o PIN)
     // Nota de fora (Trakt, InfoExterna): valem no Filtro (nota mínima) e na ordem "Nota".
     @Volatile private var notasFora: Map<String, Float> = emptyMap()
     // Ficha de fora (TMDB + notas) do filme da ficha aberta, e a contagem da saga na lista: (nome, tem, total).
-    private var externo: Pair<Filme, InfoExterna.Guardado>? = null
-    private var sagaExterna: Pair<Filme, Triple<String, Int, Int>>? = null
-    private var ficha: Filme? = null
-    private var fichaInfo: FichaFilme? = null   // a ficha carregada do filme em `ficha` (as cenas vão para a HOME)
+    internal var externo: Pair<Filme, InfoExterna.Guardado>? = null
+    internal var sagaExterna: Pair<Filme, Triple<String, Int, Int>>? = null
+    internal var ficha: Filme? = null
+    internal var fichaFalhou = false   // o servidor não mandou a ficha (sem rede e sem cópia): diz isso em vez de "Carregando" para sempre
+    internal var fichaInfo: FichaFilme? = null   // a ficha carregada do filme em `ficha` (as cenas vão para a HOME)
     // Ideia 23: filtro combinado (vale para a categoria escolhida), a coleção aberta pela ficha e a da ficha aberta.
-    private var filtro = FilmesFiltro.Criterios()
-    private var colecao: Pair<String, List<Filme>>? = null          // nome exibido + filmes, do mais antigo ao mais novo
-    private var colecaoFicha: Pair<Filme, List<Filme>>? = null      // calculada fora da tela quando a ficha abre
+    internal var filtro = FilmesFiltro.Criterios()
+    internal var colecao: Pair<String, List<Filme>>? = null          // nome exibido + filmes, do mais antigo ao mais novo
+    internal var colecaoFicha: Pair<Filme, List<Filme>>? = null      // calculada fora da tela quando a ficha abre
 
     private lateinit var painel: PainelCatalogo   // topo (categoria + pílulas do filtro) e a ficha rápida do pôster em foco
-    private lateinit var painelFicha: FrameLayout
+    internal lateinit var painelFicha: FrameLayout
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (VigiaAtualizacao.fechada(this)) return   // modo seguro: tela que derrubou esta versão (VigiaAtualizacao)
+        br.paulo.tvlauncher.player.PlayerDrawDebug.carregar(this)   // A/B da rolagem pedido pelo EXTRAS player_pecas (PlayerDrawDebug.kt)
         perfilCarregado = Perfil.chaveDados(this)
         ordem = runCatching { Vod.Ordem.valueOf(getSharedPreferences(Prefs.PLAYER, MODE_PRIVATE).getString("ordem_filmes", "")!!) }.getOrDefault(Vod.Ordem.RECENTES)
         // Coerência visual parte 2 (12/11/2026): o grafite e a margem da HOME (eram FUNDO liso e 32/26 dp).
@@ -122,6 +127,7 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
         painel = PainelCatalogo(this)
         direita.addView(painel.topo)
         direita.addView(painel.faixa, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(10) })
+        montarFaixaServidor(direita, direita.childCount)
         painel.alinharCom(coluna.caixaAcoes)
         grade = novaGrade()
         direita.addView(grade, LinearLayout.LayoutParams(-1, 0, 1f))
@@ -149,15 +155,25 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
 
     /** A tela vazia (sem lista de TV) está à mostra: ao voltar das Configurações, recarrega. */
     private var vazioMostrado = false
+    /** A tela estava vazia quando a pessoa saiu dela (foi a "Adicionar lista"): só então a volta recarrega. Medir no
+     *  onPause, e não no onResume, tira a corrida com o carregar() em segundo plano: se ele termina vazio entre o
+     *  create e o primeiro onResume, a tela recriava à toa e engolia o VOLTAR (VoltarSaiDeTodaTelaTest, 08/12/2026). */
+    private var vazioAoPausar = false
+
+    override fun onPause() {
+        super.onPause()
+        vazioAoPausar = vazioMostrado
+    }
 
     override fun onResume() {
         super.onResume()
         // Perfis de verdade (ideia 11): os interesses na memória são do perfil de antes; gravar com eles misturaria os dois.
         if (Perfil.chaveDados(this) != perfilCarregado) { recreateOnce(); return }
         // Voltou de "Adicionar lista" (tela vazia): a lista nova só aparece recarregando a tela inteira.
-        if (vazioMostrado) { recreateOnce(); return }
+        if (vazioAoPausar) { recreateOnce(); return }
         // Voltou da VodActivity: a posição mudou ("continuar" e os botões da ficha).
         indoAoVideo = false
+        conferirServidor()   // voltou de Gerenciar contas: o endereço pode ter mudado
         val lista = catalogo
         if (lista.isNotEmpty()) Fundo.rodar {
             val p = PlayerArmazem.posicoes(this)
@@ -189,20 +205,13 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
     }
 
     /** Categorias ocultas deste catálogo (lê arquivos: chamar fora da thread da tela). */
-    private fun lerOcultas(lista: List<Filme>) = VodFiltro.ocultas(lista.map { it.grupo },
-        PlayerArmazem.gruposEscondidos(this), PlayerArmazem.gruposLiberados(this), PlayerArmazem.parental(this))
+    private fun lerOcultas(lista: List<Filme>) = PlayerArmazem.gruposOcultos(this, lista.map { it.grupo })
 
     private fun carregar() {
         val t0 = android.os.SystemClock.elapsedRealtime()
         Fundo.rodar {
-            // Abre pelo cache na hora; se ele venceu, baixa em segundo plano para a próxima vez (sem trocar a grade na mão
-            // de quem já está navegando). Sem cache nenhum, espera o download como antes.
-            val cache = PlayerCarga.filmes(this, soCache = true)
-            val f = cache.ifEmpty { PlayerCarga.filmes(this) }
-            if (cache.isNotEmpty() && PlayerCarga.catalogoVelho(this, series = false))
-                Fundo.rodar("filmes-atualizar") { runCatching { PlayerCarga.filmes(this) } }
-            // A outra tela do catálogo (Filmes/Séries) vai para a memória agora: trocar de uma para a outra abre sem espera.
-            Fundo.rodar("catalogo-aquecer") { PlayerCarga.aquecer(applicationContext) }
+            // Pelo cache na hora (vencido: atualiza em segundo plano) e a tela de Séries vai para a memória junto.
+            val f = PlayerCarga.filmesParaTela(this) { conferirServidor() }
             val p = PlayerArmazem.posicoes(this)
             val i = PlayerArmazem.interesses(this, series = false)
             val oc = lerOcultas(f)
@@ -211,6 +220,9 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
             val pi = IdiomaPlayer.prefs(this)
             val marco = prefsPlayer().getLong(chavePref("marco"), 0L)
             val ultima = prefsPlayer().getString(chavePref("ultima"), null)
+            conferirServidor()
+            // Lista vazia: se a conta tem o servidor fora do ar, a tela vazia diz isso (e não "adicione uma lista").
+            val fora = if (f.isEmpty()) runCatching { ServidorSaude.avisos(this) }.getOrDefault(emptyList()) else emptyList()
             tela.post {
                 if (isDestroyed) return@post
                 catalogo = f; ocultas = oc; porIdade = fi; posicoes = p; interesses = i; prefsIdioma = pi; marcoNovos = marco
@@ -218,14 +230,17 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
                 if (f.isEmpty()) {
                     aviso.visibility = View.GONE
                     vazioMostrado = true
-                    val vazio = vazioDoCatalogo(this, getString(R.string.filmes_vazio))
+                    val vazio = vazioDoCatalogo(this, getString(R.string.filmes_vazio), fora)
                     (aviso.parent as FrameLayout).addView(vazio, FrameLayout.LayoutParams(-2, -2, Gravity.CENTER))
                     vazio.getFocusables(View.FOCUS_DOWN).firstOrNull()?.requestFocus()   // o botão "Adicionar lista" já vem focado
                     return@post
                 }
                 // Aberta pela busca única da HOME (12/11/2026): já entra com o termo buscado.
                 intent.getStringExtra(BuscaUnica.EXTRA_TERMO)?.trim()?.takeIf { it.isNotEmpty() }?.let { t -> termo = t; chave = BUSCA }
+                // Aberta pelo cartão "Para ver" da HOME (#1583): já entra na lista de interesses.
+                if (intent.getBooleanExtra(br.paulo.tvlauncher.player.ParaVer.EXTRA_INTERESSES, false) && termo.isEmpty()) chave = INTERESSES
                 // A 1ª conta (ocultas, contagens, ordem) também sai da thread da tela; o "Carregando" fica até ela chegar.
+                contagemConfiavel = false   // #1598: sem o índice o número das categorias ainda encolhe; some até ele chegar
                 recalcular(ModoGrade.NOVA, inicialPedido = true) {
                     aviso.visibility = View.GONE; grade.requestFocus()
                     android.util.Log.i("TvLauncher.Filmes", "grade na tela em ${android.os.SystemClock.elapsedRealtime() - t0} ms")
@@ -234,9 +249,9 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
                 classificarIdades(f)
                 // O índice das versões sai depois da grade na tela (é a parte demorada; a ficha funciona sem ele).
                 Fundo.rodar {
-                    val idx = Idioma.indice(f, { it.nome }, { it.grupo })
+                    val idx = try { Idioma.indice(f, { it.nome }, { it.grupo }) } catch (e: Exception) { emptyMap() }   // falhou: mostra a conta crua em vez de esconder para sempre
                     // Com o índice, a grade junta as versões do mesmo filme; o foco fica onde estava.
-                    tela.post { if (!isDestroyed && catalogo === f) { indiceVersoes = idx; recalcular(ModoGrade.MANTER_LUGAR) } }
+                    tela.post { if (!isDestroyed && catalogo === f) { indiceVersoes = idx; contagemConfiavel = true; recalcular(ModoGrade.MANTER_LUGAR) } }
                 }
             }
         }
@@ -336,7 +351,7 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
                 val todasChaves = (acoes + fixas + rola + botoesListas).mapTo(HashSet()) { it.chave }
                 // Entrada: a última categoria aberta; sem ela, Continuar (se houver) ou Todos.
                 val ch0 = if (inicial && simples) PlayerAcessivel.entradaSimples(listOf(CONTINUAR to cont.size, INTERESSES to ints.size), TODOS)
-                    else if (inicial && chaveS != BUSCA) ColunaRegras.categoriaInicial(ultimaS?.takeIf { it != BUSCA && it != COLECAO },
+                    else if (inicial && chaveS != BUSCA && chaveS != INTERESSES) ColunaRegras.categoriaInicial(ultimaS?.takeIf { it != BUSCA && it != COLECAO },
                     todasChaves, if (cont.isNotEmpty()) CONTINUAR else TODOS) else chaveS
                 val ch = if (ch0 !in todasChaves || ch0 == BUSCAR || ch0 == FILTRO) TODOS else ch0
                 val g = if (modo == ModoGrade.IGUAL && ch == chaveS) null else {
@@ -408,74 +423,15 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
             aoSegurar = { naGrade.getOrNull(grade.selectedItemPosition)?.let { menuPoster(it) } })
     }
 
-    /**
-     * OK segurado no pôster (14/11/2026): pôr/tirar dos Interesses, marcar como assistido ou não, tirar do Continuar.
-     * É como se corrige quando a régua do "concluído" errar.
-     */
-    private fun menuPoster(f: Filme) {
-        val pos = posicoes[f.chave]
-        val opcoes = ArrayList<Pair<String, () -> Unit>>()
-        opcoes += getString(if (f.chave in interesses) R.string.coluna_menu_tirar_interesse else R.string.coluna_menu_por_interesse) to { alternarInteresse(f) }
-        if (!Vod.finalizado(pos)) opcoes += getString(R.string.coluna_menu_assistido) to {
-            mudarPosicoes(f, { Vod.marcarAssistido(it, f.chave, System.currentTimeMillis()) }, R.string.coluna_marcado_assistido)
-        }
-        if (Vod.deveRetomar(pos)) opcoes += getString(R.string.coluna_menu_tirar_continuar) to {
-            mudarPosicoes(f, { Vod.esquecer(it, f.chave) }, R.string.coluna_tirado_continuar)
-            val chaveF = f.chave
-            Fundo.rodar { PlayerArmazem.tirarCapaHome(this, serie = false, chave = chaveF) }
-        }
-        if (Vod.finalizado(pos)) opcoes += getString(R.string.coluna_menu_nao_assistido) to {
-            mudarPosicoes(f, { Vod.esquecer(it, f.chave) }, R.string.coluna_marcado_nao_assistido)
-        }
-        // Destaque da HOME é este filme: dá para tirar (aberto por engano, ou não quer que apareça para as visitas). O
-        // destaque mora num arquivo: lido fora da thread da tela, e o menu abre quando ele volta (caça 03/12/2026).
-        val app = applicationContext
-        Fundo.rodar("filmes-menu") {
-            val naHome = runCatching { PlayerArmazem.capaHome(app, serie = false).ficha?.chave == f.chave }.getOrDefault(false)
-            runOnUiThread {
-                if (isFinishing || isDestroyed) return@runOnUiThread
-                if (naHome) opcoes += getString(R.string.coluna_menu_tirar_home) to {
-                    Fundo.rodar { PlayerArmazem.tirarCapaHome(app, serie = false, chave = f.chave) }
-                    avisoBreve(getString(R.string.coluna_tirado_home, Vod.nomeLimpo(f.nome)))
-                }
-                Estilo.lista(this, Vod.nomeLimpo(f.nome), opcoes.map { it.first }) { i -> opcoes[i].second() }
-            }
-        }
-    }
-
-    /** Muda a posição salva (no disco, fora da tela) e refaz Continuar/Assistidos e as etiquetas sem perder o lugar. */
-    private fun mudarPosicoes(f: Filme, mudar: (Map<String, Posicao>) -> Map<String, Posicao>, aviso: Int) {
-        posicoes = mudar(posicoes)
-        val chaveF = f.chave; val nova = posicoes[chaveF]
-        Fundo.rodar { PlayerArmazem.definirPosicao(this, chaveF, nova) }
-        adaptadorGrade.notifyDataSetChanged()
-        recalcular(ModoGrade.MANTER_LUGAR)
-        avisoBreve(getString(aviso, Vod.nomeLimpo(f.nome)))
-    }
-
     // ---------------------------------------------------------------- grade de pôsteres
-
-    private class Card(val capa: ImageView, val nome: TextView, val barra: BarraTempo.Barra, val etiqueta: TextView, val estrela: TextView,
-                       val moldura: View, val selo: TextView)
 
     override val adaptadorGrade = object : BaseAdapter() {
         override fun getCount() = naGrade.size
         override fun getItem(p: Int) = naGrade[p]
         override fun getItemId(p: Int) = p.toLong()
         override fun getView(p: Int, reuso: View?, pai: ViewGroup?): View {
-            val v = reuso ?: novoCard()
-            val c = v.tag as Card
+            val (v, c) = posterCard(reuso)
             val f = naGrade[p]
-            // Card reaproveitado de antes de a grade mudar de tamanho: acerta a altura (só muda quando a medida muda).
-            val alturaCard = dp(medidaGrade.alturaCard)
-            if (v.layoutParams.height != alturaCard) {
-                v.layoutParams.height = alturaCard
-                c.moldura.layoutParams.height = dp(medidaGrade.alturaPoster)
-            }
-            // O nome só aparece enquanto o pôster não chega ou quando ele não existe (CapaCartao.aoTrocar).
-            c.nome.text = Vod.nomeTela(Idioma.semMarca(f.nome), f.ano)
-            // Selo LEG: só o legendado que não tem a versão dublada junto (com par, a ficha escolhe a versão).
-            c.selo.visibility = if (soLegendado(f)) View.VISIBLE else View.GONE
             val pos = posicoes[f.chave]
             if (Vod.deveRetomar(pos) && pos!!.duracao > 0) {
                 c.barra.visibility = View.VISIBLE; c.barra.fracao = BarraTempo.fracao(pos.ms, pos.duracao)
@@ -489,64 +445,13 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
             val pct = Vod.progresso(pos)?.takeIf { it == 100 }
             if (pct == null) c.etiqueta.visibility = View.GONE else {
                 c.etiqueta.visibility = View.VISIBLE
-                c.etiqueta.text = when (pct) { 100 -> getString(R.string.filmes_assistido); else -> BarraTempo.faltam(this@FilmesActivity, BarraTempo.duracao(pos!!.duracao - pos.ms)) }
-                (c.etiqueta.background as GradientDrawable).setColor(if (pct == 100) corConcluida else VIDRO)
+                c.etiqueta.text = getString(R.string.filmes_assistido)
+                (c.etiqueta.background as GradientDrawable).setColor(corConcluida)
             }
-            c.estrela.visibility = if (f.chave in interesses) View.VISIBLE else View.GONE
-            // Leitor de tela (03/12/2026, Sala): o nome some quando o pôster chega, e a célula era lida vazia. O card inteiro
-            // diz o nome, o selo LEG e a etiqueta visível ("Assistido").
-            v.contentDescription = listOfNotNull(c.nome.text,
-                if (c.selo.visibility == View.VISIBLE) getString(R.string.idioma_legendado) else null,
-                if (c.etiqueta.visibility == View.VISIBLE) c.etiqueta.text else null).joinToString(", ")
-            (c.capa as? CapaCartao)?.semente = Idioma.semMarca(f.nome)   // capa gerada quando não há pôster (ideia 8)
-            PlayerLogos.carregar(this@FilmesActivity, f.capa, c.capa, lado = 360)
-            // Nome do pôster para o leitor de tela: título, legendado e etiqueta. O nome escrito some quando o pôster
-            // chega, e o item da grade ficava sem nome no nó (árvore de acessibilidade da Sala, 03/12/2026).
-            v.contentDescription = PosterName.of(c.nome, c.selo, c.etiqueta)
+            // Selo LEG: só o legendado que não tem a versão dublada junto (com par, a ficha escolhe a versão).
+            preencherPosterCard(v, c, f.nome, f.ano, soLegendado(f), f.chave in interesses, f.capa)
             return v
         }
-    }
-
-    private fun novoCard(): View {
-        val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPaddingRelative(dp(4), dp(4), dp(4), dp(6)) }
-        val capa = CapaCartao(this, dp(8).toFloat())   // cinza só enquanto o pôster não chega (CapaCartao.kt)
-        // Largura da coluna / altura 2:3 (pôster de cinema). A largura real vem do GridView; aqui uma altura fixa basta.
-        // A capa vai num FrameLayout para a etiqueta (embaixo, à esquerda) e a estrela (em cima, à direita) ficarem por cima.
-        val moldura = FrameLayout(this)
-        moldura.addView(capa, FrameLayout.LayoutParams(-1, -1))
-        val etiqueta = TextView(this).apply {
-            textSize = Estilo.Leitura.DICA; typeface = fonteMedia; setTextColor(papel); setPaddingRelative(dp(7), dp(2), dp(7), dp(2))
-            background = vidro(Estilo.RAIO_PEQUENO)
-            maxLines = 1; ellipsize = TextUtils.TruncateAt.END   // selo de uma linha: nunca cobre metade do pôster
-        }
-        moldura.addView(etiqueta, FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM or Gravity.START).apply { setMargins(dp(5), 0, 0, dp(5)) })
-        val estrela = TextView(this).apply {
-            text = "★"; textSize = 18f; setTextColor(ambar); setPaddingRelative(dp(6), dp(1), dp(6), dp(2))
-            background = vidro(Estilo.RAIO_PEQUENO)
-        }
-        moldura.addView(estrela, FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.END).apply { setMargins(0, dp(5), dp(5), 0) })
-        // 19/11/2026: o nome saiu de cima do pôster (repetia o título da arte e gastava 48 dp por fileira). Fica POR CIMA
-        // do cinza de espera, centrado, e some quando o pôster chega; o título do filme em foco aparece grande no topo.
-        val nome = TituloCard(this, Estilo.Leitura.CARD).apply {
-            setTextColor(papel); maxLines = 4; ellipsize = TextUtils.TruncateAt.END; gravity = Gravity.CENTER
-            setPaddingRelative(dp(6), dp(6), dp(6), dp(6))
-        }
-        moldura.addView(nome, 1, FrameLayout.LayoutParams(-1, -2, Gravity.CENTER))
-        capa.aoTrocar = { tem -> nome.visibility = if (tem) View.INVISIBLE else View.VISIBLE }
-        // Selo LEG (em cima, à esquerda; a estrela fica à direita): no lugar do "Leg" que vinha colado no nome.
-        val selo = TextView(this).apply {
-            text = getString(R.string.filmes_selo_leg); textSize = Estilo.Leitura.DICA; typeface = fonteMedia; setTextColor(papel)
-            setPaddingRelative(dp(6), dp(1), dp(6), dp(2)); visibility = View.GONE
-            background = vidro(Estilo.RAIO_PEQUENO)
-        }
-        moldura.addView(selo, FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.START).apply { setMargins(dp(5), dp(5), 0, 0) })
-        col.addView(moldura, LinearLayout.LayoutParams(-1, dp(medidaGrade.alturaPoster)))
-        val barra = BarraTempo.Barra(this)
-        col.addView(barra, LinearLayout.LayoutParams(-1, dp(BarraTempo.ESPESSURA_DP)).apply { topMargin = dp(5) })
-        // 4 + pôster + barra (5 + 5) + 6 = PosterGridSize.EXTRA_CARD
-        col.layoutParams = AbsListView.LayoutParams(-1, dp(medidaGrade.alturaCard))
-        col.tag = Card(capa, nome, barra, etiqueta, estrela, moldura, selo)
-        return col
     }
 
     /**
@@ -585,13 +490,13 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
     }
     /** A média das notas de fora (a estrela), quando há; sem ela, a estrela é a da lista de canais. */
     /** A nota que a ficha mostra (fora > cache da grade > servidor): a HOME leva a MESMA ("Parou em ★ 10,0" x ficha ★ 7,6, Sala 24/11/2026). */
-    private fun notaMostrada(f: Filme): Float? =
+    internal fun notaMostrada(f: Filme): Float? =
         externo?.takeIf { it.first === f }?.second?.let { InfoExterna.notasDe(it).media } ?: notaRapida[f.chave] ?: f.nota
 
-    private fun duracaoCurta(min: Int): String { val h = min / 60; val r = min % 60
+    internal fun duracaoCurta(min: Int): String { val h = min / 60; val r = min % 60
         return when { h == 0 -> "$r min"; r == 0 -> "$h h"; else -> "$h h $r min" } }
 
-    private val notaRapida = object : LinkedHashMap<String, Float>(64, 0.75f, true) {
+    internal val notaRapida = object : LinkedHashMap<String, Float>(64, 0.75f, true) {
         override fun removeEldestEntry(e: MutableMap.MutableEntry<String, Float>) = size > 60
     }
     @Volatile private var focoRapido: Filme? = null   // lido também no Fundo: o pôster ainda em foco?
@@ -631,277 +536,11 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
         return Idioma.outraVersao(f, mapOf(k to podem), { it.nome }, { it.grupo }, { it.ano })
     }
 
-    /**
-     * [trocar]: veio da grade. Se a pessoa prefere a outra versão e ela existe, a ficha já abre nela (com um botão para
-     * voltar). Não troca se este filme já foi começado: quem começou dublado continua de onde parou.
-     */
-    private fun abrirFicha(f0: Filme, manterFoco: Boolean = false, trocar: Boolean = false) {
-        val f = if (!trocar || Vod.deveRetomar(posicoes[f0.chave])) f0 else outraVersao(f0)
-            ?.takeIf { Idioma.versaoComPar(it.nome, it.grupo, f0.nome, f0.grupo) == Idioma.versaoDesejada(prefsIdioma.para(f0.chave)) } ?: f0
-        if (ficha !== f) fichaInfo = null   // outro filme: as cenas da ficha antiga não valem
-        ficha = f
-        // A mesma ficha reaberta (volta do vídeo ou do Elenco) fica como estava até a ficha nova chegar: sem piscar.
-        desenharFicha(f, fichaInfo, manterFoco)
-        // Coleção (ideia 23): o nome-base de cada filme do catálogo visível, fora da tela (dezenas de milhares de nomes).
-        if (colecaoFicha?.first !== f) {
-            colecaoFicha = null
-            val vis = filmes
-            Fundo.rodar {
-                val col = FilmesFiltro.colecao(vis, f)
-                // Com um desenho já marcado, a coleção entra nele (os dados são lidos na hora de desenhar).
-                tela.post { if (!isDestroyed && ficha === f) { colecaoFicha = f to col; if (col.size > 1 && !desenhoMarcado) pedirDesenho() } }
-            }
-        }
-        val externoVem = InfoExternaCache.temFicha()
-        Fundo.rodar {
-            val info = PlayerCarga.fichaFilme(this, f)
-            // A ficha de fora chega 50-400 ms depois (mais com MDBList/Simkl): espera por ela para desenhar uma vez só.
-            tela.post { if (!isDestroyed && ficha === f) { fichaInfo = info; pedirDesenho(if (externoVem && externo?.first !== f) ESPERA_EXTERNO_MS else 0) } }
-            buscarExterno(f, info)
-        }
-    }
-
-    /**
-     * Ficha de fora (fatia 2, 14/11/2026): TMDB (sinopse no idioma da TV quando a lista não tem, elenco, saga) e as notas
-     * do Trakt (já guardada de madrugada). Roda fora da tela, depois da ficha do servidor; sem chave nenhuma, não faz nada.
-     */
-    private fun buscarExterno(f: Filme, info: FichaFilme?) {
-        if (!InfoExternaCache.temFicha()) return
-        val g = InfoExternaCache.resolver(this, f.chave, f.nome, f.ano ?: info?.lancamento?.take(4)?.toIntOrNull(), false, info?.tmdb ?: f.tmdb)
-        val saga = g.detalhe?.colecao?.let { c ->
-            val partes = InfoExternaCache.colecao(c.id).takeIf { it.size > 1 } ?: return@let null
-            val vis = catalogo
-            val ids = vis.mapNotNullTo(HashSet()) { it.tmdb }
-            val nomes = vis.mapTo(HashSet()) { InfoExterna.chaveNomeAno(Vod.nomeLimpo(it.nome), it.ano) }
-            val (tem, total) = InfoExterna.contarNaLista(partes, ids, nomes)
-            Triple(c.nome, tem, total)
-        }
-        tela.post {
-            if (isDestroyed || ficha !== f) return@post
-            // Reaberta (volta do vídeo ou do Elenco): a mesma ficha de fora de antes não muda nada na tela, não redesenha.
-            val mudou = externo?.let { it.first !== f || it.second != g } != false || sagaExterna?.second != saga
-            externo = f to g
-            sagaExterna = saga?.let { f to it }
-            if (mudou || desenhoMarcado) pedirDesenho()
-        }
-    }
-
-    /** Os dados que chegam juntos (servidor, coleção, TMDB) viram um desenho só da ficha, mantendo o foco (15/11/2026). */
-    // Cada desenho refaz a ficha inteira (16-27 ms de tela na TV da Sala, atrace de 16/11/2026): servidor e TMDB chegando
-    // 40-50 ms um do outro eram dois desenhos e um tranco a mais. [espera]: adia o desenho; um pedido novo substitui.
-
-    private fun fecharFicha() {
-        cancelarDesenho()
-        ficha = null; painelFicha.visibility = View.GONE; painelFicha.removeAllViews()
-        telaDeTras.visibility = View.VISIBLE
-        if (naGrade.isNotEmpty()) grade.requestFocus() else coluna.focar()
-    }
-
-    /**
-     * Ficha no estilo C "Botões grandes" (15/11/2026): à esquerda as ações uma embaixo da outra, em letra grande (▲▼ anda,
-     * nada sai cortado da tela nem é empurrado quando um dado chega depois); à direita título, dados, pôster e sinopse.
-     * Os dados chegam aos poucos (servidor, coleção, TMDB) e cada um redesenha: o foco fica na mesma ação.
-     */
     /** Tem a busca do Google TV? (botão "Onde assistir" da ficha; conferido uma vez por tela.) */
-    private val googleTv by lazy { GoogleTvSearch.installed(this) }
+    internal val googleTv by lazy { GoogleTvSearch.installed(this) }
 
-    private fun desenharFicha(f: Filme, info: FichaFilme?, manterFoco: Boolean) {
-        val focoAntes = if (manterFoco) (painelFicha.findFocus()?.tag as? String) else null
-        painelFicha.removeAllViews()
-        val linha = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; setPaddingRelative(dp(48), dp(36), dp(48), dp(28)) }
-        val ext = externo?.takeIf { it.first === f }?.second
-        val pos = posicoes[f.chave]
 
-        // ---- ações (coluna da esquerda)
-        val (colAcoes, acoes) = FichaAcoes.coluna(this)
-        val primeiro: View
-        if (Vod.deveRetomar(pos)) {
-            primeiro = FichaAcoes.acao(this, getString(R.string.filmes_continuar), getString(R.string.ficha_continuar_de, ponto(pos!!.ms)), marca = "continuar") { tocar(f, doComeco = false) }
-            FichaAcoes.adicionar(acoes, primeiro)
-            FichaAcoes.adicionar(acoes, FichaAcoes.acao(this, getString(R.string.filmes_do_comeco), marca = "comeco") { tocar(f, doComeco = true) })
-            // 28/11/2026: o "Tirar do Continuar" também na ficha, não só no OK segurado no pôster (que pouca gente descobre).
-            FichaAcoes.adicionar(acoes, FichaAcoes.acao(this, getString(R.string.coluna_menu_tirar_continuar), marca = "tirarcontinuar") {
-                mudarPosicoes(f, { Vod.esquecer(it, f.chave) }, R.string.coluna_tirado_continuar)
-                // Saiu do Continuar: o destaque da HOME (último filme aberto) também deixa de mostrar este filme.
-                val chaveF = f.chave
-                Fundo.rodar { PlayerArmazem.tirarCapaHome(this, serie = false, chave = chaveF) }
-                desenharFicha(f, fichaInfo, manterFoco = false)
-            })
-        } else {
-            primeiro = FichaAcoes.acao(this, getString(R.string.filmes_assistir), marca = "assistir") { tocar(f, doComeco = true) }
-            FichaAcoes.adicionar(acoes, primeiro)
-        }
-        // Trailer: o do TMDB (pelo id do filme) primeiro; o do servidor só sem ele (18/11/2026: o do IPTV às vezes é de outro filme).
-        TrailerLink.escolher(ext?.detalhe?.linkTrailer, info?.trailer)?.let { link ->
-            FichaAcoes.adicionar(acoes, FichaAcoes.acao(this, getString(R.string.trailer), marca = "trailer") { VodActivity.abrirTrailer(this, link) })
-        }
-        // Ideia 84: elenco com foto e o que mais cada pessoa fez que está na lista.
-        (f.tmdb ?: info?.tmdb ?: ext?.tmdb)?.takeIf { ElencoActivity.disponivel(it) }?.let { id ->
-            FichaAcoes.adicionar(acoes, FichaAcoes.acao(this, getString(R.string.elenco_botao), marca = "elenco") { ElencoActivity.abrir(this, id, serie = false, nome = Vod.nomeLimpo(f.nome)) })
-        }
-        FichaAcoes.ondeAssistir(this, acoes, f.nome, f.ano ?: info?.lancamento?.take(4)?.toIntOrNull(), googleTv)
-        FichaAcoes.conviteSimkl(this, acoes)
-        // O mesmo filme na outra versão do catálogo (dublado x legendado): abre a ficha dela.
-        outraVersao(f)?.let { o ->
-            val r = if (Idioma.versaoComPar(o.nome, o.grupo, f.nome, f.grupo) == Idioma.Versao.LEGENDADA) R.string.idioma_versao_legendada else R.string.idioma_versao_dublada
-            FichaAcoes.adicionar(acoes, FichaAcoes.acao(this, getString(r), marca = "versao") { abrirFicha(o) })
-        }
-        // Ideia 23: os outros filmes com o mesmo nome-base (sequências, dublado e legendado) viram uma categoria na grade.
-        colecaoFicha?.takeIf { it.first === f && it.second.size > 1 }?.second?.let { lista ->
-            // O número conta FILMES, não versões: Duna, Duna LEG e Duna 4K são um só (Sala, 17/11/2026: "Coleção 6" ao
-            // lado de "Duna · 2 de 3 na sua lista" confundia). A categoria aberta continua com todas as versões.
-            val filmes = FilmesFiltro.quantosFilmes(lista)
-            FichaAcoes.adicionar(acoes, FichaAcoes.acao(this, getString(R.string.filmes_colecao), filmes.toString(), "colecao") { abrirColecao(lista) })
-        }
-        val sinopse = info?.sinopse?.takeIf { it.isNotEmpty() } ?: ext?.detalhe?.sinopse?.takeIf { it.isNotEmpty() }
-        val acaoSinopse = sinopse?.let { txt ->
-            FichaAcoes.acao(this, getString(R.string.series_sinopse_mais), marca = "sinopse") { FichaAcoes.mostrarSinopse(this, Vod.nomeLimpo(f.nome), txt) }
-                .also { FichaAcoes.adicionar(acoes, it); it.visibility = View.GONE }
-        }
-        // Achado pela busca do nome (a lista não mandou o id): "Não é este filme" refaz a busca sem ele.
-        if (ext?.tmdb != null && f.tmdb == null && info?.tmdb == null) FichaAcoes.adicionar(acoes,
-            FichaAcoes.acao(this, getString(R.string.ext_nao_e_este), marca = "naoeeste") {
-                externo = null; sagaExterna = null
-                Fundo.rodar { InfoExternaCache.recusar(this, f.chave); buscarExterno(f, fichaInfo) }
-                desenharFicha(f, fichaInfo, manterFoco = false)
-            })
-        linha.addView(colAcoes, LinearLayout.LayoutParams(dp(FichaAcoes.LARGURA_DP), -1))
-
-        // ---- informações (direita): título e dados ao lado do pôster, sinopse embaixo
-        val direita = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPaddingRelative(dp(36), 0, 0, 0) }
-        val topo = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        val texto = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        texto.addView(TextView(this).apply { text = Vod.nomeTela(f.nome, f.ano); textSize = Estilo.Leitura.TITULO; typeface = fonteMedia; setTextColor(papel); maxLines = 3; ellipsize = TextUtils.TruncateAt.END })
-        val dados = listOfNotNull(
-            (f.ano?.toString() ?: info?.lancamento?.take(4)?.takeIf { it.isNotEmpty() }),
-            info?.duracaoMin?.let { duracaoCurta(it) },
-            // Mesma nota da faixa da grade (notaRapida, do cache do Trakt/Simkl) quando a ficha de fora não veio agora:
-            // antes a grade dizia ★ 8,1 e a ficha do mesmo filme ★ 7,8 (Sala, 21/11/2026).
-            (ext?.let { InfoExterna.notasDe(it).media } ?: notaRapida[f.chave] ?: f.nota)?.let { "★ %.1f".format(Locale.getDefault(), it) },
-            // Gêneros do TMDB primeiro (no idioma da TV); os do servidor costumam vir em inglês.
-            ext?.detalhe?.generos?.takeIf { it.isNotEmpty() }?.joinToString(", ") ?: info?.genero?.ifEmpty { null } ?: PlayerLista.nomeExibido(f.grupo).ifEmpty { null },
-            rotuloVersao(Idioma.versao(f.nome, f.grupo)),
-        ).joinToString("   ·   ")
-        texto.addView(TextView(this).apply { text = dados; textSize = Estilo.Leitura.DADOS; setTextColor(suave); setPaddingRelative(0, dp(10), 0, 0) })
-        // Nota de fora (Trakt): "Trakt 78%", em âmbar como a estrela.
-        ext?.let { InfoExterna.notasDe(it) }?.takeIf { !it.vazia }?.let { n ->
-            texto.addView(TextView(this).apply { text = InfoExterna.textoNotas(n); textSize = Estilo.Leitura.DADOS; setTextColor(ambar); setPaddingRelative(0, dp(6), 0, 0) })
-            // Atribuição da nota do Simkl na ficha (17/11/2026): "Dados de Simkl (simkl.com)", discreta.
-            if (n.simkl != null) texto.addView(TextView(this).apply { text = getString(R.string.sync_fonte_simkl); textSize = Estilo.Leitura.DICA; setTextColor(suave); setPaddingRelative(0, dp(2), 0, 0) })
-        }
-        // Ideia 82: "Também em: Netflix · Prime Video" (TMDB/JustWatch). DESLIGADO (OndeAssistir.JUSTWATCH_LIBERADO): licença.
-        (f.tmdb ?: info?.tmdb ?: ext?.tmdb)?.takeIf { OndeAssistir.JUSTWATCH_LIBERADO && InfoExternaCache.temTmdb() }?.let { id ->
-            val linhaOnde = TextView(this).apply { textSize = Estilo.Leitura.DADOS; setTextColor(suave); setPaddingRelative(0, dp(6), 0, 0); visibility = View.GONE; maxLines = 2 }
-            texto.addView(linhaOnde)
-            Fundo.rodar { InfoExternaCache.provedores(id, serie = false).takeIf { it.isNotEmpty() }?.let { p ->
-                tela.post { linhaOnde.text = getString(R.string.onde_tambem_em, p.joinToString(" · ")); linhaOnde.visibility = View.VISIBLE }
-            } }
-        }
-        sagaExterna?.takeIf { it.first === f }?.second?.let { (nome, tem, total) ->
-            texto.addView(TextView(this).apply { text = getString(R.string.ext_saga, nome, tem, total); textSize = Estilo.Leitura.DADOS; setTextColor(suave); setPaddingRelative(0, dp(6), 0, 0) })
-        }
-        // Começou e não terminou: barra de onde parou + "faltam 1 h 01 · termina às 22:41" (13/11/2026).
-        if (Vod.deveRetomar(pos) && pos!!.duracao > 0) {
-            val resta = (pos.duracao - pos.ms).coerceAtLeast(0)
-            texto.addView(BarraTempo.Linha(this).apply {
-                mostrar(BarraTempo.fracao(pos.ms, pos.duracao), BarraTempo.textoFaltam(context, resta, System.currentTimeMillis() + resta))
-            }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(14) })
-        }
-        topo.addView(texto, LinearLayout.LayoutParams(0, -2, 1f))
-        val capa = ImageView(this).apply {
-            scaleType = ImageView.ScaleType.CENTER_CROP
-            background = GradientDrawable().apply { cornerRadius = dp(br.paulo.tvlauncher.Estilo.RAIO).toFloat(); setColor(Estilo.BORDA) }
-            clipToOutline = true
-        }
-        PlayerLogos.carregar(this, f.capa, capa, lado = 600)
-        topo.addView(capa, LinearLayout.LayoutParams(dp(140), dp(210)).apply { marginStart = dp(24) })
-        direita.addView(topo)
-
-        val corpo = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPaddingRelative(0, dp(16), 0, 0) }
-        if (info == null) corpo.addView(TextView(this).apply { text = getString(R.string.filmes_ficha_carregando); textSize = Estilo.Leitura.AVISO; setTextColor(apagado) })
-        val txtSinopse = sinopse?.let {
-            TextView(this).apply { text = it; textSize = Estilo.Leitura.SINOPSE; setTextColor(papel); setLineSpacing(0f, 1.25f); maxLines = 5; ellipsize = TextUtils.TruncateAt.END }
-                .also { t -> corpo.addView(t) }
-        }
-        // Direção: só a da ficha (Trakt ou TMDB). A do servidor do IPTV errou três vezes na Sala (17/11 Duna: "Cliff
-        // Lanning"; Getúlio: "Gigi Soares"; 20/11 Duna: Parte Dois 4K: "Tarik Afifi", com a ficha desligada). Sem ficha,
-        // a linha não aparece: melhor faltar do que mostrar o nome de outra pessoa.
-        ext?.detalhe?.diretor?.takeIf { it.isNotEmpty() }?.let { corpo.addView(rotuloValor(getString(R.string.filmes_direcao), it).apply { maxLines = 1; ellipsize = TextUtils.TruncateAt.END }) }
-        (info?.elenco?.takeIf { it.isNotEmpty() } ?: ext?.detalhe?.elenco?.takeIf { it.isNotEmpty() }?.joinToString(", "))
-            ?.let { corpo.addView(rotuloValor(getString(R.string.filmes_elenco), it).apply { maxLines = 2; ellipsize = TextUtils.TruncateAt.END }) }
-        direita.addView(corpo, LinearLayout.LayoutParams(-1, 0, 1f))
-        linha.addView(direita, LinearLayout.LayoutParams(0, -1, 1f))
-
-        painelFicha.addView(linha, FrameLayout.LayoutParams(-1, -1))
-        FundoFicha.por(this, painelFicha, info?.fundo)   // a cena que a lista manda, atrás da ficha (18/11/2026)
-        painelFicha.visibility = View.VISIBLE
-        // "Sinopse inteira" só aparece quando a sinopse não coube (dá para saber só depois de desenhada).
-        if (txtSinopse != null && acaoSinopse != null) txtSinopse.post { if (FichaAcoes.cortada(txtSinopse)) acaoSinopse.visibility = View.VISIBLE }
-        (focoAntes?.let { t -> acoes.findViewWithTag<View>(t)?.takeIf { it.visibility == View.VISIBLE } } ?: primeiro).requestFocus()
-        if (telaDeTras.visibility != View.INVISIBLE) telaDeTras.visibility = View.INVISIBLE   // o foco já está na ficha
-    }
-
-    private fun abrirColecao(lista: List<Filme>) {
-        colecao = Vod.nomeLimpo(lista.first().nome) to lista
-        chave = COLECAO
-        fecharFicha()
-        recalcular(ModoGrade.NOVA) { if (naGrade.isNotEmpty()) grade.requestFocus() }
-    }
-
-    // ---------------------------------------------------------------- filtro combinado e sorteio (ideia 23)
-
-    private fun nomeGenero(g: FilmesFiltro.Genero) = getString(when (g) {
-        FilmesFiltro.Genero.ACAO -> R.string.genero_acao
-        FilmesFiltro.Genero.AVENTURA -> R.string.genero_aventura
-        FilmesFiltro.Genero.COMEDIA -> R.string.genero_comedia
-        FilmesFiltro.Genero.DRAMA -> R.string.genero_drama
-        FilmesFiltro.Genero.TERROR -> R.string.genero_terror
-        FilmesFiltro.Genero.SUSPENSE -> R.string.genero_suspense
-        FilmesFiltro.Genero.ROMANCE -> R.string.genero_romance
-        FilmesFiltro.Genero.FICCAO -> R.string.genero_ficcao
-        FilmesFiltro.Genero.FANTASIA -> R.string.genero_fantasia
-        FilmesFiltro.Genero.ANIMACAO -> R.string.genero_animacao
-        FilmesFiltro.Genero.INFANTIL -> R.string.genero_infantil
-        FilmesFiltro.Genero.DOCUMENTARIO -> R.string.genero_documentario
-        FilmesFiltro.Genero.CRIME -> R.string.genero_crime
-        FilmesFiltro.Genero.GUERRA -> R.string.genero_guerra
-        FilmesFiltro.Genero.FAROESTE -> R.string.genero_faroeste
-        FilmesFiltro.Genero.MUSICAL -> R.string.genero_musical
-    })
-
-    private fun nomeEpoca(c: FilmesFiltro.Criterios): String? =
-        c.ano?.toString() ?: c.decada?.let { getString(R.string.filmes_filtro_decada, it) }
-
-    private fun nomeNota(n: Int) = "★ " + getString(R.string.filmes_filtro_nota_min, n)
-
-    /** "Ação · Anos 1990 · ★ 7+ · não vistos": o que está filtrando, para o título da coluna. */
-    private fun resumoFiltro(): String = listOfNotNull(
-        nomeListaFiltro(), filtro.genero?.let { nomeGenero(it) }, nomeEpoca(filtro), filtro.notaMin?.let { nomeNota(it) },
-        if (filtro.naoVistos) getString(R.string.filmes_filtro_nao_vistos_curto) else null,
-    ).joinToString(" · ")
-
-    /**
-     * As listas de fora como opção do Filtro: chave da linha da coluna ("x:…") e nome. Só as que têm filme no catálogo
-     * (as mesmas linhas da coluna, já em ordem alfabética): listas de séries escolhidas no MDBList apareciam aqui com 0
-     * filmes (visto na Sala, 19/11/2026).
-     */
-    private fun listasDoFiltro(): List<Pair<String, String>> = itens.filter { it.chave.startsWith("x:") }.map { it.chave to it.nome }
-
-    private fun nomeListaFiltro(): String? = filtro.lista?.let { k -> listasDoFiltro().firstOrNull { it.first == k }?.second ?: getString(R.string.pp_carregando) }
-
-    private fun escolherLista() {
-        val opcoes = listOf<Pair<String, String>?>(null) + listasDoFiltro()
-        val marcada = opcoes.indexOfFirst { it?.first == filtro.lista }.coerceAtLeast(0)
-        Estilo.lista(this, getString(R.string.filmes_filtro_titulo),
-            opcoes.map { it?.second ?: getString(R.string.filmes_filtro_qualquer) }, listOf(marcada)) { i ->
-            aplicarFiltro(filtro.copy(lista = opcoes[i]?.first)); menuFiltro()
-        }
-    }
-
-    private fun aplicarFiltro(novo: FilmesFiltro.Criterios) {
-        filtro = novo
-        recalcular(ModoGrade.NOVA)   // a cor do "Filtro" na coluna muda junto
-    }
+    // ---------------------------------------------------------------- filtro combinado e sorteio (ideia 23): o menu mora em FilmesFiltroMenu.kt
 
     /**
      * O Filtro único (14/11/2026): junta Ordem, o filtro combinado, Sortear e "Mostrar ocultas" (que antes eram quatro
@@ -920,116 +559,8 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
     }
 
     // Gêneros e épocas do catálogo visível: contados uma vez por lista (fora da tela) e reaproveitados no menu.
-    private var opcoesFiltro: Triple<List<Filme>, List<FilmesFiltro.Genero>, Pair<List<Int>, List<Int>>>? = null
+    internal var opcoesFiltro: Triple<List<Filme>, List<FilmesFiltro.Genero>, Pair<List<Int>, List<Int>>>? = null
 
-    /** O menu do filtro (Estilo.lista, como o da Ordem). Cada escolha aplica na hora e volta a este menu. */
-    private fun menuFiltro() {
-        val vis = filmes
-        val pronto = opcoesFiltro?.takeIf { it.first === vis }
-        if (pronto == null) {
-            val ano = java.util.Calendar.getInstance().get(java.util.Calendar.YEAR)
-            Fundo.rodar {
-                val o = Triple(vis, FilmesFiltro.generosPresentes(vis), FilmesFiltro.epocasPresentes(vis, ano))
-                tela.post { if (!isDestroyed) { opcoesFiltro = o; menuFiltro() } }
-            }
-            return
-        }
-        val qualquer = getString(R.string.filmes_filtro_qualquer)
-        val linhas = arrayListOf<CharSequence>(
-            getString(R.string.filmes_filtro_genero, filtro.genero?.let { nomeGenero(it) } ?: qualquer),
-            getString(R.string.filmes_filtro_epoca, nomeEpoca(filtro) ?: qualquer),
-            getString(R.string.filmes_filtro_nota, filtro.notaMin?.let { nomeNota(it) } ?: qualquer),
-            getString(R.string.filmes_filtro_nao_vistos, getString(if (filtro.naoVistos) R.string.filmes_filtro_sim else R.string.filmes_filtro_nao)),
-        )
-        // "Lista" (19/11/2026, pedido do Paulo) só aparece com alguma lista de fora escolhida; vai por último antes de Limpar.
-        val temListas = listasDoFiltro().isNotEmpty() || filtro.lista != null
-        if (temListas) linhas += getString(R.string.filmes_filtro_lista, nomeListaFiltro() ?: qualquer)
-        if (filtro.ativo) linhas += getString(R.string.filmes_filtro_limpar)
-        Estilo.lista(this, getString(R.string.filmes_filtro_titulo), linhas) { i ->
-            when {
-                i == 0 -> escolherGenero(pronto.second)
-                i == 1 -> escolherEpoca(pronto.third)
-                i == 2 -> escolherNota()
-                i == 3 -> { aplicarFiltro(filtro.copy(naoVistos = !filtro.naoVistos)); menuFiltro() }
-                i == 4 && temListas -> escolherLista()
-                else -> aplicarFiltro(FilmesFiltro.Criterios())
-            }
-        }
-    }
-
-    private fun escolherGenero(generos: List<FilmesFiltro.Genero>) {
-        if (generos.isEmpty()) { avisoBreve(getString(R.string.filmes_filtro_sem_genero)); return }
-        val opcoes = listOf<FilmesFiltro.Genero?>(null) + generos
-        val marcada = opcoes.indexOf(filtro.genero).coerceAtLeast(0)
-        Estilo.lista(this, getString(R.string.filmes_filtro_titulo),
-            opcoes.map { it?.let { g -> nomeGenero(g) } ?: getString(R.string.filmes_filtro_qualquer) }, listOf(marcada)) { i ->
-            aplicarFiltro(filtro.copy(genero = opcoes[i])); menuFiltro()
-        }
-    }
-
-    private fun escolherEpoca(epocas: Pair<List<Int>, List<Int>>) {
-        // null = qualquer; ano positivo (2026); década negativa (-1990), para não confundir com um ano.
-        val opcoes = listOf<Int?>(null) + epocas.first + epocas.second.map { -it }
-        val atual = filtro.ano ?: filtro.decada?.let { -it }
-        val marcada = opcoes.indexOf(atual).coerceAtLeast(0)
-        Estilo.lista(this, getString(R.string.filmes_filtro_titulo), opcoes.map { o ->
-            when { o == null -> getString(R.string.filmes_filtro_qualquer); o > 0 -> o.toString(); else -> getString(R.string.filmes_filtro_decada, -o) }
-        }, listOf(marcada)) { i ->
-            val o = opcoes[i]
-            aplicarFiltro(filtro.copy(ano = o?.takeIf { it > 0 }, decada = o?.takeIf { it < 0 }?.let { -it })); menuFiltro()
-        }
-    }
-
-    private fun escolherNota() {
-        val opcoes = listOf<Int?>(null) + FilmesFiltro.NOTAS
-        val marcada = opcoes.indexOf(filtro.notaMin).coerceAtLeast(0)
-        Estilo.lista(this, getString(R.string.filmes_filtro_titulo), opcoes.map { n ->
-            n?.let { nomeNota(it) } ?: getString(R.string.filmes_filtro_qualquer)
-        }, listOf(marcada)) { i -> aplicarFiltro(filtro.copy(notaMin = opcoes[i])); menuFiltro() }
-    }
-
-    /** Sorteio: um filme da grade como está (categoria + filtro), preferindo os Interesses; abre a ficha dele. */
-    private fun sortear() {
-        val g = naGrade; val ints = interesses; val pos = posicoes
-        Fundo.rodar {
-            val f = FilmesFiltro.sortear(g, ints, pos)
-            tela.post {
-                if (isDestroyed) return@post
-                if (f == null) avisoBreve(getString(R.string.filmes_sorteio_vazio)) else abrirFicha(f, trocar = true)
-            }
-        }
-    }
-
-    private fun rotuloVersao(v: Idioma.Versao): String? = when (v) {
-        Idioma.Versao.LEGENDADA -> getString(R.string.idioma_legendado)
-        Idioma.Versao.DUBLADA -> getString(R.string.idioma_dublado_curto)
-        Idioma.Versao.DESCONHECIDA -> null
-    }
-
-    private fun tocar(f: Filme, doComeco: Boolean) {
-        indoAoVideo = true
-        // Capa e cena do card Filmes na HOME: só de filme de categoria visível (nada de adulto/oculto na HOME).
-        val paraHome = f.grupo.trim() !in ocultas
-        val capa = f.capa
-        val info = fichaInfo?.takeIf { ficha === f }   // o "Assistir" mora na ficha: quase sempre já carregou
-        val cenas = info?.cenas.orEmpty()
-        // A ficha curta vai junto, para o destaque da HOME (nota, gênero, ano, duração, sinopse; 12/11/2026).
-        val fichaHome = PlayerArmazem.FichaHome(Vod.nomeLimpo(f.nome), nota = notaMostrada(f), ano = f.ano, genero = info?.genero.orEmpty(),
-            duracaoMin = info?.duracaoMin, sinopse = info?.sinopse.orEmpty(), chave = f.chave)
-        if (paraHome) Fundo.rodar { PlayerArmazem.definirCapaHome(this, serie = false, poster = capa, cenas = cenas, ficha = fichaHome) }
-        VodActivity.abrir(this, VodActivity.TIPO_FILME, f.fonteId, f.id, f.extensao, Vod.nomeLimpo(f.nome), doComeco,
-            busca = LegendaExterna.Busca(LegendaExterna.nomeDeBusca(f.nome), f.ano,
-                tmdb = f.tmdb ?: externo?.takeIf { it.first === f }?.second?.tmdb, versao = Idioma.versao(f.nome, f.grupo))) { i ->
-            // Zero tela preta: abre sobre a cena do filme (ou o pôster) com o ano e o nome, não sobre o preto.
-            VodActivity.comCortina(i, cenas.firstOrNull() ?: capa.ifEmpty { null }, f.ano?.toString().orEmpty(), Vod.nomeLimpo(f.nome))
-            // A outra versão (dublada/legendada) vai junto: o ▼ do player troca no mesmo ponto (18/11/2026).
-            outraVersao(f)?.let { o -> VodActivity.comOutraVersao(i, o.fonteId, o.id, o.extensao, Vod.nomeLimpo(o.nome), Idioma.versaoComPar(o.nome, o.grupo, f.nome, f.grupo)) } ?: i
-        }
-    }
-
-    private fun rotuloValor(r: String, v: String) = TextView(this).apply {
-        text = "$r: $v"; textSize = Estilo.Leitura.CREDITOS; setTextColor(suave); setPaddingRelative(0, dp(12), 0, 0); setLineSpacing(0f, 1.15f)
-    }
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
         if (painelFicha.visibility == View.VISIBLE) {
@@ -1038,18 +569,12 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
             }
             return super.onKeyDown(keyCode, event)
         }
-        if (keyCode == KeyEvent.KEYCODE_BACK && !coluna.temFoco() && itens.isNotEmpty()) { coluna.focar(); return true }
+        if (keyCode == KeyEvent.KEYCODE_BACK &&
+            ColunaRegras.voltarVaiParaColuna(telaDeTras.hasFocus() && !coluna.temFoco(), coluna.temFoco(), itens.isNotEmpty())) {
+            // Só segura o VOLTAR se a coluna pegou mesmo o foco (caça de D-pad, 04/12/2026): sem categoria focável (catálogo
+            // ainda vazio na coluna) cada VOLTAR era engolido e a tela não tinha saída. Foco perdido = fecha (07/12/2026).
+            coluna.focar(); if (coluna.temFoco()) return true
+        }
         return super.onKeyDown(keyCode, event)
-    }
-
-    // ---------------------------------------------------------------- peças
-
-    /**
-     * Ponto onde parou, em minutos ("19 min", "1 h 05 min"). Antes era "19:26", que de longe parece a hora do dia
-     * (crítica de design 19/11/2026). Arredonda para baixo: volta um pouco antes, nunca depois.
-     */
-    private fun ponto(ms: Long): String {
-        val min = (ms / 60_000).coerceAtLeast(1)
-        return if (min < 60) "$min min" else String.format(Locale.ROOT, "%d h %02d min", min / 60, min % 60)
     }
 }

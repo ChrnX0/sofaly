@@ -49,7 +49,7 @@ object AvisoTv {
     @Volatile private var vistoAtual: String? = null   // id do recado da família na tela (OK = "❤ Vi")
     private var ouvindoTela = false
 
-    enum class Resultado { MOSTRADO, GUARDADO, DESCARTADO, SEM_ACESSIBILIDADE }
+    enum class Resultado { MOSTRADO, GUARDADO, DESCARTADO, SEM_ACESSIBILIDADE, SEGURADO }
 
     /**
      * Mostra o aviso agora (ou guarda até a tela acender). Pode chamar de qualquer thread.
@@ -68,7 +68,9 @@ object AvisoTv {
         // Elevação 11.4: não perturbe (filme, madrugada, visita). Confirmação curta (sem histórico) passa: a pessoa pediu.
         if (historico && runCatching { NaoPerturbeTv.segurar(app, titulo, texto, prioridade, guardarSeApagada) }.getOrDefault(false)) {
             NotificacoesTv.avisarMudanca()
-            return if (guardarSeApagada) Resultado.GUARDADO else Resultado.DESCARTADO
+            // SEGURADO, não GUARDADO: GUARDADO quer dizer "tela apagada", e o MCP respondia "a TV está dormindo" com a
+            // TV acesa no meio do filme (Revisão, checklist 261, 04/12/2026).
+            return if (guardarSeApagada) Resultado.SEGURADO else Resultado.DESCARTADO
         }
         NotificacoesTv.avisarMudanca()
         // Modo jogo (card Jogos, 14/11/2026): o aviso fica só na central de avisos (painel rápido), sem cartão por cima do jogo.
@@ -102,6 +104,7 @@ object AvisoTv {
             Resultado.GUARDADO -> TvNotice.Result.KEPT
             Resultado.DESCARTADO -> TvNotice.Result.DROPPED
             Resultado.SEM_ACESSIBILIDADE -> TvNotice.Result.NO_ACCESSIBILITY
+            Resultado.SEGURADO -> TvNotice.Result.HELD
         }
 
         override fun quick(ctx: Context, title: String, text: String, seconds: Int) = rapido(ctx, title, text, seconds)
@@ -113,7 +116,7 @@ object AvisoTv {
     fun rapido(ctx: Context, titulo: String, texto: String, segundos: Int = 5) {
         val r = mostrar(ctx, titulo, texto, segundos, som = false, guardarSeApagada = false, historico = false)
         if (r == Resultado.SEM_ACESSIBILIDADE) principal.post {
-            try { android.widget.Toast.makeText(ctx.applicationContext, "$titulo: $texto", android.widget.Toast.LENGTH_LONG).show() } catch (_: Exception) {}
+            try { android.widget.Toast.makeText(ctx.applicationContext, "$titulo: $texto", android.widget.Toast.LENGTH_LONG).show() } catch (_: Exception) {} // o toast é um reforço do aviso; a notificação principal já foi mostrada
         }
     }
 
@@ -173,7 +176,7 @@ object AvisoTv {
         // como o serviço de acessibilidade segura o processo, é suficiente. Sai assim que entrega o recado.
         app.registerReceiver(object : BroadcastReceiver() {
             override fun onReceive(c: Context, i: Intent) {
-                try { app.unregisterReceiver(this) } catch (_: Exception) {}
+                try { app.unregisterReceiver(this) } catch (_: Exception) {}   // limpeza: se já estava fechado/solto, não muda nada
                 ouvindoTela = false
                 // 3 s: dá tempo da imagem voltar na TV antes do cartão aparecer.
                 principal.postDelayed({ entregarGuardado(app) }, 3000)
@@ -190,7 +193,7 @@ object AvisoTv {
         val som = p.getBoolean("som", true)
         val visto = p.getString("visto", null)
         p.edit().clear().apply()
-        if (titulo == null || texto == null || System.currentTimeMillis() - em > VALIDADE_PENDENTE_MS) return
+        if (titulo == null || texto == null || ClockAge.of(em) > VALIDADE_PENDENTE_MS) return
         val h = TimeText.clock(em)
         // historico = false: o aviso já entrou na central quando chegou; entregar de novo o repetia lá com "(enviado às
         // 14:09)" (Sala, 18/11/2026: o mesmo "Aparelho novo na rede" duas vezes).
@@ -252,6 +255,7 @@ object AvisoTv {
             }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = Estilo.dp(svc, 8) })
             if (imagem != null) addView(android.widget.ImageView(svc).apply {
                 setImageBitmap(imagem); adjustViewBounds = true
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO   // a foto não tem texto; o leitor fala o aviso inteiro pela pílula (abaixo)
                 maxHeight = (svc.resources.displayMetrics.heightPixels * 0.4).toInt()
                 maxWidth = largura
                 clipToOutline = true
@@ -295,6 +299,9 @@ object AvisoTv {
             Log.w(TAG, "não consegui abrir a janela: $e"); return
         }
         janela = pilula
+        // Leitor de tela (08/12/2026): a janela é só overlay e não tem foco, então o TalkBack não fala sozinho. Quem não
+        // vê a tela ficava sem saber do alarme ou da campainha (só o bipe). Fala uma vez, "Título. Texto"; sem leitor ligado não faz nada.
+        pilula.post { pilula.announceForAccessibility("$titulo. $texto") }
         sofy?.start()   // toca o movimento da expressão uma vez (até 2,5 s) e para
         vistoAtual = vistoId
         if (som) bipar()
@@ -308,7 +315,7 @@ object AvisoTv {
     private fun fechar() {
         fecharDepois?.let { principal.removeCallbacks(it) }
         fecharDepois = null
-        janela?.let { j -> try { j.context.getSystemService(WindowManager::class.java).removeView(j) } catch (_: Exception) {} }
+        janela?.let { j -> try { j.context.getSystemService(WindowManager::class.java).removeView(j) } catch (_: Exception) {} }   // limpeza: se já estava fechado/solto, não muda nada
         janela = null
         vistoAtual = null
     }

@@ -2,7 +2,7 @@
 <!-- Ouvir parte 1 (17/11/2026): rádio que continua fora da tela (OuvirServico, RadioActivity, pílula da HOME). -->
 <resources>
     <string name="ra_parar">Parar</string>
-    <string name="ra_parar_det">A rádio continua a tocar no ecrã inicial e na proteção de ecrã até a parar</string>
+    <string name="ra_parar_det">A rádio continua a tocar no ecrã inicial e na protetor de ecrã até a parar</string>
     <string name="ra_parar_det_antigo">Sair deste ecrã também a para</string>
     <string name="ouv_canal">Rádio a tocar</string>
     <string name="ouv_abrir">Abrir o ecrã da rádio</string>

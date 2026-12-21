@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_fora_dns">Không tìm thấy địa chỉ máy chủ của “%1$s” trên internet (không phản hồi từ %2$s). Hãy hỏi nhà cung cấp địa chỉ mới.</string>
+    <string name="iptv_fora_sem_resposta">Máy chủ của “%1$s” không phản hồi từ %2$s. Hãy hỏi nhà cung cấp địa chỉ mới.</string>
+    <string name="iptv_fora_reservas_nenhum">Mẹo: thêm máy chủ dự phòng vào tài khoản để TV tự chuyển.</string>
+    <string name="iptv_fora_reservas_sim">Các máy chủ dự phòng cũng không phản hồi.</string>
+</resources>

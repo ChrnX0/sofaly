@@ -12,4 +12,6 @@
     <string name="cfg3_porta_4_det">Hjem, telefon og panel</string>
     <string name="cfg3_porta_5_det">Opdateringer, sikkerhedskopi og hjælp</string>
     <string name="cfg4_fila_portas">Indstillinger</string>
+    <string name="cfg5_grupo_dia">Hverdag</string>
+    <string name="cfg5_grupo_sistema">System og avanceret</string>
 </resources>

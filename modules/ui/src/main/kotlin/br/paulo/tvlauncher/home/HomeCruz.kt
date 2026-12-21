@@ -1,10 +1,8 @@
 package br.paulo.tvlauncher.home
 
 import android.content.Context
-import android.graphics.Rect
 import android.graphics.Typeface
 import android.graphics.drawable.Drawable
-import android.os.Bundle
 import android.provider.Settings
 import android.view.KeyEvent
 import android.view.View
@@ -14,12 +12,15 @@ import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityNodeProvider
 import android.widget.FrameLayout
 import android.widget.TextView
-import br.paulo.tvlauncher.Estilo
+import br.paulo.tvlauncher.home.CrossMeasures.MOVER_AVISO_MS
+import br.paulo.tvlauncher.home.CrossMeasures.NAO_ABRIU_MS
+import br.paulo.tvlauncher.home.CrossMeasures.REPETICAO_RAPIDA
+import br.paulo.tvlauncher.home.CrossMeasures.SOM_A_CADA
 import br.paulo.tvlauncher.resources.R
 
-/** Os filhos virtuais da cruz para o leitor de tela (HomeCruz.anunciar). Fora do companion: CrossMeasuresTest compara as medidas dele. */
-private const val ID_A = 1
-private const val ID_B = 2
+/** Os filhos virtuais da cruz para o leitor de tela (HomeCruz.anunciar). */
+internal const val ID_A = 1
+internal const val ID_B = 2
 
 /**
  * A tela inicial (a "barra única", [StripHome]): o estado (mundo e item em foco), as teclas e o TalkBack moram aqui; o
@@ -39,69 +40,14 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
         val abrir: () -> Unit, val opcoes: (() -> Unit)? = null, val aoEscolher: (() -> Unit)? = null,
         val progresso: Float? = null, val situacao: CruzLogica.Situacao? = null,
     ) {
-        /** O mesmo item com outro menu do OK segurado (o "Trocar ícone" dos itens do Sofaly, HomeMotion). */
+        /** O mesmo item com outro menu do OK segurado (o "Trocar ícone" dos itens do Sofaly, HomeCrossTools). */
         fun comOpcoes(o: () -> Unit) = Item(id, nome, sub, icone, abrir, o, aoEscolher, progresso, situacao)
     }
     class Categoria(val cat: CruzLogica.Categoria, val nome: String, val icone: Drawable, val itens: List<Item>,
                     /** Só o ícone na linha (opção da categoria); o nome some mas guarda o lugar, nada se mexe. */
                     val soIcone: Boolean = false)
 
-    companion object {
-        // ---- posições (dp) e tamanhos: o lugar único para refinar
-        val LINHA get() = CrossRhythm.atual.linha          // centro vertical da linha de categorias (onde a coluna cruza)
-        val COLUNA get() = CrossRhythm.atual.coluna         // centro horizontal da coluna (onde a linha cruza)
-        val ICONE_L get() = CrossRhythm.atual.iconeL         // ícone do item escolhido (o grande da cruz)
-        val ICONE_A get() = CrossRhythm.atual.iconeA
-        val CAT_L get() = CrossRhythm.atual.catL            // ícone de categoria na linha
-        val CAT_A get() = CrossRhythm.atual.catA
-        val ESCALA_PEQUENO get() = CrossRhythm.atual.escalaPequeno // item fora da escolha: 112 -> 67 dp; nome 32 -> 19 sp
-        val PASSO_COLUNA get() = CrossRhythm.atual.passoColuna    // distância entre itens pequenos na coluna
-        val VAO_ESCOLHIDO get() = CrossRhythm.atual.vaoEscolhido   // do centro do escolhido ao centro do vizinho de baixo (o grande ocupa mais)
-        val VAO_CIMA get() = CrossRhythm.atual.vaoCima        // do centro do escolhido ao centro do vizinho de cima
-        // Até 4 linhas por item nas telas de Ouvir (CruzOuvir); o item tem SUB_SOBRA dp a mais embaixo do ícone para o texto.
-        const val SUB_LINHAS = 4
-        const val SUB_SOBRA = 76
-        const val TEXTO_TOPO = 9        // do topo do ícone ao topo do nome (o nome fica na metade de cima do ícone)
-        const val PONTO = CrossLook.PONTO   // ponto laranja à esquerda do nome do escolhido
-        val CAT_ESQUERDA get() = CrossRhythm.atual.catEsquerda    // centro da categoria logo à esquerda da coluna
-        val CAT_DIREITA get() = CrossRhythm.atual.catDireita    // centro da 1ª categoria à direita (depois do texto mais longo)
-        val PASSO_CATS get() = CrossRhythm.atual.passoCats     // entre categorias à direita
-        val ROTULO_Y get() = CrossRhythm.atual.rotuloY
-        const val ROTULO_VAO = 12f        // ritmos novos: do pé do nome do mundo ao topo do que está logo abaixo dele        // nome da categoria em foco, acima da linha à esquerda
-        const val LARGURA_ITEM = 470    // ícone + texto do item
-        // Largura do nome/linha de baixo do escolhido: termina FOLGA_CAT antes do ícone da 1ª categoria à direita, em
-        // qualquer ritmo (22/11/2026, Sala v468193: em Ouvir o "Programas, notícias e conversas..." de Podcasts
-        // encostava a ~13 px do Jogar porque a largura era fixa em 300 dp e o ritmo A aproximou as categorias).
-        const val TEXTO_TETO = 300
-        const val FOLGA_CAT = 32
-        val TEXTO_MAX: Int get() = CruzLogica.larguraTexto(COLUNA, ICONE_L, CrossRhythm.atual.vaoTexto, PONTO + 10,
-            CAT_DIREITA, CAT_L, FOLGA_CAT, TEXTO_TETO)
-        const val TELA_L = 960f
-        const val TELA_A = 540f
-        // ---- fontes (sp): tabela do estudo 32 / 20 / 16 / 18
-        const val FONTE_ESCOLHIDO = 32f // nome do item escolhido (fora da escolha fica 0,6 x = ~19)
-        const val FONTE_ROTULO = CrossLook.FONTE_ROTULO   // nome da categoria em foco
-        const val FONTE_SUB = 18f       // linha de baixo do item escolhido (18 sp = texto padrão do Google para TV; era 16)
-        const val FONTE_CATEGORIA = 18f // nome das categorias na linha
-        // ---- transparência dos vizinhos na coluna: a régua mora em CrossLook (o Estilo também usa)
-        val ALFA_COLUNA: Map<Int, Float> get() = CrossLook.alfaColuna(Estilo.altoContraste)
-        /** Item escolhido de outra coluna (fora do foco): 75% normal, inteiro no alto contraste. */
-        val ALFA_ESCOLHIDO_FORA: Float get() = if (Estilo.altoContraste) 1f else 0.75f
-        // ---- movimento (Paulo 18/11/2026: "mais suave e orgânico"): mola em vez de tempo fixo. A mola guarda a velocidade
-        // quando a tecla vem no meio do caminho (nada "freia e recomeça"), e os vizinhos saem um pouco depois (onda).
-        const val ONDA_MS = 16L         // atraso por passo de distância do item escolhido
-        const val ONDA_MAX_MS = 64L
-        const val REPETICAO_RAPIDA = 2
-        // O som, segurando a seta, toca 1 vez a cada 3 itens (não metralha).
-        const val SOM_A_CADA = 3
-        const val APERTO = 0.92f        // "aperto" do ícone no OK: resposta no mesmo quadro do toque
-        const val APERTO_MS = 70L
-        const val MOVER_AVISO_MS = 600_000L   // a dica do reordenar fica até terminar
-        const val NAO_ABRIU_MS = 4000L  // "Não deu para abrir" no lugar da linha de baixo
-        const val FONTE_POSICAO = 18f   // "3 de 9"
-        const val COR_CATEGORIA = 0xFFE8E2DA.toInt()
-        const val COR_SUB = CrossLook.COR_SUB
-    }
+    // As medidas da cruz moram só no CrossMeasures (o mesmo :ui), para a HOME e para as outras cruzes.
 
     /** Quanto os ícones se mexem (MovimentoAdaptativo); quem usa decide pelo aparelho e pelos quadros medidos. */
     var nivel: MovimentoAdaptativo.Nivel = MovimentoAdaptativo.Nivel.COMPLETO
@@ -329,7 +275,7 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
         avisarMudanca()
     }
 
-    private fun aplicar(t: CruzLogica.Tecla) {
+    internal fun aplicar(t: CruzLogica.Tecla) {
         val r = CruzLogica.passo(mapa, estado, t)
         if (r is CruzLogica.Resultado.Abrir) {
             aoSom?.invoke(SonsCruz.Som.ABRIR, categoriaAtual()?.cat)
@@ -424,21 +370,28 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
         val linhas = CruzLogica.partes(i.sub, CruzLogica.tirarDoItem(i.situacao)).let { listOf(it.principal) + it.detalhes }.filter { it.isNotEmpty() }.joinToString("\n")
         val rotulo = listOf(c.nome, i.nome, i.situacao?.let { it.rotulo + " " + it.texto }.orEmpty(), linhas, posicaoNaFila(c)).filter { it.isNotEmpty() }.joinToString(", ")
         rotuloAtual = rotulo
-        if (!falar || !isFocused || leitor?.isEnabled != true) { rotulos[vivo] = rotulo; return }
+        br.paulo.tvlauncher.input.VozFoco.marcar(if (isFocused) "1º rótulo da cruz" else "1º rótulo da cruz (sem foco)")
+        if (!falar || !isFocused) { rotulos[vivo] = rotulo; return }
+        // LER_FOCO: o foco não sai da cruz, então ela mesma avisa a voz. Antes só com um leitor de tela ligado, e no boot
+        // da Sala (10/12/2026, v495361) o nosso serviço de acessibilidade só liga ~23 s depois do processo (o Android
+        // ignora serviço que não roda antes do desbloqueio): a HOME ficava muda até lá. A voz do LER_FOCO é nossa.
+        // A curta (mundo + item) não muda sozinha: é a que pode tocar gravada no boot, com a voz do Google ainda fria.
+        br.paulo.tvlauncher.input.VozFoco.anunciar(this, br.paulo.tvlauncher.input.FalaFoco.frase(listOf(c.nome, i.nome)))
+        if (leitor?.isEnabled != true) { rotulos[vivo] = rotulo; return }
         val novo = if (vivo == ID_A) ID_B else ID_A
         rotulos[novo] = rotulo
         vivo = novo
         focarNoLeitor(novo)
-        br.paulo.tvlauncher.input.VozFoco.anunciar(this)   // LER_FOCO: o foco não sai da cruz, então ela mesma avisa a voz
     }
 
     private val leitor: AccessibilityManager? = ctx.getSystemService(AccessibilityManager::class.java)
     /** O rótulo de cada filho virtual (um evento atrasado do id velho ainda fala o texto dele). Índice = id. */
-    private val rotulos = arrayOfNulls<String>(3)
+    internal val rotulos = arrayOfNulls<String>(3)
     /** O filho que mostra o item de agora. */
-    private var vivo = ID_A
+    internal var vivo = ID_A
+        private set
     /** O filho com o foco de acessibilidade (View.NO_ID = nenhum). */
-    private var focoLeitor = View.NO_ID
+    internal var focoLeitor = View.NO_ID
     /** O rótulo de agora. Nunca na contentDescription do Android: gravar lá manda um TYPE_WINDOW_CONTENT_CHANGED. */
     private var rotuloAtual: String? = null
 
@@ -450,7 +403,7 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
      * Manda o foco de acessibilidade para o filho [id]. Pelos pais (não pelo AccessibilityManager direto): o ViewRootImpl
      * anota o foco virtual e pede ao [provedor] para soltar o filho anterior (aqui nada, [focoLeitor] já é o novo).
      */
-    private fun focarNoLeitor(id: Int) {
+    internal fun focarNoLeitor(id: Int) {
         val p = parent ?: return
         if (leitor?.isEnabled != true) return
         focoLeitor = id
@@ -463,55 +416,8 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
         p.requestSendAccessibilityEvent(this, e)
     }
 
-    /** Os dois filhos virtuais da cruz (A e B): só o [vivo] aparece, com o tamanho da cruz e o rótulo de agora. */
-    private val provedor = object : AccessibilityNodeProvider() {
-        override fun createAccessibilityNodeInfo(id: Int): AccessibilityNodeInfo? {
-            if (id == HOST_VIEW_ID) {   // não chamar this@HomeCruz.createAccessibilityNodeInfo(): ele volta aqui
-                val h = AccessibilityNodeInfo.obtain(this@HomeCruz)
-                onInitializeAccessibilityNodeInfo(h)
-                h.contentDescription = null
-                h.addChild(this@HomeCruz, ID_A)
-                h.addChild(this@HomeCruz, ID_B)
-                return h
-            }
-            if (id != ID_A && id != ID_B) return null
-            val ativo = id == vivo
-            val n = AccessibilityNodeInfo.obtain(this@HomeCruz, id)
-            n.setParent(this@HomeCruz)
-            n.packageName = context.packageName
-            n.className = android.widget.Button::class.java.name
-            n.contentDescription = rotulos[id]
-            n.isEnabled = true
-            n.isVisibleToUser = ativo
-            n.isFocusable = ativo
-            n.isFocused = ativo && isFocused
-            n.isClickable = ativo
-            n.isAccessibilityFocused = id == focoLeitor
-            val r = Rect()
-            if (ativo) { val o = IntArray(2); getLocationOnScreen(o); r.set(o[0], o[1], o[0] + width, o[1] + height) }
-            @Suppress("DEPRECATION") n.setBoundsInParent(if (ativo) Rect(0, 0, width, height) else Rect())
-            n.setBoundsInScreen(r)
-            if (ativo) n.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_CLICK)
-            n.addAction(if (id == focoLeitor) AccessibilityNodeInfo.AccessibilityAction.ACTION_CLEAR_ACCESSIBILITY_FOCUS
-                else AccessibilityNodeInfo.AccessibilityAction.ACTION_ACCESSIBILITY_FOCUS)
-            return n
-        }
-
-        override fun performAction(id: Int, action: Int, args: Bundle?): Boolean = when {
-            id == HOST_VIEW_ID -> performAccessibilityAction(action, args)
-            action == AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS -> { if (focoLeitor != id) focarNoLeitor(id); true }
-            action == AccessibilityNodeInfo.ACTION_CLEAR_ACCESSIBILITY_FOCUS -> if (focoLeitor == id) { focoLeitor = View.NO_ID; true } else false
-            action == AccessibilityNodeInfo.ACTION_CLICK && id == vivo -> { aplicar(CruzLogica.Tecla.OK); true }
-            else -> false
-        }
-
-        // Foco do controle = foco de acessibilidade, como nos Ajustes: o OK do TalkBack da TV compara os dois.
-        override fun findFocus(focus: Int): AccessibilityNodeInfo? = when (focus) {
-            AccessibilityNodeInfo.FOCUS_INPUT -> if (isFocused) createAccessibilityNodeInfo(vivo) else null
-            AccessibilityNodeInfo.FOCUS_ACCESSIBILITY -> if (focoLeitor != View.NO_ID) createAccessibilityNodeInfo(focoLeitor) else null
-            else -> null
-        }
-    }
+    /** Os dois filhos virtuais da cruz (A e B), em [HomeCruzReader]. */
+    private val provedor = HomeCruzReader(this)
 
     override fun getAccessibilityNodeProvider(): AccessibilityNodeProvider = provedor
 

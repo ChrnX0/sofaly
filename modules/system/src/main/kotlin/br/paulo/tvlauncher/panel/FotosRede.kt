@@ -1,10 +1,12 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import android.graphics.Bitmap
 import android.util.Log
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.Http
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.player.ContaMidia
 import br.paulo.tvlauncher.player.MidiaArmazem
 import br.paulo.tvlauncher.screensaver.FotosProtetor
@@ -47,7 +49,7 @@ object FotosRede {
 
     fun deJson(t: String?): Pair<Origem, Long>? = runCatching {
         val j = JSONObject(t ?: return null)
-        val o = Origem(j.getString("conta"), j.getString("tipo"), j.optString("caminho"), j.optString("nome"))
+        val o = Origem(j.getString("conta"), j.getString("tipo"), j.optText("caminho"), j.optText("nome"))
         if (o.conta.isEmpty() || o.tipo !in TIPOS_ACEITOS) null else o to j.optLong("ultima", 0L)
     }.getOrNull()
 
@@ -70,6 +72,12 @@ object FotosRede {
     private val fila by lazy {
         java.util.concurrent.Executors.newSingleThreadExecutor { r -> Thread(r, "fotos-rede-origem").apply { isDaemon = true } }
     }
+
+    /**
+     * Só para testes: espera as escolhas na fila chegarem ao disco. A fila e [aCaminho] são do object, que sobrevive de um
+     * teste para o outro na mesma JVM; sem esperar, o teste seguinte via a escolha do anterior como "já em uso".
+     */
+    fun awaitPendingChoice() { fila.submit {}.get(10, java.util.concurrent.TimeUnit.SECONDS) }
 
     /** Escolhe a pasta (e copia as fotos na hora, fora da tela) ou, com null, para de usar e apaga as cópias. */
     fun escolher(ctx: Context, o: Origem?) {
@@ -100,7 +108,7 @@ object FotosRede {
         if (precisa(origem(ctx) != null, ultima(ctx), agora)) Fundo.rodar { sincronizar(ctx.applicationContext) }
     }
 
-    fun precisa(temOrigem: Boolean, ultima: Long, agora: Long): Boolean = temOrigem && (agora - ultima >= INTERVALO_MS || agora < ultima)
+    fun precisa(temOrigem: Boolean, ultima: Long, agora: Long): Boolean = temOrigem && (ClockAge.of(ultima, agora) >= INTERVALO_MS || agora < ultima)
 
     /** As cópias locais, para o protetor (junto das enviadas pelo painel). */
     fun listar(ctx: Context): List<File> =

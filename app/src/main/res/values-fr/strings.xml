@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Tradução (fr) de values/strings.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
-    <string name="descricao_autoriza_shizuku">Touches de la télécommande du launcher (boutons Netflix/YouTube reprogrammables) et fenêtre d’appairage sans PC.</string>
+    <string name="descricao_autoriza_shizuku">Touches de la télécommande (HOME et boutons reprogrammables) ; quelle appli est au premier plan (nom seulement) pour garder Sofaly comme accueil et appliquer verrous par code PIN, heure du coucher et limites enfants ; HOME, RETOUR et verrouillage de l’écran. Seulement à votre demande ou celle d’un assistant connecté : capture d’écran, texte de l’écran, toucher et saisir. Lit le code d’appairage lors de l’appairage sans PC.</string>
     <string name="cfg_vpn_conectada">connecté</string>
     <string name="cfg_vpn_desconectada">déconnecté</string>
     <string name="cfg_titulo">Paramètres</string>
     <string name="cfg_diag">Diagnostiquer la TV</string>
-    <string name="cfg_diag_det">Internet, DNS, VPN et pourquoi une app s’est arrêtée — tout d’un coup</string>
+    <string name="cfg_diag_det">Internet, VPN et pourquoi une appli s’est arrêtée — tout d’un coup</string>
     <string name="cfg_tema_det">Passe au style suivant</string>
     <string name="cfg_nunca">Jamais</string>
     <string name="cfg_min">%1$d min</string>
@@ -18,32 +18,32 @@
     <string name="cfg_atualizar_det">Version %1$s · %2$s</string>
     <string name="cfg_procurando">vérification sur GitHub…</string>
     <string name="cfg_instalar">Installer la version %1$d maintenant</string>
-    <string name="cfg_instalar_det">Le launcher se ferme et revient tout seul en quelques secondes</string>
+    <string name="cfg_instalar_det">Sofaly se ferme et revient tout seul en quelques secondes</string>
     <string name="cfg_instalando">téléchargement et vérification…</string>
     <string name="cfg_sec_rede">Réseau</string>
     <string name="cfg_dns">DNS privé</string>
-    <string name="cfg_dns_caiu">" · %1$s n’a pas répondu, retour en automatique"</string>
+    <string name="cfg_dns_reserva">" · %1$s n’a pas répondu. Utilisé : %2$s, jusqu’à son retour"</string>
     <string name="cfg_velocidade">Tester la vitesse d’internet</string>
     <string name="cfg_velocidade_det">Télécharge 25 Mo et mesure</string>
     <string name="cfg_testando">Test en cours…</string>
     <string name="cfg_nao_mudou_do">modification impossible (Device Owner inactif ?)</string>
     <string name="cfg_sec_ligado">Ce qui est activé — %1$s</string>
     <string name="cfg_ligado">activé</string>
-    <string name="cfg_so_pc">" · uniquement avec un ordinateur (adb)"</string>
+    <string name="cfg_so_pc">" · uniquement avec un ordinateur"</string>
     <string name="cfg_perm_fixas">Autorisations fixes accordées</string>
-    <string name="cfg_shell_estado">Shell intégré</string>
-    <string name="cfg_shell_pareado">appairé : le launcher se reconnecte tout seul via le débogage sans fil</string>
+    <string name="cfg_shell_estado">Accès avancé</string>
+    <string name="cfg_shell_pareado">appairé : Sofaly se reconnecte tout seul via le débogage sans fil</string>
     <string name="cfg_shell_nunca">pas encore appairé : utilisez « Appairer sans PC » ci-dessous</string>
-    <string name="cfg_sec_shizuku">Shell du launcher (ADB Wi-Fi)</string>
+    <string name="cfg_sec_shizuku">Accès avancé de Sofaly (ADB Wi-Fi)</string>
     <string name="cfg_parear">Appairer sans PC</string>
-    <string name="cfg_parear_det">Ouvre l’écran d’appairage d’Android avec un pavé du launcher par-dessus</string>
-    <string name="cfg_acess_off">le service d’accessibilité du launcher est désactivé</string>
-    <string name="cfg_versao">Version du launcher</string>
+    <string name="cfg_parear_det">Ouvre l’écran d’appairage d’Android avec un pavé de Sofaly par-dessus</string>
+    <string name="cfg_acess_off">le service d’accessibilité de Sofaly est désactivé</string>
+    <string name="cfg_versao">Version de Sofaly</string>
     <string name="cfg_desconhecida">inconnue</string>
     <string name="cfg_depuracao">Débogage sans fil</string>
-    <string name="cfg_depuracao_on">maintenu actif par le launcher</string>
+    <string name="cfg_depuracao_on">maintenu actif par Sofaly</string>
     <string name="cfg_depuracao_android">comme Android le laisse</string>
-    <string name="cfg_chave">Clé du shell intégré</string>
+    <string name="cfg_chave">Clé de l’accès avancé</string>
     <string name="cfg_calculando">calcul…</string>
     <string name="cfg_erro">erreur : %1$s</string>
     <string name="cfg_licencas">Licences et crédits</string>
@@ -60,15 +60,15 @@
     <string name="rec_sobre">Superposition</string>
     <string name="rec_sobre_sem">sans cela : les messages et l’appairage sans PC ne s’affichent pas par-dessus les apps</string>
     <string name="rec_seguras">Paramètres sécurisés</string>
-    <string name="rec_seguras_sem">sans cela : pas de changement de DNS ni de redémarrage automatique du service des touches et du débogage sans fil (seulement avec un PC ou le shell du launcher)</string>
+    <string name="rec_seguras_sem">sans cela : pas de changement de serveur Internet ni de redémarrage automatique du service des touches et du débogage sans fil (seulement avec un PC ou l’accès avancé de Sofaly)</string>
     <string name="rec_teclas">Service des touches</string>
     <string name="rec_teclas_sem">sans cela : HOME peut ouvrir le launcher de Google et les touches Netflix/YouTube ne sont pas reprogrammées</string>
-    <string name="rec_tudo">tout est activé</string>
+    <string name="rec_tudo">rien ne manque</string>
     <string name="rec_faltam">%1$d fonctions sur %2$d manquantes</string>
     <string name="bv_titulo">Bienvenue</string>
     <string name="bv_texto">L’écran d’accueil, l’horloge, la météo, le réveil et l’économiseur d’écran fonctionnent déjà. Activez le reste ici si vous voulez (%1$s).</string>
     <string name="bv_comecar">Commencer</string>
-    <string name="bv_comecar_det">Va à l’écran d’accueil</string>
+    <string name="bv_comecar_det">Le reste se trouve dans les Paramètres</string>
     <string name="bv_perm">Activer l’agenda, la localisation et les comptes</string>
     <string name="bv_perm_det">Événements de l’agenda, météo de votre ville, initiale du compte sur le profil</string>
     <string name="bv_teclas">Activer le service des touches</string>
@@ -242,26 +242,26 @@
     <string name="som_rampa1">Monte en 1½ min</string>
     <string name="som_rampa2">Monte en 2 min</string>
     <string name="vel_resultado">Internet : %1$.0f Mbit/s (%2$.0f Mo téléchargés en %3$.1f s)</string>
-    <string name="vel_falhou">Échec du test (pas d’internet ou serveur indisponible)</string>
+    <string name="vel_falhou">Le test de débit ne s\'est pas terminé. Vérifiez Internet et réessayez.</string>
     <string name="esc_atual">"  ·  actuel"</string>
     <string name="esc_botao">Le bouton %1$s ouvre :</string>
     <string name="fd_nascer">lever %1$s</string>
     <string name="fd_por">coucher %1$s</string>
     <string name="dns_auto">Automatique</string>
-    <string name="dns_auto_det">Utilise le DNS du routeur et chiffre s’il l’accepte (par défaut d’Android)</string>
+    <string name="dns_auto_det">Utilise le serveur de la box et protège la connexion quand elle l’accepte (réglage par défaut d’Android)</string>
     <string name="dns_desl">Désactivé</string>
-    <string name="dns_desl_det">DNS simple, sans chiffrement</string>
+    <string name="dns_desl_det">Serveur ordinaire, sans protection</string>
     <string name="dns_publicos">Serveurs publics</string>
     <string name="dns_meus">Mes serveurs</string>
     <string name="dns_adicionar">+  Ajouter un serveur</string>
-    <string name="dns_adicionar_det">Adresse DNS-over-TLS, comme dns.example.com</string>
-    <string name="dns_sem_permissao">"Pas d’autorisation pour changer le DNS. Sur un ordinateur : "</string>
+    <string name="dns_adicionar_det">Adresse d’un serveur protégé, comme dns.exemple.com</string>
+    <string name="dns_sem_permissao">Pas d’autorisation pour changer le serveur Internet. Le panneau web ne peut pas encore l’accorder : activez l’accès avancé de Sofaly dans Paramètres › Système › Avancé.</string>
     <string name="dns_troque_antes">changez de serveur avant de retirer celui-ci</string>
     <string name="dns_remover_q">Retirer %1$s ?</string>
     <string name="dns_remover">Retirer</string>
     <string name="dns_nome_opc">Nom (facultatif)</string>
     <string name="dns_endereco_ex">Adresse, ex. dns.example.com</string>
-    <string name="dns_adicionar_tit">Ajouter un serveur DNS</string>
+    <string name="dns_adicionar_tit">Ajouter un serveur Internet</string>
     <string name="dns_salvar_usar">Enregistrer et utiliser</string>
     <string name="dns_invalido">Adresse non valide. Utilisez un nom comme dns.example.com (Android n’accepte pas d’adresse IP).</string>
     <string name="dns_em_uso">Utilisé : %1$s</string>
@@ -290,26 +290,26 @@
     <string name="diag_sem_cripto">chiffrement NON actif</string>
     <string name="diag_resolve">résout les noms (%1$d ms)</string>
     <string name="diag_nao_resolve">ne résout PAS les noms</string>
-    <string name="diag_caiu">%1$s a échoué plus tôt et je suis revenu en automatique</string>
+    <string name="diag_reserva">%1$s a échoué. Utilisé : %2$s, jusqu’à son retour</string>
     <string name="diag_nenhum_app">aucune app</string>
     <string name="diag_vpn_nada">aucun VPN fixé ou actif</string>
     <string name="diag_vpn_desc">%1$s fixé, mais DÉCONNECTÉ (internet continue sans VPN)</string>
     <string name="diag_vpn_nao_validada">%1$s connecté, mais Android n’a pas validé le tunnel</string>
     <string name="diag_vpn_ok">%1$s connecté et fonctionnel</string>
-    <string name="diag_sofaly_ok">api.sofaly.tv répond : météo, podcasts, transcription et le reste fonctionnent</string>
-    <string name="diag_sofaly_sem">api.sofaly.tv n’a pas répondu. Tout fonctionne à la maison ; météo, recherche de podcasts et plugins attendent</string>
-    <string name="diag_sofaly_desligado">api.sofaly.tv est en pause pour maintenance. Tout fonctionne à la maison</string>
-    <string name="diag_sofaly_falta">api.sofaly.tv répond, mais cette partie est en panne : %1$s</string>
+    <string name="diag_sofaly_ok">Sofaly online répond : météo, podcasts, transcription et le reste fonctionnent</string>
+    <string name="diag_sofaly_sem">Sofaly online n’a pas répondu. Tout fonctionne à la maison ; météo, recherche de podcasts et plugins attendent</string>
+    <string name="diag_sofaly_desligado">Sofaly online est en pause pour maintenance. Tout fonctionne à la maison</string>
+    <string name="diag_sofaly_falta">Sofaly online répond, mais cette partie est en panne : %1$s</string>
     <string name="diag_sofaly_clima">météo</string>
     <string name="diag_sofaly_podcasts">recherche de podcasts</string>
     <string name="diag_sofaly_ia">transcriptions et résumés</string>
     <string name="diag_sofaly_comunidade">aider d’autres foyers</string>
     <string name="diag_sofaly_celular">téléphone hors de la maison</string>
     <string name="diag_r_sem_wifi">la TV n’a pas de Wi-Fi</string>
-    <string name="diag_r_dns_fora">le DNS ne répond pas : internet semble coupé</string>
+    <string name="diag_r_dns_fora">la recherche d’adresses ne répond pas : internet semble coupé</string>
     <string name="diag_r_net_fora">internet ne passe pas (routeur ou fournisseur)</string>
-    <string name="diag_r_dns">le DNS ne résout pas les noms : les apps ne trouvent pas leurs serveurs</string>
-    <string name="diag_r_net">le DNS fonctionne, mais internet ne répond pas</string>
+    <string name="diag_r_dns">la recherche d’adresses échoue : les applis ne trouvent pas leurs serveurs</string>
+    <string name="diag_r_net">la recherche d’adresses fonctionne, mais internet ne répond pas</string>
     <string name="diag_r_vpn">réseau ok ; seul le VPN est coupé (les apps fonctionnent sans lui)</string>
     <string name="diag_r_atencao">réseau fonctionnel, avec des points d’attention ci-dessous</string>
     <string name="diag_r_ok">réseau ok. Si une app s’est arrêtée, voyez ce qui lui est arrivé ci-dessous</string>
@@ -336,39 +336,40 @@
     <string name="diag_apps">Apps (7 derniers jours)</string>
     <string name="diag_lendo">Lecture de l’historique des apps</string>
     <string name="diag_sem_perm">Pas d’autorisation pour lire les plantages des autres apps</string>
-    <string name="diag_sem_perm_det">Le launcher s’accorde READ_LOGS et DUMP via son propre shell ; attendez quelques minutes ou redémarrez la TV</string>
+    <string name="diag_sem_perm_det">Sofaly s’autorise à lire les journaux de la TV via son accès avancé ; attendez quelques minutes ou redémarrez la TV</string>
     <string name="diag_nada">rien d’enregistré</string>
-    <string name="diag_erros">Erreurs du launcher (enregistrées par lui)</string>
+    <string name="diag_erros">Erreurs de Sofaly (enregistrées par Sofaly lui-même)</string>
     <string name="diag_sem_erros">Aucune erreur enregistrée</string>
-    <string name="diag_sem_erros_det">Le launcher garde ici ses %1$d derniers plantages</string>
-    <string name="diag_erro">Erreur du launcher</string>
+    <string name="diag_sem_erros_det">Sofaly garde ici ses %1$d derniers plantages</string>
+    <string name="diag_erro">Erreur de Sofaly</string>
     <string name="diag_apagar">Supprimer les erreurs enregistrées</string>
     <string name="diag_apagar_det">Vide la liste ci-dessus (ne touche à rien d’autre)</string>
     <string name="diag_app_ok">Aucun plantage, blocage ni sortie anormale ces 7 derniers jours.\n\nSi l’app s’ouvre mais ne charge rien, le problème vient souvent du réseau : voyez la section Réseau de l’écran précédent.</string>
     <string name="atu_nunca">pas encore vérifié</string>
     <string name="atu_android9">nécessite Android 9 ou plus récent</string>
     <string name="atu_ocupado">vérification déjà en cours</string>
-    <string name="atu_erro">erreur : %1$s %2$s</string>
+    <string name="atu_erro">Impossible de rechercher les mises à jour : %1$s</string>
     <string name="atu_em_dia">à jour (installée %1$d, dernière %2$d)</string>
     <string name="atu_sem_tag">La dernière release n’a pas de version dans son tag</string>
-    <string name="atu_sem_apk">La release %1$d n’a ni APK ni SHA-256</string>
+    <string name="atu_sem_apk">Release %1$d sans le fichier de l\'app ni le code de vérification</string>
     <string name="atu_sha">Release %1$d : le SHA-256 ne correspond pas, non installée</string>
-    <string name="atu_ilegivel">Release %1$d : APK illisible</string>
+    <string name="atu_ilegivel">Release %1$d : fichier de l\'app illisible</string>
     <string name="atu_pacote">Release %1$d : paquet différent (%2$s)</string>
-    <string name="atu_versao">Release %1$d : la version de l’APK (%2$d) ne correspond pas au tag</string>
+    <string name="atu_versao">Release %1$d : la version du fichier (%2$d) ne correspond pas à l\'étiquette</string>
     <string name="atu_chave">GitHub a la version %1$d, mais elle est signée avec une autre clé que cette TV n’accepte pas : cette TV se met à jour depuis un PC</string>
     <string name="atu_disponivel">version %1$d prête à installer (installée %2$d)</string>
     <string name="atu_trocou">la version a changé depuis la dernière vérification</string>
     <string name="atu_instalando">installation de %1$d (installée %2$d)</string>
     <string name="atu_ok">mise à jour faite</string>
-    <string name="atu_falhou">échec de l’installation (%1$d) : %2$s</string>
+    <string name="atu_falhou">La mise à jour n\'a pas été installée (code %1$d) : %2$s</string>
+    <string name="atu_falhou_vezes">La version %2$s a échoué %1$d fois à l\'installation, Sofaly attend donc une version plus récente.</string>
     <string name="atu_ruim">la version %1$d a planté sur cette TV juste après l’installation : elle ne sera pas réinstallée</string>
     <string name="atu_segurada">la version %1$d est suspendue (problèmes sur d’autres TV) : j’attends la suivante</string>
     <string name="atu_sem_espaco">pas assez d’espace pour installer la %1$d : il faut %2$s libres, il y a %3$s</string>
     <string name="vig_aviso_titulo">Mise à jour suspendue</string>
     <string name="vig_pausada">la version %1$d a planté deux fois juste après l’installation · la mise à jour automatique attend la suivante</string>
     <string name="vig_pausada_tela">la version %1$d a planté deux fois juste après l’installation · « %2$s » reste désactivé jusqu’à la suivante</string>
-    <string name="vig_tela_bloqueada">Cet écran est désactivé jusqu’à la prochaine mise à jour (il a fait planter le launcher)</string>
+    <string name="vig_tela_bloqueada">Cet écran est désactivé jusqu’à la prochaine mise à jour (il a fait planter Sofaly)</string>
     <string name="cfg_vig_liberar">Mode sans échec</string>
     <string name="home_voz_indisponivel">La recherche vocale ne s’est pas ouverte sur cette TV</string>
     <string name="home_alarme_hoje">aujourd’hui</string>
@@ -578,7 +579,7 @@
     <string name="pr_dispensar">Ignorer</string>
     <string name="pr_ontem">hier</string>
     <string name="pr_agora">maintenant</string>
-    <string name="pr_configuracoes">Paramètres du launcher</string>
+    <string name="pr_configuracoes">Paramètres de Sofaly</string>
     <string name="pr_tocar_pausar">Lecture ou pause</string>
     <string name="pr_proxima">Suivant</string>
     <string name="pr_tocando">en lecture</string>
@@ -624,6 +625,8 @@
     <string name="idioma_original">Original sous-titré</string>
     <string name="idioma_dublado">Doublé</string>
     <string name="idioma_legendado">Sous-titré</string>
+    <string name="player_canal_favorito">favori</string>
+    <string name="filmes_na_lista">dans votre liste à voir</string>
     <string name="idioma_dublado_curto">Doublé</string>
     <string name="idioma_versao_legendada">Version sous-titrée</string>
     <string name="idioma_versao_dublada">Version doublée</string>
@@ -633,7 +636,7 @@
     <string name="legenda_acertada">Sous-titres calés sur les dialogues · %1$s</string>
     <string name="legenda_pronta">Sous-titres prêts</string>
     <string name="legenda_nenhuma">Aucun sous-titre dans la langue de la TV pour cette vidéo</string>
-    <string name="legenda_erro">Impossible de chercher des sous-titres</string>
+    <string name="legenda_erro">Impossible de chercher les sous-titres. Vérifiez Internet et réessayez.</string>
     <string name="legenda_invalida">Le fichier téléchargé n’est pas un sous-titre</string>
     <string name="legenda_sem_conta">Ajoutez votre clé OpenSubtitles dans Paramètres › TV et films › Films et séries</string>
     <string name="legenda_escolher">Sous-titres pour « %1$s »</string>
@@ -774,12 +777,12 @@
     <string name="home_instalado_externo">%1$s est maintenant sur le stockage externe.</string>
     <string name="home_instalado_dispositivo">%1$s est revenue sur l\'appareil.</string>
     <string name="home_instalar_lugar_falhou">Impossible de déplacer %1$s : %2$s</string>
-    <string name="home_instalar_lugar_sem_shell">le shell intégré de la TV n\'est pas actif</string>
+    <string name="home_instalar_lugar_sem_shell">l’accès avancé de la TV n’est pas actif</string>
     <string name="home_instalar_lugar_sem_pendrive">aucune clé USB configurée comme stockage de la TV</string>
     <string name="st_titulo">Clé USB et stockage</string>
     <string name="st_explica">Choisissez comment la TV utilise la clé USB. Plus de place ? Elle peut devenir la mémoire de la TV pour les apps lourdes.</string>
     <string name="st_linha_det">Utiliser une clé USB comme mémoire de la TV</string>
-    <string name="st_sem_shell">Nécessite le shell intégré de la TV (Paramètres › Système › Avancé).</string>
+    <string name="st_sem_shell">Nécessite l’accès avancé de la TV (Paramètres › Système › Avancé).</string>
     <string name="st_sem_pen">Aucune clé USB branchée.</string>
     <string name="st_tv_livre">Mémoire de la TV : %1$s libres sur %2$s</string>
     <string name="st_pen">Clé USB · %1$s · %2$s</string>
@@ -813,6 +816,10 @@
     <string name="st_formatando">Formatage… cela peut prendre quelques minutes.</string>
     <string name="st_pronto">Terminé.</string>
     <string name="st_falhou">Échec : %1$s</string>
+    <string name="st_f_sem_espaco">pas assez d’espace libre</string>
+    <string name="st_f_ilegivel">certains dossiers n’ont pas pu être lus</string>
+    <string name="st_f_medir">la vitesse n’a pas pu être mesurée</string>
+    <string name="st_f_generico">erreur inattendue (détails dans le journal)</string>
     <string name="st_depois">Choisissez maintenant les apps à mettre sur la clé USB.</string>
     <string name="st_pin">PIN du panneau pour modifier la clé USB</string>
     <string name="st_copiar_titulo">Copier son contenu avant ? (%1$s)</string>
@@ -856,7 +863,7 @@
     <string name="ver_nao">Non</string>
     <string name="ver_respondido_sim">répondu « oui »</string>
     <string name="ver_respondido_nao">répondu « non »</string>
-    <string name="atu_migracao_disponivel">version %1$d : prête à passer cette TV à la nouvelle app (tv.sofaly.launcher)</string>
+    <string name="atu_migracao_disponivel">version %1$d : prête à passer cette TV à la nouvelle app</string>
     <string name="atu_migracao_instalando">installation de la nouvelle app (%1$d) ; elle prendra ensuite cette TV en charge avec tous les réglages</string>
     <string name="dns_nota_familia">famille, bloque les sites adultes</string>
     <string name="dns_nota_malware">bloque les logiciels malveillants</string>
@@ -873,9 +880,9 @@
     <string name="ief_roteador_travado" formatted="true">La TV est sur le Wi-Fi, mais ni le routeur ni Internet ne répondent%1$s : le routeur est peut-être bloqué. L’éteindre puis le rallumer règle souvent le problème.</string>
     <string name="ief_sem_internet" formatted="true">Le Wi-Fi va bien, mais Internet n’arrive pas%1$s ; c’est sans doute le fournisseur ou le routeur%2$s</string>
     <string name="ief_vpn_culpada" formatted="true">" (le VPN activé peut aussi en être la cause)."</string>
-    <string name="ief_dns" formatted="true">Internet arrive, mais le DNS%1$s ne répond pas%2$s : les applis ne trouvent pas leurs serveurs. Passer le DNS en Automatique règle le problème.</string>
+    <string name="ief_dns" formatted="true">Internet fonctionne, mais la recherche d’adresses%1$s ne répond pas%2$s : les applis ne trouvent pas leurs serveurs. Passer le serveur Internet sur Automatique règle le problème.</string>
     <string name="ief_entre_parenteses" formatted="true">" (%1$s)"</string>
-    <string name="ief_bloqueio" formatted="true">Internet et le DNS répondent, mais la page de test de Google %1$s : quelque chose sur le chemin (VPN, blocage DNS ou réseau demandant une connexion) la bloque.</string>
+    <string name="ief_bloqueio" formatted="true">Internet et la recherche d’adresses répondent, mais la page de test de Google %1$s : quelque chose sur le trajet (VPN, blocage d’adresses ou réseau demandant une connexion) la bloque.</string>
     <string name="ief_nao_abriu" formatted="true">ne s’est pas ouverte</string>
     <string name="ief_codigo_diferente" formatted="true">a répondu autrement (code %1$d)</string>
     <string name="ief_vpn_desligada" formatted="true">Internet va bien ; seul le VPN est désactivé (les applis marchent sans lui).%1$s</string>
@@ -885,11 +892,11 @@
     <string name="ief_lenta_roteador_igual" formatted="true">, et le routeur voit la même chose : c’est le fournisseur</string>
     <string name="ief_lenta_http" formatted="true">la page de test a mis %1$.1f s à s’ouvrir</string>
     <string name="ief_queda_recente" formatted="true">Internet va bien maintenant ; %1$s.</string>
-    <string name="ief_tudo_ok" formatted="true">Tout va bien : Wi-Fi, Internet et DNS répondent.%1$s%2$s</string>
+    <string name="ief_tudo_ok" formatted="true">Tout va bien : Wi-Fi, internet et recherche d’adresses répondent.%1$s%2$s</string>
     <string name="ief_sem_quedas_24h" formatted="true">" Aucune coupure ces dernières 24 h."</string>
     <string name="ief_sem_quedas_parcial" formatted="true">" Aucune coupure enregistrée (la TV n’a mesuré qu’une partie des dernières 24 h)."</string>
     <string name="ief_roteador_avisa" formatted="true">" (Le routeur signale un problème Internet, mais la TV navigue normalement.)"</string>
-    <string name="ief_caiu_dns" formatted="true">le DNS a échoué</string>
+    <string name="ief_caiu_dns" formatted="true">la recherche d’adresses a échoué</string>
     <string name="ief_caiu_internet" formatted="true">Internet est tombé</string>
     <string name="ief_queda_sem_medir" formatted="true">%1$s %2$s (puis la TV a cessé de mesurer ; impossible de savoir quand il est revenu)</string>
     <string name="ief_quedas_n" formatted="true">" ; %1$d coupures en 24 h"</string>
@@ -909,8 +916,8 @@
     <string name="ief_s_wifi_desconectado" formatted="true">Wi-Fi : déconnecté</string>
     <string name="ief_s_wifi_dbm" formatted="true">Wi-Fi : %1$d dBm</string>
     <string name="ief_s_rede_conectada" formatted="true">réseau : connecté</string>
-    <string name="ief_s_internet" formatted="true">Internet sans DNS : %1$s</string>
-    <string name="ief_s_dns" formatted="true">DNS sans cache : %1$s%2$s</string>
+    <string name="ief_s_internet" formatted="true">internet sans recherche d’adresses : %1$s</string>
+    <string name="ief_s_dns" formatted="true">recherche d’adresses sans cache : %1$s%2$s</string>
     <string name="ief_s_ms" formatted="true">%1$d ms</string>
     <string name="ief_s_falhou" formatted="true">échec</string>
     <string name="ief_s_pagina" formatted="true">page de test : %1$s</string>

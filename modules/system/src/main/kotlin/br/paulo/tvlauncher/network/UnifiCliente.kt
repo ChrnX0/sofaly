@@ -1,5 +1,9 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.optText
+import br.paulo.tvlauncher.takeSafe
+
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.TvScreens
 import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.TvNotice
@@ -86,7 +90,7 @@ object UnifiCliente {
             if (visto == null) throw Falha(traduzir(e))
         }
         val cert = visto ?: throw Falha("o roteador não mandou certificado")
-        return Certificado(Unifi.impressao(cert.encoded), cert.subjectX500Principal.name.take(200), cert.notAfter.time)
+        return Certificado(Unifi.impressao(cert.encoded), cert.subjectX500Principal.name.takeSafe(200), cert.notAfter.time)
     }
 
     // ---------------------------------------------------------------- leitura
@@ -98,12 +102,12 @@ object UnifiCliente {
         val endereco = UnifiArmazem.endereco(app) ?: throw Falha("falta o endereço do roteador")
         val cert = UnifiArmazem.certificado(app) ?: throw Falha("confirme o certificado do roteador primeiro")
         val chave = UnifiArmazem.chave(app) ?: throw Falha("falta a chave de API do roteador")
-        if (!forcar) ultima?.let { if (System.currentTimeMillis() - it.em < CACHE_MS) return it }
+        if (!forcar) ultima?.let { if (ClockAge.of(it.em) < CACHE_MS) return it }
 
         val t0 = System.nanoTime()
         val info = pegar(app, endereco, cert, chave, "/info")
         val respostaMs = (System.nanoTime() - t0) / 1_000_000
-        val versao = try { org.json.JSONObject(info).optString("applicationVersion").takeIf { it.isNotEmpty() } } catch (e: Exception) { null }
+        val versao = try { org.json.JSONObject(info).optText("applicationVersion").takeIf { it.isNotEmpty() } } catch (e: Exception) { null }
 
         val idSite = (site?.takeIf { it.first == endereco }?.second
             ?: (Unifi.lerSite(pegar(app, endereco, cert, chave, "/sites")) ?: throw Falha("o roteador não tem nenhum site"))
@@ -282,7 +286,7 @@ object UnifiCliente {
         if (!UnifiArmazem.pronto(app)) return "a integração com o roteador não está pronta"
         if (estadoReconectar == EstadoReconectar.ESPERANDO_TV || estadoReconectar == EstadoReconectar.FAZENDO) return "já tem um pedido em andamento"
         val agora = System.currentTimeMillis()
-        if (agora - ultimoPedido < INTERVALO_RECONECTAR_MS) return "espere ${(INTERVALO_RECONECTAR_MS - (agora - ultimoPedido)) / 1000 + 1} s para pedir de novo"
+        if (ClockAge.of(ultimoPedido, agora) < INTERVALO_RECONECTAR_MS) return "espere ${(INTERVALO_RECONECTAR_MS - (agora - ultimoPedido)) / 1000 + 1} s para pedir de novo"
         ultimoPedido = agora
         estadoReconectar = EstadoReconectar.ESPERANDO_TV
         detalheReconectar = null
@@ -341,8 +345,8 @@ object UnifiCliente {
             if (antiga) {
                 // A API antiga responde {"meta":{"rc":"ok"|"error","msg":"api.err.…"},"data":[…]}.
                 val meta = try { org.json.JSONObject(texto).optJSONObject("meta") } catch (e: Exception) { null }
-                if (meta != null && meta.optString("rc") != "ok")
-                    throw Falha("o roteador recusou: ${meta.optString("msg").take(80).ifEmpty { "erro sem detalhe" }}")
+                if (meta != null && meta.optText("rc") != "ok")
+                    throw Falha("o roteador recusou: ${meta.optText("msg").take(80).ifEmpty { "erro sem detalhe" }}")
             }
             return texto
         } finally { c.disconnect() }

@@ -6,6 +6,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.util.Log
 import br.paulo.tvlauncher.Http
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.panel.PainelApps
 import br.paulo.tvlauncher.screensaver.PluginCatalog
 import java.io.File
@@ -100,7 +101,7 @@ object LojaCurada {
     /** O que a pessoa somou, guardado como JSON: lista de "dono/nome", sem repetidos, até [MAX_REPOS]. Puro. */
     fun lerRepos(json: String?): List<String> = runCatching {
         val a = JSONArray(json ?: "[]")
-        (0 until a.length()).mapNotNull { repoDeEndereco(a.optString(it)) }.distinct().take(MAX_REPOS)
+        (0 until a.length()).mapNotNull { repoDeEndereco(a.optText(it)) }.distinct().take(MAX_REPOS)
     }.getOrDefault(emptyList())
 
     /** O item de um repositório somado: id "gh:dono/nome", nome = o do repositório. */
@@ -135,6 +136,20 @@ object LojaCurada {
     fun itens(ctx: Context): List<Item> = CATALOGO + repos(ctx).filter { r -> CATALOGO.none { it.repo.equals(r, true) } }.map(::itemExtra)
 
     fun repos(ctx: Context): List<String> = lerRepos(ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("repos_extras", null))
+
+    /** Um app da seção "Loja curada" da TV (PluginsActivity): [extra] = repositório que a pessoa somou, dá para tirar. */
+    class NaTv(val item: Item, val instalado: Boolean, val extra: Boolean)
+
+    /** Os itens da loja sem os plugins, que a TV já mostra na vitrine própria. Pura. */
+    fun semPlugins(itens: List<Item>, plugins: List<Item> = PluginCatalog.itensLoja()): List<Item> {
+        val ids = plugins.map { it.id }.toSet()
+        return itens.filter { it.id !in ids }
+    }
+
+    /** O que a TV mostra (21/12/2026; antes a loja só existia no painel). Pergunta ao PackageManager: fora da thread da tela. */
+    fun naTv(ctx: Context): List<NaTv> = semPlugins(itens(ctx)).map { i ->
+        NaTv(i, pacoteGuardado(ctx, i.id)?.let { instalado(ctx, it) } ?: false, i.id.startsWith(PREFIXO_EXTRA))
+    }
 
     /** Soma ou tira um repositório. Erro em texto, ou null se deu certo. Tirar não apaga a assinatura guardada. */
     fun definirRepo(ctx: Context, texto: String, remover: Boolean): String? {
@@ -176,10 +191,10 @@ object LojaCurada {
             val tmp = File.createTempFile("loja", ".apk", ctx.cacheDir).also { criado = it }
             val rel = JSONObject(GitHubFiles.text("https://api.github.com/repos/${item.repo}/releases/latest", readMs = 60_000))
             val assets = rel.optJSONArray("assets") ?: JSONArray()
-            val nomes = (0 until assets.length()).map { assets.getJSONObject(it).optString("name") }
-            val nome = escolherApk(nomes, Build.SUPPORTED_ABIS.toList()) ?: return "erro: o Release ${rel.optString("tag_name")} não tem APK para esta TV"
-            val asset = (0 until assets.length()).map { assets.getJSONObject(it) }.first { it.optString("name") == nome }
-            val url = asset.optString("browser_download_url")
+            val nomes = (0 until assets.length()).map { assets.getJSONObject(it).optText("name") }
+            val nome = escolherApk(nomes, Build.SUPPORTED_ABIS.toList()) ?: return "erro: o Release ${rel.optText("tag_name")} não tem APK para esta TV"
+            val asset = (0 until assets.length()).map { assets.getJSONObject(it) }.first { it.optText("name") == nome }
+            val url = asset.optText("browser_download_url")
             if (!url.startsWith("https://github.com/${item.repo}/releases/download/")) return "erro: endereço do APK fora do projeto"
             if (asset.optLong("size") > LIMITE) return "erro: APK maior que 300 MB"
             GitHubFiles.download(url, tmp, readMs = 60_000, maxBytes = LIMITE)

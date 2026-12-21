@@ -16,6 +16,14 @@
     <string name="cruz_jogo">Game</string>
     <string name="cruz_icones">Home screen icons</string>
     <string name="cruz_icones_det">Drawing style of the category and item icons</string>
+    <string name="cruz_cores">Icon colors</string>
+    <string name="cruz_cores_det">Each world in its own color, or one color for everything</string>
+    <string name="cruz_cores_sofaly">Sofaly colors</string>
+    <string name="cruz_cor_ambar">Amber</string>
+    <string name="cruz_cor_turquesa">Turquoise</string>
+    <string name="cruz_cor_violeta">Violet</string>
+    <string name="cruz_cor_verde">Green</string>
+    <string name="cruz_cor_gelo">Ice</string>
     <string name="cruz_objeto">Object</string>
     <string name="cruz_simbolo">Symbol</string>
     <string name="cruz_duotom">Duotone</string>
@@ -31,7 +39,6 @@
     <string name="cruz_soltar">Unpin from top</string>
     <string name="cruz_tocando">Playing: %1$s</string>
     <string name="cruz_precisa_internet">Needs the internet</string>
-    <string name="cruz_ambiente">Screensaver</string>
     <string name="cruz_paralaxe">Moving art</string>
     <string name="cruz_paralaxe_det">The art glides a little as you move</string>
     <string name="cruz_paralaxe_so_tema">Only with the “%1$s” background</string>
@@ -87,4 +94,11 @@
     <string name="cruz_icone_seguir">Follow the set (%1$s)</string>
     <string name="cruz_icone_de">Icon: %1$s</string>
     <string name="strip_selo_ao_vivo">LIVE</string>
+    <string name="cruz_paraver">Watchlist</string>
+    <string name="cruz_paraver_n">%1$d to watch</string>
+    <string name="cruz_paraver_cfg">Watchlist card</string>
+    <string name="cruz_paraver_cfg_det">Shows the last title you saved to watch on the Watch row</string>
+    <string name="cruz_outros_cfg">Continue from other apps</string>
+    <string name="cruz_outros_cfg_det">Shows on the Watch row what you stopped halfway in other apps</string>
+    <string name="ra_zapear">Station: %1$s</string>
 </resources>

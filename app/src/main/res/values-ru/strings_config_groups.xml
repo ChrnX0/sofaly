@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Os 3 blocos e os 7 grupos das Configurações por tarefa (15/12/2026, ConfigGroups.kt). -->
+<resources>
+    <string name="cfgg_bloco_dia">Каждый день</string>
+    <string name="cfgg_bloco_casa">Дом</string>
+    <string name="cfgg_bloco_manut">Обслуживание</string>
+    <string name="cfgg_g1">Главный экран и вид</string>
+    <string name="cfgg_g2">Просмотр</string>
+    <string name="cfgg_g3">Семья и гости</string>
+    <string name="cfgg_g4">День, ночь и уведомления</string>
+    <string name="cfgg_g5">Дом и телефон</string>
+    <string name="cfgg_g6">Система и дополнительно</string>
+    <string name="cfgg_g7">Справка</string>
+    <string name="cfgg_g1_det">Тема, фон, карточки, звуки</string>
+    <string name="cfgg_g2_det">Звук, субтитры, ТВ и фильмы</string>
+    <string name="cfgg_g3_det">PIN, детский режим, время сна, гости</string>
+    <string name="cfgg_g4_det">Заставка, автовыключение, погода, звонок</string>
+    <string name="cfgg_g5_det">Сцены, пульт, сеть, панель, телефон</string>
+    <string name="cfgg_g6_det">Язык, копия, обновления, Дополнения</string>
+    <string name="cfgg_g7_det">Руководство, диагностика, сообщить о проблеме</string>
+    <string name="cfgg_cartoes">Карточки главного экрана · включено %1$d из %2$d</string>
+</resources>

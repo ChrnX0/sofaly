@@ -1,9 +1,11 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.KeystoreAes
+import br.paulo.tvlauncher.optText
 import org.json.JSONObject
 
 /**
@@ -18,27 +20,51 @@ object SofyAi {
     /** Prefixo das prefs da IA RESERVA (a segunda chave: outra empresa ou outra conta). A principal não tem prefixo. */
     const val BACKUP = "b_"
     /**
-     * Teto do mês de fábrica, em tokens (entrada + saída), para a chave do dono não ser "devorada" (Paulo, 25/11/2026: não
-     * sabemos ainda quanto o sistema gasta). O dono muda no painel; 0 = sem teto. ~300 mil tokens custam centavos num
-     * modelo pequeno. Contado pelo que a própria resposta da IA informa.
+     * Teto do mês em DÓLARES (Paulo, 09/12/2026: crédito de até US$ 200 por mês; decidido US$ 20), em centavos na pref
+     * "budget_usd_cents". O de tokens ("budget_tokens", de 25/11) não protegia a chave: o mesmo token custa ~80x mais no
+     * Fable que no Haiku. Aquela pref antiga fica no arquivo sem uso (o contador de tokens segue só como estatística).
+     * O dono muda no painel (e por adb); 0 = sem teto. Aos 80% só o modelo barato; aos 100% a Sofy para até o dia 1.
      */
-    const val DEFAULT_BUDGET = 300_000L
+    const val DEFAULT_BUDGET_CENTS = SofyAiRules.DEFAULT_BUDGET_CENTS
 
-    fun budget(ctx: Context) = prefs(ctx).getLong("budget_tokens", DEFAULT_BUDGET)
+    fun budgetCents(ctx: Context) = prefs(ctx).getLong("budget_usd_cents", DEFAULT_BUDGET_CENTS)
+    fun setBudgetCents(ctx: Context, cents: Long) { prefs(ctx).edit().putLong("budget_usd_cents", cents.coerceAtLeast(0)).apply() }
     fun monthTokens(ctx: Context): Long {
         val p = prefs(ctx)
         return if (p.getInt("month", 0) == SofyAiRules.month(System.currentTimeMillis())) p.getLong("month_tokens", 0) else 0
     }
-    fun setBudget(ctx: Context, tokens: Long) { prefs(ctx).edit().putLong("budget_tokens", tokens.coerceAtLeast(0)).apply() }
+
+    /** O gasto do mês em dólares, dos contadores por modelo (tokens sem modelo, de antes dos contadores, entram à parte). */
+    fun monthUsd(ctx: Context): Double {
+        val p = prefs(ctx)
+        val mes = SofyAiRules.month(System.currentTimeMillis())
+        if (p.getInt("month", 0) != mes) return 0.0
+        val por = SofyAiRules.perModel(p.all, mes)
+        val atribuido = por.values.sumOf { it.first + it.second }
+        return SofyAiRules.monthCostUsd(por, p.getLong("month_tokens", 0) - atribuido)
+    }
+
+    fun mode(ctx: Context) = SofyAiRules.mode(monthUsd(ctx), budgetCents(ctx))
+
+    private fun usd(v: Double) = String.format(java.util.Locale.US, "US$ %.2f", v)
 
     /** Soma o gasto desta resposta ao mês (zera na virada). */
-    private fun spend(ctx: Context, answer: JSONObject?) {
+    private fun spend(ctx: Context, answer: JSONObject?, model: String = "") {
         val n = answer?.let { SofyAiRules.usage(it) } ?: 0L
         val mes = SofyAiRules.month(System.currentTimeMillis())
         val p = prefs(ctx)
         val antes = if (p.getInt("month", 0) == mes) p.getLong("month_tokens", 0) else 0
         val calls = if (p.getInt("month", 0) == mes) p.getInt("month_calls", 0) else 0
-        p.edit().putInt("month", mes).putLong("month_tokens", antes + n).putInt("month_calls", calls + 1).apply()
+        val e = p.edit().putInt("month", mes).putLong("month_tokens", antes + n).putInt("month_calls", calls + 1)
+        // Por modelo e por classe: entrada e saída custam diferente, e o mesmo milhão de tokens custa ~80x mais no Fable
+        // (escalada, segunda opinião) que no Haiku. Só contagem, para saber o custo de verdade; o teto acima não muda.
+        val u = answer?.optJSONObject("usage")
+        if (u != null && model.isNotEmpty()) {
+            val k = "m${mes}_$model"
+            e.putLong("${k}_in", p.getLong("${k}_in", 0) + u.optLong("input_tokens", u.optLong("prompt_tokens")))
+                .putLong("${k}_out", p.getLong("${k}_out", 0) + u.optLong("output_tokens", u.optLong("completion_tokens")))
+        }
+        e.apply()
     }
 
     private fun prefs(ctx: Context) = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -56,7 +82,7 @@ object SofyAi {
     private fun chain(ctx: Context, task: SofyAiRules.Task): List<SofyAiRules.Settings> {
         val p = prefs(ctx)
         return SofyAiRules.chain(task, settings(ctx), settings(ctx, BACKUP), p.getString("model_review", null), p.getString(BACKUP + "model_review", null),
-            available(ctx, ""), available(ctx, BACKUP))
+            available(ctx, ""), available(ctx, BACKUP), cheap = mode(ctx) == SofyAiRules.Mode.CHEAP)
     }
 
     /** Os modelos que a chave alcança, como a própria API disse da última vez (vazio = ainda não leu). */
@@ -72,7 +98,7 @@ object SofyAi {
         for (slot in listOf("", BACKUP)) {
             val s = settings(app, slot) ?: continue
             val p = prefs(app)
-            if (!force && System.currentTimeMillis() - p.getLong(slot + "models_at", 0L) < 86_400_000L) continue
+            if (!force && ClockAge.of(p.getLong(slot + "models_at", 0L)) < 86_400_000L) continue
             val ids = runCatching { get(s, SofyAiRules.modelsUrl(s))?.let { SofyAiRules.modelIds(it) } }.getOrNull()
             val e = p.edit().putLong(slot + "models_at", System.currentTimeMillis())
             if (!ids.isNullOrEmpty()) e.putString(slot + "models", ids.sorted().joinToString(","))
@@ -131,7 +157,8 @@ object SofyAi {
             .put("repair_model_used", chain(ctx, SofyAiRules.Task.REPAIR).firstOrNull()?.model ?: "")
             .put("models_known", available(ctx, "").size).put("models_at", p.getLong("models_at", 0L))
             .put("asked_today", askedToday(ctx))
-            .put("budget_tokens", budget(ctx)).put("month_tokens", monthTokens(ctx))
+            .put("budget_usd", budgetCents(ctx) / 100.0).put("month_usd", Math.round(monthUsd(ctx) * 100) / 100.0)
+            .put("mode", mode(ctx).name.lowercase()).put("month_tokens", monthTokens(ctx))
             .put("month_calls", if (p.getInt("month", 0) == SofyAiRules.month(System.currentTimeMillis())) p.getInt("month_calls", 0) else 0)
             .put("test_at", p.getLong("test_at", 0L)).put("test_ok", p.getBoolean("test_ok", false)).put("test_http", p.getInt("test_http", 0))
             .put("ask_at", p.getLong("ask_at", 0L)).put("ask_http", p.getInt("ask_http", 0)).put("ask_result", p.getString("ask_result", "") ?: "")
@@ -176,12 +203,13 @@ object SofyAi {
         runCatching { refreshModels(app) }
         val base = chain(app, SofyAiRules.Task.REPAIR)
         // O caso já pediu a IA e não resolveu: sobe para o modelo mais capaz (effort baixo); a fila normal fica de reserva.
-        val subir = if (SofyAiRules.escalate(c)) settings(app)?.let { SofyAiRules.forEscalation(it, available(app, "")) } else null
+        // Na faixa dos 80% do teto em dólares não sobe (o Fable custa ~80x o Haiku).
+        val subir = if (SofyAiRules.escalate(c) && mode(app) == SofyAiRules.Mode.NORMAL)
+            settings(app)?.let { SofyAiRules.forEscalation(it, available(app, "")) } else null
         val ordem = listOfNotNull(subir) + base
         if (ordem.isEmpty()) { note("sem configuração utilizável (chave ilegível?)"); return emptyList() }
         val n = askedToday(app)
-        val gasto = monthTokens(app); val teto = budget(app)
-        if (!SofyAiRules.withinBudget(gasto, teto)) { note("teto do mês: $gasto de $teto tokens"); return emptyList() }
+        if (stopped(app)) { note(stoppedWhy(app)); return emptyList() }
         prefs(app).edit().putLong("asked_day", System.currentTimeMillis() / 86_400_000L).putInt("asked", n + 1).apply()
         val r = call(app, ordem) { SofyAiRules.withEffort(it, SofyAiRules.body(it, c), SofyAiRules.repairEffort(it)) }
         val (tools, cause) = runCatching { SofyAiRules.plan(r.text) }.getOrElse { note("erro ao ler a resposta: ${it.javaClass.simpleName}"); return emptyList() }
@@ -208,8 +236,7 @@ object SofyAi {
         runCatching { refreshModels(app) }
         val ordem = chain(app, SofyAiRules.Task.REVIEW)
         if (ordem.isEmpty()) { note("sem configuração utilizável"); return null }
-        val gasto = monthTokens(app); val teto = budget(app)
-        if (!SofyAiRules.withinBudget(gasto, teto)) { note("teto do mês: $gasto de $teto tokens"); return null }
+        if (stopped(app)) { note(stoppedWhy(app)); return null }
         val r = call(app, ordem) { SofyAiRules.bodyFor(it, system, user) }
         note((if (r.text == null) r.why else "ok (${r.text.length} caracteres)") + r.by)
         return r.text
@@ -219,17 +246,30 @@ object SofyAi {
      * Segunda opinião (Paulo, 25/11/2026): OUTRA IA julga as regras novas da revisão. Null = ninguém diferente para
      * perguntar, teto do mês ou falha; quem chama trata como "não concordou" (a regra volta a ser proposta outra noite).
      */
-    fun second(ctx: Context, system: String, user: String): String? {
+    fun second(ctx: Context, system: String, user: String, schema: JSONObject? = null): String? {
         val app = ctx.applicationContext
         fun note(res: String) { Log.i(TAG, "segunda opinião: $res")
             prefs(app).edit().putLong("second_at", System.currentTimeMillis()).putString("second_result", res).apply() }
         val ordem = chain(app, SofyAiRules.Task.SECOND)
         if (ordem.isEmpty()) { note("sem outra IA ou outro modelo para perguntar"); return null }
-        if (!SofyAiRules.withinBudget(monthTokens(app), budget(app))) { note("teto do mês"); return null }
-        val r = call(app, ordem) { SofyAiRules.bodyFor(it, system, user) }
+        if (stopped(app)) { note(stoppedWhy(app)); return null }
+        val r = call(app, ordem) { SofyAiRules.bodyFor(it, system, user, schema) }
         note((if (r.text == null) r.why else "ok") + r.by)
         return r.text
     }
+
+    /** Aos 100% do teto em dólares a Sofy não pergunta mais (até o dia 1), e avisa uma vez no mês. */
+    private fun stopped(app: Context): Boolean {
+        if (mode(app) != SofyAiRules.Mode.STOPPED) return false
+        val p = prefs(app); val mes = SofyAiRules.month(System.currentTimeMillis())
+        if (p.getInt("stop_warned", 0) != mes) {
+            p.edit().putInt("stop_warned", mes).apply()
+            runCatching { br.paulo.tvlauncher.observer.ObserverStore.logShadow(app, "ai_budget", stoppedWhy(app)) }
+        }
+        return true
+    }
+
+    private fun stoppedWhy(app: Context) = "teto do mês: ${usd(monthUsd(app))} de ${usd(budgetCents(app) / 100.0)}; a Sofy não pergunta mais à IA até o dia 1"
 
     /** O resultado de perguntar a uma fila de IAs: o texto, por que falhou (sem a chave) e quem respondeu. */
     private class Answer(val text: String?, val why: String, val by: String)
@@ -244,7 +284,7 @@ object SofyAi {
             lastHttp = 0
             var erro: String? = null
             val answer = runCatching { post(s, body(s).toString()) }.onFailure { erro = it.javaClass.simpleName; Log.w(TAG, "pedido: $erro") }.getOrNull()
-            spend(app, answer)
+            spend(app, answer, s.model)
             val txt = answer?.let { runCatching { SofyAiRules.text(s.provider.format, it) }.getOrNull() }
             val quem = "${s.provider.code}/${s.model}"
             if (txt != null) {
@@ -263,11 +303,35 @@ object SofyAi {
         val s = settings(ctx.applicationContext, slot)?.let { SofyAiRules.forRepair(it, available(ctx, slot)) } ?: return false
         val c = SofyRepair.Case("ERROR:test", SofyRepair.Type.ERROR, "test", emptySet(), 0, 0, 2)
         val answer = runCatching { post(s, SofyAiRules.body(s, c).toString()) }.getOrNull()
-        spend(ctx.applicationContext, answer)
+        spend(ctx.applicationContext, answer, s.model)
         val ok = answer != null && SofyAiRules.text(s.provider.format, answer) != null
         // Gravado para o relatório (MCP/painel): dá para saber se a IA do dono funciona sem ver a chave.
         prefs(ctx.applicationContext).edit().putLong(slot + "test_at", System.currentTimeMillis()).putBoolean(slot + "test_ok", ok).putInt(slot + "test_http", lastHttp).apply()
         return ok
+    }
+
+    /** Uma chamada do banco de prova: o texto e as medidas (nunca a chave nem o pedido). */
+    class BenchCall(val text: String?, val http: Int, val ms: Long, val inTok: Long, val outTok: Long, val cacheRead: Long, val stop: String)
+
+    /**
+     * Uma pergunta do banco de prova ([SofyBenchTv]) a [model], com a IA do dono. Soma no gasto do mês (por modelo, entra no
+     * teto em dólares) e só recusa aos 100% do teto; aos 80% NÃO força o modelo barato, porque o banco existe para comparar modelos.
+     */
+    fun bench(ctx: Context, model: String, system: String, user: String, effort: String?): BenchCall? {
+        val app = ctx.applicationContext
+        val s = settings(app)?.copy(model = model) ?: return null
+        if (stopped(app)) return null
+        val body = SofyAiRules.withEffort(s, SofyAiRules.bodyFor(s, system, user), effort)
+        lastHttp = 0
+        val t0 = android.os.SystemClock.elapsedRealtime()
+        val answer = runCatching { post(s, body.toString()) }.onFailure { Log.w(TAG, "banco: ${it.javaClass.simpleName}") }.getOrNull()
+        val ms = android.os.SystemClock.elapsedRealtime() - t0
+        spend(app, answer, model)
+        val u = answer?.optJSONObject("usage")
+        val txt = answer?.let { runCatching { SofyAiRules.text(s.provider.format, it) }.getOrNull() }
+        return BenchCall(txt, lastHttp, ms,
+            u?.optLong("input_tokens", u.optLong("prompt_tokens")) ?: 0, u?.optLong("output_tokens", u.optLong("completion_tokens")) ?: 0,
+            u?.optLong("cache_read_input_tokens") ?: 0, answer?.optText("stop_reason").orEmpty())
     }
 
     @Volatile private var lastHttp = 0

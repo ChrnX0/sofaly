@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cl_trocar_endereco">Đổi địa chỉ máy chủ</string>
+    <string name="cl_trocar_endereco_det">Giữ nguyên mục yêu thích, Xem tiếp và thứ tự. Tên người dùng và mật khẩu không đổi.</string>
+    <string name="cl_trocar_endereco_titulo">Địa chỉ mới của “%1$s”</string>
+    <string name="cl_trocar_endereco_ok">Đổi</string>
+    <string name="cl_trocar_endereco_erro">Chưa đổi địa chỉ: %1$s</string>
+</resources>

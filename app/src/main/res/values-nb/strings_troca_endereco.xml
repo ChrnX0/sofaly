@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cl_trocar_endereco">Endre serveradresse</string>
+    <string name="cl_trocar_endereco_det">Favoritter, Fortsett å se og rekkefølge beholdes. Brukernavn og passord er uendret.</string>
+    <string name="cl_trocar_endereco_titulo">Ny adresse for «%1$s»</string>
+    <string name="cl_trocar_endereco_ok">Endre</string>
+    <string name="cl_trocar_endereco_erro">Adressen ble ikke endret: %1$s</string>
+</resources>

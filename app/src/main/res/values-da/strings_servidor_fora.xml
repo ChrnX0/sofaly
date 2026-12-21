@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_fora_dns">Serveradressen for “%1$s” kan ikke findes på internettet (intet svar siden %2$s). Bed din udbyder om den nye adresse.</string>
+    <string name="iptv_fora_sem_resposta">Serveren for “%1$s” svarer ikke siden %2$s. Bed din udbyder om den nye adresse.</string>
+    <string name="iptv_fora_reservas_nenhum">Tip: tilføj reserveservere til kontoen, så skifter tv’et selv.</string>
+    <string name="iptv_fora_reservas_sim">Reserveserverne svarer heller ikke.</string>
+</resources>

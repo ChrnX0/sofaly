@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Avisos da Play completa (08/12/2026): DNS (DnsActivity) e o que as IAs conectadas podem fazer (ConectarClaudeActivity, AcessibilidadeAvisoActivity). -->
+<resources>
+    <string name="dns_sobre">Her vælger du kun, hvilken server tv\'et spørger efter adresser på websteder. Det er den valgte server, der filtrerer (for eksempel AdGuard, som filtrerer sporere og malware). Sofaly slår det bare til og ser ikke, hvilke websteder du besøger. Hvis serveren holder op med at svare, går tv\'et tilbage til Automatisk.</string>
+    <string name="ia_lista_play">Assistenter, du forbinder, handler gennem et fast sæt handlinger, for eksempel: se vejr, kalender og netværk; åbne en skærm eller app; sætte alarmer, påmindelser og sovetimer; køre hjemmescener; trykke på fjernbetjeningens taster; styre afspilning og lydstyrke. De kan ikke læse eller trykke på andre apps\' skærm. Hver handling viser en besked på tv\'et.</string>
+</resources>

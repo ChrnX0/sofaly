@@ -16,6 +16,14 @@
     <string name="cruz_jogo">Oyun</string>
     <string name="cruz_icones">Ana ekran simgeleri</string>
     <string name="cruz_icones_det">Kategori ve öğe simgelerinin çizimi</string>
+    <string name="cruz_cores">Simge renkleri</string>
+    <string name="cruz_cores_det">Her dünya kendi renginde ya da her şey için tek renk</string>
+    <string name="cruz_cores_sofaly">Sofaly renkleri</string>
+    <string name="cruz_cor_ambar">Kehribar</string>
+    <string name="cruz_cor_turquesa">Turkuaz</string>
+    <string name="cruz_cor_violeta">Mor</string>
+    <string name="cruz_cor_verde">Yeşil</string>
+    <string name="cruz_cor_gelo">Buz</string>
     <string name="cruz_objeto">Nesne</string>
     <string name="cruz_simbolo">Sembol</string>
     <string name="cruz_duotom">Çift renk</string>
@@ -31,7 +39,6 @@
     <string name="cruz_soltar">Sabitlemeyi kaldır</string>
     <string name="cruz_tocando">Çalıyor: %1$s</string>
     <string name="cruz_precisa_internet">İnternet gerekiyor</string>
-    <string name="cruz_ambiente">Ekran koruyucu</string>
     <string name="cruz_paralaxe">Hareketli görsel</string>
     <string name="cruz_paralaxe_det">Gezinirken görsel hafifçe kayar</string>
     <string name="cruz_paralaxe_so_tema">Yalnızca “%1$s” arka planıyla</string>
@@ -87,4 +94,11 @@
     <string name="cruz_icone_seguir">Setle aynı (%1$s)</string>
     <string name="cruz_icone_de">Simge: %1$s</string>
     <string name="strip_selo_ao_vivo">CANLI</string>
+    <string name="cruz_paraver">İzlenecekler</string>
+    <string name="cruz_paraver_n">%1$d izlenecek</string>
+    <string name="cruz_paraver_cfg">İzlenecekler kartı</string>
+    <string name="cruz_paraver_cfg_det">İzle satırında en son izlemek için kaydettiğiniz yapımı gösterir</string>
+    <string name="cruz_outros_cfg">Diğer uygulamalardan devam et</string>
+    <string name="cruz_outros_cfg_det">İzle satırında diğer uygulamalarda yarım bıraktığınız yapımları gösterir</string>
+    <string name="ra_zapear">İstasyon: %1$s</string>
 </resources>

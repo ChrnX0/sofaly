@@ -32,7 +32,7 @@
     "lead": "Sofaly remplace l'écran d'accueil de votre TV par une croix bien rangée : Regarder, Écouter, Jouer et Applications, en gros caractères et sans publicité. Elle veille aussi sur la maison, vous réveille et parle avec votre téléphone.",
     "hero_note": "Sans compte, sans publicité, sans suivre ce que vous regardez.",
     "cross_title": "Un écran, quatre chemins",
-    "cross_lead": "◀ ▶ choisissent le monde. ▲ ▼ descendent dans ce qu'il contient. C'est tout, et chacun à la maison l'apprend en une minute.",
+    "cross_lead": "Choisissez un monde et descendez dans ce qu'il contient. C'est tout, et chacun à la maison l'apprend en une minute.",
     "worlds": {
       "continue": [
         "Reprendre",
@@ -282,7 +282,7 @@
   "features": {
     "cross": [
       "Une barre d’applis",
-      "Vos applis dans une seule barre, avec la catégorie juste au-dessus (Outils, Regarder, Écouter, Jouer et Applications). ◀ ▶ choisissent l’appli, ▲ ▼ changent de catégorie. Le reste de l’écran est libre pour votre fond, en grandes lettres.",
+      "Vos applis dans une seule barre, avec la catégorie juste au-dessus (Outils, Regarder, Écouter, Jouer et Applications). Le reste de l’écran est libre pour votre fond, en grandes lettres.",
       "C'est l'écran d'accueil : il apparaît quand vous appuyez sur HOME."
     ],
     "continue": [
@@ -293,7 +293,7 @@
     "topbar": [
       "Barre du haut",
       "Recherche, voix, la météo en une ligne et l'heure, toujours au même endroit. Elle se replie pendant la navigation pour laisser respirer l'écran.",
-      "Montez-y avec ▲."
+      "Montez-y."
     ],
     "quick-panel": [
       "Panneau rapide",
@@ -357,13 +357,13 @@
     ],
     "network-library": [
       "Depuis le réseau",
-      "Vidéos, musique et photos de Plex, Jellyfin, Emby, dossiers du PC ou du NAS (SMB, WebDAV, FTP, SFTP, NFS), OneDrive, Dropbox, Box, Google Drive, UPnP et clé USB.",
+      "Vidéos, musique et photos de Plex, Jellyfin, Emby, dossiers du PC ou du NAS, OneDrive, Dropbox, Box, Google Drive et clé USB.",
       "Les serveurs allumés et la clé apparaissent seuls ; les autres via Ajouter."
     ],
     "player": [
       "Un lecteur qui lit tout",
       "Son Dolby (AC3, E-AC3), DTS et TrueHD, sous-titres Blu-ray, DVD et anime, sans installer Kodi ni VLC.",
-      "Appuyez sur ▼ pendant la vidéo pour l'audio, les sous-titres et leur taille."
+      "Pendant la vidéo, le menu du lecteur propose l'audio, les sous-titres et leur taille."
     ],
     "resume": [
       "Reprend là où vous étiez",
@@ -383,7 +383,7 @@
     "easy-viewing": [
       "Mieux voir et entendre",
       "Sous-titres sur fond noir ou en jaune, « Voix plus claire » qui fait ressortir les dialogues et « Volume égal » qui calme le fort et relève le faible.",
-      "Dans le menu ▼ du lecteur."
+      "Dans le menu du lecteur."
     ],
     "auto-subtitles": [
       "Sous-titres automatiques",
@@ -637,7 +637,7 @@
     ],
     "network-drive": [
       "La TV comme lecteur réseau",
-      "Copiez des fichiers sur la TV par glisser-déposer : sous Windows elle apparaît dans Ce PC comme un téléphone ; sur Mac, Linux et téléphones, en WebDAV sécurisé.",
+      "Copiez des fichiers sur la TV par glisser-déposer : sous Windows elle apparaît dans Ce PC comme un téléphone ; sur Mac, Linux et téléphones, via une connexion sécurisée.",
       "Accès à distance › Afficher la TV comme lecteur réseau."
     ],
     "windows": [
@@ -677,13 +677,13 @@
     ],
     "diagnose": [
       "Diagnostic de la TV",
-      "Internet, DNS et pourquoi une appli s'est arrêtée, d'un coup et en phrases compréhensibles.",
+      "La connexion internet et pourquoi une appli s'est arrêtée, d'un coup et en phrases compréhensibles.",
       "« Ok Google, ouvre Diagnostic de la TV »."
     ],
     "scoreboard": [
       "Comment va cette TV",
       "La TV mesure ses propres chiffres (temps d'ouverture, plantages, réveils à l'heure) et les affiche sur un écran. Rien ne sort de chez vous.",
-      "Système › Comment va ce téléviseur."
+      "Avancé › Extras › Outils › Comment va ce téléviseur."
     ],
     "safe-mode": [
       "Mode sans échec",
@@ -698,7 +698,7 @@
     "report": [
       "Signaler un problème",
       "Racontez ce qui s'est passé avec la télécommande ou le téléphone ; la TV rassemble le nécessaire, rien de personnel.",
-      "Système › Signaler un problème."
+      "Système › Extras › Outils › Signaler un problème."
     ],
     "languages": [
       "27 langues",
@@ -742,7 +742,7 @@
     ],
     "private-dns": [
       "DNS privé",
-      "Choisissez un DNS sécurisé (DNS sur TLS) ; s'il ne répond pas, la TV revient seule au précédent.",
+      "Choisissez un DNS sécurisé ; s'il ne répond pas, la TV revient seule au précédent.",
       "Avancé › Réseau."
     ],
     "usage": [
@@ -767,7 +767,7 @@
     ],
     "wifi-check": [
       "Test de débit",
-      "Mesure la vitesse de votre internet en un geste, en mots simples. Le signal Wi-Fi et la latence sont dans Diagnostic.",
+      "Mesure la vitesse de votre internet en un geste, en mots simples. Le signal Wi-Fi et le temps de réponse sont dans Diagnostic.",
       "Paramètres › Système › Avancé › Réseau."
     ]
   },

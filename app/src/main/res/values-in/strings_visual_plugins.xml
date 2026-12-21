@@ -17,7 +17,7 @@
     <string name="wp_sem_cert">Tanda tangan plugin ini tidak bisa dibaca.</string>
     <string name="wp_nenhum_fundo">Belum ada plugin latar. Lihat di bawah cara mendapatkannya.</string>
     <string name="wp_nenhum_icone">Belum ada paket ikon. Lihat di bawah cara mendapatkannya.</string>
-    <string name="wp_icones_det">Tetap dibekukan: launcher menyimpan salinan ikon yang dipakai.</string>
+    <string name="wp_icones_det">Tetap dibekukan: Sofaly menyimpan salinan ikon yang dipakai.</string>
     <string name="wp_usar_icones">Pakai</string>
     <string name="wp_instalado">Terpasang</string>
     <string name="wp_instalar">Pasang</string>

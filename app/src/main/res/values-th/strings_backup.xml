@@ -13,7 +13,7 @@
     <string name="bkn_senha_curta">รหัสผ่านต้องมี 12 ถึง 128 ตัวอักษร</string>
     <string name="bkn_senha_diferente">รหัสผ่านทั้งสองไม่ตรงกัน</string>
     <string name="bkn_senha_gravada">บันทึกรหัสผ่านแล้ว เก็บไว้ในที่ปลอดภัย</string>
-    <string name="bkn_senha_erro">บันทึกรหัสผ่านไม่ได้</string>
+    <string name="bkn_senha_erro">บันทึกรหัสผ่านไม่ได้ ลองอีกครั้ง</string>
     <string name="bkn_horario">เวลา</string>
     <string name="bkn_extra">สำเนาเพิ่มเติม</string>
     <string name="bkn_destino_tv">เฉพาะทีวี</string>

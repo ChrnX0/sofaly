@@ -20,7 +20,7 @@
     <string name="ad_sem_fontes">Ingen källa som spelas här. Sofaly spelar bara direkta videolänkar (HTTP).</string>
     <string name="ad_fontes_resumo">Välj en källa</string>
     <string name="ad_dica_voltar">tillbaka</string>
-    <string name="ad_cfg_det">Installerade tillägg. Välj för att lägga till eller ta bort.</string>
+    <string name="ad_cfg_det">Extra film- och seriekataloger gjorda av andra. Lägg till eller ta bort.</string>
     <string name="ad_cfg_remover">%1$s tas bort från den här tv:n.</string>
     <string name="ad_cfg_remover_sim">Ta bort</string>
     <string name="ad_add_titulo">Lägg till ett tillägg</string>

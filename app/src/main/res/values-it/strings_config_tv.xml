@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ajustes que eram só do painel e agora também se fazem na TV (14/12/2026). -->
+<resources>
+    <string name="tvc_casa_det">Indirizzo e token del tuo Home Assistant</string>
+    <string name="tvc_endereco_dica">Indirizzo (es. 192.168.1.10:8123)</string>
+    <string name="tvc_token_dica">Token di accesso a lunga durata</string>
+    <string name="tvc_token_manter">Token (vuoto mantiene quello salvato)</string>
+    <string name="tvc_salvo">Salvato</string>
+    <string name="tvc_time_titulo">La mia squadra e promemoria</string>
+    <string name="tvc_time_dica">Parole separate da virgole</string>
+    <string name="tvc_roteador_titulo">Router UniFi</string>
+    <string name="tvc_roteador_det">Indirizzo, chiave API e certificato del tuo router UniFi</string>
+    <string name="tvc_un_endereco">Indirizzo del router</string>
+    <string name="tvc_un_endereco_dica">IP del router, come 192.168.1.1</string>
+    <string name="tvc_un_endereco_err">Usa l\'IP del router nella rete di casa, come 192.168.1.1</string>
+    <string name="tvc_un_chave">Chiave API</string>
+    <string name="tvc_un_chave_err">Non sembra una chiave API UniFi</string>
+    <string name="tvc_un_chave_vazia">Chiave API (vuoto elimina quella salvata)</string>
+    <string name="tvc_un_falta_endereco">Imposta prima l\'indirizzo del router</string>
+    <string name="tvc_un_cert">Certificato del router</string>
+    <string name="tvc_un_cert_confirmar">Fidarsi di questo certificato?\n\nImpronta: %1$s\nEmesso per: %2$s\nValido fino al: %3$s</string>
+    <string name="tvc_un_cert_falha">Impossibile raggiungere il router su %1$s</string>
+    <string name="tvc_un_confiar">Fidati</string>
+    <string name="tvc_un_ligado">Usa il router</string>
+    <string name="tvc_un_aviso">Avvisa dei nuovi dispositivi</string>
+    <string name="tvc_nao_definido">Non impostato</string>
+    <string name="tvc_confirmado">Confermato</string>
+</resources>

@@ -8,6 +8,9 @@
 # caught up yet looks exactly like that ("not found", no network error), and Gradle remembers a missing module for a while,
 # so a plain retry in the same run would not ask the network again: --refresh-dependencies does.
 #
+# Except on HTTP 429 (21/12/2026, Maven Central rate limit): --refresh-dependencies asks again for EVERY dependency, which
+# is exactly what a rate limit cannot take. Then the retry is a plain one, after a longer wait.
+#
 # A failing test, a compile error or anything else is NOT retried: the exit code of the first run is returned as is.
 # Usage: scripts/gradle-retry.sh :app:testReleaseUnitTest --no-daemon ...
 set -u
@@ -27,8 +30,12 @@ while :; do
   [ "$rc" -eq 0 ] && exit 0
   if [ "$tentativa" -ge 3 ] || ! grep -Eq "$resolucao" "$log"; then exit "$rc"; fi
   espera=$((tentativa * 30))
-  echo "::warning::gradle-retry: dependency resolution failed (attempt $tentativa of 3); trying again in ${espera}s with --refresh-dependencies"
+  extra=(--refresh-dependencies --stacktrace)
+  if grep -q 'status code 429' "$log"; then
+    extra=(--stacktrace)
+    espera=$((espera * 2))   # 60 e 120 s: cabe no prazo dos jobs de telas
+  fi
+  echo "::warning::gradle-retry: dependency resolution failed (attempt $tentativa of 3); trying again in ${espera}s (${extra[*]})"
   sleep "$espera"
   tentativa=$((tentativa + 1))
-  extra=(--refresh-dependencies --stacktrace)
 done

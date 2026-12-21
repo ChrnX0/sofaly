@@ -17,7 +17,7 @@
     <string name="wp_sem_cert">Bu eklentinin imzası okunamadı.</string>
     <string name="wp_nenhum_fundo">Henüz arka plan eklentisi yok. Nereden alınacağı aşağıda.</string>
     <string name="wp_nenhum_icone">Henüz simge paketi yok. Nereden alınacağı aşağıda.</string>
-    <string name="wp_icones_det">Dondurulmuş kalır: başlatıcı kullandığı simgelerin bir kopyasını tutar.</string>
+    <string name="wp_icones_det">Dondurulmuş kalır: Sofaly kullandığı simgelerin bir kopyasını tutar.</string>
     <string name="wp_usar_icones">Kullan</string>
     <string name="wp_instalado">Yüklü</string>
     <string name="wp_instalar">Yükle</string>
@@ -49,6 +49,6 @@
     <string name="ext_off_blocked">Sofaly tarafından kapatıldı: bu eklentinin bilinen bir sorunu var.</string>
     <string name="ext_secao_widgets">Diğer uygulamaların widget\'ları</string>
     <string name="ext_widget_nenhum">Bu TV\'deki hiçbir uygulamanın henüz widget\'ı yok.</string>
-    <string name="ext_widget_sem_permissao">TV, Sofaly\'nin widget eklemesine izin vermedi.</string>
+    <string name="ext_widget_sem_permissao">TV, Sofaly uygulamasının widget eklemesine izin vermedi.</string>
     <string name="ext_widget_falhou">Bu widget eklenemedi.</string>
 </resources>

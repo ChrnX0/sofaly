@@ -2,7 +2,7 @@
 <resources>
     <string name="fc_titulo">Lettertype</string>
     <string name="fc_baixando">downloaden…</string>
-    <string name="fc_falhou">Kon het niet downloaden. Controleer het internet</string>
+    <string name="fc_falhou">Downloaden is niet gelukt. Controleer het internet en probeer het opnieuw.</string>
     <string name="ck_formato">Tijdnotatie</string>
     <string name="ck_auto">Automatisch</string>
     <string name="ck_24">24 u (15:40)</string>

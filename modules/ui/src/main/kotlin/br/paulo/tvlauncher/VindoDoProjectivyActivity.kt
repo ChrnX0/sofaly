@@ -64,7 +64,7 @@ class VindoDoProjectivyActivity : Activity() {
         raiz.addView(Estilo.texto(this, Estilo.Papel.LEGENDA, getString(R.string.vp_texto)),
             LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(4) })
         val lista = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPaddingRelative(dp(8), dp(8), dp(8), dp(8)); clipChildren = false; clipToPadding = false }
-        raiz.addView(ScrollView(this).apply { isVerticalScrollBarEnabled = false; clipChildren = false; addView(lista) },
+        raiz.addView(ScrollView(this).apply { isVerticalScrollBarEnabled = false; isFocusable = false; clipChildren = false; addView(lista) },   // foco nas linhas, não na rolagem (04/12/2026)
             LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f).apply { topMargin = dp(16) })
 
         val nOcultos = Organizacao.ocultos(this).size
@@ -80,7 +80,7 @@ class VindoDoProjectivyActivity : Activity() {
         val pronto = linha(getString(R.string.vp_pronto), getString(R.string.vp_pronto_det)) { finish() }
         lista.addView(pronto)
         setContentView(raiz)
-        lista.getChildAt(0)?.requestFocus()
+        (0 until lista.childCount).map { lista.getChildAt(it) }.firstOrNull { it.isFocusable }?.requestFocus()
     }
 
     private fun escolherPacote() = trabalho.execute {
@@ -114,7 +114,7 @@ class VindoDoProjectivyActivity : Activity() {
     private fun aviso(t: String) = AvisoTv.rapido(this, getString(R.string.vp_titulo), t, 4)
 
     private fun abrir(i: Intent) = try { startActivity(i) } catch (e: Exception) {
-        try { startActivity(Intent(Settings.ACTION_SETTINGS)) } catch (_: Exception) {}
+        AbrirOuAvisar.tela(this, Intent(Settings.ACTION_SETTINGS))
     }
 
     private fun linha(titulo: String, detalhe: String, aoClicar: () -> Unit) = Estilo.linhaOpcao(this, titulo, detalhe).apply {
@@ -122,5 +122,4 @@ class VindoDoProjectivyActivity : Activity() {
         layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(8) }
     }
 
-    private fun dp(v: Int) = (v * resources.displayMetrics.density + 0.5f).toInt()
 }

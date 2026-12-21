@@ -4,11 +4,9 @@
     <!-- Ideia 46: Extras dentro das abas -->
     <string name="cfg_extras_secao">Mai multe opțiuni</string>
     <!-- Ideia 43: QR that opens the right page of the web panel -->
-    <string name="qrd_fotos">Fotografii pentru screensaver de pe telefon</string>
-    <string name="qrd_fotos_det">Arată un cod: telefonul deschide panoul direct pe pagina de fotografii</string>
+    <string name="cfg_no_celular_det">Arată un cod: telefonul deschide panoul direct pe acest ecran</string>
     <string name="qrd_mural">Panoul familiei de pe telefon</string>
     <string name="qrd_mural_det">Lista de cumpărături și notițe fixate</string>
-    <string name="qrd_cenas">Scene de pe telefon</string>
     <string name="qrd_cenas_det">Creați și testați scene în panoul web</string>
     <string name="qrd_casa">Home Assistant de pe telefon</string>
     <string name="qrd_casa_det">Adresa și tokenul Home Assistant-ului dvs., în panoul web</string>
@@ -37,9 +35,9 @@
     <string name="cfg2_aba_avancado">Avansat</string>
     <string name="cfg2_aba_avancado_det">Rețea, instrumente, aplicații de fabrică, permisiuni și shell. Rareori necesar.</string>
     <string name="cfg2_sec_visitas">Invitați</string>
-    <string name="cfg2_sec_celular">De pe telefon</string>
+    <string name="cfg_no_celular">Setează pe telefon</string>
     <string name="cfg2_sec_ferramentas">Instrumente</string>
-    <string name="cfg2_sec_ocultos_sistema">Aplicații de sistem ascunse de launcher</string>
+    <string name="cfg2_sec_ocultos_sistema">Aplicații de sistem ascunse de Sofaly</string>
     <string name="cfg2_apps_visita_det">Alegeți ce aplicații dispar cât timp modul invitat e activ</string>
     <string name="cfg2_apps_visita_sub">acestea dispar cât timp modul invitat e activ</string>
     <string name="cfg2_some_visita">ascunsă pentru invitați</string>
@@ -53,7 +51,7 @@
     <string name="oc_aparece">pe ecranul principal</string>
     <string name="oc_aviso_titulo">Aplicație ascunsă</string>
     <string name="oc_aviso">Pentru a o afișa din nou: Setări › Ecran principal › Aplicații ascunse</string>
-    <string name="extras_LER_FOCO">Citește cu voce tare elementul selectat, pe fiecare ecran al launcherului</string>
+    <string name="extras_LER_FOCO">Citește cu voce tare elementul selectat, pe fiecare ecran al Sofaly</string>
     <!-- Ideia 44: sugestões -->
     <string name="sug_desligar_titulo">Să se oprească TV-ul singur?</string>
     <string name="sug_desligar">TV-ul a fost pornit după miezul nopții în %1$d nopți săptămâna aceasta. Să se oprească după 2 ore fără ca cineva să folosească telecomanda? (Avertizează cu 60 de secunde înainte.)</string>
@@ -66,7 +64,7 @@
     <string name="sug_feito">Pentru a schimba mai târziu: Setări › Ecran și alimentare</string>
     <!-- Ideia 47: tamanho do texto -->
     <string name="tt_titulo">Mărimea textului</string>
-    <string name="tt_det">Pe fiecare ecran al launcherului. Filmele, serialele și TV-ul live erau deja mai mari și cresc odată cu el</string>
+    <string name="tt_det">Pe fiecare ecran al Sofaly. Filmele, serialele și TV-ul live erau deja mai mari și cresc odată cu ea</string>
     <string name="tt_normal">Normal</string>
     <string name="tt_grande">Mare</string>
     <string name="tt_maior">Mai mare</string>
@@ -99,14 +97,14 @@
     <string name="vq_texto">Scanați-l cu telefonul pentru a-l păstra sau a-l trimite cuiva cu Sofaly.</string>
     <string name="vq_fechar">Închide</string>
     <string name="pl_titulo">Planuri</string>
-    <string name="pl_texto">Totul e gratuit deocamdată.</string>
+    <string name="pl_texto">Ce e gratuit rămâne gratuit.</string>
     <string name="pl_basico">Basic</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
-    <string name="pl_basico_itens">• Ecran principal, screensaver\n• Alarmă, ecran simplu\n• Player și radiouri\n• 1 listă IPTV\n• 3 teme și propria fotografie</string>
+    <string name="pl_basico_itens">• Ecran principal, economizor de ecran\n• Alarmă, ecran simplu\n• Player și radiouri\n• 1 listă IPTV\n• 3 teme și propria fotografie</string>
     <string name="pl_pro_itens">• Tot ce are Basic\n• Multe liste IPTV, înregistrare\n• Panou web complet\n• Claude, rutine, Home Assistant\n• Toate temele, copie în cloud</string>
     <string name="pl_ultra_itens">• Tot ce are Pro\n• Vreme mai bună (3 modele)\n• Grijă de la distanță\n• Subtitrări automate\n• Până la 3 TV-uri</string>
-    <string name="pl_qr">Scanați cu telefonul pentru a vedea prețurile și a cumpăra.</string>
+    <string name="pl_qr">Scanați cu telefonul pentru a afla mai multe.</string>
     <string name="pl_assinar">Abonează-te</string>
     <string name="pl_assinar_preco">Abonează-te · %1$s</string>
     <string name="pl_seu_plano">Planul dvs.</string>
@@ -116,6 +114,4 @@
     <string name="cfg_sec_tema">Temă și fundal</string>
     <string name="cfg_sec_leitura">Citire</string>
     <string name="cfg_sec_inicio">Ecran de pornire</string>
-    <string name="cl_calibrar">Calibrarea imaginii</string>
-    <string name="cl_calibrar_det">Modele de test: gri, aproape negru și aproape alb, margini, culori și linii</string>
 </resources>

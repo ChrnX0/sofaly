@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.panel.DestinoPainel
 import br.paulo.tvlauncher.resources.R
 import android.app.Activity
 import android.graphics.Typeface
@@ -20,6 +21,7 @@ import android.widget.ScrollView
 import android.widget.TextView
 import br.paulo.tvlauncher.network.Dns
 import br.paulo.tvlauncher.network.DnsSeguro
+import br.paulo.tvlauncher.settings.adguardNaTv
 import java.util.concurrent.Executors
 
 private const val WRAP = ViewGroup.LayoutParams.WRAP_CONTENT
@@ -74,6 +76,10 @@ class DnsActivity : Activity() {
         raiz.addView(Estilo.tituloTela(this, getString(R.string.cfg_dns)))
         txtStatus = Estilo.texto(this, Estilo.Papel.LEGENDA).apply { setPaddingRelative(0, dp(4), 0, dp(Estilo.E2)); maxLines = 2 }
         raiz.addView(txtStatus)
+        // O que a tela faz e quem filtra (Play completa, 08/12/2026): o Sofaly só escolhe o servidor do DNS privado do sistema.
+        raiz.addView(Estilo.texto(this, Estilo.Papel.LEGENDA).apply {
+            text = getString(R.string.dns_sobre); setPaddingRelative(0, 0, 0, dp(Estilo.E2))
+        })
 
         lista = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -117,6 +123,12 @@ class DnsActivity : Activity() {
                 aoSegurar = { pedirRemocao(s, emUso(s.host)) }))
         }
         adicionar(linha(getString(R.string.dns_adicionar), getString(R.string.dns_adicionar_det), false, { dialogoAdicionar() }))
+        // A conta AdGuard do dono: chave, ligar, controle dos pais e desligar, como no painel (21/12/2026, AdGuardOnTv.kt).
+        adicionar(Estilo.linhaOpcao(this, "AdGuard DNS", getString(R.string.adgt_det)).apply {
+            setOnClickListener { adguardNaTv { atualizar(); testar() } }
+        })
+        // Também pelo celular (TV primeiro, celular dentro; Paulo 15/12/2026).
+        adicionar(AjustarNoCelular.linha(this, DestinoPainel.DNS, getString(R.string.cfg_dns)))
 
         lista.post { linhaMarcada?.requestFocus() }
         mostrarStatus("")
@@ -138,6 +150,8 @@ class DnsActivity : Activity() {
         val marca = texto(20f, if (marcada) destaque else textoSuave).apply {
             text = if (marcada) "●" else "○"
             minWidth = dp(44)
+            // A bolinha é só desenho: o leitor de tela falava "bola preta" e três linhas ficavam com o mesmo nome (Sofy, 09/12/2026).
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
         }
         val coluna = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -157,6 +171,8 @@ class DnsActivity : Activity() {
             background = vidro(false)
             addView(marca)
             addView(coluna, LinearLayout.LayoutParams(0, WRAP, 1f))
+            contentDescription = (if (marcada) getString(R.string.dns_em_uso, titulo) else titulo) + ", " + detalhe
+            Estilo.comoBotao(this)
             setOnClickListener { aoClicar() }
             if (aoSegurar != null) setOnLongClickListener { aoSegurar(); true }
             setOnFocusChangeListener { v, temFoco ->
@@ -174,8 +190,7 @@ class DnsActivity : Activity() {
     private fun escolher(modo: Dns.Modo, host: String?) {
         val anterior = Dns.atual(this)   // para a rede de segurança (DnsSeguro): voltar a ele se o novo não resolver
         if (!Dns.aplicar(this, modo, host)) {
-            txtStatus.text = getString(R.string.dns_sem_permissao) +
-                "adb shell pm grant br.paulo.tvlauncher android.permission.WRITE_SECURE_SETTINGS"
+            txtStatus.text = getString(R.string.dns_sem_permissao)   // frase curta, sem comando: ajuste pesado é do painel, a TV só aponta o caminho
             return
         }
         Dns.esquecerQueCaiu(this)   // a pessoa escolheu de novo: o aviso de "voltou para o automático" deixa de valer
@@ -284,7 +299,6 @@ class DnsActivity : Activity() {
 
     // ---------------------------------------------------------------- utilidades
 
-    private fun dp(valor: Int): Int = (valor * resources.displayMetrics.density + 0.5f).toInt()
 
     private fun texto(sp: Float, cor: Int, fonte: Typeface? = null): TextView = TextView(this).apply {
         setTextSize(TypedValue.COMPLEX_UNIT_SP, sp)

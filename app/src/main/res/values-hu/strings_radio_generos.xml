@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rg_news">Hírek</string>
+    <string name="rg_talk">Beszélgetős</string>
+    <string name="rg_classical">Klasszikus</string>
+    <string name="rg_electronic">Elektronikus</string>
+    <string name="rg_80s">80-as évek</string>
+    <string name="rg_sports">Sport</string>
+    <string name="rg_kids">Gyerekeknek</string>
+    <string name="rg_entertainment">Szórakozás</string>
+    <string name="rg_journalism">Újságírás</string>
+    <string name="rg_hits">Slágerek</string>
+</resources>

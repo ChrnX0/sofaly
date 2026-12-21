@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.dpf
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Paint
@@ -196,8 +197,8 @@ class CrossColumn(ctx: Context) : FrameLayout(ctx) {
 
     override fun onDetachedFromWindow() { mola.pararTudo(); super.onDetachedFromWindow() }
 
-    private fun dp(v: Float) = v * resources.displayMetrics.density
-    private fun dpi(v: Int) = (v * resources.displayMetrics.density + 0.5f).toInt()
+    private fun dp(v: Float) = context.dpf(v)
+    private fun dpi(v: Int) = Estilo.dp(context, v)
 }
 
 /**
@@ -296,7 +297,7 @@ class TimeWheel(ctx: Context, private val maximo: Int) : FrameLayout(ctx) {
         }
     }
 
-    private fun dpi(v: Int) = (v * resources.displayMetrics.density + 0.5f).toInt()
+    private fun dpi(v: Int) = Estilo.dp(context, v)
 
     /** Setinha ▲/▼ em laranja (o acento: "isto muda"). Desenhada: a fonte da casa não tem o triângulo em todo idioma. */
     private class Seta(ctx: Context, private val cima: Boolean) : View(ctx) {

@@ -50,7 +50,11 @@ object VodTv {
      */
     fun tirarDoContinuar(app: Context, alvo: VodBusca.NoContinuar?): String? {
         if (alvo == null) return "título não conferido"
-        if (alvo.serie) PlayerArmazem.definirUltimosEpisodios(app, PlayerArmazem.ultimosEpisodios(app) - alvo.chave)
+        if (alvo.serie) {
+            val atuais = PlayerArmazem.ultimosEpisodios(app)
+            atuais[alvo.chave]?.let { PlayerArmazem.lembrarTirada(app, alvo.chave, it) }   // o Trakt só a traz de volta se for além
+            PlayerArmazem.definirUltimosEpisodios(app, atuais - alvo.chave)
+        }
         else {
             PlayerArmazem.definirPosicao(app, alvo.chave, null)
             // O destaque da HOME (último filme aberto) também deixa de mostrar este filme; se for outro, nada muda.

@@ -136,7 +136,7 @@ object Atualizador {
         VigiaAtualizacao.avisarSePendente(app)
         // Build da Play: quem atualiza é a própria loja (a política proíbe app que se atualiza por fora). Ver AtualizacaoPlay.kt.
         if (BuildConfig.PLAY || !Config.ATUALIZACAO_AUTOMATICA || android.os.Build.VERSION.SDK_INT < 28) return
-        if (System.currentTimeMillis() - prefs(app).getLong(ULTIMA, 0) < INTERVALO_MS) return
+        if (ClockAge.of(prefs(app).getLong(ULTIMA, 0)) < INTERVALO_MS) return
         if (telaAcesa(app)) return   // espera a tela apagar: instalar reinicia o launcher
         // Uma noite só (Sofy, ideia 2): na janela de manutenção + backup, a atualização espera (reiniciaria o launcher no meio).
         val agoraCal = java.util.Calendar.getInstance()
@@ -162,7 +162,7 @@ object Atualizador {
         Fundo.rodar {
             var erro = false
             val r = try { verificarAgora(app, instalar, soComTelaApagada) }
-                catch (e: Throwable) { erro = true; txt(R.string.atu_erro, e.javaClass.simpleName, e.message.orEmpty()) }
+                catch (e: Throwable) { erro = true; txt(R.string.atu_erro, ErroClaro.texto(app, e)) }
                 finally { ocupado.set(false) }   // finally: um Error (falta de memória) deixava "ocupado" até reiniciar
             // Erro (Wi-Fi caiu, 5xx, limite da API): a próxima tentativa é em 30 min, não em 6 h. Na TV que só fica
             // apagada de madrugada, 6 h perdiam o dia.
@@ -179,7 +179,7 @@ object Atualizador {
         val json = CanalAtualizacao.escolher(GitHubFiles.text(CanalAtualizacao.url(Config.ATUALIZACAO_REPO, canalTeste(app))))
             ?: return txt(R.string.atu_sem_tag)
         // A tag é "v<versionCode>" (o workflow cria assim).
-        val codigo = CanalAtualizacao.codigo(json.optString("tag_name")) ?: return txt(R.string.atu_sem_tag)
+        val codigo = CanalAtualizacao.codigo(json.optText("tag_name")) ?: return txt(R.string.atu_sem_tag)
         val meu = instalado(app).longVersionCode
         // Troca de pacote (19/11/2026, PackageMigration.kt): no app ANTIGO, um Release com o APK do app novo
         // (sofaly-launcher*.apk) não é atualização, é a mudança para tv.sofaly.launcher. Vem ANTES do "em dia" (na Sala, 20/11/2026, vinha depois e a troca nunca começava pelo MCP): a ponte
@@ -187,7 +187,7 @@ object Atualizador {
         if (migration?.allowed(app, soComTelaApagada) == true) {
             val nomesRelease = HashSet<String>()
             val lista = json.optJSONArray("assets")
-            for (i in 0 until (lista?.length() ?: 0)) nomesRelease += lista!!.getJSONObject(i).optString("name")
+            for (i in 0 until (lista?.length() ?: 0)) nomesRelease += lista!!.getJSONObject(i).optText("name")
             PackageMigrationRules.pickAsset(nomesRelease, android.os.Process.is64Bit())?.let { nome ->
                 return migrar(app, json, codigo, nome, instalar, soComTelaApagada)
             }
@@ -198,7 +198,7 @@ object Atualizador {
         // Instalação que já falhou [MAX_FALHAS] vezes com este código (disco cheio, dex): não baixa 12 MB a cada 6 h para
         // falhar de novo. Um Release maior tenta do zero.
         val falhas = if (prefs(app).getLong(FALHOU_CODIGO, 0L) == codigo) prefs(app).getInt(FALHOU_N, 0) else 0
-        if (falhas >= MAX_FALHAS) return txt(R.string.atu_falhou, falhas, "v$codigo")
+        if (falhas >= MAX_FALHAS) return txt(R.string.atu_falhou_vezes, falhas, "v$codigo")
         // Atualização vigiada: um Release maior que a versão que caiu tira a pausa; uma versão que já caiu nesta TV
         // nunca é instalada de novo (nem baixa: não adianta).
         VigiaAtualizacao.aoVerRelease(app, codigo)
@@ -218,10 +218,9 @@ object Atualizador {
         }
         // Mapa nome do arquivo -> link de download, para escolher o primeiro nome que tiver o APK e o .sha256 juntos.
         val links = links(json)
-        // Partes sob demanda (refatoração G, 27/11/2026): base + só as partes em uso, em vez do APK cheio. Por enquanto
-        // só no canal de teste (a prova na Sala vem antes das outras TVs). Release sem parts.json, índice estranho ou
-        // plano incompleto: segue o APK cheio, como sempre.
-        if (app.packageName != AppIdentity.LEGACY_PACKAGE && PartsInstall.enabled(canalTeste(app))) {
+        // Partes sob demanda (refatoração G, 27/11/2026): base + só as partes em uso, em vez do APK cheio, em todas as TVs
+        // desde 10/12/2026. Release sem parts.json, índice estranho ou plano incompleto: segue o APK cheio, como sempre.
+        if (app.packageName != AppIdentity.LEGACY_PACKAGE && PartsInstall.enabled()) {
             atualizarPorPartes(app, links, codigo, meu, instalar, soComTelaApagada)?.let { return it }
         }
         val nomeApk = nomes.firstOrNull { links[it] != null && links["$it.sha256"] != null }
@@ -285,13 +284,13 @@ object Atualizador {
 
     /** Conferido: instala agora, ou deixa pendente (verificação sem instalar, ou tela acesa na automática). */
     private fun instalarSeDer(app: Context, arquivos: List<File>, codigo: Long, meu: Long, instalar: Boolean, soComTelaApagada: Boolean,
-                              porPartes: Boolean = false): String {
+                              porPartes: Boolean = false, apagarAntesDoCommit: () -> Unit = { arquivos.forEach { it.delete() } }): String {
         if (!instalar) { prefs(app).edit().putLong(PENDENTE, codigo).apply(); return txt(R.string.atu_disponivel, codigo, meu) }
         // A tela foi conferida só ANTES do download; se alguém ligou a TV nesse meio-tempo, não reinicia o launcher na
         // frente da pessoa: fica pendente (Configurações > Instalar agora, ou a próxima volta com a tela apagada).
         if (soComTelaApagada && telaAcesa(app)) { prefs(app).edit().putLong(PENDENTE, codigo).apply(); return txt(R.string.atu_disponivel, codigo, meu) }
         prefs(app).edit().putLong(INSTALANDO, codigo).putBoolean(POR_PARTES, porPartes).apply()
-        instalarApks(app, arquivos)
+        instalarApks(app, arquivos, apagarAntesDoCommit)
         return txt(R.string.atu_instalando, codigo, meu)
     }
 
@@ -328,7 +327,8 @@ object Atualizador {
             }
             conferir(app, arquivos.first(), codigo)?.let { return it }
             Log.i(TAG, "v$codigo por partes: ${plano.joinToString { it.name }}")
-            return instalarSeDer(app, arquivos, codigo, meu, instalar, soComTelaApagada, porPartes = true)
+            return instalarSeDer(app, arquivos, codigo, meu, instalar, soComTelaApagada, porPartes = true,
+                apagarAntesDoCommit = { pasta.deleteRecursively() })
         } catch (e: java.io.IOException) {
             if (UpdateSpace.isNoSpace(e)) return falhouSemEspaco(app, codigo, total, raiz)
             throw e
@@ -340,13 +340,13 @@ object Atualizador {
     /** Release do GitHub -> mapa nome do arquivo -> link de download (o updater e as partes sob demanda leem igual). */
     fun links(release: JSONObject): Map<String, String> {
         val assets = release.optJSONArray("assets") ?: return emptyMap()
-        return (0 until assets.length()).associate { i -> assets.getJSONObject(i).let { it.optString("name") to it.optString("browser_download_url") } }
+        return (0 until assets.length()).associate { i -> assets.getJSONObject(i).let { it.optText("name") to it.optText("browser_download_url") } }
     }
 
     /** Release do GitHub -> mapa nome do arquivo -> tamanho em bytes (0 quando o GitHub não diz). */
     fun tamanhos(release: JSONObject): Map<String, Long> {
         val assets = release.optJSONArray("assets") ?: return emptyMap()
-        return (0 until assets.length()).associate { i -> assets.getJSONObject(i).let { it.optString("name") to it.optLong("size", 0L) } }
+        return (0 until assets.length()).associate { i -> assets.getJSONObject(i).let { it.optText("name") to it.optLong("size", 0L) } }
     }
 
     /** Onde o download vai: a pasta de cache do app no pen drive quando há um (ExternalStore), senão o cache interno. */
@@ -458,7 +458,7 @@ object Atualizador {
     private fun instalarApk(app: Context, arquivo: File) = instalarApks(app, listOf(arquivo))
 
     /** Um APK cheio, ou a base + as partes (uma sessão só: o Android troca tudo junto ou nada). */
-    private fun instalarApks(app: Context, arquivos: List<File>) {
+    private fun instalarApks(app: Context, arquivos: List<File>, apagarAntesDoCommit: () -> Unit = {}) {
         val instalador = app.packageManager.packageInstaller
         // Sessões nossas que sobraram (processo morto no meio da cópia, openSession que lançou): o Android só as expira
         // depois de dias, com os bytes ocupando espaço.
@@ -481,12 +481,20 @@ object Atualizador {
             } catch (e: Exception) {
                 // Erro ao copiar (ex.: disco cheio): o close() do use não desfaz a sessão; sem o abandon() ela ficava
                 // órfã, com os bytes já gravados, até o Android expirar. Uma a cada tentativa que falhasse.
-                try { sessao.abandon() } catch (_: Exception) {}
+                try { sessao.abandon() } catch (_: Exception) {} // limpeza: abandonar uma sessão já fechada não muda nada
                 throw e
             }
             val aviso = Intent(app, Resultado::class.java).setAction(ACAO_RESULTADO)
             val pi = PendingIntent.getBroadcast(app, id, aviso,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE)   // MUTABLE: o sistema preenche o status
+            // Apaga o download ANTES do commit (a sessão já tem os bytes). Sala 10/12/2026: o download estava no pen drive e
+            // o finally o apagava DEPOIS do commit; o installPackageLI matou o processo no meio e ele "recusou morrer" por
+            // 60 s (I/O no pen drive, provável). O Android cancelou o reinício (notificações, MY_PACKAGE_REPLACED) e não
+            // tentou de novo: a TV ficou no launcherx, sem o nosso processo, até alguém abrir a HOME à mão. Depois do
+            // commit, nada de disco: só esperar a troca.
+            runCatching { apagarAntesDoCommit() }
+            // A nossa HOME na frente agora? O AtualizadoReceiver a traz de volta sem esperar a acessibilidade (Home.kt).
+            runCatching { br.paulo.tvlauncher.home.Home.anotarAntesDeInstalar(app, telaAcesa(app)) }
             // Device Owner: o Android instala sem perguntar. Se o processo morrer aqui, é a atualização em si.
             sessao.commit(pi.intentSender)
         }

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvr_simples">Apps da Tela fácil</string>
+    <string name="tvr_simples_sub">Até 6 cartões grandes. Sem escolher nenhum, entram os mais usados.</string>
+    <string name="tvr_cartao">cartão %1$d</string>
+    <string name="tvr_roteador">Celulares vistos pelo roteador UniFi</string>
+    <string name="tvr_ha">Pessoas no Home Assistant</string>
+    <string name="tvr_presenca">Celulares que contam como alguém em casa</string>
+    <string name="tvr_sem_resposta">%1$s não respondeu ou não tem ninguém cadastrado. Confira nas Configurações.</string>
+    <string name="tvr_pc_roteador">Escolher na lista do roteador</string>
+    <string name="tvr_loja">Loja curada</string>
+    <string name="tvr_somar">Somar repositório</string>
+    <string name="tvr_somar_dica">dono/nome ou link do GitHub</string>
+    <string name="tvr_somar_det">Qualquer projeto que publique o app no GitHub Releases. A TV escolhe o arquivo certo para ela.</string>
+    <string name="tvr_mac">MAC do PC (AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip">IP do PC (opcional, para o Jogar no PC)</string>
+    <string name="tvr_mac_invalido">MAC inválido (ex.: AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip_invalido">IP inválido (ex.: 192.168.1.10)</string>
+    <string name="tvr_ips">IPs dos celulares</string>
+    <string name="tvr_acordar">Acordar o computador</string>
+    <string name="tvr_tirar">Tirar</string>
+    <string name="tvr_loja_sobre">Apps abertos, baixados do GitHub oficial de cada projeto. Na 1ª instalação a TV guarda quem assinou; depois só aceita a mesma assinatura.</string>
+</resources>

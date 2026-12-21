@@ -16,6 +16,7 @@
     <string name="filmes_filtro_nao_vistos_curto">غير مُشاهَد</string>
     <string name="filmes_filtro_sem_genero">لا توجد فئة في هذه القائمة تذكر نوعًا</string>
     <string name="filmes_filtro_vazio">لا فيلم يطابق هذه التصفية في هذه الفئة</string>
+    <string name="series_filtro_vazio">لا مسلسل يطابق هذه التصفية في هذه الفئة</string>
     <string name="filmes_sorteio_vazio">لا يوجد فيلم للاختيار هنا</string>
     <string name="filmes_colecao">مجموعة هذا الفيلم</string>
     <string name="filmes_colecao_cat">المجموعة: %1$s</string>

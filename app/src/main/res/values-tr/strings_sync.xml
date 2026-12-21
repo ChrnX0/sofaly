@@ -29,7 +29,7 @@
     <string name="sync_sair">%1$s oturumunu kapat</string>
     <string name="sync_bloqueado">Duraklatıldı: Misafir modu veya çocuk profili açık.</string>
     <string name="sync_outro_perfil">Duraklatıldı: eşitleme başka bir profile ait.</string>
-    <string name="sync_trakt_cheia">Trakt listeniz dolu (ücretsiz hesaplar 100 tutar). Launcher yalnızca TV’de devam eder.</string>
+    <string name="sync_trakt_cheia">Trakt listeniz dolu (ücretsiz hesaplar 100 tutar). Sofaly yalnızca TV’de devam eder.</string>
     <string name="sync_ligado">Açık</string>
     <string name="sync_desligado">Kapalı</string>
     <string name="sync_fonte_trakt">Veriler Trakt’tan (trakt.tv)</string>

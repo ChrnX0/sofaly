@@ -233,4 +233,26 @@ class PhotoBackgroundBakedTest {
         assertTrue("mesma cara: diferença $pior em $onde", pior <= 8)
         for (y in 0 until 270 step 7) for (x in 0 until 480 step 7) assertTrue("pixel opaco", (novo.getPixel(x, y) ushr 24) == 0xFF)
     }
+
+    /**
+     * Pronta na placa de vídeo (04/12/2026): só com aceleração. Num Canvas de software (o teste de telas, e qualquer
+     * desenho sem placa) uma imagem HARDWARE derruba o app; aqui a view não é acelerada, então nem pede a cópia e a pronta
+     * continua de software, desenhando igual nos quadros seguintes.
+     */
+    @Test fun semAceleracaoNaoVaiParaAPlaca() {
+        var pedidos = 0
+        val v = PhotoBackground(RuntimeEnvironment.getApplication(), StripBackground.Choice.THEME) { pedidos++ }
+        val antesDoDesenho = pedidos
+        PhotoBackground::class.java.getDeclaredField("foto").apply { isAccessible = true }.set(v, foto())
+        v.measure(View.MeasureSpec.makeMeasureSpec(480, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(270, View.MeasureSpec.EXACTLY))
+        v.layout(0, 0, 480, 270)
+        assertTrue("o teste desenha sem placa", !v.isHardwareAccelerated)
+        val a = Bitmap.createBitmap(480, 270, Bitmap.Config.ARGB_8888); v.draw(Canvas(a))
+        ShadowLooper.idleMainLooper(100, TimeUnit.MILLISECONDS)
+        val b = Bitmap.createBitmap(480, 270, Bitmap.Config.ARGB_8888); v.draw(Canvas(b))
+        assertTrue("nenhuma cópia pedida ao desenhar", pedidos == antesDoDesenho)
+        val pronta = PhotoBackground::class.java.getDeclaredField("pronta").apply { isAccessible = true }.get(v) as Bitmap
+        assertTrue("a pronta segue de software", pronta.config != Bitmap.Config.HARDWARE)
+        assertTrue("2º quadro igual", a.sameAs(b))
+    }
 }

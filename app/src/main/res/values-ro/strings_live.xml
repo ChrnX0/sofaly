@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="live_tv_title">TV live oficial</string>
+    <string name="live_tv_title">Canale gratuite</string>
     <string name="live_tv_sub">Transmisiuni publicate chiar de posturi</string>
     <string name="live_now">Live acum</string>
     <string name="live_off">Acum nu emite</string>
     <string name="live_checking">Se verifică…</string>
     <string name="live_via_youtube">Live oficial pe YouTube</string>
-    <string name="live_via_direct">Semnal oficial</string>
-    <string name="live_via_youtube_app">Opens in the YouTube app</string>
+    <string name="live_via_youtube_app">Se deschide în aplicația YouTube</string>
     <string name="live_country">Țară</string>
     <string name="live_country_all">Toate țările</string>
     <string name="live_country_intl">Internațional</string>

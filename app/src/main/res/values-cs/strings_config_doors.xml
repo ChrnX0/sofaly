@@ -12,4 +12,6 @@
     <string name="cfg3_porta_4_det">Domácnost, telefon a panel</string>
     <string name="cfg3_porta_5_det">Aktualizace, záloha a nápověda</string>
     <string name="cfg4_fila_portas">Nastavení</string>
+    <string name="cfg5_grupo_dia">Každodenní</string>
+    <string name="cfg5_grupo_sistema">Systém a pokročilé</string>
 </resources>

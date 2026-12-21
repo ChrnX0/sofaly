@@ -2,6 +2,7 @@ package br.paulo.tvlauncher.player
 
 import br.paulo.tvlauncher.JsonEmFluxo
 import br.paulo.tvlauncher.TrailerLink
+import br.paulo.tvlauncher.optText
 import java.net.URLEncoder
 import org.json.JSONArray
 import org.json.JSONObject
@@ -80,6 +81,12 @@ object Vod {
     /** Extensão do arquivo: só letras/números curtos (o valor vem do servidor e entra no endereço). */
     fun extensaoSegura(e: String?): String = e?.trim()?.lowercase()?.takeIf { it.matches(Regex("[a-z0-9]{2,5}")) } ?: "mp4"
 
+    /**
+     * Texto do campo, aparado; "" se faltar ou for null do JSON. Causa do ".null" no endereço: o optString do Android
+     * devolve o TEXTO "null" para `"campo": null`. Aqui o null é tratado na origem (isNull), então um filme que de
+     * fato se chama "null" continua valendo (igual a [Xtream]).
+     */
+
     fun urlFilme(conta: Xtream.Conta, f: Filme): String =
         "${conta.servidor}/movie/${cod(conta.usuario)}/${cod(conta.senha)}/${cod(f.id)}.${extensaoSegura(f.extensao)}"
 
@@ -94,7 +101,7 @@ object Vod {
         // o prefixo de país exige ":", "|" ou "-", e o espaço repetido exige dois espaços seguidos. Mesmo resultado.
         var s = nome
         if (s.indexOf('(') >= 0 || s.indexOf('[') >= 0) s = s.replace(reAno, "")
-        if (s.indexOf(':') >= 0 || s.indexOf('|') >= 0 || s.indexOf('-') >= 0) s = s.replace(rePrefixoPais, "")
+        if (s.indexOf(':') >= 0 || s.indexOf('|') >= 0 || s.indexOf('-') >= 0) s = tiraPrefixoPais(s)
         if (Idioma.espacosSeguidos(s)) s = s.replace(reEspacos, " ")
         return s.trim().ifEmpty { nome.trim() }
     }
@@ -107,15 +114,34 @@ object Vod {
     fun nomeTela(nome: String, ano: Int?): String {
         val limpo = nomeLimpo(nome)
         if (ano == null) return limpo
-        val m = reAnoSolto.find(limpo) ?: return limpo
+        // Nome de provedor traz espaço "duro" (NBSP) ou caractere invisível antes/depois do ano: o \s do Java não casa
+        // com eles e o ano ficava no título ao lado do mesmo ano em "2026 · ★ 7,0" (item 619). Troca por espaço comum.
+        val m = reAnoSolto.find(limpo.replace(reEspacoEstranho, " ").trim()) ?: return limpo
         if (m.groupValues[2].toIntOrNull() != ano) return limpo
         return m.groupValues[1].trimEnd(' ', '-', '–', ':', ',').ifEmpty { limpo }
     }
+    private val reEspacoEstranho = Regex("[\\u00A0\\u2007\\u202F\\u3000\\u200B\\u200C\\u200D\\uFEFF]")
     private val reAnoSolto = Regex("""^(.*\S)\s+((?:19|20)\d{2})$""")
 
     // Compiladas uma vez (13/11/2026): antes eram 2 Regex novas a cada chamada, e nomeLimpo roda para cada card desenhado
     // e para cada filme na ordem por nome.
-    private val rePrefixoPais = Regex("""^\s*[\[(|]?[A-Z]{2,3}[\])|]?\s*[:|\-]\s*""")
+    private val rePrefixoPais = Regex("""^\s*([\[(|]?)([A-Z]{2,3})([\])|]?)\s*([:|\-])\s*""")
+
+    // Siglas de país/idioma que as listas põem sem enfeite ("BR: Filme", "PT - Filme"). Sem enfeite, só estas saem: "CSI: Miami",
+    // "FBI: Most Wanted" e "IT: Chapter Two" são títulos de verdade e perdiam a primeira palavra (10/12/2026). Com enfeite
+    // ("[EN]", "|PT|", "(US)", "XX | ") qualquer sigla sai, como antes. "IT" fica de fora por ser também o filme.
+    private val siglasDePais = setOf(
+        "BR", "PT", "US", "UK", "GB", "EN", "ES", "FR", "DE", "NL", "PL", "RU", "TR", "AR", "LAT", "MX", "CA", "AU", "IN", "SE", "NO",
+        "DK", "FI", "GR", "RO", "HU", "CZ", "BG", "AL", "PRT", "BRA", "USA", "EUA", "ENG", "POR", "SPA", "FRA", "GER", "ITA",
+        // Etiquetas de qualidade/versão que as listas põem no lugar do país ("UHD- Filme", "DUB: Filme").
+        "LEG", "DUB", "SD", "HD", "FHD", "UHD", "VIP",
+    )
+
+    private fun tiraPrefixoPais(s: String): String {
+        val m = rePrefixoPais.find(s) ?: return s
+        val enfeitado = m.groupValues[1].isNotEmpty() || m.groupValues[3].isNotEmpty() || m.groupValues[4] == "|"
+        return if (enfeitado || m.groupValues[2] in siglasDePais) s.substring(m.range.last + 1) else s
+    }
     private val reEspacos = Regex("""\s{2,}""")
 
     /**
@@ -163,16 +189,16 @@ object Vod {
         for (o in itens) {
             if (saida.size >= MAX_FILMES) break
             val id = o.opt("stream_id")?.toString()?.takeIf { it.isNotEmpty() && it != "null" } ?: continue
-            val nome = o.optString("name", "").trim()
+            val nome = o.optText("name").trim()
             if (nome.isEmpty()) continue
-            val capa = o.optString("stream_icon", "").trim()
+            val capa = o.optText("stream_icon").trim()
             saida += Filme(
                 id = id, fonteId = fonteId, nome = nome,
                 grupo = PlayerFiltro.grupoDoServidor(grupos[o.opt("category_id")?.toString()].orEmpty(), o.opt("is_adult")),
                 capa = if (M3u.urlAceita(capa)) capa else "",
                 nota = notaDaLista(numero(o, "rating")),
                 ano = anoDoNome(nome) ?: numero(o, "year")?.toInt()?.takeIf { it in 1900..2100 },
-                extensao = extensaoSegura(o.optString("container_extension")),
+                extensao = extensaoSegura(o.optText("container_extension").trim()),
                 adicionado = numero(o, "added")?.toLong() ?: 0,
                 tmdb = InfoExterna.tmdbDoXtream(o),
             )
@@ -187,7 +213,7 @@ object Vod {
         fun txt(v: String?) = XtreamJson.txt(v)
         val cenas = XtreamJson.cenas(info.backdropPath)
         val fundo = cenas.firstOrNull().orEmpty()
-        val minutos = info.durationSecs?.let { (it / 60).toInt() } ?: duracaoTexto(txt(info.duration))
+        val minutos = minutosDaFicha(info.durationSecs, txt(info.duration))
         return FichaFilme(
             sinopse = (txt(info.plot).ifEmpty { txt(info.description) }).take(1500),
             elenco = txt(info.cast).ifEmpty { txt(info.actors) }.take(300),
@@ -205,7 +231,14 @@ object Vod {
     /** Imagens de cena no máximo (backdrop_path, [XtreamJson.cenas]); a HOME as passa no fundo do card (CapaAtalho). */
     const val MAX_CENAS = 4
 
-    /** "01:52:30", "1:52" (h:mm), "1h 52min" ou "112 min" -> minutos. */
+    /** "01:52:30", "1:52" (h:mm), "1h 52min", "2 horas e 10 min" ou "112 min" -> minutos. */
+    /**
+     * Minutos da ficha: os segundos do painel valem só se derem 1 min ou mais. Painel que manda `duration_secs: 0`
+     * (ou menos de 60) junto com `duration: "00:45:00"` caía em 0 e o texto nunca era lido (ficha sem duração).
+     */
+    fun minutosDaFicha(segundos: Double?, texto: String): Int? =
+        segundos?.let { (it / 60).toInt() }?.takeIf { it > 0 } ?: duracaoTexto(texto)
+
     fun duracaoTexto(t: String): Int? {
         val partes = t.trim().split(':')
         if (partes.size == 3) return partes[0].trim().toIntOrNull()?.let { h -> (partes[1].trim().toIntOrNull() ?: 0) + h * 60 }
@@ -213,7 +246,7 @@ object Vod {
         if (partes.size == 2) return partes[0].trim().toIntOrNull()?.let { a ->
             if (a <= 9) a * 60 + (partes[1].trim().toIntOrNull() ?: 0) else a
         }
-        Regex("""(\d+)\s*h(?:oras?|rs?)?\s*(\d+)?""", RegexOption.IGNORE_CASE).find(t)?.let { m ->
+        Regex("""(\d+)\s*h(?:oras?|rs?)?(?:\s*(?:e|and|,)?\s*(\d+))?""", RegexOption.IGNORE_CASE).find(t)?.let { m ->
             val h = m.groupValues[1].toIntOrNull() ?: return null
             return h * 60 + (m.groupValues[2].toIntOrNull() ?: 0)
         }
@@ -331,7 +364,28 @@ object Vod {
         val t = PlayerFiltro.normalizar(termo)
         if (t.isEmpty()) return emptyList()
         val palavras = t.split(' ')
-        return filmes.filter { f -> val n = PlayerFiltro.normalizar(f.nome); palavras.all { n.contains(it) } }.take(max)
+        val nomes = nomesNormalizados(filmes)
+        val achados = ArrayList<Filme>()
+        for (i in filmes.indices) {
+            if (achados.size >= max) break
+            val n = nomes[i]
+            if (palavras.all { n.contains(it) }) achados += filmes[i]
+        }
+        return achados
+    }
+
+    /**
+     * Os nomes sem acento da lista, calculados UMA vez por lista (catálogo grande, 07/12/2026: a conta nova tem 22 mil
+     * filmes e cada letra digitada normalizava os 22 mil nomes de novo; com acento, a normalização é a parte cara).
+     * Vale enquanto a tela usa a mesma lista; a lista é referência fraca e a troca dela solta os nomes.
+     */
+    private class NomesDeLista(val lista: java.lang.ref.WeakReference<List<Filme>>, val nomes: Array<String>)
+    @Volatile private var nomesDaBusca: NomesDeLista? = null
+    private fun nomesNormalizados(filmes: List<Filme>): Array<String> {
+        nomesDaBusca?.takeIf { it.lista.get() === filmes }?.let { return it.nomes }
+        val nomes = Array(filmes.size) { PlayerFiltro.normalizar(filmes[it].nome) }
+        nomesDaBusca = NomesDeLista(java.lang.ref.WeakReference(filmes), nomes)
+        return nomes
     }
 
     /** Grupos com a contagem, em ordem alfabética do nome exibido ([ColunaRegras.ordenarAZ]). */
@@ -350,14 +404,45 @@ object Vod {
         }
     }.toString()
 
-    fun filmesDeJson(texto: String?, fonteId: String): List<Filme> {
-        val a = runCatching { JSONArray(texto ?: return emptyList()) }.getOrNull() ?: return emptyList()
-        return (0 until a.length()).mapNotNull { i ->
-            val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val id = o.optString("i").ifEmpty { return@mapNotNull null }
-            Filme(id, fonteId, o.optString("n"), o.optString("g"), o.optString("c").takeIf { M3u.urlAceita(it) }.orEmpty(),
-                o.optDouble("r", 0.0).toFloat().takeIf { it > 0f }, o.optInt("a").takeIf { it > 0 },
-                extensaoSegura(o.optString("e")), o.optLong("d"), o.optInt("t").takeIf { it > 0 })
+    /**
+     * Grava o cache aos poucos, um filme por vez (catálogo grande, 07/12/2026): montar o JSONArray inteiro e o texto
+     * dele pesava ~30 MB de memória passageira com 22 mil filmes na TV de 32 bits. O formato é o mesmo de [filmesParaJson].
+     */
+    fun escreverFilmes(filmes: List<Filme>, w: java.io.Writer) {
+        w.write("[")
+        filmes.forEachIndexed { i, f ->
+            if (i > 0) w.write(",")
+            w.write("{\"i\":"); w.write(JSONObject.quote(f.id)); w.write(",\"n\":"); w.write(JSONObject.quote(f.nome))
+            w.write(",\"g\":"); w.write(JSONObject.quote(f.grupo)); w.write(",\"c\":"); w.write(JSONObject.quote(f.capa))
+            w.write(",\"r\":"); w.write((f.nota ?: 0f).toString()); w.write(",\"a\":"); w.write((f.ano ?: 0).toString())
+            w.write(",\"e\":"); w.write(JSONObject.quote(f.extensao)); w.write(",\"d\":"); w.write(f.adicionado.toString())
+            w.write(",\"t\":"); w.write((f.tmdb ?: 0).toString()); w.write("}")
         }
+        w.write("]")
+    }
+
+    private fun filmeDoCache(o: JSONObject, fonteId: String, unico: (String) -> String): Filme? {
+        val id = o.optText("i").ifEmpty { return null }
+        return Filme(id, fonteId, o.optText("n"), unico(o.optText("g")), o.optText("c").takeIf { M3u.urlAceita(it) }.orEmpty(),
+            o.optDouble("r", 0.0).toFloat().takeIf { it > 0f }, o.optInt("a").takeIf { it > 0 },
+            unico(extensaoSegura(o.optText("e"))), o.optLong("d"), o.optInt("t").takeIf { it > 0 })
+    }
+
+    /** O mesmo vale para o texto e para o arquivo; o arquivo é lido sem montar a árvore JSON inteira. */
+    fun filmesDeJson(texto: String?, fonteId: String): List<Filme> = lerCache(java.io.StringReader(texto ?: return emptyList()), fonteId)
+
+    /** Lê o cache do disco aos poucos (catálogo grande: sem o texto de ~4 MB e a árvore de ~60 MB na memória). */
+    fun filmesDeArquivo(arquivo: java.io.File, fonteId: String): List<Filme> =
+        runCatching { arquivo.bufferedReader(Charsets.UTF_8).use { lerCache(it, fonteId) } }.getOrDefault(emptyList())
+
+    private fun lerCache(r: java.io.Reader, fonteId: String): List<Filme> {
+        // Uma só cópia da categoria e da extensão ("mkv") para todos, e não uma por filme (são dezenas contra milhares).
+        val unicos = HashMap<String, String>()
+        val unico = { t: String -> unicos.getOrPut(t) { t } }
+        return runCatching {
+            val saida = ArrayList<Filme>()
+            for (o in JsonEmFluxo.objetos(r)) filmeDoCache(o, fonteId, unico)?.let { saida += it }
+            saida
+        }.getOrDefault(emptyList())   // cache estragado: vazio, como antes (baixa de novo)
     }
 }

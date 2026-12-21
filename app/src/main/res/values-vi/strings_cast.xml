@@ -12,4 +12,7 @@
     <string name="cast_falhou">Không gửi được tới %1$s. TV có đang bật và cùng mạng không?</string>
     <string name="cast_identidade">%1$s đã thay đổi so với lần trước. Để an toàn, chưa gửi gì.</string>
     <string name="cast_nao_da">Không thể truyền kênh này từ đây.</string>
+    <string name="cast_sem_rede">TV này không nằm trong mạng gia đình nên không thể gửi.</string>
+    <string name="cast_nao_tocou">%1$s không phát được nội dung này. Hãy thử lại hoặc chọn nội dung khác.</string>
+    <string name="cast_perdeu">Mất kết nối với %1$s.</string>
 </resources>

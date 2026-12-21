@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso da Acessibilidade na Play: só a pessoa pede captura, leitura e toque (a IA conectada não usa o serviço, PlayPolicy.aiMayUseAccessibility). -->
+<resources>
+    <string name="acc_aviso_texto_play">Sofalyはユーザー補助サービスに次を求めます。リモコンのキーを見て、HOMEでSofalyを開くこと。どのアプリが手前にあるか（名前のみ）を見て、PINロック・就寝時刻・子ども向け制限に使うこと。ホームや戻る、画面ロック。ご自身が依頼したときだけ、スクリーンショット、画面の文字の読み取り、タップと入力。PCなしのペアリングではペアリングコードも読み取ります。キー操作は保存も送信もしません。ユーザー補助の設定でいつでもオフにできます。</string>
+</resources>

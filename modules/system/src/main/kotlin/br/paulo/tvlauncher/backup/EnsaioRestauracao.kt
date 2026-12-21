@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.backup
 
+import br.paulo.tvlauncher.optText
 import java.util.Base64
 import org.json.JSONObject
 
@@ -28,17 +29,19 @@ object EnsaioRestauracao {
      * perfil (player/favoritos@ana.json...) não cabem numa lista fixa; o BackupNoturno passa BackupCompleto.caminhoPermitido.
      */
     fun conferir(claro: String, pacote: String, limite: Int, permitido: (String) -> Boolean): Resultado {
-        if (claro.length > limite) return Resultado(false, "grande demais")
+        if (claro.length > limite || claro.toByteArray(Charsets.UTF_8).size > limite) return Resultado(false, "grande demais")
         val o = runCatching { JSONObject(claro) }.getOrNull() ?: return Resultado(false, "ilegível")
         if (o.optInt("versao") != 3) return Resultado(false, "versão ${o.opt("versao")}")
-        if (o.optString("pacote") != pacote) return Resultado(false, "de outro app")
+        if (o.optText("pacote") != pacote) return Resultado(false, "de outro app")
         val prefs = o.optJSONObject("preferencias") ?: return Resultado(false, "sem preferências")
         if (prefs.length() == 0) return Resultado(false, "sem preferências")
         for (nome in prefs.keys()) if (prefs.optJSONObject(nome) == null) return Resultado(false, "preferência estragada: $nome")
         val arquivos = o.optJSONObject("arquivos") ?: JSONObject()
         for (caminho in arquivos.keys()) {
             if (!permitido(caminho)) return Resultado(false, "arquivo desconhecido: $caminho")
-            val b = runCatching { Base64.getDecoder().decode(arquivos.getString(caminho)) }.getOrNull()
+            val codificado = arquivos.opt(caminho) as? String
+                ?: return Resultado(false, "arquivo estragado: $caminho")
+            val b = runCatching { Base64.getDecoder().decode(codificado) }.getOrNull()
                 ?: return Resultado(false, "arquivo estragado: $caminho")
             if (b.isEmpty()) return Resultado(false, "arquivo vazio: $caminho")
         }

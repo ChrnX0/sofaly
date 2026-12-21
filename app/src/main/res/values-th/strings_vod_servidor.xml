@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vod_vazio_servidor_fora">เซิร์ฟเวอร์ของรายการของคุณไม่ตอบสนอง จึงยังไม่มีอะไรให้แสดง เปลี่ยนที่อยู่ของเซิร์ฟเวอร์หรือลองใหม่ภายหลัง</string>
+</resources>

@@ -21,7 +21,9 @@ import android.view.Gravity
 import android.view.View
 import android.widget.FrameLayout
 import android.widget.LinearLayout
+import android.widget.TextView
 import android.widget.Toast
+import br.paulo.tvlauncher.optText
 
 /**
  * O painel da TV dentro do app (WebView). Só três coisas próprias:
@@ -42,8 +44,11 @@ class PainelActivity : Activity() {
     }
 
     private lateinit var web: WebView
+    private var ponte: Baixar.Ponte? = null
     private lateinit var tv: Pareamento.Tv
     private var tentouFora = false
+    private var certRecusado = false   // o https da TV foi recusado por causa da chave: o aviso diz isso, não "sem TV"
+    private lateinit var semTvTexto: TextView
     // A página aberta agora é o https da TV (certificado fixado)? Só então a ponte de downloads grava. Lida pela ponte,
     // que roda fora da thread da tela.
     @Volatile private var paginaSegura = false
@@ -59,7 +64,6 @@ class PainelActivity : Activity() {
         Visual.atualizar(this)
         window.statusBarColor = Visual.FUNDO
         // Ícones escuros na barra de cima quando o fundo é claro (senão somem).
-        if (Visual.claro) window.decorView.systemUiVisibility = android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
         window.navigationBarColor = Visual.FUNDO
         val ip = intent.getStringExtra(EXTRA_IP)
         // Checklist 403 (03/12/2026): a TV achada na rede (não salva) vem com a chave "ip:|<ip>". Procurar pelo IP aqui
@@ -80,11 +84,14 @@ class PainelActivity : Activity() {
             // Só com a TV pareada pelo QR (certificado fixado): uma "TV" achada pela rede pode ser qualquer aparelho
             // anunciando o nome, e com a ponte gravaria arquivos em Downloads sem a pessoa pedir.
             // E só grava com a página atual em https da TV (caça 01/12): o http da primeira configuração fica sem ponte.
-            if (tv.fp.isNotEmpty()) addJavascriptInterface(Baixar.Ponte(applicationContext) { paginaSegura }, "OneTvBaixar")
+            if (tv.fp.isNotEmpty()) addJavascriptInterface(Baixar.Ponte(applicationContext) { paginaSegura }.also { ponte = it }, "OneTvBaixar")
             setDownloadListener { url, _, disposicao, mime, _ ->
                 val nome = Baixar.nomeSeguro(URLUtil.guessFileName(url, disposicao, mime))
-                if (url.startsWith("blob:")) evaluateJavascript(Baixar.jsDoBlob(url, nome, mime), null)
-                else if (daTv(Uri.parse(url))) Baixar.direto(this@PainelActivity, tv, url, nome, mime)
+                when (Baixar.caminho(url, daTv(Uri.parse(url)), tv.fp.isNotEmpty())) {
+                    Baixar.Caminho.BLOB -> evaluateJavascript(Baixar.jsDoBlob(url, nome, mime), null)
+                    Baixar.Caminho.DIRETO -> Baixar.direto(this@PainelActivity, tv, url, nome, mime) { if (!isDestroyed) web.reload() }
+                    Baixar.Caminho.NENHUM -> Baixar.avisarFalha(this@PainelActivity)
+                }
             }
         }
         CookieManager.getInstance().setAcceptCookie(true)
@@ -94,8 +101,8 @@ class PainelActivity : Activity() {
             orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER; visibility = View.GONE
             setBackgroundColor(Visual.FUNDO)
             val m = Visual.dp(this@PainelActivity, 24); setPadding(m, m, m, m)
-            addView(Visual.texto(this@PainelActivity, getString(R.string.cel_ctrl_sem_tv), 20f).apply { gravity = Gravity.CENTER },
-                LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = m })
+            semTvTexto = Visual.texto(this@PainelActivity, getString(R.string.cel_ctrl_sem_tv), 20f).apply { gravity = Gravity.CENTER }
+            addView(semTvTexto, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = m })
             addView(Visual.botao(this@PainelActivity, getString(R.string.cel_enviar_de_novo)) { tentarDeNovo() }, LinearLayout.LayoutParams(-1, -2))
         }
         setContentView(FrameLayout(this).apply { addView(web, -1, -1); addView(semTv, -1, -1) })
@@ -105,8 +112,8 @@ class PainelActivity : Activity() {
             val r = ApiTv.estado(tv)
             if (r.codigo == 200 && r.json?.optBoolean("logado") == false) ApiTv.reentrar(tv)
             // Caça 27/11: logado, a TV diz o próprio nome ("aparelho"); a lista deixa de mostrar "TV".
-            if (r.codigo == 200) r.json?.optString("aparelho")?.let { Tvs.renomear(applicationContext, tv, it) }
-            if (r.codigo == 200) Visual.guardarLook(applicationContext, r.json?.optString("visual"))   // tema da TV (28/11/2026)
+            if (r.codigo == 200) r.json?.optText("aparelho")?.let { Tvs.renomear(applicationContext, tv, it) }
+            if (r.codigo == 200) Visual.guardarLook(applicationContext, r.json?.optText("visual"))   // tema da TV (28/11/2026)
             runOnUiThread { if (!isDestroyed) web.loadUrl(endereco) }
         } else web.loadUrl(endereco)
     }
@@ -129,6 +136,7 @@ class PainelActivity : Activity() {
     private fun tentarDeNovo() {
         semTv.visibility = View.GONE
         tentouFora = false
+        certRecusado = false
         web.loadUrl(primeiroEndereco())
     }
 
@@ -145,7 +153,12 @@ class PainelActivity : Activity() {
                 putExtra(Intent.EXTRA_ALLOW_MULTIPLE, p.mode == FileChooserParams.MODE_OPEN_MULTIPLE)
             }
             return try { @Suppress("DEPRECATION") startActivityForResult(i, pedidoArquivo); true }
-            catch (_: Exception) { escolha = null; cb.onReceiveValue(null); true }
+            catch (_: Exception) {
+                // Sem gerenciador de arquivos o toque no "enviar" da página não fazia nada; agora o app diz por quê.
+                escolha = null; cb.onReceiveValue(null)
+                Toast.makeText(this@PainelActivity, R.string.cel_sem_seletor, Toast.LENGTH_LONG).show()
+                true
+            }
         }
     }
 
@@ -180,7 +193,11 @@ class PainelActivity : Activity() {
     @Deprecated("Activity simples, sem AndroidX")
     override fun onBackPressed() { if (web.canGoBack()) web.goBack() else @Suppress("DEPRECATION") super.onBackPressed() }
 
-    override fun onDestroy() { if (::web.isInitialized) web.destroy(); super.onDestroy() }
+    override fun onDestroy() {
+        // Caça 10/12/2026: tela fechada com o seletor de arquivos aberto deixava o callback do WebView sem resposta.
+        escolha?.onReceiveValue(null); escolha = null
+        ponte?.abandonar(); if (::web.isInitialized) web.destroy(); super.onDestroy()
+    }
 
     private inner class Cliente : WebViewClient() {
         override fun onReceivedSslError(view: WebView, handler: SslErrorHandler, erro: SslError) {
@@ -189,13 +206,15 @@ class PainelActivity : Activity() {
             val der = try { erro.certificate.x509Certificate?.encoded } catch (_: Exception) { null }
             if (daTv && Pareamento.confere(tv, der)) { handler.proceed(); return }
             handler.cancel()
+            if (daTv) certRecusado = true
             Toast.makeText(this@PainelActivity, R.string.cel_cert_outro, Toast.LENGTH_LONG).show()
         }
 
         // Só endereços da própria TV ficam no app; o resto (ajuda, sites) abre no navegador.
         override fun shouldOverrideUrlLoading(view: WebView, req: WebResourceRequest): Boolean {
             if (daTv(req.url)) return false
-            if (Pareamento.abreFora(req.url.scheme)) try { startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, req.url)) } catch (_: Exception) {}
+            if (Pareamento.abreFora(req.url.scheme)) try { startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, req.url)) }
+                catch (_: Exception) { Toast.makeText(this@PainelActivity, R.string.cel_link_nao_abre, Toast.LENGTH_LONG).show() }
             return true
         }
 
@@ -207,6 +226,13 @@ class PainelActivity : Activity() {
 
         override fun onReceivedError(view: WebView, req: WebResourceRequest, erro: WebResourceError) {
             if (!req.isForMainFrame) return
+            if (certRecusado) {   // chave da TV mudou: tentar o Tailscale não adianta e "sem TV" seria a causa errada
+                view.stopLoading()
+                semTvTexto.text = getString(R.string.cel_cert_outro)
+                semTv.visibility = View.VISIBLE
+                return
+            }
+            semTvTexto.text = getString(R.string.cel_ctrl_sem_tv)
             val fora = Pareamento.enderecoFora(tv)
             if (!tentouFora && fora != null) {
                 tentouFora = true

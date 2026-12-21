@@ -27,6 +27,7 @@ import br.paulo.tvlauncher.privilege.ExtrasDO
 import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.settings.ExtrasAbas
 import br.paulo.tvlauncher.settings.FiltroNoturno
+import br.paulo.tvlauncher.settings.pcNaTv
 import br.paulo.tvlauncher.listen.TocandoAgoraTv
 
 /**
@@ -40,11 +41,12 @@ class ExtrasActivity : Activity() {
     companion object {
         /** Título da linha que recebe o foco ao abrir (vem da busca dos ajustes). */
         const val EXTRA_FOCO = "foco"
-        /** Linhas do Extras que a busca dos ajustes acha (ConfigSystemTab as põe no índice; #38 do teste 100%). */
+        /** Linhas do Extras que a busca dos ajustes acha (ConfigAdvancedTab as põe no índice; #38 do teste 100%). */
         val LINHAS_DA_BUSCA = listOf(R.string.pb_filtro, R.string.dormir_titulo, R.string.dormir_teto, R.string.noite_teto_casa, R.string.tela_titulo, R.string.kids_break_title,
             R.string.extras_caches, R.string.extras_consumo, R.string.extras_tocando, R.string.tec_titulo, R.string.extras_teclas,
             R.string.extras_calibracao, R.string.casa_titulo, R.string.extras_acordar_pc, R.string.extras_diario_ver,
-            R.string.extras_diario_apagar)
+            R.string.extras_diario_apagar, R.string.ver_conferir, R.string.cfg_licencas, R.string.elv_placar_titulo,
+            R.string.cfg_diag, R.string.rel_titulo, R.string.rec_titulo, R.string.brand_about)
     }
     private lateinit var coluna: LinearLayout
     private lateinit var tela: ColumnsScreen
@@ -130,6 +132,12 @@ class ExtrasActivity : Activity() {
             else KidsBreakTv.pular(this) { atualizarTextos() }
         }
         secao(R.string.cfg2_sec_ferramentas)
+        // Vindas do 1º nível de Sistema (11/12/2026, vieses fase 2, proposta Forte), no alto da seção: são as que alguém
+        // procura quando algo dá errado (diagnóstico, relato) ou quer saber da TV (receitas, sobre).
+        linha({ getString(R.string.cfg_diag) }) { startActivity(Intent(this, DiagnosticoActivity::class.java)) }
+        linha({ getString(R.string.rel_titulo) }) { startActivity(Intent(this, RelatarProblemaActivity::class.java)) }
+        linha({ getString(R.string.rec_titulo) }) { startActivity(Intent(this, ReceitasActivity::class.java)) }
+        linha({ getString(R.string.brand_about) }) { startActivity(Intent(this, AboutActivity::class.java)) }
         linha({ getString(R.string.extras_caches) }, { getString(R.string.extras_livre, Caches.livreTexto()) }) {
             emSegundoPlano { Caches.limpar(it).textoTv(it) }
         }
@@ -140,7 +148,7 @@ class ExtrasActivity : Activity() {
         linha({ getString(R.string.extras_calibracao) }) { startActivity(Intent(this, CalibracaoActivity::class.java)) }
         linha({ getString(R.string.casa_titulo) }) { startActivity(Intent(this, CasaActivity::class.java)) }
         linha({ getString(R.string.extras_acordar_pc) }, { AcordarPc.macGuardado(this).ifEmpty { null } }) {
-            acordarPc()
+            pcNaTv { atualizarTextos() }   // guardar o MAC, o IP e acordar, sem o painel (21/12/2026)
         }
         // Sem dono o diário nunca enche (DiarioDns.ajustar só roda com ele): a linha diz o porquê (caça 03/12/2026).
         linha({ getString(R.string.extras_diario_ver) }, { if (!TvOwner.isOwner(this)) getString(R.string.cl_vpn_precisa_dono) else DiarioDns.erro(this).ifEmpty { null } }) {
@@ -149,6 +157,16 @@ class ExtrasActivity : Activity() {
         linha({ getString(R.string.extras_diario_apagar) }) {
             Fundo.rodar { DiarioDns.apagarTudo(applicationContext) }
             aviso(getString(R.string.extras_diario_apagado))
+        }
+        // Vindas do 1º nível de Sistema (11/12/2026, vieses fase 2): quem procura acha aqui; Licenças também em "Sobre".
+        if (ConferirTvActivity.ids(this).isNotEmpty()) linha({ getString(R.string.ver_conferir) }, {
+            val ids = ConferirTvActivity.ids(this)
+            getString(R.string.ver_conferir_det, br.paulo.tvlauncher.settings.RoteiroConferencia.conferidos(ConferirTvActivity.estado(this), ids), ids.size)
+        }) { startActivity(Intent(this, ConferirTvActivity::class.java)) }
+        linha({ getString(R.string.cfg_licencas) }) { startActivity(Intent(this, LicencasActivity::class.java)) }
+        // Placar de promessas (elevação 2.1) também saiu do 1º nível de Sistema (11/12/2026, vieses fase 2).
+        linha({ getString(R.string.elv_placar_titulo) }, { getString(R.string.elv_placar_det) }) {
+            startActivity(TvScreens.intent(this, TvScreens.SCOREBOARD))
         }
         // OK confere de novo e diz o resultado (25/11/2026, TodoBotaoFazAlgoTest: a linha focava e o OK não fazia nada).
         // Sem dono não dá para saber se há atualização nem segurá-la para a madrugada: "nenhuma pendente" enganava
@@ -362,17 +380,6 @@ class ExtrasActivity : Activity() {
     }
 
 
-
-    private fun acordarPc() {
-        if (AcordarPc.macGuardado(this).isEmpty()) {
-            aviso(getString(R.string.extras_acordar_sem_mac)); return
-        }
-        val app = applicationContext
-        Fundo.rodar {
-            val ok = AcordarPc.acordar(app)
-            runOnUiThread { aviso(getString(if (ok) R.string.extras_acordar_ok else R.string.extras_acordar_falhou)) }
-        }
-    }
 
     private fun verDiario() {
         val app = applicationContext

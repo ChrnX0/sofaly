@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.ClockAge
+
 /**
  * Volume de verdade nas LG NetCast 4.0 (2013, ex.: 42LN5700), ideia 49 de 13/11/2026. Regras puras, testadas em
  * LgNetcastTest; quem fala com a TV é o [VolumeLg].
@@ -79,6 +81,21 @@ object LgNetcast {
     /** Porcentagem do máximo da TV para nível (o teto da hora de dormir é em %). */
     fun nivelDaPorcentagem(pct: Int, maximo: Int = 100): Int = maximo * pct.coerceIn(0, 100) / 100
 
+    /** De quanto em quanto tempo a vigia do teto da noite (HoraDormirTv) acorda. */
+    const val VIGIA_TETO_MS = 30_000L
+    /** Com a tela apagada e a LG muda (desligada), ela só é procurada nesta distância (energia e rede, 04/12/2026). */
+    const val VIGIA_TETO_LONGE_MS = 5 * 60_000L
+
+    /**
+     * A vigia do teto pergunta o volume à LG agora? Com a tela acesa, ou com a LG respondendo (ligada noutra entrada, um
+     * videogame à noite), sim, a cada [VIGIA_TETO_MS]. Com a tela apagada e a LG sem resposta (desligada), o pedido só
+     * esgotava o tempo: eram ~120 tentativas por hora a noite toda, cada uma com 2 s de espera e uma busca pela rede a cada
+     * 10 min. Aí só a cada [VIGIA_TETO_LONGE_MS]; a tela acender volta ao passo curto no tique seguinte.
+     * [desdeUltimaMs] = tempo desde a última pergunta (Long.MAX_VALUE = nunca perguntou).
+     */
+    fun perguntarTetoAgora(telaAcesa: Boolean, lgRespondeu: Boolean, desdeUltimaMs: Long): Boolean =
+        telaAcesa || lgRespondeu || desdeUltimaMs >= VIGIA_TETO_LONGE_MS
+
     /**
      * Teto do despertador na LG (14/11/2026): no primeiro teste o alarme levou a LG de 8 a 66 e acordou a casa. O
      * despertador nunca sobe a LG acima disto, seja qual for o "volume mínimo" escolhido.
@@ -126,7 +143,7 @@ object LgNetcast {
     fun inicioRampaApp(inicioMs: Long, lgProntaMs: Long?, agoraMs: Long): Long = when {
         lgProntaMs == null -> inicioMs
         lgProntaMs > 0 -> maxOf(inicioMs, lgProntaMs)
-        agoraMs - inicioMs >= ESPERA_LG_APP_MS -> inicioMs + ESPERA_LG_APP_MS
+        ClockAge.elapsed(inicioMs, agoraMs) >= ESPERA_LG_APP_MS -> inicioMs + ESPERA_LG_APP_MS
         else -> agoraMs   // ainda esperando: x = 0, som no mínimo
     }
     const val ESPERA_LG_APP_MS = 130_000L   // um pouco mais que a espera da LG em VolumeLg.subirAlarme (120 s)
@@ -191,7 +208,7 @@ object LgNetcast {
      * Não se nós mesmos a desligamos há menos de [JA_DESLIGOU_MS] (timer/sem uso já fizeram, e uma 2ª tecla de energia
      * numa LG ainda desligando não deve ir). [ultimaMs] = 0 nunca desligou.
      */
-    fun desligarAoApagar(agoraMs: Long, ultimaMs: Long): Boolean = ultimaMs <= 0 || agoraMs - ultimaMs >= JA_DESLIGOU_MS
+    fun desligarAoApagar(agoraMs: Long, ultimaMs: Long): Boolean = ultimaMs <= 0 || ClockAge.elapsed(ultimaMs, agoraMs) >= JA_DESLIGOU_MS
     const val JA_DESLIGOU_MS = 60_000L
 
     /**

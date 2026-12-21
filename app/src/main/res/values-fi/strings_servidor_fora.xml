@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_fora_dns">Palvelimen “%1$s” osoitetta ei löydy internetistä (ei vastausta %2$s alkaen). Pyydä palveluntarjoajalta uusi osoite.</string>
+    <string name="iptv_fora_sem_resposta">Palvelin “%1$s” ei ole vastannut %2$s alkaen. Pyydä palveluntarjoajalta uusi osoite.</string>
+    <string name="iptv_fora_reservas_nenhum">Vinkki: lisää tilille varapalvelimia, niin televisio vaihtaa itse.</string>
+    <string name="iptv_fora_reservas_sim">Varapalvelimetkaan eivät vastaa.</string>
+</resources>

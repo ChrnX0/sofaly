@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso antes da tela do Android "acesso a todos os arquivos" (só na Play): ArquivosAvisoActivity. -->
+<resources>
+    <string name="arq_aviso_titulo">Дозволити Sofaly керувати всіма файлами?</string>
+    <string name="arq_aviso_texto">Файловому менеджеру, резервним копіям і USB-накопичувачу Sofaly потрібен доступ до всіх файлів на цьому телевізорі та на ваших USB-накопичувачах. Sofaly використовує його лише на ваше прохання: показати, відкрити, скопіювати, перемістити або видалити вибрані вами файли, зберегти й відновити ваші резервні копії (також на USB) і прочитати ваші власні відео та файли ігор зі сховища. Вимкнути доступ можна будь-коли в особливому доступі Android.</string>
+    <string name="arq_aviso_onde">На наступному екрані ввімкніть перемикач Sofaly.</string>
+</resources>

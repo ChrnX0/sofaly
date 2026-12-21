@@ -29,7 +29,7 @@
     <string name="sync_sair">Wyloguj z %1$s</string>
     <string name="sync_bloqueado">Wstrzymano: włączony tryb gościa lub profil dziecka.</string>
     <string name="sync_outro_perfil">Wstrzymano: synchronizacja należy do innego profilu.</string>
-    <string name="sync_trakt_cheia">Twoja lista Trakt jest pełna (darmowe konta mieszczą 100). Launcher kontynuuje tylko na telewizorze.</string>
+    <string name="sync_trakt_cheia">Twoja lista Trakt jest pełna (darmowe konta mieszczą 100). Sofaly kontynuuje tylko na telewizorze.</string>
     <string name="sync_ligado">Wł.</string>
     <string name="sync_desligado">Wył.</string>
     <string name="sync_fonte_trakt">Dane z Trakt (trakt.tv)</string>

@@ -3,6 +3,7 @@ package br.paulo.onetv.celular
 import android.content.Context
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.relay.RelayCrypto
 import br.paulo.tvlauncher.relay.RelayEnvelope
 import br.paulo.tvlauncher.relay.RelayHouses
@@ -97,8 +98,8 @@ object RelayCelular {
 
     /** Guarda a resposta da TV ({id, x}). false = resposta ruim. */
     fun guardar(ctx: Context, tv: Pareamento.Tv, resposta: JSONObject?): Boolean {
-        val id = resposta?.optString("id") ?: return false
-        val x = runCatching { RelayCrypto.deB64url(resposta.optString("x")) }.getOrNull() ?: return false
+        val id = resposta?.optText("id") ?: return false
+        val x = runCatching { RelayCrypto.deB64url(resposta.optText("x")) }.getOrNull() ?: return false
         if (!RelayCrypto.ID_RE.matches(id) || x.size != 32) return false
         ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
             .putString("tv:" + Pareamento.chave(tv), JSONObject().put("id", id).put("x", RelayCrypto.b64url(x)).toString()).apply()
@@ -118,7 +119,7 @@ object RelayCelular {
             val c = URL(server + caminho).openConnection() as HttpURLConnection
             try {
                 c.requestMethod = "POST"; c.connectTimeout = 8_000; c.readTimeout = 10_000; c.instanceFollowRedirects = false
-                for ((k, v) in RelayCrypto.cabecalhos(e.ed, "POST", caminho, System.currentTimeMillis() / 1000, env)) c.setRequestProperty(k, v)
+                for ((k, v) in RelayCrypto.cabecalhos(e.ed, "POST", caminho, System.currentTimeMillis() / 1000, env, nonce = RelayCrypto.novoNonce())) c.setRequestProperty(k, v)
                 c.setRequestProperty("Content-Type", "application/octet-stream")
                 c.doOutput = true; c.setFixedLengthStreamingMode(env.size)
                 c.outputStream.use { it.write(env) }
@@ -129,8 +130,8 @@ object RelayCelular {
 
     /** O caminho do painel vira mensagem do relay? Só tecla e texto (a mesma lista fechada da TV). Puro. */
     fun mensagem(caminho: String, corpo: JSONObject?, agora: Long): RelayEnvelope.Mensagem? = when (caminho) {
-        "/api/tela/tecla" -> corpo?.optString("tecla")?.takeIf { it.isNotEmpty() }?.let { RelayPairing.tecla(it, agora) }
-        "/api/tela/texto" -> corpo?.optString("texto")?.takeIf { it.isNotEmpty() }?.let { RelayPairing.texto(it, agora) }
+        "/api/tela/tecla" -> corpo?.optText("tecla")?.takeIf { it.isNotEmpty() }?.let { RelayPairing.tecla(it, agora) }
+        "/api/tela/texto" -> corpo?.optText("texto")?.takeIf { it.isNotEmpty() }?.let { RelayPairing.texto(it, agora) }
         else -> null
     }
 

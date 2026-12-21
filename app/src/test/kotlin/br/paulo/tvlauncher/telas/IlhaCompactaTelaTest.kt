@@ -80,18 +80,20 @@ class IlhaCompactaTelaTest {
     }
 
     @Test fun mudancasNaIlhaPedemMedidaNova() {
-        val l = CodeSource.file("HomeIsland.kt").readLines()
+        // A gaveta saiu para HomeIslandDrawer.kt, a atualização para HomeIslandUpdate.kt e as asas para HomeIslandWings.kt
+        // (refatoração G, 08/12/2026): as partes da Ilha são lidas juntas.
+        val l = listOf("HomeIsland.kt", "HomeIslandDrawer.kt", "HomeIslandDrawerChips.kt", "HomeIslandUpdate.kt", "HomeIslandWings.kt", "HomeIslandSignals.kt", "HomeIslandWingParts.kt", "HomeIslandGrow.kt").flatMap { CodeSource.file(it).readLines() }
         fun corpo(inicio: String): List<String> {
             val i = l.indexOfFirst { inicio in it }
             assertTrue("sumiu: $inicio", i >= 0)
             return l.subList(i, (i + 1 until l.size).firstOrNull { l[it].startsWith("}") } ?: l.size)
         }
         assertTrue("o grupo do evento muda e não pede medida", corpo("fun MainActivity.mostrarGrupoDoEvento()").any { "refazerIlhaDepois(" in it })
-        assertTrue("o foco da faixa muda a ilha e não pede medida", corpo("private fun MainActivity.montarAsas(").any { "refazerIlhaDepois(" in it })
+        assertTrue("o foco da faixa muda a ilha e não pede medida", corpo("internal fun MainActivity.montarAsas(").any { "refazerIlhaDepois(" in it })
         // Ilha selecionável (Paulo, 01/12/2026): os itens vivos moram na gaveta da ilha, não na asa, e o balão saiu.
-        assertTrue("os itens vivos não saem da asa", corpo("private fun MainActivity.montarAsas(").any { "montarGaveta(" in it })
-        val gaveta = corpo("private fun MainActivity.montarGaveta(")
-        assertTrue("tocando agora e avisos não vão para a gaveta", gaveta.any { "capsulaTocando" in it && "avisos" in it })
+        assertTrue("os itens vivos não saem da asa", corpo("internal fun MainActivity.montarAsas(").any { "montarGaveta(" in it })
+        val gaveta = corpo("internal fun MainActivity.montarGaveta(")
+        assertTrue("tocando agora e avisos não vão para a gaveta", gaveta.any { "tocando.capsula" in it && "avisos" in it })
         assertTrue("fechada, a gaveta deixa os chips pegarem foco", gaveta.any { "FOCUS_BLOCK_DESCENDANTS" in it })
         assertTrue("a gaveta não fica no centro", gaveta.any { "CENTER_HORIZONTAL" in it && "FrameLayout.LayoutParams" in it })
         assertTrue("a ilha pega foco sem item vivo", corpo("internal fun MainActivity.atualizarFocoDaIlha(").any { "tem && " in it })
@@ -101,11 +103,11 @@ class IlhaCompactaTelaTest {
         val i = abrir.indexOfFirst { "requestFocus()" in it }; val j = abrir.indexOfFirst { "isFocusable = false" in it }
         assertTrue("a pílula perde o focável antes de o chip ter o foco (a gaveta pisca e fecha)", i in 0 until j)
         assertTrue("reabrir no fade de fechar não conta como fechada", abrir.any { "gavetaFechada(g)" in it })
-        assertTrue("o foco num chip não conta como topo no onPause", CodeSource.file("MainActivity.kt").readText().contains("|| naGaveta(f)"))
+        assertTrue("o foco num chip não conta como topo no onPause", CodeSource.file("HomeResumePause.kt").readText().contains("|| naGaveta(f)"))
         assertTrue("o balão do foco voltou", l.none { "detalheNoBalao" in it || "balaoSegueOFoco" in it })
         // A montagem da cruz (com o ▲) mudou para HomeCrossBuild.kt na frente A da refatoração G (03/12/2026).
         assertTrue("▲ da cruz não abre a gaveta antes de focar o chip", "focarBotaoDaIlha(b)" in CodeSource.file("HomeCrossBuild.kt").readText())
-        assertTrue("o clima não foi para a asa da direita", corpo("private fun MainActivity.montarAsas(").let { c -> c.any { "txtTemp.parent" in it } && c.any { "direita.addView(bloco" in it } })
+        assertTrue("o clima não foi para a asa da direita", corpo("internal fun MainActivity.montarAsas(").let { c -> c.any { "txtTemp.parent" in it } && c.any { "direita.addView(bloco" in it } })
         assertTrue("o foco na gaveta não recolhe os outros chips", gaveta.any { "recolherChips(gaveta" in it })
         assertTrue("fechar a gaveta não devolve os chips ao que eram", corpo("internal fun MainActivity.fecharGaveta(").any { "restaurarChips(" in it })
         assertTrue("sumiu a dica de teclas na gaveta", l.none { "para ver os outros" in it })

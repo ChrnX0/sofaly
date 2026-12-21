@@ -26,4 +26,9 @@ dependencies {
     implementation(project(":app"))
     implementation(project(":core"))   // a interface SubtitleEngine (o app a usa como implementation, não passa adiante)
     implementation("com.google.mlkit:translate:17.0.3")
+    // Mesma força do app/build.gradle.kts (okhttp 3.0.0 e okio 1.6.0 vindos do ML Kit têm aviso); OkHttpPatchGateTest confere.
+    constraints {
+        implementation("com.squareup.okhttp3:okhttp:4.12.0") { because("GHSA-3cqm-mf7h-prrj, GHSA-4hc2-jh7r-wrc3") }
+        implementation("com.squareup.okio:okio:3.9.1") { because("GHSA-w33c-445m-f8w7") }
+    }
 }

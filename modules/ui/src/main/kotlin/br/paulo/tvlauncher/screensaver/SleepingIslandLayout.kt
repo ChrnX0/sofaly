@@ -38,7 +38,7 @@ class SleepingIslandLayout(
     private val movimento: Boolean,
 ) {
     private val d = ctx.resources.displayMetrics.density
-    private fun dp(v: Int) = (v * d + 0.5f).toInt()
+    private fun dp(v: Int) = Estilo.dp(ctx, v)
     private val suave = Estilo.TEXTO_2
     private val azulChuva = 0xD98EC5FF.toInt()
 

@@ -38,6 +38,10 @@ class OciosoDepoisDeTest {
         InstrumentationRegistry.getInstrumentation().setInTouchMode(false)
         SplashOverlay.setEnabled(app, false)
         System.setProperty("https.proxyHost", "127.0.0.1"); System.setProperty("https.proxyPort", "9")
+        // A hora da última tecla é global (TvIdle) e sobrevive entre testes, mas o relógio do Robolectric volta ao começo
+        // a cada teste: um teste anterior que apertou tecla mais tarde no relógio dele deixava a HOME "com tecla no
+        // futuro", e ela nunca descansava (CI do #1468, 07/12/2026). Este teste começa sem tecla nenhuma, como a TV parada.
+        br.paulo.tvlauncher.TvIdle.lastKeyAt = android.os.SystemClock.elapsedRealtime()
         val a = Robolectric.buildActivity(MainActivity::class.java).setup().get()
         repeat(6) { Thread.sleep(100); ShadowLooper.idleMainLooper(200, TimeUnit.MILLISECONDS) }
         a.cruz?.requestFocus()

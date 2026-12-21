@@ -12,4 +12,46 @@
     <string name="ver_nao">Nu</string>
     <string name="ver_respondido_sim">a răspuns „da”</string>
     <string name="ver_respondido_nao">a răspuns „nu”</string>
+    <string-array name="novidades">
+        <item>Aplicația de telefon: cere acces la cameră înainte să deschidă cititorul QR; dacă refuzi, oferă Încearcă din nou sau setările telefonului în limba aparatului</item>
+        <item>Ajută alte case: „Vezi ce pleacă azi” arată fiecare adresă a serverului clar, fără bare oblice inverse</item>
+        <item>Panou: oprirea microfonului sau a camerei telefonului șterge și notificarea „Microfon pornit” sau „Live pe TV”</item>
+        <item>Calitatea aerului: „Periculos” apare cu roșu de alertă</item>
+        <item>Canal de test: actualizările vin pe părți ca televizorul să descarce mai puțin, iar ecranul principal eliberează memoria grafică cât timp o altă aplicație este deschisă sau ecranul este stins</item>
+        <item>AdGuard DNS: în panou (Router), lipește cheia AdGuard și televizorul primește propriul server „Sofaly · numele TV”, DNS privat și control parental (ora de culcare, servicii blocate, YouTube și căutare sigure); ultimele 24 de ore apar în panou și în Diagnostic</item>
+        <item>Automatizări: fiecare eveniment își arată valoarea sub nume, iar filele de setări se estompează la margine</item>
+        <item>Aplicația de telefon: un televizor offline afișează un mesaj clar în aplicație în locul paginii de eroare a browserului</item>
+        <item>Asistent: când o acțiune este blocată, indică Sistem › Avansat › Confirmări</item>
+        <item>Filme: fișa filmului are acum „Elimină din Continuă vizionarea”, iar asistentul poate elimina un titlu și după nume; filmul eliminat iese și din evidențierea ecranului principal</item>
+        <item>Setările se deschid direct pe fila cerută; filele, Acasă și Jocuri nu mai taie textul</item>
+        <item>Numele nu se mai rup în mijlocul cuvântului; personajul și detaliile din Distribuție apar complet</item>
+        <item>Ecranul principal: rândul care urcă nu mai pare să alunece sub rezumat</item>
+        <item>Jocuri și Ascultă folosesc același grafit ca celelalte ecrane</item>
+        <item>Filtru de noapte: cât televizorul este stins, stratul chihlimbariu dispare și eliberează memorie; revine imediat ce se aprinde ecranul</item>
+        <item>Teme: alege aspectul întregului sistem în Reglaj fin › Temă. Noul Sticlă colorată este implicit (casete de sticlă, fiecare pictogramă cu propria culoare); există și Confortabil, Dale și Sticlă. Se aplică la TV, Setări, panoul web și telefon</item>
+        <item>Setări: filele își arată numele întreg fără să rupă cuvântul; fără spațiu, ascund pictograma</item>
+        <item>AdGuard DNS: controlul parental se aplică toată ziua; ora de culcare rămâne pe televizor</item>
+    </string-array>
+    <string-array name="roteiro_titulos">
+        <item>Camera telefonului</item>
+        <item>Adrese</item>
+        <item>Microfonul panoului</item>
+        <item>Subtitrări și setări</item>
+        <item>AdGuard DNS</item>
+        <item>Elimină din Continuă</item>
+        <item>Filtru de noapte</item>
+        <item>Temă</item>
+        <item>Filele Sistemului</item>
+    </string-array>
+    <string-array name="roteiro_perguntas">
+        <item>În aplicația de telefon atinge Citește codul QR al TV și răspunde Nu permite la întrebarea camerei: oferă aplicația Încearcă din nou în limba telefonului?</item>
+        <item>Deschide Ajută alte case › Vezi ce pleacă azi: adresele apar ca https://api.sofaly.tv/v1/… fără bare oblice inverse?</item>
+        <item>În panoul de pe telefon pornește și apoi oprește microfonul: dispare notificarea „Microfon pornit”?</item>
+        <item>Cu un film deschis, pornește subtitrarea, schimbă întârzierea subtitrării și o setare a playerului din Setări; redeschide filmul: au rămas ambele?</item>
+        <item>În panou deschide Router › AdGuard DNS, lipește cheia și atinge Conectează TV la AdGuard: Setări › Rețea › DNS privat arată „AdGuard (personal)” și Diagnosticul arată linia AdGuard?</item>
+        <item>În Filme › Continuă vizionarea deschide fișa unui film și atinge Elimină din Continuă vizionarea: iese din rândul Continuă și din evidențierea Filme de pe ecranul principal?</item>
+        <item>Seara cu filtrul de noapte pornit, stinge și reaprinde televizorul: revine imediat nuanța chihlimbarie?</item>
+        <item>Ecranul principal și Setările sunt în Sticlă colorată (casete de sticlă, fiecare pictogramă cu altă culoare)? Schimbarea temei în Reglaj fin › Temă schimbă totul imediat?</item>
+        <item>În Setări › Sistem, filele Sistem, Ajutor și Avansat își arată numele întreg fără să rupă cuvântul?</item>
+    </string-array>
 </resources>

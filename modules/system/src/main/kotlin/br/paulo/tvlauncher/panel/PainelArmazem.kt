@@ -1,10 +1,12 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.StoredFile
 import android.content.Context
 import android.util.Base64
 import br.paulo.tvlauncher.family.Diario
 import br.paulo.tvlauncher.family.DiarioRegras
 import br.paulo.tvlauncher.mcp.ChaveAcesso
+import br.paulo.tvlauncher.optText
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -130,6 +132,7 @@ object PainelArmazem {
         val novo = JSONArray()
         novo.put(JSONObject().put("quando", System.currentTimeMillis()).put("ip", ip).put("acao", acao).put("resultado", resultado))
         for (i in 0 until minOf(atual.length(), MAX_LOG - 1)) novo.put(atual.get(i))
+        StoredFile.keepUnreadable(p, "itens")
         p.edit().putString("itens", novo.toString()).apply()
         runCatching { Diario.anotar(ctx, ip, acao, resultado) }   // ideias 58 e 59: diário mais longo + webhook
     }
@@ -148,8 +151,8 @@ object PainelArmazem {
         val formato = SimpleDateFormat(android.text.format.DateFormat.getBestDateTimePattern(Locale.getDefault(), "ddMMjm"), Locale.getDefault())
         return (0 until minOf(n, itens.length())).map {
             val o = itens.getJSONObject(it)
-            val origem = when (DiarioRegras.origem(o.optString("ip"))) { "claude" -> "Claude"; "tv" -> "TV"; else -> o.optString("ip") }
-            "${formato.format(Date(o.optLong("quando")))} $origem · ${o.optString("acao")} · ${o.optString("resultado")}"
+            val origem = when (DiarioRegras.origem(o.optText("ip"))) { "claude" -> "Claude"; "tv" -> "TV"; else -> o.optText("ip") }
+            "${formato.format(Date(o.optLong("quando")))} $origem · ${o.optText("acao")} · ${o.optText("resultado")}"
         }
     }
 }

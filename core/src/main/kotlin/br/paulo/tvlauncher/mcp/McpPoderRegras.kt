@@ -13,6 +13,15 @@ object McpPoderRegras {
     // túnel); com "até 1 MB" aqui, o que passava de ~64 KB voltava 413 cru em vez de erro da ferramenta (caça 02/12/2026).
     const val MAX_ESCREVER_BYTES = 48 * 1024
 
+    /**
+     * atualizar_launcher com instalar=true reinicia o Sofaly, e a instalação corta o vídeo de quem está vendo (Sala, 10/12/2026:
+     * a v495212 e a v495248 entraram pelo MCP com o YouTube tocando). O automático já espera a tela apagar e o juiz de conflitos;
+     * o MCP agora também pergunta ao juiz. [forcar] = quem pediu conferiu que ninguém está vendo. Null = pode instalar.
+     */
+    fun recusaAtualizarEmUso(forcar: Boolean, juizDeixa: Boolean, motivo: String): String? =
+        if (forcar || juizDeixa) null
+        else "não instalei: a TV está em uso ($motivo). Tente de novo quando ninguém estiver assistindo, ou passe forcar=true se tiver certeza."
+
     /** URL do APK: só HTTPS (o launcher baixa com a verificação de TLS normal do Android) e com host. */
     fun urlApkValida(url: String?): Boolean {
         val u = url?.trim() ?: return false

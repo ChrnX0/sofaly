@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_fora_dns">Η διεύθυνση του διακομιστή «%1$s» δεν βρίσκεται στο διαδίκτυο (καμία απάντηση από %2$s). Ζητήστε τη νέα διεύθυνση από τον πάροχό σας.</string>
+    <string name="iptv_fora_sem_resposta">Ο διακομιστής «%1$s» δεν απαντά από %2$s. Ζητήστε τη νέα διεύθυνση από τον πάροχό σας.</string>
+    <string name="iptv_fora_reservas_nenhum">Συμβουλή: προσθέστε εφεδρικούς διακομιστές στον λογαριασμό και η τηλεόραση θα αλλάζει μόνη της.</string>
+    <string name="iptv_fora_reservas_sim">Ούτε οι εφεδρικοί διακομιστές απαντούν.</string>
+</resources>

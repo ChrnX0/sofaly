@@ -1,8 +1,10 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.Http
 import android.content.Context
 import br.paulo.tvlauncher.Prefs
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.resources.R
 import java.io.File
 import org.json.JSONObject
@@ -48,7 +50,7 @@ object LegendaBaixar {
     fun conta(ctx: Context): Conta? = runCatching {
         val o = JSONObject(File(PlayerArmazem.pasta(ctx), CONTA).readText())
         val claro = JSONObject(PlayerArmazem.decifrar(o.getString("dados"), o.getString("iv")))
-        Conta(claro.getString("chave"), claro.optString("usuario"), claro.optString("senha"))
+        Conta(claro.getString("chave"), claro.optText("usuario"), claro.optText("senha"))
     }.getOrNull()?.takeIf { it.chaveApi.isNotBlank() }
 
     fun temConta(ctx: Context) = File(PlayerArmazem.pasta(ctx), CONTA).exists()
@@ -172,11 +174,21 @@ object LegendaBaixar {
     val TRAVA = Any()
 
     private fun gravar(ctx: Context, chaveVideo: String, texto: String, original: Boolean): File = synchronized(TRAVA) {
-        if (original) arquivo(ctx, chaveVideo, true).writeText(texto)
-        val destino = arquivo(ctx, chaveVideo, false)
-        val tmp = File(destino.path + ".tmp"); tmp.writeText(texto); tmp.renameTo(destino)
+        val destino = gravarPar(arquivo(ctx, chaveVideo, true), arquivo(ctx, chaveVideo, false), texto, original)
         limpar(ctx)
         destino
+    }
+
+    /**
+     * Pura (LegendaGravarTest). Cada arquivo vai por [PlayerCarga.gravarAtomico] (tmp + fsync + rename): antes o `renameTo`
+     * ignorado deixava a legenda ANTIGA no lugar e devolvia o arquivo como se fosse a nova, e a original era escrita no
+     * lugar (disco cheio = original cortada, e o ajuste de atraso passava a sair dela). Falhou = lança, e quem chama
+     * (todos dentro de runCatching) não mostra "legenda pronta" para uma que não foi gravada.
+     */
+    fun gravarPar(orig: File, destino: File, texto: String, original: Boolean): File {
+        if (original) check(PlayerCarga.gravarAtomico(orig, texto)) { "não consegui gravar a legenda original" }
+        check(PlayerCarga.gravarAtomico(destino, texto)) { "não consegui gravar a legenda" }
+        return destino
     }
 
     /** Proposta 3: a legenda que veio de um add-on vira a deste vídeo (e a "original" do ajuste de atraso). */
@@ -236,7 +248,7 @@ object LegendaBaixar {
      * travaria por 7 dias justamente os filmes que já tinham sido tentados.
      */
     fun tentouAuto(ctx: Context, chaveVideo: String): Boolean =
-        System.currentTimeMillis() - ctx.getSharedPreferences(Prefs.PLAYER, Context.MODE_PRIVATE).getLong("legauto2:$chaveVideo", 0) < 7L * 24 * 3_600_000
+        ClockAge.of(ctx.getSharedPreferences(Prefs.PLAYER, Context.MODE_PRIVATE).getLong("legauto2:$chaveVideo", 0)) < 7L * 24 * 3_600_000
 
     /**
      * Ideia 89: busca (pelo hash do arquivo, se der, e pelo nome) e baixa a melhor legenda no idioma da TV. Gasta um

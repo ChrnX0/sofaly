@@ -26,6 +26,8 @@ object TvScreens {
     const val WIDGET_LAYOUT = "WidgetLayoutActivity"
     const val GAMES = "JogosActivity"
     const val NIGHTLY_BACKUP = "BackupNoturnoActivity"
+    const val VAULT = "VaultActivity"
+    const val REMINDERS_PUSH = "LembretesPushActivity"
     const val ABOUT = "AboutActivity"
     const val BROWSER = "BrowserActivity"
     /** TV ao vivo oficial: a live da emissora no player embutido do YouTube (02/12/2026). */
@@ -64,6 +66,8 @@ object TvScreens {
     const val QUICK_PANEL = "PainelRapidoActivity"
     /** O aviso proeminente com "Concordo" que vem ANTES de abrir a Acessibilidade do Android (política da Play). */
     const val ACCESSIBILITY_DISCLOSURE = "AcessibilidadeAvisoActivity"
+    /** O aviso com "Concordo" que vem ANTES da tela do Android "acesso a todos os arquivos" (só na versão da Play). */
+    const val FILES_ACCESS_DISCLOSURE = "ArquivosAvisoActivity"
     /** O aviso "Acesso remoto parado" (SaudeAvisoActivity): o painel rápido abre quando um tile precisava do shell. */
     const val HEALTH_WARNING = "SaudeAvisoActivity"
     /** Extras do [HEALTH_WARNING] (os EXTRA_* da SaudeAvisoActivity apontam para cá). */
@@ -99,11 +103,11 @@ object TvScreens {
 
     /** Todas as telas acima (para o teste). */
     val ALL = listOf(
-        NOTIFICATION_DISCLOSURE, CONTINUE_SCREEN, VIDEO_MESSAGE,
+        NOTIFICATION_DISCLOSURE, LIST_TERMS, CONTINUE_SCREEN, VIDEO_MESSAGE,
         RECEIVE_TV, SOFY_MEMORY, CONNECT_CLAUDE, CARE_FROM_AFAR, CONNECTED_FAMILY, SCOREBOARD, PANEL_QR, FINE_TUNE,
         MAIN, CONFIG, PLAYER, GUEST_WELCOME, APP_QUEUE, PHONE_CAMERA, WAKE_ROUTINE, CONFIRM_ROUTER, WELCOME, MEET_PRO,
-        LIVE_TV_LIST, ACCESSIBILITY_DISCLOSURE,
-        WIDGET_LAYOUT, GAMES, NIGHTLY_BACKUP, ABOUT, BROWSER, SAFE_HOME, SIMPLE_MODE, ALARM_RINGING, ALARMS, HOUSES,
+        LIVE_TV_LIST, ACCESSIBILITY_DISCLOSURE, FILES_ACCESS_DISCLOSURE,
+        WIDGET_LAYOUT, GAMES, NIGHTLY_BACKUP, VAULT, REMINDERS_PUSH, ABOUT, BROWSER, SAFE_HOME, SIMPLE_MODE, ALARM_RINGING, ALARMS, HOUSES,
         CARE_SCREEN, REMINDER_SCREEN, MOVIE_SERVICES, FORECAST, CALENDAR, CONFIRM_AI, VOD, LIVE_TV, RADIO, PODCASTS,
         NETWORK_MEDIA, QUICK_PANEL, HEALTH_WARNING,
     )
@@ -141,6 +145,9 @@ object TvScreens {
     /** Aviso com "Concordo" antes de ligar o ouvinte de notificações (NotificationConsent). */
     const val NOTIFICATION_DISCLOSURE = "NotificacaoAvisoActivity"
 
+    /** Termos com "Concordo" antes de cadastrar uma lista de canais (ListTerms). */
+    const val LIST_TERMS = "ListasTermosActivity"
+
     /** Serviços do manifesto, pelo mesmo nome de classe. O ouvinte de notificações (TvNotifications.component). */
     const val NOTIFICATION_LISTENER = "OuvinteNotificacoes"
     /** O serviço de acessibilidade (teclas do controle, HOME, vigia de janelas). */
@@ -152,6 +159,8 @@ object TvScreens {
     /** Extra da tela de Configurações: qual aba abre (ConfigLauncherActivity.EXTRA_ABA aponta para cá). */
     const val CONFIG_EXTRA_TAB = "aba"
     const val CONFIG_TAB_ACCOUNT = 1
+    /** Com a aba das contas: abre direto a troca de endereço da conta com este id (o aviso "servidor fora do ar"). */
+    const val CONFIG_EXTRA_TROCAR_CONTA = "trocar_conta"
     const val CONFIG_TAB_REMOTE = 5
     const val CONFIG_TAB_ADVANCED = 8
 
@@ -177,7 +186,7 @@ object TvScreens {
 
     /** Abre o painel rápido por cima de tudo (era o PainelRapidoActivity.abrir, que passa a chamar este). */
     fun openQuickPanel(ctx: Context) {
-        try { ctx.startActivity(intent(ctx, QUICK_PANEL).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)) } catch (_: Exception) {}
+        try { ctx.startActivity(intent(ctx, QUICK_PANEL).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)) } catch (_: Exception) { /* núcleo sem tela nem Log aqui; quem chama já tem o painel rápido como atalho opcional */ }
     }
 
     /**

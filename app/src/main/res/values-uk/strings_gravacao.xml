@@ -88,4 +88,7 @@
     <string name="grv_apagar_depois_explica">Звільняє USB-накопичувач або папку, щойно копія в хмарі завершена</string>
     <string name="grv_sem_nuvem">Увійдіть в OneDrive, Dropbox або Box у розділі «Мережа», або підключіть Google Drive в Автоматичній резервній копії.</string>
     <string name="grv_memoria_tv">Сховище телевізора</string>
+    <string name="grv_nao_leu">Не вдалося прочитати %1$s. Записи звідти не показано.</string>
+    <string name="contas_nao_leu">Не вдалося прочитати облікові записи</string>
+    <string name="grv_nao_apagou">Не вдалося видалити. Перевірте накопичувач або мережеву папку.</string>
 </resources>

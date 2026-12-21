@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ajustes que eram só do painel e agora também se fazem na TV (14/12/2026). -->
+<resources>
+    <string name="tvc_casa_det">Adresse und Token deines Home Assistant</string>
+    <string name="tvc_endereco_dica">Adresse (z. B. 192.168.1.10:8123)</string>
+    <string name="tvc_token_dica">Langlebiges Zugriffstoken</string>
+    <string name="tvc_token_manter">Token (leer behält das gespeicherte)</string>
+    <string name="tvc_salvo">Gespeichert</string>
+    <string name="tvc_time_titulo">Mein Team und Erinnerungen</string>
+    <string name="tvc_time_dica">Wörter, durch Kommas getrennt</string>
+    <string name="tvc_roteador_titulo">UniFi-Router</string>
+    <string name="tvc_roteador_det">Adresse, API-Schlüssel und Zertifikat deines UniFi-Routers</string>
+    <string name="tvc_un_endereco">Router-Adresse</string>
+    <string name="tvc_un_endereco_dica">IP des Routers, z. B. 192.168.1.1</string>
+    <string name="tvc_un_endereco_err">Nutze die Heimnetz-IP des Routers, z. B. 192.168.1.1</string>
+    <string name="tvc_un_chave">API-Schlüssel</string>
+    <string name="tvc_un_chave_err">Das sieht nicht wie ein UniFi-API-Schlüssel aus</string>
+    <string name="tvc_un_chave_vazia">API-Schlüssel (leer löscht den gespeicherten)</string>
+    <string name="tvc_un_falta_endereco">Lege zuerst die Router-Adresse fest</string>
+    <string name="tvc_un_cert">Router-Zertifikat</string>
+    <string name="tvc_un_cert_confirmar">Diesem Zertifikat vertrauen?\n\nFingerabdruck: %1$s\nAusgestellt für: %2$s\nGültig bis: %3$s</string>
+    <string name="tvc_un_cert_falha">Router unter %1$s nicht erreichbar</string>
+    <string name="tvc_un_confiar">Vertrauen</string>
+    <string name="tvc_un_ligado">Router verwenden</string>
+    <string name="tvc_un_aviso">Bei neuen Geräten warnen</string>
+    <string name="tvc_nao_definido">Nicht festgelegt</string>
+    <string name="tvc_confirmado">Bestätigt</string>
+</resources>

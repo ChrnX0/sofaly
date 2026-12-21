@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vlt_titulo">Cloud-Tresor</string>
+    <string name="vlt_explica">Eine verschlüsselte Kopie der Einstellungen dieses Fernsehers, 90 Tage aufbewahrt. Standardmäßig aus. Nur die bereits verschlüsselte Datei verlässt den Fernseher; das Passwort nie.</string>
+    <string name="vlt_ligado">an</string>
+    <string name="vlt_desligado">aus</string>
+    <string name="vlt_enviar">Jetzt eine Kopie senden</string>
+    <string name="vlt_restaurar">Aus der Cloud wiederherstellen</string>
+    <string name="vlt_apagar">Cloud-Kopie löschen</string>
+    <string name="vlt_copia">Kopie in der Cloud</string>
+    <string name="vlt_copia_nenhuma">keine</string>
+    <string name="vlt_copia_tem">%1$d KB · %2$s</string>
+    <string name="vlt_ligue_antes">Schalte zuerst den Cloud-Tresor ein.</string>
+    <string name="vlt_enviado">Kopie in die Cloud gesendet.</string>
+    <string name="vlt_vazio">In der Cloud gibt es keine Kopie.</string>
+    <string name="vlt_apagar_pergunta">Die in der Cloud gespeicherte Kopie löschen? Dieser Fernseher ändert sich nicht.</string>
+    <string name="vlt_apagado">Cloud-Kopie gelöscht.</string>
+    <string name="vlt_apagar_ok">Löschen</string>
+    <string name="vlt_erro_grande">Das Backup ist größer als 1 MB, das Limit der Cloud.</string>
+    <string name="vlt_erro_limite">Tageslimit erreicht. Versuche es morgen erneut.</string>
+    <string name="vlt_erro_indisp">Der Cloud-Tresor ist gerade nicht verfügbar.</string>
+    <string name="vlt_erro_rede">Keine Verbindung zum Sofaly-Server.</string>
+    <string name="vlt_erro_recusado">Der Server hat die Anfrage abgelehnt.</string>
+</resources>

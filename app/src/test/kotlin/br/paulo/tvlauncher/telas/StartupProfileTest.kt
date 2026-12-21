@@ -21,8 +21,8 @@ import java.util.concurrent.TimeUnit
  * Perfil de abertura gerado (04/12/2026). Não há emulador de TV que rode aqui (sem KVM), então o Robolectric abre o app
  * e a HOME como no teste de telas, e as classes que o processo carregou nesse caminho viram o perfil de abertura:
  * `startup-prof.txt` (o R8 põe essas classes no começo do dex: menos páginas lidas do disco na abertura a frio) e
- * `libraries-prof.txt` (métodos quentes das bibliotecas que a HOME e as Configurações usam; o nosso código e o kotlin
- * já estão inteiros no baseline-prof.txt). Só roda com `-Ptelas -PstartupProfile`, depois de um `assembleRelease` (filtra pelo mapping.txt do R8); regenerar depois de mudança grande na
+ * `libraries-prof.txt` (métodos quentes das bibliotecas que a HOME e as Configurações usam; o baseline-prof.txt traz
+ * o uso real da Sala, ver docs/real-use-profile.md). Só roda com `-Ptelas -PstartupProfile`, depois de um `assembleRelease` (filtra pelo mapping.txt do R8); regenerar depois de mudança grande na
  * abertura e commitar os dois arquivos de app/src/main/baselineProfiles/.
  */
 @RunWith(RobolectricTestRunner::class)

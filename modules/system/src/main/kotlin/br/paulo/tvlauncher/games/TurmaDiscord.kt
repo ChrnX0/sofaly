@@ -1,5 +1,8 @@
 package br.paulo.tvlauncher.games
 
+import br.paulo.tvlauncher.ClockAge
+import br.paulo.tvlauncher.optText
+import br.paulo.tvlauncher.takeSafe
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -30,6 +33,40 @@ object TurmaDiscord {
      */
     data class Turma(val servidor: String, val online: Int, val salas: List<Sala>, val outros: List<Membro>)
 
+    /**
+     * Guarda um valor junto do ID do servidor de onde ele veio. Quem lê diz qual servidor quer: se a pessoa trocou o
+     * ID enquanto uma busca ainda estava no ar, a resposta velha chega com o ID velho e nunca é lida como a turma nova.
+     */
+    class PorServidor<T : Any>(private val validadeMs: Long) {
+        private class Entrada<T>(val id: String, val quando: Long, val valor: T)
+        @Volatile private var entrada: Entrada<T>? = null
+
+        /** O valor deste servidor, se ele tem menos de [validadeMs]. */
+        fun recente(id: String, agora: Long): T? =
+            entrada?.takeIf { it.id == id && ClockAge.of(it.quando, agora) < validadeMs }?.valor
+
+        /** O valor deste servidor, de qualquer idade (para a tela abrir já desenhada). */
+        fun qualquer(id: String): T? = entrada?.takeIf { it.id == id }?.valor
+
+        fun guardar(id: String, valor: T, agora: Long) { entrada = Entrada(id, agora, valor) }
+    }
+
+    /**
+     * Um aviso por janela de tempo. [reservar] confere e marca num passo só (sob trava): dois cliques no mesmo instante
+     * não passam os dois. Se o envio falhar, [devolver] solta a vaga para a pessoa tentar de novo.
+     */
+    class UmPorJanela(private val janelaMs: Long) {
+        private var ultimo = 0L
+
+        @Synchronized fun reservar(agora: Long): Boolean {
+            if (ClockAge.of(ultimo, agora) < janelaMs) return false
+            ultimo = agora
+            return true
+        }
+
+        @Synchronized fun devolver(reservaEm: Long) { if (ultimo == reservaEm) ultimo = 0L }
+    }
+
     /** O widget está desligado no servidor (o dono precisa ligar). */
     class WidgetDesligado : Exception("widget desligado")
 
@@ -56,27 +93,27 @@ object TurmaDiscord {
         val canais = HashMap<String, Pair<String, Int>>()   // id -> (nome, posição)
         val ca = o.optJSONArray("channels") ?: JSONArray()
         for (i in 0 until ca.length()) ca.optJSONObject(i)?.let { c ->
-            canais[c.optString("id")] = c.optString("name") to c.optInt("position", i)
+            canais[c.optText("id")] = c.optText("name") to c.optInt("position", i)
         }
         val membros = ArrayList<Membro>()
         var bots = 0   // o Discord conta os bots no presence_count: tiramos do número também (visto na Sala, 19/11/2026)
         val ma = o.optJSONArray("members") ?: JSONArray()
         for (i in 0 until ma.length()) {
             val m = ma.optJSONObject(i) ?: continue
-            val nome = limpar(m.optString("username"), 32)
+            val nome = limpar(m.optText("username"), 32)
             if (nome.isEmpty()) continue
             if (pareceBot(nome)) { bots++; continue }
-            val jogo = (m.optJSONObject("activity") ?: m.optJSONObject("game"))?.optString("name")?.let { limpar(it, 40) }?.takeIf { it.isNotEmpty() }
-            val status = when (m.optString("status")) { "idle" -> Status.AUSENTE; "dnd" -> Status.OCUPADO; else -> Status.ONLINE }
-            val canal = m.optString("channel_id").takeIf { it.isNotEmpty() && it != "null" }
-            membros += Membro(nome, status, jogo, canal, m.optString("avatar_url").takeIf { it.startsWith("https://") })
+            val jogo = (m.optJSONObject("activity") ?: m.optJSONObject("game"))?.let { limpar(it.optText("name"), 40) }?.takeIf { it.isNotEmpty() }
+            val status = when (m.optText("status")) { "idle" -> Status.AUSENTE; "dnd" -> Status.OCUPADO; else -> Status.ONLINE }
+            val canal = m.optText("channel_id").takeIf { it.isNotEmpty() }
+            membros += Membro(nome, status, jogo, canal, m.optText("avatar_url").takeIf { it.startsWith("https://") })
         }
         val salas = membros.filter { it.canalVoz != null }.groupBy { it.canalVoz!! }
             .map { (id, ms) -> Sala(id, canais[id]?.first?.let { limpar(it, 32) } ?: "", ordenar(ms)) }
             .sortedWith(compareByDescending<Sala> { it.membros.size }.thenBy { canais[it.id]?.second ?: Int.MAX_VALUE })
         val outros = ordenar(membros.filter { it.canalVoz == null })
         val online = (o.optInt("presence_count", membros.size + bots) - bots).coerceAtLeast(membros.size)
-        return Turma(limpar(o.optString("name"), 40), online, salas, outros)
+        return Turma(limpar(o.optText("name"), 40), online, salas, outros)
     }
 
     /**
@@ -92,7 +129,7 @@ object TurmaDiscord {
     /** Texto que vem do Discord: sem quebras nem controles, cortado com "…" (é dado de outra pessoa, nunca formatação). */
     fun limpar(s: String, max: Int): String {
         val t = s.filter { !it.isISOControl() }.replace(Regex("\\s+"), " ").trim()
-        return if (t.length > max) t.take(max - 1).trimEnd() + "…" else t
+        return if (t.length > max) t.takeSafe(max - 1).trimEnd() + "…" else t
     }
 
     /**

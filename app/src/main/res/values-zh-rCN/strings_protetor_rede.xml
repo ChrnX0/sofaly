@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Tradução (zh-rCN) de values/strings_protetor_rede.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
-    <string name="rede_fotos_usar">在屏保中使用这些照片</string>
-    <string name="rede_fotos_parar">停止在屏保中使用这些照片</string>
-    <string name="rede_fotos_usando">正在复制照片。下次屏保启动时会显示。</string>
-    <string name="rede_fotos_paradas">屏保不再使用此文件夹。</string>
+    <string name="rede_fotos_usar">在屏幕保护程序中使用这些照片</string>
+    <string name="rede_fotos_parar">停止在屏幕保护程序中使用这些照片</string>
+    <string name="rede_fotos_usando">正在复制照片。下次屏幕保护程序启动时会显示。</string>
+    <string name="rede_fotos_paradas">屏幕保护程序不再使用此文件夹。</string>
     <string name="rede_continuar">继续观看</string>
     <string name="rede_recentes">最近添加</string>
     <string name="rede_buscar">搜索</string>

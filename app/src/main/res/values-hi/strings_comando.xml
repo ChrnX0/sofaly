@@ -20,7 +20,7 @@
     <string name="cc_tela_previsao">पूर्वानुमान</string>
     <string name="cc_tela_agenda">कैलेंडर</string>
     <string name="cc_tela_despertador">अलार्म</string>
-    <string name="cc_tela_configuracoes">लॉन्चर सेटिंग्स</string>
+    <string name="cc_tela_configuracoes">Sofaly सेटिंग्स</string>
     <string name="cc_tela_inicio">होम स्क्रीन</string>
     <string name="cc_confirme_na_tv">%1$s: TV पर OK से पुष्टि करें</string>
     <string name="cc_nao_fiz">%1$s: नहीं किया (%2$s)</string>

@@ -1,8 +1,11 @@
 package br.paulo.tvlauncher.listen
 
+import br.paulo.tvlauncher.logFailure
+import br.paulo.tvlauncher.ShortText
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.Http
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.weather.Localizacao
 import java.io.File
@@ -63,6 +66,20 @@ object Radios {
     /** Os gêneros da rádio ("pop,rock, MPB" → pop, rock, mpb), sem os genéricos que não dizem nada. */
     fun tagsDe(r: Radio): List<String> = r.tags.split(',').map { it.trim().lowercase() }
         .filter { it.length in 2..30 && it !in TAGS_VAZIAS }.distinct()
+    /** Chaves de gênero que têm texto traduzido (`rg_<chave>` nas strings; `RadioGeneros` na tela). */
+    val CHAVES_GENERO = listOf("sertanejo", "mpb", "gospel", "news", "talk", "pop", "rock", "jazz", "classical", "samba", "pagode",
+        "forro", "funk", "electronic", "80s", "oldies", "country", "latin", "reggae", "sports", "kids",
+        "entertainment", "journalism", "relax", "dance", "hits", "hiphop")
+    private val SINONIMOS_GENERO: Map<String, String> = CHAVES_GENERO.associateBy { it } + mapOf(
+        "noticias" to "news", "noticia" to "news", "classica" to "classical", "eletronica" to "electronic", "electronica" to "electronic",
+        "edm" to "electronic", "anos80" to "80s", "flashback" to "oldies", "latina" to "latin", "sport" to "sports",
+        "esporte" to "sports", "esportes" to "sports", "children" to "kids", "infantil" to "kids", "criancas" to "kids",
+        "entretenimento" to "entertainment", "jornalismo" to "journalism", "relaxing" to "relax", "relaxamento" to "relax",
+        "rap" to "hiphop", "talkradio" to "talk")
+
+    /** A chave do gênero de uma tag do catálogo ("Forró", "notícias", "hip-hop"), ou null se não a conhecemos. */
+    fun chaveGenero(tag: String): String? = SINONIMOS_GENERO[java.text.Normalizer.normalize(tag.lowercase(), java.text.Normalizer.Form.NFD)
+        .filter { it.isLetterOrDigit() }]
     private val TAGS_VAZIAS = setOf("radio", "fm", "am", "online", "music", "musica", "música", "internet", "web", "live", "stream")
 
     /**
@@ -107,14 +124,17 @@ object Radios {
     /** Nomes dos espelhos (sem repetir) de /json/servers; vazio se não der. */
     fun servidores(json: String?): List<String> = runCatching {
         RadioBrowserJson.list<RbServer>(json ?: return emptyList()).mapNotNull { it.name?.takeIf { n -> n.endsWith(".radio-browser.info") } }.distinct()
-    }.getOrDefault(emptyList())
+    }.logFailure(TAG, "servidores").getOrDefault(emptyList())
 
     /**
      * As estações de /json/stations/search: só as que funcionam, com endereço http(s), sem repetir nome+país (a mesma
      * rádio cadastrada com 2 endereços aparecia 2 vezes seguidas, visto na Sala 17/11/2026; fica a 1ª, a mais ouvida).
+     * Com estado informado nas duas, mesmo nome no mesmo país mas em estados diferentes são rádios diferentes (a "Nativa"
+     * de RS e a de SP); sem estado em uma delas vale como a mesma, como antes.
      */
     fun estacoes(json: String?): List<Radio> = runCatching {
         val vistos = HashSet<String>()
+        val estadosPorNome = HashMap<String, HashSet<String>>()
         RadioBrowserJson.list<RbStation>(json ?: return emptyList()).mapNotNull { o ->
             if ((o.lastCheckOk ?: 1) != 1) return@mapNotNull null
             val url = o.urlResolved.orEmpty().ifBlank { o.url.orEmpty() }.trim()
@@ -122,16 +142,33 @@ object Radios {
             if (nome.isEmpty() || !enderecoValido(url)) return@mapNotNull null
             val n = nome.lowercase()
             val pais = o.countryCode.orEmpty()
-            if (!vistos.add("$n|$url") or !vistos.add("$n|pais:" + pais.lowercase())) return@mapNotNull null
-            Radio(o.id.orEmpty().ifBlank { "url:" + url.hashCode() }, nome.take(80), url, pais,
+            val repetidaPorUrl = !vistos.add("$n|$url")
+            val repetidaPorNome = homonimaDoMesmoLugar(estadosPorNome, "$n|pais:" + pais.lowercase(), o.state.orEmpty())
+            if (repetidaPorUrl || repetidaPorNome) return@mapNotNull null
+            Radio(o.id.orEmpty().ifBlank { "url:" + url.hashCode() }, ShortText.name(nome, 80), url, pais,
                 o.tags.orEmpty().split(',').map { it.trim() }.filter { it.isNotEmpty() }.take(3).joinToString(", "),
                 o.bitrate ?: 0, o.codec.orEmpty(), logoValido(o.favicon),
-                o.geoLat?.takeIf { it in -90.0..90.0 } ?: Double.NaN,
-                o.geoLong?.takeIf { it in -180.0..180.0 } ?: Double.NaN)
+                lugarOuNaN(o.geoLat, o.geoLong).first, lugarOuNaN(o.geoLat, o.geoLong).second)
         }
-    }.getOrDefault(emptyList())
+    }.logFailure(TAG, "estacoes").getOrDefault(emptyList())
+
+    /**
+     * Já passou uma rádio com este nome+país no MESMO estado? Estado vazio (de qualquer um dos dois) conta como o mesmo
+     * lugar. Registra o estado em [vistos] de qualquer jeito. Puro (testado em RadiosTrocaDeArquivoTest).
+     */
+    fun homonimaDoMesmoLugar(vistos: HashMap<String, HashSet<String>>, chave: String, estado: String): Boolean {
+        val e = estado.trim().lowercase()
+        val ja = vistos.getOrPut(chave) { HashSet() }
+        val repetida = e in ja || "" in ja || (e.isEmpty() && ja.isNotEmpty())
+        ja.add(e)
+        return repetida
+    }
 
     /** O logo só serve em https/http com cara de endereço (o catálogo tem "null", caminhos soltos e data:). */
+    /** Lugar da rádio: as duas coordenadas valem, ou nenhuma (só uma = ponto fora do lugar no globo). */
+    fun lugarOuNaN(lat: Double?, lon: Double?): Pair<Double, Double> =
+        if (lat != null && lon != null && lat in -90.0..90.0 && lon in -180.0..180.0) lat to lon else Double.NaN to Double.NaN
+
     fun logoValido(u: String?): String = u?.trim()?.takeIf { enderecoValido(it) }.orEmpty()
 
     /** Países de /json/countries: (código, nome, quantas rádios), dos que têm mais rádios. */
@@ -140,7 +177,7 @@ object Radios {
             val c = o.iso.orEmpty().ifBlank { o.countryCode.orEmpty() }
             if (c.length != 2) null else Triple(c.uppercase(), o.name.orEmpty(), o.stationCount ?: 0)
         }.filter { it.third > 0 }
-    }.getOrDefault(emptyList())
+    }.logFailure(TAG, "paises").getOrDefault(emptyList())
 
     fun enderecoValido(url: String): Boolean =
         (url.startsWith("http://", true) || url.startsWith("https://", true)) && url.length in 12..500 && url.none { it.isWhitespace() }
@@ -173,7 +210,7 @@ object Radios {
 
     private fun ipsDaTv(): Set<java.net.InetAddress> = runCatching {
         java.net.NetworkInterface.getNetworkInterfaces().toList().flatMap { it.inetAddresses.toList() }.toSet()
-    }.getOrDefault(emptySet())
+    }.logFailure(TAG, "ipsDaTv").getOrDefault(emptySet())
 
     fun pareceplaylist(url: String): Boolean = url.substringBefore('?').lowercase().let { it.endsWith(".pls") || it.endsWith(".m3u") }
 
@@ -188,12 +225,13 @@ object Radios {
         val a = JSONArray(t ?: return emptyList())
         (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val url = o.optString("url")
-            if (!enderecoValido(url) || o.optString("nome").isBlank()) null
-            else Radio(o.optString("id").ifBlank { "url:" + url.hashCode() }, o.optString("nome").take(80), url, o.optString("pais"),
-                o.optString("tags"), o.optInt("bitrate"), o.optString("codec"), logoValido(o.optString("logo")))
+            val url = o.optText("url")
+            val nome = o.optText("nome")
+            if (!enderecoValido(url) || nome.isBlank()) null
+            else Radio(o.optText("id").ifBlank { "url:" + url.hashCode() }, ShortText.name(nome, 80), url, o.optText("pais"),
+                o.optText("tags"), o.optInt("bitrate"), o.optText("codec"), logoValido(o.optText("logo")))
         }.distinctBy { it.id }.take(MAX_FAVORITAS)
-    }.getOrDefault(emptyList())
+    }.logFailure(TAG, "deJson").getOrDefault(emptyList())
 
     /** Liga/desliga a favorita (pelo id). Nova entra no fim (o número do controle das outras não muda). */
     fun alternar(l: List<Radio>, r: Radio): List<Radio> =
@@ -211,13 +249,63 @@ object Radios {
 
     private fun arquivo(ctx: Context) = File(PlayerArmazem.pasta(ctx), "radios.json")   // em files/player: vai no backup completo
 
+    /**
+     * A favorita ao lado da que toca (passo +1 = próxima, -1 = anterior), dando a volta nas pontas (zapear, como no rádio de
+     * carro). Quem toca não está nas favoritas: +1 vai para a primeira, -1 para a última. Sem favoritas, ou com uma só que
+     * já é a que toca: null (nada muda). A que toca é achada pelo nome, o mesmo texto que a pílula "Tocando agora" mostra.
+     */
+    fun vizinha(favoritas: List<Radio>, tocando: String?, passo: Int): Radio? {
+        if (favoritas.isEmpty() || passo == 0) return null
+        val i = favoritas.indexOfFirst { it.nome.trim().equals(tocando?.trim(), ignoreCase = true) }
+        if (i < 0) return if (passo > 0) favoritas.first() else favoritas.last()
+        if (favoritas.size == 1) return null
+        return favoritas[Math.floorMod(i + (if (passo > 0) 1 else -1), favoritas.size)]
+    }
+
     fun favoritas(ctx: Context): List<Radio> = deJson(runCatching { arquivo(ctx).readText() }.getOrNull())
 
-    @Synchronized
-    fun editarFavoritas(ctx: Context, mudar: (List<Radio>) -> List<Radio>): List<Radio> {
-        val nova = mudar(favoritas(ctx))
-        runCatching { File(PlayerArmazem.pasta(ctx), "radios.json.tmp").apply { writeText(paraJson(nova).toString()) }.renameTo(arquivo(ctx)) }
-        return nova
+    private val trava = Any()
+
+    /**
+     * Uma edição por vez, entre threads E entre processos: o painel roda no processo da HOME e a tela e o serviço de
+     * rádio no ":player". O synchronized vale só dentro do processo; o FileLock (radios.lock) vale entre eles (igual aos
+     * podcasts, Podcasts.comTrava).
+     */
+    private fun <T> comTrava(ctx: Context, bloco: () -> T): T = synchronized(trava) {
+        val lock = runCatching { java.io.RandomAccessFile(File(PlayerArmazem.pasta(ctx), "radios.lock"), "rw") }.getOrNull()
+        try {
+            val f = runCatching { lock?.channel?.lock() }.getOrNull()
+            try { bloco() } finally { runCatching { f?.release() } }
+        } finally { runCatching { lock?.close() } }
+    }
+
+    /**
+     * Lê a lista de [arq] para EDITAR. Sem arquivo = vazia. Arquivo que não abre (E/S) = null: quem edita não grava, senão
+     * apagava as favoritas de verdade. Texto que não é uma lista (estragado) é guardado como .estragado e vale como
+     * vazia: a gravação seguinte não perde o que havia sem deixar cópia. Puro (sem Android).
+     */
+    fun lerParaEditar(arq: File): List<Radio>? {
+        if (!arq.exists()) return emptyList()
+        val t = runCatching { arq.readText() }.getOrNull() ?: return null
+        if (runCatching { JSONArray(t) }.isSuccess) return deJson(t)
+        runCatching { arq.copyTo(File(arq.path + ".estragado"), overwrite = true) }
+        return emptyList()
+    }
+
+    /** Devolve a lista nova se gravou; a de antes (ou vazia, se o arquivo nem abriu) se não. */
+    fun editarFavoritas(ctx: Context, mudar: (List<Radio>) -> List<Radio>): List<Radio> = comTrava(ctx) {
+        val arq = arquivo(ctx)
+        val antes = lerParaEditar(arq) ?: return@comTrava emptyList()
+        gravarLista(arq, antes, mudar)
+    }
+
+    /**
+     * Aplica [mudar] a [antes] e grava em [arq] de forma atômica. Devolve a lista nova SÓ se gravou; se a gravação falhou
+     * (disco cheio, rename recusado), devolve [antes]: a tela não mostra "favoritada" para o que voltaria ao reabrir.
+     */
+    fun gravarLista(arq: File, antes: List<Radio>, mudar: (List<Radio>) -> List<Radio>): List<Radio> {
+        val nova = mudar(antes)
+        return if (br.paulo.tvlauncher.player.PlayerCarga.gravarAtomico(arq, paraJson(nova).toString())) nova else antes
     }
 
     // A última rádio que tocou ("Continuar" da cruz, 18/11/2026). Arquivo em files/player: o ":player" grava, a HOME lê.
@@ -225,7 +313,7 @@ object Radios {
 
     fun anotarUltima(ctx: Context, r: Radio) = runCatching {
         val o = JSONObject().put("r", paraJson(listOf(r))).put("q", System.currentTimeMillis())
-        File(PlayerArmazem.pasta(ctx), "ultima_radio.json.tmp").apply { writeText(o.toString()) }.renameTo(arqUltima(ctx))
+        br.paulo.tvlauncher.player.PlayerCarga.gravarAtomico(arqUltima(ctx), o.toString())
     }
 
     // Recentes (redesenho do Ouvir, 18/11/2026): as últimas [MAX_RECENTES] rádios que tocaram, a mais nova primeiro.
@@ -238,10 +326,12 @@ object Radios {
 
     fun recentes(ctx: Context): List<Radio> = deJson(runCatching { arqRecentes(ctx).readText() }.getOrNull()).take(MAX_RECENTES)
 
-    @Synchronized
     fun anotarRecente(ctx: Context, r: Radio) = runCatching {
-        val nova = comRecente(recentes(ctx), r)
-        File(PlayerArmazem.pasta(ctx), "radios_recentes.json.tmp").apply { writeText(paraJson(nova).toString()) }.renameTo(arqRecentes(ctx))
+        comTrava(ctx) {
+            val arq = arqRecentes(ctx)
+            val antes = lerParaEditar(arq) ?: return@comTrava false
+            br.paulo.tvlauncher.player.PlayerCarga.gravarAtomico(arq, paraJson(comRecente(antes, r)).toString())
+        }
     }
 
     /** A última rádio e quando tocou (ms), ou null. */
@@ -273,15 +363,33 @@ object Radios {
         return (lista.shuffled() + RESERVA.shuffled()).distinct().also { espelhos = it }
     }
 
+    /**
+     * Resposta que serve: JSON (lista ou objeto). Um espelho que devolve 200 com corpo vazio ou com uma página de erro
+     * em HTML (proxy na frente dele) valia como "respondeu": o pedido parava ali, sem tentar o próximo espelho, e a busca
+     * de rádios aparecia vazia mesmo com os outros no ar.
+     */
+    fun pareceJson(texto: String): Boolean = texto.trimStart().let { it.startsWith("[") || it.startsWith("{") }
+
     /** Pede ao primeiro espelho que responder. [montar] recebe o nome do servidor e devolve o endereço. */
     fun pedir(montar: (String) -> String): String? {
+        val falharam = ArrayList<String>()
         for (s in espelhos()) {
             val r = runCatching { httpGet(montar(s)) }.onFailure { Log.w(TAG, "$s: ${it.javaClass.simpleName}") }.getOrNull()
-            if (r != null) return r
+            if (r != null && pareceJson(r)) {
+                // Quem respondeu passa a ser o primeiro e quem falhou vai para o fim: antes, um espelho fora do ar
+                // era tentado primeiro em TODO pedido e custava o prazo inteiro (até 18 s) antes do próximo.
+                if (falharam.isNotEmpty()) espelhos = ordemDepois(espelhos().toList(), s, falharam)
+                return r
+            }
+            falharam += s
         }
         espelhos = null   // todos falharam: na próxima, busca a lista de novo
         return null
     }
+
+    /** A lista de espelhos depois de um pedido: [bom] (o que respondeu) na frente, [falharam] no fim, o resto na ordem. */
+    fun ordemDepois(lista: List<String>, bom: String, falharam: List<String>): List<String> =
+        listOf(bom) + lista.filter { it != bom && it !in falharam } + lista.filter { it in falharam && it != bom }
 
     /** Conta um clique (etiqueta do radio-browser: ajuda a ordenar as mais ouvidas). Rádio colada não conta. */
     fun contarClique(r: Radio) {

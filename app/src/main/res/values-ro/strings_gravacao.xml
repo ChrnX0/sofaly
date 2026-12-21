@@ -88,4 +88,7 @@
     <string name="grv_apagar_depois_explica">Eliberează stickul USB sau folderul după ce copia în cloud e completă</string>
     <string name="grv_sem_nuvem">Conectați-vă la OneDrive, Dropbox sau Box în „Rețea”, sau conectați Google Drive în Copie de siguranță automată.</string>
     <string name="grv_memoria_tv">Stocarea TV-ului</string>
+    <string name="grv_nao_leu">Nu s-a putut citi %1$s acum. Înregistrările de acolo nu sunt în listă.</string>
+    <string name="contas_nao_leu">Conturile nu au putut fi citite acum</string>
+    <string name="grv_nao_apagou">Nu s-a putut șterge. Verificați unitatea sau dosarul de rețea.</string>
 </resources>

@@ -20,7 +20,7 @@
     <string name="ad_sem_fontes">ここで再生できるソースがありません。Sofaly は直接の動画リンク（HTTP）だけを再生します。</string>
     <string name="ad_fontes_resumo">ソースを選択</string>
     <string name="ad_dica_voltar">戻る</string>
-    <string name="ad_cfg_det">インストール済みのアドオン。選んで追加または削除します。</string>
+    <string name="ad_cfg_det">他の人が作った映画・シリーズの追加カタログ。追加または削除できます。</string>
     <string name="ad_cfg_remover">%1$s をこのテレビから削除します。</string>
     <string name="ad_cfg_remover_sim">削除</string>
     <string name="ad_add_titulo">アドオンを追加</string>

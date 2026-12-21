@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.telas
 
 import android.content.Intent
+import br.paulo.tvlauncher.settings.Grupo
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
@@ -26,7 +27,7 @@ import java.util.concurrent.TimeUnit
 
 /**
  * "Conversa com" nas Configurações (checklist 551; 04/12/2026), sem TV, na tela de verdade: nas abas que têm assuntos
- * ligados (Família, Casa, Acesso remoto, Avançado), cada atalho tem nome na tela e no leitor de tela ("Conversa com:
+ * ligados (Família, Acesso remoto, Avançado), cada atalho tem nome na tela e no leitor de tela ("Conversa com:
  * Visitas"), e o OK leva ao grupo dele: o cabeçalho do grupo está na aba aberta e o foco fica nela. Na Sala (v484947)
  * apareceu um atalho sem nome; o nome no nó do leitor veio depois (item 593).
  */
@@ -55,6 +56,8 @@ class ConversaComTest {
         val c = Robolectric.buildActivity(ConfigLauncherActivity::class.java,
             Intent(app, ConfigLauncherActivity::class.java).putExtra(ConfigLauncherActivity.EXTRA_ABA, aba)).setup().get()
         ShadowLooper.idleMainLooper(1500, TimeUnit.MILLISECONDS)
+        // A aba 2 abre o grupo Crianças; as seções de relação ("Visitas") ficam no grupo Visitas, que traz o "Conversa com".
+        if (aba == 2 && c.modoGrupos) { c.abrirGrupo(Grupo.FAMILIA); ShadowLooper.idleMainLooper(500, TimeUnit.MILLISECONDS) }
         return c
     }
 
@@ -62,7 +65,8 @@ class ConversaComTest {
         PainelArmazem.definirPin(app, "135790")   // a Família só mostra os grupos com o PIN do painel definido
         val rotulo = app.getString(R.string.cfg_related_label)
         var vistos = 0
-        for (aba in listOf(2, 4, TvScreens.CONFIG_TAB_REMOTE, TvScreens.CONFIG_TAB_ADVANCED)) {
+        // A Casa (4) saiu em 15/12/2026: a seção "Pelo celular" virou linhas que abrem a tela da TV.
+        for (aba in listOf(2, TvScreens.CONFIG_TAB_REMOTE, TvScreens.CONFIG_TAB_ADVANCED)) {
             val c = abrir(aba)
             val bs = blocos(c.window.decorView, rotulo)
             assertTrue("aba $aba tem \"Conversa com\"", bs.isNotEmpty())

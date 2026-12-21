@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lpush_titulo">スマホでリマインダー</string>
+    <string name="lpush_explica">テレビの電源が切れていても、このテレビのリマインダーをペアリング済みのスマホに送ります。初期状態ではオフ。テレビから出るのは暗号化済みの通知だけで、サーバーは読めません。</string>
+    <string name="lpush_celular">ペアリング済みのスマホ</string>
+    <string name="lpush_celular_sim">あり</string>
+    <string name="lpush_celular_nao">なし（通知でペアリング）</string>
+    <string name="lpush_agendados">クラウドで待機中のリマインダー</string>
+</resources>

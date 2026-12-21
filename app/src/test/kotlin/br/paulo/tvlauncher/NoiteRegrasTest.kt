@@ -99,6 +99,21 @@ class NoiteRegrasTest {
         assertNull(TocandoAgora.escolher(emptyList()))
     }
 
+    @Test fun posicaoDoTocandoAgoraParaOCelular() {   // cartão "Tocando agora" do celular, 15/12/2026
+        // Tocando: anda o tempo passado desde a última atualização, na velocidade da sessão.
+        assertEquals(70_000L, TocandoAgora.posicaoAgora(60_000, 1_000, 1f, true, 3_600_000, 11_000))
+        assertEquals(80_000L, TocandoAgora.posicaoAgora(60_000, 1_000, 2f, true, 3_600_000, 11_000))
+        // Pausada: fica onde parou, por mais tempo que passe.
+        assertEquals(60_000L, TocandoAgora.posicaoAgora(60_000, 1_000, 1f, false, 3_600_000, 999_000))
+        // Nunca passa da duração; sem duração (live) não tem teto.
+        assertEquals(100_000L, TocandoAgora.posicaoAgora(95_000, 1_000, 1f, true, 100_000, 60_000))
+        assertEquals(154_000L, TocandoAgora.posicaoAgora(95_000, 1_000, 1f, true, -1, 60_000))
+        // Sem posição = -1 (o celular esconde a barra); relógio para trás não anda nem fica negativo.
+        assertEquals(-1L, TocandoAgora.posicaoAgora(-1, 1_000, 1f, true, 100_000, 60_000))
+        assertEquals(5_000L, TocandoAgora.posicaoAgora(5_000, 9_000, 1f, true, 100_000, 1_000))
+        assertEquals(0L, TocandoAgora.posicaoAgora(5_000, 1_000, -1f, true, 100_000, 60_000))
+    }
+
     @Test fun pilulaTocandoAgora() {   // ideia 75
         assertTrue(TocandoAgora.mostrarPilula("Round 6", true, -1))
         assertTrue(TocandoAgora.mostrarPilula("Round 6", false, 60_000))
@@ -131,6 +146,15 @@ class NoiteRegrasTest {
         assertNull(RecadoLink.ler("não é json"))
         assertNull(RecadoLink.ler("{}"))
         assertNull(RecadoLink.ler("""{"message":"   "}"""))
+    }
+
+    @Test fun recadoComCamposNullNaoViraTextoNull() {
+        assertNull(RecadoLink.ler("""{"title":null,"message":null}"""))
+        assertEquals(RecadoLink.Pedido("", "Jantar pronto", 10), RecadoLink.ler("""{"title":null,"message":"Jantar pronto"}"""))
+        assertEquals(RecadoLink.Pedido("", "Aviso", 10), RecadoLink.ler("""{"title":"Aviso","message":null}"""))
+        // Emoji na posição 59-60 do título não pode partir par substituto.
+        val t = RecadoLink.ler("""{"title":"${"a".repeat(59)}\uD83C\uDF89fim","message":"ok"}""")!!.titulo
+        assertFalse(t.last().isHighSurrogate())
     }
 
     @Test fun tokenDoLink() {
@@ -252,7 +276,7 @@ class NoiteRegrasTest {
      * a cada 20 s, com a capa pelo binder. Agora: paraDescanso, pelo Vigia, e a opção liga o ouvinte.
      */
     @Test fun linhaDoDescansoNaoDependeDaPilulaNemPergunta() {
-        val src = CodeSource.file("SleepingHome.kt").readText()
+        val src = CodeSource.file("SleepingHome.kt").readText() + CodeSource.file("SleepingLayout.kt").readText()
         assertTrue(src.contains("TocandoAgoraTv.paraDescanso(ctx)"))
         assertFalse(src.contains("TocandoAgoraTv.paraHome("))
         assertTrue(src.contains("Vigia(ctx, exigeChave = false)"))

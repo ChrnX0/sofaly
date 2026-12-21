@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="live_tv_title">官方直播电视</string>
+    <string name="live_tv_title">免费频道</string>
     <string name="live_tv_sub">由电视台自己发布的直播</string>
     <string name="live_now">正在直播</string>
     <string name="live_off">当前未播出</string>
     <string name="live_checking">正在检查…</string>
     <string name="live_via_youtube">YouTube 官方直播</string>
-    <string name="live_via_direct">官方信号</string>
-    <string name="live_via_youtube_app">Opens in the YouTube app</string>
+    <string name="live_via_youtube_app">在 YouTube 应用中打开</string>
     <string name="live_country">国家/地区</string>
     <string name="live_country_all">所有国家/地区</string>
     <string name="live_country_intl">国际</string>

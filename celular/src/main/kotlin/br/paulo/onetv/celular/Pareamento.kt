@@ -1,5 +1,6 @@
 package br.paulo.onetv.celular
 
+import br.paulo.tvlauncher.optText
 import org.json.JSONArray
 import org.json.JSONObject
 import java.security.MessageDigest
@@ -170,6 +171,12 @@ object Pareamento {
     /** Fora de casa: o https do Tailscale (certificado de verdade, sem fixação), se a TV mandou o nome. */
     fun enderecoFora(tv: Tv): String? = tv.ts.takeIf { it.isNotEmpty() }?.let { "https://$it:$PORTA_TAILSCALE/" }
 
+    /**
+     * Viés 11/12/2026 (camada do celular = controlar): o QR comum (sem "ir" para uma aba e sem a 1ª configuração) entra
+     * pelo app e abre o controle, não o painel de ajustes. Só com o certificado no QR: sem ele não há conversa direta.
+     */
+    fun controleAposQr(l: Lido): Boolean = !l.primeira && l.ir.isEmpty() && l.fp.isNotEmpty()
+
     /** O fim do endereço para entrar com o código lido (o painel tira do endereço na hora). */
     fun fragmento(l: Lido): String =
         if (l.primeira) "#primeira=${l.codigo}" else "#qr=${l.codigo}" + (if (l.ir.isNotEmpty()) "&ir=${l.ir}" else "")
@@ -274,7 +281,7 @@ object Pareamento {
     fun deJson(s: String?): List<Tv> = try {
         val a = JSONArray(s ?: "[]")
         (0 until a.length()).mapNotNull { i -> a.optJSONObject(i)?.let {
-            Tv(it.optString("nome"), it.optString("ip"), it.optString("fp"), it.optString("ts"), it.optString("id"), nomeCasa(it.optString("casa")))
+            Tv(it.optText("nome"), it.optText("ip"), it.optText("fp"), it.optText("ts"), it.optText("id"), nomeCasa(it.optText("casa")))
         } }.filter { IPV4.matches(it.ip) }
     } catch (e: Exception) { emptyList() }
 

@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher
 
 import br.paulo.tvlauncher.resources.R
+import br.paulo.tvlauncher.panel.DestinoPainel
 import android.app.Activity
 import android.os.Bundle
 import android.os.Handler
@@ -83,6 +84,7 @@ class ServicosFilmesActivity : Activity() {
                 val visiveis = estados.filter { it.situacao != Situacao.INDISPONIVEL }
                 if (visiveis.isEmpty()) {
                     lista.addView(Estilo.texto(this, Estilo.Papel.LEGENDA, getString(R.string.sv_sem_chave)).apply { textSize = Estilo.Leitura.AVISO })
+                    AjustarNoCelular.naColuna(this, t, lista, DestinoPainel.SERVICOS, getString(R.string.sv_titulo))
                     setContentView(t.root); t.start()
                     return@post
                 }
@@ -92,6 +94,7 @@ class ServicosFilmesActivity : Activity() {
                         Situacao.CONECTADO -> if (e.servico == Servico.TMDB) getString(R.string.sv_ativo)
                             else e.usuario.ifBlank { getString(R.string.sv_conectado) }
                         Situacao.ENTRANDO -> getString(R.string.sv_entrando)
+                        Situacao.ILEGIVEL -> getString(R.string.contas_nao_leu)
                         else -> getString(R.string.sv_desligado)
                     }
                     // A frase de atribuição do TMDB fica à vista na linha (o TMDB exige); o resto vai para a coluna da direita.
@@ -103,6 +106,7 @@ class ServicosFilmesActivity : Activity() {
                     lista.addView(linha, t.lpRow())
                     if (e.servico == foco || focar == null) focar = linha
                 }
+                AjustarNoCelular.naColuna(this, t, lista, DestinoPainel.SERVICOS, getString(R.string.sv_titulo))
                 setContentView(t.root)
                 t.start(focar)
             }
@@ -119,6 +123,7 @@ class ServicosFilmesActivity : Activity() {
         val s = e.servico
         when {
             s == Servico.TMDB -> Unit
+            e.situacao == Situacao.ILEGIVEL -> desenhar(s)   // tenta ler de novo; não oferece entrar por cima
             // Conta conectada: a tela dela (o que sincroniza, listas, sair). OpenSubtitles só tem o sair.
             e.situacao == Situacao.CONECTADO && s != Servico.OPENSUBTITLES -> SincronizarActivity.abrir(this, s)
             e.situacao == Situacao.CONECTADO -> perguntarSair(s)
@@ -318,7 +323,6 @@ class ServicosFilmesActivity : Activity() {
         super.onDestroy()
     }
 
-    private fun dp(v: Int) = (v * resources.displayMetrics.density + 0.5f).toInt()
 
     /** A falha no idioma da TV. Erro de rede ou interno vira "o serviço não respondeu" em vez do texto cru do Java. */
     private fun textoFalha(e: Throwable): String {

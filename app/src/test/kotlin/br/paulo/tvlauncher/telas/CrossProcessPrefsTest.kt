@@ -113,6 +113,52 @@ class CrossProcessPrefsTest {
         assertFalse("fora do :player não faz nada", CrossProcessPrefs.inPlayer)
     }
 
+    /**
+     * A cópia remota vive o processo inteiro (fica em `remotos`): pedida por uma tela, não pode guardar a tela.
+     * Defeito real (heap dump do `:player`, 09/12/2026): o arquivo local capturava o ContextImpl da SeriesActivity e
+     * ela ficava viva depois de fechada, com 175 Views.
+     */
+    @Test fun copiaRemotaNaoSeguraATela() {
+        val tela = Robolectric.buildActivity(android.app.Activity::class.java).create().get()
+        dono.edit().putInt("k", 4).commit()
+        val p = CrossProcessPrefs.wrap(tela, here = true).getSharedPreferences(NOME, Context.MODE_PRIVATE)
+        assertEquals(4, p.getInt("k", -1))
+        val caminho = alcanca(p, tela)
+        assertNull("a cópia remota alcança a tela por: $caminho", caminho)
+    }
+
+    /**
+     * Procura [alvo] pelos campos de [de], até 6 passos. Devolve o caminho, ou null. Só entra em objetos nossos: o
+     * Android guarda a tela da frente no contexto do app (ContextImpl.mAutofillClient) e isso não é vazamento nosso.
+     * Achar [alvo] direto num campo nosso basta: no defeito, o Wrapped guardava a tela em mBase.
+     */
+    private fun alcanca(de: Any, alvo: Any): String? {
+        val vistos = java.util.Collections.newSetFromMap(java.util.IdentityHashMap<Any, Boolean>())
+        var nivel = listOf(de to de.javaClass.simpleName)
+        repeat(6) {
+            val proximo = ArrayList<Pair<Any, String>>()
+            for ((o, rota) in nivel) {
+                if (o === alvo) return rota
+                if (!vistos.add(o) || !nosso(o.javaClass.name)) continue
+                var c: Class<*>? = o.javaClass
+                while (c != null && !c.name.startsWith("java.") && !c.name.startsWith("kotlin.")) {
+                    for (f in c.declaredFields) {
+                        if (f.type.isPrimitive || java.lang.reflect.Modifier.isStatic(f.modifiers)) continue
+                        // A fila de avisos da thread principal é do processo, não da tela: não leva a ela.
+                        if (android.os.Handler::class.java.isAssignableFrom(f.type)) continue
+                        val v = runCatching { f.isAccessible = true; f.get(o) }.getOrNull() ?: continue
+                        proximo += v to "$rota.${f.name}"
+                    }
+                    c = c.superclass
+                }
+            }
+            nivel = proximo
+        }
+        return null
+    }
+
+    private fun nosso(classe: String) = classe.startsWith("br.paulo.tvlauncher.")
+
     @Test fun arquivoGrandeFicaLocal() {
         val grande = "x".repeat((CrossProcessPrefs.MAX_BYTES + 10).toInt())
         dono.edit().putString("cache", grande).commit()

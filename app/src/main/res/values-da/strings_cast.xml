@@ -12,4 +12,7 @@
     <string name="cast_falhou">Kunne ikke sende til %1$s. Er det tændt og på samme netværk?</string>
     <string name="cast_identidade">%1$s har ændret sig siden sidst. Af sikkerhedshensyn blev intet sendt.</string>
     <string name="cast_nao_da">Denne kanal kan ikke castes herfra.</string>
+    <string name="cast_sem_rede">Dette tv er ikke på hjemmenetværket og kan derfor ikke sende.</string>
+    <string name="cast_nao_tocou">%1$s kunne ikke afspille det. Prøv igen, eller vælg noget andet.</string>
+    <string name="cast_perdeu">Forbindelsen til %1$s blev afbrudt.</string>
 </resources>

@@ -77,8 +77,18 @@ export async function handleRecipes(env) {
   if (!env.FLEET) return json({ error: 'unavailable' }, 503);
   const r = await env.FLEET.get(env.FLEET.idFromName('fleet')).recipes();
   const data = JSON.stringify({ day: r.day ?? null, recipes: r.recipes ?? [] });
-  const sig = await signText(data, env.RECIPES_SIGNING_KEY).catch(() => null);
-  return json({ v: RECIPES_VERSION, data, sig }, 200, { 'cache-control': 'public, max-age=3600' });
+  let sig;
+  try {
+    sig = await signText(data, env.RECIPES_SIGNING_KEY);
+  } catch (e) {
+    // Chave configurada mas inválida: antes virava 200 com sig:null guardado 1 h na borda. Agora é erro visível,
+    // sem cache, para a TV tentar de novo e para o log mostrar o defeito.
+    console.error('recipes: assinatura falhou (chave inválida?):', e?.message ?? e);
+    return json({ error: 'signing_failed' }, 503, { 'cache-control': 'no-store' });
+  }
+  // Sem chave a lista sai sem assinatura (as TVs a recusam): não guardar na borda, para valer assim que a chave entrar.
+  const cache = sig ? 'public, max-age=3600' : 'no-store';
+  return json({ v: RECIPES_VERSION, data, sig }, 200, { 'cache-control': cache });
 }
 
 /** A noite (cron): o Fleet refaz o resumo e grava as receitas. */

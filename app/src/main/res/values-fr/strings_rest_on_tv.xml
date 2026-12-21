@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvr_simples">Apps de l’Écran facile</string>
+    <string name="tvr_simples_sub">Jusqu’à 6 grandes cartes. Sans choix, les plus utilisées sont prises.</string>
+    <string name="tvr_cartao">carte %1$d</string>
+    <string name="tvr_roteador">Téléphones vus par le routeur UniFi</string>
+    <string name="tvr_ha">Personnes dans Home Assistant</string>
+    <string name="tvr_presenca">Téléphones qui signalent quelqu’un à la maison</string>
+    <string name="tvr_sem_resposta">%1$s n’a pas répondu ou n’a personne d’enregistré. Vérifiez dans les Paramètres.</string>
+    <string name="tvr_pc_roteador">Choisir dans la liste du routeur</string>
+    <string name="tvr_loja">Boutique sélectionnée</string>
+    <string name="tvr_somar">Ajouter un dépôt</string>
+    <string name="tvr_somar_dica">propriétaire/nom ou lien GitHub</string>
+    <string name="tvr_somar_det">Tout projet qui publie son app sur GitHub Releases. La TV choisit le bon fichier pour elle.</string>
+    <string name="tvr_mac">MAC du PC (AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip">IP du PC (facultatif, pour Jouer sur le PC)</string>
+    <string name="tvr_mac_invalido">MAC non valide (ex. AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip_invalido">IP non valide (ex. 192.168.1.10)</string>
+    <string name="tvr_ips">IP des téléphones</string>
+    <string name="tvr_acordar">Réveiller l’ordinateur</string>
+    <string name="tvr_tirar">Retirer</string>
+    <string name="tvr_loja_sobre">Apps open source, téléchargées depuis le GitHub officiel de chaque projet. À la 1re installation, la TV retient qui l’a signée ; ensuite elle n’accepte que la même signature.</string>
+</resources>

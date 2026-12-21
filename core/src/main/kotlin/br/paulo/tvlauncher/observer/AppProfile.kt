@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.ClockAge
+import br.paulo.tvlauncher.optText
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -245,9 +247,9 @@ object AppProfile {
             val h = c.opens.indices.maxByOrNull { c.opens[it] }
             if (h != null && c.opens[h] >= PREWARM_MIN_OPENS && c.opens[h] >= prewarmShare * total)
                 out += Tip(c.pkg, Advice.PREWARM, h, "abre mais às ${h}h (${"%.1f".format(c.opens[h])} de ${"%.1f".format(total)} aberturas)")
-            if (c.startsMs.size >= RECOMPILE_MIN_SAMPLES && median(c.startsMs) > slowMs && now - c.compiledAt >= RECOMPILE_AGAIN_MS)
+            if (c.startsMs.size >= RECOMPILE_MIN_SAMPLES && median(c.startsMs) > slowMs && ClockAge.of(c.compiledAt, now) >= RECOMPILE_AGAIN_MS)
                 out += Tip(c.pkg, Advice.RECOMPILE, null, "demora ${median(c.startsMs)} ms para abrir (mediana de ${c.startsMs.size})")
-            if (c.pkg !in onDemand && now - c.firstSeen >= UNUSED_MS && now - c.lastOpen >= UNUSED_MS && freezable(c.pkg))
+            if (c.pkg !in onDemand && ClockAge.elapsed(c.firstSeen, now) >= UNUSED_MS && ClockAge.elapsed(c.lastOpen, now) >= UNUSED_MS && freezable(c.pkg))
                 out += Tip(c.pkg, Advice.ON_DEMAND, null, "sem abrir há ${(now - c.lastOpen) / 86_400_000L} dias")
             val cw = crashesWeek(c, now)
             if (cw >= CRASHY_COUNT)
@@ -305,7 +307,7 @@ object AppProfile {
                 val j = arr.getJSONObject(i)
                 // O pacote vira comando de shell (am kill, cmd package compile): só nome de pacote válido (revisor,
                 // 25/11/2026; "sofy_learning" chega por backup e por "Trazer de outra TV").
-                if (!PKG.matches(j.optString("p")) || j.optString("p").length > 150) continue
+                if (!PKG.matches(j.optText("p")) || j.optText("p").length > 150) continue
                 val op = j.optJSONArray("o")
                 val opens = List(24) { k -> op?.optDouble(k, 0.0)?.takeIf { !it.isNaN() } ?: 0.0 }
                 val st = j.optJSONArray("s")

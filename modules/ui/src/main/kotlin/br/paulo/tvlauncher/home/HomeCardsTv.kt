@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.player.ServidorSaude
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.Fundo
 import android.content.Context
 import android.util.Log
@@ -127,9 +129,14 @@ object HomeCardsTv {
 
     private fun falhasDe(ctx: Context): Map<String, Int> = servicos(ctx).associate { it.nome to prefs(ctx).getInt("falhas:" + it.nome, 0) }
 
+    /**
+     * A pílula "fora do ar" da Ilha: primeiro as contas de TV cujo servidor não responde (ServidorSaude, 07/12/2026; não
+     * depende da chave dos cartões), depois os serviços cadastrados (esses sim dependem dela).
+     */
     fun textoServicoFora(ctx: Context): String? {
-        if (!ligado(ctx, Extras.Chave.CARTAO_SERVICO)) return null
-        val fora = HomeCards.foraDoAr(servicos(ctx), falhasDe(ctx))
+        val listas = runCatching { ServidorSaude.avisos(ctx) }.getOrDefault(emptyList()).map { it.conta }
+        val servicosFora = if (ligado(ctx, Extras.Chave.CARTAO_SERVICO)) HomeCards.foraDoAr(servicos(ctx), falhasDe(ctx)) else emptyList()
+        val fora = listas + servicosFora
         if (fora.isEmpty()) return null
         return ctx.getString(R.string.hc_servico_fora, fora.first()) + if (fora.size > 1) "  +${fora.size - 1}" else ""
     }
@@ -143,7 +150,7 @@ object HomeCardsTv {
         if (lista.isEmpty()) return false
         val p = prefs(ctx)
         val agora = System.currentTimeMillis()
-        if (!forcar && agora - p.getLong("servicos_em", 0) < TESTE_SERVICOS_MS) return false
+        if (!forcar && ClockAge.of(p.getLong("servicos_em", 0), agora) < TESTE_SERVICOS_MS) return false
         p.edit().putLong("servicos_em", agora).apply()
         val antes = HomeCards.foraDoAr(lista, falhasDe(ctx))
         val oks = lista.map { HomeCards.respondeu(codigoHttp(it.url)) }
@@ -196,7 +203,7 @@ object HomeCardsTv {
         if (!ligado(ctx, Extras.Chave.CARTAO_COTACAO)) return false
         val p = prefs(ctx)
         val agora = System.currentTimeMillis()
-        if (agora - p.getLong(CHAVE_COTACOES_EM, 0) < HomeCards.VALIDADE_COTACAO_MS) return false
+        if (ClockAge.of(p.getLong(CHAVE_COTACOES_EM, 0), agora) < HomeCards.VALIDADE_COTACAO_MS) return false
         p.edit().putLong(CHAVE_COTACOES_EM, agora).apply()   // falhou também espera: nada de martelar a fonte sem rede
         val casa = moedaDaCasa()
         val json = runCatching {

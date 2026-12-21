@@ -36,6 +36,20 @@ class PackageMigrationRulesTest {
         assertTrue(PackageMigrationRules.safePath("files/player/favoritos.json"))
     }
 
+    @Test fun zipComEntradasDemaisNaoPassa() {
+        // Um zip de verdade com uma entrada acima do teto, lido como a migração lê: a conta para na entrada que passa.
+        val bytes = java.io.ByteArrayOutputStream()
+        java.util.zip.ZipOutputStream(bytes).use { z ->
+            for (i in 0..PackageMigrationRules.MAX_ENTRIES) { z.putNextEntry(java.util.zip.ZipEntry("files/$i")); z.closeEntry() }
+        }
+        var entradas = 0; var parouEm = -1
+        java.util.zip.ZipInputStream(bytes.toByteArray().inputStream()).use { z ->
+            while (z.nextEntry != null) { if (PackageMigrationRules.entradasDemais(++entradas)) { parouEm = entradas; break } }
+        }
+        assertEquals(PackageMigrationRules.MAX_ENTRIES + 1, parouEm)
+        assertFalse(PackageMigrationRules.entradasDemais(PackageMigrationRules.MAX_ENTRIES))
+    }
+
     @Test fun oQueEntraNaCopia() {
         val c = PackageMigrationRules::shouldCopy
         assertTrue(c("shared_prefs/addons.xml"))

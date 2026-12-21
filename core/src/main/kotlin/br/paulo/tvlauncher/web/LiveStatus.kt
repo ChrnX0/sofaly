@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.web
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.Http
 import java.io.IOException
 import java.util.concurrent.ConcurrentHashMap
@@ -9,8 +10,7 @@ import java.util.concurrent.ConcurrentHashMap
  *
  * Porquê: a lista precisa dizer "ao vivo" ou "fora do ar" antes de a pessoa apertar OK, sem raspagem paga. Para quê: só
  * mostra como ao vivo o que está no ar de verdade. Como: canal do YouTube = lê a página `/live` do canal ([LiveCheck.parse],
- * um GET comum, pelo IP da casa); canal com fluxo oficial ([LiveChannels.Channel.hls]) = ao vivo quando o manifesto HLS
- * responde com `#EXTM3U`. O resultado fica em memória por 5 minutos, então abrir a lista de novo não refaz as buscas.
+ * um GET comum, pelo IP da casa). O resultado fica em memória por 5 minutos, então abrir a lista de novo não refaz as buscas.
  * [fetch] é trocável para o teste. Nunca lança: erro de rede vira "fora do ar".
  */
 object LiveStatus {
@@ -24,12 +24,11 @@ object LiveStatus {
 
     /** O que já se sabe e ainda vale (menos de [LiveCheck.CACHE_MS]); null = precisa buscar. */
     fun cached(c: LiveChannels.Channel, now: Long = System.currentTimeMillis()): LiveCheck.State? =
-        cache[c.id]?.takeIf { now - it.at < LiveCheck.CACHE_MS }?.state
+        cache[c.id]?.takeIf { ClockAge.of(it.at, now) < LiveCheck.CACHE_MS }?.state
 
     fun check(c: LiveChannels.Channel, now: Long = System.currentTimeMillis(), fetch: (String) -> String? = ::defaultFetch): LiveCheck.State {
         cached(c, now)?.let { return it }
-        val s = c.hls?.let { if (fetch(it)?.contains("#EXTM3U") == true) LiveCheck.State.LIVE else LiveCheck.State.OFFLINE }
-            ?: LiveCheck.parse(fetch(LiveCheck.pageUrl(c)))
+        val s = LiveCheck.parse(fetch(LiveCheck.pageUrl(c)))
         cache[c.id] = Entry(s, now)
         return s
     }

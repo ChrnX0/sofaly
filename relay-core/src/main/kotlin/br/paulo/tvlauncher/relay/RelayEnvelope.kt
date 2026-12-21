@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.relay
 
+import br.paulo.tvlauncher.optText
 import org.json.JSONObject
 
 /**
@@ -73,7 +74,7 @@ object RelayEnvelope {
         val nonce = env.copyOfRange(CAB, CAB + RelayCrypto.NONCE)
         val texto = RelayCrypto.aesDecifrar(k, nonce, env.copyOfRange(CAB + RelayCrypto.NONCE, env.size), cab + meuId.toByteArray(Charsets.US_ASCII)) ?: return null
         val o = runCatching { JSONObject(String(texto, Charsets.UTF_8)) }.getOrNull() ?: return null
-        val id = o.optString("id"); val t = o.optLong("t", -1); val tipo = o.optString("kind")
+        val id = o.optText("id"); val t = o.optLong("t", -1); val tipo = o.optText("kind")
         if (id.length !in 8..64 || tipo.isEmpty() || t < 0) return null
         if (t > agora + FOLGA_MS || t < agora - VALIDADE_MS) return null
         return Aberto(de, Mensagem(id, t, tipo, o.optJSONObject("data") ?: JSONObject()))
@@ -91,12 +92,15 @@ object RelayEnvelope {
         val saida = ArrayList<Recebido>()
         for (i in 0 until a.length()) {
             val o = a.optJSONObject(i) ?: continue
-            val id = o.optString("id").takeIf { it.isNotEmpty() && it.length <= 100 } ?: continue
-            val dados = runCatching { RelayCrypto.deB64(o.optString("data")) }.getOrDefault(ByteArray(0))
-            saida += Recebido(id, o.optString("from"), o.optLong("created"), dados)
+            val id = o.optText("id").takeIf { it.isNotEmpty() && it.length <= 100 } ?: continue
+            val dados = runCatching { RelayCrypto.deB64(o.optText("data")) }.getOrDefault(ByteArray(0))
+            saida += Recebido(id, o.optText("from"), o.optLong("created"), dados)
         }
         return saida
     }
+
+    /** A resposta paginada (GET /v1/inbox/pending?limit=N) diz "more": true quando sobrou envelope na caixa. */
+    fun temMais(texto: String?): Boolean = runCatching { JSONObject(texto ?: return false).optBoolean("more", false) }.getOrDefault(false)
 
     /** O "from" que o servidor viu tem que bater com o remetente escrito no envelope (senão nem tenta abrir). */
     fun remetenteConfere(r: Recebido): Boolean = remetente(r.dados)?.let { it == r.de } ?: false

@@ -5,7 +5,7 @@
     <string name="net_photos_dim_text">“%1$s” está em “%2$s”, que não mostra fotografias. Para as ver, mude para “%3$s”.</string>
     <string name="net_photos_dim_switch">Mudar para “%1$s”</string>
     <string name="net_photos_dim_keep">Manter “%1$s”</string>
-    <string name="net_photos_dim_kept">Fotografias escolhidas. Com o início só a escurecer, aparecem apenas quando a proteção de ecrã abre sobre outra app.</string>
+    <string name="net_photos_dim_kept">Fotografias escolhidas. Com o início só a escurecer, aparecem apenas quando a protetor de ecrã abre sobre outra app.</string>
     <string name="energy_watts">Consumo da TV</string>
     <string name="energy_watts_det">Watts da TV com o Chromecast, da etiqueta ou de uma tomada medidora. O resumo da semana transforma as horas em kWh.</string>
     <string name="energy_price">Preço da eletricidade</string>

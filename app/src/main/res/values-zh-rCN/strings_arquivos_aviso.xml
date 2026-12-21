@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso antes da tela do Android "acesso a todos os arquivos" (só na Play): ArquivosAvisoActivity. -->
+<resources>
+    <string name="arq_aviso_titulo">允许 Sofaly 管理所有文件吗？</string>
+    <string name="arq_aviso_texto">Sofaly 的文件管理器、备份和 U 盘功能需要访问这台电视和你的 U 盘上的所有文件。Sofaly 只在你提出要求时才使用：列出、打开、复制、移动或删除你选择的文件，保存和恢复你的备份（也包括存到 U 盘），以及从存储空间读取你自己的视频和游戏文件。你可以随时在 Android 的特殊访问设置中关闭。</string>
+    <string name="arq_aviso_onde">在下一个界面中，打开 Sofaly 的开关。</string>
+</resources>

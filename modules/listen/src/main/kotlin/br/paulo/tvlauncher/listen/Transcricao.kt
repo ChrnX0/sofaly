@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.listen
 
+import br.paulo.tvlauncher.optText
 import org.json.JSONObject
 import java.text.Normalizer
 import java.util.Locale
@@ -54,9 +55,10 @@ object Transcricao {
             val ini = o.optDouble("startTime", Double.NaN); val fim = o.optDouble("endTime", Double.NaN)
             if (ini.isNaN()) return@mapNotNull null
             Trecho((ini * 1000).toLong(), if (fim.isNaN()) (ini * 1000).toLong() else (fim * 1000).toLong(),
-                o.optString("body"), o.optString("speaker"))
+                o.optText("body"), o.optText("speaker"))
         }
     }.getOrDefault(emptyList())
+
 
     private val SETA = Regex("""([\d:.,]+)\s*-->\s*([\d:.,]+)""")
     private val TAG = Regex("<[^>]+>")

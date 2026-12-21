@@ -1,5 +1,11 @@
 # Página da loja
 
+> **Atenção (08/12/2026):** este arquivo descreve a Play ENXUTA (decisão de 18/11, trocada em 07/12 pela versão COMPLETA).
+> O que vale hoje é `core/.../PlayPolicy.kt` (KEPT_ON_PLAY) e, para a ficha e o Data safety completos, os arquivos
+> `play-loja/{ficha-completa-en-pt,data-safety-completo,riscos-play-completo}.md` nos arquivos do projeto.
+> Onde este texto disser que IPTV, add-ons de stream, leitura do código de pareamento, virar dono pela TV, Shizuku oficial,
+> delegação do Device Owner, TV ao vivo oficial ou congelar como dono NÃO existem na Play, está desatualizado.
+
 Texto do teste fechado, em dia com a ficha de 03/12/2026 (a versão da Play sai sem venda, tudo liberado: nada de planos aqui).
 As 16 línguas completas ficam nos arquivos do projeto (`play-loja/ficha-16-idiomas.md`); aqui só en-US e pt-BR, que servem de base.
 Limites da Play: nome 30, curta 80, completa 4.000. Traduções além de en-US e pt-BR são sem revisão de falante nativo.

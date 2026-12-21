@@ -12,7 +12,10 @@ async function carregarPlugins() {
   const status = $('statusPlugins');
   if (!status) return;
   mostrar(status, '');
-  try { ultimoPlugins = await chamar('GET', '/api/plugins'); } catch (e) { mostrar(status, textoErro(e)); return; }
+  let r;
+  try { r = await chamar('GET', '/api/plugins'); } catch (e) { mostrar(status, textoErro(e)); return; }
+  if (faltaLista(r, 'fundos', 'icones', 'cartoes', 'botoes', 'vitrine')) { mostrar(status, textoErro(RESPOSTA_INCOMPLETA())); return; }
+  ultimoPlugins = r;
   desenharPlugins();
 }
 
@@ -44,6 +47,8 @@ async function mudarPlugin(titulo, texto, rotulo, rota, corpo) {
 function desenharPlugins() {
   const r = ultimoPlugins;
   if (!r) return;
+  // TV de outra versão ou resposta vazia: listas vazias, não erro (caça 04/12/2026).
+  for (const k of ['fundos', 'icones', 'cartoes', 'botoes', 'vitrine']) if (!Array.isArray(r[k])) r[k] = [];
   const t = r.textos || {};
   $('detPlugins').textContent = t.det || '';
   const caixa = $('listaPlugins');

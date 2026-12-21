@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Motivos de erro em frase simples para a TV (09/12/2026). -->
+<resources>
+    <string name="em_chave_api">APIキーは英数字のみ（16〜64文字）です</string>
+    <string name="em_falta_login">ユーザー名またはパスワードがありません</string>
+    <string name="em_max_reservas">予備サーバーは最大3台までです</string>
+    <string name="em_link_http">リンクは http:// または https:// で始めてください</string>
+    <string name="em_servidor_invalido">このサーバーアドレスは正しくありません</string>
+    <string name="em_conta_sumiu">このアカウントはもう存在しません</string>
+    <string name="em_mesmo_endereco">すでに現在のアドレスです</string>
+    <string name="em_aceite_termos">追加する前に、テレビでリストの利用規約に同意してください</string>
+    <string name="em_limite_contas">アカウントはすでに8件あります。先に1件削除してください</string>
+    <string name="em_cidade_invalida">正しい都市名を入力してください</string>
+    <string name="em_cidade_nao_achada">都市が見つかりません</string>
+    <string name="em_cep_invalido">CEPが正しくありません（8桁です）</string>
+    <string name="em_numero_invalido">その番号は正しくありません</string>
+    <string name="em_cep_nao_achado">CEPが見つかりません（またはインターネットに未接続）</string>
+    <string name="em_endereco_nao_achado">その住所は地図で見つかりませんでした</string>
+    <string name="pn_adb_ocupado">接続が混み合っています。もう一度お試しください</string>
+    <string name="tn_login">Tailscaleにサインインできませんでした。インターネットを確認してもう一度お試しください</string>
+    <string name="tn_funnel">TailscaleコンソールでHTTPSとFunnelをオンにして、もう一度お試しください</string>
+    <string name="tn_generico">リモートアクセスを開始できませんでした。しばらくしてからもう一度お試しください</string>
+</resources>

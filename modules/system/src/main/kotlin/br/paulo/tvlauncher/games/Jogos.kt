@@ -106,6 +106,12 @@ object Jogos {
         pacotes.withIndex().sortedWith(compareByDescending<IndexedValue<String>> { uso[it.value] ?: 0L }.thenBy { it.index })
             .map { it.value }
 
+    /**
+     * O jogo escolhido depois de a lista ser relida: o mesmo pacote se ainda está instalado, senão o primeiro da lista
+     * (antes o jogo desinstalado seguia escolhido e o "Chamar a turma" e o "Jogar no PC" usavam ele). Null = lista vazia.
+     */
+    fun reescolher(atual: String?, pacotes: List<String>): String? = pacotes.firstOrNull { it == atual } ?: pacotes.firstOrNull()
+
     /** O jogo usado por último entre [pacotes] (o fundo do card Jogos na HOME). Null = nenhum usado. */
     fun ultimoUsado(pacotes: Collection<String>, uso: Map<String, Long>): String? =
         pacotes.filter { (uso[it] ?: 0L) > 0L }.maxByOrNull { uso.getValue(it) }
@@ -132,6 +138,20 @@ object Jogos {
     const val ESPERA_PC_MS = 60_000L
     /** Sem IP do PC guardado não dá para perguntar se ele acordou: espera este tempo fixo e abre o app. */
     const val ESPERA_SEM_IP_MS = 20_000L
+
+    /** Portas que um PC ligado costuma ter abertas: Sunshine/GeForce Experience, Steam, e as de qualquer Windows. */
+    val PORTAS_PC = listOf(47989, 27036, 445, 3389)
+
+    /**
+     * Alguma das [portas] abre? Tenta TODAS ao mesmo tempo ([conectar] devolve true se a porta abriu) e espera no
+     * máximo [limiteMs]. Antes eram uma de cada vez, 800 ms cada: com o PC desligado cada pergunta levava até 3,2 s,
+     * o contador do "Jogar no PC" andava aos trancos e o Cancelar demorava a valer.
+     */
+    fun algumaAbre(portas: List<Int>, limiteMs: Long, conectar: (Int) -> Boolean): Boolean {
+        val achou = java.util.concurrent.atomic.AtomicBoolean(false)
+        br.paulo.tvlauncher.Fundo.juntos(limiteMs, *portas.map { p -> { if (conectar(p)) achou.set(true) } }.toTypedArray())
+        return achou.get()
+    }
 
     /** IPv4 "192.168.1.10" válido? (o IP do PC fica nas preferências, nunca no código). */
     fun ipValido(texto: String): Boolean {

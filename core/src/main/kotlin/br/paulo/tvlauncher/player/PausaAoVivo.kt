@@ -28,6 +28,7 @@ object PausaAoVivo {
     const val TETO_BYTES_MIN = 16L * 1024 * 1024    // heap minúsculo (não esperado): ainda segura uns segundos
     const val BITRATE_PADRAO = 8_000_000L           // bitrate desconhecido (o .ts do Xtream não diz): o pior caso
     const val NORMAL_MS = 50_000L                   // fora da pausa, o buffer à frente fica no padrão do Media3 (50 s)
+    const val INICIO_MS = 1_000L                    // buffer mínimo para começar a tocar (o padrão do Media3 é 2,5 s)
     const val FOLGA_MS = 15_000L                    // HLS chega em pedaços de 6 a 10 s: tolerância ao conferir o buffer
 
     /** Bytes que a pausa pode ocupar, a partir do teto do heap do processo (Runtime.maxMemory()). */

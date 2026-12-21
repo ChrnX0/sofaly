@@ -2,8 +2,8 @@
 <resources>
     <!-- Screensaver remote keys (idea 28) -->
     <!-- Screensaver photos from a network folder (idea 27) -->
-    <string name="rede_fotos_usar">Folosește aceste fotografii în screensaver</string>
-    <string name="rede_fotos_parar">Nu mai folosi aceste fotografii în screensaver</string>
+    <string name="rede_fotos_usar">Folosește aceste fotografii în economizor de ecran</string>
+    <string name="rede_fotos_parar">Nu mai folosi aceste fotografii în economizor de ecran</string>
     <plurals name="rede_fotos_sub">
         <item quantity="one">%1$d fotografie · copiată pe TV, funcționează cu computerul oprit</item>
         <item quantity="few">%1$d fotografii · copiate pe TV, funcționează cu computerul oprit</item>

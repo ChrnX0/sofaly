@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_fora_dns">Alamat server “%1$s” tidak ditemukan di internet (tidak ada respons sejak %2$s). Minta alamat baru ke penyedia Anda.</string>
+    <string name="iptv_fora_sem_resposta">Server “%1$s” tidak merespons sejak %2$s. Minta alamat baru ke penyedia Anda.</string>
+    <string name="iptv_fora_reservas_nenhum">Tips: tambahkan server cadangan ke akun dan TV akan beralih sendiri.</string>
+    <string name="iptv_fora_reservas_sim">Server cadangan juga tidak merespons.</string>
+</resources>

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.ClockAge
 import android.app.Activity
 import android.app.Application
 import android.os.Bundle
@@ -52,19 +53,35 @@ object ScreenTrail {
     @Synchronized
     fun presas(agora: Long = SystemClock.uptimeMillis()): Map<String, Int> {
         destruidas.removeAll { it.ref.get() == null }
-        return destruidas.filter { agora - it.em >= IDADE_MIN_MS }.groupingBy { it.nome }.eachCount()
+        return destruidas.filter { ClockAge.of(it.em, agora) >= IDADE_MIN_MS }.groupingBy { it.nome }.eachCount()
     }
 
     @Synchronized
     @androidx.annotation.VisibleForTesting
     fun limparDestruidas() = destruidas.clear()
 
+    // A tela deste processo que está retomada. Quem a lê é a conferência de telas (#2304).
+    private var retomada: java.lang.ref.WeakReference<Activity>? = null
+
+    /**
+     * A classe da nossa tela que está NA FRENTE agora (retomada e com o foco), ou null. É a verdade de dentro do processo:
+     * o JanelaNaFrente guarda o último evento de janela, que pode ser de outro app e ficar velho, porque abrir a HOME já
+     * aberta não gera evento novo. Com diálogo por cima, a tela perde o foco e isto dá null.
+     */
+    fun emFoco(): String? = retomada?.get()?.takeIf { it.hasWindowFocus() }?.javaClass?.name
+
     fun instalar(app: Application) {
         app.registerActivityLifecycleCallbacks(object : Application.ActivityLifecycleCallbacks {
             override fun onActivityCreated(a: Activity, s: Bundle?) = marcar(if (s == null) "created" else "recreated", a.javaClass.simpleName)
             override fun onActivityStarted(a: Activity) {}
-            override fun onActivityResumed(a: Activity) = marcar("resumed", a.javaClass.simpleName)
-            override fun onActivityPaused(a: Activity) = marcar("paused", a.javaClass.simpleName)
+            override fun onActivityResumed(a: Activity) {
+                retomada = java.lang.ref.WeakReference(a)
+                marcar("resumed", a.javaClass.simpleName)
+            }
+            override fun onActivityPaused(a: Activity) {
+                if (retomada?.get() === a) retomada = null
+                marcar("paused", a.javaClass.simpleName)
+            }
             override fun onActivityStopped(a: Activity) {}
             override fun onActivitySaveInstanceState(a: Activity, s: Bundle) {}
             override fun onActivityDestroyed(a: Activity) {

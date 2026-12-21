@@ -37,14 +37,13 @@ object HomeAppLoader {
      * Resultado de [load]. [staleArt] = apps cujo APK mudou (a capa e o ícone da cruz guardados podem ser a arte antiga,
      * home-6): a MainActivity tira dos mapas dela, e tira também tudo que não está em [apps] (app desinstalado).
      */
-    class Loaded(val apps: List<Item>, val gamesOnTv: Int, val staleArt: Set<String>)
+    class Loaded(val apps: List<Item>, val staleArt: Set<String>)
 
     /** Todos os apps de TV instalados, sem ordem e sem tirar os ocultos (quem organiza é [visible]). Fora da thread da tela. */
     fun load(ctx: Context): Loaded {
         val pm = ctx.packageManager
         val res = ctx.resources
         val itens = LinkedHashMap<String, Item>()
-        val jogos = HashSet<String>()   // pacotes de jogo com ícone na TV, de sistema também (a conta da tela Jogos)
         val velhos = HashSet<String>()
         val pacoteIcones = PacoteIcones.versao(ctx)
         // O idioma da TV entra nas chaves (caça 02/12/2026): o nome guardado (aqui e no AppsEmDisco) é o do idioma em que
@@ -58,10 +57,9 @@ object HomeAppLoader {
         for (ri in HomeApps.launcherActivities(ctx)) {
             val pkg = ri.activityInfo.packageName
             if (HomeApps.isOurs(ctx, pkg) || pkg in itens || pkg in plugins) continue
-            // Jogos contam ANTES do filtro de sistema (17/11/2026): a tela Jogos (JogosTv.listar) mostra também os de
-            // sistema, como o Play Games; contar só os instalados por você dava "5 jogos" na cruz e "Todos · 6" no hub.
+            // Jogos são marcados ANTES do filtro de sistema (17/11/2026): a tela Jogos (JogosTv.listar) mostra também os de
+            // sistema, como o Play Games. (A conta de jogos que saía daqui não era lida por ninguém: saiu em 04/12/2026.)
             JogosTv.primar(ctx, pkg, ri.activityInfo.applicationInfo.category)
-            if (JogosTv.ehJogo(ctx, pkg)) jogos += pkg
             // Instalado por você, ou de sistema em SEMPRE_MOSTRAR (HomeApps.shows).
             if (!HomeApps.shows(ri)) continue
             // Cache por APK (04/11/2026): isto roda a cada volta à HOME (medido 107-260 ms quando rodava na thread da
@@ -104,7 +102,7 @@ object HomeAppLoader {
                 DesenhoHome.iconeRedondo(res, e.icone ?: IconeApp(IconeApp.Tipo.TV))).also { cache[e.chave] = chave to it }
         }
         cache.keys.retainAll(itens.keys)   // app desinstalado sai do cache
-        return Loaded(itens.values.toList(), jogos.size, velhos)
+        return Loaded(itens.values.toList(), velhos)
     }
 
     /** A chave de cache de uma entrada HDMI/AV: muda quando o nome, o pacote de ícones ou o idioma mudam (caça 02/12/2026). */

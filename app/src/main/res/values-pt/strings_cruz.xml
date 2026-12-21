@@ -5,7 +5,7 @@
     <string name="cruz_assistir">Assistir</string>
     <string name="cruz_ouvir">Ouvir</string>
     <string name="cruz_jogar">Jogar</string>
-    <string name="cruz_aplicativos">Aplicativos</string>
+    <string name="cruz_aplicativos">Apps</string>
     <string name="cruz_todos_apps">Todos os apps</string>
     <string name="cruz_todos_apps_sub">Ver, mover e esconder os apps</string>
     <string name="cruz_radio">Rádio</string>
@@ -16,6 +16,14 @@
     <string name="cruz_jogo">Jogo</string>
     <string name="cruz_icones">Ícones da tela inicial</string>
     <string name="cruz_icones_det">Desenho dos ícones das categorias e dos itens</string>
+    <string name="cruz_cores">Cores dos ícones</string>
+    <string name="cruz_cores_det">Cada mundo com a sua cor, ou uma cor só para tudo</string>
+    <string name="cruz_cores_sofaly">Cores do Sofaly</string>
+    <string name="cruz_cor_ambar">Âmbar</string>
+    <string name="cruz_cor_turquesa">Turquesa</string>
+    <string name="cruz_cor_violeta">Violeta</string>
+    <string name="cruz_cor_verde">Verde</string>
+    <string name="cruz_cor_gelo">Gelo</string>
     <string name="cruz_objeto">Objeto</string>
     <string name="cruz_simbolo">Símbolo</string>
     <string name="cruz_duotom">Duotom</string>
@@ -31,7 +39,6 @@
     <string name="cruz_soltar">Tirar do topo</string>
     <string name="cruz_tocando">Tocando: %1$s</string>
     <string name="cruz_precisa_internet">Precisa de internet</string>
-    <string name="cruz_ambiente">Descanso de tela</string>
     <string name="cruz_paralaxe">Movimento da arte</string>
     <string name="cruz_paralaxe_det">A arte desliza um pouco ao andar</string>
     <string name="cruz_paralaxe_so_tema">Só com o fundo “%1$s”</string>
@@ -87,4 +94,11 @@
     <string name="cruz_icone_seguir">Seguir o conjunto (%1$s)</string>
     <string name="cruz_icone_de">Ícone: %1$s</string>
     <string name="strip_selo_ao_vivo">AO VIVO</string>
+    <string name="cruz_paraver">Para ver</string>
+    <string name="cruz_paraver_n">%1$d para ver</string>
+    <string name="cruz_paraver_cfg">Cartão Para ver</string>
+    <string name="cruz_paraver_cfg_det">Mostra o último título que você guardou para ver, em Assistir</string>
+    <string name="cruz_outros_cfg">Continuar de outros apps</string>
+    <string name="cruz_outros_cfg_det">Mostra em Assistir o que parou no meio em outros apps</string>
+    <string name="ra_zapear">Estação: %1$s</string>
 </resources>

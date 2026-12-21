@@ -60,12 +60,15 @@ class JoinTwoTvsTest {
 
     @Before fun preparar() {
         FakeKeystore.install()
+        TvsActivity.esquecerAvisoPendente()
         RelayCelular.resetCacheForTest()
         relay = FakeRelay()
         RelayCelular.server = "http://127.0.0.1:${relay.port}"
     }
 
     @After fun parar() {
+        TvFalsa.drenar()
+        TvsActivity.esquecerAvisoPendente()
         relay.stop()
         RelayCelular.server = "https://api.sofaly.tv"
         RelayCelular.resetCacheForTest()
@@ -149,7 +152,7 @@ class JoinTwoTvsTest {
         val hora = p.headers["x-sofaly-time"]!!.toLong()
         assertTrue("hora fora da folga: $hora", kotlin.math.abs(System.currentTimeMillis() / 1000 - hora) <= 60)
         assertTrue("assinatura não confere", RelayCrypto.edConferir(edPub,
-            RelayCrypto.textoAssinado("POST", caminho, hora, p.body), RelayCrypto.deB64url(p.headers["x-sofaly-signature"]!!)))
+            RelayCrypto.textoAssinado("POST", caminho, hora, p.body, p.headers["x-sofaly-nonce"]), RelayCrypto.deB64url(p.headers["x-sofaly-signature"]!!)))
         // A TV abre com a chave dela e a X25519 do celular (que ela guardou ao parear com o PIN).
         val xCelular = RelayCrypto.xPublica(eu.x)
         val aberto = RelayEnvelope.abrir(destino.id, destino.xPriv, p.body, System.currentTimeMillis()) { if (it == eu.id) xCelular else null }
@@ -343,6 +346,38 @@ class JoinTwoTvsTest {
         ShadowLooper.idleMainLooper()
         assertTrue("nenhum aviso numa tela destruída", ShadowAlertDialog.getLatestAlertDialog() === d)
     }
+
+    @Test fun girarATelaComOPedidoNoArNaoPerdeOResultado() {
+        // Caça 09/12/2026: o aviso era dado à Activity antiga (destruída) e descartado; a pessoa nunca sabia se ligou.
+        comRelay("Sala", "192.168.0.10", "aaaa0001")
+        comRelay("Praia", "10.0.0.20", "bbbb0002", casa = "Praia")
+        val segura = CountDownLatch(1)
+        relay.hold = segura
+        val c = abrirLista()
+        val d = abrirEscolha(c.get())
+        marcar(d, "Sala", "Praia")
+        val esperado = pronto(d, "Sala", "Praia")
+        ligar(d)
+        assertTrue(TvFalsa.esperar { relay.requests.isNotEmpty() })
+        c.recreate()
+        ShadowLooper.idleMainLooper()
+        segura.countDown()
+        assertTrue(TvFalsa.esperar(10_000) { relay.requests.size == 2 && relay.answered.get() == 2 })
+        assertTrue("o aviso do resultado não chegou à tela nova", TvFalsa.esperar(10_000) {
+            ShadowLooper.idleMainLooper(); ShadowAlertDialog.getLatestAlertDialog()?.let { it !== d && mensagem(it) == esperado } == true
+        })
+    }
+
+    @Test fun girarATelaFechaOsDialogosAbertosSemVazarJanela() {
+        comRelay("Sala", "192.168.0.10", "aaaa0001")
+        comRelay("Praia", "10.0.0.20", "bbbb0002", casa = "Praia")
+        val c = abrirLista()
+        val d = abrirEscolha(c.get())
+        assertTrue(d.isShowing)
+        c.recreate()
+        ShadowLooper.idleMainLooper()
+        assertFalse("o diálogo da tela antiga ficou aberto", d.isShowing)
+    }
 }
 
 /**
@@ -403,5 +438,4 @@ class FakeRelay {
         answered.incrementAndGet()
     }
 
-    fun stop() { runCatching { socket.close() }; pool.shutdownNow() }
-}
+    fun stop() { runCatching { socket.close() }; pool.shutdownNow() }}

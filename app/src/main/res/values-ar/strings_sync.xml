@@ -29,7 +29,7 @@
     <string name="sync_sair">تسجيل الخروج من %1$s</string>
     <string name="sync_bloqueado">متوقف مؤقتًا: وضع الضيوف أو ملف طفل مفعّل.</string>
     <string name="sync_outro_perfil">متوقف مؤقتًا: المزامنة تخص ملفًا شخصيًا آخر.</string>
-    <string name="sync_trakt_cheia">قائمتك في Trakt ممتلئة (الحسابات المجانية تتسع لـ100). يواصل المشغّل على التلفزيون فقط.</string>
+    <string name="sync_trakt_cheia">قائمتك في Trakt ممتلئة (الحسابات المجانية تتسع لـ100). يواصل Sofaly على التلفزيون فقط.</string>
     <string name="sync_ligado">مفعّل</string>
     <string name="sync_desligado">متوقف</string>
     <string name="sync_fonte_trakt">بيانات من Trakt (trakt.tv)</string>

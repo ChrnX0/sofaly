@@ -30,7 +30,7 @@
     <string name="rede_volta_porta">电视上的端口 %1$d 被占用。请关闭其他应用后重试。</string>
     <string name="rede_gd_explica">在电脑上操作一次，在你的 Google Cloud 项目（console.cloud.google.com）中：APIs &amp; Services › Library › 开启“Google Drive API”。在 Google Auth Platform › Data Access 中添加 …/auth/drive.readonly 范围。在 Clients › Create client › Web application 的 Authorized redirect URIs 中填入 %1$s。将 Client ID 和 Client secret 复制到这里。</string>
     <string name="rede_gd_id">Client ID（…apps.googleusercontent.com）</string>
-    <string name="rede_gd_segredo">Client secret</string>
+    <string name="rede_gd_segredo">客户端密码</string>
     <string name="rede_gd_erro">请从客户端页面复制两者：ID 以 .apps.googleusercontent.com 结尾，密钥通常以 GOCSPX- 开头。</string>
     <string name="rede_gd_aviso">如果 Google 提示应用未经验证，请点按 高级 › 转至（这是你自己的应用）。</string>
 </resources>

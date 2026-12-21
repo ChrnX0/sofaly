@@ -33,10 +33,30 @@ class PainelHtmlTest {
     @Test fun traducaoCarregaPrimeiro() {
         val i18n = html.indexOf("<script src=\"i18n.js\"")
         assertTrue("index.html carrega i18n.js", i18n >= 0)
-        val outros = Regex("""<script src="([^"]+)"""").findAll(html).map { it.groupValues[1] }.toList()
+        val outros = Regex("""<script\b[^>]*?\bsrc="([^"]+)"""").findAll(html).map { it.groupValues[1] }.toList()
         assertEquals("i18n.js é o primeiro script", "i18n.js", outros.first())
         val js = listOf("src/main/assets/painel/i18n.js", "app/src/main/assets/painel/i18n.js").map(::File).first { it.isFile }.readText()
         assertTrue("só traduz fora do português", js.contains("/^pt/i.test(idioma)"))
+    }
+
+    /**
+     * 04/12/2026 (desempenho): os scripts do painel são "defer" para a página desenhar sem esperar por eles. Um script
+     * sem defer depois de um com defer rodaria ANTES dele e quebraria a ordem (o app.js precisa vir depois do
+     * i18n-<língua>.js, que o i18n.js enfileira com defer). Só i18n.js e cadeado.js (redireciona para https) ficam
+     * síncronos, no começo.
+     */
+    @Test fun scriptsDoPainelSaoDeferNaOrdem() {
+        val tags = Regex("""<script\b([^>]*)>""").findAll(html).map { it.groupValues[1] }.filter { "src=" in it }.toList()
+        assertTrue("o painel tem scripts", tags.size > 20)
+        val primeiroDefer = tags.indexOfFirst { "defer" in it }
+        assertTrue("nenhum script com defer", primeiroDefer > 0)
+        for ((i, t) in tags.withIndex()) {
+            if (i >= primeiroDefer) assertTrue("script sem defer depois de um com defer: $t", "defer" in t)
+        }
+        val sincronos = tags.take(primeiroDefer).map { Regex("""src="([^"]+)"""").find(it)!!.groupValues[1] }
+        assertEquals(listOf("i18n.js", "cadeado.js"), sincronos)
+        val i18n = listOf("src/main/assets/painel/i18n.js", "app/src/main/assets/painel/i18n.js").map(::File).first { it.isFile }.readText()
+        assertTrue("o i18n.js tem de enfileirar a língua com defer", i18n.contains("document.write('<script defer src=\"i18n-'"))
     }
 
     @Test fun nenhumaAbaDentroDeOutra() {
@@ -70,5 +90,15 @@ class PainelHtmlTest {
     // 10/11/2026: as quebras de linha do passo do Claude sumiam). Estilo vai no style.css, por classe.
     @Test fun semEstiloInline() {
         assertTrue("index.html tem style=\"...\" (a CSP ignora; use uma classe)", !html.contains(" style=\""))
+    }
+
+    /**
+     * app.js roda antes de ui.js e sofy-page.js (todos "defer"). Abrindo o painel direto em #natv, a porta chamava
+     * funções que ainda não existiam ("desenharUso is not defined", 21/12/2026) e ficava sem a contagem de apps.
+     */
+    @Test fun aPortaNaTvEsperaOsScriptsQueUsa() {
+        val js = listOf("src/main/assets/painel/app.js", "app/src/main/assets/painel/app.js").map(::File).first { it.isFile }.readText()
+        val corpo = js.substringAfter("function carregarEstadoNaTv()").substringBefore("desenharUso(")
+        assertTrue(corpo.contains("typeof estadoDaPorta !== 'function'") && corpo.contains("DOMContentLoaded"))
     }
 }

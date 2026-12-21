@@ -51,8 +51,12 @@ object Extras {
         MURAL(true),
         /** Presença pelo roteador UniFi: todos os celulares saíram há 15 min e ninguém mexe no controle = TV dorme. */
         PRESENCA(false),
-        /** "Hoje na TV" na tela Buscar (caixa vazia): o que passa agora e nas próximas 3 h nos canais que interessam. */
-        HOJE_NA_TV(false),
+        /**
+         * "Hoje na TV" na tela Buscar (caixa vazia): o que passa agora e nas próximas 3 h nos canais que interessam.
+         * Ligado por padrão desde 15/12/2026 (vieses rodada 2, OK do Paulo): função escondida atrás de chave desligada
+         * ninguém descobre (efeito padrão); sem guia ou favoritos a caixa continua só com a dica.
+         */
+        HOJE_NA_TV(true),
         /** Retrospectiva da semana: domingo à noite, um cartão no protetor e no painel. */
         RETROSPECTIVA(false),
         /** Modo simples (para quem tem dificuldade com o controle): HOME com 6 cards grandes e nome falado. Desligar pede o PIN. */
@@ -81,6 +85,9 @@ object Extras {
         // Elevação, onda 1 (17/11/2026)
         /** 11.4 Não perturbe: durante filme, de madrugada ou com visita, os avisos esperam e voltam num resumo. */
         NAO_PERTURBE(false),
+        /** Não perturbe só durante filme: avisos comuns esperam e voltam num resumo; alarme, campainha, segurança e alerta oficial passam.
+         *  Ligada de fábrica (08/12/2026, Paulo: pop-up no meio do filme atrapalha). Madrugada e visita seguem a chave NAO_PERTURBE. */
+        NAO_PERTURBE_FILME(true),
         /** 6.3 Abertura pronta: nos episódios, pergunta ao IntroDB onde fica a abertura (manda o episódio e, como todo
          *  pedido, o IP da casa). Ligada de fábrica; desligada, valem só as aberturas marcadas na TV (18/11/2026). */
         ABERTURA_PRONTA(true),
@@ -97,6 +104,13 @@ object Extras {
         CARTAO_SERVICO(true),
         /** Fase da lua na Previsão, no protetor e no ícone do clima à noite (já existia; agora dá para desligar). */
         CARTAO_LUA(true),
+        // Avisos de segurança da casa por cima de qualquer app (lacuna 5, 08/12/2026): ver HouseAlerts.kt
+        /** Campainha do Home Assistant: foto da câmera por cima do que passa. Já era assim para quem tinha o sensor. */
+        AVISO_CAMPAINHA(true),
+        /** Câmera detectou uma pessoa desconhecida (sensor do Home Assistant). Desligado de fábrica. */
+        AVISO_PESSOA(false),
+        /** O alarme da casa disparou (alarm_control_panel do Home Assistant). Desligado de fábrica. */
+        AVISO_ALARME(false),
     }
 
     /** O mesmo que [ligado]. No :player o valor já vem do dono, no processo principal (CrossProcessPrefs.kt). */

@@ -15,6 +15,7 @@ import android.provider.Settings
 import android.util.Log
 import br.paulo.tvlauncher.Config
 import br.paulo.tvlauncher.Fundo
+import br.paulo.tvlauncher.TvAccessibility
 import br.paulo.tvlauncher.TvOwner
 import br.paulo.tvlauncher.TvScreens
 import br.paulo.tvlauncher.network.Dns
@@ -54,13 +55,11 @@ object Privilegio {
         try {
             val cr = ctx.contentResolver
             val meu = ComponentName(ctx.packageName, TvScreens.className(TvScreens.ACCESSIBILITY_SERVICE))
-            val atual = Settings.Secure.getString(cr, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES).orEmpty()
             // A lista é "pacote/Classe:pacote/Classe". Comparo como ComponentName porque a forma curta (".Classe") também vale.
-            val lista = atual.split(':').filter { it.isNotBlank() }
-            if (lista.none { ComponentName.unflattenFromString(it) == meu }) {
-                Settings.Secure.putString(
-                    cr, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES, (lista + meu.flattenToString()).joinToString(":")
-                )
+            val atual = Settings.Secure.getString(cr, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES).orEmpty()
+            val nova = listaComNosso(atual, meu.flattenToString()) { ComponentName.unflattenFromString(it) == meu }
+            if (nova != atual) {
+                Settings.Secure.putString(cr, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES, nova)
                 Log.i("TvLauncher.Acessibilidade", "servico de acessibilidade estava desligado; religado")
             }
             if (Settings.Secure.getInt(cr, Settings.Secure.ACCESSIBILITY_ENABLED, 0) != 1) {
@@ -68,6 +67,88 @@ object Privilegio {
             }
         } catch (e: SecurityException) {
             Log.w("TvLauncher.Acessibilidade", "sem WRITE_SECURE_SETTINGS: nao consigo religar o servico de acessibilidade")
+        }
+    }
+
+    /**
+     * ENABLED_ACCESSIBILITY_SERVICES sem a nossa entrada; as outras ficam como estavam, na mesma ordem e grafia (regra pura,
+     * VigiaTeclasTest). [ehNosso] reconhece a nossa entrada (forma longa ou curta).
+     */
+    fun listaSemNosso(atual: String, ehNosso: (String) -> Boolean): String =
+        atual.split(':').filter { it.isNotBlank() && !ehNosso(it) }.joinToString(":")
+
+    /** ENABLED_ACCESSIBILITY_SERVICES com a nossa entrada no fim, se faltar; sem ela faltar, devolve [atual] intacta. */
+    fun listaComNosso(atual: String, nosso: String, ehNosso: (String) -> Boolean): String {
+        val itens = atual.split(':').filter { it.isNotBlank() }
+        return if (itens.any(ehNosso)) atual else (itens + nosso).joinToString(":")
+    }
+
+    /** O que o vigia do serviço de teclas faz (regra pura [acaoVigiaTeclas]). */
+    enum class VigiaTeclas { NADA, ADICIONAR, ALTERNAR }
+    /** Quanto o vigia espera antes de conferir: no boot o serviço liga uns 4 s depois do desbloqueio (Sala, 08/12/2026). */
+    const val ESPERA_VIGIA_TECLAS_MS = 20_000L
+    /** No máximo uma alternada a cada 10 min: se o serviço cai de novo logo depois, não briga com o Android. */
+    const val INTERVALO_ALTERNAR_TECLAS_MS = 10 * 60_000L
+    private const val PAUSA_ALTERNAR_MS = 2_000L
+    private val vigiaTeclas = Any()
+    @Volatile private var ultimaAlternada: Long? = null
+    private val principalTeclas by lazy { Handler(Looper.getMainLooper()) }   // preguiçoso: testes de JVM puros carregam o objeto sem Looper
+
+    /**
+     * Regra pura (VigiaTeclasTest). [listado] = nosso serviço está em ENABLED_ACCESSIBILITY_SERVICES; [conectado] = o
+     * serviço está de pé neste processo. Listado e desligado é o estado "crashed" do Android 14
+     * (AccessibilityUserState.mCrashedServices): o serviço caiu e o sistema não o religa até o pacote ser atualizado ou
+     * alguém desligar e ligar o interruptor. Só tirar da lista e pôr de volta limpa esse estado.
+     */
+    fun acaoVigiaTeclas(listado: Boolean, conectado: Boolean, msDesdeUltimaAlternada: Long?): VigiaTeclas = when {
+        conectado -> VigiaTeclas.NADA
+        !listado -> VigiaTeclas.ADICIONAR
+        msDesdeUltimaAlternada != null && msDesdeUltimaAlternada < INTERVALO_ALTERNAR_TECLAS_MS -> VigiaTeclas.NADA
+        else -> VigiaTeclas.ALTERNAR
+    }
+
+    /**
+     * Confere, [ESPERA_VIGIA_TECLAS_MS] depois, se o serviço de teclas está de pé, e o religa se não estiver (08/12/2026:
+     * depois da v491001 instalar, a Sala ficou sem as teclas do controle e sem o MCP, que sobe com o serviço).
+     * Chamado depois de instalar (AtualizadoReceiver), no boot e quando a HOME aparece; um agendamento só por vez.
+     */
+    fun vigiarServicoTeclas(ctx: Context, motivo: String) {
+        if (!Config.SERVICO_TECLAS_SEMPRE_LIGADO) return
+        val app = ctx.applicationContext
+        principalTeclas.removeCallbacksAndMessages(vigiaTeclas)
+        principalTeclas.postAtTime({ conferirServicoTeclas(app, motivo) }, vigiaTeclas,
+            SystemClock.uptimeMillis() + ESPERA_VIGIA_TECLAS_MS)
+    }
+
+    private fun conferirServicoTeclas(app: Context, motivo: String) {
+        if (!canWriteSecureSettings(app)) return
+        try {
+            val cr = app.contentResolver
+            val meu = ComponentName(app.packageName, TvScreens.className(TvScreens.ACCESSIBILITY_SERVICE))
+            val lista = Settings.Secure.getString(cr, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES).orEmpty()
+                .split(':').filter { it.isNotBlank() }
+            val listado = lista.any { ComponentName.unflattenFromString(it) == meu }
+            val agora = SystemClock.elapsedRealtime()
+            when (acaoVigiaTeclas(listado, TvAccessibility.on, ultimaAlternada?.let { agora - it })) {
+                VigiaTeclas.NADA -> Unit
+                VigiaTeclas.ADICIONAR -> {
+                    br.paulo.tvlauncher.home.Home.conferirAoConectarAte = agora + 60_000L
+                    religarAcessibilidade(app)
+                }
+                VigiaTeclas.ALTERNAR -> {
+                    Log.w("TvLauncher.Acessibilidade", "$motivo: serviço de teclas na lista mas desligado; desligo e religo")
+                    ultimaAlternada = agora
+                    br.paulo.tvlauncher.home.Home.conferirAoConectarAte = agora + 60_000L
+                    // Relê na hora de gravar e tira só a nossa entrada: o que outro serviço mudou desde a leitura fica.
+                    val atual = Settings.Secure.getString(cr, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES).orEmpty()
+                    Settings.Secure.putString(cr, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES,
+                        listaSemNosso(atual) { ComponentName.unflattenFromString(it) == meu })
+                    // Duas escritas seguidas podem chegar juntas ao Android e ele nem notar a saída: espera um pouco.
+                    principalTeclas.postDelayed({ religarAcessibilidade(app) }, PAUSA_ALTERNAR_MS)
+                }
+            }
+        } catch (e: SecurityException) {
+            Log.w("TvLauncher.Acessibilidade", "sem WRITE_SECURE_SETTINGS: nao consigo conferir o servico de teclas")
         }
     }
 
@@ -163,6 +244,21 @@ object Privilegio {
                     principal.postDelayed({ Fundo.rodar { TvOwner.reinforceVpn(app) } }, 120_000)
                     // DNS fixo fora do ar = sem internet: confere 1 min depois de a rede subir (ver Dns).
                     principal.postDelayed({ Fundo.rodar { Dns.voltarAoAutomaticoSeQuebrado(app) } }, 60_000)
+                }
+
+                /** Redes Wi-Fi já validadas (internet de pé), para pegar só a passagem de "sem validar" para "validada". */
+                private val validadas = java.util.Collections.synchronizedSet(HashSet<Network>())
+
+                override fun onCapabilitiesChanged(network: Network, caps: NetworkCapabilities) {
+                    val agora = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+                    val antes = if (agora) !validadas.add(network) else { validadas.remove(network); false }
+                    // A rede ficou validada (subiu, trocou ou voltou do DNS mudo): se o DNS escolhido tinha caído, tenta ele
+                    // já, sem esperar a próxima vez da espera crescente (Dns.redeValidou; no máx. 1 tentativa por minuto).
+                    if (agora && !antes) Fundo.rodar("dns-rede-validou") { Dns.redeValidou(app) }
+                }
+
+                override fun onLost(network: Network) {
+                    validadas.remove(network)
                 }
             }
         )

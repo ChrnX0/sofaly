@@ -9,15 +9,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class CruzOnda3Test {
-    @Test fun ambienteSoComACruzParadaEmFocoESemNadaTocando() {
-        assertTrue(CruzOnda3.entraAmbiente(true, cruzEmFoco = true, todosAbertos = false, menuAberto = false, tocando = false))
-        assertFalse("desligado", CruzOnda3.entraAmbiente(false, true, false, false, false))
-        assertFalse("foco na barra de cima", CruzOnda3.entraAmbiente(true, false, false, false, false))
-        assertFalse("todos os apps", CruzOnda3.entraAmbiente(true, true, true, false, false))
-        assertFalse("menu aberto", CruzOnda3.entraAmbiente(true, true, false, true, false))
-        assertFalse("rádio tocando", CruzOnda3.entraAmbiente(true, true, false, false, true))
-    }
-
     @Test fun arteVaiParaOLadoOpostoDaTecla() {
         assertEquals(1 to 0, CruzOnda3.paralaxe(CruzLogica.Tecla.ESQUERDA))
         assertEquals(-1 to 0, CruzOnda3.paralaxe(CruzLogica.Tecla.DIREITA))

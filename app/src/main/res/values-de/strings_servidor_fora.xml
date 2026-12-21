@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_fora_dns">Die Serveradresse von „%1$s“ ist im Internet nicht auffindbar (keine Antwort seit %2$s). Frag deinen Anbieter nach der neuen Adresse.</string>
+    <string name="iptv_fora_sem_resposta">Der Server von „%1$s“ antwortet seit %2$s nicht. Frag deinen Anbieter nach der neuen Adresse.</string>
+    <string name="iptv_fora_reservas_nenhum">Tipp: Trag im Konto Ersatzserver ein, dann wechselt der Fernseher von selbst.</string>
+    <string name="iptv_fora_reservas_sim">Die Ersatzserver antworten auch nicht.</string>
+</resources>

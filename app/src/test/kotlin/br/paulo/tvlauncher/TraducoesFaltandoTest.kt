@@ -46,4 +46,45 @@ class TraducoesFaltandoTest {
         if (podeBaixar.isNotEmpty()) println("TraducoesFaltandoTest: dá para baixar o teto: ${podeBaixar.joinToString(" ")}")
         assertEquals("o português nunca fica para trás", 0, teto["values-pt"] ?: 0)
     }
+
+    /** Só os <string> simples (os que o inglês e as línguas partilham), com o texto já sem entidades. */
+    private fun textos(pasta: File): Map<String, String> {
+        val f = DocumentBuilderFactory.newInstance()
+        return pasta.listFiles { x -> x.name.endsWith(".xml") }.orEmpty().flatMap { arq ->
+            val filhos = f.newDocumentBuilder().parse(arq).documentElement.childNodes
+            (0 until filhos.length).mapNotNull { filhos.item(it) as? Element }
+                .filter { it.tagName == "string" && it.getAttribute("translatable") != "false" }
+                .map { it.getAttribute("name") to it.textContent }
+        }.toMap()
+    }
+
+    private val linguasComTexto get() = res.listFiles()!!.filter { it.name.startsWith("values-") && File(it, "strings.xml").exists() }
+
+    /** %1$s, %d... : a tradução tem de usar os mesmos marcadores do inglês (ordem e repetição podem mudar). */
+    @Test fun marcadoresIguaisAoIngles() {
+        val marca = Regex("""%\d\$[sdf]|%[sdf]""")
+        val en = textos(File(res, "values"))
+        val erros = mutableListOf<String>()
+        for (d in linguasComTexto) for ((k, v) in textos(d)) {
+            val ing = en[k] ?: continue
+            if (marca.findAll(v).map { it.value }.toSet() != marca.findAll(ing).map { it.value }.toSet()) erros += "${d.name}/$k"
+        }
+        assertTrue("marcadores diferentes do inglês: " + erros.take(20).joinToString(), erros.isEmpty())
+    }
+
+    /** Texto idêntico ao inglês é tradução esquecida (ou cognato/marca legítimo): o teto impede que cresça. */
+    @Test fun nenhumaLinguaCopiaMaisDoIngles() {
+        val arq = listOf(File("src/test/resources/traducoes-copiadas.txt"), File("app/src/test/resources/traducoes-copiadas.txt")).first { it.isFile }
+        val teto = arq.readLines().map { it.trim() }.filter { it.isNotEmpty() && !it.startsWith("#") }
+            .associate { it.substringBefore('=').trim() to it.substringAfter('=').trim().toInt() }
+        val en = textos(File(res, "values"))
+        val letras = Regex("[A-Za-z]{3,}")
+        for (d in linguasComTexto) {
+            if (d.name == "values-pt") continue
+            val copias = textos(d).filter { (k, v) -> en[k] == v && letras.containsMatchIn(v) }.keys.sorted()
+            val max = teto[d.name] ?: 0
+            assertTrue("${d.name}: ${copias.size} textos iguais ao inglês (teto $max). Traduza os novos: " +
+                copias.take(15).joinToString(), copias.size <= max)
+        }
+    }
 }

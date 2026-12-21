@@ -143,6 +143,31 @@ class TelaFacilFluxoTest {
         home.finish()
     }
 
+    /**
+     * Defeito da Revisão (checklist 62, 04/12/2026): o leitor de tela recebia os cartões com texto vazio. O nó focável de
+     * cada cartão diz o nome do app (inteiro, mesmo quando o texto na tela termina em "…"), e o nome e o ícone não viram
+     * nós soltos que o leitor leria de novo.
+     */
+    @Test fun cartoesChegamAoLeitorDeTelaComONome() {
+        Extras.definir(app, Extras.Chave.MODO_SIMPLES, true)
+        ModoSimples.definirEscolhidos(app, apps.map { it.first })
+        val a = Robolectric.buildActivity(ModoSimplesActivity::class.java).setup().get()
+        esperar(1500)
+        val cs = cartoes(a.window.decorView)
+        assertTrue("há cartões", cs.size >= apps.size)
+        for (c in cs) {
+            val no = c.createAccessibilityNodeInfo()
+            val dito = (no.contentDescription ?: no.text)?.toString().orEmpty()
+            assertEquals("o leitor diz o nome do cartão", nome(c), dito)
+            assertTrue("o cartão é focável para o leitor", no.isFocusable && no.isClickable)
+            for (i in 0 until (c as ViewGroup).childCount)
+                assertFalse("filho ${c.getChildAt(i).javaClass.simpleName} não é lido de novo", c.getChildAt(i).isImportantForAccessibility)
+        }
+        val sair = textos(a.window.decorView).first { it.text.toString() == app.getString(R.string.ms_voltar) }
+        assertEquals(app.getString(R.string.ms_voltar), sair.createAccessibilityNodeInfo().text?.toString())
+        a.finish()
+    }
+
     @Test fun desligadaDeForaComATelaAbertaFecha() {
         Extras.definir(app, Extras.Chave.MODO_SIMPLES, true)
         ModoSimples.definirEscolhidos(app, apps.map { it.first })
