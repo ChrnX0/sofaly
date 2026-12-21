@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvf_fotos">Fotografiile screensaverului</string>
+    <string name="tvf_videos">Videoclipuri pentru protectorul de ecran</string>
+    <string name="tvf_foto_perfil">Poză de profil</string>
+    <string name="tvf_escolher">Alegeți fotografia</string>
+    <string name="tvf_foto_tirada">Fotografie scoasă: cercul arată din nou inițiala.</string>
+    <string name="tvf_foto_ok">Fotografie schimbată. Apare pe TV când ecranul principal se deschide din nou.</string>
+    <string name="tvf_mais">Vedeți mai mult</string>
+    <string name="tvf_opml_importar">Importați lista (OPML)</string>
+    <string name="tvf_opml_exportar">Exportați lista (OPML)</string>
+    <string name="tvf_opml_grande">Listă prea mare.</string>
+    <string name="tvf_acessos">Acces pentru alte persoane</string>
+    <string name="tvf_celulares">Telefoane cu acces</string>
+    <string name="tvf_sem_celular">Niciun telefon cu acces.</string>
+    <string name="tvf_uso">Ultima utilizare</string>
+    <string name="tvf_de_fora">Controlează televizorul din afara casei</string>
+    <string name="tvf_convite_familia">Invitație pentru familie</string>
+    <string name="tvf_convite_dia">Invitație de o zi (vizită)</string>
+    <string name="tvf_familia">Familie</string>
+    <string name="tvf_visita">Vizită de o zi</string>
+    <string name="tvf_familia_det">Cine deschide linkul folosește telecomanda, deschide aplicații și trimite mesaje și poze, până o revocați.</string>
+    <string name="tvf_visita_det">Cine deschide linkul folosește telecomanda și deschide aplicații până mâine la această oră.</string>
+    <string name="tvf_criar">Creați invitația?</string>
+    <string name="tvf_revogar">Revocați</string>
+    <string name="tvf_revogar_convite">Revocați invitația?</string>
+    <string name="tvf_revogar_convite_det">Cine a intrat cu invitația iese acum din panou.</string>
+    <string name="tvf_revogar_celular">Revoci accesul acestui telefon?</string>
+    <string name="tvf_revogar_celular_det">Iese din panou și revine doar scanând codul QR al televizorului.</string>
+    <string name="tvf_vence">Invitația expiră %1$s</string>
+    <string name="tvf_criado">Invitație creată pe %1$s</string>
+    <string name="tvf_todos">Adaugă toate (%1$d)</string>
+    <string name="tvf_contagem">Adăugate: %1$d din %2$d</string>
+    <string name="tvf_fora">A rămas pe dinafară: fișier prea mare, alt format sau fără spațiu pe TV.</string>
+    <string name="tvf_de_onde">Alegeți din memoria TV-ului, de pe un stick USB sau dintr-un dosar din rețea</string>
+    <string name="tvf_acessos_det">Telefoane cu acces · Invitație pentru familie</string>
+</resources>

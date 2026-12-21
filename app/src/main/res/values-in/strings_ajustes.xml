@@ -2,8 +2,6 @@
 <!-- Tradução (in) de values/strings_ajustes.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
     <string name="cfg_extras_secao">Opsi lain</string>
-    <string name="qrd_fotos">Foto screensaver dari ponsel</string>
-    <string name="qrd_fotos_det">Menampilkan kode: ponsel membuka panel langsung di halaman foto</string>
     <string name="cfg_no_celular_det">Menampilkan kode: ponsel membuka panel langsung di layar ini</string>
     <string name="qrd_mural">Papan keluarga dari ponsel</string>
     <string name="qrd_mural_det">Daftar belanja dan catatan tersemat</string>

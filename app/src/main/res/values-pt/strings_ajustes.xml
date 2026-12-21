@@ -4,8 +4,6 @@
     <!-- Ideia 46: Extras dentro das abas -->
     <string name="cfg_extras_secao">Mais opções</string>
     <!-- Ideia 43: QR que abre a página certa do painel web -->
-    <string name="qrd_fotos">Fotos do protetor pelo celular</string>
-    <string name="qrd_fotos_det">Mostra um código: o celular abre o painel já na página das fotos</string>
     <string name="cfg_no_celular_det">Mostra um código: o celular abre o painel já nesta tela</string>
     <string name="qrd_mural">Mural da família pelo celular</string>
     <string name="qrd_mural_det">Lista de compras e recados fixos</string>

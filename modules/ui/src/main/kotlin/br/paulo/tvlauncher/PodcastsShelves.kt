@@ -126,6 +126,8 @@ internal fun PodcastsActivity.montarPrincipal(l: MutableList<CruzOuvir.Prateleir
     }
     l += CruzOuvir.Prateleira("adicionar", getString(R.string.pod_adicionar), IconeOuvir.Tipo.ADICIONAR, listOf(
         CruzOuvir.Item("colar", getString(R.string.ouv_colar), getString(R.string.pod_colar_det), IconeOuvir.Tipo.ADICIONAR, abrir = { pedirEndereco() }),
+        CruzOuvir.Item("opml_importar", getString(R.string.tvf_opml_importar), getString(R.string.tvf_de_onde), IconeOuvir.Tipo.NOVOS, abrir = { importarListaNaTv() }),
+        CruzOuvir.Item("opml_exportar", getString(R.string.tvf_opml_exportar), getString(R.string.tvf_de_onde), IconeOuvir.Tipo.MEUS, abrir = { exportarListaNaTv() }),
         CruzOuvir.Item("celular", getString(R.string.pod_pelo_celular), getString(R.string.pod_pelo_celular_det), IconeOuvir.Tipo.CELULAR, abrir = {
             AvisoTv.rapido(this, getString(R.string.pod_pelo_celular), getString(R.string.pod_pelo_celular_det), 8)
         })))

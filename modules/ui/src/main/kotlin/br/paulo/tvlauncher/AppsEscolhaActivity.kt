@@ -144,7 +144,7 @@ class AppsEscolhaActivity : Activity() {
                 })
             }
             val t = Estilo.linhaTexto(this, texto()).apply {
-                setOnClickListener { 
+                setOnClickListener {
                     alternar(pacote); this.text = texto()
                     if (modo == MODO_SIMPLES) linhas.forEach { (l, t) -> l.text = t() }   // tirar um muda o número dos seguintes
                 }

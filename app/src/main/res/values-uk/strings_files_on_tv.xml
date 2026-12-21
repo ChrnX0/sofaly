@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvf_fotos">Фото заставки</string>
+    <string name="tvf_videos">Відео заставки</string>
+    <string name="tvf_foto_perfil">Фото профілю</string>
+    <string name="tvf_escolher">Вибрати фото</string>
+    <string name="tvf_foto_tirada">Фото вилучено: у колі знову ініціал.</string>
+    <string name="tvf_foto_ok">Фото змінено. Воно з\'явиться на телевізорі, коли головний екран відкриється знову.</string>
+    <string name="tvf_mais">Показати ще</string>
+    <string name="tvf_opml_importar">Імпортувати список (OPML)</string>
+    <string name="tvf_opml_exportar">Експортувати список (OPML)</string>
+    <string name="tvf_opml_grande">Список завеликий.</string>
+    <string name="tvf_acessos">Доступ для інших людей</string>
+    <string name="tvf_celulares">Телефони з доступом</string>
+    <string name="tvf_sem_celular">Немає телефонів з доступом.</string>
+    <string name="tvf_uso">Останнє використання</string>
+    <string name="tvf_de_fora">Керує телевізором поза домом</string>
+    <string name="tvf_convite_familia">Запрошення для родини</string>
+    <string name="tvf_convite_dia">Запрошення на один день (візит)</string>
+    <string name="tvf_familia">Родина</string>
+    <string name="tvf_visita">Візит на один день</string>
+    <string name="tvf_familia_det">Хто відкриє посилання, користуватиметься пультом, відкриватиме застосунки й надсилатиме повідомлення та фото, доки ви не відкличете.</string>
+    <string name="tvf_visita_det">Хто відкриє посилання, користуватиметься пультом і відкриватиме застосунки до цього часу завтра.</string>
+    <string name="tvf_criar">Створити запрошення?</string>
+    <string name="tvf_revogar">Відкликати</string>
+    <string name="tvf_revogar_convite">Відкликати запрошення?</string>
+    <string name="tvf_revogar_convite_det">Хто увійшов за запрошенням, зараз вийде з панелі.</string>
+    <string name="tvf_revogar_celular">Відкликати доступ цього телефона?</string>
+    <string name="tvf_revogar_celular_det">Він вийде з панелі й повернеться, лише відсканувавши QR-код телевізора.</string>
+    <string name="tvf_vence">Запрошення спливає %1$s</string>
+    <string name="tvf_criado">Запрошення створено %1$s</string>
+    <string name="tvf_todos">Додати всі (%1$d)</string>
+    <string name="tvf_contagem">Додано: %1$d з %2$d</string>
+    <string name="tvf_fora">Не додано: файл завеликий, іншого формату або на ТБ немає місця.</string>
+    <string name="tvf_de_onde">Виберіть із пам’яті ТБ, з флешки або з мережевої папки</string>
+    <string name="tvf_acessos_det">Телефони з доступом · Запрошення для родини</string>
+</resources>

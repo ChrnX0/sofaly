@@ -8,11 +8,12 @@ import br.paulo.tvlauncher.LinhaCfg
 import br.paulo.tvlauncher.alarm.AutoDesligar
 import br.paulo.tvlauncher.home.CruzOnda3
 import br.paulo.tvlauncher.alarm.SonsDeDormir
-import br.paulo.tvlauncher.panel.DestinoPainel
 import br.paulo.tvlauncher.resources.R
+import br.paulo.tvlauncher.screensaver.FotosProtetor
 import br.paulo.tvlauncher.screensaver.SleepingHome
 import br.paulo.tvlauncher.screensaver.SleepingLook
 import br.paulo.tvlauncher.screensaver.SleepingLookNomes
+import br.paulo.tvlauncher.screensaver.VideosProtetor
 import br.paulo.tvlauncher.settings.ExtrasAbas
 import br.paulo.tvlauncher.settings.linhasAoLigar
 import br.paulo.tvlauncher.listen.TocandoAgoraTv
@@ -202,7 +203,20 @@ internal fun ConfigLauncherActivity.abaEnergia(c: LinearLayout) {
     }
     c.addView(linhaSom, lp())
     linhasAoLigar(c)   // "Ao ligar a TV" (StartupApp): o que abre quando a TV acende
-    linhaQr(c, DestinoPainel.FOTOS, R.string.qrd_fotos, R.string.qrd_fotos_det)
+    // Fotos e vídeos do descanso, escolhidos na TV (21/12/2026); o QR do painel virou opção dentro da lista.
+    lateinit var linhaFotos: LinhaCfg
+    lateinit var linhaVideos: LinhaCfg
+    val contarMidias = {
+        val app = applicationContext
+        foraDaTela({ FotosProtetor.listar(app).size to VideosProtetor.listar(app).size }) { n ->
+            if (n != null) { linhaFotos.valor("${n.first}"); linhaVideos.valor("${n.second}") }
+        }
+    }
+    linhaFotos = linha(getString(R.string.tvf_fotos), getString(R.string.tvf_de_onde), valor = "", seta = true) { midiasNaTv(video = false, aoMudar = contarMidias) }
+    linhaVideos = linha(getString(R.string.tvf_videos), getString(R.string.tvf_de_onde), valor = "", seta = true) { midiasNaTv(video = true, aoMudar = contarMidias) }
+    c.addView(linhaFotos, lp())
+    c.addView(linhaVideos, lp())
+    contarMidias()
     // Mural na TV (15/12/2026, "TV primeiro, celular dentro"): abre a lista aqui; o QR do painel virou botão dentro.
     c.addView(linha(getString(R.string.tvm_mural_titulo), getString(R.string.qrd_mural_det), seta = true) { muralNaTv() }, lp())
     // Calibração da imagem voltou para Extras › Ferramentas (11/12/2026, vieses fase 2): é ferramenta de uma vez só; quem

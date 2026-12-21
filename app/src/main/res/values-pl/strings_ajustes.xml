@@ -2,8 +2,6 @@
 <!-- Tradução (pl) de values/strings_ajustes.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
     <string name="cfg_extras_secao">Więcej opcji</string>
-    <string name="qrd_fotos">Zdjęcia wygaszacza z telefonu</string>
-    <string name="qrd_fotos_det">Pokazuje kod: telefon otwiera panel od razu na stronie zdjęć</string>
     <string name="cfg_no_celular_det">Pokazuje kod: telefon otwiera panel od razu na tym ekranie</string>
     <string name="qrd_mural">Tablica rodzinna z telefonu</string>
     <string name="qrd_mural_det">Lista zakupów i przypięte notatki</string>

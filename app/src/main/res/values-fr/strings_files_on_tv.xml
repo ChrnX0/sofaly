@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvf_fotos">Photos de l\'économiseur d\'écran</string>
+    <string name="tvf_videos">Vidéos de l’économiseur d’écran</string>
+    <string name="tvf_foto_perfil">Photo de profil</string>
+    <string name="tvf_escolher">Choisir une photo</string>
+    <string name="tvf_foto_tirada">Photo retirée : le cercle affiche de nouveau l\'initiale.</string>
+    <string name="tvf_foto_ok">Photo changée. Elle apparaît sur la TV à la prochaine ouverture de l\'écran d\'accueil.</string>
+    <string name="tvf_mais">Voir plus</string>
+    <string name="tvf_opml_importar">Importer une liste (OPML)</string>
+    <string name="tvf_opml_exportar">Exporter la liste (OPML)</string>
+    <string name="tvf_opml_grande">Liste trop grande.</string>
+    <string name="tvf_acessos">Accès pour d\'autres personnes</string>
+    <string name="tvf_celulares">Téléphones autorisés</string>
+    <string name="tvf_sem_celular">Aucun téléphone autorisé.</string>
+    <string name="tvf_uso">Dernière utilisation</string>
+    <string name="tvf_de_fora">Contrôle la TV hors de la maison</string>
+    <string name="tvf_convite_familia">Invitation pour la famille</string>
+    <string name="tvf_convite_dia">Invitation d\'un jour (visite)</string>
+    <string name="tvf_familia">Famille</string>
+    <string name="tvf_visita">Visite d\'un jour</string>
+    <string name="tvf_familia_det">Qui ouvre le lien utilise la télécommande, ouvre des applis et envoie messages et photos, jusqu\'à ce que vous la révoquiez.</string>
+    <string name="tvf_visita_det">Qui ouvre le lien utilise la télécommande et ouvre des applis jusqu\'à demain à cette heure-ci.</string>
+    <string name="tvf_criar">Créer une invitation ?</string>
+    <string name="tvf_revogar">Révoquer</string>
+    <string name="tvf_revogar_convite">Révoquer l\'invitation ?</string>
+    <string name="tvf_revogar_convite_det">Ceux qui sont entrés par invitation quittent le panneau maintenant.</string>
+    <string name="tvf_revogar_celular">Révoquer l\'accès de ce téléphone ?</string>
+    <string name="tvf_revogar_celular_det">Il quitte le panneau et ne revient qu\'en scannant le QR de la TV.</string>
+    <string name="tvf_vence">L\'invitation expire le %1$s</string>
+    <string name="tvf_criado">Invitation créée le %1$s</string>
+    <string name="tvf_todos">Tout ajouter (%1$d)</string>
+    <string name="tvf_contagem">Ajoutés : %1$d sur %2$d</string>
+    <string name="tvf_fora">Laissé de côté : fichier trop gros, autre format ou plus de place sur la TV.</string>
+    <string name="tvf_de_onde">Choisissez dans la mémoire de la TV, sur une clé USB ou dans un dossier du réseau</string>
+    <string name="tvf_acessos_det">Téléphones autorisés · Invitation pour la famille</string>
+</resources>

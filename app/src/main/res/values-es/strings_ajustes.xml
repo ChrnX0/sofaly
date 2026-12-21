@@ -2,8 +2,6 @@
 <!-- Tradução (es) de values/strings_ajustes.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
     <string name="cfg_extras_secao">Más opciones</string>
-    <string name="qrd_fotos">Fotos del protector desde tu teléfono</string>
-    <string name="qrd_fotos_det">Muestra un código: el teléfono abre el panel directo en la página de fotos</string>
     <string name="cfg_no_celular_det">Muestra un código: el teléfono abre el panel directo en esta pantalla</string>
     <string name="qrd_mural">Mural de la familia desde tu teléfono</string>
     <string name="qrd_mural_det">Lista de compras y notas fijadas</string>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvf_fotos">Foto screensaver</string>
+    <string name="tvf_videos">Video screensaver</string>
+    <string name="tvf_foto_perfil">Foto profil</string>
+    <string name="tvf_escolher">Pilih foto</string>
+    <string name="tvf_foto_tirada">Foto dihapus: lingkaran kembali menampilkan inisial.</string>
+    <string name="tvf_foto_ok">Foto diganti. Muncul di TV saat layar utama dibuka lagi.</string>
+    <string name="tvf_mais">Lihat lainnya</string>
+    <string name="tvf_opml_importar">Impor daftar (OPML)</string>
+    <string name="tvf_opml_exportar">Ekspor daftar (OPML)</string>
+    <string name="tvf_opml_grande">Daftar terlalu besar.</string>
+    <string name="tvf_acessos">Akses untuk orang lain</string>
+    <string name="tvf_celulares">Ponsel dengan akses</string>
+    <string name="tvf_sem_celular">Tidak ada ponsel dengan akses.</string>
+    <string name="tvf_uso">Terakhir dipakai</string>
+    <string name="tvf_de_fora">Mengendalikan TV dari luar rumah</string>
+    <string name="tvf_convite_familia">Undangan untuk keluarga</string>
+    <string name="tvf_convite_dia">Undangan sehari (kunjungan)</string>
+    <string name="tvf_familia">Keluarga</string>
+    <string name="tvf_visita">Kunjungan sehari</string>
+    <string name="tvf_familia_det">Yang membuka tautan memakai remote, membuka aplikasi, dan mengirim pesan serta foto, sampai Anda mencabutnya.</string>
+    <string name="tvf_visita_det">Yang membuka tautan memakai remote dan membuka aplikasi sampai besok jam ini.</string>
+    <string name="tvf_criar">Buat undangan?</string>
+    <string name="tvf_revogar">Cabut</string>
+    <string name="tvf_revogar_convite">Cabut undangan?</string>
+    <string name="tvf_revogar_convite_det">Yang masuk lewat undangan keluar dari panel sekarang.</string>
+    <string name="tvf_revogar_celular">Cabut akses ponsel ini?</string>
+    <string name="tvf_revogar_celular_det">Ponsel keluar dari panel dan hanya bisa kembali dengan memindai kode QR TV.</string>
+    <string name="tvf_vence">Undangan berakhir %1$s</string>
+    <string name="tvf_criado">Undangan dibuat %1$s</string>
+    <string name="tvf_todos">Tambahkan semua (%1$d)</string>
+    <string name="tvf_contagem">Ditambahkan: %1$d dari %2$d</string>
+    <string name="tvf_fora">Tidak masuk: file terlalu besar, format lain, atau ruang TV penuh.</string>
+    <string name="tvf_de_onde">Pilih dari memori TV, flashdisk, atau folder jaringan</string>
+    <string name="tvf_acessos_det">Ponsel dengan akses · Undangan untuk keluarga</string>
+</resources>

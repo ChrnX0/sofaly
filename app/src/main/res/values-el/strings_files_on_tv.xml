@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvf_fotos">Φωτογραφίες προφύλαξης οθόνης</string>
+    <string name="tvf_videos">Βίντεο προφύλαξης οθόνης</string>
+    <string name="tvf_foto_perfil">Εικόνα προφίλ</string>
+    <string name="tvf_escolher">Επιλογή φωτογραφίας</string>
+    <string name="tvf_foto_tirada">Η φωτογραφία αφαιρέθηκε: ο κύκλος δείχνει ξανά το αρχικό γράμμα.</string>
+    <string name="tvf_foto_ok">Η φωτογραφία άλλαξε. Εμφανίζεται στην τηλεόραση όταν ανοίξει ξανά η αρχική οθόνη.</string>
+    <string name="tvf_mais">Δείτε περισσότερα</string>
+    <string name="tvf_opml_importar">Εισαγωγή λίστας (OPML)</string>
+    <string name="tvf_opml_exportar">Εξαγωγή λίστας (OPML)</string>
+    <string name="tvf_opml_grande">Η λίστα είναι πολύ μεγάλη.</string>
+    <string name="tvf_acessos">Πρόσβαση για άλλα άτομα</string>
+    <string name="tvf_celulares">Κινητά με πρόσβαση</string>
+    <string name="tvf_sem_celular">Κανένα κινητό με πρόσβαση.</string>
+    <string name="tvf_uso">Τελευταία χρήση</string>
+    <string name="tvf_de_fora">Ελέγχει την τηλεόραση εκτός σπιτιού</string>
+    <string name="tvf_convite_familia">Πρόσκληση για την οικογένεια</string>
+    <string name="tvf_convite_dia">Πρόσκληση μίας ημέρας (επίσκεψη)</string>
+    <string name="tvf_familia">Οικογένεια</string>
+    <string name="tvf_visita">Επίσκεψη μίας ημέρας</string>
+    <string name="tvf_familia_det">Όποιος ανοίξει τον σύνδεσμο χρησιμοποιεί το τηλεχειριστήριο, ανοίγει εφαρμογές και στέλνει μηνύματα και φωτογραφίες, μέχρι να τον ανακαλέσετε.</string>
+    <string name="tvf_visita_det">Όποιος ανοίξει τον σύνδεσμο χρησιμοποιεί το τηλεχειριστήριο και ανοίγει εφαρμογές μέχρι αυτή την ώρα αύριο.</string>
+    <string name="tvf_criar">Δημιουργία πρόσκλησης;</string>
+    <string name="tvf_revogar">Ανάκληση</string>
+    <string name="tvf_revogar_convite">Ανάκληση πρόσκλησης;</string>
+    <string name="tvf_revogar_convite_det">Όποιος μπήκε με πρόσκληση βγαίνει από τον πίνακα τώρα.</string>
+    <string name="tvf_revogar_celular">Ανάκληση πρόσβασης αυτού του κινητού;</string>
+    <string name="tvf_revogar_celular_det">Βγαίνει από τον πίνακα και επιστρέφει μόνο σαρώνοντας το QR της τηλεόρασης.</string>
+    <string name="tvf_vence">Η πρόσκληση λήγει %1$s</string>
+    <string name="tvf_criado">Η πρόσκληση δημιουργήθηκε στις %1$s</string>
+    <string name="tvf_todos">Προσθήκη όλων (%1$d)</string>
+    <string name="tvf_contagem">Προστέθηκαν: %1$d από %2$d</string>
+    <string name="tvf_fora">Έμεινε εκτός: πολύ μεγάλο αρχείο, άλλη μορφή ή δεν υπάρχει χώρος στην TV.</string>
+    <string name="tvf_de_onde">Επιλέξτε από τη μνήμη της TV, ένα USB ή έναν φάκελο δικτύου</string>
+    <string name="tvf_acessos_det">Κινητά με πρόσβαση · Πρόσκληση για την οικογένεια</string>
+</resources>

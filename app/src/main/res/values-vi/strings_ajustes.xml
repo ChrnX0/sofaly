@@ -4,8 +4,6 @@
     <!-- Ideia 46: Extras dentro das abas -->
     <string name="cfg_extras_secao">Thêm tùy chọn</string>
     <!-- Ideia 43: QR that opens the right page of the web panel -->
-    <string name="qrd_fotos">Ảnh trình bảo vệ màn hình từ điện thoại</string>
-    <string name="qrd_fotos_det">Hiện một mã: điện thoại mở bảng điều khiển thẳng tới trang ảnh</string>
     <string name="cfg_no_celular_det">Hiện một mã: điện thoại mở bảng điều khiển thẳng tới màn hình này</string>
     <string name="qrd_mural">Bảng gia đình từ điện thoại</string>
     <string name="qrd_mural_det">Danh sách mua sắm và ghi chú đã ghim</string>

@@ -11,7 +11,11 @@ import br.paulo.tvlauncher.listen.IconeOuvir
 import br.paulo.tvlauncher.listen.PodcastAssuntos
 import br.paulo.tvlauncher.listen.PodcastBusca
 import br.paulo.tvlauncher.listen.Podcasts
+import br.paulo.tvlauncher.settings.FilePickOnTv
 import br.paulo.tvlauncher.settings.Planos
+import br.paulo.tvlauncher.settings.arquivosNaTv
+import br.paulo.tvlauncher.settings.lendoNaTv
+import br.paulo.tvlauncher.settings.pastaParaGravarNaTv
 import java.util.Locale
 
 /*
@@ -117,6 +121,41 @@ internal fun PodcastsActivity.pedirEndereco() {
     d.setOnShowListener { campo.requestFocus() }
     d.show()
 }
+
+/** Lista de podcasts de outro app (OPML), de um arquivo da TV, do pen drive ou da rede (21/12/2026; antes só no painel). */
+internal fun PodcastsActivity.importarListaNaTv() {
+    val app = applicationContext
+    val titulo = getString(R.string.tvf_opml_importar)
+    arquivosNaTv(titulo, setOf("opml", "xml")) { itens ->
+        lendoNaTv(titulo, {
+            val texto = FilePickOnTv.ler(app, itens[0].id) { tamanho, corpo ->
+                if (tamanho > OPML_MAX_BYTES) null else corpo.readBytes().toString(Charsets.UTF_8).removePrefix("\uFEFF")
+            }
+            if (texto == null) -1 to 0 else Podcasts.importarOpml(app, texto)
+        }) { r ->
+            val (seguidos, fora) = r ?: (0 to 0)
+            AvisoTv.rapido(app, titulo, when {
+                seguidos < 0 -> getString(R.string.tvf_opml_grande)
+                seguidos + fora == 0 -> getString(R.string.tvf_fora)
+                else -> getString(R.string.tvf_contagem, seguidos, seguidos + fora)
+            }, 8)
+            if (seguidos > 0) { focarDepois = "meus" to null; recarregar() }
+        }
+    }
+}
+
+/** Grava a lista de podcasts num arquivo que qualquer app de podcast lê. */
+internal fun PodcastsActivity.exportarListaNaTv() {
+    val app = applicationContext
+    val titulo = getString(R.string.tvf_opml_exportar)
+    pastaParaGravarNaTv(titulo) { pasta ->
+        lendoNaTv(titulo, { FilePickOnTv.gravar(app, pasta, "podcasts-sofaly.opml", Podcasts.exportarOpml(app)) }) { nome ->
+            AvisoTv.rapido(app, titulo, if (nome == null) getString(R.string.dp_erro) else getString(R.string.tvm_salvo) + ": " + nome, 8)
+        }
+    }
+}
+
+private const val OPML_MAX_BYTES = 500_000L   // o mesmo teto da página do painel
 
 internal fun PodcastsActivity.pedirBusca() {
     val act = this
