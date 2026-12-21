@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.family
 
+import br.paulo.tvlauncher.StoredFile
 import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.settings.Planos
@@ -132,6 +133,7 @@ object RecadoVideo {
     private fun gravarLista(ctx: Context, l: List<Video>) {
         val a = JSONArray()
         l.forEach { a.put(JSONObject().put("a", it.arquivo).put("q", it.quem).put("t", it.texto).put("w", it.quando).put("b", it.bytes).put("v", it.visto)) }
+        StoredFile.keepUnreadable(prefs(ctx), "lista")
         prefs(ctx).edit().putString("lista", a.toString()).apply()
     }
 

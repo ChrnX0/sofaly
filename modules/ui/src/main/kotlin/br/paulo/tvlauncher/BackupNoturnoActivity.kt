@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.player.MidiaArmazem
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.panel.DestinoPainel
 import android.app.Activity
@@ -76,10 +77,13 @@ class BackupNoturnoActivity : Activity() {
                 // Ler as contas decifra pelo Keystore: fora da thread da tela, e aplica o resultado nela.
                 val app = applicationContext
                 Fundo.rodar {
-                    val contas = runCatching { BackupNoturno.contasSmb(app) }.getOrDefault(emptyList())
-                    val nuvens = runCatching { BackupNoturno.contasNuvem(app) }.getOrDefault(emptyList())
+                    val lidas = MidiaArmazem.contasOuNull(app)
                     runOnUiThread {
                         if (isDestroyed) return@runOnUiThread
+                        // Sem ler as contas, passar ao próximo destino trocaria o que está escolhido.
+                        if (lidas == null) { AvisoTv.rapido(this, getString(R.string.contas_nao_leu), "", 8); return@runOnUiThread }
+                        val contas = BackupNoturno.contasSmb(lidas)
+                        val nuvens = BackupNoturno.contasNuvem(lidas)
                         val novo = BackupNoturnoRegras.proximoDestino(BackupNoturno.destino(app), contas.map { it.id },
                             comDrive = DriveBackup.conectado(app), idsNuvem = nuvens.map { it.id })
                         val nome = contas.firstOrNull { it.id == BackupNoturnoRegras.idSmb(novo) }?.nome

@@ -171,6 +171,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Rádio":"Ραδιόφωνο",
 "Podcast":"Podcast",
 "ligado":"ενεργό",
+"não consegui ler agora":"δεν ήταν δυνατή η ανάγνωση τώρα",
+"não consegui ler as contas agora":"δεν ήταν δυνατή η ανάγνωση των λογαριασμών τώρα",
 "desligado":"ανενεργό",
 "sem leitura":"χωρίς μέτρηση",
 "Recados de hoje":"Σημειώσεις της ημέρας",

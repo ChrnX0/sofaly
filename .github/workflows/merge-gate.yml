@@ -4,13 +4,25 @@
 # antes do merge, e dois PRs verdes podem quebrar a main juntos (o #1109 tirou um import que o #1107, mesclado no meio,
 # passou a usar). scripts/merge-gate.sh dispara este workflow (sessões sem Android SDK) ou compila na própria máquina.
 # Disparo: gh api -X POST repos/<dono>/<repo>/actions/workflows/merge-gate.yml/dispatches -f ref=main -f "inputs[pr]=<N>"
-# Compila (código e testes Kotlin de todos os módulos) e roda os testes JVM; não assina, não publica, não grava nada.
+# Compila (código e testes Kotlin de todos os módulos) e roda os testes JVM; não assina, não publica.
+# Cache do Gradle (21/12/2026): no push da main que mexe no build, este mesmo job roda só a main e GRAVA o cache. Sem
+# isso o gate nunca tinha cache próprio (é só leitura), pegava o de outro job, que não tem todas as dependências, e
+# pedia o resto ao Maven Central a cada execução (erro 429 derrubava o gate). Com o PR juntado continua só leitura: o
+# código de um PR nunca escreve no cache da main, que os builds publicados usam.
 # Testes desde 08/12/2026: o #1566 (CI verde sobre uma main sem o #1565) compilou junto com a main, mas a suíte JVM da
 # junção ficou vermelha (5 testes). Compilar sozinho não pega isso.
 name: Merge gate
-run-name: "merge-gate #${{ inputs.pr }}"
+run-name: "${{ inputs.pr && format('merge-gate #{0}', inputs.pr) || 'merge-gate: cache da main' }}"
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '**/*.gradle.kts'
+      - '**/*.gradle'
+      - 'gradle.properties'
+      - 'gradle/wrapper/gradle-wrapper.properties'
+      - '.github/workflows/merge-gate.yml'
   workflow_dispatch:
     inputs:
       pr:
@@ -31,6 +43,7 @@ jobs:
           fetch-depth: 0
 
       - name: Juntar o PR com a main atual
+        if: github.event_name == 'workflow_dispatch'
         env:
           PR: ${{ inputs.pr }}
         run: |
@@ -59,7 +72,7 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6
         with:
-          cache-read-only: true   # não grava cache de uma junção que nunca vai existir na main
+          cache-read-only: ${{ github.event_name != 'push' }}   # só a main pura grava; junção com PR nunca
 
       - name: Compilar a junção
         run: |

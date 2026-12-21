@@ -72,9 +72,7 @@ object ServicosContas {
             val arq = arquivo(ctx)
             if (contas.isEmpty()) { arq.delete(); return@runCatching }
             val (dados, iv) = PlayerArmazem.cifrar(ServicosFilmes.contasParaJson(contas))
-            val tmp = File(arq.path + ".tmp")
-            tmp.writeText(JSONObject().put("dados", dados).put("iv", iv).toString())
-            check(tmp.renameTo(arq))
+            check(PlayerCarga.gravarAtomico(arq, JSONObject().put("dados", dados).put("iv", iv).toString()))
         }.onFailure { Log.w(TAG, "não gravei as contas: ${it.javaClass.simpleName}") }.isSuccess
     }
 
@@ -113,7 +111,8 @@ object ServicosContas {
 
     // ================================================================ estado (TV e painel)
 
-    enum class Situacao { INDISPONIVEL, DESLIGADO, ENTRANDO, CONECTADO }
+    /** ILEGIVEL: há contas guardadas e não deu para ler agora (não é o mesmo que desligado). */
+    enum class Situacao { INDISPONIVEL, DESLIGADO, ENTRANDO, CONECTADO, ILEGIVEL }
 
     data class Estado(val servico: Servico, val situacao: Situacao, val usuario: String = "")
 
@@ -124,7 +123,10 @@ object ServicosContas {
             return Estado(s, Situacao.INDISPONIVEL)
         }
         if (sessao(s)?.estado == EstadoLogin.ESPERANDO) return Estado(s, Situacao.ENTRANDO)
-        val c = conta(ctx, s)
+        // Arquivo que nunca vai abrir conta como desligado (entrar de novo põe de lado); soluço não.
+        val lidas = synchronized(trava) { runCatching { lerOuFalhar(ctx) }.getOrElse { if (nuncaVaiAbrir(it)) emptyMap() else null } }
+        if (lidas == null && s != Servico.TMDB) return Estado(s, Situacao.ILEGIVEL)
+        val c = lidas?.get(s)
         return when {
             // O TMDB não tem conta da pessoa: basta a chave do app, o contrato e o plano (DataSources). Sem isso as fichas
             // vêm do Trakt e a linha some (não diz "ativo" nem mostra a atribuição de uma fonte que não está em uso).

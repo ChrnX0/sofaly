@@ -171,6 +171,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Rádio":"Radio",
 "Podcast":"Podcast",
 "ligado":"menyala",
+"não consegui ler agora":"tidak bisa dibaca sekarang",
+"não consegui ler as contas agora":"akun tidak bisa dibaca sekarang",
 "desligado":"mati",
 "sem leitura":"tidak ada data",
 "Recados de hoje":"Catatan hari ini",

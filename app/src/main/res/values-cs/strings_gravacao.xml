@@ -89,5 +89,6 @@
     <string name="grv_sem_nuvem">Přihlaste se k OneDrive, Dropbox nebo Box v části Síť, nebo připojte Google Drive v Automatické záloze.</string>
     <string name="grv_memoria_tv">Úložiště televizoru</string>
     <string name="grv_nao_leu">Teď se nepodařilo načíst %1$s. Nahrávky odtud nejsou v seznamu.</string>
+    <string name="contas_nao_leu">Účty se teď nepodařilo načíst</string>
     <string name="grv_nao_apagou">Nepodařilo se smazat. Zkontrolujte disk nebo síťovou složku.</string>
 </resources>

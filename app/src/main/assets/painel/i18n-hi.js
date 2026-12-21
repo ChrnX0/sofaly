@@ -171,6 +171,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Rádio":"रेडियो",
 "Podcast":"पॉडकास्ट",
 "ligado":"चालू",
+"não consegui ler agora":"अभी पढ़ा नहीं जा सका",
+"não consegui ler as contas agora":"अभी खाते पढ़े नहीं जा सके",
 "desligado":"बंद",
 "sem leitura":"कोई रीडिंग नहीं",
 "Recados de hoje":"आज के संदेश",

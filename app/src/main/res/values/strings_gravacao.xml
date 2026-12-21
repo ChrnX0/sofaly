@@ -89,5 +89,6 @@
     <string name="grv_sem_nuvem">Sign in to OneDrive, Dropbox or Box in the “Network” screen, or connect Google Drive in Automatic backup.</string>
     <string name="grv_memoria_tv">TV storage</string>
     <string name="grv_nao_leu">Couldn\'t read %1$s now. Its recordings are not listed.</string>
+    <string name="contas_nao_leu">Couldn\'t read the accounts right now</string>
     <string name="grv_nao_apagou">Couldn\'t delete. Check the drive or network folder.</string>
 </resources>

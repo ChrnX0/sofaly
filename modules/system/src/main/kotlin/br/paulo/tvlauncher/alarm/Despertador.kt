@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.alarm
 
+import br.paulo.tvlauncher.StoredFile
 import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Context
@@ -59,6 +60,7 @@ object Despertador {
             arr.put(JSONObject().put("id", it.id).put("hora", it.hora).put("minuto", it.minuto)
                 .put("dias", it.dias).put("nome", it.nome).put("ativo", it.ativo).put("som", it.som).put("rampa", it.rampa).put("bom_dia", it.bomDia).put("cena", it.cena))
         }
+        StoredFile.keepUnreadable(ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE), "alarmes")
         ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("alarmes", arr.toString()).apply()
         if (reagendar) agendar(ctx)
     }

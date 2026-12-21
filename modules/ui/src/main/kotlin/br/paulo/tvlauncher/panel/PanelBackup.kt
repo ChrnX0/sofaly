@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.player.MidiaArmazem
 import br.paulo.tvlauncher.ErroMotivo
 
 import android.os.Handler
@@ -83,8 +84,9 @@ internal fun PainelWeb.restaurarCompleto(req: Requisicao, token: String?, ip: St
  */
 internal fun PainelWeb.backupNoturnoEstado(): JSONObject {
     val destino = BackupNoturno.destino(app)
+    val lidas = MidiaArmazem.contasOuNull(app)
     val nas = JSONArray().apply {
-        for (c in runCatching { BackupNoturno.contasSmb(app) }.getOrDefault(emptyList()))
+        for (c in BackupNoturno.contasSmb(lidas.orEmpty()))
             put(JSONObject().put("valor", BackupNoturnoRegras.destinoSmb(c.id)).put("nome", c.nome))
     }
     val copias = JSONArray().apply {
@@ -98,13 +100,14 @@ internal fun PainelWeb.backupNoturnoEstado(): JSONObject {
         .put("destinoRotulo", BackupNoturno.rotuloDestino(app, destino))
         .put("nas", nas)
         .put("nuvens", JSONArray().apply {   // OneDrive, Dropbox e Box de "Na rede" (ideia 98)
-            for (c in runCatching { BackupNoturno.contasNuvem(app) }.getOrDefault(emptyList()))
+            for (c in BackupNoturno.contasNuvem(lidas.orEmpty()))
                 put(JSONObject().put("valor", BackupNoturnoRegras.destinoNuvem(c.id)).put("nome", BackupNoturno.nomeNuvem(c)))
         })
         .put("drive", DriveBackup.email(app) ?: "")   // conta do Google Drive conectada na TV (só o e-mail)
         .put("google", LoginGoogle.configurado(app))   // sem o cliente OAuth do dono não há login do Drive
         .put("ultimo", BackupNoturno.ultimo(app))
         .put("copias", copias)
+        .put("contasIlegiveis", lidas == null)
 }
 
 /**
@@ -128,7 +131,7 @@ internal fun PainelWeb.backupNoturnoConfig(req: Requisicao, token: String?, ip: 
                 else return erro(400, "conecte a conta do Google Drive primeiro (botão Conectar, logo acima)")
             // Nuvem: só uma conta OneDrive/Dropbox/Box já cadastrada em "Na rede".
             BackupNoturnoRegras.idNuvem(d) != null -> {
-                val conta = runCatching { BackupNoturno.contasNuvem(app) }.getOrDefault(emptyList())
+                val conta = BackupNoturno.contasNuvem(MidiaArmazem.contasOuNull(app) ?: return erro(503, "não consegui ler as contas agora"))
                     .firstOrNull { it.id == BackupNoturnoRegras.idNuvem(d) } ?: return erro(400, "destino desconhecido")
                 destinoNome = BackupNoturno.nomeNuvem(conta)
                 d
@@ -136,7 +139,7 @@ internal fun PainelWeb.backupNoturnoConfig(req: Requisicao, token: String?, ip: 
             // NAS: só uma pasta SMB que já está cadastrada em "Mídias na rede" (nada de endereço digitado aqui).
             else -> {
                 val conta = BackupNoturnoRegras.idSmb(d)?.let { id ->
-                    runCatching { BackupNoturno.contasSmb(app) }.getOrDefault(emptyList()).firstOrNull { it.id == id }
+                    BackupNoturno.contasSmb(MidiaArmazem.contasOuNull(app) ?: return erro(503, "não consegui ler as contas agora")).firstOrNull { it.id == id }
                 } ?: return erro(400, "destino desconhecido")
                 destinoNome = conta.nome
                 d

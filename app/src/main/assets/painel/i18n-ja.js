@@ -171,6 +171,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Rádio":"ラジオ",
 "Podcast":"ポッドキャスト",
 "ligado":"オン",
+"não consegui ler agora":"読み込めませんでした",
+"não consegui ler as contas agora":"アカウントを読み込めませんでした",
 "desligado":"オフ",
 "sem leitura":"測定値なし",
 "Recados de hoje":"今日のお知らせ",

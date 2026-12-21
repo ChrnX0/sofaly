@@ -125,7 +125,7 @@ internal fun BuscaActivity.itemPrograma(c: Lembretes.Candidato, agora: Long, mot
         if (p.inicio <= System.currentTimeMillis()) tocar(c.canalId, c.canalNome)
         else Fundo.rodar("busca-lembrete") {
             val canal = dados?.canais?.firstOrNull { it.id == c.canalId } ?: return@rodar
-            val sim = LembretesTv.alternar(applicationContext, canal, p)
+            val sim = LembretesTv.alternar(applicationContext, canal, p) ?: return@rodar
             ui.post { AvisoTv.rapido(applicationContext, getString(if (sim) R.string.bu_lembrete_sim else R.string.bu_lembrete_nao), "${p.titulo}, ${TimeText.clock(p.inicio)}") }
         }
     }

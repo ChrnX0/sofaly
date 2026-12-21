@@ -89,5 +89,6 @@
     <string name="grv_sem_nuvem">请在“网络”中登录 OneDrive、Dropbox 或 Box，或在“自动备份”中连接 Google Drive。</string>
     <string name="grv_memoria_tv">电视存储空间</string>
     <string name="grv_nao_leu">暂时无法读取 %1$s。其中的录制内容未列出。</string>
+    <string name="contas_nao_leu">暂时无法读取账号</string>
     <string name="grv_nao_apagou">删除失败。请检查存储设备或网络文件夹。</string>
 </resources>

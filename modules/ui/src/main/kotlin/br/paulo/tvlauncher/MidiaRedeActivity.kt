@@ -179,9 +179,12 @@ class MidiaRedeActivity : Activity() {
         val pedido = ++leiturasPedidas
         try {
             leituraContas.execute {
-                val lidas = runCatching { MidiaArmazem.contas(this) }.getOrDefault(emptyList())
+                val lidas = MidiaArmazem.contasOuNull(this)
                 tela.post {
-                    if (isDestroyed || pedido != leiturasPedidas || lidas == contasLidas) return@post
+                    if (isDestroyed || pedido != leiturasPedidas) return@post
+                    // Não leu: fica o que estava na tela, com o aviso. Lista vazia pareceria conta removida.
+                    if (lidas == null) { AvisoTv.rapido(this, getString(R.string.contas_nao_leu), "", 8); return@post }
+                    if (lidas == contasLidas) return@post
                     contasLidas = lidas
                     montarRaiz(lidas, texto, focarConta)
                 }

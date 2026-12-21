@@ -108,7 +108,7 @@ class PlayerGradeView(
     private fun definirLembrete(canal: Canal, p: Programa, modo: Int) {
         val app = context.applicationContext
         Fundo.rodar("lembrete") {
-            runCatching { LembretesTv.definir(app, canal, p, modo) }.getOrNull() ?: return@rodar
+            if (runCatching { LembretesTv.definir(app, canal, p, modo) }.getOrDefault(false) != true) return@rodar
             post {
                 val chave = "${canal.id}|${p.inicio}"
                 marcados = if (modo == Lembretes.MODO_NADA) marcados - chave else marcados + chave

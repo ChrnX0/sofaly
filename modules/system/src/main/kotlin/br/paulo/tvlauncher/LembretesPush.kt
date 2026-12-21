@@ -176,7 +176,8 @@ object LembretesPush {
             if (temPlano && envios < MAX_OPERACOES_DIA) apagarPlano(app, antes, agora)
             return Res.SEM_CELULAR
         }
-        val lista = if (Avisos.ligado(app, Avisos.Tipo.LEMBRETE)) LembretesTv.listar(app) else emptyList()
+        // Sem conseguir ler os lembretes, o plano que o servidor já tem continua valendo.
+        val lista = if (Avisos.ligado(app, Avisos.Tipo.LEMBRETE)) LembretesTv.listarOuNull(app) ?: return Res.OK else emptyList()
         val itens = montar(lista, agora) { itemDe(app, celular, it) }
         if (itens.isEmpty()) {
             if (temPlano && envios < MAX_OPERACOES_DIA) apagarPlano(app, antes, agora)

@@ -89,5 +89,6 @@
     <string name="grv_sem_nuvem">Συνδεθείτε σε OneDrive, Dropbox ή Box στο «Δίκτυο», ή συνδέστε το Google Drive στο Αυτόματο αντίγραφο ασφαλείας.</string>
     <string name="grv_memoria_tv">Αποθήκευση TV</string>
     <string name="grv_nao_leu">Δεν ήταν δυνατή η ανάγνωση του %1$s τώρα. Οι εγγραφές του δεν εμφανίζονται.</string>
+    <string name="contas_nao_leu">Δεν ήταν δυνατή η ανάγνωση των λογαριασμών τώρα</string>
     <string name="grv_nao_apagou">Δεν ήταν δυνατή η διαγραφή. Ελέγξτε τη μονάδα ή τον φάκελο δικτύου.</string>
 </resources>

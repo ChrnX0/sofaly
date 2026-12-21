@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.StoredFile
 import android.content.Context
 import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.resources.R
@@ -66,7 +67,10 @@ object Cenas {
 
     private fun prefs(ctx: Context) = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
     fun lista(ctx: Context): List<Cena> = lerJson(prefs(ctx).getString(CHAVE, null))
-    private fun gravar(ctx: Context, l: List<Cena>) { prefs(ctx).edit().putString(CHAVE, paraJson(l)).apply() }
+    private fun gravar(ctx: Context, l: List<Cena>) {
+        StoredFile.keepUnreadable(prefs(ctx), CHAVE)
+        prefs(ctx).edit().putString(CHAVE, paraJson(l)).apply()
+    }
 
     /**
      * Cria (ou substitui, pelo nome) uma cena. [acoesJson] = {"acoes":[...]} no formato do ComandosIa. Devolve o token

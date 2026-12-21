@@ -202,10 +202,12 @@ class GravacoesActivity : Activity() {
     private fun escolherReserva() {
         val app = applicationContext
         Fundo.rodar("gravacoes") {   // as contas são cifradas (Keystore): lidas fora da thread da tela (caça 03/12/2026)
-            val contas = runCatching { MidiaArmazem.contas(app) }.logFailure("TvLauncher.Gravacoes", "contas").getOrDefault(emptyList()).filter { Pastas.gravavel(it) }
+            val lidas = MidiaArmazem.contasOuNull(app)
+            val contas = lidas.orEmpty().filter { Pastas.gravavel(it) }
             val atual = GravacaoDestino.pastaRede(app)
             runOnUiThread {
                 if (isDestroyed) return@runOnUiThread
+                if (lidas == null) { AvisoTv.rapido(this, getString(R.string.grv_reserva), getString(R.string.contas_nao_leu), 8); return@runOnUiThread }
                 if (contas.isEmpty()) { AvisoTv.rapido(this, getString(R.string.grv_reserva), getString(R.string.grv_sem_smb), 8); return@runOnUiThread }
                 val itens = listOf(getString(R.string.grv_nenhuma)) + contas.map { it.nome }
                 val marcada = contas.indexOfFirst { it.id == atual }.let { if (it < 0) 0 else it + 1 }
@@ -223,8 +225,11 @@ class GravacoesActivity : Activity() {
         Fundo.rodar("gravacoes") {
             val alvos = runCatching { RecordingCloudCopy.alvos(app) }.logFailure("TvLauncher.Gravacoes", "alvos").getOrDefault(emptyList())
             val atual = RecordingCloudCopy.alvo(app)
+            val semLer = MidiaArmazem.contasOuNull(app) == null
             runOnUiThread {
                 if (isDestroyed) return@runOnUiThread
+                // Sem ler as contas, a escolha mostraria a nuvem de antes como sumida.
+                if (semLer) { AvisoTv.rapido(this, getString(R.string.grv_nuvem), getString(R.string.contas_nao_leu), 8); return@runOnUiThread }
                 if (alvos.isEmpty()) { AvisoTv.rapido(this, getString(R.string.grv_nuvem), getString(R.string.grv_sem_nuvem), 10); return@runOnUiThread }
                 val itens = listOf(getString(R.string.grv_nenhuma)) + alvos.map { it.nome }
                 val marcada = alvos.indexOfFirst { it.id == atual }.let { if (it < 0) 0 else it + 1 }
