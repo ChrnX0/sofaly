@@ -253,7 +253,7 @@ internal fun VodActivity.buscarLegenda() {
                 val mil = android.icu.text.CompactDecimalFormat.getInstance(java.util.Locale.getDefault(),
                     android.icu.text.CompactDecimalFormat.CompactStyle.SHORT)
                 val rotulos = lista.map { c ->
-                    Estilo.comInfo(LegendaExterna.nomeLegivel(c.nome), listOfNotNull(
+                    Estilo.comInfo(LegendaExterna.versaoCurta(c.nome), listOfNotNull(
                         if (c.bateHash) "✓ " + getString(R.string.legenda_bate) else null,
                         LegendaExterna.nomeIdioma(c.idioma), "↓ " + mil.format(c.baixadas.toLong()),
                         if (c.surdos) getString(R.string.legenda_surdos) else null).joinToString(" · "))
