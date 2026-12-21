@@ -19,6 +19,12 @@ class CabecalhoRecolhivelTest {
     }
 
     @Test
+    fun menuDizQualItemEstaEscolhido() {
+        val tela = CodeSource.file("ConfigLauncherActivity.kt").readText()
+        assertTrue(tela.contains("t.isSelected = escolhido"))
+    }
+
+    @Test
     fun leitorNaoLeOsDoisTriangulos() {
         val leitor = CodeSource.file("StyleReader.kt").readText()
         assertTrue(leitor.contains("[›▸▾▴]"))

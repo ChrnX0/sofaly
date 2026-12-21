@@ -32,6 +32,9 @@ data class TodayOnPhone(
 
         private fun JSONObject.texto(chave: String): String = if (isNull(chave)) "" else optString(chave).trim()
 
+        /** Nome falado de uma linha com progresso; o percentual vem no formato da língua do celular (sem texto novo). */
+        fun spoken(label: String, progress: Float, percent: java.text.NumberFormat): String = "$label, ${percent.format(progress.toDouble())}"
+
         fun from(json: JSONObject?): TodayOnPhone? {
             if (json == null) return null
             fun itens(chave: String): List<Item> {
