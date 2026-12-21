@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.logFailure
 import br.paulo.tvlauncher.alarm.Lembretes
 import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.settings.Planos
@@ -74,7 +75,7 @@ object HomeCards {
     }
 
     fun contagensDeJson(t: String?): List<Contagem> {
-        val a = runCatching { JSONArray(t ?: return emptyList()) }.getOrNull() ?: return emptyList()
+        val a = runCatching { JSONArray(t ?: return emptyList()) }.logFailure("TvLauncher.Cartoes", "json").getOrNull() ?: return emptyList()
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
             val d = runCatching { LocalDate.parse(o.optString("data")) }.getOrNull() ?: return@mapNotNull null
@@ -128,7 +129,7 @@ object HomeCards {
     }
 
     fun lembretesDeJson(t: String?): List<LembreteCasa> {
-        val a = runCatching { JSONArray(t ?: return emptyList()) }.getOrNull() ?: return emptyList()
+        val a = runCatching { JSONArray(t ?: return emptyList()) }.logFailure("TvLauncher.Cartoes", "json").getOrNull() ?: return emptyList()
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
             criarLembrete(o.optString("texto"), o.optInt("dias"), if (o.has("minuto")) o.optInt("minuto") else null)
@@ -177,7 +178,7 @@ object HomeCards {
     }
 
     fun servicosDeJson(t: String?): List<Servico> {
-        val a = runCatching { JSONArray(t ?: return emptyList()) }.getOrNull() ?: return emptyList()
+        val a = runCatching { JSONArray(t ?: return emptyList()) }.logFailure("TvLauncher.Cartoes", "json").getOrNull() ?: return emptyList()
         return (0 until a.length()).mapNotNull { i -> a.optJSONObject(i)?.let { criarServico(it.optString("nome"), it.optString("url")) } }.take(MAX_ITENS)
     }
 
@@ -206,7 +207,7 @@ object HomeCards {
      * moeda vale na moeda da casa (o inverso do rate). Linha estranha (rate 0, negativo, base trocada) é ignorada.
      */
     fun lerCotacoes(json: String?, casa: String): List<Cotacao> {
-        val a = runCatching { JSONArray(json ?: return emptyList()) }.getOrNull() ?: return emptyList()
+        val a = runCatching { JSONArray(json ?: return emptyList()) }.logFailure("TvLauncher.Cartoes", "json").getOrNull() ?: return emptyList()
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
             val r = o.optDouble("rate", Double.NaN)

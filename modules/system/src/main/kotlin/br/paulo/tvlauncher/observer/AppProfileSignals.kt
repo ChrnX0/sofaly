@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.logFailure
 import android.content.Context
 import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.TvShell
@@ -27,7 +28,7 @@ internal fun AppProfileTv.withCrashes(ctx: Context, dev: android.content.SharedP
     dev.edit().putLong("apps_crashes_at", now).apply()
     val out = runCatching {
         TvShell.run(ctx, "dumpsys dropbox --print data_app_crash data_app_anr | grep -E '^[0-9]{4}-[0-9]{2}-[0-9]{2} |^Process:'", 20_000)
-    }.getOrNull() ?: return null
+    }.logFailure("TvLauncher.AppProfile", "dropbox").getOrNull() ?: return null
     val fmt = java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.US)
     val found = AppProfile.parseDropbox(out.lineSequence()) { d -> runCatching { fmt.parse(d)?.time }.getOrNull() }
     if (found.isEmpty()) return null
@@ -62,7 +63,7 @@ internal fun AppProfileTv.withBackground(ctx: Context, dev: android.content.Shar
     val bytes = HashMap<Int, Long>()
     var split = false
     for (tipo in intArrayOf(android.net.ConnectivityManager.TYPE_WIFI, android.net.ConnectivityManager.TYPE_ETHERNET)) {
-        val st = runCatching { nsm.querySummary(tipo, null, now - 86_400_000L, now) }.getOrNull() ?: continue
+        val st = runCatching { nsm.querySummary(tipo, null, now - 86_400_000L, now) }.logFailure("TvLauncher.AppProfile", "rede").getOrNull() ?: continue
         val b = android.app.usage.NetworkStats.Bucket()
         st.use { while (it.hasNextBucket()) {
             it.getNextBucket(b)
@@ -133,7 +134,7 @@ internal fun AppProfileTv.scoreOutcomes(ctx: Context, dev: android.content.Share
                 else -> null
             }
         }
-        val sobDemanda = runCatching { OnDemandTv.entries(ctx).map { it.pkg }.toSet() }.getOrNull() ?: return
+        val sobDemanda = runCatching { OnDemandTv.entries(ctx).map { it.pkg }.toSet() }.logFailure("TvLauncher.AppProfile", "sobDemanda").getOrNull() ?: return
         each("on_demand") { (pkg, at) ->
             when {
                 pkg !in sobDemanda -> SofyScore.Outcome.UNDONE

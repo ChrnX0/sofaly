@@ -65,7 +65,7 @@ class GravacoesActivity : Activity() {
     private fun carregar() {
         val app = applicationContext
         Fundo.rodar("gravacoes") {
-            val ag = runCatching { Gravacoes.agendadas(app) }.getOrDefault(emptyList()).sortedBy { it.inicio }
+            val ag = runCatching { Gravacoes.agendadas(app) }.logFailure("TvLauncher.Gravacoes", "agendadas").getOrDefault(emptyList()).sortedBy { it.inicio }
             var livre = -1L
             var nomeDestino: String? = null
             var gravadas = emptyList<Gravada>()
@@ -76,7 +76,7 @@ class GravacoesActivity : Activity() {
             }
             // 20/11/2026: as gravações podem estar em vários lugares (cada uma onde a pessoa escolheu): lista todos.
             val todas = ArrayList<Gravada>()
-            for (o in runCatching { GravacaoDestino.opcoes(app) }.getOrDefault(emptyList())) runCatching {
+            for (o in runCatching { GravacaoDestino.opcoes(app) }.logFailure("TvLauncher.Gravacoes", "destinos").getOrDefault(emptyList())) runCatching {
                 GravacaoDestino.abrir(app, o.id)?.takeIf { it.id == o.id }?.use { d ->
                     val itens = d.listar()
                     val tam = itens.associate { it.nome to it.tamanho }
@@ -90,14 +90,14 @@ class GravacoesActivity : Activity() {
             gravadas = todas.sortedByDescending { it.inicio ?: 0L }
             val variosLugares = gravadas.map { it.destino }.distinct().size > 1
             if (!variosLugares) gravadas = gravadas.map { Gravada(it.partes, it.inicio, it.titulo, it.bytes, it.destino, "") }
-            val nuvem = runCatching { RecordingCloudCopy.nomeDoAlvo(app, RecordingCloudCopy.alvo(app)) }.getOrNull()
-            val naFila = runCatching { RecordingCloudCopy.fila(app).size }.getOrDefault(0)
+            val nuvem = runCatching { RecordingCloudCopy.nomeDoAlvo(app, RecordingCloudCopy.alvo(app)) }.logFailure("TvLauncher.Gravacoes", "nuvem").getOrNull()
+            val naFila = runCatching { RecordingCloudCopy.fila(app).size }.logFailure("TvLauncher.Gravacoes", "fila").getOrDefault(0)
             // O porquê do pendrive (volumes montados) e o nome da pasta da rede (contas cifradas) também saem daqui, não da
             // thread da tela (caça 03/12/2026).
-            val problema = if (nomeDestino == null) runCatching { GravacaoDestino.problemaPendrive(app) }.getOrNull() else null
+            val problema = if (nomeDestino == null) runCatching { GravacaoDestino.problemaPendrive(app) }.logFailure("TvLauncher.Gravacoes", "pendrive").getOrNull() else null
             val reserva = runCatching {
                 GravacaoDestino.pastaRede(app).takeIf { it.isNotEmpty() }?.let { id -> MidiaArmazem.conta(app, id)?.nome }
-            }.getOrNull()
+            }.logFailure("TvLauncher.Gravacoes", "destino").getOrNull()
             runOnUiThread {
                 if (!isDestroyed) {
                     uris = mapa; nomeNuvem = nuvem; copiasNaFila = naFila; problemaPendrive = problema; nomeReserva = reserva
@@ -191,7 +191,7 @@ class GravacoesActivity : Activity() {
     private fun escolherReserva() {
         val app = applicationContext
         Fundo.rodar("gravacoes") {   // as contas são cifradas (Keystore): lidas fora da thread da tela (caça 03/12/2026)
-            val contas = runCatching { MidiaArmazem.contas(app) }.getOrDefault(emptyList()).filter { Pastas.gravavel(it) }
+            val contas = runCatching { MidiaArmazem.contas(app) }.logFailure("TvLauncher.Gravacoes", "contas").getOrDefault(emptyList()).filter { Pastas.gravavel(it) }
             val atual = GravacaoDestino.pastaRede(app)
             runOnUiThread {
                 if (isDestroyed) return@runOnUiThread
@@ -210,7 +210,7 @@ class GravacoesActivity : Activity() {
     private fun escolherNuvem() {
         val app = applicationContext
         Fundo.rodar("gravacoes") {
-            val alvos = runCatching { RecordingCloudCopy.alvos(app) }.getOrDefault(emptyList())
+            val alvos = runCatching { RecordingCloudCopy.alvos(app) }.logFailure("TvLauncher.Gravacoes", "alvos").getOrDefault(emptyList())
             val atual = RecordingCloudCopy.alvo(app)
             runOnUiThread {
                 if (isDestroyed) return@runOnUiThread
