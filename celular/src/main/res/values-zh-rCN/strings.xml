@@ -77,6 +77,7 @@
     <string name="cel_fora_pronto">完成。这部手机现在在外面也能控制电视。</string>
     <string name="cel_camera_negada">应用只用相机读取电视屏幕上的二维码。</string>
     <string name="cel_camera_bloqueada">此应用的相机已被禁止。请打开应用设置并允许使用相机。</string>
+    <string name="cel_microfone_bloqueado">此应用的麦克风已被屏蔽。请打开应用设置并允许使用麦克风。</string>
     <string name="cel_abrir_ajustes">打开设置</string>
     <string name="cel_ctrl_ligar">开机</string>
     <string name="cel_ctrl_dormir">休眠</string>

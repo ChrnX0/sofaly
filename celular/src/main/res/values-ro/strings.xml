@@ -81,6 +81,7 @@
     <string name="cel_fora_pronto">Gata. Acest telefon controlează acum televizorul și când ești plecat.</string>
     <string name="cel_camera_negada">Aplicația are nevoie de cameră doar ca să citească codul de pe ecranul televizorului.</string>
     <string name="cel_camera_bloqueada">Camera este blocată pentru această aplicație. Deschide setările aplicației și permite camera.</string>
+    <string name="cel_microfone_bloqueado">Microfonul este blocat pentru această aplicație. Deschide setările aplicației și permite microfonul.</string>
     <string name="cel_abrir_ajustes">Deschide setările</string>
     <string name="cel_ctrl_ligar">Pornește</string>
     <string name="cel_ctrl_dormir">Repaus</string>

@@ -3,6 +3,8 @@ package br.paulo.onetv.celular
 import android.annotation.SuppressLint
 import android.Manifest
 import android.app.Activity
+import android.app.AlertDialog
+import android.provider.Settings
 import android.content.pm.PackageManager
 import android.webkit.PermissionRequest
 import android.net.Uri
@@ -70,6 +72,9 @@ class PainelActivity : Activity() {
     /** Pedido de câmera/microfone da página esperando a resposta do Android (no máximo um por vez). */
     private var midia: PermissionRequest? = null
     private val pedidoMidia = 42
+    private var aviso: AlertDialog? = null
+    /** Antes da pergunta o Android ainda explicaria? Separa "bloqueada de vez" de "a pergunta foi só fechada". */
+    private var podiaExplicar = emptySet<String>()
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -165,6 +170,7 @@ class PainelActivity : Activity() {
             if (faltam.isEmpty()) { pedido.grant(recursos.toTypedArray()); return }
             midia?.deny()   // um pedido esquecido deixaria a página esperando para sempre
             midia = pedido
+            podiaExplicar = faltam.filter { shouldShowRequestPermissionRationale(it) }.toSet()
             requestPermissions(faltam.toTypedArray(), pedidoMidia)
         }
 
@@ -197,6 +203,29 @@ class PainelActivity : Activity() {
         // Confere o estado em vez da resposta: cobre a pergunta fechada sem resposta (resultados vazios).
         val dados = pedido.resources.filter { r -> PERMISSOES[r]?.let { checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED } == true }
         if (dados.isEmpty()) pedido.deny() else pedido.grant(dados.toTypedArray())
+        permissoes.firstOrNull { bloqueada(it) }?.let { avisarBloqueada(it) }
+    }
+
+    /**
+     * Negada de vez: o Android não pergunta mais, só os ajustes do app liberam. Sem a marca de uma negativa anterior,
+     * fechar a primeira pergunta sem responder (tocar fora) pareceria bloqueio.
+     */
+    private fun bloqueada(permissao: String): Boolean {
+        if (checkSelfPermission(permissao) == PackageManager.PERMISSION_GRANTED) return false
+        val marcas = getSharedPreferences("permissoes", MODE_PRIVATE)
+        if (shouldShowRequestPermissionRationale(permissao)) { marcas.edit().putBoolean(permissao, true).apply(); return false }
+        return permissao in podiaExplicar || marcas.getBoolean(permissao, false)
+    }
+
+    private fun avisarBloqueada(permissao: String) {
+        if (isFinishing || isDestroyed) return
+        aviso?.dismiss()
+        aviso = AlertDialog.Builder(this)
+            .setMessage(if (permissao == Manifest.permission.CAMERA) R.string.cel_camera_bloqueada else R.string.cel_microfone_bloqueado)
+            .setPositiveButton(R.string.cel_abrir_ajustes) { _, _ ->
+                runCatching { startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null))) }
+            }
+            .setNegativeButton(android.R.string.cancel, null).show()
     }
 
     @Deprecated("Activity simples, sem AndroidX")
@@ -233,6 +262,7 @@ class PainelActivity : Activity() {
     override fun onDestroy() {
         // Caça 10/12/2026: tela fechada com o seletor de arquivos aberto deixava o callback do WebView sem resposta.
         escolha?.onReceiveValue(null); escolha = null
+        aviso?.dismiss()
         ponte?.abandonar(); if (::web.isInitialized) web.destroy(); super.onDestroy()
     }
 

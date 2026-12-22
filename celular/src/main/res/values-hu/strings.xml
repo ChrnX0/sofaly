@@ -81,6 +81,7 @@
     <string name="cel_fora_pronto">Kész. Ez a telefon mostantól távolról is vezérli a tévét.</string>
     <string name="cel_camera_negada">Az alkalmazásnak csak a tévé képernyőjén lévő kód beolvasásához kell a kamera.</string>
     <string name="cel_camera_bloqueada">A kamera le van tiltva ennél az alkalmazásnál. Nyissa meg az alkalmazás beállításait, és engedélyezze a kamerát.</string>
+    <string name="cel_microfone_bloqueado">A mikrofon le van tiltva ennél az alkalmazásnál. Nyisd meg az alkalmazás beállításait, és engedélyezd a mikrofont.</string>
     <string name="cel_abrir_ajustes">Beállítások megnyitása</string>
     <string name="cel_ctrl_ligar">Bekapcsolás</string>
     <string name="cel_ctrl_dormir">Alvás</string>

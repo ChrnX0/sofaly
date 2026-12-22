@@ -1,6 +1,9 @@
 package br.paulo.onetv.celular.fluxos
 
 import android.Manifest
+import android.app.AlertDialog
+import android.provider.Settings
+import br.paulo.onetv.celular.R
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -12,6 +15,9 @@ import br.paulo.onetv.celular.PainelActivity
 import br.paulo.onetv.celular.Pareamento
 import br.paulo.onetv.celular.Tvs
 import org.junit.Assert.assertArrayEquals
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -20,6 +26,8 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowAlertDialog
+import org.robolectric.shadows.ShadowLooper
 
 /**
  * A câmera e o microfone do painel DENTRO do app (22/12/2026): sem `onPermissionRequest` o WebView nega o
@@ -87,6 +95,48 @@ class PanelCameraMicTest {
         val pedido = shadowOf(a).lastRequestedPermission
         a.onRequestPermissionsResult(pedido.requestCode, pedido.requestedPermissions, intArrayOf(PackageManager.PERMISSION_DENIED))
         assertTrue(p.negado)
+    }
+
+    /** Uma pergunta do Android respondida com "não"; [explicaDepois] é o que o sistema passa a dizer. */
+    private fun negar(permissao: String, recurso: String, explicaDepois: Boolean): Pair<PainelActivity, Pedido> {
+        // Uma tela por pergunta: chamando o retorno à mão, o Robolectric acha que a anterior ainda está aberta.
+        val a = abrir()
+        val p = Pedido(https, arrayOf(recurso))
+        pedir(a, p)
+        val pedido = shadowOf(a).lastRequestedPermission
+        shadowOf(app.packageManager).setShouldShowRequestPermissionRationale(permissao, explicaDepois)
+        a.onRequestPermissionsResult(pedido.requestCode, pedido.requestedPermissions, intArrayOf(PackageManager.PERMISSION_DENIED))
+        ShadowLooper.idleMainLooper()
+        return a to p
+    }
+
+    private fun aviso() = ShadowAlertDialog.getLatestAlertDialog()?.takeIf { it.isShowing }
+
+    @Test fun blockedForGoodOffersTheSystemSettings() {
+        for ((permissao, recurso, texto) in listOf(
+            Triple(Manifest.permission.CAMERA, camera, R.string.cel_camera_bloqueada),
+            Triple(Manifest.permission.RECORD_AUDIO, mic, R.string.cel_microfone_bloqueado))) {
+            negar(permissao, recurso, explicaDepois = true)
+            assertNull("negada uma vez não é bloqueio", aviso())
+            val (a, p) = negar(permissao, recurso, explicaDepois = false)
+            assertTrue(p.negado)
+            val d = aviso()!!
+            assertEquals(app.getString(texto), shadowOf(d).message.toString())
+            d.getButton(AlertDialog.BUTTON_POSITIVE).performClick()
+            ShadowLooper.idleMainLooper()
+            val i = shadowOf(a).nextStartedActivity
+            assertEquals(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, i.action)
+            assertEquals("package:${app.packageName}", i.dataString)
+            // Toques seguintes: o Android já não pergunta, o aviso volta.
+            negar(permissao, recurso, explicaDepois = false)
+            assertNotNull(aviso())
+            aviso()!!.dismiss()
+        }
+    }
+
+    @Test fun closingTheFirstQuestionIsNotABlock() {
+        negar(Manifest.permission.RECORD_AUDIO, mic, explicaDepois = false)
+        assertNull(aviso())
     }
 
     @Test fun onlyThePinnedHttpsOfTheTvGets() {

@@ -77,6 +77,7 @@
     <string name="cel_fora_pronto">Fatto. Questo telefono ora controlla la TV anche fuori casa.</string>
     <string name="cel_camera_negada">L’app usa la fotocamera solo per leggere il codice sullo schermo della TV.</string>
     <string name="cel_camera_bloqueada">La fotocamera è bloccata per questa app. Apri le impostazioni dell’app e consenti la fotocamera.</string>
+    <string name="cel_microfone_bloqueado">Il microfono è bloccato per questa app. Apri le impostazioni dell’app e consenti il microfono.</string>
     <string name="cel_abrir_ajustes">Apri impostazioni</string>
     <string name="cel_ctrl_ligar">Accendi</string>
     <string name="cel_ctrl_dormir">Standby</string>
