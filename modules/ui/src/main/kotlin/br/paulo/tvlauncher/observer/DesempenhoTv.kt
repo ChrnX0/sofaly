@@ -13,6 +13,7 @@ import br.paulo.tvlauncher.observer.CompatibilidadeTv
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.home.MovimentoAdaptativo
+import br.paulo.tvlauncher.privilege.TestMuteMark
 import org.json.JSONObject
 
 /**
@@ -53,6 +54,8 @@ object DesempenhoTv {
     private var obsSemTela = false
     private var obsMuitoLentos = 0
     private var obsPior = 0.0
+    /** Quadros que passaram do prazo que o Android deu a eles; null antes do Android 12. Só vai para o [RoundLog]. */
+    private var obsPerdidos: Int? = null
     // Custo fixo de cada quadro na RenderThread ("issue draw commands", #714): a rodada guarda o de cada quadro (µs).
     private val obsIssue = IntArray(OBS_RODADA)
     // Tempo só DENTRO da HOME (revisão do #761): a rodada soma visitas, e o tempo fora (2 h de Netflix) não pode entrar na
@@ -105,7 +108,18 @@ object DesempenhoTv {
         Desempenho.viraSinal(ObserverTv.aotState(app), desde)
     }.getOrDefault(true)
 
-    private fun julgar(ms: Double, issueUs: Int, app: Context) {
+    /** Guarda a rodada com as duas contagens ([RoundLog]); não decide nada. Roda em Fundo. */
+    @Synchronized private fun registrar(app: Context, r: RoundLog.Round) {
+        runCatching {
+            val p = prefs(app)
+            p.edit().putString("rodadas", RoundLog.add(p.getString("rodadas", null).orEmpty(), r)).apply()
+        }
+    }
+
+    /** `EXTRAS --es o rodadas`: as últimas rodadas, da mais nova para a mais velha. */
+    fun rodadas(ctx: Context): String = RoundLog.json(prefs(ctx).getString("rodadas", null).orEmpty()).toString()
+
+    private fun julgar(ms: Double, issueUs: Int, perdeuPrazo: Boolean?, app: Context) {
         if (SystemClock.uptimeMillis() < contarDesde) return   // montar a tela não conta
         val agora = SystemClock.uptimeMillis()
         contarTroca(ms, agora, app)
@@ -117,22 +131,31 @@ object DesempenhoTv {
         if (ms > limiteMs) obsLentos++
         if (ms > 2 * limiteMs) obsMuitoLentos++
         if (ms > obsPior) obsPior = ms
+        if (perdeuPrazo != null) obsPerdidos = (obsPerdidos ?: 0) + if (perdeuPrazo) 1 else 0
         if (obsQuadros >= OBS_RODADA) {
-            val resumo = Desempenho.resumoRodada(obsQuadros, obsLentos, obsMuitoLentos, obsPior, obsTempoFechado + agora - obsTrechoDesde)
+            val duracao = obsTempoFechado + agora - obsTrechoDesde
+            val resumo = Desempenho.resumoRodada(obsQuadros, obsLentos, obsMuitoLentos, obsPior, duracao)
+            // Lição da caça (#714): a mediana do custo fixo da rodada vai para a Sofy comparar com as anteriores.
+            val mediana = obsIssue.copyOf(obsQuadros.coerceAtMost(OBS_RODADA)).sorted().let { it[it.size / 2] }
+            val crua = RoundLog.Round(System.currentTimeMillis(), obsQuadros, obsLentos, obsPerdidos, obsPior.toInt(), mediana,
+                (duracao / 1000).toInt(), "", "", false)
+            fun guardarRodada(estado: String) = registrar(app, crua.copy(motion = MovimentoAdaptativo.atual(app, false).name, state = estado,
+                test = TestMuteMark.active(app)))
             // Arranque do processo (versão nova, reinício): não vira sinal (Desempenho.aquecendo, #714).
-            if (Desempenho.aquecendo(obsInicio, android.os.Process.getStartUptimeMillis())) ultimaRodada = "aquecimento: $resumo"
-            else {
+            if (Desempenho.aquecendo(obsInicio, android.os.Process.getStartUptimeMillis())) {
+                ultimaRodada = "aquecimento: $resumo"
+                Fundo.rodar("rodada") { guardarRodada("warm") }
+            } else {
                 val pct = obsLentos * 100L / obsQuadros
-                // Lição da caça (#714): a mediana do custo fixo da rodada vai para a Sofy comparar com as anteriores.
                 val semTela = obsSemTela
-                val mediana = obsIssue.copyOf(obsQuadros.coerceAtMost(OBS_RODADA)).sorted().let { it[it.size / 2] }
                 Fundo.rodar("sofy-quadros") {
                     // Versão recém-instalada ainda sem a nossa compilação AOT: interpretada, não vira SLOW_HOME (#714, 03/12).
-                    if (!viraSinal(app)) { ultimaRodada = "sem AOT: $resumo"; return@rodar }
+                    if (!viraSinal(app)) { ultimaRodada = "sem AOT: $resumo"; guardarRodada("no_aot"); return@rodar }
                     // Sem tela na ponta do HDMI (TV em standby, #714, 22/12/2026) os quadros atrasam e ninguém os vê: 3 dos 5
                     // alarmes de um dia na Sala eram assim. No começo OU no fim: a LG conecta uns 30 s depois de acordar.
-                    if (semTela || HdmiLink.read(app).noScreen) { ultimaRodada = "sem tela HDMI: $resumo"; return@rodar }
+                    if (semTela || HdmiLink.read(app).noScreen) { ultimaRodada = "sem tela HDMI: $resumo"; guardarRodada("no_display"); return@rodar }
                     ultimaRodada = resumo
+                    guardarRodada("ok")
                     ObserverStore.onPublish(ObserverCore.Signal.SLOW_FRAMES_PCT, pct)
                     if (contaParaSofy(app)) SofyLessonsTv.drawRound(app, mediana, pct.toInt())
                 }
@@ -149,7 +172,7 @@ object DesempenhoTv {
     }
 
     private fun zerarRodadaObs() {
-        obsQuadros = 0; obsLentos = 0; obsMuitoLentos = 0; obsPior = 0.0
+        obsQuadros = 0; obsLentos = 0; obsMuitoLentos = 0; obsPior = 0.0; obsPerdidos = null
         obsTempoFechado = 0L; obsTrechoDesde = 0L; obsUltimoQuadro = 0L
     }
 
@@ -169,7 +192,9 @@ object DesempenhoTv {
             RenderHint.quadro(m)   // CPU mais rápida para os quadros da HOME (Android 12+)
             val ms = m.getMetric(FrameMetrics.TOTAL_DURATION) / 1_000_000.0
             val abriu = abriuEm
-            julgar(ms, (m.getMetric(FrameMetrics.COMMAND_ISSUE_DURATION) / 1_000).toInt().coerceAtLeast(0), app)
+            val perdeuPrazo = if (android.os.Build.VERSION.SDK_INT < 31) null else m.getMetric(FrameMetrics.DEADLINE).let { prazo ->
+                if (prazo <= 0) null else m.getMetric(FrameMetrics.TOTAL_DURATION) > prazo }
+            julgar(ms, (m.getMetric(FrameMetrics.COMMAND_ISSUE_DURATION) / 1_000).toInt().coerceAtLeast(0), perdeuPrazo, app)
             synchronized(trava) {
                 parcial.quadro(ms)
                 if (abriu != 0L) {
