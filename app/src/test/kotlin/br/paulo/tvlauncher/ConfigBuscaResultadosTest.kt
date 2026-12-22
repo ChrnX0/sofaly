@@ -310,6 +310,15 @@ class ConfigBuscaResultadosTest {
         "assistant" to R.string.cl_conectar_qr, "space" to R.string.st_titulo, "privacy" to R.string.smem_titulo,
         "medicine" to R.string.cuidar_titulo, "brightness" to R.string.extras_calibracao)
 
+    /** Revisão de 22/12/2026 (Sala, v512319): "backup" e "Tailscale" não mostravam estas duas linhas. */
+    @Test fun achaBackupAutomaticoEChaveDoTailscale() = achaNoIndice("tempo",
+        "backup" to R.string.bkn_titulo, "Tailscale" to R.string.tvp_ts_chave)
+
+    @Test fun achaBackupAutomaticoEChaveDoTailscaleNosGrupos() {
+        ScreenStyle.set(app, ScreenStyle.GUIDED)
+        achaBackupAutomaticoEChaveDoTailscale()
+    }
+
     /** Alemão junta palavras: "filter" acha "Nachtfilter", "zeit" acha "Bildschirmzeit" e "Schlafenszeit". */
     @Config(qualifiers = "de-w960dp-h540dp-land-television-xhdpi")
     @Test fun buscaEmAlemaoNoMeioDaPalavraComposta() = achaNoIndice("zeit",

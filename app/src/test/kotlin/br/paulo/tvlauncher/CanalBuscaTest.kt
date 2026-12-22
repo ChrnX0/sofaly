@@ -69,6 +69,31 @@ class CanalBuscaTest {
         assertEquals("m:3", CanalBusca.buscar(outros, "band").firstOrNull()?.canal?.id)   // começo de palavra vale
     }
 
+    // 22/12/2026, Sala (v512319): pedir "NASA" abriu a "Globo TV Asa Branca FHD" (a palavra "asa" a 1 letra).
+    @Test fun semCorrespondenciaConfiavelNaoAbreOutroCanal() {
+        val sala = listOf(canal("s:1", "Globo TV Asa Branca FHD", 301), canal("s:2", "Casa e Jardim", 302),
+            canal("s:3", "SporTV 3", 303), canal("s:4", "SporTV", 304))
+        for (termo in listOf("NASA", "nasa tv", "sportv 2", "sportv dois")) {
+            assertTrue(termo, CanalBusca.escolher(sala, termo, { true }) is CanalBusca.Escolha.NaoAchou)
+        }
+    }
+
+    // O que já acertava por aproximação continua acertando.
+    @Test fun pedidoAproximadoContinuaAchando() {
+        val sala = listOf(canal("s:1", "Globo SP FHD", 2), canal("s:2", "SporTV", 38), canal("s:3", "SporTV 2", 39),
+            canal("s:4", "Discovery Channel", 60), canal("s:5", "NASA TV", 90))
+        fun achar(termo: String) = CanalBusca.buscar(sala, termo).firstOrNull()?.canal?.id
+        assertEquals("s:1", achar("globo"))
+        assertEquals("s:1", achar("glbo"))
+        assertEquals("s:1", achar("globu"))
+        assertEquals("s:2", achar("sportv"))
+        assertEquals("s:2", achar("sportv um"))
+        assertEquals("s:3", achar("sportv 2"))
+        assertEquals("s:3", achar("esportv 2"))
+        assertEquals("s:4", achar("discovry"))
+        assertEquals("s:5", achar("nasa"))
+    }
+
     @Test fun numero() {
         assertEquals("a:3", primeiro("4"))
         assertEquals("a:3", primeiro("canal 4"))
