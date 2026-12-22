@@ -2191,3 +2191,16 @@ label.marcar { min-height: 44px; display: inline-flex; align-items: center; gap:
    Para quê: a linha fica limpa e dá para ler o que digitar. */
 .pagina-ajustes .cartao .rotina-linha label.rotina-liga:has(> input[type="checkbox"]) { display: inline-flex; border: none; margin: 0; }
 #macWol, #ipWol { min-width: min(100%, 340px); }
+
+/* Painel UX v18 (22/12/2026): línguas de palavras longas (e letra maior) não alargam a tela do celular.
+   Porquê: em russo, alemão, tcheco e árabe, botões ao lado de título ou campo e listas de escolha passavam da borda.
+   Para quê: a página cabe em qualquer língua. Como: o que não cabe na linha desce, e a lista nunca passa da largura. */
+@media (max-width: 600px) {
+  .form-pasta, .cabeca-modal { flex-wrap: wrap; }
+  .form-pasta input { flex-basis: 12em; }
+  select { max-width: 100%; min-width: 0; }
+  .rapido { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rapido button { min-width: 0; overflow-wrap: anywhere; }
+  .portas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .porta, .porta .t { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+}
