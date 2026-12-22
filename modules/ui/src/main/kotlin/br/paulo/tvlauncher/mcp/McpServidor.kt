@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.mcp
 
+import br.paulo.tvlauncher.redactErrors
 import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.FamiliaVistos
 import android.content.Context
@@ -165,7 +166,7 @@ object McpServidor {
     internal class Resposta(val codigo: Int, val tipo: String?, val corpo: ByteArray, val extras: Map<String, String> = emptyMap())
 
     internal fun json(codigo: Int, o: JSONObject, extras: Map<String, String> = emptyMap()) =
-        Resposta(codigo, "application/json; charset=utf-8", o.toString().toByteArray(), extras)
+        Resposta(codigo, "application/json; charset=utf-8", o.redactErrors().toString().toByteArray(), extras)
 
     internal fun erroOAuth(codigo: Int, e: String, descricao: String) =
         json(codigo, JSONObject().put("error", e).put("error_description", descricao))
