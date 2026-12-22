@@ -258,6 +258,18 @@ class IdeiasDozeTest {
         assertFalse(Retrospectiva.cartaoVale(em(7, 9), domingo - 7 * 24 * h, Calendar.getInstance(tz)))
     }
 
+    /** A guardada vale até o próximo domingo às 20h; depois dele, sem alarme, ela é velha e se mede de novo (22/12/2026). */
+    @Test fun semanaGuardadaValeAteOProximoDomingo() {
+        val tz = TimeZone.getTimeZone("America/Sao_Paulo")
+        fun em(dia: Int, hora: Int) = Calendar.getInstance(tz).apply { clear(); set(2026, Calendar.DECEMBER, dia, hora, 0, 0) }.timeInMillis
+        fun vale(agora: Long, ate: Long) = Retrospectiva.aindaEhAUltima(agora, ate, Calendar.getInstance(tz))
+        assertTrue(vale(em(7, 9), em(6, 20)))
+        assertTrue("sábado, ainda a do domingo passado", vale(em(12, 23), em(6, 20)))
+        assertTrue("medida à mão na quinta", vale(em(12, 23), em(10, 15)))
+        assertFalse("o domingo 13 passou sem alarme", vale(em(13, 21), em(6, 20)))
+        assertFalse(vale(em(14, 9), em(10, 15)))
+    }
+
     @Test fun resumoDaSemanaSemOLauncher() {
         val r = Retrospectiva.resumir(0, 1, mapOf("eu" to 50 * h, "yt" to 5 * h, "nf" to 3 * h, "x" to 30_000L, "g" to 60 * 60_000L),
             { it.uppercase() }, "eu", null, 1, 3)

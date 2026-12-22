@@ -223,6 +223,7 @@
         <item quantity="other">%d διακοπές</item>
     </plurals>
     <string name="rt_titulo">Η εβδομάδα σας στην TV</string>
+    <string name="rt_medir_agora">Μέτρηση τώρα</string>
     <string name="rt_player">TV και ταινίες</string>
     <string name="pi_bloqueado">Αποκλεισμένο στις Επιβεβαιώσεις της τηλεόρασης.</string>
     <string name="pi_nao_entendi">Δεν κατάλαβα το αίτημα.</string>

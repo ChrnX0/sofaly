@@ -499,7 +499,6 @@ class PodcastPlayerActivity : Activity() {
                 palcoVisto = -2; desenharPalco()
             }
             .setNegativeButton(android.R.string.cancel, null).create()
-        CampoTv.enterConfirma(campo, d)
         d.setOnShowListener { campo.requestFocus() }
         d.show()
     }

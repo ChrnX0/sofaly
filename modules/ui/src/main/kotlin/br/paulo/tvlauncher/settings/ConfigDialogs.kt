@@ -172,19 +172,27 @@ private fun ConfigLauncherActivity.visualDeOutraTv() {
     }
 }
 
-/** O QR do "Compartilhar visual": cartão por cima, com o link curto embaixo para quem não tem leitor de QR. */
+/** Lado do QR do visual, em dp: com o código embaixo, 280 não caberia na altura da tela (540). */
+private const val QR_VISUAL = 232
+
+/** O QR do "Compartilhar visual" (para o celular) e, embaixo, o código curto para digitar em "Visual de outra TV" (TV não lê QR). */
 internal fun ConfigLauncherActivity.mostrarQrVisual() {
     val link = VisualCodigoTv.link(this)
     val d = br.paulo.tvlauncher.JanelaTv(this)
     val fechar = Estilo.botao(this, getString(R.string.vq_fechar)).apply { setOnClickListener { d.dismiss() } }
     val outra = Estilo.botao(this, getString(R.string.tvp_visual), primario = false).apply { setOnClickListener { d.dismiss(); visualDeOutraTv() } }
     val qr = android.widget.ImageView(this).apply {
-        setImageBitmap(runCatching { QrCodigo.bitmap(link, dp(280)) }.getOrNull())
+        setImageBitmap(runCatching { QrCodigo.bitmap(link, dp(QR_VISUAL)) }.getOrNull())
     }
     val tela = Estilo.dialogo(this, null, getString(R.string.vq_titulo), getString(R.string.vq_texto), listOf(fechar, outra), faixa = false)
     // o QR entra no cartão antes do título (o cartão é o 1º filho do véu)
-    (tela.getChildAt(0) as android.widget.LinearLayout).addView(qr, 0,
-        android.widget.LinearLayout.LayoutParams(dp(280), dp(280)).apply { bottomMargin = dp(16) })
+    val cartao = tela.getChildAt(0) as android.widget.LinearLayout
+    cartao.addView(qr, 0, android.widget.LinearLayout.LayoutParams(dp(QR_VISUAL), dp(QR_VISUAL)).apply { bottomMargin = dp(16) })
+    // Os sinais em volta do código (U+2066/U+2069) o mantêm da esquerda para a direita também em árabe.
+    val codigo = getString(R.string.tvp_visual_codigo) + ":  \u2066" + VisualCodigoTv.curto(this) + "\u2069"
+    // Entre o texto e os botões (os botões são o último filho do cartão).
+    cartao.addView(Estilo.texto(this, Estilo.Papel.CORPO, codigo).apply { gravity = android.view.Gravity.CENTER },
+        cartao.childCount - 1, android.widget.LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(12) })
     Estilo.vestir(d, tela)
     d.show()
     fechar.requestFocus()

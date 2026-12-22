@@ -237,6 +237,7 @@
         <item quantity="other">%d збоїв</item>
     </plurals>
     <string name="rt_titulo">Ваш тиждень на ТБ</string>
+    <string name="rt_medir_agora">Виміряти зараз</string>
     <string name="rt_player">ТБ і фільми</string>
     <string name="pi_bloqueado">Заблоковано в Підтвердженнях телевізора.</string>
     <string name="pi_nao_entendi">Я не зрозуміла запит.</string>

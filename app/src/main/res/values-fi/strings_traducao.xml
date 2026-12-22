@@ -223,6 +223,7 @@
         <item quantity="other">%d katkosta</item>
     </plurals>
     <string name="rt_titulo">TV-viikkosi</string>
+    <string name="rt_medir_agora">Mittaa nyt</string>
     <string name="rt_player">TV ja elokuvat</string>
     <string name="pi_bloqueado">Estetty TV:n Vahvistuksissa.</string>
     <string name="pi_nao_entendi">En ymmärtänyt pyyntöä.</string>

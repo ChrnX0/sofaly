@@ -223,6 +223,7 @@
         <item quantity="other">%d lần mất kết nối</item>
     </plurals>
     <string name="rt_titulo">Tuần xem TV của bạn</string>
+    <string name="rt_medir_agora">Đo ngay</string>
     <string name="rt_player">TV và phim</string>
     <string name="pi_bloqueado">Bị chặn trong mục Xác nhận của TV.</string>
     <string name="pi_nao_entendi">Tôi không hiểu yêu cầu.</string>

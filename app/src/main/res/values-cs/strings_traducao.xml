@@ -230,6 +230,7 @@
         <item quantity="other">%d výpadků</item>
     </plurals>
     <string name="rt_titulo">Váš týden u televize</string>
+    <string name="rt_medir_agora">Změřit teď</string>
     <string name="rt_player">TV a filmy</string>
     <string name="pi_bloqueado">Blokováno v Potvrzeních televizoru.</string>
     <string name="pi_nao_entendi">Žádosti jsem nerozuměl(a).</string>

@@ -195,6 +195,7 @@
     <string name="rt_internet">İnternet: %1$s</string>
     <string name="rt_sem_queda">kesinti yok</string>
     <string name="rt_titulo">TV’deki haftanız</string>
+    <string name="rt_medir_agora">Şimdi ölç</string>
     <string name="rt_player">TV ve filmler</string>
     <string name="pi_bloqueado">TV’nin Onaylar ayarında engellendi.</string>
     <string name="pi_nao_entendi">İsteği anlamadım.</string>

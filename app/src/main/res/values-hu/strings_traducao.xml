@@ -223,6 +223,7 @@
         <item quantity="other">%d kiesés</item>
     </plurals>
     <string name="rt_titulo">A heti TV-összefoglalója</string>
+    <string name="rt_medir_agora">Mérés most</string>
     <string name="rt_player">TV és filmek</string>
     <string name="pi_bloqueado">Letiltva a TV Megerősítéseiben.</string>
     <string name="pi_nao_entendi">Nem értettem a kérést.</string>

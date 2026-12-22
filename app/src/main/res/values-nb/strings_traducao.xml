@@ -223,6 +223,7 @@
         <item quantity="other">%d brudd</item>
     </plurals>
     <string name="rt_titulo">Uken din på TV</string>
+    <string name="rt_medir_agora">Mål nå</string>
     <string name="rt_player">TV og filmer</string>
     <string name="pi_bloqueado">Blokkert i TV-ens Bekreftelser.</string>
     <string name="pi_nao_entendi">Jeg forsto ikke forespørselen.</string>

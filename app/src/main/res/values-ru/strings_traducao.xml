@@ -195,6 +195,7 @@
     <string name="rt_internet">Интернет: %1$s</string>
     <string name="rt_sem_queda">без перебоев</string>
     <string name="rt_titulo">Ваша неделя у ТВ</string>
+    <string name="rt_medir_agora">Измерить сейчас</string>
     <string name="rt_player">ТВ и фильмы</string>
     <string name="pi_bloqueado">Заблокировано в Подтверждениях ТВ.</string>
     <string name="pi_nao_entendi">Я не понял запрос.</string>

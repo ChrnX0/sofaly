@@ -154,7 +154,7 @@ class ExtrasActivity : Activity() {
         linha({ getString(R.string.extras_consumo) }) { emSegundoPlano(dialogo = R.string.extras_consumo) { ConsumoRedeTv.texto(it, 7) } }   // o rótulo diz "7 dias": antes media 1
         linha({ getString(R.string.extras_tocando) }) { emSegundoPlano(dialogo = R.string.extras_tocando) { TocandoAgoraTv.texto(it) } }
         // A semana e o diário da TV (DiaryOnTv.kt, 21/12/2026): antes só no painel. O diário mostra o que a casa faz: PIN.
-        linha({ getString(R.string.rt_titulo) }) { emSegundoPlano(dialogo = R.string.rt_titulo) { textoDaSemana(it) } }
+        linha({ getString(R.string.rt_titulo) }) { emSegundoPlano(dialogo = R.string.rt_titulo, neutro = R.string.rt_medir_agora to { medirSemana() }) { textoDaSemana(it) } }
         linha({ getString(R.string.tvp_diario) }) { comPinNaTv { diarioNaTv() } }
         linha({ getString(R.string.tec_titulo) }) { startActivity(Intent(this, TeclasActivity::class.java)) }   // ideia 6
         linha({ getString(R.string.extras_teclas) }) { startActivity(Intent(this, TesteTeclasActivity::class.java)) }
@@ -372,8 +372,11 @@ class ExtrasActivity : Activity() {
         }
     }
 
-    /** Roda [tarefa] fora da thread da tela e mostra o resultado (aviso curto, ou caixa com [dialogo] de título). */
-    private fun emSegundoPlano(dialogo: Int? = null, tarefa: (android.content.Context) -> String) {
+    /** O mesmo "Montar a semana agora" do painel: mede os 7 dias até este momento. */
+    private fun medirSemana() = emSegundoPlano(dialogo = R.string.rt_titulo) { textoDaSemana(it, medir = true) }
+
+    /** Roda [tarefa] fora da thread da tela e mostra o resultado (aviso curto, ou caixa com [dialogo] de título e, se houver, o botão [neutro]). */
+    private fun emSegundoPlano(dialogo: Int? = null, neutro: Pair<Int, () -> Unit>? = null, tarefa: (android.content.Context) -> String) {
         val app = applicationContext
         // "Um momento…" só se demorar: antes ficava na tela por cima da caixa do resultado (teste 100%, Sala, 23/11/2026).
         val pronto = java.util.concurrent.atomic.AtomicBoolean(false)
@@ -386,7 +389,8 @@ class ExtrasActivity : Activity() {
                 window.decorView.removeCallbacks(aguarde)
                 if (isDestroyed) return@runOnUiThread
                 if (dialogo == null) aviso(r)
-                else CaixaTv(this).setTitle(dialogo).setMessage(r).setPositiveButton(android.R.string.ok, null).show()
+                else CaixaTv(this).setTitle(dialogo).setMessage(r).setPositiveButton(android.R.string.ok, null)
+                    .apply { if (neutro != null) setNeutralButton(getString(neutro.first)) { _, _ -> neutro.second() } }.show()
                 atualizarTextos()
             }
         }

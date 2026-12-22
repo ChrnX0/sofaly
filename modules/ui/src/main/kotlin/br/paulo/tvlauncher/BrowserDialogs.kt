@@ -47,7 +47,6 @@ internal fun BrowserActivity.pedirEndereco() {
         .setPositiveButton(android.R.string.ok) { _, _ -> BrowserRules.toUrl(campo.text.toString())?.let { irPara(it) } }
         .setNegativeButton(android.R.string.cancel, null).create()
     janela = d
-    CampoTv.enterConfirma(campo, d)
     d.show()
 }
 
