@@ -70,6 +70,7 @@ class PlayerListaTela(
 
     private var canais: List<Canal> = emptyList()
     internal var guia = Guia(emptyList())
+    internal var baixandoGuia = false   // o guia está sendo baixado: "sem guia" ainda não é certo
     private var favoritos: Set<String> = emptySet()
     private var recentes: List<String> = emptyList()
     private var grupos: List<GrupoCanais> = emptyList()   // todas as linhas da coluna (ações, fixas e categorias), para achar o nome

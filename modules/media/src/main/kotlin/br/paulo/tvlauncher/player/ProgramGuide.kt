@@ -169,9 +169,23 @@ object GuiaConsulta {
     fun progresso(p: Programa, instante: Long): Float =
         ((instante - p.inicio).toFloat() / (p.fim - p.inicio)).coerceIn(0f, 1f)
 
+    /** O mínimo à frente: a noite toda no guia em grade (PlayerGrade.ALCANCE). */
+    const val HORAS_MIN = 14
+
+    /**
+     * O normal à frente. A única atualização garantida é a da madrugada, uma vez por dia, e ela pula o guia com menos de
+     * 6 h (PlayerCarga.VALIDADE_GUIA): 24 + 6 h, mais 2 h de folga. Com as 14 h de antes, um guia baixado às 3 h já
+     * tinha acabado às 17 h (Sala, 21/12/2026: "0 títulos" às 17:50, com o provedor mandando o guia normalmente).
+     */
+    const val HORAS_MAX = 32
+
     /**
      * A janela de tempo que o guia guarda, a partir de agora: 1 h para trás (o programa que começou antes de abrir o
-     * player) e 14 h para a frente (a noite toda no guia em grade). Mesma janela de antes da troca para o banco.
+     * player) e de [HORAS_MIN] a [HORAS_MAX] para a frente. Lista com muitos [canais] com guia guarda menos horas: a ~1
+     * programa por hora, 32 h de todos passariam de [Xmltv.MAX_PROGRAMAS_BANCO] e os canais do fim do arquivo ficariam sem nada.
      */
-    fun janela(agora: Long): Pair<Long, Long> = (agora - 1 * 3_600_000L) to (agora + 14 * 3_600_000L)
+    fun janela(agora: Long, canais: Int): Pair<Long, Long> {
+        val horas = (Xmltv.MAX_PROGRAMAS_BANCO / canais.coerceAtLeast(1) - 1).coerceIn(HORAS_MIN, HORAS_MAX)
+        return (agora - 3_600_000L) to (agora + horas * 3_600_000L)
+    }
 }

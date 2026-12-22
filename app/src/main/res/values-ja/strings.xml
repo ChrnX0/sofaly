@@ -423,6 +423,7 @@
     <string name="series_temporada">シーズン %1$d</string>
     <string name="player_acao_guia">番組表</string>
     <string name="player_sem_guia_curto">番組表なし</string>
+    <string name="player_guia_carregando">番組表を読み込み中…</string>
     <string name="player_busca_dica">チャンネル名または番組名</string>
     <string name="player_busca_nada">「%1$s」は見つかりませんでした。</string>
     <string name="player_filtro_qualquer">すべて</string>

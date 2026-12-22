@@ -48,7 +48,7 @@ object Lembretes {
     const val ANTECEDENCIA_MS = 2 * 60_000L
     const val ANTECEDENCIA_AUTO_MS = 10 * 60_000L
     /**
-     * Até onde olhar à frente ao gerar pelas palavras. O guia guarda só 14 h; desde a ideia 16 (14/11/2026) as partidas
+     * Até onde olhar à frente ao gerar pelas palavras. O guia guarda até 32 h; desde a ideia 16 (14/11/2026) as partidas
      * de até 7 dias vêm da lista à parte do MeuTimeAdiante, gravada junto com o guia.
      */
     const val HORIZONTE_MS = MeuTimeAdiante.JANELA_MS

@@ -31,7 +31,7 @@ internal fun PlayerCarga.baixarGuia(ctx: Context, canais: List<Canal>, ids: Set<
     val gravador = runCatching { GuiaBanco.criar(tmp) }
         .onFailure { Log.w(TAG, "guia: não criou o banco (${it.javaClass.simpleName})") }.getOrNull()
     if (gravador != null) {
-        val (desde, ate) = GuiaConsulta.janela(agora)
+        val (desde, ate) = GuiaConsulta.janela(agora, ids.size)
         var discoFalhou = false
         // Segundo guia (ideia 15): os canais (guiaId) que receberam programa do guia principal. Só os ids (texto curto),
         // do tamanho da lista de canais com guia; some no fim do download.
@@ -95,6 +95,8 @@ internal fun PlayerCarga.baixarGuia(ctx: Context, canais: List<Canal>, ids: Set<
             // Disco cheio no índice: o banco novo fica sem versão (inútil) e não pode tomar o lugar do antigo.
             if (!gravador.concluir(indexar = total > 0)) total = 0
         }
+        // Sem endereço nem conta: diz, na próxima vez que o guia aparecer vazio, se foi o provedor ou o download.
+        Log.i(TAG, "guia: $total programas em ${comPrograma.size} de ${ids.size} canais com id, até ${(ate - agora) / 3_600_000L} h à frente")
     }
     if (total > 0) {
         // Trocar o nome é tudo ou nada: ou fica o guia antigo inteiro, ou o novo inteiro.

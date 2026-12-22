@@ -26,7 +26,7 @@ data class Programa(
 
 object Xmltv {
     /**
-     * Teto de programas guardados (memória). Com a janela de 15 h do PlayerCarga (1 h atrás, 14 h à frente) e ~1 programa
+     * Teto de programas guardados (memória). Com uma janela de 15 h (1 h atrás, 14 h à frente) e ~1 programa
      * por hora, cabem ~4 mil canais com guia; com a janela antiga de 28 h só cabiam ~2 mil, e os canais do fim do
      * arquivo ficavam sem guia nenhum.
      */

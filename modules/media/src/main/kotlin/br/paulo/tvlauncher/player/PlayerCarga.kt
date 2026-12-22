@@ -21,7 +21,7 @@ import java.net.URL
  *
  * Tudo aqui faz rede ou disco: chamar FORA da thread da tela. Regras:
  * - Lista: vale 12 h no cache. Sem rede, usa o cache velho (melhor um canal que talvez mudou do que tela vazia).
- * - Guia: vale 6 h, só os canais da lista e só de 1 h atrás até 14 h à frente, num banco SQLite consultado por canal
+ * - Guia: vale 6 h, só os canais da lista e só de 1 h atrás até 32 h à frente, num banco SQLite consultado por canal
  *   (GuiaBanco; o arquivo inteiro não cabe na memória).
  * - Tetos de tamanho: 30 MB para a lista, 150 MB para o guia (lido em fluxo, nunca inteiro na memória).
  * - O endereço nunca vai para o log (no Xtream ele leva a senha): só o nome do servidor.
@@ -332,7 +332,7 @@ object PlayerCarga {
     /**
      * Atualiza o guia sem ninguém abrir a TV ao vivo (Sala, v490854, 07/12/2026: conta nova com 2.414 canais e "0 títulos
      * do guia"; "Hoje na TV", "Meu time" e "Próximo jogo" ficam vazios porque só o player baixava o guia). Chamada pela
-     * manutenção da madrugada e pela HOME. Só baixa se o guia está velho ou ausente; [guia] já limita (janela de 15 h,
+     * manutenção da madrugada e pela HOME. Só baixa se o guia está velho ou ausente; [guia] já limita (janela de até 33 h,
      * só os canais da lista, 150 MB de XML lidos em fluxo, 150 mil programas, 1 tentativa por hora). Rede e disco: FORA
      * da thread da tela. true = tentou baixar.
      */
@@ -399,14 +399,38 @@ object PlayerCarga {
                 Log.i(TAG, "guia sem nada passando agora: baixando de novo")
             }
         }
-        // Sem guia usável (a lista não casa nenhum tvg-id, o xmltv deu erro, banco ilegível), cada abertura do player
-        // baixava de novo (até 150 MB, 3 tentativas). Também aqui: no máximo 1 vez por hora.
-        if (!forcar && ClockAge.of(ultimaTentativa(ctx), agora) < 3_600_000L) return abrirGuia(arquivo) ?: Guia(emptyList())
-        val guardar = !forcar
-        anotarTentativa(ctx, agora)   // antes do "sem tvg-id" abaixo: senão cada zapping abria uma thread à toa
-        val ids = canais.mapNotNull { it.guiaId.ifEmpty { null } }.toSet()
-        if (ids.isEmpty()) return Guia(emptyList())
-        return baixarGuia(ctx, canais, ids, pasta, arquivo, agora, guardar)
+        // Um download por vez entre os processos (a HOME e o :player). Antes quem chegava no meio via a tentativa do outro
+        // anotada, voltava na hora com o guia vazio e ficava com ele: a TV ao vivo aberta enquanto a HOME baixava seguia sem
+        // guia. Agora espera o outro terminar e abre o que ele gravou.
+        return comTravaDoGuia(ctx) {
+            // Sem guia usável (a lista não casa nenhum tvg-id, o xmltv deu erro, banco ilegível), cada abertura do player
+            // baixava de novo (até 150 MB, 3 tentativas). Também aqui: no máximo 1 vez por hora.
+            val ja = System.currentTimeMillis()   // a espera pela trava pode ter sido de minutos
+            if (!forcar && ClockAge.of(ultimaTentativa(ctx), ja) < 3_600_000L) return@comTravaDoGuia abrirGuia(arquivo) ?: Guia(emptyList())
+            anotarTentativa(ctx, ja)   // antes do "sem tvg-id" abaixo: senão cada zapping abria uma thread à toa
+            val ids = canais.mapNotNull { it.guiaId.ifEmpty { null } }.toSet()
+            if (ids.isEmpty()) Guia(emptyList()) else baixarGuia(ctx, canais, ids, pasta, arquivo, ja, guardar = !forcar)
+        }
+    }
+
+    /**
+     * O guia que está no disco agora, do jeito que está (nunca baixa nem espera): a TV ao vivo mostra ele enquanto o novo
+     * não chega, e troca por ele quando outro processo baixou. Sem mudança no arquivo devolve o MESMO objeto. null = não há.
+     */
+    fun guiaGuardado(ctx: Context): Guia? = abrirGuia(arquivoGuia(ctx))
+
+    private val travaGuia = Any()
+
+    /**
+     * O synchronized vale entre as threads do processo; o FileLock (guia.lock), entre a HOME e o :player (igual ao
+     * podcasts.lock). O sistema solta o FileLock se o processo morrer no meio do download.
+     */
+    private fun <T> comTravaDoGuia(ctx: Context, bloco: () -> T): T = synchronized(travaGuia) {
+        val arq = runCatching { java.io.RandomAccessFile(File(PlayerArmazem.pasta(ctx), "guia.lock"), "rw") }.getOrNull()
+        try {
+            val lock = runCatching { arq?.channel?.lock() }.getOrNull()
+            try { bloco() } finally { runCatching { lock?.release() } }
+        } finally { runCatching { arq?.close() } }
     }
 
     /**

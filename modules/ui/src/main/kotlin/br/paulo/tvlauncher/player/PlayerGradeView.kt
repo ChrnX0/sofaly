@@ -211,6 +211,10 @@ class PlayerGradeView(
 
     fun atualizarGuia(g: Guia) { guia = g; if (aberta) invalidate() }
 
+    /** O guia está sendo baixado: linha vazia de canal com guia ainda não quer dizer "sem guia". */
+    var baixandoGuia = false
+    private fun semPrograma(c: Canal) = context.getString(if (baixandoGuia && c.guiaId.isNotEmpty()) R.string.player_guia_carregando else R.string.player_sem_guia_curto)
+
     /** A linha vermelha do "agora" anda sozinha; e o cursor não pode ficar no passado. */
     private val relogio: Runnable = object : Runnable {
         override fun run() {
@@ -265,7 +269,7 @@ class PlayerGradeView(
         val c = canais.getOrNull(linha) ?: return
         val p = programaFocado()
         val fala = PlayerGrade.falaLeitor(c.numero, c.nome, p?.titulo, p?.let { hora.format(Date(it.inicio)) },
-            p?.let { hora.format(Date(it.fim)) }, context.getString(R.string.player_sem_guia_curto))
+            p?.let { hora.format(Date(it.fim)) }, semPrograma(c))
         if (fala == contentDescription) return
         contentDescription = fala
         val am = context.getSystemService(android.content.Context.ACCESSIBILITY_SERVICE) as? android.view.accessibility.AccessibilityManager
@@ -346,7 +350,7 @@ class PlayerGradeView(
                 r.set(xGrade, y0, direita, y1)
                 pBloco.color = Estilo.SUPERFICIE
                 c.drawRoundRect(r, 8f * d, 8f * d, pBloco)
-                Rtl.texto(c, rtl, context.getString(R.string.player_sem_guia_curto), xGrade + 12f * d, meio + 5f * d, pPequeno)
+                Rtl.texto(c, rtl, semPrograma(canal), xGrade + 12f * d, meio + 5f * d, pPequeno)
                 if (i == linha) c.drawRoundRect(r, 8f * d, 8f * d, pBorda)
                 continue
             }

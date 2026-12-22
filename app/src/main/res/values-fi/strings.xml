@@ -487,6 +487,7 @@
     </plurals>
     <string name="player_acao_guia">Ohjelmaopas</string>
     <string name="player_sem_guia_curto">Ei ohjelmaopasta</string>
+    <string name="player_guia_carregando">Ladataan ohjelmaopasta…</string>
     <string name="player_busca_dica">Kanavan tai ohjelman nimi</string>
     <string name="player_busca_nada">Haulla ”%1$s” ei löytynyt mitään.</string>
     <string name="player_filtro_qualquer">Mikä tahansa</string>

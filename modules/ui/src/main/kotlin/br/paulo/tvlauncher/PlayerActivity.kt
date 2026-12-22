@@ -416,10 +416,15 @@ class PlayerActivity : Activity() {
         Fundo.rodar {
             // "O guia está velho?" lê a data do guia.db e a última tentativa: fora da tela, a cada troca de canal
             // (DiscoNasTelasTest, 04/12/2026).
-            val g = if (!PlayerCarga.guiaVelho(this)) null else runCatching { PlayerCarga.guia(this, lidos) }.getOrNull()
+            // Fora do prazo: baixa. No prazo, mas outro processo (a HOME, a madrugada) trocou o arquivo desde que esta tela o
+            // abriu: usa o novo. Sem isto o player, que é singleTask e fica vivo, seguia com o guia de ontem.
+            val velho = PlayerCarga.guiaVelho(this)
+            if (velho) tela.post { if (!isDestroyed) usarGuia(guia) }   // canal sem programa passa a dizer "Carregando o guia…"
+            val g = if (velho) runCatching { PlayerCarga.guia(this, lidos) }.getOrNull()
+                else runCatching { PlayerCarga.guiaGuardado(this) }.getOrNull()?.takeIf { it !== guia }
             tela.post {
                 recarregandoGuia = false
-                if (g != null && !isDestroyed) usarGuia(g)
+                if (!isDestroyed && (g != null || velho)) usarGuia(g ?: guia)   // download sem sucesso: sai do "Carregando o guia…"
             }
         }
     }
@@ -432,7 +437,8 @@ class PlayerActivity : Activity() {
     internal fun usarGuia(g: Guia) {
         g.naTela = { Looper.myLooper() === Looper.getMainLooper() }
         g.aoCarregar = aoCarregarGuia
-        guia = g; atualizarInfo(); lista.atualizarGuia(g); grade.atualizarGuia(g)
+        guia = g; lista.baixandoGuia = recarregandoGuia; grade.baixandoGuia = recarregandoGuia
+        atualizarInfo(); lista.atualizarGuia(g); grade.atualizarGuia(g)
     }
 
     // ---------------------------------------------------------------- vídeo

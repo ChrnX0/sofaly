@@ -487,6 +487,7 @@
     </plurals>
     <string name="player_acao_guia">Lịch phát sóng</string>
     <string name="player_sem_guia_curto">Không có lịch phát sóng</string>
+    <string name="player_guia_carregando">Đang tải lịch phát sóng…</string>
     <string name="player_busca_dica">Tên kênh hoặc chương trình</string>
     <string name="player_busca_nada">Không tìm thấy gì cho “%1$s”.</string>
     <string name="player_filtro_qualquer">Bất kỳ</string>

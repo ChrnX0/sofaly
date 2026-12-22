@@ -21,7 +21,7 @@ object PlayerGrade {
 
     const val FAIXA = 30 * 60_000L           // largura de uma coluna da régua (30 min)
     const val JANELA = 3 * 60 * 60_000L      // quanto tempo cabe na tela (3 h)
-    const val ALCANCE = 14 * 60 * 60_000L    // até onde dá para ir (o guia guarda 14 h à frente desde a auditoria de 10/11/2026)
+    const val ALCANCE = 14 * 60 * 60_000L    // até onde dá para ir (o guia guarda pelo menos isso: GuiaConsulta.HORAS_MIN)
 
     /** Começo da faixa de 30 min que contém o instante. Os fusos do Brasil são horas cheias: 21:47 -> 21:30 local. */
     fun inicioFaixa(instante: Long): Long = instante - Math.floorMod(instante, FAIXA)

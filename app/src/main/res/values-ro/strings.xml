@@ -488,6 +488,7 @@
     </plurals>
     <string name="player_acao_guia">Ghid TV</string>
     <string name="player_sem_guia_curto">Fără ghid TV</string>
+    <string name="player_guia_carregando">Se încarcă ghidul TV…</string>
     <string name="player_busca_dica">Numele canalului sau al programului</string>
     <string name="player_busca_nada">Nimic găsit pentru „%1$s”.</string>
     <string name="player_filtro_qualquer">Oricare</string>
