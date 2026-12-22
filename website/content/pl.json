@@ -308,12 +308,12 @@
     "now-playing": [
       "Teraz gra",
       "Wyspa u góry z okładką i tytułem tego, co gra. OK pauzuje lub wznawia, przytrzymanie OK otwiera aplikację.",
-      "Włącz w Ekran główny › Więcej opcji."
+      "Włącz w Ustawienia › Ekran główny i wygląd › Więcej opcji."
     ],
     "themes": [
       "Motywy i tła",
       "Ciemny, z grafiką tego, co zaznaczone. Galeria, z obrazem z Met każdego dnia. Prawdziwe niebo, z satelitą i mapą. Albo własne tło, zdjęcie lub wideo. Obsługuje też tła z wtyczek, np. ujęcia z lotu ptaka z Overflight.",
-      "Ustawienia › Ekran główny."
+      "Ustawienia › Ekran główny i wygląd."
     ],
     "icons": [
       "Ikony, które lubisz",
@@ -323,17 +323,17 @@
     "card-moon": [
       "Faza księżyca",
       "Dzisiejszy księżyc i jaka jego część jest oświetlona, liczone na samym telewizorze, bez internetu.",
-      "W prognozie, na wygaszaczu i na ikonie pogody nocą. Ustawienia › Ekran główny."
+      "W prognozie, na wygaszaczu i na ikonie pogody nocą. Ustawienia › Ekran główny i wygląd."
     ],
     "card-countdown": [
       "Odliczanie",
       "Ile dni zostało do wybranej daty albo do najbliższego święta.",
-      "Na wyspie u góry ekranu. Ustawienia › Ekran główny."
+      "Na wyspie u góry ekranu. Ustawienia › Ekran główny i wygląd."
     ],
     "card-reminder": [
       "Domowe przypomnienie",
       "Notatka, która wraca w wybrane dni tygodnia: dzień segregacji, lek, zajęcia.",
-      "Na wyspie u góry ekranu. Ustawienia › Ekran główny."
+      "Na wyspie u góry ekranu. Ustawienia › Ekran główny i wygląd."
     ],
     "card-status": [
       "Stan Twojej usługi",
@@ -343,7 +343,7 @@
     "card-rates": [
       "Kursy dnia",
       "Waluty, bitcoin i ether po kursie dnia, z otwartych oficjalnych źródeł.",
-      "Obok pogody, w górnym pasku. Ustawienia › Ekran główny."
+      "Obok pogody, w górnym pasku. Ustawienia › Ekran główny i wygląd."
     ],
     "card-match": [
       "Następny mecz Twojej drużyny",
@@ -353,7 +353,7 @@
     "plugin-cards": [
       "Karty z innych aplikacji",
       "Oprócz kart Sofaly aplikacje partnerów umieszczają swoje na ekranie głównym: dostawę, autobus, ogłoszenie administracji.",
-      "Karty pojawiają się na ekranie głównym; zarządzaj nimi w Ustawienia › Ekran główny › Wtyczki."
+      "Karty pojawiają się na ekranie głównym; zarządzaj nimi w Ustawienia › Ekran główny i wygląd › Wtyczki."
     ],
     "network-library": [
       "Z sieci",
@@ -378,7 +378,7 @@
     "audio-subtitles": [
       "Ulubiony dźwięk i napisy",
       "Oryginał z napisami albo dubbing, wybrane raz i zapamiętane dla każdego tytułu. Napisy z internetu, gdy plik ich nie ma.",
-      "TV i filmy › Preferowany dźwięk."
+      "Ustawienia › Oglądanie › Preferowany dźwięk."
     ],
     "easy-viewing": [
       "Lepiej widać i słychać",
@@ -388,7 +388,7 @@
     "auto-subtitles": [
       "Automatyczne napisy",
       "Gdy dźwięk filmu nie jest w Twoim języku, telewizor sam szuka napisów w internecie.",
-      "Automatycznie: nie trzeba ich wybierać. Ustawienia › TV i filmy."
+      "Automatycznie: nie trzeba ich wybierać. Ustawienia › Oglądanie."
     ],
     "movie-pages": [
       "Pełne strony filmów",
@@ -398,7 +398,7 @@
     "lists": [
       "Twoje listy Trakt i Simkl",
       "Co chcesz obejrzeć i co już obejrzałeś, zsynchronizowane z kontem i innymi urządzeniami.",
-      "Zaloguj się kodem QR w TV i filmy › Serwisy filmów i seriali."
+      "Zaloguj się kodem QR w Ustawienia › Oglądanie › Serwisy filmów i seriali."
     ],
     "search": [
       "Jedno wyszukiwanie do wszystkiego",
@@ -493,7 +493,7 @@
     "idle-off": [
       "Wyłącza się, gdy nikt nie ogląda",
       "Po wybranym czasie bez naciśnięcia przycisku telewizor dużymi literami pyta, czy wciąż oglądasz, a potem zasypia.",
-      "Ekran i zasilanie › Wyłącz przy bezczynności."
+      "Ustawienia › Dzień, noc i powiadomienia › Wyłącz przy bezczynności."
     ],
     "recipes": [
       "Gotowe sceny",
@@ -503,7 +503,7 @@
     "automations": [
       "Automatyzacje",
       "O wybranej porze, po naciśnięciu przycisku albo gdy coś się stanie (film zapauzowany, wszyscy wyszli, będzie padać): telewizor otwiera aplikację, uruchamia scenę lub się wyłącza.",
-      "Dom i automatyzacje › Automatyzacje."
+      "Ustawienia › Dom i telefon › Automatyzacje."
     ],
     "home-assistant": [
       "Home Assistant na telewizorze",
@@ -518,7 +518,7 @@
     "presence": [
       "Zasypia, gdy wszyscy wyjdą",
       "Z routerem UniFi telewizor zauważa, że telefony domowników wyszły, i zasypia.",
-      "Ekran i zasilanie › Więcej opcji."
+      "Ustawienia › Dzień, noc i powiadomienia › Więcej opcji."
     ],
     "voice": [
       "Skróty głosowe",
@@ -543,12 +543,12 @@
     "rain-alert": [
       "Ostrzeżenie o deszczu",
       "Komunikat nad aplikacją, gdy zaraz zacznie padać. Czas zdjąć pranie.",
-      "Ekran główny › Pogoda."
+      "Ustawienia › Dzień, noc i powiadomienia › Pogoda."
     ],
     "screensaver": [
       "Wygaszacz ekranu, który warto zostawić",
       "Gdy telewizor stoi bezczynnie, ekran główny znika i zostaje tapeta z wyspą: godzina, pogoda i to, co ważne teraz. Potem powoli ciemnieje, aż telewizor zaśnie. Dowolny przycisk go przywraca.",
-      "Ekran i zasilanie › Wygaszacz ekranu."
+      "Ustawienia › Dzień, noc i powiadomienia › Wygaszacz ekranu."
     ],
     "photos": [
       "Twoje zdjęcia na wygaszaczu",
@@ -568,12 +568,12 @@
     "night-filter": [
       "Filtr nocny",
       "Nocą ekran robi się cieplejszy i łagodniejszy dla oczu.",
-      "Ekran i zasilanie › Więcej opcji."
+      "Ustawienia › Dzień, noc i powiadomienia › Więcej opcji."
     ],
     "recap": [
       "Podsumowanie tygodnia",
       "W niedzielę wieczorem karta z czasem przed ekranem według aplikacji, zużytym internetem i przerwami w sieci.",
-      "Ekran i zasilanie › Więcej opcji."
+      "Ustawienia › Dzień, noc i powiadomienia › Więcej opcji."
     ],
     "profiles": [
       "Profil dla każdego",
@@ -588,12 +588,12 @@
     "bedtime": [
       "Pora snu",
       "W wybranych godzinach otwierają się tylko dozwolone aplikacje, a głośność ma limit.",
-      "Rodzina › Więcej opcji."
+      "Ustawienia › Rodzina i goście › Więcej opcji."
     ],
     "screen-time": [
       "Czas przed ekranem",
       "Dzienny limit telewizji dla tych, których wybierzesz.",
-      "Rodzina › Więcej opcji."
+      "Ustawienia › Rodzina i goście › Więcej opcji."
     ],
     "guest": [
       "Tryb gościa",
@@ -603,7 +603,7 @@
     "guest-wifi": [
       "Wi-Fi dla gości",
       "Wpisz hasło raz; goście skanują kod QR na telewizorze i są w sieci.",
-      "Rodzina › Wi-Fi dla gości."
+      "Ustawienia › Rodzina i goście › Wi-Fi dla gości."
     ],
     "family-board": [
       "Tablica rodzinna",
@@ -623,7 +623,7 @@
     "web-panel": [
       "Panel na telefonie i komputerze",
       "Pilot, pisanie z polskimi znakami, podgląd ekranu na żywo, zdjęcia do wygaszacza, tablica i kopie, z przeglądarki każdego urządzenia w domu.",
-      "Dostęp zdalny › Logowanie z telefonu."
+      "Ustawienia › Dom i telefon › Logowanie z telefonu."
     ],
     "ask-tv": [
       "Poproś telewizor",
@@ -638,7 +638,7 @@
     "network-drive": [
       "Telewizor jako dysk sieciowy",
       "Kopiuj pliki na telewizor przeciąganiem: w Windows pojawia się w Ten komputer jak telefon; na Macu, Linuksie i telefonach przez bezpieczne połączenie.",
-      "Dostęp zdalny › Pokazuj telewizor jako dysk sieciowy."
+      "Ustawienia › Dom i telefon › Pokazuj telewizor jako dysk sieciowy."
     ],
     "windows": [
       "Skrót w Windows",
@@ -663,12 +663,12 @@
     "backup": [
       "Zabezpieczona kopia co noc",
       "Gdy telewizor stoi bezczynnie, pełna kopia zabezpieczona Twoim hasłem. Zostaje 7 ostatnich, a co noc telewizor sprawdza, czy dałoby się ją przywrócić.",
-      "System › Automatyczna kopia zapasowa."
+      "Ustawienia › System i zaawansowane › Automatyczna kopia zapasowa."
     ],
     "cloud-backup": [
       "Kopia w chmurze",
       "Kopie trafiają też na Dysk Google, OneDrive, Dropbox, Box, NAS lub pendrive. Zabezpieczone: nawet chmura ich nie odczyta.",
-      "System › Automatyczna kopia zapasowa."
+      "Ustawienia › System i zaawansowane › Automatyczna kopia zapasowa."
     ],
     "maintenance": [
       "Nocna konserwacja",
@@ -683,7 +683,7 @@
     "scoreboard": [
       "Jak się ma ten telewizor",
       "Telewizor sam mierzy swoje liczby (czas otwierania, awarie, budziki na czas) i pokazuje je na jednym ekranie. Nic nie wychodzi z domu.",
-      "Zaawansowane › Dodatki › Narzędzia › Jak radzi sobie ten telewizor."
+      "Ustawienia › System i zaawansowane › Dodatki › Narzędzia › Jak radzi sobie ten telewizor."
     ],
     "safe-mode": [
       "Tryb bezpieczny",
@@ -693,12 +693,12 @@
     "whats-new": [
       "Co się zmieniło",
       "Każda wersja wyjaśnia, co się zmieniło, i daje krótką listę do sprawdzenia pilotem.",
-      "System › Co nowego."
+      "Ustawienia › System i zaawansowane › Co nowego."
     ],
     "report": [
       "Zgłoś problem",
       "Opowiedz, co się stało, pilotem lub z telefonu; telewizor zbierze, co trzeba, nic osobistego.",
-      "System › Dodatki › Narzędzia › Zgłoś problem."
+      "Ustawienia › System i zaawansowane › Dodatki › Narzędzia › Zgłoś problem."
     ],
     "languages": [
       "27 języków",
@@ -708,22 +708,22 @@
     "text-size": [
       "Rozmiar tekstu",
       "Normalny, Duży lub Większy, na każdym ekranie, sprawdzone, żeby tekst nigdy się nie uciął ani nie nachodził.",
-      "Ekran główny › Rozmiar tekstu."
+      "Ustawienia › Ekran główny i wygląd › Rozmiar tekstu."
     ],
     "simple-mode": [
       "Łatwy ekran",
       "Duże karty, mniej rzeczy na ekranie i nazwa aplikacji wypowiadana na głos. Dla tych, którym pilot sprawia trudność.",
-      "Ustawienia › Ekran główny › Łatwy ekran."
+      "Ustawienia › Ekran główny i wygląd › Łatwy ekran."
     ],
     "read-aloud": [
       "Czytanie na głos",
       "Telewizor mówi, co jest zaznaczone, z dźwiękami nawigacji, żebyś wiedział, gdzie jesteś.",
-      "Ekran główny › Więcej opcji."
+      "Ustawienia › Ekran główny i wygląd › Więcej opcji."
     ],
     "contrast": [
       "Wysoki kontrast",
       "Tekst z kontrastem 7:1 i każdy ekran czytelny dla czytnika ekranu Androida.",
-      "Ustawienia › Ekran główny › Czytanie › Wysoki kontrast."
+      "Ustawienia › Ekran główny i wygląd › Czytanie › Wysoki kontrast."
     ],
     "no-ads": [
       "Zero reklam",
@@ -738,17 +738,17 @@
     "pin": [
       "PIN tam, gdzie trzeba",
       "Wszystko, co zmienia telewizor, wymaga PIN-u, a działania, które coś usuwają, pytają ponownie. Za dużo pomyłek? Czas oczekiwania rośnie za każdym razem.",
-      "Dostęp zdalny › PIN."
+      "Ustawienia › Dom i telefon › PIN."
     ],
     "private-dns": [
       "Prywatny DNS",
       "Wybierz bezpieczny DNS; jeśli nie odpowiada, telewizor sam wraca do poprzedniego.",
-      "Zaawansowane › Sieć."
+      "Ustawienia › System i zaawansowane."
     ],
     "usage": [
       "Internet według aplikacji",
       "Ile internetu zużyła każda aplikacja i z kim rozmawiała, przechowywane na telewizorze przez 7 dni.",
-      "Zaawansowane › Dodatki › Narzędzia."
+      "Ustawienia › System i zaawansowane › Dodatki › Narzędzia."
     ],
     "google-inside": [
       "Google dalej działa",
@@ -758,7 +758,7 @@
     "motion": [
       "Animacje na miarę telewizora",
       "Mocny telewizor animuje wszystko; prostszy tylko to, co wybrałeś, i sam zwalnia, gdy spadają klatki.",
-      "Ustawienia › Ekran i zasilanie."
+      "Ustawienia › Dzień, noc i powiadomienia."
     ],
     "frame-rate": [
       "Filmy bez szarpania",
@@ -768,7 +768,7 @@
     "wifi-check": [
       "Test prędkości",
       "Mierzy prędkość internetu jednym kliknięciem, prostymi słowami. Sygnał Wi-Fi i opóźnienie są w Diagnostyce.",
-      "Ustawienia › System › Zaawansowane › Sieć."
+      "Ustawienia › System i zaawansowane."
     ]
   },
   "plans_page": {

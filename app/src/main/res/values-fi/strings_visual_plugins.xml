@@ -32,7 +32,7 @@
     <string name="wp_icone_original">Alkuperäinen kuvake</string>
     <string name="wp_icone_sugerido">Ehdotettu</string>
     <string name="wp_icone_voltar">Seuraa kuvakepakettia</string>
-    <string name="wp_icone_sem_pacote">Kuvakepakettia ei ole asennettu. Hanki sellainen kohdassa Asetukset › Aloitusnäyttö › Laajennukset.</string>
+    <string name="wp_icone_sem_pacote">Kuvakepakettia ei ole asennettu. Hanki sellainen kohdassa Asetukset › Aloitusnäyttö ja ulkoasu › Laajennukset.</string>
     <string name="wp_d_aerial">Hitaita ilmakuvavideoita kaupungeista ja luonnosta</string>
     <string name="wp_d_overflight">Apple TV:n ilmakuvavideot tai mikä tahansa valitsemasi videolista</string>
     <string name="wp_d_daily">Uusi päivän kuva joka päivä</string>

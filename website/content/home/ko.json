@@ -56,7 +56,7 @@
  "Para casa de aluguel: o hóspede usa a TV, e o que é seu fica guardado e volta no fim da estadia.": "숙박 공유용: 손님이 TV를 쓰고, 내 것은 보관되었다가 숙박이 끝나면 돌아옵니다.",
  "Cuidar de longe": "멀리서 돌보기",
  "Quem mora sozinho pede ajuda segurando uma tecla, e o celular de quem cuida recebe o aviso. Só liga com o sim de quem mora, dado na própria TV.": "혼자 사는 분이 키를 길게 눌러 도움을 요청하면, 돌보는 사람의 휴대폰에 알림이 갑니다. 사는 분이 TV에서 직접 동의해야만 켜집니다.",
- "Família › Cuidar de longe.": "가족 › 멀리서 돌보기.",
+ "Configurações › Família e visitas › Cuidar de longe.": "설정 › 가족과 방문객 › 멀리서 돌보기.",
  "Fale com a TV pelo Claude": "Claude로 TV와 대화",
  "Converse com a sua TV pelo Claude: ela responde o que está passando, abre apps e ajusta coisas. Um QR na tela, sem chave e sem senha.": "Claude를 통해 TV와 대화하세요: 지금 무엇이 나오는지 알려 주고, 앱을 열고, 설정도 바꿉니다. 화면의 QR 하나면 끝, 키도 비밀번호도 없습니다.",
  "Teclado do celular": "휴대폰 키보드",
@@ -111,7 +111,9 @@
  "Transmitir para outra TV": "다른 TV로 보내기",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "실시간 채널이나 재생 중인 라디오를 휴대폰이나 패널에서 집의 다른 TV로 보내요. 패널에서는 사진과 동영상도 보낼 수 있어요.",
  "No controle do app do celular ou no painel.": "휴대폰 앱의 리모컨 또는 패널에서.",
- "TV e filmes › Segundo idioma.": "TV 및 영화 › 두 번째 언어.",
- "Acesso remoto › Claude pela internet.": "원격 액세스 › 인터넷으로 Claude 사용.",
- "Sistema › Avançado › Limpeza de apps de fábrica.": "시스템 › 고급 › 사전 설치 앱 정리."
+ "Configurações › Assistir › Segundo idioma.": "설정 › 시청 › 두 번째 언어.",
+ "Configurações › Casa e celular › Claude pela internet.": "설정 › 집과 휴대폰 › 인터넷으로 Claude 사용.",
+ "Configurações › Sistema e avançado › Limpeza de apps de fábrica.": "설정 › 시스템 및 고급 › 사전 설치 앱 정리.",
+ "Configurações › Dia, noite e avisos › Mais opções.": "설정 › 낮, 밤과 알림 › 더 많은 옵션.",
+ "Configurações › Família e visitas.": "설정 › 가족과 방문객."
 }

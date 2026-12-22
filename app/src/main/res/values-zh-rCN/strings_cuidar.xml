@@ -64,7 +64,7 @@
     <string name="cuidar_item_ajuda">当你求助时（按住 %1$s 3 秒），附带屏幕照片</string>
     <string name="cuidar_item_lembrete">当提醒在 %1$d 分钟内未被确认时</string>
     <string name="cuidar_item_nao_ligou">当电视到平常时间仍未开启时</string>
-    <string name="cuidar_pode_desligar">你可以随时关闭：设置 › 家庭 › 远程关照。</string>
+    <string name="cuidar_pode_desligar">你可以随时关闭：设置 › 家居与手机 › 远程关照。</string>
     <string name="cuidar_nao_aceito">我不同意</string>
     <string name="cuidar_aceito">我同意</string>
     <string name="cuidar_so_controle">请用电视遥控器同意。</string>
@@ -78,7 +78,7 @@
     <string name="cuidar_avisado">已通知 %1$s</string>
     <string name="cuidar_pode_esperar">请稍候。</string>
     <string name="cuidar_nao_avisado">无法通知 %1$s</string>
-    <string name="cuidar_sem_aparelho">没有设置接收的手机。请检查 设置 › 家庭 › 远程关照。</string>
+    <string name="cuidar_sem_aparelho">没有设置接收的手机。请检查 设置 › 家居与手机 › 远程关照。</string>
     <string name="cuidar_sem_internet">请检查网络后重试。</string>
     <string name="cuidar_lembrete_sobre">提醒 · %1$s</string>
     <string name="cuidar_lembrete_explica">完成后请按 OK。</string>

@@ -151,7 +151,7 @@
     <string name="bc_filme">영화 · %1$s</string>
     <string name="bc_serie">시리즈 · %1$s</string>
     <string name="bc_nao_gravou">저장할 수 없음 · 다시 시도하세요</string>
-    <string name="bc_nenhum_canal">채널 없음: 설정 › TV 및 영화에서 계정을 추가하고 ‘테스트 및 채널 다시 불러오기’를 사용하세요</string>
+    <string name="bc_nenhum_canal">채널 없음: 설정 › 시청에서 계정을 추가하고 ‘테스트 및 채널 다시 불러오기’를 사용하세요</string>
     <string name="bc_limite">차단 한도에 도달함</string>
     <string name="bc_parental_on">자녀 보호 켜짐</string>
     <string name="bc_parental_off">자녀 보호 꺼짐(켜야 차단이 적용됨)</string>
@@ -164,7 +164,7 @@
     <string name="qr_gerar_outro">새 코드</string>
     <string name="tentar_de_novo">다시 시도</string>
     <string name="qr_fechar">닫기</string>
-    <string name="qr_painel_fora">패널이 실행되고 있지 않습니다.\n설정 › 홈 및 원격 액세스 › 원격 액세스 › 브라우저 패널에서 켜세요(PIN 필요).</string>
+    <string name="qr_painel_fora">패널이 실행되고 있지 않습니다.\n설정 › 집과 휴대폰 › 브라우저 패널에서 켜세요(PIN 필요).</string>
     <string name="qr_pronto">완료</string>
     <string name="qr_entrou">휴대폰이 패널에 로그인했습니다.</string>
     <string name="qr_venceu">코드가 만료되었습니다(유효 시간 2분).\n‘%1$s’을(를) 눌러 새 코드를 표시하세요.</string>
@@ -172,11 +172,11 @@
     <string name="qr_destino">휴대폰이 바로 이 화면으로 열립니다: “%1$s”.</string>
     <string name="cc_dica_conta">휴대폰에서 ‘Google로 로그인’을 누르고 %1$s(이 TV의 계정)을(를) 사용하세요.</string>
     <string name="cc_pin">먼저 PIN</string>
-    <string name="cc_pin_det">설정 › 홈 및 원격 액세스 › 원격 액세스 › 브라우저 패널에서 PIN을 설정하세요.\nClaude가 TV 로그인을 요청할 때 입력하는 PIN입니다.</string>
+    <string name="cc_pin_det">설정 › 집과 휴대폰 › 브라우저 패널에서 PIN을 설정하세요.\nClaude가 TV 로그인을 요청할 때 입력하는 PIN입니다.</string>
     <string name="cc_sem_tunel">이 버전에는 터널이 없습니다</string>
     <string name="cc_sem_tunel_det">이 Sofaly는 Tailscale 없이 빌드되었습니다. 전체 버전을 설치하세요.</string>
     <string name="cc_desligado">꺼짐</string>
-    <string name="cc_desligado_det">설정 › 홈 및 원격 액세스 › 원격 액세스 › 인터넷으로 Claude 사용에서 켜세요.</string>
+    <string name="cc_desligado_det">설정 › 집과 휴대폰 › 인터넷으로 Claude 사용에서 켜세요.</string>
     <string name="cc_login">1. Tailscale 로그인</string>
     <string name="cc_login_det">휴대폰 카메라로 옆의 코드를 스캔하고 로그인하세요(무료).%1$s\n\nTailscale이 이 TV만을 위한 안전한 인터넷 주소를 만듭니다.</string>
     <string name="cc_ativar">2. 공개 주소 켜기</string>
@@ -293,4 +293,10 @@
     <string name="erro_inesperado">예기치 않은 오류</string>
     <string name="bn_parcial">사본을 TV에 저장함, %1$s 실패(%2$s)</string>
     <string name="tm_marcar_q">%1$s 타이머를 설정할까요?</string>
+    <string name="em_ha_endereco">Home Assistant 주소가 네트워크에 없습니다. 주소를 확인하세요</string>
+    <string name="em_ha_sem_rede">TV에 네트워크가 없습니다. Wi-Fi를 확인하세요</string>
+    <string name="em_ha_demorou">Home Assistant 응답이 너무 늦습니다. 켜져 있는지 확인하세요</string>
+    <string name="em_ha_nao_atendeu">Home Assistant가 응답하지 않습니다. 켜져 있는지와 주소를 확인하세요</string>
+    <string name="em_ha_segura">Home Assistant와 보안 연결을 열 수 없습니다. 주소를 확인하세요</string>
+    <string name="em_ha_chave">Home Assistant가 액세스 키를 거부했습니다. 새로 만들어 다시 저장하세요</string>
 </resources>

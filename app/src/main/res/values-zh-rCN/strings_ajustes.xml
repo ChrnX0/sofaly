@@ -46,7 +46,7 @@
     <string name="oc_oculto">已隐藏</string>
     <string name="oc_aparece">在主屏幕上</string>
     <string name="oc_aviso_titulo">应用已隐藏</string>
-    <string name="oc_aviso">如需重新显示：设置 › 主屏幕 › 隐藏的应用</string>
+    <string name="oc_aviso">如需重新显示：设置 › 主屏幕和外观 › 隐藏的应用</string>
     <string name="extras_LER_FOCO">在 Sofaly 的所有界面朗读获得焦点的内容</string>
     <string name="sug_desligar_titulo">让电视自动关机？</string>
     <string name="sug_desligar">本周有 %1$d 个晚上电视在午夜后仍开着。要在 2 小时无人使用遥控器后关机吗？（关机前 60 秒会提醒。）</string>
@@ -56,7 +56,7 @@
     <string name="sug_agora_nao">暂不</string>
     <string name="sug_nunca">不再建议</string>
     <string name="sug_feito_titulo">完成</string>
-    <string name="sug_feito">以后如需更改：设置 › 屏幕和电源</string>
+    <string name="sug_feito">以后如需更改：设置 › 白天、夜晚与提醒</string>
     <string name="tt_titulo">文字大小</string>
     <string name="tt_det">适用于 Sofaly 的所有界面。电影、剧集和电视直播本来就更大，也会同步放大</string>
     <string name="tt_normal">标准</string>

@@ -58,7 +58,7 @@
  "Quem mora sozinho pede ajuda segurando uma tecla, e o celular de quem cuida recebe o aviso. Só liga com o sim de quem mora, dado na própria TV.": "Chi vive da solo chiede aiuto tenendo premuto un tasto, e il telefono di chi assiste riceve l'avviso. Si attiva solo col sì di chi abita lì, dato sulla TV stessa.",
  "Fale com a TV pelo Claude": "Parla con la TV tramite Claude",
  "Converse com a sua TV pelo Claude: ela responde o que está passando, abre apps e ajusta coisas. Um QR na tela, sem chave e sem senha.": "Conversa con la tua TV tramite Claude: ti dice cosa sta andando, apre app e regola cose. Un QR sullo schermo, senza chiave e senza password.",
- "Acesso remoto › Claude pela internet.": "Accesso remoto › Claude via internet.",
+ "Configurações › Casa e celular › Claude pela internet.": "Impostazioni › Casa e telefono › Claude via internet.",
  "Teclado do celular": "Tastiera del telefono",
  "Um campo de texto abriu na TV? O teclado aparece no seu celular.": "Si è aperto un campo di testo sulla TV? La tastiera compare sul tuo telefono.",
  "Liga sozinho com o painel.": "Si attiva da solo con il pannello.",
@@ -111,7 +111,9 @@
  "Transmitir para outra TV": "Trasmetti a un'altra TV",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "Il canale in diretta o la radio che suona passa a un'altra TV di casa, dal telefono o dal pannello. Dal pannello anche foto e video.",
  "No controle do app do celular ou no painel.": "Sul telecomando dell'app del telefono o nel pannello.",
- "TV e filmes › Segundo idioma.": "TV e film › Seconda lingua.",
- "Família › Cuidar de longe.": "Famiglia › Assistenza a distanza.",
- "Sistema › Avançado › Limpeza de apps de fábrica.": "Sistema › Avanzate › Pulizia delle app preinstallate."
+ "Configurações › Assistir › Segundo idioma.": "Impostazioni › Guardare › Seconda lingua.",
+ "Configurações › Família e visitas › Cuidar de longe.": "Impostazioni › Famiglia e ospiti › Assistenza a distanza.",
+ "Configurações › Sistema e avançado › Limpeza de apps de fábrica.": "Impostazioni › Sistema e avanzate › Pulizia delle app preinstallate.",
+ "Configurações › Dia, noite e avisos › Mais opções.": "Impostazioni › Giorno, notte e avvisi › Altre opzioni.",
+ "Configurações › Família e visitas.": "Impostazioni › Famiglia e ospiti."
 }

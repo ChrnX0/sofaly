@@ -50,7 +50,7 @@
     <string name="oc_oculto">κρυφή</string>
     <string name="oc_aparece">στην αρχική οθόνη</string>
     <string name="oc_aviso_titulo">Η εφαρμογή κρύφτηκε</string>
-    <string name="oc_aviso">Για να εμφανιστεί ξανά: Ρυθμίσεις › Αρχική οθόνη › Κρυφές εφαρμογές</string>
+    <string name="oc_aviso">Για να εμφανιστεί ξανά: Ρυθμίσεις › Αρχική οθόνη και εμφάνιση › Κρυφές εφαρμογές</string>
     <string name="extras_LER_FOCO">Ανάγνωση φωναχτά του επιλεγμένου, σε κάθε οθόνη της Sofaly</string>
     <!-- Ideia 44: sugestões -->
     <string name="sug_desligar_titulo">Να κλείνει μόνη της η τηλεόραση;</string>
@@ -61,7 +61,7 @@
     <string name="sug_agora_nao">Όχι τώρα</string>
     <string name="sug_nunca">Να μην προταθεί ξανά</string>
     <string name="sug_feito_titulo">Έγινε</string>
-    <string name="sug_feito">Για αλλαγή αργότερα: Ρυθμίσεις › Οθόνη και ενέργεια</string>
+    <string name="sug_feito">Για αλλαγή αργότερα: Ρυθμίσεις › Μέρα, νύχτα και ειδοποιήσεις</string>
     <!-- Ideia 47: tamanho do texto -->
     <string name="tt_titulo">Μέγεθος κειμένου</string>
     <string name="tt_det">Σε κάθε οθόνη της Sofaly. Ταινίες, σειρές και ζωντανή TV ήταν ήδη μεγαλύτερα και μεγαλώνουν μαζί</string>

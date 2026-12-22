@@ -255,7 +255,7 @@
     <string name="dns_meus">Meine Server</string>
     <string name="dns_adicionar">+  Server hinzufügen</string>
     <string name="dns_adicionar_det">Adresse eines geschützten Servers, z. B. dns.beispiel.com</string>
-    <string name="dns_sem_permissao">Keine Berechtigung, den Internet-Server zu ändern. Das Web-Panel kann sie noch nicht erteilen: Richten Sie den erweiterten Zugriff von Sofaly unter Einstellungen › System › Erweitert ein.</string>
+    <string name="dns_sem_permissao">Keine Berechtigung, den Internet-Server zu ändern. Das Web-Panel kann sie noch nicht erteilen: Richten Sie den erweiterten Zugriff von Sofaly unter Einstellungen › System und Erweitert ein.</string>
     <string name="dns_troque_antes">wechsle den Server, bevor du diesen entfernst</string>
     <string name="dns_remover_q">%1$s entfernen?</string>
     <string name="dns_remover">Entfernen</string>
@@ -446,7 +446,7 @@
     <string name="infantil_carregando">Kategorien werden geladen …</string>
     <string name="infantil_coluna_itens">Was drin ist</string>
     <string name="infantil_so_categoria">markiere die ganze Kategorie in der linken Spalte</string>
-    <string name="infantil_vazio">keine Kategorien: füge unter Einstellungen › TV und Filme ein Konto hinzu und lade die Sender neu</string>
+    <string name="infantil_vazio">keine Kategorien: füge unter Einstellungen › Ansehen ein Konto hinzu und lade die Sender neu</string>
     <string name="infantil_limite">eine Erwachsenenkategorie kann keine Kinderkategorie sein</string>
     <string name="infantil_resumo_ligado">%1$d von %2$d Kategorien als Kinderkategorien markiert · Kindermodus AN</string>
     <string name="infantil_resumo_desligado">%1$d von %2$d Kategorien als Kinderkategorien markiert · Kindermodus aus</string>
@@ -640,7 +640,7 @@
     <string name="legenda_nenhuma">Keine Untertitel in der Sprache des Fernsehers für dieses Video</string>
     <string name="legenda_erro">Untertitel konnten nicht gesucht werden. Prüfe das Internet und versuche es erneut.</string>
     <string name="legenda_invalida">Die heruntergeladene Datei ist kein Untertitel</string>
-    <string name="legenda_sem_conta">Trage deinen OpenSubtitles-Schlüssel unter Einstellungen › TV und Filme › Filme und Serien ein</string>
+    <string name="legenda_sem_conta">Trage deinen OpenSubtitles-Schlüssel unter Einstellungen › Ansehen › Filme und Serien ein</string>
     <string name="legenda_escolher">Untertitel für \"%1$s\"</string>
     <string name="legenda_surdos">für Hörgeschädigte</string>
     <string name="legenda_bate">passt zu dieser Datei</string>
@@ -781,7 +781,7 @@
     <string name="st_titulo">USB-Stick und Speicher</string>
     <string name="st_explica">Wähle, wie der Fernseher den USB-Stick nutzt. Zu wenig Platz? Er kann TV-Speicher für große Apps werden.</string>
     <string name="st_linha_det">USB-Stick als TV-Speicher nutzen</string>
-    <string name="st_sem_shell">Braucht den erweiterten Zugriff des Fernsehers (Einstellungen › System › Erweitert).</string>
+    <string name="st_sem_shell">Braucht den erweiterten Zugriff des Fernsehers (Einstellungen › System und Erweitert).</string>
     <string name="st_sem_pen">Kein USB-Stick angeschlossen.</string>
     <string name="st_tv_livre">TV-Speicher: %1$s frei von %2$s</string>
     <string name="st_pen">USB-Stick · %1$s · %2$s</string>
@@ -848,7 +848,7 @@
     <string name="aviso_simples_titulo">Einfache Ansicht aus</string>
     <string name="aviso_simples_texto">Der Fernseher zeigt wieder den vollen Startbildschirm.</string>
     <string name="aviso_sync_titulo">Kein Konto verbunden</string>
-    <string name="aviso_sync_texto">Auf diesem Fernseher gibt es kein %1$s-Konto. Verbinde es unter Einstellungen › TV und Filme.</string>
+    <string name="aviso_sync_texto">Auf diesem Fernseher gibt es kein %1$s-Konto. Verbinde es unter Einstellungen › Ansehen.</string>
     <!-- Rótulos de "O que mudou" / "Conferir na TV" e da troca de pacote (revisão de lógica, 24/11/2026) -->
     <string name="ver_novidades">Was ist neu</string>
     <string name="ver_novidades_det">%1$d Änderungen in Version %2$s</string>

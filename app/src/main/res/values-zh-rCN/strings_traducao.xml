@@ -151,7 +151,7 @@
     <string name="bc_filme">电影 · %1$s</string>
     <string name="bc_serie">剧集 · %1$s</string>
     <string name="bc_nao_gravou">无法保存 · 请重试</string>
-    <string name="bc_nenhum_canal">没有频道：请在 设置 › 电视和电影 中添加账号，并使用“测试并重新加载频道”</string>
+    <string name="bc_nenhum_canal">没有频道：请在 设置 › 观看 中添加账号，并使用“测试并重新加载频道”</string>
     <string name="bc_limite">已达到屏蔽上限</string>
     <string name="bc_parental_on">家长控制已开启</string>
     <string name="bc_parental_off">家长控制已关闭（开启后屏蔽才会生效）</string>
@@ -164,7 +164,7 @@
     <string name="qr_gerar_outro">新代码</string>
     <string name="tentar_de_novo">重试</string>
     <string name="qr_fechar">关闭</string>
-    <string name="qr_painel_fora">面板未运行。\n请在 设置 › 家居和远程访问 › 远程访问 › 浏览器面板 中开启（需要 PIN）。</string>
+    <string name="qr_painel_fora">面板未运行。\n请在 设置 › 家居与手机 › 浏览器面板 中开启（需要 PIN）。</string>
     <string name="qr_pronto">完成</string>
     <string name="qr_entrou">手机已登录面板。</string>
     <string name="qr_venceu">代码已过期（有效期 2 分钟）。\n按“%1$s”显示新代码。</string>
@@ -172,11 +172,11 @@
     <string name="qr_destino">手机会直接打开：“%1$s”。</string>
     <string name="cc_dica_conta">在手机上点按“使用 Google 账号登录”，并使用 %1$s（此电视的账号）。</string>
     <string name="cc_pin">首先，设置 PIN</string>
-    <string name="cc_pin_det">请在 设置 › 家居和远程访问 › 远程访问 › 浏览器面板 中设置 PIN。\n当 Claude 请求登录电视时，你需要输入它。</string>
+    <string name="cc_pin_det">请在 设置 › 家居与手机 › 浏览器面板 中设置 PIN。\n当 Claude 请求登录电视时，你需要输入它。</string>
     <string name="cc_sem_tunel">此版本不含隧道</string>
     <string name="cc_sem_tunel_det">此 Sofaly 构建时未包含 Tailscale。请安装完整版本。</string>
     <string name="cc_desligado">关</string>
-    <string name="cc_desligado_det">请在 设置 › 家居和远程访问 › 远程访问 › 通过互联网使用 Claude 中开启。</string>
+    <string name="cc_desligado_det">请在 设置 › 家居与手机 › 通过互联网使用 Claude 中开启。</string>
     <string name="cc_login">1. 登录 Tailscale</string>
     <string name="cc_login_det">用手机摄像头扫描旁边的代码并登录（免费）。%1$s\n\nTailscale 会为这台电视在互联网上创建一个专用的安全地址。</string>
     <string name="cc_ativar">2. 开启公共地址</string>
@@ -293,4 +293,10 @@
     <string name="erro_inesperado">意外错误</string>
     <string name="bn_parcial">副本已保存到电视；%1$s 失败（%2$s）</string>
     <string name="tm_marcar_q">要设置 %1$s 的定时器吗？</string>
+    <string name="em_ha_endereco">网络上没有这个 Home Assistant 地址：请检查地址</string>
+    <string name="em_ha_sem_rede">电视没有网络：请检查 Wi-Fi</string>
+    <string name="em_ha_demorou">Home Assistant 响应超时：请确认它已开机</string>
+    <string name="em_ha_nao_atendeu">Home Assistant 没有响应：请确认它已开机且地址正确</string>
+    <string name="em_ha_segura">无法与 Home Assistant 建立安全连接：请检查地址</string>
+    <string name="em_ha_chave">Home Assistant 拒绝了访问密钥：请在其中新建一个并重新保存</string>
 </resources>

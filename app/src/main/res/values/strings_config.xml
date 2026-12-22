@@ -143,7 +143,7 @@
     <string name="cl_pin_atual">Current PIN</string>
     <string name="cl_entrar_celular">Sign in from your phone</string>
     <string name="cl_entrar_celular_det">Shows a QR code: your phone scans it and opens the panel without the PIN</string>
-    <string name="cl_ligue_painel">turn on the Browser panel first (Settings › Remote access)</string>
+    <string name="cl_ligue_painel">turn on the Browser panel first (Settings › Home and phone)</string>
     <string name="cl_pin_painel">Panel PIN</string>
     <string name="cl_ultimos">Recent access</string>
     <string name="cl_nenhum_ainda">none yet</string>
@@ -239,7 +239,7 @@
     <string name="cl_ci_venceu_ha">expired %1$d days ago</string>
     <string name="cl_ci_formato_data">MMM d, yyyy</string>
     <string name="cl_vd_ja_dono">Sofaly is already the device owner</string>
-    <string name="cl_vd_sem_shell">the built-in shell didn\'t answer (pair it in Settings › System › Advanced › Sofaly shell)</string>
+    <string name="cl_vd_sem_shell">the built-in shell didn\'t answer (pair it in Settings › System and advanced › Sofaly shell)</string>
     <string name="cl_vd_usuario">Android didn\'t allow removing user %1$s</string>
     <string name="cl_vd_mudou">The TV\'s users changed since you confirmed (now: %1$s). Nothing was removed; start again.</string>
     <string name="cl_vd_google">Android didn\'t allow pausing Google for a moment</string>

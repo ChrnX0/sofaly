@@ -255,7 +255,7 @@
     <string name="dns_meus">Mes serveurs</string>
     <string name="dns_adicionar">+  Ajouter un serveur</string>
     <string name="dns_adicionar_det">Adresse d’un serveur protégé, comme dns.exemple.com</string>
-    <string name="dns_sem_permissao">Pas d’autorisation pour changer le serveur Internet. Le panneau web ne peut pas encore l’accorder : activez l’accès avancé de Sofaly dans Paramètres › Système › Avancé.</string>
+    <string name="dns_sem_permissao">Pas d’autorisation pour changer le serveur Internet. Le panneau web ne peut pas encore l’accorder : activez l’accès avancé de Sofaly dans Paramètres › Système et avancé.</string>
     <string name="dns_troque_antes">changez de serveur avant de retirer celui-ci</string>
     <string name="dns_remover_q">Retirer %1$s ?</string>
     <string name="dns_remover">Retirer</string>
@@ -446,7 +446,7 @@
     <string name="infantil_carregando">chargement des catégories…</string>
     <string name="infantil_coluna_itens">Ce qu’il y a dedans</string>
     <string name="infantil_so_categoria">marquez la catégorie entière dans la colonne de gauche</string>
-    <string name="infantil_vazio">aucune catégorie : ajoutez un compte dans Paramètres › TV et films et rechargez les chaînes</string>
+    <string name="infantil_vazio">aucune catégorie : ajoutez un compte dans Paramètres › Regarder et rechargez les chaînes</string>
     <string name="infantil_limite">une catégorie adulte ne peut pas être une catégorie enfants</string>
     <string name="infantil_resumo_ligado">%1$d catégories sur %2$d marquées enfants · mode enfants ACTIVÉ</string>
     <string name="infantil_resumo_desligado">%1$d catégories sur %2$d marquées enfants · mode enfants désactivé</string>
@@ -640,7 +640,7 @@
     <string name="legenda_nenhuma">Aucun sous-titre dans la langue de la TV pour cette vidéo</string>
     <string name="legenda_erro">Impossible de chercher les sous-titres. Vérifiez Internet et réessayez.</string>
     <string name="legenda_invalida">Le fichier téléchargé n’est pas un sous-titre</string>
-    <string name="legenda_sem_conta">Ajoutez votre clé OpenSubtitles dans Paramètres › TV et films › Films et séries</string>
+    <string name="legenda_sem_conta">Ajoutez votre clé OpenSubtitles dans Paramètres › Regarder › Films et séries</string>
     <string name="legenda_escolher">Sous-titres pour « %1$s »</string>
     <string name="legenda_surdos">malentendants</string>
     <string name="legenda_bate">fait pour ce fichier</string>
@@ -784,7 +784,7 @@
     <string name="st_titulo">Clé USB et stockage</string>
     <string name="st_explica">Choisissez comment la TV utilise la clé USB. Plus de place ? Elle peut devenir la mémoire de la TV pour les apps lourdes.</string>
     <string name="st_linha_det">Utiliser une clé USB comme mémoire de la TV</string>
-    <string name="st_sem_shell">Nécessite l’accès avancé de la TV (Paramètres › Système › Avancé).</string>
+    <string name="st_sem_shell">Nécessite l’accès avancé de la TV (Paramètres › Système et avancé).</string>
     <string name="st_sem_pen">Aucune clé USB branchée.</string>
     <string name="st_tv_livre">Mémoire de la TV : %1$s libres sur %2$s</string>
     <string name="st_pen">Clé USB · %1$s · %2$s</string>
@@ -851,7 +851,7 @@
     <string name="aviso_simples_titulo">Écran facile désactivé</string>
     <string name="aviso_simples_texto">La TV est revenue à l\'écran d\'accueil complet.</string>
     <string name="aviso_sync_titulo">Aucun compte connecté</string>
-    <string name="aviso_sync_texto">Aucun compte %1$s sur cette TV. Connectez-le dans Réglages › TV et films.</string>
+    <string name="aviso_sync_texto">Aucun compte %1$s sur cette TV. Connectez-le dans Réglages › Regarder.</string>
     <!-- Rótulos de "O que mudou" / "Conferir na TV" e da troca de pacote (revisão de lógica, 24/11/2026) -->
     <string name="ver_novidades">Nouveautés</string>
     <string name="ver_novidades_det">%1$d changements dans la version %2$s</string>

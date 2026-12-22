@@ -143,7 +143,7 @@
     <string name="cl_pin_atual">PIN atual</string>
     <string name="cl_entrar_celular">Entrar pelo telemóvel</string>
     <string name="cl_entrar_celular_det">Mostra um QR: o telemóvel lê e entra no painel sem escrever o PIN</string>
-    <string name="cl_ligue_painel">ligue o Painel no navegador primeiro (Definições › Acesso remoto)</string>
+    <string name="cl_ligue_painel">ligue o Painel no navegador primeiro (Definições › Casa e telemóvel)</string>
     <string name="cl_pin_painel">PIN do painel</string>
     <string name="cl_ultimos">Últimos acessos</string>
     <string name="cl_nenhum_ainda">nenhum ainda</string>
@@ -239,7 +239,7 @@
     <string name="cl_ci_venceu_ha">venceu há %1$d dias</string>
     <string name="cl_ci_formato_data">dd/MM/yyyy</string>
     <string name="cl_vd_ja_dono">o Sofaly já é o dono do aparelho</string>
-    <string name="cl_vd_sem_shell">o shell próprio não respondeu (pareie em Definições › Sistema › Avançado › Shell do Sofaly)</string>
+    <string name="cl_vd_sem_shell">o shell próprio não respondeu (pareie em Definições › Sistema e avançado › Shell do Sofaly)</string>
     <string name="cl_vd_usuario">o Android não deixou remover o utilizador %1$s</string>
     <string name="cl_vd_mudou">Os utilizadores da TV mudaram depois da confirmação (agora: %1$s). Nada foi removido; comece de novo.</string>
     <string name="cl_vd_google">o Android não deixou desativar o Google por um instante</string>

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.settings.HelpText
 import br.paulo.tvlauncher.settings.Manual
 import java.io.File
 import org.junit.Assert.assertEquals
@@ -9,7 +10,7 @@ import org.junit.Test
 
 /**
  * Ajuda e manual (14/11/2026): cada assunto de [Manual.TOPICOS] tem título, resumo e texto em inglês (values/) e em
- * português (values-pt/; o texto em assets/help/ desde 04/12/2026), sem sobra de um lado só; e o texto cita caminhos de menu que existem.
+ * português (values-pt/; o texto em assets/help/ desde 04/12/2026), sem sobra de um lado só; (os caminhos de menu: CaminhosDeMenuTest).
  */
 class ManualTest {
     // Os testes de unidade rodam com a pasta do módulo (app/) como diretório atual.
@@ -19,8 +20,17 @@ class ManualTest {
     private fun strings(pasta: String): Map<String, String> =
         listOf("res/$pasta/strings_ajuda.xml", "assets/help/$pasta.xml").flatMap { rel ->
             Regex("""<string name="(aj_[^"]+)">(.*?)</string>""", RegexOption.DOT_MATCHES_ALL)
-                .findAll(arquivo(rel).readText()).map { it.groupValues[1] to it.groupValues[2] }.toList()
+                .findAll(arquivo(rel).readText()).map { it.groupValues[1] to HelpText.referencias(it.groupValues[2]) { r -> nomeDoApp(pasta, r) } }.toList()
         }.toMap()
+
+    /** O texto do recurso [nome] na [pasta] (o que um `{@nome}` do manual mostra). */
+    private fun nomeDoApp(pasta: String, nome: String): String {
+        val dir = arquivo("res/$pasta/strings.xml").absoluteFile.parentFile!!
+        val achado = dir.listFiles { a -> a.name.endsWith(".xml") }!!.firstNotNullOfOrNull { a ->
+            Regex("""<string name="$nome">([^<]+)</string>""").find(a.readText())?.groupValues?.get(1)
+        }
+        return achado ?: error("$pasta: o manual cita {@$nome}, que não existe")
+    }
 
     @Test fun cadaAssuntoTemAsTresPartesNosDoisIdiomas() {
         for (pasta in listOf("values", "values-pt")) {
@@ -45,30 +55,6 @@ class ManualTest {
         for (pasta in listOf("values", "values-pt")) for ((nome, v) in strings(pasta)) {
             assertFalse("$pasta/$nome tem aspas retas", v.contains('"'))
             assertFalse("$pasta/$nome tem apóstrofo sem barra", Regex("""(?<!\\)'""").containsMatchIn(v))
-        }
-    }
-
-    /**
-     * O que vem depois de "Configurações › " é uma das seis PORTAS (ConfigDoors, 23/11/2026), no mesmo idioma. As abas de
-     * dentro de uma porta (Casa e automações, Acesso remoto, Avançado, Ajuda) só valem com a porta antes: quem abre as
-     * Configurações não vê "Avançado" na primeira tela.
-     */
-    @Test fun abasCitadasExistem() {
-        fun abas(pasta: String): Set<String> {
-            val nomes = listOf("cfg2_aba_inicio", "cl_aba_conta", "cfg2_aba_familia", "cl_aba_energia", "cfg3_porta_casa_rede",
-                "cl_aba_sistema")
-            val dir = arquivo("res/$pasta/strings.xml").absoluteFile.parentFile!!
-            val todas = dir.listFiles { a -> a.name.endsWith(".xml") }!!.joinToString("\n") { it.readText() }
-            return nomes.map { n -> Regex("""<string name="$n">([^<]+)</string>""").find(todas)!!.groupValues[1] }.toSet()
-        }
-        for ((pasta, raiz) in listOf("values" to "Settings", "values-pt" to "Configurações")) {
-            val validas = abas(pasta)
-            // Depois de "Configurações › " vem o nome de uma aba (e então " ›", pontuação ou o resto da frase).
-            for ((nome, v) in strings(pasta)) for (m in Regex("""$raiz › """).findAll(v)) {
-                val resto = v.substring(m.range.last + 1)
-                assertTrue("$pasta/$nome cita uma porta que não existe: “${resto.take(30)}”",
-                    validas.any { aba -> resto.startsWith(aba) && (resto.length == aba.length || !resto[aba.length].isLetter()) })
-            }
         }
     }
 

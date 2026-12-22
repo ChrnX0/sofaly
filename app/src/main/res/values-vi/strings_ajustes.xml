@@ -50,7 +50,7 @@
     <string name="oc_oculto">đã ẩn</string>
     <string name="oc_aparece">trên màn hình chính</string>
     <string name="oc_aviso_titulo">Đã ẩn ứng dụng</string>
-    <string name="oc_aviso">Để hiện lại: Cài đặt › Màn hình chính › Ứng dụng đã ẩn</string>
+    <string name="oc_aviso">Để hiện lại: Cài đặt › Màn hình chính và giao diện › Ứng dụng đã ẩn</string>
     <string name="extras_LER_FOCO">Đọc to mục đang chọn, trên mọi màn hình của Sofaly</string>
     <!-- Ideia 44: sugestões -->
     <string name="sug_desligar_titulo">Để TV tự tắt?</string>
@@ -61,7 +61,7 @@
     <string name="sug_agora_nao">Để sau</string>
     <string name="sug_nunca">Không gợi ý nữa</string>
     <string name="sug_feito_titulo">Xong</string>
-    <string name="sug_feito">Để đổi sau: Cài đặt › Màn hình và nguồn</string>
+    <string name="sug_feito">Để đổi sau: Cài đặt › Ngày, đêm và thông báo</string>
     <!-- Ideia 47: tamanho do texto -->
     <string name="tt_titulo">Cỡ chữ</string>
     <string name="tt_det">Trên mọi màn hình của Sofaly. Phim, phim bộ và TV trực tiếp vốn đã lớn hơn và cũng tăng theo</string>

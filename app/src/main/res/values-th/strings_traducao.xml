@@ -175,7 +175,7 @@
     <string name="bc_filme">ภาพยนตร์ · %1$s</string>
     <string name="bc_serie">ซีรีส์ · %1$s</string>
     <string name="bc_nao_gravou">บันทึกไม่ได้ · ลองอีกครั้ง</string>
-    <string name="bc_nenhum_canal">ไม่มีช่อง: เพิ่มบัญชีใน การตั้งค่า › ทีวีและภาพยนตร์ แล้วใช้ \"ทดสอบและโหลดช่องใหม่\"</string>
+    <string name="bc_nenhum_canal">ไม่มีช่อง: เพิ่มบัญชีใน การตั้งค่า › การดู แล้วใช้ \"ทดสอบและโหลดช่องใหม่\"</string>
     <string name="bc_limite">บล็อกครบจำนวนแล้ว</string>
     <string name="bc_parental_on">การควบคุมโดยผู้ปกครอง เปิด</string>
     <string name="bc_parental_off">การควบคุมโดยผู้ปกครอง ปิด (การบล็อกจะมีผลหลังจากคุณเปิดเท่านั้น)</string>
@@ -188,7 +188,7 @@
     <string name="qr_gerar_outro">รหัสใหม่</string>
     <string name="tentar_de_novo">ลองอีกครั้ง</string>
     <string name="qr_fechar">ปิด</string>
-    <string name="qr_painel_fora">แผงควบคุมไม่ได้ทำงาน\nเปิดได้ใน การตั้งค่า › บ้านและการเข้าถึงระยะไกล › การเข้าถึงระยะไกล › แผงควบคุมในเบราว์เซอร์ (ต้องใช้ PIN)</string>
+    <string name="qr_painel_fora">แผงควบคุมไม่ได้ทำงาน\nเปิดได้ใน การตั้งค่า › บ้านและโทรศัพท์ › แผงควบคุมในเบราว์เซอร์ (ต้องใช้ PIN)</string>
     <string name="qr_pronto">เรียบร้อย</string>
     <string name="qr_entrou">โทรศัพท์ลงชื่อเข้าใช้แผงควบคุมแล้ว</string>
     <string name="qr_venceu">รหัสหมดอายุแล้ว (มีอายุ 2 นาที)\nกด \"%1$s\" เพื่อแสดงรหัสใหม่</string>
@@ -196,11 +196,11 @@
     <string name="qr_destino">โทรศัพท์จะเปิดตรงที่: “%1$s”</string>
     <string name="cc_dica_conta">บนโทรศัพท์ แตะ \"ลงชื่อเข้าใช้ด้วย Google\" แล้วใช้ %1$s (บัญชีของทีวีนี้)</string>
     <string name="cc_pin">ก่อนอื่น ตั้ง PIN</string>
-    <string name="cc_pin_det">ตั้ง PIN ใน การตั้งค่า › บ้านและการเข้าถึงระยะไกล › การเข้าถึงระยะไกล › แผงควบคุมในเบราว์เซอร์\nเป็นรหัสที่คุณพิมพ์เมื่อ Claude ขอลงชื่อเข้าใช้ทีวี</string>
+    <string name="cc_pin_det">ตั้ง PIN ใน การตั้งค่า › บ้านและโทรศัพท์ › แผงควบคุมในเบราว์เซอร์\nเป็นรหัสที่คุณพิมพ์เมื่อ Claude ขอลงชื่อเข้าใช้ทีวี</string>
     <string name="cc_sem_tunel">เวอร์ชันนี้ไม่มีอุโมงค์มาด้วย</string>
     <string name="cc_sem_tunel_det">Sofaly นี้สร้างโดยไม่มี Tailscale ติดตั้งเวอร์ชันเต็ม</string>
     <string name="cc_desligado">ปิด</string>
-    <string name="cc_desligado_det">เปิดได้ใน การตั้งค่า › บ้านและการเข้าถึงระยะไกล › การเข้าถึงระยะไกล › Claude ผ่านอินเทอร์เน็ต</string>
+    <string name="cc_desligado_det">เปิดได้ใน การตั้งค่า › บ้านและโทรศัพท์ › Claude ผ่านอินเทอร์เน็ต</string>
     <string name="cc_login">1. ลงชื่อเข้าใช้ Tailscale</string>
     <string name="cc_login_det">ส่องกล้องโทรศัพท์ไปที่รหัสข้างๆ นี้แล้วลงชื่อเข้าใช้ (ฟรี)%1$s\n\nTailscale จะสร้างที่อยู่ที่ปลอดภัยบนอินเทอร์เน็ตสำหรับทีวีนี้โดยเฉพาะ</string>
     <string name="cc_ativar">2. เปิดที่อยู่สาธารณะ</string>
@@ -300,4 +300,10 @@
     <string name="erro_inesperado">ข้อผิดพลาดที่ไม่คาดคิด</string>
     <string name="bn_parcial">บันทึกสำเนาบนทีวีแล้ว; %1$s ล้มเหลว (%2$s)</string>
     <string name="tm_marcar_q">ตั้งเวลานับถอยหลัง %1$s ไหม</string>
+    <string name="em_ha_endereco">ไม่มีที่อยู่ Home Assistant นี้ในเครือข่าย: ตรวจสอบที่อยู่</string>
+    <string name="em_ha_sem_rede">ทีวีไม่มีเครือข่าย: ตรวจสอบ Wi-Fi</string>
+    <string name="em_ha_demorou">Home Assistant ตอบช้าเกินไป: ตรวจสอบว่าเปิดอยู่</string>
+    <string name="em_ha_nao_atendeu">Home Assistant ไม่ตอบ: ตรวจสอบว่าเปิดอยู่และที่อยู่ถูกต้อง</string>
+    <string name="em_ha_segura">เชื่อมต่อแบบปลอดภัยกับ Home Assistant ไม่ได้: ตรวจสอบที่อยู่</string>
+    <string name="em_ha_chave">Home Assistant ปฏิเสธคีย์เข้าถึง: สร้างคีย์ใหม่แล้วบันทึกอีกครั้ง</string>
 </resources>

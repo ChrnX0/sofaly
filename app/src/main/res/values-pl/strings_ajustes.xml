@@ -46,7 +46,7 @@
     <string name="oc_oculto">ukryta</string>
     <string name="oc_aparece">na ekranie głównym</string>
     <string name="oc_aviso_titulo">Aplikacja ukryta</string>
-    <string name="oc_aviso">Aby pokazać ją ponownie: Ustawienia › Ekran główny › Ukryte aplikacje</string>
+    <string name="oc_aviso">Aby pokazać ją ponownie: Ustawienia › Ekran główny i wygląd › Ukryte aplikacje</string>
     <string name="extras_LER_FOCO">Czytaj na głos to, co ma fokus, na każdym ekranie Sofaly</string>
     <string name="sug_desligar_titulo">Wyłączać telewizor samoczynnie?</string>
     <string name="sug_desligar">W tym tygodniu telewizor był włączony po północy przez %1$d noce. Wyłączać go po 2 godzinach, gdy nikt nie używa pilota? (Ostrzega 60 sekund wcześniej.)</string>
@@ -56,7 +56,7 @@
     <string name="sug_agora_nao">Nie teraz</string>
     <string name="sug_nunca">Nie proponuj ponownie</string>
     <string name="sug_feito_titulo">Gotowe</string>
-    <string name="sug_feito">Aby zmienić to później: Ustawienia › Ekran i zasilanie</string>
+    <string name="sug_feito">Aby zmienić to później: Ustawienia › Dzień, noc i powiadomienia</string>
     <string name="tt_titulo">Rozmiar tekstu</string>
     <string name="tt_det">Na każdym ekranie Sofaly. Filmy, seriale i telewizja na żywo były już większe i rosną razem</string>
     <string name="tt_normal">Normalny</string>

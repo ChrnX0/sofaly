@@ -308,7 +308,7 @@
     <string name="dns_meus">Omat palvelimeni</string>
     <string name="dns_adicionar">+  Lisää palvelin</string>
     <string name="dns_adicionar_det">Suojatun palvelimen osoite, esim. dns.esimerkki.com</string>
-    <string name="dns_sem_permissao">Ei lupaa vaihtaa internetpalvelinta. Verkkopaneeli ei vielä pysty antamaan sitä: ota Sofalyn laajennettu käyttöoikeus käyttöön kohdassa Asetukset › Järjestelmä › Lisäasetukset.</string>
+    <string name="dns_sem_permissao">Ei lupaa vaihtaa internetpalvelinta. Verkkopaneeli ei vielä pysty antamaan sitä: ota Sofalyn laajennettu käyttöoikeus käyttöön kohdassa Asetukset › Järjestelmä ja lisäasetukset.</string>
     <string name="dns_troque_antes">vaihda palvelinta ennen tämän poistamista</string>
     <string name="dns_remover_q">Poistetaanko %1$s?</string>
     <string name="dns_remover">Poista</string>
@@ -510,7 +510,7 @@
     <string name="infantil_carregando">ladataan luokkia…</string>
     <string name="infantil_coluna_itens">Mitä siinä on</string>
     <string name="infantil_so_categoria">merkitse koko luokka vasemmassa sarakkeessa</string>
-    <string name="infantil_vazio">ei luokkia: lisää tili kohdassa Asetukset › TV ja elokuvat ja lataa kanavat uudelleen</string>
+    <string name="infantil_vazio">ei luokkia: lisää tili kohdassa Asetukset › Katselu ja lataa kanavat uudelleen</string>
     <string name="infantil_limite">aikuisten luokka ei voi olla lasten luokka</string>
     <string name="infantil_resumo_ligado">%1$d / %2$d luokkaa merkitty lasten luokiksi · lapsitila PÄÄLLÄ</string>
     <string name="infantil_resumo_desligado">%1$d / %2$d luokkaa merkitty lasten luokiksi · lapsitila pois</string>
@@ -717,7 +717,7 @@
     <string name="legenda_nenhuma">Tälle videolle ei ole tekstitystä TV:n kielellä</string>
     <string name="legenda_erro">Tekstitysten haku epäonnistui. Tarkista internetyhteys ja yritä uudelleen.</string>
     <string name="legenda_invalida">Ladattu tiedosto ei ole tekstitys</string>
-    <string name="legenda_sem_conta">Lisää OpenSubtitles-avaimesi kohdassa Asetukset › TV ja elokuvat › Elokuvat ja sarjat</string>
+    <string name="legenda_sem_conta">Lisää OpenSubtitles-avaimesi kohdassa Asetukset › Katselu › Elokuvat ja sarjat</string>
     <string name="legenda_escolher">Tekstitys: ”%1$s”</string>
     <string name="legenda_surdos">kuulovammaisille</string>
     <string name="legenda_bate">tehty tälle tiedostolle</string>
@@ -820,7 +820,7 @@
     <string name="st_titulo">USB-asema ja tallennustila</string>
     <string name="st_explica">Valitse, miten TV käyttää USB-asemaa. Tila vähissä? Siitä voi tulla TV:n tallennustilaa raskaille sovelluksille.</string>
     <string name="st_linha_det">Käytä USB-asemaa TV:n tallennustilana</string>
-    <string name="st_sem_shell">Vaatii TV:n laajennetun käytön (Asetukset › Järjestelmä › Lisäasetukset).</string>
+    <string name="st_sem_shell">Vaatii TV:n laajennetun käytön (Asetukset › Järjestelmä ja lisäasetukset).</string>
     <string name="st_sem_pen">USB-asemaa ei ole liitetty.</string>
     <string name="st_tv_livre">TV:n tallennustila: %1$s vapaana / %2$s</string>
     <string name="st_pen">USB-asema · %1$s · %2$s</string>
@@ -887,7 +887,7 @@
     <string name="aviso_simples_titulo">Helppo näyttö on pois päältä</string>
     <string name="aviso_simples_texto">TV on palannut täyteen aloitusnäyttöön.</string>
     <string name="aviso_sync_titulo">Ei yhdistettyä tiliä</string>
-    <string name="aviso_sync_texto">Tässä TV:ssä ei ole %1$s-tiliä. Yhdistä se kohdassa Asetukset › TV ja elokuvat.</string>
+    <string name="aviso_sync_texto">Tässä TV:ssä ei ole %1$s-tiliä. Yhdistä se kohdassa Asetukset › Katselu.</string>
     <string name="dns_nota_familia">perhe, estää aikuisille tarkoitetut sivustot</string>
     <string name="dns_nota_malware">estää haittaohjelmat</string>
     <!-- Diagnóstico "Em uma frase" (InternetEmUmaFrase.PT_TEXTOS: mesmas chaves) -->

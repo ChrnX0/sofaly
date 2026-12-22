@@ -56,10 +56,10 @@
  "Para casa de aluguel: o hóspede usa a TV, e o que é seu fica guardado e volta no fim da estadia.": "For utleie: gjesten bruker TV-en, og tingene dine blir lagt bort og kommer tilbake når oppholdet er over.",
  "Cuidar de longe": "Omsorg på avstand",
  "Quem mora sozinho pede ajuda segurando uma tecla, e o celular de quem cuida recebe o aviso. Só liga com o sim de quem mora, dado na própria TV.": "Den som bor alene, ber om hjelp ved å holde inne en tast, og omsorgspersonens telefon får varselet. Slås bare på med et ja fra beboeren, gitt på selve TV-en.",
- "Família › Cuidar de longe.": "Familie › Omsorg på avstand.",
+ "Configurações › Família e visitas › Cuidar de longe.": "Innstillinger › Familie og besøk › Omsorg på avstand.",
  "Fale com a TV pelo Claude": "Snakk med TV-en via Claude",
  "Converse com a sua TV pelo Claude: ela responde o que está passando, abre apps e ajusta coisas. Um QR na tela, sem chave e sem senha.": "Chat med TV-en din via Claude: den forteller hva som går, åpner apper og justerer ting. En QR-kode på skjermen, ingen nøkkel og ikke noe passord.",
- "Acesso remoto › Claude pela internet.": "Fjerntilgang › Claude over internett.",
+ "Configurações › Casa e celular › Claude pela internet.": "Innstillinger › Hjem og telefon › Claude over internett.",
  "Teclado do celular": "Telefonens tastatur",
  "Um campo de texto abriu na TV? O teclado aparece no seu celular.": "Åpnet det seg et tekstfelt på TV-en? Tastaturet dukker opp på telefonen din.",
  "Liga sozinho com o painel.": "Slår seg på sammen med panelet.",
@@ -112,6 +112,8 @@
  "Transmitir para outra TV": "Send til en annen TV",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "Direktekanalen eller radioen som spilles går til en annen TV i huset, fra mobilen eller panelet. Fra panelet kan også bilder og videoer sendes.",
  "No controle do app do celular ou no painel.": "På fjernkontrollen i mobilappen eller i panelet.",
- "TV e filmes › Segundo idioma.": "TV og filmer › Andre språk.",
- "Sistema › Avançado › Limpeza de apps de fábrica.": "System › Avansert › Opprydding i forhåndsinstallerte apper."
+ "Configurações › Assistir › Segundo idioma.": "Innstillinger › Se › Andre språk.",
+ "Configurações › Sistema e avançado › Limpeza de apps de fábrica.": "Innstillinger › System og avansert › Opprydding i forhåndsinstallerte apper.",
+ "Configurações › Dia, noite e avisos › Mais opções.": "Innstillinger › Dag, natt og varsler › Flere alternativer.",
+ "Configurações › Família e visitas.": "Innstillinger › Familie og besøk."
 }

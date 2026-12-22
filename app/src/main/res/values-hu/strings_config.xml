@@ -143,7 +143,7 @@
     <string name="cl_pin_atual">Jelenlegi PIN</string>
     <string name="cl_entrar_celular">Bejelentkezés a telefonjáról</string>
     <string name="cl_entrar_celular_det">QR-kódot mutat: a telefon beolvassa, és PIN nélkül nyitja meg a panelt</string>
-    <string name="cl_ligue_painel">előbb kapcsolja be a Böngészőpanelt (Beállítások › Távoli hozzáférés)</string>
+    <string name="cl_ligue_painel">előbb kapcsolja be a Böngészőpanelt (Beállítások › Otthon és telefon)</string>
     <string name="cl_pin_painel">Panel PIN-je</string>
     <string name="cl_ultimos">Legutóbbi hozzáférések</string>
     <string name="cl_nenhum_ainda">még nincs</string>
@@ -239,7 +239,7 @@
     <string name="cl_ci_venceu_ha">%1$d napja lejárt</string>
     <string name="cl_ci_formato_data">yyyy. MMM d.</string>
     <string name="cl_vd_ja_dono">a Sofaly már a device owner</string>
-    <string name="cl_vd_sem_shell">a beépített shell nem válaszolt (párosítsa a Beállítások › Rendszer › Haladó › Sofaly shell menüben)</string>
+    <string name="cl_vd_sem_shell">a beépített shell nem válaszolt (párosítsa a Beállítások › Rendszer és speciális › Sofaly shell menüben)</string>
     <string name="cl_vd_usuario">Az Android nem engedte eltávolítani a(z) %1$s felhasználót</string>
     <string name="cl_vd_mudou">A TV felhasználói megváltoztak a megerősítés óta (most: %1$s). Semmi sem lett eltávolítva; kezdje újra.</string>
     <string name="cl_vd_google">Az Android nem engedte egy pillanatra szüneteltetni a Google-t</string>

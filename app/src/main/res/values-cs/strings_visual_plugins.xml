@@ -32,7 +32,7 @@
     <string name="wp_icone_original">Původní ikona</string>
     <string name="wp_icone_sugerido">Navrhované</string>
     <string name="wp_icone_voltar">Řídit se balíčkem ikon</string>
-    <string name="wp_icone_sem_pacote">Není nainstalován žádný balíček ikon. Získejte ho v Nastavení › Domovská obrazovka › Pluginy.</string>
+    <string name="wp_icone_sem_pacote">Není nainstalován žádný balíček ikon. Získejte ho v Nastavení › Domovská obrazovka a vzhled › Pluginy.</string>
     <string name="wp_d_aerial">Pomalá letecká videa měst a přírody</string>
     <string name="wp_d_overflight">Letecká videa z Apple TV, nebo libovolný seznam videí, který vyberete</string>
     <string name="wp_d_daily">Nová fotka dne, každý den</string>

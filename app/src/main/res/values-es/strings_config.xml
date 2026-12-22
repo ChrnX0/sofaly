@@ -143,7 +143,7 @@
     <string name="cl_pin_atual">PIN actual</string>
     <string name="cl_entrar_celular">Iniciar sesión desde el teléfono</string>
     <string name="cl_entrar_celular_det">Muestra un código QR: tu teléfono lo escanea y abre el panel sin el PIN</string>
-    <string name="cl_ligue_painel">activa primero el panel del navegador (Ajustes › Acceso remoto)</string>
+    <string name="cl_ligue_painel">activa primero el panel del navegador (Ajustes › Casa y móvil)</string>
     <string name="cl_pin_painel">PIN del panel</string>
     <string name="cl_ultimos">Accesos recientes</string>
     <string name="cl_nenhum_ainda">ninguno aún</string>
@@ -239,7 +239,7 @@
     <string name="cl_ci_venceu_ha">venció hace %1$d días</string>
     <string name="cl_ci_formato_data">d MMM yyyy</string>
     <string name="cl_vd_ja_dono">Sofaly ya es el device owner</string>
-    <string name="cl_vd_sem_shell">el shell propio no respondió (vincúlalo en Ajustes › Sistema › Avanzado › Shell de Sofaly)</string>
+    <string name="cl_vd_sem_shell">el shell propio no respondió (vincúlalo en Ajustes › Sistema y avanzado › Shell de Sofaly)</string>
     <string name="cl_vd_usuario">Android no permitió quitar el usuario %1$s</string>
     <string name="cl_vd_mudou">Los usuarios de la TV cambiaron después de confirmar (ahora: %1$s). No se quitó nada; empieza de nuevo.</string>
     <string name="cl_vd_google">Android no permitió pausar Google un momento</string>

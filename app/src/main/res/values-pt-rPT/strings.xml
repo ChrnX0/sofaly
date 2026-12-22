@@ -255,7 +255,7 @@
     <string name="dns_meus">Meus servidores</string>
     <string name="dns_adicionar">+  Adicionar servidor</string>
     <string name="dns_adicionar_det">Endereço de um servidor protegido, como dns.exemplo.com</string>
-    <string name="dns_sem_permissao">Sem permissão para alterar o servidor de internet. O painel web ainda não consegue dar essa permissão: ative o acesso avançado do Sofaly em Definições › Sistema › Avançado.</string>
+    <string name="dns_sem_permissao">Sem permissão para alterar o servidor de internet. O painel web ainda não consegue dar essa permissão: ative o acesso avançado do Sofaly em Definições › Sistema e avançado.</string>
     <string name="dns_troque_antes">troque de servidor antes de remover este</string>
     <string name="dns_remover_q">Remover %1$s?</string>
     <string name="dns_remover">Remover</string>
@@ -446,7 +446,7 @@
     <string name="infantil_carregando">a carregar as categorias…</string>
     <string name="infantil_coluna_itens">O que tem nela</string>
     <string name="infantil_so_categoria">marque a categoria inteira na coluna da esquerda</string>
-    <string name="infantil_vazio">nenhuma categoria: registe uma conta em Definições › TV e filmes e recarregue os canais</string>
+    <string name="infantil_vazio">nenhuma categoria: registe uma conta em Definições › Ver e recarregue os canais</string>
     <string name="infantil_limite">categoria adulta não pode ser infantil</string>
     <string name="infantil_resumo_ligado">%1$d de %2$d categorias marcadas como infantis · modo infantil LIGADO</string>
     <string name="infantil_resumo_desligado">%1$d de %2$d categorias marcadas como infantis · modo infantil desligado</string>
@@ -640,7 +640,7 @@
     <string name="legenda_nenhuma">Nenhuma legenda em português para este vídeo</string>
     <string name="legenda_erro">Não foi possível procurar a legenda. Verifique a Internet e tente novamente.</string>
     <string name="legenda_invalida">O ficheiro transferido não é uma legenda</string>
-    <string name="legenda_sem_conta">Registe a chave do OpenSubtitles em Definições › TV e filmes › Filmes e séries</string>
+    <string name="legenda_sem_conta">Registe a chave do OpenSubtitles em Definições › Ver › Filmes e séries</string>
     <string name="legenda_escolher">Legendas para \"%1$s\"</string>
     <string name="legenda_surdos">para surdos</string>
     <string name="legenda_bate">feita para este ficheiro</string>
@@ -784,7 +784,7 @@
     <string name="st_titulo">Pen USB e armazenamento</string>
     <string name="st_explica">Escolha como a TV usa a pen USB. Falta espaço? Ela pode passar a memória da TV para as apps pesadas.</string>
     <string name="st_linha_det">Usar uma pen USB como memória da TV</string>
-    <string name="st_sem_shell">Precisa do acesso avançado da TV (Definições › Sistema › Avançado).</string>
+    <string name="st_sem_shell">Precisa do acesso avançado da TV (Definições › Sistema e avançado).</string>
     <string name="st_sem_pen">Nenhuma pen USB ligada.</string>
     <string name="st_tv_livre">Memória da TV: %1$s livres de %2$s</string>
     <string name="st_pen">Pen USB · %1$s · %2$s</string>
@@ -851,7 +851,7 @@
     <string name="aviso_simples_titulo">Ecrã fácil desligado</string>
     <string name="aviso_simples_texto">A TV voltou ao ecrã inicial completo.</string>
     <string name="aviso_sync_titulo">Nenhuma conta ligada</string>
-    <string name="aviso_sync_texto">Não há conta do %1$s nesta TV. Ligue-a em Definições › TV e filmes.</string>
+    <string name="aviso_sync_texto">Não há conta do %1$s nesta TV. Ligue-a em Definições › Ver.</string>
     <string name="dns_nota_familia">família, bloqueia adultos</string>
     <string name="dns_nota_malware">bloqueia malware</string>
     <!-- Diagnóstico "Em uma frase" (InternetEmUmaFrase.PT_TEXTOS: mesmas chaves) -->

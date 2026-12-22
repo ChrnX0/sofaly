@@ -151,7 +151,7 @@
     <string name="bc_filme">映画 · %1$s</string>
     <string name="bc_serie">シリーズ · %1$s</string>
     <string name="bc_nao_gravou">保存できませんでした · もう一度お試しください</string>
-    <string name="bc_nenhum_canal">チャンネルがありません: 設定 › TV と映画 でアカウントを追加し、「テストしてチャンネルを再読み込み」を使ってください</string>
+    <string name="bc_nenhum_canal">チャンネルがありません: 設定 › 視聴 でアカウントを追加し、「テストしてチャンネルを再読み込み」を使ってください</string>
     <string name="bc_limite">ブロックの上限に達しました</string>
     <string name="bc_parental_on">ペアレンタルコントロール オン</string>
     <string name="bc_parental_off">ペアレンタルコントロール オフ（ブロックはオンにしてから有効になります）</string>
@@ -164,7 +164,7 @@
     <string name="qr_gerar_outro">新しいコード</string>
     <string name="tentar_de_novo">再試行</string>
     <string name="qr_fechar">閉じる</string>
-    <string name="qr_painel_fora">パネルが動いていません。\n設定 › ホームとリモートアクセス › リモートアクセス › ブラウザのパネル でオンにしてください（PIN が必要）。</string>
+    <string name="qr_painel_fora">パネルが動いていません。\n設定 › 家とスマホ › ブラウザのパネル でオンにしてください（PIN が必要）。</string>
     <string name="qr_pronto">完了</string>
     <string name="qr_entrou">スマートフォンがパネルにログインしました。</string>
     <string name="qr_venceu">コードの有効期限が切れました（有効期間 2 分）。\n新しいコードを表示するには「%1$s」を押してください。</string>
@@ -172,11 +172,11 @@
     <string name="qr_destino">スマートフォンは次のページを直接開きます：「%1$s」。</string>
     <string name="cc_dica_conta">スマートフォンで「Google でログイン」をタップし、%1$s（この TV のアカウント）を使ってください。</string>
     <string name="cc_pin">まず PIN</string>
-    <string name="cc_pin_det">設定 › ホームとリモートアクセス › リモートアクセス › ブラウザのパネル で PIN を設定してください。\nClaude が TV へのログインを求めたときに入力するものです。</string>
+    <string name="cc_pin_det">設定 › 家とスマホ › ブラウザのパネル で PIN を設定してください。\nClaude が TV へのログインを求めたときに入力するものです。</string>
     <string name="cc_sem_tunel">このバージョンにはトンネルがありません</string>
     <string name="cc_sem_tunel_det">この Sofaly は Tailscale なしでビルドされています。完全版をインストールしてください。</string>
     <string name="cc_desligado">オフ</string>
-    <string name="cc_desligado_det">設定 › ホームとリモートアクセス › リモートアクセス › インターネット経由の Claude でオンにしてください。</string>
+    <string name="cc_desligado_det">設定 › 家とスマホ › インターネット経由の Claude でオンにしてください。</string>
     <string name="cc_login">1. Tailscale にログイン</string>
     <string name="cc_login_det">スマートフォンのカメラを横のコードに向けてログインしてください（無料）。%1$s\n\nTailscale はこの TV 専用の安全なアドレスをインターネット上に作成します。</string>
     <string name="cc_ativar">2. 公開アドレスをオン</string>
@@ -293,4 +293,10 @@
     <string name="erro_inesperado">予期しないエラー</string>
     <string name="bn_parcial">コピーはテレビに保存しました。%1$s は失敗しました（%2$s）</string>
     <string name="tm_marcar_q">%1$sのタイマーを設定しますか？</string>
+    <string name="em_ha_endereco">Home Assistant のアドレスがネットワーク上にありません。アドレスを確認してください</string>
+    <string name="em_ha_sem_rede">テレビがネットワークにつながっていません。Wi-Fi を確認してください</string>
+    <string name="em_ha_demorou">Home Assistant の応答が遅すぎます。電源が入っているか確認してください</string>
+    <string name="em_ha_nao_atendeu">Home Assistant が応答しません。起動していることとアドレスを確認してください</string>
+    <string name="em_ha_segura">Home Assistant と安全な接続を確立できません。アドレスを確認してください</string>
+    <string name="em_ha_chave">Home Assistant がアクセスキーを拒否しました。新しく作成して、もう一度保存してください</string>
 </resources>

@@ -308,7 +308,7 @@
     <string name="dns_meus">Mijn servers</string>
     <string name="dns_adicionar">+  Server toevoegen</string>
     <string name="dns_adicionar_det">Adres van een beveiligde server, zoals dns.voorbeeld.com</string>
-    <string name="dns_sem_permissao">Geen toestemming om de internetserver te wijzigen. Het webpaneel kan die nog niet geven: zet de geavanceerde toegang van Sofaly aan via Instellingen › Systeem › Geavanceerd.</string>
+    <string name="dns_sem_permissao">Geen toestemming om de internetserver te wijzigen. Het webpaneel kan die nog niet geven: zet de geavanceerde toegang van Sofaly aan via Instellingen › Systeem en geavanceerd.</string>
     <string name="dns_troque_antes">kies eerst een andere server voordat je deze verwijdert</string>
     <string name="dns_remover_q">%1$s verwijderen?</string>
     <string name="dns_remover">Verwijderen</string>
@@ -510,7 +510,7 @@
     <string name="infantil_carregando">categorieën laden…</string>
     <string name="infantil_coluna_itens">Wat erin zit</string>
     <string name="infantil_so_categoria">markeer de hele categorie in de linkerkolom</string>
-    <string name="infantil_vazio">geen categorieën: voeg een account toe in Instellingen › Tv en films en laad de zenders opnieuw</string>
+    <string name="infantil_vazio">geen categorieën: voeg een account toe in Instellingen › Kijken en laad de zenders opnieuw</string>
     <string name="infantil_limite">een volwassenencategorie kan geen kindercategorie zijn</string>
     <string name="infantil_resumo_ligado">%1$d van %2$d categorieën gemarkeerd als kinder · kindermodus AAN</string>
     <string name="infantil_resumo_desligado">%1$d van %2$d categorieën gemarkeerd als kinder · kindermodus uit</string>
@@ -717,7 +717,7 @@
     <string name="legenda_nenhuma">Geen ondertiteling in de taal van de tv voor deze video</string>
     <string name="legenda_erro">Ondertitels zoeken is niet gelukt. Controleer het internet en probeer het opnieuw.</string>
     <string name="legenda_invalida">Het gedownloade bestand is geen ondertiteling</string>
-    <string name="legenda_sem_conta">Voeg je OpenSubtitles-sleutel toe in Instellingen › Tv en films › Films en series</string>
+    <string name="legenda_sem_conta">Voeg je OpenSubtitles-sleutel toe in Instellingen › Kijken › Films en series</string>
     <string name="legenda_escolher">Ondertiteling voor \"%1$s\"</string>
     <string name="legenda_surdos">slechthorenden</string>
     <string name="legenda_bate">gemaakt voor dit bestand</string>
@@ -820,7 +820,7 @@
     <string name="st_titulo">Usb-stick en opslag</string>
     <string name="st_explica">Kies hoe de tv een usb-stick gebruikt. Weinig ruimte? Hij kan tv-opslag worden voor zware apps.</string>
     <string name="st_linha_det">Een usb-stick als tv-opslag gebruiken</string>
-    <string name="st_sem_shell">Heeft de geavanceerde toegang van de tv nodig (Instellingen › Systeem › Geavanceerd).</string>
+    <string name="st_sem_shell">Heeft de geavanceerde toegang van de tv nodig (Instellingen › Systeem en geavanceerd).</string>
     <string name="st_sem_pen">Geen usb-stick aangesloten.</string>
     <string name="st_tv_livre">Tv-opslag: %1$s vrij van %2$s</string>
     <string name="st_pen">Usb-stick · %1$s · %2$s</string>
@@ -887,7 +887,7 @@
     <string name="aviso_simples_titulo">Eenvoudig scherm staat uit</string>
     <string name="aviso_simples_texto">De tv is terug op het volledige startscherm.</string>
     <string name="aviso_sync_titulo">Geen account verbonden</string>
-    <string name="aviso_sync_texto">Er is geen %1$s-account op deze tv. Verbind het in Instellingen › Tv en films.</string>
+    <string name="aviso_sync_texto">Er is geen %1$s-account op deze tv. Verbind het in Instellingen › Kijken.</string>
     <string name="dns_nota_familia">gezin, blokkeert sites voor volwassenen</string>
     <string name="dns_nota_malware">blokkeert malware</string>
     <!-- Diagnóstico "Em uma frase" (InternetEmUmaFrase.PT_TEXTOS: mesmas chaves) -->

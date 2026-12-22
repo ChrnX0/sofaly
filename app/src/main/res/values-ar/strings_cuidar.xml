@@ -64,7 +64,7 @@
     <string name="cuidar_item_ajuda">عندما تطلب المساعدة (اضغط مطولًا على %1$s لمدة 3 ثوانٍ)، مع صورة للشاشة</string>
     <string name="cuidar_item_lembrete">عندما لا يُؤكَّد تذكير خلال %1$d دقيقة</string>
     <string name="cuidar_item_nao_ligou">عندما لا يُشغَّل التلفاز حتى الوقت المعتاد</string>
-    <string name="cuidar_pode_desligar">يمكنك إيقاف ذلك في أي وقت: الإعدادات › العائلة › الرعاية عن بُعد.</string>
+    <string name="cuidar_pode_desligar">يمكنك إيقاف ذلك في أي وقت: الإعدادات › المنزل والهاتف › الرعاية عن بُعد.</string>
     <string name="cuidar_nao_aceito">لا أوافق</string>
     <string name="cuidar_aceito">أوافق</string>
     <string name="cuidar_so_controle">وافق باستخدام جهاز التحكم بالتلفاز.</string>
@@ -78,7 +78,7 @@
     <string name="cuidar_avisado">تم تنبيه %1$s</string>
     <string name="cuidar_pode_esperar">يمكنك الانتظار.</string>
     <string name="cuidar_nao_avisado">تعذّر تنبيه %1$s</string>
-    <string name="cuidar_sem_aparelho">لا يوجد هاتف مُعدّ للتلقي. راجع الإعدادات › العائلة › الرعاية عن بُعد.</string>
+    <string name="cuidar_sem_aparelho">لا يوجد هاتف مُعدّ للتلقي. راجع الإعدادات › المنزل والهاتف › الرعاية عن بُعد.</string>
     <string name="cuidar_sem_internet">تحقق من الإنترنت وحاول مرة أخرى.</string>
     <string name="cuidar_lembrete_sobre">تذكير · %1$s</string>
     <string name="cuidar_lembrete_explica">اضغط OK عند الانتهاء.</string>

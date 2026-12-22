@@ -317,7 +317,7 @@ class CasaActivity : Activity() {
     private fun enviar(id: String, acao: (android.content.Context) -> Unit) {
         val app = applicationContext
         Fundo.rodar {
-            val msg = try { acao(app); null } catch (ex: Exception) { ex.message ?: ex.javaClass.simpleName }
+            val msg = try { acao(app); null } catch (ex: Exception) { ErroClaro.mensagem(this@CasaActivity, ex) }
             runOnUiThread {
                 if (isFinishing) return@runOnUiThread
                 if (msg != null) { otimista.remove(id); resumo.text = getString(R.string.casa_erro, msg) }

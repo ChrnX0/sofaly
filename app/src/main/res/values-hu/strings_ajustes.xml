@@ -50,7 +50,7 @@
     <string name="oc_oculto">rejtett</string>
     <string name="oc_aparece">a kezdőképernyőn</string>
     <string name="oc_aviso_titulo">Alkalmazás elrejtve</string>
-    <string name="oc_aviso">Újbóli megjelenítéshez: Beállítások › Kezdőképernyő › Rejtett alkalmazások</string>
+    <string name="oc_aviso">Újbóli megjelenítéshez: Beállítások › Kezdőképernyő és megjelenés › Rejtett alkalmazások</string>
     <string name="extras_LER_FOCO">A kijelölt elem felolvasása a Sofaly minden képernyőjén</string>
     <!-- Ideia 44: sugestões -->
     <string name="sug_desligar_titulo">Kapcsoljon ki a TV magától?</string>
@@ -61,7 +61,7 @@
     <string name="sug_agora_nao">Most nem</string>
     <string name="sug_nunca">Ne javasolja újra</string>
     <string name="sug_feito_titulo">Kész</string>
-    <string name="sug_feito">Későbbi módosítás: Beállítások › Képernyő és energia</string>
+    <string name="sug_feito">Későbbi módosítás: Beállítások › Nappal, éjjel és értesítések</string>
     <!-- Ideia 47: tamanho do texto -->
     <string name="tt_titulo">Szövegméret</string>
     <string name="tt_det">A Sofaly minden képernyőjén. A filmek, sorozatok és az élő TV már eleve nagyobbak voltak, és velük nőnek</string>

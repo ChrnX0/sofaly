@@ -46,7 +46,7 @@
     <string name="oc_oculto">छिपा</string>
     <string name="oc_aparece">होम स्क्रीन पर</string>
     <string name="oc_aviso_titulo">ऐप छिपाया गया</string>
-    <string name="oc_aviso">फिर दिखाने के लिए: सेटिंग्स › होम स्क्रीन › छिपे ऐप</string>
+    <string name="oc_aviso">फिर दिखाने के लिए: सेटिंग्स › होम स्क्रीन और रूप › छिपे ऐप</string>
     <string name="extras_LER_FOCO">Sofaly की हर स्क्रीन पर फ़ोकस वाली चीज़ ज़ोर से पढ़ें</string>
     <string name="sug_desligar_titulo">TV अपने-आप बंद हो?</string>
     <string name="sug_desligar">इस हफ़्ते %1$d रात TV आधी रात के बाद चालू था। 2 घंटे तक किसी के रिमोट न छूने पर इसे बंद करें? (60 सेकंड पहले चेतावनी देता है।)</string>
@@ -56,7 +56,7 @@
     <string name="sug_agora_nao">अभी नहीं</string>
     <string name="sug_nunca">फिर सुझाव न दें</string>
     <string name="sug_feito_titulo">हो गया</string>
-    <string name="sug_feito">बाद में बदलने के लिए: सेटिंग्स › स्क्रीन और पावर</string>
+    <string name="sug_feito">बाद में बदलने के लिए: सेटिंग्स › दिन, रात और सूचनाएँ</string>
     <string name="tt_titulo">टेक्स्ट आकार</string>
     <string name="tt_det">Sofaly की हर स्क्रीन पर। फ़िल्में, सीरीज़ और लाइव TV पहले से बड़े थे और साथ बढ़ते हैं</string>
     <string name="tt_normal">सामान्य</string>

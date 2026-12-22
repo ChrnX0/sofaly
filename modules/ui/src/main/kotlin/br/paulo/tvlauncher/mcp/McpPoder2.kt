@@ -112,7 +112,7 @@ object McpPoder2 {
     private fun exigir(app: Context, acao: Confirmacoes.Acao, oQue: String) {
         if (ConfirmacoesTv.permitir(app, acao, oQue, "internet")) return
         erro(if (ConfirmacoesTv.modo(app, acao) == Confirmacoes.Modo.BLOQUEAR)
-            "\"${acao.titulo}\" está bloqueado nas Confirmações da TV (Configurações › Sistema › Avançado › Confirmações)"
+            "\"${acao.titulo}\" está bloqueado nas Confirmações da TV (Configurações › Sistema e avançado › Confirmações)"
         else "a TV negou, ou ninguém respondeu em 60 s")
     }
 
@@ -120,7 +120,7 @@ object McpPoder2 {
 
     private fun liberadoLer(app: Context) {
         if (!elementosSempre && !Extras.ligado(app, Extras.Chave.VER_TELA))
-            erro("a opção 'Ver a tela pelo Claude' está desligada na TV (Configurações › Casa e acesso remoto › Acesso remoto)")
+            erro("a opção 'Ver a tela pelo Claude' está desligada na TV (Configurações › Casa e celular)")
         if (!TvAccessibility.on) erro("o serviço de acessibilidade do Sofaly está desligado")
     }
 

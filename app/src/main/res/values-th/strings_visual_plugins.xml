@@ -32,7 +32,7 @@
     <string name="wp_icone_original">ไอคอนเดิม</string>
     <string name="wp_icone_sugerido">แนะนำ</string>
     <string name="wp_icone_voltar">ตามชุดไอคอน</string>
-    <string name="wp_icone_sem_pacote">ไม่มีชุดไอคอนที่ติดตั้งไว้ หาได้ใน การตั้งค่า › หน้าจอหลัก › ปลั๊กอิน</string>
+    <string name="wp_icone_sem_pacote">ไม่มีชุดไอคอนที่ติดตั้งไว้ หาได้ใน การตั้งค่า › หน้าจอหลักและหน้าตา › ปลั๊กอิน</string>
     <string name="wp_d_aerial">วิดีโอมุมสูงแบบช้าๆ ของเมืองและธรรมชาติ</string>
     <string name="wp_d_overflight">วิดีโอมุมสูงของ Apple TV หรือรายการวิดีโอใดก็ได้ที่คุณเลือก</string>
     <string name="wp_d_daily">รูปใหม่ประจำวัน ทุกวัน</string>

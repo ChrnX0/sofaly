@@ -64,7 +64,7 @@
     <string name="cuidar_item_ajuda">Saat Anda meminta bantuan (tahan %1$s selama 3 detik), dengan foto layar</string>
     <string name="cuidar_item_lembrete">Saat pengingat tidak dikonfirmasi dalam %1$d menit</string>
     <string name="cuidar_item_nao_ligou">Saat TV tidak dinyalakan sampai jam biasa</string>
-    <string name="cuidar_pode_desligar">Anda bisa mematikannya kapan saja: Setelan › Keluarga › Peduli dari jauh.</string>
+    <string name="cuidar_pode_desligar">Anda bisa mematikannya kapan saja: Setelan › Rumah dan ponsel › Peduli dari jauh.</string>
     <string name="cuidar_nao_aceito">Saya tidak setuju</string>
     <string name="cuidar_aceito">Saya setuju</string>
     <string name="cuidar_so_controle">Setujui dengan remote TV.</string>
@@ -78,7 +78,7 @@
     <string name="cuidar_avisado">%1$s sudah diberi tahu</string>
     <string name="cuidar_pode_esperar">Anda bisa menunggu.</string>
     <string name="cuidar_nao_avisado">Tidak bisa memberi tahu %1$s</string>
-    <string name="cuidar_sem_aparelho">Tidak ada ponsel yang diatur untuk menerima. Periksa Setelan › Keluarga › Peduli dari jauh.</string>
+    <string name="cuidar_sem_aparelho">Tidak ada ponsel yang diatur untuk menerima. Periksa Setelan › Rumah dan ponsel › Peduli dari jauh.</string>
     <string name="cuidar_sem_internet">Periksa internet dan coba lagi.</string>
     <string name="cuidar_lembrete_sobre">Pengingat · %1$s</string>
     <string name="cuidar_lembrete_explica">Tekan OK jika sudah selesai.</string>

@@ -175,7 +175,7 @@
     <string name="bc_filme">Film · %1$s</string>
     <string name="bc_serie">Serie · %1$s</string>
     <string name="bc_nao_gravou">kunne ikke gemme · prøv igen</string>
-    <string name="bc_nenhum_canal">ingen kanaler: tilføj en konto i Indstillinger › Tv og film, og brug \"Test og genindlæs kanaler\"</string>
+    <string name="bc_nenhum_canal">ingen kanaler: tilføj en konto i Indstillinger › Se, og brug \"Test og genindlæs kanaler\"</string>
     <string name="bc_limite">blokeringsgrænsen er nået</string>
     <string name="bc_parental_on">forældrekontrol TIL</string>
     <string name="bc_parental_off">forældrekontrol fra (blokering gælder først, når du slår den til)</string>
@@ -188,7 +188,7 @@
     <string name="qr_gerar_outro">Ny kode</string>
     <string name="tentar_de_novo">Prøv igen</string>
     <string name="qr_fechar">Luk</string>
-    <string name="qr_painel_fora">Panelet kører ikke.\nSlå det til i Indstillinger › Hjem og fjernadgang › Fjernadgang › Browserpanel (kræver en PIN-kode).</string>
+    <string name="qr_painel_fora">Panelet kører ikke.\nSlå det til i Indstillinger › Hjem og telefon › Browserpanel (kræver en PIN-kode).</string>
     <string name="qr_pronto">Færdig</string>
     <string name="qr_entrou">Telefonen loggede ind på panelet.</string>
     <string name="qr_venceu">Koden er udløbet (den varer 2 min).\nTryk på \"%1$s\" for at vise en ny.</string>
@@ -196,11 +196,11 @@
     <string name="qr_destino">Telefonen åbner direkte på: “%1$s”.</string>
     <string name="cc_dica_conta">På telefonen, tryk på \"Log ind med Google\", og brug %1$s (dette tv\'s konto).</string>
     <string name="cc_pin">Først en PIN-kode</string>
-    <string name="cc_pin_det">Angiv PIN-koden i Indstillinger › Hjem og fjernadgang › Fjernadgang › Browserpanel.\nDet er den, du skriver, når Claude beder om at logge ind på tv\'et.</string>
+    <string name="cc_pin_det">Angiv PIN-koden i Indstillinger › Hjem og telefon › Browserpanel.\nDet er den, du skriver, når Claude beder om at logge ind på tv\'et.</string>
     <string name="cc_sem_tunel">Denne version kom uden tunnelen</string>
     <string name="cc_sem_tunel_det">Sofaly blev bygget uden Tailscale. Installer den fulde version.</string>
     <string name="cc_desligado">Fra</string>
-    <string name="cc_desligado_det">Slå det til i Indstillinger › Hjem og fjernadgang › Fjernadgang › Claude over internettet.</string>
+    <string name="cc_desligado_det">Slå det til i Indstillinger › Hjem og telefon › Claude over internettet.</string>
     <string name="cc_login">1. Log ind på Tailscale</string>
     <string name="cc_login_det">Ret telefonens kamera mod koden ved siden af, og log ind (det er gratis).%1$s\n\nTailscale opretter en sikker adresse på internettet kun til dette tv.</string>
     <string name="cc_ativar">2. Slå den offentlige adresse til</string>
@@ -300,4 +300,10 @@
     <string name="erro_inesperado">uventet fejl</string>
     <string name="bn_parcial">kopi gemt på tv\'et; %1$s mislykkedes (%2$s)</string>
     <string name="tm_marcar_q">Indstil en timer på %1$s?</string>
+    <string name="em_ha_endereco">Home Assistant-adressen findes ikke på netværket: tjek adressen</string>
+    <string name="em_ha_sem_rede">tv’et har intet netværk: tjek wifi</string>
+    <string name="em_ha_demorou">Home Assistant var for længe om at svare: tjek at den er tændt</string>
+    <string name="em_ha_nao_atendeu">Home Assistant svarede ikke: tjek at den er tændt, og at adressen er rigtig</string>
+    <string name="em_ha_segura">kunne ikke oprette en sikker forbindelse til Home Assistant: tjek adressen</string>
+    <string name="em_ha_chave">Home Assistant afviste adgangsnøglen: opret en ny der, og gem igen</string>
 </resources>

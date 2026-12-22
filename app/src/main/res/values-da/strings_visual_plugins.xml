@@ -32,7 +32,7 @@
     <string name="wp_icone_original">Originalt ikon</string>
     <string name="wp_icone_sugerido">Foreslået</string>
     <string name="wp_icone_voltar">Følg ikonpakken</string>
-    <string name="wp_icone_sem_pacote">Ingen ikonpakke installeret. Hent en i Indstillinger › Startskærm › Plugins.</string>
+    <string name="wp_icone_sem_pacote">Ingen ikonpakke installeret. Hent en i Indstillinger › Startskærm og udseende › Plugins.</string>
     <string name="wp_d_aerial">Langsomme luftoptagelser af byer og natur</string>
     <string name="wp_d_overflight">Apple TV-luftoptagelser, eller enhver liste af videoer, du vælger</string>
     <string name="wp_d_daily">Et nyt dagens foto, hver dag</string>

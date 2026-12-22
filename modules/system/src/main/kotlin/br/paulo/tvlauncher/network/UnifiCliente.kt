@@ -310,7 +310,7 @@ object UnifiCliente {
                 detalheReconectar = if (caiu) "a TV saiu do Wi-Fi antes da resposta do roteador (é o esperado)" else e.message
                 estadoReconectar = if (caiu) EstadoReconectar.FEITO else EstadoReconectar.FALHOU
             }
-            catch (e: Exception) { detalheReconectar = e.javaClass.simpleName; estadoReconectar = EstadoReconectar.FALHOU }
+            catch (e: Exception) { detalheReconectar = traduzir(e); estadoReconectar = EstadoReconectar.FALHOU }
         }
     }
 
@@ -397,7 +397,7 @@ object UnifiCliente {
             "o certificado do roteador MUDOU: confira e confirme de novo (pode ser uma atualização do UniFi)"
         e is SSLHandshakeException -> "falha no TLS com o roteador"
         e is java.net.ConnectException -> "nada respondeu nesse endereço"
-        else -> "não consegui falar com o roteador (${e.javaClass.simpleName})"
+        else -> "não consegui falar com o roteador"
     }.also { if (e !is Falha) Log.w(TAG, "falha: ${e.javaClass.simpleName}") }
 
     // ---------------------------------------------------------------- aviso de aparelho novo

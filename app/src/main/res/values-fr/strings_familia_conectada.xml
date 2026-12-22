@@ -5,7 +5,7 @@
     <string name="famc_det">Enfants et petits-enfants envoient photos et mots à cette TV par un lien, sans compte</string>
     <string name="famc_ligado">Activé</string>
     <string name="famc_texto">Scannez le code et partagez le lien avec votre famille. Toute personne qui l\'a peut envoyer des photos et des notes, qui s\'affichent ici aussitôt. Rien ne passe par nos serveurs.</string>
-    <string name="famc_sem_tunel">Cela utilise l’accès depuis l’extérieur (Tailscale), pas encore configuré sur cette TV. Configurez-le dans Paramètres › Maison et accès à distance › Accès à distance, puis revenez ici.</string>
+    <string name="famc_sem_tunel">Cela utilise l’accès depuis l’extérieur (Tailscale), pas encore configuré sur cette TV. Configurez-le dans Paramètres › Maison et téléphone, puis revenez ici.</string>
     <string name="famc_trocar">Nouveau lien</string>
     <string name="famc_trocar_det">L’ancien lien cesse de fonctionner tout de suite</string>
     <string name="famc_desligar">Désactiver</string>

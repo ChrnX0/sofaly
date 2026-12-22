@@ -32,7 +32,7 @@
     <string name="dono_usuarios">Utilizatorii suplimentari de pe TV vor fi și ei ELIMINAȚI, cu datele lor: %s.</string>
     <string name="dono_ok">Fă proprietar</string>
     <string name="dono_andando">Sofaly devine proprietar… (până la 1 minut)</string>
-    <string name="dono_sem_shell">Shellul propriu nu a răspuns. Asociați-l în Setări › Sistem › Avansat › Shellul Sofaly.</string>
+    <string name="dono_sem_shell">Shellul propriu nu a răspuns. Asociați-l în Setări › Sistem și avansat › Shellul Sofaly.</string>
     <string name="bv_dev">Activați opțiunile pentru dezvoltatori</string>
     <string name="bv_dev_det">În Despre, coborâți la \"Android TV OS build\" și apăsați OK de 7 ori. Apoi reveniți aici.</string>
     <string name="bv_parear">Asociați Sofaly cu TV-ul</string>
@@ -53,5 +53,5 @@
     <string name="home_devolver">Dă ecranul principal înapoi la Google</string>
     <string name="home_retomar">Folosește Sofaly ca ecran principal</string>
     <string name="home_devolver_det">Sofaly rămâne instalat, nu se șterge nimic. Deschide pictograma lui pe ecranul principal Google ca să-l aduci înapoi.</string>
-    <string name="dono_desfazer">Ce se schimbă: Sofaly devine ecranul principal și poate ascunde aplicații. Cum anulezi: Setări > Sistem > „Dă ecranul principal înapoi la Google” (Sofaly rămâne instalat, iar ecranul principal Google revine imediat).</string>
+    <string name="dono_desfazer">Ce se schimbă: Sofaly devine ecranul principal și poate ascunde aplicații. Cum anulezi: Setări > Sistem și avansat > „Dă ecranul principal înapoi la Google” (Sofaly rămâne instalat, iar ecranul principal Google revine imediat).</string>
 </resources>

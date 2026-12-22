@@ -46,7 +46,7 @@
     <string name="oc_oculto">مخفي</string>
     <string name="oc_aparece">في الشاشة الرئيسية</string>
     <string name="oc_aviso_titulo">تم إخفاء التطبيق</string>
-    <string name="oc_aviso">لإظهاره مجددًا: الإعدادات › الشاشة الرئيسية › التطبيقات المخفية</string>
+    <string name="oc_aviso">لإظهاره مجددًا: الإعدادات › الشاشة الرئيسية والمظهر › التطبيقات المخفية</string>
     <string name="extras_LER_FOCO">قراءة ما عليه التركيز بصوت عالٍ، في كل شاشات Sofaly</string>
     <string name="sug_desligar_titulo">إطفاء التلفزيون وحده؟</string>
     <string name="sug_desligar">كان التلفزيون يعمل بعد منتصف الليل في %1$d ليالٍ هذا الأسبوع. هل يُطفأ بعد ساعتين دون أن يستخدم أحد جهاز التحكم؟ (ينبّه قبل 60 ثانية.)</string>
@@ -56,7 +56,7 @@
     <string name="sug_agora_nao">ليس الآن</string>
     <string name="sug_nunca">لا تقترح مجددًا</string>
     <string name="sug_feito_titulo">تم</string>
-    <string name="sug_feito">لتغييره لاحقًا: الإعدادات › الشاشة والطاقة</string>
+    <string name="sug_feito">لتغييره لاحقًا: الإعدادات › النهار والليل والتنبيهات</string>
     <string name="tt_titulo">حجم النص</string>
     <string name="tt_det">في كل شاشات Sofaly. الأفلام والمسلسلات والتلفزيون المباشر كانت أكبر بالفعل وتكبر معها</string>
     <string name="tt_normal">عادي</string>

@@ -56,10 +56,10 @@
  "Para casa de aluguel: o hóspede usa a TV, e o que é seu fica guardado e volta no fim da estadia.": "民泊向け：ゲストがテレビを使い、あなたのものはしまわれて、滞在の終わりに戻ります。",
  "Cuidar de longe": "離れて見守る",
  "Quem mora sozinho pede ajuda segurando uma tecla, e o celular de quem cuida recebe o aviso. Só liga com o sim de quem mora, dado na própria TV.": "一人暮らしの人がキーを長押しして助けを求めると、見守る人のスマホに通知が届きます。住んでいる本人がテレビ上で「はい」と答えた時だけオンに。",
- "Família › Cuidar de longe.": "ファミリー › 離れて見守る。",
+ "Configurações › Família e visitas › Cuidar de longe.": "設定 › 家族とお客さま › 離れて見守る。",
  "Fale com a TV pelo Claude": "Claude でテレビと話す",
  "Converse com a sua TV pelo Claude: ela responde o que está passando, abre apps e ajusta coisas. Um QR na tela, sem chave e sem senha.": "Claude を通してテレビと会話：いま何が流れているか答え、アプリを開き、設定も変えます。画面の QR だけ、キーもパスワードも不要。",
- "Acesso remoto › Claude pela internet.": "リモートアクセス › インターネット経由の Claude。",
+ "Configurações › Casa e celular › Claude pela internet.": "設定 › 家とスマホ › インターネット経由の Claude。",
  "Teclado do celular": "スマホのキーボード",
  "Um campo de texto abriu na TV? O teclado aparece no seu celular.": "テレビで入力欄が開いた？ キーボードがスマホに出ます。",
  "Liga sozinho com o painel.": "パネルと一緒に自動でオン。",
@@ -112,6 +112,8 @@
  "Transmitir para outra TV": "別のテレビに送る",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "ライブのチャンネルや再生中のラジオを、スマホやパネルから家の別のテレビに送れます。パネルからは写真や動画も送れます。",
  "No controle do app do celular ou no painel.": "スマホアプリのリモコン、またはパネルから。",
- "TV e filmes › Segundo idioma.": "TV と映画 › 第2言語。",
- "Sistema › Avançado › Limpeza de apps de fábrica.": "システム › 詳細 › プリインストールアプリの整理。"
+ "Configurações › Assistir › Segundo idioma.": "設定 › 視聴 › 第2言語。",
+ "Configurações › Sistema e avançado › Limpeza de apps de fábrica.": "設定 › システムと詳細設定 › プリインストールアプリの整理。",
+ "Configurações › Dia, noite e avisos › Mais opções.": "設定 › 昼・夜・お知らせ › その他のオプション。",
+ "Configurações › Família e visitas.": "設定 › 家族とお客さま。"
 }

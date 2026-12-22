@@ -64,7 +64,7 @@
     <string name="cuidar_item_ajuda">Cuando pidas ayuda (mantén %1$s 3 segundos), con una foto de la pantalla</string>
     <string name="cuidar_item_lembrete">Cuando un recordatorio no se confirme en %1$d minutos</string>
     <string name="cuidar_item_nao_ligou">Cuando la TV no se encienda antes de la hora habitual</string>
-    <string name="cuidar_pode_desligar">Puedes desactivarlo cuando quieras: Ajustes › Familia › Cuidar a distancia.</string>
+    <string name="cuidar_pode_desligar">Puedes desactivarlo cuando quieras: Ajustes › Casa y móvil › Cuidar a distancia.</string>
     <string name="cuidar_nao_aceito">No acepto</string>
     <string name="cuidar_aceito">Acepto</string>
     <string name="cuidar_so_controle">Acepta con el control remoto de la TV.</string>
@@ -78,7 +78,7 @@
     <string name="cuidar_avisado">%1$s recibió el aviso</string>
     <string name="cuidar_pode_esperar">Puedes esperar.</string>
     <string name="cuidar_nao_avisado">No se pudo avisar a %1$s</string>
-    <string name="cuidar_sem_aparelho">Ningún móvil está configurado para recibir. Revisa Ajustes › Familia › Cuidar a distancia.</string>
+    <string name="cuidar_sem_aparelho">Ningún móvil está configurado para recibir. Revisa Ajustes › Casa y móvil › Cuidar a distancia.</string>
     <string name="cuidar_sem_internet">Revisa internet y vuelve a intentarlo.</string>
     <string name="cuidar_lembrete_sobre">Recordatorio · %1$s</string>
     <string name="cuidar_lembrete_explica">Pulsa OK cuando esté hecho.</string>

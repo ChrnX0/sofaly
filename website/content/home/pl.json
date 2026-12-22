@@ -56,10 +56,10 @@
  "Para casa de aluguel: o hóspede usa a TV, e o que é seu fica guardado e volta no fim da estadia.": "Na wynajem: gość korzysta z telewizora, a Twoje rzeczy zostają schowane i wracają na koniec pobytu.",
  "Cuidar de longe": "Opieka na odległość",
  "Quem mora sozinho pede ajuda segurando uma tecla, e o celular de quem cuida recebe o aviso. Só liga com o sim de quem mora, dado na própria TV.": "Osoba mieszkająca sama prosi o pomoc, przytrzymując klawisz, a telefon opiekuna dostaje powiadomienie. Włącza się tylko za zgodą mieszkańca, wyrażoną na samym telewizorze.",
- "Família › Cuidar de longe.": "Rodzina › Opieka na odległość.",
+ "Configurações › Família e visitas › Cuidar de longe.": "Ustawienia › Rodzina i goście › Opieka na odległość.",
  "Fale com a TV pelo Claude": "Rozmawiaj z telewizorem przez Claude",
  "Converse com a sua TV pelo Claude: ela responde o que está passando, abre apps e ajusta coisas. Um QR na tela, sem chave e sem senha.": "Porozmawiaj z telewizorem przez Claude: powie, co leci, otworzy aplikacje i coś ustawi. Kod QR na ekranie, bez klucza i bez hasła.",
- "Acesso remoto › Claude pela internet.": "Dostęp zdalny › Claude przez internet.",
+ "Configurações › Casa e celular › Claude pela internet.": "Ustawienia › Dom i telefon › Claude przez internet.",
  "Teclado do celular": "Klawiatura w telefonie",
  "Um campo de texto abriu na TV? O teclado aparece no seu celular.": "Na telewizorze otworzyło się pole tekstowe? Klawiatura pojawia się w telefonie.",
  "Liga sozinho com o painel.": "Włącza się sama razem z panelem.",
@@ -112,6 +112,8 @@
  "Transmitir para outra TV": "Wyślij na inny telewizor",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "Kanał na żywo albo grające radio przechodzi na inny telewizor w domu, z telefonu lub panelu. Z panelu także zdjęcia i filmy.",
  "No controle do app do celular ou no painel.": "Na pilocie w aplikacji telefonu albo w panelu.",
- "TV e filmes › Segundo idioma.": "TV i filmy › Drugi język.",
- "Sistema › Avançado › Limpeza de apps de fábrica.": "System › Zaawansowane › Porządki w preinstalowanych aplikacjach."
+ "Configurações › Assistir › Segundo idioma.": "Ustawienia › Oglądanie › Drugi język.",
+ "Configurações › Sistema e avançado › Limpeza de apps de fábrica.": "Ustawienia › System i zaawansowane › Porządki w preinstalowanych aplikacjach.",
+ "Configurações › Dia, noite e avisos › Mais opções.": "Ustawienia › Dzień, noc i powiadomienia › Więcej opcji.",
+ "Configurações › Família e visitas.": "Ustawienia › Rodzina i goście."
 }

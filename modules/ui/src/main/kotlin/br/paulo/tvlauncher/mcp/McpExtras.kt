@@ -66,7 +66,7 @@ object McpExtras {
                 if (!ConfirmacoesTv.permitir(ctx, acaoConf, txt(R.string.cf_casa, acao, id.take(80)), "internet"))
                     throw McpProtocolo.ErroFerramenta(
                         if (ConfirmacoesTv.modo(ctx, acaoConf) == Confirmacoes.Modo.BLOQUEAR)
-                            "ações pela IA bloqueadas nas Confirmações da TV (Configurações › Sistema › Avançado › Confirmações)"
+                            "ações pela IA bloqueadas nas Confirmações da TV (Configurações › Sistema e avançado › Confirmações)"
                         else "a TV negou, ou ninguém respondeu em 60 s")
             }
             val r = CasaHA.acionar(ctx, id, acao)
@@ -82,7 +82,7 @@ object McpExtras {
 
     private fun verTela(ctx: Context): JSONArray {
         if (!Extras.ligado(ctx, Extras.Chave.VER_TELA))
-            throw McpProtocolo.ErroFerramenta("a opção 'Ver a tela pelo Claude' está desligada na TV (Configurações › Casa e acesso remoto › Acesso remoto)")
+            throw McpProtocolo.ErroFerramenta("a opção 'Ver a tela pelo Claude' está desligada na TV (Configurações › Casa e celular)")
         val (jpg, motivo) = PainelControle.foto()
         val textos = TextoTela.ler()
         if (jpg == null && textos.isEmpty()) throw McpProtocolo.ErroFerramenta(motivo ?: "não consegui ler a tela")

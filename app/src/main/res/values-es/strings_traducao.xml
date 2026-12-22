@@ -151,7 +151,7 @@
     <string name="bc_filme">Película · %1$s</string>
     <string name="bc_serie">Serie · %1$s</string>
     <string name="bc_nao_gravou">no se pudo guardar · inténtalo de nuevo</string>
-    <string name="bc_nenhum_canal">sin canales: agrega una cuenta en Ajustes › TV y películas y usa \"Probar y recargar canales\"</string>
+    <string name="bc_nenhum_canal">sin canales: agrega una cuenta en Ajustes › Ver y usa \"Probar y recargar canales\"</string>
     <string name="bc_limite">se alcanzó el límite de bloqueos</string>
     <string name="bc_parental_on">control parental ACTIVADO</string>
     <string name="bc_parental_off">control parental desactivado (el bloqueo solo vale después de activarlo)</string>
@@ -164,7 +164,7 @@
     <string name="qr_gerar_outro">Código nuevo</string>
     <string name="tentar_de_novo">Reintentar</string>
     <string name="qr_fechar">Cerrar</string>
-    <string name="qr_painel_fora">El panel no está funcionando.\nActívalo en Ajustes › Casa y acceso remoto › Acceso remoto › Panel del navegador (necesita un PIN).</string>
+    <string name="qr_painel_fora">El panel no está funcionando.\nActívalo en Ajustes › Casa y móvil › Panel del navegador (necesita un PIN).</string>
     <string name="qr_pronto">Listo</string>
     <string name="qr_entrou">El teléfono inició sesión en el panel.</string>
     <string name="qr_venceu">El código venció (dura 2 min).\nPulsa \"%1$s\" para mostrar uno nuevo.</string>
@@ -172,11 +172,11 @@
     <string name="qr_destino">El teléfono abre directamente en: «%1$s».</string>
     <string name="cc_dica_conta">En el teléfono, toca \"Iniciar sesión con Google\" y usa %1$s (la cuenta de esta TV).</string>
     <string name="cc_pin">Primero, un PIN</string>
-    <string name="cc_pin_det">Define el PIN en Ajustes › Casa y acceso remoto › Acceso remoto › Panel del navegador.\nEs lo que escribes cuando Claude pide iniciar sesión en la TV.</string>
+    <string name="cc_pin_det">Define el PIN en Ajustes › Casa y móvil › Panel del navegador.\nEs lo que escribes cuando Claude pide iniciar sesión en la TV.</string>
     <string name="cc_sem_tunel">Esta versión vino sin el túnel</string>
     <string name="cc_sem_tunel_det">Sofaly se compiló sin Tailscale. Instala la versión completa.</string>
     <string name="cc_desligado">Desactivado</string>
-    <string name="cc_desligado_det">Actívalo en Ajustes › Casa y acceso remoto › Acceso remoto › Claude por internet.</string>
+    <string name="cc_desligado_det">Actívalo en Ajustes › Casa y móvil › Claude por internet.</string>
     <string name="cc_login">1. Inicia sesión en Tailscale</string>
     <string name="cc_login_det">Apunta la cámara del teléfono al código de al lado e inicia sesión (es gratis).%1$s\n\nTailscale crea una dirección segura en internet solo para esta TV.</string>
     <string name="cc_ativar">2. Activa la dirección pública</string>
@@ -307,4 +307,10 @@
     <string name="erro_inesperado">error inesperado</string>
     <string name="bn_parcial">copia guardada en la TV; %1$s falló (%2$s)</string>
     <string name="tm_marcar_q">¿Poner un temporizador de %1$s?</string>
+    <string name="em_ha_endereco">la dirección de Home Assistant no existe en la red: revisa la dirección</string>
+    <string name="em_ha_sem_rede">la TV no tiene red: revisa el Wi-Fi</string>
+    <string name="em_ha_demorou">Home Assistant tardó demasiado en responder: revisa que esté encendido</string>
+    <string name="em_ha_nao_atendeu">Home Assistant no respondió: revisa que esté encendido y que la dirección sea correcta</string>
+    <string name="em_ha_segura">no pude abrir una conexión segura con Home Assistant: revisa la dirección</string>
+    <string name="em_ha_chave">Home Assistant rechazó la clave de acceso: crea otra allí y guárdala de nuevo</string>
 </resources>

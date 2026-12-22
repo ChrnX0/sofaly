@@ -308,7 +308,7 @@
     <string name="dns_meus">My servers</string>
     <string name="dns_adicionar">+  Add server</string>
     <string name="dns_adicionar_det">Address of a protected server, like dns.example.com</string>
-    <string name="dns_sem_permissao">No permission to change the internet server. The web panel can\'t grant it yet: set up Sofaly advanced access in Settings › System › Advanced.</string>
+    <string name="dns_sem_permissao">No permission to change the internet server. The web panel can\'t grant it yet: set up Sofaly advanced access in Settings › System and advanced.</string>
     <string name="dns_troque_antes">switch servers before removing this one</string>
     <string name="dns_remover_q">Remove %1$s?</string>
     <string name="dns_remover">Remove</string>
@@ -510,7 +510,7 @@
     <string name="infantil_carregando">loading categories…</string>
     <string name="infantil_coluna_itens">What is in it</string>
     <string name="infantil_so_categoria">mark the whole category in the left column</string>
-    <string name="infantil_vazio">no categories: add an account in Settings › TV and movies and reload the channels</string>
+    <string name="infantil_vazio">no categories: add an account in Settings › Watching and reload the channels</string>
     <string name="infantil_limite">an adult category cannot be a kids category</string>
     <string name="infantil_resumo_ligado">%1$d of %2$d categories marked as kids · kids mode ON</string>
     <string name="infantil_resumo_desligado">%1$d of %2$d categories marked as kids · kids mode off</string>
@@ -717,7 +717,7 @@
     <string name="legenda_nenhuma">No subtitles in the TV’s language for this video</string>
     <string name="legenda_erro">Could not search for subtitles. Check the internet and try again.</string>
     <string name="legenda_invalida">The downloaded file is not a subtitle</string>
-    <string name="legenda_sem_conta">Add your OpenSubtitles key in Settings › TV and movies › Movies and series</string>
+    <string name="legenda_sem_conta">Add your OpenSubtitles key in Settings › Watching › Movies and series</string>
     <string name="legenda_escolher">Subtitles for \"%1$s\"</string>
     <string name="legenda_surdos">hearing impaired</string>
     <string name="legenda_bate">made for this file</string>
@@ -820,7 +820,7 @@
     <string name="st_titulo">USB drive and storage</string>
     <string name="st_explica">Choose how the TV uses a USB drive. Low on space? It can become TV storage for heavy apps.</string>
     <string name="st_linha_det">Use a USB drive as TV storage</string>
-    <string name="st_sem_shell">Needs the TV\'s advanced access (Settings › System › Advanced).</string>
+    <string name="st_sem_shell">Needs the TV\'s advanced access (Settings › System and advanced).</string>
     <string name="st_sem_pen">No USB drive connected.</string>
     <string name="st_tv_livre">TV storage: %1$s free of %2$s</string>
     <string name="st_pen">USB drive · %1$s · %2$s</string>
@@ -887,7 +887,7 @@
     <string name="aviso_simples_titulo">Easy screen is off</string>
     <string name="aviso_simples_texto">The TV is back to the full home screen.</string>
     <string name="aviso_sync_titulo">No account connected</string>
-    <string name="aviso_sync_texto">There is no %1$s account on this TV. Connect it in Settings › TV and movies.</string>
+    <string name="aviso_sync_texto">There is no %1$s account on this TV. Connect it in Settings › Watching.</string>
     <string name="dns_nota_familia">family, blocks adult sites</string>
     <string name="dns_nota_malware">blocks malware</string>
     <!-- Diagnóstico "Em uma frase" (InternetEmUmaFrase.PT_TEXTOS: mesmas chaves) -->

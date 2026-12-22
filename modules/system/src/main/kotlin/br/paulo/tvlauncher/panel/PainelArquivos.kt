@@ -63,7 +63,7 @@ object PainelArquivos {
     }
 
     /** Texto fixo (português, é a chave do painel web, que traduz) para quando a Play ainda não tem o acesso. */
-    const val FALTA_NA_PLAY = "A Sofaly ainda não tem acesso a todos os arquivos. Na TV, abra Configurações › Pendrive e armazenamento e permita."
+    const val FALTA_NA_PLAY = "A Sofaly ainda não tem acesso a todos os arquivos. Na TV, abra Configurações › Sistema e avançado › Pendrive e armazenamento e permita."
 
     /** Mensagem de erro de quem chama sem acesso: na Play diz onde permitir; fora dela, do shell próprio. */
     fun mensagemSemAcesso(): String =

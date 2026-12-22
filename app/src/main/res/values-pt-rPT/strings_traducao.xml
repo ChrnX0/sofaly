@@ -151,7 +151,7 @@
     <string name="bc_filme">Filme · %1$s</string>
     <string name="bc_serie">Série · %1$s</string>
     <string name="bc_nao_gravou">não consegui gravar · tente de novo</string>
-    <string name="bc_nenhum_canal">nenhum canal: registe uma conta em Definições › TV e filmes e use \"Testar e recarregar canais\"</string>
+    <string name="bc_nenhum_canal">nenhum canal: registe uma conta em Definições › Ver e use \"Testar e recarregar canais\"</string>
     <string name="bc_limite">limite de bloqueios atingido</string>
     <string name="bc_parental_on">controlo parental LIGADO</string>
     <string name="bc_parental_off">controlo parental desligado (o bloqueio só vale depois de ligar)</string>
@@ -164,7 +164,7 @@
     <string name="qr_gerar_outro">Gerar outro</string>
     <string name="tentar_de_novo">Tentar de novo</string>
     <string name="qr_fechar">Fechar</string>
-    <string name="qr_painel_fora">O painel não está no ar.\nLigue em Definições › Casa e acesso remoto › Acesso remoto › Painel no navegador (precisa de um PIN).</string>
+    <string name="qr_painel_fora">O painel não está no ar.\nLigue em Definições › Casa e telemóvel › Painel no navegador (precisa de um PIN).</string>
     <string name="qr_pronto">Pronto</string>
     <string name="qr_entrou">O telemóvel entrou no painel.</string>
     <string name="qr_venceu">O código venceu (vale 2 min).\nAperte \"%1$s\" para mostrar um novo.</string>
@@ -172,11 +172,11 @@
     <string name="qr_destino">O telemóvel abre diretamente em: “%1$s”.</string>
     <string name="cc_dica_conta">No telemóvel, toque em \"Sign in with Google\" e use %1$s (a conta desta TV).</string>
     <string name="cc_pin">Primeiro, um PIN</string>
-    <string name="cc_pin_det">Defina o PIN em Definições › Casa e acesso remoto › Acesso remoto › Painel no navegador.\nÉ ele que digita quando o Claude pedir para entrar na TV.</string>
+    <string name="cc_pin_det">Defina o PIN em Definições › Casa e telemóvel › Painel no navegador.\nÉ ele que digita quando o Claude pedir para entrar na TV.</string>
     <string name="cc_sem_tunel">Esta versão veio sem o túnel</string>
     <string name="cc_sem_tunel_det">A Sofaly foi compilada sem o Tailscale. Instale a versão completa.</string>
     <string name="cc_desligado">Desligado</string>
-    <string name="cc_desligado_det">Ligue em Definições › Casa e acesso remoto › Acesso remoto › Claude pela internet.</string>
+    <string name="cc_desligado_det">Ligue em Definições › Casa e telemóvel › Claude pela internet.</string>
     <string name="cc_login">1. Entre no Tailscale</string>
     <string name="cc_login_det">Aponte a câmara do telemóvel para o código ao lado e entre (é grátis).%1$s\n\nO Tailscale cria um endereço seguro só para esta TV na internet.</string>
     <string name="cc_ativar">2. Ligue o endereço público</string>
@@ -307,4 +307,10 @@
     <string name="erro_inesperado">erro inesperado</string>
     <string name="bn_parcial">cópia guardada na TV; %1$s falhou (%2$s)</string>
     <string name="tm_marcar_q">Marcar um temporizador de %1$s?</string>
+    <string name="em_ha_endereco">o endereço do Home Assistant não existe na rede: confirme o endereço</string>
+    <string name="em_ha_sem_rede">a TV está sem rede: verifique o Wi-Fi</string>
+    <string name="em_ha_demorou">o Home Assistant demorou demasiado a responder: confirme se está ligado</string>
+    <string name="em_ha_nao_atendeu">o Home Assistant não respondeu: confirme se está ligado e se o endereço está certo</string>
+    <string name="em_ha_segura">não consegui abrir a ligação segura ao Home Assistant: confirme o endereço</string>
+    <string name="em_ha_chave">o Home Assistant recusou a chave de acesso: crie outra nele e guarde de novo</string>
 </resources>

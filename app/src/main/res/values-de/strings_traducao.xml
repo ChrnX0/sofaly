@@ -151,7 +151,7 @@
     <string name="bc_filme">Film · %1$s</string>
     <string name="bc_serie">Serie · %1$s</string>
     <string name="bc_nao_gravou">konnte nicht speichern · versuch es erneut</string>
-    <string name="bc_nenhum_canal">keine Sender: füge unter Einstellungen › TV und Filme ein Konto hinzu und nutze „Sender testen und neu laden“</string>
+    <string name="bc_nenhum_canal">keine Sender: füge unter Einstellungen › Ansehen ein Konto hinzu und nutze „Sender testen und neu laden“</string>
     <string name="bc_limite">Sperrlimit erreicht</string>
     <string name="bc_parental_on">Kindersicherung AN</string>
     <string name="bc_parental_off">Kindersicherung aus (die Sperre wirkt erst, wenn du sie einschaltest)</string>
@@ -164,7 +164,7 @@
     <string name="qr_gerar_outro">Neuer Code</string>
     <string name="tentar_de_novo">Erneut versuchen</string>
     <string name="qr_fechar">Schließen</string>
-    <string name="qr_painel_fora">Das Panel läuft nicht.\nSchalte es ein unter Einstellungen › Zuhause und Fernzugriff › Fernzugriff › Browser-Panel (braucht eine PIN).</string>
+    <string name="qr_painel_fora">Das Panel läuft nicht.\nSchalte es ein unter Einstellungen › Zuhause und Handy › Browser-Panel (braucht eine PIN).</string>
     <string name="qr_pronto">Fertig</string>
     <string name="qr_entrou">Das Handy hat sich im Panel angemeldet.</string>
     <string name="qr_venceu">Der Code ist abgelaufen (er gilt 2 Min.).\nDrücke „%1$s“, um einen neuen zu zeigen.</string>
@@ -172,11 +172,11 @@
     <string name="qr_destino">Das Handy öffnet direkt: „%1$s“.</string>
     <string name="cc_dica_conta">Tippe auf dem Handy auf „Mit Google anmelden“ und nutze %1$s (das Konto dieses Fernsehers).</string>
     <string name="cc_pin">Zuerst eine PIN</string>
-    <string name="cc_pin_det">Lege die PIN fest unter Einstellungen › Zuhause und Fernzugriff › Fernzugriff › Browser-Panel.\nSie ist, was du eingibst, wenn Claude um Anmeldung am Fernseher bittet.</string>
+    <string name="cc_pin_det">Lege die PIN fest unter Einstellungen › Zuhause und Handy › Browser-Panel.\nSie ist, was du eingibst, wenn Claude um Anmeldung am Fernseher bittet.</string>
     <string name="cc_sem_tunel">Diese Version kam ohne Tunnel</string>
     <string name="cc_sem_tunel_det">Sofaly wurde ohne Tailscale gebaut. Installiere die vollständige Version.</string>
     <string name="cc_desligado">Aus</string>
-    <string name="cc_desligado_det">Schalte es ein unter Einstellungen › Zuhause und Fernzugriff › Fernzugriff › Claude über das Internet.</string>
+    <string name="cc_desligado_det">Schalte es ein unter Einstellungen › Zuhause und Handy › Claude über das Internet.</string>
     <string name="cc_login">1. Bei Tailscale anmelden</string>
     <string name="cc_login_det">Richte die Handykamera auf den Code daneben und melde dich an (es ist kostenlos).%1$s\n\nTailscale erstellt eine sichere Adresse im Internet nur für diesen Fernseher.</string>
     <string name="cc_ativar">2. Öffentliche Adresse einschalten</string>
@@ -300,4 +300,10 @@
     <string name="erro_inesperado">unerwarteter Fehler</string>
     <string name="bn_parcial">Kopie auf dem Fernseher gespeichert; %1$s fehlgeschlagen (%2$s)</string>
     <string name="tm_marcar_q">Timer auf %1$s stellen?</string>
+    <string name="em_ha_endereco">Die Home-Assistant-Adresse gibt es im Netzwerk nicht: Prüfe die Adresse</string>
+    <string name="em_ha_sem_rede">Der Fernseher hat kein Netzwerk: Prüfe das WLAN</string>
+    <string name="em_ha_demorou">Home Assistant hat zu lange nicht geantwortet: Prüfe, ob er eingeschaltet ist</string>
+    <string name="em_ha_nao_atendeu">Home Assistant antwortet nicht: Prüfe, ob er läuft und die Adresse stimmt</string>
+    <string name="em_ha_segura">Keine sichere Verbindung zu Home Assistant möglich: Prüfe die Adresse</string>
+    <string name="em_ha_chave">Home Assistant hat den Zugriffsschlüssel abgelehnt: Erstelle dort einen neuen und speichere ihn erneut</string>
 </resources>

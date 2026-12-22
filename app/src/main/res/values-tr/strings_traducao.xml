@@ -151,7 +151,7 @@
     <string name="bc_filme">Film · %1$s</string>
     <string name="bc_serie">Dizi · %1$s</string>
     <string name="bc_nao_gravou">kaydedilemedi · yeniden deneyin</string>
-    <string name="bc_nenhum_canal">kanal yok: Ayarlar › TV ve filmler içinde bir hesap ekleyin ve «Test et ve kanalları yeniden yükle»yi kullanın</string>
+    <string name="bc_nenhum_canal">kanal yok: Ayarlar › İzleme içinde bir hesap ekleyin ve «Test et ve kanalları yeniden yükle»yi kullanın</string>
     <string name="bc_limite">engelleme sınırına ulaşıldı</string>
     <string name="bc_parental_on">ebeveyn denetimi AÇIK</string>
     <string name="bc_parental_off">ebeveyn denetimi kapalı (engelleme yalnızca açtıktan sonra geçerli)</string>
@@ -164,7 +164,7 @@
     <string name="qr_gerar_outro">Yeni kod</string>
     <string name="tentar_de_novo">Tekrar dene</string>
     <string name="qr_fechar">Kapat</string>
-    <string name="qr_painel_fora">Panel çalışmıyor.\nŞuradan açın: Ayarlar › Ev ve uzaktan erişim › Uzaktan erişim › Tarayıcı paneli (PIN gerekir).</string>
+    <string name="qr_painel_fora">Panel çalışmıyor.\nŞuradan açın: Ayarlar › Ev ve telefon › Tarayıcı paneli (PIN gerekir).</string>
     <string name="qr_pronto">Tamam</string>
     <string name="qr_entrou">Telefon panelde oturum açtı.</string>
     <string name="qr_venceu">Kodun süresi doldu (2 dk geçerlidir).\nYenisini göstermek için «%1$s»e basın.</string>
@@ -172,11 +172,11 @@
     <string name="qr_destino">Telefon doğrudan şuraya açılır: “%1$s”.</string>
     <string name="cc_dica_conta">Telefonda «Google ile oturum aç»a dokunun ve %1$s hesabını (bu TV’nin hesabı) kullanın.</string>
     <string name="cc_pin">Önce bir PIN</string>
-    <string name="cc_pin_det">PIN’i şurada belirleyin: Ayarlar › Ev ve uzaktan erişim › Uzaktan erişim › Tarayıcı paneli.\nClaude TV’de oturum açmak istediğinde yazdığınız odur.</string>
+    <string name="cc_pin_det">PIN’i şurada belirleyin: Ayarlar › Ev ve telefon › Tarayıcı paneli.\nClaude TV’de oturum açmak istediğinde yazdığınız odur.</string>
     <string name="cc_sem_tunel">Bu sürüm tünelsiz geldi</string>
     <string name="cc_sem_tunel_det">Sofaly Tailscale olmadan derlendi. Tam sürümü yükleyin.</string>
     <string name="cc_desligado">Kapalı</string>
-    <string name="cc_desligado_det">Şuradan açın: Ayarlar › Ev ve uzaktan erişim › Uzaktan erişim › İnternet üzerinden Claude.</string>
+    <string name="cc_desligado_det">Şuradan açın: Ayarlar › Ev ve telefon › İnternet üzerinden Claude.</string>
     <string name="cc_login">1. Tailscale’de oturum açın</string>
     <string name="cc_login_det">Telefon kamerasını yandaki koda tutun ve oturum açın (ücretsiz).%1$s\n\nTailscale yalnızca bu TV için internette güvenli bir adres oluşturur.</string>
     <string name="cc_ativar">2. Herkese açık adresi açın</string>
@@ -300,4 +300,10 @@
     <string name="erro_inesperado">beklenmeyen hata</string>
     <string name="bn_parcial">kopya TV’ye kaydedildi; %1$s başarısız (%2$s)</string>
     <string name="tm_marcar_q">%1$s için zamanlayıcı kurulsun mu?</string>
+    <string name="em_ha_endereco">Home Assistant adresi ağda yok: adresi kontrol edin</string>
+    <string name="em_ha_sem_rede">TV’de ağ yok: Wi-Fi’yi kontrol edin</string>
+    <string name="em_ha_demorou">Home Assistant çok geç yanıt verdi: açık olduğunu kontrol edin</string>
+    <string name="em_ha_nao_atendeu">Home Assistant yanıt vermedi: açık olduğunu ve adresin doğru olduğunu kontrol edin</string>
+    <string name="em_ha_segura">Home Assistant ile güvenli bağlantı kurulamadı: adresi kontrol edin</string>
+    <string name="em_ha_chave">Home Assistant erişim anahtarını reddetti: orada yenisini oluşturup tekrar kaydedin</string>
 </resources>

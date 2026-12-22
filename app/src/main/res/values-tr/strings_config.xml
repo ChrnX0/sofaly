@@ -143,7 +143,7 @@
     <string name="cl_pin_atual">Mevcut PIN</string>
     <string name="cl_entrar_celular">Telefondan oturum aç</string>
     <string name="cl_entrar_celular_det">QR kod gösterir: telefonunuz tarar ve paneli PIN’siz açar</string>
-    <string name="cl_ligue_painel">önce Tarayıcı panelini açın (Ayarlar › Uzaktan erişim)</string>
+    <string name="cl_ligue_painel">önce Tarayıcı panelini açın (Ayarlar › Ev ve telefon)</string>
     <string name="cl_pin_painel">Panel PIN’i</string>
     <string name="cl_ultimos">Son erişimler</string>
     <string name="cl_nenhum_ainda">henüz yok</string>
@@ -239,7 +239,7 @@
     <string name="cl_ci_venceu_ha">%1$d gün önce bitti</string>
     <string name="cl_ci_formato_data">d MMM yyyy</string>
     <string name="cl_vd_ja_dono">Sofaly zaten cihaz sahibi</string>
-    <string name="cl_vd_sem_shell">yerleşik kabuk yanıt vermedi (Ayarlar › Sistem › Gelişmiş › Sofaly kabuğu’nda eşleştirin)</string>
+    <string name="cl_vd_sem_shell">yerleşik kabuk yanıt vermedi (Ayarlar › Sistem ve gelişmiş › Sofaly kabuğu’nda eşleştirin)</string>
     <string name="cl_vd_usuario">Android %1$s kullanıcısını kaldırmaya izin vermedi</string>
     <string name="cl_vd_mudou">Onaydan sonra TV kullanıcıları değişti (şimdi: %1$s). Hiçbir şey kaldırılmadı; yeniden başlayın.</string>
     <string name="cl_vd_google">Android Google’ı bir anlığına duraklatmaya izin vermedi</string>

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.settings.HelpText
 import java.io.File
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -46,8 +47,11 @@ class ManualCaminhosTest {
 
     /** Título/resumo (res/<pasta>/strings_ajuda.xml) e corpo (assets/help/<pasta>.xml), só chaves aj_*. */
     private fun ajuda(pasta: String): Map<String, String> =
-        reString.findAll(File(raiz, "assets/help/$pasta.xml").readText()).map { it.groupValues[1] to des(it.groupValues[2]) }
-            .filter { it.first.startsWith("aj_") }.toMap()
+        rotulos(pasta).let { nomes ->
+            reString.findAll(File(raiz, "assets/help/$pasta.xml").readText())
+                .map { it.groupValues[1] to HelpText.referencias(des(it.groupValues[2])) { r -> nomes.getValue(r) } }
+                .filter { it.first.startsWith("aj_") }.toMap()
+        }
 
     private val sep = " › "
 

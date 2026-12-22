@@ -255,7 +255,7 @@
     <string name="dns_meus">내 서버</string>
     <string name="dns_adicionar">+  서버 추가</string>
     <string name="dns_adicionar_det">보호된 서버의 주소(예: dns.example.com)</string>
-    <string name="dns_sem_permissao">인터넷 서버를 바꿀 권한이 없습니다. 웹 패널은 아직 이 권한을 줄 수 없습니다. 설정 › 시스템 › 고급에서 Sofaly 고급 접근을 켜세요.</string>
+    <string name="dns_sem_permissao">인터넷 서버를 바꿀 권한이 없습니다. 웹 패널은 아직 이 권한을 줄 수 없습니다. 설정 › 시스템 및 고급 › 고급에서 Sofaly 고급 접근을 켜세요.</string>
     <string name="dns_troque_antes">이 서버를 삭제하기 전에 다른 서버로 전환하세요</string>
     <string name="dns_remover_q">%1$s을(를) 삭제할까요?</string>
     <string name="dns_remover">삭제</string>
@@ -446,7 +446,7 @@
     <string name="infantil_carregando">카테고리 로드 중…</string>
     <string name="infantil_coluna_itens">포함된 항목</string>
     <string name="infantil_so_categoria">왼쪽 열에서 카테고리 전체를 표시하세요</string>
-    <string name="infantil_vazio">카테고리 없음: 설정 › TV 및 영화에서 계정을 추가하고 채널을 다시 불러오세요</string>
+    <string name="infantil_vazio">카테고리 없음: 설정 › 시청에서 계정을 추가하고 채널을 다시 불러오세요</string>
     <string name="infantil_limite">성인 카테고리는 어린이 카테고리가 될 수 없습니다</string>
     <string name="infantil_resumo_ligado">카테고리 %2$d개 중 %1$d개가 어린이용으로 표시됨 · 어린이 모드 켜짐</string>
     <string name="infantil_resumo_desligado">카테고리 %2$d개 중 %1$d개가 어린이용으로 표시됨 · 어린이 모드 꺼짐</string>
@@ -640,7 +640,7 @@
     <string name="legenda_nenhuma">이 동영상에는 TV 언어 자막이 없습니다</string>
     <string name="legenda_erro">자막을 검색하지 못했습니다. 인터넷을 확인하고 다시 시도하세요.</string>
     <string name="legenda_invalida">다운로드한 파일은 자막이 아닙니다</string>
-    <string name="legenda_sem_conta">설정 › TV 및 영화 › 영화 및 시리즈에서 OpenSubtitles 키를 추가하세요</string>
+    <string name="legenda_sem_conta">설정 › 시청 › 영화 및 시리즈에서 OpenSubtitles 키를 추가하세요</string>
     <string name="legenda_escolher">‘%1$s’ 자막</string>
     <string name="legenda_surdos">청각 장애인용</string>
     <string name="legenda_bate">이 파일용</string>
@@ -778,7 +778,7 @@
     <string name="st_titulo">USB 드라이브와 저장공간</string>
     <string name="st_explica">TV가 USB 드라이브를 어떻게 쓸지 고르세요. 공간이 부족하면 무거운 앱용 TV 저장공간으로 쓸 수 있습니다.</string>
     <string name="st_linha_det">USB 드라이브를 TV 저장공간으로 사용</string>
-    <string name="st_sem_shell">TV의 고급 접근이 필요합니다(설정 › 시스템 › 고급).</string>
+    <string name="st_sem_shell">TV의 고급 접근이 필요합니다(설정 › 시스템 및 고급).</string>
     <string name="st_sem_pen">USB 드라이브가 없습니다.</string>
     <string name="st_tv_livre">TV 저장공간: %2$s 중 %1$s 남음</string>
     <string name="st_pen">USB 드라이브 · %1$s · %2$s</string>
@@ -845,7 +845,7 @@
     <string name="aviso_simples_titulo">쉬운 화면 꺼짐</string>
     <string name="aviso_simples_texto">TV가 전체 홈 화면으로 돌아왔습니다.</string>
     <string name="aviso_sync_titulo">연결된 계정 없음</string>
-    <string name="aviso_sync_texto">이 TV에 %1$s 계정이 없습니다. 설정 › TV 및 영화에서 연결하세요.</string>
+    <string name="aviso_sync_texto">이 TV에 %1$s 계정이 없습니다. 설정 › 시청에서 연결하세요.</string>
     <!-- Rótulos de "O que mudou" / "Conferir na TV" e da troca de pacote (revisão de lógica, 24/11/2026) -->
     <string name="ver_novidades">새로운 기능</string>
     <string name="ver_novidades_det">버전 %2$s의 변경 사항 %1$d개</string>

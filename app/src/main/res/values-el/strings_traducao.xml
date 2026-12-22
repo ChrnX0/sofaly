@@ -175,7 +175,7 @@
     <string name="bc_filme">Ταινία · %1$s</string>
     <string name="bc_serie">Σειρά · %1$s</string>
     <string name="bc_nao_gravou">δεν αποθηκεύτηκε · δοκιμάστε ξανά</string>
-    <string name="bc_nenhum_canal">χωρίς κανάλια: προσθέστε λογαριασμό στις Ρυθμίσεις › TV και ταινίες και χρησιμοποιήστε το \"Δοκιμή και νέα φόρτωση καναλιών\"</string>
+    <string name="bc_nenhum_canal">χωρίς κανάλια: προσθέστε λογαριασμό στις Ρυθμίσεις › Παρακολούθηση και χρησιμοποιήστε το \"Δοκιμή και νέα φόρτωση καναλιών\"</string>
     <string name="bc_limite">έφτασε το όριο αποκλεισμών</string>
     <string name="bc_parental_on">γονικός έλεγχος ΕΝΕΡΓΟΣ</string>
     <string name="bc_parental_off">γονικός έλεγχος ανενεργός (ο αποκλεισμός ισχύει μόνο αφού τον ενεργοποιήσετε)</string>
@@ -188,7 +188,7 @@
     <string name="qr_gerar_outro">Νέος κωδικός</string>
     <string name="tentar_de_novo">Δοκιμάστε ξανά</string>
     <string name="qr_fechar">Κλείσιμο</string>
-    <string name="qr_painel_fora">Ο πίνακας δεν τρέχει.\nΕνεργοποιήστε τον στις Ρυθμίσεις › Σπίτι και απομακρυσμένη πρόσβαση › Απομακρυσμένη πρόσβαση › Πίνακας browser (χρειάζεται PIN).</string>
+    <string name="qr_painel_fora">Ο πίνακας δεν τρέχει.\nΕνεργοποιήστε τον στις Ρυθμίσεις › Σπίτι και κινητό › Πίνακας browser (χρειάζεται PIN).</string>
     <string name="qr_pronto">Έγινε</string>
     <string name="qr_entrou">Το κινητό συνδέθηκε στον πίνακα.</string>
     <string name="qr_venceu">Ο κωδικός έληξε (ισχύει 2 λεπ.).\nΠατήστε \"%1$s\" για να εμφανιστεί νέος.</string>
@@ -196,11 +196,11 @@
     <string name="qr_destino">Το τηλέφωνο ανοίγει απευθείας στο: «%1$s».</string>
     <string name="cc_dica_conta">Στο κινητό, πατήστε \"Σύνδεση με Google\" και χρησιμοποιήστε το %1$s (ο λογαριασμός αυτής της τηλεόρασης).</string>
     <string name="cc_pin">Πρώτα, ένα PIN</string>
-    <string name="cc_pin_det">Ορίστε το PIN στις Ρυθμίσεις › Σπίτι και απομακρυσμένη πρόσβαση › Απομακρυσμένη πρόσβαση › Πίνακας browser.\nΑυτό πληκτρολογείτε όταν το Claude ζητά σύνδεση στην τηλεόραση.</string>
+    <string name="cc_pin_det">Ορίστε το PIN στις Ρυθμίσεις › Σπίτι και κινητό › Πίνακας browser.\nΑυτό πληκτρολογείτε όταν το Claude ζητά σύνδεση στην τηλεόραση.</string>
     <string name="cc_sem_tunel">Αυτή η έκδοση ήρθε χωρίς τη σήραγγα</string>
     <string name="cc_sem_tunel_det">Η Sofaly φτιάχτηκε χωρίς Tailscale. Εγκαταστήστε την πλήρη έκδοση.</string>
     <string name="cc_desligado">Ανενεργό</string>
-    <string name="cc_desligado_det">Ενεργοποιήστε το στις Ρυθμίσεις › Σπίτι και απομακρυσμένη πρόσβαση › Απομακρυσμένη πρόσβαση › Claude μέσω internet.</string>
+    <string name="cc_desligado_det">Ενεργοποιήστε το στις Ρυθμίσεις › Σπίτι και κινητό › Claude μέσω internet.</string>
     <string name="cc_login">1. Σύνδεση στο Tailscale</string>
     <string name="cc_login_det">Στρέψτε την κάμερα του κινητού στον κωδικό δίπλα και συνδεθείτε (είναι δωρεάν).%1$s\n\nΤο Tailscale δημιουργεί μια ασφαλή διεύθυνση στο internet μόνο για αυτή την τηλεόραση.</string>
     <string name="cc_ativar">2. Ενεργοποίηση της δημόσιας διεύθυνσης</string>
@@ -300,4 +300,10 @@
     <string name="erro_inesperado">μη αναμενόμενο σφάλμα</string>
     <string name="bn_parcial">το αντίγραφο αποθηκεύτηκε στην τηλεόραση· %1$s απέτυχε (%2$s)</string>
     <string name="tm_marcar_q">Ορισμός χρονοδιακόπτη για %1$s;</string>
+    <string name="em_ha_endereco">η διεύθυνση του Home Assistant δεν υπάρχει στο δίκτυο: ελέγξτε τη διεύθυνση</string>
+    <string name="em_ha_sem_rede">η τηλεόραση δεν έχει δίκτυο: ελέγξτε το Wi-Fi</string>
+    <string name="em_ha_demorou">το Home Assistant άργησε πολύ να απαντήσει: βεβαιωθείτε ότι είναι ανοιχτό</string>
+    <string name="em_ha_nao_atendeu">το Home Assistant δεν απάντησε: βεβαιωθείτε ότι είναι ανοιχτό και η διεύθυνση σωστή</string>
+    <string name="em_ha_segura">δεν άνοιξε ασφαλής σύνδεση με το Home Assistant: ελέγξτε τη διεύθυνση</string>
+    <string name="em_ha_chave">το Home Assistant απέρριψε το κλειδί πρόσβασης: δημιουργήστε νέο και αποθηκεύστε ξανά</string>
 </resources>

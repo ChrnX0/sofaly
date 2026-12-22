@@ -32,7 +32,7 @@
     <string name="wp_icone_original">Origineel pictogram</string>
     <string name="wp_icone_sugerido">Voorgesteld</string>
     <string name="wp_icone_voltar">Het pictogrammenpakket volgen</string>
-    <string name="wp_icone_sem_pacote">Geen pictogrammenpakket geïnstalleerd. Haal er een in Instellingen › Startscherm › Plug-ins.</string>
+    <string name="wp_icone_sem_pacote">Geen pictogrammenpakket geïnstalleerd. Haal er een in Instellingen › Startscherm en uiterlijk › Plug-ins.</string>
     <string name="wp_d_aerial">Langzame luchtopnames van steden en natuur</string>
     <string name="wp_d_overflight">Luchtopnames van Apple TV, of elke lijst video\'s die je kiest</string>
     <string name="wp_d_daily">Elke dag een nieuwe foto van de dag</string>

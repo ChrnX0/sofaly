@@ -64,7 +64,7 @@
     <string name="cuidar_item_ajuda">Quando chiedi aiuto (tieni premuto %1$s per 3 secondi), con una foto dello schermo</string>
     <string name="cuidar_item_lembrete">Quando un promemoria non viene confermato entro %1$d minuti</string>
     <string name="cuidar_item_nao_ligou">Quando la TV non viene accesa entro l’ora abituale</string>
-    <string name="cuidar_pode_desligar">Puoi disattivarlo quando vuoi: Impostazioni › Famiglia › Assistenza a distanza.</string>
+    <string name="cuidar_pode_desligar">Puoi disattivarlo quando vuoi: Impostazioni › Casa e telefono › Assistenza a distanza.</string>
     <string name="cuidar_nao_aceito">Non accetto</string>
     <string name="cuidar_aceito">Accetto</string>
     <string name="cuidar_so_controle">Accetta con il telecomando della TV.</string>
@@ -78,7 +78,7 @@
     <string name="cuidar_avisado">%1$s è stato avvisato</string>
     <string name="cuidar_pode_esperar">Puoi aspettare.</string>
     <string name="cuidar_nao_avisado">Impossibile avvisare %1$s</string>
-    <string name="cuidar_sem_aparelho">Nessun telefono è impostato per ricevere. Controlla Impostazioni › Famiglia › Assistenza a distanza.</string>
+    <string name="cuidar_sem_aparelho">Nessun telefono è impostato per ricevere. Controlla Impostazioni › Casa e telefono › Assistenza a distanza.</string>
     <string name="cuidar_sem_internet">Controlla internet e riprova.</string>
     <string name="cuidar_lembrete_sobre">Promemoria · %1$s</string>
     <string name="cuidar_lembrete_explica">Premi OK quando è fatto.</string>

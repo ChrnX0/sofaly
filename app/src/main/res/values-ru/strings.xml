@@ -255,7 +255,7 @@
     <string name="dns_meus">Мои серверы</string>
     <string name="dns_adicionar">+  Добавить сервер</string>
     <string name="dns_adicionar_det">Адрес защищённого сервера, например dns.primer.com</string>
-    <string name="dns_sem_permissao">Нет разрешения менять интернет-сервер. Веб-панель пока не может его выдать: включите расширенный доступ Sofaly в Настройки › Система › Дополнительно.</string>
+    <string name="dns_sem_permissao">Нет разрешения менять интернет-сервер. Веб-панель пока не может его выдать: включите расширенный доступ Sofaly в Настройки › Система и дополнительно › Дополнительно.</string>
     <string name="dns_troque_antes">перед удалением этого сервера выберите другой</string>
     <string name="dns_remover_q">Удалить %1$s?</string>
     <string name="dns_remover">Удалить</string>
@@ -446,7 +446,7 @@
     <string name="infantil_carregando">загрузка категорий…</string>
     <string name="infantil_coluna_itens">Что внутри</string>
     <string name="infantil_so_categoria">отмечайте всю категорию в левой колонке</string>
-    <string name="infantil_vazio">нет категорий: добавьте аккаунт в Настройки › ТВ и фильмы и перезагрузите каналы</string>
+    <string name="infantil_vazio">нет категорий: добавьте аккаунт в Настройки › Просмотр и перезагрузите каналы</string>
     <string name="infantil_limite">взрослая категория не может быть детской</string>
     <string name="infantil_resumo_ligado">%1$d из %2$d категорий отмечены как детские · детский режим ВКЛ</string>
     <string name="infantil_resumo_desligado">%1$d из %2$d категорий отмечены как детские · детский режим выкл</string>
@@ -640,7 +640,7 @@
     <string name="legenda_nenhuma">Для этого видео нет субтитров на языке ТВ</string>
     <string name="legenda_erro">Не удалось найти субтитры. Проверьте интернет и повторите попытку.</string>
     <string name="legenda_invalida">Загруженный файл — не субтитры</string>
-    <string name="legenda_sem_conta">Добавьте ключ OpenSubtitles в Настройки › ТВ и фильмы › Фильмы и сериалы</string>
+    <string name="legenda_sem_conta">Добавьте ключ OpenSubtitles в Настройки › Просмотр › Фильмы и сериалы</string>
     <string name="legenda_escolher">Субтитры для «%1$s»</string>
     <string name="legenda_surdos">для слабослышащих</string>
     <string name="legenda_bate">для этого файла</string>
@@ -787,7 +787,7 @@
     <string name="st_titulo">Флешка и память</string>
     <string name="st_explica">Выберите, как ТВ использует флешку. Мало места? Она может стать памятью ТВ для тяжёлых приложений.</string>
     <string name="st_linha_det">Использовать флешку как память ТВ</string>
-    <string name="st_sem_shell">Нужен расширенный доступ ТВ (Настройки › Система › Дополнительно).</string>
+    <string name="st_sem_shell">Нужен расширенный доступ ТВ (Настройки › Система и дополнительно › Дополнительно).</string>
     <string name="st_sem_pen">Флешка не подключена.</string>
     <string name="st_tv_livre">Память ТВ: свободно %1$s из %2$s</string>
     <string name="st_pen">Флешка · %1$s · %2$s</string>
@@ -854,7 +854,7 @@
     <string name="aviso_simples_titulo">Простой экран выключен</string>
     <string name="aviso_simples_texto">Телевизор вернулся к полному главному экрану.</string>
     <string name="aviso_sync_titulo">Нет подключённого аккаунта</string>
-    <string name="aviso_sync_texto">На этом телевизоре нет аккаунта %1$s. Подключите его в Настройки › ТВ и фильмы.</string>
+    <string name="aviso_sync_texto">На этом телевизоре нет аккаунта %1$s. Подключите его в Настройки › Просмотр.</string>
     <!-- Rótulos de "O que mudou" / "Conferir na TV" e da troca de pacote (revisão de lógica, 24/11/2026) -->
     <string name="ver_novidades">Что нового</string>
     <string name="ver_novidades_det">Изменений в версии %2$s: %1$d</string>

@@ -46,7 +46,7 @@
     <string name="oc_oculto">ausgeblendet</string>
     <string name="oc_aparece">auf dem Startbildschirm</string>
     <string name="oc_aviso_titulo">App ausgeblendet</string>
-    <string name="oc_aviso">Zum erneuten Anzeigen: Einstellungen › Startbildschirm › Ausgeblendete Apps</string>
+    <string name="oc_aviso">Zum erneuten Anzeigen: Einstellungen › Startbildschirm und Aussehen › Ausgeblendete Apps</string>
     <string name="extras_LER_FOCO">Vorlesen, was den Fokus hat, auf allen Sofaly-Bildschirmen</string>
     <string name="sug_desligar_titulo">Fernseher selbst ausschalten?</string>
     <string name="sug_desligar">Der Fernseher lief diese Woche in %1$d Nächten nach Mitternacht. Nach 2 Stunden ohne Bedienung ausschalten? (Er warnt 60 Sekunden vorher.)</string>
@@ -56,7 +56,7 @@
     <string name="sug_agora_nao">Nicht jetzt</string>
     <string name="sug_nunca">Nicht mehr vorschlagen</string>
     <string name="sug_feito_titulo">Fertig</string>
-    <string name="sug_feito">Zum späteren Ändern: Einstellungen › Bildschirm und Energie</string>
+    <string name="sug_feito">Zum späteren Ändern: Einstellungen › Tag, Nacht und Hinweise</string>
     <string name="tt_titulo">Textgröße</string>
     <string name="tt_det">Auf allen Sofaly-Bildschirmen. Filme, Serien und Live-TV waren schon größer und wachsen mit</string>
     <string name="tt_normal">Normal</string>

@@ -32,7 +32,7 @@
     <string name="dono_usuarios">Další uživatelé na televizoru budou také ODEBRÁNI, i s jejich daty: %s.</string>
     <string name="dono_ok">Udělat vlastníkem</string>
     <string name="dono_andando">Sofaly se stává vlastníkem… (až 1 minuta)</string>
-    <string name="dono_sem_shell">Vlastní shell neodpověděl. Spárujte ho v Nastavení › Systém › Pokročilé › Shell Sofaly.</string>
+    <string name="dono_sem_shell">Vlastní shell neodpověděl. Spárujte ho v Nastavení › Systém a pokročilé › Shell Sofaly.</string>
     <string name="bv_dev">Zapnout možnosti pro vývojáře</string>
     <string name="bv_dev_det">V Informacích přejděte dolů na \"Sestavení Android TV OS\" a stiskněte 7krát OK. Pak se sem vraťte.</string>
     <string name="bv_parear">Spárovat Sofaly s televizorem</string>
@@ -53,5 +53,5 @@
     <string name="home_devolver">Vrátit domovskou obrazovku Googlu</string>
     <string name="home_retomar">Používat Sofaly jako domovskou obrazovku</string>
     <string name="home_devolver_det">Sofaly zůstane nainstalovaný, nic se nemaže. Otevřete jeho ikonu na domovské obrazovce Googlu a vrátíte ho zpět.</string>
-    <string name="dono_desfazer">Co se změní: Sofaly se stane domovskou obrazovkou a může skrývat aplikace. Jak to vrátit: Nastavení > Systém > „Vrátit domovskou obrazovku Googlu“ (Sofaly zůstane nainstalovaný a domovská obrazovka Googlu se hned vrátí).</string>
+    <string name="dono_desfazer">Co se změní: Sofaly se stane domovskou obrazovkou a může skrývat aplikace. Jak to vrátit: Nastavení > Systém a pokročilé > „Vrátit domovskou obrazovku Googlu“ (Sofaly zůstane nainstalovaný a domovská obrazovka Googlu se hned vrátí).</string>
 </resources>

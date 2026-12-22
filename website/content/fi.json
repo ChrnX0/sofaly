@@ -308,12 +308,12 @@
     "now-playing": [
       "Nyt soi",
       "Saari ylhäällä soivan sisällön kannella ja nimellä. OK keskeyttää tai jatkaa, OK:n pitäminen avaa sovelluksen.",
-      "Kytke päälle kohdassa Aloitusnäyttö › Lisää valintoja."
+      "Kytke päälle kohdassa Asetukset › Aloitusnäyttö ja ulkoasu › Lisää valintoja."
     ],
     "themes": [
       "Teemat ja taustat",
       "Tumma, kohdistetun sisällön kuvalla. Galleria, joka päivä uudella The Metin maalauksella. Oikea taivas, satelliittikuvalla ja kartalla. Tai oma tausta, kuva tai video. Laajennustaustat toimivat myös, kuten Overflightin ilmakuvat.",
-      "Asetukset › Aloitusnäyttö."
+      "Asetukset › Aloitusnäyttö ja ulkoasu."
     ],
     "icons": [
       "Kuvakkeet, joista pidät",
@@ -323,17 +323,17 @@
     "card-moon": [
       "Kuun vaihe",
       "Tämän illan kuu ja kuinka suuri osa siitä on valaistu, laskettuna TV:ssä itsessään, ilman internetiä.",
-      "Ennusteessa, näytönsäästäjässä ja sääkuvakkeessa yöllä. Asetukset › Aloitusnäyttö."
+      "Ennusteessa, näytönsäästäjässä ja sääkuvakkeessa yöllä. Asetukset › Aloitusnäyttö ja ulkoasu."
     ],
     "card-countdown": [
       "Lähtölaskenta",
       "Kuinka monta päivää on jäljellä valitsemaasi päivään tai seuraavaan pyhään.",
-      "Saaressa näytön yläosassa. Asetukset › Aloitusnäyttö."
+      "Saaressa näytön yläosassa. Asetukset › Aloitusnäyttö ja ulkoasu."
     ],
     "card-reminder": [
       "Kodin muistutus",
       "Muistiinpano, joka palaa valitsemina viikonpäivinä: kierrätyspäivä, lääke, harrastus.",
-      "Saaressa näytön yläosassa. Asetukset › Aloitusnäyttö."
+      "Saaressa näytön yläosassa. Asetukset › Aloitusnäyttö ja ulkoasu."
     ],
     "card-status": [
       "Palvelusi tila",
@@ -343,7 +343,7 @@
     "card-rates": [
       "Päivän kurssit",
       "Valuutat, bitcoin ja ether päivän arvoon, avoimista virallisista lähteistä.",
-      "Sään vieressä yläpalkissa. Asetukset › Aloitusnäyttö."
+      "Sään vieressä yläpalkissa. Asetukset › Aloitusnäyttö ja ulkoasu."
     ],
     "card-match": [
       "Joukkueesi seuraava ottelu",
@@ -353,7 +353,7 @@
     "plugin-cards": [
       "Kortit muista sovelluksista",
       "Sofalyn omien korttien lisäksi kumppanisovellukset tuovat omansa aloitusnäytölle: tilauksen toimitus, bussi, taloyhtiön tiedote.",
-      "Ne näkyvät aloitusnäytöllä; hallitse niitä kohdassa Asetukset › Aloitusnäyttö › Laajennukset."
+      "Ne näkyvät aloitusnäytöllä; hallitse niitä kohdassa Asetukset › Aloitusnäyttö ja ulkoasu › Laajennukset."
     ],
     "network-library": [
       "Verkosta",
@@ -378,7 +378,7 @@
     "audio-subtitles": [
       "Ensisijainen ääni ja tekstitys",
       "Alkuperäinen tekstityksellä tai dubattu, valittu kerran ja muistettu nimikkeittäin. Tekstitykset internetistä, kun tiedostossa ei ole niitä.",
-      "TV ja elokuvat › Ensisijainen ääni."
+      "Asetukset › Katselu › Ensisijainen ääni."
     ],
     "easy-viewing": [
       "Näe ja kuule paremmin",
@@ -388,7 +388,7 @@
     "auto-subtitles": [
       "Automaattiset tekstitykset",
       "Kun elokuvan ääni ei ole omalla kielelläsi, TV etsii tekstityksen netistä itse.",
-      "Automaattinen: sitä ei tarvitse valita. Asetukset › TV ja elokuvat."
+      "Automaattinen: sitä ei tarvitse valita. Asetukset › Katselu."
     ],
     "movie-pages": [
       "Täydet elokuvasivut",
@@ -398,7 +398,7 @@
     "lists": [
       "Trakt- ja Simkl-listasi",
       "Mitä haluat katsoa ja mitä olet katsonut, synkronoituna tiliisi ja muihin laitteisiisi.",
-      "Kirjaudu QR-koodilla kohdassa TV ja elokuvat › Elokuva- ja sarjapalvelut."
+      "Kirjaudu QR-koodilla kohdassa Asetukset › Katselu › Elokuva- ja sarjapalvelut."
     ],
     "search": [
       "Yksi haku kaikkeen",
@@ -493,7 +493,7 @@
     "idle-off": [
       "Sammuu, jos kukaan ei katso",
       "Kun valitsemasi aika on kulunut ilman näppäinpainallusta, TV kysyy isolla tekstillä, katsotko yhä, ja menee sitten lepotilaan.",
-      "Näyttö ja virta › Sammuta, kun toimeton."
+      "Asetukset › Päivä, yö ja ilmoitukset › Sammuta, kun toimeton."
     ],
     "recipes": [
       "Valmiit tilanteet",
@@ -503,7 +503,7 @@
     "automations": [
       "Automaatiot",
       "Tiettyyn aikaan, painikkeen painalluksesta tai kun jotain tapahtuu (elokuva pysähtyi, kaikki lähtivät, sade on tulossa): TV avaa sovelluksen, suorittaa tilanteen tai sammuu.",
-      "Koti ja automaatiot › Automaatiot."
+      "Asetukset › Koti ja puhelin › Automaatiot."
     ],
     "home-assistant": [
       "Home Assistant TV:ssä",
@@ -518,7 +518,7 @@
     "presence": [
       "Nukkuu, kun kaikki lähtevät",
       "UniFi-reitittimen kanssa TV huomaa, että perheen puhelimet ovat lähteneet, ja menee lepotilaan.",
-      "Näyttö ja virta › Lisää valintoja."
+      "Asetukset › Päivä, yö ja ilmoitukset › Lisää valintoja."
     ],
     "voice": [
       "Ääni-pikakomennot",
@@ -543,12 +543,12 @@
     "rain-alert": [
       "Sadevaroitus",
       "Ilmoitus sovelluksesi päällä, kun sade on alkamassa. Aika hakea pyykit sisään.",
-      "Aloitusnäyttö › Sää."
+      "Asetukset › Päivä, yö ja ilmoitukset › Sää."
     ],
     "screensaver": [
       "Näytönsäästäjä, joka kannattaa pitää päällä",
       "Kun televisio on käyttämättä, aloitusnäyttö häviää ja taustakuva jää saarekkeen kanssa: aika, sää ja se, mikä on nyt tärkeää. Sitten kuva tummuu hitaasti, kunnes televisio menee lepoon. Mikä tahansa näppäin tuo sen takaisin.",
-      "Näyttö ja virta › Näytönsäästäjä."
+      "Asetukset › Päivä, yö ja ilmoitukset › Näytönsäästäjä."
     ],
     "photos": [
       "Kuvasi näytönsäästäjässä",
@@ -568,12 +568,12 @@
     "night-filter": [
       "Yösuodatin",
       "Illalla näyttö muuttuu lämpimämmäksi ja silmille pehmeämmäksi.",
-      "Näyttö ja virta › Lisää valintoja."
+      "Asetukset › Päivä, yö ja ilmoitukset › Lisää valintoja."
     ],
     "recap": [
       "Viikkokooste",
       "Sunnuntai-iltana kortti, jossa on ruutuaika sovelluksittain, käytetty internet ja verkkokatkokset.",
-      "Näyttö ja virta › Lisää valintoja."
+      "Asetukset › Päivä, yö ja ilmoitukset › Lisää valintoja."
     ],
     "profiles": [
       "Profiili jokaiselle",
@@ -588,12 +588,12 @@
     "bedtime": [
       "Nukkumaanmenoaika",
       "Valitsemiesi tuntien aikana vain sallitut sovellukset aukeavat ja äänenvoimakkuudella on katto.",
-      "Perhe › Lisää valintoja."
+      "Asetukset › Perhe ja vieraat › Lisää valintoja."
     ],
     "screen-time": [
       "Päivittäinen ruutuaika",
       "Päivittäinen TV-raja valitsemallesi.",
-      "Perhe › Lisää valintoja."
+      "Asetukset › Perhe ja vieraat › Lisää valintoja."
     ],
     "guest": [
       "Vierastila",
@@ -603,7 +603,7 @@
     "guest-wifi": [
       "Vieras-Wi-Fi",
       "Kirjoita salasana kerran; vieraat skannaavat QR-koodin TV:stä ja pääsevät verkkoon.",
-      "Perhe › Vieraiden Wi-Fi."
+      "Asetukset › Perhe ja vieraat › Vieraiden Wi-Fi."
     ],
     "family-board": [
       "Perheen taulu",
@@ -623,7 +623,7 @@
     "web-panel": [
       "Paneeli puhelimessa ja tietokoneella",
       "Kaukosäädin, kirjoittaminen ääkkösineen, TV-näytön live-näkymä, näytönsäästäjän kuvat, taulu ja varmuuskopiot minkä tahansa kodin laitteen selaimesta.",
-      "Etäkäyttö › Kirjaudu puhelimesta (QR)."
+      "Asetukset › Koti ja puhelin › Kirjaudu puhelimesta (QR)."
     ],
     "ask-tv": [
       "Kysy TV:ltä",
@@ -638,7 +638,7 @@
     "network-drive": [
       "TV verkkoasemana",
       "Kopioi tiedostoja TV:hen vetämällä: Windowsissa se näkyy kohdassa Tämä tietokone kuten puhelin; Macilla, Linuxilla ja puhelimilla suojatun yhteyden kautta.",
-      "Etäkäyttö › Näytä TV verkkoasemana."
+      "Asetukset › Koti ja puhelin › Näytä TV verkkoasemana."
     ],
     "windows": [
       "Pikakuvake Windowsissa",
@@ -663,12 +663,12 @@
     "backup": [
       "Lukittu varmuuskopio, joka yö",
       "Kun TV on joutilaana, täysi varmuuskopio lukittuna salasanallasi. 7 viimeisintä säilytetään, ja joka yö TV tarkistaa, että palautus onnistuisi.",
-      "Järjestelmä › Automaattinen varmuuskopiointi."
+      "Asetukset › Järjestelmä ja lisäasetukset › Automaattinen varmuuskopiointi."
     ],
     "cloud-backup": [
       "Kopio pilveen",
       "Kopiot menevät myös Google Driveen, OneDriveen, Dropboxiin, Boxiin, NAS:iin tai USB-asemalle. Lukittuina: edes pilvi ei voi lukea niitä.",
-      "Järjestelmä › Automaattinen varmuuskopiointi."
+      "Asetukset › Järjestelmä ja lisäasetukset › Automaattinen varmuuskopiointi."
     ],
     "maintenance": [
       "Yöllinen huolto",
@@ -683,7 +683,7 @@
     "scoreboard": [
       "Miten tämä TV voi",
       "TV mittaa omat lukunsa (avautumisaika, kaatumiset, herätykset ajallaan) ja näyttää ne yhdellä näytöllä. Mikään ei lähde kodistasi.",
-      "Lisäasetukset › Extras › Työkalut › Miten tämä TV voi."
+      "Asetukset › Järjestelmä ja lisäasetukset › Extras › Työkalut › Miten tämä TV voi."
     ],
     "safe-mode": [
       "Vikasietotila",
@@ -693,12 +693,12 @@
     "whats-new": [
       "Mitä muuttui",
       "Jokainen versio kertoo, mitä muuttui, ja tuo lyhyen tarkistuslistan kokeiltavaksi kaukosäätimellä.",
-      "Järjestelmä › Mikä muuttui."
+      "Asetukset › Järjestelmä ja lisäasetukset › Mikä muuttui."
     ],
     "report": [
       "Ilmoita ongelmasta",
       "Kerro, mitä tapahtui, kaukosäätimellä tai puhelimesta; TV kerää tarvittavan, ei mitään henkilökohtaista.",
-      "Järjestelmä › Extras › Työkalut › Ilmoita ongelmasta."
+      "Asetukset › Järjestelmä ja lisäasetukset › Extras › Työkalut › Ilmoita ongelmasta."
     ],
     "languages": [
       "27 kieltä",
@@ -708,22 +708,22 @@
     "text-size": [
       "Tekstin koko",
       "Normaali, Iso tai Isompi joka näytöllä, testattu niin, ettei teksti koskaan katkea tai mene päällekkäin.",
-      "Aloitusnäyttö › Tekstin koko."
+      "Asetukset › Aloitusnäyttö ja ulkoasu › Tekstin koko."
     ],
     "simple-mode": [
       "Helppo näyttö",
       "Isot kortit, vähemmän asioita näytöllä ja sovelluksen nimi ääneen luettuna. Niille, joille kaukosäädin on hankala.",
-      "Asetukset › Aloitusnäyttö › Helppo näyttö."
+      "Asetukset › Aloitusnäyttö ja ulkoasu › Helppo näyttö."
     ],
     "read-aloud": [
       "Lue ääneen",
       "TV sanoo, mikä on kohdistettuna, ja navigointiäänet kertovat, missä olet.",
-      "Aloitusnäyttö › Lisää valintoja."
+      "Asetukset › Aloitusnäyttö ja ulkoasu › Lisää valintoja."
     ],
     "contrast": [
       "Korkea kontrasti",
       "Teksti kontrastisuhteella 7:1 ja jokainen näyttö luettavissa Androidin näytönlukijalla.",
-      "Asetukset › Aloitusnäyttö › Lukeminen › Suuri kontrasti."
+      "Asetukset › Aloitusnäyttö ja ulkoasu › Lukeminen › Suuri kontrasti."
     ],
     "no-ads": [
       "Ei mainoksia lainkaan",
@@ -738,17 +738,17 @@
     "pin": [
       "PIN siellä, missä sillä on väliä",
       "Kaikki, mikä muuttaa TV:tä, kysyy PIN-koodia, ja jotain poistavat toiminnot kysyvät uudelleen. Liian monta väärää yritystä? Odotus pitenee joka kerta.",
-      "Etäkäyttö › PIN."
+      "Asetukset › Koti ja puhelin › PIN."
     ],
     "private-dns": [
       "Yksityinen DNS",
       "Valitse turvallinen DNS; jos se ei vastaa, TV palaa edelliseen itsestään.",
-      "Lisäasetukset › Verkko."
+      "Asetukset › Järjestelmä ja lisäasetukset."
     ],
     "usage": [
       "Internet sovelluksittain",
       "Kuinka paljon internetiä kukin sovellus käytti ja kenen kanssa se puhui, säilytettynä TV:ssä 7 päivää.",
-      "Lisäasetukset › Extras › Työkalut."
+      "Asetukset › Järjestelmä ja lisäasetukset › Extras › Työkalut."
     ],
     "google-inside": [
       "Google toimii edelleen",
@@ -758,7 +758,7 @@
     "motion": [
       "TV:llesi sopivat animaatiot",
       "Tehokkaat TV:t animoivat kaiken; yksinkertaisemmat animoivat vain valitsemasi ja hidastavat itse, kun kuvia putoaa.",
-      "Asetukset › Näyttö ja virta."
+      "Asetukset › Päivä, yö ja ilmoitukset."
     ],
     "frame-rate": [
       "Elokuvat ilman nykimistä",
@@ -768,7 +768,7 @@
     "wifi-check": [
       "Internetin nopeustesti",
       "Mittaa internetisi nopeuden yhdellä napautuksella, selkokielellä. Wi-Fi-signaali ja viive ovat Diagnostiikassa.",
-      "Asetukset › Järjestelmä › Lisäasetukset › Verkko."
+      "Asetukset › Järjestelmä ja lisäasetukset."
     ]
   },
   "plans_page": {

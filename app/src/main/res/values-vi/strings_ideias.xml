@@ -32,7 +32,7 @@
     <string name="dono_usuarios">Những người dùng phụ trên TV cũng sẽ bị XÓA, kèm dữ liệu của họ: %s.</string>
     <string name="dono_ok">Đặt làm chủ sở hữu</string>
     <string name="dono_andando">Đang đặt Sofaly làm chủ sở hữu… (tối đa 1 phút)</string>
-    <string name="dono_sem_shell">Shell riêng không phản hồi. Hãy ghép nối trong Cài đặt › Hệ thống › Nâng cao › Shell của Sofaly.</string>
+    <string name="dono_sem_shell">Shell riêng không phản hồi. Hãy ghép nối trong Cài đặt › Hệ thống và nâng cao › Shell của Sofaly.</string>
     <string name="bv_dev">Bật tùy chọn nhà phát triển</string>
     <string name="bv_dev_det">Trong Giới thiệu, đi xuống \"Android TV OS build\" và nhấn OK 7 lần. Sau đó quay lại đây.</string>
     <string name="bv_parear">Ghép nối Sofaly với TV</string>
@@ -53,5 +53,5 @@
     <string name="home_devolver">Trả màn hình chính về cho Google</string>
     <string name="home_retomar">Dùng Sofaly làm màn hình chính</string>
     <string name="home_devolver_det">Sofaly vẫn được cài, không có gì bị xóa. Mở biểu tượng của nó trên màn hình chính của Google để đưa nó trở lại.</string>
-    <string name="dono_desfazer">Điều thay đổi: Sofaly trở thành màn hình chính và có thể ẩn ứng dụng. Cách hoàn tác: Cài đặt > Hệ thống > “Trả màn hình chính về cho Google” (Sofaly vẫn được cài và màn hình chính của Google quay lại ngay).</string>
+    <string name="dono_desfazer">Điều thay đổi: Sofaly trở thành màn hình chính và có thể ẩn ứng dụng. Cách hoàn tác: Cài đặt > Hệ thống và nâng cao > “Trả màn hình chính về cho Google” (Sofaly vẫn được cài và màn hình chính của Google quay lại ngay).</string>
 </resources>

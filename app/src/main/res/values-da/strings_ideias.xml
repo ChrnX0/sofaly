@@ -32,7 +32,7 @@
     <string name="dono_usuarios">De ekstra brugere på tv\'et bliver også FJERNET, med deres data: %s.</string>
     <string name="dono_ok">Gør til ejer</string>
     <string name="dono_andando">Gør Sofaly til ejer… (op til 1 minut)</string>
-    <string name="dono_sem_shell">Den egne shell svarede ikke. Par den i Indstillinger › System › Avanceret › Sofalys shell.</string>
+    <string name="dono_sem_shell">Den egne shell svarede ikke. Par den i Indstillinger › System og avanceret › Sofalys shell.</string>
     <string name="bv_dev">Slå udviklerindstillinger til</string>
     <string name="bv_dev_det">I Om, gå ned til \"Android TV OS-build\", og tryk på OK 7 gange. Kom så tilbage hertil.</string>
     <string name="bv_parear">Par Sofaly med tv\'et</string>
@@ -53,5 +53,5 @@
     <string name="home_devolver">Giv startskærmen tilbage til Google</string>
     <string name="home_retomar">Brug Sofaly som startskærm</string>
     <string name="home_devolver_det">Sofaly forbliver installeret, intet slettes. Åbn dets ikon på Googles startskærm for at få det tilbage.</string>
-    <string name="dono_desfazer">Hvad der ændres: Sofaly bliver startskærmen og kan skjule apps. Sådan fortryder du: Indstillinger > System > “Giv startskærmen tilbage til Google” (Sofaly forbliver installeret, og Googles startskærm kommer straks tilbage).</string>
+    <string name="dono_desfazer">Hvad der ændres: Sofaly bliver startskærmen og kan skjule apps. Sådan fortryder du: Indstillinger > System og avanceret > “Giv startskærmen tilbage til Google” (Sofaly forbliver installeret, og Googles startskærm kommer straks tilbage).</string>
 </resources>

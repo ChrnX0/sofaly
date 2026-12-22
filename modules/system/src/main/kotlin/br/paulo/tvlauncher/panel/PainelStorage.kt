@@ -140,7 +140,7 @@ object PainelStorage {
                 if (StorageModeRules.comandoParticao(disco, StorageModeRules.Modo.COMUM, 100) == null) {
                     return erro(422, "disco inválido", "INVALIDO")
                 }
-                val e = StorageMode.ler(app) ?: return erro(503, "Precisa do acesso avançado do Sofaly (Configurações > Avançado).", "SHELL")
+                val e = StorageMode.ler(app) ?: return erro(503, "Precisa do acesso avançado do Sofaly (Configurações › Sistema e avançado).", "SHELL")
                 val comum = e.pens.firstOrNull { it.disco == disco }?.comum
                     ?: return ok(JSONObject().put("arquivos", 0).put("bytes", 0L).put("destinos", JSONArray()))
                 val acesso = PainelArquivos.garantirAcesso(app)

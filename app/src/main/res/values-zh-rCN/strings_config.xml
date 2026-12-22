@@ -143,7 +143,7 @@
     <string name="cl_pin_atual">当前 PIN</string>
     <string name="cl_entrar_celular">用手机登录</string>
     <string name="cl_entrar_celular_det">显示二维码：手机扫描后无需 PIN 即可打开面板</string>
-    <string name="cl_ligue_painel">请先开启网页面板（设置 › 远程访问）</string>
+    <string name="cl_ligue_painel">请先开启网页面板（设置 › 家居与手机）</string>
     <string name="cl_pin_painel">面板 PIN</string>
     <string name="cl_ultimos">最近访问</string>
     <string name="cl_nenhum_ainda">暂无</string>
@@ -239,7 +239,7 @@
     <string name="cl_ci_venceu_ha">%1$d 天前已到期</string>
     <string name="cl_ci_formato_data">yyyy年M月d日</string>
     <string name="cl_vd_ja_dono">Sofaly已经是设备所有者</string>
-    <string name="cl_vd_sem_shell">内置 Shell 无响应（请在 设置 › 系统 › 高级 › Sofaly Shell 中配对）</string>
+    <string name="cl_vd_sem_shell">内置 Shell 无响应（请在 设置 › 系统与高级 › Sofaly Shell 中配对）</string>
     <string name="cl_vd_usuario">Android 不允许删除用户 %1$s</string>
     <string name="cl_vd_mudou">确认之后电视的用户发生了变化(现在:%1$s)。没有删除任何内容,请重新开始。</string>
     <string name="cl_vd_google">Android 不允许暂时停用 Google</string>

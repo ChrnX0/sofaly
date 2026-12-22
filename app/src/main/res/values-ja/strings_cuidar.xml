@@ -64,7 +64,7 @@
     <string name="cuidar_item_ajuda">助けを求めたとき (%1$s を 3 秒長押し)、画面の写真付きで</string>
     <string name="cuidar_item_lembrete">リマインダーが %1$d 分以内に確認されなかったとき</string>
     <string name="cuidar_item_nao_ligou">いつもの時刻までに TV がつかなかったとき</string>
-    <string name="cuidar_pode_desligar">いつでもオフにできます: 設定 › ファミリー › 離れて見守る。</string>
+    <string name="cuidar_pode_desligar">いつでもオフにできます: 設定 › 家とスマホ › 離れて見守る。</string>
     <string name="cuidar_nao_aceito">同意しない</string>
     <string name="cuidar_aceito">同意する</string>
     <string name="cuidar_so_controle">TV のリモコンで同意してください。</string>
@@ -78,7 +78,7 @@
     <string name="cuidar_avisado">%1$s に通知しました</string>
     <string name="cuidar_pode_esperar">このままお待ちください。</string>
     <string name="cuidar_nao_avisado">%1$s に通知できませんでした</string>
-    <string name="cuidar_sem_aparelho">受け取るスマホが設定されていません。設定 › ファミリー › 離れて見守る を確認してください。</string>
+    <string name="cuidar_sem_aparelho">受け取るスマホが設定されていません。設定 › 家とスマホ › 離れて見守る を確認してください。</string>
     <string name="cuidar_sem_internet">インターネットを確認してもう一度お試しください。</string>
     <string name="cuidar_lembrete_sobre">リマインダー · %1$s</string>
     <string name="cuidar_lembrete_explica">終わったら OK を押してください。</string>

@@ -32,7 +32,7 @@
     <string name="wp_icone_original">Originalikon</string>
     <string name="wp_icone_sugerido">Föreslagen</string>
     <string name="wp_icone_voltar">Följ ikonpaketet</string>
-    <string name="wp_icone_sem_pacote">Inget ikonpaket installerat. Skaffa ett i Inställningar › Startskärm › Plugin.</string>
+    <string name="wp_icone_sem_pacote">Inget ikonpaket installerat. Skaffa ett i Inställningar › Startskärm och utseende › Plugin.</string>
     <string name="wp_d_aerial">Långsamma flygvideor av städer och natur</string>
     <string name="wp_d_overflight">Apple TV:s flygvideor, eller valfri lista med videor du väljer</string>
     <string name="wp_d_daily">Ett nytt dagens foto, varje dag</string>

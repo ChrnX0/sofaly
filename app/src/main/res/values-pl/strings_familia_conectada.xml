@@ -5,7 +5,7 @@
     <string name="famc_det">Dzieci i wnuki wysyłają zdjęcia i wiadomości na ten telewizor przez link, bez konta</string>
     <string name="famc_ligado">Włączone</string>
     <string name="famc_texto">Zeskanuj kod i udostępnij link rodzinie. Każdy z linkiem może wysyłać zdjęcia i notatki, które od razu pojawiają się tutaj. Nic nie przechodzi przez nasze serwery.</string>
-    <string name="famc_sem_tunel">Wymaga to dostępu spoza domu (Tailscale), który nie jest jeszcze skonfigurowany na tym telewizorze. Skonfiguruj go w Ustawienia › Dom i dostęp zdalny › Dostęp zdalny i wróć tutaj.</string>
+    <string name="famc_sem_tunel">Wymaga to dostępu spoza domu (Tailscale), który nie jest jeszcze skonfigurowany na tym telewizorze. Skonfiguruj go w Ustawienia › Dom i telefon i wróć tutaj.</string>
     <string name="famc_trocar">Nowy link</string>
     <string name="famc_trocar_det">Stary link od razu przestaje działać</string>
     <string name="famc_desligar">Wyłącz</string>

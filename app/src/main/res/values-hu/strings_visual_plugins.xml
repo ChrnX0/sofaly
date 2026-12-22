@@ -32,7 +32,7 @@
     <string name="wp_icone_original">Eredeti ikon</string>
     <string name="wp_icone_sugerido">Javasolt</string>
     <string name="wp_icone_voltar">Az ikoncsomagot követi</string>
-    <string name="wp_icone_sem_pacote">Nincs telepített ikoncsomag. Keressen egyet a Beállítások › Kezdőképernyő › Pluginek menüben.</string>
+    <string name="wp_icone_sem_pacote">Nincs telepített ikoncsomag. Keressen egyet a Beállítások › Kezdőképernyő és megjelenés › Pluginek menüben.</string>
     <string name="wp_d_aerial">Lassú légi felvételek városokról és a természetről</string>
     <string name="wp_d_overflight">Az Apple TV légi felvételei, vagy bármilyen választott videólista</string>
     <string name="wp_d_daily">Új napi fotó, minden nap</string>

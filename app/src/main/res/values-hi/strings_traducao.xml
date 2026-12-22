@@ -151,7 +151,7 @@
     <string name="bc_filme">फ़िल्म · %1$s</string>
     <string name="bc_serie">सीरीज़ · %1$s</string>
     <string name="bc_nao_gravou">सेव नहीं हो सका · फिर कोशिश करें</string>
-    <string name="bc_nenhum_canal">कोई चैनल नहीं: सेटिंग्स › TV और फ़िल्में में खाता जोड़ें और “जाँचें और चैनल फिर लोड करें” इस्तेमाल करें</string>
+    <string name="bc_nenhum_canal">कोई चैनल नहीं: सेटिंग्स › देखना में खाता जोड़ें और “जाँचें और चैनल फिर लोड करें” इस्तेमाल करें</string>
     <string name="bc_limite">ब्लॉक सीमा पूरी</string>
     <string name="bc_parental_on">पैरेंटल कंट्रोल चालू</string>
     <string name="bc_parental_off">पैरेंटल कंट्रोल बंद (ब्लॉक करना इसे चालू करने के बाद ही लागू होता है)</string>
@@ -164,7 +164,7 @@
     <string name="qr_gerar_outro">नया कोड</string>
     <string name="tentar_de_novo">फिर से कोशिश करें</string>
     <string name="qr_fechar">बंद करें</string>
-    <string name="qr_painel_fora">पैनल नहीं चल रहा।\nइसे सेटिंग्स › घर और रिमोट एक्सेस › रिमोट एक्सेस › ब्राउज़र पैनल में चालू करें (PIN चाहिए)।</string>
+    <string name="qr_painel_fora">पैनल नहीं चल रहा।\nइसे सेटिंग्स › घर और फ़ोन › ब्राउज़र पैनल में चालू करें (PIN चाहिए)।</string>
     <string name="qr_pronto">हो गया</string>
     <string name="qr_entrou">फ़ोन ने पैनल में साइन इन किया।</string>
     <string name="qr_venceu">कोड की अवधि ख़त्म (2 मिनट चलता है)।\nनया दिखाने के लिए “%1$s” दबाएँ।</string>
@@ -172,11 +172,11 @@
     <string name="qr_destino">फ़ोन सीधे यहाँ खुलेगा: “%1$s”।</string>
     <string name="cc_dica_conta">फ़ोन पर “Google से साइन इन करें” दबाएँ और %1$s (इस TV का खाता) इस्तेमाल करें।</string>
     <string name="cc_pin">पहले, एक PIN</string>
-    <string name="cc_pin_det">सेटिंग्स › घर और रिमोट एक्सेस › रिमोट एक्सेस › ब्राउज़र पैनल में PIN सेट करें।\nजब Claude TV में साइन इन करने को कहे तो यही टाइप करें।</string>
+    <string name="cc_pin_det">सेटिंग्स › घर और फ़ोन › ब्राउज़र पैनल में PIN सेट करें।\nजब Claude TV में साइन इन करने को कहे तो यही टाइप करें।</string>
     <string name="cc_sem_tunel">यह वर्शन टनल के बिना आया</string>
     <string name="cc_sem_tunel_det">Sofaly Tailscale के बिना बना है। पूरा वर्शन इंस्टॉल करें।</string>
     <string name="cc_desligado">बंद</string>
-    <string name="cc_desligado_det">इसे सेटिंग्स › घर और रिमोट एक्सेस › रिमोट एक्सेस › इंटरनेट पर Claude में चालू करें।</string>
+    <string name="cc_desligado_det">इसे सेटिंग्स › घर और फ़ोन › इंटरनेट पर Claude में चालू करें।</string>
     <string name="cc_login">1. Tailscale में साइन इन करें</string>
     <string name="cc_login_det">फ़ोन कैमरा बगल के कोड पर रखें और साइन इन करें (मुफ़्त है)।%1$s\n\nTailscale सिर्फ़ इस TV के लिए इंटरनेट पर एक सुरक्षित पता बनाता है।</string>
     <string name="cc_ativar">2. सार्वजनिक पता चालू करें</string>
@@ -300,4 +300,10 @@
     <string name="erro_inesperado">अनपेक्षित त्रुटि</string>
     <string name="bn_parcial">कॉपी TV पर सेव हो गई; %1$s विफल रहा (%2$s)</string>
     <string name="tm_marcar_q">%1$s का टाइमर सेट करें?</string>
+    <string name="em_ha_endereco">Home Assistant का पता नेटवर्क पर नहीं है: पता जाँचें</string>
+    <string name="em_ha_sem_rede">TV में नेटवर्क नहीं है: Wi-Fi जाँचें</string>
+    <string name="em_ha_demorou">Home Assistant ने जवाब देने में बहुत देर की: देखें कि वह चालू है</string>
+    <string name="em_ha_nao_atendeu">Home Assistant ने जवाब नहीं दिया: देखें कि वह चालू है और पता सही है</string>
+    <string name="em_ha_segura">Home Assistant से सुरक्षित कनेक्शन नहीं बन सका: पता जाँचें</string>
+    <string name="em_ha_chave">Home Assistant ने एक्सेस कुंजी अस्वीकार की: वहाँ नई बनाएँ और फिर से सहेजें</string>
 </resources>

@@ -192,8 +192,9 @@ private fun ConfigLauncherActivity.montarAbaDoGrupo(m: MontagemGrupo, t: Int) {
     val inicio = coluna.childCount
     val secoesAntes = m.secoes.size
     Trace.beginSection("cfg:grupo:aba$t")
+    abaEmMontagem = t
     try { abas[t].montar(coluna) } catch (e: Exception) { Log.w(TAG_GRUPOS, "aba $t no grupo $g: ${e.safeSummary()}") }
-    finally { Trace.endSection() }
+    finally { abaEmMontagem = -1; Trace.endSection() }
     for (k in secoesAntes until m.secoes.size) m.abaDe[m.secoes[k].second] = t
     val filhos = (inicio until coluna.childCount).map { coluna.getChildAt(it) }
     val manter = HashSet<View>()

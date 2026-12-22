@@ -181,7 +181,7 @@
     <string name="bc_filme">Film · %1$s</string>
     <string name="bc_serie">Seriál · %1$s</string>
     <string name="bc_nao_gravou">nepodařilo se uložit · zkuste znovu</string>
-    <string name="bc_nenhum_canal">žádné kanály: přidejte účet v Nastavení › TV a filmy a použijte \"Otestovat a znovu načíst kanály\"</string>
+    <string name="bc_nenhum_canal">žádné kanály: přidejte účet v Nastavení › Sledování a použijte \"Otestovat a znovu načíst kanály\"</string>
     <string name="bc_limite">dosažen limit blokování</string>
     <string name="bc_parental_on">rodičovská kontrola ZAPNUTA</string>
     <string name="bc_parental_off">rodičovská kontrola vypnuta (blokování platí až po jejím zapnutí)</string>
@@ -194,7 +194,7 @@
     <string name="qr_gerar_outro">Nový kód</string>
     <string name="tentar_de_novo">Zkusit znovu</string>
     <string name="qr_fechar">Zavřít</string>
-    <string name="qr_painel_fora">Panel neběží.\nZapněte ho v Nastavení › Domácnost a vzdálený přístup › Vzdálený přístup › Panel v prohlížeči (vyžaduje PIN).</string>
+    <string name="qr_painel_fora">Panel neběží.\nZapněte ho v Nastavení › Domov a telefon › Panel v prohlížeči (vyžaduje PIN).</string>
     <string name="qr_pronto">Hotovo</string>
     <string name="qr_entrou">Telefon se přihlásil do panelu.</string>
     <string name="qr_venceu">Kód vypršel (platí 2 min).\nStiskněte \"%1$s\" pro zobrazení nového.</string>
@@ -202,11 +202,11 @@
     <string name="qr_destino">Telefon se otevře rovnou na: „%1$s“.</string>
     <string name="cc_dica_conta">V telefonu klepněte na \"Přihlásit se přes Google\" a použijte %1$s (účet tohoto televizoru).</string>
     <string name="cc_pin">Nejdřív PIN</string>
-    <string name="cc_pin_det">Nastavte PIN v Nastavení › Domácnost a vzdálený přístup › Vzdálený přístup › Panel v prohlížeči.\nTen zadáte, když Claude požádá o přihlášení k televizoru.</string>
+    <string name="cc_pin_det">Nastavte PIN v Nastavení › Domov a telefon › Panel v prohlížeči.\nTen zadáte, když Claude požádá o přihlášení k televizoru.</string>
     <string name="cc_sem_tunel">Tato verze přišla bez tunelu</string>
     <string name="cc_sem_tunel_det">Sofaly byla sestavena bez Tailscale. Nainstalujte plnou verzi.</string>
     <string name="cc_desligado">Vypnuto</string>
-    <string name="cc_desligado_det">Zapněte to v Nastavení › Domácnost a vzdálený přístup › Vzdálený přístup › Claude přes internet.</string>
+    <string name="cc_desligado_det">Zapněte to v Nastavení › Domov a telefon › Claude přes internet.</string>
     <string name="cc_login">1. Přihlaste se k Tailscale</string>
     <string name="cc_login_det">Namiřte fotoaparát telefonu na kód vedle a přihlaste se (je to zdarma).%1$s\n\nTailscale vytvoří bezpečnou adresu na internetu jen pro tento televizor.</string>
     <string name="cc_ativar">2. Zapněte veřejnou adresu</string>
@@ -307,4 +307,10 @@
     <string name="erro_inesperado">neočekávaná chyba</string>
     <string name="bn_parcial">kopie uložena v televizoru; %1$s selhalo (%2$s)</string>
     <string name="tm_marcar_q">Nastavit časovač na %1$s?</string>
+    <string name="em_ha_endereco">adresa Home Assistant v síti neexistuje: zkontrolujte adresu</string>
+    <string name="em_ha_sem_rede">televizor nemá síť: zkontrolujte Wi-Fi</string>
+    <string name="em_ha_demorou">Home Assistant odpovídal příliš dlouho: zkontrolujte, že je zapnutý</string>
+    <string name="em_ha_nao_atendeu">Home Assistant neodpověděl: zkontrolujte, že je zapnutý a adresa správná</string>
+    <string name="em_ha_segura">nepodařilo se navázat zabezpečené spojení s Home Assistant: zkontrolujte adresu</string>
+    <string name="em_ha_chave">Home Assistant odmítl přístupový klíč: vytvořte tam nový a uložte znovu</string>
 </resources>

@@ -126,7 +126,7 @@ object PedidoIa {
                 val modo = Confirmacoes.comProtetor(ConfirmacoesTv.modo(app, Confirmacoes.Acao.MCP_ACOES), TvScreensaver.isOpen(), origem,
                     plano.acoes.any { it is ComandosIa.Acao.AbrirApp || it is ComandosIa.Acao.AbrirTela })
                 if (modo == Confirmacoes.Modo.BLOQUEAR) {
-                    falhar("bloqueado na TV (Configurações › Sistema › Avançado › Confirmações)")
+                    falhar("bloqueado na TV (Configurações › Sistema e avançado › Confirmações)")
                     try { PainelArmazem.registrar(app, origem, "confirmação: ações da IA", "bloqueado nas Confirmações") } catch (e: Exception) { android.util.Log.w("Painel", "registro no painel falhou: ${e::class.java.simpleName}") }
                     // Pela voz ninguém lê o ver_pedido: diz na TV que não fez.
                     if (naFrente(origem)) ui.post { CanalTv.avisar(app, app.getString(R.string.pi_bloqueado)) }

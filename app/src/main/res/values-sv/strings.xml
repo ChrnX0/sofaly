@@ -308,7 +308,7 @@
     <string name="dns_meus">Mina servrar</string>
     <string name="dns_adicionar">+  Lägg till server</string>
     <string name="dns_adicionar_det">Adressen till en skyddad server, till exempel dns.exempel.com</string>
-    <string name="dns_sem_permissao">Saknar behörighet att byta internetserver. Webbpanelen kan inte ge den än: slå på Sofalys avancerade åtkomst under Inställningar › System › Avancerat.</string>
+    <string name="dns_sem_permissao">Saknar behörighet att byta internetserver. Webbpanelen kan inte ge den än: slå på Sofalys avancerade åtkomst under Inställningar › System och avancerat.</string>
     <string name="dns_troque_antes">byt server innan du tar bort den här</string>
     <string name="dns_remover_q">Ta bort %1$s?</string>
     <string name="dns_remover">Ta bort</string>
@@ -510,7 +510,7 @@
     <string name="infantil_carregando">laddar kategorier…</string>
     <string name="infantil_coluna_itens">Vad som finns i den</string>
     <string name="infantil_so_categoria">markera hela kategorin i vänstra kolumnen</string>
-    <string name="infantil_vazio">inga kategorier: lägg till ett konto i Inställningar › Tv och filmer och ladda om kanalerna</string>
+    <string name="infantil_vazio">inga kategorier: lägg till ett konto i Inställningar › Titta och ladda om kanalerna</string>
     <string name="infantil_limite">en vuxenkategori kan inte vara en barnkategori</string>
     <string name="infantil_resumo_ligado">%1$d av %2$d kategorier markerade som barn · barnläge PÅ</string>
     <string name="infantil_resumo_desligado">%1$d av %2$d kategorier markerade som barn · barnläge av</string>
@@ -717,7 +717,7 @@
     <string name="legenda_nenhuma">Inga undertexter på tv:ns språk för den här videon</string>
     <string name="legenda_erro">Det gick inte att söka efter undertexter. Kontrollera internet och försök igen.</string>
     <string name="legenda_invalida">Den nedladdade filen är inte en undertext</string>
-    <string name="legenda_sem_conta">Lägg till din OpenSubtitles-nyckel i Inställningar › Tv och filmer › Filmer och serier</string>
+    <string name="legenda_sem_conta">Lägg till din OpenSubtitles-nyckel i Inställningar › Titta › Filmer och serier</string>
     <string name="legenda_escolher">Undertexter för \"%1$s\"</string>
     <string name="legenda_surdos">hörselskadade</string>
     <string name="legenda_bate">gjord för den här filen</string>
@@ -820,7 +820,7 @@
     <string name="st_titulo">USB-minne och lagring</string>
     <string name="st_explica">Välj hur tv:n använder ett USB-minne. Ont om utrymme? Det kan bli tv-lagring för tunga appar.</string>
     <string name="st_linha_det">Använd ett USB-minne som tv-lagring</string>
-    <string name="st_sem_shell">Kräver tv:ns avancerade åtkomst (Inställningar › System › Avancerat).</string>
+    <string name="st_sem_shell">Kräver tv:ns avancerade åtkomst (Inställningar › System och avancerat).</string>
     <string name="st_sem_pen">Inget USB-minne anslutet.</string>
     <string name="st_tv_livre">Tv-lagring: %1$s ledigt av %2$s</string>
     <string name="st_pen">USB-minne · %1$s · %2$s</string>
@@ -887,7 +887,7 @@
     <string name="aviso_simples_titulo">Enkel skärm är av</string>
     <string name="aviso_simples_texto">Tv:n är tillbaka till den fullständiga startskärmen.</string>
     <string name="aviso_sync_titulo">Inget konto anslutet</string>
-    <string name="aviso_sync_texto">Det finns inget %1$s-konto på den här tv:n. Anslut det i Inställningar › Tv och filmer.</string>
+    <string name="aviso_sync_texto">Det finns inget %1$s-konto på den här tv:n. Anslut det i Inställningar › Titta.</string>
     <string name="dns_nota_familia">familj, blockerar vuxensajter</string>
     <string name="dns_nota_malware">blockerar skadlig kod</string>
     <!-- Diagnóstico "Em uma frase" (InternetEmUmaFrase.PT_TEXTOS: mesmas chaves) -->

@@ -64,7 +64,7 @@
     <form id="formEntrar" class="cartao-entrar" autocomplete="off">
       <img class="logo-entrar" src="icone-192.png" alt="" width="64" height="64">
       <h1 class="nome-marca">Sofa<span class="ly">ly</span></h1>
-      <p class="aviso">Digite o PIN do painel. Ele é definido na TV, em Configurações › Casa e acesso remoto › Acesso remoto.</p>
+      <p class="aviso">Digite o PIN do painel. Ele é definido na TV, em Configurações › Casa e celular.</p>
       <p id="avisoEntrar" class="aviso-ok" hidden></p>
       <input id="campoPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="12"
              autocomplete="off" aria-label="PIN" placeholder="PIN" required>
@@ -740,7 +740,7 @@
         <h2>Perfis da TV</h2>
         <p class="aviso">A imagem da bolinha do perfil, no alto da tela da TV. Escolha qualquer foto: a TV recorta um quadrado
           do meio e guarda só nela. JPG, PNG ou WebP, até 8 MB. <span id="dicaPerfilGoogle" hidden>Para usar a foto da conta
-          Google, abra na TV: Configurações › TV e filmes › Buscar foto da conta.</span></p>
+          Google, abra na TV: Configurações › Tela inicial e visual › Buscar foto da conta.</span></p>
         <div id="listaPerfis" class="lista-perfis"></div>
         <p class="aviso">Uma pessoa sem conta Google ganha um perfil só nesta TV, com favoritos, histórico e foto próprios.</p>
         <form id="formPerfilLocal" class="barra-acoes" autocomplete="off">
@@ -839,7 +839,7 @@
       </div>
       <div class="cartao" id="cartaoCartoesHome">
         <h2>Cartões da tela inicial</h2>
-        <p class="aviso">Cada um liga e desliga em Tela inicial › Ligar e desligar (aqui no painel ou na TV, em Configurações › Tela inicial). Plano Pro.</p>
+        <p class="aviso">Cada um liga e desliga em Tela inicial › Ligar e desligar (aqui no painel ou na TV, em Configurações › Tela inicial e visual). Plano Pro.</p>
         <p id="cartoesSemPlano" class="aviso" hidden>Disponível no plano Pro.</p>
         <h3>Contagem regressiva</h3>
         <form id="formContagem" class="barra-acoes">
@@ -1073,12 +1073,12 @@
       </div>
       <div id="cartaoFotosDoProtetorDeTela" class="cartao">
         <h2>Fotos do protetor de tela</h2>
-        <p class="aviso">Com o Fundo do protetor em “Fotos e vídeos passando” (na TV: Configurações › Tela e energia), o protetor mostra estas fotos por trás do relógio.
+        <p class="aviso">Com o Fundo do protetor em “Fotos e vídeos passando” (na TV: Configurações › Dia, noite e avisos), o protetor mostra estas fotos por trás do relógio.
           Ficam só na TV, numa pasta do Sofaly. JPG, PNG ou WebP, até 15 MB cada.</p>
         <label class="botao-primario" for="arquivoFotos">Enviar fotos…</label>
         <input type="file" id="arquivoFotos" accept="image/jpeg,image/png,image/webp" multiple hidden>
         <p id="statusFotos" class="aviso" hidden></p>
-        <p class="aviso" data-modo-escurece hidden>Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Protetor de tela” em Configurações › Tela e energia.</p>
+        <p class="aviso" data-modo-escurece hidden>Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Protetor de tela” em Configurações › Dia, noite e avisos.</p>
       </div>
       <div id="gradeFotos" class="grade-fotos"></div>
       <div id="cartaoVideosDoProtetorDeTela" class="cartao">
@@ -1088,7 +1088,7 @@
         <label class="botao-primario" for="arquivoVideos">Enviar vídeos…</label>
         <input type="file" id="arquivoVideos" accept="video/mp4,video/webm,video/x-matroska,video/quicktime,.mp4,.m4v,.mov,.webm,.mkv" multiple hidden>
         <p id="statusVideos" class="aviso" hidden></p>
-        <p class="aviso" data-modo-escurece hidden>Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Protetor de tela” em Configurações › Tela e energia.</p>
+        <p class="aviso" data-modo-escurece hidden>Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Protetor de tela” em Configurações › Dia, noite e avisos.</p>
         <div id="listaVideos"></div>
       </div>
       <div id="cartaoPresenca" class="cartao">
@@ -1180,7 +1180,7 @@
       </div>
       <div class="cartao" id="cartaoCasa">
         <h2>Casa (Home Assistant)</h2>
-        <p class="aviso">A TV fala direto com o Home Assistant da casa (sem nuvem): luzes e cenas aqui e na TV (Configurações › Casa e acesso remoto) e pelo Claude. A chave de acesso fica cifrada na TV. Configurar pede o PIN.</p>
+        <p class="aviso">A TV fala direto com o Home Assistant da casa (sem nuvem): luzes e cenas aqui e na TV (Configurações › Casa e celular) e pelo Claude. A chave de acesso fica cifrada na TV. Configurar pede o PIN.</p>
         <div id="listaCasa" class="lista-registro"></div>
         <form id="formCasa" autocomplete="off">
           <input id="casaEndereco" type="text" maxlength="300" placeholder="Endereço (ex.: http://192.168.1.10:8123)" aria-label="Endereço do Home Assistant">
@@ -1700,7 +1700,7 @@
       </div>
       <div id="cartaoMudarTv" class="cartao">
         <h2>Levar para uma TV nova</h2>
-        <p class="aviso">Na TV nova, abra Configurações › Sistema › Trazer de outra TV (na primeira vez, o botão está na
+        <p class="aviso">Na TV nova, abra Configurações › Sistema e avançado › Trazer de outra TV (na primeira vez, o botão está na
           tela do QR). Leia o QR que aparece nela ou digite o endereço e o código. Vão as configurações, o PIN, os canais e
           a lista de apps, cifrados só para aquela TV; lá os apps voltam em fila, pela Play Store.</p>
         <input id="codigoMudarTv" type="text" maxlength="80" autocomplete="off" spellcheck="false"

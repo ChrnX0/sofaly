@@ -5,6 +5,8 @@ package br.paulo.tvlauncher.settings
  * Era 1,2 MB das 28 línguas dentro do arsc, que a TV de 32 bits mapeia no system_server; em assets/help/ o Android
  * só lê o arquivo da língua quando a Ajuda abre. Os títulos e resumos continuam em res/values(-xx)/strings_ajuda.xml.
  *
+ * Nome de menu dentro do texto se escreve `{@cfgg_g5}` (ver [referencias]), nunca copiado.
+ *
  * Os arquivos têm o MESMO formato de um strings.xml (`<string name="...">texto</string>`, com \n, \' e &lt;), para
  * quem traduz não mudar nada. Esta é a parte pura, testada na JVM: tira os textos de um arquivo e desfaz os escapes
  * do jeito que o aapt2 fazia (HelpTextTest compara com o que o aapt2 gerava antes da mudança).
@@ -30,6 +32,15 @@ object HelpText {
     /** O texto de [nome]: o da língua; se ela não tiver, o inglês (como o Android faz com um recurso sem tradução). */
     fun escolher(nome: String, lingua: Map<String, String>?, ingles: Map<String, String>): String =
         lingua?.get(nome) ?: ingles[nome] ?: ""
+
+    private val REFERENCIA = Regex("""\{@(\w+)\}""")
+
+    /**
+     * Troca cada `{@nome}` pelo texto do recurso [nome] na língua da tela. Caminho de menu escrito no manual usa isto:
+     * é o mesmo nome que o menu mostra, então renomear um grupo não deixa a Ajuda mandando a um lugar que não existe.
+     */
+    fun referencias(texto: String, nome: (String) -> String): String =
+        if ("{@" !in texto) texto else REFERENCIA.replace(texto) { nome(it.groupValues[1]) }
 
     /** Entidades XML (&lt; &gt; &amp; &quot; &apos; e &#...;), como o leitor de XML faria. */
     fun entidades(t: String): String {

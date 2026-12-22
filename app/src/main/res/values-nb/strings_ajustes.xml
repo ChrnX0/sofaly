@@ -50,7 +50,7 @@
     <string name="oc_oculto">skjult</string>
     <string name="oc_aparece">på startskjermen</string>
     <string name="oc_aviso_titulo">App skjult</string>
-    <string name="oc_aviso">For å vise den igjen: Innstillinger › Startskjerm › Skjulte apper</string>
+    <string name="oc_aviso">For å vise den igjen: Innstillinger › Startskjerm og utseende › Skjulte apper</string>
     <string name="extras_LER_FOCO">Les høyt det som har fokus, på alle skjermer i Sofaly</string>
     <!-- Ideia 44: sugestões -->
     <string name="sug_desligar_titulo">Slå av TV-en av seg selv?</string>
@@ -61,7 +61,7 @@
     <string name="sug_agora_nao">Ikke nå</string>
     <string name="sug_nunca">Ikke foreslå igjen</string>
     <string name="sug_feito_titulo">Ferdig</string>
-    <string name="sug_feito">For å endre det senere: Innstillinger › Skjerm og strøm</string>
+    <string name="sug_feito">For å endre det senere: Innstillinger › Dag, natt og varsler</string>
     <!-- Ideia 47: tamanho do texto -->
     <string name="tt_titulo">Tekststørrelse</string>
     <string name="tt_det">På alle skjermer i Sofaly. Filmer, serier og direkte-TV var allerede større og vokser med</string>

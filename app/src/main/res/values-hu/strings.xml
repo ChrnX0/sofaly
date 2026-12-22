@@ -308,7 +308,7 @@
     <string name="dns_meus">Saját szerverek</string>
     <string name="dns_adicionar">+  Szerver hozzáadása</string>
     <string name="dns_adicionar_det">Védett szerver címe, például dns.pelda.com</string>
-    <string name="dns_sem_permissao">Nincs engedély az internetszerver módosítására. A webes panel ezt még nem tudja megadni: kapcsold be a Sofaly haladó hozzáférését a Beállítások › Rendszer › Haladó menüben.</string>
+    <string name="dns_sem_permissao">Nincs engedély az internetszerver módosítására. A webes panel ezt még nem tudja megadni: kapcsold be a Sofaly haladó hozzáférését a Beállítások › Rendszer és speciális menüben.</string>
     <string name="dns_troque_antes">váltson szervert, mielőtt ezt eltávolítja</string>
     <string name="dns_remover_q">Eltávolítja: %1$s?</string>
     <string name="dns_remover">Eltávolítás</string>
@@ -510,7 +510,7 @@
     <string name="infantil_carregando">kategóriák betöltése…</string>
     <string name="infantil_coluna_itens">Mi van benne</string>
     <string name="infantil_so_categoria">a teljes kategória jelölése a bal oszlopban</string>
-    <string name="infantil_vazio">nincsenek kategóriák: adjon hozzá fiókot a Beállítások › TV és filmek menüben, és töltse be újra a csatornákat</string>
+    <string name="infantil_vazio">nincsenek kategóriák: adjon hozzá fiókot a Beállítások › Nézés menüben, és töltse be újra a csatornákat</string>
     <string name="infantil_limite">felnőtt kategória nem lehet gyerekkategória</string>
     <string name="infantil_resumo_ligado">%2$d kategóriából %1$d gyereknek jelölve · gyerekmód BE</string>
     <string name="infantil_resumo_desligado">%2$d kategóriából %1$d gyereknek jelölve · gyerekmód ki</string>
@@ -717,7 +717,7 @@
     <string name="legenda_nenhuma">Ehhez a videóhoz nincs felirat a TV nyelvén</string>
     <string name="legenda_erro">Nem sikerült feliratot keresni. Ellenőrizd az internetet, és próbáld újra.</string>
     <string name="legenda_invalida">A letöltött fájl nem felirat</string>
-    <string name="legenda_sem_conta">Adja meg az OpenSubtitles kulcsát a Beállítások › TV és filmek › Filmek és sorozatok menüben</string>
+    <string name="legenda_sem_conta">Adja meg az OpenSubtitles kulcsát a Beállítások › Nézés › Filmek és sorozatok menüben</string>
     <string name="legenda_escolher">Feliratok ehhez: \"%1$s\"</string>
     <string name="legenda_surdos">hallássérülteknek</string>
     <string name="legenda_bate">ehhez a fájlhoz készült</string>
@@ -820,7 +820,7 @@
     <string name="st_titulo">USB-meghajtó és tárhely</string>
     <string name="st_explica">Válassza ki, hogyan használja a TV az USB-meghajtót. Kevés a hely? TV-tárhely lehet a nagy alkalmazásoknak.</string>
     <string name="st_linha_det">USB-meghajtó használata TV-tárhelyként</string>
-    <string name="st_sem_shell">A TV speciális hozzáférése szükséges (Beállítások › Rendszer › Haladó).</string>
+    <string name="st_sem_shell">A TV speciális hozzáférése szükséges (Beállítások › Rendszer és speciális).</string>
     <string name="st_sem_pen">Nincs USB-meghajtó csatlakoztatva.</string>
     <string name="st_tv_livre">TV-tárhely: %1$s szabad ennyiből: %2$s</string>
     <string name="st_pen">USB-meghajtó · %1$s · %2$s</string>
@@ -887,7 +887,7 @@
     <string name="aviso_simples_titulo">Az Egyszerű képernyő ki van kapcsolva</string>
     <string name="aviso_simples_texto">A TV visszatért a teljes kezdőképernyőre.</string>
     <string name="aviso_sync_titulo">Nincs csatlakoztatott fiók</string>
-    <string name="aviso_sync_texto">Ezen a TV-n nincs %1$s-fiók. Csatlakoztassa a Beállítások › TV és filmek menüben.</string>
+    <string name="aviso_sync_texto">Ezen a TV-n nincs %1$s-fiók. Csatlakoztassa a Beállítások › Nézés menüben.</string>
     <string name="dns_nota_familia">családi, letiltja a felnőtt oldalakat</string>
     <string name="dns_nota_malware">letiltja a kártevőket</string>
     <!-- Diagnóstico "Em uma frase" (InternetEmUmaFrase.PT_TEXTOS: mesmas chaves) -->

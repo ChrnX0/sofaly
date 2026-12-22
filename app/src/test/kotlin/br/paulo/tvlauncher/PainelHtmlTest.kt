@@ -93,12 +93,13 @@ class PainelHtmlTest {
     }
 
     /**
-     * app.js roda antes de ui.js e sofy-page.js (todos "defer"). Abrindo o painel direto em #natv, a porta chamava
-     * funções que ainda não existiam ("desenharUso is not defined", 21/12/2026) e ficava sem a contagem de apps.
+     * Todos os scripts são "defer": o /api/estado podia responder antes de sofy-page.js e ui.js rodarem, e o 1º evento
+     * "aba" passava batido (aba Sofy presa em "Lendo…", porta Na TV sem contagem). A aba só abre depois de todos.
      */
-    @Test fun aPortaNaTvEsperaOsScriptsQueUsa() {
+    @Test fun aAbaSoAbreDepoisDeTodosOsScripts() {
         val js = listOf("src/main/assets/painel/app.js", "app/src/main/assets/painel/app.js").map(::File).first { it.isFile }.readText()
-        val corpo = js.substringAfter("function carregarEstadoNaTv()").substringBefore("desenharUso(")
-        assertTrue(corpo.contains("typeof estadoDaPorta !== 'function'") && corpo.contains("DOMContentLoaded"))
+        assertTrue(js.contains("const scriptsProntos = new Promise"))
+        val corpo = js.substringAfter("async function abrirPainel() {").substringBefore("mudarAba(")
+        assertTrue(corpo.contains("await scriptsProntos"))
     }
 }

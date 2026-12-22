@@ -32,7 +32,7 @@
     <string name="wp_icone_original">Оригінальна іконка</string>
     <string name="wp_icone_sugerido">Запропоновані</string>
     <string name="wp_icone_voltar">Як у пакеті іконок</string>
-    <string name="wp_icone_sem_pacote">Пакет іконок не встановлено. Отримайте його в Налаштування › Головний екран › Плагіни.</string>
+    <string name="wp_icone_sem_pacote">Пакет іконок не встановлено. Отримайте його в Налаштування › Головний екран і вигляд › Плагіни.</string>
     <string name="wp_d_aerial">Повільні аерознімки міст і природи</string>
     <string name="wp_d_overflight">Аерознімки Apple TV або будь-який список відео на ваш вибір</string>
     <string name="wp_d_daily">Нове фото дня, щодня</string>

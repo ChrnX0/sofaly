@@ -175,7 +175,7 @@
     <string name="bc_filme">Phim · %1$s</string>
     <string name="bc_serie">Phim bộ · %1$s</string>
     <string name="bc_nao_gravou">không lưu được · hãy thử lại</string>
-    <string name="bc_nenhum_canal">không có kênh: thêm tài khoản trong Cài đặt › TV và phim và dùng \"Kiểm tra và tải lại kênh\"</string>
+    <string name="bc_nenhum_canal">không có kênh: thêm tài khoản trong Cài đặt › Xem và dùng \"Kiểm tra và tải lại kênh\"</string>
     <string name="bc_limite">đã đạt giới hạn chặn</string>
     <string name="bc_parental_on">kiểm soát của phụ huynh BẬT</string>
     <string name="bc_parental_off">kiểm soát của phụ huynh tắt (việc chặn chỉ áp dụng sau khi bạn bật)</string>
@@ -188,7 +188,7 @@
     <string name="qr_gerar_outro">Mã mới</string>
     <string name="tentar_de_novo">Thử lại</string>
     <string name="qr_fechar">Đóng</string>
-    <string name="qr_painel_fora">Bảng điều khiển chưa chạy.\nHãy bật trong Cài đặt › Nhà và truy cập từ xa › Truy cập từ xa › Bảng điều khiển trình duyệt (cần PIN).</string>
+    <string name="qr_painel_fora">Bảng điều khiển chưa chạy.\nHãy bật trong Cài đặt › Nhà và điện thoại › Bảng điều khiển trình duyệt (cần PIN).</string>
     <string name="qr_pronto">Xong</string>
     <string name="qr_entrou">Điện thoại đã đăng nhập vào bảng điều khiển.</string>
     <string name="qr_venceu">Mã đã hết hạn (hiệu lực 2 phút).\nNhấn \"%1$s\" để hiện mã mới.</string>
@@ -196,11 +196,11 @@
     <string name="qr_destino">Điện thoại sẽ mở thẳng tới: “%1$s”.</string>
     <string name="cc_dica_conta">Trên điện thoại, chạm \"Đăng nhập bằng Google\" và dùng %1$s (tài khoản của TV này).</string>
     <string name="cc_pin">Trước tiên, một PIN</string>
-    <string name="cc_pin_det">Đặt PIN trong Cài đặt › Nhà và truy cập từ xa › Truy cập từ xa › Bảng điều khiển trình duyệt.\nĐó là mã bạn nhập khi Claude xin đăng nhập vào TV.</string>
+    <string name="cc_pin_det">Đặt PIN trong Cài đặt › Nhà và điện thoại › Bảng điều khiển trình duyệt.\nĐó là mã bạn nhập khi Claude xin đăng nhập vào TV.</string>
     <string name="cc_sem_tunel">Phiên bản này không có đường hầm</string>
     <string name="cc_sem_tunel_det">Sofaly được tạo không có Tailscale. Hãy cài phiên bản đầy đủ.</string>
     <string name="cc_desligado">Tắt</string>
-    <string name="cc_desligado_det">Bật trong Cài đặt › Nhà và truy cập từ xa › Truy cập từ xa › Claude qua internet.</string>
+    <string name="cc_desligado_det">Bật trong Cài đặt › Nhà và điện thoại › Claude qua internet.</string>
     <string name="cc_login">1. Đăng nhập Tailscale</string>
     <string name="cc_login_det">Hướng camera điện thoại vào mã bên cạnh và đăng nhập (miễn phí).%1$s\n\nTailscale tạo một địa chỉ an toàn trên internet chỉ dành cho TV này.</string>
     <string name="cc_ativar">2. Bật địa chỉ công khai</string>
@@ -300,4 +300,10 @@
     <string name="erro_inesperado">lỗi không mong muốn</string>
     <string name="bn_parcial">đã lưu bản sao trên TV; %1$s thất bại (%2$s)</string>
     <string name="tm_marcar_q">Đặt hẹn giờ %1$s?</string>
+    <string name="em_ha_endereco">địa chỉ Home Assistant không có trong mạng: hãy kiểm tra địa chỉ</string>
+    <string name="em_ha_sem_rede">TV không có mạng: hãy kiểm tra Wi-Fi</string>
+    <string name="em_ha_demorou">Home Assistant phản hồi quá lâu: hãy kiểm tra xem nó đã bật chưa</string>
+    <string name="em_ha_nao_atendeu">Home Assistant không phản hồi: hãy kiểm tra nó đã bật và địa chỉ đúng</string>
+    <string name="em_ha_segura">không mở được kết nối an toàn tới Home Assistant: hãy kiểm tra địa chỉ</string>
+    <string name="em_ha_chave">Home Assistant từ chối khóa truy cập: tạo khóa mới ở đó rồi lưu lại</string>
 </resources>

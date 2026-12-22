@@ -64,7 +64,7 @@
     <string name="cuidar_item_ajuda">Kun pyydät apua (pidä %1$s pohjassa 3 sekuntia), kuvan kanssa näytöstä</string>
     <string name="cuidar_item_lembrete">Kun muistutusta ei vahvisteta %1$d minuutin kuluessa</string>
     <string name="cuidar_item_nao_ligou">Kun TV:tä ei käynnistetä tavalliseen aikaan mennessä</string>
-    <string name="cuidar_pode_desligar">Voit kytkeä tämän pois milloin tahansa: Asetukset › Perhe › Huolenpito etäältä.</string>
+    <string name="cuidar_pode_desligar">Voit kytkeä tämän pois milloin tahansa: Asetukset › Koti ja puhelin › Huolenpito etäältä.</string>
     <string name="cuidar_nao_aceito">En hyväksy</string>
     <string name="cuidar_aceito">Hyväksyn</string>
     <string name="cuidar_so_controle">Hyväksy TV:n kaukosäätimellä.</string>
@@ -78,7 +78,7 @@
     <string name="cuidar_avisado">%1$s sai ilmoituksen</string>
     <string name="cuidar_pode_esperar">Voit odottaa.</string>
     <string name="cuidar_nao_avisado">Henkilölle %1$s ilmoittaminen epäonnistui</string>
-    <string name="cuidar_sem_aparelho">Mitään puhelinta ei ole asetettu vastaanottamaan. Tarkista Asetukset › Perhe › Huolenpito etäältä.</string>
+    <string name="cuidar_sem_aparelho">Mitään puhelinta ei ole asetettu vastaanottamaan. Tarkista Asetukset › Koti ja puhelin › Huolenpito etäältä.</string>
     <string name="cuidar_sem_internet">Tarkista internet ja yritä uudelleen.</string>
     <string name="cuidar_lembrete_sobre">Muistutus · %1$s</string>
     <string name="cuidar_lembrete_explica">Paina OK, kun se on tehty.</string>

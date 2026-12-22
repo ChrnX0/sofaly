@@ -143,7 +143,7 @@
     <string name="cl_pin_atual">PIN saat ini</string>
     <string name="cl_entrar_celular">Masuk dari ponsel</string>
     <string name="cl_entrar_celular_det">Menampilkan kode QR: ponsel memindainya dan membuka panel tanpa PIN</string>
-    <string name="cl_ligue_painel">aktifkan Panel browser dulu (Setelan › Akses jarak jauh)</string>
+    <string name="cl_ligue_painel">aktifkan Panel browser dulu (Setelan › Rumah dan ponsel)</string>
     <string name="cl_pin_painel">PIN panel</string>
     <string name="cl_ultimos">Akses terakhir</string>
     <string name="cl_nenhum_ainda">belum ada</string>
@@ -239,7 +239,7 @@
     <string name="cl_ci_venceu_ha">berakhir %1$d hari lalu</string>
     <string name="cl_ci_formato_data">d MMM yyyy</string>
     <string name="cl_vd_ja_dono">Sofaly sudah menjadi device owner</string>
-    <string name="cl_vd_sem_shell">shell bawaan tidak menjawab (pasangkan di Setelan › Sistem › Lanjutan › Shell Sofaly)</string>
+    <string name="cl_vd_sem_shell">shell bawaan tidak menjawab (pasangkan di Setelan › Sistem dan lanjutan › Shell Sofaly)</string>
     <string name="cl_vd_usuario">Android tidak mengizinkan menghapus pengguna %1$s</string>
     <string name="cl_vd_mudou">Pengguna TV berubah setelah konfirmasi (sekarang: %1$s). Tidak ada yang dihapus; mulai lagi.</string>
     <string name="cl_vd_google">Android tidak mengizinkan menjeda Google sebentar</string>

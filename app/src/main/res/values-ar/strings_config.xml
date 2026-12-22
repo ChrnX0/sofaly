@@ -143,7 +143,7 @@
     <string name="cl_pin_atual">PIN الحالي</string>
     <string name="cl_entrar_celular">سجّل الدخول من هاتفك</string>
     <string name="cl_entrar_celular_det">يعرض رمز QR: يمسحه هاتفك ويفتح اللوحة دون PIN</string>
-    <string name="cl_ligue_painel">فعّل لوحة المتصفح أولًا (الإعدادات › الوصول عن بُعد)</string>
+    <string name="cl_ligue_painel">فعّل لوحة المتصفح أولًا (الإعدادات › المنزل والهاتف)</string>
     <string name="cl_pin_painel">PIN اللوحة</string>
     <string name="cl_ultimos">الوصول الأخير</string>
     <string name="cl_nenhum_ainda">لا شيء بعد</string>
@@ -239,7 +239,7 @@
     <string name="cl_ci_venceu_ha">انتهى منذ %1$d يومًا</string>
     <string name="cl_ci_formato_data">d MMM yyyy</string>
     <string name="cl_vd_ja_dono">Sofaly هو مالك الجهاز بالفعل</string>
-    <string name="cl_vd_sem_shell">الصدفة المدمجة لم تستجب (أقرنها في الإعدادات › النظام › متقدم › صدفة Sofaly)</string>
+    <string name="cl_vd_sem_shell">الصدفة المدمجة لم تستجب (أقرنها في الإعدادات › النظام والمتقدم › صدفة Sofaly)</string>
     <string name="cl_vd_usuario">لم يسمح Android بإزالة المستخدم %1$s</string>
     <string name="cl_vd_mudou">تغيّر مستخدمو التلفزيون بعد التأكيد (الآن: %1$s). لم تتم إزالة أي شيء؛ ابدأ من جديد.</string>
     <string name="cl_vd_google">لم يسمح Android بإيقاف Google مؤقتًا للحظة</string>

@@ -56,10 +56,10 @@
  "Para casa de aluguel: o hóspede usa a TV, e o que é seu fica guardado e volta no fim da estadia.": "Vuokrakohteisiin: vieraat käyttävät TV:tä, ja sinun tavarasi pysyvät piilossa ja palaavat vierailun lopussa.",
  "Cuidar de longe": "Huolenpito etäältä",
  "Quem mora sozinho pede ajuda segurando uma tecla, e o celular de quem cuida recebe o aviso. Só liga com o sim de quem mora, dado na própria TV.": "Yksin asuva pyytää apua pitämällä näppäintä painettuna, ja huolehtijan puhelin saa hälytyksen. Kytkeytyy päälle vain asukkaan suostumuksella, joka annetaan TV:ssä itsessään.",
- "Família › Cuidar de longe.": "Perhe › Huolenpito etäältä.",
+ "Configurações › Família e visitas › Cuidar de longe.": "Asetukset › Perhe ja vieraat › Huolenpito etäältä.",
  "Fale com a TV pelo Claude": "Puhu TV:llesi Clauden kautta",
  "Converse com a sua TV pelo Claude: ela responde o que está passando, abre apps e ajusta coisas. Um QR na tela, sem chave e sem senha.": "Juttele TV:si kanssa Clauden kautta: se kertoo, mitä on menossa, avaa sovelluksia ja säätää asioita. QR-koodi näytöllä, ei avainta eikä salasanaa.",
- "Acesso remoto › Claude pela internet.": "Etäkäyttö › Claude internetin kautta.",
+ "Configurações › Casa e celular › Claude pela internet.": "Asetukset › Koti ja puhelin › Claude internetin kautta.",
  "Teclado do celular": "Puhelimen näppäimistö",
  "Um campo de texto abriu na TV? O teclado aparece no seu celular.": "Tekstikenttä auki TV:ssä? Näppäimistö ilmestyy puhelimeesi.",
  "Liga sozinho com o painel.": "Kytkeytyy päälle itsestään paneelin kanssa.",
@@ -112,6 +112,8 @@
  "Transmitir para outra TV": "Lähetä toiseen televisioon",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "Suora kanava tai soiva radio siirtyy toiseen kodin televisioon puhelimesta tai paneelista. Paneelista voi lähettää myös kuvia ja videoita.",
  "No controle do app do celular ou no painel.": "Puhelinsovelluksen kaukosäätimessä tai paneelissa.",
- "TV e filmes › Segundo idioma.": "TV ja elokuvat › Toinen kieli.",
- "Sistema › Avançado › Limpeza de apps de fábrica.": "Järjestelmä › Lisäasetukset › Esiasennettujen sovellusten siivous."
+ "Configurações › Assistir › Segundo idioma.": "Asetukset › Katselu › Toinen kieli.",
+ "Configurações › Sistema e avançado › Limpeza de apps de fábrica.": "Asetukset › Järjestelmä ja lisäasetukset › Esiasennettujen sovellusten siivous.",
+ "Configurações › Dia, noite e avisos › Mais opções.": "Asetukset › Päivä, yö ja ilmoitukset › Lisää valintoja.",
+ "Configurações › Família e visitas.": "Asetukset › Perhe ja vieraat."
 }

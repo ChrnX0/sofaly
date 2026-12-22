@@ -64,7 +64,7 @@
     <string name="cuidar_item_ajuda">Ha segítséget kér (a(z) %1$s 3 másodperces nyomva tartásával), a képernyőről készült fotóval</string>
     <string name="cuidar_item_lembrete">Ha egy emlékeztetőt nem erősítenek meg %1$d percen belül</string>
     <string name="cuidar_item_nao_ligou">Ha a TV-t nem kapcsolják be a szokásos időpontig</string>
-    <string name="cuidar_pode_desligar">Ezt bármikor kikapcsolhatja: Beállítások › Család › Gondoskodás távolról.</string>
+    <string name="cuidar_pode_desligar">Ezt bármikor kikapcsolhatja: Beállítások › Otthon és telefon › Gondoskodás távolról.</string>
     <string name="cuidar_nao_aceito">Nem egyezem bele</string>
     <string name="cuidar_aceito">Beleegyezem</string>
     <string name="cuidar_so_controle">Egyezzen bele a TV távirányítójával.</string>
@@ -78,7 +78,7 @@
     <string name="cuidar_avisado">%1$s értesítve</string>
     <string name="cuidar_pode_esperar">Várhat.</string>
     <string name="cuidar_nao_avisado">Nem sikerült értesíteni: %1$s</string>
-    <string name="cuidar_sem_aparelho">Egy telefon sincs beállítva fogadásra. Ellenőrizze: Beállítások › Család › Gondoskodás távolról.</string>
+    <string name="cuidar_sem_aparelho">Egy telefon sincs beállítva fogadásra. Ellenőrizze: Beállítások › Otthon és telefon › Gondoskodás távolról.</string>
     <string name="cuidar_sem_internet">Ellenőrizze az internetet, és próbálja újra.</string>
     <string name="cuidar_lembrete_sobre">Emlékeztető · %1$s</string>
     <string name="cuidar_lembrete_explica">Nyomja meg az OK-t, ha kész.</string>

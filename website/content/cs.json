@@ -308,12 +308,12 @@
     "now-playing": [
       "Právě hraje",
       "Ostrov nahoře s obalem a názvem toho, co hraje. OK pozastaví nebo obnoví přehrávání, podržení OK otevře aplikaci.",
-      "Zapněte v Domovská obrazovka › Další možnosti."
+      "Zapněte v Nastavení › Domovská obrazovka a vzhled › Další možnosti."
     ],
     "themes": [
       "Motivy a pozadí",
       "Tmavý, s obrázkem toho, co je ve fokusu. Galerie, každý den s obrazem z The Met. Skutečná obloha, se satelitem a mapou. Nebo vlastní pozadí, fotka či video. Fungují i pozadí z pluginů, například letecké záběry z Overflight.",
-      "Nastavení › Domovská obrazovka."
+      "Nastavení › Domovská obrazovka a vzhled."
     ],
     "icons": [
       "Ikony podle vašeho gusta",
@@ -323,17 +323,17 @@
     "card-moon": [
       "Fáze Měsíce",
       "Dnešní Měsíc a jak velká část je osvětlená, spočítané přímo na TV, bez internetu.",
-      "V předpovědi, na spořiči obrazovky a v noci na ikoně počasí. Nastavení › Domovská obrazovka."
+      "V předpovědi, na spořiči obrazovky a v noci na ikoně počasí. Nastavení › Domovská obrazovka a vzhled."
     ],
     "card-countdown": [
       "Odpočet",
       "Kolik dní zbývá do zvoleného data nebo do dalšího svátku.",
-      "V ostrově nahoře na obrazovce. Nastavení › Domovská obrazovka."
+      "V ostrově nahoře na obrazovce. Nastavení › Domovská obrazovka a vzhled."
     ],
     "card-reminder": [
       "Domácí připomínka",
       "Poznámka, která se vrací ve vybrané dny v týdnu: den svozu tříděného odpadu, léky, kroužek.",
-      "V ostrově nahoře na obrazovce. Nastavení › Domovská obrazovka."
+      "V ostrově nahoře na obrazovce. Nastavení › Domovská obrazovka a vzhled."
     ],
     "card-status": [
       "Stav vaší služby",
@@ -343,7 +343,7 @@
     "card-rates": [
       "Dnešní kurzy",
       "Měny, bitcoin a ether v dnešní hodnotě, z otevřených oficiálních zdrojů.",
-      "Vedle počasí v horní liště. Nastavení › Domovská obrazovka."
+      "Vedle počasí v horní liště. Nastavení › Domovská obrazovka a vzhled."
     ],
     "card-match": [
       "Další zápas vašeho týmu",
@@ -353,7 +353,7 @@
     "plugin-cards": [
       "Karty z jiných aplikací",
       "Kromě vlastních karet Sofaly přidávají své karty na domovskou obrazovku i partnerské aplikace: doručovanou objednávku, autobus, oznámení od správy domu.",
-      "Zobrazují se na domovské obrazovce; spravujete je v Nastavení › Domovská obrazovka › Pluginy."
+      "Zobrazují se na domovské obrazovce; spravujete je v Nastavení › Domovská obrazovka a vzhled › Pluginy."
     ],
     "network-library": [
       "Ze sítě",
@@ -378,7 +378,7 @@
     "audio-subtitles": [
       "Preferovaný zvuk a titulky",
       "Originál s titulky nebo dabing, zvoleno jednou a zapamatováno pro každý titul. Titulky z internetu, když je soubor nemá.",
-      "TV a filmy › Preferovaný zvuk."
+      "Nastavení › Sledování › Preferovaný zvuk."
     ],
     "easy-viewing": [
       "Lépe vidět i slyšet",
@@ -388,7 +388,7 @@
     "auto-subtitles": [
       "Automatické titulky",
       "Když zvuk filmu není ve vašem jazyce, TV si titulky najde na internetu sama.",
-      "Automaticky: nemusíte je vybírat. Nastavení › TV a filmy."
+      "Automaticky: nemusíte je vybírat. Nastavení › Sledování."
     ],
     "movie-pages": [
       "Plnohodnotné stránky filmů",
@@ -398,7 +398,7 @@
     "lists": [
       "Vaše seznamy z Traktu a Simkl",
       "Co chcete vidět a co jste už viděli, synchronizované s vaším účtem a dalšími zařízeními.",
-      "Přihlaste se QR kódem v TV a filmy › Filmové a seriálové služby."
+      "Přihlaste se QR kódem v Nastavení › Sledování › Filmové a seriálové služby."
     ],
     "search": [
       "Jedno hledání pro všechno",
@@ -493,7 +493,7 @@
     "idle-off": [
       "Vypne se, když se nikdo nedívá",
       "Po zvolené době bez stisku tlačítka se TV velkým písmem zeptá, jestli se ještě díváte, a pak usne.",
-      "Obrazovka a napájení › Vypnout při nečinnosti."
+      "Nastavení › Den, noc a upozornění › Vypnout při nečinnosti."
     ],
     "recipes": [
       "Hotové scény",
@@ -503,7 +503,7 @@
     "automations": [
       "Automatizace",
       "V daný čas, po stisku tlačítka nebo když se něco stane (film se pozastavil, všichni odešli, blíží se déšť): TV otevře aplikaci, spustí scénu nebo se vypne.",
-      "Domácnost a automatizace › Automatizace."
+      "Nastavení › Domov a telefon › Automatizace."
     ],
     "home-assistant": [
       "Home Assistant na TV",
@@ -518,7 +518,7 @@
     "presence": [
       "Usne, když všichni odejdou",
       "S routerem UniFi TV pozná, že telefony členů domácnosti odešly, a usne.",
-      "Obrazovka a napájení › Další možnosti."
+      "Nastavení › Den, noc a upozornění › Další možnosti."
     ],
     "voice": [
       "Hlasové zkratky",
@@ -543,12 +543,12 @@
     "rain-alert": [
       "Upozornění na déšť",
       "Upozornění nad vaší aplikací, když má začít pršet. Čas sundat prádlo.",
-      "Domovská obrazovka › Počasí."
+      "Nastavení › Den, noc a upozornění › Počasí."
     ],
     "screensaver": [
       "Spořič obrazovky, který stojí za to",
       "Když televize stojí bez použití, domovská obrazovka zmizí a zůstane tapeta s ostrůvkem: čas, počasí a to, co je teď důležité. Pak pomalu tmavne, dokud televize neusne. Jakékoli tlačítko ji vrátí.",
-      "Obrazovka a napájení › Spořič obrazovky."
+      "Nastavení › Den, noc a upozornění › Spořič obrazovky."
     ],
     "photos": [
       "Vaše fotky na spořiči obrazovky",
@@ -568,12 +568,12 @@
     "night-filter": [
       "Noční filtr",
       "V noci je obrazovka teplejší a šetrnější k očím.",
-      "Obrazovka a napájení › Další možnosti."
+      "Nastavení › Den, noc a upozornění › Další možnosti."
     ],
     "recap": [
       "Týdenní shrnutí",
       "V neděli večer karta s časem u obrazovky podle aplikací, spotřebou internetu a výpadky sítě.",
-      "Obrazovka a napájení › Další možnosti."
+      "Nastavení › Den, noc a upozornění › Další možnosti."
     ],
     "profiles": [
       "Profil pro každého",
@@ -588,12 +588,12 @@
     "bedtime": [
       "Večerka",
       "V hodinách, které zvolíte, se otevírají jen povolené aplikace a hlasitost má strop.",
-      "Rodina › Další možnosti."
+      "Nastavení › Rodina a návštěvy › Další možnosti."
     ],
     "screen-time": [
       "Denní čas u obrazovky",
       "Denní limit pro TV pro toho, koho vyberete.",
-      "Rodina › Další možnosti."
+      "Nastavení › Rodina a návštěvy › Další možnosti."
     ],
     "guest": [
       "Režim hosta",
@@ -603,7 +603,7 @@
     "guest-wifi": [
       "Wi-Fi pro hosty",
       "Heslo zadáte jednou; hosté naskenují QR kód na TV a jsou připojení.",
-      "Rodina › Wi-Fi pro hosty."
+      "Nastavení › Rodina a návštěvy › Wi-Fi pro hosty."
     ],
     "family-board": [
       "Rodinná nástěnka",
@@ -623,7 +623,7 @@
     "web-panel": [
       "Panel v telefonu a počítači",
       "Ovladač, psaní s diakritikou, živý náhled obrazovky TV, fotky spořiče, nástěnka a zálohy z prohlížeče jakéhokoli zařízení doma.",
-      "Vzdálený přístup › Přihlásit se z telefonu (QR)."
+      "Nastavení › Domov a telefon › Přihlásit se z telefonu (QR)."
     ],
     "ask-tv": [
       "Zeptejte se TV",
@@ -638,7 +638,7 @@
     "network-drive": [
       "TV jako síťový disk",
       "Kopírujte soubory do TV přetažením: ve Windows se objeví v Tento počítač jako telefon; na Macu, Linuxu a telefonech přes zabezpečené připojení.",
-      "Vzdálený přístup › Zobrazit televizor jako síťový disk."
+      "Nastavení › Domov a telefon › Zobrazit televizor jako síťový disk."
     ],
     "windows": [
       "Zkratka ve Windows",
@@ -663,12 +663,12 @@
     "backup": [
       "Zamčená záloha, každou noc",
       "Když TV nic nedělá, vytvoří úplnou zálohu zamčenou vaším heslem. Uchovává se posledních 7 a každou noc TV ověří, že by šla obnovit.",
-      "Systém › Automatická záloha."
+      "Nastavení › Systém a pokročilé › Automatická záloha."
     ],
     "cloud-backup": [
       "Kopie v cloudu",
       "Kopie jdou také na váš Google Drive, OneDrive, Dropbox, Box, NAS nebo USB disk. Zamčené: nepřečte je ani cloud.",
-      "Systém › Automatická záloha."
+      "Nastavení › Systém a pokročilé › Automatická záloha."
     ],
     "maintenance": [
       "Noční údržba",
@@ -683,7 +683,7 @@
     "scoreboard": [
       "Jak se této TV daří",
       "TV měří vlastní čísla (čas otevření, pády, budíky včas) a ukazuje je na jedné obrazovce. Nic neopouští váš domov.",
-      "Pokročilé › Extras › Nástroje › Jak se tomuto televizoru daří."
+      "Nastavení › Systém a pokročilé › Extras › Nástroje › Jak se tomuto televizoru daří."
     ],
     "safe-mode": [
       "Nouzový režim",
@@ -693,12 +693,12 @@
     "whats-new": [
       "Co je nového",
       "Každá verze vysvětlí, co se změnilo, a přinese krátký kontrolní seznam k vyzkoušení ovladačem.",
-      "Systém › Co se změnilo."
+      "Nastavení › Systém a pokročilé › Co se změnilo."
     ],
     "report": [
       "Nahlásit problém",
       "Popište, co se stalo, ovladačem nebo z telefonu; TV shromáždí potřebné, nic osobního.",
-      "Systém › Extras › Nástroje › Nahlásit problém."
+      "Nastavení › Systém a pokročilé › Extras › Nástroje › Nahlásit problém."
     ],
     "languages": [
       "27 jazyků",
@@ -708,22 +708,22 @@
     "text-size": [
       "Velikost textu",
       "Normální, Velké nebo Větší na každé obrazovce, otestováno tak, aby se text nikdy neořízl ani nepřekrýval.",
-      "Domovská obrazovka › Velikost textu."
+      "Nastavení › Domovská obrazovka a vzhled › Velikost textu."
     ],
     "simple-mode": [
       "Snadná obrazovka",
       "Velké karty, méně věcí na obrazovce a název aplikace vyslovený nahlas. Pro lidi, kterým ovladač dělá potíže.",
-      "Nastavení › Domovská obrazovka › Snadná obrazovka."
+      "Nastavení › Domovská obrazovka a vzhled › Snadná obrazovka."
     ],
     "read-aloud": [
       "Čtení nahlas",
       "TV řekne, co je ve fokusu, a zvuky navigace vám dají vědět, kde jste.",
-      "Domovská obrazovka › Další možnosti."
+      "Nastavení › Domovská obrazovka a vzhled › Další možnosti."
     ],
     "contrast": [
       "Vysoký kontrast",
       "Text s kontrastním poměrem 7:1 a každá obrazovka čitelná čtečkou obrazovky Androidu.",
-      "Nastavení › Domovská obrazovka › Čtení › Vysoký kontrast."
+      "Nastavení › Domovská obrazovka a vzhled › Čtení › Vysoký kontrast."
     ],
     "no-ads": [
       "Vůbec žádné reklamy",
@@ -738,17 +738,17 @@
     "pin": [
       "PIN tam, kde na tom záleží",
       "Vše, co mění TV, vyžaduje PIN, a akce, které něco mažou, se ptají znovu. Příliš mnoho špatných pokusů? Čekání se pokaždé prodlouží.",
-      "Vzdálený přístup › PIN."
+      "Nastavení › Domov a telefon › PIN."
     ],
     "private-dns": [
       "Soukromé DNS",
       "Zvolte bezpečné DNS; pokud neodpovídá, TV se sama vrátí k předchozímu.",
-      "Pokročilé › Síť."
+      "Nastavení › Systém a pokročilé."
     ],
     "usage": [
       "Internet podle aplikací",
       "Kolik internetu která aplikace spotřebovala a s kým komunikovala, uchováno na TV 7 dní.",
-      "Pokročilé › Extras › Nástroje."
+      "Nastavení › Systém a pokročilé › Extras › Nástroje."
     ],
     "google-inside": [
       "Google funguje dál",
@@ -758,7 +758,7 @@
     "motion": [
       "Animace na míru vaší TV",
       "Výkonné TV animují vše; jednodušší animují jen to, co jste vybrali, a samy zpomalí, když ubývají snímky.",
-      "Nastavení › Obrazovka a napájení."
+      "Nastavení › Den, noc a upozornění."
     ],
     "frame-rate": [
       "Filmy bez trhání",
@@ -768,7 +768,7 @@
     "wifi-check": [
       "Test rychlosti internetu",
       "Změří váš internet jedním klepnutím, srozumitelnými slovy. Signál Wi-Fi a dobu odezvy najdete v Diagnostice.",
-      "Nastavení › Systém › Pokročilé › Síť."
+      "Nastavení › Systém a pokročilé."
     ]
   },
   "plans_page": {

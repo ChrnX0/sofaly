@@ -56,7 +56,7 @@
  "Para casa de aluguel: o hóspede usa a TV, e o que é seu fica guardado e volta no fim da estadia.": "किराये के घर के लिए: मेहमान टीवी इस्तेमाल करता है, और आपकी चीज़ें सँभाली रहती हैं और ठहराव के अंत में लौट आती हैं।",
  "Cuidar de longe": "दूर से देखभाल",
  "Quem mora sozinho pede ajuda segurando uma tecla, e o celular de quem cuida recebe o aviso. Só liga com o sim de quem mora, dado na própria TV.": "अकेले रहने वाला व्यक्ति एक बटन दबाए रखकर मदद माँगता है, और देखभाल करने वाले के फ़ोन पर सूचना जाती है। यह सिर्फ़ वहाँ रहने वाले की टीवी पर दी गई हाँ से चालू होता है।",
- "Família › Cuidar de longe.": "परिवार › दूर से देखभाल।",
+ "Configurações › Família e visitas › Cuidar de longe.": "सेटिंग्स › परिवार और मेहमान › दूर से देखभाल।",
  "Fale com a TV pelo Claude": "Claude से टीवी से बात करें",
  "Converse com a sua TV pelo Claude: ela responde o que está passando, abre apps e ajusta coisas. Um QR na tela, sem chave e sem senha.": "Claude के ज़रिए अपने टीवी से बात करें: वह बताता है क्या चल रहा है, ऐप्स खोलता है और चीज़ें ठीक करता है। स्क्रीन पर एक QR, न कोई की, न पासवर्ड।",
  "Teclado do celular": "फ़ोन का कीबोर्ड",
@@ -111,7 +111,9 @@
  "Transmitir para outra TV": "दूसरे टीवी पर भेजें",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "लाइव चैनल या चल रहा रेडियो घर के दूसरे टीवी पर चला जाता है, फ़ोन से या पैनल से। पैनल से फ़ोटो और वीडियो भी जाते हैं।",
  "No controle do app do celular ou no painel.": "फ़ोन ऐप के रिमोट में या पैनल में।",
- "TV e filmes › Segundo idioma.": "TV और फ़िल्में › दूसरी भाषा।",
- "Acesso remoto › Claude pela internet.": "रिमोट एक्सेस › इंटरनेट पर Claude।",
- "Sistema › Avançado › Limpeza de apps de fábrica.": "सिस्टम › उन्नत › पहले से इंस्टॉल ऐप की सफ़ाई।"
+ "Configurações › Assistir › Segundo idioma.": "सेटिंग्स › देखना › दूसरी भाषा।",
+ "Configurações › Casa e celular › Claude pela internet.": "सेटिंग्स › घर और फ़ोन › इंटरनेट पर Claude।",
+ "Configurações › Sistema e avançado › Limpeza de apps de fábrica.": "सेटिंग्स › सिस्टम और उन्नत › पहले से इंस्टॉल ऐप की सफ़ाई।",
+ "Configurações › Dia, noite e avisos › Mais opções.": "सेटिंग्स › दिन, रात और सूचनाएँ › और विकल्प।",
+ "Configurações › Família e visitas.": "सेटिंग्स › परिवार और मेहमान।"
 }

@@ -56,10 +56,10 @@
  "Para casa de aluguel: o hóspede usa a TV, e o que é seu fica guardado e volta no fim da estadia.": "Για ενοικιαζόμενα: οι επισκέπτες χρησιμοποιούν την τηλεόραση, και τα δικά σας μένουν φυλαγμένα και επιστρέφουν στο τέλος της διαμονής.",
  "Cuidar de longe": "Φροντίδα από μακριά",
  "Quem mora sozinho pede ajuda segurando uma tecla, e o celular de quem cuida recebe o aviso. Só liga com o sim de quem mora, dado na própria TV.": "Όποιος ζει μόνος ζητά βοήθεια κρατώντας ένα πλήκτρο, και το κινητό του φροντιστή λαμβάνει την ειδοποίηση. Ενεργοποιείται μόνο με το «ναι» του ενοίκου, στην ίδια την τηλεόραση.",
- "Família › Cuidar de longe.": "Οικογένεια › Φροντίδα από μακριά.",
+ "Configurações › Família e visitas › Cuidar de longe.": "Ρυθμίσεις › Οικογένεια και επισκέπτες › Φροντίδα από μακριά.",
  "Fale com a TV pelo Claude": "Μιλήστε στην τηλεόρασή σας μέσω Claude",
  "Converse com a sua TV pelo Claude: ela responde o que está passando, abre apps e ajusta coisas. Um QR na tela, sem chave e sem senha.": "Συζητήστε με την τηλεόρασή σας μέσω Claude: σας λέει τι παίζει, ανοίγει εφαρμογές και ρυθμίζει πράγματα. Ένας κωδικός QR στην οθόνη, χωρίς κλειδί και χωρίς κωδικό πρόσβασης.",
- "Acesso remoto › Claude pela internet.": "Απομακρυσμένη πρόσβαση › Claude μέσω internet.",
+ "Configurações › Casa e celular › Claude pela internet.": "Ρυθμίσεις › Σπίτι και κινητό › Claude μέσω internet.",
  "Teclado do celular": "Πληκτρολόγιο κινητού",
  "Um campo de texto abriu na TV? O teclado aparece no seu celular.": "Άνοιξε ένα πεδίο κειμένου στην τηλεόραση; Το πληκτρολόγιο εμφανίζεται στο κινητό σας.",
  "Liga sozinho com o painel.": "Ενεργοποιείται μόνο του με τον πίνακα.",
@@ -112,6 +112,8 @@
  "Transmitir para outra TV": "Αποστολή σε άλλη τηλεόραση",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "Το ζωντανό κανάλι ή το ραδιόφωνο που παίζει περνά σε άλλη τηλεόραση του σπιτιού, από το κινητό ή τον πίνακα. Από τον πίνακα πηγαίνουν και φωτογραφίες και βίντεο.",
  "No controle do app do celular ou no painel.": "Στο τηλεχειριστήριο της εφαρμογής του κινητού ή στον πίνακα.",
- "TV e filmes › Segundo idioma.": "TV και ταινίες › Δεύτερη γλώσσα.",
- "Sistema › Avançado › Limpeza de apps de fábrica.": "Σύστημα › Για προχωρημένους › Καθαρισμός προεγκατεστημένων εφαρμογών."
+ "Configurações › Assistir › Segundo idioma.": "Ρυθμίσεις › Παρακολούθηση › Δεύτερη γλώσσα.",
+ "Configurações › Sistema e avançado › Limpeza de apps de fábrica.": "Ρυθμίσεις › Σύστημα και προχωρημένα › Καθαρισμός προεγκατεστημένων εφαρμογών.",
+ "Configurações › Dia, noite e avisos › Mais opções.": "Ρυθμίσεις › Μέρα, νύχτα και ειδοποιήσεις › Περισσότερες επιλογές.",
+ "Configurações › Família e visitas.": "Ρυθμίσεις › Οικογένεια και επισκέπτες."
 }

@@ -64,7 +64,7 @@
     <string name="cuidar_item_ajuda">Когда вы просите о помощи (удерживайте %1$s 3 секунды), со снимком экрана</string>
     <string name="cuidar_item_lembrete">Когда напоминание не подтверждено за %1$d минут</string>
     <string name="cuidar_item_nao_ligou">Когда телевизор не включили к обычному времени</string>
-    <string name="cuidar_pode_desligar">Выключить можно в любой момент: Настройки › Семья › Забота на расстоянии.</string>
+    <string name="cuidar_pode_desligar">Выключить можно в любой момент: Настройки › Дом и телефон › Забота на расстоянии.</string>
     <string name="cuidar_nao_aceito">Не согласен</string>
     <string name="cuidar_aceito">Согласен</string>
     <string name="cuidar_so_controle">Подтвердите пультом телевизора.</string>
@@ -78,7 +78,7 @@
     <string name="cuidar_avisado">Уведомление отправлено: %1$s</string>
     <string name="cuidar_pode_esperar">Можно подождать.</string>
     <string name="cuidar_nao_avisado">Не удалось уведомить: %1$s</string>
-    <string name="cuidar_sem_aparelho">Ни один телефон не настроен на получение. Проверьте Настройки › Семья › Забота на расстоянии.</string>
+    <string name="cuidar_sem_aparelho">Ни один телефон не настроен на получение. Проверьте Настройки › Дом и телефон › Забота на расстоянии.</string>
     <string name="cuidar_sem_internet">Проверьте интернет и попробуйте снова.</string>
     <string name="cuidar_lembrete_sobre">Напоминание · %1$s</string>
     <string name="cuidar_lembrete_explica">Нажмите OK, когда будет сделано.</string>

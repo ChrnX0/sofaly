@@ -175,7 +175,7 @@
     <string name="bc_filme">Film · %1$s</string>
     <string name="bc_serie">Sorozat · %1$s</string>
     <string name="bc_nao_gravou">nincs mentve · próbálja újra</string>
-    <string name="bc_nenhum_canal">nincsenek csatornák: adjon hozzá fiókot a Beállítások › TV és filmek menüben, és használja a \"Tesztelés és a csatornák újratöltése\" lehetőséget</string>
+    <string name="bc_nenhum_canal">nincsenek csatornák: adjon hozzá fiókot a Beállítások › Nézés menüben, és használja a \"Tesztelés és a csatornák újratöltése\" lehetőséget</string>
     <string name="bc_limite">elérte a letiltások korlátját</string>
     <string name="bc_parental_on">szülői felügyelet BEKAPCSOLVA</string>
     <string name="bc_parental_off">szülői felügyelet kikapcsolva (a letiltás csak a bekapcsolása után érvényes)</string>
@@ -188,7 +188,7 @@
     <string name="qr_gerar_outro">Új kód</string>
     <string name="tentar_de_novo">Próbálja újra</string>
     <string name="qr_fechar">Bezárás</string>
-    <string name="qr_painel_fora">A panel nem fut.\nKapcsolja be a Beállítások › Otthon és távoli hozzáférés › Távoli hozzáférés › Böngészőpanel menüben (PIN kell hozzá).</string>
+    <string name="qr_painel_fora">A panel nem fut.\nKapcsolja be a Beállítások › Otthon és telefon › Böngészőpanel menüben (PIN kell hozzá).</string>
     <string name="qr_pronto">Kész</string>
     <string name="qr_entrou">A telefon csatlakozott a panelhez.</string>
     <string name="qr_venceu">A kód lejárt (2 percig érvényes).\nNyomja meg a \"%1$s\" gombot egy új megjelenítéséhez.</string>
@@ -196,11 +196,11 @@
     <string name="qr_destino">A telefon közvetlenül ide nyílik: „%1$s”.</string>
     <string name="cc_dica_conta">A telefonon koppintson a \"Bejelentkezés Google-lal\" gombra, és használja ezt: %1$s (ennek a TV-nek a fiókja).</string>
     <string name="cc_pin">Először egy PIN</string>
-    <string name="cc_pin_det">Állítsa be a PIN-t a Beállítások › Otthon és távoli hozzáférés › Távoli hozzáférés › Böngészőpanel menüben.\nEzt írja be, amikor a Claude csatlakozást kér a TV-hez.</string>
+    <string name="cc_pin_det">Állítsa be a PIN-t a Beállítások › Otthon és telefon › Böngészőpanel menüben.\nEzt írja be, amikor a Claude csatlakozást kér a TV-hez.</string>
     <string name="cc_sem_tunel">Ez a verzió az alagút nélkül érkezett</string>
     <string name="cc_sem_tunel_det">A Sofaly Tailscale nélkül készült. Telepítse a teljes verziót.</string>
     <string name="cc_desligado">Ki</string>
-    <string name="cc_desligado_det">Kapcsolja be a Beállítások › Otthon és távoli hozzáférés › Távoli hozzáférés › Claude az interneten menüben.</string>
+    <string name="cc_desligado_det">Kapcsolja be a Beállítások › Otthon és telefon › Claude az interneten menüben.</string>
     <string name="cc_login">1. Bejelentkezés a Tailscale-be</string>
     <string name="cc_login_det">Irányítsa a telefon kameráját a mellette lévő kódra, és jelentkezzen be (ingyenes).%1$s\n\nA Tailscale biztonságos internetes címet hoz létre csak ennek a TV-nek.</string>
     <string name="cc_ativar">2. A nyilvános cím bekapcsolása</string>
@@ -300,4 +300,10 @@
     <string name="erro_inesperado">váratlan hiba</string>
     <string name="bn_parcial">másolat elmentve a TV-re; %1$s sikertelen (%2$s)</string>
     <string name="tm_marcar_q">Beállítja az időzítőt %1$s időtartamra?</string>
+    <string name="em_ha_endereco">a Home Assistant címe nincs a hálózaton: ellenőrizd a címet</string>
+    <string name="em_ha_sem_rede">a TV-nek nincs hálózata: ellenőrizd a Wi-Fit</string>
+    <string name="em_ha_demorou">a Home Assistant túl sokáig nem válaszolt: ellenőrizd, hogy be van-e kapcsolva</string>
+    <string name="em_ha_nao_atendeu">a Home Assistant nem válaszolt: ellenőrizd, hogy be van-e kapcsolva, és jó-e a cím</string>
+    <string name="em_ha_segura">nem sikerült biztonságos kapcsolatot nyitni a Home Assistanttal: ellenőrizd a címet</string>
+    <string name="em_ha_chave">a Home Assistant elutasította a hozzáférési kulcsot: hozz létre ott újat, és mentsd el újra</string>
 </resources>

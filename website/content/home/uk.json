@@ -58,7 +58,7 @@
  "Quem mora sozinho pede ajuda segurando uma tecla, e o celular de quem cuida recebe o aviso. Só liga com o sim de quem mora, dado na própria TV.": "Той, хто живе сам, просить допомоги, утримуючи кнопку, і телефон того, хто доглядає, отримує сповіщення. Вмикається лише за згоди мешканця, наданої на самому телевізорі.",
  "Fale com a TV pelo Claude": "Говоріть із телевізором через Claude",
  "Converse com a sua TV pelo Claude: ela responde o que está passando, abre apps e ajusta coisas. Um QR na tela, sem chave e sem senha.": "Спілкуйтеся з телевізором через Claude: він розповідає, що зараз іде, відкриває застосунки й налаштовує різне. QR-код на екрані, без ключа й пароля.",
- "Acesso remoto › Claude pela internet.": "Віддалений доступ › Claude через інтернет.",
+ "Configurações › Casa e celular › Claude pela internet.": "Налаштування › Дім і телефон › Claude через інтернет.",
  "Teclado do celular": "Клавіатура телефона",
  "Um campo de texto abriu na TV? O teclado aparece no seu celular.": "На телевізорі відкрилося текстове поле? Клавіатура з'являється на вашому телефоні.",
  "Liga sozinho com o painel.": "Вмикається сам разом із панеллю.",
@@ -111,7 +111,9 @@
  "Transmitir para outra TV": "Надіслати на інший телевізор",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "Прямий ефір або радіо, що грає, переходить на інший телевізор у домі, з телефона чи з панелі. З панелі можна надіслати й фото та відео.",
  "No controle do app do celular ou no painel.": "На пульті в застосунку телефона або в панелі.",
- "TV e filmes › Segundo idioma.": "ТБ і фільми › Друга мова.",
- "Família › Cuidar de longe.": "Сім'я › Турбота на відстані.",
- "Sistema › Avançado › Limpeza de apps de fábrica.": "Система › Додатково › Очищення попередньо встановлених застосунків."
+ "Configurações › Assistir › Segundo idioma.": "Налаштування › Перегляд › Друга мова.",
+ "Configurações › Família e visitas › Cuidar de longe.": "Налаштування › Родина і гості › Турбота на відстані.",
+ "Configurações › Sistema e avançado › Limpeza de apps de fábrica.": "Налаштування › Система і додатково › Очищення попередньо встановлених застосунків.",
+ "Configurações › Dia, noite e avisos › Mais opções.": "Налаштування › День, ніч і сповіщення › Більше параметрів.",
+ "Configurações › Família e visitas.": "Налаштування › Родина і гості."
 }

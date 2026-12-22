@@ -145,7 +145,7 @@ class DiagnosticoActivity : Activity() {
 
         // Cada verificação numa thread; cada linha aparece quando a sua chega.
         fun rodar(i: Int, linha: TextView, f: () -> Diagnostico.Item) = trabalho.execute {
-            val r = try { f() } catch (e: Exception) { Diagnostico.Item(linha.text.toString().substringBefore('\n'), "erro: ${e.javaClass.simpleName}", 2) }
+            val r = try { f() } catch (e: Exception) { Diagnostico.Item(linha.text.toString().substringBefore('\n'), ErroClaro.texto(this, e), 2) }
             ui.post {
                 if (isDestroyed || g != geracao) return@post
                 linha.mostrar(r)

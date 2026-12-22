@@ -56,7 +56,7 @@
  "Para casa de aluguel: o hóspede usa a TV, e o que é seu fica guardado e volta no fim da estadia.": "Pentru închirieri: oaspeții folosesc televizorul, iar lucrurile tale rămân puse deoparte și revin la sfârșitul sejurului.",
  "Cuidar de longe": "Grijă de la distanță",
  "Quem mora sozinho pede ajuda segurando uma tecla, e o celular de quem cuida recebe o aviso. Só liga com o sim de quem mora, dado na própria TV.": "Cine locuiește singur cere ajutor ținând apăsată o tastă, iar telefonul celui care are grijă primește alerta. Pornește doar cu acordul celui care locuiește acolo, dat chiar pe televizor.",
- "Família › Cuidar de longe.": "Familie › Grijă de la distanță.",
+ "Configurações › Família e visitas › Cuidar de longe.": "Setări › Familie și vizitatori › Grijă de la distanță.",
  "Fale com a TV pelo Claude": "Vorbește cu televizorul prin Claude",
  "Converse com a sua TV pelo Claude: ela responde o que está passando, abre apps e ajusta coisas. Um QR na tela, sem chave e sem senha.": "Discută cu televizorul prin Claude: îți spune ce rulează, deschide aplicații și ajustează lucruri. Un cod QR pe ecran, fără cheie și fără parolă.",
  "Teclado do celular": "Tastatura telefonului",
@@ -111,7 +111,9 @@
  "Transmitir para outra TV": "Trimite pe alt televizor",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "Canalul live sau radioul care cântă trece pe alt televizor din casă, de pe telefon sau din panou. Din panou merg și poze și videoclipuri.",
  "No controle do app do celular ou no painel.": "Pe telecomanda din aplicația de telefon sau în panou.",
- "TV e filmes › Segundo idioma.": "TV și filme › A doua limbă.",
- "Acesso remoto › Claude pela internet.": "Acces la distanță › Claude prin internet.",
- "Sistema › Avançado › Limpeza de apps de fábrica.": "Sistem › Avansat › Curățarea aplicațiilor preinstalate."
+ "Configurações › Assistir › Segundo idioma.": "Setări › Vizionare › A doua limbă.",
+ "Configurações › Casa e celular › Claude pela internet.": "Setări › Casă și telefon › Claude prin internet.",
+ "Configurações › Sistema e avançado › Limpeza de apps de fábrica.": "Setări › Sistem și avansat › Curățarea aplicațiilor preinstalate.",
+ "Configurações › Dia, noite e avisos › Mais opções.": "Setări › Zi, noapte și alerte › Mai multe opțiuni.",
+ "Configurações › Família e visitas.": "Setări › Familie și vizitatori."
 }

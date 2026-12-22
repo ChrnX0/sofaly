@@ -308,7 +308,7 @@
     <string name="dns_meus">เซิร์ฟเวอร์ของฉัน</string>
     <string name="dns_adicionar">+  เพิ่มเซิร์ฟเวอร์</string>
     <string name="dns_adicionar_det">ที่อยู่ของเซิร์ฟเวอร์ที่ได้รับการป้องกัน เช่น dns.example.com</string>
-    <string name="dns_sem_permissao">ไม่มีสิทธิ์เปลี่ยนเซิร์ฟเวอร์อินเทอร์เน็ต แผงควบคุมเว็บยังให้สิทธิ์นี้ไม่ได้: เปิดการเข้าถึงขั้นสูงของ Sofaly ที่การตั้งค่า › ระบบ › ขั้นสูง</string>
+    <string name="dns_sem_permissao">ไม่มีสิทธิ์เปลี่ยนเซิร์ฟเวอร์อินเทอร์เน็ต แผงควบคุมเว็บยังให้สิทธิ์นี้ไม่ได้: เปิดการเข้าถึงขั้นสูงของ Sofaly ที่การตั้งค่า › ระบบและขั้นสูง</string>
     <string name="dns_troque_antes">เปลี่ยนเซิร์ฟเวอร์ก่อนลบเซิร์ฟเวอร์นี้</string>
     <string name="dns_remover_q">ลบ %1$s ไหม</string>
     <string name="dns_remover">ลบ</string>
@@ -510,7 +510,7 @@
     <string name="infantil_carregando">กำลังโหลดหมวดหมู่…</string>
     <string name="infantil_coluna_itens">มีอะไรอยู่ข้างใน</string>
     <string name="infantil_so_categoria">ทำเครื่องหมายทั้งหมวดหมู่ในคอลัมน์ซ้าย</string>
-    <string name="infantil_vazio">ไม่มีหมวดหมู่: เพิ่มบัญชีใน การตั้งค่า › ทีวีและภาพยนตร์ แล้วโหลดช่องใหม่</string>
+    <string name="infantil_vazio">ไม่มีหมวดหมู่: เพิ่มบัญชีใน การตั้งค่า › การดู แล้วโหลดช่องใหม่</string>
     <string name="infantil_limite">หมวดหมู่ผู้ใหญ่ไม่สามารถเป็นหมวดหมู่สำหรับเด็ก</string>
     <string name="infantil_resumo_ligado">ทำเครื่องหมาย %1$d จาก %2$d หมวดหมู่เป็นสำหรับเด็ก · โหมดเด็กเปิด</string>
     <string name="infantil_resumo_desligado">ทำเครื่องหมาย %1$d จาก %2$d หมวดหมู่เป็นสำหรับเด็ก · โหมดเด็กปิด</string>
@@ -717,7 +717,7 @@
     <string name="legenda_nenhuma">ไม่มีคำบรรยายในภาษาของทีวีสำหรับวิดีโอนี้</string>
     <string name="legenda_erro">ค้นหาคำบรรยายไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง</string>
     <string name="legenda_invalida">ไฟล์ที่ดาวน์โหลดไม่ใช่คำบรรยาย</string>
-    <string name="legenda_sem_conta">เพิ่มคีย์ OpenSubtitles ของคุณใน การตั้งค่า › ทีวีและภาพยนตร์ › ภาพยนตร์และซีรีส์</string>
+    <string name="legenda_sem_conta">เพิ่มคีย์ OpenSubtitles ของคุณใน การตั้งค่า › การดู › ภาพยนตร์และซีรีส์</string>
     <string name="legenda_escolher">คำบรรยายสำหรับ \"%1$s\"</string>
     <string name="legenda_surdos">สำหรับผู้บกพร่องทางการได้ยิน</string>
     <string name="legenda_bate">ทำมาสำหรับไฟล์นี้</string>
@@ -820,7 +820,7 @@
     <string name="st_titulo">ไดรฟ์ USB และที่เก็บข้อมูล</string>
     <string name="st_explica">เลือกวิธีที่ทีวีใช้ไดรฟ์ USB พื้นที่เหลือน้อยไหม ไดรฟ์สามารถเป็นที่เก็บข้อมูลของทีวีสำหรับแอปขนาดใหญ่ได้</string>
     <string name="st_linha_det">ใช้ไดรฟ์ USB เป็นที่เก็บข้อมูลของทีวี</string>
-    <string name="st_sem_shell">ต้องใช้การเข้าถึงขั้นสูงของทีวี (การตั้งค่า › ระบบ › ขั้นสูง)</string>
+    <string name="st_sem_shell">ต้องใช้การเข้าถึงขั้นสูงของทีวี (การตั้งค่า › ระบบและขั้นสูง)</string>
     <string name="st_sem_pen">ไม่ได้เชื่อมต่อไดรฟ์ USB</string>
     <string name="st_tv_livre">ที่เก็บข้อมูลทีวี: ว่าง %1$s จาก %2$s</string>
     <string name="st_pen">ไดรฟ์ USB · %1$s · %2$s</string>
@@ -887,7 +887,7 @@
     <string name="aviso_simples_titulo">หน้าจอแบบง่ายปิดอยู่</string>
     <string name="aviso_simples_texto">ทีวีกลับไปใช้หน้าจอหลักแบบเต็มแล้ว</string>
     <string name="aviso_sync_titulo">ไม่มีบัญชีที่เชื่อมต่อ</string>
-    <string name="aviso_sync_texto">ไม่มีบัญชี %1$s บนทีวีนี้ เชื่อมต่อได้ที่ การตั้งค่า › ทีวีและภาพยนตร์</string>
+    <string name="aviso_sync_texto">ไม่มีบัญชี %1$s บนทีวีนี้ เชื่อมต่อได้ที่ การตั้งค่า › การดู</string>
     <string name="dns_nota_familia">ครอบครัว บล็อกเว็บไซต์ผู้ใหญ่</string>
     <string name="dns_nota_malware">บล็อกมัลแวร์</string>
     <!-- Diagnóstico "Em uma frase" (InternetEmUmaFrase.PT_TEXTOS: mesmas chaves) -->

@@ -33,7 +33,7 @@
     <string name="dono_usuarios">Pengguna tambahan di TV juga akan DIHAPUS, beserta datanya: %s.</string>
     <string name="dono_ok">Jadikan owner</string>
     <string name="dono_andando">Menjadikan Sofaly owner… (hingga 1 menit)</string>
-    <string name="dono_sem_shell">Shell sendiri tidak menjawab. Pasangkan di Setelan › Sistem › Lanjutan › Shell Sofaly.</string>
+    <string name="dono_sem_shell">Shell sendiri tidak menjawab. Pasangkan di Setelan › Sistem dan lanjutan › Shell Sofaly.</string>
     <string name="bv_dev">Aktifkan opsi developer</string>
     <string name="bv_dev_det">Di Tentang, turun ke \"Android TV OS build\" dan tekan OK 7 kali. Lalu kembali ke sini.</string>
     <string name="bv_parear">Pasangkan Sofaly dengan TV</string>
@@ -54,5 +54,5 @@
     <string name="home_devolver">Kembalikan layar utama ke Google</string>
     <string name="home_retomar">Gunakan Sofaly sebagai layar utama</string>
     <string name="home_devolver_det">Sofaly tetap terpasang, tidak ada yang dihapus. Buka ikonnya di layar utama Google untuk mengembalikannya.</string>
-    <string name="dono_desfazer">Yang berubah: Sofaly menjadi layar utama dan dapat menyembunyikan aplikasi. Cara membatalkan: Setelan > Sistem > “Kembalikan layar utama ke Google” (Sofaly tetap terpasang dan layar utama Google langsung kembali).</string>
+    <string name="dono_desfazer">Yang berubah: Sofaly menjadi layar utama dan dapat menyembunyikan aplikasi. Cara membatalkan: Setelan > Sistem dan lanjutan > “Kembalikan layar utama ke Google” (Sofaly tetap terpasang dan layar utama Google langsung kembali).</string>
 </resources>

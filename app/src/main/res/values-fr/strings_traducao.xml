@@ -151,7 +151,7 @@
     <string name="bc_filme">Film · %1$s</string>
     <string name="bc_serie">Série · %1$s</string>
     <string name="bc_nao_gravou">enregistrement impossible · réessayez</string>
-    <string name="bc_nenhum_canal">aucune chaîne : ajoutez un compte dans Paramètres › TV et films et utilisez « Tester et recharger les chaînes »</string>
+    <string name="bc_nenhum_canal">aucune chaîne : ajoutez un compte dans Paramètres › Regarder et utilisez « Tester et recharger les chaînes »</string>
     <string name="bc_limite">limite de blocage atteinte</string>
     <string name="bc_parental_on">contrôle parental ACTIVÉ</string>
     <string name="bc_parental_off">contrôle parental désactivé (le blocage ne s’applique qu’une fois activé)</string>
@@ -164,7 +164,7 @@
     <string name="qr_gerar_outro">Nouveau code</string>
     <string name="tentar_de_novo">Réessayer</string>
     <string name="qr_fechar">Fermer</string>
-    <string name="qr_painel_fora">Le panneau ne tourne pas.\nActivez-le dans Paramètres › Maison et accès à distance › Accès à distance › Panneau du navigateur (nécessite un PIN).</string>
+    <string name="qr_painel_fora">Le panneau ne tourne pas.\nActivez-le dans Paramètres › Maison et téléphone › Panneau du navigateur (nécessite un PIN).</string>
     <string name="qr_pronto">C’est fait</string>
     <string name="qr_entrou">Le téléphone s’est connecté au panneau.</string>
     <string name="qr_venceu">Le code a expiré (il dure 2 min).\nAppuyez sur « %1$s » pour en afficher un nouveau.</string>
@@ -172,11 +172,11 @@
     <string name="qr_destino">Le téléphone s’ouvre directement sur : « %1$s ».</string>
     <string name="cc_dica_conta">Sur le téléphone, touchez « Se connecter avec Google » et utilisez %1$s (le compte de cette TV).</string>
     <string name="cc_pin">D’abord, un PIN</string>
-    <string name="cc_pin_det">Définissez le PIN dans Paramètres › Maison et accès à distance › Accès à distance › Panneau du navigateur.\nC’est ce que vous saisissez quand Claude demande à se connecter à la TV.</string>
+    <string name="cc_pin_det">Définissez le PIN dans Paramètres › Maison et téléphone › Panneau du navigateur.\nC’est ce que vous saisissez quand Claude demande à se connecter à la TV.</string>
     <string name="cc_sem_tunel">Cette version est venue sans le tunnel</string>
     <string name="cc_sem_tunel_det">Sofaly a été compilé sans Tailscale. Installez la version complète.</string>
     <string name="cc_desligado">Désactivé</string>
-    <string name="cc_desligado_det">Activez-le dans Paramètres › Maison et accès à distance › Accès à distance › Claude via internet.</string>
+    <string name="cc_desligado_det">Activez-le dans Paramètres › Maison et téléphone › Claude via internet.</string>
     <string name="cc_login">1. Se connecter à Tailscale</string>
     <string name="cc_login_det">Pointez l’appareil photo du téléphone vers le code à côté et connectez-vous (c’est gratuit).%1$s\n\nTailscale crée une adresse sécurisée sur internet rien que pour cette TV.</string>
     <string name="cc_ativar">2. Activer l’adresse publique</string>
@@ -307,4 +307,10 @@
     <string name="erro_inesperado">erreur inattendue</string>
     <string name="bn_parcial">copie enregistrée sur la TV ; %1$s a échoué (%2$s)</string>
     <string name="tm_marcar_q">Régler un minuteur de %1$s ?</string>
+    <string name="em_ha_endereco">l’adresse de Home Assistant n’existe pas sur le réseau : vérifiez l’adresse</string>
+    <string name="em_ha_sem_rede">la TV n’a pas de réseau : vérifiez le Wi-Fi</string>
+    <string name="em_ha_demorou">Home Assistant a mis trop de temps à répondre : vérifiez qu’il est allumé</string>
+    <string name="em_ha_nao_atendeu">Home Assistant n’a pas répondu : vérifiez qu’il est allumé et que l’adresse est correcte</string>
+    <string name="em_ha_segura">impossible d’ouvrir une connexion sécurisée avec Home Assistant : vérifiez l’adresse</string>
+    <string name="em_ha_chave">Home Assistant a refusé la clé d’accès : créez-en une autre et enregistrez-la à nouveau</string>
 </resources>

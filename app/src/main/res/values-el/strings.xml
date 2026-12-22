@@ -308,7 +308,7 @@
     <string name="dns_meus">Οι διακομιστές μου</string>
     <string name="dns_adicionar">+  Προσθήκη διακομιστή</string>
     <string name="dns_adicionar_det">Διεύθυνση προστατευμένου διακομιστή, όπως dns.paradeigma.com</string>
-    <string name="dns_sem_permissao">Δεν υπάρχει άδεια για αλλαγή του διακομιστή ίντερνετ. Ο πίνακας ιστού δεν μπορεί ακόμη να την δώσει: ενεργοποιήστε την προηγμένη πρόσβαση του Sofaly στις Ρυθμίσεις › Σύστημα › Για προχωρημένους.</string>
+    <string name="dns_sem_permissao">Δεν υπάρχει άδεια για αλλαγή του διακομιστή ίντερνετ. Ο πίνακας ιστού δεν μπορεί ακόμη να την δώσει: ενεργοποιήστε την προηγμένη πρόσβαση του Sofaly στις Ρυθμίσεις › Σύστημα και προχωρημένα.</string>
     <string name="dns_troque_antes">αλλάξτε διακομιστή πριν αφαιρέσετε αυτόν</string>
     <string name="dns_remover_q">Αφαίρεση του %1$s;</string>
     <string name="dns_remover">Αφαίρεση</string>
@@ -510,7 +510,7 @@
     <string name="infantil_carregando">φόρτωση κατηγοριών…</string>
     <string name="infantil_coluna_itens">Τι περιέχει</string>
     <string name="infantil_so_categoria">σημειώστε όλη την κατηγορία στην αριστερή στήλη</string>
-    <string name="infantil_vazio">χωρίς κατηγορίες: προσθέστε λογαριασμό στις Ρυθμίσεις › TV και ταινίες και φορτώστε ξανά τα κανάλια</string>
+    <string name="infantil_vazio">χωρίς κατηγορίες: προσθέστε λογαριασμό στις Ρυθμίσεις › Παρακολούθηση και φορτώστε ξανά τα κανάλια</string>
     <string name="infantil_limite">μια κατηγορία ενηλίκων δεν μπορεί να είναι παιδική</string>
     <string name="infantil_resumo_ligado">%1$d από %2$d κατηγορίες σημειωμένες ως παιδικές · παιδική λειτουργία ΕΝΕΡΓΗ</string>
     <string name="infantil_resumo_desligado">%1$d από %2$d κατηγορίες σημειωμένες ως παιδικές · παιδική λειτουργία ανενεργή</string>
@@ -717,7 +717,7 @@
     <string name="legenda_nenhuma">Δεν υπάρχουν υπότιτλοι στη γλώσσα της τηλεόρασης για αυτό το βίντεο</string>
     <string name="legenda_erro">Δεν ήταν δυνατή η αναζήτηση υποτίτλων. Ελέγξτε το διαδίκτυο και δοκιμάστε ξανά.</string>
     <string name="legenda_invalida">Το αρχείο που κατέβηκε δεν είναι υπότιτλος</string>
-    <string name="legenda_sem_conta">Προσθέστε το κλειδί OpenSubtitles στις Ρυθμίσεις › TV και ταινίες › Ταινίες και σειρές</string>
+    <string name="legenda_sem_conta">Προσθέστε το κλειδί OpenSubtitles στις Ρυθμίσεις › Παρακολούθηση › Ταινίες και σειρές</string>
     <string name="legenda_escolher">Υπότιτλοι για \"%1$s\"</string>
     <string name="legenda_surdos">για άτομα με προβλήματα ακοής</string>
     <string name="legenda_bate">φτιαγμένοι για αυτό το αρχείο</string>
@@ -820,7 +820,7 @@
     <string name="st_titulo">USB στικ και αποθήκευση</string>
     <string name="st_explica">Επιλέξτε πώς χρησιμοποιεί η τηλεόραση ένα USB στικ. Λίγος χώρος; Μπορεί να γίνει χώρος αποθήκευσης TV για βαριές εφαρμογές.</string>
     <string name="st_linha_det">Χρήση USB στικ ως χώρου αποθήκευσης TV</string>
-    <string name="st_sem_shell">Χρειάζεται την προηγμένη πρόσβαση της τηλεόρασης (Ρυθμίσεις › Σύστημα › Για προχωρημένους).</string>
+    <string name="st_sem_shell">Χρειάζεται την προηγμένη πρόσβαση της τηλεόρασης (Ρυθμίσεις › Σύστημα και προχωρημένα).</string>
     <string name="st_sem_pen">Κανένα USB στικ συνδεδεμένο.</string>
     <string name="st_tv_livre">Αποθήκευση TV: %1$s ελεύθερα από %2$s</string>
     <string name="st_pen">USB στικ · %1$s · %2$s</string>
@@ -887,7 +887,7 @@
     <string name="aviso_simples_titulo">Η Εύκολη οθόνη είναι ανενεργή</string>
     <string name="aviso_simples_texto">Η τηλεόραση επέστρεψε στην πλήρη αρχική οθόνη.</string>
     <string name="aviso_sync_titulo">Κανένας λογαριασμός συνδεδεμένος</string>
-    <string name="aviso_sync_texto">Δεν υπάρχει λογαριασμός %1$s σε αυτή την τηλεόραση. Συνδέστε τον στις Ρυθμίσεις › TV και ταινίες.</string>
+    <string name="aviso_sync_texto">Δεν υπάρχει λογαριασμός %1$s σε αυτή την τηλεόραση. Συνδέστε τον στις Ρυθμίσεις › Παρακολούθηση.</string>
     <string name="dns_nota_familia">οικογένεια, αποκλείει ιστότοπους ενηλίκων</string>
     <string name="dns_nota_malware">αποκλείει κακόβουλο λογισμικό</string>
     <!-- Diagnóstico "Em uma frase" (InternetEmUmaFrase.PT_TEXTOS: mesmas chaves) -->

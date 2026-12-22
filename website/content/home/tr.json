@@ -56,10 +56,10 @@
  "Para casa de aluguel: o hóspede usa a TV, e o que é seu fica guardado e volta no fim da estadia.": "Kiralık evler için: misafir TV'yi kullanır, sizin şeyleriniz saklı kalır ve konaklama sonunda geri gelir.",
  "Cuidar de longe": "Uzaktan ilgilen",
  "Quem mora sozinho pede ajuda segurando uma tecla, e o celular de quem cuida recebe o aviso. Só liga com o sim de quem mora, dado na própria TV.": "Yalnız yaşayan biri bir tuşu basılı tutarak yardım ister ve bakan kişinin telefonuna bildirim gelir. Yalnızca orada yaşayanın TV'nin kendisinde vereceği onayla açılır.",
- "Família › Cuidar de longe.": "Aile › Uzaktan ilgilen.",
+ "Configurações › Família e visitas › Cuidar de longe.": "Ayarlar › Aile ve misafirler › Uzaktan ilgilen.",
  "Fale com a TV pelo Claude": "Claude ile TV'yle konuşun",
  "Converse com a sua TV pelo Claude: ela responde o que está passando, abre apps e ajusta coisas. Um QR na tela, sem chave e sem senha.": "Claude üzerinden TV'nizle sohbet edin: ne oynadığını söyler, uygulama açar ve ayar yapar. Ekranda bir QR, anahtar ve şifre yok.",
- "Acesso remoto › Claude pela internet.": "Uzaktan erişim › İnternet üzerinden Claude.",
+ "Configurações › Casa e celular › Claude pela internet.": "Ayarlar › Ev ve telefon › İnternet üzerinden Claude.",
  "Teclado do celular": "Telefon klavyesi",
  "Um campo de texto abriu na TV? O teclado aparece no seu celular.": "TV'de bir metin alanı mı açıldı? Klavye telefonunuzda görünür.",
  "Liga sozinho com o painel.": "Panelle birlikte kendiliğinden açılır.",
@@ -112,6 +112,8 @@
  "Transmitir para outra TV": "Başka bir TV'ye gönder",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "Canlı kanal ya da çalan radyo, telefondan veya panelden evdeki başka bir TV'ye geçer. Panelden fotoğraf ve videolar da gider.",
  "No controle do app do celular ou no painel.": "Telefon uygulamasının kumandasında ya da panelde.",
- "TV e filmes › Segundo idioma.": "TV ve filmler › İkinci dil.",
- "Sistema › Avançado › Limpeza de apps de fábrica.": "Sistem › Gelişmiş › Önceden yüklü uygulama temizliği."
+ "Configurações › Assistir › Segundo idioma.": "Ayarlar › İzleme › İkinci dil.",
+ "Configurações › Sistema e avançado › Limpeza de apps de fábrica.": "Ayarlar › Sistem ve gelişmiş › Önceden yüklü uygulama temizliği.",
+ "Configurações › Dia, noite e avisos › Mais opções.": "Ayarlar › Gündüz, gece ve uyarılar › Diğer seçenekler.",
+ "Configurações › Família e visitas.": "Ayarlar › Aile ve misafirler."
 }

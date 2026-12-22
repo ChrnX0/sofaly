@@ -255,7 +255,7 @@
     <string name="dns_meus">Server saya</string>
     <string name="dns_adicionar">+  Tambah server</string>
     <string name="dns_adicionar_det">Alamat server yang terlindungi, seperti dns.contoh.com</string>
-    <string name="dns_sem_permissao">Tidak ada izin untuk mengganti server internet. Panel web belum bisa memberikannya: aktifkan akses lanjutan Sofaly di Setelan › Sistem › Lanjutan.</string>
+    <string name="dns_sem_permissao">Tidak ada izin untuk mengganti server internet. Panel web belum bisa memberikannya: aktifkan akses lanjutan Sofaly di Setelan › Sistem dan lanjutan.</string>
     <string name="dns_troque_antes">ganti server sebelum menghapus yang ini</string>
     <string name="dns_remover_q">Hapus %1$s?</string>
     <string name="dns_remover">Hapus</string>
@@ -446,7 +446,7 @@
     <string name="infantil_carregando">memuat kategori…</string>
     <string name="infantil_coluna_itens">Isinya</string>
     <string name="infantil_so_categoria">tandai seluruh kategori di kolom kiri</string>
-    <string name="infantil_vazio">tidak ada kategori: tambahkan akun di Setelan › TV dan film dan muat ulang saluran</string>
+    <string name="infantil_vazio">tidak ada kategori: tambahkan akun di Setelan › Menonton dan muat ulang saluran</string>
     <string name="infantil_limite">kategori dewasa tidak bisa menjadi kategori anak</string>
     <string name="infantil_resumo_ligado">%1$d dari %2$d kategori ditandai untuk anak · mode anak AKTIF</string>
     <string name="infantil_resumo_desligado">%1$d dari %2$d kategori ditandai untuk anak · mode anak nonaktif</string>
@@ -640,7 +640,7 @@
     <string name="legenda_nenhuma">Tidak ada subtitle dalam bahasa TV untuk video ini</string>
     <string name="legenda_erro">Tidak bisa mencari subtitel. Periksa internet dan coba lagi.</string>
     <string name="legenda_invalida">File yang diunduh bukan subtitle</string>
-    <string name="legenda_sem_conta">Tambahkan kunci OpenSubtitles Anda di Setelan › TV dan film › Film dan serial</string>
+    <string name="legenda_sem_conta">Tambahkan kunci OpenSubtitles Anda di Setelan › Menonton › Film dan serial</string>
     <string name="legenda_escolher">Subtitle untuk \"%1$s\"</string>
     <string name="legenda_surdos">tunarungu</string>
     <string name="legenda_bate">dibuat untuk file ini</string>
@@ -778,7 +778,7 @@
     <string name="st_titulo">Flashdisk dan penyimpanan</string>
     <string name="st_explica">Pilih cara TV memakai flashdisk. Ruang kurang? Bisa jadi penyimpanan TV untuk aplikasi berat.</string>
     <string name="st_linha_det">Gunakan flashdisk sebagai penyimpanan TV</string>
-    <string name="st_sem_shell">Butuh akses lanjutan TV (Setelan › Sistem › Lanjutan).</string>
+    <string name="st_sem_shell">Butuh akses lanjutan TV (Setelan › Sistem dan lanjutan).</string>
     <string name="st_sem_pen">Tidak ada flashdisk.</string>
     <string name="st_tv_livre">Penyimpanan TV: %1$s kosong dari %2$s</string>
     <string name="st_pen">Flashdisk · %1$s · %2$s</string>
@@ -845,7 +845,7 @@
     <string name="aviso_simples_titulo">Layar mudah mati</string>
     <string name="aviso_simples_texto">TV kembali ke layar utama lengkap.</string>
     <string name="aviso_sync_titulo">Tidak ada akun terhubung</string>
-    <string name="aviso_sync_texto">Tidak ada akun %1$s di TV ini. Hubungkan di Setelan › TV dan film.</string>
+    <string name="aviso_sync_texto">Tidak ada akun %1$s di TV ini. Hubungkan di Setelan › Menonton.</string>
     <!-- Rótulos de "O que mudou" / "Conferir na TV" e da troca de pacote (revisão de lógica, 24/11/2026) -->
     <string name="ver_novidades">Yang baru</string>
     <string name="ver_novidades_det">%1$d perubahan di versi %2$s</string>

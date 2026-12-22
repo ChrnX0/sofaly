@@ -53,7 +53,7 @@ async function chamar(metodo, caminho, corpo, corpoCru) {
     if (e && e.name === 'AbortError') throw new Error('pedido demorou demais');
     tvNaoRespondeu();
     // O navegador só diz "Failed to fetch"/"Load failed": a porta está fechada ou a TV saiu da rede.
-    throw new Error('Não consegui falar com a TV. Confira se ela está ligada e se o painel está ligado na TV, em Configurações › Casa e acesso remoto › Acesso remoto.');
+    throw new Error('Não consegui falar com a TV. Confira se ela está ligada e se o painel está ligado na TV, em Configurações › Casa e celular.');
   }
   // Uma página HTML no lugar do JSON (roteador ou portal no meio do caminho, caça 04/12/2026): vira o mesmo aviso de
   // resposta inesperada, no status da página, em vez de seguir com {} e quebrar mais adiante.
@@ -292,7 +292,13 @@ $('btnSair').addEventListener('click', async () => {
   mostrarEntrar();
 });
 
+// Os scripts que carregam depois deste (sofy-page.js, navigation.js, companion.js...) escutam o evento "aba". Quando o
+// /api/estado respondia antes deles rodarem, o 1º "aba" passava batido: aba Sofy presa em "Lendo…" (Sala 22/12) e a
+// porta Na TV sem contagem (#2322). DOMContentLoaded só dispara depois de todos os scripts com defer.
+const scriptsProntos = new Promise((ok) => document.addEventListener('DOMContentLoaded', ok, { once: true }));
+
 async function abrirPainel() {
+  await scriptsProntos;
   $('telaEntrar').hidden = true;
   $('telaPainel').hidden = false;
   await atualizarEstado();
@@ -688,9 +694,6 @@ function desenharPreviaEspaco(livre, total) {
 }
 let estadoNatvEm = 0;
 function carregarEstadoNaTv() {
-  // Usa funções de ui.js e sofy-page.js, que carregam depois deste arquivo: abrindo o painel direto em #natv o pedido
-  // chegava antes deles ("desenharUso is not defined") e a porta ficava sem contagem. Espera todos os scripts.
-  if (typeof estadoDaPorta !== 'function') { document.addEventListener('DOMContentLoaded', carregarEstadoNaTv, { once: true }); return; }
   if (Date.now() - estadoNatvEm < 30000) return;
   estadoNatvEm = Date.now();
   desenharUso('natvUso');
@@ -2949,7 +2952,7 @@ async function alternarParental(corpo) {
 }
 
 function desenharBloqueio(r) {
-  if (r.vazio) { mostrar($('statusBloqueio'), 'nenhum canal: cadastre uma conta em Configurações › TV e filmes e use "Testar e recarregar canais"'); }
+  if (r.vazio) { mostrar($('statusBloqueio'), 'nenhum canal: cadastre uma conta em Configurações › Assistir e use "Testar e recarregar canais"'); }
   const linhas = r.categorias.map((c) => {
     const bloco = document.createElement('div');
     bloco.className = 'linha-canal';
@@ -3194,7 +3197,7 @@ $('btnReconectarTv').addEventListener('click', async () => {
     for (let i = 0; i < 30 && (r.estado === 'esperando_tv' || r.estado === 'fazendo'); i++) {
       await new Promise((ok) => setTimeout(ok, 2000));
       try { r = await chamar('GET', '/api/roteador/reconectar'); } catch (e) { continue; }   // a TV pode sumir da rede por uns segundos
-      mostrar(st, (TEXTO_RECONECTAR[r.estado] || r.estado) + (r.estado === 'falhou' && r.detalhe ? `: ${r.detalhe}` : ''));
+      mostrar(st, (TEXTO_RECONECTAR[r.estado] || r.estado) + (r.estado === 'falhou' && r.detalhe ? `: ${(window.traduzirPainel && window.traduzirPainel(r.detalhe)) || r.detalhe}` : ''));
     }
   } catch (e) { mostrar(st, textoErro(e)); }
 });

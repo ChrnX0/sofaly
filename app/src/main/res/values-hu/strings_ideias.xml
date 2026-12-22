@@ -32,7 +32,7 @@
     <string name="dono_usuarios">A TV további felhasználói is ELTÁVOLÍTÁSRA kerülnek az adataikkal együtt: %s.</string>
     <string name="dono_ok">Tulajdonossá tétel</string>
     <string name="dono_andando">A Sofaly tulajdonossá tétele… (legfeljebb 1 perc)</string>
-    <string name="dono_sem_shell">A saját shell nem válaszolt. Párosítsa a Beállítások › Rendszer › Haladó › Sofaly shell menüben.</string>
+    <string name="dono_sem_shell">A saját shell nem válaszolt. Párosítsa a Beállítások › Rendszer és speciális › Sofaly shell menüben.</string>
     <string name="bv_dev">A fejlesztői beállítások bekapcsolása</string>
     <string name="bv_dev_det">A Névjegyben menjen le az \"Android TV OS build\" sorig, és nyomja meg az OK-t 7-szer. Aztán jöjjön vissza ide.</string>
     <string name="bv_parear">A Sofaly párosítása a TV-vel</string>
@@ -53,5 +53,5 @@
     <string name="home_devolver">A kezdőképernyő visszaadása a Google-nek</string>
     <string name="home_retomar">A Sofaly használata kezdőképernyőként</string>
     <string name="home_devolver_det">A Sofaly telepítve marad, semmi nem törlődik. A visszahozásához nyisd meg az ikonját a Google kezdőképernyőjén.</string>
-    <string name="dono_desfazer">Mi változik: a Sofaly lesz a kezdőképernyő, és elrejthet alkalmazásokat. Hogyan vonhatod vissza: Beállítások > Rendszer > „A kezdőképernyő visszaadása a Google-nek” (a Sofaly telepítve marad, és a Google kezdőképernyője azonnal visszatér).</string>
+    <string name="dono_desfazer">Mi változik: a Sofaly lesz a kezdőképernyő, és elrejthet alkalmazásokat. Hogyan vonhatod vissza: Beállítások > Rendszer és speciális > „A kezdőképernyő visszaadása a Google-nek” (a Sofaly telepítve marad, és a Google kezdőképernyője azonnal visszatér).</string>
 </resources>

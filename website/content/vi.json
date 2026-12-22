@@ -308,12 +308,12 @@
     "now-playing": [
       "Đang phát",
       "Một hòn đảo ở trên cùng với ảnh bìa và tên của nội dung đang phát. OK để tạm dừng hoặc tiếp tục, giữ OK để mở ứng dụng.",
-      "Bật trong Màn hình chính › Thêm tùy chọn."
+      "Bật trong Cài đặt › Màn hình chính và giao diện › Thêm tùy chọn."
     ],
     "themes": [
       "Giao diện và hình nền",
       "Tối, với ảnh của mục đang chọn. Thư viện ảnh, với một bức tranh của The Met mỗi ngày. Bầu trời thật, với vệ tinh và bản đồ. Hoặc hình nền của riêng bạn, ảnh hay video. Hình nền từ plugin cũng dùng được, như cảnh quay trên không của Overflight.",
-      "Cài đặt › Màn hình chính."
+      "Cài đặt › Màn hình chính và giao diện."
     ],
     "icons": [
       "Biểu tượng bạn thích",
@@ -323,17 +323,17 @@
     "card-moon": [
       "Tuần trăng",
       "Mặt trăng đêm nay và phần được chiếu sáng, tính ngay trên TV, không cần internet.",
-      "Trong dự báo, trên trình bảo vệ màn hình và trên biểu tượng thời tiết vào ban đêm. Cài đặt › Màn hình chính."
+      "Trong dự báo, trên trình bảo vệ màn hình và trên biểu tượng thời tiết vào ban đêm. Cài đặt › Màn hình chính và giao diện."
     ],
     "card-countdown": [
       "Đếm ngược",
       "Còn bao nhiêu ngày đến ngày bạn chọn, hoặc đến ngày lễ tiếp theo.",
-      "Trong hòn đảo ở đầu màn hình. Cài đặt › Màn hình chính."
+      "Trong hòn đảo ở đầu màn hình. Cài đặt › Màn hình chính và giao diện."
     ],
     "card-reminder": [
       "Lời nhắc việc nhà",
       "Một ghi chú lặp lại vào các ngày trong tuần bạn chọn: ngày đổ rác tái chế, uống thuốc, một lớp học.",
-      "Trong hòn đảo ở đầu màn hình. Cài đặt › Màn hình chính."
+      "Trong hòn đảo ở đầu màn hình. Cài đặt › Màn hình chính và giao diện."
     ],
     "card-status": [
       "Trạng thái dịch vụ của bạn",
@@ -343,7 +343,7 @@
     "card-rates": [
       "Tỷ giá hôm nay",
       "Tiền tệ, bitcoin và ether theo giá hôm nay, từ các nguồn chính thức mở.",
-      "Bên cạnh thời tiết, trên thanh trên cùng. Cài đặt › Màn hình chính."
+      "Bên cạnh thời tiết, trên thanh trên cùng. Cài đặt › Màn hình chính và giao diện."
     ],
     "card-match": [
       "Trận đấu tiếp theo của đội bạn",
@@ -353,7 +353,7 @@
     "plugin-cards": [
       "Thẻ từ ứng dụng khác",
       "Ngoài các thẻ của Sofaly, ứng dụng đối tác đưa thẻ của họ lên màn hình chính: đơn giao hàng, xe buýt, thông báo của tòa nhà.",
-      "Chúng hiện trên màn hình chính; quản lý trong Cài đặt › Màn hình chính › Plugin."
+      "Chúng hiện trên màn hình chính; quản lý trong Cài đặt › Màn hình chính và giao diện › Plugin."
     ],
     "network-library": [
       "Từ mạng",
@@ -378,7 +378,7 @@
     "audio-subtitles": [
       "Âm thanh và phụ đề ưu tiên",
       "Bản gốc có phụ đề hoặc lồng tiếng, chọn một lần và được ghi nhớ theo từng tựa. Phụ đề từ internet khi tệp không có.",
-      "TV và phim › Âm thanh ưu tiên."
+      "Cài đặt › Xem › Âm thanh ưu tiên."
     ],
     "easy-viewing": [
       "Nhìn và nghe rõ hơn",
@@ -388,7 +388,7 @@
     "auto-subtitles": [
       "Phụ đề tự động",
       "Khi âm thanh của phim không phải ngôn ngữ của bạn, TV tự tìm phụ đề trên mạng.",
-      "Tự động: không cần chọn. Cài đặt › TV và phim."
+      "Tự động: không cần chọn. Cài đặt › Xem."
     ],
     "movie-pages": [
       "Trang phim đầy đủ",
@@ -398,7 +398,7 @@
     "lists": [
       "Danh sách Trakt và Simkl của bạn",
       "Những gì bạn muốn xem và đã xem, đồng bộ với tài khoản và các thiết bị khác của bạn.",
-      "Đăng nhập bằng QR trong TV và phim › Dịch vụ phim và phim bộ."
+      "Đăng nhập bằng QR trong Cài đặt › Xem › Dịch vụ phim và phim bộ."
     ],
     "search": [
       "Một ô tìm kiếm cho mọi thứ",
@@ -493,7 +493,7 @@
     "idle-off": [
       "Tự tắt khi không ai xem",
       "Sau khoảng thời gian bạn chọn mà không có phím nào được nhấn, TV hỏi bằng chữ lớn xem bạn còn xem không, rồi đi ngủ.",
-      "Màn hình và nguồn › Tắt khi không dùng."
+      "Cài đặt › Ngày, đêm và thông báo › Tắt khi không dùng."
     ],
     "recipes": [
       "Cảnh có sẵn",
@@ -503,7 +503,7 @@
     "automations": [
       "Tự động hóa",
       "Vào giờ định sẵn, khi nhấn một nút hoặc khi có điều gì xảy ra (phim tạm dừng, mọi người đã ra ngoài, sắp mưa): TV mở một ứng dụng, chạy một cảnh hoặc tắt.",
-      "Nhà và tự động hóa › Tự động hóa."
+      "Cài đặt › Nhà và điện thoại › Tự động hóa."
     ],
     "home-assistant": [
       "Home Assistant trên TV",
@@ -518,7 +518,7 @@
     "presence": [
       "Đi ngủ khi mọi người ra ngoài",
       "Với router UniFi, TV nhận ra điện thoại của cả nhà đã rời đi và đi ngủ.",
-      "Màn hình và nguồn › Thêm tùy chọn."
+      "Cài đặt › Ngày, đêm và thông báo › Thêm tùy chọn."
     ],
     "voice": [
       "Lối tắt giọng nói",
@@ -543,12 +543,12 @@
     "rain-alert": [
       "Cảnh báo mưa",
       "Thông báo hiện trên ứng dụng của bạn khi trời sắp mưa. Đến lúc mang quần áo vào.",
-      "Màn hình chính › Thời tiết."
+      "Cài đặt › Ngày, đêm và thông báo › Thời tiết."
     ],
     "screensaver": [
       "Trình bảo vệ màn hình đáng để bật",
       "Khi TV để yên, màn hình chính biến mất và chỉ còn hình nền cùng hòn đảo: giờ, thời tiết và điều quan trọng lúc này. Sau đó nó tối dần cho đến khi TV ngủ. Bấm phím bất kỳ để quay lại.",
-      "Màn hình và nguồn › Trình bảo vệ màn hình."
+      "Cài đặt › Ngày, đêm và thông báo › Trình bảo vệ màn hình."
     ],
     "photos": [
       "Ảnh của bạn trên trình bảo vệ màn hình",
@@ -568,12 +568,12 @@
     "night-filter": [
       "Bộ lọc ban đêm",
       "Ban đêm, màn hình ấm hơn và dịu mắt hơn.",
-      "Màn hình và nguồn › Thêm tùy chọn."
+      "Cài đặt › Ngày, đêm và thông báo › Thêm tùy chọn."
     ],
     "recap": [
       "Tổng kết tuần",
       "Tối Chủ nhật, một thẻ với thời gian xem theo ứng dụng, lượng internet đã dùng và số lần mất mạng.",
-      "Màn hình và nguồn › Thêm tùy chọn."
+      "Cài đặt › Ngày, đêm và thông báo › Thêm tùy chọn."
     ],
     "profiles": [
       "Hồ sơ cho mỗi người",
@@ -588,12 +588,12 @@
     "bedtime": [
       "Giờ đi ngủ",
       "Trong các giờ bạn chọn, chỉ ứng dụng được phép mới mở được và âm lượng có giới hạn.",
-      "Gia đình › Thêm tùy chọn."
+      "Cài đặt › Gia đình và khách › Thêm tùy chọn."
     ],
     "screen-time": [
       "Thời gian xem mỗi ngày",
       "Giới hạn xem TV mỗi ngày cho người bạn chọn.",
-      "Gia đình › Thêm tùy chọn."
+      "Cài đặt › Gia đình và khách › Thêm tùy chọn."
     ],
     "guest": [
       "Chế độ khách",
@@ -603,7 +603,7 @@
     "guest-wifi": [
       "Wi-Fi cho khách",
       "Gõ mật khẩu một lần; khách quét QR trên TV là vào được.",
-      "Gia đình › Wi-Fi cho khách."
+      "Cài đặt › Gia đình và khách › Wi-Fi cho khách."
     ],
     "family-board": [
       "Bảng gia đình",
@@ -623,7 +623,7 @@
     "web-panel": [
       "Bảng điều khiển trên điện thoại và máy tính",
       "Điều khiển từ xa, gõ chữ có dấu, xem trực tiếp màn hình TV, ảnh trình bảo vệ màn hình, bảng gia đình và sao lưu, từ trình duyệt của bất kỳ thiết bị nào trong nhà.",
-      "Truy cập từ xa › Đăng nhập từ điện thoại (QR)."
+      "Cài đặt › Nhà và điện thoại › Đăng nhập từ điện thoại (QR)."
     ],
     "ask-tv": [
       "Hỏi TV",
@@ -638,7 +638,7 @@
     "network-drive": [
       "TV làm ổ mạng",
       "Sao chép tệp vào TV bằng cách kéo thả: trên Windows, TV hiện trong This PC như một chiếc điện thoại; trên Mac, Linux và điện thoại, qua kết nối bảo mật.",
-      "Truy cập từ xa › Hiện TV như một ổ mạng."
+      "Cài đặt › Nhà và điện thoại › Hiện TV như một ổ mạng."
     ],
     "windows": [
       "Lối tắt trên Windows",
@@ -663,12 +663,12 @@
     "backup": [
       "Sao lưu được khóa, mỗi đêm",
       "Khi TV rảnh, một bản sao lưu đầy đủ được khóa bằng mật khẩu của bạn. Giữ 7 bản gần nhất, và mỗi đêm TV kiểm tra xem bản sao có khôi phục được không.",
-      "Hệ thống › Sao lưu tự động."
+      "Cài đặt › Hệ thống và nâng cao › Sao lưu tự động."
     ],
     "cloud-backup": [
       "Một bản trên đám mây",
       "Bản sao còn được gửi đến Google Drive, OneDrive, Dropbox, Box, NAS hoặc ổ USB của bạn. Được khóa: ngay cả đám mây cũng không đọc được.",
-      "Hệ thống › Sao lưu tự động."
+      "Cài đặt › Hệ thống và nâng cao › Sao lưu tự động."
     ],
     "maintenance": [
       "Bảo trì qua đêm",
@@ -683,7 +683,7 @@
     "scoreboard": [
       "Tình trạng của TV này",
       "TV tự đo các chỉ số của mình (thời gian mở, sự cố, báo thức đúng giờ) và hiển thị trên một màn hình. Không có gì rời khỏi nhà bạn.",
-      "Nâng cao › Extras › Công cụ › TV này đang thế nào."
+      "Cài đặt › Hệ thống và nâng cao › Extras › Công cụ › TV này đang thế nào."
     ],
     "safe-mode": [
       "Chế độ an toàn",
@@ -693,12 +693,12 @@
     "whats-new": [
       "Có gì thay đổi",
       "Mỗi phiên bản giải thích những gì đã thay đổi và kèm một danh sách ngắn để thử bằng điều khiển.",
-      "Hệ thống › Có gì thay đổi."
+      "Cài đặt › Hệ thống và nâng cao › Có gì thay đổi."
     ],
     "report": [
       "Báo cáo sự cố",
       "Kể lại chuyện gì đã xảy ra bằng điều khiển hoặc từ điện thoại; TV thu thập những gì cần thiết, không có gì cá nhân.",
-      "Hệ thống › Extras › Công cụ › Báo cáo sự cố."
+      "Cài đặt › Hệ thống và nâng cao › Extras › Công cụ › Báo cáo sự cố."
     ],
     "languages": [
       "27 ngôn ngữ",
@@ -708,22 +708,22 @@
     "text-size": [
       "Cỡ chữ",
       "Bình thường, Lớn hoặc Rất lớn, trên mọi màn hình, đã được kiểm tra để chữ không bao giờ bị cắt hay chồng lên nhau.",
-      "Màn hình chính › Cỡ chữ."
+      "Cài đặt › Màn hình chính và giao diện › Cỡ chữ."
     ],
     "simple-mode": [
       "Màn hình dễ dùng",
       "Thẻ lớn, ít thứ trên màn hình và tên ứng dụng được đọc to. Dành cho người thấy điều khiển khó dùng.",
-      "Cài đặt › Màn hình chính › Màn hình dễ dùng."
+      "Cài đặt › Màn hình chính và giao diện › Màn hình dễ dùng."
     ],
     "read-aloud": [
       "Đọc to",
       "TV nói mục đang được chọn, kèm âm thanh điều hướng để bạn biết mình đang ở đâu.",
-      "Màn hình chính › Thêm tùy chọn."
+      "Cài đặt › Màn hình chính và giao diện › Thêm tùy chọn."
     ],
     "contrast": [
       "Độ tương phản cao",
       "Chữ có tỷ lệ tương phản 7:1 và mọi màn hình đều đọc được bằng trình đọc màn hình của Android.",
-      "Cài đặt › Màn hình chính › Đọc › Tương phản cao."
+      "Cài đặt › Màn hình chính và giao diện › Đọc › Tương phản cao."
     ],
     "no-ads": [
       "Hoàn toàn không quảng cáo",
@@ -738,17 +738,17 @@
     "pin": [
       "PIN ở những chỗ quan trọng",
       "Mọi thứ thay đổi TV đều cần PIN, và các thao tác xóa sẽ hỏi lại. Sai quá nhiều lần? Thời gian chờ tăng dần mỗi lần.",
-      "Truy cập từ xa › PIN."
+      "Cài đặt › Nhà và điện thoại › PIN."
     ],
     "private-dns": [
       "DNS riêng tư",
       "Chọn một DNS bảo mật; nếu nó không phản hồi, TV tự quay lại DNS trước đó.",
-      "Nâng cao › Mạng."
+      "Cài đặt › Hệ thống và nâng cao."
     ],
     "usage": [
       "Internet theo ứng dụng",
       "Mỗi ứng dụng đã dùng bao nhiêu internet và đã kết nối với ai, lưu trên TV trong 7 ngày.",
-      "Nâng cao › Extras › Công cụ."
+      "Cài đặt › Hệ thống và nâng cao › Extras › Công cụ."
     ],
     "google-inside": [
       "Google vẫn hoạt động",
@@ -758,7 +758,7 @@
     "motion": [
       "Hiệu ứng chuyển động hợp với TV của bạn",
       "TV mạnh tạo hiệu ứng cho mọi thứ; TV đơn giản hơn chỉ tạo hiệu ứng cho những gì bạn chọn và tự giảm khi bị rớt khung hình.",
-      "Cài đặt › Màn hình và nguồn."
+      "Cài đặt › Ngày, đêm và thông báo."
     ],
     "frame-rate": [
       "Phim không bị giật",
@@ -768,7 +768,7 @@
     "wifi-check": [
       "Kiểm tra tốc độ internet",
       "Đo tốc độ internet của bạn chỉ với một lần chạm, bằng lời đơn giản. Tín hiệu Wi-Fi và độ trễ nằm trong Chẩn đoán.",
-      "Cài đặt › Hệ thống › Nâng cao › Mạng."
+      "Cài đặt › Hệ thống và nâng cao."
     ]
   },
   "plans_page": {

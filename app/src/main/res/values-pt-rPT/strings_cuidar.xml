@@ -64,7 +64,7 @@
     <string name="cuidar_item_ajuda">Quando pedir ajuda (segurar %1$s por 3 segundos), com a foto do ecrã</string>
     <string name="cuidar_item_lembrete">Quando um lembrete não for confirmado em %1$d minutos</string>
     <string name="cuidar_item_nao_ligou">Quando a TV não for ligada até a hora de costume</string>
-    <string name="cuidar_pode_desligar">Pode desligar quando quiser: Definições › Família › Cuidar de longe.</string>
+    <string name="cuidar_pode_desligar">Pode desligar quando quiser: Definições › Casa e telemóvel › Cuidar de longe.</string>
     <string name="cuidar_nao_aceito">Não aceito</string>
     <string name="cuidar_aceito">Aceito</string>
     <string name="cuidar_so_controle">Aceite pelo comando da TV.</string>
@@ -78,7 +78,7 @@
     <string name="cuidar_avisado">%1$s foi avisado</string>
     <string name="cuidar_pode_esperar">Pode esperar.</string>
     <string name="cuidar_nao_avisado">Não consegui avisar %1$s</string>
-    <string name="cuidar_sem_aparelho">Nenhum telemóvel está escolhido para receber. Veja Definições › Família › Cuidar de longe.</string>
+    <string name="cuidar_sem_aparelho">Nenhum telemóvel está escolhido para receber. Veja Definições › Casa e telemóvel › Cuidar de longe.</string>
     <string name="cuidar_sem_internet">Confira a internet e tente de novo.</string>
     <string name="cuidar_lembrete_sobre">Lembrete · %1$s</string>
     <string name="cuidar_lembrete_explica">Prima OK quando fizer.</string>

@@ -64,7 +64,7 @@
     <string name="cuidar_item_ajuda">Când cereți ajutor (țineți %1$s 3 secunde), cu o fotografie a ecranului</string>
     <string name="cuidar_item_lembrete">Când un memento nu este confirmat în %1$d minute</string>
     <string name="cuidar_item_nao_ligou">Când TV-ul nu e pornit până la ora obișnuită</string>
-    <string name="cuidar_pode_desligar">Puteți dezactiva oricând: Setări › Familie › Grijă de la distanță.</string>
+    <string name="cuidar_pode_desligar">Puteți dezactiva oricând: Setări › Casă și telefon › Grijă de la distanță.</string>
     <string name="cuidar_nao_aceito">Nu sunt de acord</string>
     <string name="cuidar_aceito">Sunt de acord</string>
     <string name="cuidar_so_controle">Fiți de acord folosind telecomanda TV-ului.</string>
@@ -78,7 +78,7 @@
     <string name="cuidar_avisado">%1$s a fost anunțat</string>
     <string name="cuidar_pode_esperar">Puteți aștepta.</string>
     <string name="cuidar_nao_avisado">Nu s-a putut anunța %1$s</string>
-    <string name="cuidar_sem_aparelho">Niciun telefon nu e setat să primească. Verificați Setări › Familie › Grijă de la distanță.</string>
+    <string name="cuidar_sem_aparelho">Niciun telefon nu e setat să primească. Verificați Setări › Casă și telefon › Grijă de la distanță.</string>
     <string name="cuidar_sem_internet">Verificați internetul și încercați din nou.</string>
     <string name="cuidar_lembrete_sobre">Memento · %1$s</string>
     <string name="cuidar_lembrete_explica">Apăsați OK când e gata.</string>

@@ -29,7 +29,7 @@ internal fun PainelWeb.cadastrarChave(req: Requisicao, token: String?, host: Str
             o.optText("clientData"), desafio, ChaveAcesso.rpId(host!!), ChaveAcesso.origem(host), o.optText("nome"), System.currentTimeMillis())
     } catch (e: ChaveAcesso.Recusa) {
         PainelArmazem.registrar(app, ip, "cadastrar digital", "recusado: ${e.message}")
-        return erro(400, "o celular mandou uma chave que a TV não aceita (${e.message})")
+        return erro(400, "o celular mandou uma chave que a TV não aceita")
     }
     val lista = PainelArmazem.chaves(app).filter { it.id != nova.id }
     if (lista.size >= ChaveAcesso.MAX_CHAVES) return erro(409, "já tem ${ChaveAcesso.MAX_CHAVES} digitais: apague uma antes")

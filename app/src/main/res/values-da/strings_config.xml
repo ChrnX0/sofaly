@@ -143,7 +143,7 @@
     <string name="cl_pin_atual">Nuværende PIN-kode</string>
     <string name="cl_entrar_celular">Log ind fra din telefon</string>
     <string name="cl_entrar_celular_det">Viser en QR-kode: din telefon scanner den og åbner panelet uden PIN-koden</string>
-    <string name="cl_ligue_painel">slå først Browserpanel til (Indstillinger › Fjernadgang)</string>
+    <string name="cl_ligue_painel">slå først Browserpanel til (Indstillinger › Hjem og telefon)</string>
     <string name="cl_pin_painel">Panelets PIN-kode</string>
     <string name="cl_ultimos">Seneste adgang</string>
     <string name="cl_nenhum_ainda">ingen endnu</string>
@@ -239,7 +239,7 @@
     <string name="cl_ci_venceu_ha">udløb for %1$d dage siden</string>
     <string name="cl_ci_formato_data">d. MMM yyyy</string>
     <string name="cl_vd_ja_dono">Sofaly er allerede enhedens ejer</string>
-    <string name="cl_vd_sem_shell">den indbyggede shell svarede ikke (par den i Indstillinger › System › Avanceret › Sofalys shell)</string>
+    <string name="cl_vd_sem_shell">den indbyggede shell svarede ikke (par den i Indstillinger › System og avanceret › Sofalys shell)</string>
     <string name="cl_vd_usuario">Android tillod ikke at fjerne brugeren %1$s</string>
     <string name="cl_vd_mudou">Tv\'ets brugere er ændret, siden du bekræftede (nu: %1$s). Intet blev fjernet; start forfra.</string>
     <string name="cl_vd_google">Android tillod ikke at sætte Google på pause et øjeblik</string>

@@ -206,7 +206,7 @@ object ManutencaoNoturna {
 
     private fun passo(nome: String, corpo: () -> Pair<ManutencaoRegras.Resultado, String>): ManutencaoRegras.Passo = try {
         val (r, d) = corpo(); ManutencaoRegras.Passo(nome, r, d)
-    } catch (e: Exception) { ManutencaoRegras.Passo(nome, ManutencaoRegras.Resultado.FALHOU, e.javaClass.simpleName) }
+    } catch (e: Exception) { ManutencaoRegras.Passo(nome, ManutencaoRegras.Resultado.FALHOU, br.paulo.tvlauncher.ErroMotivo.fraseEmPt(e)) }
 
     private fun acesso(app: Context): Pair<ManutencaoRegras.Resultado, String> {
         // Shell nunca pareado (ex.: logo depois de um reset) é configuração por fazer, não queda: não vira "Não consegui".
