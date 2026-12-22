@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.redactSecrets
 import br.paulo.tvlauncher.StoredFile
 import android.content.Context
 import android.util.Base64
@@ -130,7 +131,7 @@ object PainelArmazem {
         val p = ctx.getSharedPreferences(ARQUIVO_LOG, Context.MODE_PRIVATE)
         val atual = try { JSONArray(p.getString("itens", "[]")) } catch (e: Exception) { JSONArray() }
         val novo = JSONArray()
-        novo.put(JSONObject().put("quando", System.currentTimeMillis()).put("ip", ip).put("acao", acao).put("resultado", resultado))
+        novo.put(JSONObject().put("quando", System.currentTimeMillis()).put("ip", ip).put("acao", acao.redactSecrets()).put("resultado", resultado.redactSecrets()))
         for (i in 0 until minOf(atual.length(), MAX_LOG - 1)) novo.put(atual.get(i))
         StoredFile.keepUnreadable(p, "itens")
         p.edit().putString("itens", novo.toString()).apply()

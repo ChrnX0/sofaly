@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.mcp
 
+import br.paulo.tvlauncher.redactSecrets
 import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.ErroMotivo
 import br.paulo.tvlauncher.TvNotice
@@ -277,7 +278,7 @@ object PedidoIa {
             is ComandosIa.Acao.Casa -> {
                 if (!TvActions.homeReady(app)) return "a casa não está configurada (painel > Extras > Casa)"
                 filaCasa.execute {
-                    val r = try { TvActions.homeAction(app, a.entidade, a.acao); "ok" } catch (e: Exception) { e.message ?: ErroMotivo.fraseEmPt(e) }
+                    val r = try { TvActions.homeAction(app, a.entidade, a.acao); "ok" } catch (e: Exception) { e.message?.redactSecrets() ?: ErroMotivo.fraseEmPt(e) }
                     try { PainelArmazem.registrar(app, "cena/ia", "casa: ${a.entidade} ${a.acao}", r) } catch (e: Exception) { android.util.Log.w("Painel", "registro no painel falhou: ${e::class.java.simpleName}") }
                 }
             }

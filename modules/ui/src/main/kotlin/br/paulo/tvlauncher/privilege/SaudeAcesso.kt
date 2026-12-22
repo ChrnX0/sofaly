@@ -227,20 +227,20 @@ object SaudeAcesso {
 
     /**
      * Estado para o painel (aba Saúde, "acesso" em /api/saude) e o MCP (estado_tv, "saude"):
-     * {"shell":{"estado":"ok|fora|desligado|desconhecido","foraHaMin":N,"okHaMin":N},
+     * {"shell":{"estado":"ok|fora|desligado|ainda_nao_medido","foraHaMin":N,"okHaMin":N},
      *  "tunel":{"estado":...,"foraHaMin":N,"nome":"...","erro":"..."},
      *  "acao":"o que fazer (texto curto) ou null", "manutencao":{relatório da última noite}}
      */
     fun json(ctx: Context): JSONObject {
         val app = ctx.applicationContext
         val agora = SystemClock.elapsedRealtime()
-        val s = SaudeRegras.jsonItem(shell, agora).apply {
+        val s = SaudeRegras.jsonItem(shell, agora, shellEsperado(app)).apply {
             if (ultimoOkShell > 0) put("okHaMin", (agora - ultimoOkShell) / 60_000)
             // Desde a queda de verdade (hora do relógio guardada), não desde que o launcher reiniciou (Revisão, Sala 25/11:
             // "foraHaMin":16 com o shell fora desde 06:19, porque a versão nova tinha sido instalada 16 min antes).
             if (shell.ok == false) shellDownMs(app)?.let { put("foraHaMin", it / 60_000) }
         }
-        val t = SaudeRegras.jsonItem(tunel, agora).apply {
+        val t = SaudeRegras.jsonItem(tunel, agora, tunelEsperado(app)).apply {
             TunelTailscale.nome(app)?.let { put("nome", it) }
             TunelTailscale.ultimoErro(app)?.let { put("erro", it) }
             if (TunelTailscale.urlLogin != null || TunelTailscale.urlAtivar != null) put("faltaLogin", true)
@@ -293,9 +293,18 @@ object SaudeRegras {
     fun lugarSeguro(pacote: String?, classe: String?, nossoPacote: String): Boolean =
         pacote == nossoPacote && classe == AppIdentity.className("MainActivity")
 
-    fun estado(item: Item): String = when (item.ok) { true -> "ok"; false -> "fora"; null -> "desligado" }
+    /**
+     * O estado em uma palavra. [esperado]: o item devia estar no ar (já configurado). Sem leitura e esperado é "ainda não
+     * medido", não "desligado": o processo acabou de subir (Sala 22/12/2026, logo depois de instalar a v511413, o MCP disse
+     * que o shell e o túnel estavam desligados com os dois funcionando).
+     */
+    fun estado(item: Item, esperado: Boolean): String = when (item.ok) {
+        true -> "ok"
+        false -> "fora"
+        null -> if (esperado) "ainda_nao_medido" else "desligado"
+    }
 
-    fun jsonItem(item: Item, agora: Long): JSONObject = JSONObject().put("estado", estado(item)).apply {
+    fun jsonItem(item: Item, agora: Long, esperado: Boolean): JSONObject = JSONObject().put("estado", estado(item, esperado)).apply {
         if (item.ok == false) put("foraHaMin", (agora - item.foraDesde) / 60_000).put("avisado", item.avisado)
     }
 }

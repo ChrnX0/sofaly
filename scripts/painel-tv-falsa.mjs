@@ -11,6 +11,10 @@ export const RESPOSTAS = {
   '/api/apps': { apps: Array.from({ length: 12 }, (_, i) => ({
     pacote: 'com.exemplo.app' + i, nome: 'App ' + (i + 1), oculto: false, sistema: false, abrivel: true, podeOcultar: true, podeDesinstalar: true })) },
   '/api/tvs': { tvs: [] },
+  // Plugins: a vitrine leva o endereço da página do app; o mais comprido alargava a Tela inicial no celular (22/12/2026).
+  '/api/plugins': { ok: true, pro: true, max: 5, fundos: [], icones: [], cartoes: [], botoes: [], textos: { titulo: 'Plugins', det: 'Plugins', fundos: 'Plugins', icones: 'Plugins', cartoes: 'Plugins', descobrir: 'Plugins', nenhumFundo: 'Plugins', nenhumIcone: 'Plugins', nenhumCartao: 'Plugins', emUso: 'Plugins', usarFundo: 'Plugins', parar: 'Plugins', usarIcones: 'Plugins', iconesDet: 'Plugins', ligado: 'Plugins', desligado: 'Plugins', instalado: 'Plugins', instalar: 'Plugins', instalando: 'Plugins', abrirPlay: 'Plugins', seguranca: 'Plugins', limite: 'Plugins', semCert: 'Plugins', botoes: 'Plugins', nenhumBotao: 'Plugins' },
+    vitrine: [{ id: 'tvicons', nome: 'TV Icon Pack', tipo: 'Icons', descricao: 'Icons', instalado: false, acao: 'PAGINA',
+      pagina: 'https://github.com/SicMundus86/ProjectivyIconPack/releases/latest' }] },
   '/api/addons': { addons: [] },
   '/api/extras/diario-tv': { itens: [], webhook: '', origens: [], ultimo: '', passos: [] },
   '/api/papeis': { convites: [{ id: 'ab12cd34', papel: 'convidado', criado: AGORA, vence: AGORA + 86400000 }, { id: 'ef56ab78', papel: 'familia', criado: AGORA, vence: null }] },

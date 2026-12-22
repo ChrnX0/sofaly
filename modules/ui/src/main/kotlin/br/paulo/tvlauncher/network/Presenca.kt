@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.redactSecrets
 import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.resources.R
 import android.app.AlarmManager
@@ -196,7 +197,7 @@ object Presenca {
                     put(JSONObject().put("nome", it.nome).put("mac", it.mac!!.lowercase()).put("conta", it.mac!!.lowercase() in esc))
                 }
             })
-        } catch (e: Exception) { o.put("erro", e.message ?: "roteador sem resposta") }
+        } catch (e: Exception) { o.put("erro", e.message?.redactSecrets() ?: "roteador sem resposta") }
         return o
     }
 }

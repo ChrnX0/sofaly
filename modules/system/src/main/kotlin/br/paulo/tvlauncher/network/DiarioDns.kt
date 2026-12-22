@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.redactSecrets
 import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.StoredFile
 import br.paulo.tvlauncher.AppIdentity
@@ -58,7 +59,7 @@ object DiarioDns {
                 if (pausadoPorUsuarios(querer, outros)) ctx.getString(R.string.extras_diario_pausado) + " ($outros)" else "")
         } catch (e: Exception) {
             Log.w(TAG, "registro de rede recusado: ${e.safeSummary()}")
-            Extras.definirTexto(ctx, CHAVE_ERRO, e.javaClass.simpleName + ": " + (e.message ?: ""))
+            Extras.definirTexto(ctx, CHAVE_ERRO, e.javaClass.simpleName + ": " + (e.message?.redactSecrets() ?: ""))
         }
         if (!querer) apagarTudo(ctx)
     }

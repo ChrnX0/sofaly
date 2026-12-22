@@ -132,12 +132,14 @@ for (const l of LINGUAS) {
           if (!nomeDe(el)) semNome.push(el.outerHTML.slice(0, 90));
         }
         const semAlt = [...document.querySelectorAll('img')].filter((i) => visivel(i) && !i.hasAttribute('alt')).map((i) => i.src.slice(-40));
-        const largura = document.documentElement.scrollWidth - window.innerWidth;
+        // clientWidth, não innerWidth: no celular o Chrome alarga a janela junto com a página e a diferença dava 0 (22/12/2026).
+        const tela = document.documentElement.clientWidth;
+        const largura = document.documentElement.scrollWidth - tela;
         // Quem passa da largura: o elemento mais de dentro que sai pela direita (ou esquerda, no árabe).
         const culpados = largura > 1 ? [...document.querySelectorAll('body *')].filter((el) => {
           if (!visivel(el)) return false;
           const b = el.getBoundingClientRect();
-          const fora = (x) => x.right > window.innerWidth + 1 || x.left < -1;
+          const fora = (x) => x.right > tela + 1 || x.left < -1;
           return fora(b) && ![...el.children].some((c) => visivel(c) && fora(c.getBoundingClientRect()));
         }).slice(0, 3).map((el) => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (el.className && typeof el.className === 'string' ? '.' + el.className.split(' ')[0] : '') + ' "' + (el.textContent || '').trim().slice(0, 40) + '"') : [];
         const sobra = [];
@@ -194,7 +196,7 @@ for (const l of LINGUAS) {
           semNome: [...document.querySelectorAll('a[href], button, input, select, textarea, summary')].filter((e) => visivel(e) && !nome(e)).map((e) => e.outerHTML.slice(0, 80)),
           semAlt: [...document.querySelectorAll('img')].filter((i) => visivel(i) && !i.hasAttribute('alt')).map((i) => i.src.slice(-40)),
           titulo: document.title.trim(), h1: document.querySelectorAll('h1').length, principal: document.querySelectorAll('main, [role=main], section.entrar').length,
-          largura: document.documentElement.scrollWidth - window.innerWidth, lang: document.documentElement.lang, dir: document.documentElement.dir };
+          largura: document.documentElement.scrollWidth - document.documentElement.clientWidth, lang: document.documentElement.lang, dir: document.documentElement.dir };
       });
       conferidas++;
       const leitor = await page.evaluate(auditarLeitor);

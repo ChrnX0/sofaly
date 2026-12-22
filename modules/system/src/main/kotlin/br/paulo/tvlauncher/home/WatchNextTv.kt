@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.redactSecrets
 import android.content.Context
 import android.media.tv.TvContract
 import org.json.JSONArray
@@ -88,10 +89,10 @@ object WatchNextTv {
     fun diagnostico(ctx: Context): JSONObject = ler(ctx).fold(
         { l -> JSONObject().put("ok", true).put("quantos", l.size).put("apps", JSONArray(l.map { it.pacote }.distinct()))
             .put("titulos", JSONArray(l.take(5).map { it.titulo })) },
-        { e -> JSONObject().put("ok", false).put("erro", e.javaClass.simpleName + ": " + (e.message ?: "")) })
+        { e -> JSONObject().put("ok", false).put("erro", e.javaClass.simpleName + ": " + (e.message?.redactSecrets() ?: "")) })
         .put("read_tv_listings", ctx.checkSelfPermission("android.permission.READ_TV_LISTINGS") == android.content.pm.PackageManager.PERMISSION_GRANTED)
         .put("programas", programas(ctx).fold({ p -> JSONObject().put("quantos", p.size).put("com_imagem", p.count { it.third })
             .put("por_app", JSONObject(p.groupingBy { it.first }.eachCount())).put("exemplos", JSONArray(p.take(6).map { "${it.first}: ${it.second}" })) },
-            { e -> e.javaClass.simpleName + ": " + (e.message ?: "") }))
-        .put("canais", canais(ctx).fold({ c -> JSONArray(c.map { "${it.first}: ${it.second}" }) }, { e -> e.javaClass.simpleName + ": " + (e.message ?: "") }))
+            { e -> e.javaClass.simpleName + ": " + (e.message?.redactSecrets() ?: "") }))
+        .put("canais", canais(ctx).fold({ c -> JSONArray(c.map { "${it.first}: ${it.second}" }) }, { e -> e.javaClass.simpleName + ": " + (e.message?.redactSecrets() ?: "") }))
 }

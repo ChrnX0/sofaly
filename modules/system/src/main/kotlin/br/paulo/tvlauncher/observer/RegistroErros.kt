@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.redactSecrets
 import br.paulo.tvlauncher.safeSummary
 import android.content.Context
 import android.os.Build
@@ -84,7 +85,7 @@ object RegistroErros {
         val dir = pasta(ctx)
         dir.mkdirs()
         val f = File(dir, nomeArquivo(quando))
-        f.writeText(texto)
+        f.writeText(texto.redactSecrets())
         // A data do arquivo é a da saída, não a da gravação: a [Entrada.quando] (as 24 h do relatório de compatibilidade)
         // sai dela, e na primeira leitura (3 dias para trás) uma saída de anteontem contava como de agora.
         f.setLastModified(quando)
@@ -95,7 +96,7 @@ object RegistroErros {
     fun montarTexto(quando: Long, versao: String, aparelho: String, thread: String, e: Throwable, telas: String = ""): String {
         val sw = StringWriter()
         e.printStackTrace(PrintWriter(sw))
-        val pilha = sw.toString().let { if (it.length > LIMITE_CHARS) it.take(LIMITE_CHARS) + "\n… (cortado)" else it }
+        val pilha = sw.toString().redactSecrets().let { if (it.length > LIMITE_CHARS) it.take(LIMITE_CHARS) + "\n… (cortado)" else it }
         return buildString {
             append("Quando: ").append(SimpleDateFormat("dd/MM/yyyy HH:mm:ss", Locale.US).format(Date(quando))).append('\n')
             append("Versão do launcher: ").append(versao).append('\n')
@@ -112,7 +113,7 @@ object RegistroErros {
         var raiz = e
         var voltas = 0
         while (raiz.cause != null && raiz.cause !== raiz && voltas++ < 20) raiz = raiz.cause!!
-        val msg = raiz.message?.lineSequence()?.firstOrNull()?.take(160)
+        val msg = raiz.message?.redactSecrets()?.lineSequence()?.firstOrNull()?.take(160)
         return raiz.javaClass.simpleName + (if (msg.isNullOrBlank()) "" else ": $msg")
     }
 
@@ -147,7 +148,7 @@ object RegistroErros {
         val arquivos = pasta(ctx).listFiles { f -> f.name.startsWith("erro-") && f.name.endsWith(".txt") } ?: return emptyList()
         return arquivos.sortedByDescending { it.name }.mapNotNull { f ->
             try {
-                val t = f.readText()
+                val t = f.readText().redactSecrets()   // arquivo de versão antiga ainda traz a URL inteira
                 val resumo = t.lineSequence().firstOrNull { it.startsWith("Erro: ") }?.removePrefix("Erro: ") ?: "?"
                 Entrada(f, f.lastModified(), resumo, t)
             } catch (_: Exception) { null }

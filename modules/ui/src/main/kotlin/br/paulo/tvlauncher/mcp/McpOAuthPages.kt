@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.mcp
 
+import br.paulo.tvlauncher.redactSecrets
 import android.util.Log
 import br.paulo.tvlauncher.ConfirmacoesTv
 import br.paulo.tvlauncher.LoginGoogle
@@ -33,7 +34,7 @@ internal fun McpServidor.authorize(req: Requisicao): Resposta {
     if (LoginGoogle.configurado(app)) {
         if (req.metodo == "POST") return pagina(tx, tx.useGoogle, "<p>${tx.useGoogleTexto}</p>", null)
         val s = try { LoginGoogle.iniciar(app, p, prioritaria = autorizacao().temLogin(cliente)) } catch (e: Exception) {
-            return pagina(tx, tx.naoDeu, "<p>${Markup.escape(tx.mensagem(e.message ?: "erro ao falar com o Google"))}</p>", null)
+            return pagina(tx, tx.naoDeu, "<p>${Markup.escape(tx.mensagem(e.message?.redactSecrets() ?: "erro ao falar com o Google"))}</p>", null)
         }
         return paginaGoogle(tx, s, nome)
     }

@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.mcp
 
+import br.paulo.tvlauncher.redactErrors
+import br.paulo.tvlauncher.redactSecrets
 import br.paulo.tvlauncher.ErroMotivo
 import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.takeSafe
@@ -97,7 +99,7 @@ object McpProtocolo {
                 val uri = params.optText("uri")
                 val r = RECURSOS.firstOrNull { it.uri == uri } ?: return erro(id, -32002, "recurso não encontrado")
                 val texto = try { ferramentas.chamar(r.ferramenta, JSONObject(r.argumentos)) } catch (e: ErroFerramenta) {
-                    JSONObject().put("erro", e.message).toString()
+                    JSONObject().put("erro", e.message).redactErrors().toString()
                 } catch (e: Exception) { return erro(id, -32603, "erro na TV: ${ErroMotivo.fraseEmPt(e)}") }
                 ok(id, JSONObject().put("contents", JSONArray().put(JSONObject().put("uri", uri).put("mimeType", "application/json").put("text", texto))))
             }
@@ -192,7 +194,7 @@ object McpProtocolo {
     }
 
     private fun resultado(texto: String, erro: Boolean) = JSONObject()
-        .put("content", JSONArray().put(JSONObject().put("type", "text").put("text", texto)))
+        .put("content", JSONArray().put(JSONObject().put("type", "text").put("text", if (erro) texto.redactSecrets() else texto)))
         .put("isError", erro)
 
     private fun ok(id: Any, r: JSONObject) = JSONObject().put("jsonrpc", "2.0").put("id", id).put("result", r)

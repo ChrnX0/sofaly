@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.redactSecrets
 import br.paulo.tvlauncher.HttpDate
 import android.content.Context
 import java.io.File
@@ -106,7 +107,7 @@ object PainelDav {
                 else -> texto(saida, req, 405, "método não suportado", mapOf("Allow" to DavLogica.METODOS))
             }
         } catch (e: PainelArquivos.Erro) {
-            texto(saida, req, e.codigo, e.message ?: "erro")
+            texto(saida, req, e.codigo, e.message?.redactSecrets() ?: "erro")
         }
     }
 
