@@ -247,7 +247,7 @@ object HistoricoRede {
                 p.edit().putLong("reinicio", agora).putLong("reinicio_min", minFora).commit()   // antes de reiniciar: nunca em ciclo
                 gravar(app, ResumoRede.linhaEvento(agora, "sem Wi-Fi há $minFora min e religar não bastou: o Sofaly reiniciou a TV"))
                 Log.w(TAG, "sem Wi-Fi há $minFora min: reiniciando a TV")
-                TvOwner.reboot(app)?.let { evento(app, "reiniciar a TV falhou: $it") }
+                br.paulo.tvlauncher.alarm.AutomaticReboot.reboot(app)?.let { evento(app, "reiniciar a TV falhou: $it") }
             }
         }
     }

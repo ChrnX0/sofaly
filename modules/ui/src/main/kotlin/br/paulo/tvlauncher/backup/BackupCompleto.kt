@@ -153,6 +153,7 @@ object BackupCompleto {
         "uso_local",   // ideia 67: contagem de uso das telas, só para o dono ver nesta TV; nunca sai dela
         "comunidade_apps",   // ideia 70: só a data da última busca das fichas da comunidade (cache baixado de novo)
         // Auditoria de 01/12/2026 (o regex passou a pegar PREFS_*/ARQUIVO_* e dígitos): estas quatro são passageiras ou desta TV.
+        "automatic_reboot",   // reinício automático que deve voltar a dormir (AutomaticReboot): vale para a próxima partida DESTA TV
         "cruz",   // cruz: o último item escolhido em cada categoria e o último aberto (vale 6 h); foco da HOME, refaz sozinho
         "filtro_forcado",   // filtro noturno ligado/desligado na hora: vale até a próxima virada do horário (12 h no máximo)
         "player_vod_m3u",   // só a contagem de filmes/episódios de cada lista M3U (cache): relida na próxima carga da lista

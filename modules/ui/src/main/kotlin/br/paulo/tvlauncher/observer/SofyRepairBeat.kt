@@ -3,7 +3,6 @@ package br.paulo.tvlauncher.observer
 import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.ActiveNetwork
-import br.paulo.tvlauncher.TvOwner
 import br.paulo.tvlauncher.TvShell
 import br.paulo.tvlauncher.TvAccessibility
 import android.content.Context
@@ -16,6 +15,7 @@ import android.util.Log
 import br.paulo.tvlauncher.Config
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.TvScreensaver
+import br.paulo.tvlauncher.alarm.AutomaticReboot
 import br.paulo.tvlauncher.alarm.NaoPerturbe
 import br.paulo.tvlauncher.mcp.TunelTailscale
 import br.paulo.tvlauncher.panel.PainelSaude
@@ -324,7 +324,7 @@ object SofyRepairBeat {
             Tool.REBOOT -> {
                 SofyRepairTv.prefs(app).edit().putLong("reboot", System.currentTimeMillis()).commit()
                 saveCasesNow(app, c, tool)
-                TvOwner.reboot(app) == null
+                AutomaticReboot.reboot(app) == null
             }
             Tool.ASK_AI -> {
                 aiPlan = emptyList()   // se a pergunta falhar, o plano de OUTRO caso não pode ficar neste

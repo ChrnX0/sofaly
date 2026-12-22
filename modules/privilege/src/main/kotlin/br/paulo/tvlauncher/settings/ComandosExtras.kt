@@ -90,6 +90,7 @@ import java.io.File
  *  - saude                 JSON da saúde do acesso remoto (SaudeAcesso.json)
  *  - manutencao            roda a manutenção noturna agora, em segundo plano (relatório depois em "saude")
  *  - manutencao_resumo     mostra o resumo da última manutenção (só se houver algo e a HOME estiver na frente)
+ *  - automatic_reboot      reinicia como os consertos automáticos: tela apagada antes = volta a dormir depois (AutomaticReboot)
  * Versões (14/11/2026):
  *  - canal --es canal teste|normal   teste = esta TV instala também os pré-lançamentos (ver CanalAtualizacao)
  * Conferência (14/11/2026):
@@ -195,6 +196,8 @@ object ComandosExtras {
             Fundo.rodar("iptv-teste-adb") { br.paulo.tvlauncher.player.IptvTeste.rodar(app, n) }; "testando o canal $n; ver depois com iptv_teste_ver" }
         "iptv_teste_ver" -> br.paulo.tvlauncher.player.IptvTeste.ultimo
         "manutencao" -> { val app = ctx.applicationContext; Fundo.rodar("Manutencao-adb") { ManutencaoNoturna.rodar(app) }; "iniciado; ver depois com saude" }
+        "automatic_reboot" -> { val app = ctx.applicationContext
+            Fundo.rodar("reinicio-adb") { br.paulo.tvlauncher.alarm.AutomaticReboot.reboot(app)?.let { android.util.Log.w("TvLauncher.Reinicio", "não reiniciou: $it") } }; "reiniciando" }
         // Modo infantil por idade: quantos títulos já têm classificação; "--ez rodar true" classifica agora (a mesma
         // rotina da madrugada, numa thread própria; o fim sai no log TvLauncher.Idades).
         "idades" -> {

@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.util.Log
 import br.paulo.tvlauncher.alarm.AutoDesligar
+import br.paulo.tvlauncher.alarm.AutomaticReboot
 import br.paulo.tvlauncher.alarm.Despertador
 import br.paulo.tvlauncher.backup.BackupAutomatico
 import br.paulo.tvlauncher.home.StartupApp
@@ -19,6 +20,7 @@ import br.paulo.tvlauncher.player.Gravacoes
 import br.paulo.tvlauncher.backup.BackupNoturno
 import br.paulo.tvlauncher.family.CuidarDeLongeTv
 import br.paulo.tvlauncher.alarm.Desligamento
+import br.paulo.tvlauncher.alarm.ReturnToSleep
 import br.paulo.tvlauncher.observer.ManutencaoNoturna
 
 /**
@@ -73,6 +75,9 @@ class BootReceiver : BroadcastReceiver() {
     }
 
     private fun ligarNoFundo(context: Context) {
+        val teclaAntes = TvIdle.lastKeyAt
+        // O próprio Sofaly reiniciou a TV com a tela apagada (conserto): ela volta a dormir (ReturnToSleep.kt).
+        val voltarADormir = AutomaticReboot.takeReturnToSleep(context)
         Rotinas.agendar(context)
         runCatching { CuidarDeLongeTv.agendar(context) }   // Cuidar de longe: o próximo lembrete/aviso   // idem para as rotinas por horário (Rotinas.kt)
         Despertador.agendar(context)   // o Android esquece os alarmes agendados quando reinicia
@@ -90,7 +95,8 @@ class BootReceiver : BroadcastReceiver() {
         HistoricoRede.iniciar(context)   // histórico de rede: mede desde o boot
         AutoDesligar.iniciar(context)
         AcordarComLg.iniciar(context)
-        StartupApp.aoReiniciar(context)   // "Ao ligar a TV": o app escolhido em Tela e energia (StartupApp.kt)
+        if (!voltarADormir) StartupApp.aoReiniciar(context)   // "Ao ligar a TV": o app escolhido em Tela e energia (StartupApp.kt)
         DebloatPosOta.talvezReaplicar(context)   // a OTA desfez a limpeza? oculta de novo (DebloatPosOta.kt)
+        if (voltarADormir) ReturnToSleep.start(context, teclaAntes)
     }
 }
