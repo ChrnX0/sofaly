@@ -9,6 +9,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import br.paulo.tvlauncher.home.ScreenStyle
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.settings.BuscaAjustes
+import br.paulo.tvlauncher.settings.Grupo
 import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.settings.palavrasDaBuscaTabela
 import org.junit.Assert.assertTrue
@@ -75,6 +76,15 @@ class ConfigBuscaResultadosTest {
             .mapNotNull { linha -> todas(linha).filterIsInstance<TextView>().firstOrNull()?.text?.toString() }
     }
 
+    /** O 2º texto de cada resultado ("onde fica · explicação"). */
+    private fun detalhes(a: ConfigLauncherActivity): List<String> {
+        val campo = todas(a.window.decorView).filterIsInstance<EditText>().first()
+        val lista = (campo.parent as ViewGroup).let { it.getChildAt(it.indexOfChild(campo) + 1) as ViewGroup }
+        return (0 until lista.childCount).map { lista.getChildAt(it) }
+            .filter { it.isShown && it.isFocusable }
+            .mapNotNull { linha -> todas(linha).filterIsInstance<TextView>().getOrNull(1)?.text?.toString() }
+    }
+
     @Test fun todosOsResultadosNoVidro() = mostraTodosOsResultados()
     @Test fun todosOsResultadosNoGuiado() { ScreenStyle.set(app, ScreenStyle.GUIDED); mostraTodosOsResultados() }
     @Test fun todosOsResultadosNoPainel() { ScreenStyle.set(app, ScreenStyle.PANEL); mostraTodosOsResultados() }
@@ -135,6 +145,37 @@ class ConfigBuscaResultadosTest {
             textos.none { it.trimEnd().endsWith("·") })
         a.finish()
     }
+    /**
+     * Revisão de 22/12/2026 (Sala, v511662): os resultados diziam "Acesso remoto ·" e "Tela inicial ·", abas que o menu por
+     * grupos não mostra. O "onde fica" de cada resultado tem de ser um nome que está no menu.
+     */
+    @Test fun ondeFicaUsaOsNomesDoMenu() = ondeFicaNoMenu("tela", "acesso", "som", "rede")
+
+    @Config(qualifiers = "en-w960dp-h540dp-land-television-xhdpi")
+    @Test fun ondeFicaUsaOsNomesDoMenuEmIngles() = ondeFicaNoMenu("screen", "remote", "sound", "network")
+
+    private fun ondeFicaNoMenu(vararg termos: String) {
+        val a = abrirNaBusca(termos.first())
+        val menu = Grupo.entries.map { app.getString(it.titulo) }.toSet()
+        termos.forEach { termo ->
+            digitar(a, termo)
+            val lugares = detalhes(a).map { it.substringBefore(" · ") }
+            assertTrue("\"$termo\" devia ter resultados", lugares.isNotEmpty())
+            assertTrue("\"$termo\": lugares fora do menu: ${lugares.filter { it !in menu }}", lugares.all { it in menu })
+        }
+        a.finish()
+    }
+
+    /** Revisão de 22/12/2026: "vídeos do protetor" não achava a linha "Vídeos do protetor de tela". */
+    @Test fun achaOsVideosDoProtetor() {
+        val a = abrirNaBusca("vídeos do protetor")
+        val videos = app.getString(R.string.tvf_videos)
+        val idx = indice(a)
+        assertTrue("o índice devia ter \"$videos\": ${idx.filter { it.aba == 3 }.map { it.titulo }}", idx.any { it.titulo == videos })
+        assertTrue("a tela devia mostrar \"$videos\": ${resultados(a)}", videos in resultados(a))
+        a.finish()
+    }
+
     /**
      * Caça de 03/12/2026 (Sala), com o índice de verdade e as palavras extras da tabela (palavrasDaBusca): "simples",
      * "falar", "placar" e "Netflix" não achavam nada; "ler" achava "Alertas oficiais de tempo" pelo meio da palavra.

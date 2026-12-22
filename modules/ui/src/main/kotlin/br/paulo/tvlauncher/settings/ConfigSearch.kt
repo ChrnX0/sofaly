@@ -76,7 +76,7 @@ internal fun ConfigLauncherActivity.mostrarBusca(termo: String? = null) {
             val agora = System.currentTimeMillis()
             rec.forEach { r ->
                 val quando = android.text.format.DateUtils.getRelativeTimeSpanString(r.em, agora, android.text.format.DateUtils.MINUTE_IN_MILLIS)
-                resultados.addView(linha(r.titulo, "${abas[r.aba].titulo} · $quando", seta = true) { irPara(r.aba, r.titulo) }, lp())
+                resultados.addView(linha(r.titulo, "${ondeFica(r.aba, r.titulo)} · $quando", seta = true) { irPara(r.aba, r.titulo) }, lp())
             }
             return
         }
@@ -86,7 +86,7 @@ internal fun ConfigLauncherActivity.mostrarBusca(termo: String? = null) {
         if (achados.isEmpty()) { resultados.addView(info(getString(R.string.elv_aj_nada, termo), getString(R.string.elv_aj_nada_det)), lp()); return }
         achados.forEach { e ->
             // Linha sem explicação (chave do Extras só com o nome): "Tela inicial", sem o " · " solto no fim.
-            val onde = listOf(abas[e.aba].titulo, e.detalhe).filter { it.isNotBlank() }.joinToString(" · ")
+            val onde = listOf(ondeFica(e.aba, e.titulo), e.detalhe).filter { it.isNotBlank() }.joinToString(" · ")
             resultados.addView(linha(e.titulo, onde, seta = true) {
                 if (e.extras) startActivity(android.content.Intent(this, br.paulo.tvlauncher.ExtrasActivity::class.java).putExtra(br.paulo.tvlauncher.ExtrasActivity.EXTRA_FOCO, e.titulo))
                 else irPara(e.aba, e.titulo)
@@ -165,11 +165,23 @@ fun ConfigLauncherActivity.palavrasDaBuscaTabela(): List<Pair<String, String>> {
     return tabela.filter { it.first.isNotBlank() }
 }
 
+/** Grupo onde a linha [titulo] (montada pela aba [aba]) aparece no menu dos grupos. */
+private fun ConfigLauncherActivity.grupoDaLinha(aba: Int, titulo: String) =
+    grupoDoTituloNaTela()[titulo.trim()] ?: grupoPadraoDaAba(aba)
+
+/**
+ * O "onde fica" de um resultado da busca: o mesmo nome que o menu à vista mostra. Com o menu por grupos, o nome do grupo;
+ * sem ele (vidro ao lado, Modo simples), o da aba. A busca não tem nome próprio para lugar nenhum (Sala, v511662,
+ * 22/12/2026: os resultados citavam "Acesso remoto" e "Tela inicial", abas que o menu não mostrava).
+ */
+private fun ConfigLauncherActivity.ondeFica(aba: Int, titulo: String): String =
+    if (modoGrupos) getString(grupoDaLinha(aba, titulo).titulo) else abas[aba].titulo
+
 /** Abre a aba [aba] e põe o foco na linha [titulo] (rolando até ela). */
 internal fun ConfigLauncherActivity.irPara(aba: Int, titulo: String) {
     if (modoGrupos) {   // modo dos grupos: abre o grupo da linha e põe o foco nela
         val tituloLimpo = titulo.trim()
-        val alvoGrupo = grupoDoTituloNaTela()[tituloLimpo] ?: grupoPadraoDaAba(aba)
+        val alvoGrupo = grupoDaLinha(aba, tituloLimpo)
         grupoAtual = alvoGrupo
         ui.removeCallbacks(trocarAba); ui.removeCallbacks(trocarGrupo)
         itemDoMenu(aba)?.requestFocus()
