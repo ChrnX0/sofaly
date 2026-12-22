@@ -1438,6 +1438,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Host repetido":"Host ซ้ำ",
 "IP inválido (ex.: 192.168.1.10)":"IP ไม่ถูกต้อง (เช่น 192.168.1.10)",
 "JSON inválido":"JSON ไม่ถูกต้อง",
+"Teto inválido: use um número de 0 para cima (0 = sem teto).":"เพดานไม่ถูกต้อง: ใส่ตัวเลขตั้งแต่ 0 ขึ้นไป (0 = ไม่จำกัด)",
 "MAC inválido (ex.: AA:BB:CC:DD:EE:FF)":"MAC ไม่ถูกต้อง (เช่น AA:BB:CC:DD:EE:FF)",
 "PIN errado demais: o painel foi desligado. Religue na TV, em Configurações › Casa e celular.":"ใส่ PIN ผิดหลายครั้งเกินไป: แผงควบคุมถูกปิด เปิดอีกครั้งบนทีวีที่ การตั้งค่า › บ้านและโทรศัพท์",
 "PIN errado":"PIN ไม่ถูกต้อง",

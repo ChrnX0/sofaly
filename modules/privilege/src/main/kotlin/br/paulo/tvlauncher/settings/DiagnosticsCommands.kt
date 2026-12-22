@@ -68,14 +68,17 @@ internal object DiagnosticsCommands {
         // A IA do dono: `sofy_ai` = o estado (sem a chave); `sofy_ai --es provider claude|openai|perplexity|gemini|groq|
         // openrouter|custom [--es base http://192.168.x.x:11434/v1] [--es model nome] [--es key CHAVE]` grava; `sofy_ai_test` testa.
         "sofy_ai" -> {
-            // --es budget_usd 20: teto do mês em dólares (0 = sem teto; vazio ou ilegível = o de fábrica, US$ 20).
-            if (i.hasExtra("budget_usd")) br.paulo.tvlauncher.observer.SofyAi.setBudgetCents(ctx,
-                i.getStringExtra("budget_usd")?.trim()?.replace(',', '.')?.toDoubleOrNull()?.let { br.paulo.tvlauncher.observer.SofyAiRules.centsFromUsd(it) }
-                    ?: br.paulo.tvlauncher.observer.SofyAi.DEFAULT_BUDGET_CENTS)
-            // --ez backup true: grava a IA RESERVA; --es model_review nome: modelo da revisão das telas.
-            val slot = if (i.getBooleanExtra("backup", false)) br.paulo.tvlauncher.observer.SofyAi.BACKUP else ""
-            if (i.hasExtra("provider")) br.paulo.tvlauncher.observer.SofyAi.save(ctx, i.getStringExtra("provider"), i.getStringExtra("base"), i.getStringExtra("model"), i.getStringExtra("key"), slot, i.getStringExtra("model_review"))
-            br.paulo.tvlauncher.observer.SofyAi.json(ctx).toString()
+            // --es budget_usd 20: teto do mês em dólares (0 = sem teto). O que não for um teto é recusado e nada muda.
+            val hasBudget = i.hasExtra("budget_usd")
+            val cents = if (hasBudget) br.paulo.tvlauncher.observer.SofyAiRules.centsFromText(i.getStringExtra("budget_usd").orEmpty()) else null
+            if (hasBudget && cents == null) "teto recusado: use --es budget_usd com um número de 0 para cima (0 = sem teto); o teto ficou como estava"
+            else {
+                if (cents != null) br.paulo.tvlauncher.observer.SofyAi.setBudgetCents(ctx, cents)
+                // --ez backup true: grava a IA RESERVA; --es model_review nome: modelo da revisão das telas.
+                val slot = if (i.getBooleanExtra("backup", false)) br.paulo.tvlauncher.observer.SofyAi.BACKUP else ""
+                if (i.hasExtra("provider")) br.paulo.tvlauncher.observer.SofyAi.save(ctx, i.getStringExtra("provider"), i.getStringExtra("base"), i.getStringExtra("model"), i.getStringExtra("key"), slot, i.getStringExtra("model_review"))
+                br.paulo.tvlauncher.observer.SofyAi.json(ctx).toString()
+            }
         }
         // `screen_review [--es telas previsao,agenda]`: confere agora as telas (revisão da IA + segunda opinião), só com a TV parada.
         "screen_review" -> br.paulo.tvlauncher.observer.SofyScreenCheckTv.agora(ctx,

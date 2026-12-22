@@ -24,7 +24,10 @@ class SofyRepairTest {
         assertNull(SofyAiRules.centsFromUsd(Double.NEGATIVE_INFINITY))
         assertEquals(2_000L, SofyAiRules.centsFromUsd(20.0))
         assertEquals(0L, SofyAiRules.centsFromUsd(0.0))            // 0 escrito de propósito continua "sem teto"
-        assertEquals(0L, SofyAiRules.centsFromUsd(-5.0))
+        assertNull(SofyAiRules.centsFromUsd(-5.0))                  // negativo não é "sem teto"
+        assertNull(SofyAiRules.centsFromText("-0,5"))
+        assertNull(SofyAiRules.centsFromText("vinte"))
+        assertNull(SofyAiRules.centsFromText(""))
         assertEquals(10_000_000L, SofyAiRules.centsFromUsd(1e9))   // limite de US$ 100 mil
         assertEquals(1_234L, SofyAiRules.centsFromUsd(12.34))
     }

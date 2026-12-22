@@ -28,7 +28,10 @@ object SofyAi {
     const val DEFAULT_BUDGET_CENTS = SofyAiRules.DEFAULT_BUDGET_CENTS
 
     fun budgetCents(ctx: Context) = prefs(ctx).getLong("budget_usd_cents", DEFAULT_BUDGET_CENTS)
-    fun setBudgetCents(ctx: Context, cents: Long) { prefs(ctx).edit().putLong("budget_usd_cents", cents.coerceAtLeast(0)).apply() }
+    /** 0 = sem teto, só quando é o que se pediu; um negativo não é teto e não muda nada. */
+    fun setBudgetCents(ctx: Context, cents: Long) {
+        if (cents >= 0) prefs(ctx).edit().putLong("budget_usd_cents", cents).apply()
+    }
     fun monthTokens(ctx: Context): Long {
         val p = prefs(ctx)
         return if (p.getInt("month", 0) == SofyAiRules.month(System.currentTimeMillis())) p.getLong("month_tokens", 0) else 0

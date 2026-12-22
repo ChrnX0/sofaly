@@ -1438,6 +1438,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Host repetido":"Host bị lặp",
 "IP inválido (ex.: 192.168.1.10)":"IP không hợp lệ (vd. 192.168.1.10)",
 "JSON inválido":"JSON không hợp lệ",
+"Teto inválido: use um número de 0 para cima (0 = sem teto).":"Hạn mức không hợp lệ: nhập một số từ 0 trở lên (0 = không giới hạn).",
 "MAC inválido (ex.: AA:BB:CC:DD:EE:FF)":"MAC không hợp lệ (vd. AA:BB:CC:DD:EE:FF)",
 "PIN errado demais: o painel foi desligado. Religue na TV, em Configurações › Casa e celular.":"Nhập sai PIN quá nhiều lần: bảng điều khiển đã bị tắt. Bật lại trên TV, tại Cài đặt › Nhà và điện thoại.",
 "PIN errado":"Sai PIN",

@@ -1438,6 +1438,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Host repetido":"Herhaalde Host",
 "IP inválido (ex.: 192.168.1.10)":"Ongeldig IP (bijv. 192.168.1.10)",
 "JSON inválido":"Ongeldige JSON",
+"Teto inválido: use um número de 0 para cima (0 = sem teto).":"Ongeldige limiet: gebruik een getal vanaf 0 (0 = geen limiet).",
 "MAC inválido (ex.: AA:BB:CC:DD:EE:FF)":"Ongeldig MAC (bijv. AA:BB:CC:DD:EE:FF)",
 "PIN errado demais: o painel foi desligado. Religue na TV, em Configurações › Casa e celular.":"Te vaak een verkeerde pincode: het paneel is uitgeschakeld. Zet het weer aan op de tv, bij Instellingen › Huis en telefoon.",
 "PIN errado":"Verkeerde pincode",

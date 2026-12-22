@@ -4428,8 +4428,12 @@ async function sofyIa() {
     $('sofyIaSalvar').addEventListener('click', async () => {
       const corpo = { provider: prov.value, base: base.value, model: modelo.value, model_review: $('sofyIaModeloRevisao').value };
       // Campo vazio = manter o teto de agora (não vale como "sem teto"; para isso, escreva 0).
-      const teto = $('sofyIaTeto').value.trim().replace(',', '.');
-      if (teto !== '') corpo.budget_usd = Math.max(0, parseFloat(teto) || 0);
+      const campoTeto = $('sofyIaTeto'), teto = campoTeto.value.trim().replace(',', '.');
+      // Texto que o campo numérico não entende chega vazio (badInput): é recusado, como o negativo, e nada é gravado.
+      if (campoTeto.validity.badInput || (teto !== '' && !(Number.isFinite(Number(teto)) && Number(teto) >= 0))) {
+        dizer('Teto inválido: use um número de 0 para cima (0 = sem teto).'); return;
+      }
+      if (teto !== '') corpo.budget_usd = Number(teto);
       if (chave.value) corpo.key = chave.value;
       try { await chamar('POST', '/api/sofy/ai', corpo); chave.value = ''; dizer('Salvo.'); } catch (e) { dizer(textoErro(e)); }
     });

@@ -1438,6 +1438,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Host repetido":"Επαναλαμβανόμενο Host",
 "IP inválido (ex.: 192.168.1.10)":"Μη έγκυρη IP (π.χ. 192.168.1.10)",
 "JSON inválido":"Μη έγκυρο JSON",
+"Teto inválido: use um número de 0 para cima (0 = sem teto).":"Μη έγκυρο όριο: βάλτε αριθμό από 0 και πάνω (0 = χωρίς όριο).",
 "MAC inválido (ex.: AA:BB:CC:DD:EE:FF)":"Μη έγκυρη MAC (π.χ. AA:BB:CC:DD:EE:FF)",
 "PIN errado demais: o painel foi desligado. Religue na TV, em Configurações › Casa e celular.":"Πάρα πολλά λάθος PIN: ο πίνακας απενεργοποιήθηκε. Ενεργοποιήστε τον ξανά στην τηλεόραση, στο Ρυθμίσεις › Σπίτι και κινητό.",
 "PIN errado":"Λάθος PIN",

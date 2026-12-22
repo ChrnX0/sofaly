@@ -1438,6 +1438,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Host repetido":"중복된 Host",
 "IP inválido (ex.: 192.168.1.10)":"잘못된 IP(예: 192.168.1.10)",
 "JSON inválido":"잘못된 JSON",
+"Teto inválido: use um número de 0 para cima (0 = sem teto).":"잘못된 한도입니다. 0 이상의 숫자를 입력하세요 (0 = 한도 없음).",
 "MAC inválido (ex.: AA:BB:CC:DD:EE:FF)":"잘못된 MAC(예: AA:BB:CC:DD:EE:FF)",
 "PIN errado demais: o painel foi desligado. Religue na TV, em Configurações › Casa e celular.":"잘못된 PIN이 너무 많아 패널이 꺼졌습니다. TV의 설정 › 집과 휴대폰에서 다시 켜세요.",
 "PIN errado":"PIN이 틀렸습니다",

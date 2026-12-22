@@ -287,17 +287,17 @@ object SofyAiRules {
     fun isCheap(model: String) = price(model).output <= CHEAP_OUTPUT_MAX
 
     /**
-     * Dólares -> centavos do teto, de 0 a US$ 100 mil. Null se não for um número de verdade (NaN, infinito): NaN daria 0
-     * e 0 quer dizer "sem teto", então quem chama mantém o teto de agora em vez de apagá-lo.
+     * Dólares -> centavos do teto, de 0 a US$ 100 mil. Null se não for um teto (NaN, infinito, negativo): NaN e negativo
+     * dariam 0, e 0 quer dizer "sem teto", então quem chama recusa e o teto de agora fica.
      */
     fun centsFromUsd(usd: Double): Long? {
-        if (!usd.isFinite()) return null
-        val centavos = Math.round(usd.coerceIn(0.0, 100_000.0) * 100)
+        if (!usd.isFinite() || usd < 0) return null
+        val centavos = Math.round(usd.coerceAtMost(100_000.0) * 100)
         // Um teto pequeno (US$ 0,004) não pode arredondar para 0, que é "sem teto": fica no menor teto que existe.
         return if (usd > 0 && centavos == 0L) 1L else centavos
     }
 
-    /** O que a pessoa escreveu (ponto ou vírgula) -> centavos do teto; null se não for um número. */
+    /** O que a pessoa escreveu (ponto ou vírgula) -> centavos do teto; null se não for um teto. */
     fun centsFromText(t: String): Long? = t.trim().replace(',', '.').toDoubleOrNull()?.let { centsFromUsd(it) }
 
     /** Os centavos do teto escritos em dólares, sem perder centavo: 50 -> "0.50", 2000 -> "20". */

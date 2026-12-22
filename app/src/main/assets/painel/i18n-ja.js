@@ -1438,6 +1438,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Host repetido":"Hostが重複しています",
 "IP inválido (ex.: 192.168.1.10)":"無効なIP（例: 192.168.1.10）",
 "JSON inválido":"無効なJSON",
+"Teto inválido: use um número de 0 para cima (0 = sem teto).":"上限が無効です。0以上の数値を入力してください（0＝上限なし）。",
 "MAC inválido (ex.: AA:BB:CC:DD:EE:FF)":"無効なMAC（例: AA:BB:CC:DD:EE:FF）",
 "PIN errado demais: o painel foi desligado. Religue na TV, em Configurações › Casa e celular.":"PIN の誤りが多すぎるため、パネルがオフになりました。テレビの 設定 › 家とスマホ でもう一度オンにしてください。",
 "PIN errado":"PINが違います",

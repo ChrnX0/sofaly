@@ -1438,6 +1438,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Host repetido":"Ismétlődő Host",
 "IP inválido (ex.: 192.168.1.10)":"Érvénytelen IP (pl. 192.168.1.10)",
 "JSON inválido":"Érvénytelen JSON",
+"Teto inválido: use um número de 0 para cima (0 = sem teto).":"Érvénytelen keret: 0 vagy nagyobb számot adjon meg (0 = nincs keret).",
 "MAC inválido (ex.: AA:BB:CC:DD:EE:FF)":"Érvénytelen MAC (pl. AA:BB:CC:DD:EE:FF)",
 "PIN errado demais: o painel foi desligado. Religue na TV, em Configurações › Casa e celular.":"Túl sok hibás PIN: a panel kikapcsolt. Kapcsold vissza a tévén: Beállítások › Otthon és telefon.",
 "PIN errado":"Hibás PIN",

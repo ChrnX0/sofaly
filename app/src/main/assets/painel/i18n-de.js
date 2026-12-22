@@ -1438,6 +1438,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Host repetido":"Wiederholter Host",
 "IP inválido (ex.: 192.168.1.10)":"Ungültige IP (z. B. 192.168.1.10)",
 "JSON inválido":"Ungültiges JSON",
+"Teto inválido: use um número de 0 para cima (0 = sem teto).":"Ungültiges Limit: Gib eine Zahl ab 0 ein (0 = kein Limit).",
 "MAC inválido (ex.: AA:BB:CC:DD:EE:FF)":"Ungültige MAC (z. B. AA:BB:CC:DD:EE:FF)",
 "PIN errado demais: o painel foi desligado. Religue na TV, em Configurações › Casa e celular.":"Zu oft falsche PIN: Das Panel wurde ausgeschaltet. Schalte es am Fernseher wieder ein, unter Einstellungen › Zuhause und Handy.",
 "PIN errado":"Falsche PIN",

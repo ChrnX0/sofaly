@@ -1438,6 +1438,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Host repetido":"Toistuva Host",
 "IP inválido (ex.: 192.168.1.10)":"Virheellinen IP (esim. 192.168.1.10)",
 "JSON inválido":"Virheellinen JSON",
+"Teto inválido: use um número de 0 para cima (0 = sem teto).":"Virheellinen raja: anna luku 0 tai suurempi (0 = ei rajaa).",
 "MAC inválido (ex.: AA:BB:CC:DD:EE:FF)":"Virheellinen MAC (esim. AA:BB:CC:DD:EE:FF)",
 "PIN errado demais: o painel foi desligado. Religue na TV, em Configurações › Casa e celular.":"Liian monta väärää PIN-koodia: paneeli kytkettiin pois. Kytke se uudelleen päälle televisiossa kohdassa Asetukset › Koti ja puhelin.",
 "PIN errado":"Väärä PIN",

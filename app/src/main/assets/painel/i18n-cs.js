@@ -1438,6 +1438,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Host repetido":"Opakovaná hlavička Host",
 "IP inválido (ex.: 192.168.1.10)":"Neplatná IP (např. 192.168.1.10)",
 "JSON inválido":"Neplatný JSON",
+"Teto inválido: use um número de 0 para cima (0 = sem teto).":"Neplatný limit: zadejte číslo od 0 výš (0 = bez limitu).",
 "MAC inválido (ex.: AA:BB:CC:DD:EE:FF)":"Neplatná MAC (např. AA:BB:CC:DD:EE:FF)",
 "PIN errado demais: o painel foi desligado. Religue na TV, em Configurações › Casa e celular.":"Příliš mnoho špatných PINů: panel byl vypnut. Znovu ho zapněte na televizoru v Nastavení › Domov a telefon.",
 "PIN errado":"Špatný PIN",
