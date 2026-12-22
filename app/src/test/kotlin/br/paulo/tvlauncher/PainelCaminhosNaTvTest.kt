@@ -35,7 +35,7 @@ class PainelCaminhosNaTvTest {
         fun c(vararg k: String) = k.joinToString(" › ") { t[it] ?: error("a TV não tem $it em ${pastaTv(l)}") }
         val shell = (t["cfg_sec_shizuku"] ?: error("sem cfg_sec_shizuku")).replace(Regex("""\s*[（(][^（()）]*[)）]\s*$"""), "")
         return mapOf(
-            "remoto" to c("cfg_titulo", "cfg3_porta_casa_rede", "cl_aba_remoto"),
+            "remoto" to c("cfg_titulo", "cfgg_g5"),   // nas Configurações em grupos (o padrão) é o grupo "Casa e celular"
             "foto" to c("cfg_titulo", "cl_aba_conta", "fp_linha"),
             "confirmacoes" to c("cfg_titulo", "cl_aba_sistema", "cfg2_aba_avancado", "cl_sec_confirmacoes"),
             "shell" to c("cfg_titulo", "cl_aba_sistema", "cfg2_aba_avancado") + " › " + shell,
