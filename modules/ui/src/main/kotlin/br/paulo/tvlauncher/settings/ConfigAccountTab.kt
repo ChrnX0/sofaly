@@ -303,7 +303,7 @@ internal fun ConfigLauncherActivity.montarContasTv(caixa: LinearLayout, contas: 
     caixa.removeAllViews()
     fun adicionar(v: View) = caixa.addView(v, lp())
     for (f in contas) {
-        adicionar(linha(f.nome, "${ContaIptv.tipoLogin(f, textosConta)} · ${f.servidorVisivel}", valor = getString(R.string.cl_apagar)) {
+        adicionar(linha(f.nome, "${ContaIptv.tipoLogin(f, textosConta)} · ${f.servidorVisivel}", valor = getString(R.string.cl_apagar), recente = false) {
             // Com o controle parental ligado, apagar e cadastrar pedem o PIN: cadastrar de novo muda o id dos canais e
             // os bloqueados por canal deixariam de valer.
             exigirPinSeParental {

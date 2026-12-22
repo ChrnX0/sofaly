@@ -678,10 +678,11 @@ class ConfigLauncherActivity : Activity() {
      * Uma linha de opção: título e explicação à esquerda; à direita, conforme o tipo:
      *  - [chave] não nulo: a chave de liga/desliga (ligada = verde à direita);
      *  - [valor] não nulo: o valor atual em destaque (ex.: "5 min");
-     *  - [seta]: "›", para o que abre outra tela ou faz uma ação.
+     *  - [seta]: "›", para o que abre outra tela ou faz uma ação;
+     *  - [recente] falso: a linha não entra em "Mexidos há pouco" (ex.: apagar uma conta, que some junto com o nome).
      */
     internal fun linha(titulo: String, detalhe: String, chave: Boolean? = null, valor: String? = null, seta: Boolean = false,
-                      anterior: (() -> Unit)? = null, aoClicar: () -> Unit): LinhaCfg =
+                      anterior: (() -> Unit)? = null, recente: Boolean = true, aoClicar: () -> Unit): LinhaCfg =
         LinhaCfg(this, focavel = true).apply {
             this.anterior = anterior
             chaveUso = "opcao:$titulo"
@@ -694,7 +695,7 @@ class ConfigLauncherActivity : Activity() {
             setOnClickListener {
                 if (modoGrupos) esquecerGrupos()   // clique sem foco (TalkBack, MCP) também muda linhas de outros grupos
                 UsoLocal.contar(this@ConfigLauncherActivity, "opcao:$titulo")   // ideia 67
-                if (aba >= 0) lembrarRecente(aba, titulo)                        // elevação 12.2: "mexidos há pouco"
+                if (aba >= 0 && recente) lembrarRecente(aba, titulo)                        // elevação 12.2: "mexidos há pouco"
                 aoClicar()
             }
         }
