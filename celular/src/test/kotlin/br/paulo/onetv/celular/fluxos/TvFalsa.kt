@@ -35,6 +35,7 @@ class TvFalsa(porta: Int = Pareamento.PORTA_HTTPS) {
     val certificado: java.security.cert.X509Certificate
     private val servidor: SSLServerSocket
     private val threads = Executors.newCachedThreadPool()
+    private val porteiro: Thread
 
     init {
         val par = KeyPairGenerator.getInstance("RSA").apply { initialize(2048) }.generateKeyPair()
@@ -59,12 +60,12 @@ class TvFalsa(porta: Int = Pareamento.PORTA_HTTPS) {
             reuseAddress = true
             bind(InetSocketAddress(InetAddress.getByName("127.0.0.1"), porta))
         }
-        Thread({
+        porteiro = Thread({
             while (!servidor.isClosed) {
                 val s = runCatching { servidor.accept() }.getOrNull() ?: continue
                 threads.execute { runCatching { atender(s) }; runCatching { s.close() } }
             }
-        }, "TvFalsa").apply { isDaemon = true }.start()
+        }, "TvFalsa").apply { isDaemon = true; start() }
     }
 
     private fun atender(s: java.net.Socket) {
@@ -108,7 +109,16 @@ class TvFalsa(porta: Int = Pareamento.PORTA_HTTPS) {
         extras[caminho] = cabecalhos
     }
 
-    fun parar() { runCatching { servidor.close() }; threads.shutdownNow() }
+    /**
+     * A ordem importa: fecha a porta, espera quem aceita conexões sair e só então encerra o pool. Uma conexão aceita na
+     * hora do fechamento ainda ia para o pool já encerrado (RejectedExecutionException na thread "TvFalsa", que o
+     * TvCaiNoMeioTest contava como queda do app: build 50924644020, 21/12/2026).
+     */
+    fun parar() {
+        runCatching { servidor.close() }
+        porteiro.join()
+        threads.shutdownNow()
+    }
 
     companion object {
         /**
