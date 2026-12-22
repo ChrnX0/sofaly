@@ -5,7 +5,7 @@
     <string name="famc_det">Anak dan cucu mengirim foto dan pesan ke TV ini lewat tautan, tanpa akun</string>
     <string name="famc_ligado">Aktif</string>
     <string name="famc_texto">Pindai kode dan bagikan tautannya ke keluarga. Siapa pun yang punya tautan bisa mengirim foto dan catatan, yang langsung muncul di sini. Tidak ada yang melewati server kami.</string>
-    <string name="famc_sem_tunel">Ini memakai akses dari luar rumah (Tailscale), yang belum disiapkan di TV ini. Siapkan di Setelan › Rumah dan akses jarak jauh › Akses jarak jauh, lalu kembali ke sini.</string>
+    <string name="famc_sem_tunel">Ini memakai akses dari luar rumah (Tailscale), yang belum disiapkan di TV ini. Siapkan di Setelan › Rumah dan ponsel, lalu kembali ke sini.</string>
     <string name="famc_trocar">Tautan baru</string>
     <string name="famc_trocar_det">Tautan lama langsung tidak berfungsi</string>
     <string name="famc_desligar">Matikan</string>

@@ -164,7 +164,7 @@
     <string name="qr_gerar_outro">Kode baru</string>
     <string name="tentar_de_novo">Coba lagi</string>
     <string name="qr_fechar">Tutup</string>
-    <string name="qr_painel_fora">Panel tidak berjalan.\nAktifkan di Setelan › Rumah dan akses jarak jauh › Akses jarak jauh › Panel browser (perlu PIN).</string>
+    <string name="qr_painel_fora">Panel tidak berjalan.\nAktifkan di Setelan › Rumah dan ponsel › Panel browser (perlu PIN).</string>
     <string name="qr_pronto">Selesai</string>
     <string name="qr_entrou">Ponsel sudah masuk ke panel.</string>
     <string name="qr_venceu">Kode kedaluwarsa (berlaku 2 mnt).\nTekan \"%1$s\" untuk menampilkan kode baru.</string>
@@ -172,11 +172,11 @@
     <string name="qr_destino">Ponsel langsung terbuka di: “%1$s”.</string>
     <string name="cc_dica_conta">Di ponsel, ketuk \"Masuk dengan Google\" dan gunakan %1$s (akun TV ini).</string>
     <string name="cc_pin">Pertama, PIN</string>
-    <string name="cc_pin_det">Atur PIN di Setelan › Rumah dan akses jarak jauh › Akses jarak jauh › Panel browser.\nItulah yang Anda ketik saat Claude meminta masuk ke TV.</string>
+    <string name="cc_pin_det">Atur PIN di Setelan › Rumah dan ponsel › Panel browser.\nItulah yang Anda ketik saat Claude meminta masuk ke TV.</string>
     <string name="cc_sem_tunel">Versi ini tidak membawa terowongan</string>
     <string name="cc_sem_tunel_det">Sofaly dibuat tanpa Tailscale. Pasang versi lengkap.</string>
     <string name="cc_desligado">Nonaktif</string>
-    <string name="cc_desligado_det">Aktifkan di Setelan › Rumah dan akses jarak jauh › Akses jarak jauh › Claude lewat internet.</string>
+    <string name="cc_desligado_det">Aktifkan di Setelan › Rumah dan ponsel › Claude lewat internet.</string>
     <string name="cc_login">1. Masuk ke Tailscale</string>
     <string name="cc_login_det">Arahkan kamera ponsel ke kode di sebelah ini dan masuk (gratis).%1$s\n\nTailscale membuat alamat aman di internet khusus untuk TV ini.</string>
     <string name="cc_ativar">2. Aktifkan alamat publik</string>

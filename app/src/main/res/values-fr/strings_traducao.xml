@@ -164,7 +164,7 @@
     <string name="qr_gerar_outro">Nouveau code</string>
     <string name="tentar_de_novo">Réessayer</string>
     <string name="qr_fechar">Fermer</string>
-    <string name="qr_painel_fora">Le panneau ne tourne pas.\nActivez-le dans Paramètres › Maison et accès à distance › Accès à distance › Panneau du navigateur (nécessite un PIN).</string>
+    <string name="qr_painel_fora">Le panneau ne tourne pas.\nActivez-le dans Paramètres › Maison et téléphone › Panneau du navigateur (nécessite un PIN).</string>
     <string name="qr_pronto">C’est fait</string>
     <string name="qr_entrou">Le téléphone s’est connecté au panneau.</string>
     <string name="qr_venceu">Le code a expiré (il dure 2 min).\nAppuyez sur « %1$s » pour en afficher un nouveau.</string>
@@ -172,11 +172,11 @@
     <string name="qr_destino">Le téléphone s’ouvre directement sur : « %1$s ».</string>
     <string name="cc_dica_conta">Sur le téléphone, touchez « Se connecter avec Google » et utilisez %1$s (le compte de cette TV).</string>
     <string name="cc_pin">D’abord, un PIN</string>
-    <string name="cc_pin_det">Définissez le PIN dans Paramètres › Maison et accès à distance › Accès à distance › Panneau du navigateur.\nC’est ce que vous saisissez quand Claude demande à se connecter à la TV.</string>
+    <string name="cc_pin_det">Définissez le PIN dans Paramètres › Maison et téléphone › Panneau du navigateur.\nC’est ce que vous saisissez quand Claude demande à se connecter à la TV.</string>
     <string name="cc_sem_tunel">Cette version est venue sans le tunnel</string>
     <string name="cc_sem_tunel_det">Sofaly a été compilé sans Tailscale. Installez la version complète.</string>
     <string name="cc_desligado">Désactivé</string>
-    <string name="cc_desligado_det">Activez-le dans Paramètres › Maison et accès à distance › Accès à distance › Claude via internet.</string>
+    <string name="cc_desligado_det">Activez-le dans Paramètres › Maison et téléphone › Claude via internet.</string>
     <string name="cc_login">1. Se connecter à Tailscale</string>
     <string name="cc_login_det">Pointez l’appareil photo du téléphone vers le code à côté et connectez-vous (c’est gratuit).%1$s\n\nTailscale crée une adresse sécurisée sur internet rien que pour cette TV.</string>
     <string name="cc_ativar">2. Activer l’adresse publique</string>

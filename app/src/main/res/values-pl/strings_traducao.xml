@@ -164,7 +164,7 @@
     <string name="qr_gerar_outro">Nowy kod</string>
     <string name="tentar_de_novo">Spróbuj ponownie</string>
     <string name="qr_fechar">Zamknij</string>
-    <string name="qr_painel_fora">Panel nie działa.\nWłącz go w Ustawienia › Dom i dostęp zdalny › Dostęp zdalny › Panel w przeglądarce (wymaga PIN-u).</string>
+    <string name="qr_painel_fora">Panel nie działa.\nWłącz go w Ustawienia › Dom i telefon › Panel w przeglądarce (wymaga PIN-u).</string>
     <string name="qr_pronto">Gotowe</string>
     <string name="qr_entrou">Telefon zalogował się do panelu.</string>
     <string name="qr_venceu">Kod wygasł (jest ważny 2 min).\nNaciśnij „%1$s”, by pokazać nowy.</string>
@@ -172,11 +172,11 @@
     <string name="qr_destino">Telefon otworzy od razu: „%1$s”.</string>
     <string name="cc_dica_conta">Na telefonie stuknij „Zaloguj przez Google” i użyj %1$s (konta tego telewizora).</string>
     <string name="cc_pin">Najpierw PIN</string>
-    <string name="cc_pin_det">Ustaw PIN w Ustawienia › Dom i dostęp zdalny › Dostęp zdalny › Panel w przeglądarce.\nWpisujesz go, gdy Claude prosi o zalogowanie do telewizora.</string>
+    <string name="cc_pin_det">Ustaw PIN w Ustawienia › Dom i telefon › Panel w przeglądarce.\nWpisujesz go, gdy Claude prosi o zalogowanie do telewizora.</string>
     <string name="cc_sem_tunel">Ta wersja nie ma tunelu</string>
     <string name="cc_sem_tunel_det">Sofaly zbudowano bez Tailscale. Zainstaluj pełną wersję.</string>
     <string name="cc_desligado">Wył.</string>
-    <string name="cc_desligado_det">Włącz w Ustawienia › Dom i dostęp zdalny › Dostęp zdalny › Claude przez internet.</string>
+    <string name="cc_desligado_det">Włącz w Ustawienia › Dom i telefon › Claude przez internet.</string>
     <string name="cc_login">1. Zaloguj się do Tailscale</string>
     <string name="cc_login_det">Skieruj aparat telefonu na kod obok i zaloguj się (to bezpłatne).%1$s\n\nTailscale tworzy bezpieczny adres w internecie tylko dla tego telewizora.</string>
     <string name="cc_ativar">2. Włącz adres publiczny</string>

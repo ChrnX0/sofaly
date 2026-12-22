@@ -188,7 +188,7 @@
     <string name="qr_gerar_outro">Új kód</string>
     <string name="tentar_de_novo">Próbálja újra</string>
     <string name="qr_fechar">Bezárás</string>
-    <string name="qr_painel_fora">A panel nem fut.\nKapcsolja be a Beállítások › Otthon és távoli hozzáférés › Távoli hozzáférés › Böngészőpanel menüben (PIN kell hozzá).</string>
+    <string name="qr_painel_fora">A panel nem fut.\nKapcsolja be a Beállítások › Otthon és telefon › Böngészőpanel menüben (PIN kell hozzá).</string>
     <string name="qr_pronto">Kész</string>
     <string name="qr_entrou">A telefon csatlakozott a panelhez.</string>
     <string name="qr_venceu">A kód lejárt (2 percig érvényes).\nNyomja meg a \"%1$s\" gombot egy új megjelenítéséhez.</string>
@@ -196,11 +196,11 @@
     <string name="qr_destino">A telefon közvetlenül ide nyílik: „%1$s”.</string>
     <string name="cc_dica_conta">A telefonon koppintson a \"Bejelentkezés Google-lal\" gombra, és használja ezt: %1$s (ennek a TV-nek a fiókja).</string>
     <string name="cc_pin">Először egy PIN</string>
-    <string name="cc_pin_det">Állítsa be a PIN-t a Beállítások › Otthon és távoli hozzáférés › Távoli hozzáférés › Böngészőpanel menüben.\nEzt írja be, amikor a Claude csatlakozást kér a TV-hez.</string>
+    <string name="cc_pin_det">Állítsa be a PIN-t a Beállítások › Otthon és telefon › Böngészőpanel menüben.\nEzt írja be, amikor a Claude csatlakozást kér a TV-hez.</string>
     <string name="cc_sem_tunel">Ez a verzió az alagút nélkül érkezett</string>
     <string name="cc_sem_tunel_det">A Sofaly Tailscale nélkül készült. Telepítse a teljes verziót.</string>
     <string name="cc_desligado">Ki</string>
-    <string name="cc_desligado_det">Kapcsolja be a Beállítások › Otthon és távoli hozzáférés › Távoli hozzáférés › Claude az interneten menüben.</string>
+    <string name="cc_desligado_det">Kapcsolja be a Beállítások › Otthon és telefon › Claude az interneten menüben.</string>
     <string name="cc_login">1. Bejelentkezés a Tailscale-be</string>
     <string name="cc_login_det">Irányítsa a telefon kameráját a mellette lévő kódra, és jelentkezzen be (ingyenes).%1$s\n\nA Tailscale biztonságos internetes címet hoz létre csak ennek a TV-nek.</string>
     <string name="cc_ativar">2. A nyilvános cím bekapcsolása</string>
