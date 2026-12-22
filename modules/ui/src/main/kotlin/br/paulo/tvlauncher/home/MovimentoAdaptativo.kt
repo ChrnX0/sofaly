@@ -105,6 +105,14 @@ object MovimentoAdaptativo {
         return efetivo(doAparelho(ctx), reb, p.getLong("rebaixado_em", 0L), System.currentTimeMillis(), semAnimacao)
     }
 
+    /** "Remover animações" do sistema (ou a escala de animação zerada). */
+    fun semAnimacoes(ctx: Context): Boolean = runCatching {
+        android.provider.Settings.Global.getFloat(ctx.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
+    }.getOrDefault(false)
+
+    /** O nível com que a HOME roda de verdade nesta TV, já com o ajuste de animações do sistema. */
+    fun naTv(ctx: Context): Nivel = atual(ctx, semAnimacoes(ctx))
+
     fun rebaixar(ctx: Context, para: Nivel) {
         ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
             .putString("rebaixado", para.name).putLong("rebaixado_em", System.currentTimeMillis()).apply()

@@ -266,11 +266,17 @@ object CanalBusca {
         // "O que passa" responde pelo canal que a lista e a grade mostram: as qualidades do mesmo canal viram um só, que usa
         // o guia de qualquer uma delas. Na Sala (22/12/2026) a escolha caía na "Discovery Channel FHD", sem guia na lista
         // do provedor, e a resposta era "sem programação" com a grade cheia. Só junta canais permitidos, como a tela.
-        val familias by lazy(LazyThreadSafetyMode.NONE) { VariantesCanal.agrupar(dados!!.canais.filter(dados.permitido)) }
-        val naTela = HashMap<String, Canal>()
-        fun daTela(c: Canal): Canal = naTela.getOrPut(c.id) {
-            val id = familias.representante(c.id)
-            familias.canais.firstOrNull { it.id == id } ?: c
+        // Canal de mesmo nome de OUTRO país fica de fora: quem pede "discovery brasil" não pode ouvir o guia de Portugal. O
+        // país é o do canal escolhido; se a lista não diz, o do pedido ou o da TV. Canal sem país na lista continua junto.
+        val permitidos by lazy(LazyThreadSafetyMode.NONE) { dados!!.canais.filter(dados.permitido).map { it to paisDoCanal(it) } }
+        val familias = HashMap<String?, VariantesCanal.Grupos>()
+        fun daTela(pedido: String, c: Canal): Canal {
+            val pais = paisDoCanal(c) ?: separarPais(pedido.take(MAX_TERMO)).second ?: dados!!.paisUsuario?.takeIf { it.isNotBlank() }?.uppercase()
+            val g = familias.getOrPut(pais) {
+                VariantesCanal.agrupar(permitidos.filter { (_, p) -> pais == null || p == null || p == pais }.map { it.first })
+            }
+            val id = g.representante(c.id)
+            return g.canais.firstOrNull { it.id == id } ?: c
         }
         for (a in plano.acoes) {
             val (tipo, pedido) = when (a) {
@@ -289,8 +295,8 @@ object CanalBusca {
                     ComandosIa.Acao.TocarCanal(pedido, e.canal.id, e.canal.nome, e.canal.numero)
                 } else {
                     // O guia é lido uma vez só, já com os canais de todos os "o que passa" deste pedido.
-                    val g = guia ?: dados.guia(pedidosGuia(plano) { p -> (escolha(p) as? Escolha.Achou)?.let { daTela(it.canal) } }).also { guia = it }
-                    ComandosIa.Acao.OQuePassa(pedido, textoAgora(daTela(e.canal), g, agora, fuso))
+                    val g = guia ?: dados.guia(pedidosGuia(plano) { p -> (escolha(p) as? Escolha.Achou)?.let { daTela(p, it.canal) } }).also { guia = it }
+                    ComandosIa.Acao.OQuePassa(pedido, textoAgora(daTela(pedido, e.canal), g, agora, fuso))
                 }
             }
         }

@@ -171,6 +171,27 @@ class CanalBuscaTest {
         assertEquals("Discovery Turbo FHD (153): sem programação no guia.", oQuePassa("Discovery Turbo") { true }.first.acoes.single().descricao)
     }
 
+    // Revisão do #2367: o mesmo canal em dois países não pode trocar de guia (Portugal vem antes na lista).
+    @Test fun oQuePassaNaoUsaOGuiaDeOutroPais() {
+        val dois = listOf(
+            canal("pt", "Discovery Channel FHD", 134, grupo = "Portugal", guia = "disc.pt"),
+            canal("br", "Discovery Channel HD", 135, grupo = "Brasil", guia = "disc.br"),
+            canal("br2", "Discovery Channel SD", 136, grupo = "Brasil"),
+        )
+        fun lidos(pedido: String, lista: List<Canal>, tv: String?): Set<String> {
+            var ids = emptySet<String>()
+            val dados = CanalBusca.Dados(lista, { true }, { ids = it; Guia(emptyList()) }, tv)
+            CanalBusca.resolver(ComandosIa.conferir("""{"acoes":[{"tipo":"o_que_passa","canal":"$pedido"}]}""", emptyMap()), dados, 0L, TimeZone.getTimeZone("UTC"))
+            return ids
+        }
+        assertEquals(setOf("disc.br"), lidos("discovery channel brasil", dois, "PT"))
+        assertEquals(setOf("disc.pt"), lidos("discovery channel portugal", dois, "BR"))
+        assertEquals(setOf("disc.br"), lidos("136", dois, "PT"))          // SD do Brasil, sem guia: usa a HD do Brasil
+        // A lista não diz o país do canal escolhido: vale o da TV, e a variante de outro país fica de fora.
+        val semPais = listOf(canal("x", "Discovery Channel 4K", 1, grupo = "4K")) + dois
+        assertEquals(setOf("disc.br"), lidos("1", semPais, "BR"))
+    }
+
     @Test fun oQuePassaNaoLeOGuiaDeVarianteBloqueada() {
         val (r, lidos) = oQuePassa("134") { it.id != "d:2" }
         assertEquals("Discovery Channel FHD (134): sem programação no guia.", r.acoes.single().descricao)

@@ -139,7 +139,7 @@ object DesempenhoTv {
             val mediana = obsIssue.copyOf(obsQuadros.coerceAtMost(OBS_RODADA)).sorted().let { it[it.size / 2] }
             val crua = RoundLog.Round(System.currentTimeMillis(), obsQuadros, obsLentos, obsPerdidos, obsPior.toInt(), mediana,
                 (duracao / 1000).toInt(), "", "", false)
-            fun guardarRodada(estado: String) = registrar(app, crua.copy(motion = MovimentoAdaptativo.atual(app, false).name, state = estado,
+            fun guardarRodada(estado: String) = registrar(app, crua.copy(motion = MovimentoAdaptativo.naTv(app).name, state = estado,
                 test = TestMuteMark.active(app)))
             // Arranque do processo (versão nova, reinício): não vira sinal (Desempenho.aquecendo, #714).
             if (Desempenho.aquecendo(obsInicio, android.os.Process.getStartUptimeMillis())) {

@@ -15,13 +15,12 @@ import br.paulo.tvlauncher.tipoDaCapa
  * itensDePlugin), em HomeCrossRefresh.kt desde 08/12/2026.
  */
 
-internal fun MainActivity.semAnimacoes() =
-    runCatching { android.provider.Settings.Global.getFloat(contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f }.getOrDefault(false)
+internal fun MainActivity.semAnimacoes() = MovimentoAdaptativo.semAnimacoes(this)
 
 /** Na volta da HOME: o nível que vale (aparelho, rebaixado, forçado pelo adb) e o juiz dos quadros. */
 internal fun MainActivity.ligarMovimento() {
     val c = cruz ?: return
-    c.nivel = MovimentoAdaptativo.atual(this, semAnimacoes())
+    c.nivel = MovimentoAdaptativo.naTv(this)
     DesempenhoTv.limiteMs = MovimentoAdaptativo.limiteQuadroMs(runCatching { windowManager.defaultDisplay.refreshRate }.getOrDefault(60f))
     DesempenhoTv.aoPesado = if (c.nivel > MovimentoAdaptativo.Nivel.ECONOMICO) ({ ui.post { rebaixarMovimento() } }) else null
 }
