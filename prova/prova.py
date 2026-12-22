@@ -9,7 +9,7 @@ OUT = 'prova/saida'; os.makedirs(OUT, exist_ok=True)
 falhas = []
 
 def sh(*a, check=False):
-    return subprocess.run(['adb'] + list(a), capture_output=True, text=True, timeout=120, check=check).stdout
+    return subprocess.run(['adb'] + list(a), capture_output=True, text=True, errors='replace', timeout=120, check=check).stdout
 def ok(c, m):
     print(('ok: ' if c else 'FALHOU: ') + m, flush=True)
     if not c: falhas.append(m)
@@ -136,13 +136,14 @@ if int(sh('shell', 'getprop', 'ro.build.version.sdk')) < 33:
     sh('shell', 'stop'); sh('shell', 'setprop', 'sys.boot_completed', '0'); sh('shell', 'start')
     ok(esperar(lambda: True if sh('shell', 'getprop', 'sys.boot_completed').strip() == '1' else None, 180) is True, 'emulador de volta em pt-BR')
     time.sleep(30); sh('shell', 'wm', 'dismiss-keyguard')
-sh('shell', 'cmd', 'locale', 'set-app-locales', PKG, '--locales', 'pt-BR')
+sh('shell', 'cmd', 'locale', 'set-app-locales', PKG, '--locales', 'pt-BR'); time.sleep(8)
 link = f"http://10.0.2.2:8080/#qr={'a1'*24}&fp={fp}"
 sh('shell', 'settings', 'put', 'global', 'hide_error_dialogs', '1')
 print(sh('shell', f"am start -W -a android.intent.action.VIEW -d '{link}' -n {PKG}/br.paulo.onetv.celular.TvsActivity"))
 n = esperar(lambda: achar(rid='android:id/button1'), 40); ok(n is not None, 'o link do QR pergunta antes de conectar'); tocar(n)
 time.sleep(8); foto('01-pareado')
 ok(not concedida(CAM) and not concedida(MIC), 'depois de parear: nenhuma permissão concedida')
+n = esperar(lambda: achar('Agora não'), 40); ok(n is not None, 'depois de parear o app oferece usar fora de casa'); tocar(n); time.sleep(2)
 
 print([l.strip() for l in sh('shell', 'dumpsys', 'package', PKG).splitlines() if 'versionCode' in l or 'versionName' in l])
 
