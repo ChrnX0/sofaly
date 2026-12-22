@@ -2892,8 +2892,17 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "última vez:":"마지막 실행:",
 "nunca":"없음",
 "Não perturbe durante filme: avisos comuns esperam e voltam num resumo (alarme, campainha e segurança sempre aparecem)":"영화 중 방해 금지: 일반 알림은 기다렸다가 요약으로 다시 표시됩니다(알람, 초인종, 안전 알림은 항상 표시)",
-"O IP da TV mudou desde o certificado: pelo nome continua funcionando; pelo IP, gere um novo.":"인증서를 만든 뒤 TV IP가 바뀌었습니다. 이름으로는 계속 작동하며, IP로 쓰려면 새로 만드세요."
+"O IP da TV mudou desde o certificado: pelo nome continua funcionando; pelo IP, gere um novo.":"인증서를 만든 뒤 TV IP가 바뀌었습니다. 이름으로는 계속 작동하며, IP로 쓰려면 새로 만드세요.",
+"o endereço do Home Assistant não existe na rede: confira o endereço":"Home Assistant 주소가 네트워크에 없습니다. 주소를 확인하세요",
+"a TV está sem rede: confira o Wi-Fi":"TV에 네트워크가 없습니다. Wi-Fi를 확인하세요",
+"o Home Assistant demorou demais para responder: confira se ele está ligado":"Home Assistant 응답이 너무 늦습니다. 켜져 있는지 확인하세요",
+"o Home Assistant não atendeu: confira se ele está ligado e se o endereço está certo":"Home Assistant가 응답하지 않습니다. 켜져 있는지와 주소를 확인하세요",
+"não consegui abrir a conexão segura com o Home Assistant: confira o endereço":"Home Assistant와 보안 연결을 열 수 없습니다. 주소를 확인하세요",
+"o Home Assistant recusou a chave de acesso: crie outra nele e salve de novo":"Home Assistant가 액세스 키를 거부했습니다. 새로 만들어 다시 저장하세요",
+"o Home Assistant não está configurado":"Home Assistant가 설정되지 않았습니다",
+"a chave de acesso do Home Assistant sumiu: salve de novo":"Home Assistant 액세스 키가 없어졌습니다. 다시 저장하세요"
 },P:[
+["^o Home Assistant respondeu com o erro (\\d+): confira se ele está funcionando$","Home Assistant가 오류 $1로 응답했습니다. 작동 중인지 확인하세요"],
 ["^(.+) instalado\\.$","$1 설치됨."],
 ["^Não deu para instalar: (.+)$","설치할 수 없음: $1"],
 ["^No celular, toque em \"Sign in with Google\" e use (.+) \\(a conta desta TV\\)\\.$","휴대폰에서 ‘Google로 로그인’을 누르고 $1(이 TV의 계정)을(를) 사용하세요."],

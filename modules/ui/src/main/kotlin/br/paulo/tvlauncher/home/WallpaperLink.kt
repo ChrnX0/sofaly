@@ -71,7 +71,7 @@ object WallpaperLink {
         } catch (e: Http.RedirectRefused) {
             return "o link saiu do https"
         } catch (e: Exception) {
-            return e.message ?: e.javaClass.simpleName
+            return br.paulo.tvlauncher.ErroClaro.mensagem(ctx, e)
         } finally {
             parcial.delete()
         }

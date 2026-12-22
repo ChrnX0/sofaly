@@ -300,4 +300,10 @@
     <string name="erro_inesperado">ข้อผิดพลาดที่ไม่คาดคิด</string>
     <string name="bn_parcial">บันทึกสำเนาบนทีวีแล้ว; %1$s ล้มเหลว (%2$s)</string>
     <string name="tm_marcar_q">ตั้งเวลานับถอยหลัง %1$s ไหม</string>
+    <string name="em_ha_endereco">ไม่มีที่อยู่ Home Assistant นี้ในเครือข่าย: ตรวจสอบที่อยู่</string>
+    <string name="em_ha_sem_rede">ทีวีไม่มีเครือข่าย: ตรวจสอบ Wi-Fi</string>
+    <string name="em_ha_demorou">Home Assistant ตอบช้าเกินไป: ตรวจสอบว่าเปิดอยู่</string>
+    <string name="em_ha_nao_atendeu">Home Assistant ไม่ตอบ: ตรวจสอบว่าเปิดอยู่และที่อยู่ถูกต้อง</string>
+    <string name="em_ha_segura">เชื่อมต่อแบบปลอดภัยกับ Home Assistant ไม่ได้: ตรวจสอบที่อยู่</string>
+    <string name="em_ha_chave">Home Assistant ปฏิเสธคีย์เข้าถึง: สร้างคีย์ใหม่แล้วบันทึกอีกครั้ง</string>
 </resources>

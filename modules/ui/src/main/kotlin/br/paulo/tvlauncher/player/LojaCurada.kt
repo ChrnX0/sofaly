@@ -212,7 +212,7 @@ object LojaCurada {
             return "instalado: ${item.nome} ${r.versao ?: ""}".trim()
         } catch (e: Exception) {
             Log.w(TAG, "instalar $id falhou: ${e.safeSummary()}")
-            return "erro: ${e.javaClass.simpleName}"
+            return "erro: ${br.paulo.tvlauncher.ErroMotivo.fraseEmPt(e)}"
         } finally {
             criado?.delete(); ocupada.set(false)
         }

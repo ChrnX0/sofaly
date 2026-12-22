@@ -300,4 +300,10 @@
     <string name="erro_inesperado">onverwachte fout</string>
     <string name="bn_parcial">kopie opgeslagen op de tv; %1$s mislukt (%2$s)</string>
     <string name="tm_marcar_q">Timer instellen op %1$s?</string>
+    <string name="em_ha_endereco">het Home Assistant-adres bestaat niet in het netwerk: controleer het adres</string>
+    <string name="em_ha_sem_rede">de tv heeft geen netwerk: controleer de wifi</string>
+    <string name="em_ha_demorou">Home Assistant deed er te lang over: controleer of hij aanstaat</string>
+    <string name="em_ha_nao_atendeu">Home Assistant antwoordde niet: controleer of hij aanstaat en of het adres klopt</string>
+    <string name="em_ha_segura">geen beveiligde verbinding met Home Assistant: controleer het adres</string>
+    <string name="em_ha_chave">Home Assistant weigerde de toegangssleutel: maak daar een nieuwe en sla die opnieuw op</string>
 </resources>

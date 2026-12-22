@@ -314,4 +314,10 @@
     <string name="erro_inesperado">непередбачена помилка</string>
     <string name="bn_parcial">копію збережено на телевізорі; %1$s не вдалося (%2$s)</string>
     <string name="tm_marcar_q">Встановити таймер на %1$s?</string>
+    <string name="em_ha_endereco">адреси Home Assistant немає в мережі: перевірте адресу</string>
+    <string name="em_ha_sem_rede">у телевізора немає мережі: перевірте Wi-Fi</string>
+    <string name="em_ha_demorou">Home Assistant відповідав надто довго: перевірте, що він увімкнений</string>
+    <string name="em_ha_nao_atendeu">Home Assistant не відповів: перевірте, що він увімкнений і адреса правильна</string>
+    <string name="em_ha_segura">не вдалося відкрити захищене з’єднання з Home Assistant: перевірте адресу</string>
+    <string name="em_ha_chave">Home Assistant відхилив ключ доступу: створіть новий і збережіть ще раз</string>
 </resources>

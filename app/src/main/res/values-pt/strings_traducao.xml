@@ -307,4 +307,10 @@
     <string name="erro_inesperado">erro inesperado</string>
     <string name="bn_parcial">cópia salva na TV; %1$s falhou (%2$s)</string>
     <string name="tm_marcar_q">Marcar um timer de %1$s?</string>
+    <string name="em_ha_endereco">o endereço do Home Assistant não existe na rede: confira o endereço</string>
+    <string name="em_ha_sem_rede">a TV está sem rede: confira o Wi-Fi</string>
+    <string name="em_ha_demorou">o Home Assistant demorou demais para responder: confira se ele está ligado</string>
+    <string name="em_ha_nao_atendeu">o Home Assistant não atendeu: confira se ele está ligado e se o endereço está certo</string>
+    <string name="em_ha_segura">não consegui abrir a conexão segura com o Home Assistant: confira o endereço</string>
+    <string name="em_ha_chave">o Home Assistant recusou a chave de acesso: crie outra nele e salve de novo</string>
 </resources>

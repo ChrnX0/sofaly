@@ -2892,8 +2892,17 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "última vez:":"legutóbb:",
 "nunca":"soha",
 "Não perturbe durante filme: avisos comuns esperam e voltam num resumo (alarme, campainha e segurança sempre aparecem)":"Ne zavarjanak filmnézés közben: a szokásos értesítések várnak, és összefoglalóban térnek vissza (az ébresztő, a csengő és a biztonsági riasztások mindig megjelennek)",
-"O IP da TV mudou desde o certificado: pelo nome continua funcionando; pelo IP, gere um novo.":"A TV IP-címe megváltozott a tanúsítvány óta: név szerint továbbra is működik; IP-hez hozz létre újat."
+"O IP da TV mudou desde o certificado: pelo nome continua funcionando; pelo IP, gere um novo.":"A TV IP-címe megváltozott a tanúsítvány óta: név szerint továbbra is működik; IP-hez hozz létre újat.",
+"o endereço do Home Assistant não existe na rede: confira o endereço":"a Home Assistant címe nincs a hálózaton: ellenőrizd a címet",
+"a TV está sem rede: confira o Wi-Fi":"a TV-nek nincs hálózata: ellenőrizd a Wi-Fit",
+"o Home Assistant demorou demais para responder: confira se ele está ligado":"a Home Assistant túl sokáig nem válaszolt: ellenőrizd, hogy be van-e kapcsolva",
+"o Home Assistant não atendeu: confira se ele está ligado e se o endereço está certo":"a Home Assistant nem válaszolt: ellenőrizd, hogy be van-e kapcsolva, és jó-e a cím",
+"não consegui abrir a conexão segura com o Home Assistant: confira o endereço":"nem sikerült biztonságos kapcsolatot nyitni a Home Assistanttal: ellenőrizd a címet",
+"o Home Assistant recusou a chave de acesso: crie outra nele e salve de novo":"a Home Assistant elutasította a hozzáférési kulcsot: hozz létre ott újat, és mentsd el újra",
+"o Home Assistant não está configurado":"A Home Assistant nincs beállítva",
+"a chave de acesso do Home Assistant sumiu: salve de novo":"A Home Assistant hozzáférési kulcsa eltűnt: mentse el újra"
 },P:[
+["^o Home Assistant respondeu com o erro (\\d+): confira se ele está funcionando$","A Home Assistant $1 hibával válaszolt: ellenőrizze, hogy működik-e"],
 ["^(.+) instalado\\.$","$1 telepítve."],
 ["^Não deu para instalar: (.+)$","Nem sikerült telepíteni: $1"],
 ["^No celular, toque em \"Sign in with Google\" e use (.+) \\(a conta desta TV\\)\\.$","A telefonon koppintson a \"Bejelentkezés Google-lal\" gombra, és használja ezt: $1 (ennek a TV-nek a fiókja)."],

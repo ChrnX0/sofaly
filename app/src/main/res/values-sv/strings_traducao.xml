@@ -300,4 +300,10 @@
     <string name="erro_inesperado">oväntat fel</string>
     <string name="bn_parcial">kopia sparad på tv:n; %1$s misslyckades (%2$s)</string>
     <string name="tm_marcar_q">Ställa en timer på %1$s?</string>
+    <string name="em_ha_endereco">Home Assistant-adressen finns inte i nätverket: kontrollera adressen</string>
+    <string name="em_ha_sem_rede">TV:n har inget nätverk: kontrollera wifi</string>
+    <string name="em_ha_demorou">Home Assistant tog för lång tid på sig: kontrollera att den är på</string>
+    <string name="em_ha_nao_atendeu">Home Assistant svarade inte: kontrollera att den är på och att adressen stämmer</string>
+    <string name="em_ha_segura">kunde inte öppna en säker anslutning till Home Assistant: kontrollera adressen</string>
+    <string name="em_ha_chave">Home Assistant nekade åtkomstnyckeln: skapa en ny där och spara igen</string>
 </resources>

@@ -2892,8 +2892,17 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "última vez:":"последний раз:",
 "nunca":"никогда",
 "Não perturbe durante filme: avisos comuns esperam e voltam num resumo (alarme, campainha e segurança sempre aparecem)":"Не беспокоить во время фильмов: обычные уведомления ждут и возвращаются сводкой (будильник, дверной звонок и оповещения безопасности показываются всегда)",
-"O IP da TV mudou desde o certificado: pelo nome continua funcionando; pelo IP, gere um novo.":"IP телевизора изменился после выпуска сертификата: по имени всё работает; для IP создайте новый."
+"O IP da TV mudou desde o certificado: pelo nome continua funcionando; pelo IP, gere um novo.":"IP телевизора изменился после выпуска сертификата: по имени всё работает; для IP создайте новый.",
+"o endereço do Home Assistant não existe na rede: confira o endereço":"адрес Home Assistant не найден в сети: проверьте адрес",
+"a TV está sem rede: confira o Wi-Fi":"у телевизора нет сети: проверьте Wi-Fi",
+"o Home Assistant demorou demais para responder: confira se ele está ligado":"Home Assistant слишком долго не отвечал: проверьте, что он включён",
+"o Home Assistant não atendeu: confira se ele está ligado e se o endereço está certo":"Home Assistant не ответил: проверьте, что он включён и адрес верный",
+"não consegui abrir a conexão segura com o Home Assistant: confira o endereço":"не удалось открыть защищённое соединение с Home Assistant: проверьте адрес",
+"o Home Assistant recusou a chave de acesso: crie outra nele e salve de novo":"Home Assistant отклонил ключ доступа: создайте новый и сохраните снова",
+"o Home Assistant não está configurado":"Home Assistant не настроен",
+"a chave de acesso do Home Assistant sumiu: salve de novo":"Ключ доступа Home Assistant пропал: сохраните его снова"
 },P:[
+["^o Home Assistant respondeu com o erro (\\d+): confira se ele está funcionando$","Home Assistant ответил ошибкой $1: проверьте, работает ли он"],
 ["^(.+) instalado\\.$","$1 установлено."],
 ["^Não deu para instalar: (.+)$","Не удалось установить: $1"],
 ["^No celular, toque em \"Sign in with Google\" e use (.+) \\(a conta desta TV\\)\\.$","На телефоне нажмите «Войти через Google» и используйте $1 (аккаунт этого ТВ)."],

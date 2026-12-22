@@ -2892,8 +2892,17 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "última vez:":"dernière fois :",
 "nunca":"jamais",
 "Não perturbe durante filme: avisos comuns esperam e voltam num resumo (alarme, campainha e segurança sempre aparecem)":"Ne pas déranger pendant les films : les avis ordinaires attendent et reviennent dans un résumé (réveil, sonnette et alertes de sécurité s’affichent toujours)",
-"O IP da TV mudou desde o certificado: pelo nome continua funcionando; pelo IP, gere um novo.":"L’IP de la TV a changé depuis le certificat : par le nom, cela fonctionne toujours ; par l’IP, créez-en un nouveau."
+"O IP da TV mudou desde o certificado: pelo nome continua funcionando; pelo IP, gere um novo.":"L’IP de la TV a changé depuis le certificat : par le nom, cela fonctionne toujours ; par l’IP, créez-en un nouveau.",
+"o endereço do Home Assistant não existe na rede: confira o endereço":"l’adresse de Home Assistant n’existe pas sur le réseau : vérifiez l’adresse",
+"a TV está sem rede: confira o Wi-Fi":"la TV n’a pas de réseau : vérifiez le Wi-Fi",
+"o Home Assistant demorou demais para responder: confira se ele está ligado":"Home Assistant a mis trop de temps à répondre : vérifiez qu’il est allumé",
+"o Home Assistant não atendeu: confira se ele está ligado e se o endereço está certo":"Home Assistant n’a pas répondu : vérifiez qu’il est allumé et que l’adresse est correcte",
+"não consegui abrir a conexão segura com o Home Assistant: confira o endereço":"impossible d’ouvrir une connexion sécurisée avec Home Assistant : vérifiez l’adresse",
+"o Home Assistant recusou a chave de acesso: crie outra nele e salve de novo":"Home Assistant a refusé la clé d’accès : créez-en une autre et enregistrez-la à nouveau",
+"o Home Assistant não está configurado":"Home Assistant n’est pas configuré",
+"a chave de acesso do Home Assistant sumiu: salve de novo":"La clé d’accès de Home Assistant a disparu : enregistrez-la à nouveau"
 },P:[
+["^o Home Assistant respondeu com o erro (\\d+): confira se ele está funcionando$","Home Assistant a répondu avec l’erreur $1 : vérifiez qu’il fonctionne"],
 ["^(.+) instalado\\.$","$1 installé."],
 ["^Não deu para instalar: (.+)$","Installation impossible : $1"],
 ["^No celular, toque em \"Sign in with Google\" e use (.+) \\(a conta desta TV\\)\\.$","Sur le téléphone, touchez « Se connecter avec Google » et utilisez $1 (le compte de cette TV)."],

@@ -307,4 +307,10 @@
     <string name="erro_inesperado">neočekávaná chyba</string>
     <string name="bn_parcial">kopie uložena v televizoru; %1$s selhalo (%2$s)</string>
     <string name="tm_marcar_q">Nastavit časovač na %1$s?</string>
+    <string name="em_ha_endereco">adresa Home Assistant v síti neexistuje: zkontrolujte adresu</string>
+    <string name="em_ha_sem_rede">televizor nemá síť: zkontrolujte Wi-Fi</string>
+    <string name="em_ha_demorou">Home Assistant odpovídal příliš dlouho: zkontrolujte, že je zapnutý</string>
+    <string name="em_ha_nao_atendeu">Home Assistant neodpověděl: zkontrolujte, že je zapnutý a adresa správná</string>
+    <string name="em_ha_segura">nepodařilo se navázat zabezpečené spojení s Home Assistant: zkontrolujte adresu</string>
+    <string name="em_ha_chave">Home Assistant odmítl přístupový klíč: vytvořte tam nový a uložte znovu</string>
 </resources>

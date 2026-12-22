@@ -300,4 +300,10 @@
     <string name="erro_inesperado">váratlan hiba</string>
     <string name="bn_parcial">másolat elmentve a TV-re; %1$s sikertelen (%2$s)</string>
     <string name="tm_marcar_q">Beállítja az időzítőt %1$s időtartamra?</string>
+    <string name="em_ha_endereco">a Home Assistant címe nincs a hálózaton: ellenőrizd a címet</string>
+    <string name="em_ha_sem_rede">a TV-nek nincs hálózata: ellenőrizd a Wi-Fit</string>
+    <string name="em_ha_demorou">a Home Assistant túl sokáig nem válaszolt: ellenőrizd, hogy be van-e kapcsolva</string>
+    <string name="em_ha_nao_atendeu">a Home Assistant nem válaszolt: ellenőrizd, hogy be van-e kapcsolva, és jó-e a cím</string>
+    <string name="em_ha_segura">nem sikerült biztonságos kapcsolatot nyitni a Home Assistanttal: ellenőrizd a címet</string>
+    <string name="em_ha_chave">a Home Assistant elutasította a hozzáférési kulcsot: hozz létre ott újat, és mentsd el újra</string>
 </resources>

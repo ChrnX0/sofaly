@@ -462,7 +462,7 @@ object BackupCompleto {
         is CofreBackup.SenhaErrada -> ctx.getString(br.paulo.tvlauncher.resources.R.string.bk_motivo_senha)
         is IllegalArgumentException -> ctx.getString(br.paulo.tvlauncher.resources.R.string.bk_motivo_invalido)
         is java.io.IOException -> ctx.getString(br.paulo.tvlauncher.resources.R.string.bk_motivo_ler)
-        else -> e.javaClass.simpleName
+        else -> br.paulo.tvlauncher.ErroClaro.texto(ctx, e)
     }
 
     /** true = voltou tudo como estava. false = algum arquivo não voltou (quem chama não pode dizer "nada mudou"). */

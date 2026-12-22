@@ -300,4 +300,10 @@
     <string name="erro_inesperado">unerwarteter Fehler</string>
     <string name="bn_parcial">Kopie auf dem Fernseher gespeichert; %1$s fehlgeschlagen (%2$s)</string>
     <string name="tm_marcar_q">Timer auf %1$s stellen?</string>
+    <string name="em_ha_endereco">Die Home-Assistant-Adresse gibt es im Netzwerk nicht: Prüfe die Adresse</string>
+    <string name="em_ha_sem_rede">Der Fernseher hat kein Netzwerk: Prüfe das WLAN</string>
+    <string name="em_ha_demorou">Home Assistant hat zu lange nicht geantwortet: Prüfe, ob er eingeschaltet ist</string>
+    <string name="em_ha_nao_atendeu">Home Assistant antwortet nicht: Prüfe, ob er läuft und die Adresse stimmt</string>
+    <string name="em_ha_segura">Keine sichere Verbindung zu Home Assistant möglich: Prüfe die Adresse</string>
+    <string name="em_ha_chave">Home Assistant hat den Zugriffsschlüssel abgelehnt: Erstelle dort einen neuen und speichere ihn erneut</string>
 </resources>

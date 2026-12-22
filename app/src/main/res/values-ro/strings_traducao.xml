@@ -307,4 +307,10 @@
     <string name="erro_inesperado">eroare neașteptată</string>
     <string name="bn_parcial">copie salvată pe TV; %1$s a eșuat (%2$s)</string>
     <string name="tm_marcar_q">Setezi un temporizator de %1$s?</string>
+    <string name="em_ha_endereco">adresa Home Assistant nu există în rețea: verificați adresa</string>
+    <string name="em_ha_sem_rede">televizorul nu are rețea: verificați Wi-Fi</string>
+    <string name="em_ha_demorou">Home Assistant a răspuns prea greu: verificați că este pornit</string>
+    <string name="em_ha_nao_atendeu">Home Assistant nu a răspuns: verificați că este pornit și că adresa e corectă</string>
+    <string name="em_ha_segura">nu s-a putut deschide o conexiune sigură cu Home Assistant: verificați adresa</string>
+    <string name="em_ha_chave">Home Assistant a refuzat cheia de acces: creați una nouă acolo și salvați din nou</string>
 </resources>

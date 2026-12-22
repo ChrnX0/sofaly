@@ -2892,8 +2892,17 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "última vez:":"sist:",
 "nunca":"aldri",
 "Não perturbe durante filme: avisos comuns esperam e voltam num resumo (alarme, campainha e segurança sempre aparecem)":"Ikke forstyrr under film: vanlige varsler venter og kommer tilbake i en oppsummering (alarm, dørklokke og sikkerhetsvarsler vises alltid)",
-"O IP da TV mudou desde o certificado: pelo nome continua funcionando; pelo IP, gere um novo.":"TV-ens IP er endret siden sertifikatet: via navnet virker det fortsatt; for IP må du lage et nytt."
+"O IP da TV mudou desde o certificado: pelo nome continua funcionando; pelo IP, gere um novo.":"TV-ens IP er endret siden sertifikatet: via navnet virker det fortsatt; for IP må du lage et nytt.",
+"o endereço do Home Assistant não existe na rede: confira o endereço":"Home Assistant-adressen finnes ikke i nettverket: sjekk adressen",
+"a TV está sem rede: confira o Wi-Fi":"TV-en har ikke nettverk: sjekk wifi",
+"o Home Assistant demorou demais para responder: confira se ele está ligado":"Home Assistant brukte for lang tid: sjekk at den er på",
+"o Home Assistant não atendeu: confira se ele está ligado e se o endereço está certo":"Home Assistant svarte ikke: sjekk at den er på og at adressen stemmer",
+"não consegui abrir a conexão segura com o Home Assistant: confira o endereço":"kunne ikke opprette en sikker forbindelse til Home Assistant: sjekk adressen",
+"o Home Assistant recusou a chave de acesso: crie outra nele e salve de novo":"Home Assistant avviste tilgangsnøkkelen: lag en ny der og lagre på nytt",
+"o Home Assistant não está configurado":"Home Assistant er ikke satt opp",
+"a chave de acesso do Home Assistant sumiu: salve de novo":"Tilgangsnøkkelen til Home Assistant er borte: lagre den på nytt"
 },P:[
+["^o Home Assistant respondeu com o erro (\\d+): confira se ele está funcionando$","Home Assistant svarte med feil $1: sjekk at den virker"],
 ["^(.+) instalado\\.$","$1 installert."],
 ["^Não deu para instalar: (.+)$","Kunne ikke installere: $1"],
 ["^No celular, toque em \"Sign in with Google\" e use (.+) \\(a conta desta TV\\)\\.$","På telefonen, trykk \"Logg på med Google\" og bruk $1 (denne TV-ens konto)."],

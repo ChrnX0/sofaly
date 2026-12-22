@@ -354,7 +354,7 @@ object Podcasts {
                     Leitura.Nova(f, r.header("ETag").orEmpty().take(300), r.header("Last-Modified").orEmpty().take(100))
                 }
             } catch (e: Exception) {
-                Leitura.Erro(e.javaClass.simpleName)
+                Leitura.Erro(br.paulo.tvlauncher.ErroMotivo.fraseEmPt(e))
             }
             if (lida != null) return lida   // null = redirecionamento aceito: o próximo salto
         }

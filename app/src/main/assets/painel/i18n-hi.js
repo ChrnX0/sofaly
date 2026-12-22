@@ -2892,8 +2892,17 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "última vez:":"पिछली बार:",
 "nunca":"कभी नहीं",
 "Não perturbe durante filme: avisos comuns esperam e voltam num resumo (alarme, campainha e segurança sempre aparecem)":"फ़िल्म के दौरान परेशान न करें: सामान्य सूचनाएँ रुकी रहती हैं और सारांश में लौटती हैं (अलार्म, डोरबेल और सुरक्षा अलर्ट हमेशा दिखते हैं)",
-"O IP da TV mudou desde o certificado: pelo nome continua funcionando; pelo IP, gere um novo.":"प्रमाणपत्र के बाद TV का IP बदल गया: नाम से चलता रहेगा; IP के लिए नया बनाएँ।"
+"O IP da TV mudou desde o certificado: pelo nome continua funcionando; pelo IP, gere um novo.":"प्रमाणपत्र के बाद TV का IP बदल गया: नाम से चलता रहेगा; IP के लिए नया बनाएँ।",
+"o endereço do Home Assistant não existe na rede: confira o endereço":"Home Assistant का पता नेटवर्क पर नहीं है: पता जाँचें",
+"a TV está sem rede: confira o Wi-Fi":"TV में नेटवर्क नहीं है: Wi-Fi जाँचें",
+"o Home Assistant demorou demais para responder: confira se ele está ligado":"Home Assistant ने जवाब देने में बहुत देर की: देखें कि वह चालू है",
+"o Home Assistant não atendeu: confira se ele está ligado e se o endereço está certo":"Home Assistant ने जवाब नहीं दिया: देखें कि वह चालू है और पता सही है",
+"não consegui abrir a conexão segura com o Home Assistant: confira o endereço":"Home Assistant से सुरक्षित कनेक्शन नहीं बन सका: पता जाँचें",
+"o Home Assistant recusou a chave de acesso: crie outra nele e salve de novo":"Home Assistant ने एक्सेस कुंजी अस्वीकार की: वहाँ नई बनाएँ और फिर से सहेजें",
+"o Home Assistant não está configurado":"Home Assistant सेट नहीं है",
+"a chave de acesso do Home Assistant sumiu: salve de novo":"Home Assistant की एक्सेस कुंजी गायब है: उसे फिर से सेव करें"
 },P:[
+["^o Home Assistant respondeu com o erro (\\d+): confira se ele está funcionando$","Home Assistant ने त्रुटि $1 के साथ जवाब दिया: जांचें कि वह चल रहा है"],
 ["^(.+) instalado\\.$","$1 इंस्टॉल हुआ।"],
 ["^Não deu para instalar: (.+)$","इंस्टॉल नहीं हो सका: $1"],
 ["^No celular, toque em \"Sign in with Google\" e use (.+) \\(a conta desta TV\\)\\.$","फ़ोन पर “Google से साइन इन करें” दबाएँ और $1 (इस TV का खाता) इस्तेमाल करें।"],

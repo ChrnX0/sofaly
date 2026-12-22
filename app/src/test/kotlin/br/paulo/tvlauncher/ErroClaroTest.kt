@@ -37,6 +37,14 @@ class ErroClaroTest {
         assertEquals(Motivo.SEM_REDE, m(SocketTimeoutException("timeout")))
     }
 
+    @Test fun cadaFalhaDeRedeTemSuaOrientacao() {
+        assertEquals(ErroMotivo.Rede.ENDERECO, ErroMotivo.rede(UnknownHostException("ha.local")))
+        assertEquals(ErroMotivo.Rede.SEM_REDE, ErroMotivo.rede(java.net.ConnectException("connect failed: ENETUNREACH (Network is unreachable)")))
+        assertEquals(ErroMotivo.Rede.DEMOROU, ErroMotivo.rede(SocketTimeoutException("timeout")))
+        assertEquals(ErroMotivo.Rede.SEGURA, ErroMotivo.rede(javax.net.ssl.SSLHandshakeException("x")))
+        assertEquals(ErroMotivo.Rede.NAO_ATENDEU, ErroMotivo.rede(java.net.ConnectException("Connection refused")))
+    }
+
     @Test fun outrosErros() {
         assertEquals(Motivo.GRAVACAO, m(IOException("não renomeei x")))
         assertEquals(Motivo.INESPERADO, m(IllegalStateException("algo")))

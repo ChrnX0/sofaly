@@ -314,4 +314,10 @@
     <string name="erro_inesperado">nieoczekiwany błąd</string>
     <string name="bn_parcial">kopia zapisana na telewizorze; %1$s nie powiodło się (%2$s)</string>
     <string name="tm_marcar_q">Ustawić minutnik na %1$s?</string>
+    <string name="em_ha_endereco">adres Home Assistant nie istnieje w sieci: sprawdź adres</string>
+    <string name="em_ha_sem_rede">telewizor nie ma sieci: sprawdź Wi-Fi</string>
+    <string name="em_ha_demorou">Home Assistant zbyt długo nie odpowiadał: sprawdź, czy jest włączony</string>
+    <string name="em_ha_nao_atendeu">Home Assistant nie odpowiada: sprawdź, czy jest włączony i czy adres jest poprawny</string>
+    <string name="em_ha_segura">nie udało się nawiązać bezpiecznego połączenia z Home Assistant: sprawdź adres</string>
+    <string name="em_ha_chave">Home Assistant odrzucił klucz dostępu: utwórz nowy i zapisz ponownie</string>
 </resources>

@@ -186,7 +186,10 @@ object TunelTailscale {
                 // Boot da Sala (10/12/2026): "IP de casa mudou" derruba o processo de propósito, a leitura da saída dele
                 // quebra ("erro ao gravar") e isso virava erro mostrado ao usuário, 40 ms depois do reinício pedido.
                 if (reinicioPedido || !querRodando) Log.i(TAG, "túnel derrubado de propósito (${e.javaClass.simpleName})")
-                else anotarErro(app, app.getString(R.string.tn_generico), "não iniciou: ${br.paulo.tvlauncher.ErroClaro.texto(app, e)} (${e.javaClass.simpleName})")
+                else {
+                    Log.w(TAG, "não iniciou: ${e.javaClass.simpleName}")   // o nome da exceção fica só no log
+                    anotarErro(app, app.getString(R.string.tn_generico), "não iniciou: ${br.paulo.tvlauncher.ErroClaro.texto(app, e)}")
+                }
             }
             if (!querRodando) break
             // Ficou de pé mais de 10 min: era uma queda, não um erro de configuração. Recomeça a espera curta.

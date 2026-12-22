@@ -2892,8 +2892,17 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "última vez:":"ultima dată:",
 "nunca":"niciodată",
 "Não perturbe durante filme: avisos comuns esperam e voltam num resumo (alarme, campainha e segurança sempre aparecem)":"Nu deranja în timpul filmelor: notificările obișnuite așteaptă și revin într-un rezumat (alarma, soneria și alertele de siguranță apar mereu)",
-"O IP da TV mudou desde o certificado: pelo nome continua funcionando; pelo IP, gere um novo.":"IP-ul televizorului s-a schimbat de la certificat: după nume funcționează în continuare; pentru IP, creați unul nou."
+"O IP da TV mudou desde o certificado: pelo nome continua funcionando; pelo IP, gere um novo.":"IP-ul televizorului s-a schimbat de la certificat: după nume funcționează în continuare; pentru IP, creați unul nou.",
+"o endereço do Home Assistant não existe na rede: confira o endereço":"adresa Home Assistant nu există în rețea: verificați adresa",
+"a TV está sem rede: confira o Wi-Fi":"televizorul nu are rețea: verificați Wi-Fi",
+"o Home Assistant demorou demais para responder: confira se ele está ligado":"Home Assistant a răspuns prea greu: verificați că este pornit",
+"o Home Assistant não atendeu: confira se ele está ligado e se o endereço está certo":"Home Assistant nu a răspuns: verificați că este pornit și că adresa e corectă",
+"não consegui abrir a conexão segura com o Home Assistant: confira o endereço":"nu s-a putut deschide o conexiune sigură cu Home Assistant: verificați adresa",
+"o Home Assistant recusou a chave de acesso: crie outra nele e salve de novo":"Home Assistant a refuzat cheia de acces: creați una nouă acolo și salvați din nou",
+"o Home Assistant não está configurado":"Home Assistant nu este configurat",
+"a chave de acesso do Home Assistant sumiu: salve de novo":"Cheia de acces pentru Home Assistant a dispărut: salveaz-o din nou"
 },P:[
+["^o Home Assistant respondeu com o erro (\\d+): confira se ele está funcionando$","Home Assistant a răspuns cu eroarea $1: verifică dacă funcționează"],
 ["^(.+) instalado\\.$","$1 instalat."],
 ["^Não deu para instalar: (.+)$","Nu s-a putut instala: $1"],
 ["^No celular, toque em \"Sign in with Google\" e use (.+) \\(a conta desta TV\\)\\.$","Pe telefon, atingeți \"Sign in with Google\" și folosiți $1 (contul acestui TV)."],

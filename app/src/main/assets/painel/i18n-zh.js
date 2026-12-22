@@ -2892,8 +2892,17 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "última vez:":"上次：",
 "nunca":"从未",
 "Não perturbe durante filme: avisos comuns esperam e voltam num resumo (alarme, campainha e segurança sempre aparecem)":"观影时勿扰：普通通知会先等待，之后以摘要形式返回（闹钟、门铃和安全警报始终显示）",
-"O IP da TV mudou desde o certificado: pelo nome continua funcionando; pelo IP, gere um novo.":"生成证书后电视的 IP 已更改：按名称仍可使用；按 IP 使用请生成新证书。"
+"O IP da TV mudou desde o certificado: pelo nome continua funcionando; pelo IP, gere um novo.":"生成证书后电视的 IP 已更改：按名称仍可使用；按 IP 使用请生成新证书。",
+"o endereço do Home Assistant não existe na rede: confira o endereço":"网络上没有这个 Home Assistant 地址：请检查地址",
+"a TV está sem rede: confira o Wi-Fi":"电视没有网络：请检查 Wi-Fi",
+"o Home Assistant demorou demais para responder: confira se ele está ligado":"Home Assistant 响应超时：请确认它已开机",
+"o Home Assistant não atendeu: confira se ele está ligado e se o endereço está certo":"Home Assistant 没有响应：请确认它已开机且地址正确",
+"não consegui abrir a conexão segura com o Home Assistant: confira o endereço":"无法与 Home Assistant 建立安全连接：请检查地址",
+"o Home Assistant recusou a chave de acesso: crie outra nele e salve de novo":"Home Assistant 拒绝了访问密钥：请在其中新建一个并重新保存",
+"o Home Assistant não está configurado":"尚未设置 Home Assistant",
+"a chave de acesso do Home Assistant sumiu: salve de novo":"Home Assistant 访问密钥已丢失:请重新保存"
 },P:[
+["^o Home Assistant respondeu com o erro (\\d+): confira se ele está funcionando$","Home Assistant 返回了错误 $1:请检查它是否正常运行"],
 ["^(.+) instalado\\.$","已安装 $1。"],
 ["^Não deu para instalar: (.+)$","无法安装：$1"],
 ["^No celular, toque em \"Sign in with Google\" e use (.+) \\(a conta desta TV\\)\\.$","在手机上点按“使用 Google 账号登录”，并使用 $1（此电视的账号）。"],

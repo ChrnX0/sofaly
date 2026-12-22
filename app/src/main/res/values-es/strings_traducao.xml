@@ -307,4 +307,10 @@
     <string name="erro_inesperado">error inesperado</string>
     <string name="bn_parcial">copia guardada en la TV; %1$s falló (%2$s)</string>
     <string name="tm_marcar_q">¿Poner un temporizador de %1$s?</string>
+    <string name="em_ha_endereco">la dirección de Home Assistant no existe en la red: revisa la dirección</string>
+    <string name="em_ha_sem_rede">la TV no tiene red: revisa el Wi-Fi</string>
+    <string name="em_ha_demorou">Home Assistant tardó demasiado en responder: revisa que esté encendido</string>
+    <string name="em_ha_nao_atendeu">Home Assistant no respondió: revisa que esté encendido y que la dirección sea correcta</string>
+    <string name="em_ha_segura">no pude abrir una conexión segura con Home Assistant: revisa la dirección</string>
+    <string name="em_ha_chave">Home Assistant rechazó la clave de acceso: crea otra allí y guárdala de nuevo</string>
 </resources>

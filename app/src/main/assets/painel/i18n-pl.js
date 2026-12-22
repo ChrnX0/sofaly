@@ -2892,8 +2892,17 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "última vez:":"ostatnio:",
 "nunca":"nigdy",
 "Não perturbe durante filme: avisos comuns esperam e voltam num resumo (alarme, campainha e segurança sempre aparecem)":"Nie przeszkadzaj podczas filmu: zwykłe powiadomienia czekają i wracają w podsumowaniu (budzik, dzwonek i alerty bezpieczeństwa zawsze się pokazują)",
-"O IP da TV mudou desde o certificado: pelo nome continua funcionando; pelo IP, gere um novo.":"IP telewizora zmieniło się od wydania certyfikatu: po nazwie nadal działa; po IP wygeneruj nowy."
+"O IP da TV mudou desde o certificado: pelo nome continua funcionando; pelo IP, gere um novo.":"IP telewizora zmieniło się od wydania certyfikatu: po nazwie nadal działa; po IP wygeneruj nowy.",
+"o endereço do Home Assistant não existe na rede: confira o endereço":"adres Home Assistant nie istnieje w sieci: sprawdź adres",
+"a TV está sem rede: confira o Wi-Fi":"telewizor nie ma sieci: sprawdź Wi-Fi",
+"o Home Assistant demorou demais para responder: confira se ele está ligado":"Home Assistant zbyt długo nie odpowiadał: sprawdź, czy jest włączony",
+"o Home Assistant não atendeu: confira se ele está ligado e se o endereço está certo":"Home Assistant nie odpowiada: sprawdź, czy jest włączony i czy adres jest poprawny",
+"não consegui abrir a conexão segura com o Home Assistant: confira o endereço":"nie udało się nawiązać bezpiecznego połączenia z Home Assistant: sprawdź adres",
+"o Home Assistant recusou a chave de acesso: crie outra nele e salve de novo":"Home Assistant odrzucił klucz dostępu: utwórz nowy i zapisz ponownie",
+"o Home Assistant não está configurado":"Home Assistant nie jest skonfigurowany",
+"a chave de acesso do Home Assistant sumiu: salve de novo":"Klucz dostępu do Home Assistant zniknął: zapisz go ponownie"
 },P:[
+["^o Home Assistant respondeu com o erro (\\d+): confira se ele está funcionando$","Home Assistant odpowiedział błędem $1: sprawdź, czy działa"],
 ["^(.+) instalado\\.$","Zainstalowano $1."],
 ["^Não deu para instalar: (.+)$","Nie udało się zainstalować: $1"],
 ["^No celular, toque em \"Sign in with Google\" e use (.+) \\(a conta desta TV\\)\\.$","Na telefonie stuknij „Zaloguj przez Google” i użyj $1 (konta tego telewizora)."],

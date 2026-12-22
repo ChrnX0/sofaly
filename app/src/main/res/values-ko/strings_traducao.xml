@@ -293,4 +293,10 @@
     <string name="erro_inesperado">예기치 않은 오류</string>
     <string name="bn_parcial">사본을 TV에 저장함, %1$s 실패(%2$s)</string>
     <string name="tm_marcar_q">%1$s 타이머를 설정할까요?</string>
+    <string name="em_ha_endereco">Home Assistant 주소가 네트워크에 없습니다. 주소를 확인하세요</string>
+    <string name="em_ha_sem_rede">TV에 네트워크가 없습니다. Wi-Fi를 확인하세요</string>
+    <string name="em_ha_demorou">Home Assistant 응답이 너무 늦습니다. 켜져 있는지 확인하세요</string>
+    <string name="em_ha_nao_atendeu">Home Assistant가 응답하지 않습니다. 켜져 있는지와 주소를 확인하세요</string>
+    <string name="em_ha_segura">Home Assistant와 보안 연결을 열 수 없습니다. 주소를 확인하세요</string>
+    <string name="em_ha_chave">Home Assistant가 액세스 키를 거부했습니다. 새로 만들어 다시 저장하세요</string>
 </resources>

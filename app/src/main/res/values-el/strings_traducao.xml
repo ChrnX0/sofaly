@@ -300,4 +300,10 @@
     <string name="erro_inesperado">μη αναμενόμενο σφάλμα</string>
     <string name="bn_parcial">το αντίγραφο αποθηκεύτηκε στην τηλεόραση· %1$s απέτυχε (%2$s)</string>
     <string name="tm_marcar_q">Ορισμός χρονοδιακόπτη για %1$s;</string>
+    <string name="em_ha_endereco">η διεύθυνση του Home Assistant δεν υπάρχει στο δίκτυο: ελέγξτε τη διεύθυνση</string>
+    <string name="em_ha_sem_rede">η τηλεόραση δεν έχει δίκτυο: ελέγξτε το Wi-Fi</string>
+    <string name="em_ha_demorou">το Home Assistant άργησε πολύ να απαντήσει: βεβαιωθείτε ότι είναι ανοιχτό</string>
+    <string name="em_ha_nao_atendeu">το Home Assistant δεν απάντησε: βεβαιωθείτε ότι είναι ανοιχτό και η διεύθυνση σωστή</string>
+    <string name="em_ha_segura">δεν άνοιξε ασφαλής σύνδεση με το Home Assistant: ελέγξτε τη διεύθυνση</string>
+    <string name="em_ha_chave">το Home Assistant απέρριψε το κλειδί πρόσβασης: δημιουργήστε νέο και αποθηκεύστε ξανά</string>
 </resources>

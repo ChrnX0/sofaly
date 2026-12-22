@@ -2892,8 +2892,17 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "última vez:":"τελευταία φορά:",
 "nunca":"ποτέ",
 "Não perturbe durante filme: avisos comuns esperam e voltam num resumo (alarme, campainha e segurança sempre aparecem)":"Μην ενοχλείτε κατά τις ταινίες: οι συνηθισμένες ειδοποιήσεις περιμένουν και επιστρέφουν σε σύνοψη (το ξυπνητήρι, το κουδούνι και οι ειδοποιήσεις ασφαλείας εμφανίζονται πάντα)",
-"O IP da TV mudou desde o certificado: pelo nome continua funcionando; pelo IP, gere um novo.":"Η IP της τηλεόρασης άλλαξε μετά το πιστοποιητικό: με το όνομα συνεχίζει να λειτουργεί· για την IP δημιουργήστε νέο."
+"O IP da TV mudou desde o certificado: pelo nome continua funcionando; pelo IP, gere um novo.":"Η IP της τηλεόρασης άλλαξε μετά το πιστοποιητικό: με το όνομα συνεχίζει να λειτουργεί· για την IP δημιουργήστε νέο.",
+"o endereço do Home Assistant não existe na rede: confira o endereço":"η διεύθυνση του Home Assistant δεν υπάρχει στο δίκτυο: ελέγξτε τη διεύθυνση",
+"a TV está sem rede: confira o Wi-Fi":"η τηλεόραση δεν έχει δίκτυο: ελέγξτε το Wi-Fi",
+"o Home Assistant demorou demais para responder: confira se ele está ligado":"το Home Assistant άργησε πολύ να απαντήσει: βεβαιωθείτε ότι είναι ανοιχτό",
+"o Home Assistant não atendeu: confira se ele está ligado e se o endereço está certo":"το Home Assistant δεν απάντησε: βεβαιωθείτε ότι είναι ανοιχτό και η διεύθυνση σωστή",
+"não consegui abrir a conexão segura com o Home Assistant: confira o endereço":"δεν άνοιξε ασφαλής σύνδεση με το Home Assistant: ελέγξτε τη διεύθυνση",
+"o Home Assistant recusou a chave de acesso: crie outra nele e salve de novo":"το Home Assistant απέρριψε το κλειδί πρόσβασης: δημιουργήστε νέο και αποθηκεύστε ξανά",
+"o Home Assistant não está configurado":"Το Home Assistant δεν έχει ρυθμιστεί",
+"a chave de acesso do Home Assistant sumiu: salve de novo":"Το κλειδί πρόσβασης του Home Assistant χάθηκε: αποθηκεύστε το ξανά"
 },P:[
+["^o Home Assistant respondeu com o erro (\\d+): confira se ele está funcionando$","Το Home Assistant απάντησε με σφάλμα $1: ελέγξτε ότι λειτουργεί"],
 ["^(.+) instalado\\.$","Το $1 εγκαταστάθηκε."],
 ["^Não deu para instalar: (.+)$","Δεν ήταν δυνατή η εγκατάσταση: $1"],
 ["^No celular, toque em \"Sign in with Google\" e use (.+) \\(a conta desta TV\\)\\.$","Στο κινητό, πατήστε \"Σύνδεση με Google\" και χρησιμοποιήστε το $1 (ο λογαριασμός αυτής της τηλεόρασης)."],

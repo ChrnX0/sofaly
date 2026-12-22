@@ -2892,8 +2892,17 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "última vez:":"lần gần nhất:",
 "nunca":"chưa bao giờ",
 "Não perturbe durante filme: avisos comuns esperam e voltam num resumo (alarme, campainha e segurança sempre aparecem)":"Không làm phiền khi xem phim: thông báo thường sẽ chờ và quay lại trong bản tóm tắt (báo thức, chuông cửa và cảnh báo an toàn luôn hiện)",
-"O IP da TV mudou desde o certificado: pelo nome continua funcionando; pelo IP, gere um novo.":"IP của TV đã đổi từ khi tạo chứng chỉ: dùng theo tên vẫn được; muốn dùng IP hãy tạo mới."
+"O IP da TV mudou desde o certificado: pelo nome continua funcionando; pelo IP, gere um novo.":"IP của TV đã đổi từ khi tạo chứng chỉ: dùng theo tên vẫn được; muốn dùng IP hãy tạo mới.",
+"o endereço do Home Assistant não existe na rede: confira o endereço":"địa chỉ Home Assistant không có trong mạng: hãy kiểm tra địa chỉ",
+"a TV está sem rede: confira o Wi-Fi":"TV không có mạng: hãy kiểm tra Wi-Fi",
+"o Home Assistant demorou demais para responder: confira se ele está ligado":"Home Assistant phản hồi quá lâu: hãy kiểm tra xem nó đã bật chưa",
+"o Home Assistant não atendeu: confira se ele está ligado e se o endereço está certo":"Home Assistant không phản hồi: hãy kiểm tra nó đã bật và địa chỉ đúng",
+"não consegui abrir a conexão segura com o Home Assistant: confira o endereço":"không mở được kết nối an toàn tới Home Assistant: hãy kiểm tra địa chỉ",
+"o Home Assistant recusou a chave de acesso: crie outra nele e salve de novo":"Home Assistant từ chối khóa truy cập: tạo khóa mới ở đó rồi lưu lại",
+"o Home Assistant não está configurado":"Chưa thiết lập Home Assistant",
+"a chave de acesso do Home Assistant sumiu: salve de novo":"Khóa truy cập Home Assistant đã mất: hãy lưu lại"
 },P:[
+["^o Home Assistant respondeu com o erro (\\d+): confira se ele está funcionando$","Home Assistant trả về lỗi $1: kiểm tra xem nó có đang hoạt động không"],
 ["^(.+) instalado\\.$","Đã cài $1."],
 ["^Não deu para instalar: (.+)$","Không cài được: $1"],
 ["^No celular, toque em \"Sign in with Google\" e use (.+) \\(a conta desta TV\\)\\.$","Trên điện thoại, chạm \"Đăng nhập bằng Google\" và dùng $1 (tài khoản của TV này)."],

@@ -2892,8 +2892,17 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "última vez:":"son kez:",
 "nunca":"hiç",
 "Não perturbe durante filme: avisos comuns esperam e voltam num resumo (alarme, campainha e segurança sempre aparecem)":"Film sırasında rahatsız etme: sıradan bildirimler bekler ve özet olarak geri gelir (alarm, kapı zili ve güvenlik uyarıları her zaman görünür)",
-"O IP da TV mudou desde o certificado: pelo nome continua funcionando; pelo IP, gere um novo.":"Sertifikadan beri TV’nin IP’si değişti: adla çalışmaya devam eder; IP ile kullanmak için yenisini oluşturun."
+"O IP da TV mudou desde o certificado: pelo nome continua funcionando; pelo IP, gere um novo.":"Sertifikadan beri TV’nin IP’si değişti: adla çalışmaya devam eder; IP ile kullanmak için yenisini oluşturun.",
+"o endereço do Home Assistant não existe na rede: confira o endereço":"Home Assistant adresi ağda yok: adresi kontrol edin",
+"a TV está sem rede: confira o Wi-Fi":"TV’de ağ yok: Wi-Fi’yi kontrol edin",
+"o Home Assistant demorou demais para responder: confira se ele está ligado":"Home Assistant çok geç yanıt verdi: açık olduğunu kontrol edin",
+"o Home Assistant não atendeu: confira se ele está ligado e se o endereço está certo":"Home Assistant yanıt vermedi: açık olduğunu ve adresin doğru olduğunu kontrol edin",
+"não consegui abrir a conexão segura com o Home Assistant: confira o endereço":"Home Assistant ile güvenli bağlantı kurulamadı: adresi kontrol edin",
+"o Home Assistant recusou a chave de acesso: crie outra nele e salve de novo":"Home Assistant erişim anahtarını reddetti: orada yenisini oluşturup tekrar kaydedin",
+"o Home Assistant não está configurado":"Home Assistant ayarlanmamış",
+"a chave de acesso do Home Assistant sumiu: salve de novo":"Home Assistant erişim anahtarı kayboldu: yeniden kaydedin"
 },P:[
+["^o Home Assistant respondeu com o erro (\\d+): confira se ele está funcionando$","Home Assistant $1 hatasıyla yanıt verdi: çalıştığını kontrol edin"],
 ["^(.+) instalado\\.$","$1 yüklendi."],
 ["^Não deu para instalar: (.+)$","Yüklenemedi: $1"],
 ["^No celular, toque em \"Sign in with Google\" e use (.+) \\(a conta desta TV\\)\\.$","Telefonda «Google ile oturum aç»a dokunun ve $1 hesabını (bu TV’nin hesabı) kullanın."],
