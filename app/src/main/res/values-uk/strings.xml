@@ -489,6 +489,7 @@
     </plurals>
     <string name="player_acao_guia">Телепрограма</string>
     <string name="player_sem_guia_curto">Немає телепрограми</string>
+    <string name="player_guia_carregando">Завантаження телепрограми…</string>
     <string name="player_busca_dica">Назва каналу або програми</string>
     <string name="player_busca_nada">Нічого не знайдено за запитом «%1$s».</string>
     <string name="player_filtro_qualquer">Будь-яка</string>
