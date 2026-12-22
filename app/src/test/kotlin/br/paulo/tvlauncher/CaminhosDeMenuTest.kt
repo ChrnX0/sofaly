@@ -24,6 +24,8 @@ class CaminhosDeMenuTest {
 
     /** Textos que mandam a Configurações que não são as da Sofaly (do Android, do Claude ou do navegador). */
     private val deFora = setOf("cc_pronto_det", "observer_app_powerful_text", "sofy_help_remote_none")
+    /** Mandam ao painel web aberto no celular: a aba de lá também se chama Configurações, com as seções dela. */
+    private val doPainel = setOf("casa_sem_config")
     private val deForaPt = listOf("Conectores", "Aplicativos e conectores", "Privacidade", "Rede ›", "Apps", "Controles", "Bluetooth")
 
     private val linguas = res.listFiles { d -> File(d, "strings_ajuda.xml").isFile }!!.map { it.name }.sorted()
@@ -64,7 +66,7 @@ class CaminhosDeMenuTest {
         for ((quem, textos) in listOf("tv" to ::textosTv, "celular" to ::textosCelular)) {
             val caminhos = ArrayList<Pair<String, String>>()   // chave -> grupo, lidos do inglês
             for ((chave, texto) in textos("values")) {
-                if (chave in deFora) continue
+                if (chave in deFora || chave in doPainel) continue
                 for (i in inicios(texto, nome("values", "cfg_titulo"))) {
                     val resto = texto.substring(i)
                     if (resto.startsWith("Network ")) continue   // a tela de rede do Android
