@@ -69,6 +69,9 @@ object TocandoAgoraTv {
         return cs.firstOrNull { it.packageName == escolhida.pacote }
     }
 
+    /** De quem é o som agora, com a chave da HOME ligada ou não: o mesmo app que [controlar] e a ilha usam. */
+    fun currentPackage(ctx: Context): String? = if (nosso(ctx) != null) ctx.packageName else atual(ctx)?.packageName
+
     fun json(ctx: Context): JSONObject {
         nosso(ctx)?.let { return jsonNosso(ctx, it).put("ligado", true) }
         if (!Extras.ligado(ctx, Extras.Chave.TOCANDO_AGORA)) return JSONObject().put("ligado", false)

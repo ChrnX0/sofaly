@@ -48,12 +48,16 @@ object HiddenApps {
         else JSONObject().put("ligado", true).put("nada", true)
     }
 
-    /** O "Hoje na TV" sem o item de mídia da ilha, quando o que toca é de um app escondido. Muda [today] no lugar. */
-    fun dropPlaying(today: JSONObject) {
+    /** Linhas da ilha que citam apps pelo nome sem dizer o pacote (mais usados da semana, avisos da Sofy): só o dono. */
+    val ISLAND_OWNER_ONLY = setOf("resumo", "sofy")
+
+    /** O "Hoje na TV" de quem não é o dono: sem as linhas acima e sem a mídia de app escondido. Muda [today] no lugar. */
+    fun trimIsland(today: JSONObject, playingHidden: Boolean) {
         val island = today.optJSONObject("island") ?: return
         val items = island.optJSONArray("itens") ?: return
+        val drop = if (playingHidden) ISLAND_OWNER_ONLY + "tocando" else ISLAND_OWNER_ONLY
         island.put("itens", JSONArray().also { out ->
-            for (i in 0 until items.length()) items.getJSONObject(i).let { if (it.optText("tipo") != "tocando") out.put(it) }
+            for (i in 0 until items.length()) items.getJSONObject(i).let { if (it.optText("tipo") !in drop) out.put(it) }
         })
     }
 }

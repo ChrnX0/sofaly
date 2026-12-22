@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.home.BarraIlha
 import br.paulo.tvlauncher.panel.HiddenApps
 import br.paulo.tvlauncher.panel.PapeisPainel.Papel
 import org.json.JSONArray
@@ -52,13 +53,26 @@ class HiddenAppsTest {
         assertEquals("x", HiddenApps.playing(Papel.DONO, now, hidden).getString("titulo"))
     }
 
-    @Test fun theIslandLosesOnlyTheMediaItem() {
-        val today = JSONObject().put("island", JSONObject().put("itens", JSONArray()
-            .put(JSONObject().put("tipo", "tocando").put("texto", "x")).put(JSONObject().put("tipo", "timer").put("texto", "5 min"))))
-        HiddenApps.dropPlaying(today)
-        val items = today.getJSONObject("island").getJSONArray("itens")
-        assertEquals(1, items.length())
-        assertEquals("timer", items.getJSONObject(0).getString("tipo"))
+    private fun islandFor(playingHidden: Boolean): List<String> {
+        val items = JSONArray()
+        for (kind in listOf("tocando", "timer", "resumo", "sofy")) items.put(JSONObject().put("tipo", kind))
+        val today = JSONObject().put("island", JSONObject().put("itens", items))
+        HiddenApps.trimIsland(today, playingHidden)
+        val out = today.getJSONObject("island").getJSONArray("itens")
+        return (0 until out.length()).map { out.getJSONObject(it).getString("tipo") }
+    }
+
+    @Test fun theIslandLosesWhatNamesApps() {
+        assertEquals(listOf("timer"), islandFor(playingHidden = true))
+        assertEquals(listOf("tocando", "timer"), islandFor(playingHidden = false))
+    }
+
+    /** Tipo novo na ilha: se o texto cita app, entra em [HiddenApps.ISLAND_OWNER_ONLY] (ou é filtrado pelo pacote). */
+    @Test fun everyIslandKindWasCheckedForAppNames() {
+        val checked = setOf("sem_internet", "campainha", "servico_fora", "timer", "alarme", "lembrete", "voltar", "comeca",
+            "tocando", "sofy", "recado", "lembrete_casa", "agenda", "clima", "aniversario", "jogo", "vencimento",
+            "contagem", "ceu", "sol", "resumo", "amanha")
+        assertEquals(checked, BarraIlha.Tipo.entries.map { it.name.lowercase() }.toSet())
     }
 
     /** Rota nova para família ou convidado: decidir aqui se ela entrega dado de app; se entrega, passar pelo HiddenApps. */
@@ -72,7 +86,7 @@ class HiddenAppsTest {
             "POST /api/recado", "POST /api/extras/recado-foto")
         assertEquals(withAppData + without, routes)
         val server = CodeSource.file("PanelRoutes.kt").readText()
-        for (call in listOf("HiddenApps.appIn(", "HiddenApps.list(", "HiddenApps.usage(", "HiddenApps.playing(", "HiddenApps.dropPlaying(",
+        for (call in listOf("HiddenApps.appIn(", "HiddenApps.list(", "HiddenApps.usage(", "HiddenApps.playing(", "HiddenApps.trimIsland(", "currentPackage(app)",
             "visibleTo(token)", "\"sem capa\"")) assertTrue(call, call in server)
     }
 }

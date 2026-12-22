@@ -211,7 +211,7 @@ internal fun PainelWeb.rotear(req: Requisicao, ip: String, https: Boolean): Resp
         TodayOnTv.rotear(app, req.metodo, req.caminho.removePrefix("/api/today"),
             if (req.metodo == "POST") corpoJson(req) else null, papel == PapeisPainel.Papel.CONVIDADO, ip)
             ?.let {
-                if (papel != PapeisPainel.Papel.DONO && req.metodo == "GET" && playingIsHidden(papel, hidden)) HiddenApps.dropPlaying(it.second)
+                if (papel != PapeisPainel.Papel.DONO && req.metodo == "GET") HiddenApps.trimIsland(it.second, playingIsHidden(papel, hidden))
                 return json(it.first, it.second)
             }
     }
@@ -584,8 +584,9 @@ internal fun PainelWeb.visibleTo(token: String?): (String) -> Boolean {
 
 /** O que está tocando é de um app que este papel não vê? */
 private fun PainelWeb.playingIsHidden(role: PapeisPainel.Papel, hidden: (String) -> Boolean): Boolean {
-    val pkg = br.paulo.tvlauncher.listen.TocandoAgoraTv.json(app).optText("pacote")
-    return pkg.isNotEmpty() && !HiddenApps.canSee(role, pkg, hidden)
+    // Não pelo json(): com a chave da HOME desligada ele não traz pacote, e a ilha do descanso ainda mostra a mídia.
+    val pkg = br.paulo.tvlauncher.listen.TocandoAgoraTv.currentPackage(app) ?: return false
+    return !HiddenApps.canSee(role, pkg, hidden)
 }
 
 internal fun PainelWeb.estado(token: String?): Resposta {
