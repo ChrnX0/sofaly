@@ -55,7 +55,7 @@ class ManualTest {
      */
     @Test fun abasCitadasExistem() {
         fun abas(pasta: String): Set<String> {
-            val nomes = listOf("cfg2_aba_inicio", "cl_aba_conta", "cfg2_aba_familia", "cl_aba_energia", "cfg3_porta_casa_rede",
+            val nomes = listOf("cfg2_aba_inicio", "cl_aba_conta", "cfg2_aba_familia", "cl_aba_energia", "cfg3_porta_casa_rede", "cfgg_g5",   // cfgg_g5: o grupo "Casa e celular" das Configurações em grupos
                 "cl_aba_sistema")
             val dir = arquivo("res/$pasta/strings.xml").absoluteFile.parentFile!!
             val todas = dir.listFiles { a -> a.name.endsWith(".xml") }!!.joinToString("\n") { it.readText() }
