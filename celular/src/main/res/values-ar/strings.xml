@@ -77,6 +77,7 @@
     <string name="cel_fora_pronto">تم. أصبح هذا الهاتف يتحكم في التلفزيون من خارج المنزل أيضًا.</string>
     <string name="cel_camera_negada">يحتاج التطبيق إلى الكاميرا فقط لقراءة الرمز على شاشة التلفزيون.</string>
     <string name="cel_camera_bloqueada">الكاميرا محظورة لهذا التطبيق. افتح إعدادات التطبيق واسمح بالكاميرا.</string>
+    <string name="cel_microfone_bloqueado">الميكروفون محظور على هذا التطبيق. افتح إعدادات التطبيق واسمح باستخدام الميكروفون.</string>
     <string name="cel_abrir_ajustes">فتح الإعدادات</string>
     <string name="cel_ctrl_ligar">تشغيل</string>
     <string name="cel_ctrl_dormir">نوم</string>

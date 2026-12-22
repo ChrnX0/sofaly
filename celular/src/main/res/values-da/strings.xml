@@ -81,6 +81,7 @@
     <string name="cel_fora_pronto">Færdig. Denne telefon styrer nu også fjernsynet, når du er ude.</string>
     <string name="cel_camera_negada">Appen bruger kun kameraet til at læse koden på fjernsynets skærm.</string>
     <string name="cel_camera_bloqueada">Kameraet er blokeret for denne app. Åbn appens indstillinger og tillad kameraet.</string>
+    <string name="cel_microfone_bloqueado">Mikrofonen er blokeret for denne app. Åbn appens indstillinger, og tillad mikrofonen.</string>
     <string name="cel_abrir_ajustes">Åbn indstillinger</string>
     <string name="cel_ctrl_ligar">Tænd</string>
     <string name="cel_ctrl_dormir">Sov</string>

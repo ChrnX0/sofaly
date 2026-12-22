@@ -77,6 +77,7 @@
     <string name="cel_fora_pronto">हो गया। अब यह फ़ोन घर से बाहर भी टीवी चलाता है।</string>
     <string name="cel_camera_negada">ऐप को कैमरा सिर्फ़ टीवी की स्क्रीन पर कोड पढ़ने के लिए चाहिए।</string>
     <string name="cel_camera_bloqueada">इस ऐप के लिए कैमरा बंद है। ऐप की सेटिंग्स खोलें और कैमरे की अनुमति दें।</string>
+    <string name="cel_microfone_bloqueado">इस ऐप के लिए माइक्रोफ़ोन ब्लॉक है। ऐप की सेटिंग खोलें और माइक्रोफ़ोन की अनुमति दें।</string>
     <string name="cel_abrir_ajustes">सेटिंग्स खोलें</string>
     <string name="cel_ctrl_ligar">चालू करें</string>
     <string name="cel_ctrl_dormir">स्लीप</string>

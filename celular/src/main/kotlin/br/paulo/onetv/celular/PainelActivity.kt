@@ -1,7 +1,12 @@
 package br.paulo.onetv.celular
 
 import android.annotation.SuppressLint
+import android.Manifest
 import android.app.Activity
+import android.app.AlertDialog
+import android.provider.Settings
+import android.content.pm.PackageManager
+import android.webkit.PermissionRequest
 import android.net.Uri
 import android.net.http.SslError
 import android.os.Bundle
@@ -32,6 +37,7 @@ import br.paulo.tvlauncher.optText
  *  - volume: os botões de volume do celular apertam volume+/volume- na TV (a mesma rota do Controle do painel).
  *  - fora de casa: se a TV de casa não responde e a TV mandou o nome do Tailscale, tenta o https do Tailscale.
  *  - arquivos: o seletor do `<input type=file>` e os downloads ([Baixar]).
+ *  - câmera e microfone: só para o https da TV pareada (o WebView nega calado se o app não responder).
  */
 class PainelActivity : Activity() {
     companion object {
@@ -41,6 +47,12 @@ class PainelActivity : Activity() {
         const val EXTRA_FRAGMENTO = "fragmento"
         const val EXTRA_TITULO = "titulo"
         const val EXTRA_TEXTO = "texto"
+
+        /** O que a página pode pedir e a permissão do Android que cada um precisa. */
+        private val PERMISSOES = mapOf(
+            PermissionRequest.RESOURCE_VIDEO_CAPTURE to Manifest.permission.CAMERA,
+            PermissionRequest.RESOURCE_AUDIO_CAPTURE to Manifest.permission.RECORD_AUDIO,
+        )
     }
 
     private lateinit var web: WebView
@@ -57,6 +69,12 @@ class PainelActivity : Activity() {
     /** Quem espera a resposta do seletor de arquivos aberto pela página (no máximo um por vez). */
     private var escolha: ValueCallback<Array<Uri>>? = null
     private val pedidoArquivo = 41
+    /** Pedido de câmera/microfone da página esperando a resposta do Android (no máximo um por vez). */
+    private var midia: PermissionRequest? = null
+    private val pedidoMidia = 42
+    private var aviso: AlertDialog? = null
+    /** Antes da pergunta o Android ainda explicaria? Separa "bloqueada de vez" de "a pergunta foi só fechada". */
+    private var podiaExplicar = emptySet<String>()
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -143,6 +161,21 @@ class PainelActivity : Activity() {
     private fun daTv(u: Uri): Boolean = Pareamento.daTv(tv, u.scheme, u.host, if (u.port == -1 && u.scheme == "https") 443 else if (u.port == -1) 80 else u.port)
 
     private inner class Seletor : WebChromeClient() {
+        override fun onPermissionRequest(pedido: PermissionRequest) {
+            val o = pedido.origin
+            // Só o https da TV (certificado fixado, casa ou Tailscale): o http e qualquer outro endereço ficam sem.
+            val recursos = pedido.resources.filter { it in PERMISSOES }
+            if (o.scheme != "https" || !daTv(o) || tv.fp.isEmpty() || recursos.isEmpty()) { pedido.deny(); return }
+            val faltam = recursos.map { PERMISSOES.getValue(it) }.filter { checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED }
+            if (faltam.isEmpty()) { pedido.grant(recursos.toTypedArray()); return }
+            midia?.deny()   // um pedido esquecido deixaria a página esperando para sempre
+            midia = pedido
+            podiaExplicar = faltam.filter { shouldShowRequestPermissionRationale(it) }.toSet()
+            requestPermissions(faltam.toTypedArray(), pedidoMidia)
+        }
+
+        override fun onPermissionRequestCanceled(pedido: PermissionRequest) { if (midia === pedido) midia = null }
+
         override fun onShowFileChooser(w: WebView, cb: ValueCallback<Array<Uri>>, p: FileChooserParams): Boolean {
             escolha?.onReceiveValue(null)   // um seletor esquecido aberto travaria o próximo clique da página
             escolha = cb
@@ -160,6 +193,41 @@ class PainelActivity : Activity() {
                 true
             }
         }
+    }
+
+    override fun onRequestPermissionsResult(codigo: Int, permissoes: Array<String>, resultados: IntArray) {
+        super.onRequestPermissionsResult(codigo, permissoes, resultados)
+        if (codigo != pedidoMidia) return
+        val pedido = midia ?: return
+        midia = null
+        // Confere o estado em vez da resposta: cobre a pergunta fechada sem resposta (resultados vazios).
+        val dados = pedido.resources.filter { r -> PERMISSOES[r]?.let { checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED } == true }
+        if (dados.isEmpty()) pedido.deny() else pedido.grant(dados.toTypedArray())
+        permissoes.firstOrNull { bloqueada(it) }?.let { avisarBloqueada(it) }
+    }
+
+    /**
+     * Negada de vez: o Android não pergunta mais, só os ajustes do app liberam. Sem a marca de uma negativa anterior,
+     * fechar a primeira pergunta sem responder (tocar fora) pareceria bloqueio.
+     */
+    private fun bloqueada(permissao: String): Boolean {
+        if (checkSelfPermission(permissao) == PackageManager.PERMISSION_GRANTED) return false
+        val marcas = getSharedPreferences("permissoes", MODE_PRIVATE)
+        if (shouldShowRequestPermissionRationale(permissao)) { marcas.edit().putBoolean(permissao, true).apply(); return false }
+        return permissao in podiaExplicar || marcas.getBoolean(permissao, false) ||
+            // As duas negativas podem ter sido no leitor de QR do próprio app, que não passa por aqui.
+            (permissao == Manifest.permission.CAMERA && TvsActivity.negouCameraNoLeitor(this))
+    }
+
+    private fun avisarBloqueada(permissao: String) {
+        if (isFinishing || isDestroyed) return
+        aviso?.dismiss()
+        aviso = AlertDialog.Builder(this)
+            .setMessage(if (permissao == Manifest.permission.CAMERA) R.string.cel_camera_bloqueada else R.string.cel_microfone_bloqueado)
+            .setPositiveButton(R.string.cel_abrir_ajustes) { _, _ ->
+                runCatching { startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null))) }
+            }
+            .setNegativeButton(android.R.string.cancel, null).show()
     }
 
     @Deprecated("Activity simples, sem AndroidX")
@@ -196,6 +264,7 @@ class PainelActivity : Activity() {
     override fun onDestroy() {
         // Caça 10/12/2026: tela fechada com o seletor de arquivos aberto deixava o callback do WebView sem resposta.
         escolha?.onReceiveValue(null); escolha = null
+        aviso?.dismiss()
         ponte?.abandonar(); if (::web.isInitialized) web.destroy(); super.onDestroy()
     }
 

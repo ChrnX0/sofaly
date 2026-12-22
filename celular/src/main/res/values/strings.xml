@@ -82,6 +82,7 @@
     <string name="cel_fora_pronto">Done. This phone now controls the TV from away too.</string>
     <string name="cel_camera_negada">The app needs the camera only to read the code on the TV screen.</string>
     <string name="cel_camera_bloqueada">The camera is blocked for this app. Open the app settings and allow the camera.</string>
+    <string name="cel_microfone_bloqueado">The microphone is blocked for this app. Open the app settings and allow the microphone.</string>
     <string name="cel_abrir_ajustes">Open settings</string>
     <string name="cel_ctrl_ligar">Turn on</string>
     <string name="cel_ctrl_dormir">Sleep</string>

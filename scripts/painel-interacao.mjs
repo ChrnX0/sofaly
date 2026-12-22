@@ -436,6 +436,34 @@ for (const [rotulo, clip] of [['sem clipboard nem execCommand', 'falha'], ['com 
   ok(repetidos.length === 0, `9: botões com o mesmo nome na mesma página: ${repetidos.length}`);
 }
 
+// ---- 10. câmera aberta não fica ligada quando o painel some (outro app por cima, tela apagada) ----
+{
+  modo.rico = false; modo.resp = 'normal'; modo.pin = 'ok'; modo.sessao = true;
+  const { ctx, p } = await nova();
+  // Câmera de mentira: um canvas filmado. Guarda cada trilha para saber se foi parada.
+  await p.addInitScript(() => {
+    window.__trilhas = [];
+    const falso = async () => {
+      const c = document.createElement('canvas'); c.width = 64; c.height = 48; c.getContext('2d').fillRect(0, 0, 64, 48);
+      const f = c.captureStream(5); window.__trilhas.push(...f.getTracks()); return f;
+    };
+    Object.defineProperty(navigator, 'mediaDevices', { value: { getUserMedia: falso, enumerateDevices: async () => [] } });
+  });
+  await p.goto(BASE); await p.waitForTimeout(500);
+  for (const [nomeCamera, botao] of [['QR de restaurar', 'btnLerRecuperacao'], ['QR de mudar de TV', 'btnLerMudarTv'], ['calibração', 'btnCalibrarImagem']]) {
+    await p.evaluate((id) => { window.__trilhas.length = 0; document.getElementById(id).click(); }, botao);
+    await p.waitForTimeout(800);
+    const antes = await p.evaluate(() => window.__trilhas.map((t) => t.readyState));
+    await p.evaluate(() => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => true }); document.dispatchEvent(new Event('visibilitychange')); });
+    await p.waitForTimeout(300);
+    const depois = await p.evaluate(() => window.__trilhas.map((t) => t.readyState));
+    await p.evaluate(() => { delete document.hidden; });
+    ok(antes.join() === 'live' && depois.join() === 'ended', `10: câmera da ${nomeCamera} para quando o painel some (antes: ${antes}; depois: ${depois})`);
+    await p.waitForTimeout(2500);
+  }
+  await ctx.close();
+}
+
 await navegador.close();
 servidor.close();
 console.log(falhas.length ? `\n${falhas.length} falha(s)` : '\ntudo certo');

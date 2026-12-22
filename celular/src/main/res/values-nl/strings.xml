@@ -81,6 +81,7 @@
     <string name="cel_fora_pronto">Klaar. Deze telefoon bestuurt de tv nu ook als je weg bent.</string>
     <string name="cel_camera_negada">De app heeft de camera alleen nodig om de code op het tv-scherm te lezen.</string>
     <string name="cel_camera_bloqueada">De camera is geblokkeerd voor deze app. Open de app-instellingen en sta de camera toe.</string>
+    <string name="cel_microfone_bloqueado">De microfoon is geblokkeerd voor deze app. Open de app-instellingen en sta de microfoon toe.</string>
     <string name="cel_abrir_ajustes">Instellingen openen</string>
     <string name="cel_ctrl_ligar">Aanzetten</string>
     <string name="cel_ctrl_dormir">Slapen</string>

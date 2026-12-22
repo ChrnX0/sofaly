@@ -77,6 +77,7 @@
     <string name="cel_fora_pronto">Listo. Este móvil ya controla la TV también fuera de casa.</string>
     <string name="cel_camera_negada">La app necesita la cámara solo para leer el código en la pantalla de la TV.</string>
     <string name="cel_camera_bloqueada">La cámara está bloqueada para esta app. Abre los ajustes de la app y permite la cámara.</string>
+    <string name="cel_microfone_bloqueado">El micrófono está bloqueado para esta app. Abre los ajustes de la app y permite el micrófono.</string>
     <string name="cel_abrir_ajustes">Abrir ajustes</string>
     <string name="cel_ctrl_ligar">Encender</string>
     <string name="cel_ctrl_dormir">Reposo</string>

@@ -81,6 +81,7 @@
     <string name="cel_fora_pronto">Xong. Giờ điện thoại này điều khiển TV cả khi bạn ở xa nhà.</string>
     <string name="cel_camera_negada">Ứng dụng chỉ cần camera để đọc mã trên màn hình TV.</string>
     <string name="cel_camera_bloqueada">Camera đã bị chặn cho ứng dụng này. Hãy mở cài đặt ứng dụng và cho phép camera.</string>
+    <string name="cel_microfone_bloqueado">Micrô đang bị chặn đối với ứng dụng này. Hãy mở phần cài đặt ứng dụng và cho phép dùng micrô.</string>
     <string name="cel_abrir_ajustes">Mở cài đặt</string>
     <string name="cel_ctrl_ligar">Bật</string>
     <string name="cel_ctrl_dormir">Ngủ</string>

@@ -81,6 +81,7 @@
     <string name="cel_fora_pronto">Έτοιμο. Αυτό το κινητό ελέγχει πλέον την τηλεόραση και όταν λείπεις.</string>
     <string name="cel_camera_negada">Η εφαρμογή χρειάζεται την κάμερα μόνο για να διαβάσει τον κωδικό στην οθόνη της τηλεόρασης.</string>
     <string name="cel_camera_bloqueada">Η κάμερα είναι αποκλεισμένη για αυτή την εφαρμογή. Άνοιξε τις ρυθμίσεις της εφαρμογής και επίτρεψε την κάμερα.</string>
+    <string name="cel_microfone_bloqueado">Το μικρόφωνο είναι αποκλεισμένο για αυτήν την εφαρμογή. Ανοίξτε τις ρυθμίσεις της εφαρμογής και επιτρέψτε το μικρόφωνο.</string>
     <string name="cel_abrir_ajustes">Άνοιγμα ρυθμίσεων</string>
     <string name="cel_ctrl_ligar">Άναμμα</string>
     <string name="cel_ctrl_dormir">Ύπνος</string>
