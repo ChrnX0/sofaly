@@ -130,16 +130,12 @@ private fun Activity.copiarNaTv(titulo: String, itens: List<Item>, copiar: (Item
         .setNegativeButton(getString(R.string.cl_cancelar)) { _, _ -> parou.set(true) }
         .setOnCancelListener { parou.set(true) }.show()
     Fundo.rodar("copiar-na-tv") {
-        var ok = 0
-        for ((i, item) in itens.withIndex()) {
-            if (parou.get()) break
+        val total = FilePickOnTv.copiarAte(itens, itens.size, { parou.get() }) { i, item ->
             runOnUiThread { passo.text = "${i + 1} / ${itens.size}" }
-            val entrou = runCatching {
+            runCatching {
                 FilePickOnTv.ler(app, item.id) { tamanho, corpo -> copiar(item, LeituraCancelavel(corpo, parou), tamanho) }
             }.getOrDefault(false)
-            if (entrou) ok++
         }
-        val total = ok
         runOnUiThread {
             if (isFinishing || isDestroyed) return@runOnUiThread
             caixa.dismiss()

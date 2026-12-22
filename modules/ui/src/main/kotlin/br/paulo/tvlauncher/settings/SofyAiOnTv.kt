@@ -28,7 +28,7 @@ private fun Activity.nomeDaIa(p: SofyAiRules.Provider?): String = when (p) {
 }
 
 /** Quem abre pede o PIN antes ([comPinNaTv]). [reserva] = a segunda IA. */
-internal fun Activity.iaDaSofyNaTv(reserva: Boolean = false) {
+fun Activity.iaDaSofyNaTv(reserva: Boolean = false) {
     val app = applicationContext
     val titulo = getString(if (reserva) R.string.tvp_ia_reserva else R.string.tvp_ia)
     val slot = if (reserva) SofyAi.BACKUP else ""

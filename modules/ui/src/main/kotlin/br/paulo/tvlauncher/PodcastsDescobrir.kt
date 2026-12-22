@@ -122,7 +122,7 @@ internal fun PodcastsActivity.pedirEndereco() {
 }
 
 /** Lista de podcasts de outro app (OPML), de um arquivo da TV, do pen drive ou da rede (21/12/2026; antes só no painel). */
-internal fun PodcastsActivity.importarListaNaTv() {
+fun PodcastsActivity.importarListaNaTv() {
     val app = applicationContext
     val titulo = getString(R.string.tvf_opml_importar)
     arquivosNaTv(titulo, setOf("opml", "xml")) { itens ->
@@ -144,7 +144,7 @@ internal fun PodcastsActivity.importarListaNaTv() {
 }
 
 /** Grava a lista de podcasts num arquivo que qualquer app de podcast lê. */
-internal fun PodcastsActivity.exportarListaNaTv() {
+fun PodcastsActivity.exportarListaNaTv() {
     val app = applicationContext
     val titulo = getString(R.string.tvf_opml_exportar)
     pastaParaGravarNaTv(titulo) { pasta ->

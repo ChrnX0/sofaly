@@ -126,7 +126,7 @@ internal fun BackupNoturnoActivity.restaurarDeArquivo() {
 private const val LIMITE_ARQUIVO = 32L * 1024 * 1024
 
 /** Leva tudo para a TV nova: digita-se aqui o endereço e o código que ela mostra em "Trazer de outra TV". */
-internal fun BackupNoturnoActivity.levarParaTvNova() {
+fun BackupNoturnoActivity.levarParaTvNova() {
     val app = applicationContext
     val titulo = getString(R.string.tvp_levar)
     textoNaTv(titulo, getString(R.string.tvp_levar_codigo), max = 300, endereco = true) { codigo ->

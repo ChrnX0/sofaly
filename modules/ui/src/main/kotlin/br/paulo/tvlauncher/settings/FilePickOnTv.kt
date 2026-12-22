@@ -36,6 +36,16 @@ object FilePickOnTv {
      * Nome que FotosProtetor e VideosProtetor aceitam: o mesmo ajuste que a página do painel faz antes de enviar (o que
      * não for letra, número, espaço, ponto, hífen ou sublinhado vira "_"). [reserva] = nome quando não sobra nada. Pura.
      */
+    /** Copia [itens] em ordem até entrarem [cabem]; devolve quantos entraram. */
+    fun <T> copiarAte(itens: List<T>, cabem: Int, parou: () -> Boolean, copiar: (Int, T) -> Boolean): Int {
+        var ok = 0
+        for ((i, item) in itens.take(cabem).withIndex()) {
+            if (parou()) break
+            if (copiar(i, item)) ok++
+        }
+        return ok
+    }
+
     fun nomeAceito(nome: String, reserva: String): String {
         val base = nome.substringBeforeLast('.').replace(Regex("""[^\p{L}\p{N} ._-]"""), "_").trimStart('.', ' ').takeSafe(90)
         return base.ifBlank { reserva } + "." + nome.substringAfterLast('.', "").lowercase()
