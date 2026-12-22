@@ -157,14 +157,33 @@ class CaixaTv(private val ctx: Context, @Suppress("UNUSED_PARAMETER") tema: Int 
         // Sem isto o corpo rolável faria o Android trocar sozinho para "resize", que põe margem por conta própria.
         d.window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_PAN)
         if (android.os.Build.VERSION.SDK_INT < 30) return   // antes do Android 11 o sistema não diz a altura do teclado
+        val raiz = d.window?.decorView ?: return
+        val tela = ctx.resources.displayMetrics.heightPixels
+        var noAlto = false
+        fun lugar(gravidade: Int, y: Int) { d.window?.let { w -> w.attributes = w.attributes.apply { gravity = gravidade; this.y = y } } }
+        // Teclado aberto que não diz a altura: a caixa vai para o alto e cabe na parte que os teclados deixam livre.
+        val subir = Runnable {
+            val pos = IntArray(2).also { raiz.getLocationOnScreen(it) }
+            if (d.isShowing && TecladoSemAltura.cobre(pos[1], raiz.height, tela)) {
+                noAlto = true
+                lugar(Gravity.TOP or Gravity.CENTER_HORIZONTAL, dp(TecladoSemAltura.MARGEM_DP))
+                cartao.teto = TecladoSemAltura.teto(tela, dp(TecladoSemAltura.MARGEM_DP))
+            }
+        }
         // Na raiz da janela, e não no cartão: o Android gasta os recuos antes de eles chegarem ao conteúdo.
-        d.window?.decorView?.setOnApplyWindowInsetsListener { v, insets ->
+        raiz.setOnApplyWindowInsetsListener { v, insets ->
             val teclado = android.view.WindowInsets.Type.ime()
             val coberto = insets.getInsets(teclado).bottom
+            v.removeCallbacks(subir)
             when {
-                !insets.isVisible(teclado) -> cartao.teto = 0
+                !insets.isVisible(teclado) -> {
+                    cartao.teto = 0
+                    if (noAlto) { noAlto = false; lugar(Gravity.CENTER, 0) }
+                }
                 coberto > 0 && v.height > coberto -> cartao.teto = v.height - coberto
                 coberto > 0 && v.height == 0 -> v.post { v.requestApplyInsets() }   // teclado chegou antes da 1ª medida
+                // Zero também aparece por um instante enquanto o teclado comum abre: espera a altura de verdade antes de mexer.
+                coberto == 0 && !noAlto -> v.postDelayed(subir, TecladoSemAltura.ESPERA_MS)
             }
             v.onApplyWindowInsets(insets)   // o que a raiz já fazia
         }

@@ -3,7 +3,9 @@ package br.paulo.tvlauncher
 import android.app.Activity
 import android.content.DialogInterface
 import android.graphics.Insets
+import android.os.Looper
 import android.text.InputType
+import android.view.Gravity
 import android.view.KeyEvent
 import android.view.View
 import android.view.ViewGroup
@@ -20,10 +22,13 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.android.controller.ActivityController
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.ConscryptMode
 import org.robolectric.shadows.ShadowLooper
+import org.robolectric.util.ReflectionHelpers
+import java.time.Duration
 
 /**
  * Digitar numa pergunta da TV (Sala, 22/12/2026), na peça comum a todas as telas ([CaixaTv]):
@@ -112,10 +117,22 @@ class CaixaTvCampoTest {
         raiz.measure(View.MeasureSpec.makeMeasureSpec(dp(640), View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(dp(540), View.MeasureSpec.AT_MOST))
         raiz.layout(0, 0, raiz.measuredWidth, raiz.measuredHeight)
     }
-    private fun teclado(raiz: View, altura: Int) {
-        raiz.dispatchApplyWindowInsets(WindowInsets.Builder().setInsets(WindowInsets.Type.ime(), Insets.of(0, 0, 0, altura))
-            .setVisible(WindowInsets.Type.ime(), altura > 0).build())
+    private var recuos: WindowInsets? = null
+    private fun teclado(raiz: View, altura: Int, aberto: Boolean = altura > 0) {
+        if (recuos == null) repetirRecuos(raiz)
+        recuos = WindowInsets.Builder().setInsets(WindowInsets.Type.ime(), Insets.of(0, 0, 0, altura))
+            .setVisible(WindowInsets.Type.ime(), aberto).build()
+        raiz.dispatchApplyWindowInsets(recuos)
         medir(raiz)
+    }
+    /**
+     * Na TV todo aviso de recuos repete o estado do teclado; o Robolectric diz "fechado" a cada mudança da janela.
+     * Aqui a caixa recebe sempre o último estado que o teste pôs.
+     */
+    private fun repetirRecuos(raiz: View) {
+        val daCaixa = ReflectionHelpers.getField<View.OnApplyWindowInsetsListener>(
+            ReflectionHelpers.callInstanceMethod<Any>(raiz, "getListenerInfo"), "mOnApplyWindowInsetsListener")
+        raiz.setOnApplyWindowInsetsListener { v, _ -> daCaixa.onApplyWindowInsets(v, recuos!!) }
     }
     private fun fundo(v: View, raiz: View): Int {
         var y = v.height; var x: View = v
@@ -135,5 +152,50 @@ class CaixaTvCampoTest {
         assertEquals("o botão não é espremido", altura, ok.height)
         teclado(raiz, 0)
         assertEquals("fechado o teclado, volta ao tamanho", inteira, raiz.height)
+    }
+
+    // ---- teclado numérico do Google: aberto, mas com altura zero
+
+    /** Onde a janela está na tela (o Robolectric não põe a caixa no centro sozinho). */
+    private fun porEm(raiz: View, topo: Int) =
+        ReflectionHelpers.setField(ReflectionHelpers.getField<Any>(raiz, "mAttachInfo"), "mWindowTop", topo)
+    private fun esperar(ms: Long) = shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(ms))
+
+    @Test fun tecladoSemAlturaLevaACaixaParaOAlto() {
+        val d = abrir(campo(InputType.TYPE_CLASS_NUMBER), campo(), campo())
+        val raiz = d.window!!.decorView; medir(raiz)
+        val inteira = raiz.height; val tela = this.tela.resources.displayMetrics.heightPixels
+        teclado(raiz, 0, aberto = true)
+        esperar(TecladoSemAltura.ESPERA_MS - 50)   // o quadro que os recuos pedem roda aqui e repõe a posição da janela
+        assertEquals("não mexe antes de o teclado comum ter tempo de dizer a altura", Gravity.CENTER, d.window!!.attributes.gravity)
+        porEm(raiz, (tela - inteira) / 2)
+        esperar(50)
+        val lugar = d.window!!.attributes
+        assertEquals(Gravity.TOP or Gravity.CENTER_HORIZONTAL, lugar.gravity)
+        medir(raiz)
+        assertTrue("a caixa acaba em ${lugar.y + raiz.height}, o teclado medido começa em ${tela * 602 / 1080}", lugar.y + raiz.height <= tela * 602 / 1080)
+        teclado(raiz, 0)
+        assertEquals("fechado o teclado, volta ao meio", Gravity.CENTER, d.window!!.attributes.gravity)
+        assertEquals(0, d.window!!.attributes.y)
+        assertEquals("e ao tamanho", inteira, raiz.height)
+    }
+
+    @Test fun alturaQueChegaLogoDepoisCancelaASubida() {
+        val d = abrir(campo(), campo(), campo())
+        val raiz = d.window!!.decorView; medir(raiz)
+        teclado(raiz, 0, aberto = true)
+        teclado(raiz, dp(90))
+        esperar(TecladoSemAltura.ESPERA_MS - 50); porEm(raiz, (tela.resources.displayMetrics.heightPixels - raiz.height) / 2); esperar(100)
+        assertEquals(Gravity.CENTER, d.window!!.attributes.gravity)
+    }
+
+    /** Os números medidos na Sala (tela de 1080): a caixa do endereço, 255 a 825, e o teclado a partir de 602. */
+    @Test fun contaDoTecladoSemAltura() {
+        assertTrue(TecladoSemAltura.cobre(255, 570, 1080))
+        assertFalse("já acima do teclado comum", TecladoSemAltura.cobre(30, 570, 1080))
+        assertFalse("ainda sem medida", TecladoSemAltura.cobre(0, 0, 1080))
+        val margem = 16
+        assertTrue("a caixa do endereço cabe inteira", TecladoSemAltura.teto(1080, margem) >= 570)
+        assertTrue(margem + TecladoSemAltura.teto(1080, margem) <= 602)
     }
 }
