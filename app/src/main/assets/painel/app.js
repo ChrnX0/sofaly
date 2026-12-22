@@ -2476,6 +2476,8 @@ async function transmitirPara(de, nome, ancora, status) {
   mostrar(status, 'Procurando TVs…');
   let r;
   try { r = await chamar('GET', '/api/cast/aparelhos'); } catch (e) { mostrar(status, textoErro(e)); return; }
+  // Resposta sem a lista ({}: outra versão da TV) mostra o aviso padrão, não "nenhuma TV".
+  if (!Array.isArray(r?.aparelhos)) { mostrar(status, MSG_RESPOSTA_INESPERADA); return; }
   if (!r.aparelhos.length) { mostrar(status, 'Nenhuma TV encontrada.'); return; }
   const lista = document.createElement('span');
   lista.className = 'cast-escolha';
@@ -2520,6 +2522,8 @@ $('btnCastAgora').addEventListener('click', async () => {
   try { r = await chamar('GET', '/api/cast/aparelhos'); } catch (e) { if (atual()) mostrar(status, textoErro(e)); return; }
   if (!atual()) return;
   lista.replaceChildren();
+  // Resposta sem a lista ({}: outra versão da TV) mostra o aviso padrão, não "nenhuma TV".
+  if (!Array.isArray(r?.aparelhos)) { mostrar(status, MSG_RESPOSTA_INESPERADA); return; }
   if (!r.aparelhos.length) { mostrar(status, 'Nenhuma TV encontrada.'); return; }
   for (const a of r.aparelhos) {
     const b = document.createElement('button');
