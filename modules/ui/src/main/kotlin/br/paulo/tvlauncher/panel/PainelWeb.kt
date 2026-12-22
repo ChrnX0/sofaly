@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.redactErrors
 import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.ErroMotivo
 
@@ -376,7 +377,7 @@ object PainelWeb {
     private val ROTAS_FLUXO = setOf("/api/arquivos/enviar", "/api/apps/instalar", "/api/fotos/enviar", "/api/videos/enviar", "/api/perfil/foto")
 
     internal fun json(codigo: Int, o: JSONObject, extras: Map<String, String> = emptyMap()) =
-        Resposta(codigo, "application/json; charset=utf-8", o.toString().toByteArray(), extras)
+        Resposta(codigo, "application/json; charset=utf-8", o.redactErrors().toString().toByteArray(), extras)
 
     internal fun erro(codigo: Int, mensagem: String, extra: JSONObject.() -> Unit = {}) =
         json(codigo, JSONObject().put("erro", mensagem).apply(extra))

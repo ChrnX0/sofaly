@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.backup
 
+import br.paulo.tvlauncher.redactSecrets
 import br.paulo.tvlauncher.safeSummary
 import android.content.Context
 import android.util.Log
@@ -101,7 +102,7 @@ object StorageBackup {
             null
         } catch (e: Exception) {
             Log.w(TAG, "backup falhou: ${e.safeSummary()}")
-            e.message?.take(120) ?: e.javaClass.simpleName
+            e.message?.redactSecrets()?.take(120) ?: e.javaClass.simpleName
         }
     }
 

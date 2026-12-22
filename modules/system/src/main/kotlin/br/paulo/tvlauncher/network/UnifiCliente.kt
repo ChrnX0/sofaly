@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.redactSecrets
 import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.takeSafe
 
@@ -51,7 +52,7 @@ object UnifiCliente {
     private const val CACHE_MS = 15_000L
 
     /** Falha com uma frase pronta para o painel (sem detalhe técnico nem a chave). */
-    class Falha(mensagem: String) : Exception(mensagem)
+    class Falha(mensagem: String) : Exception(mensagem.redactSecrets())
 
     data class Leitura(val versao: String?, val respostaMs: Long, val aparelhos: List<Unifi.Aparelho>, val em: Long)
 

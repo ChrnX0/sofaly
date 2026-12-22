@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.redactSecrets
 import br.paulo.tvlauncher.resources.R
 import android.app.usage.NetworkStats
 import android.app.usage.NetworkStatsManager
@@ -52,9 +53,9 @@ object ConsumoRedeTv {
     fun json(ctx: Context, dias: Int): JSONObject = medir(ctx, dias).fold(
         { l -> JSONObject().put("dias", dias).put("total", ConsumoRede.texto(l.sumOf { it.bytes }))
             .put("apps", JSONArray().apply { l.forEach { put(JSONObject().put("nome", it.nome).put("bytes", it.bytes).put("texto", ConsumoRede.texto(it.bytes))) } }) },
-        { e -> JSONObject().put("erro", e.message ?: e.javaClass.simpleName) })
+        { e -> JSONObject().put("erro", e.message?.redactSecrets() ?: e.javaClass.simpleName) })
 
     fun texto(ctx: Context, dias: Int = 1): String = medir(ctx, dias).fold(
         { l -> l.joinToString("\n") { "${ConsumoRede.texto(it.bytes)}  ${it.nome}" }.ifEmpty { ctx.getString(R.string.cr_nada) } },
-        { e -> e.message ?: e.javaClass.simpleName })
+        { e -> e.message?.redactSecrets() ?: e.javaClass.simpleName })
 }
