@@ -56,10 +56,10 @@
  "Para casa de aluguel: o hóspede usa a TV, e o que é seu fica guardado e volta no fim da estadia.": "Para alquiler vacacional: el huésped usa la TV, y lo tuyo queda guardado y vuelve al final de la estancia.",
  "Cuidar de longe": "Cuidar a distancia",
  "Quem mora sozinho pede ajuda segurando uma tecla, e o celular de quem cuida recebe o aviso. Só liga com o sim de quem mora, dado na própria TV.": "Quien vive solo pide ayuda manteniendo pulsada una tecla, y el móvil de quien cuida recibe el aviso. Solo se activa con el sí de quien vive allí, dado en la propia TV.",
- "Família › Cuidar de longe.": "Familia › Cuidar a distancia.",
+ "Configurações › Família e visitas › Cuidar de longe.": "Ajustes › Familia y visitas › Cuidar a distancia.",
  "Fale com a TV pelo Claude": "Habla con la TV a través de Claude",
  "Converse com a sua TV pelo Claude: ela responde o que está passando, abre apps e ajusta coisas. Um QR na tela, sem chave e sem senha.": "Conversa con tu TV a través de Claude: responde qué se está viendo, abre apps y ajusta cosas. Un QR en la pantalla, sin clave y sin contraseña.",
- "Acesso remoto › Claude pela internet.": "Acceso remoto › Claude por internet.",
+ "Configurações › Casa e celular › Claude pela internet.": "Ajustes › Casa y móvil › Claude por internet.",
  "Teclado do celular": "Teclado del móvil",
  "Um campo de texto abriu na TV? O teclado aparece no seu celular.": "¿Se abrió un campo de texto en la TV? El teclado aparece en tu móvil.",
  "Liga sozinho com o painel.": "Se activa solo con el panel.",
@@ -112,6 +112,6 @@
  "Transmitir para outra TV": "Transmitir a otra TV",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "El canal en vivo o la radio que suena pasa a otra TV de la casa, desde el móvil o el panel. Desde el panel también van fotos y vídeos.",
  "No controle do app do celular ou no painel.": "En el control de la app del móvil o en el panel.",
- "TV e filmes › Segundo idioma.": "TV y películas › Segundo idioma.",
- "Sistema › Avançado › Limpeza de apps de fábrica.": "Sistema › Avanzado › Limpieza de apps preinstaladas."
+ "Configurações › Assistir › Segundo idioma.": "Ajustes › Ver › Segundo idioma.",
+ "Configurações › Sistema e avançado › Limpeza de apps de fábrica.": "Ajustes › Sistema y avanzado › Limpieza de apps preinstaladas."
 }

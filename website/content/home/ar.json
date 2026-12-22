@@ -56,10 +56,10 @@
  "Para casa de aluguel: o hóspede usa a TV, e o que é seu fica guardado e volta no fim da estadia.": "لبيوت الإيجار: يستخدم الضيف التلفاز، وتبقى أشياؤك محفوظة وتعود في نهاية الإقامة.",
  "Cuidar de longe": "الرعاية عن بُعد",
  "Quem mora sozinho pede ajuda segurando uma tecla, e o celular de quem cuida recebe o aviso. Só liga com o sim de quem mora, dado na própria TV.": "من يعيش وحده يطلب المساعدة بالضغط المطوّل على زر، ويصل التنبيه إلى هاتف من يرعاه. لا يعمل إلا بموافقة الساكن، تُعطى على التلفاز نفسه.",
- "Família › Cuidar de longe.": "العائلة › الرعاية عن بُعد.",
+ "Configurações › Família e visitas › Cuidar de longe.": "الإعدادات › العائلة والزوار › الرعاية عن بُعد.",
  "Fale com a TV pelo Claude": "تحدّث إلى التلفاز عبر Claude",
  "Converse com a sua TV pelo Claude: ela responde o que está passando, abre apps e ajusta coisas. Um QR na tela, sem chave e sem senha.": "تحدّث مع تلفازك عبر Claude: يخبرك بما يُعرض، ويفتح التطبيقات، ويضبط الإعدادات. رمز QR على الشاشة، بلا مفتاح وبلا كلمة مرور.",
- "Acesso remoto › Claude pela internet.": "الوصول عن بُعد › Claude عبر الإنترنت.",
+ "Configurações › Casa e celular › Claude pela internet.": "الإعدادات › المنزل والهاتف › Claude عبر الإنترنت.",
  "Teclado do celular": "لوحة مفاتيح الهاتف",
  "Um campo de texto abriu na TV? O teclado aparece no seu celular.": "فُتح حقل نص على التلفاز؟ تظهر لوحة المفاتيح على هاتفك.",
  "Liga sozinho com o painel.": "يعمل تلقائيًا مع اللوحة.",
@@ -112,6 +112,6 @@
  "Transmitir para outra TV": "الإرسال إلى تلفاز آخر",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "تنتقل القناة المباشرة أو الإذاعة التي تعمل إلى تلفاز آخر في البيت، من الهاتف أو من اللوحة. ومن اللوحة تُرسل الصور والفيديوهات أيضًا.",
  "No controle do app do celular ou no painel.": "على جهاز التحكم في تطبيق الهاتف أو في اللوحة.",
- "TV e filmes › Segundo idioma.": "التلفزيون والأفلام › اللغة الثانية.",
- "Sistema › Avançado › Limpeza de apps de fábrica.": "النظام › متقدم › تنظيف التطبيقات المثبتة مسبقًا."
+ "Configurações › Assistir › Segundo idioma.": "الإعدادات › المشاهدة › اللغة الثانية.",
+ "Configurações › Sistema e avançado › Limpeza de apps de fábrica.": "الإعدادات › النظام والمتقدم › تنظيف التطبيقات المثبتة مسبقًا."
 }

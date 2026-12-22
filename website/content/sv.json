@@ -308,12 +308,12 @@
     "now-playing": [
       "Spelas nu",
       "En ö högst upp med omslag och titel på det som spelas. OK pausar eller fortsätter, att hålla in OK öppnar appen.",
-      "Slå på det i Startskärm › Fler alternativ."
+      "Slå på det i Inställningar › Startskärm och utseende › Fler alternativ."
     ],
     "themes": [
       "Teman och bakgrunder",
       "Mörk, med bilden av det som har fokus. Galleri, med en målning från The Met varje dag. Verklig himmel, med satellit och karta. Eller en egen bakgrund, foto eller video. Bakgrunder från plugin fungerar också, som flygbilderna från Overflight.",
-      "Inställningar › Startskärm."
+      "Inställningar › Startskärm och utseende."
     ],
     "icons": [
       "Ikoner du gillar",
@@ -323,17 +323,17 @@
     "card-moon": [
       "Månfas",
       "Kvällens måne och hur mycket av den som är upplyst, beräknat på själva tv:n, utan internet.",
-      "I prognosen, på skärmsläckaren och på väderikonen på natten. Inställningar › Startskärm."
+      "I prognosen, på skärmsläckaren och på väderikonen på natten. Inställningar › Startskärm och utseende."
     ],
     "card-countdown": [
       "Nedräkning",
       "Hur många dagar det är kvar till datumet du väljer, eller till nästa helgdag.",
-      "I ön högst upp på skärmen. Inställningar › Startskärm."
+      "I ön högst upp på skärmen. Inställningar › Startskärm och utseende."
     ],
     "card-reminder": [
       "Hempåminnelse",
       "En anteckning som kommer tillbaka på de veckodagar du väljer: soptömning, medicin, en lektion.",
-      "I ön högst upp på skärmen. Inställningar › Startskärm."
+      "I ön högst upp på skärmen. Inställningar › Startskärm och utseende."
     ],
     "card-status": [
       "Din tjänsts status",
@@ -343,7 +343,7 @@
     "card-rates": [
       "Dagens kurser",
       "Valutor, bitcoin och ether till dagens värde, från öppna officiella källor.",
-      "Bredvid vädret, i övre listen. Inställningar › Startskärm."
+      "Bredvid vädret, i övre listen. Inställningar › Startskärm och utseende."
     ],
     "card-match": [
       "Ditt lags nästa match",
@@ -353,7 +353,7 @@
     "plugin-cards": [
       "Kort från andra appar",
       "Förutom Sofalys egna kort lägger partnerappar sina på startskärmen: leveransen av beställningen, bussen, meddelandet från bostadsföreningen.",
-      "De visas på startskärmen; hantera dem i Inställningar › Startskärm › Plugin."
+      "De visas på startskärmen; hantera dem i Inställningar › Startskärm och utseende › Plugin."
     ],
     "network-library": [
       "Från nätverket",
@@ -378,7 +378,7 @@
     "audio-subtitles": [
       "Föredraget ljud och undertexter",
       "Original med undertexter eller dubbat, valt en gång och ihågkommet per titel. Undertexter från internet när filen saknar.",
-      "Tv och filmer › Föredraget ljud."
+      "Inställningar › Titta › Föredraget ljud."
     ],
     "easy-viewing": [
       "Se och hör bättre",
@@ -388,7 +388,7 @@
     "auto-subtitles": [
       "Automatiska undertexter",
       "När filmens ljud inte är på ditt språk letar tv:n själv upp en undertext på internet.",
-      "Automatiskt: du behöver inte välja den. Inställningar › Tv och filmer."
+      "Automatiskt: du behöver inte välja den. Inställningar › Titta."
     ],
     "movie-pages": [
       "Kompletta filmsidor",
@@ -398,7 +398,7 @@
     "lists": [
       "Dina listor i Trakt och Simkl",
       "Det du vill se och det du har sett, synkat med ditt konto och dina andra enheter.",
-      "Logga in med QR-koden i Tv och filmer › Tjänster för filmer och serier."
+      "Logga in med QR-koden i Inställningar › Titta › Tjänster för filmer och serier."
     ],
     "search": [
       "En sökning för allt",
@@ -493,7 +493,7 @@
     "idle-off": [
       "Stängs av om ingen tittar",
       "Efter den tid du väljer utan knapptryck frågar tv:n i stor text om du fortfarande tittar, och somnar sedan.",
-      "Skärm och ström › Stäng av vid inaktivitet."
+      "Inställningar › Dag, natt och aviseringar › Stäng av vid inaktivitet."
     ],
     "recipes": [
       "Färdiga scener",
@@ -503,7 +503,7 @@
     "automations": [
       "Automatiseringar",
       "Vid en viss tid, när en knapp trycks eller när något händer (filmen pausades, alla har gått, regn är på väg): tv:n öppnar en app, kör en scen eller stängs av.",
-      "Hem och automatiseringar › Automatiseringar."
+      "Inställningar › Hem och telefon › Automatiseringar."
     ],
     "home-assistant": [
       "Home Assistant på tv:n",
@@ -518,7 +518,7 @@
     "presence": [
       "Somnar när alla går",
       "Med en UniFi-router märker tv:n att hushållets mobiler har gått och somnar.",
-      "Skärm och ström › Fler alternativ."
+      "Inställningar › Dag, natt och aviseringar › Fler alternativ."
     ],
     "voice": [
       "Röstgenvägar",
@@ -543,12 +543,12 @@
     "rain-alert": [
       "Regnvarning",
       "Ett meddelande över din app när det snart börjar regna. Dags att ta in tvätten.",
-      "Startskärm › Väder."
+      "Inställningar › Dag, natt och aviseringar › Väder."
     ],
     "screensaver": [
       "En skärmsläckare som är värd det",
       "När TV:n står stilla försvinner startskärmen och bakgrundsbilden blir kvar med ön: tiden, vädret och det som är viktigt nu. Sedan mörknar den sakta tills TV:n somnar. Valfri knapp tar tillbaka den.",
-      "Skärm och ström › Skärmsläckare."
+      "Inställningar › Dag, natt och aviseringar › Skärmsläckare."
     ],
     "photos": [
       "Dina foton på skärmsläckaren",
@@ -568,12 +568,12 @@
     "night-filter": [
       "Nattfilter",
       "På kvällen blir skärmen varmare och mjukare för ögonen.",
-      "Skärm och ström › Fler alternativ."
+      "Inställningar › Dag, natt och aviseringar › Fler alternativ."
     ],
     "recap": [
       "Veckosammanfattning",
       "På söndagskvällen ett kort med skärmtid per app, använt internet och nätverksavbrott.",
-      "Skärm och ström › Fler alternativ."
+      "Inställningar › Dag, natt och aviseringar › Fler alternativ."
     ],
     "profiles": [
       "En profil för alla",
@@ -588,12 +588,12 @@
     "bedtime": [
       "Läggdags",
       "Under de timmar du väljer öppnas bara tillåtna appar och volymen har ett tak.",
-      "Familj › Fler alternativ."
+      "Inställningar › Familj och besök › Fler alternativ."
     ],
     "screen-time": [
       "Daglig skärmtid",
       "En daglig tv-gräns för den du väljer.",
-      "Familj › Fler alternativ."
+      "Inställningar › Familj och besök › Fler alternativ."
     ],
     "guest": [
       "Gästläge",
@@ -603,7 +603,7 @@
     "guest-wifi": [
       "Gäst-wifi",
       "Skriv lösenordet en gång; gästerna skannar en QR-kod på tv:n och är inne.",
-      "Familj › Gäst-wifi."
+      "Inställningar › Familj och besök › Gäst-wifi."
     ],
     "family-board": [
       "Familjetavla",
@@ -623,7 +623,7 @@
     "web-panel": [
       "Panel på mobilen och datorn",
       "Fjärrkontroll, skrivande med accenter, en livebild av tv-skärmen, skärmsläckarfoton, tavlan och säkerhetskopior, från webbläsaren på vilken enhet som helst hemma.",
-      "Fjärråtkomst › Logga in från telefonen."
+      "Inställningar › Hem och telefon › Logga in från telefonen."
     ],
     "ask-tv": [
       "Fråga tv:n",
@@ -638,7 +638,7 @@
     "network-drive": [
       "Tv:n som nätverksenhet",
       "Kopiera filer till tv:n genom att dra dem: på Windows visas den i Den här datorn som en mobil; på Mac, Linux och mobiler via en säker anslutning.",
-      "Fjärråtkomst › Visa tv:n som nätverksenhet."
+      "Inställningar › Hem och telefon › Visa tv:n som nätverksenhet."
     ],
     "windows": [
       "Genväg på Windows",
@@ -663,12 +663,12 @@
     "backup": [
       "Låst säkerhetskopia, varje natt",
       "Medan tv:n inte används, en fullständig säkerhetskopia låst med ditt lösenord. De 7 senaste sparas, och varje natt kontrollerar tv:n att den skulle gå att återställa.",
-      "System › Automatisk säkerhetskopiering."
+      "Inställningar › System och avancerat › Automatisk säkerhetskopiering."
     ],
     "cloud-backup": [
       "En kopia i molnet",
       "Kopiorna går också till din Google Drive, OneDrive, Dropbox, Box, NAS eller ditt USB-minne. Låsta: inte ens molnet kan läsa dem.",
-      "System › Automatisk säkerhetskopiering."
+      "Inställningar › System och avancerat › Automatisk säkerhetskopiering."
     ],
     "maintenance": [
       "Nattligt underhåll",
@@ -683,7 +683,7 @@
     "scoreboard": [
       "Hur den här tv:n mår",
       "Tv:n mäter sina egna siffror (tid att öppna, krascher, larm i tid) och visar dem på en skärm. Inget lämnar ditt hem.",
-      "Avancerat › Extras › Verktyg › Hur den här tv:n mår."
+      "Inställningar › System och avancerat › Extras › Verktyg › Hur den här tv:n mår."
     ],
     "safe-mode": [
       "Felsäkert läge",
@@ -693,12 +693,12 @@
     "whats-new": [
       "Vad som har ändrats",
       "Varje version förklarar vad som har ändrats och har med en kort checklista att prova med fjärrkontrollen.",
-      "System › Vad som ändrats."
+      "Inställningar › System och avancerat › Vad som ändrats."
     ],
     "report": [
       "Rapportera ett problem",
       "Berätta vad som hände med fjärrkontrollen eller från mobilen; tv:n samlar det som behövs, inget personligt.",
-      "System › Extras › Verktyg › Rapportera ett problem."
+      "Inställningar › System och avancerat › Extras › Verktyg › Rapportera ett problem."
     ],
     "languages": [
       "27 språk",
@@ -708,22 +708,22 @@
     "text-size": [
       "Textstorlek",
       "Normal, Stor eller Större, på varje skärm, testat så att texten aldrig klipps av eller överlappar.",
-      "Startskärm › Textstorlek."
+      "Inställningar › Startskärm och utseende › Textstorlek."
     ],
     "simple-mode": [
       "Enkel skärm",
       "Stora kort, färre saker på skärmen och appens namn uppläst. För den som tycker att fjärrkontrollen är svår.",
-      "Inställningar › Startskärm › Enkel skärm."
+      "Inställningar › Startskärm och utseende › Enkel skärm."
     ],
     "read-aloud": [
       "Uppläsning",
       "Tv:n säger vad som har fokus, med navigeringsljud så att du vet var du är.",
-      "Startskärm › Fler alternativ."
+      "Inställningar › Startskärm och utseende › Fler alternativ."
     ],
     "contrast": [
       "Hög kontrast",
       "Text med kontrastförhållandet 7:1 och varje skärm läsbar för Androids skärmläsare.",
-      "Inställningar › Startskärm › Läsning › Hög kontrast."
+      "Inställningar › Startskärm och utseende › Läsning › Hög kontrast."
     ],
     "no-ads": [
       "Inga annonser alls",
@@ -738,17 +738,17 @@
     "pin": [
       "En PIN-kod där det spelar roll",
       "Allt som ändrar tv:n frågar efter en PIN-kod, och åtgärder som raderar något frågar igen. För många fel försök? Väntetiden växer varje gång.",
-      "Fjärråtkomst › PIN-kod."
+      "Inställningar › Hem och telefon › PIN-kod."
     ],
     "private-dns": [
       "Privat DNS",
       "Välj en säker DNS; om den inte svarar går tv:n tillbaka till den förra av sig själv.",
-      "Avancerat › Nätverk."
+      "Inställningar › System och avancerat."
     ],
     "usage": [
       "Internet per app",
       "Hur mycket internet varje app använde och vem den pratade med, sparat på tv:n i 7 dagar.",
-      "Avancerat › Extras › Verktyg."
+      "Inställningar › System och avancerat › Extras › Verktyg."
     ],
     "google-inside": [
       "Google fortsätter fungera",
@@ -758,7 +758,7 @@
     "motion": [
       "Animationer som passar din tv",
       "Kraftfulla tv-apparater animerar allt; enklare animerar bara det du valt och saktar ner av sig själva när bildrutor tappas.",
-      "Inställningar › Skärm och ström."
+      "Inställningar › Dag, natt och aviseringar."
     ],
     "frame-rate": [
       "Filmer utan hack",
@@ -768,7 +768,7 @@
     "wifi-check": [
       "Hastighetstest för internet",
       "Mäter din internethastighet med ett tryck, i klartext. Wifi-signal och fördröjning finns i Diagnostik.",
-      "Inställningar › System › Avancerat › Nätverk."
+      "Inställningar › System och avancerat."
     ]
   },
   "plans_page": {

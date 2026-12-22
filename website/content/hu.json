@@ -308,12 +308,12 @@
     "now-playing": [
       "Most szól",
       "A felső sziget mutatja annak borítóját és címét, ami épp szól. Az OK szüneteltet vagy folytat, az OK nyomva tartása megnyitja az alkalmazást.",
-      "Kapcsolja be a Kezdőképernyő › További beállítások menüben."
+      "Kapcsolja be a Beállítások › Kezdőképernyő és megjelenés › További beállítások menüben."
     ],
     "themes": [
       "Témák és hátterek",
       "Sötét, a kijelölt elem képével. Galéria, minden nap egy festménnyel a The Metből. Égbolt, műholdképpel és térképpel. Vagy saját háttér, fotó vagy videó. A bővítményes hátterek is működnek, például az Overflight légi felvételei.",
-      "Beállítások › Kezdőképernyő."
+      "Beállítások › Kezdőképernyő és megjelenés."
     ],
     "icons": [
       "Ikonok, amelyek tetszenek",
@@ -323,17 +323,17 @@
     "card-moon": [
       "Holdfázis",
       "A ma esti Hold, és hogy mekkora része világos, magán a TV-n kiszámolva, internet nélkül.",
-      "Az előrejelzésben, a képernyővédőn és éjjel az időjárás ikonján. Beállítások › Kezdőképernyő."
+      "Az előrejelzésben, a képernyővédőn és éjjel az időjárás ikonján. Beállítások › Kezdőképernyő és megjelenés."
     ],
     "card-countdown": [
       "Visszaszámlálás",
       "Hány nap van hátra az Ön által választott dátumig vagy a következő ünnepnapig.",
-      "A képernyő tetején lévő szigetben. Beállítások › Kezdőképernyő."
+      "A képernyő tetején lévő szigetben. Beállítások › Kezdőképernyő és megjelenés."
     ],
     "card-reminder": [
       "Otthoni emlékeztető",
       "Egy jegyzet, amely a választott napokon visszatér: szelektív hulladék napja, gyógyszer, egy óra.",
-      "A képernyő tetején lévő szigetben. Beállítások › Kezdőképernyő."
+      "A képernyő tetején lévő szigetben. Beállítások › Kezdőképernyő és megjelenés."
     ],
     "card-status": [
       "Szolgáltatása állapota",
@@ -343,7 +343,7 @@
     "card-rates": [
       "Mai árfolyamok",
       "Pénznemek, bitcoin és ether mai értéken, nyílt hivatalos forrásokból.",
-      "Az időjárás mellett, a felső sávban. Beállítások › Kezdőképernyő."
+      "Az időjárás mellett, a felső sávban. Beállítások › Kezdőképernyő és megjelenés."
     ],
     "card-match": [
       "Csapata következő meccse",
@@ -378,7 +378,7 @@
     "audio-subtitles": [
       "Előnyben részesített hang és felirat",
       "Eredeti felirattal vagy szinkronnal, egyszer kiválasztva és címenként megjegyezve. Feliratok az internetről, ha a fájlban nincs.",
-      "TV és filmek › Előnyben részesített hang."
+      "Beállítások › Nézés › Előnyben részesített hang."
     ],
     "easy-viewing": [
       "Jobb látás és hallás",
@@ -398,7 +398,7 @@
     "lists": [
       "Trakt- és Simkl-listái",
       "Amit meg szeretne nézni, és amit már megnézett, szinkronban a fiókjával és a többi eszközével.",
-      "Jelentkezzen be QR-kóddal a TV és filmek › Film- és sorozatszolgáltatások."
+      "Jelentkezzen be QR-kóddal a Beállítások › Nézés › Film- és sorozatszolgáltatások."
     ],
     "search": [
       "Egy keresés mindenre",
@@ -493,7 +493,7 @@
     "idle-off": [
       "Kikapcsol, ha senki nem nézi",
       "A választott idő után gombnyomás nélkül a TV nagy betűkkel megkérdezi, nézi-e még, majd elalszik.",
-      "Képernyő és energia › Kikapcsolás tétlenség esetén."
+      "Beállítások › Nappal, éjjel és értesítések › Kikapcsolás tétlenség esetén."
     ],
     "recipes": [
       "Kész receptek",
@@ -503,7 +503,7 @@
     "automations": [
       "Automatizálások",
       "Megadott időpontban, gombnyomásra vagy ha valami történik (szünetel a film, mindenki elment, eső jön): a TV megnyit egy alkalmazást, lefuttat egy jelenetet, vagy kikapcsol.",
-      "Otthon és automatizálás › Automatizálások."
+      "Beállítások › Otthon és telefon › Automatizálások."
     ],
     "home-assistant": [
       "Home Assistant a TV-n",
@@ -518,7 +518,7 @@
     "presence": [
       "Elalszik, ha mindenki elmegy",
       "UniFi routerrel a TV észreveszi, hogy a háztartás telefonjai elmentek, és elalszik.",
-      "Képernyő és energia › További beállítások."
+      "Beállítások › Nappal, éjjel és értesítések › További beállítások."
     ],
     "voice": [
       "Hangalapú parancsikonok",
@@ -543,12 +543,12 @@
     "rain-alert": [
       "Esőriasztás",
       "Értesítés az alkalmazása fölött, amikor esni készül. Ideje behozni a ruhákat.",
-      "Kezdőképernyő › Időjárás."
+      "Beállítások › Nappal, éjjel és értesítések › Időjárás."
     ],
     "screensaver": [
       "Képernyővédő, amit megéri bekapcsolva hagyni",
       "Ha a tévét nem használják, a kezdőképernyő eltűnik, és marad a háttérkép a szigettel: az idő, az időjárás és ami most fontos. Aztán lassan elsötétül, amíg a tévé el nem alszik. Bármelyik gomb visszahozza.",
-      "Képernyő és energia › Képernyővédő."
+      "Beállítások › Nappal, éjjel és értesítések › Képernyővédő."
     ],
     "photos": [
       "Saját fotói a képernyővédőn",
@@ -568,12 +568,12 @@
     "night-filter": [
       "Éjszakai szűrő",
       "Éjjel a képernyő melegebb és kíméletesebb a szemnek.",
-      "Képernyő és energia › További beállítások."
+      "Beállítások › Nappal, éjjel és értesítések › További beállítások."
     ],
     "recap": [
       "Heti összefoglaló",
       "Vasárnap este egy kártya az alkalmazásonkénti képernyőidővel, a felhasznált internettel és a hálózati kiesésekkel.",
-      "Képernyő és energia › További beállítások."
+      "Beállítások › Nappal, éjjel és értesítések › További beállítások."
     ],
     "profiles": [
       "Mindenkinek saját profil",
@@ -588,12 +588,12 @@
     "bedtime": [
       "Lefekvési idő",
       "A választott órákban csak az engedélyezett alkalmazások nyílnak meg, és a hangerőnek felső határa van.",
-      "Család › További beállítások."
+      "Beállítások › Család és vendégek › További beállítások."
     ],
     "screen-time": [
       "Napi képernyőidő",
       "Napi TV-korlát annak, akinek Ön választja.",
-      "Család › További beállítások."
+      "Beállítások › Család és vendégek › További beállítások."
     ],
     "guest": [
       "Vendég mód",
@@ -603,7 +603,7 @@
     "guest-wifi": [
       "Vendég Wi-Fi",
       "Írja be egyszer a jelszót; a vendégek beolvasnak egy QR-kódot a TV-n, és már csatlakoztak is.",
-      "Család › Vendég Wi-Fi."
+      "Beállítások › Család és vendégek › Vendég Wi-Fi."
     ],
     "family-board": [
       "Családi tábla",
@@ -623,7 +623,7 @@
     "web-panel": [
       "Panel a telefonján és a számítógépén",
       "Távirányító, ékezetes gépelés, a TV képernyőjének élő képe, képernyővédő-fotók, a tábla és a mentések, bármely otthoni eszköz böngészőjéből.",
-      "Távoli hozzáférés › Bejelentkezés a telefonjáról."
+      "Beállítások › Otthon és telefon › Bejelentkezés a telefonjáról."
     ],
     "ask-tv": [
       "Kérdezze a TV-t",
@@ -638,7 +638,7 @@
     "network-drive": [
       "A TV mint hálózati meghajtó",
       "Másoljon fájlokat a TV-re áthúzással: Windowson az Ez a gép mappában jelenik meg, mint egy telefon; Macen, Linuxon és telefonokon biztonságos kapcsolaton keresztül.",
-      "Távoli hozzáférés › A TV megjelenítése hálózati meghajtóként."
+      "Beállítások › Otthon és telefon › A TV megjelenítése hálózati meghajtóként."
     ],
     "windows": [
       "Parancsikon Windowson",
@@ -663,12 +663,12 @@
     "backup": [
       "Lezárt mentés minden éjjel",
       "Amíg a TV tétlen, teljes mentés készül az Ön jelszavával lezárva. Az utolsó 7 megmarad, és a TV minden éjjel ellenőrzi, hogy visszaállítható lenne-e.",
-      "Rendszer › Automatikus biztonsági mentés."
+      "Beállítások › Rendszer és speciális › Automatikus biztonsági mentés."
     ],
     "cloud-backup": [
       "Másolat a felhőben",
       "A másolatok a Google Drive-jára, OneDrive-jára, Dropboxára, Boxára, NAS-ára vagy USB-meghajtójára is kerülnek. Lezárva: még a felhő sem tudja olvasni őket.",
-      "Rendszer › Automatikus biztonsági mentés."
+      "Beállítások › Rendszer és speciális › Automatikus biztonsági mentés."
     ],
     "maintenance": [
       "Éjszakai karbantartás",
@@ -683,7 +683,7 @@
     "scoreboard": [
       "Hogy van ez a TV",
       "A TV méri a saját számait (megnyitási idő, összeomlások, időben szóló ébresztők), és egy képernyőn mutatja őket. Semmi nem hagyja el az otthonát.",
-      "Haladó › Extrák › Eszközök › Hogy van ez a TV."
+      "Beállítások › Rendszer és speciális › Extrák › Eszközök › Hogy van ez a TV."
     ],
     "safe-mode": [
       "Csökkentett mód",
@@ -693,12 +693,12 @@
     "whats-new": [
       "Mi változott",
       "Minden verzió elmagyarázza, mi változott, és egy rövid ellenőrzőlistát hoz a távirányítós kipróbáláshoz.",
-      "Rendszer › Újdonságok."
+      "Beállítások › Rendszer és speciális › Újdonságok."
     ],
     "report": [
       "Probléma bejelentése",
       "Mondja el, mi történt, a távirányítóval vagy a telefonjáról; a TV összegyűjti, ami kell, semmi személyeset.",
-      "Rendszer › Extrák › Eszközök › Probléma bejelentése."
+      "Beállítások › Rendszer és speciális › Extrák › Eszközök › Probléma bejelentése."
     ],
     "languages": [
       "27 nyelv",
@@ -708,22 +708,22 @@
     "text-size": [
       "Szövegméret",
       "Normál, Nagy vagy Nagyobb, minden képernyőn, tesztelve, hogy a szöveg soha ne vágódjon le és ne fedje egymást.",
-      "Kezdőképernyő › Szövegméret."
+      "Beállítások › Kezdőképernyő és megjelenés › Szövegméret."
     ],
     "simple-mode": [
       "Egyszerű mód",
       "Nagy kártyák, kevesebb dolog a képernyőn, és az alkalmazás nevének felolvasása. Azoknak, akiknek nehéz a távirányító.",
-      "Kezdőképernyő › További beállítások."
+      "Beállítások › Kezdőképernyő és megjelenés › További beállítások."
     ],
     "read-aloud": [
       "Felolvasás",
       "A TV kimondja, mi van kijelölve, navigációs hangokkal, hogy mindig tudja, hol jár.",
-      "Kezdőképernyő › További beállítások."
+      "Beállítások › Kezdőképernyő és megjelenés › További beállítások."
     ],
     "contrast": [
       "Nagy kontraszt",
       "Szöveg 7:1-es kontrasztaránnyal, és minden képernyő olvasható az Android képernyőolvasójával.",
-      "Beállítások › Kezdőképernyő › Olvasás › Nagy kontraszt."
+      "Beállítások › Kezdőképernyő és megjelenés › Olvasás › Nagy kontraszt."
     ],
     "no-ads": [
       "Semmi reklám",
@@ -738,17 +738,17 @@
     "pin": [
       "PIN ott, ahol számít",
       "Bármi, ami a TV-t módosítja, PIN-t kér, a törlő műveletek pedig újra kérik. Túl sok hibás próbálkozás? A várakozás minden alkalommal nő.",
-      "Távoli hozzáférés › PIN."
+      "Beállítások › Otthon és telefon › PIN."
     ],
     "private-dns": [
       "Privát DNS",
       "Válasszon biztonságos DNS-t; ha nem válaszol, a TV magától visszatér az előzőhöz.",
-      "Haladó › Hálózat."
+      "Beállítások › Rendszer és speciális."
     ],
     "usage": [
       "Internet alkalmazásonként",
       "Mennyi internetet használt az egyes alkalmazások, és kivel kommunikáltak, 7 napig a TV-n tárolva.",
-      "Haladó › Hálózat."
+      "Beállítások › Rendszer és speciális."
     ],
     "google-inside": [
       "A Google tovább működik",
@@ -758,7 +758,7 @@
     "motion": [
       "A TV-hez illő animációk",
       "Az erős TV-k mindent animálnak; az egyszerűbbek csak azt, amit kiválasztott, és maguktól lassítanak, ha kiesnek képkockák.",
-      "Beállítások › Képernyő és energia."
+      "Beállítások › Nappal, éjjel és értesítések."
     ],
     "frame-rate": [
       "Filmek akadozás nélkül",
@@ -768,7 +768,7 @@
     "wifi-check": [
       "Internetsebesség-teszt",
       "Egy koppintással méri az internetét, és közérthetően mutatja a Wi-Fi-jelet, a késleltetést és a sebességet.",
-      "Beállítások › Rendszer › Haladó › Hálózat."
+      "Beállítások › Rendszer és speciális."
     ]
   },
   "plans_page": {

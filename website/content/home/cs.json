@@ -56,10 +56,10 @@
  "Para casa de aluguel: o hóspede usa a TV, e o que é seu fica guardado e volta no fim da estadia.": "Pro pronájmy: hosté používají TV a vaše věci zůstanou uklizené a na konci pobytu se vrátí.",
  "Cuidar de longe": "Péče na dálku",
  "Quem mora sozinho pede ajuda segurando uma tecla, e o celular de quem cuida recebe o aviso. Só liga com o sim de quem mora, dado na própria TV.": "Kdo žije sám, požádá o pomoc podržením tlačítka a telefon pečující osoby dostane upozornění. Zapne se jen se souhlasem obyvatele, daným přímo na TV.",
- "Família › Cuidar de longe.": "Rodina › Péče na dálku.",
+ "Configurações › Família e visitas › Cuidar de longe.": "Nastavení › Rodina a návštěvy › Péče na dálku.",
  "Fale com a TV pelo Claude": "Mluvte se svou TV přes Claude",
  "Converse com a sua TV pelo Claude: ela responde o que está passando, abre apps e ajusta coisas. Um QR na tela, sem chave e sem senha.": "Povídejte si se svou TV přes Claude: řekne, co běží, otevře aplikace a upraví nastavení. QR kód na obrazovce, žádný klíč ani heslo.",
- "Acesso remoto › Claude pela internet.": "Vzdálený přístup › Claude přes internet.",
+ "Configurações › Casa e celular › Claude pela internet.": "Nastavení › Domov a telefon › Claude přes internet.",
  "Teclado do celular": "Klávesnice v telefonu",
  "Um campo de texto abriu na TV? O teclado aparece no seu celular.": "Otevřelo se na TV textové pole? Klávesnice se objeví ve vašem telefonu.",
  "Liga sozinho com o painel.": "Zapne se sama s panelem.",
@@ -112,6 +112,6 @@
  "Transmitir para outra TV": "Poslat do jiné televize",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "Živý kanál nebo hrající rádio přejde do jiné televize v domě, z telefonu nebo z panelu. Z panelu i fotky a videa.",
  "No controle do app do celular ou no painel.": "Na ovladači v aplikaci telefonu nebo v panelu.",
- "TV e filmes › Segundo idioma.": "TV a filmy › Druhý jazyk.",
- "Sistema › Avançado › Limpeza de apps de fábrica.": "Systém › Pokročilé › Úklid předinstalovaných aplikací."
+ "Configurações › Assistir › Segundo idioma.": "Nastavení › Sledování › Druhý jazyk.",
+ "Configurações › Sistema e avançado › Limpeza de apps de fábrica.": "Nastavení › Systém a pokročilé › Úklid předinstalovaných aplikací."
 }

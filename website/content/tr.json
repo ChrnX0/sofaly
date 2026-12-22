@@ -308,12 +308,12 @@
     "now-playing": [
       "Şimdi çalıyor",
       "Üstte çalan şeyin kapağı ve adıyla bir ada. OK duraklatır veya sürdürür, OK’yi basılı tutmak uygulamayı açar.",
-      "Ana ekran › Diğer seçenekler'den açın."
+      "Ayarlar › Ana ekran ve görünüm › Diğer seçenekler'den açın."
     ],
     "themes": [
       "Temalar ve arka planlar",
       "Koyu, odaktaki şeyin görseliyle. Galeri, her gün The Met’ten bir tabloyla. Gerçek gökyüzü, uydu ve haritayla. Ya da kendi arka planınız, fotoğraf veya video. Overflight’ın havadan çekimleri gibi eklenti arka planları da olur.",
-      "Ayarlar › Ana ekran."
+      "Ayarlar › Ana ekran ve görünüm."
     ],
     "icons": [
       "Sevdiğiniz simgeler",
@@ -323,17 +323,17 @@
     "card-moon": [
       "Ay evresi",
       "Bu geceki ay ve ne kadarının aydınlık olduğu, internetsiz, televizyonun kendisinde hesaplanır.",
-      "Tahminde, ekran koruyucuda ve gece hava simgesinde. Ayarlar › Ana ekran."
+      "Tahminde, ekran koruyucuda ve gece hava simgesinde. Ayarlar › Ana ekran ve görünüm."
     ],
     "card-countdown": [
       "Geri sayım",
       "Seçtiğiniz tarihe ya da bir sonraki tatile kaç gün kaldığı.",
-      "Ekranın üstündeki adada. Ayarlar › Ana ekran."
+      "Ekranın üstündeki adada. Ayarlar › Ana ekran ve görünüm."
     ],
     "card-reminder": [
       "Ev hatırlatıcısı",
       "Seçtiğiniz hafta günlerinde geri gelen bir not: geri dönüşüm günü, ilaç, ders.",
-      "Ekranın üstündeki adada. Ayarlar › Ana ekran."
+      "Ekranın üstündeki adada. Ayarlar › Ana ekran ve görünüm."
     ],
     "card-status": [
       "Hizmetinizin durumu",
@@ -343,7 +343,7 @@
     "card-rates": [
       "Günün kurları",
       "Döviz, bitcoin ve ether, günün değeriyle, açık resmi kaynaklardan.",
-      "Hava durumunun yanında, üst çubukta. Ayarlar › Ana ekran."
+      "Hava durumunun yanında, üst çubukta. Ayarlar › Ana ekran ve görünüm."
     ],
     "card-match": [
       "Takımınızın sıradaki maçı",
@@ -353,7 +353,7 @@
     "plugin-cards": [
       "Diğer uygulamalardan kartlar",
       "Sofaly'nin kendi kartlarının yanında ortak uygulamalar da kendi kartlarını ana ekrana koyar: sipariş, otobüs, apartman duyurusu.",
-      "Ana ekranda görünürler; Ayarlar › Ana ekran › Eklentiler’den yönetin."
+      "Ana ekranda görünürler; Ayarlar › Ana ekran ve görünüm › Eklentiler’den yönetin."
     ],
     "network-library": [
       "Ağdan",
@@ -378,7 +378,7 @@
     "audio-subtitles": [
       "Tercih ettiğiniz ses ve altyazı",
       "Altyazılı orijinal veya dublaj, bir kez seçilir ve her başlık için hatırlanır. Dosyada yoksa internetten altyazı.",
-      "TV ve filmler › Tercih edilen ses."
+      "Ayarlar › İzleme › Tercih edilen ses."
     ],
     "easy-viewing": [
       "Daha iyi gör ve duy",
@@ -388,7 +388,7 @@
     "auto-subtitles": [
       "Otomatik altyazı",
       "Filmin sesi kendi dilinizde değilse TV internette kendiliğinden altyazı arar.",
-      "Otomatik: seçmenize gerek yok. Ayarlar › TV ve filmler."
+      "Otomatik: seçmenize gerek yok. Ayarlar › İzleme."
     ],
     "movie-pages": [
       "Tam film sayfaları",
@@ -398,7 +398,7 @@
     "lists": [
       "Trakt ve Simkl listeleriniz",
       "İzlemek istedikleriniz ve izledikleriniz, hesabınız ve diğer cihazlarınızla eşitlenmiş.",
-      "TV ve filmler › Film ve dizi hizmetleri."
+      "Ayarlar › İzleme › Film ve dizi hizmetleri."
     ],
     "search": [
       "Her şey için tek arama",
@@ -493,7 +493,7 @@
     "idle-off": [
       "İzleyen yoksa kapanır",
       "Seçtiğiniz süre boyunca tuşa basılmazsa televizyon büyük yazıyla hâlâ izleyip izlemediğinizi sorar, sonra uyur.",
-      "Ekran ve güç › Boştayken kapat."
+      "Ayarlar › Gündüz, gece ve uyarılar › Boştayken kapat."
     ],
     "recipes": [
       "Hazır sahneler",
@@ -503,7 +503,7 @@
     "automations": [
       "Otomasyonlar",
       "Belirli bir saatte, bir tuşa basıldığında veya bir şey olduğunda (film durakladı, herkes çıktı, yağmur geliyor): televizyon bir uygulama açar, bir sahne çalıştırır veya kapanır.",
-      "Ev ve otomasyonlar › Otomasyonlar."
+      "Ayarlar › Ev ve telefon › Otomasyonlar."
     ],
     "home-assistant": [
       "Televizyonda Home Assistant",
@@ -518,7 +518,7 @@
     "presence": [
       "Herkes çıkınca uyur",
       "UniFi yönlendiriciyle televizyon, evdekilerin telefonlarının çıktığını fark eder ve uyur.",
-      "Ekran ve güç › Diğer seçenekler."
+      "Ayarlar › Gündüz, gece ve uyarılar › Diğer seçenekler."
     ],
     "voice": [
       "Sesli kısayollar",
@@ -543,12 +543,12 @@
     "rain-alert": [
       "Yağmur uyarısı",
       "Yağmur başlamak üzereyken uygulamanızın üzerinde bir uyarı. Çamaşırları toplama vakti.",
-      "Ana ekran › Hava durumu."
+      "Ayarlar › Gündüz, gece ve uyarılar › Hava durumu."
     ],
     "screensaver": [
       "Açık bırakmaya değer bir ekran koruyucu",
       "TV boşta kalınca ana ekran kaybolur ve ada ile birlikte duvar kâğıdı kalır: saat, hava ve şu an önemli olan. Sonra TV uyuyana kadar yavaşça kararır. Herhangi bir tuş geri getirir.",
-      "Ekran ve güç › Ekran koruyucu."
+      "Ayarlar › Gündüz, gece ve uyarılar › Ekran koruyucu."
     ],
     "photos": [
       "Ekran koruyucuda fotoğraflarınız",
@@ -568,12 +568,12 @@
     "night-filter": [
       "Gece filtresi",
       "Geceleri ekran daha sıcak ve gözlere daha yumuşak olur.",
-      "Ekran ve güç › Diğer seçenekler."
+      "Ayarlar › Gündüz, gece ve uyarılar › Diğer seçenekler."
     ],
     "recap": [
       "Haftalık özet",
       "Pazar akşamı, uygulama başına ekran süresi, kullanılan internet ve ağ kesintileriyle bir kart.",
-      "Ekran ve güç › Diğer seçenekler."
+      "Ayarlar › Gündüz, gece ve uyarılar › Diğer seçenekler."
     ],
     "profiles": [
       "Herkese bir profil",
@@ -588,12 +588,12 @@
     "bedtime": [
       "Yatma saati",
       "Seçtiğiniz saatlerde yalnızca izinli uygulamalar açılır ve sesin bir sınırı olur.",
-      "Aile › Diğer seçenekler."
+      "Ayarlar › Aile ve misafirler › Diğer seçenekler."
     ],
     "screen-time": [
       "Günlük ekran süresi",
       "Seçtiğiniz kişiler için günlük TV sınırı.",
-      "Aile › Diğer seçenekler."
+      "Ayarlar › Aile ve misafirler › Diğer seçenekler."
     ],
     "guest": [
       "Misafir modu",
@@ -603,7 +603,7 @@
     "guest-wifi": [
       "Misafir Wi-Fi",
       "Parolayı bir kez yazın; misafirler televizyondaki QR'ı okutur ve bağlanır.",
-      "Aile › Misafir Wi-Fi’si."
+      "Ayarlar › Aile ve misafirler › Misafir Wi-Fi’si."
     ],
     "family-board": [
       "Aile panosu",
@@ -623,7 +623,7 @@
     "web-panel": [
       "Telefonda ve bilgisayarda panel",
       "Kumanda, Türkçe karakterlerle yazma, televizyon ekranını canlı görme, ekran koruyucu fotoğrafları, pano ve yedekler, evdeki her cihazın tarayıcısından.",
-      "Uzaktan erişim › Telefondan oturum aç."
+      "Ayarlar › Ev ve telefon › Telefondan oturum aç."
     ],
     "ask-tv": [
       "Televizyona sorun",
@@ -638,7 +638,7 @@
     "network-drive": [
       "Ağ sürücüsü olarak televizyon",
       "Dosyaları sürükleyerek televizyona kopyalayın: Windows'ta Bu Bilgisayar'da telefon gibi görünür; Mac, Linux ve telefonlarda güvenli bağlantıyla.",
-      "Uzaktan erişim › TV’yi ağ sürücüsü olarak göster."
+      "Ayarlar › Ev ve telefon › TV’yi ağ sürücüsü olarak göster."
     ],
     "windows": [
       "Windows'ta kısayol",
@@ -663,12 +663,12 @@
     "backup": [
       "Her gece kilitli yedek",
       "Televizyon boştayken, parolanızla kilitli tam bir yedek. Son 7'si tutulur ve televizyon her gece geri yüklenebildiğini kontrol eder.",
-      "Sistem › Otomatik yedekleme."
+      "Ayarlar › Sistem ve gelişmiş › Otomatik yedekleme."
     ],
     "cloud-backup": [
       "Bulutta bir kopya",
       "Kopyalar ayrıca Google Drive, OneDrive, Dropbox, Box, NAS veya USB belleğe gider. Kilitli: bulut bile okuyamaz.",
-      "Sistem › Otomatik yedekleme."
+      "Ayarlar › Sistem ve gelişmiş › Otomatik yedekleme."
     ],
     "maintenance": [
       "Gece bakımı",
@@ -683,7 +683,7 @@
     "scoreboard": [
       "Bu televizyon nasıl",
       "Televizyon kendi sayılarını (açılış süresi, çökmeler, zamanında çalan alarmlar) ölçer ve tek ekranda gösterir. Hiçbir şey evden çıkmaz.",
-      "Gelişmiş › Ekstralar › Araçlar › Bu TV nasıl gidiyor."
+      "Ayarlar › Sistem ve gelişmiş › Ekstralar › Araçlar › Bu TV nasıl gidiyor."
     ],
     "safe-mode": [
       "Güvenli mod",
@@ -693,12 +693,12 @@
     "whats-new": [
       "Neler değişti",
       "Her sürüm neyin değiştiğini açıklar ve kumandayla denemek için kısa bir liste getirir.",
-      "Sistem › Yenilikler."
+      "Ayarlar › Sistem ve gelişmiş › Yenilikler."
     ],
     "report": [
       "Sorun bildir",
       "Ne olduğunu kumandayla veya telefondan anlatın; televizyon gerekeni toplar, kişisel hiçbir şey değil.",
-      "Sistem › Ekstralar › Araçlar › Sorun bildir."
+      "Ayarlar › Sistem ve gelişmiş › Ekstralar › Araçlar › Sorun bildir."
     ],
     "languages": [
       "27 dil",
@@ -708,22 +708,22 @@
     "text-size": [
       "Yazı boyutu",
       "Normal, Büyük veya Daha büyük, her ekranda; yazı asla kesilmesin veya üst üste binmesin diye test edildi.",
-      "Ana ekran › Metin boyutu."
+      "Ayarlar › Ana ekran ve görünüm › Metin boyutu."
     ],
     "simple-mode": [
       "Kolay ekran",
       "Büyük kartlar, ekranda daha az şey ve uygulamanın adı sesli söylenir. Kumandayı zor bulanlar için.",
-      "Ayarlar › Ana ekran › Kolay ekran."
+      "Ayarlar › Ana ekran ve görünüm › Kolay ekran."
     ],
     "read-aloud": [
       "Sesli okuma",
       "Televizyon odaktakini söyler, nerede olduğunuzu bilmeniz için gezinme sesleriyle.",
-      "Ana ekran › Diğer seçenekler."
+      "Ayarlar › Ana ekran ve görünüm › Diğer seçenekler."
     ],
     "contrast": [
       "Yüksek kontrast",
       "7:1 kontrastlı yazı ve Android ekran okuyucusunun okuyabildiği her ekran.",
-      "Ayarlar › Ana ekran › Okuma › Yüksek kontrast."
+      "Ayarlar › Ana ekran ve görünüm › Okuma › Yüksek kontrast."
     ],
     "no-ads": [
       "Hiç reklam yok",
@@ -738,17 +738,17 @@
     "pin": [
       "Gereken yerde PIN",
       "Televizyonu değiştiren her şey PIN ister, bir şey silen işlemler yeniden sorar. Çok fazla yanlış deneme mi? Bekleme her seferinde uzar.",
-      "Uzaktan erişim › PIN."
+      "Ayarlar › Ev ve telefon › PIN."
     ],
     "private-dns": [
       "Özel DNS",
       "Güvenli bir DNS seçin; yanıt vermezse televizyon kendiliğinden öncekine döner.",
-      "Gelişmiş › Ağ."
+      "Ayarlar › Sistem ve gelişmiş."
     ],
     "usage": [
       "Uygulama başına internet",
       "Her uygulamanın ne kadar internet kullandığı ve kiminle konuştuğu, televizyonda 7 gün saklanır.",
-      "Gelişmiş › Ekstralar › Araçlar."
+      "Ayarlar › Sistem ve gelişmiş › Ekstralar › Araçlar."
     ],
     "google-inside": [
       "Google çalışmaya devam eder",
@@ -758,7 +758,7 @@
     "motion": [
       "TV'nize göre animasyon",
       "Güçlü TV her şeyi canlandırır; daha basit olan yalnızca seçtiğinizi canlandırır ve kareler düşünce kendiliğinden yavaşlar.",
-      "Ayarlar › Ekran ve güç."
+      "Ayarlar › Gündüz, gece ve uyarılar."
     ],
     "frame-rate": [
       "Takılmayan filmler",
@@ -768,7 +768,7 @@
     "wifi-check": [
       "Hız testi",
       "İnternet hızınızı tek dokunuşla ölçer, sade sözcüklerle. Wi-Fi sinyali ve gecikme Teşhis’te.",
-      "Ayarlar › Sistem › Gelişmiş › Ağ."
+      "Ayarlar › Sistem ve gelişmiş."
     ]
   },
   "plans_page": {

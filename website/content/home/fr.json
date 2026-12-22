@@ -56,7 +56,7 @@
  "Para casa de aluguel: o hóspede usa a TV, e o que é seu fica guardado e volta no fim da estadia.": "Pour la location saisonnière : l'invité utilise la TV, et vos affaires restent rangées et reviennent à la fin du séjour.",
  "Cuidar de longe": "Veiller à distance",
  "Quem mora sozinho pede ajuda segurando uma tecla, e o celular de quem cuida recebe o aviso. Só liga com o sim de quem mora, dado na própria TV.": "Une personne qui vit seule demande de l'aide en maintenant une touche, et le téléphone de l'aidant reçoit l'alerte. Ne s'active qu'avec l'accord de la personne, donné sur la TV elle-même.",
- "Família › Cuidar de longe.": "Famille › Veiller à distance.",
+ "Configurações › Família e visitas › Cuidar de longe.": "Paramètres › Famille et invités › Veiller à distance.",
  "Fale com a TV pelo Claude": "Parlez à la TV via Claude",
  "Converse com a sua TV pelo Claude: ela responde o que está passando, abre apps e ajusta coisas. Um QR na tela, sem chave e sem senha.": "Discutez avec votre TV via Claude : elle dit ce qui passe, ouvre des applis et règle des choses. Un QR à l'écran, sans clé ni mot de passe.",
  "Teclado do celular": "Clavier du téléphone",
@@ -111,7 +111,7 @@
  "Transmitir para outra TV": "Diffuser sur une autre TV",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "La chaîne en direct ou la radio en cours passe sur une autre TV de la maison, depuis le téléphone ou le panneau. Depuis le panneau, les photos et vidéos aussi.",
  "No controle do app do celular ou no painel.": "Sur la télécommande de l'appli du téléphone, ou dans le panneau.",
- "TV e filmes › Segundo idioma.": "TV et films › Deuxième langue.",
- "Acesso remoto › Claude pela internet.": "Accès à distance › Claude via internet.",
- "Sistema › Avançado › Limpeza de apps de fábrica.": "Système › Avancé › Nettoyage des apps préinstallées."
+ "Configurações › Assistir › Segundo idioma.": "Paramètres › Regarder › Deuxième langue.",
+ "Configurações › Casa e celular › Claude pela internet.": "Paramètres › Maison et téléphone › Claude via internet.",
+ "Configurações › Sistema e avançado › Limpeza de apps de fábrica.": "Paramètres › Système et avancé › Nettoyage des apps préinstallées."
 }

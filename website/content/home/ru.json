@@ -56,10 +56,10 @@
  "Para casa de aluguel: o hóspede usa a TV, e o que é seu fica guardado e volta no fim da estadia.": "Для посуточной аренды: гость пользуется телевизором, а ваше остаётся спрятанным и возвращается в конце проживания.",
  "Cuidar de longe": "Забота на расстоянии",
  "Quem mora sozinho pede ajuda segurando uma tecla, e o celular de quem cuida recebe o aviso. Só liga com o sim de quem mora, dado na própria TV.": "Тот, кто живёт один, просит помощи, удерживая кнопку, а телефон опекуна получает уведомление. Включается только с согласия жильца, данного на самом телевизоре.",
- "Família › Cuidar de longe.": "Семья › Забота на расстоянии.",
+ "Configurações › Família e visitas › Cuidar de longe.": "Настройки › Семья и гости › Забота на расстоянии.",
  "Fale com a TV pelo Claude": "Говорите с телевизором через Claude",
  "Converse com a sua TV pelo Claude: ela responde o que está passando, abre apps e ajusta coisas. Um QR na tela, sem chave e sem senha.": "Общайтесь с телевизором через Claude: он расскажет, что идёт, откроет приложения и что-то настроит. QR-код на экране, без ключа и без пароля.",
- "Acesso remoto › Claude pela internet.": "Удалённый доступ › Claude через интернет.",
+ "Configurações › Casa e celular › Claude pela internet.": "Настройки › Дом и телефон › Claude через интернет.",
  "Teclado do celular": "Клавиатура в телефоне",
  "Um campo de texto abriu na TV? O teclado aparece no seu celular.": "На телевизоре открылось текстовое поле? Клавиатура появится в вашем телефоне.",
  "Liga sozinho com o painel.": "Включается сам вместе с панелью.",
@@ -112,6 +112,6 @@
  "Transmitir para outra TV": "Отправить на другой телевизор",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "Прямой эфир или играющее радио переходит на другой телевизор в доме, с телефона или из панели. Из панели можно отправить и фото с видео.",
  "No controle do app do celular ou no painel.": "На пульте в приложении телефона или в панели.",
- "TV e filmes › Segundo idioma.": "ТВ и фильмы › Второй язык.",
- "Sistema › Avançado › Limpeza de apps de fábrica.": "Система › Расширенные › Очистка предустановленных приложений."
+ "Configurações › Assistir › Segundo idioma.": "Настройки › Просмотр › Второй язык.",
+ "Configurações › Sistema e avançado › Limpeza de apps de fábrica.": "Настройки › Система и дополнительно › Очистка предустановленных приложений."
 }

@@ -308,12 +308,12 @@
     "now-playing": [
       "Se redă acum",
       "O insulă sus, cu coperta și titlul a ceea ce rulează. OK pune pauză sau reia, iar ținut apăsat deschide aplicația.",
-      "Pornește-o în Ecran principal › Mai multe opțiuni."
+      "Pornește-o în Setări › Ecran de pornire și aspect › Mai multe opțiuni."
     ],
     "themes": [
       "Teme și fundaluri",
       "Întunecat, cu imaginea a ceea ce e în focus. Galerie, cu un tablou de la The Met în fiecare zi. Cerul real, cu satelit și hartă. Sau un fundal propriu, fotografie ori video. Merg și fundalurile din pluginuri, precum filmările aeriene Overflight.",
-      "Setări › Ecran principal."
+      "Setări › Ecran de pornire și aspect."
     ],
     "icons": [
       "Pictograme pe placul tău",
@@ -323,17 +323,17 @@
     "card-moon": [
       "Faza lunii",
       "Luna din seara asta și cât din ea e luminată, calculate chiar pe televizor, fără internet.",
-      "În prognoză, pe screensaver și pe pictograma vremii noaptea. Setări › Ecran principal."
+      "În prognoză, pe screensaver și pe pictograma vremii noaptea. Setări › Ecran de pornire și aspect."
     ],
     "card-countdown": [
       "Numărătoare inversă",
       "Câte zile mai sunt până la data aleasă sau până la următoarea sărbătoare.",
-      "În insula din partea de sus a ecranului. Setări › Ecran principal."
+      "În insula din partea de sus a ecranului. Setări › Ecran de pornire și aspect."
     ],
     "card-reminder": [
       "Memento pentru casă",
       "O notă care revine în zilele săptămânii pe care le alegi: ziua reciclării, medicamentul, un curs.",
-      "În insula din partea de sus a ecranului. Setări › Ecran principal."
+      "În insula din partea de sus a ecranului. Setări › Ecran de pornire și aspect."
     ],
     "card-status": [
       "Starea serviciului tău",
@@ -343,7 +343,7 @@
     "card-rates": [
       "Cursurile de azi",
       "Valute, bitcoin și ether la valoarea de azi, din surse oficiale deschise.",
-      "Lângă vreme, în bara de sus. Setări › Ecran principal."
+      "Lângă vreme, în bara de sus. Setări › Ecran de pornire și aspect."
     ],
     "card-match": [
       "Următorul meci al echipei tale",
@@ -353,7 +353,7 @@
     "plugin-cards": [
       "Carduri din alte aplicații",
       "Pe lângă cardurile Sofaly, aplicațiile partenere își pun cardurile pe ecranul principal: comanda care vine, autobuzul, anunțul de la bloc.",
-      "Apar pe ecranul principal; le gestionați în Setări › Ecran principal › Pluginuri."
+      "Apar pe ecranul principal; le gestionați în Setări › Ecran de pornire și aspect › Pluginuri."
     ],
     "network-library": [
       "Din rețea",
@@ -378,7 +378,7 @@
     "audio-subtitles": [
       "Audio și subtitrări preferate",
       "Original cu subtitrări sau dublat, ales o dată și ținut minte pentru fiecare titlu. Subtitrări de pe internet când fișierul nu are.",
-      "TV și filme › Audio preferat."
+      "Setări › Vizionare › Audio preferat."
     ],
     "easy-viewing": [
       "Vezi și auzi mai bine",
@@ -388,7 +388,7 @@
     "auto-subtitles": [
       "Subtitrări automate",
       "Când sunetul filmului nu este în limba ta, televizorul caută singur o subtitrare pe internet.",
-      "Automat: nu trebuie să o alegi. Setări › TV și filme."
+      "Automat: nu trebuie să o alegi. Setări › Vizionare."
     ],
     "movie-pages": [
       "Pagini complete de film",
@@ -398,7 +398,7 @@
     "lists": [
       "Listele tale Trakt și Simkl",
       "Ce vrei să vezi și ce ai văzut, sincronizate cu contul tău și cu celelalte dispozitive.",
-      "Conectează-te cu QR-ul din TV și filme › Servicii de filme și seriale."
+      "Conectează-te cu QR-ul din Setări › Vizionare › Servicii de filme și seriale."
     ],
     "search": [
       "O singură căutare pentru tot",
@@ -493,7 +493,7 @@
     "idle-off": [
       "Se oprește dacă nu se uită nimeni",
       "După timpul ales fără nicio tastă apăsată, televizorul întreabă cu text mare dacă te mai uiți, apoi intră în repaus.",
-      "Ecran și alimentare › Oprire la inactivitate."
+      "Setări › Zi, noapte și alerte › Oprire la inactivitate."
     ],
     "recipes": [
       "Scene gata făcute",
@@ -503,7 +503,7 @@
     "automations": [
       "Automatizări",
       "La o oră fixă, la apăsarea unui buton sau când se întâmplă ceva (filmul a fost pus pe pauză, au plecat toți, vine ploaia): televizorul deschide o aplicație, rulează o scenă sau se oprește.",
-      "Casă și automatizări › Automatizări."
+      "Setări › Casă și telefon › Automatizări."
     ],
     "home-assistant": [
       "Home Assistant pe televizor",
@@ -518,7 +518,7 @@
     "presence": [
       "Doarme când pleacă toți",
       "Cu un router UniFi, televizorul observă că telefoanele familiei au plecat și intră în repaus.",
-      "Ecran și alimentare › Mai multe opțiuni."
+      "Setări › Zi, noapte și alerte › Mai multe opțiuni."
     ],
     "voice": [
       "Scurtături vocale",
@@ -543,12 +543,12 @@
     "rain-alert": [
       "Alertă de ploaie",
       "Un aviz peste aplicația ta când e pe cale să înceapă ploaia. E timpul să strângi rufele.",
-      "Ecran principal › Vreme."
+      "Setări › Zi, noapte și alerte › Vreme."
     ],
     "screensaver": [
       "Un economizor de ecran care merită",
       "Când televizorul stă nefolosit, ecranul de pornire dispare și rămâne imaginea de fundal cu insula: ora, vremea și ce contează acum. Apoi se întunecă încet până când televizorul adoarme. Orice tastă îl aduce înapoi.",
-      "Ecran și alimentare › Economizor de ecran."
+      "Setări › Zi, noapte și alerte › Economizor de ecran."
     ],
     "photos": [
       "Fotografiile tale pe screensaver",
@@ -568,12 +568,12 @@
     "night-filter": [
       "Filtru de noapte",
       "Noaptea ecranul devine mai cald și mai blând cu ochii.",
-      "Ecran și alimentare › Mai multe opțiuni."
+      "Setări › Zi, noapte și alerte › Mai multe opțiuni."
     ],
     "recap": [
       "Rezumatul săptămânii",
       "Duminică seara, un card cu timpul de ecran pe aplicație, internetul consumat și căderile de rețea.",
-      "Ecran și alimentare › Mai multe opțiuni."
+      "Setări › Zi, noapte și alerte › Mai multe opțiuni."
     ],
     "profiles": [
       "Un profil pentru fiecare",
@@ -588,12 +588,12 @@
     "bedtime": [
       "Ora de culcare",
       "În orele alese, se deschid doar aplicațiile permise, iar volumul are o limită.",
-      "Familie › Mai multe opțiuni."
+      "Setări › Familie și vizitatori › Mai multe opțiuni."
     ],
     "screen-time": [
       "Timp de ecran zilnic",
       "O limită zilnică de televizor pentru cine alegi tu.",
-      "Familie › Mai multe opțiuni."
+      "Setări › Familie și vizitatori › Mai multe opțiuni."
     ],
     "guest": [
       "Modul oaspete",
@@ -603,7 +603,7 @@
     "guest-wifi": [
       "Wi-Fi pentru oaspeți",
       "Tastezi parola o dată; oaspeții scanează un QR de pe televizor și sunt conectați.",
-      "Familie › Wi-Fi pentru invitați."
+      "Setări › Familie și vizitatori › Wi-Fi pentru invitați."
     ],
     "family-board": [
       "Tabla familiei",
@@ -623,7 +623,7 @@
     "web-panel": [
       "Panou pe telefon și computer",
       "Telecomandă, scriere cu diacritice, imaginea live a ecranului, fotografii pentru screensaver, tabla și backupurile, din browserul oricărui dispozitiv din casă.",
-      "Acces la distanță › Conectare de pe telefon (QR)."
+      "Setări › Casă și telefon › Conectare de pe telefon (QR)."
     ],
     "ask-tv": [
       "Întreabă televizorul",
@@ -638,7 +638,7 @@
     "network-drive": [
       "Televizorul ca unitate de rețea",
       "Copiază fișiere pe televizor trăgându-le: pe Windows apare în This PC ca un telefon; pe Mac, Linux și telefoane, printr-o conexiune securizată.",
-      "Acces la distanță › Afișează TV-ul ca unitate de rețea."
+      "Setări › Casă și telefon › Afișează TV-ul ca unitate de rețea."
     ],
     "windows": [
       "Scurtătură în Windows",
@@ -663,12 +663,12 @@
     "backup": [
       "Backup încuiat, în fiecare noapte",
       "Cât televizorul stă nefolosit, un backup complet încuiat cu parola ta. Se păstrează ultimele 7, iar în fiecare noapte televizorul verifică dacă s-ar restaura.",
-      "Sistem › Copie de siguranță automată."
+      "Setări › Sistem și avansat › Copie de siguranță automată."
     ],
     "cloud-backup": [
       "O copie în cloud",
       "Copiile merg și în Google Drive, OneDrive, Dropbox, Box, NAS sau pe un stick USB. Încuiate: nici măcar cloudul nu le poate citi.",
-      "Sistem › Copie de siguranță automată."
+      "Setări › Sistem și avansat › Copie de siguranță automată."
     ],
     "maintenance": [
       "Întreținere de noapte",
@@ -683,7 +683,7 @@
     "scoreboard": [
       "Cum se simte acest televizor",
       "Televizorul își măsoară singur cifrele (timpul de deschidere, blocările, alarmele la timp) și le arată pe un singur ecran. Nimic nu iese din casă.",
-      "Avansat › Extra › Instrumente › Cum se descurcă acest TV."
+      "Setări › Sistem și avansat › Extra › Instrumente › Cum se descurcă acest TV."
     ],
     "safe-mode": [
       "Mod sigur",
@@ -693,12 +693,12 @@
     "whats-new": [
       "Ce s-a schimbat",
       "Fiecare versiune explică ce s-a schimbat și aduce o scurtă listă de verificat cu telecomanda.",
-      "Sistem › Ce s-a schimbat."
+      "Setări › Sistem și avansat › Ce s-a schimbat."
     ],
     "report": [
       "Raportează o problemă",
       "Spune ce s-a întâmplat cu telecomanda sau de pe telefon; televizorul adună ce trebuie, nimic personal.",
-      "Sistem › Extra › Instrumente › Raportează o problemă."
+      "Setări › Sistem și avansat › Extra › Instrumente › Raportează o problemă."
     ],
     "languages": [
       "27 de limbi",
@@ -708,22 +708,22 @@
     "text-size": [
       "Mărimea textului",
       "Normal, Mare sau Mai mare, pe toate ecranele, testat ca textul să nu fie niciodată tăiat sau suprapus.",
-      "Ecran principal › Mărimea textului."
+      "Setări › Ecran de pornire și aspect › Mărimea textului."
     ],
     "simple-mode": [
       "Ecran simplu",
       "Carduri mari, mai puține lucruri pe ecran și numele aplicației rostit cu voce tare. Pentru cei cărora telecomanda li se pare grea.",
-      "Setări › Ecran principal › Ecran simplu."
+      "Setări › Ecran de pornire și aspect › Ecran simplu."
     ],
     "read-aloud": [
       "Citire cu voce tare",
       "Televizorul spune ce e în focus, cu sunete de navigare ca să știi unde ești.",
-      "Ecran principal › Mai multe opțiuni."
+      "Setări › Ecran de pornire și aspect › Mai multe opțiuni."
     ],
     "contrast": [
       "Contrast ridicat",
       "Text cu raport de contrast 7:1 și toate ecranele lizibile pentru cititorul de ecran Android.",
-      "Setări › Ecran principal › Citire › Contrast ridicat."
+      "Setări › Ecran de pornire și aspect › Citire › Contrast ridicat."
     ],
     "no-ads": [
       "Deloc reclame",
@@ -738,17 +738,17 @@
     "pin": [
       "Un PIN acolo unde contează",
       "Tot ce schimbă televizorul cere un PIN, iar acțiunile care șterg ceva îl cer din nou. Prea multe încercări greșite? Așteptarea crește de fiecare dată.",
-      "Acces la distanță › PIN."
+      "Setări › Casă și telefon › PIN."
     ],
     "private-dns": [
       "DNS privat",
       "Alege un DNS securizat; dacă nu răspunde, televizorul revine singur la cel anterior.",
-      "Avansat › Rețea."
+      "Setări › Sistem și avansat."
     ],
     "usage": [
       "Internet pe aplicație",
       "Cât internet a folosit fiecare aplicație și cu cine a vorbit, păstrat pe televizor 7 zile.",
-      "Avansat › Extra › Instrumente."
+      "Setări › Sistem și avansat › Extra › Instrumente."
     ],
     "google-inside": [
       "Google funcționează în continuare",
@@ -758,7 +758,7 @@
     "motion": [
       "Animații pe măsura televizorului",
       "Televizoarele puternice animă totul; cele mai simple animă doar ce ai ales și încetinesc singure când scad cadrele.",
-      "Setări › Ecran și alimentare."
+      "Setări › Zi, noapte și alerte."
     ],
     "frame-rate": [
       "Filme fără sacadări",
@@ -768,7 +768,7 @@
     "wifi-check": [
       "Test de viteză a internetului",
       "Îți măsoară viteza internetului dintr-o atingere, în cuvinte simple. Semnalul Wi-Fi și timpul de răspuns sunt în Diagnosticare.",
-      "Setări › Sistem › Avansat › Rețea."
+      "Setări › Sistem și avansat."
     ]
   },
   "plans_page": {

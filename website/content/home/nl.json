@@ -56,10 +56,10 @@
  "Para casa de aluguel: o hóspede usa a TV, e o que é seu fica guardado e volta no fim da estadia.": "Voor vakantieverhuur: gasten gebruiken de tv, en jouw spullen worden opgeborgen en komen terug aan het eind van het verblijf.",
  "Cuidar de longe": "Zorgen op afstand",
  "Quem mora sozinho pede ajuda segurando uma tecla, e o celular de quem cuida recebe o aviso. Só liga com o sim de quem mora, dado na própria TV.": "Wie alleen woont, vraagt om hulp door een knop ingedrukt te houden, en de telefoon van de verzorger krijgt de melding. Gaat alleen aan met een ja van de bewoner, gegeven op de tv zelf.",
- "Família › Cuidar de longe.": "Gezin › Zorgen op afstand.",
+ "Configurações › Família e visitas › Cuidar de longe.": "Instellingen › Gezin en bezoek › Zorgen op afstand.",
  "Fale com a TV pelo Claude": "Praat met je tv via Claude",
  "Converse com a sua TV pelo Claude: ela responde o que está passando, abre apps e ajusta coisas. Um QR na tela, sem chave e sem senha.": "Chat met je tv via Claude: hij vertelt wat er speelt, opent apps en past dingen aan. Een QR-code op het scherm, geen sleutel en geen wachtwoord.",
- "Acesso remoto › Claude pela internet.": "Toegang op afstand › Claude via internet.",
+ "Configurações › Casa e celular › Claude pela internet.": "Instellingen › Huis en telefoon › Claude via internet.",
  "Teclado do celular": "Toetsenbord op de telefoon",
  "Um campo de texto abriu na TV? O teclado aparece no seu celular.": "Opent er een tekstveld op de tv? Het toetsenbord verschijnt op je telefoon.",
  "Liga sozinho com o painel.": "Gaat vanzelf aan met het paneel.",
@@ -112,6 +112,6 @@
  "Transmitir para outra TV": "Naar een andere tv sturen",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "De live zender of de radio die speelt gaat naar een andere tv in huis, via de telefoon of het paneel. Via het paneel ook foto's en video's.",
  "No controle do app do celular ou no painel.": "Op de afstandsbediening in de telefoon-app of in het paneel.",
- "TV e filmes › Segundo idioma.": "Tv en films › Tweede taal.",
- "Sistema › Avançado › Limpeza de apps de fábrica.": "Systeem › Geavanceerd › Opruimen van voorgeïnstalleerde apps."
+ "Configurações › Assistir › Segundo idioma.": "Instellingen › Kijken › Tweede taal.",
+ "Configurações › Sistema e avançado › Limpeza de apps de fábrica.": "Instellingen › Systeem en geavanceerd › Opruimen van voorgeïnstalleerde apps."
 }

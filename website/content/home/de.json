@@ -56,10 +56,10 @@
  "Para casa de aluguel: o hóspede usa a TV, e o que é seu fica guardado e volta no fim da estadia.": "Für Ferienwohnungen: Gäste nutzen den Fernseher, Ihre Sachen bleiben weggeräumt und kommen am Ende des Aufenthalts zurück.",
  "Cuidar de longe": "Aus der Ferne kümmern",
  "Quem mora sozinho pede ajuda segurando uma tecla, e o celular de quem cuida recebe o aviso. Só liga com o sim de quem mora, dado na própria TV.": "Wer allein lebt, ruft durch Halten einer Taste um Hilfe, und das Handy der Betreuungsperson bekommt die Meldung. Nur mit Zustimmung der Bewohnerin oder des Bewohners, direkt am Fernseher.",
- "Família › Cuidar de longe.": "Familie › Aus der Ferne kümmern.",
+ "Configurações › Família e visitas › Cuidar de longe.": "Einstellungen › Familie und Besuch › Aus der Ferne kümmern.",
  "Fale com a TV pelo Claude": "Mit dem Fernseher über Claude sprechen",
  "Converse com a sua TV pelo Claude: ela responde o que está passando, abre apps e ajusta coisas. Um QR na tela, sem chave e sem senha.": "Unterhalten Sie sich über Claude mit Ihrem Fernseher: Er sagt, was läuft, öffnet Apps und stellt Dinge ein. Ein QR-Code auf dem Bildschirm, ohne Schlüssel und ohne Passwort.",
- "Acesso remoto › Claude pela internet.": "Fernzugriff › Claude über das Internet.",
+ "Configurações › Casa e celular › Claude pela internet.": "Einstellungen › Zuhause und Handy › Claude über das Internet.",
  "Teclado do celular": "Handy-Tastatur",
  "Um campo de texto abriu na TV? O teclado aparece no seu celular.": "Auf dem Fernseher hat sich ein Textfeld geöffnet? Die Tastatur erscheint auf Ihrem Handy.",
  "Liga sozinho com o painel.": "Schaltet sich mit dem Panel von selbst ein.",
@@ -112,6 +112,6 @@
  "Transmitir para outra TV": "An einen anderen Fernseher senden",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "Der Live-Sender oder das laufende Radio geht an einen anderen Fernseher im Haus, vom Handy oder vom Panel aus. Über das Panel auch Fotos und Videos.",
  "No controle do app do celular ou no painel.": "Auf der Fernbedienung in der Handy-App oder im Panel.",
- "TV e filmes › Segundo idioma.": "TV und Filme › Zweite Sprache.",
- "Sistema › Avançado › Limpeza de apps de fábrica.": "System › Erweitert › Aufräumen vorinstallierter Apps."
+ "Configurações › Assistir › Segundo idioma.": "Einstellungen › Ansehen › Zweite Sprache.",
+ "Configurações › Sistema e avançado › Limpeza de apps de fábrica.": "Einstellungen › System und Erweitert › Aufräumen vorinstallierter Apps."
 }

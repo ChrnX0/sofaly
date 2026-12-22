@@ -56,10 +56,10 @@
  "Para casa de aluguel: o hóspede usa a TV, e o que é seu fica guardado e volta no fim da estadia.": "Kiadó lakásokhoz: a vendégek használják a TV-t, az Ön dolgai pedig elzárva maradnak, és a tartózkodás végén visszatérnek.",
  "Cuidar de longe": "Gondoskodás távolról",
  "Quem mora sozinho pede ajuda segurando uma tecla, e o celular de quem cuida recebe o aviso. Só liga com o sim de quem mora, dado na própria TV.": "Aki egyedül él, egy gomb nyomva tartásával kérhet segítséget, és a gondozó telefonja megkapja a riasztást. Csak a lakó igenjével kapcsol be, amelyet magán a TV-n ad meg.",
- "Família › Cuidar de longe.": "Család › Gondoskodás távolról.",
+ "Configurações › Família e visitas › Cuidar de longe.": "Beállítások › Család és vendégek › Gondoskodás távolról.",
  "Fale com a TV pelo Claude": "Beszéljen a TV-jével a Claude-on keresztül",
  "Converse com a sua TV pelo Claude: ela responde o que está passando, abre apps e ajusta coisas. Um QR na tela, sem chave e sem senha.": "Csevegjen a TV-jével a Claude-on keresztül: elmondja, mi megy, alkalmazásokat nyit meg, és beállít dolgokat. Egy QR-kód a képernyőn, kulcs és jelszó nélkül.",
- "Acesso remoto › Claude pela internet.": "Távoli hozzáférés › Claude az interneten.",
+ "Configurações › Casa e celular › Claude pela internet.": "Beállítások › Otthon és telefon › Claude az interneten.",
  "Teclado do celular": "Telefonos billentyűzet",
  "Um campo de texto abriu na TV? O teclado aparece no seu celular.": "Szövegmező nyílt meg a TV-n? A billentyűzet megjelenik a telefonján.",
  "Liga sozinho com o painel.": "Magától bekapcsol a panellel.",
@@ -112,6 +112,6 @@
  "Transmitir para outra TV": "Küldés másik tévére",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "Az élő csatorna vagy a szóló rádió átkerül egy másik otthoni tévére, telefonról vagy a panelről. A panelről fotók és videók is.",
  "No controle do app do celular ou no painel.": "A telefonos app távirányítóján vagy a panelen.",
- "TV e filmes › Segundo idioma.": "TV és filmek › Második nyelv.",
- "Sistema › Avançado › Limpeza de apps de fábrica.": "Rendszer › Haladó › Előtelepített alkalmazások takarítása."
+ "Configurações › Assistir › Segundo idioma.": "Beállítások › Nézés › Második nyelv.",
+ "Configurações › Sistema e avançado › Limpeza de apps de fábrica.": "Beállítások › Rendszer és speciális › Előtelepített alkalmazások takarítása."
 }

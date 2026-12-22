@@ -56,7 +56,7 @@
  "Para casa de aluguel: o hóspede usa a TV, e o que é seu fica guardado e volta no fim da estadia.": "Til udlejning: gæsten bruger tv'et, og dine ting bliver gemt væk og kommer tilbage, når opholdet er slut.",
  "Cuidar de longe": "Omsorg på afstand",
  "Quem mora sozinho pede ajuda segurando uma tecla, e o celular de quem cuida recebe o aviso. Só liga com o sim de quem mora, dado na própria TV.": "Den, der bor alene, beder om hjælp ved at holde en tast nede, og omsorgspersonens telefon får beskeden. Slås kun til med et ja fra beboeren, givet på selve tv'et.",
- "Família › Cuidar de longe.": "Familie › Omsorg på afstand.",
+ "Configurações › Família e visitas › Cuidar de longe.": "Indstillinger › Familie og gæster › Omsorg på afstand.",
  "Fale com a TV pelo Claude": "Tal med dit tv via Claude",
  "Converse com a sua TV pelo Claude: ela responde o que está passando, abre apps e ajusta coisas. Um QR na tela, sem chave e sem senha.": "Chat med dit tv via Claude: det fortæller, hvad der kører, åbner apps og justerer ting. En QR-kode på skærmen, ingen nøgle og ingen adgangskode.",
  "Teclado do celular": "Telefonens tastatur",
@@ -111,7 +111,7 @@
  "Transmitir para outra TV": "Send til et andet tv",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "Live-kanalen eller radioen, der spiller, går til et andet tv i huset, fra telefonen eller panelet. Fra panelet kan også billeder og videoer sendes.",
  "No controle do app do celular ou no painel.": "På fjernbetjeningen i telefon-appen eller i panelet.",
- "TV e filmes › Segundo idioma.": "Tv og film › Andet sprog.",
- "Acesso remoto › Claude pela internet.": "Fjernadgang › Claude via internettet.",
- "Sistema › Avançado › Limpeza de apps de fábrica.": "System › Avanceret › Oprydning i forudinstallerede apps."
+ "Configurações › Assistir › Segundo idioma.": "Indstillinger › Se › Andet sprog.",
+ "Configurações › Casa e celular › Claude pela internet.": "Indstillinger › Hjem og telefon › Claude via internettet.",
+ "Configurações › Sistema e avançado › Limpeza de apps de fábrica.": "Indstillinger › System og avanceret › Oprydning i forudinstallerede apps."
 }

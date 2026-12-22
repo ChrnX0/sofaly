@@ -308,12 +308,12 @@
     "now-playing": [
       "In riproduzione",
       "Un'isola in alto con copertina e titolo di ciò che sta suonando. OK mette in pausa o riprende, tenere premuto OK apre l'app.",
-      "Attivala in Schermata Home › Altre opzioni."
+      "Attivala in Impostazioni › Schermata iniziale e aspetto › Altre opzioni."
     ],
     "themes": [
       "Temi e sfondi",
       "Scuro, con l'immagine di ciò che è selezionato. Galleria, con un quadro del Met ogni giorno. Cielo vero, con satellite e mappa. Oppure uno sfondo tuo, foto o video. Accetta anche sfondi dei plugin, come le riprese aeree di Overflight.",
-      "Impostazioni › Schermata Home."
+      "Impostazioni › Schermata iniziale e aspetto."
     ],
     "icons": [
       "Le icone che ti piacciono",
@@ -323,17 +323,17 @@
     "card-moon": [
       "Fase lunare",
       "La luna di oggi e quanto è illuminata, calcolata sulla TV stessa, senza internet.",
-      "Nelle previsioni, nel salvaschermo e sull'icona del meteo di notte. Impostazioni › Schermata Home."
+      "Nelle previsioni, nel salvaschermo e sull'icona del meteo di notte. Impostazioni › Schermata iniziale e aspetto."
     ],
     "card-countdown": [
       "Conto alla rovescia",
       "Quanti giorni mancano alla data che scegli, o alla prossima festività.",
-      "Nell'isola in alto sullo schermo. Impostazioni › Schermata Home."
+      "Nell'isola in alto sullo schermo. Impostazioni › Schermata iniziale e aspetto."
     ],
     "card-reminder": [
       "Promemoria di casa",
       "Un avviso che torna nei giorni della settimana che segni: giorno della plastica, medicina, lezione.",
-      "Nell'isola in alto sullo schermo. Impostazioni › Schermata Home."
+      "Nell'isola in alto sullo schermo. Impostazioni › Schermata iniziale e aspetto."
     ],
     "card-status": [
       "Stato del tuo servizio",
@@ -343,7 +343,7 @@
     "card-rates": [
       "Cambio del giorno",
       "Valute, bitcoin ed ether al valore del giorno, da fonti ufficiali aperte.",
-      "Accanto al meteo, nella barra in alto. Impostazioni › Schermata Home."
+      "Accanto al meteo, nella barra in alto. Impostazioni › Schermata iniziale e aspetto."
     ],
     "card-match": [
       "Prossima partita della tua squadra",
@@ -353,7 +353,7 @@
     "plugin-cards": [
       "Schede di altre app",
       "Oltre alle schede di Sofaly, le app partner mettono la loro nella home: l'ordine in consegna, l'autobus, l'avviso del condominio.",
-      "Compaiono nella schermata home; gestiscili in Impostazioni › Schermata Home › Plugin."
+      "Compaiono nella schermata home; gestiscili in Impostazioni › Schermata iniziale e aspetto › Plugin."
     ],
     "network-library": [
       "Dalla rete",
@@ -378,7 +378,7 @@
     "audio-subtitles": [
       "Audio e sottotitoli preferiti",
       "Originale con sottotitoli o doppiato, scelto una volta e ricordato per ogni titolo. Sottotitoli da internet quando il file non li ha.",
-      "TV e film › Audio preferito."
+      "Impostazioni › Guardare › Audio preferito."
     ],
     "easy-viewing": [
       "Vedere e sentire meglio",
@@ -388,7 +388,7 @@
     "auto-subtitles": [
       "Sottotitoli automatici",
       "Quando l'audio del film non è nella tua lingua, la TV cerca da sola un sottotitolo online.",
-      "Automatico: non serve sceglierlo. Impostazioni › TV e film."
+      "Automatico: non serve sceglierlo. Impostazioni › Guardare."
     ],
     "movie-pages": [
       "Schede complete dei film",
@@ -398,7 +398,7 @@
     "lists": [
       "Le tue liste Trakt e Simkl",
       "Quello che vuoi vedere e quello che hai visto, sincronizzato con il tuo account e gli altri dispositivi.",
-      "Accedi con il QR in TV e film › Servizi per film e serie."
+      "Accedi con il QR in Impostazioni › Guardare › Servizi per film e serie."
     ],
     "search": [
       "Una ricerca per tutto",
@@ -493,7 +493,7 @@
     "idle-off": [
       "Si spegne se nessuno guarda",
       "Dopo il tempo che scegli senza premere tasti, la TV chiede con testo grande se stai ancora guardando, poi va a dormire.",
-      "Schermo ed energia › Spegni se inattiva."
+      "Impostazioni › Giorno, notte e avvisi › Spegni se inattiva."
     ],
     "recipes": [
       "Scene pronte",
@@ -503,7 +503,7 @@
     "automations": [
       "Automazioni",
       "A un orario, alla pressione di un tasto o quando succede qualcosa (il film è in pausa, sono usciti tutti, sta per piovere): la TV apre un'app, avvia una scena o si spegne.",
-      "Casa e automazioni › Automazioni."
+      "Impostazioni › Casa e telefono › Automazioni."
     ],
     "home-assistant": [
       "Home Assistant sulla TV",
@@ -518,7 +518,7 @@
     "presence": [
       "Dorme quando escono tutti",
       "Con un router UniFi, la TV si accorge che i telefoni di casa sono usciti e va a dormire.",
-      "Schermo ed energia › Altre opzioni."
+      "Impostazioni › Giorno, notte e avvisi › Altre opzioni."
     ],
     "voice": [
       "Scorciatoie vocali",
@@ -543,12 +543,12 @@
     "rain-alert": [
       "Avviso pioggia",
       "Un avviso sopra la tua app quando sta per piovere. È ora di ritirare il bucato.",
-      "Schermata Home › Meteo."
+      "Impostazioni › Giorno, notte e avvisi › Meteo."
     ],
     "screensaver": [
       "Un salvaschermo che vale la pena",
       "Quando la TV resta ferma, la schermata Home svanisce e resta lo sfondo con l'isola: l'ora, il meteo e ciò che conta adesso. Poi si scurisce piano finché la TV non si spegne. Qualsiasi tasto la riporta.",
-      "Schermo ed energia › Salvaschermo."
+      "Impostazioni › Giorno, notte e avvisi › Salvaschermo."
     ],
     "photos": [
       "Le tue foto nel salvaschermo",
@@ -568,12 +568,12 @@
     "night-filter": [
       "Filtro notturno",
       "Di notte lo schermo diventa più caldo e più riposante per gli occhi.",
-      "Schermo ed energia › Altre opzioni."
+      "Impostazioni › Giorno, notte e avvisi › Altre opzioni."
     ],
     "recap": [
       "Riepilogo settimanale",
       "Domenica sera, una scheda con il tempo davanti allo schermo per app, internet usato e cadute della rete.",
-      "Schermo ed energia › Altre opzioni."
+      "Impostazioni › Giorno, notte e avvisi › Altre opzioni."
     ],
     "profiles": [
       "Un profilo per ognuno",
@@ -588,12 +588,12 @@
     "bedtime": [
       "Ora della nanna",
       "Negli orari che scegli si aprono solo le app consentite e il volume ha un limite.",
-      "Famiglia › Altre opzioni."
+      "Impostazioni › Famiglia e ospiti › Altre opzioni."
     ],
     "screen-time": [
       "Tempo davanti alla TV",
       "Un limite giornaliero di TV per chi scegli.",
-      "Famiglia › Altre opzioni."
+      "Impostazioni › Famiglia e ospiti › Altre opzioni."
     ],
     "guest": [
       "Modalità ospite",
@@ -603,7 +603,7 @@
     "guest-wifi": [
       "Wi-Fi per gli ospiti",
       "Scrivi la password una volta; gli ospiti inquadrano un QR sulla TV ed entrano.",
-      "Famiglia › Wi-Fi ospiti."
+      "Impostazioni › Famiglia e ospiti › Wi-Fi ospiti."
     ],
     "family-board": [
       "Bacheca di famiglia",
@@ -623,7 +623,7 @@
     "web-panel": [
       "Pannello su telefono e computer",
       "Telecomando, scrittura con accenti, schermo della TV dal vivo, foto del salvaschermo, bacheca e backup, dal browser di qualsiasi dispositivo di casa.",
-      "Accesso remoto › Accedi dal telefono."
+      "Impostazioni › Casa e telefono › Accedi dal telefono."
     ],
     "ask-tv": [
       "Chiedi alla TV",
@@ -638,7 +638,7 @@
     "network-drive": [
       "La TV come unità di rete",
       "Copia file sulla TV trascinandoli: su Windows compare in Questo PC come un telefono; su Mac, Linux e telefoni, tramite una connessione sicura.",
-      "Accesso remoto › Mostra la TV come unità di rete."
+      "Impostazioni › Casa e telefono › Mostra la TV come unità di rete."
     ],
     "windows": [
       "Collegamento su Windows",
@@ -663,12 +663,12 @@
     "backup": [
       "Backup protetto, ogni notte",
       "A TV ferma, un backup completo protetto dalla tua password. Restano gli ultimi 7, e ogni notte la TV verifica che si possa ripristinare.",
-      "Sistema › Backup automatico."
+      "Impostazioni › Sistema e avanzate › Backup automatico."
     ],
     "cloud-backup": [
       "Una copia nel cloud",
       "Le copie vanno anche su Google Drive, OneDrive, Dropbox, Box, NAS o chiavetta USB. Protette: nemmeno il cloud le può leggere.",
-      "Sistema › Backup automatico."
+      "Impostazioni › Sistema e avanzate › Backup automatico."
     ],
     "maintenance": [
       "Manutenzione notturna",
@@ -683,7 +683,7 @@
     "scoreboard": [
       "Come sta questa TV",
       "La TV misura i propri numeri (tempo di apertura, arresti, sveglie puntuali) e li mostra in una schermata. Niente esce da casa.",
-      "Avanzate › Extra › Strumenti › Come sta andando questa TV."
+      "Impostazioni › Sistema e avanzate › Extra › Strumenti › Come sta andando questa TV."
     ],
     "safe-mode": [
       "Modalità sicura",
@@ -693,12 +693,12 @@
     "whats-new": [
       "Cosa è cambiato",
       "Ogni versione spiega cosa è cambiato e porta una breve lista da provare con il telecomando.",
-      "Sistema › Novità."
+      "Impostazioni › Sistema e avanzate › Novità."
     ],
     "report": [
       "Segnala un problema",
       "Racconta cosa è successo con il telecomando o dal telefono; la TV raccoglie il necessario, niente di personale.",
-      "Sistema › Extra › Strumenti › Segnala un problema."
+      "Impostazioni › Sistema e avanzate › Extra › Strumenti › Segnala un problema."
     ],
     "languages": [
       "27 lingue",
@@ -708,22 +708,22 @@
     "text-size": [
       "Dimensione del testo",
       "Normale, Grande o Più grande, in ogni schermata, provato perché il testo non venga mai tagliato né si sovrapponga.",
-      "Schermata Home › Dimensione del testo."
+      "Impostazioni › Schermata iniziale e aspetto › Dimensione del testo."
     ],
     "simple-mode": [
       "Schermata facile",
       "Schede grandi, meno cose sullo schermo e il nome dell'app detto ad alta voce. Per chi trova difficile il telecomando.",
-      "Impostazioni › Schermata Home › Schermata facile."
+      "Impostazioni › Schermata iniziale e aspetto › Schermata facile."
     ],
     "read-aloud": [
       "Lettura ad alta voce",
       "La TV dice cosa è selezionato, con suoni di navigazione per sapere dove sei.",
-      "Schermata Home › Altre opzioni."
+      "Impostazioni › Schermata iniziale e aspetto › Altre opzioni."
     ],
     "contrast": [
       "Alto contrasto",
       "Testo con contrasto 7:1 e ogni schermata leggibile dal lettore di schermo di Android.",
-      "Impostazioni › Schermata Home › Lettura › Alto contrasto."
+      "Impostazioni › Schermata iniziale e aspetto › Lettura › Alto contrasto."
     ],
     "no-ads": [
       "Zero pubblicità",
@@ -738,17 +738,17 @@
     "pin": [
       "Un PIN dove serve",
       "Tutto ciò che cambia la TV chiede un PIN, e le azioni che cancellano qualcosa lo chiedono di nuovo. Troppi errori? L'attesa cresce ogni volta.",
-      "Accesso remoto › PIN."
+      "Impostazioni › Casa e telefono › PIN."
     ],
     "private-dns": [
       "DNS privato",
       "Scegli un DNS sicuro; se non risponde, la TV torna da sola a quello precedente.",
-      "Avanzate › Rete."
+      "Impostazioni › Sistema e avanzate."
     ],
     "usage": [
       "Internet per app",
       "Quanto internet ha usato ogni app e con chi ha parlato, conservato sulla TV per 7 giorni.",
-      "Avanzate › Extra › Strumenti."
+      "Impostazioni › Sistema e avanzate › Extra › Strumenti."
     ],
     "google-inside": [
       "Google continua a funzionare",
@@ -758,7 +758,7 @@
     "motion": [
       "Animazioni su misura per la tua TV",
       "Una TV potente anima tutto; una più semplice anima solo ciò che hai scelto e rallenta da sola quando i fotogrammi calano.",
-      "Impostazioni › Schermo ed energia."
+      "Impostazioni › Giorno, notte e avvisi."
     ],
     "frame-rate": [
       "Film senza scatti",
@@ -768,7 +768,7 @@
     "wifi-check": [
       "Test di velocità",
       "Misura la velocità di internet con un tocco, a parole semplici. Segnale Wi-Fi e tempo di risposta sono in Diagnostica.",
-      "Impostazioni › Sistema › Avanzate › Rete."
+      "Impostazioni › Sistema e avanzate."
     ]
   },
   "plans_page": {

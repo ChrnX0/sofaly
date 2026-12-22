@@ -308,12 +308,12 @@
     "now-playing": [
       "Speelt nu",
       "Een eiland bovenaan met de hoes en titel van wat er speelt. OK pauzeert of hervat, OK ingedrukt houden opent de app.",
-      "Zet het aan in Startscherm › Meer opties."
+      "Zet het aan in Instellingen › Startscherm en uiterlijk › Meer opties."
     ],
     "themes": [
       "Thema's en achtergronden",
       "Donker, met de afbeelding van wat de focus heeft. Galerij, met elke dag een schilderij uit The Met. Echte lucht, met satelliet en kaart. Of een eigen achtergrond, foto of video. Achtergronden van plug-ins werken ook, zoals de luchtopnamen van Overflight.",
-      "Instellingen › Startscherm."
+      "Instellingen › Startscherm en uiterlijk."
     ],
     "icons": [
       "Pictogrammen die je mooi vindt",
@@ -323,17 +323,17 @@
     "card-moon": [
       "Maanfase",
       "De maan van vannacht en hoeveel ervan verlicht is, berekend op de tv zelf, zonder internet.",
-      "In de verwachting, op de schermbeveiliging en op het weerpictogram 's nachts. Instellingen › Startscherm."
+      "In de verwachting, op de schermbeveiliging en op het weerpictogram 's nachts. Instellingen › Startscherm en uiterlijk."
     ],
     "card-countdown": [
       "Aftellen",
       "Hoeveel dagen het nog is tot de datum die je kiest, of tot de volgende feestdag.",
-      "In het eiland bovenaan het scherm. Instellingen › Startscherm."
+      "In het eiland bovenaan het scherm. Instellingen › Startscherm en uiterlijk."
     ],
     "card-reminder": [
       "Huisherinnering",
       "Een notitie die terugkomt op de weekdagen die je kiest: afvaldag, medicijnen, een les.",
-      "In het eiland bovenaan het scherm. Instellingen › Startscherm."
+      "In het eiland bovenaan het scherm. Instellingen › Startscherm en uiterlijk."
     ],
     "card-status": [
       "Status van je dienst",
@@ -343,7 +343,7 @@
     "card-rates": [
       "Koersen van vandaag",
       "Valuta, bitcoin en ether tegen de koers van vandaag, uit open officiële bronnen.",
-      "Naast het weer, in de bovenste balk. Instellingen › Startscherm."
+      "Naast het weer, in de bovenste balk. Instellingen › Startscherm en uiterlijk."
     ],
     "card-match": [
       "De volgende wedstrijd van je team",
@@ -353,7 +353,7 @@
     "plugin-cards": [
       "Kaarten van andere apps",
       "Naast de eigen kaarten van Sofaly zetten partner-apps hun kaarten op het startscherm: de bezorging van je bestelling, de bus, het bericht van de VvE.",
-      "Ze staan op het startscherm; beheer ze in Instellingen › Startscherm › Plug-ins."
+      "Ze staan op het startscherm; beheer ze in Instellingen › Startscherm en uiterlijk › Plug-ins."
     ],
     "network-library": [
       "Van het netwerk",
@@ -378,7 +378,7 @@
     "audio-subtitles": [
       "Voorkeur voor audio en ondertiteling",
       "Origineel met ondertitels of nagesynchroniseerd, één keer gekozen en per titel onthouden. Ondertitels van internet als het bestand er geen heeft.",
-      "Tv en films › Voorkeursaudio."
+      "Instellingen › Kijken › Voorkeursaudio."
     ],
     "easy-viewing": [
       "Beter zien en horen",
@@ -388,7 +388,7 @@
     "auto-subtitles": [
       "Automatische ondertitels",
       "Als de audio van de film niet in je taal is, zoekt de tv zelf online een ondertitel.",
-      "Automatisch: je hoeft het niet te kiezen. Instellingen › Tv en films."
+      "Automatisch: je hoeft het niet te kiezen. Instellingen › Kijken."
     ],
     "movie-pages": [
       "Volledige filmpagina's",
@@ -398,7 +398,7 @@
     "lists": [
       "Je lijsten van Trakt en Simkl",
       "Wat je wilt kijken en wat je gekeken hebt, gesynchroniseerd met je account en je andere apparaten.",
-      "Log in met de QR in Tv en films › Diensten voor films en series."
+      "Log in met de QR in Instellingen › Kijken › Diensten voor films en series."
     ],
     "search": [
       "Eén zoekopdracht voor alles",
@@ -493,7 +493,7 @@
     "idle-off": [
       "Gaat uit als niemand kijkt",
       "Na de tijd die je kiest zonder knopdruk vraagt de tv in grote tekst of je nog kijkt, en gaat dan slapen.",
-      "Scherm en stroom › Uitzetten bij geen gebruik."
+      "Instellingen › Dag, nacht en meldingen › Uitzetten bij geen gebruik."
     ],
     "recipes": [
       "Kant-en-klare scènes",
@@ -503,7 +503,7 @@
     "automations": [
       "Automatiseringen",
       "Op een vaste tijd, bij een knopdruk of als er iets gebeurt (de film is gepauzeerd, iedereen is weg, er komt regen): de tv opent een app, voert een scène uit of gaat uit.",
-      "Huis en automatiseringen › Automatiseringen."
+      "Instellingen › Huis en telefoon › Automatiseringen."
     ],
     "home-assistant": [
       "Home Assistant op de tv",
@@ -518,7 +518,7 @@
     "presence": [
       "Slaapt als iedereen weg is",
       "Met een UniFi-router merkt de tv dat de telefoons van de huisgenoten weg zijn en gaat hij slapen.",
-      "Scherm en stroom › Meer opties."
+      "Instellingen › Dag, nacht en meldingen › Meer opties."
     ],
     "voice": [
       "Spraaksnelkoppelingen",
@@ -543,12 +543,12 @@
     "rain-alert": [
       "Regenwaarschuwing",
       "Een melding over je app als het bijna gaat regenen. Tijd om de was binnen te halen.",
-      "Startscherm › Weer."
+      "Instellingen › Dag, nacht en meldingen › Weer."
     ],
     "screensaver": [
       "Een schermbeveiliging die de moeite waard is",
       "Staat de tv stil, dan verdwijnt het startscherm en blijft de achtergrond met het eiland: de tijd, het weer en wat er nu toe doet. Daarna wordt het langzaam donkerder tot de tv slaapt. Elke toets brengt het terug.",
-      "Scherm en stroom › Schermbeveiliging."
+      "Instellingen › Dag, nacht en meldingen › Schermbeveiliging."
     ],
     "photos": [
       "Je foto's op de schermbeveiliging",
@@ -568,12 +568,12 @@
     "night-filter": [
       "Nachtfilter",
       "'s Avonds wordt het scherm warmer en zachter voor de ogen.",
-      "Scherm en stroom › Meer opties."
+      "Instellingen › Dag, nacht en meldingen › Meer opties."
     ],
     "recap": [
       "Weekoverzicht",
       "Op zondagavond een kaart met schermtijd per app, verbruikt internet en netwerkonderbrekingen.",
-      "Scherm en stroom › Meer opties."
+      "Instellingen › Dag, nacht en meldingen › Meer opties."
     ],
     "profiles": [
       "Een profiel voor iedereen",
@@ -588,12 +588,12 @@
     "bedtime": [
       "Bedtijd",
       "Tijdens de uren die je kiest, openen alleen toegestane apps en heeft het volume een maximum.",
-      "Gezin › Meer opties."
+      "Instellingen › Gezin en bezoek › Meer opties."
     ],
     "screen-time": [
       "Dagelijkse schermtijd",
       "Een dagelijkse tv-limiet voor wie je maar kiest.",
-      "Gezin › Meer opties."
+      "Instellingen › Gezin en bezoek › Meer opties."
     ],
     "guest": [
       "Gastmodus",
@@ -603,7 +603,7 @@
     "guest-wifi": [
       "Gastwifi",
       "Typ het wachtwoord één keer; gasten scannen een QR op de tv en zijn verbonden.",
-      "Gezin › Gastwifi."
+      "Instellingen › Gezin en bezoek › Gastwifi."
     ],
     "family-board": [
       "Familieprikbord",
@@ -623,7 +623,7 @@
     "web-panel": [
       "Paneel op je telefoon en computer",
       "Afstandsbediening, typen met accenten, een live beeld van het tv-scherm, foto's voor de schermbeveiliging, het prikbord en back-ups, vanuit de browser van elk apparaat in huis.",
-      "Toegang op afstand › Inloggen vanaf je telefoon."
+      "Instellingen › Huis en telefoon › Inloggen vanaf je telefoon."
     ],
     "ask-tv": [
       "Vraag het de tv",
@@ -638,7 +638,7 @@
     "network-drive": [
       "De tv als netwerkstation",
       "Kopieer bestanden naar de tv door ze te slepen: op Windows verschijnt hij in Deze pc zoals een telefoon; op Mac, Linux en telefoons via een beveiligde verbinding.",
-      "Toegang op afstand › De tv als netwerkstation tonen."
+      "Instellingen › Huis en telefoon › De tv als netwerkstation tonen."
     ],
     "windows": [
       "Snelkoppeling op Windows",
@@ -663,12 +663,12 @@
     "backup": [
       "Vergrendelde back-up, elke nacht",
       "Terwijl de tv niet gebruikt wordt, een volledige back-up vergrendeld met jouw wachtwoord. De laatste 7 blijven bewaard, en elke nacht controleert de tv of hij zou herstellen.",
-      "Systeem › Automatische back-up."
+      "Instellingen › Systeem en geavanceerd › Automatische back-up."
     ],
     "cloud-backup": [
       "Een kopie in de cloud",
       "Kopieën gaan ook naar je Google Drive, OneDrive, Dropbox, Box, NAS of USB-stick. Vergrendeld: zelfs de cloud kan ze niet lezen.",
-      "Systeem › Automatische back-up."
+      "Instellingen › Systeem en geavanceerd › Automatische back-up."
     ],
     "maintenance": [
       "Nachtelijk onderhoud",
@@ -683,7 +683,7 @@
     "scoreboard": [
       "Hoe het met deze tv gaat",
       "De tv meet zijn eigen cijfers (tijd om te openen, crashes, wekkers op tijd) en toont ze op één scherm. Er verlaat niets je huis.",
-      "Geavanceerd › Extra's › Gereedschap › Hoe het met deze tv gaat."
+      "Instellingen › Systeem en geavanceerd › Extra's › Gereedschap › Hoe het met deze tv gaat."
     ],
     "safe-mode": [
       "Veilige modus",
@@ -693,12 +693,12 @@
     "whats-new": [
       "Wat er veranderd is",
       "Elke versie legt uit wat er veranderd is en brengt een korte checklist mee om met de afstandsbediening te proberen.",
-      "Systeem › Wat er veranderde."
+      "Instellingen › Systeem en geavanceerd › Wat er veranderde."
     ],
     "report": [
       "Een probleem melden",
       "Vertel wat er gebeurde met de afstandsbediening of vanaf de telefoon; de tv verzamelt wat nodig is, niets persoonlijks.",
-      "Systeem › Extra's › Gereedschap › Een probleem melden."
+      "Instellingen › Systeem en geavanceerd › Extra's › Gereedschap › Een probleem melden."
     ],
     "languages": [
       "27 talen",
@@ -708,22 +708,22 @@
     "text-size": [
       "Tekstgrootte",
       "Normaal, Groot of Groter, op elk scherm, getest zodat tekst nooit wordt afgekapt of overlapt.",
-      "Startscherm › Tekstgrootte."
+      "Instellingen › Startscherm en uiterlijk › Tekstgrootte."
     ],
     "simple-mode": [
       "Eenvoudig scherm",
       "Grote kaarten, minder dingen op het scherm en de naam van de app hardop uitgesproken. Voor wie de afstandsbediening lastig vindt.",
-      "Instellingen › Startscherm › Eenvoudig scherm."
+      "Instellingen › Startscherm en uiterlijk › Eenvoudig scherm."
     ],
     "read-aloud": [
       "Voorlezen",
       "De tv zegt wat de focus heeft, met navigatiegeluiden zodat je weet waar je bent.",
-      "Startscherm › Meer opties."
+      "Instellingen › Startscherm en uiterlijk › Meer opties."
     ],
     "contrast": [
       "Hoog contrast",
       "Tekst met een contrastverhouding van 7:1 en elk scherm leesbaar voor de schermlezer van Android.",
-      "Instellingen › Startscherm › Lezen › Hoog contrast."
+      "Instellingen › Startscherm en uiterlijk › Lezen › Hoog contrast."
     ],
     "no-ads": [
       "Helemaal geen advertenties",
@@ -738,17 +738,17 @@
     "pin": [
       "Een pincode waar het ertoe doet",
       "Alles wat de tv verandert, vraagt om een pincode, en acties die iets verwijderen vragen het nog een keer. Te vaak fout? De wachttijd wordt elke keer langer.",
-      "Toegang op afstand › Pincode."
+      "Instellingen › Huis en telefoon › Pincode."
     ],
     "private-dns": [
       "Privé-DNS",
       "Kies een veilige DNS; als die niet antwoordt, gaat de tv vanzelf terug naar de vorige.",
-      "Geavanceerd › Netwerk."
+      "Instellingen › Systeem en geavanceerd."
     ],
     "usage": [
       "Internet per app",
       "Hoeveel internet elke app gebruikte en met wie hij praatte, 7 dagen bewaard op de tv.",
-      "Geavanceerd › Extra's › Gereedschap."
+      "Instellingen › Systeem en geavanceerd › Extra's › Gereedschap."
     ],
     "google-inside": [
       "Google blijft werken",
@@ -758,7 +758,7 @@
     "motion": [
       "Animaties die bij je tv passen",
       "Krachtige tv's animeren alles; eenvoudigere animeren alleen wat jij kiest en vertragen vanzelf als er frames wegvallen.",
-      "Instellingen › Scherm en stroom."
+      "Instellingen › Dag, nacht en meldingen."
     ],
     "frame-rate": [
       "Films zonder haperingen",
@@ -768,7 +768,7 @@
     "wifi-check": [
       "Snelheidstest van internet",
       "Meet je internetsnelheid met één tik, in gewone woorden. Wifisignaal en vertraging staan in Diagnose.",
-      "Instellingen › Systeem › Geavanceerd › Netwerk."
+      "Instellingen › Systeem en geavanceerd."
     ]
   },
   "plans_page": {

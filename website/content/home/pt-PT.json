@@ -56,10 +56,10 @@
  "Para casa de aluguel: o hóspede usa a TV, e o que é seu fica guardado e volta no fim da estadia.": "Para casa de aluguel: o hóspede usa a TV, e o que é seu fica guardado e volta no fim da estadia.",
  "Cuidar de longe": "Cuidar de longe",
  "Quem mora sozinho pede ajuda segurando uma tecla, e o celular de quem cuida recebe o aviso. Só liga com o sim de quem mora, dado na própria TV.": "Quem mora sozinho pede ajuda a segurar uma tecla, e o telemóvel de quem cuida recebe o aviso. Só liga com o sim de quem mora, dado na própria TV.",
- "Família › Cuidar de longe.": "Família › Cuidar de longe.",
+ "Configurações › Família e visitas › Cuidar de longe.": "Definições › Família e visitas › Cuidar de longe.",
  "Fale com a TV pelo Claude": "Fale com a TV pelo Claude",
  "Converse com a sua TV pelo Claude: ela responde o que está passando, abre apps e ajusta coisas. Um QR na tela, sem chave e sem senha.": "Converse com a sua TV pelo Claude: ela responde o que está a dar, abre apps e ajusta coisas. Um QR no ecrã, sem chave e sem senha.",
- "Acesso remoto › Claude pela internet.": "Acesso remoto › Claude pela internet.",
+ "Configurações › Casa e celular › Claude pela internet.": "Definições › Casa e telemóvel › Claude pela internet.",
  "Teclado do celular": "Teclado do telemóvel",
  "Um campo de texto abriu na TV? O teclado aparece no seu celular.": "Um campo de texto abriu na TV? O teclado aparece no seu telemóvel.",
  "Liga sozinho com o painel.": "Liga sozinho com o painel.",
@@ -112,6 +112,6 @@
  "Transmitir para outra TV": "Transmitir para outra TV",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "O canal em direto ou a rádio que está a tocar passa para outra TV da casa, pelo telemóvel ou pelo painel. Pelo painel vão também fotos e vídeos.",
  "No controle do app do celular ou no painel.": "No comando da app do telemóvel ou no painel.",
- "TV e filmes › Segundo idioma.": "TV e filmes › Segundo idioma.",
- "Sistema › Avançado › Limpeza de apps de fábrica.": "Sistema › Avançado › Limpeza de apps de fábrica."
+ "Configurações › Assistir › Segundo idioma.": "Definições › Ver › Segundo idioma.",
+ "Configurações › Sistema e avançado › Limpeza de apps de fábrica.": "Definições › Sistema e avançado › Limpeza de apps de fábrica."
 }

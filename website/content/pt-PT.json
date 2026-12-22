@@ -308,12 +308,12 @@
     "now-playing": [
       "A tocar agora",
       "Uma ilha no topo com a capa e o título do que está a tocar. OK pausa ou continua, segurar OK abre a app.",
-      "Ligue em Ecrã inicial › Mais opções."
+      "Ligue em Definições › Ecrã inicial e aspeto › Mais opções."
     ],
     "themes": [
       "Temas e fundos",
       "Escuro, com a arte do que está em foco. Galeria, com um quadro do Met por dia. Céu de verdade, com satélite e mapa. Ou um fundo seu, foto ou vídeo. Aceita também fundos de plugin, como as imagens aéreas do Overflight.",
-      "Definições › Ecrã inicial."
+      "Definições › Ecrã inicial e aspeto."
     ],
     "icons": [
       "Ícones do seu gosto",
@@ -323,17 +323,17 @@
     "card-moon": [
       "Fase da lua",
       "A lua de hoje e quanto dela está iluminada, calculada na própria TV, sem internet.",
-      "Na Previsão, na proteção de ecrã e no ícone do tempo à noite. Definições › Ecrã inicial."
+      "Na Previsão, na proteção de ecrã e no ícone do tempo à noite. Definições › Ecrã inicial e aspeto."
     ],
     "card-countdown": [
       "Contagem decrescente",
       "Quantos dias faltam para a data que escolher, ou para o próximo feriado.",
-      "Na ilha do topo do ecrã. Definições › Ecrã inicial."
+      "Na ilha do topo do ecrã. Definições › Ecrã inicial e aspeto."
     ],
     "card-reminder": [
       "Lembrete da casa",
       "Um aviso que volta nos dias da semana que marcar: dia do lixo reciclável, medicamento, aula.",
-      "Na ilha do topo do ecrã. Definições › Ecrã inicial."
+      "Na ilha do topo do ecrã. Definições › Ecrã inicial e aspeto."
     ],
     "card-status": [
       "Estado do seu serviço",
@@ -343,7 +343,7 @@
     "card-rates": [
       "Câmbio do dia",
       "Moedas, bitcoin e ether com o valor do dia, de fontes oficiais abertas.",
-      "Ao lado do tempo, na barra de cima. Definições › Ecrã inicial."
+      "Ao lado do tempo, na barra de cima. Definições › Ecrã inicial e aspeto."
     ],
     "card-match": [
       "Próximo jogo da sua equipa",
@@ -353,7 +353,7 @@
     "plugin-cards": [
       "Cartões de outras apps",
       "Além dos cartões da Sofaly, apps parceiras põem o seu no ecrã inicial: a encomenda, o autocarro, o aviso do condomínio.",
-      "Aparecem no ecrã inicial; gira-os em Definições › Ecrã inicial › Plugins."
+      "Aparecem no ecrã inicial; gira-os em Definições › Ecrã inicial e aspeto › Plugins."
     ],
     "network-library": [
       "Da rede",
@@ -378,7 +378,7 @@
     "audio-subtitles": [
       "Áudio e legenda preferidos",
       "Original com legenda ou dobrado, escolhido uma vez e lembrado por título. Legendas da internet quando o ficheiro não tem.",
-      "TV e filmes › Áudio preferido."
+      "Definições › Ver › Áudio preferido."
     ],
     "easy-viewing": [
       "Ver e ouvir melhor",
@@ -388,7 +388,7 @@
     "auto-subtitles": [
       "Legenda automática",
       "Quando o áudio do filme não está no seu idioma, a TV procura uma legenda na internet sozinha.",
-      "Automática: não precisa de escolher. Definições › TV e filmes."
+      "Automática: não precisa de escolher. Definições › Ver."
     ],
     "movie-pages": [
       "Fichas completas",
@@ -398,7 +398,7 @@
     "lists": [
       "Suas listas do Trakt e do Simkl",
       "O que quer ver e o que já viu, sincronizado com a sua conta e com os outros aparelhos.",
-      "Entre pelo QR em TV e filmes › Serviços de filmes e séries."
+      "Entre pelo QR em Definições › Ver › Serviços de filmes e séries."
     ],
     "search": [
       "Uma pesquisa para tudo",
@@ -493,7 +493,7 @@
     "idle-off": [
       "Desliga se ninguém está a ver",
       "Depois do tempo que escolher sem tocar no comando, a TV pergunta em letra grande se ainda está a ver e desliga.",
-      "Ecrã e energia › Desligar a TV sem uso."
+      "Definições › Dia, noite e avisos › Desligar a TV sem uso."
     ],
     "recipes": [
       "Cenas prontas",
@@ -503,7 +503,7 @@
     "automations": [
       "Automações",
       "Na hora certa, ao premir um botão ou quando algo acontece (o filme pausou, todos saíram, vai chover): a TV abre uma app, roda uma cena ou desliga.",
-      "Casa e automações › Automações."
+      "Definições › Casa e telemóvel › Automações."
     ],
     "home-assistant": [
       "Home Assistant na TV",
@@ -518,7 +518,7 @@
     "presence": [
       "Desliga quando todos saem",
       "Com um router UniFi, a TV percebe que os telemóveis da casa saíram e vai dormir.",
-      "Ecrã e energia › Mais opções."
+      "Definições › Dia, noite e avisos › Mais opções."
     ],
     "voice": [
       "Atalhos de voz",
@@ -543,12 +543,12 @@
     "rain-alert": [
       "Aviso de chuva",
       "Um aviso por cima da app quando a chuva está para começar. Hora de recolher a roupa.",
-      "Ecrã inicial › Clima."
+      "Definições › Dia, noite e avisos › Clima."
     ],
     "screensaver": [
       "Um protetor de ecrã que vale a pena",
       "Com a TV parada, o ecrã inicial desaparece e fica a imagem de fundo com a ilha: a hora, o tempo e o que importa agora. Depois escurece devagar até a TV adormecer. Qualquer tecla volta.",
-      "Ecrã e energia › Protetor de ecrã."
+      "Definições › Dia, noite e avisos › Protetor de ecrã."
     ],
     "photos": [
       "Suas fotos no protetor",
@@ -568,12 +568,12 @@
     "night-filter": [
       "Filtro noturno",
       "À noite o ecrã fica mais quente e menos forte para os olhos.",
-      "Ecrã e energia › Mais opções."
+      "Definições › Dia, noite e avisos › Mais opções."
     ],
     "recap": [
       "Retrospectiva da semana",
       "Domingo à noite, um cartão com o tempo de ecrã por app, a internet usada e as quedas da rede.",
-      "Ecrã e energia › Mais opções."
+      "Definições › Dia, noite e avisos › Mais opções."
     ],
     "profiles": [
       "Um perfil para cada um",
@@ -588,12 +588,12 @@
     "bedtime": [
       "Hora de dormir",
       "No horário que escolhe, só as apps permitidas abrem e o volume tem teto.",
-      "Família › Mais opções."
+      "Definições › Família e visitas › Mais opções."
     ],
     "screen-time": [
       "Tempo de ecrã por dia",
       "Um limite diário de TV para quem escolher.",
-      "Família › Mais opções."
+      "Definições › Família e visitas › Mais opções."
     ],
     "guest": [
       "Modo visita",
@@ -603,7 +603,7 @@
     "guest-wifi": [
       "Wi-Fi da visita",
       "Introduza a senha uma vez; a visita lê um QR na TV e já entra.",
-      "Família › Wi-Fi das visitas."
+      "Definições › Família e visitas › Wi-Fi das visitas."
     ],
     "family-board": [
       "Mural da família",
@@ -623,7 +623,7 @@
     "web-panel": [
       "Painel no telemóvel e no computador",
       "Comando, escrever com acento, ver o ecrã da TV, fotos do protetor, mural e backups, pelo navegador de qualquer aparelho da casa.",
-      "Acesso remoto › Entrar pelo telemóvel (QR)."
+      "Definições › Casa e telemóvel › Entrar pelo telemóvel (QR)."
     ],
     "ask-tv": [
       "Pedir à TV",
@@ -638,7 +638,7 @@
     "network-drive": [
       "A TV como unidade de rede",
       "Copie ficheiros para a TV a arrastar: no Windows ela aparece em Este Computador como um telemóvel; no Mac, no Linux e no telemóvel, por uma ligação segura.",
-      "Acesso remoto › Mostrar a TV como unidade de rede."
+      "Definições › Casa e telemóvel › Mostrar a TV como unidade de rede."
     ],
     "windows": [
       "Atalho no Windows",
@@ -663,12 +663,12 @@
     "backup": [
       "Backup trancado, todas as noites",
       "Com a TV parada, um backup completo trancado com a sua senha. Ficam os 7 últimos, e todas as noites a TV confere se o backup restauraria.",
-      "Sistema › Backup automático."
+      "Definições › Sistema e avançado › Backup automático."
     ],
     "cloud-backup": [
       "Cópia na nuvem",
       "As cópias vão também para o seu Google Drive, OneDrive, Dropbox, Box, NAS ou pendrive. Trancadas: nem a nuvem lê.",
-      "Sistema › Backup automático."
+      "Definições › Sistema e avançado › Backup automático."
     ],
     "maintenance": [
       "Manutenção de madrugada",
@@ -683,7 +683,7 @@
     "scoreboard": [
       "Como esta TV está indo",
       "A TV mede os próprios números (tempo para abrir, quedas, alarmes no horário) e mostra numa ecrã só. Nada sai da sua casa.",
-      "Avançado › Extras › Ferramentas › Como está esta TV."
+      "Definições › Sistema e avançado › Extras › Ferramentas › Como está esta TV."
     ],
     "safe-mode": [
       "Modo seguro",
@@ -693,12 +693,12 @@
     "whats-new": [
       "O que mudou",
       "Cada versão explica o que mudou e traz um roteiro curto para conferir com o comando.",
-      "Sistema › O que mudou."
+      "Definições › Sistema e avançado › O que mudou."
     ],
     "report": [
       "Relatar um problema",
       "Conte o que aconteceu com o comando ou pelo telemóvel; a TV junta o que precisa, sem nada pessoal.",
-      "Sistema › Extras › Ferramentas › Comunicar um problema."
+      "Definições › Sistema e avançado › Extras › Ferramentas › Comunicar um problema."
     ],
     "languages": [
       "27 línguas",
@@ -708,22 +708,22 @@
     "text-size": [
       "Tamanho do texto",
       "Normal, Grande ou Maior, em todas os ecrãs, testado para não cortar nem sobrepor texto.",
-      "Ecrã inicial › Tamanho do texto."
+      "Definições › Ecrã inicial e aspeto › Tamanho do texto."
     ],
     "simple-mode": [
       "Ecrã fácil",
       "Cartões grandes, menos coisas no ecrã e o nome da app falado em voz alta. Para quem acha o comando difícil.",
-      "Definições › Ecrã inicial › Ecrã fácil."
+      "Definições › Ecrã inicial e aspeto › Ecrã fácil."
     ],
     "read-aloud": [
       "Ler em voz alta",
       "A TV fala o que está em foco, com som de navegação para saber onde está.",
-      "Ecrã inicial › Mais opções."
+      "Definições › Ecrã inicial e aspeto › Mais opções."
     ],
     "contrast": [
       "Alto contraste",
       "Texto com contraste de 7:1 e todas os ecrãs lidas pelo leitor de ecrã do Android.",
-      "Definições › Ecrã inicial › Leitura › Alto contraste."
+      "Definições › Ecrã inicial e aspeto › Leitura › Alto contraste."
     ],
     "no-ads": [
       "Nenhuma publicidade",
@@ -738,17 +738,17 @@
     "pin": [
       "PIN no que importa",
       "O que muda a TV pede PIN, e ações que apagam algo pedem de novo. Errou demais? A espera cresce a cada tentativa.",
-      "Acesso remoto › PIN."
+      "Definições › Casa e telemóvel › PIN."
     ],
     "private-dns": [
       "DNS privado",
       "Escolha um DNS seguro; se não responder, a TV volta para o anterior sozinha.",
-      "Avançado › Rede."
+      "Definições › Sistema e avançado."
     ],
     "usage": [
       "Internet por app",
       "Quanto cada app usou de internet e com quem falou, guardado na TV por 7 dias.",
-      "Avançado › Extras › Ferramentas."
+      "Definições › Sistema e avançado › Extras › Ferramentas."
     ],
     "google-inside": [
       "O Google continua a funcionar",
@@ -758,7 +758,7 @@
     "motion": [
       "Animação à medida da sua TV",
       "Uma TV potente anima tudo; uma mais simples anima só o que escolheu e abranda sozinha quando as imagens falham.",
-      "Definições › Ecrã e energia."
+      "Definições › Dia, noite e avisos."
     ],
     "frame-rate": [
       "Filmes sem tremer",
@@ -768,7 +768,7 @@
     "wifi-check": [
       "Teste de velocidade",
       "Mede a velocidade da sua internet num toque, em palavras simples. O sinal Wi-Fi e o tempo de resposta ficam no Diagnóstico.",
-      "Definições › Sistema › Avançado › Rede."
+      "Definições › Sistema e avançado."
     ]
   },
   "plans_page": {

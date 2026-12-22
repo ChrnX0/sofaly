@@ -58,7 +58,7 @@
  "Quem mora sozinho pede ajuda segurando uma tecla, e o celular de quem cuida recebe o aviso. Só liga com o sim de quem mora, dado na própria TV.": "Orang yang tinggal sendirian meminta bantuan dengan menahan satu tombol, dan ponsel pengasuh menerima pemberitahuan. Hanya aktif dengan persetujuan penghuni, diberikan di TV itu sendiri.",
  "Fale com a TV pelo Claude": "Bicara dengan TV lewat Claude",
  "Converse com a sua TV pelo Claude: ela responde o que está passando, abre apps e ajusta coisas. Um QR na tela, sem chave e sem senha.": "Ngobrol dengan TV Anda lewat Claude: TV menjawab apa yang sedang diputar, membuka aplikasi, dan mengatur berbagai hal. Satu QR di layar, tanpa kunci dan tanpa kata sandi.",
- "Acesso remoto › Claude pela internet.": "Akses jarak jauh › Claude lewat internet.",
+ "Configurações › Casa e celular › Claude pela internet.": "Setelan › Rumah dan ponsel › Claude lewat internet.",
  "Teclado do celular": "Keyboard ponsel",
  "Um campo de texto abriu na TV? O teclado aparece no seu celular.": "Kolom teks terbuka di TV? Keyboard muncul di ponsel Anda.",
  "Liga sozinho com o painel.": "Aktif sendiri bersama panel.",
@@ -111,7 +111,7 @@
  "Transmitir para outra TV": "Kirim ke TV lain",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "Saluran langsung atau radio yang diputar pindah ke TV lain di rumah, dari ponsel atau panel. Dari panel, foto dan video juga bisa dikirim.",
  "No controle do app do celular ou no painel.": "Di remote aplikasi ponsel atau di panel.",
- "TV e filmes › Segundo idioma.": "TV dan film › Bahasa kedua.",
- "Família › Cuidar de longe.": "Keluarga › Peduli dari jauh.",
- "Sistema › Avançado › Limpeza de apps de fábrica.": "Sistem › Lanjutan › Pembersihan aplikasi bawaan."
+ "Configurações › Assistir › Segundo idioma.": "Setelan › Menonton › Bahasa kedua.",
+ "Configurações › Família e visitas › Cuidar de longe.": "Setelan › Keluarga dan tamu › Peduli dari jauh.",
+ "Configurações › Sistema e avançado › Limpeza de apps de fábrica.": "Setelan › Sistem dan lanjutan › Pembersihan aplikasi bawaan."
 }

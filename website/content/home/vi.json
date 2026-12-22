@@ -56,10 +56,10 @@
  "Para casa de aluguel: o hóspede usa a TV, e o que é seu fica guardado e volta no fim da estadia.": "Cho nhà cho thuê: khách dùng TV, còn đồ của bạn được cất đi và trở lại khi kỳ lưu trú kết thúc.",
  "Cuidar de longe": "Chăm sóc từ xa",
  "Quem mora sozinho pede ajuda segurando uma tecla, e o celular de quem cuida recebe o aviso. Só liga com o sim de quem mora, dado na própria TV.": "Người sống một mình nhờ trợ giúp bằng cách giữ một phím, và điện thoại của người chăm sóc nhận cảnh báo. Chỉ bật khi người sống ở đó đồng ý, ngay trên TV.",
- "Família › Cuidar de longe.": "Gia đình › Chăm sóc từ xa.",
+ "Configurações › Família e visitas › Cuidar de longe.": "Cài đặt › Gia đình và khách › Chăm sóc từ xa.",
  "Fale com a TV pelo Claude": "Nói chuyện với TV qua Claude",
  "Converse com a sua TV pelo Claude: ela responde o que está passando, abre apps e ajusta coisas. Um QR na tela, sem chave e sem senha.": "Trò chuyện với TV qua Claude: TV cho bạn biết đang chiếu gì, mở ứng dụng và điều chỉnh mọi thứ. Một mã QR trên màn hình, không khóa, không mật khẩu.",
- "Acesso remoto › Claude pela internet.": "Truy cập từ xa › Claude qua internet.",
+ "Configurações › Casa e celular › Claude pela internet.": "Cài đặt › Nhà và điện thoại › Claude qua internet.",
  "Teclado do celular": "Bàn phím điện thoại",
  "Um campo de texto abriu na TV? O teclado aparece no seu celular.": "Một ô nhập văn bản mở trên TV? Bàn phím hiện ra trên điện thoại của bạn.",
  "Liga sozinho com o painel.": "Tự bật cùng bảng điều khiển.",
@@ -112,6 +112,6 @@
  "Transmitir para outra TV": "Truyền sang TV khác",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "Kênh trực tiếp hoặc radio đang phát chuyển sang một TV khác trong nhà, từ điện thoại hoặc bảng điều khiển. Từ bảng điều khiển còn gửi được ảnh và video.",
  "No controle do app do celular ou no painel.": "Trên điều khiển trong ứng dụng điện thoại hoặc trong bảng điều khiển.",
- "TV e filmes › Segundo idioma.": "TV và phim › Ngôn ngữ thứ hai.",
- "Sistema › Avançado › Limpeza de apps de fábrica.": "Hệ thống › Nâng cao › Dọn ứng dụng cài sẵn."
+ "Configurações › Assistir › Segundo idioma.": "Cài đặt › Xem › Ngôn ngữ thứ hai.",
+ "Configurações › Sistema e avançado › Limpeza de apps de fábrica.": "Cài đặt › Hệ thống và nâng cao › Dọn ứng dụng cài sẵn."
 }

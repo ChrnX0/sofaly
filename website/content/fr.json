@@ -308,12 +308,12 @@
     "now-playing": [
       "En cours de lecture",
       "Un îlot en haut avec la pochette et le titre en cours. OK met en pause ou reprend, maintenir OK ouvre l'appli.",
-      "Activez-la dans Écran d’accueil › Plus d’options."
+      "Activez-la dans Paramètres › Écran d'accueil et apparence › Plus d’options."
     ],
     "themes": [
       "Thèmes et fonds",
       "Sombre, avec l'image de ce qui a le focus. Galerie, avec un tableau du Met chaque jour. Ciel réel, avec satellite et carte. Ou votre propre fond, photo ou vidéo. Accepte aussi les fonds de plugin, comme les images aériennes d’Overflight.",
-      "Paramètres › Écran d’accueil."
+      "Paramètres › Écran d'accueil et apparence."
     ],
     "icons": [
       "Des icônes à votre goût",
@@ -323,17 +323,17 @@
     "card-moon": [
       "Phase de la lune",
       "La lune du jour et sa part éclairée, calculées sur la TV elle-même, sans internet.",
-      "Dans les prévisions, sur l'économiseur d'écran et sur l'icône météo la nuit. Paramètres › Écran d’accueil."
+      "Dans les prévisions, sur l'économiseur d'écran et sur l'icône météo la nuit. Paramètres › Écran d'accueil et apparence."
     ],
     "card-countdown": [
       "Compte à rebours",
       "Le nombre de jours jusqu'à la date de votre choix, ou jusqu'au prochain jour férié.",
-      "Dans l'îlot en haut de l'écran. Paramètres › Écran d’accueil."
+      "Dans l'îlot en haut de l'écran. Paramètres › Écran d'accueil et apparence."
     ],
     "card-reminder": [
       "Rappel de la maison",
       "Un rappel qui revient les jours de la semaine choisis : jour du tri, médicament, cours.",
-      "Dans l'îlot en haut de l'écran. Paramètres › Écran d’accueil."
+      "Dans l'îlot en haut de l'écran. Paramètres › Écran d'accueil et apparence."
     ],
     "card-status": [
       "État de votre service",
@@ -343,7 +343,7 @@
     "card-rates": [
       "Cours du jour",
       "Devises, bitcoin et ether à la valeur du jour, depuis des sources officielles ouvertes.",
-      "À côté de la météo, dans la barre du haut. Paramètres › Écran d’accueil."
+      "À côté de la météo, dans la barre du haut. Paramètres › Écran d'accueil et apparence."
     ],
     "card-match": [
       "Prochain match de votre équipe",
@@ -353,7 +353,7 @@
     "plugin-cards": [
       "Cartes d'autres applis",
       "En plus des cartes de Sofaly, les apps partenaires posent la leur sur l'écran d'accueil : la commande en livraison, le bus, l'avis de l'immeuble.",
-      "Elles s'affichent sur l'écran d'accueil ; gérez-les dans Paramètres › Écran d’accueil › Plugins."
+      "Elles s'affichent sur l'écran d'accueil ; gérez-les dans Paramètres › Écran d'accueil et apparence › Plugins."
     ],
     "network-library": [
       "Depuis le réseau",
@@ -378,7 +378,7 @@
     "audio-subtitles": [
       "Audio et sous-titres préférés",
       "VO sous-titrée ou VF, choisi une fois et retenu par titre. Sous-titres d'internet quand le fichier n'en a pas.",
-      "TV et films › Audio préféré."
+      "Paramètres › Regarder › Audio préféré."
     ],
     "easy-viewing": [
       "Mieux voir et entendre",
@@ -388,7 +388,7 @@
     "auto-subtitles": [
       "Sous-titres automatiques",
       "Quand l'audio du film n'est pas dans votre langue, la TV cherche toute seule un sous-titre en ligne.",
-      "Automatique : pas besoin de le choisir. Paramètres › TV et films."
+      "Automatique : pas besoin de le choisir. Paramètres › Regarder."
     ],
     "movie-pages": [
       "Fiches complètes",
@@ -398,7 +398,7 @@
     "lists": [
       "Vos listes Trakt et Simkl",
       "Ce que vous voulez voir et ce que vous avez vu, synchronisé avec votre compte et vos autres appareils.",
-      "Connexion par QR dans TV et films › Services de films et séries."
+      "Connexion par QR dans Paramètres › Regarder › Services de films et séries."
     ],
     "search": [
       "Une recherche pour tout",
@@ -493,7 +493,7 @@
     "idle-off": [
       "S'éteint si personne ne regarde",
       "Après le délai choisi sans toucher la télécommande, la TV demande en gros caractères si vous regardez encore, puis s'éteint.",
-      "Écran et alimentation › Éteindre si inutilisée."
+      "Paramètres › Jour, nuit et alertes › Éteindre si inutilisée."
     ],
     "recipes": [
       "Scènes toutes prêtes",
@@ -503,7 +503,7 @@
     "automations": [
       "Automatisations",
       "À une heure fixe, sur un bouton ou quand quelque chose arrive (film en pause, tout le monde parti, pluie qui arrive) : la TV ouvre une appli, lance une scène ou s'éteint.",
-      "Maison et automatisations › Automatisations."
+      "Paramètres › Maison et téléphone › Automatisations."
     ],
     "home-assistant": [
       "Home Assistant sur la TV",
@@ -518,7 +518,7 @@
     "presence": [
       "S'endort quand tout le monde part",
       "Avec un routeur UniFi, la TV voit que les téléphones de la maison sont partis et se met en veille.",
-      "Écran et alimentation › Plus d’options."
+      "Paramètres › Jour, nuit et alertes › Plus d’options."
     ],
     "voice": [
       "Raccourcis vocaux",
@@ -543,12 +543,12 @@
     "rain-alert": [
       "Alerte pluie",
       "Une alerte par-dessus l'appli quand la pluie va commencer. Il est temps de rentrer le linge.",
-      "Écran d’accueil › Météo."
+      "Paramètres › Jour, nuit et alertes › Météo."
     ],
     "screensaver": [
       "Un économiseur d’écran qui vaut le coup",
       "Quand la TV reste inactive, l'écran d'accueil s'efface et il reste le fond d'écran avec l'île : l'heure, la météo et ce qui compte maintenant. Puis il s'assombrit doucement jusqu'à la mise en veille. N'importe quelle touche le ramène.",
-      "Écran et alimentation › Économiseur d’écran."
+      "Paramètres › Jour, nuit et alertes › Économiseur d’écran."
     ],
     "photos": [
       "Vos photos sur l'économiseur",
@@ -568,12 +568,12 @@
     "night-filter": [
       "Filtre de nuit",
       "Le soir, l'écran devient plus chaud et plus doux pour les yeux.",
-      "Écran et alimentation › Plus d’options."
+      "Paramètres › Jour, nuit et alertes › Plus d’options."
     ],
     "recap": [
       "Bilan de la semaine",
       "Le dimanche soir, une carte avec le temps d'écran par appli, internet utilisé et coupures réseau.",
-      "Écran et alimentation › Plus d’options."
+      "Paramètres › Jour, nuit et alertes › Plus d’options."
     ],
     "profiles": [
       "Un profil pour chacun",
@@ -588,12 +588,12 @@
     "bedtime": [
       "Heure du coucher",
       "Aux heures choisies, seules les applis autorisées s'ouvrent et le volume est plafonné.",
-      "Famille › Plus d'options."
+      "Paramètres › Famille et invités › Plus d’options."
     ],
     "screen-time": [
       "Temps d'écran quotidien",
       "Une limite quotidienne de TV pour qui vous voulez.",
-      "Famille › Plus d'options."
+      "Paramètres › Famille et invités › Plus d’options."
     ],
     "guest": [
       "Mode invité",
@@ -603,7 +603,7 @@
     "guest-wifi": [
       "Wi-Fi invités",
       "Tapez le mot de passe une fois ; les invités scannent un QR sur la TV et sont connectés.",
-      "Famille › Wi-Fi invités."
+      "Paramètres › Famille et invités › Wi-Fi invités."
     ],
     "family-board": [
       "Tableau de la famille",
@@ -623,7 +623,7 @@
     "web-panel": [
       "Panneau sur téléphone et ordinateur",
       "Télécommande, saisie avec accents, écran de la TV en direct, photos de l'économiseur, tableau et sauvegardes, depuis le navigateur de tout appareil de la maison.",
-      "Accès à distance › Se connecter avec le téléphone (QR)."
+      "Paramètres › Maison et téléphone › Se connecter avec le téléphone (QR)."
     ],
     "ask-tv": [
       "Demander à la TV",
@@ -638,7 +638,7 @@
     "network-drive": [
       "La TV comme lecteur réseau",
       "Copiez des fichiers sur la TV par glisser-déposer : sous Windows elle apparaît dans Ce PC comme un téléphone ; sur Mac, Linux et téléphones, via une connexion sécurisée.",
-      "Accès à distance › Afficher la TV comme lecteur réseau."
+      "Paramètres › Maison et téléphone › Afficher la TV comme lecteur réseau."
     ],
     "windows": [
       "Raccourci sous Windows",
@@ -663,12 +663,12 @@
     "backup": [
       "Sauvegarde verrouillée, chaque nuit",
       "TV au repos, une sauvegarde complète verrouillée par votre mot de passe. Les 7 dernières sont gardées et chaque nuit la TV vérifie qu'elle se restaurerait.",
-      "Système › Sauvegarde automatique."
+      "Paramètres › Système et avancé › Sauvegarde automatique."
     ],
     "cloud-backup": [
       "Une copie dans le cloud",
       "Les copies vont aussi sur votre Google Drive, OneDrive, Dropbox, Box, NAS ou clé USB. Verrouillées : même le cloud ne peut pas les lire.",
-      "Système › Sauvegarde automatique."
+      "Paramètres › Système et avancé › Sauvegarde automatique."
     ],
     "maintenance": [
       "Entretien de nuit",
@@ -683,7 +683,7 @@
     "scoreboard": [
       "Comment va cette TV",
       "La TV mesure ses propres chiffres (temps d'ouverture, plantages, réveils à l'heure) et les affiche sur un écran. Rien ne sort de chez vous.",
-      "Avancé › Extras › Outils › Comment va ce téléviseur."
+      "Paramètres › Système et avancé › Extras › Outils › Comment va ce téléviseur."
     ],
     "safe-mode": [
       "Mode sans échec",
@@ -693,12 +693,12 @@
     "whats-new": [
       "Nouveautés",
       "Chaque version explique ce qui a changé et propose une courte liste à vérifier avec la télécommande.",
-      "Système › Nouveautés."
+      "Paramètres › Système et avancé › Nouveautés."
     ],
     "report": [
       "Signaler un problème",
       "Racontez ce qui s'est passé avec la télécommande ou le téléphone ; la TV rassemble le nécessaire, rien de personnel.",
-      "Système › Extras › Outils › Signaler un problème."
+      "Paramètres › Système et avancé › Extras › Outils › Signaler un problème."
     ],
     "languages": [
       "27 langues",
@@ -708,22 +708,22 @@
     "text-size": [
       "Taille du texte",
       "Normal, Grand ou Très grand, sur tous les écrans, testé pour que rien ne soit coupé ni superposé.",
-      "Écran d’accueil › Taille du texte."
+      "Paramètres › Écran d'accueil et apparence › Taille du texte."
     ],
     "simple-mode": [
       "Écran facile",
       "Grandes cartes, moins d'éléments et le nom de l'appli prononcé à voix haute. Pour ceux qui trouvent la télécommande difficile.",
-      "Paramètres › Écran d’accueil › Écran facile."
+      "Paramètres › Écran d'accueil et apparence › Écran facile."
     ],
     "read-aloud": [
       "Lecture à voix haute",
       "La TV dit ce qui a le focus, avec des sons de navigation pour savoir où vous êtes.",
-      "Écran d’accueil › Plus d’options."
+      "Paramètres › Écran d'accueil et apparence › Plus d’options."
     ],
     "contrast": [
       "Contraste élevé",
       "Texte au contraste 7:1 et tous les écrans lisibles par le lecteur d'écran d'Android.",
-      "Paramètres › Écran d’accueil › Lecture › Contraste élevé."
+      "Paramètres › Écran d'accueil et apparence › Lecture › Contraste élevé."
     ],
     "no-ads": [
       "Aucune publicité",
@@ -738,17 +738,17 @@
     "pin": [
       "Un PIN là où ça compte",
       "Ce qui modifie la TV demande un PIN, et ce qui supprime le redemande. Trop d'erreurs ? L'attente augmente à chaque fois.",
-      "Accès à distance › PIN."
+      "Paramètres › Maison et téléphone › PIN."
     ],
     "private-dns": [
       "DNS privé",
       "Choisissez un DNS sécurisé ; s'il ne répond pas, la TV revient seule au précédent.",
-      "Avancé › Réseau."
+      "Paramètres › Système et avancé."
     ],
     "usage": [
       "Internet par appli",
       "Combien chaque appli a consommé et avec qui elle a parlé, gardé sur la TV 7 jours.",
-      "Avancé › Extras › Outils."
+      "Paramètres › Système et avancé › Extras › Outils."
     ],
     "google-inside": [
       "Google continue de marcher",
@@ -758,7 +758,7 @@
     "motion": [
       "Des animations à la taille de votre TV",
       "Une TV puissante anime tout ; une plus modeste n'anime que ce que vous avez choisi et ralentit seule quand les images saccadent.",
-      "Paramètres › Écran et alimentation."
+      "Paramètres › Jour, nuit et alertes."
     ],
     "frame-rate": [
       "Des films sans saccades",
@@ -768,7 +768,7 @@
     "wifi-check": [
       "Test de débit",
       "Mesure la vitesse de votre internet en un geste, en mots simples. Le signal Wi-Fi et le temps de réponse sont dans Diagnostic.",
-      "Paramètres › Système › Avancé › Réseau."
+      "Paramètres › Système et avancé."
     ]
   },
   "plans_page": {

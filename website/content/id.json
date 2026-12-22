@@ -308,12 +308,12 @@
     "now-playing": [
       "Sedang diputar",
       "Pulau di atas dengan sampul dan judul yang sedang diputar. OK menjeda atau melanjutkan, menahan OK membuka aplikasinya.",
-      "Aktifkan di Layar utama › Opsi lain."
+      "Aktifkan di Setelan › Layar utama dan tampilan › Opsi lain."
     ],
     "themes": [
       "Tema dan latar",
       "Gelap, dengan gambar dari yang sedang disorot. Galeri, dengan lukisan dari The Met setiap hari. Langit asli, dengan satelit dan peta. Atau latar Anda sendiri, foto atau video. Latar dari plugin juga bisa, seperti rekaman udara dari Overflight.",
-      "Setelan › Layar utama."
+      "Setelan › Layar utama dan tampilan."
     ],
     "icons": [
       "Ikon yang Anda suka",
@@ -323,17 +323,17 @@
     "card-moon": [
       "Fase bulan",
       "Bulan malam ini dan seberapa terang bagiannya, dihitung di TV sendiri, tanpa internet.",
-      "Di prakiraan, screensaver, dan ikon cuaca saat malam. Setelan › Layar utama."
+      "Di prakiraan, screensaver, dan ikon cuaca saat malam. Setelan › Layar utama dan tampilan."
     ],
     "card-countdown": [
       "Hitung mundur",
       "Berapa hari lagi menuju tanggal yang Anda pilih, atau hari libur berikutnya.",
-      "Di pulau di bagian atas layar. Setelan › Layar utama."
+      "Di pulau di bagian atas layar. Setelan › Layar utama dan tampilan."
     ],
     "card-reminder": [
       "Pengingat rumah",
       "Catatan yang muncul lagi di hari yang Anda pilih: hari sampah daur ulang, obat, les.",
-      "Di pulau di bagian atas layar. Setelan › Layar utama."
+      "Di pulau di bagian atas layar. Setelan › Layar utama dan tampilan."
     ],
     "card-status": [
       "Status layanan Anda",
@@ -343,7 +343,7 @@
     "card-rates": [
       "Kurs hari ini",
       "Mata uang, bitcoin, dan ether dengan nilai hari ini, dari sumber resmi terbuka.",
-      "Di samping cuaca, di bilah atas. Setelan › Layar utama."
+      "Di samping cuaca, di bilah atas. Setelan › Layar utama dan tampilan."
     ],
     "card-match": [
       "Laga berikutnya tim Anda",
@@ -353,7 +353,7 @@
     "plugin-cards": [
       "Kartu dari aplikasi lain",
       "Selain kartu Sofaly, aplikasi mitra menaruh kartu mereka di layar utama: pesanan, bus, pengumuman gedung.",
-      "Muncul di layar utama; kelola di Setelan › Layar utama › Plugin."
+      "Muncul di layar utama; kelola di Setelan › Layar utama dan tampilan › Plugin."
     ],
     "network-library": [
       "Dari jaringan",
@@ -378,7 +378,7 @@
     "audio-subtitles": [
       "Audio dan subtitel favorit",
       "Asli dengan subtitel atau sulih suara, dipilih sekali dan diingat per judul. Subtitel dari internet jika file tidak punya.",
-      "TV dan film › Audio pilihan."
+      "Setelan › Menonton › Audio pilihan."
     ],
     "easy-viewing": [
       "Lihat dan dengar lebih baik",
@@ -388,7 +388,7 @@
     "auto-subtitles": [
       "Subtitel otomatis",
       "Saat audio film tidak dalam bahasa Anda, TV mencari subtitel di internet sendiri.",
-      "Otomatis: tidak perlu dipilih. Setelan › TV dan film."
+      "Otomatis: tidak perlu dipilih. Setelan › Menonton."
     ],
     "movie-pages": [
       "Halaman film lengkap",
@@ -398,7 +398,7 @@
     "lists": [
       "Daftar Trakt dan Simkl Anda",
       "Yang ingin ditonton dan yang sudah ditonton, tersinkron dengan akun dan perangkat lain.",
-      "Masuk dengan QR di TV dan film › Layanan film dan serial."
+      "Masuk dengan QR di Setelan › Menonton › Layanan film dan serial."
     ],
     "search": [
       "Satu pencarian untuk semua",
@@ -493,7 +493,7 @@
     "idle-off": [
       "Mati jika tak ada yang menonton",
       "Setelah waktu yang Anda pilih tanpa tombol ditekan, TV bertanya dengan huruf besar apakah Anda masih menonton, lalu tidur.",
-      "Layar dan daya › Matikan saat tidak dipakai."
+      "Setelan › Siang, malam, dan peringatan › Matikan saat tidak dipakai."
     ],
     "recipes": [
       "Adegan siap pakai",
@@ -503,7 +503,7 @@
     "automations": [
       "Otomatisasi",
       "Pada jam tertentu, saat tombol ditekan, atau saat sesuatu terjadi (film dijeda, semua pergi, akan hujan): TV membuka aplikasi, menjalankan adegan, atau mati.",
-      "Rumah dan otomatisasi › Otomatisasi."
+      "Setelan › Rumah dan ponsel › Otomatisasi."
     ],
     "home-assistant": [
       "Home Assistant di TV",
@@ -518,7 +518,7 @@
     "presence": [
       "Tidur saat semua pergi",
       "Dengan router UniFi, TV tahu ponsel penghuni rumah sudah pergi dan langsung tidur.",
-      "Layar dan daya › Opsi lain."
+      "Setelan › Siang, malam, dan peringatan › Opsi lain."
     ],
     "voice": [
       "Pintasan suara",
@@ -543,12 +543,12 @@
     "rain-alert": [
       "Peringatan hujan",
       "Pemberitahuan di atas aplikasi Anda saat hujan akan turun. Saatnya angkat jemuran.",
-      "Layar utama › Cuaca."
+      "Setelan › Siang, malam, dan peringatan › Cuaca."
     ],
     "screensaver": [
       "Screensaver yang layak dibiarkan menyala",
       "Saat TV dibiarkan diam, layar utama menghilang dan tinggal wallpaper dengan pulau: jam, cuaca, dan yang penting sekarang. Lalu meredup perlahan sampai TV tidur. Tombol apa pun mengembalikannya.",
-      "Layar dan daya › Screensaver."
+      "Setelan › Siang, malam, dan peringatan › Screensaver."
     ],
     "photos": [
       "Foto Anda di screensaver",
@@ -568,12 +568,12 @@
     "night-filter": [
       "Filter malam",
       "Pada malam hari layar jadi lebih hangat dan lebih nyaman di mata.",
-      "Layar dan daya › Opsi lain."
+      "Setelan › Siang, malam, dan peringatan › Opsi lain."
     ],
     "recap": [
       "Ringkasan mingguan",
       "Minggu malam, kartu berisi waktu layar per aplikasi, internet yang dipakai, dan putusnya jaringan.",
-      "Layar dan daya › Opsi lain."
+      "Setelan › Siang, malam, dan peringatan › Opsi lain."
     ],
     "profiles": [
       "Profil untuk setiap orang",
@@ -588,12 +588,12 @@
     "bedtime": [
       "Jam tidur",
       "Pada jam yang Anda pilih, hanya aplikasi yang diizinkan yang terbuka dan volume punya batas.",
-      "Keluarga › Opsi lain."
+      "Setelan › Keluarga dan tamu › Opsi lain."
     ],
     "screen-time": [
       "Waktu layar harian",
       "Batas TV harian untuk siapa pun yang Anda pilih.",
-      "Keluarga › Opsi lain."
+      "Setelan › Keluarga dan tamu › Opsi lain."
     ],
     "guest": [
       "Mode tamu",
@@ -603,7 +603,7 @@
     "guest-wifi": [
       "Wi-Fi tamu",
       "Ketik kata sandi sekali; tamu memindai QR di TV dan langsung tersambung.",
-      "Keluarga › Wi-Fi tamu."
+      "Setelan › Keluarga dan tamu › Wi-Fi tamu."
     ],
     "family-board": [
       "Papan keluarga",
@@ -623,7 +623,7 @@
     "web-panel": [
       "Panel di ponsel dan komputer",
       "Remote, mengetik, layar TV secara langsung, foto screensaver, papan, dan cadangan, dari browser perangkat mana pun di rumah.",
-      "Akses jarak jauh › Masuk dari ponsel (QR)."
+      "Setelan › Rumah dan ponsel › Masuk dari ponsel (QR)."
     ],
     "ask-tv": [
       "Minta ke TV",
@@ -638,7 +638,7 @@
     "network-drive": [
       "TV sebagai drive jaringan",
       "Salin file ke TV dengan menyeretnya: di Windows muncul di This PC seperti ponsel; di Mac, Linux, dan ponsel lewat koneksi yang aman.",
-      "Akses jarak jauh › Tampilkan TV sebagai drive jaringan."
+      "Setelan › Rumah dan ponsel › Tampilkan TV sebagai drive jaringan."
     ],
     "windows": [
       "Pintasan di Windows",
@@ -663,12 +663,12 @@
     "backup": [
       "Cadangan terkunci setiap malam",
       "Saat TV tidak dipakai, cadangan lengkap dikunci dengan kata sandi Anda. 7 terakhir disimpan, dan setiap malam TV memeriksa bahwa cadangan bisa dipulihkan.",
-      "Sistem › Cadangan otomatis."
+      "Setelan › Sistem dan lanjutan › Cadangan otomatis."
     ],
     "cloud-backup": [
       "Salinan di cloud",
       "Salinan juga dikirim ke Google Drive, OneDrive, Dropbox, Box, NAS, atau flashdisk. Terkunci: bahkan cloud tidak bisa membacanya.",
-      "Sistem › Cadangan otomatis."
+      "Setelan › Sistem dan lanjutan › Cadangan otomatis."
     ],
     "maintenance": [
       "Perawatan malam",
@@ -683,7 +683,7 @@
     "scoreboard": [
       "Kondisi TV ini",
       "TV mengukur angkanya sendiri (waktu membuka, crash, alarm tepat waktu) dan menampilkannya di satu layar. Tidak ada yang keluar dari rumah.",
-      "Lanjutan › Ekstra › Alat › Bagaimana kabar TV ini."
+      "Setelan › Sistem dan lanjutan › Ekstra › Alat › Bagaimana kabar TV ini."
     ],
     "safe-mode": [
       "Mode aman",
@@ -693,12 +693,12 @@
     "whats-new": [
       "Apa yang berubah",
       "Setiap versi menjelaskan apa yang berubah dan memberi daftar singkat untuk dicoba dengan remote.",
-      "Sistem › Yang baru."
+      "Setelan › Sistem dan lanjutan › Yang baru."
     ],
     "report": [
       "Laporkan masalah",
       "Ceritakan apa yang terjadi dengan remote atau dari ponsel; TV mengumpulkan yang perlu, tidak ada yang pribadi.",
-      "Sistem › Ekstra › Alat › Laporkan masalah."
+      "Setelan › Sistem dan lanjutan › Ekstra › Alat › Laporkan masalah."
     ],
     "languages": [
       "27 bahasa",
@@ -708,22 +708,22 @@
     "text-size": [
       "Ukuran teks",
       "Normal, Besar, atau Lebih besar, di setiap layar, diuji agar teks tidak pernah terpotong atau bertumpuk.",
-      "Layar utama › Ukuran teks."
+      "Setelan › Layar utama dan tampilan › Ukuran teks."
     ],
     "simple-mode": [
       "Layar mudah",
       "Kartu besar, lebih sedikit hal di layar, dan nama aplikasi diucapkan. Untuk yang merasa remote itu sulit.",
-      "Setelan › Layar utama › Layar mudah."
+      "Setelan › Layar utama dan tampilan › Layar mudah."
     ],
     "read-aloud": [
       "Bacakan",
       "TV menyebutkan apa yang disorot, dengan suara navigasi agar Anda tahu posisi Anda.",
-      "Layar utama › Opsi lain."
+      "Setelan › Layar utama dan tampilan › Opsi lain."
     ],
     "contrast": [
       "Kontras tinggi",
       "Teks dengan kontras 7:1 dan setiap layar bisa dibaca pembaca layar Android.",
-      "Setelan › Layar utama › Membaca › Kontras tinggi."
+      "Setelan › Layar utama dan tampilan › Membaca › Kontras tinggi."
     ],
     "no-ads": [
       "Tanpa iklan sama sekali",
@@ -738,17 +738,17 @@
     "pin": [
       "PIN di tempat yang penting",
       "Semua yang mengubah TV meminta PIN, dan tindakan yang menghapus sesuatu meminta lagi. Terlalu banyak salah? Waktu tunggu bertambah setiap kali.",
-      "Akses jarak jauh › PIN."
+      "Setelan › Rumah dan ponsel › PIN."
     ],
     "private-dns": [
       "DNS pribadi",
       "Pilih DNS aman; jika tidak menjawab, TV kembali sendiri ke yang sebelumnya.",
-      "Lanjutan › Jaringan."
+      "Setelan › Sistem dan lanjutan."
     ],
     "usage": [
       "Internet per aplikasi",
       "Berapa banyak internet yang dipakai setiap aplikasi dan dengan siapa ia berbicara, disimpan di TV selama 7 hari.",
-      "Lanjutan › Ekstra › Alat."
+      "Setelan › Sistem dan lanjutan › Ekstra › Alat."
     ],
     "google-inside": [
       "Google tetap jalan",
@@ -758,7 +758,7 @@
     "motion": [
       "Animasi sesuai TV-mu",
       "TV yang kuat menganimasikan semuanya; yang lebih sederhana hanya yang kamu pilih, dan mengurangi sendiri saat frame turun.",
-      "Setelan › Layar dan daya."
+      "Setelan › Siang, malam, dan peringatan."
     ],
     "frame-rate": [
       "Film tanpa patah-patah",
@@ -768,7 +768,7 @@
     "wifi-check": [
       "Tes kecepatan",
       "Mengukur kecepatan internet Anda dengan satu ketukan, dengan kata-kata sederhana. Sinyal Wi-Fi dan waktu respons ada di Diagnostik.",
-      "Setelan › Sistem › Lanjutan › Jaringan."
+      "Setelan › Sistem dan lanjutan."
     ]
   },
   "plans_page": {

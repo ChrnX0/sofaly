@@ -56,10 +56,10 @@
  "Para casa de aluguel: o hóspede usa a TV, e o que é seu fica guardado e volta no fim da estadia.": "สำหรับบ้านให้เช่า: แขกใช้ทีวีได้ ส่วนของของคุณจะถูกเก็บไว้และกลับมาเมื่อสิ้นสุดการเข้าพัก",
  "Cuidar de longe": "ดูแลจากที่ไกล",
  "Quem mora sozinho pede ajuda segurando uma tecla, e o celular de quem cuida recebe o aviso. Só liga com o sim de quem mora, dado na própria TV.": "คนที่อยู่คนเดียวขอความช่วยเหลือได้ด้วยการกดปุ่มค้าง และโทรศัพท์ของผู้ดูแลจะได้รับการแจ้งเตือน เปิดได้ก็ต่อเมื่อคนที่อยู่ตอบตกลงบนทีวีเอง",
- "Família › Cuidar de longe.": "ครอบครัว › ดูแลจากที่ไกล",
+ "Configurações › Família e visitas › Cuidar de longe.": "การตั้งค่า › ครอบครัวและแขก › ดูแลจากที่ไกล",
  "Fale com a TV pelo Claude": "คุยกับทีวีผ่าน Claude",
  "Converse com a sua TV pelo Claude: ela responde o que está passando, abre apps e ajusta coisas. Um QR na tela, sem chave e sem senha.": "แชทกับทีวีผ่าน Claude: บอกได้ว่ากำลังฉายอะไร เปิดแอป และปรับการตั้งค่า QR บนหน้าจอ ไม่ต้องใช้คีย์และรหัสผ่าน",
- "Acesso remoto › Claude pela internet.": "การเข้าถึงระยะไกล › Claude ผ่านอินเทอร์เน็ต",
+ "Configurações › Casa e celular › Claude pela internet.": "การตั้งค่า › บ้านและโทรศัพท์ › Claude ผ่านอินเทอร์เน็ต",
  "Teclado do celular": "คีย์บอร์ดโทรศัพท์",
  "Um campo de texto abriu na TV? O teclado aparece no seu celular.": "มีช่องข้อความเปิดบนทีวีใช่ไหม คีย์บอร์ดจะขึ้นบนโทรศัพท์ของคุณ",
  "Liga sozinho com o painel.": "เปิดเองพร้อมแผงควบคุม",
@@ -112,6 +112,6 @@
  "Transmitir para outra TV": "ส่งไปทีวีเครื่องอื่น",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "ช่องสดหรือวิทยุที่กำลังเล่นจะย้ายไปทีวีอีกเครื่องในบ้าน จากมือถือหรือแผงควบคุม จากแผงควบคุมส่งรูปและวิดีโอได้ด้วย",
  "No controle do app do celular ou no painel.": "ที่รีโมตในแอปมือถือ หรือในแผงควบคุม",
- "TV e filmes › Segundo idioma.": "ทีวีและภาพยนตร์ › ภาษาที่สอง",
- "Sistema › Avançado › Limpeza de apps de fábrica.": "ระบบ › ขั้นสูง › ล้างแอปที่ติดตั้งมาล่วงหน้า"
+ "Configurações › Assistir › Segundo idioma.": "การตั้งค่า › การดู › ภาษาที่สอง",
+ "Configurações › Sistema e avançado › Limpeza de apps de fábrica.": "การตั้งค่า › ระบบและขั้นสูง › ล้างแอปที่ติดตั้งมาล่วงหน้า"
 }

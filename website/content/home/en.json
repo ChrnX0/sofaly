@@ -56,10 +56,10 @@
  "Para casa de aluguel: o hóspede usa a TV, e o que é seu fica guardado e volta no fim da estadia.": "For rentals: guests use the TV, and your things stay put away and come back at the end of the stay.",
  "Cuidar de longe": "Care from afar",
  "Quem mora sozinho pede ajuda segurando uma tecla, e o celular de quem cuida recebe o aviso. Só liga com o sim de quem mora, dado na própria TV.": "Someone who lives alone asks for help by holding a key, and the caregiver's phone gets the alert. Only turns on with a yes from the resident, given on the TV itself.",
- "Família › Cuidar de longe.": "Family › Care from afar.",
+ "Configurações › Família e visitas › Cuidar de longe.": "Settings › Family and visitors › Care from afar.",
  "Fale com a TV pelo Claude": "Talk to your TV through Claude",
  "Converse com a sua TV pelo Claude: ela responde o que está passando, abre apps e ajusta coisas. Um QR na tela, sem chave e sem senha.": "Chat with your TV through Claude: it tells you what is on, opens apps and adjusts things. A QR code on the screen, no key and no password.",
- "Acesso remoto › Claude pela internet.": "Remote access › Claude over the internet.",
+ "Configurações › Casa e celular › Claude pela internet.": "Settings › Home and phone › Claude over the internet.",
  "Teclado do celular": "Phone keyboard",
  "Um campo de texto abriu na TV? O teclado aparece no seu celular.": "A text field opened on the TV? The keyboard shows up on your phone.",
  "Liga sozinho com o painel.": "Turns on by itself with the panel.",
@@ -112,6 +112,6 @@
  "Transmitir para outra TV": "Cast to another TV",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "The live channel or the station playing goes to another TV at home, from your phone or the panel. From the panel, photos and videos go too.",
  "No controle do app do celular ou no painel.": "On the remote in the phone app, or in the panel.",
- "TV e filmes › Segundo idioma.": "TV and movies › Second language.",
- "Sistema › Avançado › Limpeza de apps de fábrica.": "System › Advanced › Preinstalled app cleanup."
+ "Configurações › Assistir › Segundo idioma.": "Settings › Watching › Second language.",
+ "Configurações › Sistema e avançado › Limpeza de apps de fábrica.": "Settings › System and advanced › Preinstalled app cleanup."
 }
