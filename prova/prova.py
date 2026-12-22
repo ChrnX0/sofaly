@@ -94,6 +94,8 @@ ESTADO = {
 }
 def apertar(nome):
     aba, botao, _ = BOTOES[nome]
+    velho = achar(rid='android:id/button2')
+    if velho is not None: print('DIAG aviso ainda na tela antes de', nome); tocar(velho); time.sleep(1)
     js("location.reload()"); time.sleep(4)
     esperar(lambda: js("typeof mudarAba==='function' && !document.getElementById('telaPainel').hidden") or None, 30)
     js(f"mudarAba('{aba}')"); time.sleep(1.5)
@@ -177,9 +179,20 @@ for nome, outro, perm, aviso in (('Câmera na TV', 'Ler QR (TV nova)', CAM, 'A c
         sh('shell', 'pm', 'revoke', PKG, p)
         sh('shell', 'pm', 'clear-permission-flags', PKG, p, 'user-set', 'user-fixed')
     sh('shell', 'am', 'force-stop', PKG); time.sleep(1)
+    def estado_da_permissao(rotulo):
+        print('DIAG', rotulo, [l.strip() for l in sh('shell', 'dumpsys', 'package', PKG).splitlines() if perm + ': granted' in l],
+              sh('shell', 'cmd', 'appops', 'get', PKG, perm.rsplit('.', 1)[1]).strip())
+    estado_da_permissao('depois de limpar')
     abrir_painel()
+    ok(not any(x.startswith(aviso) for x in textos()), f'{nome}: painel recém-aberto sem aviso na tela')
+    estado_da_permissao('painel aberto')
+    sh('logcat', '-c')
     # negada a 1ª vez
     apertar(nome); q = pergunta_do_android(); ok(q is not None, f'{nome} (1ª vez): pergunta')
+    if q is None:
+        estado_da_permissao('sem pergunta')
+        for l in sh('logcat', '-d').splitlines():
+            if re.search(r'(?i)permission|GrantPerm|sofaly', l): print('DIAG', l[:260])
     if q is not None: tocar(q)
     time.sleep(3); t = ' | '.join(textos())
     ok('bloquead' not in t and 'Não consegui abrir' in estado(nome), f'{nome} NEGADA 1x: a página diz que não abriu, sem aviso de bloqueio (estado: {estado(nome)!r})')
