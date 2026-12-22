@@ -11,26 +11,21 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [30]
+        api: [30, 34]
     timeout-minutes: 100
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: temurin
-          java-version: '21'
       - name: KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6
-      - name: APK da main com registro da sonda
+      - name: APK do celular do release v512319
         run: |
-          python3 prova/patch_sonda.py
-          bash gradlew :celular:assembleDebug -q
+          curl -sSfLO https://github.com/ChrnX0/sofaly/releases/download/v512319/sofaly-phone.apk
+          echo "8fbf5e5c13e5fd67511e36713b40c95eb50321fd2b0364a25d3d9682c28da2b9  sofaly-phone.apk" | sha256sum -c -
       - run: pip install websocket-client
       - uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -39,7 +34,7 @@ jobs:
           arch: x86_64
           profile: pixel_6
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim -noaudio -camera-back emulated -camera-front emulated
-          script: SO_HISTORICO=1 python3 prova/prova.py
+          script: python3 prova/prova.py
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:

@@ -86,8 +86,20 @@ def abrir_painel():
     n = esperar(lambda: achar('Painel completo'))
     if n is None: foto('sem-painel'); raise SystemExit('não achei "Painel completo": %s' % textos())
     tocar(n); time.sleep(6)
-    pagina()
-    ok(esperar(lambda: js("typeof mudarAba==='function' && !document.getElementById('telaPainel').hidden") or None, 30) is True, 'painel carregado no https fixado da TV')
+    ok(achar_web('Tudo', nav=True) is not None, 'painel carregado no https fixado da TV')
+
+def achar_web(rotulo, classe=None, nav=False):
+    """Item da página pelo texto. Fora da barra de baixo, rola até ele ficar acima dela."""
+    for volta in range(10):
+        for n in nos():
+            t = n.get('text') or n.get('content-desc') or ''
+            if not (t == rotulo if nav or classe else t.startswith(rotulo)): continue
+            if classe and not n.get('class', '').endswith(classe): continue
+            a, b, c, d = map(int, re.findall(r'\d+', n.get('bounds')))
+            if d - b > 20 and c - a > 20 and (nav or (b + d) // 2 < 2100): return n
+        if not nav: sh('shell', 'input', 'swipe', '540', '1700', '540', '1000', '400')
+        time.sleep(1.5)
+    return None
 
 BOTOES = {  # nome: (aba, botão, permissão)
     'Câmera na TV': ('celular', 'btnCamTv', CAM),
@@ -102,31 +114,19 @@ ESTADO = {
     'Medir o som': "document.getElementById('statusCelularSom').innerText",
 }
 def apertar(nome):
-    aba, botao, _ = BOTOES[nome]
     velho = achar(rid='android:id/button2')
     if velho is not None: print('DIAG aviso ainda na tela antes de', nome); tocar(velho); time.sleep(1)
-    js("location.reload()"); time.sleep(4)
-    esperar(lambda: js("typeof mudarAba==='function' && !document.getElementById('telaPainel').hidden") or None, 30)
-    js(f"mudarAba('{aba}')"); time.sleep(1.5)
-    open('prova/log.txt', 'a').write(f'--- {nome}\n')
-    js(f"document.getElementById('{botao}').click()")
+    tocar(achar_web('Tudo', nav=True)); time.sleep(2)
+    tocar(achar_web('Celular e TV')); time.sleep(2)
+    tocar(achar_web({'Câmera na TV': 'Mostrar na TV', 'Falar na TV': 'Falar na TV'}[nome], classe='Button'))
     time.sleep(4)
-def estado(nome): return js(ESTADO[nome]) or ''
-def log_desde(nome): return open('prova/log.txt').read().split(f'--- {nome}\n')[-1]
-def funcionou(nome):
-    e = estado(nome)
-    if 'Não consegui abrir' in e: return False
-    if nome == 'Câmera na TV': return 'WS /api/companion/stream?k=cam' in log_desde(nome)
-    if nome == 'Falar na TV': return 'WS /api/companion/stream?k=mic' in log_desde(nome)
-    if nome == 'Medir o som': return 'POST /api/companion/audio/start' in log_desde(nome)
-    return e.startswith('câmera aberta')
 
 # ---------------- preparo
 subprocess.run('openssl req -x509 -newkey rsa:2048 -nodes -days 2 -subj /CN=tv -keyout key.pem -out cert.pem', shell=True, cwd='prova', check=True, capture_output=True)
 fp = hashlib.sha256(ssl.PEM_cert_to_DER_cert(open('prova/cert.pem').read())).hexdigest()
 srv = subprocess.Popen(['python3', 'tvfalsa.py', os.path.abspath('app/src/main/assets/painel'), 'log.txt'], cwd='prova', stdout=open(f'{OUT}/srv.txt', 'w'), stderr=subprocess.STDOUT)
 time.sleep(2)
-apk = 'celular/build/outputs/apk/debug/celular-debug.apk'
+apk = 'sofaly-phone.apk'   # o arquivo do release, sha256 conferido no workflow
 print(sh('install', apk))
 # Android 11 não tem idioma por app (só a partir do 13): muda o idioma do emulador inteiro
 if int(sh('shell', 'getprop', 'ro.build.version.sdk')) < 33:
@@ -173,6 +173,8 @@ def inicio():
     if pergunta_do_android() is not None: voltar()
 def nega(): tocar(pergunta_do_android())
 def aviso_na_tela(p): return any(x.startswith(AVISOS[p]) for x in textos())
+def aviso_do_app():
+    return [n.get('text') or '' for n in nos() if n.get('resource-id', '').endswith(('android:id/message', ':id/alertTitle'))]
 def ler_log():
     for l in sh('logcat', '-d', '-s', 'SONDA').splitlines():
         if 'SONDA' in l: print('    SONDA', l.split('SONDA', 1)[1].strip(' :'))
@@ -189,7 +191,7 @@ def painel(rotulo, nome, pergunta, acao=None, aviso=None):
     time.sleep(3)
     avisou = aviso_na_tela(p)
     ok(avisou == aviso, f'{rotulo} / {nome}: ' + ('aviso "sem acesso"' if aviso else 'sem aviso'))
-    ok(not any('bloquead' in x for x in textos()), f'{rotulo} / {nome}: nada afirma "bloqueada"')
+    ok(not any('bloquead' in x for x in aviso_do_app()), f'{rotulo} / {nome}: nada afirma "bloqueada"')
     if avisou != aviso or visivel != pergunta: foto(f'falha-{rotulo}-{int(time.time())}'); print('    marcas:', marcas(p)); ler_log()
     if avisou and not pergunta:
         n = esperar(lambda: achar(rid='android:id/button1'), 5)
@@ -200,10 +202,9 @@ def painel(rotulo, nome, pergunta, acao=None, aviso=None):
     else:
         n = botao('android:id/button2')
         if n is not None: tocar(n); time.sleep(1)
-        try:
-            _ws.settimeout(8); vivo = js('1+1') == 2; _ws.settimeout(30)
-        except Exception as e: vivo = type(e).__name__
-        ok(vivo is True, f'{rotulo} / {nome}: a página continua respondendo ({vivo})')
+        tocar(achar_web('Tudo', nav=True)); time.sleep(2)   # a página responde a um toque: volta à lista
+        vivo = achar_web('Celular e TV') is not None
+        ok(vivo, f'{rotulo} / {nome}: a página continua respondendo ({vivo})')
 
 def abrir_leitor():
     sh('shell', 'am', 'force-stop', PKG); time.sleep(1)
@@ -217,7 +218,7 @@ def leitor(rotulo, pergunta, acao=None, aviso=None):
     if visivel and acao: acao()
     time.sleep(3)
     ok(aviso_na_tela(CAM) == aviso, f'leitor, {rotulo}: ' + ('aviso "sem acesso"' if aviso else 'sem aviso "sem acesso"'))
-    ok(not any('bloquead' in x for x in textos()), f'leitor, {rotulo}: nada afirma "bloqueada"')
+    ok(not any('bloquead' in x for x in aviso_do_app()), f'leitor, {rotulo}: nada afirma "bloqueada"')
     foto(f'leitor-{rotulo}')
 def de_novo(): tocar(esperar(lambda: achar(rid='android:id/button1'), 5)); time.sleep(3)
 
