@@ -82,7 +82,9 @@ class ConfigBuscaResultadosTest {
         val lista = (campo.parent as ViewGroup).let { it.getChildAt(it.indexOfChild(campo) + 1) as ViewGroup }
         return (0 until lista.childCount).map { lista.getChildAt(it) }
             .filter { it.isShown && it.isFocusable }
-            .mapNotNull { linha -> todas(linha).filterIsInstance<TextView>().getOrNull(1)?.text?.toString() }
+            .mapNotNull { linha ->
+                // Entre o título e a explicação há o valor do Guiado, vazio e escondido aqui.
+                todas(linha).filterIsInstance<TextView>().drop(1).firstOrNull { it.visibility == View.VISIBLE && it.text.isNotEmpty() }?.text?.toString() }
     }
 
     @Test fun todosOsResultadosNoVidro() = mostraTodosOsResultados()
