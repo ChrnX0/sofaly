@@ -284,7 +284,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
                     // camada é desenhada uma vez. A/B: `home_pecas --es desligar nomes_camada`.
                     // A camada tem o tamanho da view: a sombra, que sai das letras, precisa caber dentro ([sobra], devolvida nas
                     // margens abaixo), senão a borda dela seria cortada reta.
-                    setPadding(sobra, sobra, sobra, sobra)
+                    setPaddingRelative(sobra, sobra, sobra, sobra)
                     if ("nomes_camada" !in HomeDrawDebug.desligadas) setLayerType(View.LAYER_TYPE_HARDWARE, null)
                 }
                 // Centro do nome = centro do ícone i (o passo do trilho é TRILHO_ICONE + TRILHO_VAO); a altura é a da fonte.
