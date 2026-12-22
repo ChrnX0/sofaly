@@ -141,8 +141,8 @@ def botao(*fins):
 NAO = (':id/permission_deny_button', ':id/permission_deny_and_dont_ask_again_button')
 def caso(rotulo, acao=None, espera=4):
     print('CASO', rotulo, '| antes:', flags(), flush=True)
+    sh('shell', 'am', 'force-stop', PKG); time.sleep(1); abrir_painel()   # tela nova a cada caso
     sh('logcat', '-c')
-    pagina()
     apertar('Câmera na TV')
     visivel = botao(*NAO) is not None
     time.sleep(2)
@@ -154,6 +154,15 @@ def caso(rotulo, acao=None, espera=4):
         if 'SONDA' in l: print('  SONDA', l.split('SONDA', 1)[1][1:].strip(' :'))
     n = botao('android:id/button2')
     if n is not None: tocar(n); time.sleep(1)
+    # a página continua respondendo depois da pergunta?
+    try:
+        _ws.settimeout(8); vivo = js('1+1') == 2
+    except Exception as e: vivo = type(e).__name__
+    print('CASO', rotulo, '| página responde:', vivo, '| topo:', topo().strip()[-90:])
+    if vivo is not True:
+        foto('morta-' + str(int(time.time())))
+        for l in sh('logcat', '-d').splitlines():
+            if re.search(r'ANR in|not responding|FATAL|Renderer|chromium.*(crash|hang)', l): print('  DIAG', l[:220])
 def nega(): tocar(botao(*NAO))
 def voltar(): sh('shell', 'input', 'keyevent', 'KEYCODE_BACK')
 def fora(): sh('shell', 'input', 'tap', '540', '150')
