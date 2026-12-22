@@ -487,6 +487,7 @@ class ParearPeloQrTest {
 
     @Test fun cameraBloqueadaLevaAosAjustesDoApp() {
         val a = lista().get()
+        a.onWindowFocusChanged(true)   // o Android nega sem perguntar: o foco não sai da tela
         negarCamera(a)
         shadowOf(app.packageManager).setShouldShowRequestPermissionRationale(Manifest.permission.CAMERA, false)
         responder(a, arrayOf(Manifest.permission.CAMERA), intArrayOf(PackageManager.PERMISSION_DENIED))
@@ -528,6 +529,7 @@ class ParearPeloQrTest {
         assertEquals("O app precisa da câmera só para ler o código na tela da TV.", shadowOf(d).message.toString())
         assertEquals("Tentar de novo", d.getButton(AlertDialog.BUTTON_POSITIVE).text.toString())
         d.dismiss()
+        a.onWindowFocusChanged(true)   // daqui em diante o Android nega sem perguntar: o foco não sai
         negarCamera(a)
         shadowOf(app.packageManager).setShouldShowRequestPermissionRationale(Manifest.permission.CAMERA, false)
         responder(a, arrayOf(Manifest.permission.CAMERA), intArrayOf(PackageManager.PERMISSION_DENIED))

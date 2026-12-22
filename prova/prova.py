@@ -55,11 +55,17 @@ def topo():
 _ws = None; _id = 0
 def pagina():
     global _ws
-    pid = sh('shell', 'pidof', PKG).strip()
-    sh('forward', 'tcp:9222', f'localabstract:webview_devtools_remote_{pid}')
-    alvos = json.load(urllib.request.urlopen('http://127.0.0.1:9222/json', timeout=10))
-    alvo = next(a for a in alvos if a.get('type') == 'page')
-    _ws = websocket.create_connection(alvo['webSocketDebuggerUrl'], timeout=30, suppress_origin=True)
+    for i in range(30):
+        try:
+            pid = sh('shell', 'pidof', PKG).split()[0]
+            sh('forward', 'tcp:9222', f'localabstract:webview_devtools_remote_{pid}')
+            alvos = json.load(urllib.request.urlopen('http://127.0.0.1:9222/json', timeout=10))
+            alvo = next(a for a in alvos if a.get('type') == 'page')
+            _ws = websocket.create_connection(alvo['webSocketDebuggerUrl'], timeout=30, suppress_origin=True)
+            return
+        except Exception as e:
+            erro = e; time.sleep(1)
+    foto('sem-devtools-%d' % int(time.time())); raise SystemExit('DevTools não respondeu em 30 tentativas: %r' % erro)
 def js(expr):
     global _id
     _id += 1; meu = _id
@@ -117,7 +123,7 @@ subprocess.run('openssl req -x509 -newkey rsa:2048 -nodes -days 2 -subj /CN=tv -
 fp = hashlib.sha256(ssl.PEM_cert_to_DER_cert(open('prova/cert.pem').read())).hexdigest()
 srv = subprocess.Popen(['python3', 'tvfalsa.py', os.path.abspath('app/src/main/assets/painel'), 'log.txt'], cwd='prova', stdout=open(f'{OUT}/srv.txt', 'w'), stderr=subprocess.STDOUT)
 time.sleep(2)
-apk = 'sofaly-phone.apk'   # o do release, sem tocar em nada
+apk = 'celular/build/outputs/apk/debug/celular-debug.apk'
 print(sh('install', apk))
 sh('shell', 'cmd', 'locale', 'set-app-locales', PKG, '--locales', 'pt-BR')
 link = f"http://10.0.2.2:8080/#qr={'a1'*24}&fp={fp}"
@@ -129,100 +135,112 @@ ok(not concedida(CAM) and not concedida(MIC), 'depois de parear: nenhuma permiss
 
 print([l.strip() for l in sh('shell', 'dumpsys', 'package', PKG).splitlines() if 'versionCode' in l or 'versionName' in l])
 
-# ---------------- 0: câmera bloqueada no leitor de QR do próprio app (antes de qualquer marca do painel)
-AVISO = 'A câmera está bloqueada para este app.'
-sh('shell', 'am', 'force-stop', PKG); time.sleep(1)
-sh('shell', 'am', 'start', '-W', '-n', f'{PKG}/br.paulo.onetv.celular.TvsActivity'); time.sleep(3)
-tocar(esperar(lambda: achar('Ler o QR da TV'))); time.sleep(3)
-q = pergunta_do_android(); ok(q is not None, 'leitor de QR (1ª vez): o Android pergunta'); tocar(q); time.sleep(3)
-tocar(esperar(lambda: achar(rid='android:id/button1'))); time.sleep(3)   # "tentar de novo"
-q = pergunta_do_android(); ok(q is not None, 'leitor de QR (2ª vez): o Android pergunta'); tocar(q); time.sleep(3)
-ok(any(x.startswith(AVISO) for x in textos()), 'leitor de QR: aviso de câmera bloqueada'); foto('00-leitor-bloqueado')
-tocar(achar(rid='android:id/button2')); time.sleep(1)
-abrir_painel(); apertar('Câmera na TV')
-ok(pergunta_do_android() is None and any(x.startswith(AVISO) for x in textos()), 'painel depois do bloqueio no leitor: o app avisa')
-foto('00-painel-apos-leitor')
-n = esperar(lambda: achar(rid='android:id/button1'), 5)
-ok(n is not None and n.get('text', '').lower() == 'abrir ajustes', 'painel depois do leitor: botão "Abrir ajustes"')
-tocar(n); time.sleep(4)
-ok('com.android.settings' in topo(), 'painel depois do leitor: caiu nos ajustes do Android')
-foto('00-ajustes-apos-leitor')
-sh('shell', 'input', 'keyevent', 'KEYCODE_BACK')
-for p in (CAM, MIC):
-    sh('shell', 'pm', 'revoke', PKG, p)
-    sh('shell', 'pm', 'clear-permission-flags', PKG, p, 'user-set', 'user-fixed')
-sh('shell', 'am', 'force-stop', PKG); time.sleep(1)
-
-# ---------------- 1: concedida pela própria pergunta
-abrir_painel()
-ok(pergunta_do_android() is None, 'abrir o app e o painel não pergunta nada de câmera ou microfone')
-foto('02-painel')
-for nome in BOTOES:
-    perm = BOTOES[nome][2]; antes = concedida(perm)
-    apertar(nome)
-    q = pergunta_do_android()
-    if not antes:
-        ok(q is not None, f'{nome}: o toque faz o Android perguntar')
-        foto(f'03-pergunta-{BOTOES[nome][1]}')
-        permitir = achar(rid=':id/permission_allow_foreground_only_button')
-        if permitir is not None: tocar(permitir)
-        time.sleep(5)
-    else:
-        ok(q is None, f'{nome}: já permitido, não pergunta de novo')
-    ok(concedida(perm) and funcionou(nome), f'{nome} CONCEDIDA: funciona (estado: {estado(nome)!r})')
-    foto(f'04-concedida-{BOTOES[nome][1]}')
-
-# ---------------- 2 e 3: negada, negada de vez, ajustes, liberada nos ajustes
-for nome, outro, perm, aviso in (('Câmera na TV', 'Ler QR (TV nova)', CAM, 'A câmera está bloqueada para este app.'),
-                                 ('Falar na TV', 'Medir o som', MIC, 'O microfone está bloqueado para este app.')):
+# ---------------- 5 rodadas: nunca "bloqueada" para quem o Android ainda pergunta; sempre para quem ele não pergunta
+AVISOS = {CAM: 'A câmera está bloqueada para este app.', MIC: 'O microfone está bloqueado para este app.'}
+def botao(*fins):
+    return next((n for n in nos() if n.get('resource-id', '').endswith(fins)), None)
+def marcas(p):
+    return next((l.strip() for l in sh('shell', 'dumpsys', 'package', PKG).splitlines() if p + ': granted' in l), '-')
+def reset():
+    # o mesmo reset por adb da rodada que falhou, um marcador por comando (os dois juntos não limpam no Android 11)
     for p in (CAM, MIC):
         sh('shell', 'pm', 'revoke', PKG, p)
-        sh('shell', 'pm', 'clear-permission-flags', PKG, p, 'user-set', 'user-fixed')
+        for f in ('user-set', 'user-fixed'): sh('shell', 'pm', 'clear-permission-flags', PKG, p, f)
     sh('shell', 'am', 'force-stop', PKG); time.sleep(1)
-    def estado_da_permissao(rotulo):
-        print('DIAG', rotulo, [l.strip() for l in sh('shell', 'dumpsys', 'package', PKG).splitlines() if perm + ': granted' in l],
-              sh('shell', 'cmd', 'appops', 'get', PKG, perm.rsplit('.', 1)[1]).strip())
-    estado_da_permissao('depois de limpar')
-    abrir_painel()
-    ok(not any(x.startswith(aviso) for x in textos()), f'{nome}: painel recém-aberto sem aviso na tela')
-    estado_da_permissao('painel aberto')
-    sh('logcat', '-c')
-    # negada a 1ª vez
-    apertar(nome); q = pergunta_do_android(); ok(q is not None, f'{nome} (1ª vez): pergunta')
-    if q is None:
-        estado_da_permissao('sem pergunta')
-        for l in sh('logcat', '-d').splitlines():
-            if re.search(r'(?i)permission|GrantPerm|sofaly', l): print('DIAG', l[:260])
-    if q is not None: tocar(q)
-    time.sleep(3); t = ' | '.join(textos())
-    ok('bloquead' not in t and 'Não consegui abrir' in estado(nome), f'{nome} NEGADA 1x: a página diz que não abriu, sem aviso de bloqueio (estado: {estado(nome)!r})')
-    foto(f'05-negada-{BOTOES[nome][1]}')
-    # negada a 2ª vez = bloqueada de vez
-    apertar(nome); q = pergunta_do_android(); ok(q is not None, f'{nome} (2ª vez): pergunta')
-    if q is not None: tocar(q)
+def voltar(): sh('shell', 'input', 'keyevent', 'KEYCODE_BACK')
+def fora():
+    sh('shell', 'input', 'tap', '540', '150'); time.sleep(2)
+    if pergunta_do_android() is not None: voltar()   # o diálogo não fecha com toque fora neste Android
+def inicio():
+    sh('shell', 'input', 'keyevent', 'KEYCODE_HOME'); time.sleep(3)
+    sh('shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LAUNCHER', '1'); time.sleep(3)
+    if pergunta_do_android() is not None: voltar()
+def nega(): tocar(pergunta_do_android())
+def aviso_na_tela(p): return any(x.startswith(AVISOS[p]) for x in textos())
+def ler_log():
+    for l in sh('logcat', '-d', '-s', 'SONDA').splitlines():
+        if 'SONDA' in l: print('    SONDA', l.split('SONDA', 1)[1].strip(' :'))
+
+def painel(rotulo, nome, pergunta, acao=None):
+    """Tela nova, um toque no botão. pergunta=True: o Android tem de perguntar e o app não pode avisar bloqueio."""
+    p = BOTOES[nome][2]; print('  CASO', rotulo, nome, '| antes:', marcas(p), flush=True)
+    sh('shell', 'am', 'force-stop', PKG); time.sleep(1); abrir_painel()
+    sh('logcat', '-c'); apertar(nome)
+    visivel = pergunta_do_android() is not None
+    ok(visivel == pergunta, f'{rotulo} / {nome}: o Android ' + ('pergunta' if pergunta else 'não pergunta'))
+    if visivel and acao: acao()
     time.sleep(3)
-    ok(any(x.startswith(aviso) for x in textos()), f'{nome} NEGADA 2x: aviso do app "{aviso}"')
-    foto(f'06-bloqueada-{BOTOES[nome][1]}')
-    n = achar(rid='android:id/button2')
-    if n is not None: tocar(n); time.sleep(1)
-    # toques seguintes, inclusive pelo outro botão da mesma permissão
-    apertar(outro)
-    ok(pergunta_do_android() is None and any(x.startswith(aviso) for x in textos()), f'{outro} BLOQUEADA: o Android não pergunta, o app avisa')
-    foto(f'07-bloqueada-{BOTOES[outro][1]}')
-    n = esperar(lambda: achar(rid='android:id/button1'), 5)
-    ok(n is not None and n.get('text', '').lower() == 'abrir ajustes', f'botão "Abrir ajustes" (texto: {n.get("text") if n is not None else None})')
-    if n is not None: tocar(n)
-    time.sleep(4)
-    ok('com.android.settings' in topo(), 'caiu nos ajustes do Android: ' + topo().strip())
-    foto(f'08-ajustes-{BOTOES[nome][1]}')
-    # liberada nos ajustes e de volta ao app
-    sh('shell', 'pm', 'grant', PKG, perm)
-    sh('shell', 'input', 'keyevent', 'KEYCODE_BACK'); time.sleep(3)
-    pagina(); apertar(nome)
-    ok(pergunta_do_android() is None and funcionou(nome), f'{nome} depois de liberar nos ajustes: funciona (estado: {estado(nome)!r})')
-    foto(f'09-liberada-{BOTOES[nome][1]}')
+    avisou = aviso_na_tela(p)
+    ok(avisou == (not pergunta), f'{rotulo} / {nome}: ' + ('sem aviso de bloqueio' if pergunta else 'aviso de bloqueio'))
+    if avisou != (not pergunta): foto(f'falha-{rotulo}-{int(time.time())}'); ler_log()
+    if avisou and not pergunta:
+        n = esperar(lambda: achar(rid='android:id/button1'), 5)
+        ok(n is not None and n.get('text', '').lower() == 'abrir ajustes', f'{rotulo} / {nome}: botão "Abrir ajustes"')
+        if n is not None:
+            tocar(n); time.sleep(3)
+            ok('com.android.settings' in topo(), f'{rotulo} / {nome}: caiu nos ajustes do Android'); voltar(); time.sleep(2)
+    else:
+        n = botao('android:id/button2')
+        if n is not None: tocar(n); time.sleep(1)
+        try:
+            _ws.settimeout(8); vivo = js('1+1') == 2; _ws.settimeout(30)
+        except Exception as e: vivo = type(e).__name__
+        ok(vivo is True, f'{rotulo} / {nome}: a página continua respondendo ({vivo})')
+
+def abrir_leitor():
+    sh('shell', 'am', 'force-stop', PKG); time.sleep(1)
+    sh('shell', 'am', 'start', '-W', '-n', f'{PKG}/br.paulo.onetv.celular.TvsActivity'); time.sleep(3)
+    tocar(esperar(lambda: achar('Ler o QR da TV'))); time.sleep(3)
+def leitor(rotulo, pergunta, acao=None):
+    print('  CASO', rotulo, 'leitor de QR | antes:', marcas(CAM), flush=True)
+    visivel = pergunta_do_android() is not None
+    ok(visivel == pergunta, f'leitor, {rotulo}: o Android ' + ('pergunta' if pergunta else 'não pergunta'))
+    if visivel and acao: acao()
+    time.sleep(3)
+    ok(aviso_na_tela(CAM) == (not pergunta), f'leitor, {rotulo}: ' + ('sem aviso de bloqueio' if pergunta else 'aviso de bloqueio'))
+    foto(f'leitor-{rotulo}')
+def de_novo(): tocar(esperar(lambda: achar(rid='android:id/button1'), 5)); time.sleep(3)
+
+def so_desta_vez():
+    reset(); abrir_painel(); apertar('Câmera na TV')
+    n = botao(':id/permission_allow_one_time_button'); ok(n is not None, 'existe "só desta vez"'); tocar(n); time.sleep(4)
+    ok(concedida(CAM), '"só desta vez": concedida')
+    sh('shell', 'input', 'keyevent', 'KEYCODE_HOME'); time.sleep(2)
+    sh('shell', 'am', 'force-stop', PKG); time.sleep(75)
+    ok(not concedida(CAM), '"só desta vez": expirou sozinha (' + marcas(CAM) + ')')
+
+for r in range(1, 6):
+    antes = len(falhas); print(f'======== RODADA {r}', flush=True)
+    for nome in ('Câmera na TV', 'Falar na TV'):
+        reset()
+        painel('fechada com voltar', nome, True, voltar)
+        painel('fechada tocando fora', nome, True, fora)
+        painel('tela inicial no meio', nome, True, inicio)
+        painel('1a negativa', nome, True, nega)
+        painel('fechada depois de 1 negativa', nome, True, voltar)
+        painel('2a negativa', nome, True, nega)
+        painel('bloqueada de vez', nome, False)
+        painel('bloqueada de vez, de novo', nome, False)
+        reset()
+        painel('depois do reset por adb', nome, True, voltar)
+    so_desta_vez()
+    painel('so desta vez expirada', 'Câmera na TV', True, voltar)
+    # retirada pelo Android (falta de uso): concedida e depois revogada, com a marca de uma escolha antiga
+    reset(); sh('shell', 'pm', 'grant', PKG, CAM); sh('shell', 'pm', 'set-permission-flags', PKG, CAM, 'user-set'); sh('shell', 'pm', 'revoke', PKG, CAM)
+    painel('retirada por falta de uso', 'Câmera na TV', True, voltar)
+    reset(); abrir_leitor()
+    leitor('fechada com voltar', True, voltar); de_novo()
+    leitor('1a negativa', True, nega); de_novo()
+    leitor('2a negativa', True, nega); de_novo()
+    leitor('bloqueada de vez', False)
+    abrir_leitor(); leitor('bloqueada, tela nova', False)
+    painel('bloqueada no leitor', 'Câmera na TV', False)
+    reset(); abrir_leitor()
+    leitor('depois do reset por adb', True, voltar)
+    print(f'======== RODADA {r}: {len(falhas) - antes} falha(s)', flush=True)
 
 open(f'{OUT}/pedidos-da-tv.txt', 'w').write(open('prova/log.txt').read())
 srv.kill()
 print('\n%d falha(s)' % len(falhas))
+for f in falhas: print(' -', f)
 raise SystemExit(1 if falhas else 0)

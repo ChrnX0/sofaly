@@ -29,7 +29,7 @@ class CameraNegadaTest {
         val checa = ler.indexOf("checkSelfPermission(Manifest.permission.CAMERA)")
         val abre = ler.indexOf("abrirLeitor()")
         assertTrue("lerQr tem de conferir a câmera", checa >= 0)
-        assertTrue("lerQr tem de pedir a câmera", ler.contains("requestPermissions("))
+        assertTrue("lerQr tem de pedir a câmera", ler.contains("permissionAsk.ask("))
         assertTrue("lerQr só abre o leitor depois de conferir", abre > checa)
         // O leitor (QrScannerActivity) só é aberto por abrirLeitor, que só é chamado com a câmera liberada.
         assertEquals(1, Regex("QrScannerActivity::class").findAll(fonte).count())
