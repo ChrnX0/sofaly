@@ -13,10 +13,10 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.ConscryptMode
 
-/** #714 (21/12/2026): o SLOW_HOME anota se a TV do outro lado do HDMI estava ligada. */
+/** #714 (21/12/2026): o SLOW_HOME anota se havia sinal na ponta do HDMI. */
 @RunWith(RobolectricTestRunner::class)
 @ConscryptMode(ConscryptMode.Mode.OFF)
-class SlowHomeTvOnTest {
+class SlowHomeHdmiTest {
     private val app: Context get() = RuntimeEnvironment.getApplication()
 
     @Suppress("DEPRECATION")
@@ -24,14 +24,14 @@ class SlowHomeTvOnTest {
         Intent(AudioManager.ACTION_HDMI_AUDIO_PLUG).putExtra(AudioManager.EXTRA_AUDIO_PLUG_STATE, estado))
 
     @Test fun leOUltimoAvisoDoHdmi() {
-        assertNull("sem aviso não inventa resposta", ObserverTv.tvOn(app))
+        assertNull("sem aviso não inventa resposta", ObserverTv.hdmiOn(app))
         aviso(1)
-        assertEquals(true, ObserverTv.tvOn(app))
+        assertEquals(true, ObserverTv.hdmiOn(app))
         aviso(0)
-        assertEquals(false, ObserverTv.tvOn(app))
+        assertEquals(false, ObserverTv.hdmiOn(app))
     }
 
     @Test fun vaiNoContextoDoSlowHome() {
-        assertTrue(".put(\"tv_on\", tvOn(ctx)" in CodeSource.file("ObserverTv.kt").readText())
+        assertTrue(".put(\"hdmi_on\", hdmiOn(ctx)" in CodeSource.file("ObserverTv.kt").readText())
     }
 }
