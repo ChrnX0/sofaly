@@ -243,6 +243,7 @@
     <string name="cl_vd_usuario">Android がユーザー %1$s の削除を許可しませんでした</string>
     <string name="cl_vd_mudou">確認のあとでテレビのユーザーが変わりました(現在: %1$s)。何も削除していません。最初からやり直してください。</string>
     <string name="cl_vd_google">Android が Google の一時停止を許可しませんでした</string>
+    <string name="cl_vd_conta">10秒たってもGoogleアカウントが有効なままです。何も変更していません。もう一度お試しください。</string>
     <string name="cl_vd_recusou">Android が拒否しました: %1$s</string>
     <string name="cl_vd_sem_resposta">応答なし</string>
     <string name="cl_vd_pronto">完了: Sofalyがデバイスオーナーになりました</string>

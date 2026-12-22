@@ -243,6 +243,7 @@
     <string name="cl_vd_usuario">Android ने उपयोगकर्ता %1$s को हटाने नहीं दिया</string>
     <string name="cl_vd_mudou">पुष्टि के बाद टीवी के उपयोगकर्ता बदल गए (अब: %1$s)। कुछ भी नहीं हटाया गया; फिर से शुरू करें।</string>
     <string name="cl_vd_google">Android ने Google को थोड़ी देर रोकने नहीं दिया</string>
+    <string name="cl_vd_conta">10 सेकंड बाद भी Google खाता सक्रिय है। कुछ नहीं बदला गया; फिर कोशिश करें।</string>
     <string name="cl_vd_recusou">Android ने मना किया: %1$s</string>
     <string name="cl_vd_sem_resposta">कोई जवाब नहीं</string>
     <string name="cl_vd_pronto">हो गया: Sofaly अब डिवाइस ओनर है</string>

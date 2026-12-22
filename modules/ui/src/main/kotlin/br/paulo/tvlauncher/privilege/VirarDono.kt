@@ -6,6 +6,7 @@ import br.paulo.tvlauncher.PlayPolicy
 import br.paulo.tvlauncher.TvOwner
 import br.paulo.tvlauncher.TvShell
 import android.content.Context
+import android.os.SystemClock
 import android.util.Log
 import br.paulo.tvlauncher.CaixaTv
 import br.paulo.tvlauncher.Fundo
@@ -44,6 +45,25 @@ object VirarDono {
     fun usuariosExtras(saida: String): List<Int> =
         Regex("UserInfo\\{(\\d+):").findAll(saida).map { it.groupValues[1].toInt() }.filter { it != 0 }.distinct().toList()
 
+    /**
+     * O Google já saiu da lista de autenticadores do `dumpsys account`? É a mesma lista (AccountManagerService,
+     * mAuthenticatorCache) que o Android consulta para recusar o dono por "já há contas". As contas em si continuam no
+     * dump. Sem resposta, ou sem a lista carregada, não vale como sumido. Puro: VirarDonoTest.
+     */
+    fun googleAuthenticatorGone(dump: String?): Boolean = dump != null &&
+        Regex("RegisteredServicesCache: \\d+ services").containsMatchIn(dump) &&
+        "AuthenticatorDescription {type=com.google}" !in dump
+
+    /** Espera o AccountManager esquecer o autenticador (na Sala: até 0,41 s, 22/12/2026), no máximo [limitMs]. */
+    private fun waitAuthenticatorGone(ctx: Context, limitMs: Long = 10_000): Boolean {
+        val end = SystemClock.elapsedRealtime() + limitMs
+        while (true) {
+            if (googleAuthenticatorGone(TvShell.run(ctx, "dumpsys account", 5_000))) return true
+            if (SystemClock.elapsedRealtime() >= end) return false
+            Thread.sleep(200)
+        }
+    }
+
     /** O `dpm set-device-owner` deu certo? Ele responde "Success: Device owner set to package ...". */
     fun deuCerto(saida: String?): Boolean = saida?.contains("Success") == true
 
@@ -81,7 +101,7 @@ object VirarDono {
 
     /**
      * Tentativa em andamento NESTE processo. A marca gravada não distingue "morreu no meio" de "está rodando agora":
-     * sem isto a autocura (que roda em paralelo) reativava o Google durante os 3 s de espera e o set-device-owner falhava.
+     * sem isto a autocura (que roda em paralelo) reativava o Google durante a espera e o set-device-owner falhava.
      */
     @Volatile private var andando = false
 
@@ -119,7 +139,7 @@ object VirarDono {
             if (desativei) {
                 prefs(app).edit().putBoolean(MARCA, true).commit()   // commit: grava já, antes de mexer no Google
                 if (!Congelar.definir(app, GOOGLE, true)) return Resultado(false, app.getString(R.string.cl_vd_google))
-                Thread.sleep(3_000)   // o AccountManager leva um momento para esquecer o autenticador
+                if (!waitAuthenticatorGone(app)) return Resultado(false, app.getString(R.string.cl_vd_conta))
             }
             val admin = "${app.packageName}/${AppIdentity.ADMIN_CLASS}"
             saida = TvShell.run(app, "dpm set-device-owner --user 0 $admin", 30_000)
