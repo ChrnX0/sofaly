@@ -154,7 +154,7 @@ svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor;
 
 /* Textos de apoio */
 .aviso { color: var(--texto-fraco); margin: 8px 0; }
-.aviso-curto { color: var(--texto-fraco); margin: 4px 0 0; font-size: 15px; }
+.aviso-curto { color: var(--texto-fraco); margin: 4px 0 0; font-size: 15px; overflow-wrap: anywhere; }
 .erro { color: var(--perigo); margin: 8px 0; }
 .aviso-ok { color: var(--ok); margin: 8px 0; }
 .rotulo { margin: 0; font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--texto-fraco); }
