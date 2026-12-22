@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.safeSummary
 import android.app.ActivityManager
 import android.content.Context
 import android.os.Build
@@ -39,7 +40,7 @@ object PlayerExits {
         val am = ctx.getSystemService(ActivityManager::class.java) ?: return
         val lidas = try {
             am.getHistoricalProcessExitReasons(ctx.packageName, 0, PlayerExitRules.MAX_LIDAS)
-        } catch (e: Exception) { Log.w(TAG, "sem saídas: $e"); return }
+        } catch (e: Exception) { Log.w(TAG, "sem saídas: ${e.safeSummary()}"); return }
         val saidas = lidas.map {
             PlayerExitRules.Saida(it.timestamp, it.processName.orEmpty(), it.reason, it.importance, it.status,
                 it.description, it.pss, it.rss)
@@ -55,7 +56,7 @@ object PlayerExits {
                 // Saída de antes da atualização não é desta versão: não conta como queda dela (CompatibilidadeTv, Relatar).
                 val v = if (s.quando >= atualizadoEm) versao else "anterior (?)"
                 runCatching { RegistroErros.gravarTexto(ctx, s.quando, PlayerExitRules.texto(s, v, aparelho)) }
-                    .onFailure { Log.w(TAG, "não gravei: $it") }
+                    .onFailure { Log.w(TAG, "não gravei: ${it.safeSummary()}") }
                 Log.w(TAG, "${s.processo} saiu: ${PlayerExitRules.nomeDoMotivo(s.motivo)} ${s.descricao ?: ""}")
             }
         }

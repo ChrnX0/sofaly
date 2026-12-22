@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.ErroMotivo
 
 import br.paulo.tvlauncher.ClockAge
@@ -237,7 +238,7 @@ object PainelWeb {
                 // 0.0.0.0 (só IPv4): a checagem da conexão (redeLocal) decide quem pode falar.
                 s.bind(InetSocketAddress(InetAddress.getByAddress(byteArrayOf(0, 0, 0, 0)), Config.PAINEL_PORTA), 16)
             } catch (e: IOException) {
-                Log.w(TAG, "não consegui abrir a porta ${Config.PAINEL_PORTA}: $e")
+                Log.w(TAG, "não consegui abrir a porta ${Config.PAINEL_PORTA}: ${e.safeSummary()}")
                 try { s.close() } catch (_: IOException) {}   // limpeza: se já estava fechado/solto, não muda nada
                 synchronized(this) { if (geracao == minha) iniciando = false }
                 return@Thread
@@ -278,7 +279,7 @@ object PainelWeb {
             val c = try { s.accept() } catch (e: IOException) {
                 if (s.isClosed) break   // parar() fechou a porta: fim
                 // Erro passageiro (ex.: faltou descritor de arquivo): não deixa o painel morrer em silêncio.
-                Log.w(TAG, "accept falhou: $e")
+                Log.w(TAG, "accept falhou: ${e.safeSummary()}")
                 try { Thread.sleep(200) } catch (_: InterruptedException) { break }
                 continue
             }
@@ -431,7 +432,7 @@ object PainelWeb {
                         throw e   // a conexão caiu no meio (ex.: envio cancelado): nada a responder
                     } catch (e: Exception) {
                         // Erro nosso no meio de uma rota: responde 500 em vez de fechar a conexão calado.
-                        Log.w(TAG, "erro em ${req.metodo} ${ChecagensPainel.caminhoParaLog(req.caminho)}: $e")
+                        Log.w(TAG, "erro em ${req.metodo} ${ChecagensPainel.caminhoParaLog(req.caminho)}: ${e.safeSummary()}")
                         br.paulo.tvlauncher.observer.ErrosTratados.anotar("painel ${req.metodo} ${ChecagensPainel.caminhoParaLog(req.caminho)}", e)
                         erro(500, "erro na TV: ${ErroMotivo.fraseEmPt(e)}")
                     }
@@ -483,7 +484,7 @@ object PainelWeb {
         } catch (e: IOException) {
             // conexão caiu ou demorou demais: nada a responder
         } catch (e: Exception) {
-            Log.w(TAG, "erro atendendo $ip: $e")
+            Log.w(TAG, "erro atendendo $ip: ${e.safeSummary()}")
         } finally {
             fechar(c)
         }

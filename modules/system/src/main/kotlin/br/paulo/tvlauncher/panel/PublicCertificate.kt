@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import android.util.Log
@@ -100,7 +101,7 @@ object PublicCertificate {
         } catch (e: Exception) {
             p.edit().putInt("falhas", falhas + 1).apply()
             ultimoErro = e.message ?: e.toString()
-            Log.w(TAG, "não consegui o certificado público (${falhas + 1}ª falha seguida): $e")
+            Log.w(TAG, "não consegui o certificado público (${falhas + 1}ª falha seguida): ${e.safeSummary()}")
             "falhou: $ultimoErro"
         }
     }

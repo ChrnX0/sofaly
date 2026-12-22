@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.privilege
 
+import br.paulo.tvlauncher.safeSummary
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.input.ComandoAscii
@@ -126,7 +127,7 @@ object ServidorShizuku {
             fun campo(nome: String) = AdbStream::class.java.getDeclaredField(nome).apply { isAccessible = true }
             CamposFluxo(campo("mPendingClose"), campo("mReadQueue"), campo("mReadBuffer"))
         } catch (e: Throwable) {
-            Log.w(TAG, "reflexao do AdbStream indisponivel: ${e.javaClass.simpleName}: ${e.message}")
+            Log.w(TAG, "reflexao do AdbStream indisponivel: ${e.safeSummary()}")
             null
         }
     }
@@ -198,7 +199,7 @@ object ServidorShizuku {
             Log.i(TAG, "comando '${resumo(cmd)}' em ${android.os.SystemClock.elapsedRealtime() - inicio} ms (sem o autoConnect)")
             resultado(lido, estourou.get(), limiteMs)
         } catch (e: Throwable) {
-            anotar(ctx, "falhou '${resumo(cmd)}': ${e.javaClass.simpleName}: ${e.message}")
+            anotar(ctx, "falhou '${resumo(cmd)}': ${e.safeSummary()}")
             // Com duas pistas (10/11/2026) a conexão é compartilhada: derrubar por causa de um comando que falhou mataria
             // o comando que a outra pista estiver rodando. Então só derruba (limpeza) se a conexão já caiu de fato; uma
             // conexão travada é tratada pelo vigia acima (openStream sem resposta). A próxima chamada reconecta.

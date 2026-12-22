@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.settings
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.TvAccessibility
 import br.paulo.tvlauncher.AppIdentity
 import br.paulo.tvlauncher.BrowserActivity
@@ -355,7 +356,7 @@ object ComandosExtras {
             val agora = android.os.SystemClock.uptimeMillis()
             val acao = if (ev.desce) android.view.KeyEvent.ACTION_DOWN else android.view.KeyEvent.ACTION_UP
             try { funil(servico, android.view.KeyEvent(inicio, agora, acao, codigo, ev.repeticao)) }
-            catch (e: Exception) { android.util.Log.w("TvLauncher.Tecla", "tecla falsa falhou: $e") }
+            catch (e: Exception) { android.util.Log.w("TvLauncher.Tecla", "tecla falsa falhou: ${e.safeSummary()}") }
         }, inicio + ev.emMs)
         return "${android.view.KeyEvent.keyCodeToString(codigo)} por $ms ms"
     }

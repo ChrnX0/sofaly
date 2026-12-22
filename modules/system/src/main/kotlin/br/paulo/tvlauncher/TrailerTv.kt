@@ -100,7 +100,7 @@ object VigiaTrailer {
     private fun trazerOrigem(ctx: Context, origem: String?) {
         val i = if (origem != null) Intent().setClassName(ctx, origem) else TvScreens.intent(ctx, TvScreens.MAIN)
         runCatching { ctx.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)) }
-            .onFailure { Log.w(TAG, "não trouxe a ficha: $it") }
+            .onFailure { Log.w(TAG, "não trouxe a ficha: ${it.safeSummary()}") }
     }
 
     /** Olha a sessão de mídia do YouTube a cada 2 s: o trailer acabou -> volta. Sem acesso às notificações, só o VOLTAR. */

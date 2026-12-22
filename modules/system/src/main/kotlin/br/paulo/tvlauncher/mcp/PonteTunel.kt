@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.mcp
 
+import br.paulo.tvlauncher.safeSummary
 import android.util.Base64
 import android.util.Log
 import br.paulo.tvlauncher.network.Dns
@@ -46,7 +47,7 @@ object PonteTunel {
             Thread({ aceitar(s) }, "Ponte-aceitar").apply { isDaemon = true }.start()
             Log.i(TAG, "ponte em 127.0.0.1:$porta")
             url()
-        } catch (e: IOException) { Log.w(TAG, "ponte não abriu: $e"); null }
+        } catch (e: IOException) { Log.w(TAG, "ponte não abriu: ${e.safeSummary()}"); null }
     }
 
     private fun url() = "http://t:$senha@127.0.0.1:$porta"

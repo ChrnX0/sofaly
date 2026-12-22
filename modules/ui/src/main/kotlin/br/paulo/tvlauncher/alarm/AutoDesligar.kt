@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.alarm
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.TvShell
 import br.paulo.tvlauncher.TvAccessibility
 import br.paulo.tvlauncher.TvIdle
@@ -114,7 +115,7 @@ object AutoDesligar {
                         ultimaMidia = SystemClock.elapsedRealtime()
                     }
                 }, principal)
-            } catch (e: Exception) { Log.w(TAG, "aviso de reprodução: $e") }
+            } catch (e: Exception) { Log.w(TAG, "aviso de reprodução: ${e.safeSummary()}") }
             principal.post { app = a; reagendar() }
         }
     }
@@ -244,7 +245,7 @@ object AutoDesligar {
         try {
             servico.getSystemService(WindowManager::class.java).addView(caixa, p)
             janela = caixa
-        } catch (e: Exception) { Log.w(TAG, "aviso não abriu: $e"); return }
+        } catch (e: Exception) { Log.w(TAG, "aviso não abriu: ${e.safeSummary()}"); return }
         Log.i(TAG, "aviso: desliga em $AVISO_S s")
         contar()
     }
@@ -324,7 +325,7 @@ object AutoDesligar {
             am.dispatchMediaKeyEvent(KeyEvent(t, t, KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_MEDIA_PAUSE, 0))
             am.dispatchMediaKeyEvent(KeyEvent(t, t, KeyEvent.ACTION_UP, KeyEvent.KEYCODE_MEDIA_PAUSE, 0))
             Log.i(TAG, "pausei a mídia antes de desligar")
-        } catch (e: Exception) { Log.w(TAG, "pausar: $e") }
+        } catch (e: Exception) { Log.w(TAG, "pausar: ${e.safeSummary()}") }
     }
 
     /** Usado só pelo comando de teste por adb: mostra o aviso agora, como se o prazo tivesse vencido. */

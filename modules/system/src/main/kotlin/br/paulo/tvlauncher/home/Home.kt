@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.ClockAge
 import android.accessibilityservice.AccessibilityService
 import android.app.usage.UsageEvents
@@ -129,7 +130,7 @@ object Home {
                 segura = { segurarHome(app).also { StartupTrace.marcar("home_cedo_segura") } },
                 dono = { br.paulo.tvlauncher.TvOwner.isOwner(app) })) {
             // A cortina do boot (LauncherApp.attachBaseContext) já pode estar na tela: a HOME não vai ser a nossa, ela sai.
-            try { desistiu() } catch (e: Exception) { Log.w(TAG, "cortina do boot: $e") }
+            try { desistiu() } catch (e: Exception) { Log.w(TAG, "cortina do boot: ${e.safeSummary()}") }
             return false
         }
         StartupTrace.marcar("home_cedo_dono")
@@ -271,7 +272,7 @@ object Home {
         val solta = br.paulo.tvlauncher.TvOwner.releaseHome(ctx)
         Log.i(TAG, "HOME devolvida ao Google (dono soltou a fixa: $solta)")
         // Mostra já a tela do Google: sem isto a pessoa continua vendo a nossa até apertar HOME.
-        try { ctx.startActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: Exception) { Log.w(TAG, "não abriu a HOME do Google: $e") }
+        try { ctx.startActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: Exception) { Log.w(TAG, "não abriu a HOME do Google: ${e.safeSummary()}") }
         return if (solta) "devolvida (dono solto)" else "devolvida (sem dono: só os vigias pararam)"
     }
 
@@ -289,14 +290,14 @@ object Home {
     fun irParaHome(ctx: Context) {
         if (devolvida(ctx)) {   // a tela inicial é a do Google agora: o "ir para a HOME" de dentro do app a abre, não a nossa
             try { ctx.startActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
-            catch (e: Exception) { Log.w(TAG, "não abriu a HOME do sistema: $e") }
+            catch (e: Exception) { Log.w(TAG, "não abriu a HOME do sistema: ${e.safeSummary()}") }
             return
         }
         try {
             ctx.startActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
                 .setClassName(ctx, TvScreens.className(TvScreens.MAIN))
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED))
-        } catch (e: Exception) { Log.w(TAG, "não abriu a nossa HOME: $e") }
+        } catch (e: Exception) { Log.w(TAG, "não abriu a nossa HOME: ${e.safeSummary()}") }
     }
 
     /**
@@ -315,7 +316,7 @@ object Home {
         try {
             ctx.startActivity(Intent("android.app.action.TOGGLE_NOTIFICATION_HANDLER_PANEL").setPackage(LAUNCHERX)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        } catch (e: Exception) { Log.w(TAG, "não abriu o painel do Google: $e") }
+        } catch (e: Exception) { Log.w(TAG, "não abriu o painel do Google: ${e.safeSummary()}") }
     }
 
     /**

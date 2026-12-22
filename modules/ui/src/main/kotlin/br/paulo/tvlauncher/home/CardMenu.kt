@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.safeSummary
 import android.content.Context
 import android.content.pm.LauncherApps
 import android.content.pm.ShortcutInfo
@@ -63,7 +64,7 @@ object CardMenu {
         val q = LauncherApps.ShortcutQuery().setPackage(pkg).setQueryFlags(
             LauncherApps.ShortcutQuery.FLAG_MATCH_MANIFEST or LauncherApps.ShortcutQuery.FLAG_MATCH_DYNAMIC or LauncherApps.ShortcutQuery.FLAG_MATCH_PINNED)
         la.getShortcuts(q, Process.myUserHandle()).orEmpty().filter { it.isEnabled }.sortedBy { it.rank }
-    }.onFailure { Log.w("TvLauncher.Apps", "atalhos de $pkg: ${it.message}") }.getOrDefault(emptyList())
+    }.onFailure { Log.w("TvLauncher.Apps", "atalhos de $pkg: ${it.safeSummary()}") }.getOrDefault(emptyList())
 
     fun openShortcut(ctx: Context, s: ShortcutInfo): Boolean = runCatching {
         ctx.getSystemService(LauncherApps::class.java).startShortcut(s, null, null); true

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.TvOwner
 import android.content.Context
 import android.media.AudioManager
@@ -94,7 +95,7 @@ object HistoricoRede {
             depoisDaAmostra(app, a)
             if (a.internet) INTERVALO_MS else INTERVALO_FALHA_MS
         } catch (e: Throwable) {
-            Log.w(TAG, "amostra falhou: $e"); INTERVALO_MS
+            Log.w(TAG, "amostra falhou: ${e.safeSummary()}"); INTERVALO_MS
         }
         proxima = exec?.schedule({ amostrar(app) }, proximo, TimeUnit.MILLISECONDS)
     }
@@ -163,7 +164,7 @@ object HistoricoRede {
                     else if (antes != v) evento(app, if (v) "$tipo: internet confirmada pelo Android" else "$tipo: o Android perdeu a internet")
                 }
             })
-        } catch (e: Exception) { Log.w(TAG, "sem aviso de rede: $e") }
+        } catch (e: Exception) { Log.w(TAG, "sem aviso de rede: ${e.safeSummary()}") }
     }
 
     /** Medição fora do ciclo (depois de um "rede caiu"); não mexe no agendamento normal. */
@@ -174,7 +175,7 @@ object HistoricoRede {
             // senão uma queda de 40 s ficava registrada como de 5 min e o ReparoWifi reagia tarde.
             if (!a.internet && proxima?.cancel(false) == true)
                 proxima = exec?.schedule({ amostrar(app) }, INTERVALO_FALHA_MS, TimeUnit.MILLISECONDS)
-        } catch (e: Throwable) { Log.w(TAG, "amostra avulsa: $e") }
+        } catch (e: Throwable) { Log.w(TAG, "amostra avulsa: ${e.safeSummary()}") }
     }
 
     /**
@@ -184,15 +185,15 @@ object HistoricoRede {
     private fun depoisDaAmostra(app: Context, a: ResumoRede.Amostra) {
         val antes = anteriorComInternet
         anteriorComInternet = a.internet
-        if (antes == false && a.internet) runCatching { avisarVolta(app) }.onFailure { Log.w(TAG, "aviso de volta: $it") }
-        runCatching { cuidarDoWifi(app, a) }.onFailure { Log.w(TAG, "reparo do Wi-Fi: $it") }
+        if (antes == false && a.internet) runCatching { avisarVolta(app) }.onFailure { Log.w(TAG, "aviso de volta: ${it.safeSummary()}") }
+        runCatching { cuidarDoWifi(app, a) }.onFailure { Log.w(TAG, "reparo do Wi-Fi: ${it.safeSummary()}") }
         runCatching { ObserverStore.onNetworkSample(app, a.internet, a.latMs, a.dbm) }   // a batida do Observador é esta amostra
-            .onFailure { Log.w(TAG, "observador: $it") }
+            .onFailure { Log.w(TAG, "observador: ${it.safeSummary()}") }
         val hoje = LocalDate.now()
         if (hoje != ultimoDiaDiario) {
             ultimoDiaDiario = hoje
-            runCatching { consolidarDias(app) }.onFailure { Log.w(TAG, "dias: $it") }
-            runCatching { DiskTrend.record(app) }.onFailure { Log.w(TAG, "disco: $it") }
+            runCatching { consolidarDias(app) }.onFailure { Log.w(TAG, "dias: ${it.safeSummary()}") }
+            runCatching { DiskTrend.record(app) }.onFailure { Log.w(TAG, "disco: ${it.safeSummary()}") }
         }
     }
 
@@ -309,7 +310,7 @@ object HistoricoRede {
             val f = arquivo(app)
             f.appendText(linha + "\n")
             if (f.length() > LIMITE_BYTES) aparar(app)
-        } catch (e: Exception) { Log.w(TAG, "não gravei: $e") }
+        } catch (e: Exception) { Log.w(TAG, "não gravei: ${e.safeSummary()}") }
     }
 
     /** Reescreve o arquivo só com os últimos 7 dias. */
@@ -322,7 +323,7 @@ object HistoricoRede {
             val tmp = File(app.filesDir, "$ARQUIVO.tmp")
             tmp.writeText(manter.joinToString("") { it + "\n" })
             tmp.renameTo(f)
-        } catch (e: Exception) { Log.w(TAG, "não aparei: $e") }
+        } catch (e: Exception) { Log.w(TAG, "não aparei: ${e.safeSummary()}") }
     }
 
     /** Só as amostras das últimas [horas] horas, em ordem (para o "em uma frase", InternetEmUmaFrase). */

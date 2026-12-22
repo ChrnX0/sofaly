@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.privilege
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.AppIdentity
 import br.paulo.tvlauncher.TvOwner
 import android.app.admin.DevicePolicyManager
@@ -77,7 +78,7 @@ object PrivilegioDO {
             )?.activityInfo
             Log.i(TAG, "HOME persistente => ${nossa.flattenToShortString()} (resolve hoje para ${resolvida?.packageName}/${resolvida?.name})")
         } catch (e: Exception) {
-            Log.w(TAG, "fixarHome falhou: $e")
+            Log.w(TAG, "fixarHome falhou: ${e.safeSummary()}")
         }
     }
 
@@ -92,7 +93,7 @@ object PrivilegioDO {
             fixarSeletor(ctx)
             Log.i(TAG, "HOME devolvida ao Google (seletor de documentos mantido)")
             true
-        } catch (e: Exception) { Log.w(TAG, "soltarHome falhou: $e"); false }
+        } catch (e: Exception) { Log.w(TAG, "soltarHome falhou: ${e.safeSummary()}"); false }
     }
 
     /** Põe a HOME fixa do dono de novo (depois de [soltarHome]). */
@@ -124,7 +125,7 @@ object PrivilegioDO {
             }
             Log.i(TAG, "seletor de documentos persistente => ${nossa.flattenToShortString()}")
         } catch (e: Exception) {
-            Log.w(TAG, "fixarSeletor falhou: $e")
+            Log.w(TAG, "fixarSeletor falhou: ${e.safeSummary()}")
         }
     }
 
@@ -143,7 +144,7 @@ object PrivilegioDO {
                 Log.i(TAG, "protetor do sistema fixado em $nosso")
             }
         } catch (e: Exception) {
-            Log.w(TAG, "fixarProtetor falhou (sem WRITE_SECURE_SETTINGS?): $e")
+            Log.w(TAG, "fixarProtetor falhou (sem WRITE_SECURE_SETTINGS?): ${e.safeSummary()}")
         }
     }
 
@@ -160,7 +161,7 @@ object PrivilegioDO {
                 Log.i(TAG, "dormir do sistema desligado (sleep_timeout=-1); quem desliga é o AutoDesligar")
             }
         } catch (e: Exception) {
-            Log.w(TAG, "semDormirPeloSistema falhou (sem WRITE_SECURE_SETTINGS?): $e")
+            Log.w(TAG, "semDormirPeloSistema falhou (sem WRITE_SECURE_SETTINGS?): ${e.safeSummary()}")
         }
     }
 
@@ -185,7 +186,7 @@ object PrivilegioDO {
             }
         }
     } catch (e: Exception) {
-        Log.w(TAG, "ocultar $pacote falhou: $e"); false
+        Log.w(TAG, "ocultar $pacote falhou: ${e.safeSummary()}"); false
     }
 
     /** O tempo até o descanso de tela, em ms (a regra mora no [TvOwner.screenTimeout], ver [fixarProtetor]). */
@@ -211,7 +212,7 @@ object PrivilegioDO {
             true
         }
     } catch (e: Exception) {
-        Log.w(TAG, "vpnSempreAtiva($pacote) falhou: $e"); false
+        Log.w(TAG, "vpnSempreAtiva($pacote) falhou: ${e.safeSummary()}"); false
     }
 
     /**
@@ -247,7 +248,7 @@ object PrivilegioDO {
             dpm(ctx).setAlwaysOnVpnPackage(admin(ctx), null, false)
             dpm(ctx).setAlwaysOnVpnPackage(admin(ctx), pacote, false)
             Log.i(TAG, "VPN sem túnel: 'sempre ativa' reaplicado para $pacote")
-        } catch (e: Exception) { Log.w(TAG, "reforcarVpn falhou: $e") }
+        } catch (e: Exception) { Log.w(TAG, "reforcarVpn falhou: ${e.safeSummary()}") }
     }
 
     /** Pacote fixado hoje como "VPN sempre ativa" (null = nenhum ou sem Device Owner). Usado pelo Diagnóstico. */
@@ -277,7 +278,7 @@ object PrivilegioDO {
             DevicePolicyManager.PERMISSION_GRANT_STATE_GRANTED).also {
             Log.i(TAG, "conceder($pacote, $permissao) => ok=$it")
         }
-    } catch (e: Exception) { Log.w(TAG, "conceder $permissao falhou: $e"); false }
+    } catch (e: Exception) { Log.w(TAG, "conceder $permissao falhou: ${e.safeSummary()}"); false }
 
     /**
      * Política de uma permissão perigosa de [pacote] (painel no navegador): GRANTED/DENIED = fixada pelo launcher;
@@ -292,7 +293,7 @@ object PrivilegioDO {
         somosDonos(ctx) && dpm(ctx).setPermissionGrantState(admin(ctx), pacote, permissao, estado).also {
             Log.i(TAG, "definirPermissao($pacote, $permissao, $estado) => ok=$it")
         }
-    } catch (e: Exception) { Log.w(TAG, "definirPermissao $permissao falhou: $e"); false }
+    } catch (e: Exception) { Log.w(TAG, "definirPermissao $permissao falhou: ${e.safeSummary()}"); false }
 
     // 04/11/2026 (faxina, item 28 da revisão): saíram suspender(), desinstalar() e restricao(), que ninguém chamava.
     // O desinstalar() era também o poder mais perigoso do arquivo (remover app em silêncio). Se um dia precisar, as

@@ -111,7 +111,7 @@ object Gatilhos {
         try {
             ctx.sendBroadcast(Intent(ACAO_MIDIA).setComponent(ComponentName(ctx.packageName, TvScreens.className(TvScreens.TRIGGER_RECEIVER))).putExtra("tocando", tocando)
                 .putExtra("acabou", acabou))
-        } catch (e: Exception) { Log.w(TAG, "aviso do player: $e") }
+        } catch (e: Exception) { Log.w(TAG, "aviso do player: ${e.safeSummary()}") }
     }
 
     private var iniciado = false
@@ -133,7 +133,7 @@ object Gatilhos {
             }
             if (Build.VERSION.SDK_INT >= 33) app.registerReceiver(tela, IntentFilter(Intent.ACTION_SCREEN_ON), Context.RECEIVER_NOT_EXPORTED)
             else app.registerReceiver(tela, IntentFilter(Intent.ACTION_SCREEN_ON))
-        } catch (e: Exception) { Log.w(TAG, "tela: $e") }
+        } catch (e: Exception) { Log.w(TAG, "tela: ${e.safeSummary()}") }
         iniciarRede(app)
         principal.postDelayed(relogio(app), 60_000)
         // Sessões de mídia de outros apps: só com o acesso às notificações (sem ele, SecurityException: fica só o player).
@@ -144,7 +144,7 @@ object Gatilhos {
             msm.addOnActiveSessionsChangedListener(aoMudar, ouvinte, principal)
             acompanhar(app, msm.getActiveSessions(ouvinte))
         } catch (e: SecurityException) { Log.i(TAG, "sem acesso às notificações: só o player próprio dispara mídia") }
-        catch (e: Exception) { Log.w(TAG, "sessões: $e") }
+        catch (e: Exception) { Log.w(TAG, "sessões: ${e.safeSummary()}") }
     }
 
     // ---------------------------------------------------------------- 10.6: internet e hora
@@ -158,7 +158,7 @@ object Gatilhos {
                 override fun onAvailable(n: android.net.Network) { principal.post { synchronized(filtroRede) { filtroRede.voltou() }?.let { disparar(app, it) } } }
                 override fun onLost(n: android.net.Network) { principal.post { synchronized(filtroRede) { filtroRede.perdeu(SystemClock.elapsedRealtime()) } } }
             }, principal)
-        } catch (e: Exception) { Log.w(TAG, "rede: $e") }
+        } catch (e: Exception) { Log.w(TAG, "rede: ${e.safeSummary()}") }
     }
 
     /** O cartão "lembretes da casa" da HOME (gancho ligado em CoreHooks: a HOME mora no :app). */

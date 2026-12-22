@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.safeSummary
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.family.Diario
@@ -26,7 +27,7 @@ object SofyLearnTv {
         val l = ObserverStore.learning(app)
         l.edit().putString("score", SofyScore.add(l.getString("score", null), SofyScore.Record(now, action, outcome, picoAgreed, detail), now)).apply()
         SofyBusTv.emit(app, SofyBus.Source.SOFY, "score_${action.name.lowercase()}", ok = outcome == SofyScore.Outcome.HIT)
-        runCatching { adjustLimits(app, now) }.onFailure { Log.w(TAG, "limites: $it") }
+        runCatching { adjustLimits(app, now) }.onFailure { Log.w(TAG, "limites: ${it.safeSummary()}") }
     }
 
     fun records(ctx: Context): List<SofyScore.Record> = SofyScore.records(ObserverStore.learning(ctx).getString("score", null))

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.safeSummary
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.Config
@@ -66,7 +67,7 @@ object PanelShortcut {
             pasta.listFiles()?.forEach { if (it.name != nome) it.delete() }   // o de outro idioma
             val f = File(pasta, nome)
             if (!f.isFile || f.length() != bytes.size.toLong() || !f.readBytes().contentEquals(bytes)) {
-                try { f.writeBytes(bytes) } catch (e: IOException) { Log.w(TAG, "atalho do painel: $e"); return null }
+                try { f.writeBytes(bytes) } catch (e: IOException) { Log.w(TAG, "atalho do painel: ${e.safeSummary()}"); return null }
             }
             return f
         }

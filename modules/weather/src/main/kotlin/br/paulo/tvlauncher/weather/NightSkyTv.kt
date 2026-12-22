@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.weather
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import android.util.Log
@@ -88,7 +89,7 @@ object EstacaoEspacial {
         if (l1 == null || ClockAge.of(p.getLong("tle_em", 0), agora) > 12 * 3_600_000L) {
             baixar()?.let { (a, b) -> l1 = a; l2 = b; p.edit().putString("tle1", a).putString("tle2", b).putLong("tle_em", agora).apply() }
         }
-        val sat = try { Sgp4(l1 ?: return null, l2 ?: return null) } catch (e: Exception) { Log.w(TAG, "TLE: $e"); return null }
+        val sat = try { Sgp4(l1 ?: return null, l2 ?: return null) } catch (e: Exception) { Log.w(TAG, "TLE: ${e.safeSummary()}"); return null }
         // TLE de mais de 5 dias erra a passagem por minutos: melhor não mostrar.
         if (ClockAge.of(sat.epocaMs, agora) > 5 * 86_400_000L) return null
         return CeuNoturno.proximaPassagem(sat, agora, lat, lon, horas = 13)

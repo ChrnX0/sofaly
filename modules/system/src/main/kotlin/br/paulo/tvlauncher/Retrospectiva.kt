@@ -143,9 +143,9 @@ object Retrospectiva {
         val uso = try {
             app.getSystemService(UsageStatsManager::class.java).queryAndAggregateUsageStats(desde, ate)
                 .mapValues { it.value.totalTimeInForeground }
-        } catch (e: Exception) { Log.w(TAG, "uso: $e"); emptyMap() }
+        } catch (e: Exception) { Log.w(TAG, "uso: ${e.safeSummary()}"); emptyMap() }
         val player = try { msNasTelas(eventosProprios(app, desde, ate), TELAS_PLAYER, desde, ate) }
-            catch (e: Exception) { Log.w(TAG, "player: $e"); 0L }
+            catch (e: Exception) { Log.w(TAG, "player: ${e.safeSummary()}"); 0L }
         val pm = app.packageManager
         val nomes = { p: String -> if (p == CHAVE_PLAYER) app.getString(R.string.rt_player) else try { pm.getApplicationLabel(pm.getApplicationInfo(p, 0)).toString() } catch (_: Exception) { p.substringAfterLast('.') } }
         val bytes = ConsumoRedeTv.medir(app, 7).getOrNull()?.sumOf { it.bytes }

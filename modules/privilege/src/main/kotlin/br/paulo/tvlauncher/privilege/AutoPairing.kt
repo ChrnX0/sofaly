@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.privilege
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.ActiveNetwork
 import br.paulo.tvlauncher.TvAccessibility
@@ -330,7 +331,7 @@ object AutoPairing {
             override fun onStartDiscoveryFailed(t: String, e: Int) {}
             override fun onStopDiscoveryFailed(t: String, e: Int) {}
         }
-        try { nsd.discoverServices(SERVICE, NsdManager.PROTOCOL_DNS_SD, l); a.listener = l } catch (e: Exception) { Log.w(TAG, "mDNS: $e") }
+        try { nsd.discoverServices(SERVICE, NsdManager.PROTOCOL_DNS_SD, l); a.listener = l } catch (e: Exception) { Log.w(TAG, "mDNS: ${e.safeSummary()}") }
     }
 
     private fun log(app: Context, t: String) {

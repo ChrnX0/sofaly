@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.DeviceName
 import android.content.Context
@@ -115,7 +116,7 @@ object PainelTls {
         Log.i(TAG, "certificado novo emitido (${CertificadoX509.impressao(e.ca).take(11)}…)")
         e
     } catch (ex: Exception) {
-        Log.w(TAG, "não consegui emitir o certificado: $ex")
+        Log.w(TAG, "não consegui emitir o certificado: ${ex.safeSummary()}")
         null
     }
 
@@ -206,7 +207,7 @@ object PainelTls {
     fun plainKey(ctx: Context): ByteArray? = try {
         val f = File(pasta(ctx), "chave.bin")
         if (f.exists()) decifrar(f.readBytes()) else null
-    } catch (e: Exception) { Log.w(TAG, "chave para a migração: $e"); null }
+    } catch (e: Exception) { Log.w(TAG, "chave para a migração: ${e.safeSummary()}"); null }
 
     /** No app novo: grava os certificados que vieram do antigo ([plainKey] + ca.der/servidor.der) com a chave trancada aqui. */
     @Synchronized fun restorePlainKey(ctx: Context, chave: ByteArray, ca: ByteArray, servidor: ByteArray) {

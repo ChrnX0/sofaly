@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.safeSummary
 import android.app.ActivityManager
 import android.app.ApplicationExitInfo
 import android.content.Context
@@ -34,7 +35,7 @@ object VitaisTv {
     @Synchronized private fun gravar(ctx: Context, e: VitaisLocais.Estado) = try {
         val tmp = File(ctx.filesDir, "vitais.json.tmp")
         tmp.writeText(VitaisLocais.texto(e)); tmp.renameTo(arquivo(ctx))
-    } catch (e: Exception) { Log.w(TAG, "gravar: $e"); false }
+    } catch (e: Exception) { Log.w(TAG, "gravar: ${e.safeSummary()}"); false }
 
     /** No processo principal novo (LauncherApp), fora da thread da tela. */
     @Synchronized fun aoIniciar(ctx: Context) {

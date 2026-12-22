@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.backup
 
+import br.paulo.tvlauncher.safeSummary
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.backup.BackupNoturno
@@ -438,16 +439,16 @@ object BackupCompleto {
                 } catch (e: Exception) { tmp.delete(); throw e }   // disco cheio no meio: não deixa o .tmp pela metade
             }
         } catch (e: Exception) {
-            Log.w(TAG, "restaurar falhou no meio, voltando ao retrato de antes: $e")
+            Log.w(TAG, "restaurar falhou no meio, voltando ao retrato de antes: ${e.safeSummary()}")
             if (!desfazer(app, prefsAntes, arquivosAntes, if (trocaTunel) tunelAntigo else null)) throw BackupConfig.DesfazerIncompleto(e)
             throw e
         }
         // Daqui em diante a restauração já valeu: o túnel de antes só é apagado agora, e os agendamentos ficam FORA do
         // try (cada um no seu), para um erro neles não desfazer as preferências com o túnel antigo já apagado.
         tunelAntigo.deleteRecursively()
-        runCatching { Despertador.agendar(app) }.onFailure { Log.w(TAG, "reagendar despertador: $it") }
-        runCatching { Rotinas.agendar(app, recuperar = false) }.onFailure { Log.w(TAG, "reagendar rotinas: $it") }   // antes só o despertador; a "armada" do arquivo não roda aqui
-        runCatching { Timer.reagendar(app) }.onFailure { Log.w(TAG, "reagendar timer: $it") }
+        runCatching { Despertador.agendar(app) }.onFailure { Log.w(TAG, "reagendar despertador: ${it.safeSummary()}") }
+        runCatching { Rotinas.agendar(app, recuperar = false) }.onFailure { Log.w(TAG, "reagendar rotinas: ${it.safeSummary()}") }   // antes só o despertador; a "armada" do arquivo não roda aqui
+        runCatching { Timer.reagendar(app) }.onFailure { Log.w(TAG, "reagendar timer: ${it.safeSummary()}") }
         Log.i(TAG, "backup completo restaurado: $n preferências, ${iptv?.size ?: "(mantidas)"} contas de TV, ${bytes.size} arquivos")
         return n
     }
@@ -469,8 +470,8 @@ object BackupCompleto {
         var inteiro = true
         // Um arquivo por vez (revisor 26/11): o primeiro commit que falhava (disco cheio) parava o desfazer dos outros.
         for (nome in prefsAntes.keys()) try { BackupConfig.aplicar(app, JSONObject().put(nome, prefsAntes.getJSONObject(nome))) }
-            catch (e: Exception) { inteiro = false; Log.w(TAG, "desfazer preferências $nome: $e") }
-        for ((f, b) in arquivosAntes) try { if (b == null) f.delete() else f.writeBytes(b) } catch (e: Exception) { inteiro = false; Log.w(TAG, "desfazer ${f.name}: $e") }
+            catch (e: Exception) { inteiro = false; Log.w(TAG, "desfazer preferências $nome: ${e.safeSummary()}") }
+        for ((f, b) in arquivosAntes) try { if (b == null) f.delete() else f.writeBytes(b) } catch (e: Exception) { inteiro = false; Log.w(TAG, "desfazer ${f.name}: ${e.safeSummary()}") }
         if (tunelAntigo != null) {
             val pasta = TunelTailscale.pastaEstado(app)
             if (tunelAntigo.exists()) {

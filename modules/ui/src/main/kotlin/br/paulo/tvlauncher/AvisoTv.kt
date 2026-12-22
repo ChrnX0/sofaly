@@ -296,7 +296,7 @@ object AvisoTv {
         try {
             svc.getSystemService(WindowManager::class.java).addView(pilula, p)
         } catch (e: Exception) {
-            Log.w(TAG, "não consegui abrir a janela: $e"); return
+            Log.w(TAG, "não consegui abrir a janela: ${e.safeSummary()}"); return
         }
         janela = pilula
         // Leitor de tela (08/12/2026): a janela é só overlay e não tem foco, então o TalkBack não fala sozinho. Quem não
@@ -327,7 +327,7 @@ object AvisoTv {
             t.startTone(ToneGenerator.TONE_PROP_BEEP2, 400)
             principal.postDelayed({ t.release() }, 1000)
         } catch (e: Exception) {
-            Log.w(TAG, "sem som: $e")   // alguns aparelhos não têm o gerador de tons; o aviso aparece mesmo assim
+            Log.w(TAG, "sem som: ${e.safeSummary()}")   // alguns aparelhos não têm o gerador de tons; o aviso aparece mesmo assim
         }
     }
 }

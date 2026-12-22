@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.safeSummary
 import android.content.Context
 import android.content.ContextWrapper
 import android.content.pm.ApplicationInfo
@@ -92,13 +93,13 @@ object BootCurtain {
                     Choreographer.getInstance().postFrameCallback { StartupTrace.marcar("cortina_desenhada") }
                 }
             } catch (e: Exception) {
-                Log.w(TAG, "não pôs a cortina: $e")
+                Log.w(TAG, "não pôs a cortina: ${e.safeSummary()}")
                 fio.quitSafely()
                 return@post
             }
             val tirar: () -> Unit = {
                 if (v.isAttachedToWindow) {
-                    try { wm.removeView(v) } catch (e: Exception) { Log.w(TAG, "não tirou a cortina: $e") }
+                    try { wm.removeView(v) } catch (e: Exception) { Log.w(TAG, "não tirou a cortina: ${e.safeSummary()}") }
                     StartupTrace.marcar(if (cancelada) "cortina_cancelada" else "cortina_tirada")
                 }
                 fio.quitSafely()

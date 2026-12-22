@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.privilege
 
+import br.paulo.tvlauncher.safeSummary
 import android.content.Context
 import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
@@ -85,7 +86,7 @@ object ShellProprio {
                                 Log.i(TAG, "ADB $tipo em ${i.host?.hostAddress}:${i.port}")
                             }
                         })
-                    } catch (e: Exception) { Log.w(TAG, "resolve falhou: $e") }
+                    } catch (e: Exception) { Log.w(TAG, "resolve falhou: ${e.safeSummary()}") }
                 }
                 override fun onServiceLost(info: NsdServiceInfo) {}
                 override fun onDiscoveryStopped(t: String) {}
@@ -95,7 +96,7 @@ object ShellProprio {
             try {
                 nsd.discoverServices(tipo, NsdManager.PROTOCOL_DNS_SD, ouvinte)
                 Handler(Looper.getMainLooper()).postDelayed({ try { nsd.stopServiceDiscovery(ouvinte) } catch (_: Exception) {} }, 6000)   // limpeza: se já estava fechado/solto, não muda nada
-            } catch (e: Exception) { Log.w(TAG, "discoverServices $tipo: $e") }
+            } catch (e: Exception) { Log.w(TAG, "discoverServices $tipo: ${e.safeSummary()}") }
         }
     }
 

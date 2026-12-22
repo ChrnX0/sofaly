@@ -59,7 +59,7 @@ object VigiaAtualizacao {
                 r
             }
         }
-    } catch (e: Exception) { Log.w(TAG, "estado: ${e.message}"); null }
+    } catch (e: Exception) { Log.w(TAG, "estado: ${e.safeSummary()}"); null }
 
     fun ler(ctx: Context): VigiaRegras.Estado = mexer(ctx) { it to it } ?: VigiaRegras.Estado()
 

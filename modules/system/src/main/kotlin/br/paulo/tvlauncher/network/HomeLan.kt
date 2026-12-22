@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.ClockAge
 import android.util.Log
 import br.paulo.tvlauncher.Config
@@ -33,7 +34,7 @@ object HomeLan {
                     if (a is Inet4Address && a.isSiteLocalAddress) novas[a.hostAddress ?: continue] = ia.networkPrefixLength.toInt()
                 }
             }
-        } catch (e: Exception) { Log.w(TAG, "redes: $e") }
+        } catch (e: Exception) { Log.w(TAG, "redes: ${e.safeSummary()}") }
         cache = System.currentTimeMillis() to novas
         return novas
     }

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.alarm
 
+import br.paulo.tvlauncher.safeSummary
 import android.content.Context
 import android.media.AudioAttributes
 import android.media.MediaPlayer
@@ -72,7 +73,7 @@ object SomAlarme {
                 m.prepareAsync()
             }
         } catch (e: Exception) {
-            Log.w("TvLauncher.Alarme", "som $som falhou: $e")
+            Log.w("TvLauncher.Alarme", "som $som falhou: ${e.safeSummary()}")
             runCatching { mp?.release() }
             avisar(null)
             null

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.privilege
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.AppIdentity
 import br.paulo.tvlauncher.TvOwner
 import br.paulo.tvlauncher.TvShell
@@ -59,7 +60,7 @@ object ExtrasDO {
                 dpm(ctx).setSystemUpdatePolicy(admin(ctx), null)
                 Log.i(TAG, "política de atualização removida")
             }
-        } catch (e: Exception) { Log.w(TAG, "janelaOta falhou: $e") }
+        } catch (e: Exception) { Log.w(TAG, "janelaOta falhou: ${e.safeSummary()}") }
     }
 
     /** Há atualização do sistema esperando a janela? (null = não, ou não deu para saber). Usado na tela de extras. */
@@ -79,6 +80,6 @@ object ExtrasDO {
                 dpm(ctx).setUserControlDisabledPackages(admin(ctx), lista)
                 Log.i(TAG, "apps travados contra parar/limpar: $lista")
             }
-        } catch (e: Exception) { Log.w(TAG, "travarCriticos falhou: $e") }
+        } catch (e: Exception) { Log.w(TAG, "travarCriticos falhou: ${e.safeSummary()}") }
     }
 }

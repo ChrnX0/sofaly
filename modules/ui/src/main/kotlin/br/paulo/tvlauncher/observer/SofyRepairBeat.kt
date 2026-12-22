@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.ActiveNetwork
 import br.paulo.tvlauncher.TvOwner
@@ -119,7 +120,7 @@ object SofyRepairBeat {
         SettingsJournalTv.ensure(app)
         if (working) return
         working = true
-        Fundo.rodar("sofy-conserto") { try { runCatching { beat(app) }.onFailure { Log.w(TAG, "batida: $it") } } finally { working = false } }
+        Fundo.rodar("sofy-conserto") { try { runCatching { beat(app) }.onFailure { Log.w(TAG, "batida: ${it.safeSummary()}") } } finally { working = false } }
     }
 
     private fun env(app: Context, now: Long): SofyRepair.Env {
@@ -203,7 +204,7 @@ object SofyRepairBeat {
         SofyRepairTv.saveCases(app, cases)
 
         // 3b. de madrugada, com a TV parada: confere uma tela nossa (parte C). Não gasta a batida: é noite, não há fila.
-        runCatching { SofyScreenCheckTv.talvez(app) }.onFailure { Log.w(TAG, "telas: $it") }
+        runCatching { SofyScreenCheckTv.talvez(app) }.onFailure { Log.w(TAG, "telas: ${it.safeSummary()}") }
 
         // 4. um passo por batida, no caso aberto mais antigo que tenha o que fazer
         val e = env(app, now)
@@ -236,7 +237,7 @@ object SofyRepairBeat {
             // O pareamento pode recusar e esperar de novo: aí só sai depois, senão cada batida grava uma linha (#763).
             // As outras saem antes (reiniciar o launcher mata o processo dentro do runTool).
             if (step.tool != Tool.REPAIR_SHELL) p.edit().remove("wait:${c.key}").apply()
-            val applied = runCatching { runTool(app, c, step.tool) }.onFailure { Log.w(TAG, "${step.tool}: $it") }.getOrNull()
+            val applied = runCatching { runTool(app, c, step.tool) }.onFailure { Log.w(TAG, "${step.tool}: ${it.safeSummary()}") }.getOrNull()
             if (applied == null && step.tool == Tool.REPAIR_SHELL) {   // ainda não é a hora (regras do AutoPairing): tenta depois
                 // Sem os minutos vivos do AutoPairingRules.why ("próxima em 12 min", "fora há só 3 min"): o texto muda
                 // a cada batida e o noteWait gravaria uma linha por batida (revisão do #769). A contagem fica, e a hora

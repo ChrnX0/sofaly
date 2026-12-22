@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.DeviceName
 import android.content.Context
 import android.net.nsd.NsdManager
@@ -87,7 +88,7 @@ object PainelVizinhos {
         try {
             m.registerService(meu, NsdManager.PROTOCOL_DNS_SD, r); registro = r
             m.discoverServices(TIPO, NsdManager.PROTOCOL_DNS_SD, b); busca = b
-        } catch (e: Exception) { Log.w(TAG, "mDNS indisponível: $e") }
+        } catch (e: Exception) { Log.w(TAG, "mDNS indisponível: ${e.safeSummary()}") }
     }
 
     @Synchronized fun desligar() {

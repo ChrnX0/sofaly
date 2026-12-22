@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.safeSummary
 import android.graphics.Bitmap
 import android.net.Uri
 import android.util.Log
@@ -104,7 +105,7 @@ class SondaMidia(private val uri: Uri, private val dados: DataSource.Factory) {
                 val dur = FfNativo.arquivoDuracaoUs(ctx).let { if (it > 0) it / 1000 else -1L }
                 pronto(Capitulos.montar(tempos, titulos, dur), fontes, vl, va)
             } catch (e: Throwable) {
-                Log.w(TAG, "sonda falhou: $e")
+                Log.w(TAG, "sonda falhou: ${e.safeSummary()}")
             }
         }
     }

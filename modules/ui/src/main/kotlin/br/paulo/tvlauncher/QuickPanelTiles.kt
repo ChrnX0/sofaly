@@ -152,5 +152,5 @@ internal fun PainelRapidoActivity.avisarSemShell(app: android.content.Context) {
         ctx.startActivity(TvScreens.intent(ctx, TvScreens.HEALTH_WARNING).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             .putExtra(TvScreens.HEALTH_WARNING_EXTRA_SHELL, true)
             .putExtra(TvScreens.HEALTH_WARNING_EXTRA_MINUTES, br.paulo.tvlauncher.privilege.SaudeAcesso.minutosForaShell(app)))
-    } catch (e: Exception) { android.util.Log.w("TvLauncher.Painel", "sem shell e sem aviso: $e") }
+    } catch (e: Exception) { android.util.Log.w("TvLauncher.Painel", "sem shell e sem aviso: ${e.safeSummary()}") }
 }

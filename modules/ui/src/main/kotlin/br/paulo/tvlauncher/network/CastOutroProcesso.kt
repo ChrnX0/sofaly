@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.safeSummary
 import android.app.ActivityManager
 import android.content.Context
 import android.content.Intent
@@ -34,6 +35,6 @@ object CastOutroProcesso {
 
     fun pararOutro(ctx: Context) {
         runCatching { pedidoParaOutro(ctx)?.let { ctx.applicationContext.sendBroadcast(it) } }
-            .onFailure { android.util.Log.w("TvLauncher.Cast", "pararOutro: $it") }
+            .onFailure { android.util.Log.w("TvLauncher.Cast", "pararOutro: ${it.safeSummary()}") }
     }
 }

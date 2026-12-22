@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.safeSummary
 import android.content.Context
 import android.util.Log
 
@@ -21,9 +22,9 @@ internal fun SofyScreenCheckTv.analisar(app: Context, tela: SofyScreenCheck.Tela
         return
     }
     // Revisor noturno (plano D, passo 3): regras aprendidas + IA do dono olhando o que a tela DIZ.
-    runCatching { SofyRulesTv.onScreen(app, nome, tela.caixas.map { it.texto }, tela.lidaEm) }.onFailure { Log.w(TAG, "revisor: $it") }
+    runCatching { SofyRulesTv.onScreen(app, nome, tela.caixas.map { it.texto }, tela.lidaEm) }.onFailure { Log.w(TAG, "revisor: ${it.safeSummary()}") }
     // O que a Revisão ensinou (#502): o SENTIDO do que a tela diz (feriado de fora, evento repetido, "498783 h", 140%).
-    runCatching { conteudo(app, tela) }.onFailure { Log.w(TAG, "conteúdo: $it") }
+    runCatching { conteudo(app, tela) }.onFailure { Log.w(TAG, "conteúdo: ${it.safeSummary()}") }
     val achados = SofyScreenCheck.conferir(tela)
     if (achados.isEmpty()) { Log.i(TAG, "$nome: ok (${tela.caixas.size} textos)"); return }
     val resumo = SofyScreenCheck.resumo(nome, achados)

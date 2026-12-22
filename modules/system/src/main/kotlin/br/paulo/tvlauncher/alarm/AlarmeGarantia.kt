@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.alarm
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.TvNotice
 import android.content.Context
@@ -110,7 +111,7 @@ object AlarmeGarantia {
                     app.startActivity(Intent().setClassName(app, TvScreens.className(TvScreens.ALARM_RINGING))
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
                         .putExtra(Despertador.EXTRA_ID, t.id).putExtra(EXTRA_PREVISTO, t.em).putExtra(EXTRA_JA_CONFERIDO, true))
-                } catch (e: Exception) { Log.w(TAG, "não abri a tela do alarme: $e") }
+                } catch (e: Exception) { Log.w(TAG, "não abri a tela do alarme: ${e.safeSummary()}") }
             }
             if (av.desligar.isNotEmpty()) Despertador.desligarSemAgendar(app, av.desligar)
             av.perdidos.forEach { anotarAcerto(app, it.em, AcertoAlarme.Resultado.PERDIDO) }
@@ -176,7 +177,7 @@ object AlarmeGarantia {
     private fun tentarAviso(app: Context, texto: String, tentativa: Int) {
         val r = try { TvNotice.show(app, app.getString(R.string.al_titulo), texto, 60, sound = true, keepIfScreenOff = true,
             priority = NaoPerturbe.Tipo.ALARME) }
-            catch (e: Exception) { Log.w(TAG, "aviso de alarme perdido: $e"); TvNotice.Result.NO_ACCESSIBILITY }
+            catch (e: Exception) { Log.w(TAG, "aviso de alarme perdido: ${e.safeSummary()}"); TvNotice.Result.NO_ACCESSIBILITY }
         if (r == TvNotice.Result.NO_ACCESSIBILITY && tentativa < 12) {
             principal.postDelayed({ tentarAviso(app, texto, tentativa + 1) }, 15_000)
             return
@@ -250,7 +251,7 @@ object AlarmeGarantia {
             if (alvo != null) am.setStreamVolume(s, alvo, 0)
             Log.i(TAG, "volume do alarme: $original -> ${alvo ?: original}${if (mudo) " (tirou do mudo)" else ""}")
             if (alvo == null && !mudo && lg == null) null else Volume(original, alvo, mudo, lg)
-        } catch (e: Exception) { Log.w(TAG, "não mexi no volume: $e"); lg?.let { Volume(-1, null, false, it) } }
+        } catch (e: Exception) { Log.w(TAG, "não mexi no volume: ${e.safeSummary()}"); lg?.let { Volume(-1, null, false, it) } }
     }
 
     /**
@@ -274,6 +275,6 @@ object AlarmeGarantia {
             val s = AudioManager.STREAM_MUSIC
             VolumeAlarme.devolver(am.getStreamVolume(s), v.definido, v.original)?.let { am.setStreamVolume(s, it, 0) }
             if (v.tirouMudo) am.adjustStreamVolume(s, AudioManager.ADJUST_MUTE, 0)
-        } catch (e: Exception) { Log.w(TAG, "não devolvi o volume: $e") }
+        } catch (e: Exception) { Log.w(TAG, "não devolvi o volume: ${e.safeSummary()}") }
     }
 }

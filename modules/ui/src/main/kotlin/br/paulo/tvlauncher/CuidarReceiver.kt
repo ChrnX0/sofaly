@@ -19,7 +19,7 @@ class CuidarReceiver : BroadcastReceiver() {
         val soltar = { if (solto.compareAndSet(false, true)) fim.finish() }
         android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({ soltar() }, 50_000L)
         Fundo.rodar("cuidar-alarme") {
-            try { CuidarDeLongeTv.rodar(app) } catch (e: Exception) { Log.w("TvLauncher.Cuidar", "rodar: $e") } finally { soltar() }
+            try { CuidarDeLongeTv.rodar(app) } catch (e: Exception) { Log.w("TvLauncher.Cuidar", "rodar: ${e.safeSummary()}") } finally { soltar() }
         }
     }
 }

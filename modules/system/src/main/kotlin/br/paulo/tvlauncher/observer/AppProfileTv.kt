@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.TvShell
 import android.app.usage.UsageEvents
@@ -82,11 +83,11 @@ object AppProfileTv {
         var s = AppProfile.learn(clean, events, { ObserverStore.hours(it).second }, now, skip)
         s = withStarts(app, dev, s)
         s = withVersionsAndMemory(app, s)
-        runCatching { prewarm(app, s, now) }.onFailure { Log.w(TAG, "abrir quente: $it") }?.getOrNull()?.let { s = it }
-        runCatching { scoreOutcomes(app, dev, s, now) }.onFailure { Log.w(TAG, "placar: $it") }
-        runCatching { preHome(app, dev, s, now) }.onFailure { Log.w(TAG, "pré-HOME: $it") }
-        runCatching { withCrashes(app, dev, s, now) }.onFailure { Log.w(TAG, "travadas: $it") }.getOrNull()?.let { s = it }
-        runCatching { withBackground(app, dev, s, now) }.onFailure { Log.w(TAG, "internet parado: $it") }.getOrNull()?.let { s = it }
+        runCatching { prewarm(app, s, now) }.onFailure { Log.w(TAG, "abrir quente: ${it.safeSummary()}") }?.getOrNull()?.let { s = it }
+        runCatching { scoreOutcomes(app, dev, s, now) }.onFailure { Log.w(TAG, "placar: ${it.safeSummary()}") }
+        runCatching { preHome(app, dev, s, now) }.onFailure { Log.w(TAG, "pré-HOME: ${it.safeSummary()}") }
+        runCatching { withCrashes(app, dev, s, now) }.onFailure { Log.w(TAG, "travadas: ${it.safeSummary()}") }.getOrNull()?.let { s = it }
+        runCatching { withBackground(app, dev, s, now) }.onFailure { Log.w(TAG, "internet parado: ${it.safeSummary()}") }.getOrNull()?.let { s = it }
         runCatching { updateHand(app, dev, now) }
         all[profile] = s
         view = HashMap(all)

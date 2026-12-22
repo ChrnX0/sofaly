@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.family
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.StoredFile
 import android.app.usage.UsageStatsManager
 import android.content.Context
@@ -103,7 +104,7 @@ object RetrospectivaAno {
         }.timeInMillis
         val uso = try {
             app.getSystemService(UsageStatsManager::class.java).queryAndAggregateUsageStats(inicio, agora).mapValues { it.value.totalTimeInForeground }
-        } catch (e: Exception) { Log.w(TAG, "uso: $e"); emptyMap() }
+        } catch (e: Exception) { Log.w(TAG, "uso: ${e.safeSummary()}"); emptyMap() }
         val pm = app.packageManager
         val nomes = { p: String -> try { pm.getApplicationLabel(pm.getApplicationInfo(p, 0)).toString() } catch (_: Exception) { p.substringAfterLast('.') } }
         return resumir(ano, uso, nomes, app.packageName, favorito(runCatching { arquivo(app).readText() }.getOrNull(), ano))

@@ -138,7 +138,7 @@ object Timer {
         try {
             am.setAlarmClock(AlarmManager.AlarmClockInfo(fim, null), pendente(ctx))
         } catch (e: SecurityException) {
-            Log.w(TAG, "sem permissão de alarme exato: $e")   // build da Play sem a permissão: alarme com folga
+            Log.w(TAG, "sem permissão de alarme exato: ${e.safeSummary()}")   // build da Play sem a permissão: alarme com folga
             runCatching { am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, fim, pendente(ctx)) }
         }
     }

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.privilege
 
+import br.paulo.tvlauncher.safeSummary
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Handler
@@ -93,7 +94,7 @@ object ShizukuEmbutido {
         vigiar(app)
         if (rodando() || !subindo.compareAndSet(false, true)) return
         fila.execute {
-            try { subir(app, motivo) } catch (e: Throwable) { anotar(app, "falhou ao subir: ${e.javaClass.simpleName}: ${e.message}") }
+            try { subir(app, motivo) } catch (e: Throwable) { anotar(app, "falhou ao subir: ${e.safeSummary()}") }
             finally { subindo.set(false) }
         }
     }

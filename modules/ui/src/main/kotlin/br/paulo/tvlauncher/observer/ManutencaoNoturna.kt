@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.resources.R
 import android.app.AlarmManager
@@ -96,7 +97,7 @@ object ManutencaoNoturna {
         val alvo = quando ?: if (adiado in (agora + 1)..normal) adiado else normal
         if (quando != null) prefs(ctx).edit().putLong("adiado_para", if (quando < normal) quando else 0L).apply()
         // Inexato de propósito (setAndAllowWhileIdle): 4h ou 4h10 tanto faz, e o Android junta com outros despertares.
-        try { am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, alvo, pendente(ctx)) } catch (e: Exception) { Log.w(TAG, "não agendei: $e") }
+        try { am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, alvo, pendente(ctx)) } catch (e: Exception) { Log.w(TAG, "não agendei: ${e.safeSummary()}") }
     }
 
     /** O alarme tocou. Fora da thread da tela, segurando o aparelho acordado até [MAX_ESPERA_MS]. */
@@ -138,7 +139,7 @@ object ManutencaoNoturna {
                     }
                 }
             } catch (e: Exception) {
-                Log.w(TAG, "manutenção falhou", e); agendar(app)
+                Log.w(TAG, "manutenção falhou: ${e.safeSummary()}"); agendar(app)
             } finally { try { trava?.release() } catch (_: Exception) {} }   // limpeza: se já estava fechado/solto, não muda nada
         }
     }

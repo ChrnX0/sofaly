@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.TvScreens
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -123,7 +124,7 @@ object StartupApp {
         val f = IntentFilter().apply { addAction(Intent.ACTION_SCREEN_ON); addAction(Intent.ACTION_SCREEN_OFF) }
         runCatching {
             if (Build.VERSION.SDK_INT >= 33) app.registerReceiver(r, f, Context.RECEIVER_NOT_EXPORTED) else app.registerReceiver(r, f)
-        }.onFailure { Log.w(TAG, "tela: $it") }
+        }.onFailure { Log.w(TAG, "tela: ${it.safeSummary()}") }
     }
 
     /** No boot (BootReceiver): espera o atraso escolhido (mínimo 3 s, a HOME precisa subir) e decide. */
@@ -137,7 +138,7 @@ object StartupApp {
         val alvo = decidir(choice(ctx), Extras.texto(ctx, KEY_LAST, ""), JanelaNaFrente.pacote, JanelaNaFrente.classe,
             ctx.packageName) ?: return
         Log.i(TAG, "$motivo: abrindo $alvo")
-        runCatching { abrirAlvo(ctx, alvo) }.onFailure { Log.w(TAG, "não abriu $alvo: $it") }
+        runCatching { abrirAlvo(ctx, alvo) }.onFailure { Log.w(TAG, "não abriu $alvo: ${it.safeSummary()}") }
     }
 
     private fun abrirAlvo(ctx: Context, alvo: String) {

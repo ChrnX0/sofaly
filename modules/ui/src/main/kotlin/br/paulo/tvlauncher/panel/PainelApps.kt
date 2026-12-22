@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.ErroMotivo
 
 import br.paulo.tvlauncher.BuildConfig
@@ -223,7 +224,7 @@ object PainelApps {
                 else -> "o Android recusou: ${espera.mensagem ?: "status ${espera.status}"}"
             }
         } catch (e: Exception) {
-            Log.w(TAG, "desinstalar $pacote falhou: $e")
+            Log.w(TAG, "desinstalar $pacote falhou: ${e.safeSummary()}")
             return "erro: ${ErroMotivo.fraseEmPt(e)}"
         } finally {
             esperas.remove(id)
@@ -342,7 +343,7 @@ object PainelApps {
                 if (!confirmado) runCatching { instalador.abandonSession(sessaoId) }
             }
         } catch (e: Exception) {
-            Log.w(TAG, "instalar falhou: $e")
+            Log.w(TAG, "instalar falhou: ${e.safeSummary()}")
             return Instalado(null, null, null, "erro: ${ErroMotivo.fraseEmPt(e)}")
         } finally {
             tmp.delete()

@@ -68,7 +68,7 @@ class CalendarioActivity : Activity() {
         // aberta (registrado ANTES de pedir a sincronização, para não perder o aviso). Redesenho agrupado: 1 s.
         try {
             contentResolver.registerContentObserver(CalendarContract.Events.CONTENT_URI, true, observador)
-        } catch (e: Exception) { Log.w("TvLauncher.Agenda", "sem observador da agenda: $e") }
+        } catch (e: Exception) { Log.w("TvLauncher.Agenda", "sem observador da agenda: ${e.safeSummary()}") }
         sincronizar()
         desenhar()
     }
@@ -135,7 +135,7 @@ class CalendarioActivity : Activity() {
                 })
             }
         } catch (e: Exception) {
-            Log.w("TvLauncher.Agenda", "nao consegui pedir a sincronizacao: $e")
+            Log.w("TvLauncher.Agenda", "nao consegui pedir a sincronizacao: ${e.safeSummary()}")
         }
     }
 

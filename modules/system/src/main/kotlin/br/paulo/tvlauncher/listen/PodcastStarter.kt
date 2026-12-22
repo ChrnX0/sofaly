@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.listen
 
+import br.paulo.tvlauncher.safeSummary
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.optText
@@ -95,7 +96,7 @@ object PodcastStarter {
             return 0
         }
         marcarFeito(ctx)
-        val n = fila.count { s -> Podcasts.adicionar(ctx, s.url).onFailure { Log.w(TAG, "sugerido ${s.titulo}: ${it.message}") }.isSuccess }
+        val n = fila.count { s -> Podcasts.adicionar(ctx, s.url).onFailure { Log.w(TAG, "sugerido ${s.titulo}: ${it.safeSummary()}") }.isSuccess }
         if (n == 0) prefs(ctx).edit().putBoolean(CHAVE, false).apply()
         return n
     }

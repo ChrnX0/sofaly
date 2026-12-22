@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.mcp
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.FamiliaVistos
 import android.content.Context
 import android.util.Log
@@ -103,7 +104,7 @@ object McpServidor {
                 s.reuseAddress = true
                 s.bind(InetSocketAddress(LOCAL_IPV4, Config.MCP_PORTA), 16)
             } catch (e: IOException) {
-                Log.w(TAG, "não consegui abrir 127.0.0.1:${Config.MCP_PORTA}: $e"); try { s.close() } catch (_: IOException) {}   // limpeza: se já estava fechado/solto, não muda nada
+                Log.w(TAG, "não consegui abrir 127.0.0.1:${Config.MCP_PORTA}: ${e.safeSummary()}"); try { s.close() } catch (_: IOException) {}   // limpeza: se já estava fechado/solto, não muda nada
                 return
             }
             servidor = s
@@ -204,7 +205,7 @@ object McpServidor {
             PainelHttp.escrever(saida, r.codigo, r.tipo, r.corpo, r.extras)
         } catch (e: IOException) {
         } catch (e: Exception) {
-            Log.w(TAG, "erro atendendo: $e")
+            Log.w(TAG, "erro atendendo: ${e.safeSummary()}")
         } finally { fechar(c) }
     }
 

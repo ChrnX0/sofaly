@@ -44,7 +44,7 @@ object ModoSeguro {
 
     private fun gravar(ctx: Context, e: QuedasSeguidas.Estado) {
         cache = e
-        try { arquivo(ctx).writeText(QuedasSeguidas.texto(e)) } catch (ex: Exception) { Log.w(TAG, "não gravou: $ex") }
+        try { arquivo(ctx).writeText(QuedasSeguidas.texto(e)) } catch (ex: Exception) { Log.w(TAG, "não gravou: ${ex.safeSummary()}") }
     }
 
     fun ativo(ctx: Context) = QuedasSeguidas.ativo(estado(ctx), versao())
@@ -66,7 +66,7 @@ object ModoSeguro {
         if (!ativo(a)) return false
         try {
             a.startActivity(TvScreens.intent(a, TvScreens.SAFE_HOME).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP))
-        } catch (ex: Exception) { Log.w(TAG, "não abriu a HOME mínima: $ex"); return false }
+        } catch (ex: Exception) { Log.w(TAG, "não abriu a HOME mínima: ${ex.safeSummary()}"); return false }
         a.finish()
         return true
     }

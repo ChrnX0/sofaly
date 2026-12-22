@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.safeSummary
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.privilege.AdbConnectionManager
@@ -109,7 +110,7 @@ object VideoAoVivo {
                 try { fluxo.close() } catch (_: Exception) {}   // fechar o fluxo encerra o screenrecord
             }
         } catch (e: Exception) {
-            Log.w(TAG, "vídeo falhou: $e")
+            Log.w(TAG, "vídeo falhou: ${e.safeSummary()}")
             return "erro: ${e.javaClass.simpleName}"
         } finally {
             ocupado.set(false)

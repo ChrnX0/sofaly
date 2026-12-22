@@ -61,7 +61,7 @@ class MigrationProvider : ContentProvider() {
             try {
                 ZipOutputStream(ParcelFileDescriptor.AutoCloseOutputStream(escrita).buffered()).use { zip -> escrever(app, zip) }
             } catch (e: Exception) {
-                Log.w(tag, "data.zip: $e")
+                Log.w(tag, "data.zip: ${e.safeSummary()}")
                 // O lado que lê recebe o erro (não um zip curto que pareceria completo).
                 runCatching { escrita.closeWithError("${e.javaClass.simpleName}: ${e.message}") }
             }

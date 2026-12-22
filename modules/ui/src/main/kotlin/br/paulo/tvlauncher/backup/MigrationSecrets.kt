@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.backup
 
+import br.paulo.tvlauncher.safeSummary
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.mcp.TunelTailscale
@@ -56,7 +57,7 @@ object MigrationSecrets {
     fun restore(ctx: Context, s: JSONObject) {
         val app = ctx.applicationContext
         fun passo(nome: String, ok: () -> Boolean) {
-            val r = runCatching(ok).getOrElse { Log.w(TAG, "migração, $nome: $it"); false }
+            val r = runCatching(ok).getOrElse { Log.w(TAG, "migração, $nome: ${it.safeSummary()}"); false }
             if (!r) Log.w(TAG, "migração: $nome não passou")
         }
         passo("iptv") { PlayerArmazem.substituirContas(app, PlayerDados.fontesDeJson(s.optJSONArray("iptv")?.toString())) }

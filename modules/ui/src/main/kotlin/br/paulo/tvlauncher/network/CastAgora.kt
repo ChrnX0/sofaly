@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.safeSummary
 import android.content.Context
 import br.paulo.tvlauncher.cast.CastDevice
 import br.paulo.tvlauncher.cast.CastFailure
@@ -71,7 +72,7 @@ object CastAgora {
             }
         } } catch (e: Exception) {
             // O envio nem saiu: o que tocava aqui já foi silenciado; volta e o painel recebe o erro (antes: sem resposta e rádio muda).
-            android.util.Log.w("TvLauncher.Cast", "enviar: $e")
+            android.util.Log.w("TvLauncher.Cast", "enviar: ${e.safeSummary()}")
             situacao = "falhou"; c.voltar(); enviado = null; aviso(ctx.getString(R.string.cast_falhou, d.name))
             return JSONObject().put("erro", "falhou").toString()
         }

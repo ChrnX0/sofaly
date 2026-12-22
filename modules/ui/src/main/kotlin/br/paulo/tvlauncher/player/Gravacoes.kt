@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.StoredFile
 import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.resources.R
@@ -144,7 +145,7 @@ object Gravacoes {
         if (!PlayPolicy.allowed(PlayPolicy.Power.LIVE_TV_LISTS, BuildConfig.PLAY)) return false
         if (Build.VERSION.SDK_INT >= 26) ctx.startForegroundService(i) else ctx.startService(i)
         true
-    } catch (e: Exception) { Log.w(TAG, "não iniciei o serviço: $e"); false }
+    } catch (e: Exception) { Log.w(TAG, "não iniciei o serviço: ${e.safeSummary()}"); false }
 
     // ---------------------------------------------------------------- agendamentos
 

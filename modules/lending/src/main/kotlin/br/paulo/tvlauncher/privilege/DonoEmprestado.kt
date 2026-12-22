@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.privilege
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.AppIdentity
 import android.app.admin.DevicePolicyManager
 import android.content.Context
@@ -171,7 +172,7 @@ object DonoEmprestado {
     private fun encerrar(ctx: Context, uid: Int) {
         Fundo.rodar("dono-encerrar") {
             try { com.rosan.dhizuku.server_api.DhizukuService.encerrarDoUid(uid); anotar(ctx, "encerrado o que uid=$uid rodava") }
-            catch (e: Throwable) { anotar(ctx, "não encerrei uid=$uid: $e") }
+            catch (e: Throwable) { anotar(ctx, "não encerrei uid=$uid: ${e.safeSummary()}") }
             // Os UserServices de TODOS os apps dividem o processo :dhizuku_usuario (uid do launcher): o "onDestroy" só
             // fecha o processo quando não sobra serviço de outro app, e um serviço subindo no meio da revogação escapava.
             // Mata o processo inteiro; os apps ainda autorizados religam o serviço quando precisarem.
@@ -180,7 +181,7 @@ object DonoEmprestado {
                 am.runningAppProcesses?.filter { it.processName == ctx.packageName + ":dhizuku_usuario" }?.forEach {
                     android.os.Process.killProcess(it.pid); anotar(ctx, "processo dos serviços encerrado (pid ${it.pid})")
                 }
-            } catch (e: Throwable) { anotar(ctx, "não encerrei o processo dos serviços: $e") }
+            } catch (e: Throwable) { anotar(ctx, "não encerrei o processo dos serviços: ${e.safeSummary()}") }
         }
     }
 
@@ -194,12 +195,12 @@ object DonoEmprestado {
         if (Build.VERSION.SDK_INT < 26 || !somosDono(ctx)) return
         val dpm = ctx.getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
         val admin = AppIdentity.admin(ctx)
-        try { dpm.setDelegatedScopes(admin, pacote, emptyList()) } catch (e: Exception) { anotar(ctx, "não tirei os escopos de $pacote: $e") }
+        try { dpm.setDelegatedScopes(admin, pacote, emptyList()) } catch (e: Exception) { anotar(ctx, "não tirei os escopos de $pacote: ${e.safeSummary()}") }
         val mantidos = mapa(ctx).values.filter { it.total }.map { it.pacote }.toSet()
         val delegados = ESCOPOS.flatMap { e -> runCatching { dpm.getDelegatePackages(admin, e) }.getOrNull().orEmpty() }.toSet()
         for (p in delegados - mantidos - ctx.packageName) {
             try { dpm.setDelegatedScopes(admin, p, emptyList()); anotar(ctx, "escopos de $p tirados") }
-            catch (e: Exception) { anotar(ctx, "não tirei os escopos de $p: $e") }
+            catch (e: Exception) { anotar(ctx, "não tirei os escopos de $p: ${e.safeSummary()}") }
         }
     }
 

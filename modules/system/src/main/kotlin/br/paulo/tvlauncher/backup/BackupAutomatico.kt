@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.backup
 
+import br.paulo.tvlauncher.safeSummary
 import android.content.Context
 import android.util.Log
 import java.io.File
@@ -31,7 +32,7 @@ object BackupAutomatico {
     /** Chamado da HOME e do boot: agenda a verificação numa thread e volta na hora. */
     fun talvezGravar(ctx: Context) {
         val app = ctx.applicationContext
-        fila.execute { try { gravarSePreciso(app, System.currentTimeMillis()) } catch (e: Exception) { Log.w(TAG, "backup automático falhou", e) } }
+        fila.execute { try { gravarSePreciso(app, System.currentTimeMillis()) } catch (e: Exception) { Log.w(TAG, "backup automático falhou: ${e.safeSummary()}") } }
     }
 
     /** Grava a cópia de hoje se ainda não existe. Devolve o arquivo gravado, ou null se não precisou. */

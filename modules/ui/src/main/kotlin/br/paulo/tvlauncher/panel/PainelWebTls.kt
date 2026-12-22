@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.safeSummary
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.Config
@@ -42,7 +43,7 @@ internal fun PainelWeb.iniciarTls(minha: Int) {
 private fun PainelWeb.cuidarCertificadoPublico(minha: Int) {
     Thread({
         while (geracao == minha) {
-            runCatching { PublicCertificate.cuidar(app) }.onFailure { Log.w(TAG, "certificado público: $it") }
+            runCatching { PublicCertificate.cuidar(app) }.onFailure { Log.w(TAG, "certificado público: ${it.safeSummary()}") }
             try { Thread.sleep(PublicCertificate.CICLO_MS) } catch (_: InterruptedException) { return@Thread }
         }
     }, "Painel-cert-publico").apply { priority = Thread.MIN_PRIORITY; isDaemon = true }.start()
@@ -61,7 +62,7 @@ internal fun PainelWeb.abrirTls(minha: Int, e: CertificadoX509.Emissao) {
             break
         } catch (ex: IOException) {
             try { novo.close() } catch (_: IOException) {}   // limpeza: se já estava fechado/solto, não muda nada
-            if (vez == 3) { Log.w(TAG, "não consegui abrir a porta https ${PainelTls.PORTA}: $ex"); return }
+            if (vez == 3) { Log.w(TAG, "não consegui abrir a porta https ${PainelTls.PORTA}: ${ex.safeSummary()}"); return }
             try { Thread.sleep(500) } catch (_: InterruptedException) { return }
         }
     }

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.TvScreens
 import br.paulo.tvlauncher.TvShell
 import android.app.ActivityManager
@@ -41,7 +42,7 @@ object LimpezaMedida {
             .map { it.packageName }
             .filter { componente(ctx, it) != null }
             .take(n)
-    } catch (e: Exception) { Log.w(TAG, "uso: $e"); emptyList() }
+    } catch (e: Exception) { Log.w(TAG, "uso: ${e.safeSummary()}"); emptyList() }
 
     private fun componente(ctx: Context, p: String): String? {
         val pm = ctx.packageManager
@@ -118,7 +119,7 @@ object LimpezaMedida {
         try {
             app.startActivity(TvScreens.intent(app, TvScreens.CONFIG)
                 .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_REORDER_TO_FRONT))
-        } catch (e: Exception) { Log.w(TAG, "não voltou para as Configurações: $e") }
+        } catch (e: Exception) { Log.w(TAG, "não voltou para as Configurações: ${e.safeSummary()}") }
     }
 
     fun medirAntes(ctx: Context): AntesDepois.Medida =

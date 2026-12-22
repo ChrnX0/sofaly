@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.weather
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.TvNotice
 import android.content.Context
@@ -65,8 +66,8 @@ object AvisoChuva {
                 rede.execute {
                     verificar(app)
                     // Ideia 94: calor/frio forte no mesmo relógio (só busca a previsão na hora de avisar).
-                    runCatching { AvisoTemperatura.verificar(app) }.onFailure { Log.w(TAG, "temperatura: $it") }
-                    runCatching { AvisoOficial.verificar(app) }.onFailure { Log.w(TAG, "oficial: $it") }   // INMET (02/12/2026)
+                    runCatching { AvisoTemperatura.verificar(app) }.onFailure { Log.w(TAG, "temperatura: ${it.safeSummary()}") }
+                    runCatching { AvisoOficial.verificar(app) }.onFailure { Log.w(TAG, "oficial: ${it.safeSummary()}") }   // INMET (02/12/2026)
                 }
                 principal.postDelayed(this, INTERVALO_MIN * 60_000L)
             }
@@ -92,7 +93,7 @@ object AvisoChuva {
             return "já está chovendo"
 
         val previsao = try { buscar(app, agora) } catch (e: Exception) {
-            Log.w(TAG, "previsão falhou: $e"); return "previsão falhou: ${e.javaClass.simpleName}"
+            Log.w(TAG, "previsão falhou: ${e.safeSummary()}"); return "previsão falhou: ${e.javaClass.simpleName}"
         } ?: return "sem chuva à vista"
         val r = TvNotice.show(app, app.getString(R.string.ch_chuva), app.getString(R.string.ch_chance, previsao.chance, previsao.hora),
             SEGUNDOS_NA_TELA, sound = false, keepIfScreenOff = false, icon = IconeLinha(IconeLinha.Tipo.CHUVA))

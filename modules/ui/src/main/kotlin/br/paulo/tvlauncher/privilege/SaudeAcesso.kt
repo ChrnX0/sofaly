@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.privilege
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.ScreenOn
 import br.paulo.tvlauncher.TvAccessibility
@@ -79,10 +80,10 @@ object SaudeAcesso {
                     ScreenOn.since = if (i.action == Intent.ACTION_SCREEN_ON) SystemClock.elapsedRealtime() else Long.MAX_VALUE
                 }
             }, IntentFilter().apply { addAction(Intent.ACTION_SCREEN_ON); addAction(Intent.ACTION_SCREEN_OFF) })
-        } catch (e: Exception) { Log.w(TAG, "sem receiver da tela: $e") }
+        } catch (e: Exception) { Log.w(TAG, "sem receiver da tela: ${e.safeSummary()}") }
         val tick = object : Runnable {
             override fun run() {
-                try { conferir(app) } catch (e: Exception) { Log.w(TAG, "conferir falhou: $e") }
+                try { conferir(app) } catch (e: Exception) { Log.w(TAG, "conferir falhou: ${e.safeSummary()}") }
                 principal.postDelayed(this, TICK_MS)
             }
         }
@@ -215,7 +216,7 @@ object SaudeAcesso {
                 .putExtra(SaudeAvisoActivity.EXTRA_SHELL, avisarShell)
                 .putExtra(SaudeAvisoActivity.EXTRA_TUNEL, avisarTunel)
                 .putExtra(SaudeAvisoActivity.EXTRA_MINUTOS, if (avisarShell) minutosForaShell(app) else ((agora - tunel.foraDesde) / 60_000).toInt()))
-        } catch (e: Exception) { Log.w(TAG, "não abri o aviso: $e"); return }
+        } catch (e: Exception) { Log.w(TAG, "não abri o aviso: ${e.safeSummary()}"); return }
         // Marca já: uma vez por queda, e a hora vai para as prefs para valer também depois de um reinício do launcher.
         val ed = p.edit()
         if (avisarShell) { shell = shell.copy(avisado = true); ed.putLong("aviso_shell", parede) }

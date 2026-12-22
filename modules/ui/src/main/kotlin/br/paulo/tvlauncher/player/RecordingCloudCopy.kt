@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.StoredFile
 import android.content.Context
 import android.util.Log
@@ -160,7 +161,7 @@ object RecordingCloudCopy {
                 aoComecar(nomeAlvo)
                 runCatching { copiar(app, c) }
             }
-            r.exceptionOrNull()?.let { Log.w(TAG, "cópia de ${c.arquivo} para a nuvem falhou (${c.tentativas + 1}): ${it.javaClass.simpleName} ${it.message?.take(80)}") }
+            r.exceptionOrNull()?.let { Log.w(TAG, "cópia de ${c.arquivo} para a nuvem falhou (${c.tentativas + 1}): ${it.safeSummary()}") }
             val ok = r.isSuccess
             if (ok) {
                 feitas[nomeAlvo!!] = (feitas[nomeAlvo] ?: 0) + 1

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.backup
 
+import br.paulo.tvlauncher.safeSummary
 import android.content.Context
 import android.content.SharedPreferences
 import android.util.Log
@@ -201,13 +202,13 @@ object BackupConfig {
             Despertador.agendar(ctx)   // os alarmes restaurados precisam ser agendados de novo
             // As rotinas e o timer também (antes só o despertador: uma rotina restaurada só valia ao reabrir a HOME).
             // Cada um no seu runCatching: um erro aqui não pode desfazer as preferências já gravadas.
-            runCatching { Rotinas.agendar(ctx, recuperar = false) }.onFailure { Log.w(TAG, "reagendar rotinas: $it") }   // a "armada" do arquivo não roda aqui
-            runCatching { Timer.reagendar(ctx) }.onFailure { Log.w(TAG, "reagendar timer: $it") }
+            runCatching { Rotinas.agendar(ctx, recuperar = false) }.onFailure { Log.w(TAG, "reagendar rotinas: ${it.safeSummary()}") }   // a "armada" do arquivo não roda aqui
+            runCatching { Timer.reagendar(ctx) }.onFailure { Log.w(TAG, "reagendar timer: ${it.safeSummary()}") }
             Log.i(TAG, "restaurado: $n chaves")
             return n
         } catch (e: Exception) {
             // Falhou no meio (um arquivo gravou e outro não): volta tudo ao estado de antes, para não ficar misturado.
-            Log.w(TAG, "restaurar falhou no meio, voltando ao anterior: $e")
+            Log.w(TAG, "restaurar falhou no meio, voltando ao anterior: ${e.safeSummary()}")
             try { aplicar(ctx, JSONObject(anterior).getJSONObject("arquivos")) } catch (e2: Exception) {
                 // Não dá para dizer "as de antes foram mantidas" (#557): o painel avisa e aponta a cópia de antes.
                 Log.w(TAG, "e voltar também falhou: $e2")

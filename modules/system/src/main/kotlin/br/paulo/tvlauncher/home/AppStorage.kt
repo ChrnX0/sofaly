@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import android.content.pm.ApplicationInfo
@@ -83,7 +84,7 @@ object AppStorage {
     /** Em segundo plano, para o menu já saber na próxima vez (abrir a HOME, pen drive entrou ou saiu). */
     fun atualizarEmFundo(ctx: Context) {
         val app = ctx.applicationContext
-        Fundo.rodar("AppStorage") { try { atualizar(app) } catch (e: Throwable) { Log.w(TAG, "atualizar: ${e.message}") } }
+        Fundo.rodar("AppStorage") { try { atualizar(app) } catch (e: Throwable) { Log.w(TAG, "atualizar: ${e.safeSummary()}") } }
     }
 
     /**

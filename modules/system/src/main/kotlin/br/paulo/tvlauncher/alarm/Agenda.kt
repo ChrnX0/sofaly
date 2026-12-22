@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.alarm
 
+import br.paulo.tvlauncher.safeSummary
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
@@ -130,7 +131,7 @@ object Agenda {
                 }
             }
         } catch (e: Exception) {
-            Log.w("TvLauncher.Agenda", "erro lendo a agenda: $e")
+            Log.w("TvLauncher.Agenda", "erro lendo a agenda: ${e.safeSummary()}")
         }
         if (cru) return saida
         // Sempre (antes só com 2+ contas): uma conta só também pode assinar feriados de vários países e idiomas.
@@ -144,7 +145,7 @@ object Agenda {
             "${CalendarContract.Calendars.ACCOUNT_NAME} IN (${contas.joinToString(",") { "?" }}) AND ${CalendarContract.Calendars.ACCOUNT_TYPE} = 'com.google' AND ${CalendarContract.Calendars.VISIBLE} = 1",
             contas.toTypedArray(), null
         )?.use { c -> buildList { while (c.moveToNext()) c.getString(0)?.let { add(it) } } }.orEmpty()
-    } catch (e: Exception) { Log.w("TvLauncher.Agenda", "erro lendo as agendas: $e"); emptyList() }
+    } catch (e: Exception) { Log.w("TvLauncher.Agenda", "erro lendo as agendas: ${e.safeSummary()}"); emptyList() }
 
     /**
      * Os compromissos de hoje (a partir de agora) em uma frase para a voz, ou null se não houver nenhum:

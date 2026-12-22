@@ -491,7 +491,7 @@ class AlarmeTocandoActivity : Activity() {
             if (pausouOuvir) br.paulo.tvlauncher.listen.OuvirEstado.comandar(applicationContext, br.paulo.tvlauncher.listen.OuvirEstado.CONTINUAR)
             for (i in fila + RingingAlarm.release()) {
                 try { applicationContext.startActivity(Intent(i).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
-                catch (e: Exception) { Log.w("TvLauncher.Alarme", "não reabri o toque da fila: $e") }
+                catch (e: Exception) { Log.w("TvLauncher.Alarme", "não reabri o toque da fila: ${e.safeSummary()}") }
             }
         }
         fila.clear()

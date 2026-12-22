@@ -121,7 +121,7 @@ class OuvirServico : Service() {
                 .putExtra(EXTRA_DA_FILA, daFila)
             try {
                 if (Build.VERSION.SDK_INT >= 26) ctx.startForegroundService(i) else ctx.startService(i)
-            } catch (ex: Exception) { Log.w(TAG, "não deu para começar o serviço: $ex") }
+            } catch (ex: Exception) { Log.w(TAG, "não deu para começar o serviço: ${ex.safeSummary()}") }
         }
 
         /** Toca a rádio [r] (troca a que estiver tocando). Chame com a tela na frente: é ela que dá a licença de começar. */
@@ -152,7 +152,7 @@ class OuvirServico : Service() {
             val i = Intent(ctx, OuvirServico::class.java).setAction(ACAO_RUIDO).putExtra(EXTRA_COR, cor.name).putExtra(EXTRA_DURACAO, duracaoMs)
             try {
                 if (Build.VERSION.SDK_INT >= 26) ctx.startForegroundService(i) else ctx.startService(i)
-            } catch (e: Exception) { Log.w(TAG, "não deu para começar o serviço: $e") }
+            } catch (e: Exception) { Log.w(TAG, "não deu para começar o serviço: ${e.safeSummary()}") }
         }
 
         fun tocarRadio(ctx: Context, r: Radios.Radio) {
@@ -160,7 +160,7 @@ class OuvirServico : Service() {
             val i = Intent(ctx, OuvirServico::class.java).setAction(ACAO_RADIO).putExtra(EXTRA_RADIO, Radios.paraJson(listOf(r)).toString())
             try {
                 if (Build.VERSION.SDK_INT >= 26) ctx.startForegroundService(i) else ctx.startService(i)
-            } catch (e: Exception) { Log.w(TAG, "não deu para começar o serviço: $e") }
+            } catch (e: Exception) { Log.w(TAG, "não deu para começar o serviço: ${e.safeSummary()}") }
         }
     }
 

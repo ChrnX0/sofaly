@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.logFailure
 import android.content.ComponentName
 import android.content.Context
@@ -124,7 +125,7 @@ object OnDemandTv {
             if (i == null) { Log.w(TAG, "$pkg não abriu depois de descongelar"); main.post(falhou); return@rodar }
             save(app, OnDemand.update(entries(app), pkg) { it.copy(thawedAt = System.currentTimeMillis(), leftAt = 0L) })
             val abrir = i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            main.post { runCatching { app.startActivity(abrir) }.onFailure { Log.w(TAG, "abrir $pkg: $it"); falhou() } }
+            main.post { runCatching { app.startActivity(abrir) }.onFailure { Log.w(TAG, "abrir $pkg: ${it.safeSummary()}"); falhou() } }
         }
     }
 

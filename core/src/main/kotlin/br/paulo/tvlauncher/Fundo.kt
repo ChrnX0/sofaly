@@ -67,7 +67,7 @@ object Fundo {
             runCatching { Process.setThreadPriority(Process.THREAD_PRIORITY_BACKGROUND) }
             tarefa()
         } catch (e: Exception) {
-            Log.w(TAG, "$nome: ${e.javaClass.simpleName}: ${e.message?.take(120)}")
+            Log.w(TAG, "$nome: ${e.safeSummary()}")
             ErrosTratados.anotar(nome, e)   // o logcat ninguém lê na TV: fica para o erros_recentes (caça 04/12/2026)
         } finally {
             t.name = antes

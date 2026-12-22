@@ -140,7 +140,7 @@ object Rotinas {
             if (android.os.Build.VERSION.SDK_INT >= 31 && !am.canScheduleExactAlarms()) am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, prox.second, pi)
             else am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, prox.second, pi)
         } catch (e: SecurityException) {
-            Log.w(TAG, "sem alarme exato, vai inexato: $e")
+            Log.w(TAG, "sem alarme exato, vai inexato: ${e.safeSummary()}")
             am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, prox.second, pi)
         }
         sp.edit().putInt(ARMADA_ID, prox.first.id).putLong(ARMADA_EM, prox.second).apply()
@@ -306,7 +306,7 @@ object Rotinas {
             RingingAlarm.startOrQueue(ctx, Intent().setClassName(ctx, AppIdentity.className("RotinaAcordarActivity"))
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)
                 .putExtra("pacote", pacote))
-        } catch (e: Exception) { Log.w(TAG, "não consegui acordar a TV: $e") }
+        } catch (e: Exception) { Log.w(TAG, "não consegui acordar a TV: ${e.safeSummary()}") }
     }
 
     /**
@@ -320,7 +320,7 @@ object Rotinas {
             TvAccessibility.service?.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_LOCK_SCREEN) == true
         } catch (e: Exception) { false }
         if (pelaAcessibilidade) return
-        try { app.getSystemService(DevicePolicyManager::class.java).lockNow() } catch (e: Exception) { Log.w(TAG, "lockNow: $e") }
+        try { app.getSystemService(DevicePolicyManager::class.java).lockNow() } catch (e: Exception) { Log.w(TAG, "lockNow: ${e.safeSummary()}") }
     }
 
     // ---------------------------------------------------------------- textos

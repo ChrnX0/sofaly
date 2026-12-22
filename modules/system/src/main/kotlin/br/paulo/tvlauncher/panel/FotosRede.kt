@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import android.graphics.Bitmap
@@ -144,7 +145,7 @@ object FotosRede {
         if (c == null) { Log.i(TAG, "a conta da pasta foi removida: parando"); escolher(ctx, null); return@synchronized }
         val fotos = try {
             fotosDa(if (o.tipo == ContaMidia.WEBDAV) WebDav.listar(c, o.caminho) else Pastas.listar(c, o.caminho))
-        } catch (e: Exception) { Log.w(TAG, "listar: $e"); return@synchronized }
+        } catch (e: Exception) { Log.w(TAG, "listar: ${e.safeSummary()}"); return@synchronized }
         val dir = pasta(ctx).apply { mkdirs() }
         val locais = dir.listFiles()?.map { it.name }?.toSet().orEmpty()
         val (baixar, apagar) = plano(fotos.map { it.id }, locais)
@@ -164,7 +165,7 @@ object FotosRede {
                 bmp.recycle()
                 if (!gravou || tmp.length() == 0L || !tmp.renameTo(File(dir, nomeLocal(caminho)))) { tmp.delete(); continue }
                 ok++
-            } catch (e: Throwable) { Log.w(TAG, "foto: $e") }   // OutOfMemoryError incluso: pula essa foto
+            } catch (e: Throwable) { Log.w(TAG, "foto: ${e.safeSummary()}") }   // OutOfMemoryError incluso: pula essa foto
         }
         // Só grava a data se a pasta escolhida ainda é esta: senão a cópia longa trazia de volta a pasta antiga
         // (ou religava uma que a pessoa mandou parar).

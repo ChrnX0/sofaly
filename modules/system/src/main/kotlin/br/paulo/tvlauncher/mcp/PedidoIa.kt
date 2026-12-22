@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.mcp
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.ErroMotivo
 import br.paulo.tvlauncher.TvNotice
 import android.content.Context
@@ -177,7 +178,7 @@ object PedidoIa {
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP))
         } catch (e: Exception) {
             p.situacao = Situacao.ERRO; p.mensagem = "não consegui abrir a confirmação na TV"
-            Log.w(TAG, "confirmação não abriu: $e")
+            Log.w(TAG, "confirmação não abriu: ${e.safeSummary()}")
             return
         }
         ui.postDelayed({

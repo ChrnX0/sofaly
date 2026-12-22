@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.input
 
+import br.paulo.tvlauncher.safeSummary
 import android.content.Context
 import android.media.audiofx.AudioEffect
 import android.media.audiofx.DynamicsProcessing
@@ -61,7 +62,7 @@ class EfeitosSom {
             efeito = dp; sessao = sessaoAudio
             Log.i(TAG, "efeito ligado: sessão $sessaoAudio volume=$volumeIgual voz=$vozClara ativo=${dp.enabled}")
         } catch (e: Exception) {
-            Log.w(TAG, "efeito não pôde ser criado: $e")   // aparelho sem o efeito ou sessão já fechada: som normal
+            Log.w(TAG, "efeito não pôde ser criado: ${e.safeSummary()}")   // aparelho sem o efeito ou sessão já fechada: som normal
             soltar()
         }
     }

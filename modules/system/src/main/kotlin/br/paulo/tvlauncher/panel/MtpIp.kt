@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.takeSafe
 import java.io.ByteArrayOutputStream
 import java.io.EOFException
@@ -96,7 +97,7 @@ class MtpServico(
             porIp.merge(ip, 1, Int::plus)
             abertas.add(c)
             Thread({
-                try { atender(c) } catch (e: Exception) { if (e !is EOFException && e !is java.net.SocketException) registro("conexão caiu: $e") }
+                try { atender(c) } catch (e: Exception) { if (e !is EOFException && e !is java.net.SocketException) registro("conexão caiu: ${e.safeSummary()}") }
                 finally {
                     abertas.remove(c); vivas.decrementAndGet()
                     porIp.computeIfPresent(ip) { _, n -> if (n <= 1) null else n - 1 }   // null = apaga a chave

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import android.net.wifi.WifiManager
@@ -105,16 +106,16 @@ object AnuncioUpnp {
         // Sem socket: solta a vaga (thread = null) para o próximo ligar() tentar de novo; antes o anúncio nunca mais voltava
         // (debug 20/11/2026), o que ficou mais provável com a volta a cada troca de IP.
         val envio = try { DatagramSocket(InetSocketAddress(InetAddress.getByName(ip), 0)) } catch (e: Exception) {
-            Log.w(TAG, "sem socket: $e"); synchronized(this) { if (thread === eu) thread = null }; return
+            Log.w(TAG, "sem socket: ${e.safeSummary()}"); synchronized(this) { if (thread === eu) thread = null }; return
         }
         fun mandar(textos: List<String>, para: InetAddress, porta: Int) = textos.forEach {
             val b = it.toByteArray(Charsets.US_ASCII)
-            try { envio.send(DatagramPacket(b, b.size, para, porta)) } catch (e: Exception) { Log.w(TAG, "envio: $e") }
+            try { envio.send(DatagramPacket(b, b.size, para, porta)) } catch (e: Exception) { Log.w(TAG, "envio: ${e.safeSummary()}") }
         }
         // Wi-Fi descarta multicast que chega sem esta trava (a placa economiza energia). No cabo, não faz diferença.
         // Local de cada thread (18/11/2026): num desligar+ligar rápido a thread velha soltava a trava da nova.
         val trava = try { (app.getSystemService(Context.WIFI_SERVICE) as? WifiManager)?.createMulticastLock("onetv-ssdp")?.apply { setReferenceCounted(false); acquire() }
-        } catch (e: Exception) { Log.w(TAG, "trava multicast: $e"); null }
+        } catch (e: Exception) { Log.w(TAG, "trava multicast: ${e.safeSummary()}"); null }
         // Só responde a buscas da rede de casa (18/11/2026): a resposta vai para o endereço de origem, que pode ser forjado.
         val minha = InetAddress.getByName(ip)
         val prefixo = try { NetworkInterface.getByInetAddress(minha)?.interfaceAddresses?.firstOrNull { it.address == minha }?.networkPrefixLength?.toInt() } catch (_: Exception) { null } ?: 24
@@ -125,7 +126,7 @@ object AnuncioUpnp {
                 joinGroup(InetSocketAddress(grupo, Ssdp.PORTA), NetworkInterface.getByInetAddress(InetAddress.getByName(ip)))
                 soTimeout = CONFERE_IP_MS.toInt()
             }
-        } catch (e: Exception) { Log.i(TAG, "porta 1900 ocupada, só anúncios: $e"); null }
+        } catch (e: Exception) { Log.i(TAG, "porta 1900 ocupada, só anúncios: ${e.safeSummary()}"); null }
         escuta = s
         try {
             // O servidor MTP acabou de subir (processo novo, atualização do launcher): o Windows ainda acha que a conexão
@@ -181,7 +182,7 @@ object AnuncioUpnp {
             }
         } catch (_: InterruptedException) {
         } catch (e: Exception) {
-            if (thread === eu) Log.w(TAG, "parou: $e")
+            if (thread === eu) Log.w(TAG, "parou: ${e.safeSummary()}")
         } finally {
             // "Saí" só se ninguém tomou o lugar: num desligar+ligar rápido o adeus da thread velha chegava depois do olá
             // da nova e o Windows soltava a TV.

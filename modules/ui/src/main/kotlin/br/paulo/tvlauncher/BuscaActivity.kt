@@ -168,7 +168,7 @@ class BuscaActivity : Activity() {
                 .also { Log.i(TAG, "índice: ${canais.size} canais, ${filmes.size} filmes, ${series.size} séries, " +
                     "${it.titulos.size} títulos do guia em ${System.currentTimeMillis() - t0} ms") }
         } catch (e: Exception) {
-            Log.w(TAG, "carregar: $e")
+            Log.w(TAG, "carregar: ${e.safeSummary()}")
             val listaApps = apps()
             Dados(emptyList(), emptyList(), emptyList(), emptyList(), BuscaUnica.indexar(listaApps) { it.second }, emptyMap(),
                 comGoogleTv(this, listaApps.map { it.first }.toSet()), ajuda = topicosAjuda(),
@@ -287,7 +287,7 @@ class BuscaActivity : Activity() {
         val minha = ++geracao
         Fundo.rodar("busca") {
             val t0 = System.currentTimeMillis()
-            val r = try { if (termo.length < 2) inicio() + hoje(d) else resultados(d, termo) } catch (e: Exception) { Log.w(TAG, "busca: $e"); emptyList() }
+            val r = try { if (termo.length < 2) inicio() + hoje(d) else resultados(d, termo) } catch (e: Exception) { Log.w(TAG, "busca: ${e.safeSummary()}"); emptyList() }
             if (termo.length >= 2) Log.i(TAG, "busca (${termo.length} letras): ${System.currentTimeMillis() - t0} ms")
             ui.post { if (minha == geracao && !isFinishing) desenhar(termo, r) }
             // Ideia 82: depois, sem atrasar o resto, o que não está na lista e onde assistir.
@@ -431,7 +431,7 @@ class BuscaActivity : Activity() {
 
     internal fun abrirApp(pacote: String) {
         val i = packageManager.getLeanbackLaunchIntentForPackage(pacote) ?: packageManager.getLaunchIntentForPackage(pacote) ?: return
-        try { startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: Exception) { Log.w(TAG, "app: $e") }
+        try { startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: Exception) { Log.w(TAG, "app: ${e.safeSummary()}") }
     }
 
     /**

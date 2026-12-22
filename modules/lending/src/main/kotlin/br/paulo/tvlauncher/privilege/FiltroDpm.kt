@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.privilege
 
+import br.paulo.tvlauncher.safeSummary
 import android.content.ComponentName
 import android.os.IBinder
 import android.os.IInterface
@@ -49,7 +50,7 @@ object FiltroDpm {
             Mapa(nomes, metodos).also { mapa = it; Log.i(TAG, "mapa do DPM: ${nomes.size} métodos") }
         } catch (e: Throwable) {
             falhou = true
-            Log.w(TAG, "sem mapa do DPM (chamadas filtradas serão negadas): $e")
+            Log.w(TAG, "sem mapa do DPM (chamadas filtradas serão negadas): ${e.safeSummary()}")
             null
         }
     }
@@ -88,7 +89,7 @@ object FiltroDpm {
             val genericos = m.genericParameterTypes
             tipos.indices.map { i -> lerArg(p, tipos[i], genericos[i]) ?: return null }
         } catch (e: Throwable) {
-            Log.w(TAG, "não li os argumentos de ${m.name}: $e")
+            Log.w(TAG, "não li os argumentos de ${m.name}: ${e.safeSummary()}")
             null
         } finally {
             p.recycle()

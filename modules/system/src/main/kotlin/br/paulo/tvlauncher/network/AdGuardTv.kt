@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.DeviceName
 import br.paulo.tvlauncher.TvNotice
@@ -170,7 +171,7 @@ object AdGuardTv {
                 am.setAndAllowWhileIdle(AlarmManager.ELAPSED_REALTIME_WAKEUP, quando, pendente(ctx))
             else am.setExactAndAllowWhileIdle(AlarmManager.ELAPSED_REALTIME_WAKEUP, quando, pendente(ctx))
             true
-        } catch (e: Exception) { Log.w(TAG, "pausa: alarme não agendado ($e); volta quando o launcher reabrir ou no painel"); false }
+        } catch (e: Exception) { Log.w(TAG, "pausa: alarme não agendado (${e.safeSummary()}); volta quando o launcher reabrir ou no painel"); false }
     }
 
     /**

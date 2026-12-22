@@ -22,7 +22,7 @@ class RotinaAcordarActivity : Activity() {
         // Um instante para a TV terminar de acordar antes de trocar de tela (sem isso, o app às vezes abre "atrás").
         window.decorView.postDelayed({
             // O despertador começou a tocar neste 1,5 s: o app espera ele ser parado (RingingAlarm).
-            try { RingingAlarm.startOrQueue(this, abrir.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: Exception) { Log.w("TvLauncher.Rotinas", "abrir $pacote: $e") }
+            try { RingingAlarm.startOrQueue(this, abrir.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: Exception) { Log.w("TvLauncher.Rotinas", "abrir $pacote: ${e.safeSummary()}") }
             finish()
         }, 1500)
     }

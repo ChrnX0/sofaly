@@ -12,7 +12,7 @@ import android.util.Log
  */
 fun <T> Result<T>.logFailure(tag: String, nome: String): Result<T> = onFailure {
     try {
-        Log.w(tag, "$nome: ${it::class.java.simpleName}")
+        Log.w(tag, "$nome: ${it.safeSummary()}")
     } catch (_: RuntimeException) {
         // Sem Log do Android (teste JVM): nada a fazer.
     }

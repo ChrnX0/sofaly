@@ -24,7 +24,7 @@ object FfNativo {
                 System.loadLibrary(lib)
             true
         } catch (e: Throwable) {
-            Log.w(TAG, "bibliotecas do FFmpeg/libass não carregaram: ${e.message}")
+            Log.w(TAG, "bibliotecas do FFmpeg/libass não carregaram: ${e.safeSummary()}")
             false
         }
     }

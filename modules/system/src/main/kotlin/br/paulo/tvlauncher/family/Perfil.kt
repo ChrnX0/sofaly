@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.family
 
+import br.paulo.tvlauncher.safeSummary
 import android.accounts.AccountManager
 import android.content.Context
 import android.util.Log
@@ -40,7 +41,7 @@ object Perfil {
         return try {
             AccountManager.get(contexto).getAccountsByType("com.google").map { it.name }
         } catch (e: Exception) {
-            Log.w(TAG, "sem acesso as contas: $e")
+            Log.w(TAG, "sem acesso as contas: ${e.safeSummary()}")
             emptyList()
         }
     }

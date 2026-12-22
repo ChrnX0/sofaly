@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.safeSummary
 import android.accessibilityservice.AccessibilityService
 import br.paulo.tvlauncher.TvAccessibility
 import android.content.Context
@@ -150,12 +151,12 @@ object SofyScreenCheckTv {
             for ((nome, classe) in lista) {
                 if (mexeram()) { parei = true; break }
                 val t = runCatching { ler(app, s, nome, classe, motivos) }
-                    .onFailure { Log.w(TAG, "$nome: $it"); motivos += "$nome: erro ${it.javaClass.simpleName}" }
+                    .onFailure { Log.w(TAG, "$nome: ${it.safeSummary()}"); motivos += "$nome: erro ${it.javaClass.simpleName}" }
                     .getOrNull()
                 if (t != null) {
                     lidas += t
                     if (nome in OK_SEGURO && !mexeram()) runCatching { okMudo(app, s, classe, t) }
-                        .onFailure { Log.w(TAG, "$nome: OK: $it") }.getOrNull()?.let { if (it) mudos += nome }
+                        .onFailure { Log.w(TAG, "$nome: OK: ${it.safeSummary()}") }.getOrNull()?.let { if (it) mudos += nome }
                 }
                 voltar(s)
             }
@@ -172,7 +173,7 @@ object SofyScreenCheckTv {
         if (lidas.size < lista.size && !parei) ObserverStore.logShadow(app, "self_defect", SofyScreenCheck.placar(lidas.size, lista.size, motivos))
         // Banco de prova (SofyBench): só guarda os textos para todos os modelos lerem a mesma tela; não analisa nem grava regra.
         if (capture) { for (t in lidas) SofyBenchTv.capture(t.nome, t.caixas.map { it.texto }); return }
-        for (t in lidas) runCatching { analisar(app, t) }.onFailure { Log.w(TAG, "${t.nome}: $it") }
+        for (t in lidas) runCatching { analisar(app, t) }.onFailure { Log.w(TAG, "${t.nome}: ${it.safeSummary()}") }
         for (nome in mudos) {
             Log.w(TAG, "$nome: botão mudo")
             SofyLessonsTv.note(app, SofyLessons.Lesson.SCREEN_MUTE_BUTTON, nome)
@@ -231,7 +232,7 @@ object SofyScreenCheckTv {
                 val preto = android.view.View(s).apply { setBackgroundColor(android.graphics.Color.BLACK); importantForAccessibility = android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO }
                 s.getSystemService(android.view.WindowManager::class.java).addView(preto, p)
                 v = preto
-            }.onFailure { Log.w(TAG, "véu: $it") }
+            }.onFailure { Log.w(TAG, "véu: ${it.safeSummary()}") }
             pronto.countDown()
         }
         pronto.await(2, java.util.concurrent.TimeUnit.SECONDS)

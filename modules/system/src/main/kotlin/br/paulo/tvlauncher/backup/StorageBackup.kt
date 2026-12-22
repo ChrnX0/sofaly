@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.backup
 
+import br.paulo.tvlauncher.safeSummary
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.home.AppStorage
@@ -99,7 +100,7 @@ object StorageBackup {
             Log.i(TAG, "backup: ${feito} bytes -> ${conta.nome}/$base")
             null
         } catch (e: Exception) {
-            Log.w(TAG, "backup falhou: $e")
+            Log.w(TAG, "backup falhou: ${e.safeSummary()}")
             e.message?.take(120) ?: e.javaClass.simpleName
         }
     }

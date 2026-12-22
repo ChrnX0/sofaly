@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.family
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.resources.R
@@ -263,7 +264,7 @@ object CuidarDeLongeTv {
         val arq = arquivoFoto(app)
         try {
             if (jpg != null) { arq.parentFile?.mkdirs(); arq.writeBytes(jpg) } else arq.delete()
-        } catch (e: Exception) { Log.w(TAG, "foto não gravada: $e") }
+        } catch (e: Exception) { Log.w(TAG, "foto não gravada: ${e.safeSummary()}") }
         prefs(app).edit().putLong("ajuda_em", agora).apply()
         val hora = CuidarDeLonge.textoHora(agora, fuso)
         val texto = app.getString(R.string.cuidar_push_ajuda, hora) +
@@ -410,7 +411,7 @@ object CuidarDeLongeTv {
                 .putExtra(EXTRA_MODO, modo).putExtra(EXTRA_CHAVE, chave)
                 .putExtra(EXTRA_TEXTO, texto).putExtra(EXTRA_MOMENTO, momento)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP))
-        } catch (e: Exception) { Log.w(TAG, "não abriu a tela ($modo): $e") }
+        } catch (e: Exception) { Log.w(TAG, "não abriu a tela ($modo): ${e.safeSummary()}") }
     }
 
     // ---------------------------------------------------------------- painel e adb

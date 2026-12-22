@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.relay
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.StoredFile
 import br.paulo.tvlauncher.ClockAge
 import android.content.Context
@@ -325,7 +326,7 @@ object RelayTv {
                     }
                 } finally { ws.fechar(); conectado = false }
             } catch (e: IOException) {
-                Log.w(TAG, "escuta caiu: ${e.message}")
+                Log.w(TAG, "escuta caiu: ${e.safeSummary()}")
             }
             Thread.sleep(espera)
             espera = minOf(espera * 2, 5 * 60_000L)
