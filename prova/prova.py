@@ -44,7 +44,8 @@ def esperar(f, s=20):
 def textos(): return [n.get('text') for n in nos() if n.get('text')]
 
 def pergunta_do_android():
-    return achar(rid=':id/permission_deny_button') if True else None
+    # Na 2ª pergunta o Android troca o botão por "Não permitir e não perguntar de novo" (outro id).
+    return next((n for n in nos() if n.get('resource-id', '').endswith((':id/permission_deny_button', ':id/permission_deny_and_dont_ask_again_button'))), None)
 def concedida(p):
     return bool(re.search(re.escape(p) + r': granted=true', sh('shell', 'dumpsys', 'package', PKG)))
 def topo():
