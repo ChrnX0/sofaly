@@ -76,8 +76,8 @@
     <string name="cel_fora_falhou">Olmadı. Evde, TV açıkken tekrar deneyin.</string>
     <string name="cel_fora_pronto">Tamam. Bu telefon artık TV\'yi evin dışından da kontrol ediyor.</string>
     <string name="cel_camera_negada">Uygulama kamerayı yalnızca TV ekranındaki kodu okumak için kullanır.</string>
-    <string name="cel_camera_bloqueada">Kamera bu uygulama için engelli. Uygulama ayarlarını açın ve kameraya izin verin.</string>
-    <string name="cel_microfone_bloqueado">Mikrofon bu uygulama için engellenmiş. Uygulama ayarlarını açıp mikrofona izin verin.</string>
+    <string name="cel_camera_no_access">Kameraya erişim yok. Android tekrar sormazsa uygulama ayarlarından izin verin.</string>
+    <string name="cel_mic_no_access">Mikrofona erişim yok. Android tekrar sormazsa uygulama ayarlarından izin verin.</string>
     <string name="cel_abrir_ajustes">Ayarları aç</string>
     <string name="cel_ctrl_ligar">Aç</string>
     <string name="cel_ctrl_dormir">Uyku</string>

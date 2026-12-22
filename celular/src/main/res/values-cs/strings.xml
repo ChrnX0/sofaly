@@ -80,8 +80,8 @@
     <string name="cel_fora_falhou">Nepovedlo se. Zkuste to znovu doma, se zapnutou televizí.</string>
     <string name="cel_fora_pronto">Hotovo. Tento telefon nyní ovládá televizi i mimo domov.</string>
     <string name="cel_camera_negada">Aplikace potřebuje kameru jen ke čtení kódu na obrazovce televize.</string>
-    <string name="cel_camera_bloqueada">Kamera je pro tuto aplikaci zablokována. Otevřete nastavení aplikace a povolte kameru.</string>
-    <string name="cel_microfone_bloqueado">Mikrofon je pro tuto aplikaci zablokovaný. Otevřete nastavení aplikace a mikrofon povolte.</string>
+    <string name="cel_camera_no_access">Bez přístupu ke kameře. Pokud se Android znovu nezeptá, povolte ji v nastavení aplikace.</string>
+    <string name="cel_mic_no_access">Bez přístupu k mikrofonu. Pokud se Android znovu nezeptá, povolte ho v nastavení aplikace.</string>
     <string name="cel_abrir_ajustes">Otevřít nastavení</string>
     <string name="cel_ctrl_ligar">Zapnout</string>
     <string name="cel_ctrl_dormir">Spát</string>

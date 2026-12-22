@@ -112,12 +112,12 @@ class PanelCameraMicTest {
 
     private fun aviso() = ShadowAlertDialog.getLatestAlertDialog()?.takeIf { it.isShowing }
 
-    @Test fun blockedForGoodOffersTheSystemSettings() {
+    @Test fun deniedWithoutRationaleOffersTheSystemSettings() {
         for ((permissao, recurso, texto) in listOf(
-            Triple(Manifest.permission.CAMERA, camera, R.string.cel_camera_bloqueada),
-            Triple(Manifest.permission.RECORD_AUDIO, mic, R.string.cel_microfone_bloqueado))) {
+            Triple(Manifest.permission.CAMERA, camera, R.string.cel_camera_no_access),
+            Triple(Manifest.permission.RECORD_AUDIO, mic, R.string.cel_mic_no_access))) {
             negar(permissao, recurso, explicaDepois = true)
-            assertNull("negada uma vez não é bloqueio", aviso())
+            assertNull("negada uma vez: o Android ainda pergunta, sem aviso", aviso())
             val (a, p) = negar(permissao, recurso, explicaDepois = false)
             assertTrue(p.negado)
             val d = aviso()!!
@@ -134,19 +134,18 @@ class PanelCameraMicTest {
         }
     }
 
-    @Test fun closingTheFirstQuestionIsNotABlock() {
-        negar(Manifest.permission.RECORD_AUDIO, mic, explicaDepois = false)
-        assertNull(aviso())
-    }
-
-    /** Negada duas vezes no leitor de QR do próprio app: o painel também não pode ficar só no erro genérico. */
-    @Test fun blockedInTheNativeQrReaderAlsoOffersTheSettings() {
-        val leitor = Robolectric.buildActivity(br.paulo.onetv.celular.TvsActivity::class.java).setup().get()
-        leitor.onRequestPermissionsResult(8, arrayOf(Manifest.permission.CAMERA), intArrayOf(PackageManager.PERMISSION_DENIED))
-        ShadowLooper.idleMainLooper()
-        aviso()?.dismiss()
-        negar(Manifest.permission.CAMERA, camera, explicaDepois = false)
-        assertEquals(app.getString(R.string.cel_camera_bloqueada), shadowOf(aviso()!!).message.toString())
+    /**
+     * "Só desta vez" vencido, permissão retirada por falta de uso, pergunta fechada sem escolher: o app não guarda
+     * histórico, então pede ao Android outra vez e, se ele negar sem explicar, não afirma que está bloqueada.
+     */
+    @Test fun alwaysAsksAndroidAgainAndNeverClaimsABlock() {
+        repeat(3) {
+            val (a, p) = negar(Manifest.permission.CAMERA, camera, explicaDepois = false)
+            assertArrayEquals(arrayOf(Manifest.permission.CAMERA), shadowOf(a).lastRequestedPermission.requestedPermissions)
+            assertTrue(p.negado)
+            assertEquals(app.getString(R.string.cel_camera_no_access), shadowOf(aviso()!!).message.toString())
+            aviso()!!.dismiss()
+        }
     }
 
     @Test fun onlyThePinnedHttpsOfTheTvGets() {

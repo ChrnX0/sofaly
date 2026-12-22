@@ -80,8 +80,8 @@
     <string name="cel_fora_falhou">Ei onnistunut. Yritä uudelleen kotona televisio päällä.</string>
     <string name="cel_fora_pronto">Valmis. Tämä puhelin ohjaa nyt televisiota myös poissa kotoa.</string>
     <string name="cel_camera_negada">Sovellus tarvitsee kameraa vain television ruudulla näkyvän koodin lukemiseen.</string>
-    <string name="cel_camera_bloqueada">Kamera on estetty tältä sovellukselta. Avaa sovelluksen asetukset ja salli kamera.</string>
-    <string name="cel_microfone_bloqueado">Mikrofoni on estetty tältä sovellukselta. Avaa sovelluksen asetukset ja salli mikrofoni.</string>
+    <string name="cel_camera_no_access">Ei pääsyä kameraan. Jos Android ei kysy uudelleen, salli se sovelluksen asetuksissa.</string>
+    <string name="cel_mic_no_access">Ei pääsyä mikrofoniin. Jos Android ei kysy uudelleen, salli se sovelluksen asetuksissa.</string>
     <string name="cel_abrir_ajustes">Avaa asetukset</string>
     <string name="cel_ctrl_ligar">Käynnistä</string>
     <string name="cel_ctrl_dormir">Lepotila</string>

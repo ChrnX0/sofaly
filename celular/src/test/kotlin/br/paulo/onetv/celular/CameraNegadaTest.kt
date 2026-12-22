@@ -15,7 +15,7 @@ import javax.xml.parsers.DocumentBuilderFactory
 class CameraNegadaTest {
     private val raiz = listOf(File(".."), File(".")).first { File(it, "celular/src/main/res/values").isDirectory }
     private val fonte = File(raiz, "celular/src/main/kotlin/br/paulo/onetv/celular/TvsActivity.kt").readText()
-    private val novos = listOf("cel_camera_negada", "cel_camera_bloqueada", "cel_abrir_ajustes")
+    private val novos = listOf("cel_camera_negada", "cel_camera_no_access", "cel_abrir_ajustes")
 
     private fun corpo(fun_: String): String {
         val i = fonte.indexOf("fun $fun_(")

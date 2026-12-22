@@ -73,8 +73,6 @@ class PainelActivity : Activity() {
     private var midia: PermissionRequest? = null
     private val pedidoMidia = 42
     private var aviso: AlertDialog? = null
-    /** Antes da pergunta o Android ainda explicaria? Separa "bloqueada de vez" de "a pergunta foi só fechada". */
-    private var podiaExplicar = emptySet<String>()
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -170,7 +168,6 @@ class PainelActivity : Activity() {
             if (faltam.isEmpty()) { pedido.grant(recursos.toTypedArray()); return }
             midia?.deny()   // um pedido esquecido deixaria a página esperando para sempre
             midia = pedido
-            podiaExplicar = faltam.filter { shouldShowRequestPermissionRationale(it) }.toSet()
             requestPermissions(faltam.toTypedArray(), pedidoMidia)
         }
 
@@ -203,27 +200,18 @@ class PainelActivity : Activity() {
         // Confere o estado em vez da resposta: cobre a pergunta fechada sem resposta (resultados vazios).
         val dados = pedido.resources.filter { r -> PERMISSOES[r]?.let { checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED } == true }
         if (dados.isEmpty()) pedido.deny() else pedido.grant(dados.toTypedArray())
-        permissoes.firstOrNull { bloqueada(it) }?.let { avisarBloqueada(it) }
+        // Negada e o Android não sugere explicar: pode ser bloqueio de vez ou só a pergunta fechada, e ele não diz qual.
+        // Por isso o aviso não afirma "bloqueada": diz que não há acesso e oferece os ajustes para o caso de ele não perguntar.
+        permissoes.firstOrNull {
+            checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED && !shouldShowRequestPermissionRationale(it)
+        }?.let { avisarSemAcesso(it) }
     }
 
-    /**
-     * Negada de vez: o Android não pergunta mais, só os ajustes do app liberam. Sem a marca de uma negativa anterior,
-     * fechar a primeira pergunta sem responder (tocar fora) pareceria bloqueio.
-     */
-    private fun bloqueada(permissao: String): Boolean {
-        if (checkSelfPermission(permissao) == PackageManager.PERMISSION_GRANTED) return false
-        val marcas = getSharedPreferences("permissoes", MODE_PRIVATE)
-        if (shouldShowRequestPermissionRationale(permissao)) { marcas.edit().putBoolean(permissao, true).apply(); return false }
-        return permissao in podiaExplicar || marcas.getBoolean(permissao, false) ||
-            // As duas negativas podem ter sido no leitor de QR do próprio app, que não passa por aqui.
-            (permissao == Manifest.permission.CAMERA && TvsActivity.negouCameraNoLeitor(this))
-    }
-
-    private fun avisarBloqueada(permissao: String) {
+    private fun avisarSemAcesso(permissao: String) {
         if (isFinishing || isDestroyed) return
         aviso?.dismiss()
         aviso = AlertDialog.Builder(this)
-            .setMessage(if (permissao == Manifest.permission.CAMERA) R.string.cel_camera_bloqueada else R.string.cel_microfone_bloqueado)
+            .setMessage(if (permissao == Manifest.permission.CAMERA) R.string.cel_camera_no_access else R.string.cel_mic_no_access)
             .setPositiveButton(R.string.cel_abrir_ajustes) { _, _ ->
                 runCatching { startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null))) }
             }

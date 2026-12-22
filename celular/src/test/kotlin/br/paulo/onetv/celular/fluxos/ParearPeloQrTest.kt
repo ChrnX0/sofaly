@@ -485,13 +485,13 @@ class ParearPeloQrTest {
         assertNull("ainda sem a câmera: o leitor não abre", proximoPedido(a))
     }
 
-    @Test fun cameraBloqueadaLevaAosAjustesDoApp() {
+    @Test fun cameraSemExplicacaoLevaAosAjustesDoApp() {
         val a = lista().get()
         negarCamera(a)
         shadowOf(app.packageManager).setShouldShowRequestPermissionRationale(Manifest.permission.CAMERA, false)
         responder(a, arrayOf(Manifest.permission.CAMERA), intArrayOf(PackageManager.PERMISSION_DENIED))
         val d = ultimoDialogo()
-        assertEquals(s(R.string.cel_camera_bloqueada), shadowOf(d).message.toString())
+        assertEquals(s(R.string.cel_camera_no_access), shadowOf(d).message.toString())
         assertEquals(s(R.string.cel_abrir_ajustes), d.getButton(AlertDialog.BUTTON_POSITIVE).text.toString())
         apertar(d, AlertDialog.BUTTON_POSITIVE)
         val ajustes = proximaTela(a) ?: error("os ajustes não abriram")
@@ -532,7 +532,7 @@ class ParearPeloQrTest {
         shadowOf(app.packageManager).setShouldShowRequestPermissionRationale(Manifest.permission.CAMERA, false)
         responder(a, arrayOf(Manifest.permission.CAMERA), intArrayOf(PackageManager.PERMISSION_DENIED))
         val b = ultimoDialogo()
-        assertEquals("A câmera está bloqueada para este app. Abra os ajustes do app e permita a câmera.", shadowOf(b).message.toString())
+        assertEquals("Sem acesso à câmera. Se o Android não perguntar de novo, permita nos ajustes do app.", shadowOf(b).message.toString())
         assertEquals("Abrir ajustes", b.getButton(AlertDialog.BUTTON_POSITIVE).text.toString())
     }
 }

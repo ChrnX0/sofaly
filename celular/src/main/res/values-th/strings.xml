@@ -80,8 +80,8 @@
     <string name="cel_fora_falhou">ไม่สำเร็จ ลองอีกครั้งที่บ้านโดยเปิดทีวีไว้</string>
     <string name="cel_fora_pronto">เสร็จแล้ว ตอนนี้โทรศัพท์เครื่องนี้ควบคุมทีวีได้แม้อยู่นอกบ้าน</string>
     <string name="cel_camera_negada">แอปต้องใช้กล้องเพื่ออ่านโค้ดบนหน้าจอทีวีเท่านั้น</string>
-    <string name="cel_camera_bloqueada">กล้องถูกบล็อกสำหรับแอปนี้ เปิดการตั้งค่าแอปแล้วอนุญาตกล้อง</string>
-    <string name="cel_microfone_bloqueado">ไมโครโฟนถูกบล็อกสำหรับแอปนี้ เปิดการตั้งค่าแอปแล้วอนุญาตให้ใช้ไมโครโฟน</string>
+    <string name="cel_camera_no_access">ไม่มีสิทธิ์ใช้กล้อง หาก Android ไม่ถามอีก ให้อนุญาตในการตั้งค่าแอป</string>
+    <string name="cel_mic_no_access">ไม่มีสิทธิ์ใช้ไมโครโฟน หาก Android ไม่ถามอีก ให้อนุญาตในการตั้งค่าแอป</string>
     <string name="cel_abrir_ajustes">เปิดการตั้งค่า</string>
     <string name="cel_ctrl_ligar">เปิดเครื่อง</string>
     <string name="cel_ctrl_dormir">พักเครื่อง</string>

@@ -80,8 +80,8 @@
     <string name="cel_fora_falhou">Não deu certo. Tente de novo em casa, com a TV ligada.</string>
     <string name="cel_fora_pronto">Pronto. Este celular agora controla a TV também de fora de casa.</string>
     <string name="cel_camera_negada">O app precisa da câmera só para ler o código na tela da TV.</string>
-    <string name="cel_camera_bloqueada">A câmera está bloqueada para este app. Abra os ajustes do app e permita a câmera.</string>
-    <string name="cel_microfone_bloqueado">O microfone está bloqueado para este app. Abra os ajustes do app e permita o microfone.</string>
+    <string name="cel_camera_no_access">Sem acesso à câmera. Se o Android não perguntar de novo, permita nos ajustes do app.</string>
+    <string name="cel_mic_no_access">Sem acesso ao microfone. Se o Android não perguntar de novo, permita nos ajustes do app.</string>
     <string name="cel_abrir_ajustes">Abrir ajustes</string>
     <string name="cel_ctrl_ligar">Ligar</string>
     <string name="cel_ctrl_dormir">Dormir</string>
