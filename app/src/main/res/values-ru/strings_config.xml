@@ -243,7 +243,7 @@
     <string name="cl_vd_usuario">Android не позволил удалить пользователя %1$s</string>
     <string name="cl_vd_mudou">Пользователи телевизора изменились после подтверждения (сейчас: %1$s). Ничего не удалено; начните заново.</string>
     <string name="cl_vd_google">Android не позволил ненадолго приостановить Google</string>
-    <string name="cl_vd_conta">Аккаунт Google всё ещё активен через 10 секунд. Ничего не изменено; попробуйте ещё раз.</string>
+    <string name="cl_vd_conta">Аккаунт Google всё ещё активен через 10 секунд. Sofaly не стал владельцем, а дополнительные пользователи, если они были, уже удалены. Попробуйте ещё раз.</string>
     <string name="cl_vd_recusou">Android отказал: %1$s</string>
     <string name="cl_vd_sem_resposta">нет ответа</string>
     <string name="cl_vd_pronto">готово: Sofaly теперь владелец устройства</string>

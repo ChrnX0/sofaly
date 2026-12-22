@@ -243,7 +243,7 @@
     <string name="cl_vd_usuario">Android tidak mengizinkan menghapus pengguna %1$s</string>
     <string name="cl_vd_mudou">Pengguna TV berubah setelah konfirmasi (sekarang: %1$s). Tidak ada yang dihapus; mulai lagi.</string>
     <string name="cl_vd_google">Android tidak mengizinkan menjeda Google sebentar</string>
-    <string name="cl_vd_conta">Akun Google masih aktif setelah 10 detik. Tidak ada yang diubah; coba lagi.</string>
+    <string name="cl_vd_conta">Akun Google masih aktif setelah 10 detik. Sofaly tidak menjadi pemilik, dan pengguna tambahan, jika ada, sudah dihapus. Coba lagi.</string>
     <string name="cl_vd_recusou">Android menolak: %1$s</string>
     <string name="cl_vd_sem_resposta">tidak ada jawaban</string>
     <string name="cl_vd_pronto">selesai: Sofaly sekarang menjadi device owner</string>

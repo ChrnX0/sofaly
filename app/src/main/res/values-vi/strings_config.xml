@@ -243,7 +243,7 @@
     <string name="cl_vd_usuario">Android không cho xóa người dùng %1$s</string>
     <string name="cl_vd_mudou">Người dùng trên TV đã thay đổi từ lúc bạn xác nhận (hiện tại: %1$s). Không có gì bị xóa; hãy bắt đầu lại.</string>
     <string name="cl_vd_google">Android không cho tạm dừng Google một lát</string>
-    <string name="cl_vd_conta">Tài khoản Google vẫn hoạt động sau 10 giây. Chưa có gì thay đổi; hãy thử lại.</string>
+    <string name="cl_vd_conta">Tài khoản Google vẫn hoạt động sau 10 giây. Sofaly chưa trở thành chủ sở hữu, và người dùng bổ sung (nếu có) đã bị xóa. Hãy thử lại.</string>
     <string name="cl_vd_recusou">Android từ chối: %1$s</string>
     <string name="cl_vd_sem_resposta">không phản hồi</string>
     <string name="cl_vd_pronto">xong: Sofaly hiện là device owner</string>

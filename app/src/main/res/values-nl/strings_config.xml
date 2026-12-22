@@ -243,7 +243,7 @@
     <string name="cl_vd_usuario">Android stond niet toe gebruiker %1$s te verwijderen</string>
     <string name="cl_vd_mudou">De gebruikers van de tv zijn veranderd sinds je bevestigde (nu: %1$s). Er is niets verwijderd; begin opnieuw.</string>
     <string name="cl_vd_google">Android stond niet toe Google even te pauzeren</string>
-    <string name="cl_vd_conta">Het Google-account is na 10 seconden nog actief. Er is niets gewijzigd; probeer het opnieuw.</string>
+    <string name="cl_vd_conta">Het Google-account is na 10 seconden nog actief. Sofaly is geen eigenaar geworden en eventuele extra gebruikers zijn al verwijderd. Probeer het opnieuw.</string>
     <string name="cl_vd_recusou">Android weigerde: %1$s</string>
     <string name="cl_vd_sem_resposta">geen antwoord</string>
     <string name="cl_vd_pronto">klaar: Sofaly is nu de eigenaar van het apparaat</string>

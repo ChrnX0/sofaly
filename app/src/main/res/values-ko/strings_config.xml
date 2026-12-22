@@ -243,7 +243,7 @@
     <string name="cl_vd_usuario">Android가 사용자 %1$s 삭제를 허용하지 않음</string>
     <string name="cl_vd_mudou">확인 후 TV 사용자가 바뀌었습니다(현재: %1$s). 아무것도 삭제하지 않았습니다. 처음부터 다시 시작하세요.</string>
     <string name="cl_vd_google">Android가 Google 일시 중지를 허용하지 않음</string>
-    <string name="cl_vd_conta">10초가 지나도 Google 계정이 아직 활성 상태입니다. 변경된 것은 없습니다. 다시 시도하세요.</string>
+    <string name="cl_vd_conta">10초가 지나도 Google 계정이 아직 활성 상태입니다. Sofaly는 소유자가 되지 않았으며, 추가 사용자가 있었다면 이미 삭제되었습니다. 다시 시도하세요.</string>
     <string name="cl_vd_recusou">Android가 거부함: %1$s</string>
     <string name="cl_vd_sem_resposta">응답 없음</string>
     <string name="cl_vd_pronto">완료: Sofaly가 이제 기기 소유자입니다</string>

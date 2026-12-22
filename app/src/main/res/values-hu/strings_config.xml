@@ -243,7 +243,7 @@
     <string name="cl_vd_usuario">Az Android nem engedte eltávolítani a(z) %1$s felhasználót</string>
     <string name="cl_vd_mudou">A TV felhasználói megváltoztak a megerősítés óta (most: %1$s). Semmi sem lett eltávolítva; kezdje újra.</string>
     <string name="cl_vd_google">Az Android nem engedte egy pillanatra szüneteltetni a Google-t</string>
-    <string name="cl_vd_conta">A Google-fiók 10 másodperc után is aktív. Semmi sem változott; próbáld újra.</string>
+    <string name="cl_vd_conta">A Google-fiók 10 másodperc után is aktív. A Sofaly nem lett tulajdonos, a további felhasználókat pedig, ha voltak, már eltávolítottuk. Próbáld újra.</string>
     <string name="cl_vd_recusou">Az Android elutasította: %1$s</string>
     <string name="cl_vd_sem_resposta">nincs válasz</string>
     <string name="cl_vd_pronto">kész: a Sofaly most a device owner</string>

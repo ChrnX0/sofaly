@@ -243,7 +243,7 @@
     <string name="cl_vd_usuario">Android non ha permesso di rimuovere l’utente %1$s</string>
     <string name="cl_vd_mudou">Gli utenti della TV sono cambiati dopo la conferma (ora: %1$s). Non è stato rimosso nulla; ricomincia.</string>
     <string name="cl_vd_google">Android non ha permesso di mettere in pausa Google per un momento</string>
-    <string name="cl_vd_conta">L’account Google è ancora attivo dopo 10 secondi. Non è stato modificato nulla; riprova.</string>
+    <string name="cl_vd_conta">L’account Google è ancora attivo dopo 10 secondi. Sofaly non è diventata proprietaria e gli eventuali utenti aggiuntivi sono già stati rimossi. Riprova.</string>
     <string name="cl_vd_recusou">Android ha rifiutato: %1$s</string>
     <string name="cl_vd_sem_resposta">nessuna risposta</string>
     <string name="cl_vd_pronto">fatto: Sofaly ora è il proprietario del dispositivo</string>

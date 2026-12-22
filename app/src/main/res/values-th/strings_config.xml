@@ -243,7 +243,7 @@
     <string name="cl_vd_usuario">Android ไม่อนุญาตให้ลบผู้ใช้ %1$s</string>
     <string name="cl_vd_mudou">ผู้ใช้ของทีวีเปลี่ยนไปตั้งแต่คุณยืนยัน (ตอนนี้: %1$s) ไม่มีอะไรถูกลบ เริ่มใหม่อีกครั้ง</string>
     <string name="cl_vd_google">Android ไม่อนุญาตให้หยุด Google ชั่วคราว</string>
-    <string name="cl_vd_conta">บัญชี Google ยังใช้งานอยู่หลังผ่านไป 10 วินาที ไม่มีการเปลี่ยนแปลงใด ๆ โปรดลองอีกครั้ง</string>
+    <string name="cl_vd_conta">บัญชี Google ยังใช้งานอยู่หลังผ่านไป 10 วินาที Sofaly ไม่ได้เป็นเจ้าของ และผู้ใช้เพิ่มเติม (ถ้ามี) ถูกนำออกไปแล้ว โปรดลองอีกครั้ง</string>
     <string name="cl_vd_recusou">Android ปฏิเสธ: %1$s</string>
     <string name="cl_vd_sem_resposta">ไม่ตอบสนอง</string>
     <string name="cl_vd_pronto">เรียบร้อย: ตอนนี้ Sofaly เป็น Device Owner แล้ว</string>
