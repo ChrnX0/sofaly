@@ -3299,6 +3299,5 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 ["^ação não permitida para (.+)$","handlingen er ikke tillatt for $1"],
 ["^não achei \\(endereço fica (.+)\\)$","ikke funnet (adressen er $1)"],
 ["^não troquei (.+)$","$1 ble ikke byttet ut"],
-["^Os canais dela somem do player da TV\\. Para voltar, é preciso cadastrar de novo\\. Agendamentos que serão cancelados junto: (\\d+)\\.$","Kanalene forsvinner fra TV-ens spiller. For å få dem tilbake må du legge den til igjen. Planlagte påminnelser og opptak som også avlyses: $1."],
 ["^Os canais dela somem do player da TV\\. Para voltar, é preciso cadastrar de novo\\. Agendamentos que serão cancelados junto: (\\d+)\\.$","Kanalene forsvinner fra TV-ens spiller. For å få dem tilbake må du legge den til igjen. Planlagte påminnelser og opptak som også avlyses: $1."]
 ]});
