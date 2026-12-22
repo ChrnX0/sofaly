@@ -105,9 +105,21 @@ class AppsEscolhaActivity : Activity() {
             .distinctBy { it.first }
             .sortedBy { it.second.lowercase() }
             .also { if (modo == MODO_HOSPEDE) hospede = (ModoHospede.escolhidos(this) ?: ModoHospede.paraLimpar(this).toSet()).toMutableSet() }
-            .also { if (modo == MODO_DORMIR) dormir = br.paulo.tvlauncher.alarm.HoraDormirTv.permitidos(this).toSet() }
             .also { l -> if (modo == MODO_JOGOS) l.forEach { JogosTv.ehJogo(this, it.first) } }   // deixa a resposta em cache, fora da tela
+            .let { if (modo == MODO_DORMIR) comOsDaHoraDeDormir(it) else it }
     } catch (_: Exception) { emptyList() }
+
+    /**
+     * Na hora de dormir o Sofaly entra na lista (o nosso player fecha, a não ser que os pais liberem: HoraDormir.barra), e
+     * também o que já está liberado e não aparece mais, para sempre dar para tirar.
+     */
+    private fun comOsDaHoraDeDormir(apps: List<Pair<String, String>>): List<Pair<String, String>> {
+        dormir = br.paulo.tvlauncher.alarm.HoraDormirTv.permitidos(this).toSet()
+        val faltam = (listOf(packageName) + dormir).distinct().filter { p -> apps.none { it.first == p } }.map { p ->
+            p to runCatching { packageManager.getApplicationLabel(packageManager.getApplicationInfo(p, 0)).toString() }.getOrDefault(p)
+        }
+        return (apps + faltam).sortedBy { it.second.lowercase() }
+    }
 
     /** Os mesmos apps que o painel oferece (de TV e de celular), com os escolhidos primeiro, na ordem dos cartões. */
     private fun carregarSimples(): List<Pair<String, String>> {

@@ -154,6 +154,20 @@ class CaixaTvCampoTest {
         assertEquals("fechado o teclado, volta ao tamanho", inteira, raiz.height)
     }
 
+    /** A TV repete os recuos com o teclado aberto: a caixa não pode encolher de novo a cada vez. */
+    @Test fun recuosRepetidosNaoEncolhemDeNovo() {
+        val d = abrir(campo(), campo(), campo())
+        val raiz = d.window!!.decorView
+        medir(raiz)
+        val inteira = raiz.height; val coberto = dp(90)
+        teclado(raiz, coberto)
+        val primeira = raiz.height
+        repeat(3) { teclado(raiz, coberto) }
+        assertEquals("mesma altura depois de repetir", primeira, raiz.height)
+        teclado(raiz, 0)
+        assertEquals(inteira, raiz.height)
+    }
+
     // ---- teclado numérico do Google: aberto, mas com altura zero
 
     /** Onde a janela está na tela (o Robolectric não põe a caixa no centro sozinho). */

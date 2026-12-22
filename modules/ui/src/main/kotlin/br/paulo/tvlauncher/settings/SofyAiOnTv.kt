@@ -28,7 +28,7 @@ private fun Activity.nomeDaIa(p: SofyAiRules.Provider?): String = when (p) {
 }
 
 /** Quem abre pede o PIN antes ([comPinNaTv]). [reserva] = a segunda IA. */
-internal fun Activity.iaDaSofyNaTv(reserva: Boolean = false) {
+fun Activity.iaDaSofyNaTv(reserva: Boolean = false) {
     val app = applicationContext
     val titulo = getString(if (reserva) R.string.tvp_ia_reserva else R.string.tvp_ia)
     val slot = if (reserva) SofyAi.BACKUP else ""
@@ -76,11 +76,12 @@ internal fun Activity.iaDaSofyNaTv(reserva: Boolean = false) {
             }
         }
         if (!reserva) {
-            val teto = d.optDouble("budget_usd", 0.0)
-            opcoes += OpcaoTv(getString(R.string.tvp_ia_teto), "US$ ${d.optDouble("month_usd", 0.0)} / " + if (teto > 0) "US$ $teto" else "∞") {
-                textoNaTv(titulo, getString(R.string.tvp_ia_teto), teto.toLong().toString(), max = 5, numero = true) { t ->
+            // Em centavos, como está guardado: cortar para dólares inteiros fazia US$ 0,50 virar 0, que é "sem teto".
+            val teto = Math.round(d.optDouble("budget_usd", 0.0) * 100)
+            opcoes += OpcaoTv(getString(R.string.tvp_ia_teto), "US$ ${d.optDouble("month_usd", 0.0)} / " + if (teto > 0) "US$ ${SofyAiRules.usdText(teto)}" else "∞") {
+                textoNaTv(titulo, getString(R.string.tvp_ia_teto), SofyAiRules.usdText(teto), max = 9, numero = true, decimal = true) { t ->
                     gravarNaTv(titulo, depois = { iaDaSofyNaTv() }) { c ->
-                        val centavos = t.toDoubleOrNull()?.let { SofyAiRules.centsFromUsd(it) } ?: return@gravarNaTv getString(R.string.tvp_nao_gravou)
+                        val centavos = SofyAiRules.centsFromText(t) ?: return@gravarNaTv getString(R.string.tvp_nao_gravou)
                         SofyAi.setBudgetCents(c, centavos)
                         PainelArmazem.registrar(c, REGISTRO_TV, "IA da Sofy: teto", "US$ $t")
                         null

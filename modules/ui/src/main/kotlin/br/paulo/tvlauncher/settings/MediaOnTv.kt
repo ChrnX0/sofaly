@@ -85,7 +85,7 @@ private fun ConfigLauncherActivity.guardarMidias(titulo: String, video: Boolean,
     val reserva = if (video) "video" else "foto"
     val novos = FilePickOnTv.novos(itens, ja, reserva)
     val cabem = ((if (video) VideosProtetor.MAXIMO_VIDEOS else FotosProtetor.MAXIMO_FOTOS) - ja.size).coerceAtLeast(0)
-    copiarNaTv(titulo, novos.take(cabem), { item, corpo, tamanho ->
+    copiarNaTv(titulo, novos, cabem = cabem, copiar = { item, corpo, tamanho ->
         val nome = FilePickOnTv.nomeAceito(item.nome, reserva)
         (if (video) VideosProtetor.receber(app, nome, tamanho, corpo) else FotosProtetor.receber(app, nome, tamanho, corpo)) == null
     }) { copiados, parou ->
@@ -121,8 +121,9 @@ private class LeituraCancelavel(corpo: InputStream, private val parou: AtomicBoo
 }
 
 /** Copia [itens] um a um com "3 / 12" na tela. [aoFim] recebe quantos entraram e se a pessoa cancelou. */
-private fun Activity.copiarNaTv(titulo: String, itens: List<Item>, copiar: (Item, InputStream, Long) -> Boolean, aoFim: (Int, Boolean) -> Unit) {
-    if (itens.isEmpty()) { aoFim(0, false); return }
+private fun Activity.copiarNaTv(titulo: String, itens: List<Item>, copiar: (Item, InputStream, Long) -> Boolean, cabem: Int = itens.size,
+                                aoFim: (Int, Boolean) -> Unit) {
+    if (itens.isEmpty() || cabem <= 0) { aoFim(0, false); return }
     val app = applicationContext
     val parou = AtomicBoolean(false)
     val passo = Estilo.texto(this, Estilo.Papel.CORPO, "1 / ${itens.size}").apply { gravity = Gravity.CENTER }
@@ -130,16 +131,12 @@ private fun Activity.copiarNaTv(titulo: String, itens: List<Item>, copiar: (Item
         .setNegativeButton(getString(R.string.cl_cancelar)) { _, _ -> parou.set(true) }
         .setOnCancelListener { parou.set(true) }.show()
     Fundo.rodar("copiar-na-tv") {
-        var ok = 0
-        for ((i, item) in itens.withIndex()) {
-            if (parou.get()) break
+        val total = FilePickOnTv.copiarAte(itens, cabem, { parou.get() }) { i, item ->
             runOnUiThread { passo.text = "${i + 1} / ${itens.size}" }
-            val entrou = runCatching {
+            runCatching {
                 FilePickOnTv.ler(app, item.id) { tamanho, corpo -> copiar(item, LeituraCancelavel(corpo, parou), tamanho) }
             }.getOrDefault(false)
-            if (entrou) ok++
         }
-        val total = ok
         runOnUiThread {
             if (isFinishing || isDestroyed) return@runOnUiThread
             caixa.dismiss()

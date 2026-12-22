@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.settings
 
+import br.paulo.tvlauncher.observer.ErrosTratados
 import android.app.Activity
 import br.paulo.tvlauncher.CaixaTv
 import br.paulo.tvlauncher.Estilo
@@ -27,7 +28,11 @@ object PresenceOnTv {
     }
 }
 
-/** Lê uma fonte da rede fora da thread da tela com "Verificando…" na frente; VOLTAR desiste. [aoLer] recebe null se falhou. */
+/**
+ * Lê uma fonte da rede fora da thread da tela com "Verificando…" na frente; VOLTAR desiste. [aoLer] recebe null se falhou.
+ * SÓ PARA LEITURA: desistir esconde a caixa e joga o resultado fora, mas [ler] continua até o fim. O que grava, assina ou
+ * manda para outro aparelho usa [fazendoNaTv] (22/12/2026: cancelar a mudança de TV ou o OPML não cancelava).
+ */
 internal fun <T : Any> Activity.lendoNaTv(titulo: String, ler: () -> T?, aoLer: (T?) -> Unit) {
     var desistiu = false
     val caixa = CaixaTv(this).setTitle(titulo).setMessage(getString(R.string.live_checking))
@@ -39,6 +44,21 @@ internal fun <T : Any> Activity.lendoNaTv(titulo: String, ler: () -> T?, aoLer: 
             if (isDestroyed || desistiu) return@runOnUiThread
             caixa.dismiss()
             aoLer(r)
+        }
+    }
+}
+
+/** Grava ou manda fora da thread da tela, com a espera na frente e sem como desistir no meio. [aoFazer] recebe null se falhou. */
+internal fun <T : Any> Activity.fazendoNaTv(titulo: String, fazer: () -> T?, aoFazer: (T?) -> Unit) {
+    val caixa = CaixaTv(this).setTitle(titulo).setMessage(getString(R.string.extras_aguarde)).create()
+    caixa.setCancelable(false)
+    caixa.show()
+    Fundo.rodar("fazer-na-tv") {
+        val r = runCatching(fazer).onFailure { ErrosTratados.anotar("fazer-na-tv", it) }.getOrNull()
+        runOnUiThread {
+            if (isDestroyed) return@runOnUiThread
+            caixa.dismiss()
+            aoFazer(r)
         }
     }
 }

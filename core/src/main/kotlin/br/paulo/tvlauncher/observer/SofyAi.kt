@@ -290,7 +290,19 @@ object SofyAiRules {
      * Dólares -> centavos do teto, de 0 a US$ 100 mil. Null se não for um número de verdade (NaN, infinito): NaN daria 0
      * e 0 quer dizer "sem teto", então quem chama mantém o teto de agora em vez de apagá-lo.
      */
-    fun centsFromUsd(usd: Double): Long? = if (usd.isFinite()) Math.round(usd.coerceIn(0.0, 100_000.0) * 100) else null
+    fun centsFromUsd(usd: Double): Long? {
+        if (!usd.isFinite()) return null
+        val centavos = Math.round(usd.coerceIn(0.0, 100_000.0) * 100)
+        // Um teto pequeno (US$ 0,004) não pode arredondar para 0, que é "sem teto": fica no menor teto que existe.
+        return if (usd > 0 && centavos == 0L) 1L else centavos
+    }
+
+    /** O que a pessoa escreveu (ponto ou vírgula) -> centavos do teto; null se não for um número. */
+    fun centsFromText(t: String): Long? = t.trim().replace(',', '.').toDoubleOrNull()?.let { centsFromUsd(it) }
+
+    /** Os centavos do teto escritos em dólares, sem perder centavo: 50 -> "0.50", 2000 -> "20". */
+    fun usdText(centavos: Long): String =
+        if (centavos % 100 == 0L) "${centavos / 100}" else "${centavos / 100}.${(centavos % 100).toString().padStart(2, '0')}"
 
     /** Teto de fábrica: US$ 20 por mês, em centavos. 0 = sem teto. */
     const val DEFAULT_BUDGET_CENTS = 2_000L

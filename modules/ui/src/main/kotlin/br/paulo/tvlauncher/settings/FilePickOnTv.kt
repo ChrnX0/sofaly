@@ -1,5 +1,9 @@
 package br.paulo.tvlauncher.settings
 
+import android.os.Bundle
+import android.content.pm.PackageManager
+import android.app.Fragment
+import android.Manifest
 import android.app.Activity
 import android.content.Context
 import android.os.Build
@@ -36,6 +40,16 @@ object FilePickOnTv {
      * Nome que FotosProtetor e VideosProtetor aceitam: o mesmo ajuste que a página do painel faz antes de enviar (o que
      * não for letra, número, espaço, ponto, hífen ou sublinhado vira "_"). [reserva] = nome quando não sobra nada. Pura.
      */
+    /** Copia [itens] em ordem até entrarem [cabem]; devolve quantos entraram. */
+    fun <T> copiarAte(itens: List<T>, cabem: Int, parou: () -> Boolean, copiar: (Int, T) -> Boolean): Int {
+        var ok = 0
+        for ((i, item) in itens.withIndex()) {
+            if (ok >= cabem || parou()) break   // um recusado não gasta vaga: segue até encher
+            if (copiar(i, item)) ok++
+        }
+        return ok
+    }
+
     fun nomeAceito(nome: String, reserva: String): String {
         val base = nome.substringBeforeLast('.').replace(Regex("""[^\p{L}\p{N} ._-]"""), "_").trimStart('.', ' ').takeSafe(90)
         return base.ifBlank { reserva } + "." + nome.substringAfterLast('.', "").lowercase()
@@ -97,6 +111,11 @@ private class Escolha(val titulo: String, val extensoes: Set<String>, val varios
 }
 
 private fun Activity.lugaresNaTv(e: Escolha) {
+    if (faltaPermissaoNoAndroid10()) {
+        fragmentManager.beginTransaction().add(PedidoArquivos().also { it.aoPermitir = { lugaresNaTv(e) }; it.titulo = e.titulo }, null)
+            .commitAllowingStateLoss()
+        return
+    }
     val app = applicationContext
     foraDaTela({ e.acesso = Build.VERSION.SDK_INT < 30 || PainelArquivos.temAcesso(); TvDocumentsProvider.lugares(app).filter { e.pasta == null || it.gravavel } }) { lidos ->
         val lugares = lidos.orEmpty()
@@ -145,4 +164,32 @@ private fun Activity.mostrarPasta(e: Escolha, pasta: DocumentIds.Id, nome: Strin
         mostrarPasta(e, pasta, nome, itens, voltar, quantos + FilePickOnTv.PAGINA, i)
     }
     Estilo.lista(this, nome, linhas.map { it.first }, focoInicial = foco, aoVoltar = voltar) { i -> linhas[i].second(i) }
+}
+
+private val PERMISSOES_ANDROID_10 = arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE)
+
+/** Só o Android 10 (o app começa nele): do 11 em diante vale o "acesso a todos os arquivos". */
+private fun Activity.faltaPermissaoNoAndroid10() =
+    Build.VERSION.SDK_INT < 30 && PERMISSOES_ANDROID_10.any { checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED }
+
+/**
+ * Pede a permissão de arquivos e volta a quem pediu. É um fragmento para servir a qualquer tela que abre o seletor, sem
+ * cada uma tratar a resposta.
+ */
+@Suppress("DEPRECATION")
+class PedidoArquivos : Fragment() {
+    var aoPermitir: (() -> Unit)? = null
+    var titulo: String = ""
+
+    override fun onCreate(b: Bundle?) {
+        super.onCreate(b)
+        if (b == null) requestPermissions(PERMISSOES_ANDROID_10, 1)
+    }
+
+    override fun onRequestPermissionsResult(codigo: Int, permissoes: Array<out String>, resultados: IntArray) {
+        val tela = activity ?: return
+        fragmentManager?.beginTransaction()?.remove(this)?.commitAllowingStateLoss()
+        if (resultados.isNotEmpty() && resultados.all { it == PackageManager.PERMISSION_GRANTED }) aoPermitir?.invoke()
+        else TvNotice.quick(tela, titulo, getString(R.string.dp_erro), 6)
+    }
 }
