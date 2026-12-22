@@ -681,12 +681,16 @@ function desenharPreviaApps(lista) {
   const alvo = $('previaNatvApps');
   if (!alvo) return;
   // Os escondidos só aparecem depois do PIN (prateleira Escondidos): não entram na prévia. Vão até 16 candidatos; o CSS
-  // mostra no máximo 8, numa linha só de ícones inteiros, e o que não carregar sai da fileira em vez de deixar um buraco
-  // (Sala, v511662, 22/12/2026: fileira com espaço vazio e o último ícone cortado).
+  // mostra no máximo 8, numa linha só de ícones inteiros (Sala, v511662, 22/12/2026: fileira com espaço vazio e o último ícone cortado).
   alvo.replaceChildren(...lista.filter((a) => !a.sistema && !a.oculto).slice(0, 16).map((a) => {
     const img = document.createElement('img');
     img.alt = ''; img.src = '/api/apps/' + encodeURIComponent(a.pacote) + '/icone';
-    img.onerror = () => { img.remove(); };
+    // Ícone que não chegou vira o desenho padrão de app, no mesmo lugar: a falha continua à vista, sem buraco.
+    img.onerror = () => {
+      const padrao = document.createElement('span');
+      padrao.innerHTML = '<svg class="i" aria-hidden="true"><use href="#i-apps"/></svg>';
+      img.replaceWith(padrao);
+    };
     return img;
   }));
 }
