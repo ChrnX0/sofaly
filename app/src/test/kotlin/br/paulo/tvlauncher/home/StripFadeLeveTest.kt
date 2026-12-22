@@ -77,6 +77,27 @@ class StripFadeLeveTest {
         for (v in nomes) assertEquals("${v.text} em camada", View.LAYER_TYPE_HARDWARE, v.layerType)
     }
 
+    /** A camada tem o tamanho da view e corta o que sai dela: a sombra (raio + o quanto desce) cabe na folga do texto. */
+    @Test fun aSombraDoNomeCabeNaCamada() {
+        for (v in nomesDoTrilho(montar())) {
+            assertTrue("tem sombra", v.shadowRadius > 0f)
+            for (folga in listOf(v.paddingLeft, v.paddingTop, v.paddingRight)) assertTrue("folga $folga", folga >= v.shadowRadius)
+            assertTrue("embaixo", v.paddingBottom >= v.shadowRadius + v.shadowDy)
+        }
+    }
+
+    /** Parado, o trilho fica em pixel inteiro: a camada entre dois pixels sairia borrada. */
+    @Test fun trilhoParadoEmPixelInteiro() {
+        val s = montar()
+        val cats = CruzLogica.Categoria.entries.take(3).mapIndexed { i, m -> HomeCruz.Categoria(m, "Mundo $i", ColorDrawable(0), emptyList()) }
+        for (c in cats.indices) {
+            s.mostrar(cats, c, 0, focada = true, animar = false, direcao = 0)
+            val faixa = nomesDoTrilho(s).first().parent.parent as View
+            assertEquals("y do mundo $c", 0f, faixa.translationY % 1f, 0f)
+            assertEquals("x do mundo $c", 0f, faixa.translationX % 1f, 0f)
+        }
+    }
+
     @Test fun nomesDoTrilhoSemCamadaSoNoTeste() {
         HomeDrawDebug.comando("nomes_camada")
         assertTrue(nomesDoTrilho(montar()).all { it.layerType == View.LAYER_TYPE_NONE })

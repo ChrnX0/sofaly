@@ -74,6 +74,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
         const val NOME_TRILHO_SP = 18f; const val NOME_TRILHO_ALFA = 0.7f
         /** Começo do nome dentro da faixa: meio do ícone + metade do ícone visível (24 x 0,75) + 8 dp de vão. */
         const val NOME_TRILHO_X = TRILHO_ICONE / 2f + TRILHO_ICONE * TRILHO_OUTROS / 2f + 8f
+        const val SOMBRA_NOME = 6f          // raio da sombra dos nomes do trilho (dp)
         const val NOME_TRILHO_MAX = 170f   // nome trocado pela pessoa muito comprido: corta aqui (dp)
         const val NOME_TRILHO_FOLGA = 28f  // do fim do nome mais largo até o conteúdo (dp)
         const val ROTULO_SP = 11f          // nome dentro do card
@@ -270,22 +271,27 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
             nomesTrilho.removeAllViews()
             nomesDe = cats.map { it.nome }
             var maior = 0f
+            val sobra = dpi(SOMBRA_NOME + 1f)   // a sombra e o 1 dp que ela desce
             for ((i, k) in cats.withIndex()) {
                 // Sombra de 6 dp (a das outras letras é 10): o nome lê sobre a foto sem pesar no desenho quando o trilho anda.
                 val t = texto(NOME_TRILHO_SP, regular, DesignTokens.CREAM).apply {
-                    text = k.nome; maxWidth = dpi(NOME_TRILHO_MAX); ellipsize = android.text.TextUtils.TruncateAt.END
-                    setShadowLayer(dp(6f), 0f, dp(1f), 0x8C000000.toInt()); fadeLeve(this)
+                    text = k.nome; maxWidth = dpi(NOME_TRILHO_MAX) + 2 * sobra; ellipsize = android.text.TextUtils.TruncateAt.END
+                    setShadowLayer(dp(SOMBRA_NOME), 0f, dp(1f), 0x8C000000.toInt()); fadeLeve(this)
                     // Letras prontas numa textura: na troca de mundo a faixa anda e o nome esmaece a cada quadro, e o Android
                     // redesenhava as letras em cada posição nova. Na Sala (22/12/2026, #714) esse custo SOMAVA a cada troca, só
                     // na RenderThread (6 → 19 ms por quadro em ~40 s de ▲▼, até 28% dos quadros pulando), e só zerava ao
                     // refazer a HOME; esperar não zerava. Na camada ficou em 6,4 ms. O texto não muda depois de criado, então a
                     // camada é desenhada uma vez. A/B: `home_pecas --es desligar nomes_camada`.
+                    // A camada tem o tamanho da view: a sombra, que sai das letras, precisa caber dentro ([sobra], devolvida nas
+                    // margens abaixo), senão a borda dela seria cortada reta.
+                    setPadding(sobra, sobra, sobra, sobra)
                     if ("nomes_camada" !in HomeDrawDebug.desligadas) setLayerType(View.LAYER_TYPE_HARDWARE, null)
                 }
                 // Centro do nome = centro do ícone i (o passo do trilho é TRILHO_ICONE + TRILHO_VAO); a altura é a da fonte.
                 val fm = t.paint.fontMetricsInt
                 val topo = dp(i * (TRILHO_ICONE + TRILHO_VAO) + TRILHO_ICONE / 2f) - (fm.descent - fm.ascent) / 2f
-                nomesTrilho.addView(t, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply { topMargin = kotlin.math.round(topo).toInt() })
+                nomesTrilho.addView(t, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply {
+                    topMargin = kotlin.math.round(topo).toInt() - sobra; marginStart = -sobra })
                 maior = maxOf(maior, t.paint.measureText(k.nome) / dm.density)
             }
             larguraNomes = maior.coerceAtMost(NOME_TRILHO_MAX)
@@ -327,8 +333,9 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
         val topoLinha = minOf(altura() - StripHome.LINHA_DO_FUNDO, topo - folgaPlaca - StripHome.SUBIR_FOCO - 14f - StripHome.LINHA_A)
         if (height > 0 && altura() - topoLinha != baseAvisada) { baseAvisada = altura() - topoLinha; aoMudarBase?.invoke(baseAvisada) }
         // o trilho anda para que o vão do mundo escolhido fique sempre na altura da linha do mundo (sobe e desce nas setas)
-        val trilhoY = dp(topoLinha + StripHome.LINHA_A / 2f - (cat * (TRILHO_ICONE + TRILHO_VAO) + TRILHO_ICONE / 2f))
-        faixa.translationX = dp(StripHome.TRILHO_X + 2f - TRILHO_ICONE / 2f)
+        // Em pixel inteiro: a camada do nome parada entre dois pixels sairia borrada.
+        val trilhoY = kotlin.math.round(dp(topoLinha + StripHome.LINHA_A / 2f - (cat * (TRILHO_ICONE + TRILHO_VAO) + TRILHO_ICONE / 2f)))
+        faixa.translationX = kotlin.math.round(dp(StripHome.TRILHO_X + 2f - TRILHO_ICONE / 2f))
         faixa.animate().cancel()
         if (anima && antigo >= 0 && antigo != cat) faixa.animate().translationY(trilhoY).setDuration(StripHome.MS_VOO).setInterpolator(curvaVoo).start()
         else faixa.translationY = trilhoY
