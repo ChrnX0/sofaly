@@ -98,7 +98,7 @@ function desenharPlugins() {
       ? linhaPlugin(v.nome, det, t.instalar, () => mudarPlugin(v.nome, v.descricao, t.instalar, 'instalar', { id: v.id }))
       : linhaPlugin(v.nome, det, '', null);
     if (v.pagina) {
-      const a = elPlugin('a', { href: v.pagina, target: '_blank', rel: 'noopener noreferrer', textContent: v.acao === 'PLAY' ? t.abrirPlay : v.pagina.replace(/^https:\/\//, '') });
+      const a = elPlugin('a', { className: 'link-plugin', href: v.pagina, target: '_blank', rel: 'noopener noreferrer', textContent: v.acao === 'PLAY' ? t.abrirPlay : v.pagina.replace(/^https:\/\//, '') });
       linha.append(' ', a);
     }
     caixa.append(linha);

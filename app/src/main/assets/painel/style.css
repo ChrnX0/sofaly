@@ -2173,3 +2173,8 @@ label.marcar { min-height: 44px; display: inline-flex; align-items: center; gap:
   #abaControle .touchpad { height: 76px; }
 }
 #listaLoja .loja-repo { font-size: 13px; color: var(--texto-fraco); opacity: .75; overflow-wrap: anywhere; }
+
+/* Painel UX v15 (22/12/2026): endereço de plugin não alarga a tela.
+   Porquê: o endereço da página de um plugin não tem espaço e empurrava a Tela inicial 124 px para o lado no celular.
+   Para quê: a página cabe na tela e a barra de baixo fica inteira. Como: o endereço quebra em qualquer ponto. */
+.link-plugin { overflow-wrap: anywhere; }
