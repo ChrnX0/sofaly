@@ -235,7 +235,8 @@ def so_desta_vez():
 
 for r in [int(os.environ['RODADA'])]:   # uma rodada por emulador, para caber no limite de tempo
     antes = len(falhas); print(f'======== RODADA {r}', flush=True)
-    for nome in (() if os.environ.get('SO_HISTORICO') else ('Câmera na TV', 'Falar na TV')):
+    parte = os.environ.get('PARTE', '')   # o emulador do Android 14 não aguenta a rodada inteira
+    for nome in (() if os.environ.get('SO_HISTORICO') or parte == 'resto' else ('Falar na TV',) if parte == 'falar' else ('Câmera na TV', 'Falar na TV')):
         reset()
         painel('fechada com voltar', nome, True, voltar, aviso=True)
         painel('fechada tocando fora', nome, True, fora, aviso=True)
@@ -247,6 +248,8 @@ for r in [int(os.environ['RODADA'])]:   # uma rodada por emulador, para caber no
         painel('bloqueada de vez, de novo', nome, False)
         reset()
         painel('depois do reset por adb', nome, True, voltar, aviso=True)
+    if parte == 'falar':
+        print(f'======== RODADA {r}: {len(falhas) - antes} falha(s)', flush=True); continue
     if not os.environ.get('SO_HISTORICO'):
         so_desta_vez()
         painel('so desta vez expirada', 'Câmera na TV', True, voltar, aviso=True)

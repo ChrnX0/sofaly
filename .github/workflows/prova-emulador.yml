@@ -13,6 +13,7 @@ jobs:
       matrix:
         api: [34]
         rodada: [1]
+        parte: [falar, resto]
     timeout-minutes: 100
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -38,13 +39,13 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim -noaudio -camera-back emulated -camera-front emulated
           script: |
             adb logcat -b all -v time > prova/logcat.txt 2>&1 &
-            RODADA=${{ matrix.rodada }} python3 prova/prova.py
+            PARTE=${{ matrix.parte }} RODADA=${{ matrix.rodada }} python3 prova/prova.py
       - if: always()   # se o qemu morrer no hospedeiro, o motivo aparece aqui
         run: sudo dmesg -T | tail -300 > prova/dmesg.txt; free -h >> prova/dmesg.txt
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: prova-${{ matrix.api }}-${{ matrix.rodada }}
+          name: prova-${{ matrix.api }}-${{ matrix.parte }}
           path: |
             prova/saida
             prova/logcat.txt
