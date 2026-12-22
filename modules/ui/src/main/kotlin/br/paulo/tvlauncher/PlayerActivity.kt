@@ -48,6 +48,8 @@ import br.paulo.tvlauncher.input.AvancoSegurado
 import br.paulo.tvlauncher.input.EfeitosSom
 import br.paulo.tvlauncher.player.BarraTempo
 import br.paulo.tvlauncher.player.Canal
+import br.paulo.tvlauncher.player.EstadoGuia
+import br.paulo.tvlauncher.player.InternetReturn
 import br.paulo.tvlauncher.player.FonteGravacao
 import br.paulo.tvlauncher.player.FontesPlayer
 import br.paulo.tvlauncher.player.Guia
@@ -363,6 +365,7 @@ class PlayerActivity : Activity() {
     override fun onStop() {
         super.onStop()
         visivel = false
+        esperaInternet.soltar()
         cronCanal.cancelar()
         // O PIN vale só enquanto o player está na frente: saiu (HOME, outro app, tela apagou), tranca de novo.
         if (filtro.mostrarOcultas) filtro = filtro.copy(mostrarOcultas = false)
@@ -422,9 +425,12 @@ class PlayerActivity : Activity() {
             if (velho) tela.post { if (!isDestroyed) usarGuia(guia) }   // canal sem programa passa a dizer "Carregando o guia…"
             val g = if (velho) runCatching { PlayerCarga.guia(this, lidos) }.getOrNull()
                 else runCatching { PlayerCarga.guiaGuardado(this) }.getOrNull()?.takeIf { it !== guia }
+            val fica = g ?: guia
+            val falhou = PlayerCarga.guiaNaoCarregou(this, fica)
             tela.post {
                 recarregandoGuia = false
-                if (!isDestroyed && (g != null || velho)) usarGuia(g ?: guia)   // download sem sucesso: sai do "Carregando o guia…"
+                if (!isDestroyed && (g != null || velho || falhou != guiaFalhou)) usarGuia(fica, falhou)   // download sem sucesso: sai do "Carregando o guia…"
+                esperarInternetSeFalhou()   // também sem mudança: ao voltar para a frente, o onStop tinha soltado o aviso
             }
         }
     }
@@ -434,12 +440,23 @@ class PlayerActivity : Activity() {
     private val redesenharGuia = Runnable { if (!isDestroyed) { atualizarInfo(); lista.atualizarGuia(guia); grade.atualizarGuia(guia) } }
     /** Um só gancho por tela: o Guia fica em cache no processo e, sem soltar no onDestroy, segurava esta tela (caça 02/12/2026). */
     private val aoCarregarGuia: () -> Unit = { tela.removeCallbacks(redesenharGuia); tela.postDelayed(redesenharGuia, 100L) }
-    internal fun usarGuia(g: Guia) {
+    private var guiaFalhou = false
+    internal fun usarGuia(g: Guia, falhou: Boolean = guiaFalhou) {
+        guiaFalhou = falhou
         g.naTela = { Looper.myLooper() === Looper.getMainLooper() }
         g.aoCarregar = aoCarregarGuia
-        guia = g; lista.baixandoGuia = recarregandoGuia; grade.baixandoGuia = recarregandoGuia
+        val estado = if (recarregandoGuia) EstadoGuia.BAIXANDO else if (falhou) EstadoGuia.FALHOU else EstadoGuia.PRONTO
+        guia = g; lista.estadoGuia = estado; grade.estadoGuia = estado
         atualizarInfo(); lista.atualizarGuia(g); grade.atualizarGuia(g)
     }
+
+    /**
+     * O guia não carregou: quando o Android confirmar a internet, tenta de novo. O aviso do HistoricoRede vive no processo da
+     * HOME; aqui é o :player. Só escuta enquanto há falha e a tela está à vista; com a internet já de pé (falha do servidor) o
+     * aviso chega na hora, e guiaVelho segura a tentativa por 1 h.
+     */
+    private val esperaInternet by lazy { InternetReturn(this) { tela.post { if (visivel && !isDestroyed) recarregarGuiaSeVelho() } } }
+    internal fun esperarInternetSeFalhou() { if (guiaFalhou && visivel && !isDestroyed) esperaInternet.ouvir() else esperaInternet.soltar() }
 
     // ---------------------------------------------------------------- vídeo
 

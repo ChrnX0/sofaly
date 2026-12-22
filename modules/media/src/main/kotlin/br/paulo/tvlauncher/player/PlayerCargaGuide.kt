@@ -4,6 +4,7 @@ import android.content.Context
 import android.util.Log
 import android.util.Xml
 import br.paulo.tvlauncher.games.MeuTimeAdiante
+import br.paulo.tvlauncher.network.estadoInternet
 import java.io.File
 
 /*
@@ -13,13 +14,13 @@ import java.io.File
  */
 
 /** Link do guia de uma conta: o cadastrado, senão o do Xtream, senão o que a lista anuncia. */
-private fun PlayerCarga.linkGuia(fonte: FonteTv): String? {
+private fun PlayerCarga.linkGuia(fonte: FonteTv, aoFalhar: (Throwable) -> Unit): String? {
     if (fonte.guia.isNotEmpty()) return fonte.guia
     fonte.xtream?.let { return Xtream.urlGuiaXmltv(it) }
     // O link do guia está só na 1ª linha da lista: lê essa linha e fecha (antes baixava a lista inteira para isso).
     return runCatching {
         abrir(fonte.endereco, MAX_LISTA).bufferedReader(Charsets.UTF_8).use { M3u.linhas(it).firstOrNull() }?.let { M3u.guiaDaLista(it) }
-    }.getOrNull()
+    }.onFailure(aoFalhar).getOrNull()
 }
 
 /** Baixa o guia de todas as contas para [arquivo] (via um temporário em [pasta]) e o abre; sem guia novo, fica o antigo. */
@@ -28,6 +29,9 @@ internal fun PlayerCarga.baixarGuia(ctx: Context, canais: List<Canal>, ids: Set<
     // mesmo tempo) e só no fim troca o nome: quem estiver lendo o guia antigo continua lendo, sem ver nada pela metade.
     val tmp = File(pasta, "guia.db.${android.os.Process.myPid()}.${System.nanoTime()}.tmp")
     var total = 0
+    // O motivo da última falha: sem internet antes ou depois do pedido = falta de internet; senão, o servidor.
+    var falha: FalhaGuia? = null
+    fun falhou(tinhaInternet: Boolean) { falha = if (tinhaInternet && estadoInternet(ctx).first) FalhaGuia.SERVIDOR else FalhaGuia.SEM_INTERNET }
     val gravador = runCatching { GuiaBanco.criar(tmp) }
         .onFailure { Log.w(TAG, "guia: não criou o banco (${it.javaClass.simpleName})") }.getOrNull()
     if (gravador != null) {
@@ -46,11 +50,14 @@ internal fun PlayerCarga.baixarGuia(ctx: Context, canais: List<Canal>, ids: Set<
         try {
             for (fonte in fontes) {
                 if (limite.resta <= 0 || discoFalhou) break
-                val link = linkGuia(fonte) ?: continue
+                val falhaDasOutras = falha
+                val tinhaAntes = estadoInternet(ctx).first
+                val link = linkGuia(fonte) { falhou(tinhaAntes) } ?: continue
                 // O xmltv.php do Xtream monta o guia inteiro antes de mandar o 1º byte: com milhares de canais isso passa de
                 // 30 s (visto na Sala: SocketTimeoutException). Por isso 120 s de espera e até 3 tentativas (5 s e 15 s entre elas).
                 for (tentativa in 0 until 3) {
                     if (tentativa > 0) Thread.sleep(if (tentativa == 1) 5_000L else 15_000L)
+                    val tinhaInternet = estadoInternet(ctx).first
                     val r = runCatching {
                         abrir(link, MAX_GUIA, leitura = 120_000).use { entrada ->
                             // Cada tentativa é um lote: se a rede cair no meio, o lote é desfeito (sem programa repetido).
@@ -63,8 +70,8 @@ internal fun PlayerCarga.baixarGuia(ctx: Context, canais: List<Canal>, ids: Set<
                                 }
                             }.also { comPrograma += vistos }
                         }
-                    }.onFailure { Log.w(TAG, "guia de ${fonte.servidorVisivel} (tentativa ${tentativa + 1}): ${it.javaClass.simpleName}") }
-                    if (r.isSuccess) break
+                    }.onFailure { Log.w(TAG, "guia de ${fonte.servidorVisivel} (tentativa ${tentativa + 1}): ${it.javaClass.simpleName}"); falhou(tinhaInternet) }
+                    if (r.isSuccess) { falha = falhaDasOutras; break }   // a 1ª tentativa caiu e a 2ª deu certo: esta conta não falhou
                     // Erro do banco (disco cheio, por exemplo) não é da rede: baixar de novo (até 150 MB) não resolve.
                     if (r.exceptionOrNull() is android.database.SQLException) { discoFalhou = true; break }
                     // XML com defeito é erro fixo: baixar de novo (até 150 MB) daria o mesmo erro. Só a rede merece nova tentativa.
@@ -103,7 +110,8 @@ internal fun PlayerCarga.baixarGuia(ctx: Context, canais: List<Canal>, ids: Set<
             if (!gravador.concluir(indexar = total > 0)) total = 0
         }
         // Sem endereço nem conta: diz, na próxima vez que o guia aparecer vazio, se foi o provedor ou o download.
-        Log.i(TAG, "guia: $total programas em ${comPrograma.size} de ${ids.size} canais com id, até ${(limite.ate - agora) / 3_600_000L} h à frente")
+        Log.i(TAG, "guia: $total programas em ${comPrograma.size} de ${ids.size} canais com id, até ${(limite.ate - agora) / 3_600_000L} h à frente" +
+            (falha?.let { ", falha: $it" } ?: ""))
     }
     if (total > 0) {
         // Trocar o nome é tudo ou nada: ou fica o guia antigo inteiro, ou o novo inteiro.
@@ -115,11 +123,8 @@ internal fun PlayerCarga.baixarGuia(ctx: Context, canais: List<Canal>, ids: Set<
         }
     }
     GuiaBanco.apagar(tmp)
-    if (arquivo.exists()) {
-        // Ficou com o guia antigo: marca o arquivo como de 5 h atrás, para a próxima abertura do player não repetir
-        // os 3 downloads na hora (tenta de novo daqui a 1 h).
-        runCatching { arquivo.setLastModified(agora - VALIDADE_GUIA + 3_600_000L) }
-        return abrirGuia(arquivo, guardar) ?: Guia(emptyList())
-    }
-    return Guia(emptyList())
+    // Fica com o guia antigo, com a data dele. Quem segura a próxima tentativa é a marca (FalhaGuia.podeTentar): antes a data
+    // do arquivo era adiantada, e o guia vencido passava por fresco mesmo com a internet de volta.
+    anotarTentativa(ctx, System.currentTimeMillis(), falha)
+    return abrirGuia(arquivo, guardar) ?: Guia(emptyList())
 }

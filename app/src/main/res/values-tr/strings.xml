@@ -424,6 +424,7 @@
     <string name="player_acao_guia">Yayın akışı</string>
     <string name="player_sem_guia_curto">Yayın akışı yok</string>
     <string name="player_guia_carregando">Yayın akışı yükleniyor…</string>
+    <string name="player_guia_falhou">Yayın akışı yüklenemedi</string>
     <string name="player_busca_dica">Kanal veya program adı</string>
     <string name="player_busca_nada">«%1$s» için bir şey bulunamadı.</string>
     <string name="player_filtro_qualquer">Herhangi</string>

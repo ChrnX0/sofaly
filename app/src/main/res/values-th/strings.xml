@@ -488,6 +488,7 @@
     <string name="player_acao_guia">ผังรายการ</string>
     <string name="player_sem_guia_curto">ไม่มีผังรายการ</string>
     <string name="player_guia_carregando">กำลังโหลดผังรายการ…</string>
+    <string name="player_guia_falhou">โหลดผังรายการไม่ได้</string>
     <string name="player_busca_dica">ชื่อช่องหรือรายการ</string>
     <string name="player_busca_nada">ไม่พบผลลัพธ์สำหรับ “%1$s”</string>
     <string name="player_filtro_qualquer">ทั้งหมด</string>

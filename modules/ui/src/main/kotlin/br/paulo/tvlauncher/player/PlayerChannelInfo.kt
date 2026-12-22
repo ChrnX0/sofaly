@@ -80,7 +80,8 @@ internal fun PlayerActivity.carregar() {
         val guardado = runCatching { PlayerCarga.guiaGuardado(this) }.getOrNull() ?: Guia(emptyList())
         tela.post { if (!isDestroyed) usarGuia(guardado) }
         val g = PlayerCarga.guia(this, lidos)
-        tela.post { recarregandoGuia = false; if (!isDestroyed) usarGuia(g) }
+        val falhou = PlayerCarga.guiaNaoCarregou(this, g)
+        tela.post { recarregandoGuia = false; if (!isDestroyed) usarGuia(g, falhou); esperarInternetSeFalhou() }
         // Lista vencida: baixa a nova agora que o canal já toca; só troca se algo mudou (mesmos ids na mesma ordem = nada a fazer).
         if (vencida) {
             val novos = PlayerCarga.canais(this)

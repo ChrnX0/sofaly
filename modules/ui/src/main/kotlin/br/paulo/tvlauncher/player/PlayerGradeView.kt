@@ -211,9 +211,9 @@ class PlayerGradeView(
 
     fun atualizarGuia(g: Guia) { guia = g; if (aberta) invalidate() }
 
-    /** O guia está sendo baixado: linha vazia de canal com guia ainda não quer dizer "sem guia". */
-    var baixandoGuia = false
-    private fun semPrograma(c: Canal) = context.getString(if (baixandoGuia && c.guiaId.isNotEmpty()) R.string.player_guia_carregando else R.string.player_sem_guia_curto)
+    /** Baixando, falhou ou pronto: linha vazia de canal com guia nem sempre quer dizer "sem guia". */
+    var estadoGuia = EstadoGuia.PRONTO
+    private fun semPrograma(c: Canal) = context.getString(estadoGuia.semPrograma(c, curto = true))
 
     /** A linha vermelha do "agora" anda sozinha; e o cursor não pode ficar no passado. */
     private val relogio: Runnable = object : Runnable {

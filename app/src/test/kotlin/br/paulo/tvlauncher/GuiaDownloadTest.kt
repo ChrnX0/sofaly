@@ -1,10 +1,15 @@
 package br.paulo.tvlauncher
 
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import android.view.KeyEvent
 import br.paulo.tvlauncher.player.Canal
+import br.paulo.tvlauncher.player.EstadoGuia
+import br.paulo.tvlauncher.player.FalhaGuia
 import br.paulo.tvlauncher.player.FonteTv
 import br.paulo.tvlauncher.player.Guia
 import br.paulo.tvlauncher.player.GuiaBanco
+import br.paulo.tvlauncher.player.InternetReturn
 import br.paulo.tvlauncher.player.LimiteGuia
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.player.PlayerCarga
@@ -25,6 +30,7 @@ import java.util.concurrent.atomic.AtomicInteger
 import kotlin.concurrent.thread
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotSame
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
@@ -34,8 +40,10 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.ConscryptMode
+import org.robolectric.shadows.ShadowNetworkCapabilities
 
 /**
  * O guia vazio da Sala (21/12/2026): o caminho inteiro do download, com um servidor de XMLTV de verdade (socket local)
@@ -53,6 +61,7 @@ class GuiaDownloadTest {
     private val chegou = CountDownLatch(1)
     private val soltar = CountDownLatch(1)
     @Volatile private var corpo = xmltv("Programa")
+    @Volatile private var status = "200 OK"
     private val canais = listOf(Canal(id = "c1", nome = "Canal Um", numero = 1, grupo = "", url = "http://127.0.0.1/1", guiaId = "um.br"))
     private var instalouChaveiro = false
 
@@ -77,7 +86,7 @@ class GuiaDownloadTest {
                     pedidos.incrementAndGet(); chegou.countDown()
                     soltar.await(20, TimeUnit.SECONDS)
                     val b = corpo.toByteArray()
-                    s.getOutputStream().apply { write("HTTP/1.1 200 OK\r\nContent-Length: ${b.size}\r\nConnection: close\r\n\r\n".toByteArray()); write(b); flush() }
+                    s.getOutputStream().apply { write("HTTP/1.1 $status\r\nContent-Length: ${b.size}\r\nConnection: close\r\n\r\n".toByteArray()); write(b); flush() }
                 }
             }
         }
@@ -153,16 +162,122 @@ class GuiaDownloadTest {
         assertEquals("Título novo e mais comprido 0", depois.titulosAgora(agora)["um.br"])
     }
 
+    private fun internet(validada: Boolean) {
+        val cm = ctx.getSystemService(ConnectivityManager::class.java)
+        @Suppress("DEPRECATION") for (rede in cm.allNetworks) {
+            val caps = ShadowNetworkCapabilities.newInstance()
+            if (validada) shadowOf(caps).addCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+            shadowOf(cm).setNetworkCapabilities(rede, caps)
+        }
+    }
+
+    /** Como a última tentativa, de qualquer processo, deixa o disco quando falha sem internet. */
+    private fun falhouSemInternet() = java.io.File(PlayerArmazem.pasta(ctx), "guia.tentativa").writeText(FalhaGuia.SEM_INTERNET.name)
+
+    @Test fun semInternetTentaDeNovoQuandoElaVoltaENaoAntes() {
+        soltar.countDown(); internet(false); status = "503 X"
+        assertTrue(PlayerCarga.guiaNaoCarregou(ctx, PlayerCarga.guia(ctx, canais)))
+        assertEquals(FalhaGuia.SEM_INTERNET, PlayerCarga.falhaDoGuia(ctx))
+        val gastos = pedidos.get()
+        status = "200 OK"
+        assertFalse("sem internet, não insiste", PlayerCarga.guiaVelho(ctx))
+        PlayerCarga.guia(ctx, canais); assertEquals(gastos, pedidos.get())
+        internet(true)
+        assertTrue(PlayerCarga.guiaVelho(ctx))
+        val g = PlayerCarga.guia(ctx, canais)
+        assertEquals(setOf("um.br"), g.comProgramaAgora(agora))
+        assertNull("deu certo: a falha some", PlayerCarga.falhaDoGuia(ctx))
+        assertFalse(PlayerCarga.guiaNaoCarregou(ctx, g))
+    }
+
+    /** Codex, #2341: a internet volta, a HOME começa antes e a TV ao vivo pergunta no meio. Ela espera e recebe o guia. */
+    @Test fun comAHomeBaixandoATvAoVivoEsperaEmVezDeFicarComOVelho() {
+        falhouSemInternet(); internet(true)
+        thread(isDaemon = true) { PlayerCarga.guia(ctx, canais) }
+        assertTrue(chegou.await(20, TimeUnit.SECONDS))
+        assertTrue("download em andamento", PlayerCarga.guiaVelho(ctx))
+        thread(isDaemon = true) { Thread.sleep(500); soltar.countDown() }
+        assertEquals(setOf("um.br"), PlayerCarga.guia(ctx, canais).comProgramaAgora(agora))
+        assertEquals(1, pedidos.get())
+        assertFalse("acabou: nada a esperar", PlayerCarga.guiaVelho(ctx))
+        // A trava de fora deste objeto (o outro processo) também conta.
+        java.io.RandomAccessFile(java.io.File(PlayerArmazem.pasta(ctx), "guia.lock"), "rw").use { a ->
+            a.channel.lock().use { assertTrue(PlayerCarga.guiaVelho(ctx)) }
+        }
+        assertFalse(PlayerCarga.guiaVelho(ctx))
+    }
+
+    /** Codex, #2341: guia novo pela data, sem nada no ar, cuja troca falhou sem internet. */
+    @Test fun guiaNovoSemNadaNoArTambemVoltaComAInternet() {
+        soltar.countDown(); internet(true)
+        val bom = corpo
+        corpo = "<tv>" + bom.substringAfter("<tv>").split("</programme>").drop(6).joinToString("</programme>")   // só daqui a 5 h
+        assertTrue(PlayerCarga.guia(ctx, canais).comProgramaAgora(agora).isEmpty())
+        internet(false); falhouSemInternet()
+        assertFalse(PlayerCarga.guiaVelho(ctx))
+        corpo = bom; internet(true)
+        assertTrue(PlayerCarga.guiaVelho(ctx))
+        assertEquals(setOf("um.br"), PlayerCarga.guia(ctx, canais).comProgramaAgora(agora))
+        falhouSemInternet()
+        assertFalse("falhou, mas o guia guardado serve", PlayerCarga.guiaVelho(ctx))
+    }
+
+    @Test fun falhaDoServidorEsperaUmaHora() {
+        soltar.countDown(); internet(true); status = "503 X"
+        assertTrue(PlayerCarga.guiaNaoCarregou(ctx, PlayerCarga.guia(ctx, canais)))
+        assertEquals(FalhaGuia.SERVIDOR, PlayerCarga.falhaDoGuia(ctx))
+        val gastos = pedidos.get()
+        assertFalse("a internet sempre esteve de pé", PlayerCarga.guiaVelho(ctx))
+        assertFalse(PlayerCarga.guiaQuandoAInternetVolta(ctx))
+        PlayerCarga.guia(ctx, canais); assertEquals(gastos, pedidos.get())
+        assertFalse(FalhaGuia.podeTentar(FalhaGuia.SERVIDOR, agora, agora + hora - 1) { true })
+        assertTrue(FalhaGuia.podeTentar(FalhaGuia.SERVIDOR, agora, agora + hora) { true })
+    }
+
+    /** O servidor respondeu e o guia não tem os nossos canais: isso é "sem guia" de verdade, e não falha. */
+    @Test fun guiaSemOsNossosCanaisNaoEFalha() {
+        soltar.countDown(); internet(true); corpo = "<tv></tv>"
+        assertFalse(PlayerCarga.guiaNaoCarregou(ctx, PlayerCarga.guia(ctx, canais)))
+        assertEquals(1, pedidos.get())
+    }
+
+    @Test fun aInternetQueVoltaChamaOGuiaNosDoisProcessos() {
+        assertTrue(CodeSource.file("HistoricoRede.kt").readText().substringAfter("override fun onCapabilitiesChanged").contains("PlayerCarga.guiaQuandoAInternetVolta(app)"))
+        val tela = CodeSource.file("PlayerActivity.kt").readText()
+        assertTrue(tela.contains("InternetReturn(this) { tela.post { if (visivel && !isDestroyed) recarregarGuiaSeVelho() } }"))
+        // Fora do "se mudou": quem sai e volta ainda sem internet tem de voltar a escutar.
+        assertTrue(Regex("""usarGuia\(fica, falhou\).*\n\s*esperarInternetSeFalhou\(\)""").containsMatchIn(tela))
+        assertTrue(tela.substringAfter("override fun onStop()").substringBefore("override fun onDestroy()").contains("esperaInternet.soltar()"))
+    }
+
+    @Test fun avisaSoQuandoAInternetVoltaEEnquantoEscuta() {
+        val cm = ctx.getSystemService(ConnectivityManager::class.java); val sombra = shadowOf(cm)
+        val rede = cm.activeNetwork!!
+        fun caps(validada: Boolean) = ShadowNetworkCapabilities.newInstance().also { if (validada) shadowOf(it).addCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED) }
+        val base = sombra.networkCallbacks.toSet(); var voltas = 0
+        val espera = InternetReturn(ctx) { voltas++ }
+        espera.ouvir(); espera.ouvir()
+        val ouvinte = (sombra.networkCallbacks - base).single()
+        ouvinte.onCapabilitiesChanged(rede, caps(false)); assertEquals(0, voltas)
+        repeat(3) { ouvinte.onCapabilitiesChanged(rede, caps(true)) }; assertEquals("sinal repetido não é volta", 1, voltas)
+        ouvinte.onLost(rede); ouvinte.onCapabilitiesChanged(rede, caps(true)); assertEquals(2, voltas)
+        espera.soltar(); assertEquals(base, sombra.networkCallbacks.toSet())
+        espera.ouvir(); assertEquals("volta a escutar depois de solto", 1, (sombra.networkCallbacks - base).size); espera.soltar()
+    }
+
     @Test fun aGradeDizCarregandoEnquantoBaixaESemGuiaSoNoFim() {
         val semId = Canal(id = "c2", nome = "Canal Dois", numero = 2, grupo = "", url = "http://127.0.0.1/2")
         val grade = PlayerGradeView(ctx, {}, {})
         fun fala(tecla: Int): String { grade.onKeyDown(tecla, KeyEvent(KeyEvent.ACTION_DOWN, tecla)); return grade.contentDescription.toString() }
         val carregando = ctx.getString(R.string.player_guia_carregando); val sem = ctx.getString(R.string.player_sem_guia_curto)
-        grade.baixandoGuia = true
+        grade.estadoGuia = EstadoGuia.BAIXANDO
         grade.abrir(canais + semId, Guia(emptyList()), "Todos", canais[0])
         assertTrue("canal sem id nunca terá guia", fala(KeyEvent.KEYCODE_DPAD_DOWN).endsWith(sem))
         assertTrue(fala(KeyEvent.KEYCODE_DPAD_UP).endsWith(carregando))
-        grade.baixandoGuia = false
+        grade.estadoGuia = EstadoGuia.FALHOU
+        assertTrue("canal sem id nunca terá guia", fala(KeyEvent.KEYCODE_DPAD_DOWN).endsWith(sem))
+        assertTrue("falha do download não é \"sem guia\"", fala(KeyEvent.KEYCODE_DPAD_UP).endsWith(ctx.getString(R.string.player_guia_falhou)))
+        grade.estadoGuia = EstadoGuia.PRONTO
         assertTrue(fala(KeyEvent.KEYCODE_DPAD_UP).endsWith(sem))
         grade.visibility = android.view.View.GONE
     }

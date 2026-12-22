@@ -5,6 +5,7 @@ import android.view.View
 import br.paulo.tvlauncher.home.HomeAppLoader.Item
 import br.paulo.tvlauncher.home.atualizarCruz
 import br.paulo.tvlauncher.network.SemInternet
+import br.paulo.tvlauncher.network.estadoInternet
 import br.paulo.tvlauncher.player.GravacaoDestino
 import br.paulo.tvlauncher.player.MidiaArmazem
 
@@ -36,18 +37,6 @@ internal fun MainActivity.vigiarRedeParaClima() {
 
 /** Avisos da rede juntos numa avaliação só: ao registrar, o Android manda onAvailable e onCapabilitiesChanged de uma vez. */
 private fun MainActivity.reavaliarSemInternet() { ui.removeCallbacks(tarefaSemInternet); ui.post(tarefaSemInternet) }
-
-/**
- * (internet, rede local). Olha TODAS as redes, não só a padrão: com a VPN sempre ligada a padrão é o túnel, e a
- * validação dele nem sempre reflete a internet de baixo. Internet = alguma rede validada pelo Android.
- */
-internal fun estadoInternet(ctx: android.content.Context): Pair<Boolean, Boolean> {
-    val cm = ctx.getSystemService(android.net.ConnectivityManager::class.java) ?: return true to true
-    val caps = runCatching { @Suppress("DEPRECATION") cm.allNetworks.mapNotNull { cm.getNetworkCapabilities(it) } }.getOrNull() ?: return true to true
-    val internet = caps.any { it.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_VALIDATED) }
-    val local = caps.any { it.hasTransport(android.net.NetworkCapabilities.TRANSPORT_WIFI) || it.hasTransport(android.net.NetworkCapabilities.TRANSPORT_ETHERNET) }
-    return internet to local
-}
 
 internal fun MainActivity.avaliarSemInternet() {
     ui.removeCallbacks(tarefaSemInternet)
