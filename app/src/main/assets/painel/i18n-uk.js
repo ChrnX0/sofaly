@@ -1438,6 +1438,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Host repetido":"Повторний Host",
 "IP inválido (ex.: 192.168.1.10)":"Неправильний IP (напр., 192.168.1.10)",
 "JSON inválido":"Неправильний JSON",
+"Teto inválido: use um número de 0 para cima (0 = sem teto).":"Неприпустимий ліміт: вкажіть число від 0 і вище (0 = без ліміту).",
 "MAC inválido (ex.: AA:BB:CC:DD:EE:FF)":"Неправильний MAC (напр., AA:BB:CC:DD:EE:FF)",
 "PIN errado demais: o painel foi desligado. Religue na TV, em Configurações › Casa e celular.":"Забагато неправильних PIN-кодів: панель вимкнено. Увімкніть її знову на телевізорі: Налаштування › Дім і телефон.",
 "PIN errado":"Неправильний PIN",

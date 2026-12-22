@@ -1438,6 +1438,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Host repetido":"Tekrarlanan Host",
 "IP inválido (ex.: 192.168.1.10)":"Geçersiz IP (ör. 192.168.1.10)",
 "JSON inválido":"Geçersiz JSON",
+"Teto inválido: use um número de 0 para cima (0 = sem teto).":"Geçersiz sınır: 0 veya daha büyük bir sayı girin (0 = sınır yok).",
 "MAC inválido (ex.: AA:BB:CC:DD:EE:FF)":"Geçersiz MAC (ör. AA:BB:CC:DD:EE:FF)",
 "PIN errado demais: o painel foi desligado. Religue na TV, em Configurações › Casa e celular.":"Çok fazla yanlış PIN: panel kapatıldı. TV'de Ayarlar › Ev ve telefon bölümünden yeniden açın.",
 "PIN errado":"Yanlış PIN",

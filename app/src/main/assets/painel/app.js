@@ -2476,6 +2476,8 @@ async function transmitirPara(de, nome, ancora, status) {
   mostrar(status, 'Procurando TVs…');
   let r;
   try { r = await chamar('GET', '/api/cast/aparelhos'); } catch (e) { mostrar(status, textoErro(e)); return; }
+  // Resposta sem a lista ({}: outra versão da TV) mostra o aviso padrão, não "nenhuma TV".
+  if (!Array.isArray(r?.aparelhos)) { mostrar(status, MSG_RESPOSTA_INESPERADA); return; }
   if (!r.aparelhos.length) { mostrar(status, 'Nenhuma TV encontrada.'); return; }
   const lista = document.createElement('span');
   lista.className = 'cast-escolha';
@@ -2520,6 +2522,8 @@ $('btnCastAgora').addEventListener('click', async () => {
   try { r = await chamar('GET', '/api/cast/aparelhos'); } catch (e) { if (atual()) mostrar(status, textoErro(e)); return; }
   if (!atual()) return;
   lista.replaceChildren();
+  // Resposta sem a lista ({}: outra versão da TV) mostra o aviso padrão, não "nenhuma TV".
+  if (!Array.isArray(r?.aparelhos)) { mostrar(status, MSG_RESPOSTA_INESPERADA); return; }
   if (!r.aparelhos.length) { mostrar(status, 'Nenhuma TV encontrada.'); return; }
   for (const a of r.aparelhos) {
     const b = document.createElement('button');
@@ -4428,8 +4432,12 @@ async function sofyIa() {
     $('sofyIaSalvar').addEventListener('click', async () => {
       const corpo = { provider: prov.value, base: base.value, model: modelo.value, model_review: $('sofyIaModeloRevisao').value };
       // Campo vazio = manter o teto de agora (não vale como "sem teto"; para isso, escreva 0).
-      const teto = $('sofyIaTeto').value.trim().replace(',', '.');
-      if (teto !== '') corpo.budget_usd = Math.max(0, parseFloat(teto) || 0);
+      const campoTeto = $('sofyIaTeto'), teto = campoTeto.value.trim().replace(',', '.');
+      // Texto que o campo numérico não entende chega vazio (badInput): é recusado, como o negativo, e nada é gravado.
+      if (campoTeto.validity.badInput || (teto !== '' && !(Number.isFinite(Number(teto)) && Number(teto) >= 0))) {
+        dizer('Teto inválido: use um número de 0 para cima (0 = sem teto).'); return;
+      }
+      if (teto !== '') corpo.budget_usd = Number(teto);
       if (chave.value) corpo.key = chave.value;
       try { await chamar('POST', '/api/sofy/ai', corpo); chave.value = ''; dizer('Salvo.'); } catch (e) { dizer(textoErro(e)); }
     });

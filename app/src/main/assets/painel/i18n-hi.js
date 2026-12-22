@@ -1438,6 +1438,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Host repetido":"दोहराया गया Host",
 "IP inválido (ex.: 192.168.1.10)":"अमान्य IP (जैसे 192.168.1.10)",
 "JSON inválido":"अमान्य JSON",
+"Teto inválido: use um número de 0 para cima (0 = sem teto).":"अमान्य सीमा: 0 या उससे बड़ी संख्या लिखें (0 = कोई सीमा नहीं)।",
 "MAC inválido (ex.: AA:BB:CC:DD:EE:FF)":"अमान्य MAC (जैसे AA:BB:CC:DD:EE:FF)",
 "PIN errado demais: o painel foi desligado. Religue na TV, em Configurações › Casa e celular.":"बहुत बार गलत PIN: पैनल बंद कर दिया गया। टीवी पर सेटिंग्स › घर और फ़ोन में इसे फिर से चालू करें।",
 "PIN errado":"गलत PIN",

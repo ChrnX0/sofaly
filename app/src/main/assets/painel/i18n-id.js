@@ -1438,6 +1438,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Host repetido":"Host berulang",
 "IP inválido (ex.: 192.168.1.10)":"IP tidak valid (mis. 192.168.1.10)",
 "JSON inválido":"JSON tidak valid",
+"Teto inválido: use um número de 0 para cima (0 = sem teto).":"Batas tidak valid: gunakan angka mulai dari 0 (0 = tanpa batas).",
 "MAC inválido (ex.: AA:BB:CC:DD:EE:FF)":"MAC tidak valid (mis. AA:BB:CC:DD:EE:FF)",
 "PIN errado demais: o painel foi desligado. Religue na TV, em Configurações › Casa e celular.":"Terlalu banyak PIN salah: panel dinonaktifkan. Aktifkan lagi di TV, di Setelan › Rumah dan ponsel.",
 "PIN errado":"PIN salah",

@@ -56,17 +56,28 @@ internal fun PainelWeb.sofyAiEstado(): Resposta {
         .put("cases", br.paulo.tvlauncher.observer.SofyRepairTv.reportJson(app).optJSONArray("cases")))
 }
 
+/** O teto do mês que chega do painel: em dólares, guardado em centavos. */
+object PanelSofyBudget {
+    const val REFUSED = "Teto inválido: use um número de 0 para cima (0 = sem teto)."
+
+    /** false = veio "budget_usd" e não é um teto (texto, negativo, nulo): o de agora fica. Sem o campo, nada muda. */
+    fun apply(ctx: android.content.Context, o: JSONObject): Boolean {
+        if (!o.has("budget_usd")) return true
+        val cents = br.paulo.tvlauncher.observer.SofyAiRules.centsFromUsd(o.optDouble("budget_usd", Double.NaN)) ?: return false
+        br.paulo.tvlauncher.observer.SofyAi.setBudgetCents(ctx, cents)
+        return true
+    }
+}
+
 internal fun PainelWeb.sofyAiMudar(req: Requisicao, ip: String): Resposta {
     val o = try { JSONObject(req.corpoTexto()) } catch (e: Exception) { return erro(400, "JSON") }
     // {"backup":true,...} = a IA RESERVA (segunda chave; também dá a segunda opinião sobre regra nova).
     val slot = if (o.optBoolean("backup")) br.paulo.tvlauncher.observer.SofyAi.BACKUP else ""
     if (o.optBoolean("test")) return json(200, JSONObject().put("ok", br.paulo.tvlauncher.observer.SofyAi.test(app, slot)))
+    // Antes de gravar o resto: pedido com teto recusado não muda nada.
+    if (!PanelSofyBudget.apply(app, o)) return erro(400, PanelSofyBudget.REFUSED)
     val pronto = br.paulo.tvlauncher.observer.SofyAi.save(app, o.optText("provider"), o.optText("base"), o.optText("model"),
         if (o.has("key")) o.optText("key") else null, slot, if (o.has("model_review")) o.optText("model_review") else null)
-    // Teto do mês em dólares (0 = sem teto); chega em dólares e vira centavos.
-    // Número ilegível (NaN, infinito) não muda nada: NaN viraria 0 = "sem teto" (SofyAiRules.centsFromUsd).
-    if (o.has("budget_usd")) br.paulo.tvlauncher.observer.SofyAiRules.centsFromUsd(o.optDouble("budget_usd", 0.0))
-        ?.let { br.paulo.tvlauncher.observer.SofyAi.setBudgetCents(app, it) }
     PainelArmazem.registrar(app, ip, if (slot.isEmpty()) "IA da Sofy" else "IA reserva da Sofy", o.optText("provider").ifEmpty { "nenhuma" })
     return json(200, JSONObject().put("ok", true).put("ready", pronto))
 }

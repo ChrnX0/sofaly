@@ -1438,6 +1438,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Host repetido":"Host repetat",
 "IP inválido (ex.: 192.168.1.10)":"IP nevalid (ex.: 192.168.1.10)",
 "JSON inválido":"JSON nevalid",
+"Teto inválido: use um número de 0 para cima (0 = sem teto).":"Limită nevalidă: folosiți un număr de la 0 în sus (0 = fără limită).",
 "MAC inválido (ex.: AA:BB:CC:DD:EE:FF)":"MAC nevalid (ex.: AA:BB:CC:DD:EE:FF)",
 "PIN errado demais: o painel foi desligado. Religue na TV, em Configurações › Casa e celular.":"Prea multe PIN-uri greșite: panoul a fost dezactivat. Reactivează-l pe televizor, în Setări › Casă și telefon.",
 "PIN errado":"PIN greșit",

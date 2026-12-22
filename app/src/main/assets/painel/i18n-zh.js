@@ -1438,6 +1438,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Host repetido":"重复的 Host",
 "IP inválido (ex.: 192.168.1.10)":"无效的 IP（例如 192.168.1.10）",
 "JSON inválido":"无效的 JSON",
+"Teto inválido: use um número de 0 para cima (0 = sem teto).":"上限无效：请输入 0 或更大的数字（0 = 不设上限）。",
 "MAC inválido (ex.: AA:BB:CC:DD:EE:FF)":"无效的 MAC（例如 AA:BB:CC:DD:EE:FF）",
 "PIN errado demais: o painel foi desligado. Religue na TV, em Configurações › Casa e celular.":"PIN 错误次数过多：面板已关闭。请在电视上的 设置 › 家居与手机 中重新打开。",
 "PIN errado":"PIN 错误",
