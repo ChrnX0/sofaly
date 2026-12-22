@@ -146,11 +146,12 @@ object SofyScreenCheckTv {
         val lidas = ArrayList<SofyScreenCheck.Tela>()
         val mudos = ArrayList<String>()     // telas com botão mudo (proposta 5)
         val motivos = ArrayList<String>()   // por que cada tela não foi lida (#621)
+        val ocupadas = ArrayList<String>()  // não lidas porque a TV estava ocupada: não são defeito (#2361)
         var parei = false
         try {
             for ((nome, classe) in lista) {
                 if (mexeram()) { parei = true; break }
-                val t = runCatching { ler(app, s, nome, classe, motivos) }
+                val t = runCatching { ler(app, s, nome, classe, motivos, ocupadas) }
                     .onFailure { Log.w(TAG, "$nome: ${it.safeSummary()}"); motivos += "$nome: erro ${it.javaClass.simpleName}" }
                     .getOrNull()
                 if (t != null) {
@@ -170,7 +171,11 @@ object SofyScreenCheckTv {
             if (acendi && !parei) br.paulo.tvlauncher.Rotinas.desligar(app)
         }
         Log.i(TAG, "li ${lidas.size} de ${lista.size} telas" + (if (acendi) " (acendi a tela)" else "") + (if (parei) "; alguém mexeu: parei" else ""))
-        if (lidas.size < lista.size && !parei) ObserverStore.logShadow(app, "self_defect", SofyScreenCheck.placar(lidas.size, lista.size, motivos))
+        if (!parei) {
+            // Só o que é defeito nosso vira self_defect (a tarefa diária abre issue dele); o resto fica registrado como não conferido.
+            if (motivos.isNotEmpty()) ObserverStore.logShadow(app, "self_defect", SofyScreenCheck.placar(lidas.size, lista.size, motivos))
+            if (ocupadas.isNotEmpty()) ObserverStore.logShadow(app, "screen_check_skipped", "não conferido: " + ocupadas.joinToString("; "))
+        }
         // Banco de prova (SofyBench): só guarda os textos para todos os modelos lerem a mesma tela; não analisa nem grava regra.
         if (capture) { for (t in lidas) SofyBenchTv.capture(t.nome, t.caixas.map { it.texto }); return }
         for (t in lidas) runCatching { analisar(app, t) }.onFailure { Log.w(TAG, "${t.nome}: ${it.safeSummary()}") }
@@ -197,7 +202,7 @@ object SofyScreenCheckTv {
             esperarFrente(VOLTAR_MS) { it == classe }
             return false
         }
-        val depois = lerAgora(app, s, antes.nome, classe, ArrayList()) ?: return null
+        val depois = lerAgora(app, s, antes.nome, classe, ArrayList(), ArrayList()) ?: return null
         val rotuloDepois = focoAgora(app, s)?.let(::rotulo)
         return SofyContentCheck.botaoMudo(antes.caixas.map { it.texto }, depois.caixas.map { it.texto }, rotuloAntes, rotuloDepois, false)
     }
@@ -281,40 +286,45 @@ object SofyScreenCheckTv {
      * Lê duas vezes e só fica o defeito que aparece nas duas: tela ainda carregando não é defeito.
      */
     private fun ler(app: Context, s: AccessibilityService, nome: String, classe: String,
-                    motivos: MutableList<String>): SofyScreenCheck.Tela? {
+                    motivos: MutableList<String>, ocupadas: MutableList<String>): SofyScreenCheck.Tela? {
         // Espera a tela pedida ficar NA FRENTE antes de contar o tempo de carregar (27/11/2026: a 1ª rodada real leu 2
         // e a 2ª 3 de 10, porque o HOME do Google, que tem prioridade, vinha por cima e a nossa HOME voltava atrás dele).
         if (!abrirEsperando(app, classe)) {
             val naFrente = frente()
             Log.w(TAG, "$nome: a tela não ficou na frente (na frente $naFrente)")
-            motivos += "$nome: não ficou na frente (${curto(naFrente)})"
+            val ocupada = porQueOcupada(app, s)
+            if (ocupada != null) ocupadas += "$nome: $ocupada" else motivos += "$nome: não ficou na frente (${curto(naFrente)})"
             return null
         }
         Thread.sleep(ESPERA_MS)
-        val primeira = lerAgora(app, s, nome, classe, motivos) ?: return null
+        val primeira = lerAgora(app, s, nome, classe, motivos, ocupadas) ?: return null
         val achados = SofyScreenCheck.conferir(primeira)
         if (achados.isEmpty()) return primeira
         Thread.sleep(ESPERA_MS)
-        val segunda = lerAgora(app, s, nome, classe, motivos) ?: return null
+        val segunda = lerAgora(app, s, nome, classe, motivos, ocupadas) ?: return null
         val ficam = SofyScreenCheck.confirmados(achados, SofyScreenCheck.conferir(segunda))
         if (ficam.size < achados.size) Log.i(TAG, "$nome: ${achados.size - ficam.size} achado(s) sumiram na segunda leitura (tela carregando)")
         return segunda.copy(confirmados = ficam)
     }
 
     private fun lerAgora(app: Context, s: AccessibilityService, nome: String, classe: String,
-                         motivos: MutableList<String>): SofyScreenCheck.Tela? {
+                         motivos: MutableList<String>, ocupadas: MutableList<String>): SofyScreenCheck.Tela? {
         // O protetor por cima (abriu no meio da rodada): a árvore seria a dele, não a da tela. Não é defeito da tela.
         if (TvScreensaver.isOpen()) {
             Log.w(TAG, "$nome: o protetor está por cima")
-            motivos += "$nome: protetor por cima"
+            ocupadas += "$nome: protetor por cima"
             tirarProtetor()
             return null
         }
+        // Outra janela pode estar por cima só por um instante (aviso do sistema, volume da TV): espera ela sair.
+        if (frente() != classe) esperarFrente(FRENTE_MS) { it == classe }
         val naFrente = frente()
         val raiz = raizDoApp(s, app.packageName)
         if (raiz == null || raiz.packageName?.toString() != app.packageName || naFrente != classe) {
             Log.w(TAG, "$nome: não deu para ler (janela ${raiz?.packageName ?: "nenhuma"}, na frente $naFrente)")
-            motivos += "$nome: janela ${raiz?.packageName ?: "nenhuma"}, na frente ${curto(naFrente)}"
+            val ocupada = porQueOcupada(app, s)
+            if (ocupada != null) ocupadas += "$nome: $ocupada"
+            else motivos += "$nome: janela ${raiz?.packageName ?: "nenhuma"}, na frente ${curto(naFrente)}"
             return null
         }
         // Abaixo da API 33 não há clearCache: cada nó é relido no app (com teto de tempo) antes de ser lido.
@@ -384,6 +394,12 @@ object SofyScreenCheckTv {
         runCatching { s.performGlobalAction(AccessibilityService.GLOBAL_ACTION_HOME) }
         esperarFrente(FRENTE_MS) { it == home }
     }
+
+    /** O motivo, se a tela não pôde ser lida por causa do momento ([SofyScreenCheck.naoConferida]); null = defeito nosso. */
+    private fun porQueOcupada(app: Context, s: AccessibilityService): String? = SofyScreenCheck.naoConferida(
+        telaApagada = app.getSystemService(android.os.PowerManager::class.java)?.isInteractive == false,
+        outroApp = raizDoApp(s, app.packageName)?.packageName?.toString()?.takeIf { it != app.packageName },
+        emFoco = ScreenTrail.emFoco(), retomada = ScreenTrail.retomadaClasse())
 
     /** A tela na frente: a nossa com foco, se houver; senão o último evento de janela (telas do :player e outros apps). */
     private fun frente(): String? = ScreenTrail.emFoco() ?: br.paulo.tvlauncher.privilege.JanelaNaFrente.classe
