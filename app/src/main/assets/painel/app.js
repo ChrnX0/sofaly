@@ -3197,7 +3197,7 @@ $('btnReconectarTv').addEventListener('click', async () => {
     for (let i = 0; i < 30 && (r.estado === 'esperando_tv' || r.estado === 'fazendo'); i++) {
       await new Promise((ok) => setTimeout(ok, 2000));
       try { r = await chamar('GET', '/api/roteador/reconectar'); } catch (e) { continue; }   // a TV pode sumir da rede por uns segundos
-      mostrar(st, (TEXTO_RECONECTAR[r.estado] || r.estado) + (r.estado === 'falhou' && r.detalhe ? `: ${r.detalhe}` : ''));
+      mostrar(st, (TEXTO_RECONECTAR[r.estado] || r.estado) + (r.estado === 'falhou' && r.detalhe ? `: ${(window.traduzirPainel && window.traduzirPainel(r.detalhe)) || r.detalhe}` : ''));
     }
   } catch (e) { mostrar(st, textoErro(e)); }
 });
