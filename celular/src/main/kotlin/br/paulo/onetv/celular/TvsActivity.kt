@@ -38,8 +38,6 @@ class TvsActivity : Activity() {
         const val EXTRA_ESCOLHER = "escolher_tv"
         /** A pessoa já negou a câmera uma vez: a 1ª abertura não abre mais o leitor sozinha (o botão fica). */
         private const val NEGOU_CAMERA = "negou_camera"
-        /** O leitor de QR daqui já levou um "não" para a câmera: o painel usa isto para reconhecer o bloqueio. */
-        fun negouCameraNoLeitor(c: Context) = c.getSharedPreferences("primeiro_uso", Context.MODE_PRIVATE).getBoolean(NEGOU_CAMERA, false)
         /**
          * Resultado do "Juntar TVs" que terminou sem tela na frente (girou, saiu da tela): a Activity nova mostra no onResume.
          * Antes o aviso era descartado e a pessoa nunca soube se as TVs foram ligadas (caça 09/12/2026).
@@ -116,6 +114,13 @@ class TvsActivity : Activity() {
     /** A TV que recebe o "Compartilhar" sem perguntar ([FirstRun.shareTarget]); null = mostrar a lista. */
     private fun destinoDoCompartilhar(salvas: List<Pareamento.Tv>, i: Intent?): Pareamento.Tv? =
         FirstRun.shareTarget(salvas, ApiTv.ultima(this)?.let { Pareamento.chave(it) }, i?.getBooleanExtra(EXTRA_ESCOLHER, false) == true)
+
+    private val permissionAsk = PermissionAsk(this)
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        permissionAsk.focusChanged(hasFocus)
+    }
 
     private fun prefsPrimeiroUso() = getSharedPreferences("primeiro_uso", MODE_PRIVATE)
 
@@ -335,7 +340,7 @@ class TvsActivity : Activity() {
         // "Barcode Scanner: the Android camera encountered a problem, restart the device", em inglês e falso.
         // O app pede antes e, se negarem, explica do seu jeito (CameraNegadaTest confere).
         if (checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
-            requestPermissions(arrayOf(Manifest.permission.CAMERA), PEDIDO_CAMERA)
+            permissionAsk.ask(arrayOf(Manifest.permission.CAMERA), PEDIDO_CAMERA)
             return
         }
         abrirLeitor()
@@ -347,8 +352,8 @@ class TvsActivity : Activity() {
         if (pedido != PEDIDO_CAMERA || resultados.isEmpty()) return
         if (resultados[0] == PackageManager.PERMISSION_GRANTED) { abrirLeitor(); return }
         prefsPrimeiroUso().edit().putBoolean(NEGOU_CAMERA, true).apply()
-        // Depois de "Não permitir" duas vezes o Android não pergunta mais: só os ajustes do app liberam.
-        val deVez = !shouldShowRequestPermissionRationale(Manifest.permission.CAMERA)
+        // Android negou sem perguntar: só os ajustes do app liberam. Se perguntou, dá para tentar de novo.
+        val deVez = permissionAsk.blocked(Manifest.permission.CAMERA)
         val d = AlertDialog.Builder(this).setNegativeButton(android.R.string.cancel, null)
         if (deVez) d.setMessage(R.string.cel_camera_bloqueada).setPositiveButton(R.string.cel_abrir_ajustes) { _, _ ->
             runCatching {
