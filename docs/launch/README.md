@@ -231,7 +231,7 @@ The same list the TV shows in *Settings → System → What changed*. Older vers
 - **Sleeps when everyone leaves.** With a UniFi router, the TV notices that the household's phones have left and goes to sleep. <sub>Settings › Day, night and alerts › More options.</sub>
 - **Voice shortcuts.** “Hey Google, open Weather report” reads the forecast aloud. Movies, My home, Board, timers and turning off open the same way. <sub>Use the microphone button.</sub>
 - **Turns on with the TV.** Turned on the TV with its own remote? The device wakes up too, no black screen. Plus LG volume over the network; when the device falls asleep, the LG turns off with it.
-- **Do not disturb.** During the hours you choose, notices and sounds wait. <sub>Home and automations.</sub>
+- **Do not disturb.** During the hours you choose, notices and sounds wait. <sub>Settings › Day, night and alerts › More options.</sub>
 - **“Only if” and holidays.** Automations that only run on weekdays, with someone home or when it rains, aware of your country's holidays.
 
 </details>
@@ -267,7 +267,7 @@ The same list the TV shows in *Settings → System → What changed*. Older vers
 - **Family board.** Shopping list, pinned notes and today's birthdays, in the quick panel and on the screensaver. <sub>Edit from your phone; OK ticks an item off.</sub>
 - **Messages from afar.** Family who live far away send messages and photos to the TV at home, from anywhere. <sub>Invite by link.</sub>
 - **Video messages.** A short video from the family shows up on the TV with the sender's name. <sub>Sent through the family link.</sub>
-- **Age ratings.** In kids mode, movies and series by the right age, on top of the categories. <sub>Family.</sub>
+- **Age ratings.** In kids mode, movies and series by the right age, on top of the categories. <sub>Settings › Family and visitors.</sub>
 - **Host mode.** For rentals: guests use the TV, and your things stay put away and come back at the end of the stay.
 - **Care from afar.** Someone who lives alone asks for help by holding a key, and the caregiver's phone gets the alert. Only turns on with a yes from the resident, given on the TV itself. <sub>Settings › Family and visitors › Care from afar.</sub>
 

@@ -37,39 +37,41 @@ class SiteCaminhosTest {
         26 to listOf("cfg_titulo", "cfgg_g4", "cl_desligar"),
         27 to listOf("cfg_titulo", "cfgg_g5", "aut_titulo"),
         28 to listOf("cfg_titulo", "cfgg_g4", "cfg_extras_secao"),
-        29 to listOf("cfg_titulo", "cfgg_g5", "aut_titulo"),
-        30 to listOf("cfg_titulo", "cfgg_g4", "cl_clima"),
-        31 to listOf("cfg_titulo", "cfgg_g4", "ds_secao"),
-        32 to listOf("cfg_titulo", "cfgg_g4", "cfg_extras_secao"),
+        29 to listOf("cfg_titulo", "cfgg_g4", "cfg_extras_secao"),
+        30 to listOf("cfg_titulo", "cfgg_g5", "aut_titulo"),
+        31 to listOf("cfg_titulo", "cfgg_g4", "cl_clima"),
+        32 to listOf("cfg_titulo", "cfgg_g4", "ds_secao"),
         33 to listOf("cfg_titulo", "cfgg_g4", "cfg_extras_secao"),
-        34 to listOf("cfg_titulo", "cfgg_g4", "cl_clima"),
-        37 to listOf("cfg_titulo", "cfgg_g3", "cfg_extras_secao"),
+        34 to listOf("cfg_titulo", "cfgg_g4", "cfg_extras_secao"),
+        35 to listOf("cfg_titulo", "cfgg_g4", "cl_clima"),
         38 to listOf("cfg_titulo", "cfgg_g3", "cfg_extras_secao"),
-        39 to listOf("cfg_titulo", "cfgg_g3", "l51_wifi_titulo"),
-        40 to listOf("cfg_titulo", "cfgg_g3", "cfg_extras_secao"),
-        41 to listOf("cfg_titulo", "cfgg_g3", "cuidar_titulo"),
-        42 to listOf("cfg_titulo", "cfgg_g5", "cl_entrar_celular"),
-        44 to listOf("cfg_titulo", "cfgg_g5", "ur_titulo"),
-        46 to listOf("cfg_titulo", "cfgg_g5", "cl_claude_internet"),
-        49 to listOf("cfg_titulo", "cfgg_g6", "bkn_titulo"),
-        50 to listOf("cfg_titulo", "cfgg_g6", "bkn_titulo"),
-        51 to listOf("cfg_titulo", "cfgg_g6"),
-        52 to listOf("cfg_titulo", "cfgg_g6", "extras_titulo", "cfg2_sec_ferramentas", "elv_placar_titulo"),
-        53 to listOf("cfg_titulo", "cfgg_g6", "ver_novidades"),
-        54 to listOf("cfg_titulo", "cfgg_g6", "extras_titulo", "cfg2_sec_ferramentas", "rel_titulo"),
-        55 to listOf("cfg_titulo", "cfgg_g6", "cl_limpeza"),
-        56 to listOf("cfg_titulo", "cfgg_g1", "tt_titulo"),
-        57 to listOf("cfg_titulo", "cfgg_g1", "rec_aj_simples"),
-        58 to listOf("cfg_titulo", "cfgg_g1", "cfg_extras_secao"),
-        59 to listOf("cfg_titulo", "cfgg_g1", "cfg_sec_leitura", "elv_ac_titulo"),
-        60 to listOf("cfg_titulo", "cfgg_g5", "cl_cf_pin"),
-        61 to listOf("cfg_titulo", "cfgg_g6"),
-        62 to listOf("cfg_titulo", "cfgg_g6", "extras_titulo", "cfg2_sec_ferramentas"),
-        63 to listOf("cfg_titulo", "cfgg_g1", "cfg_extras_secao"),
+        39 to listOf("cfg_titulo", "cfgg_g3", "cfg_extras_secao"),
+        40 to listOf("cfg_titulo", "cfgg_g3", "l51_wifi_titulo"),
+        41 to listOf("cfg_titulo", "cfgg_g3"),
+        42 to listOf("cfg_titulo", "cfgg_g3", "cfg_extras_secao"),
+        43 to listOf("cfg_titulo", "cfgg_g3", "cuidar_titulo"),
+        44 to listOf("cfg_titulo", "cfgg_g5", "cl_entrar_celular"),
+        46 to listOf("cfg_titulo", "cfgg_g5", "ur_titulo"),
+        48 to listOf("cfg_titulo", "cfgg_g5", "cl_claude_internet"),
+        51 to listOf("cfg_titulo", "cfgg_g6", "bkn_titulo"),
+        52 to listOf("cfg_titulo", "cfgg_g6", "bkn_titulo"),
+        53 to listOf("cfg_titulo", "cfgg_g6"),
+        54 to listOf("cfg_titulo", "cfgg_g6", "extras_titulo", "cfg2_sec_ferramentas", "elv_placar_titulo"),
+        55 to listOf("cfg_titulo", "cfgg_g6", "ver_novidades"),
+        56 to listOf("cfg_titulo", "cfgg_g6", "extras_titulo", "cfg2_sec_ferramentas", "rel_titulo"),
+        57 to listOf("cfg_titulo", "cfgg_g6", "cl_limpeza"),
+        58 to listOf("cfg_titulo", "cfgg_g1", "tt_titulo"),
+        59 to listOf("cfg_titulo", "cfgg_g1", "rec_aj_simples"),
+        60 to listOf("cfg_titulo", "cfgg_g1", "cfg_extras_secao"),
+        61 to listOf("cfg_titulo", "cfgg_g1", "cfg_sec_leitura", "elv_ac_titulo"),
+        62 to listOf("cfg_titulo", "cfgg_g5", "cl_cf_pin"),
+        63 to listOf("cfg_titulo", "cfgg_g6"),
+        64 to listOf("cfg_titulo", "cfgg_g6", "extras_titulo", "cfg2_sec_ferramentas"),
+        65 to listOf("cfg_titulo", "cfgg_g1", "cfg_extras_secao"),
     )
 
-    /** O site húngaro tem 62 caminhos, não 64 (faltam dois e a ordem difere): posição lá -> posição no inglês. */
-    private val HU: Map<Int, Int> = mapOf(0 to 0, 1 to 1, 2 to 2, 4 to 4, 5 to 5, 6 to 6, 7 to 7, 9 to 9, 11 to 12, 12 to 14, 14 to 16, 24 to 26, 25 to 27, 26 to 28, 27 to 29, 28 to 30, 29 to 31, 30 to 32, 31 to 33, 32 to 34, 35 to 37, 36 to 38, 37 to 39, 38 to 40, 39 to 41, 40 to 42, 42 to 44, 44 to 46, 47 to 49, 48 to 50, 49 to 51, 50 to 52, 51 to 53, 52 to 54, 53 to 55, 54 to 56, 55 to 58, 57 to 59, 58 to 60, 59 to 61)
+    /** O site húngaro tem 64 caminhos, não 66 (faltam dois e a ordem difere): posição lá -> posição no inglês. */
+    private val HU: Map<Int, Int> = mapOf(0 to 0, 1 to 1, 2 to 2, 4 to 4, 5 to 5, 6 to 6, 7 to 7, 9 to 9, 11 to 12, 12 to 14, 14 to 16, 24 to 26, 25 to 27, 26 to 28, 27 to 29, 28 to 30, 29 to 31, 30 to 32, 31 to 33, 32 to 34, 33 to 35, 36 to 38, 37 to 39, 38 to 40, 39 to 41, 40 to 42, 41 to 43, 42 to 44, 44 to 46, 46 to 48, 49 to 51, 50 to 52, 51 to 53, 52 to 54, 53 to 55, 54 to 56, 55 to 57, 56 to 58, 57 to 60, 59 to 61, 60 to 62, 61 to 63)
 
     private fun pastas(l: String) = when (l) {
         "pt-PT" -> listOf("values-pt-rPT", "values-pt", "values")
@@ -140,13 +142,13 @@ class SiteCaminhosTest {
 
     @Test fun osCaminhosDoSiteUsamOsNomesDaTv() {
         val en = caminhosDoSite(File(raiz, "site/features.html"))
-        assertTrue("o site em inglês deveria ter 64 caminhos (achei ${en.size}): atualize o mapa CAMINHOS", en.size == 64)
+        assertTrue("o site em inglês deveria ter 66 caminhos (achei ${en.size}): atualize o mapa CAMINHOS", en.size == 66)
         val linguas = listOf("en") + File(raiz, "site").listFiles { d -> File(d, "features.html").isFile }!!.map { it.name }.sorted()
         val erros = ArrayList<String>()
         for (l in linguas) {
             val arq = if (l == "en") File(raiz, "site/features.html") else File(raiz, "site/$l/features.html")
             val vistos = caminhosDoSite(arq)
-            if (l == "hu") assertEquals("hu: o site mudou de forma; refaça o mapa HU", 62, vistos.size)
+            if (l == "hu") assertEquals("hu: o site mudou de forma; refaça o mapa HU", 64, vistos.size)
             else assertEquals("$l: o site deveria ter a mesma quantidade de caminhos que o inglês", en.size, vistos.size)
             vistos.forEachIndexed { k, texto ->
                 val i = if (l == "hu") HU[k] else k
