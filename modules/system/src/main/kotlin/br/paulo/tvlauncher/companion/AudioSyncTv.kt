@@ -12,6 +12,7 @@ import android.os.Handler
 import android.os.Looper
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.listen.SomNoFoneRegras
+import br.paulo.tvlauncher.observer.HdmiLink
 import br.paulo.tvlauncher.optText
 import org.json.JSONObject
 import kotlin.math.PI
@@ -154,7 +155,11 @@ object AudioSyncTv {
         val am = app.getSystemService(AudioManager::class.java) ?: return
         lastRoute = runCatching { route(app) }.getOrNull()
         am.registerAudioDeviceCallback(object : AudioDeviceCallback() {
-            override fun onAudioDevicesAdded(added: Array<out AudioDeviceInfo>) { changed() }
+            override fun onAudioDevicesAdded(added: Array<out AudioDeviceInfo>) {
+                // O Observador só acredita em "sem HDMI" num aparelho que já teve HDMI (#714); anota aqui a primeira vez.
+                if (added.any(HdmiLink::isHdmi)) Fundo.rodar("hdmi-link") { HdmiLink.markSeen(app) }
+                changed()
+            }
             override fun onAudioDevicesRemoved(removed: Array<out AudioDeviceInfo>) { changed() }
             private fun changed() { Fundo.rodar("companion-route") {
                 Thread.sleep(1_500)   // o Android leva um instante para mudar a rota depois que o aparelho aparece
