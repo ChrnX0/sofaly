@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.settings
 
+import br.paulo.tvlauncher.recreateOnce
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.ConfigLauncherActivity
 import br.paulo.tvlauncher.Estilo
@@ -127,9 +128,48 @@ internal fun ConfigLauncherActivity.pedirEndereco(aoConfirmar: (String, String) 
             if (cep.text.isBlank()) { LocalClima.limpar(this); recarregarAba() }
             else aoConfirmar(cep.text.toString(), numero.text.toString())
         }
+        .setNeutralButton(getString(R.string.tvp_cidade)) { _, _ -> pedirCidade() }
         .setNegativeButton(getString(R.string.cl_cancelar), null)
         .show()
     cep.requestFocus()
+}
+
+/** Clima pela cidade, para quem mora fora do Brasil (CEP não existe lá). O mesmo caminho do painel. */
+private fun ConfigLauncherActivity.pedirCidade() {
+    val titulo = getString(R.string.cl_end_clima)
+    textoNaTv(titulo, getString(R.string.tvp_cidade_dica), max = 80) { cidade ->
+        gravarNaTv(titulo, depois = { recarregarAba() }) { c ->
+            LocalClima.definirPorCidade(c, cidade).fold({
+                PainelArmazem.registrar(c, REGISTRO_TV, "clima: cidade \"${it.nome}\"", "ok")
+                null
+            }, { getString(R.string.tvp_cidade_nao) })
+        }
+    }
+}
+
+/** Reinicia a TV inteira: confirma e, com PIN definido, pede o PIN, como no painel. */
+internal fun ConfigLauncherActivity.reiniciarNaTv() {
+    val titulo = getString(R.string.cf_reiniciar)
+    confirmarNaTv(titulo, getString(R.string.tvp_reiniciar_det), titulo) {
+        comPinNaTv {
+            gravarNaTv(titulo) { c ->
+                PainelArmazem.registrar(c, REGISTRO_TV, "reiniciar a TV", "pedido")
+                if (br.paulo.tvlauncher.TvOwner.reboot(c) == null) null else getString(R.string.cl_vpn_precisa_dono)
+            }
+        }
+    }
+}
+
+/** Aplica o visual de outra TV pelo código (ou o link) que ela mostra. */
+private fun ConfigLauncherActivity.visualDeOutraTv() {
+    val titulo = getString(R.string.tvp_visual)
+    val app = applicationContext
+    textoNaTv(titulo, getString(R.string.tvp_visual_codigo), max = 2000, endereco = true) { codigo ->
+        // Como no painel, aplicar é fora da tela; null = o código não vale nada.
+        foraDaTela({ VisualCodigoTv.aplicar(app, codigo)?.also { PainelArmazem.registrar(app, REGISTRO_TV, "visual aplicado", it.joinToString(", ")) } }) { feito ->
+            if (feito == null) aviso(getString(R.string.tvp_codigo_invalido)) else recreateOnce()
+        }
+    }
 }
 
 /** O QR do "Compartilhar visual": cartão por cima, com o link curto embaixo para quem não tem leitor de QR. */
@@ -137,10 +177,11 @@ internal fun ConfigLauncherActivity.mostrarQrVisual() {
     val link = VisualCodigoTv.link(this)
     val d = br.paulo.tvlauncher.JanelaTv(this)
     val fechar = Estilo.botao(this, getString(R.string.vq_fechar)).apply { setOnClickListener { d.dismiss() } }
+    val outra = Estilo.botao(this, getString(R.string.tvp_visual), primario = false).apply { setOnClickListener { d.dismiss(); visualDeOutraTv() } }
     val qr = android.widget.ImageView(this).apply {
         setImageBitmap(runCatching { QrCodigo.bitmap(link, dp(280)) }.getOrNull())
     }
-    val tela = Estilo.dialogo(this, null, getString(R.string.vq_titulo), getString(R.string.vq_texto), listOf(fechar), faixa = false)
+    val tela = Estilo.dialogo(this, null, getString(R.string.vq_titulo), getString(R.string.vq_texto), listOf(fechar, outra), faixa = false)
     // o QR entra no cartão antes do título (o cartão é o 1º filho do véu)
     (tela.getChildAt(0) as android.widget.LinearLayout).addView(qr, 0,
         android.widget.LinearLayout.LayoutParams(dp(280), dp(280)).apply { bottomMargin = dp(16) })

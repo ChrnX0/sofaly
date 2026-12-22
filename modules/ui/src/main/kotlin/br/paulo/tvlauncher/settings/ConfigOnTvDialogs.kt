@@ -40,29 +40,32 @@ private fun ConfigLauncherActivity.caixaDeCampos(vararg campos: EditText): Linea
         campos.forEach { addView(it) }
     }
 
-/** Home Assistant: endereço e token. Token vazio com um já salvo = troca só o endereço. */
+/** Home Assistant. Sem ele configurado, vai direto ao endereço; com ele, a lista com os sensores e o "Esquecer". */
 internal fun ConfigLauncherActivity.casaNaTv() {
+    pedirPinParental(getString(R.string.cl_pin_painel)) { if (CasaHA.configurado(this)) casaOpcoesNaTv() else casaEndereco() }
+}
+
+/** Endereço e token. Token vazio com um já salvo = troca só o endereço. Quem chama já pediu o PIN. */
+internal fun ConfigLauncherActivity.casaEndereco() {
     val titulo = getString(R.string.tvc_casa_titulo)
-    pedirPinParental(getString(R.string.cl_pin_painel)) {
-        val temToken = CasaHA.temToken(this)
-        val end = campo(getString(R.string.tvc_endereco_dica), CasaHA.endereco(this))
-        val tok = campo(getString(if (temToken) R.string.tvc_token_manter else R.string.tvc_token_dica), senha = true)
-        CaixaTv(this, android.R.style.Theme_Material_Dialog_Alert)
-            .setTitle(titulo)
-            .setView(caixaDeCampos(end, tok))
-            .setPositiveButton("OK") { _, _ ->
-                val e = end.text.toString().trim()
-                val t = tok.text.toString().trim()
-                trabalho.execute {
-                    val erro = if (t.isEmpty() && temToken) CasaHA.trocarEndereco(this, e) else CasaHA.configurar(this, e, t)
-                    ui.post { if (!isDestroyed) { aviso(erro ?: getString(R.string.tvc_salvo)); recarregarAba() } }
-                }
+    val temToken = CasaHA.temToken(this)
+    val end = campo(getString(R.string.tvc_endereco_dica), CasaHA.endereco(this))
+    val tok = campo(getString(if (temToken) R.string.tvc_token_manter else R.string.tvc_token_dica), senha = true)
+    CaixaTv(this, android.R.style.Theme_Material_Dialog_Alert)
+        .setTitle(titulo)
+        .setView(caixaDeCampos(end, tok))
+        .setPositiveButton("OK") { _, _ ->
+            val e = end.text.toString().trim()
+            val t = tok.text.toString().trim()
+            trabalho.execute {
+                val erro = if (t.isEmpty() && temToken) CasaHA.trocarEndereco(this, e) else CasaHA.configurar(this, e, t)
+                ui.post { if (!isDestroyed) { aviso(erro ?: getString(R.string.tvc_salvo)); recarregarAba() } }
             }
-            .setNeutralButton(getString(R.string.cfg_no_celular)) { _, _ -> abrirQrPainel(DestinoPainel.CASA, titulo) }
-            .setNegativeButton(getString(R.string.cl_cancelar), null)
-            .show()
-        end.requestFocus()
-    }
+        }
+        .setNeutralButton(getString(R.string.cfg_no_celular)) { _, _ -> abrirQrPainel(DestinoPainel.CASA, titulo) }
+        .setNegativeButton(getString(R.string.cl_cancelar), null)
+        .show()
+    end.requestFocus()
 }
 
 /** "Meu time": as palavras que viram lembrete quando aparecem na guia. Vazio apaga todas. */
@@ -121,6 +124,14 @@ private fun ConfigLauncherActivity.caixaRoteador() {
     })
     corpo.addView(linha(getString(R.string.tvc_un_aviso), "", chave = UnifiArmazem.avisoNovos(this)) {
         UnifiArmazem.definirAvisoNovos(this, !UnifiArmazem.avisoNovos(this)); depois { caixaRoteador() }
+    })
+    // Só com um roteador guardado há o que esquecer (21/12/2026; antes só no painel).
+    if (UnifiArmazem.endereco(this) != null) corpo.addView(linha(getString(R.string.tvp_roteador_esquecer), "", seta = true) {
+        depois {
+            confirmarNaTv(getString(R.string.tvp_roteador_esquecer_p), getString(R.string.tvp_roteador_esquecer_det), getString(R.string.tvp_esquecer), { caixaRoteador() }) {
+                gravarNaTv(titulo, depois = { recarregarAba() }) { c -> UnifiArmazem.esquecer(c); UnifiCliente.limparCache(); null }
+            }
+        }
     })
     janela.show()
 }

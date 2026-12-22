@@ -27,7 +27,10 @@ import br.paulo.tvlauncher.privilege.ExtrasDO
 import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.settings.ExtrasAbas
 import br.paulo.tvlauncher.settings.FiltroNoturno
+import br.paulo.tvlauncher.settings.comPinNaTv
+import br.paulo.tvlauncher.settings.diarioNaTv
 import br.paulo.tvlauncher.settings.pcNaTv
+import br.paulo.tvlauncher.settings.textoDaSemana
 import br.paulo.tvlauncher.listen.TocandoAgoraTv
 
 /**
@@ -43,7 +46,7 @@ class ExtrasActivity : Activity() {
         const val EXTRA_FOCO = "foco"
         /** Linhas do Extras que a busca dos ajustes acha (ConfigAdvancedTab as põe no índice; #38 do teste 100%). */
         val LINHAS_DA_BUSCA = listOf(R.string.pb_filtro, R.string.dormir_titulo, R.string.dormir_teto, R.string.noite_teto_casa, R.string.tela_titulo, R.string.kids_break_title,
-            R.string.extras_caches, R.string.extras_consumo, R.string.extras_tocando, R.string.tec_titulo, R.string.extras_teclas,
+            R.string.extras_caches, R.string.extras_consumo, R.string.extras_tocando, R.string.rt_titulo, R.string.tvp_diario, R.string.tvp_dormir_apps, R.string.tec_titulo, R.string.extras_teclas,
             R.string.extras_calibracao, R.string.casa_titulo, R.string.extras_acordar_pc, R.string.extras_diario_ver,
             R.string.extras_diario_apagar, R.string.ver_conferir, R.string.cfg_licencas, R.string.elv_placar_titulo,
             R.string.cfg_diag, R.string.rel_titulo, R.string.rec_titulo, R.string.brand_about)
@@ -105,6 +108,13 @@ class ExtrasActivity : Activity() {
             val v = Math.floorMod(Extras.numero(this, HoraDormir.CHAVE_TETO, HoraDormir.PADRAO_TETO) + d, 105)   // 0..100, dá a volta
             Extras.definirNumero(this, HoraDormir.CHAVE_TETO, v)
         }
+        // Os apps que seguem abrindo na hora de dormir (21/12/2026; antes só no painel). Com a trava ligada, pede o PIN.
+        linha({ getString(R.string.tvp_dormir_apps) }, { HoraDormirTv.permitidos(this).size.toString() }) {
+            val abrir = { startActivity(Intent(this, AppsEscolhaActivity::class.java).putExtra(AppsEscolhaActivity.EXTRA_MODO, AppsEscolhaActivity.MODO_DORMIR)) }
+            if (Extras.ligado(this, Extras.Chave.HORA_DORMIR) && PainelArmazem.temPin(this))
+                PinTv.pedir(this, getString(R.string.dormir_pin), familia = true) { certo -> if (certo) abrir() }
+            else abrir()
+        }
         // Teto da noite para a casa toda (na Noite da casa, NightVolume no :core): antes só ligava aceitando a sugestão da Sofy.
         linhaDormir({ getString(R.string.noite_teto_casa) + " (" + SofyHabitsTv.nightRange(this) + ")" }, {
             Extras.numero(this, SofyHabitsTv.KEY_NIGHT_CEILING, 0).let { if (it > 0) "$it%" else getString(R.string.al_desligado) }
@@ -143,6 +153,9 @@ class ExtrasActivity : Activity() {
         }
         linha({ getString(R.string.extras_consumo) }) { emSegundoPlano(dialogo = R.string.extras_consumo) { ConsumoRedeTv.texto(it, 7) } }   // o rótulo diz "7 dias": antes media 1
         linha({ getString(R.string.extras_tocando) }) { emSegundoPlano(dialogo = R.string.extras_tocando) { TocandoAgoraTv.texto(it) } }
+        // A semana e o diário da TV (DiaryOnTv.kt, 21/12/2026): antes só no painel. O diário mostra o que a casa faz: PIN.
+        linha({ getString(R.string.rt_titulo) }) { emSegundoPlano(dialogo = R.string.rt_titulo) { textoDaSemana(it) } }
+        linha({ getString(R.string.tvp_diario) }) { comPinNaTv { diarioNaTv() } }
         linha({ getString(R.string.tec_titulo) }) { startActivity(Intent(this, TeclasActivity::class.java)) }   // ideia 6
         linha({ getString(R.string.extras_teclas) }) { startActivity(Intent(this, TesteTeclasActivity::class.java)) }
         linha({ getString(R.string.extras_calibracao) }) { startActivity(Intent(this, CalibracaoActivity::class.java)) }

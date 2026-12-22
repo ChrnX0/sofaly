@@ -10,6 +10,8 @@ import br.paulo.tvlauncher.listen.IconeOuvir
 import br.paulo.tvlauncher.listen.MenuSom
 import br.paulo.tvlauncher.listen.Radios
 import br.paulo.tvlauncher.listen.SleepNoise
+import br.paulo.tvlauncher.settings.foraDaTela
+import br.paulo.tvlauncher.settings.textoNaTv
 import android.content.Context.MODE_PRIVATE
 import br.paulo.tvlauncher.RadioActivity.Companion.CHAVE_CONTINUAR
 import br.paulo.tvlauncher.RadioActivity.Companion.PREFS
@@ -122,7 +124,8 @@ internal fun RadioActivity.montar(focar: Pair<String, String?>? = null, focarIni
     }
     l += CruzOuvir.Prateleira("buscar", getString(R.string.ra_procurar), IconeOuvir.Tipo.BUSCAR, listOf(
         CruzOuvir.Item("buscar", getString(R.string.ra_buscar), getString(R.string.ra_buscar_det), IconeOuvir.Tipo.BUSCAR, abrir = { pedirNome() }),
-        CruzOuvir.Item("globo", getString(R.string.ra_globo), getString(R.string.ra_globo_det), IconeOuvir.Tipo.PAIS, abrir = { abrirGlobo() })))
+        CruzOuvir.Item("globo", getString(R.string.ra_globo), getString(R.string.ra_globo_det), IconeOuvir.Tipo.PAIS, abrir = { abrirGlobo() }),
+        CruzOuvir.Item("endereco", getString(R.string.tvp_radio), "", IconeOuvir.Tipo.REDE, abrir = { radioPorEndereco() })))
     // Abrindo: o que toca (se toca), senão as favoritas (se há), senão as mais ouvidas do país.
     val inicio = when {
         !focarInicio -> null
@@ -134,6 +137,23 @@ internal fun RadioActivity.montar(focar: Pair<String, String?>? = null, focarIni
     }
     cruz.definir(l, focar ?: inicio)
     cruz.tocando(cartao())
+}
+
+/** Uma rádio pelo endereço dela (21/12/2026; antes só no painel): nome, endereço, e ela entra nas favoritas. */
+private fun RadioActivity.radioPorEndereco() {
+    val app = applicationContext
+    val titulo = getString(R.string.tvp_radio)
+    textoNaTv(titulo, getString(R.string.tvp_radio_nome)) { nome ->
+        textoNaTv(titulo, getString(R.string.tvp_endereco), max = 400, endereco = true) { url ->
+            // Pode abrir a playlist na rede para achar o endereço do som: fora da tela.
+            foraDaTela({ Radios.colar(app, nome, url).getOrNull() }) { f ->
+                if (f == null) { AvisoTv.rapido(this, titulo, getString(R.string.tvp_radio_invalida)); return@foraDaTela }
+                favoritas = f
+                montar()
+                AvisoTv.rapido(this, nome, getString(R.string.ra_favoritada), 3)
+            }
+        }
+    }
 }
 
 internal fun RadioActivity.cartao(): CruzOuvir.Tocando? {

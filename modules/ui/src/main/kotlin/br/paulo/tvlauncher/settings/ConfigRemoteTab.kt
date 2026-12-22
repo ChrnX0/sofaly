@@ -72,6 +72,7 @@ internal fun ConfigLauncherActivity.abaRemoto(c: LinearLayout) {
     }, lp())
     // Celulares com acesso e convites (21/12/2026): revogar e convidar sem outro celular. Pede o PIN, como no painel.
     c.addView(linha(getString(R.string.tvf_acessos), getString(R.string.tvf_acessos_det), seta = true) { pedirPinParental { acessosNaTv() } }, lp())
+    c.addView(linha(getString(R.string.tvp_digital), "", seta = true) { pedirPinParental { digitaisNaTv() } }, lp())
     val acessos = PainelArmazem.resumoRegistro(this, 3)
     c.addView(info(getString(R.string.cl_ultimos), if (acessos.isEmpty()) getString(R.string.cl_nenhum_ainda) else acessos.joinToString("\n"), maxLinhas = 4), lp())
 
@@ -148,6 +149,12 @@ internal fun ConfigLauncherActivity.abaRemoto(c: LinearLayout) {
         linhaLogins.valor(getString(R.string.cl_ativos, McpServidor.logins(this))); linhaLogins.detalhe(getString(R.string.cl_revogados))
     }
     c.addView(linhaLogins, lp())
+    // Chave do Tailscale, login Google, domínios de IA e o link do recado (RemoteAccessOnTv.kt, 21/12/2026): antes só no
+    // painel. Cada um abre um caminho para dentro da casa, então todos pedem o PIN.
+    c.addView(linha(getString(R.string.tvp_ts_chave), "", seta = true) { pedirPinParental { tailscaleNaTv() } }, lp())
+    c.addView(linha(getString(R.string.tvp_google), "", seta = true) { pedirPinParental { loginGoogleNaTv { recarregarAba() } } }, lp())
+    c.addView(linha(getString(R.string.tvp_ia_apps), "", seta = true) { pedirPinParental { appsDeIaNaTv() } }, lp())
+    c.addView(linha(getString(R.string.tvp_recado), getString(R.string.extras_RECADO_LINK), seta = true) { pedirPinParental { linkDoRecadoNaTv() } }, lp())
     extrasDaAba(c, ExtrasAbas.Aba.REMOTO)
 }
 

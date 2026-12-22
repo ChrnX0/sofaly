@@ -12,6 +12,10 @@ import br.paulo.tvlauncher.games.Jogos
 import br.paulo.tvlauncher.games.JogosTv
 import br.paulo.tvlauncher.home.Organizacao
 import br.paulo.tvlauncher.family.ModoHospede
+import br.paulo.tvlauncher.alarm.HoraDormir
+import br.paulo.tvlauncher.panel.PainelArmazem
+import br.paulo.tvlauncher.settings.Extras
+import br.paulo.tvlauncher.settings.REGISTRO_TV
 import br.paulo.tvlauncher.settings.VigiaDesfazer
 
 /**
@@ -23,6 +27,7 @@ import br.paulo.tvlauncher.settings.VigiaDesfazer
  *  - [MODO_JOGOS]: quais apps moram no card Jogos (14/11/2026): para o app de jogo que o launcher não reconheceu sozinho,
  *    ou para tirar um que não é jogo. Os do card vêm primeiro.
  *  - [MODO_SIMPLES]: os até 6 cartões da Tela fácil, na ordem em que a pessoa escolhe (21/12/2026; antes só no painel).
+ *  - [MODO_DORMIR]: os apps que seguem abrindo na hora de dormir (21/12/2026; antes só no painel).
  * A lista de apps (PackageManager) é lida fora da thread da tela.
  */
 class AppsEscolhaActivity : Activity() {
@@ -37,6 +42,8 @@ class AppsEscolhaActivity : Activity() {
         const val MODO_DELEGAR = "delegar"
         /** Tela fácil: os apps dos cartões grandes ([ModoSimples]). */
         const val MODO_SIMPLES = "simples"
+        /** Hora de dormir: os apps liberados. Quem abre (Extras) já pediu o PIN quando a trava está ligada. */
+        const val MODO_DORMIR = "dormir"
         /** Até quando (SystemClock.elapsedRealtime) o PIN que abriu a lista de delegação ainda vale; só para DELEGAR (tirar é sempre livre). */
         const val EXTRA_PIN_ATE = "pin_ate"
         const val PIN_DELEGAR_MS = 2 * 60_000L
@@ -48,6 +55,7 @@ class AppsEscolhaActivity : Activity() {
     private var ajustarCelular: android.view.View? = null
     @Volatile private var hospede: MutableSet<String> = HashSet()   // MODO_HOSPEDE: lido uma vez fora da tela
     @Volatile private var simples: List<String> = emptyList()   // MODO_SIMPLES: os escolhidos, na ordem dos cartões
+    @Volatile private var dormir: Set<String> = emptySet()   // MODO_DORMIR: lido uma vez fora da tela
 
     override fun onResume() {
         super.onResume()
@@ -69,6 +77,7 @@ class AppsEscolhaActivity : Activity() {
             MODO_HOSPEDE -> Estilo.telaLista(this, getString(R.string.hos_apps), getString(R.string.hos_apps_sub))
             MODO_DELEGAR -> Estilo.telaLista(this, getString(R.string.dd_titulo), getString(R.string.dd_sub))
             MODO_SIMPLES -> Estilo.telaLista(this, getString(R.string.tvr_simples), getString(R.string.tvr_simples_sub))
+            MODO_DORMIR -> Estilo.telaLista(this, getString(R.string.tvp_dormir_apps), getString(R.string.dormir_titulo))
             else -> Estilo.telaLista(this, getString(if (visita) R.string.cl_apps_visita else R.string.oc_titulo),
                 getString(if (visita) R.string.cfg2_apps_visita_sub else R.string.oc_subtitulo))
         }
@@ -96,6 +105,7 @@ class AppsEscolhaActivity : Activity() {
             .distinctBy { it.first }
             .sortedBy { it.second.lowercase() }
             .also { if (modo == MODO_HOSPEDE) hospede = (ModoHospede.escolhidos(this) ?: ModoHospede.paraLimpar(this).toSet()).toMutableSet() }
+            .also { if (modo == MODO_DORMIR) dormir = br.paulo.tvlauncher.alarm.HoraDormirTv.permitidos(this).toSet() }
             .also { l -> if (modo == MODO_JOGOS) l.forEach { JogosTv.ehJogo(this, it.first) } }   // deixa a resposta em cache, fora da tela
     } catch (_: Exception) { emptyList() }
 
@@ -109,6 +119,7 @@ class AppsEscolhaActivity : Activity() {
 
     private fun marcado(pacote: String): Boolean = when (modo) {
         MODO_SIMPLES -> pacote in simples
+        MODO_DORMIR -> pacote in dormir
         MODO_VISITA -> ModoVisita.escondeNaVisita(this, pacote)
         MODO_HOSPEDE -> pacote in hospede
         MODO_DELEGAR -> br.paulo.tvlauncher.privilege.DelegacaoDono.delegado(this, pacote)
@@ -130,6 +141,11 @@ class AppsEscolhaActivity : Activity() {
             simples = if (marcado(pacote)) simples - pacote else simples + pacote
             ModoSimples.definirEscolhidos(this, simples)
         }
+        else if (modo == MODO_DORMIR) {
+            dormir = if (pacote in dormir) dormir - pacote else dormir + pacote
+            Extras.definirTexto(this, HoraDormir.CHAVE_PERMITIDOS, dormir.joinToString(","))
+            Fundo.rodar { PainelArmazem.registrar(applicationContext, REGISTRO_TV, "hora de dormir: horário/apps", "ok") }
+        }
         else if (modo == MODO_JOGOS) JogosTv.escolher(this, pacote, if (marcado(pacote)) Jogos.FORA else Jogos.grupo(pacote, emptyMap()).name)
         else if (modo == MODO_VISITA) ModoVisita.alternar(this, pacote)
         else if (modo == MODO_HOSPEDE) { if (ModoHospede.alternarApp(this, pacote)) hospede.add(pacote) else hospede.remove(pacote) }
@@ -145,6 +161,7 @@ class AppsEscolhaActivity : Activity() {
         for ((pacote, nome) in ordem) {
             val texto = {
                 if (modo == MODO_SIMPLES) (if (marcado(pacote)) "$nome: " + getString(R.string.tvr_cartao, simples.indexOf(pacote) + 1) else nome)
+                else if (modo == MODO_DORMIR) (if (marcado(pacote)) "$nome: " + getString(R.string.cl_liberado) else nome)
                 else "$nome: " + getString(when {
                     modo == MODO_JOGOS -> if (marcado(pacote)) R.string.jogos_no_card else R.string.jogos_na_linha
                     modo == MODO_VISITA -> if (marcado(pacote)) R.string.cfg2_some_visita else R.string.cfg2_fica_visita
