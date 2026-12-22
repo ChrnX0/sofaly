@@ -49,7 +49,10 @@ def pergunta_do_android():
 def concedida(p):
     return bool(re.search(re.escape(p) + r': granted=true', sh('shell', 'dumpsys', 'package', PKG)))
 def topo():
-    return next((l for l in sh('shell', 'dumpsys', 'activity', 'activities').splitlines() if 'topResumedActivity' in l), '')
+    # Android 11 chama a linha de mResumedActivity; do 12 em diante, topResumedActivity
+    l = next((l for l in sh('shell', 'dumpsys', 'activity', 'activities').splitlines() if 'topResumedActivity' in l or 'mResumedActivity' in l), '')
+    foto('topo-%d' % int(time.time())); print('    TOPO', l.strip()[-100:])
+    return l
 
 # ---------------- página (DevTools do WebView)
 _ws = None; _id = 0
@@ -243,7 +246,7 @@ for r in range(1, 4):
     so_desta_vez()
     painel('so desta vez expirada', 'Câmera na TV', True, voltar, aviso=True)
     reset(); sh('shell', 'pm', 'grant', PKG, CAM); sh('shell', 'pm', 'set-permission-flags', PKG, CAM, 'user-set'); sh('shell', 'pm', 'revoke', PKG, CAM)
-    painel('retirada por falta de uso', 'Câmera na TV', True, voltar, aviso=True)
+    painel('retirada por falta de uso', 'Câmera na TV', True, voltar, aviso=False)   # a marca de escolha antiga faz o Android sugerir explicação
     def fechar_aviso():
         n = botao('android:id/button2')
         if n is not None: tocar(n); time.sleep(1)
