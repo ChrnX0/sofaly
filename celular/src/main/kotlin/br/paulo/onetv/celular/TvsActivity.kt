@@ -115,13 +115,6 @@ class TvsActivity : Activity() {
     private fun destinoDoCompartilhar(salvas: List<Pareamento.Tv>, i: Intent?): Pareamento.Tv? =
         FirstRun.shareTarget(salvas, ApiTv.ultima(this)?.let { Pareamento.chave(it) }, i?.getBooleanExtra(EXTRA_ESCOLHER, false) == true)
 
-    private val permissionAsk = PermissionAsk(this)
-
-    override fun onWindowFocusChanged(hasFocus: Boolean) {
-        super.onWindowFocusChanged(hasFocus)
-        permissionAsk.focusChanged(hasFocus)
-    }
-
     private fun prefsPrimeiroUso() = getSharedPreferences("primeiro_uso", MODE_PRIVATE)
 
     /**
@@ -340,7 +333,7 @@ class TvsActivity : Activity() {
         // "Barcode Scanner: the Android camera encountered a problem, restart the device", em inglês e falso.
         // O app pede antes e, se negarem, explica do seu jeito (CameraNegadaTest confere).
         if (checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
-            permissionAsk.ask(arrayOf(Manifest.permission.CAMERA), PEDIDO_CAMERA)
+            requestPermissions(arrayOf(Manifest.permission.CAMERA), PEDIDO_CAMERA)
             return
         }
         abrirLeitor()
@@ -352,10 +345,11 @@ class TvsActivity : Activity() {
         if (pedido != PEDIDO_CAMERA || resultados.isEmpty()) return
         if (resultados[0] == PackageManager.PERMISSION_GRANTED) { abrirLeitor(); return }
         prefsPrimeiroUso().edit().putBoolean(NEGOU_CAMERA, true).apply()
-        // Android negou sem perguntar: só os ajustes do app liberam. Se perguntou, dá para tentar de novo.
-        val deVez = permissionAsk.blocked(Manifest.permission.CAMERA)
+        // Sem explicação sugerida o Android pode não perguntar mais (só os ajustes liberam), ou a pergunta só foi
+        // fechada; ele não diz qual, então o aviso não afirma bloqueio (mesmo critério do painel).
+        val semExplicacao = !shouldShowRequestPermissionRationale(Manifest.permission.CAMERA)
         val d = AlertDialog.Builder(this).setNegativeButton(android.R.string.cancel, null)
-        if (deVez) d.setMessage(R.string.cel_camera_bloqueada).setPositiveButton(R.string.cel_abrir_ajustes) { _, _ ->
+        if (semExplicacao) d.setMessage(R.string.cel_camera_no_access).setPositiveButton(R.string.cel_abrir_ajustes) { _, _ ->
             runCatching {
                 startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
             }

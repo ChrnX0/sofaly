@@ -97,18 +97,13 @@ class PanelCameraMicTest {
         assertTrue(p.negado)
     }
 
-    /**
-     * Uma pergunta respondida com "não". [apareceu] = o Android mostrou a pergunta (a nossa janela perde o foco antes da
-     * resposta); [explicaDepois] = o que shouldShowRequestPermissionRationale passa a dizer.
-     */
-    private fun negar(permissao: String, recurso: String, apareceu: Boolean, explicaDepois: Boolean = false): Pair<PainelActivity, Pedido> {
+    /** Uma pergunta do Android respondida com "não"; [explicaDepois] é o que o sistema passa a dizer. */
+    private fun negar(permissao: String, recurso: String, explicaDepois: Boolean): Pair<PainelActivity, Pedido> {
         // Uma tela por pergunta: chamando o retorno à mão, o Robolectric acha que a anterior ainda está aberta.
         val a = abrir()
-        a.onWindowFocusChanged(true)
         val p = Pedido(https, arrayOf(recurso))
         pedir(a, p)
         val pedido = shadowOf(a).lastRequestedPermission
-        if (apareceu) a.onWindowFocusChanged(false)
         shadowOf(app.packageManager).setShouldShowRequestPermissionRationale(permissao, explicaDepois)
         a.onRequestPermissionsResult(pedido.requestCode, pedido.requestedPermissions, intArrayOf(PackageManager.PERMISSION_DENIED))
         ShadowLooper.idleMainLooper()
@@ -117,11 +112,13 @@ class PanelCameraMicTest {
 
     private fun aviso() = ShadowAlertDialog.getLatestAlertDialog()?.takeIf { it.isShowing }
 
-    @Test fun blockedForGoodOffersTheSystemSettings() {
+    @Test fun deniedWithoutRationaleOffersTheSystemSettings() {
         for ((permissao, recurso, texto) in listOf(
-            Triple(Manifest.permission.CAMERA, camera, R.string.cel_camera_bloqueada),
-            Triple(Manifest.permission.RECORD_AUDIO, mic, R.string.cel_microfone_bloqueado))) {
-            val (a, p) = negar(permissao, recurso, apareceu = false)
+            Triple(Manifest.permission.CAMERA, camera, R.string.cel_camera_no_access),
+            Triple(Manifest.permission.RECORD_AUDIO, mic, R.string.cel_mic_no_access))) {
+            negar(permissao, recurso, explicaDepois = true)
+            assertNull("negada uma vez: o Android ainda pergunta, sem aviso", aviso())
+            val (a, p) = negar(permissao, recurso, explicaDepois = false)
             assertTrue(p.negado)
             val d = aviso()!!
             assertEquals(app.getString(texto), shadowOf(d).message.toString())
@@ -130,42 +127,25 @@ class PanelCameraMicTest {
             val i = shadowOf(a).nextStartedActivity
             assertEquals(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, i.action)
             assertEquals("package:${app.packageName}", i.dataString)
-            d.dismiss()
+            // Toques seguintes: o Android já não pergunta, o aviso volta.
+            negar(permissao, recurso, explicaDepois = false)
+            assertNotNull(aviso())
+            aviso()!!.dismiss()
         }
     }
 
-    /** Histórico de uma negativa e, depois, o sistema já sem explicação: o Android ainda pergunta, então nada de "bloqueada". */
-    private fun aindaPergunta(entre: () -> Unit = {}) {
-        negar(Manifest.permission.RECORD_AUDIO, mic, apareceu = true, explicaDepois = true)
-        entre()
-        negar(Manifest.permission.RECORD_AUDIO, mic, apareceu = true)
-        assertNull(aviso())
-    }
-
-    @Test fun expiredOnlyThisTimeIsNotABlock() = aindaPergunta {
-        shadowOf(app).grantPermissions(Manifest.permission.RECORD_AUDIO)
-        shadowOf(app).denyPermissions(Manifest.permission.RECORD_AUDIO)
-    }
-
-    /** Retirada por falta de uso e o reset por adb deixam o mesmo estado: sem permissão e sem explicação. */
-    @Test fun revokedForDisuseIsNotABlock() = aindaPergunta {
-        shadowOf(app.packageManager).setShouldShowRequestPermissionRationale(Manifest.permission.RECORD_AUDIO, false)
-    }
-
-    @Test fun closingTheQuestionIsNotABlock() {
-        negar(Manifest.permission.RECORD_AUDIO, mic, apareceu = true)
-        assertNull(aviso())
-    }
-
-    /** Com um diálogo nosso por cima, a pergunta espera a janela voltar: senão não daria para ver se ela apareceu. */
-    @Test fun waitsForTheWindowBeforeAsking() {
-        val a = abrir()
-        a.onWindowFocusChanged(true)
-        a.onWindowFocusChanged(false)
-        pedir(a, Pedido(https, arrayOf(mic)))
-        assertNull(shadowOf(a).lastRequestedPermission)
-        a.onWindowFocusChanged(true)
-        assertNotNull(shadowOf(a).lastRequestedPermission)
+    /**
+     * "Só desta vez" vencido, permissão retirada por falta de uso, pergunta fechada sem escolher: o app não guarda
+     * histórico, então pede ao Android outra vez e, se ele negar sem explicar, não afirma que está bloqueada.
+     */
+    @Test fun alwaysAsksAndroidAgainAndNeverClaimsABlock() {
+        repeat(3) {
+            val (a, p) = negar(Manifest.permission.CAMERA, camera, explicaDepois = false)
+            assertArrayEquals(arrayOf(Manifest.permission.CAMERA), shadowOf(a).lastRequestedPermission.requestedPermissions)
+            assertTrue(p.negado)
+            assertEquals(app.getString(R.string.cel_camera_no_access), shadowOf(aviso()!!).message.toString())
+            aviso()!!.dismiss()
+        }
     }
 
     @Test fun onlyThePinnedHttpsOfTheTvGets() {

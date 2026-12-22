@@ -80,8 +80,8 @@
     <string name="cel_fora_falhou">Не вдалося. Спробуйте ще раз удома з увімкненим телевізором.</string>
     <string name="cel_fora_pronto">Готово. Цей телефон тепер керує телевізором і поза домом.</string>
     <string name="cel_camera_negada">Застосунку потрібна камера лише для зчитування коду на екрані телевізора.</string>
-    <string name="cel_camera_bloqueada">Камеру заблоковано для цього застосунку. Відкрийте налаштування застосунку й дозвольте камеру.</string>
-    <string name="cel_microfone_bloqueado">Мікрофон заблоковано для цього застосунку. Відкрийте налаштування застосунку й дозвольте мікрофон.</string>
+    <string name="cel_camera_no_access">Немає доступу до камери. Якщо Android більше не питає, дозвольте доступ у налаштуваннях застосунку.</string>
+    <string name="cel_mic_no_access">Немає доступу до мікрофона. Якщо Android більше не питає, дозвольте доступ у налаштуваннях застосунку.</string>
     <string name="cel_abrir_ajustes">Відкрити налаштування</string>
     <string name="cel_ctrl_ligar">Увімкнути</string>
     <string name="cel_ctrl_dormir">Сон</string>

@@ -80,8 +80,8 @@
     <string name="cel_fora_falhou">Det fungerade inte. Försök igen hemma, med tv:n på.</string>
     <string name="cel_fora_pronto">Klart. Den här telefonen styr nu tv:n även när du är borta.</string>
     <string name="cel_camera_negada">Appen behöver bara kameran för att läsa koden på tv-skärmen.</string>
-    <string name="cel_camera_bloqueada">Kameran är blockerad för den här appen. Öppna appens inställningar och tillåt kameran.</string>
-    <string name="cel_microfone_bloqueado">Mikrofonen är blockerad för den här appen. Öppna appens inställningar och tillåt mikrofonen.</string>
+    <string name="cel_camera_no_access">Ingen åtkomst till kameran. Om Android inte frågar igen kan du tillåta den i appens inställningar.</string>
+    <string name="cel_mic_no_access">Ingen åtkomst till mikrofonen. Om Android inte frågar igen kan du tillåta den i appens inställningar.</string>
     <string name="cel_abrir_ajustes">Öppna inställningar</string>
     <string name="cel_ctrl_ligar">Slå på</string>
     <string name="cel_ctrl_dormir">Vila</string>

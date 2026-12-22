@@ -76,8 +76,8 @@
     <string name="cel_fora_falhou">실패했습니다. 집에서 TV를 켠 상태로 다시 시도하세요.</string>
     <string name="cel_fora_pronto">완료되었습니다. 이제 이 휴대폰으로 외출 중에도 TV를 제어할 수 있습니다.</string>
     <string name="cel_camera_negada">앱은 TV 화면의 코드를 읽을 때만 카메라를 사용합니다.</string>
-    <string name="cel_camera_bloqueada">이 앱의 카메라가 차단되어 있습니다. 앱 설정을 열고 카메라를 허용하세요.</string>
-    <string name="cel_microfone_bloqueado">이 앱에서 마이크가 차단되어 있습니다. 앱 설정을 열고 마이크를 허용하세요.</string>
+    <string name="cel_camera_no_access">카메라에 액세스할 수 없습니다. Android에서 다시 묻지 않으면 앱 설정에서 허용하세요.</string>
+    <string name="cel_mic_no_access">마이크에 액세스할 수 없습니다. Android에서 다시 묻지 않으면 앱 설정에서 허용하세요.</string>
     <string name="cel_abrir_ajustes">설정 열기</string>
     <string name="cel_ctrl_ligar">켜기</string>
     <string name="cel_ctrl_dormir">절전</string>

@@ -76,8 +76,8 @@
     <string name="cel_fora_falhou">Das hat nicht geklappt. Versuch es zu Hause bei eingeschaltetem Fernseher noch einmal.</string>
     <string name="cel_fora_pronto">Fertig. Dieses Handy steuert den Fernseher jetzt auch von unterwegs.</string>
     <string name="cel_camera_negada">Die App braucht die Kamera nur, um den Code auf dem Fernseher zu lesen.</string>
-    <string name="cel_camera_bloqueada">Die Kamera ist für diese App gesperrt. Öffne die App-Einstellungen und erlaube die Kamera.</string>
-    <string name="cel_microfone_bloqueado">Das Mikrofon ist für diese App gesperrt. Öffne die App-Einstellungen und erlaube das Mikrofon.</string>
+    <string name="cel_camera_no_access">Kein Zugriff auf die Kamera. Wenn Android nicht erneut fragt, erlaube sie in den App-Einstellungen.</string>
+    <string name="cel_mic_no_access">Kein Zugriff auf das Mikrofon. Wenn Android nicht erneut fragt, erlaube es in den App-Einstellungen.</string>
     <string name="cel_abrir_ajustes">Einstellungen öffnen</string>
     <string name="cel_ctrl_ligar">Einschalten</string>
     <string name="cel_ctrl_dormir">Standby</string>
