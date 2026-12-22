@@ -243,6 +243,7 @@
     <string name="cl_vd_usuario">Android nepovolil odebrat uživatele %1$s</string>
     <string name="cl_vd_mudou">Uživatelé televizoru se od vašeho potvrzení změnili (nyní: %1$s). Nic nebylo odebráno; začněte znovu.</string>
     <string name="cl_vd_google">Android nepovolil na chvíli pozastavit Google</string>
+    <string name="cl_vd_conta">Účet Google je i po 10 sekundách aktivní. Nic se nezměnilo; zkuste to znovu.</string>
     <string name="cl_vd_recusou">Android odmítl: %1$s</string>
     <string name="cl_vd_sem_resposta">bez odpovědi</string>
     <string name="cl_vd_pronto">hotovo: Sofaly je nyní vlastníkem zařízení</string>
