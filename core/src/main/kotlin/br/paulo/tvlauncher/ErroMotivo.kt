@@ -38,6 +38,21 @@ object ErroMotivo {
         }
     }
 
+    /** Por que um pedido de rede a outro aparelho não foi: cada caso tem uma orientação diferente para quem usa. */
+    enum class Rede { ENDERECO, SEM_REDE, DEMOROU, SEGURA, NAO_ATENDEU }
+
+    fun rede(e: Throwable): Rede {
+        val cadeia = generateSequence(e) { it.cause?.takeIf { c -> c !== it } }.take(6).toList()
+        return when {
+            cadeia.any { it is UnknownHostException || it is java.net.MalformedURLException } -> Rede.ENDERECO
+            // O Android avisa "sem rede" só pela mensagem do sistema dentro de um ConnectException/SocketException.
+            cadeia.any { it.message.orEmpty().contains("ENETUNREACH") || it.message.orEmpty().contains("Network is unreachable") } -> Rede.SEM_REDE
+            cadeia.any { it is SocketTimeoutException } -> Rede.DEMOROU
+            cadeia.any { it is SSLException } -> Rede.SEGURA
+            else -> Rede.NAO_ATENDEU
+        }
+    }
+
     /** O motivo em português, para o painel web (as mesmas frases de erro_* em values-pt; o i18n do painel as traduz). */
     fun fraseEmPt(e: Throwable): String = when (classificar(e)) {
         Motivo.SEM_ESPACO -> "sem espaço livre"

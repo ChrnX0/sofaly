@@ -2892,8 +2892,17 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "última vez:":"ครั้งล่าสุด:",
 "nunca":"ไม่เคย",
 "Não perturbe durante filme: avisos comuns esperam e voltam num resumo (alarme, campainha e segurança sempre aparecem)":"ห้ามรบกวนระหว่างดูหนัง: การแจ้งเตือนทั่วไปจะรอและกลับมาเป็นสรุป (นาฬิกาปลุก กริ่งประตู และการแจ้งเตือนความปลอดภัยจะแสดงเสมอ)",
-"O IP da TV mudou desde o certificado: pelo nome continua funcionando; pelo IP, gere um novo.":"IP ของทีวีเปลี่ยนไปหลังออกใบรับรอง: ใช้ชื่อยังได้ หากจะใช้ IP ให้สร้างใหม่"
+"O IP da TV mudou desde o certificado: pelo nome continua funcionando; pelo IP, gere um novo.":"IP ของทีวีเปลี่ยนไปหลังออกใบรับรอง: ใช้ชื่อยังได้ หากจะใช้ IP ให้สร้างใหม่",
+"o endereço do Home Assistant não existe na rede: confira o endereço":"ไม่มีที่อยู่ Home Assistant นี้ในเครือข่าย: ตรวจสอบที่อยู่",
+"a TV está sem rede: confira o Wi-Fi":"ทีวีไม่มีเครือข่าย: ตรวจสอบ Wi-Fi",
+"o Home Assistant demorou demais para responder: confira se ele está ligado":"Home Assistant ตอบช้าเกินไป: ตรวจสอบว่าเปิดอยู่",
+"o Home Assistant não atendeu: confira se ele está ligado e se o endereço está certo":"Home Assistant ไม่ตอบ: ตรวจสอบว่าเปิดอยู่และที่อยู่ถูกต้อง",
+"não consegui abrir a conexão segura com o Home Assistant: confira o endereço":"เชื่อมต่อแบบปลอดภัยกับ Home Assistant ไม่ได้: ตรวจสอบที่อยู่",
+"o Home Assistant recusou a chave de acesso: crie outra nele e salve de novo":"Home Assistant ปฏิเสธคีย์เข้าถึง: สร้างคีย์ใหม่แล้วบันทึกอีกครั้ง",
+"o Home Assistant não está configurado":"ยังไม่ได้ตั้งค่า Home Assistant",
+"a chave de acesso do Home Assistant sumiu: salve de novo":"คีย์เข้าถึง Home Assistant หายไป: บันทึกใหม่อีกครั้ง"
 },P:[
+["^o Home Assistant respondeu com o erro (\\d+): confira se ele está funcionando$","Home Assistant ตอบกลับด้วยข้อผิดพลาด $1: ตรวจสอบว่าทำงานอยู่หรือไม่"],
 ["^(.+) instalado\\.$","ติดตั้ง $1 แล้ว"],
 ["^Não deu para instalar: (.+)$","ติดตั้งไม่ได้: $1"],
 ["^No celular, toque em \"Sign in with Google\" e use (.+) \\(a conta desta TV\\)\\.$","บนโทรศัพท์ แตะ \"ลงชื่อเข้าใช้ด้วย Google\" แล้วใช้ $1 (บัญชีของทีวีนี้)"],

@@ -2892,8 +2892,17 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "última vez:":"laatste keer:",
 "nunca":"nooit",
 "Não perturbe durante filme: avisos comuns esperam e voltam num resumo (alarme, campainha e segurança sempre aparecem)":"Niet storen tijdens films: gewone meldingen wachten en komen terug in een samenvatting (wekker, deurbel en veiligheidsmeldingen verschijnen altijd)",
-"O IP da TV mudou desde o certificado: pelo nome continua funcionando; pelo IP, gere um novo.":"Het IP-adres van de tv is sinds het certificaat veranderd: op naam blijft het werken; maak voor het IP een nieuw certificaat."
+"O IP da TV mudou desde o certificado: pelo nome continua funcionando; pelo IP, gere um novo.":"Het IP-adres van de tv is sinds het certificaat veranderd: op naam blijft het werken; maak voor het IP een nieuw certificaat.",
+"o endereço do Home Assistant não existe na rede: confira o endereço":"het Home Assistant-adres bestaat niet in het netwerk: controleer het adres",
+"a TV está sem rede: confira o Wi-Fi":"de tv heeft geen netwerk: controleer de wifi",
+"o Home Assistant demorou demais para responder: confira se ele está ligado":"Home Assistant deed er te lang over: controleer of hij aanstaat",
+"o Home Assistant não atendeu: confira se ele está ligado e se o endereço está certo":"Home Assistant antwoordde niet: controleer of hij aanstaat en of het adres klopt",
+"não consegui abrir a conexão segura com o Home Assistant: confira o endereço":"geen beveiligde verbinding met Home Assistant: controleer het adres",
+"o Home Assistant recusou a chave de acesso: crie outra nele e salve de novo":"Home Assistant weigerde de toegangssleutel: maak daar een nieuwe en sla die opnieuw op",
+"o Home Assistant não está configurado":"Home Assistant is niet ingesteld",
+"a chave de acesso do Home Assistant sumiu: salve de novo":"De toegangssleutel van Home Assistant is weg: sla hem opnieuw op"
 },P:[
+["^o Home Assistant respondeu com o erro (\\d+): confira se ele está funcionando$","Home Assistant antwoordde met fout $1: controleer of het werkt"],
 ["^(.+) instalado\\.$","$1 geïnstalleerd."],
 ["^Não deu para instalar: (.+)$","Kon niet installeren: $1"],
 ["^No celular, toque em \"Sign in with Google\" e use (.+) \\(a conta desta TV\\)\\.$","Tik op de telefoon op \"Inloggen met Google\" en gebruik $1 (het account van deze tv)."],

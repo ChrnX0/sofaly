@@ -328,4 +328,10 @@
     <string name="erro_inesperado">خطأ غير متوقع</string>
     <string name="bn_parcial">تم حفظ النسخة على التلفزيون؛ فشل %1$s (%2$s)</string>
     <string name="tm_marcar_q">تعيين مؤقّت لمدة %1$s؟</string>
+    <string name="em_ha_endereco">عنوان Home Assistant غير موجود على الشبكة: تحقق من العنوان</string>
+    <string name="em_ha_sem_rede">التلفزيون بلا شبكة: تحقق من Wi-Fi</string>
+    <string name="em_ha_demorou">استغرق Home Assistant وقتًا طويلًا للرد: تأكد من أنه قيد التشغيل</string>
+    <string name="em_ha_nao_atendeu">لم يرد Home Assistant: تأكد من أنه يعمل وأن العنوان صحيح</string>
+    <string name="em_ha_segura">تعذر فتح اتصال آمن مع Home Assistant: تحقق من العنوان</string>
+    <string name="em_ha_chave">رفض Home Assistant مفتاح الوصول: أنشئ مفتاحًا جديدًا واحفظه من جديد</string>
 </resources>

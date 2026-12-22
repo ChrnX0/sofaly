@@ -2892,8 +2892,17 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "última vez:":"naposledy:",
 "nunca":"nikdy",
 "Não perturbe durante filme: avisos comuns esperam e voltam num resumo (alarme, campainha e segurança sempre aparecem)":"Nerušit během filmu: běžná upozornění počkají a vrátí se v souhrnu (budík, zvonek a bezpečnostní upozornění se zobrazí vždy)",
-"O IP da TV mudou desde o certificado: pelo nome continua funcionando; pelo IP, gere um novo.":"IP televizoru se od vydání certifikátu změnila: přes název funguje dál; pro IP vytvořte nový."
+"O IP da TV mudou desde o certificado: pelo nome continua funcionando; pelo IP, gere um novo.":"IP televizoru se od vydání certifikátu změnila: přes název funguje dál; pro IP vytvořte nový.",
+"o endereço do Home Assistant não existe na rede: confira o endereço":"adresa Home Assistant v síti neexistuje: zkontrolujte adresu",
+"a TV está sem rede: confira o Wi-Fi":"televizor nemá síť: zkontrolujte Wi-Fi",
+"o Home Assistant demorou demais para responder: confira se ele está ligado":"Home Assistant odpovídal příliš dlouho: zkontrolujte, že je zapnutý",
+"o Home Assistant não atendeu: confira se ele está ligado e se o endereço está certo":"Home Assistant neodpověděl: zkontrolujte, že je zapnutý a adresa správná",
+"não consegui abrir a conexão segura com o Home Assistant: confira o endereço":"nepodařilo se navázat zabezpečené spojení s Home Assistant: zkontrolujte adresu",
+"o Home Assistant recusou a chave de acesso: crie outra nele e salve de novo":"Home Assistant odmítl přístupový klíč: vytvořte tam nový a uložte znovu",
+"o Home Assistant não está configurado":"Home Assistant není nastaven",
+"a chave de acesso do Home Assistant sumiu: salve de novo":"Přístupový klíč k Home Assistant zmizel: uložte ho znovu"
 },P:[
+["^o Home Assistant respondeu com o erro (\\d+): confira se ele está funcionando$","Home Assistant odpověděl chybou $1: zkontrolujte, že funguje"],
 ["^(.+) instalado\\.$","$1 nainstalováno."],
 ["^Não deu para instalar: (.+)$","Nepodařilo se nainstalovat: $1"],
 ["^No celular, toque em \"Sign in with Google\" e use (.+) \\(a conta desta TV\\)\\.$","V telefonu klepněte na \"Přihlásit se přes Google\" a použijte $1 (účet tohoto televizoru)."],

@@ -2892,8 +2892,17 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "última vez:":"terakhir:",
 "nunca":"belum pernah",
 "Não perturbe durante filme: avisos comuns esperam e voltam num resumo (alarme, campainha e segurança sempre aparecem)":"Jangan ganggu saat film: pemberitahuan biasa menunggu dan kembali dalam ringkasan (alarm, bel pintu, dan peringatan keamanan selalu tampil)",
-"O IP da TV mudou desde o certificado: pelo nome continua funcionando; pelo IP, gere um novo.":"IP TV berubah sejak sertifikat dibuat: lewat nama tetap berfungsi; untuk IP, buat yang baru."
+"O IP da TV mudou desde o certificado: pelo nome continua funcionando; pelo IP, gere um novo.":"IP TV berubah sejak sertifikat dibuat: lewat nama tetap berfungsi; untuk IP, buat yang baru.",
+"o endereço do Home Assistant não existe na rede: confira o endereço":"alamat Home Assistant tidak ada di jaringan: periksa alamatnya",
+"a TV está sem rede: confira o Wi-Fi":"TV tidak punya jaringan: periksa Wi-Fi",
+"o Home Assistant demorou demais para responder: confira se ele está ligado":"Home Assistant terlalu lama merespons: pastikan sudah menyala",
+"o Home Assistant não atendeu: confira se ele está ligado e se o endereço está certo":"Home Assistant tidak merespons: pastikan menyala dan alamatnya benar",
+"não consegui abrir a conexão segura com o Home Assistant: confira o endereço":"tidak bisa membuat koneksi aman ke Home Assistant: periksa alamatnya",
+"o Home Assistant recusou a chave de acesso: crie outra nele e salve de novo":"Home Assistant menolak kunci akses: buat yang baru di sana lalu simpan lagi",
+"o Home Assistant não está configurado":"Home Assistant belum disiapkan",
+"a chave de acesso do Home Assistant sumiu: salve de novo":"Kunci akses Home Assistant hilang: simpan lagi"
 },P:[
+["^o Home Assistant respondeu com o erro (\\d+): confira se ele está funcionando$","Home Assistant menjawab dengan kesalahan $1: periksa apakah berjalan"],
 ["^(.+) instalado\\.$","$1 terpasang."],
 ["^Não deu para instalar: (.+)$","Tidak bisa memasang: $1"],
 ["^No celular, toque em \"Sign in with Google\" e use (.+) \\(a conta desta TV\\)\\.$","Di ponsel, ketuk \"Masuk dengan Google\" dan gunakan $1 (akun TV ini)."],

@@ -293,4 +293,10 @@
     <string name="erro_inesperado">予期しないエラー</string>
     <string name="bn_parcial">コピーはテレビに保存しました。%1$s は失敗しました（%2$s）</string>
     <string name="tm_marcar_q">%1$sのタイマーを設定しますか？</string>
+    <string name="em_ha_endereco">Home Assistant のアドレスがネットワーク上にありません。アドレスを確認してください</string>
+    <string name="em_ha_sem_rede">テレビがネットワークにつながっていません。Wi-Fi を確認してください</string>
+    <string name="em_ha_demorou">Home Assistant の応答が遅すぎます。電源が入っているか確認してください</string>
+    <string name="em_ha_nao_atendeu">Home Assistant が応答しません。起動していることとアドレスを確認してください</string>
+    <string name="em_ha_segura">Home Assistant と安全な接続を確立できません。アドレスを確認してください</string>
+    <string name="em_ha_chave">Home Assistant がアクセスキーを拒否しました。新しく作成して、もう一度保存してください</string>
 </resources>

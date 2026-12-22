@@ -300,4 +300,10 @@
     <string name="erro_inesperado">beklenmeyen hata</string>
     <string name="bn_parcial">kopya TV’ye kaydedildi; %1$s başarısız (%2$s)</string>
     <string name="tm_marcar_q">%1$s için zamanlayıcı kurulsun mu?</string>
+    <string name="em_ha_endereco">Home Assistant adresi ağda yok: adresi kontrol edin</string>
+    <string name="em_ha_sem_rede">TV’de ağ yok: Wi-Fi’yi kontrol edin</string>
+    <string name="em_ha_demorou">Home Assistant çok geç yanıt verdi: açık olduğunu kontrol edin</string>
+    <string name="em_ha_nao_atendeu">Home Assistant yanıt vermedi: açık olduğunu ve adresin doğru olduğunu kontrol edin</string>
+    <string name="em_ha_segura">Home Assistant ile güvenli bağlantı kurulamadı: adresi kontrol edin</string>
+    <string name="em_ha_chave">Home Assistant erişim anahtarını reddetti: orada yenisini oluşturup tekrar kaydedin</string>
 </resources>

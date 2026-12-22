@@ -300,4 +300,10 @@
     <string name="erro_inesperado">uventet feil</string>
     <string name="bn_parcial">kopi lagret på TV-en; %1$s mislyktes (%2$s)</string>
     <string name="tm_marcar_q">Stille inn en timer på %1$s?</string>
+    <string name="em_ha_endereco">Home Assistant-adressen finnes ikke i nettverket: sjekk adressen</string>
+    <string name="em_ha_sem_rede">TV-en har ikke nettverk: sjekk wifi</string>
+    <string name="em_ha_demorou">Home Assistant brukte for lang tid: sjekk at den er på</string>
+    <string name="em_ha_nao_atendeu">Home Assistant svarte ikke: sjekk at den er på og at adressen stemmer</string>
+    <string name="em_ha_segura">kunne ikke opprette en sikker forbindelse til Home Assistant: sjekk adressen</string>
+    <string name="em_ha_chave">Home Assistant avviste tilgangsnøkkelen: lag en ny der og lagre på nytt</string>
 </resources>

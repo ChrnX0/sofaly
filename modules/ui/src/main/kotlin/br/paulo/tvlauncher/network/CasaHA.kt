@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.ErroMotivo
 import br.paulo.tvlauncher.ErroClaro
 import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.takeSafe
@@ -377,21 +378,21 @@ object CasaHA {
 
     // ---------------------------------------------------------------- pedidos (fora da thread da tela)
 
-    class Erro(msg: String) : Exception(msg)
+    open class Erro(msg: String) : Exception(msg)
 
     /** Não chegou ao endereço salvo (nem conectou): o Home Assistant pode ter mudado de endereço na rede. */
-    private class SemConexao(msg: String) : Exception(msg)
+    private class SemConexao(msg: String) : Erro(msg)
 
     internal fun pedir(ctx: Context, metodo: String, caminho: String, corpo: String? = null, limite: Int = 2 shl 20): ByteArray {
         val e = endereco(ctx) ?: throw Erro("o Home Assistant não está configurado")
-        val t = token(ctx) ?: throw Erro("o token do Home Assistant sumiu: configure de novo")
+        val t = token(ctx) ?: throw Erro("a chave de acesso do Home Assistant sumiu: salve de novo")
         return try { pedirEm(e, t, metodo, caminho, corpo, limite) } catch (ex: SemConexao) {
             // Plug & play (18/11/2026): só para endereço de dentro de casa; um endereço de fora não se procura na rede.
             val host = runCatching { URL(e).host }.getOrNull()
             // Outro pedido ao mesmo tempo (a tela e o MCP) pode ter achado e gravado o endereço novo enquanto este
             // esperava a procura (visto na Sala, 18/11/2026: a 2ª procura cai no intervalo e devolve null): vale o gravado.
             val novo = if (host != null && hostDeCasa(host)) HomeAssistantFinder.reencontrar(ctx, t, e) ?: endereco(ctx) else null
-            if (novo == null || novo == e) throw Erro(ex.message ?: "não consegui falar com o Home Assistant")
+            if (novo == null || novo == e) throw Erro(ex.message.orEmpty())
             pedirEm(novo, t, metodo, caminho, corpo, limite)
         }
     }
@@ -402,21 +403,30 @@ object CasaHA {
         return HomeAssistantFinder.reencontrar(ctx, t, endereco(ctx), forcar = true)?.let { "achei: $it" } ?: "não achei (endereço fica ${endereco(ctx)})"
     }
 
+    /** O que aconteceu e o que fazer, sem nome de exceção. Em português: o painel traduz pela frase e a TV por ErroClaro. */
+    private fun frase(e: Exception) = when (ErroMotivo.rede(e)) {
+        ErroMotivo.Rede.ENDERECO -> "o endereço do Home Assistant não existe na rede: confira o endereço"
+        ErroMotivo.Rede.SEM_REDE -> "a TV está sem rede: confira o Wi-Fi"
+        ErroMotivo.Rede.DEMOROU -> "o Home Assistant demorou demais para responder: confira se ele está ligado"
+        ErroMotivo.Rede.SEGURA -> "não consegui abrir a conexão segura com o Home Assistant: confira o endereço"
+        ErroMotivo.Rede.NAO_ATENDEU -> "o Home Assistant não atendeu: confira se ele está ligado e se o endereço está certo"
+    }
+
     private fun pedirEm(e: String, t: String, metodo: String, caminho: String, corpo: String?, limite: Int): ByteArray {
         URL(e + caminho)   // endereço malformado sobe como antes (fora do try), sem virar "não consegui falar"
         try {
             return Http.call(Http.Request(e + caminho, method = metodo, body = corpo?.toByteArray(),
                 contentType = if (corpo != null) "application/json" else null, headers = mapOf("Authorization" to "Bearer $t"),
                 connectMs = 5_000, readMs = 10_000, userAgent = null, redirects = Http.Redirects.None)) { r ->
-                if (r.code == 401) throw Erro("o Home Assistant recusou o token")
-                if (r.code !in 200..299) throw Erro("o Home Assistant respondeu ${r.code}")
+                if (r.code == 401 || r.code == 403) throw Erro("o Home Assistant recusou a chave de acesso: crie outra nele e salve de novo")
+                if (r.code !in 200..299) throw Erro("o Home Assistant respondeu com o erro ${r.code}: confira se ele está funcionando")
                 r.bytes(limite, cut = false) ?: throw Erro("resposta grande demais")
             }
         } catch (ex: Erro) { throw ex
-        } catch (ex: java.net.ConnectException) { throw SemConexao("não consegui falar com o Home Assistant: ${ex.javaClass.simpleName}")
-        } catch (ex: java.net.SocketTimeoutException) { throw SemConexao("não consegui falar com o Home Assistant: ${ex.javaClass.simpleName}")
-        } catch (ex: java.net.NoRouteToHostException) { throw SemConexao("não consegui falar com o Home Assistant: ${ex.javaClass.simpleName}")
-        } catch (ex: Exception) { throw Erro("não consegui falar com o Home Assistant: ${ex.javaClass.simpleName}")
+        } catch (ex: java.net.ConnectException) { throw SemConexao(frase(ex))
+        } catch (ex: java.net.SocketTimeoutException) { throw SemConexao(frase(ex))
+        } catch (ex: java.net.NoRouteToHostException) { throw SemConexao(frase(ex))
+        } catch (ex: Exception) { Log.w(TAG, "pedido falhou: ${ex.javaClass.simpleName}"); throw Erro(frase(ex))
         }
     }
 

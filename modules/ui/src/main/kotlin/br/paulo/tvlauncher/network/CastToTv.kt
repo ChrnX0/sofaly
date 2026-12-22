@@ -110,7 +110,7 @@ object CastToTv {
             // Criar ou iniciar o envio falhou: sem isto o serviço de primeiro plano ficava preso e a tela sem resposta nenhuma.
             android.util.Log.w("TvLauncher.Cast", "enviar: ${e.safeSummary()}")
             ativa = null; CastFiles.fechar(); soltarServico()
-            aoMudar(CastSession.State.Failed(e.message ?: e.javaClass.simpleName), false)
+            aoMudar(CastSession.State.Failed(br.paulo.tvlauncher.ErroMotivo.fraseEmPt(e)), false)
         }
     }
 

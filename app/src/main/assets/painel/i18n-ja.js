@@ -2892,8 +2892,17 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "última vez:":"前回:",
 "nunca":"なし",
 "Não perturbe durante filme: avisos comuns esperam e voltam num resumo (alarme, campainha e segurança sempre aparecem)":"映画の間は通知を控える：通常の通知は待機し、あとでまとめて表示されます（アラーム、ドアベル、防犯アラートは常に表示）",
-"O IP da TV mudou desde o certificado: pelo nome continua funcionando; pelo IP, gere um novo.":"証明書の作成後にテレビの IP が変わりました。名前では引き続き使えます。IP で使うには新しく作成してください。"
+"O IP da TV mudou desde o certificado: pelo nome continua funcionando; pelo IP, gere um novo.":"証明書の作成後にテレビの IP が変わりました。名前では引き続き使えます。IP で使うには新しく作成してください。",
+"o endereço do Home Assistant não existe na rede: confira o endereço":"Home Assistant のアドレスがネットワーク上にありません。アドレスを確認してください",
+"a TV está sem rede: confira o Wi-Fi":"テレビがネットワークにつながっていません。Wi-Fi を確認してください",
+"o Home Assistant demorou demais para responder: confira se ele está ligado":"Home Assistant の応答が遅すぎます。電源が入っているか確認してください",
+"o Home Assistant não atendeu: confira se ele está ligado e se o endereço está certo":"Home Assistant が応答しません。起動していることとアドレスを確認してください",
+"não consegui abrir a conexão segura com o Home Assistant: confira o endereço":"Home Assistant と安全な接続を確立できません。アドレスを確認してください",
+"o Home Assistant recusou a chave de acesso: crie outra nele e salve de novo":"Home Assistant がアクセスキーを拒否しました。新しく作成して、もう一度保存してください",
+"o Home Assistant não está configurado":"Home Assistant は設定されていません",
+"a chave de acesso do Home Assistant sumiu: salve de novo":"Home Assistant のアクセスキーがなくなりました。もう一度保存してください"
 },P:[
+["^o Home Assistant respondeu com o erro (\\d+): confira se ele está funcionando$","Home Assistant がエラー $1 を返しました。動作しているか確認してください"],
 ["^(.+) instalado\\.$","$1 をインストールしました。"],
 ["^Não deu para instalar: (.+)$","インストールできません：$1"],
 ["^No celular, toque em \"Sign in with Google\" e use (.+) \\(a conta desta TV\\)\\.$","スマートフォンで「Google でログイン」をタップし、$1（この TV のアカウント）を使ってください。"],

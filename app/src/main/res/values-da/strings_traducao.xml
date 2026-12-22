@@ -300,4 +300,10 @@
     <string name="erro_inesperado">uventet fejl</string>
     <string name="bn_parcial">kopi gemt på tv\'et; %1$s mislykkedes (%2$s)</string>
     <string name="tm_marcar_q">Indstil en timer på %1$s?</string>
+    <string name="em_ha_endereco">Home Assistant-adressen findes ikke på netværket: tjek adressen</string>
+    <string name="em_ha_sem_rede">tv’et har intet netværk: tjek wifi</string>
+    <string name="em_ha_demorou">Home Assistant var for længe om at svare: tjek at den er tændt</string>
+    <string name="em_ha_nao_atendeu">Home Assistant svarede ikke: tjek at den er tændt, og at adressen er rigtig</string>
+    <string name="em_ha_segura">kunne ikke oprette en sikker forbindelse til Home Assistant: tjek adressen</string>
+    <string name="em_ha_chave">Home Assistant afviste adgangsnøglen: opret en ny der, og gem igen</string>
 </resources>

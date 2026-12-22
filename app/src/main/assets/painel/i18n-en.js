@@ -2892,8 +2892,17 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "última vez:":"last run:",
 "nunca":"never",
 "Não perturbe durante filme: avisos comuns esperam e voltam num resumo (alarme, campainha e segurança sempre aparecem)":"Do not disturb during movies: regular notices wait and appear in a summary afterwards (alarm, doorbell and security alerts always appear)",
-"O IP da TV mudou desde o certificado: pelo nome continua funcionando; pelo IP, gere um novo.":"The TV IP changed since the certificate: it still works by name; to use the IP, create a new one."
+"O IP da TV mudou desde o certificado: pelo nome continua funcionando; pelo IP, gere um novo.":"The TV IP changed since the certificate: it still works by name; to use the IP, create a new one.",
+"o endereço do Home Assistant não existe na rede: confira o endereço":"the Home Assistant address doesn’t exist on the network: check the address",
+"a TV está sem rede: confira o Wi-Fi":"the TV has no network: check the Wi-Fi",
+"o Home Assistant demorou demais para responder: confira se ele está ligado":"Home Assistant took too long to answer: check that it is on",
+"o Home Assistant não atendeu: confira se ele está ligado e se o endereço está certo":"Home Assistant didn’t answer: check that it is on and the address is right",
+"não consegui abrir a conexão segura com o Home Assistant: confira o endereço":"couldn’t open a secure connection to Home Assistant: check the address",
+"o Home Assistant recusou a chave de acesso: crie outra nele e salve de novo":"Home Assistant refused the access key: create a new one there and save it again",
+"o Home Assistant não está configurado":"Home Assistant is not set up",
+"a chave de acesso do Home Assistant sumiu: salve de novo":"The Home Assistant access key is gone: save it again"
 },P:[
+["^o Home Assistant respondeu com o erro (\\d+): confira se ele está funcionando$","Home Assistant answered with error $1: check that it is working"],
 ["^(.+) instalado\\.$","$1 installed."],
 ["^Não deu para instalar: (.+)$","Could not install: $1"],
 ["^No celular, toque em \"Sign in with Google\" e use (.+) \\(a conta desta TV\\)\\.$","On the phone, tap \"Sign in with Google\" and use $1 (this TV's account)."],

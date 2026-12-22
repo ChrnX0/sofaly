@@ -293,4 +293,10 @@
     <string name="erro_inesperado">kesalahan tak terduga</string>
     <string name="bn_parcial">salinan disimpan di TV; %1$s gagal (%2$s)</string>
     <string name="tm_marcar_q">Setel timer selama %1$s?</string>
+    <string name="em_ha_endereco">alamat Home Assistant tidak ada di jaringan: periksa alamatnya</string>
+    <string name="em_ha_sem_rede">TV tidak punya jaringan: periksa Wi-Fi</string>
+    <string name="em_ha_demorou">Home Assistant terlalu lama merespons: pastikan sudah menyala</string>
+    <string name="em_ha_nao_atendeu">Home Assistant tidak merespons: pastikan menyala dan alamatnya benar</string>
+    <string name="em_ha_segura">tidak bisa membuat koneksi aman ke Home Assistant: periksa alamatnya</string>
+    <string name="em_ha_chave">Home Assistant menolak kunci akses: buat yang baru di sana lalu simpan lagi</string>
 </resources>

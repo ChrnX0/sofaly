@@ -300,4 +300,10 @@
     <string name="erro_inesperado">अनपेक्षित त्रुटि</string>
     <string name="bn_parcial">कॉपी TV पर सेव हो गई; %1$s विफल रहा (%2$s)</string>
     <string name="tm_marcar_q">%1$s का टाइमर सेट करें?</string>
+    <string name="em_ha_endereco">Home Assistant का पता नेटवर्क पर नहीं है: पता जाँचें</string>
+    <string name="em_ha_sem_rede">TV में नेटवर्क नहीं है: Wi-Fi जाँचें</string>
+    <string name="em_ha_demorou">Home Assistant ने जवाब देने में बहुत देर की: देखें कि वह चालू है</string>
+    <string name="em_ha_nao_atendeu">Home Assistant ने जवाब नहीं दिया: देखें कि वह चालू है और पता सही है</string>
+    <string name="em_ha_segura">Home Assistant से सुरक्षित कनेक्शन नहीं बन सका: पता जाँचें</string>
+    <string name="em_ha_chave">Home Assistant ने एक्सेस कुंजी अस्वीकार की: वहाँ नई बनाएँ और फिर से सहेजें</string>
 </resources>

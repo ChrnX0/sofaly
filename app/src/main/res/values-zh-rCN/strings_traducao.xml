@@ -293,4 +293,10 @@
     <string name="erro_inesperado">意外错误</string>
     <string name="bn_parcial">副本已保存到电视；%1$s 失败（%2$s）</string>
     <string name="tm_marcar_q">要设置 %1$s 的定时器吗？</string>
+    <string name="em_ha_endereco">网络上没有这个 Home Assistant 地址：请检查地址</string>
+    <string name="em_ha_sem_rede">电视没有网络：请检查 Wi-Fi</string>
+    <string name="em_ha_demorou">Home Assistant 响应超时：请确认它已开机</string>
+    <string name="em_ha_nao_atendeu">Home Assistant 没有响应：请确认它已开机且地址正确</string>
+    <string name="em_ha_segura">无法与 Home Assistant 建立安全连接：请检查地址</string>
+    <string name="em_ha_chave">Home Assistant 拒绝了访问密钥：请在其中新建一个并重新保存</string>
 </resources>

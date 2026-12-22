@@ -132,7 +132,7 @@ class CasaHaServidorTest {
 
     @Test fun tokenRecusadoViraErroClaro() {
         codigo = 401
-        try { CasaHA.listar(ctx); fail("401 tem que dar erro") } catch (e: CasaHA.Erro) { assertTrue(e.message, e.message!!.contains("recusou o token")) }
+        try { CasaHA.listar(ctx); fail("401 tem que dar erro") } catch (e: CasaHA.Erro) { assertTrue(e.message, e.message!!.contains("recusou a chave de acesso")) }
     }
 
     @Test fun cameraDaPortaVemPeloProxyEOutroIdNaoPassa() {

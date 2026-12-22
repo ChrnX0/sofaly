@@ -277,7 +277,7 @@ object BackupNoturno {
         val ensaio = try {
             EnsaioRestauracao.ensaiar(File(pasta(app), nome).readText(Charsets.UTF_8), senha, app.packageName,
                 BackupCompleto.LIMITE_BYTES, BackupCompleto::caminhoPermitido)
-        } catch (e: Exception) { EnsaioRestauracao.Resultado(false, e.javaClass.simpleName) }
+        } catch (e: Exception) { EnsaioRestauracao.Resultado(false, br.paulo.tvlauncher.ErroClaro.texto(app, e)) }
         if (!ensaio.ok) {
             RegistroErros.gravar(app, "backup-noturno", IllegalStateException("ensaio: ${ensaio.motivo}"))
             return registrar(app, false, app.getString(R.string.l51_ensaio_falhou, ensaio.motivo), BackupNoturnoRegras.motivoBus("ensaio", motivo = ensaio.motivo))

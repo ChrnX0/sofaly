@@ -2892,8 +2892,17 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "última vez:":"viimeksi:",
 "nunca":"ei koskaan",
 "Não perturbe durante filme: avisos comuns esperam e voltam num resumo (alarme, campainha e segurança sempre aparecem)":"Älä häiritse elokuvan aikana: tavalliset ilmoitukset odottavat ja palaavat yhteenvetona (herätys, ovikello ja turvahälytykset näkyvät aina)",
-"O IP da TV mudou desde o certificado: pelo nome continua funcionando; pelo IP, gere um novo.":"TV:n IP-osoite on muuttunut varmenteen jälkeen: nimellä se toimii yhä; IP:tä varten luo uusi."
+"O IP da TV mudou desde o certificado: pelo nome continua funcionando; pelo IP, gere um novo.":"TV:n IP-osoite on muuttunut varmenteen jälkeen: nimellä se toimii yhä; IP:tä varten luo uusi.",
+"o endereço do Home Assistant não existe na rede: confira o endereço":"Home Assistant -osoitetta ei ole verkossa: tarkista osoite",
+"a TV está sem rede: confira o Wi-Fi":"TV:ssä ei ole verkkoa: tarkista Wi-Fi",
+"o Home Assistant demorou demais para responder: confira se ele está ligado":"Home Assistant vastasi liian hitaasti: tarkista, että se on päällä",
+"o Home Assistant não atendeu: confira se ele está ligado e se o endereço está certo":"Home Assistant ei vastannut: tarkista, että se on päällä ja osoite oikein",
+"não consegui abrir a conexão segura com o Home Assistant: confira o endereço":"suojattua yhteyttä Home Assistantiin ei voitu avata: tarkista osoite",
+"o Home Assistant recusou a chave de acesso: crie outra nele e salve de novo":"Home Assistant hylkäsi käyttöavaimen: luo siellä uusi ja tallenna uudelleen",
+"o Home Assistant não está configurado":"Home Assistantia ei ole määritetty",
+"a chave de acesso do Home Assistant sumiu: salve de novo":"Home Assistantin käyttöavain katosi: tallenna se uudelleen"
 },P:[
+["^o Home Assistant respondeu com o erro (\\d+): confira se ele está funcionando$","Home Assistant vastasi virheellä $1: tarkista, että se toimii"],
 ["^(.+) instalado\\.$","$1 asennettu."],
 ["^Não deu para instalar: (.+)$","Asentaminen epäonnistui: $1"],
 ["^No celular, toque em \"Sign in with Google\" e use (.+) \\(a conta desta TV\\)\\.$","Napauta puhelimessa \"Kirjaudu Googlella\" ja käytä tiliä $1 (tämän TV:n tili)."],

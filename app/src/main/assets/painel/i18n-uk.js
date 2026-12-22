@@ -2892,8 +2892,17 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "última vez:":"останній раз:",
 "nunca":"ніколи",
 "Não perturbe durante filme: avisos comuns esperam e voltam num resumo (alarme, campainha e segurança sempre aparecem)":"Не турбувати під час фільмів: звичайні сповіщення чекають і повертаються підсумком (будильник, дверний дзвінок і сповіщення безпеки показуються завжди)",
-"O IP da TV mudou desde o certificado: pelo nome continua funcionando; pelo IP, gere um novo.":"IP телевізора змінився після створення сертифіката: за назвою все працює; для IP створіть новий."
+"O IP da TV mudou desde o certificado: pelo nome continua funcionando; pelo IP, gere um novo.":"IP телевізора змінився після створення сертифіката: за назвою все працює; для IP створіть новий.",
+"o endereço do Home Assistant não existe na rede: confira o endereço":"адреси Home Assistant немає в мережі: перевірте адресу",
+"a TV está sem rede: confira o Wi-Fi":"у телевізора немає мережі: перевірте Wi-Fi",
+"o Home Assistant demorou demais para responder: confira se ele está ligado":"Home Assistant відповідав надто довго: перевірте, що він увімкнений",
+"o Home Assistant não atendeu: confira se ele está ligado e se o endereço está certo":"Home Assistant не відповів: перевірте, що він увімкнений і адреса правильна",
+"não consegui abrir a conexão segura com o Home Assistant: confira o endereço":"не вдалося відкрити захищене з’єднання з Home Assistant: перевірте адресу",
+"o Home Assistant recusou a chave de acesso: crie outra nele e salve de novo":"Home Assistant відхилив ключ доступу: створіть новий і збережіть ще раз",
+"o Home Assistant não está configurado":"Home Assistant не налаштовано",
+"a chave de acesso do Home Assistant sumiu: salve de novo":"Ключ доступу Home Assistant зник: збережіть його знову"
 },P:[
+["^o Home Assistant respondeu com o erro (\\d+): confira se ele está funcionando$","Home Assistant відповів помилкою $1: перевірте, чи він працює"],
 ["^(.+) instalado\\.$","$1 установлено."],
 ["^Não deu para instalar: (.+)$","Не вдалося встановити: $1"],
 ["^No celular, toque em \"Sign in with Google\" e use (.+) \\(a conta desta TV\\)\\.$","На телефоні торкніться \"Sign in with Google\" і використайте $1 (обліковий запис цього телевізора)."],

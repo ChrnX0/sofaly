@@ -300,4 +300,10 @@
     <string name="erro_inesperado">odottamaton virhe</string>
     <string name="bn_parcial">kopio tallennettu TV:hen; %1$s epäonnistui (%2$s)</string>
     <string name="tm_marcar_q">Asetetaanko ajastin: %1$s?</string>
+    <string name="em_ha_endereco">Home Assistant -osoitetta ei ole verkossa: tarkista osoite</string>
+    <string name="em_ha_sem_rede">TV:ssä ei ole verkkoa: tarkista Wi-Fi</string>
+    <string name="em_ha_demorou">Home Assistant vastasi liian hitaasti: tarkista, että se on päällä</string>
+    <string name="em_ha_nao_atendeu">Home Assistant ei vastannut: tarkista, että se on päällä ja osoite oikein</string>
+    <string name="em_ha_segura">suojattua yhteyttä Home Assistantiin ei voitu avata: tarkista osoite</string>
+    <string name="em_ha_chave">Home Assistant hylkäsi käyttöavaimen: luo siellä uusi ja tallenna uudelleen</string>
 </resources>

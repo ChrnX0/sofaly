@@ -2892,8 +2892,17 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "última vez:":"آخر مرة:",
 "nunca":"أبدًا",
 "Não perturbe durante filme: avisos comuns esperam e voltam num resumo (alarme, campainha e segurança sempre aparecem)":"عدم الإزعاج أثناء الأفلام: الإشعارات العادية تنتظر وتعود في ملخص (المنبّه والجرس وتنبيهات الأمان تظهر دائمًا)",
-"O IP da TV mudou desde o certificado: pelo nome continua funcionando; pelo IP, gere um novo.":"تغيّر عنوان IP للتلفزيون منذ إصدار الشهادة: لا يزال يعمل بالاسم؛ وللعنوان أنشئ شهادة جديدة."
+"O IP da TV mudou desde o certificado: pelo nome continua funcionando; pelo IP, gere um novo.":"تغيّر عنوان IP للتلفزيون منذ إصدار الشهادة: لا يزال يعمل بالاسم؛ وللعنوان أنشئ شهادة جديدة.",
+"o endereço do Home Assistant não existe na rede: confira o endereço":"عنوان Home Assistant غير موجود على الشبكة: تحقق من العنوان",
+"a TV está sem rede: confira o Wi-Fi":"التلفزيون بلا شبكة: تحقق من Wi-Fi",
+"o Home Assistant demorou demais para responder: confira se ele está ligado":"استغرق Home Assistant وقتًا طويلًا للرد: تأكد من أنه قيد التشغيل",
+"o Home Assistant não atendeu: confira se ele está ligado e se o endereço está certo":"لم يرد Home Assistant: تأكد من أنه يعمل وأن العنوان صحيح",
+"não consegui abrir a conexão segura com o Home Assistant: confira o endereço":"تعذر فتح اتصال آمن مع Home Assistant: تحقق من العنوان",
+"o Home Assistant recusou a chave de acesso: crie outra nele e salve de novo":"رفض Home Assistant مفتاح الوصول: أنشئ مفتاحًا جديدًا واحفظه من جديد",
+"o Home Assistant não está configurado":"لم يتم إعداد Home Assistant",
+"a chave de acesso do Home Assistant sumiu: salve de novo":"مفتاح الوصول إلى Home Assistant مفقود: احفظه من جديد"
 },P:[
+["^o Home Assistant respondeu com o erro (\\d+): confira se ele está funcionando$","ردّ Home Assistant بالخطأ $1: تأكد من أنه يعمل"],
 ["^(.+) instalado\\.$","تم تثبيت $1."],
 ["^Não deu para instalar: (.+)$","تعذر التثبيت: $1"],
 ["^No celular, toque em \"Sign in with Google\" e use (.+) \\(a conta desta TV\\)\\.$","على الهاتف، انقر \"تسجيل الدخول باستخدام Google\" واستخدم $1 (حساب هذا التلفزيون)."],

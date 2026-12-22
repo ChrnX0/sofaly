@@ -300,4 +300,10 @@
     <string name="erro_inesperado">unexpected error</string>
     <string name="bn_parcial">copy saved on the TV; %1$s failed (%2$s)</string>
     <string name="tm_marcar_q">Set a timer for %1$s?</string>
+    <string name="em_ha_endereco">the Home Assistant address doesn’t exist on the network: check the address</string>
+    <string name="em_ha_sem_rede">the TV has no network: check the Wi-Fi</string>
+    <string name="em_ha_demorou">Home Assistant took too long to answer: check that it is on</string>
+    <string name="em_ha_nao_atendeu">Home Assistant didn’t answer: check that it is on and the address is right</string>
+    <string name="em_ha_segura">couldn’t open a secure connection to Home Assistant: check the address</string>
+    <string name="em_ha_chave">Home Assistant refused the access key: create a new one there and save it again</string>
 </resources>

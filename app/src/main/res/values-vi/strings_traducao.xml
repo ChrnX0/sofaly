@@ -300,4 +300,10 @@
     <string name="erro_inesperado">lỗi không mong muốn</string>
     <string name="bn_parcial">đã lưu bản sao trên TV; %1$s thất bại (%2$s)</string>
     <string name="tm_marcar_q">Đặt hẹn giờ %1$s?</string>
+    <string name="em_ha_endereco">địa chỉ Home Assistant không có trong mạng: hãy kiểm tra địa chỉ</string>
+    <string name="em_ha_sem_rede">TV không có mạng: hãy kiểm tra Wi-Fi</string>
+    <string name="em_ha_demorou">Home Assistant phản hồi quá lâu: hãy kiểm tra xem nó đã bật chưa</string>
+    <string name="em_ha_nao_atendeu">Home Assistant không phản hồi: hãy kiểm tra nó đã bật và địa chỉ đúng</string>
+    <string name="em_ha_segura">không mở được kết nối an toàn tới Home Assistant: hãy kiểm tra địa chỉ</string>
+    <string name="em_ha_chave">Home Assistant từ chối khóa truy cập: tạo khóa mới ở đó rồi lưu lại</string>
 </resources>
