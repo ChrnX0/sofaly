@@ -129,14 +129,15 @@ object CanalBusca {
      */
     private fun typoDistance(a: String, b: String): Int? {
         if (a == b) return 0
-        // Algarismo trocado por letra, no mesmo lugar, é erro ("glob0"); algarismo a mais, a menos ou outro é outro canal.
-        val na = a.filter { it.isDigit() }; val nb = b.filter { it.isDigit() }
-        if (na != nb && (a.length != b.length || (na.isNotEmpty() && nb.isNotEmpty()))) return null
+        // Número é o nome do canal: só vale como erro o algarismo no lugar da letra parecida ("glob0"). "espn 2" não é "ESPNU".
+        if (a.filter { it.isDigit() } != b.filter { it.isDigit() } && (a.length != b.length ||
+                a.indices.any { a[it] != b[it] && (a[it].isDigit() || b[it].isDigit()) && "${a[it]}${b[it]}" !in LOOK_ALIKE })) return null
         val shorter = minOf(a.length, b.length)
         if (shorter <= SHORT_WORD && a.firstOrNull() != b.firstOrNull()) return null
         return distanciaDigitacao(a, b).takeIf { it <= tolerancia(shorter) }
     }
     private const val SHORT_WORD = 4
+    private val LOOK_ALIKE = setOf("0o", "o0", "1i", "i1", "1l", "l1")
 
     /** O quanto o termo (já em chave) bate com o nome (já em chave). 0 = não bate. */
     fun nota(termo: String, nome: String): Int {

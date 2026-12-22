@@ -72,8 +72,8 @@ class CanalBuscaTest {
     // 22/12/2026, Sala (v512319): pedir "NASA" abriu a "Globo TV Asa Branca FHD" (a palavra "asa" a 1 letra).
     @Test fun semCorrespondenciaConfiavelNaoAbreOutroCanal() {
         val sala = listOf(canal("s:1", "Globo TV Asa Branca FHD", 301), canal("s:2", "Casa e Jardim", 302),
-            canal("s:3", "SporTV 3", 303), canal("s:4", "SporTV", 304))
-        for (termo in listOf("NASA", "nasa tv", "sportv 2", "sportv dois")) {
+            canal("s:3", "SporTV 3", 303), canal("s:4", "SporTV", 304), canal("s:5", "ESPNU", 305))
+        for (termo in listOf("NASA", "nasa tv", "sportv 2", "sportv dois", "espn 2")) {
             assertTrue(termo, CanalBusca.escolher(sala, termo, { true }) is CanalBusca.Escolha.NaoAchou)
         }
     }
