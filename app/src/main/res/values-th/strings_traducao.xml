@@ -223,6 +223,7 @@
         <item quantity="other">ล่ม %d ครั้ง</item>
     </plurals>
     <string name="rt_titulo">สัปดาห์ของคุณกับทีวี</string>
+    <string name="rt_medir_agora">วัดตอนนี้</string>
     <string name="rt_player">ทีวีและภาพยนตร์</string>
     <string name="pi_bloqueado">ถูกบล็อกในการยืนยันของทีวี</string>
     <string name="pi_nao_entendi">ไม่เข้าใจคำขอ</string>

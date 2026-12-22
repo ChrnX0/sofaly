@@ -288,7 +288,6 @@ class PrevisaoActivity : Activity() {
         val janela = CaixaTv(this).setTitle(getString(R.string.pv_escolher_cidade)).setMessage(aviso).setView(moldura)
             .setPositiveButton(android.R.string.ok) { _, _ -> gravarCidade(campo.text.toString()) }
             .setNegativeButton(android.R.string.cancel, null).create()
-        CampoTv.enterConfirma(campo, janela)
         janela.setOnShowListener { campo.requestFocus() }
         janela.show()
     }

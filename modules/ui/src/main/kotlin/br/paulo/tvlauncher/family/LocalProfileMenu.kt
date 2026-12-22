@@ -10,7 +10,6 @@ import android.widget.EditText
 import android.widget.LinearLayout
 import br.paulo.tvlauncher.family.AgendaPerfisTv
 import br.paulo.tvlauncher.CaixaTv
-import br.paulo.tvlauncher.CampoTv
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.Gatilhos
@@ -110,7 +109,6 @@ object LocalProfileMenu {
             .setPositiveButton(act.getString(R.string.rot_salvar)) { _, _ ->
                 Perfil.limparNome(campo.text.toString())?.let(aoSalvar)
             }.create()
-        CampoTv.enterConfirma(campo, d)
         d.setOnShowListener { campo.requestFocus() }
         d.show()
         return d

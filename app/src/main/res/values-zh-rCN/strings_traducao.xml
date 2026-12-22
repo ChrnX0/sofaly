@@ -195,6 +195,7 @@
     <string name="rt_internet">互联网：%1$s</string>
     <string name="rt_sem_queda">无中断</string>
     <string name="rt_titulo">你本周的电视</string>
+    <string name="rt_medir_agora">立即测量</string>
     <string name="rt_player">电视和电影</string>
     <string name="pi_bloqueado">已在电视的“确认”设置中屏蔽。</string>
     <string name="pi_nao_entendi">我没听懂这个请求。</string>

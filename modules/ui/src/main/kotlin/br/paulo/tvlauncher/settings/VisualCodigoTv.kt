@@ -29,6 +29,8 @@ object VisualCodigoTv {
     private fun padrao(chave: String) = if (chave == CardStyle.KEY_CORNERS || chave == CardStyle.KEY_SIZE || chave == BackgroundStyle.KEY_FADE) 1 else 0
 
     fun codigo(ctx: Context) = VisualCodigo.codificar(atual(ctx))
+    /** O código de 12 letras para digitar na outra TV (sem pacote de ícones nem fundo por link: esses só no QR). */
+    fun curto(ctx: Context) = VisualCodigo.curto(atual(ctx))
     fun link(ctx: Context) = PAGINA + codigo(ctx)
 
     /**

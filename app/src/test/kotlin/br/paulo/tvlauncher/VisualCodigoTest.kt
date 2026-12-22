@@ -83,4 +83,54 @@ class VisualCodigoTest {
         // Código sem "u" continua igual ao de antes (QR já gerado não muda).
         assertNull(VisualCodigo.decodificar(VisualCodigo.codificar(VisualCodigo.Visual(tema = "ESCURO")))!!.fundo)
     }
+
+    // ---- código curto, para digitar com o controle (22/12/2026)
+
+    private val comLetra = VisualCodigo.Visual("GALERIA", 110, corDoFundo = true, brilho = 20, contraste = -20,
+        letra = "lexend", fino = mapOf("co" to 1, "gl" to 2))
+
+    /** Um código já anotado tem de abrir sempre o mesmo visual: este valor nunca muda (ver a ordem das listas no VisualCodigo). */
+    @Test fun curtoNaoMuda() {
+        assertEquals("22XS-Y3MV-QJ41", VisualCodigo.curto(comLetra))
+        assertEquals(comLetra, VisualCodigo.decodificar("22XS-Y3MV-QJ41"))
+    }
+
+    @Test fun curtoIdaEVolta() {
+        val extremos = listOf(-100, -1, 0, 1, 100)
+        val visuais = VisualCodigo.PRONTOS.map { it.visual } + VisualCodigo.Visual() + comLetra +
+            VisualCodigo.LETRAS_CURTO.map { VisualCodigo.Visual(letra = it) } + VisualCodigo.TEMAS.map { VisualCodigo.Visual(tema = it) } +
+            extremos.map { VisualCodigo.Visual(brilho = it, contraste = -it) } +
+            VisualCodigo.Visual("MEU", 120, null, true, 100, 100, VisualCodigo.LETRAS_CURTO.last(), VisualCodigo.FINO.mapValues { it.value - 1 })
+        for (x in visuais) {
+            val c = VisualCodigo.curto(x)
+            assertTrue(c, Regex("[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4}").matches(c))
+            assertEquals(c, x, VisualCodigo.decodificar(c))
+        }
+    }
+
+    /** O que não cabe (ícones e fundo por link) fica de fora: a outra TV mantém os dela. */
+    @Test fun curtoDeixaIconesEFundoDeFora() {
+        val x = comLetra.copy(icones = "com.exemplo.icones", fundo = "https://a.b/c.jpg")
+        assertEquals(comLetra, VisualCodigo.decodificar(VisualCodigo.curto(x)))
+    }
+
+    @Test fun curtoAceitaOJeitoDeDigitar() {
+        for (t in listOf("22xsy3mvqj41", " 22XS Y3MV QJ41 ", "22xs-y3mv-qj4i", "22XS-Y3MV-QJ4L")) assertEquals(t, comLetra, VisualCodigo.decodificar(t))
+    }
+
+    /** Toda letra trocada e toda inversão de vizinhas é recusada, em vez de aplicar outro visual. */
+    @Test fun curtoRecusaErroDeDigitacao() {
+        val c = VisualCodigo.curto(comLetra).replace("-", "")
+        for (i in c.indices) for (l in "0123456789ABCDEFGHJKMNPQRSTVWXYZ") if (l != c[i])
+            assertNull(VisualCodigo.decodificar(c.replaceRange(i, i + 1, l.toString())))
+        for (i in 0 until c.lastIndex) if (c[i] != c[i + 1])
+            assertNull(VisualCodigo.decodificar(c.substring(0, i) + c[i + 1] + c[i] + c.substring(i + 2)))
+        for (ruim in listOf(c.dropLast(1), c + "0", "U" + c.drop(1), "")) assertNull(ruim, VisualCodigo.decodificar(ruim))
+    }
+
+    /** Letra nova no app precisa entrar no fim de LETRAS_CURTO, senão some do código sem aviso. */
+    @Test fun curtoConheceTodasAsLetrasETemas() {
+        assertEquals(emptyList<String>(), br.paulo.tvlauncher.settings.FontChoice.FONTS.map { it.id } - VisualCodigo.LETRAS_CURTO.toSet())
+        assertTrue("cabem 63 letras", VisualCodigo.LETRAS_CURTO.size <= 63)
+    }
 }

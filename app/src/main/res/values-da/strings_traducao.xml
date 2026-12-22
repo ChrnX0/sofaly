@@ -223,6 +223,7 @@
         <item quantity="other">%d udfald</item>
     </plurals>
     <string name="rt_titulo">Din uge i tv</string>
+    <string name="rt_medir_agora">Mål nu</string>
     <string name="rt_player">Tv og film</string>
     <string name="pi_bloqueado">Blokeret i tv\'ets Bekræftelser.</string>
     <string name="pi_nao_entendi">Jeg forstod ikke anmodningen.</string>

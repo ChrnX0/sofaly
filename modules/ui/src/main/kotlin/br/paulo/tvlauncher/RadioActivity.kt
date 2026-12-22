@@ -352,7 +352,6 @@ class RadioActivity : Activity() {
                 if (t.length >= 2) buscar(getString(R.string.ra_resultado, t)) { Radios.urlNome(it, t) }
             }
             .setNegativeButton(android.R.string.cancel, null).create()
-        CampoTv.enterConfirma(campo, d)
         d.setOnShowListener { campo.requestFocus() }
         d.show()
     }

@@ -117,7 +117,6 @@ internal fun PodcastsActivity.pedirEndereco() {
     val d = CaixaTv(this, android.R.style.Theme_Material_Dialog_Alert).setTitle(getString(R.string.pod_colar)).setView(moldura)
         .setPositiveButton(android.R.string.ok) { _, _ -> adicionar(campo.text.toString().trim()) }
         .setNegativeButton(android.R.string.cancel, null).create()
-    CampoTv.enterConfirma(campo, d)
     d.setOnShowListener { campo.requestFocus() }
     d.show()
 }
@@ -167,7 +166,6 @@ internal fun PodcastsActivity.pedirBusca() {
             if (t.length >= 2) procurar(getString(R.string.ra_resultado, t)) { PodcastBusca.buscar(t, Locale.getDefault().language) }
         }
         .setNegativeButton(android.R.string.cancel, null).create()
-    CampoTv.enterConfirma(campo, d)
     d.setOnShowListener { campo.requestFocus() }
     d.show()
 }

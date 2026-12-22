@@ -230,6 +230,7 @@
         <item quantity="other">%d de întreruperi</item>
     </plurals>
     <string name="rt_titulo">Săptămâna dvs. la TV</string>
+    <string name="rt_medir_agora">Măsoară acum</string>
     <string name="rt_player">TV și filme</string>
     <string name="pi_bloqueado">Blocat în Confirmările TV-ului.</string>
     <string name="pi_nao_entendi">Nu am înțeles cererea.</string>

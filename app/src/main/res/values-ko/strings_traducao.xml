@@ -195,6 +195,7 @@
     <string name="rt_internet">인터넷: %1$s</string>
     <string name="rt_sem_queda">끊김 없음</string>
     <string name="rt_titulo">이번 주의 TV</string>
+    <string name="rt_medir_agora">지금 측정</string>
     <string name="rt_player">TV 및 영화</string>
     <string name="pi_bloqueado">TV의 확인 설정에서 차단됨.</string>
     <string name="pi_nao_entendi">요청을 이해하지 못했습니다.</string>

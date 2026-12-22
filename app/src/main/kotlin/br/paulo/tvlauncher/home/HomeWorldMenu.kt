@@ -5,7 +5,6 @@ import android.text.InputType
 import android.widget.EditText
 import android.widget.FrameLayout
 import br.paulo.tvlauncher.CaixaTv
-import br.paulo.tvlauncher.CampoTv
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.MainActivity
 import br.paulo.tvlauncher.resources.R
@@ -124,7 +123,6 @@ internal fun MainActivity.pedirNome(
     val d = CaixaTv(this).setTitle(titulo).setView(moldura)
         .setPositiveButton(android.R.string.ok) { _, _ -> aoSalvar(campo.text.toString()) }
         .setNegativeButton(android.R.string.cancel, null).create()
-    CampoTv.enterConfirma(campo, d)
     d.setOnShowListener { campo.requestFocus() }
     d.show()
 }
