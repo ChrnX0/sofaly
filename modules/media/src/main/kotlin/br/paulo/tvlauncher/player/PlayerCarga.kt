@@ -70,6 +70,10 @@ object PlayerCarga {
             .forEach { it.delete(); CatalogBin.arquivo(it).delete() }
         // Com as cópias binárias (CatalogBin): sem o JSON elas já não valeriam, mas não ficam ocupando o disco.
         listOf(arquivoFilmes(ctx, id), arquivoSeries(ctx, id)).forEach { it.delete(); CatalogBin.arquivo(it).delete() }
+        // Gravação interrompida deixa um temporário (.tmp-xxxx) com o mesmo conteúdo, e o da lista M3U pode ter a senha.
+        listOf(PlayerArmazem.pasta(ctx), PlayerArmazem.pastaCatalogo(ctx)).forEach { pasta ->
+            pasta.listFiles { f -> f.name.startsWith("$id.") && f.name.contains(".tmp-") }?.forEach { it.delete() }
+        }
         // O guia é de todas as contas juntas: refaz na próxima abertura.
         synchronized(this) { ultimaTentativaGuia = 0L }
         marcaTentativa(ctx).delete()

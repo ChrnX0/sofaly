@@ -58,14 +58,23 @@ class PlayerArmazemCacaTest {
         val b = PlayerArmazem.adicionar(ctx, "B", FonteTv.TIPO_M3U, "http://b.example/lista.m3u", "", "", "").getOrThrow()
         PlayerArmazem.definirUltimoCanal(ctx, Canal(id = "${a.id}:n:canal|", nome = "Canal A", numero = 1, url = "http://a.example/1.ts"))
         PlayerArmazem.marcarSaida(ctx, "${a.id}:n:canal|")
+        PlayerArmazem.definirCapaHome(ctx, serie = false, poster = "", cenas = emptyList(),
+            ficha = PlayerArmazem.FichaHome(titulo = "Filme de A", chave = "${a.id}:f1"))
+        PlayerArmazem.definirCapaHome(ctx, serie = true, poster = "", cenas = emptyList(),
+            ficha = PlayerArmazem.FichaHome(titulo = "Série de B", chave = "${b.id}:s1:1:1"))
 
         assertTrue(PlayerArmazem.apagar(ctx, b.id))
-        assertEquals("Canal A", PlayerArmazem.ultimo(ctx)?.nome)   // conta alheia apagada: nada muda
+        assertEquals("Canal A", PlayerArmazem.ultimo(ctx)?.nome)   // conta alheia apagada: o que é de A fica
+        assertEquals("Filme de A", PlayerArmazem.capaHome(ctx, serie = false).ficha?.titulo)
+        assertNull(PlayerArmazem.capaHome(ctx, serie = true).ficha)
 
+        val sobra = File(PlayerArmazem.pasta(ctx), "${a.id}.m3u-canais.json.tmp-0a1b2c3d").apply { writeText("x") }
         assertTrue(PlayerArmazem.apagar(ctx, a.id))
+        assertTrue(!sobra.exists())
         assertNull(PlayerArmazem.ultimo(ctx))
         assertNull(PlayerArmazem.ultimoCanal(ctx))
         assertNull(PlayerArmazem.saida(ctx))
+        assertNull(PlayerArmazem.capaHome(ctx, serie = false).ficha)
     }
 
     @Test fun capaHomeNaoCortaEmojiAoMeioEmGeneroESinopse() {

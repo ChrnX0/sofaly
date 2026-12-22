@@ -254,6 +254,15 @@ object PlayerArmazem {
         if (ultimo(ctx)?.id?.startsWith(prefixo) == true) File(pasta(ctx), "ultimo.json").delete()
         if (prefs(ctx).getString("ultimo", null)?.startsWith(prefixo) == true) prefs(ctx).edit().remove("ultimo").apply()
         if (saida(ctx)?.first?.startsWith(prefixo) == true) limparSaida(ctx)
+        tirarCapasDaConta(ctx, prefixo)
+    }
+
+    /** O destaque de Filmes/Séries da HOME (e o "Continuar" do painel) também guarda o título: sai se era desta conta. */
+    private fun tirarCapasDaConta(ctx: Context, prefixo: String) {
+        for (serie in listOf(false, true)) {
+            val chave = capaHome(ctx, serie).ficha?.chave ?: continue
+            if (chave.startsWith(prefixo)) tirarCapaHome(ctx, serie, chave)
+        }
     }
 
     // ---------------------------------------------------------------- favoritos, recentes e categoria escolhida
