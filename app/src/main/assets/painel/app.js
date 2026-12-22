@@ -292,7 +292,13 @@ $('btnSair').addEventListener('click', async () => {
   mostrarEntrar();
 });
 
+// Os scripts que carregam depois deste (sofy-page.js, navigation.js, companion.js...) escutam o evento "aba". Quando o
+// /api/estado respondia antes deles rodarem, o 1º "aba" passava batido: aba Sofy presa em "Lendo…" (Sala 22/12) e a
+// porta Na TV sem contagem (#2322). DOMContentLoaded só dispara depois de todos os scripts com defer.
+const scriptsProntos = new Promise((ok) => document.addEventListener('DOMContentLoaded', ok, { once: true }));
+
 async function abrirPainel() {
+  await scriptsProntos;
   $('telaEntrar').hidden = true;
   $('telaPainel').hidden = false;
   await atualizarEstado();
@@ -688,9 +694,6 @@ function desenharPreviaEspaco(livre, total) {
 }
 let estadoNatvEm = 0;
 function carregarEstadoNaTv() {
-  // Usa funções de ui.js e sofy-page.js, que carregam depois deste arquivo: abrindo o painel direto em #natv o pedido
-  // chegava antes deles ("desenharUso is not defined") e a porta ficava sem contagem. Espera todos os scripts.
-  if (typeof estadoDaPorta !== 'function') { document.addEventListener('DOMContentLoaded', carregarEstadoNaTv, { once: true }); return; }
   if (Date.now() - estadoNatvEm < 30000) return;
   estadoNatvEm = Date.now();
   desenharUso('natvUso');
