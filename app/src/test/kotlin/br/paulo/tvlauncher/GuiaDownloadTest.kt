@@ -4,9 +4,13 @@ import android.view.KeyEvent
 import br.paulo.tvlauncher.player.Canal
 import br.paulo.tvlauncher.player.FonteTv
 import br.paulo.tvlauncher.player.Guia
+import br.paulo.tvlauncher.player.GuiaBanco
+import br.paulo.tvlauncher.player.LimiteGuia
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.player.PlayerCarga
 import br.paulo.tvlauncher.player.PlayerGradeView
+import br.paulo.tvlauncher.player.Programa
+import br.paulo.tvlauncher.player.Xmltv
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.telas.ChaveiroDeTeste
 import java.net.InetAddress
@@ -92,6 +96,36 @@ class GuiaDownloadTest {
         val g = PlayerCarga.guia(ctx, canais)
         for (h in listOf(0, 14, 15, 24, 30)) assertEquals("daqui a $h h", setOf("um.br"), g.comProgramaAgora(agora + h * hora))
         assertTrue("não guarda o guia inteiro do provedor", g.comProgramaAgora(agora + 40 * hora).isEmpty())
+    }
+
+    /** 3.000 canais de meia em meia hora, canal por canal: 32 h seriam 198 mil linhas, e o teto é 150 mil (Codex, #2339). */
+    @Test fun guiaGrandePerdeHorasENuncaCanais() {
+        val limiteCanais = 3000; val meia = hora / 2
+        val tmp = java.io.File(ctx.cacheDir, "guia-teto.db")
+        val banco = GuiaBanco.criar(tmp)
+        val limite = LimiteGuia(agora + 14 * hora, agora + 32 * hora, Xmltv.MAX_PROGRAMAS_BANCO, banco::cortar)
+        banco.lote { inserir ->
+            for (c in 0 until limiteCanais) for (i in 0 until 66) {
+                val ini = agora - hora + i * meia
+                Programa("c$c", ini, ini + meia, "x").let { if (limite.aceita(it)) inserir(it) }
+            }
+        }
+        assertTrue(banco.concluir(indexar = true))
+        val g = Guia(GuiaBanco.abrir(tmp)!!)
+        assertEquals("todos os canais têm o miolo", limiteCanais, g.comProgramaAgora(agora + 13 * hora).size)
+        assertTrue("sobra lugar: guarda mais que as 14 h", limite.ate > agora + 14 * hora)
+        assertEquals("e igual para todos", limiteCanais, g.comProgramaAgora(limite.ate - meia).size)
+        assertTrue(limite.linhas <= Xmltv.MAX_PROGRAMAS_BANCO)
+    }
+
+    @Test fun loteDesfeitoDevolveAContaDoLimite() {
+        val limite = LimiteGuia(10, 20, 2) { 1 }
+        fun p(ini: Long) = Programa("a", ini, ini + 1, "x")
+        runCatching { limite.lote { limite.aceita(p(0)); limite.aceita(p(15)); limite.aceita(p(1)); error("rede caiu") } }
+        assertEquals(listOf(20L, 0L, 2L), listOf(limite.ate, limite.linhas.toLong(), limite.resta.toLong()))
+        assertTrue(limite.aceita(p(0)) && limite.aceita(p(15)) && limite.aceita(p(1)))   // a cauda cede o lugar ao miolo
+        assertEquals(10L, limite.ate); assertEquals(0, limite.resta)
+        assertTrue(!limite.aceita(p(2)))
     }
 
     @Test fun quemAbreNoMeioDoDownloadEsperaERecebeOGuia() {

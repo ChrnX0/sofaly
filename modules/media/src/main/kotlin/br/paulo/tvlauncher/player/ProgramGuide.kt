@@ -182,7 +182,8 @@ object GuiaConsulta {
     /**
      * A janela de tempo que o guia guarda, a partir de agora: 1 h para trás (o programa que começou antes de abrir o
      * player) e de [HORAS_MIN] a [HORAS_MAX] para a frente. Lista com muitos [canais] com guia guarda menos horas: a ~1
-     * programa por hora, 32 h de todos passariam de [Xmltv.MAX_PROGRAMAS_BANCO] e os canais do fim do arquivo ficariam sem nada.
+     * programa por hora, 32 h de todos passariam de [Xmltv.MAX_PROGRAMAS_BANCO]. É só a estimativa: guia mais picado que isso
+     * perde horas durante a leitura ([LimiteGuia]), nunca canais.
      */
     fun janela(agora: Long, canais: Int): Pair<Long, Long> {
         val horas = (Xmltv.MAX_PROGRAMAS_BANCO / canais.coerceAtLeast(1) - 1).coerceIn(HORAS_MIN, HORAS_MAX)
