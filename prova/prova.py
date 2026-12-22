@@ -231,7 +231,7 @@ def so_desta_vez():
 
 for r in range(1, 4):
     antes = len(falhas); print(f'======== RODADA {r}', flush=True)
-    for nome in ('Câmera na TV', 'Falar na TV'):
+    for nome in (() if os.environ.get('SO_HISTORICO') else ('Câmera na TV', 'Falar na TV')):
         reset()
         painel('fechada com voltar', nome, True, voltar, aviso=True)
         painel('fechada tocando fora', nome, True, fora, aviso=True)
@@ -243,10 +243,16 @@ for r in range(1, 4):
         painel('bloqueada de vez, de novo', nome, False)
         reset()
         painel('depois do reset por adb', nome, True, voltar, aviso=True)
-    so_desta_vez()
-    painel('so desta vez expirada', 'Câmera na TV', True, voltar, aviso=True)
+    if not os.environ.get('SO_HISTORICO'):
+        so_desta_vez()
+        painel('so desta vez expirada', 'Câmera na TV', True, voltar, aviso=True)
     reset(); sh('shell', 'pm', 'grant', PKG, CAM); sh('shell', 'pm', 'set-permission-flags', PKG, CAM, 'user-set'); sh('shell', 'pm', 'revoke', PKG, CAM)
-    painel('retirada por falta de uso', 'Câmera na TV', True, voltar, aviso=False)   # a marca de escolha antiga faz o Android sugerir explicação
+    # Só há "escolha antiga" se o Android guardou a marca USER_SET (no Android 11 o set-permission-flags não pega).
+    # Com a marca ele sugere explicação (sem aviso); sem ela o caso é igual ao de permissão limpa (aviso).
+    historico = 'USER_SET' in marcas(CAM); print('  HISTORICO', historico, marcas(CAM), flush=True)
+    painel('retirada por falta de uso', 'Câmera na TV', True, voltar, aviso=not historico)
+    if os.environ.get('SO_HISTORICO'):
+        print(f'======== RODADA {r}: {len(falhas) - antes} falha(s)', flush=True); continue
     def fechar_aviso():
         n = botao('android:id/button2')
         if n is not None: tocar(n); time.sleep(1)
