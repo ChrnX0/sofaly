@@ -153,11 +153,11 @@ class CaixaTvCampoTest {
         val d = abrir(campo(InputType.TYPE_CLASS_NUMBER), campo(), campo())
         val raiz = d.window!!.decorView; medir(raiz)
         val inteira = raiz.height; val tela = this.tela.resources.displayMetrics.heightPixels
-        porEm(raiz, (tela - inteira) / 2)
         teclado(raiz, 0, aberto = true)
+        esperar(TecladoSemAltura.ESPERA_MS - 50)   // o quadro que os recuos pedem roda aqui e repõe a posição da janela
         assertEquals("não mexe antes de o teclado comum ter tempo de dizer a altura", Gravity.CENTER, d.window!!.attributes.gravity)
         porEm(raiz, (tela - inteira) / 2)
-        esperar(TecladoSemAltura.ESPERA_MS)
+        esperar(50)
         val lugar = d.window!!.attributes
         assertEquals(Gravity.TOP or Gravity.CENTER_HORIZONTAL, lugar.gravity)
         medir(raiz)
@@ -172,9 +172,9 @@ class CaixaTvCampoTest {
         val d = abrir(campo(), campo(), campo())
         val raiz = d.window!!.decorView; medir(raiz)
         val topo = (tela.resources.displayMetrics.heightPixels - raiz.height) / 2
-        porEm(raiz, topo); teclado(raiz, 0, aberto = true)
-        teclado(raiz, dp(90)); porEm(raiz, topo)
-        esperar(TecladoSemAltura.ESPERA_MS * 2)
+        teclado(raiz, 0, aberto = true)
+        teclado(raiz, dp(90))
+        esperar(TecladoSemAltura.ESPERA_MS - 50); porEm(raiz, topo); esperar(100)
         assertEquals(Gravity.CENTER, d.window!!.attributes.gravity)
     }
 

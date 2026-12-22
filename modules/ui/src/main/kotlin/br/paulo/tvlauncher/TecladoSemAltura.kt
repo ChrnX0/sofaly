@@ -8,7 +8,7 @@ package br.paulo.tvlauncher
 object TecladoSemAltura {
     /** Parte de cima da tela que fica livre: o teclado medido começa em 55,7% da altura. */
     private const val LIVRE = 0.55f
-    /** Folga entre a caixa e a borda de cima, e entre a caixa e o teclado. */
+    /** Folga entre a caixa e a borda de cima. Embaixo a folga já está em [LIVRE] (0,55 contra os 0,557 medidos). */
     const val MARGEM_DP = 8
     const val ESPERA_MS = 300L
 
@@ -21,6 +21,6 @@ object TecladoSemAltura {
     fun cobre(topo: Int, altura: Int, tela: Int): Boolean =
         altura > 0 && topo + altura > livre(tela) && topo + altura / 2 >= tela * 0.45f
 
-    /** Altura máxima da caixa, em px, com a margem em cima e embaixo. */
-    fun teto(tela: Int, margem: Int): Int = livre(tela) - 2 * margem
+    /** Altura máxima da caixa, em px, descontada a margem de cima. */
+    fun teto(tela: Int, margem: Int): Int = livre(tela) - margem
 }
