@@ -488,6 +488,7 @@
     <string name="player_acao_guia">Programoversigt</string>
     <string name="player_sem_guia_curto">Ingen programoversigt</string>
     <string name="player_guia_carregando">Indlæser programoversigten…</string>
+    <string name="player_guia_falhou">Programoversigten kunne ikke indlæses</string>
     <string name="player_busca_dica">Kanal- eller programnavn</string>
     <string name="player_busca_nada">Intet fundet for „%1$s“.</string>
     <string name="player_filtro_qualquer">Alle</string>

@@ -424,6 +424,7 @@
     <string name="player_acao_guia">دليل البرامج</string>
     <string name="player_sem_guia_curto">لا يوجد دليل برامج</string>
     <string name="player_guia_carregando">جارٍ تحميل دليل البرامج…</string>
+    <string name="player_guia_falhou">تعذّر تحميل دليل البرامج</string>
     <string name="player_busca_dica">اسم القناة أو البرنامج</string>
     <string name="player_busca_nada">لم يُعثر على شيء لـ“%1$s”.</string>
     <string name="player_filtro_qualquer">الكل</string>

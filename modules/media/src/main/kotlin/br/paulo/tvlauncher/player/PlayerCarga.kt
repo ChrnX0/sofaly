@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.network.estadoInternet
 import br.paulo.tvlauncher.AppContext
 import br.paulo.tvlauncher.ClockAge
 import android.content.Context
@@ -298,14 +299,27 @@ object PlayerCarga {
     /**
      * A última tentativa de QUALQUER processo (o :player e a HOME baixam o guia cada um): a data de um arquivo vazio
      * na pasta do player. Antes era só a variável do processo, e cada processo novo baixava o guia inteiro de novo
-     * (até 150 MB) quando o fornecedor atrasa o XMLTV.
+     * (até 150 MB) quando o fornecedor atrasa o XMLTV. O conteúdo diz por que ela falhou ([FalhaGuia]); vazio = não falhou.
      */
     private fun marcaTentativa(ctx: Context) = File(PlayerArmazem.pasta(ctx), "guia.tentativa")
     private fun ultimaTentativa(ctx: Context) = maxOf(ultimaTentativaGuia, marcaTentativa(ctx).lastModified())
-    private fun anotarTentativa(ctx: Context, agora: Long) {
+    internal fun anotarTentativa(ctx: Context, agora: Long, falha: FalhaGuia? = null) {
         ultimaTentativaGuia = agora
-        runCatching { marcaTentativa(ctx).let { if (!it.exists()) it.createNewFile(); it.setLastModified(agora) } }
+        runCatching { marcaTentativa(ctx).let { it.writeText(falha?.name.orEmpty()); it.setLastModified(agora) } }
+            .onFailure { Log.w(TAG, "guia: não anotei a tentativa (${it.javaClass.simpleName})") }
     }
+
+    /** Por que o último download do guia (de qualquer processo) não trouxe nada; null = não falhou. Disco: fora da tela. */
+    fun falhaDoGuia(ctx: Context): FalhaGuia? = FalhaGuia.ler(runCatching { marcaTentativa(ctx).takeIf { it.exists() }?.readText() }.getOrNull())
+
+    private fun podeTentarGuia(ctx: Context, agora: Long) =
+        FalhaGuia.podeTentar(falhaDoGuia(ctx), ultimaTentativa(ctx), agora) { estadoInternet(ctx).first }
+
+    /** O último download falhou e [g] não tem nada passando agora: a tela diz que não carregou, e não "sem guia". Disco. */
+    fun guiaNaoCarregou(ctx: Context, g: Guia): Boolean = falhaDoGuia(ctx) != null && g.comProgramaAgora(System.currentTimeMillis()).isEmpty()
+
+    /** A internet voltou (HistoricoRede): baixa o guia se a última tentativa falhou por falta dela. Fora da thread da tela. */
+    fun guiaQuandoAInternetVolta(ctx: Context): Boolean = falhaDoGuia(ctx) == FalhaGuia.SEM_INTERNET && guiaEmSegundoPlano(ctx)
 
     /**
      * Percorre o guia guardado (nunca baixa): cada programa que começa entre [desde] e [ate]. Abre só para leitura e
@@ -352,7 +366,7 @@ object PlayerCarga {
         val agora = System.currentTimeMillis()
         val arquivo = arquivoGuia(ctx)
         val velho = !arquivo.exists() || ClockAge.of(arquivo.lastModified(), agora) >= VALIDADE_GUIA
-        return velho && ClockAge.of(ultimaTentativa(ctx), agora) >= 3_600_000L
+        return velho && podeTentarGuia(ctx, agora)
     }
 
     /**
@@ -395,7 +409,7 @@ object PlayerCarga {
             // Fresco pela data mas sem NENHUM programa passando agora (visto na Sala 16/11/2026: todo canal "Sem guia de
             // programação" até forçar o download, que trouxe 1232 canais com programa): baixa de novo, no máximo 1 vez por hora.
             abrirGuia(arquivo)?.let { g ->
-                if (ClockAge.of(ultimaTentativa(ctx), agora) < 3_600_000L || g.comProgramaAgora(agora).isNotEmpty()) return g
+                if (!podeTentarGuia(ctx, agora) || g.comProgramaAgora(agora).isNotEmpty()) return g
                 Log.i(TAG, "guia sem nada passando agora: baixando de novo")
             }
         }
@@ -404,9 +418,9 @@ object PlayerCarga {
         // guia. Agora espera o outro terminar e abre o que ele gravou.
         return comTravaDoGuia(ctx) {
             // Sem guia usável (a lista não casa nenhum tvg-id, o xmltv deu erro, banco ilegível), cada abertura do player
-            // baixava de novo (até 150 MB, 3 tentativas). Também aqui: no máximo 1 vez por hora.
+            // baixava de novo (até 150 MB, 3 tentativas). Também aqui: no máximo 1 vez por hora, ou quando a internet volta.
             val ja = System.currentTimeMillis()   // a espera pela trava pode ter sido de minutos
-            if (!forcar && ClockAge.of(ultimaTentativa(ctx), ja) < 3_600_000L) return@comTravaDoGuia abrirGuia(arquivo) ?: Guia(emptyList())
+            if (!forcar && !podeTentarGuia(ctx, ja)) return@comTravaDoGuia abrirGuia(arquivo) ?: Guia(emptyList())
             anotarTentativa(ctx, ja)   // antes do "sem tvg-id" abaixo: senão cada zapping abria uma thread à toa
             val ids = canais.mapNotNull { it.guiaId.ifEmpty { null } }.toSet()
             if (ids.isEmpty()) Guia(emptyList()) else baixarGuia(ctx, canais, ids, pasta, arquivo, ja, guardar = !forcar)

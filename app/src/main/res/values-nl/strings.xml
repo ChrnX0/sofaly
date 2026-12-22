@@ -488,6 +488,7 @@
     <string name="player_acao_guia">Tv-gids</string>
     <string name="player_sem_guia_curto">Geen tv-gids</string>
     <string name="player_guia_carregando">Tv-gids laden…</string>
+    <string name="player_guia_falhou">Kan de tv-gids niet laden</string>
     <string name="player_busca_dica">Naam van zender of programma</string>
     <string name="player_busca_nada">Niets gevonden voor “%1$s”.</string>
     <string name="player_filtro_qualquer">Alle</string>
