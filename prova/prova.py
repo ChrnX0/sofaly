@@ -125,6 +125,12 @@ srv = subprocess.Popen(['python3', 'tvfalsa.py', os.path.abspath('app/src/main/a
 time.sleep(2)
 apk = 'celular/build/outputs/apk/debug/celular-debug.apk'
 print(sh('install', apk))
+# Android 11 não tem idioma por app (só a partir do 13): muda o idioma do emulador inteiro
+if int(sh('shell', 'getprop', 'ro.build.version.sdk')) < 33:
+    sh('root'); sh('wait-for-device'); sh('shell', 'setprop', 'persist.sys.locale', 'pt-BR')
+    sh('shell', 'stop'); sh('shell', 'setprop', 'sys.boot_completed', '0'); sh('shell', 'start')
+    ok(esperar(lambda: True if sh('shell', 'getprop', 'sys.boot_completed').strip() == '1' else None, 180) is True, 'emulador de volta em pt-BR')
+    time.sleep(30); sh('shell', 'wm', 'dismiss-keyguard')
 sh('shell', 'cmd', 'locale', 'set-app-locales', PKG, '--locales', 'pt-BR')
 link = f"http://10.0.2.2:8080/#qr={'a1'*24}&fp={fp}"
 sh('shell', 'settings', 'put', 'global', 'hide_error_dialogs', '1')
