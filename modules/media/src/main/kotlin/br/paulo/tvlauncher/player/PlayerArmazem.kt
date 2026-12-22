@@ -242,7 +242,18 @@ object PlayerArmazem {
 
     fun apagar(ctx: Context, id: String): Boolean = mudarContas(ctx, false) { atuais ->
         if (atuais.none { it.id == id }) false
-        else { PlayerCarga.apagarCache(ctx, id); gravar(ctx, atuais.filter { it.id != id }) }
+        else { PlayerCarga.apagarCache(ctx, id); esquecerCanalDaConta(ctx, id); gravar(ctx, atuais.filter { it.id != id }) }
+    }
+
+    /**
+     * O último canal (cartão TV e "Continuar assistindo") e a volta da ilha guardam nome e id do canal. Se ele era da conta
+     * apagada, somem junto: senão a HOME seguiria oferecendo um canal que não existe mais (visto na TV em 22/12/2026).
+     */
+    private fun esquecerCanalDaConta(ctx: Context, conta: String) {
+        val prefixo = "$conta:"   // PlayerDados.juntar põe a conta na frente do id
+        if (ultimo(ctx)?.id?.startsWith(prefixo) == true) File(pasta(ctx), "ultimo.json").delete()
+        if (prefs(ctx).getString("ultimo", null)?.startsWith(prefixo) == true) prefs(ctx).edit().remove("ultimo").apply()
+        if (saida(ctx)?.first?.startsWith(prefixo) == true) limparSaida(ctx)
     }
 
     // ---------------------------------------------------------------- favoritos, recentes e categoria escolhida

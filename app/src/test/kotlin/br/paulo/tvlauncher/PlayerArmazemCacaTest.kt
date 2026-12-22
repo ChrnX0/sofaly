@@ -53,6 +53,21 @@ class PlayerArmazemCacaTest {
         if (instalouChaveiro) java.security.Security.removeProvider("AndroidKeyStore")
     }
 
+    @Test fun apagarContaEsqueceOUltimoCanalDelaEMantemODasOutras() {
+        val a = PlayerArmazem.adicionar(ctx, "A", FonteTv.TIPO_M3U, "http://a.example/lista.m3u", "", "", "").getOrThrow()
+        val b = PlayerArmazem.adicionar(ctx, "B", FonteTv.TIPO_M3U, "http://b.example/lista.m3u", "", "", "").getOrThrow()
+        PlayerArmazem.definirUltimoCanal(ctx, Canal(id = "${a.id}:n:canal|", nome = "Canal A", numero = 1, url = "http://a.example/1.ts"))
+        PlayerArmazem.marcarSaida(ctx, "${a.id}:n:canal|")
+
+        assertTrue(PlayerArmazem.apagar(ctx, b.id))
+        assertEquals("Canal A", PlayerArmazem.ultimo(ctx)?.nome)   // conta alheia apagada: nada muda
+
+        assertTrue(PlayerArmazem.apagar(ctx, a.id))
+        assertNull(PlayerArmazem.ultimo(ctx))
+        assertNull(PlayerArmazem.ultimoCanal(ctx))
+        assertNull(PlayerArmazem.saida(ctx))
+    }
+
     @Test fun capaHomeNaoCortaEmojiAoMeioEmGeneroESinopse() {
         val emoji = "\uD83C\uDFAC" // claquete (par substituto UTF-16: 2 chars)
         val genero = "a".repeat(79) + emoji
