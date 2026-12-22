@@ -37,6 +37,7 @@
     <string name="cl_atualizar_conta_det">Consulta o servidor de novo</string>
     <string name="cl_apagar_conta_titulo">Apagar a conta \"%1$s\"?</string>
     <string name="cl_apagar_conta_msg">Os canais dela somem da TV em direto. Para voltar, é preciso registar de novo.</string>
+    <string name="cl_apagar_conta_agenda">Agendamentos que serão cancelados junto: %1$d</string>
     <string name="cl_cad_xtream">Registar conta Xtream</string>
     <string name="cl_cad_xtream_det">Servidor, utilizador e palavra-passe (o que o vendedor do IPTV manda)</string>
     <string name="cl_cad_m3u">Registar lista de canais (M3U)</string>

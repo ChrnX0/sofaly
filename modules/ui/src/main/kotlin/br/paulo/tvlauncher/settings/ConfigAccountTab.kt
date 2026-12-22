@@ -307,9 +307,14 @@ internal fun ConfigLauncherActivity.montarContasTv(caixa: LinearLayout, contas: 
             // Com o controle parental ligado, apagar e cadastrar pedem o PIN: cadastrar de novo muda o id dos canais e
             // os bloqueados por canal deixariam de valer.
             exigirPinSeParental {
+                trabalho.execute {
+                val somem = runCatching { br.paulo.tvlauncher.player.schedulesLostWith(this, f.id) }.getOrDefault(0)
+                ui.post post@{
+                if (isDestroyed) return@post
                 CaixaTv(this, android.R.style.Theme_Material_Dialog_Alert)
                     .setTitle(getString(R.string.cl_apagar_conta_titulo, f.nome))
-                    .setMessage(getString(R.string.cl_apagar_conta_msg))
+                    .setMessage(getString(R.string.cl_apagar_conta_msg) +
+                        if (somem > 0) "\n\n" + getString(R.string.cl_apagar_conta_agenda, somem) else "")
                     .setPositiveButton(getString(R.string.cl_apagar)) { _, _ ->
                         // Apagar mexe no cofre (Keystore) e nos caches da conta: fora da thread da tela (caça 03/12/2026).
                         trabalho.execute {
@@ -319,6 +324,8 @@ internal fun ConfigLauncherActivity.montarContasTv(caixa: LinearLayout, contas: 
                     }
                     .setNegativeButton(getString(R.string.cl_cancelar), null)
                     .show()
+                }
+                }
             }
         })
         // O provedor mudou de endereço: troca só o endereço e mantém favoritos, Continuar e a ordem (apagar e recriar perdia).

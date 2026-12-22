@@ -37,6 +37,7 @@
     <string name="cl_atualizar_conta_det">サーバーにもう一度問い合わせます</string>
     <string name="cl_apagar_conta_titulo">アカウント「%1$s」を削除しますか？</string>
     <string name="cl_apagar_conta_msg">そのチャンネルはライブ TV から消えます。元に戻すには、もう一度追加する必要があります。</string>
+    <string name="cl_apagar_conta_agenda">一緒にキャンセルされる予約（リマインダーと録画）：%1$d</string>
     <string name="cl_cad_xtream">Xtream アカウントを追加</string>
     <string name="cl_cad_xtream_det">サーバー、ユーザー名、パスワード（IPTV プロバイダーから届いたもの）</string>
     <string name="cl_cad_m3u">チャンネルリスト（M3U）を追加</string>

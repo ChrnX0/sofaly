@@ -37,6 +37,7 @@
     <string name="cl_atualizar_conta_det">Hỏi lại máy chủ</string>
     <string name="cl_apagar_conta_titulo">Xóa tài khoản \"%1$s\"?</string>
     <string name="cl_apagar_conta_msg">Các kênh của nó sẽ biến mất khỏi TV trực tiếp. Muốn có lại, bạn phải thêm lại tài khoản.</string>
+    <string name="cl_apagar_conta_agenda">Lời nhắc và bản ghi đã hẹn cũng sẽ bị hủy: %1$d</string>
     <string name="cl_cad_xtream">Thêm tài khoản Xtream</string>
     <string name="cl_cad_xtream_det">Máy chủ, tên người dùng và mật khẩu (nhà cung cấp IPTV gửi cho bạn)</string>
     <string name="cl_cad_m3u">Thêm danh sách kênh (M3U)</string>

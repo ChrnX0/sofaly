@@ -3299,4 +3299,5 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 ["^ação não permitida para (.+)$","不允许对 $1 执行此操作"],
 ["^não achei \\(endereço fica (.+)\\)$","未找到（地址是 $1）"],
 ["^não troquei (.+)$","未替换 $1"],
+["^Os canais dela somem do player da TV\\. Para voltar, é preciso cadastrar de novo\\. Agendamentos que serão cancelados junto: (\\d+)\\.$","它的频道会从电视播放器中消失。要恢复,需要重新添加。将一并取消的预约提醒和录制：$1。"]
 ]});

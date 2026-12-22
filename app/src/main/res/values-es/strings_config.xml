@@ -37,6 +37,7 @@
     <string name="cl_atualizar_conta_det">Vuelve a consultar el servidor</string>
     <string name="cl_apagar_conta_titulo">¿Borrar la cuenta \"%1$s\"?</string>
     <string name="cl_apagar_conta_msg">Sus canales desaparecen de TV en vivo. Para recuperarlos tendrás que agregarla de nuevo.</string>
+    <string name="cl_apagar_conta_agenda">Recordatorios y grabaciones programados que también se cancelarán: %1$d</string>
     <string name="cl_cad_xtream">Agregar una cuenta Xtream</string>
     <string name="cl_cad_xtream_det">Servidor, usuario y contraseña (lo que envía tu proveedor IPTV)</string>
     <string name="cl_cad_m3u">Agregar una lista de canales (M3U)</string>

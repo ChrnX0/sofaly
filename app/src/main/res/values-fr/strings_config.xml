@@ -37,6 +37,7 @@
     <string name="cl_atualizar_conta_det">Interroge à nouveau le serveur</string>
     <string name="cl_apagar_conta_titulo">Supprimer le compte « %1$s » ?</string>
     <string name="cl_apagar_conta_msg">Ses chaînes disparaissent de la TV en direct. Pour les récupérer, il faudra l’ajouter à nouveau.</string>
+    <string name="cl_apagar_conta_agenda">Rappels et enregistrements programmés qui seront aussi annulés : %1$d</string>
     <string name="cl_cad_xtream">Ajouter un compte Xtream</string>
     <string name="cl_cad_xtream_det">Serveur, utilisateur et mot de passe (envoyés par votre fournisseur IPTV)</string>
     <string name="cl_cad_m3u">Ajouter une liste de chaînes (M3U)</string>

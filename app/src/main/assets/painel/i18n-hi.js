@@ -3299,4 +3299,6 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 ["^ação não permitida para (.+)$","$1 के लिए यह क्रिया मान्य नहीं"],
 ["^não achei \\(endereço fica (.+)\\)$","नहीं मिला (पता $1 है)"],
 ["^não troquei (.+)$","$1 नहीं बदला गया"],
+["^Os canais dela somem do player da TV\\. Para voltar, é preciso cadastrar de novo\\. Agendamentos que serão cancelados junto: (\\d+)\\.$","इसके चैनल TV के प्लेयर से गायब हो जाते हैं। वापस लाने के लिए इसे फिर जोड़ना होगा। साथ में रद्द होने वाले तय रिमाइंडर और रिकॉर्डिंग: $1."],
+["^Os canais dela somem do player da TV\\. Para voltar, é preciso cadastrar de novo\\. Agendamentos que serão cancelados junto: (\\d+)\\.$","इसके चैनल TV के प्लेयर से गायब हो जाते हैं। वापस लाने के लिए इसे फिर जोड़ना होगा। साथ में रद्द होने वाले तय रिमाइंडर और रिकॉर्डिंग: $1."]
 ]});

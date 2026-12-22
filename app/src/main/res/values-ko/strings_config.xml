@@ -37,6 +37,7 @@
     <string name="cl_atualizar_conta_det">서버에 다시 요청</string>
     <string name="cl_apagar_conta_titulo">계정 ‘%1$s’을(를) 삭제할까요?</string>
     <string name="cl_apagar_conta_msg">이 계정의 채널이 실시간 TV에서 사라집니다. 다시 사용하려면 계정을 다시 추가해야 합니다.</string>
+    <string name="cl_apagar_conta_agenda">함께 취소되는 예약 알림 및 녹화: %1$d</string>
     <string name="cl_cad_xtream">Xtream 계정 추가</string>
     <string name="cl_cad_xtream_det">서버, 사용자 이름, 비밀번호(IPTV 제공업체가 보내 준 정보)</string>
     <string name="cl_cad_m3u">채널 목록(M3U) 추가</string>

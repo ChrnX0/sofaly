@@ -37,6 +37,7 @@
     <string name="cl_atualizar_conta_det">Vraagt het de server opnieuw</string>
     <string name="cl_apagar_conta_titulo">Het account \"%1$s\" verwijderen?</string>
     <string name="cl_apagar_conta_msg">De zenders verdwijnen uit Live tv. Om ze terug te krijgen, moet je het opnieuw toevoegen.</string>
+    <string name="cl_apagar_conta_agenda">Geplande herinneringen en opnames die ook worden geannuleerd: %1$d</string>
     <string name="cl_cad_xtream">Een Xtream-account toevoegen</string>
     <string name="cl_cad_xtream_det">Server, gebruikersnaam en wachtwoord (wat je IPTV-aanbieder stuurt)</string>
     <string name="cl_cad_m3u">Een zenderlijst toevoegen (M3U)</string>

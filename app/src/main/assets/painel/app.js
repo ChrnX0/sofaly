@@ -2767,7 +2767,8 @@ async function carregarTv() {
       const apagar = document.createElement('button');
       apagar.type = 'button'; apagar.className = 'botao-perigo'; apagar.textContent = 'Apagar';
       apagar.addEventListener('click', async () => {
-        const ok = await confirmar(`Apagar a conta "${c.nome}"?`, 'Os canais dela somem do player da TV. Para voltar, é preciso cadastrar de novo.',
+        const somem = c.agendados > 0 ? ` Agendamentos que serão cancelados junto: ${c.agendados}.` : '';
+        const ok = await confirmar(`Apagar a conta "${c.nome}"?`, 'Os canais dela somem do player da TV. Para voltar, é preciso cadastrar de novo.' + somem,
           'Apagar', () => chamar('POST', '/api/tv/contas/apagar', { id: c.id }));
         if (ok) { mostrar($('statusTv'), 'Conta apagada.'); carregarTv(); }
       });

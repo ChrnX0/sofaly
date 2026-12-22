@@ -240,9 +240,19 @@ object PlayerArmazem {
         }.toList()
     }
 
-    fun apagar(ctx: Context, id: String): Boolean = mudarContas(ctx, false) { atuais ->
-        if (atuais.none { it.id == id }) false
-        else { PlayerCarga.apagarCache(ctx, id); esquecerCanalDaConta(ctx, id); gravar(ctx, atuais.filter { it.id != id }) }
+    fun apagar(ctx: Context, id: String): Boolean {
+        var antes: List<FonteTv> = emptyList()
+        val apagou = mudarContas(ctx, false) { atuais ->
+            antes = atuais
+            atuais.any { it.id == id } && gravar(ctx, atuais.filter { it.id != id })
+        }
+        if (!apagou) return false
+        // Fora da trava das contas (lembretes e gravações têm a deles) e antes de apagar o cache, que diz quais canais
+        // as outras contas têm.
+        MediaHost.onAccountRemoved(ctx, id) { PlayerCarga.canaisDoCache(ctx, antes) }
+        PlayerCarga.apagarCache(ctx, id)
+        esquecerCanalDaConta(ctx, id)
+        return true
     }
 
     /**

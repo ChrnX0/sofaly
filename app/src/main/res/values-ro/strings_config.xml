@@ -37,6 +37,7 @@
     <string name="cl_atualizar_conta_det">Întreabă din nou serverul</string>
     <string name="cl_apagar_conta_titulo">Ștergeți contul \"%1$s\"?</string>
     <string name="cl_apagar_conta_msg">Canalele lui dispar din TV live. Pentru a le recupera, va trebui să-l adăugați din nou.</string>
+    <string name="cl_apagar_conta_agenda">Mementouri și înregistrări programate care vor fi și ele anulate: %1$d</string>
     <string name="cl_cad_xtream">Adaugă un cont Xtream</string>
     <string name="cl_cad_xtream_det">Server, nume de utilizator și parolă (ce trimite furnizorul IPTV)</string>
     <string name="cl_cad_m3u">Adaugă o listă de canale (M3U)</string>

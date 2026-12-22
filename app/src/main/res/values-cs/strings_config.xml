@@ -37,6 +37,7 @@
     <string name="cl_atualizar_conta_det">Znovu se zeptá serveru</string>
     <string name="cl_apagar_conta_titulo">Smazat účet \"%1$s\"?</string>
     <string name="cl_apagar_conta_msg">Jeho kanály zmizí z Živé TV. Abyste je získali zpět, budete ho muset přidat znovu.</string>
+    <string name="cl_apagar_conta_agenda">Naplánované připomínky a nahrávky, které se také zruší: %1$d</string>
     <string name="cl_cad_xtream">Přidat účet Xtream</string>
     <string name="cl_cad_xtream_det">Server, uživatelské jméno a heslo (co posílá váš poskytovatel IPTV)</string>
     <string name="cl_cad_m3u">Přidat seznam kanálů (M3U)</string>

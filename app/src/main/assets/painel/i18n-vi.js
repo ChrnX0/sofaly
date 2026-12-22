@@ -3299,4 +3299,5 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 ["^ação não permitida para (.+)$","không được phép thao tác với $1"],
 ["^não achei \\(endereço fica (.+)\\)$","không tìm thấy (địa chỉ là $1)"],
 ["^não troquei (.+)$","không thay $1"],
+["^Os canais dela somem do player da TV\\. Para voltar, é preciso cadastrar de novo\\. Agendamentos que serão cancelados junto: (\\d+)\\.$","Các kênh của nó sẽ biến mất khỏi trình phát TV. Để có lại, bạn phải thêm lại. Lời nhắc và bản ghi đã hẹn cũng sẽ bị hủy: $1."]
 ]});

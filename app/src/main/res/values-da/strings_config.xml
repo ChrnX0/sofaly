@@ -37,6 +37,7 @@
     <string name="cl_atualizar_conta_det">Spørger serveren igen</string>
     <string name="cl_apagar_conta_titulo">Slette kontoen \"%1$s\"?</string>
     <string name="cl_apagar_conta_msg">Dens kanaler forsvinder fra Live-tv. For at få dem tilbage skal du tilføje den igen.</string>
+    <string name="cl_apagar_conta_agenda">Planlagte påmindelser og optagelser, der også annulleres: %1$d</string>
     <string name="cl_cad_xtream">Tilføj en Xtream-konto</string>
     <string name="cl_cad_xtream_det">Server, brugernavn og adgangskode (det, din IPTV-udbyder sender)</string>
     <string name="cl_cad_m3u">Tilføj en kanalliste (M3U)</string>

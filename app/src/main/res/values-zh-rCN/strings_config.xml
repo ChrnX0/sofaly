@@ -37,6 +37,7 @@
     <string name="cl_atualizar_conta_det">再次询问服务器</string>
     <string name="cl_apagar_conta_titulo">删除账号“%1$s”？</string>
     <string name="cl_apagar_conta_msg">其频道将从电视直播中消失。如需恢复，你需要重新添加。</string>
+    <string name="cl_apagar_conta_agenda">将一并取消的预约提醒和录制：%1$d</string>
     <string name="cl_cad_xtream">添加 Xtream 账号</string>
     <string name="cl_cad_xtream_det">服务器、用户名和密码（IPTV 服务商发给你的）</string>
     <string name="cl_cad_m3u">添加频道列表（M3U）</string>

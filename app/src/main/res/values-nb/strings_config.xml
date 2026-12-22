@@ -37,6 +37,7 @@
     <string name="cl_atualizar_conta_det">Spør serveren igjen</string>
     <string name="cl_apagar_conta_titulo">Slette kontoen \"%1$s\"?</string>
     <string name="cl_apagar_conta_msg">Kanalene forsvinner fra direkte-TV. For å få dem tilbake må du legge den til igjen.</string>
+    <string name="cl_apagar_conta_agenda">Planlagte påminnelser og opptak som også avlyses: %1$d</string>
     <string name="cl_cad_xtream">Legg til en Xtream-konto</string>
     <string name="cl_cad_xtream_det">Server, brukernavn og passord (det IPTV-leverandøren din sender)</string>
     <string name="cl_cad_m3u">Legg til en kanalliste (M3U)</string>

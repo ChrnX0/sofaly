@@ -37,6 +37,7 @@
     <string name="cl_atualizar_conta_det">ถามเซิร์ฟเวอร์อีกครั้ง</string>
     <string name="cl_apagar_conta_titulo">ลบบัญชี \"%1$s\" ไหม</string>
     <string name="cl_apagar_conta_msg">ช่องของบัญชีนี้จะหายไปจากทีวีสด หากต้องการคืน คุณต้องเพิ่มบัญชีอีกครั้ง</string>
+    <string name="cl_apagar_conta_agenda">การเตือนและการบันทึกที่ตั้งเวลาไว้ซึ่งจะถูกยกเลิกด้วย: %1$d</string>
     <string name="cl_cad_xtream">เพิ่มบัญชี Xtream</string>
     <string name="cl_cad_xtream_det">เซิร์ฟเวอร์ ชื่อผู้ใช้ และรหัสผ่าน (ที่ผู้ให้บริการ IPTV ส่งให้)</string>
     <string name="cl_cad_m3u">เพิ่มรายการช่อง (M3U)</string>

@@ -37,6 +37,7 @@
     <string name="cl_atualizar_conta_det">Знову запитує сервер</string>
     <string name="cl_apagar_conta_titulo">Видалити обліковий запис \"%1$s\"?</string>
     <string name="cl_apagar_conta_msg">Його канали зникнуть із ТБ наживо. Щоб повернути їх, доведеться додати його знову.</string>
+    <string name="cl_apagar_conta_agenda">Також буде скасовано запланованих нагадувань і записів: %1$d</string>
     <string name="cl_cad_xtream">Додати обліковий запис Xtream</string>
     <string name="cl_cad_xtream_det">Сервер, ім\'я користувача й пароль (що надсилає ваш IPTV-провайдер)</string>
     <string name="cl_cad_m3u">Додати список каналів (M3U)</string>
