@@ -54,9 +54,11 @@ object HomeDrawDebug {
      *   de cima...), e só desligando um por vez dá para saber qual. Ex.: `--es desligar fora_0,fora_1`.
      * - nomes_trilho (10/12/2026): a faixa de mundos A (nome de cada mundo ao lado do ícone no trilho). Desligada, o trilho
      *   volta a ser só ícones e o conteúdo volta a começar em StripHome.MARGEM, para medir a troca de mundo com e sem nomes.
+     * - nomes_camada (22/12/2026): os nomes do trilho em camada de hardware (StripLayer). Desligada, as letras voltam a ser
+     *   redesenhadas a cada quadro da troca de mundo, e a RenderThread fica mais lenta a cada troca (#714).
      */
     val PECAS = listOf("fundo", "capa", "sombra", "sombra_texto", "recorte", "textos", "cards", "guardar_cards", "fundo_gpu", "dica_cpu", "fade_leve",
-        "textos_linha", "textos_cards", "textos_outros", "nomes_trilho")
+        "textos_linha", "textos_cards", "textos_outros", "nomes_trilho", "nomes_camada")
 
     /**
      * As reduções candidatas (03/12/2026), achadas lendo o código da HOME:
@@ -117,7 +119,7 @@ object HomeDrawDebug {
 
     // As reduções de "Todos os apps" (apps_*, 10/12/2026) saíram: nenhuma mudou o quadro na Sala, nem sem imagens nem com
     // meia área desenhada (UI ~1 ms, issue ~8, GPU ~11; teto do aparelho).
-    private val SO_NA_VIEW = setOf("guardar_cards", "fundo_gpu", "dica_cpu", "fade_leve")
+    private val SO_NA_VIEW = setOf("guardar_cards", "fundo_gpu", "dica_cpu", "fade_leve", "nomes_camada")
     private const val SOMBRA_TEXTO_LEVE_DP = 3f
     private const val SOMBRA_CARD_PARADO_DP = 5f   // os cards fora de foco têm 4 dp; o em foco 10 e o anel 14
 

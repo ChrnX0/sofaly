@@ -275,6 +275,12 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
                 val t = texto(NOME_TRILHO_SP, regular, DesignTokens.CREAM).apply {
                     text = k.nome; maxWidth = dpi(NOME_TRILHO_MAX); ellipsize = android.text.TextUtils.TruncateAt.END
                     setShadowLayer(dp(6f), 0f, dp(1f), 0x8C000000.toInt()); fadeLeve(this)
+                    // Letras prontas numa textura: na troca de mundo a faixa anda e o nome esmaece a cada quadro, e o Android
+                    // redesenhava as letras em cada posição nova. Na Sala (22/12/2026, #714) esse custo SOMAVA a cada troca, só
+                    // na RenderThread (6 → 19 ms por quadro em ~40 s de ▲▼, até 28% dos quadros pulando), e só zerava ao
+                    // refazer a HOME; esperar não zerava. Na camada ficou em 6,4 ms. O texto não muda depois de criado, então a
+                    // camada é desenhada uma vez. A/B: `home_pecas --es desligar nomes_camada`.
+                    if ("nomes_camada" !in HomeDrawDebug.desligadas) setLayerType(View.LAYER_TYPE_HARDWARE, null)
                 }
                 // Centro do nome = centro do ícone i (o passo do trilho é TRILHO_ICONE + TRILHO_VAO); a altura é a da fonte.
                 val fm = t.paint.fontMetricsInt

@@ -4,7 +4,9 @@ import android.app.Activity
 import android.graphics.drawable.ColorDrawable
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -54,6 +56,30 @@ class StripFadeLeveTest {
         val s = montar()
         // o card (FrameLayout com placa e filhos) e o texto com sombra voltam ao padrão do Android: camada no esmaecimento
         for (v in s.cardsDaTroca() + s.descricao()) assertTrue("${v.javaClass.simpleName} com camada", v.getHasOverlappingRendering())
+    }
+
+    /** Os nomes dos mundos no trilho: os textos com o nome de um mundo, fora da linha do mundo escolhido. */
+    private fun nomesDoTrilho(s: StripLayer): List<TextView> {
+        fun textos(v: View): List<TextView> = when (v) {
+            s.linhaDoMundo() -> emptyList()
+            is TextView -> listOf(v)
+            is ViewGroup -> (0 until v.childCount).flatMap { textos(v.getChildAt(it)) }
+            else -> emptyList()
+        }
+        return textos(s).filter { it.text.startsWith("Mundo ") }
+    }
+
+    /** #714: sem a camada, as letras são redesenhadas em cada posição da animação e a RenderThread fica mais lenta a cada troca. */
+    @Test fun nomesDoTrilhoAndamEmCamada() {
+        val s = montar()
+        val nomes = nomesDoTrilho(s)
+        assertEquals("um nome por mundo", 2, nomes.size)
+        for (v in nomes) assertEquals("${v.text} em camada", View.LAYER_TYPE_HARDWARE, v.layerType)
+    }
+
+    @Test fun nomesDoTrilhoSemCamadaSoNoTeste() {
+        HomeDrawDebug.comando("nomes_camada")
+        assertTrue(nomesDoTrilho(montar()).all { it.layerType == View.LAYER_TYPE_NONE })
     }
 
     /** Os cards do mundo novo: na troca animada eles entram com alpha 0, então cardsVisiveis (alpha > 0,5) não serve. */
