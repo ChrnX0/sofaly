@@ -324,10 +324,10 @@ val arquiteturasTunel = mapOf("armeabi-v7a" to "arm", "arm64-v8a" to "arm64")
 // Remendo do netcheck (tunel/_patches/netcheck/netcheck.go, 10/12/2026): todo o tráfego do túnel sai pelo proxy CONNECT
 // do app, então o UDP nunca passa e cada netcheck media TODAS as ~20 regiões DERP por HTTPS (85% da CPU do túnel no
 // perfil da Sala, ~2,9 s de CPU por requisição MCP). Com o remendo, a varredura completa roda no máximo a cada 30 min.
-// Remendos: arquivo em vendor/ -> sha256 do original do Tailscale v1.104.6.
+// Remendos: arquivo em vendor/ -> sha256 do original do Tailscale v1.106.1.
 val remendosTunel = mapOf(
     "net/netmon/polling.go" to "795da6472af7e93acf8be7aede5e51badb74472d88c1c1d16845e5d915ebe476",
-    "net/netcheck/netcheck.go" to "f0f907fde65f477137c67b7dd6841d7feb8bb224c42f8c1606e1e9f2b96fac08",
+    "net/netcheck/netcheck.go" to "15857e228e9ba2449ca5cf9bad3223e4c96e593df80d3b8dcb0d40dd54506bcb",
 )
 val compilarTunel = tasks.register("compilarTunel") {
     val fonte = rootProject.file("tunel")
