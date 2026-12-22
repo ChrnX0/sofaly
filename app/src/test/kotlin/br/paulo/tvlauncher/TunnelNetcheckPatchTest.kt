@@ -18,7 +18,7 @@ class TunnelNetcheckPatchTest {
 
     @Test fun remendoFeitoParaAVersaoDoGoMod() {
         val versao = Regex("""require tailscale\.com (v[\d.]+)""").find(File(tunel, "go.mod").readText())?.groupValues?.get(1)
-        assertEquals("v1.104.6", versao)
+        assertEquals("v1.106.1", versao)
         assertTrue("cabeçalho do remendo cita outra versão", "tailscale.com $versao" in remendo)
     }
 

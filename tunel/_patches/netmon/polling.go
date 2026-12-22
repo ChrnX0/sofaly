@@ -1,7 +1,7 @@
 // Copyright (c) Tailscale Inc & contributors
 // SPDX-License-Identifier: BSD-3-Clause
 
-// Sofaly: replaces vendor/tailscale.com/net/netmon/polling.go of tailscale.com v1.104.6 at build time
+// Sofaly: replaces vendor/tailscale.com/net/netmon/polling.go of tailscale.com v1.106.1 at build time
 // (compilarTunel in app/build.gradle.kts vendors the module and copies this file over). Only Receive changed.
 //
 // Why: the tunnel is built with GOOS=linux (android/arm needs cgo), so on the TV the netlink monitor is denied by
