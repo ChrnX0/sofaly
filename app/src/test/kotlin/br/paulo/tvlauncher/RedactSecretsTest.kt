@@ -41,6 +41,12 @@ class RedactSecretsTest {
         semSegredo(erro.message!!.redactSecrets())
     }
 
+    @Test fun quotedPasswordLeavesWhole() {
+        assertEquals("""{"password":"…","a":1}""", """{"password":"alpha beta&gamma,\"delta}","a":1}""".redactSecrets())
+        assertEquals("""x "senha":"…"""", """x "senha":"sem fechar, resto""".redactSecrets())
+        assertEquals("password='…' token=…&a=1", "password='alpha beta' token=abc&a=1".redactSecrets())
+    }
+
     @Test fun crashFileKeepsMessageWithoutSecrets() {
         val url = "http://exemplo.com/live/fulano/SENHA123/42.ts"
         val texto = RegistroErros.montarTexto(0, "1 (1)", "aparelho", "guia",

@@ -23,7 +23,8 @@ private val LOGIN_AT = Regex("""(?<![\w/])[^\s/@"':=]+:[^\s/@"']+@(?=[\w\[])""")
 /** Caminho Xtream sem servidor na frente: /live/usuario/senha/123.ts */
 private val XTREAM_PATH = Regex("""/(live|movie|series|timeshift)/[^\s"'/]+/[^\s"'/]+""")
 /** `password=x` numa query solta e `"password":"x"` num JSON que o org.json repete inteiro na mensagem. */
-private val SECRET_FIELD = Regex("""(?i)(password|passwd|senha|pwd|username|token|secret|api_?key)(["']?\s*[=:]\s*["']?)[^&\s"',}]+""")
+// Valor entre aspas sai inteiro (senha com espaço, &, vírgula ou aspas escapadas); sem aspas, até o próximo separador.
+private val SECRET_FIELD = Regex("""(?i)(password|passwd|senha|pwd|username|token|secret|api_?key)(["']?\s*[=:]\s*)("(?:\\.|[^"\\])*"?|'[^']*'?|[^&\s"',}]+)""")
 
 /**
  * O texto sem segredo: de toda URL sobram o esquema e o servidor (saem usuário, senha, caminho e parâmetros), e o valor
@@ -40,7 +41,8 @@ fun String.redactSecrets(): String {
         "$esquema://" + servidor.trimEnd('.', ',', ';', ':', ')', '}')
     }
     return SECRET_FIELD.replace(XTREAM_PATH.replace(LOGIN_AT.replace(semUrl, "")) { "/${it.groupValues[1]}/…" }) {
-        it.groupValues[1] + it.groupValues[2] + "…"
+        val aspas = it.groupValues[3].first().takeIf { c -> c == '"' || c == '\'' }?.toString().orEmpty()
+        it.groupValues[1] + it.groupValues[2] + aspas + "…" + aspas
     }
 }
 
