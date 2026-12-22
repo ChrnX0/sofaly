@@ -191,7 +191,7 @@ internal fun ConfigLauncherActivity.mostrarQrVisual() {
     // Os sinais em volta do código (U+2066/U+2069) o mantêm da esquerda para a direita também em árabe.
     val codigo = getString(R.string.tvp_visual_codigo) + ":  \u2066" + VisualCodigoTv.curto(this) + "\u2069"
     // Entre o texto e os botões (os botões são o último filho do cartão).
-    cartao.addView(Estilo.texto(this, Estilo.Papel.TITULO, codigo).apply { textSize = 22f; gravity = android.view.Gravity.CENTER },
+    cartao.addView(Estilo.texto(this, Estilo.Papel.CORPO, codigo).apply { gravity = android.view.Gravity.CENTER },
         cartao.childCount - 1, android.widget.LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(12) })
     Estilo.vestir(d, tela)
     d.show()
