@@ -426,7 +426,18 @@ object ObserverTv {
             // #714 (30/11/2026): como foi a rodada de 600 quadros e o que esteve na tela antes (mundos e telas, com ms).
             .put("round", DesempenhoTv.ultimaRodada)
             .put("trail", ScreenTrail.texto())
+            // #714 (21/12/2026): a TV estava ligada? Com ela em standby os quadros podem sair lentos sem ninguém ver.
+            .put("tv_on", tvOn(ctx) ?: org.json.JSONObject.NULL)
     }
+
+    /**
+     * A TV do outro lado do HDMI está ligada? Lê o último aviso que o Android guardou (broadcast "sticky"): com receiver
+     * null ele só devolve esse aviso, não inscreve nada. Null = o aparelho nunca avisou (TV com Android embutido).
+     */
+    fun tvOn(ctx: Context): Boolean? = runCatching {
+        val aviso = ctx.registerReceiver(null, android.content.IntentFilter(android.media.AudioManager.ACTION_HDMI_AUDIO_PLUG))
+        aviso?.getIntExtra(android.media.AudioManager.EXTRA_AUDIO_PLUG_STATE, -1)?.takeIf { it >= 0 }?.let { it == 1 }
+    }.logFailure("TvLauncher.Observer", "tv_on").getOrNull()
 
     // reportJson() e report() (adb e MCP): ObserverReport.kt (Refatoração G, fase 5).
 }
