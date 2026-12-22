@@ -80,7 +80,7 @@ class UnreadableStoreTest {
 
     @Test fun contasDeMidiaNumSolucoDoKeystoreNaoSomemNemSaoRegravadas() {
         val f = File(PlayerArmazem.pasta(ctx), "midia.json")
-        for (conteudo in listOf("""{"dados":"AAAA","iv":"BBBB"}""", "lixo")) {
+        for (conteudo in listOf("""{"dados":"AAAA","iv":"BBBB"}""")) {
             f.writeText(conteudo)
             assertNull("não é lista vazia", MidiaArmazem.contasOuNull(ctx))
             assertNull(MidiaArmazem.salvar(ctx, ContaMidia("", ContaMidia.SMB, "NAS", "nas")))
@@ -89,6 +89,18 @@ class UnreadableStoreTest {
         }
         f.delete()
         assertEquals(emptyList<ContaMidia>(), MidiaArmazem.contasOuNull(ctx))
+    }
+
+    @Test fun contasEstragadasVaoParaOLadoEDeixamDeTravar() {
+        val f = File(PlayerArmazem.pasta(ctx), "midia.json")
+        val aside = File(f.path + ".ilegivel")
+        aside.delete()
+        for (conteudo in listOf("lixo", "", """{"dados":"AAAA"}""", """{"dados":"a","iv":"BBBB"}""")) {
+            f.writeText(conteudo)
+            assertEquals(emptyList<ContaMidia>(), MidiaArmazem.contasOuNull(ctx))
+            assertFalse("sai do caminho: dá para cadastrar de novo", f.exists())
+        }
+        assertEquals("a primeira cópia não é apagada pelas seguintes", "lixo", aside.readText())
     }
 
     @Test fun servicoNumSolucoDoKeystoreApareceComoIlegivel() {

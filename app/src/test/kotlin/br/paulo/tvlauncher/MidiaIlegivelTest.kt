@@ -66,4 +66,14 @@ class MidiaIlegivelTest {
         assertEquals("o aviso de ilegível não repete a cada leitura", 1, logs.count { "ilegíveis" in it.msg })
         assertEquals("o aviso de arquivo posto de lado sai uma vez", 1, logs.count { "postas de lado" in it.msg })
     }
+
+    @Test fun contasDeTvEstragadasSaemDoCaminhoNaPrimeiraMudanca() {
+        val arq = PlayerArmazem.arquivoContas(ctx)
+        val deLado = File(arq.path + ".ilegivel")
+        deLado.delete()
+        arq.writeText("lixo")
+        PlayerArmazem.apagar(ctx, "x")
+        assertEquals("lixo", deLado.readText())
+        assertEquals("a lista voltou a ser lida", emptyList<Any>(), PlayerArmazem.fontesParaBackup(ctx))
+    }
 }

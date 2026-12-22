@@ -1,7 +1,9 @@
 package br.paulo.tvlauncher
 
 import android.content.SharedPreferences
+import android.util.Base64
 import org.json.JSONArray
+import org.json.JSONException
 import org.json.JSONObject
 import java.io.File
 import java.util.concurrent.ConcurrentHashMap
@@ -47,6 +49,29 @@ object StoredFile {
         val old = prefs.getString(key, null)
         if (old.isNullOrBlank() || valid(old)) return
         prefs.edit().putString(key + "_unreadable", old).apply()
+    }
+
+    /**
+     * The "dados"/"iv" pair of an encrypted store. Throws JSONException when the envelope itself is damaged (not JSON,
+     * a part missing or not base64): no key will ever open that, which is not the same as the key being unavailable now.
+     */
+    fun sealed(text: String): Pair<String, String> {
+        val o = JSONObject(text)
+        val pair = o.getString("dados") to o.getString("iv")
+        for (part in pair.toList()) {
+            if (part.isEmpty() || runCatching { Base64.decode(part, Base64.DEFAULT) }.isFailure) throw JSONException("damaged envelope")
+        }
+        return pair
+    }
+
+    /** True for an encrypted store that will never open here (damaged, or another installation's key). */
+    fun neverOpens(e: Throwable): Boolean = e is javax.crypto.AEADBadTagException || e is JSONException
+
+    /** Moves a store that never opens out of the way, as "<name>.ilegivel", without replacing an older one. */
+    fun setAside(file: File): Boolean {
+        var aside = File(file.path + ".ilegivel")
+        if (aside.exists()) aside = File(file.path + ".ilegivel-" + System.currentTimeMillis())
+        return file.renameTo(aside)
     }
 
     fun isJson(text: String): Boolean =
