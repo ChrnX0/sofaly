@@ -109,6 +109,19 @@ object SofyScreenCheck {
     const val MOTIVOS_MAX = 6
 
     /**
+     * A tela não lida foi culpa do MOMENTO (TV ocupada), e não da tela? Devolve o motivo, ou null se é defeito nosso
+     * (#2361, 22/12: a HOME foi acusada de defeito porque outra janela estava com o foco; a nossa tela estava retomada).
+     * [outroApp]: pacote da janela de app de cima, quando não é o nosso. [emFoco] e [retomada]: a nossa tela com o foco e a
+     * nossa tela retomada (ScreenTrail). Retomada sem foco = alguma janela (de outro, ou um diálogo) está por cima.
+     */
+    fun naoConferida(telaApagada: Boolean, outroApp: String?, emFoco: String?, retomada: String?): String? = when {
+        telaApagada -> "tela apagada"
+        outroApp != null -> "outro app na frente (${outroApp.substringAfterLast('.')})"
+        emFoco == null && retomada != null -> "outra janela com o foco"
+        else -> null
+    }
+
+    /**
      * O detalhe da lição da HOME (#1176: só "sobreposto 1" não dizia o quê): os tipos e as duas peças do primeiro encavalado,
      * sem o texto (a HOME mostra nomes da casa). "sobreposto 1: TextView 40,40-300,100×TextView 50,50-310,110". O detalhe da
      * lição corta em [SofyLessons.MAX_DETAIL]: se não couber, saem os tipos e depois as classes, nunca um lugar pela metade.

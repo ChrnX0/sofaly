@@ -2,6 +2,7 @@ package br.paulo.tvlauncher
 
 import android.app.Activity
 import br.paulo.tvlauncher.observer.ScreenTrail
+import br.paulo.tvlauncher.observer.SofyScreenCheck
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -27,5 +28,22 @@ class ScreenTrailFocusTest {
         tela.windowFocusChanged(true)
         tela.pause()
         assertNull(ScreenTrail.emFoco())
+    }
+
+    /** #2361: a HOME retomada com outra janela por cima (evento "LinearLayout"). Não é defeito: não foi conferida. */
+    @Test fun homeSemFocoENaoConferida() {
+        ScreenTrail.instalar(RuntimeEnvironment.getApplication())
+        val tela = Robolectric.buildActivity(Activity::class.java).setup().visible()
+        tela.windowFocusChanged(true)
+        tela.windowFocusChanged(false)
+        fun motivo(outro: String? = null, apagada: Boolean = false) =
+            SofyScreenCheck.naoConferida(apagada, outro, ScreenTrail.emFoco(), ScreenTrail.retomadaClasse())
+        assertEquals("outra janela com o foco", motivo())
+        assertEquals("tela apagada", motivo(apagada = true))
+        assertEquals("outro app na frente (ninja)", motivo(outro = "com.netflix.ninja"))
+        tela.windowFocusChanged(true)   // a tela nossa com o foco e mesmo assim não lida: aí é defeito nosso
+        assertNull(motivo())
+        tela.pause()                    // e a tela que não chegou a abrir também
+        assertNull(motivo())
     }
 }

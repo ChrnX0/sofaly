@@ -70,6 +70,9 @@ object ScreenTrail {
      */
     fun emFoco(): String? = retomada?.get()?.takeIf { it.hasWindowFocus() }?.javaClass?.name
 
+    /** A classe da nossa tela retomada, COM ou SEM foco, ou null. Retomada sem foco = outra janela está por cima. */
+    fun retomadaClasse(): String? = retomada?.get()?.javaClass?.name
+
     fun instalar(app: Application) {
         app.registerActivityLifecycleCallbacks(object : Application.ActivityLifecycleCallbacks {
             override fun onActivityCreated(a: Activity, s: Bundle?) = marcar(if (s == null) "created" else "recreated", a.javaClass.simpleName)
