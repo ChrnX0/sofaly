@@ -129,7 +129,9 @@ object CanalBusca {
      */
     private fun typoDistance(a: String, b: String): Int? {
         if (a == b) return 0
-        if (a.filter { it.isDigit() } != b.filter { it.isDigit() }) return null
+        // Algarismo trocado por letra, no mesmo lugar, é erro ("glob0"); algarismo a mais, a menos ou outro é outro canal.
+        val na = a.filter { it.isDigit() }; val nb = b.filter { it.isDigit() }
+        if (na != nb && (a.length != b.length || (na.isNotEmpty() && nb.isNotEmpty()))) return null
         val shorter = minOf(a.length, b.length)
         if (shorter <= SHORT_WORD && a.firstOrNull() != b.firstOrNull()) return null
         return distanciaDigitacao(a, b).takeIf { it <= tolerancia(shorter) }
