@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.alarm
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.StoredFile
 import android.app.AlarmManager
 import android.app.PendingIntent
@@ -182,7 +183,7 @@ object Despertador {
         val am = ctx.getSystemService(AlarmManager::class.java) ?: return
         // Antes de trocar o próximo toque: o anterior passou sem tocar (TV desligada, reiniciou, relógio pulou)?
         // Toca já (até 15 min de atraso) ou avisa que não tocou. Ver AlarmeGarantia.
-        try { AlarmeGarantia.conferir(ctx) } catch (e: Exception) { Log.w(TAG, "conferir alarme perdido: $e") }
+        try { AlarmeGarantia.conferir(ctx) } catch (e: Exception) { Log.w(TAG, "conferir alarme perdido: ${e.safeSummary()}") }
         val prox = proximo(ctx)
         // Sem alarme exato (build da Play antes de alguém liberar "Alarmes e lembretes"), o toque vai inexato e pode
         // chegar até 1 h depois: a tela e a conferência sabem disso e não o calam como "atrasado" (caça 03/12/2026).
@@ -210,7 +211,7 @@ object Despertador {
             am.setAlarmClock(AlarmManager.AlarmClockInfo(prox.second, mostrar), toque(false))
             Log.i(TAG, "proximo: ${prox.first.hora}:${"%02d".format(prox.first.minuto)} (id ${prox.first.id}) em ${(prox.second - System.currentTimeMillis()) / 60000} min")
             true
-        } catch (e: SecurityException) { Log.w(TAG, "sem permissao de alarme exato: $e"); false }
+        } catch (e: SecurityException) { Log.w(TAG, "sem permissao de alarme exato: ${e.safeSummary()}"); false }
         if (!armadoExato) {
             // Build da Play (sem USE_EXACT_ALARM) antes de alguém liberar "Alarmes e lembretes": toca com folga (até 1 h).
             if (exato) AlarmeGarantia.anotar(ctx, prox.first.id, prox.second, inexato = true)

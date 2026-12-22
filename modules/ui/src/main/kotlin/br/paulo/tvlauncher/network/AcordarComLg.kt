@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.TvScreens
 import br.paulo.tvlauncher.DeviceName
 import android.content.BroadcastReceiver
@@ -99,7 +100,7 @@ object AcordarComLg {
             }
         } catch (_: InterruptedException) {
         } catch (e: Exception) {
-            Log.w(TAG, "vigia parou: $e")
+            Log.w(TAG, "vigia parou: ${e.safeSummary()}")
         } finally {
             synchronized(this) { if (vigia === eu) vigia = null }
         }

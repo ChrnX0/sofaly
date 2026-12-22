@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.alarm
 
+import br.paulo.tvlauncher.safeSummary
 import android.accessibilityservice.AccessibilityService
 import android.app.AlarmManager
 import android.app.PendingIntent
@@ -216,7 +217,7 @@ object Desligamento {
         fun tentar(i: Int) {
             if (i >= caminhos.size || !telaAcesa(app)) return
             val (nome, fazer) = caminhos[i]
-            val aceitou = try { fazer() } catch (e: Exception) { Log.w(TAG, "$nome falhou: $e"); false }
+            val aceitou = try { fazer() } catch (e: Exception) { Log.w(TAG, "$nome falhou: ${e.safeSummary()}"); false }
             Log.i(TAG, "apagando a tela pela $nome: ${if (aceitou) "aceito" else "recusado"}")
             ui.postDelayed({ if (telaAcesa(app)) tentar(i + 1) else Log.i(TAG, "tela apagada pela $nome") }, if (aceitou) 3000 else 0)
         }

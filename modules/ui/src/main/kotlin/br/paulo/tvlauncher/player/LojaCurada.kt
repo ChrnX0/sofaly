@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.GitHubFiles
 import android.content.Context
 import android.content.pm.PackageManager
@@ -210,7 +211,7 @@ object LojaCurada {
             Log.i(TAG, "${item.nome} ${r.versao} instalado (${info.packageName})")
             return "instalado: ${item.nome} ${r.versao ?: ""}".trim()
         } catch (e: Exception) {
-            Log.w(TAG, "instalar $id falhou: $e")
+            Log.w(TAG, "instalar $id falhou: ${e.safeSummary()}")
             return "erro: ${e.javaClass.simpleName}"
         } finally {
             criado?.delete(); ocupada.set(false)

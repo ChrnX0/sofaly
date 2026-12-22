@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.safeSummary
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -107,7 +108,7 @@ object IconPackFreezer {
                 if (Congelar.definir(app, pacote, true)) prefs(app).edit().putString(pacote, nome).apply()
                 Log.i(TAG, "pacote $pacote congelado: ${Congelar.congelado(app, pacote)}")
             } catch (e: Exception) {
-                Log.w(TAG, "congelar $pacote: $e")
+                Log.w(TAG, "congelar $pacote: ${e.safeSummary()}")
             }
         }
     }

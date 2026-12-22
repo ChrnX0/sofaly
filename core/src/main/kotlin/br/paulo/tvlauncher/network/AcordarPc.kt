@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.safeSummary
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.settings.Extras
@@ -61,7 +62,7 @@ object AcordarPc {
                 repeat(3) { destinos.forEach { d -> ports.forEach { p -> s.send(DatagramPacket(dados, dados.size, d, p)) } } }
             }
             Log.i(TAG, "pacote mágico enviado"); true
-        } catch (e: Exception) { Log.w(TAG, "falhou: $e"); false }
+        } catch (e: Exception) { Log.w(TAG, "falhou: ${e.safeSummary()}"); false }
     }
 
     /** Endereço de difusão da rede Wi-Fi (ex.: 192.168.1.255), pela máscara do link atual. */

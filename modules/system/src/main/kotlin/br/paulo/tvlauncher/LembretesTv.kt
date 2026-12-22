@@ -228,7 +228,7 @@ object LembretesTv {
                 .putExtra("canal", l.canalId).putExtra("nome", l.canalNome).putExtra("titulo", l.titulo)
                 .putExtra("inicio", l.inicio).putExtra("acordar", acordar).putExtra("trocar", l.trocar))
         } catch (e: Exception) {
-            Log.w(TAG, "não abri a pergunta: $e")
+            Log.w(TAG, "não abri a pergunta: ${e.safeSummary()}")
             TvNotice.quick(app, txt(R.string.lb_comeca_as, TimeText.clock(l.inicio)), "${l.titulo} · ${l.canalNome}", 15)
         }
     }

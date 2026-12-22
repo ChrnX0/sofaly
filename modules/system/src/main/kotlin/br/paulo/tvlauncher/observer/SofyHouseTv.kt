@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.TvNotice
 import android.content.Context
@@ -52,7 +53,7 @@ object SofyHouseTv {
         if (!once(ctx, "house_daily_at", DAILY_GAP_MS, now)) return
         val app = ctx.applicationContext
         val events = runCatching { SofyBusTv.events(app) }.getOrDefault(emptyList())
-        runCatching { wifi(app, events, now) }.onFailure { Log.w(TAG, "wifi: $it") }
+        runCatching { wifi(app, events, now) }.onFailure { Log.w(TAG, "wifi: ${it.safeSummary()}") }
         val wake = SofyHouse.wakeFailures(events, now)
         if (wake >= SofyHouse.WAKE_FAILS && once(app, "house_wake_told_at", TELL_GAP_MS, now)) {
             ObserverStore.logShadow(app, "tv_wake_failing", "a LG não respondeu ao despertador em $wake manhãs da semana")

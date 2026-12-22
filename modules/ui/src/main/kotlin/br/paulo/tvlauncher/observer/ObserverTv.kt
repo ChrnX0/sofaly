@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.logFailure
 import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.TvShell
@@ -56,7 +57,7 @@ object ObserverTv {
         val a = ctx.applicationContext
         app = a
         (a as? android.app.Application)?.let { FrameSpinWatch.instalar(it) }   // lição da caça #996: quem está na frente
-        Fundo.rodar("observer-boot") { runCatching { checkBoot(a) }.onFailure { Log.w(TAG, "boot: $it") } }
+        Fundo.rodar("observer-boot") { runCatching { checkBoot(a) }.onFailure { Log.w(TAG, "boot: ${it.safeSummary()}") } }
         // Lições da caça (02/12/2026): a versão mudou? confere a aposta da instalação; e lê as saídas de processo novas.
         Fundo.rodar("sofy-lessons") { SofyLessonsTv.onStart(a, br.paulo.tvlauncher.BuildConfig.VERSION_CODE.toLong()) }
     }
@@ -103,7 +104,7 @@ object ObserverTv {
         if (ClockAge.of(lastJudge, agora) < MIN_JUDGE_GAP_MS || !judging.compareAndSet(false, true)) return
         lastJudge = agora
         Fundo.rodar("observer-judge") {
-            try { judgeNow(a) } catch (e: Throwable) { Log.w(TAG, "juiz: $e") } finally { judging.set(false) }
+            try { judgeNow(a) } catch (e: Throwable) { Log.w(TAG, "juiz: ${e.safeSummary()}") } finally { judging.set(false) }
         }
     }
 
@@ -128,11 +129,11 @@ object ObserverTv {
         ctx.getSharedPreferences(ObserverStore.PREFS, Context.MODE_PRIVATE).edit().putLong("alive_at", agora).apply()
         runCatching { OnDemandTv.tick(ctx) }   // sob demanda: congela de novo o que ficou aberto (cinto do onWindow)
         runCatching { GoogleHomeTrimTv.tick(ctx) }   // launcher do Google parado em segundo plano: devolve a memória
-        Fundo.rodar("app-profile") { runCatching { AppProfileTv.tick(ctx) }.onFailure { Log.w(TAG, "ficha dos apps: $it") } }
-        Fundo.rodar("sofy-self-check") { runCatching { selfCheck(ctx) }.onFailure { Log.w(TAG, "autoexame: $it") } }
+        Fundo.rodar("app-profile") { runCatching { AppProfileTv.tick(ctx) }.onFailure { Log.w(TAG, "ficha dos apps: ${it.safeSummary()}") } }
+        Fundo.rodar("sofy-self-check") { runCatching { selfCheck(ctx) }.onFailure { Log.w(TAG, "autoexame: ${it.safeSummary()}") } }
         runCatching { trackDrop(ctx, internet, dbm, agora) }
-        Fundo.rodar("controller-battery") { runCatching { ControllerBatteryTv.tick(ctx) }.onFailure { Log.w(TAG, "pilha: $it") } }
-        if (trialsPending) Fundo.rodar("observer-trials") { runCatching { checkTrials(ctx) }.onFailure { Log.w(TAG, "provas: $it") } }
+        Fundo.rodar("controller-battery") { runCatching { ControllerBatteryTv.tick(ctx) }.onFailure { Log.w(TAG, "pilha: ${it.safeSummary()}") } }
+        if (trialsPending) Fundo.rodar("observer-trials") { runCatching { checkTrials(ctx) }.onFailure { Log.w(TAG, "provas: ${it.safeSummary()}") } }
         // O último put passa pelo publish para acordar o juiz uma vez só por amostra.
         publish(ObserverCore.Signal.INTERNET, if (internet) 1 else 0)
     }
@@ -159,9 +160,9 @@ object ObserverTv {
         // Placar do pico (ideias 34 e 37): o achado durou ou era barulho? Roda a cada batida, mesmo sem mudança.
         var notes = p.getString("notes", null)
         val notesAntes = notes
-        runCatching { notes = picoFollow(ctx, p, pico, agora, change.cleared, findings, snap, notes) }.onFailure { Log.w(TAG, "pico: $it") }
+        runCatching { notes = picoFollow(ctx, p, pico, agora, change.cleared, findings, snap, notes) }.onFailure { Log.w(TAG, "pico: ${it.safeSummary()}") }
         if (notes != notesAntes) p.edit().putString("notes", notes).apply()
-        runCatching { SofyHouseTv.onJudge(ctx, snap, agora) }.onFailure { Log.w(TAG, "casa: $it") }   // ideia 28: jogo na nuvem
+        runCatching { SofyHouseTv.onJudge(ctx, snap, agora) }.onFailure { Log.w(TAG, "casa: ${it.safeSummary()}") }   // ideia 28: jogo na nuvem
         if (change.appeared.isEmpty() && change.cleared.isEmpty()) return
         var log = p.getString("log", null)
         val picoDecide = SofyLearnTv.picoReady(ctx)

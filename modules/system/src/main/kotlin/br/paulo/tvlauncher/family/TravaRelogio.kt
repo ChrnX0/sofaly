@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.family
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.AppIdentity
 import br.paulo.tvlauncher.TvAccessibility
 import br.paulo.tvlauncher.TvOwner
@@ -109,7 +110,7 @@ object TravaRelogio {
             if (!restricaoJa) dpm(ctx).addUserRestriction(admin(ctx), UserManager.DISALLOW_CONFIG_DATE_TIME)
             if (restricaoJa) Log.i(TAG, "trava reforçada (alguém desligou a hora automática; ligada de novo)")
             else Log.i(TAG, "relógio travado (hora automática ligada, data e hora fora das Configurações)")
-        } catch (e: Exception) { Log.w(TAG, "travar falhou: $e") }
+        } catch (e: Exception) { Log.w(TAG, "travar falhou: ${e.safeSummary()}") }
     }
 
     private fun destravar(ctx: Context) {
@@ -120,7 +121,7 @@ object TravaRelogio {
                 dpm(ctx).setAutoTimeEnabled(admin(ctx), false)
             prefs(ctx).edit().remove(CHAVE_ANTES).apply()
             Log.i(TAG, "relógio destravado")
-        } catch (e: Exception) { Log.w(TAG, "destravar falhou: $e") }
+        } catch (e: Exception) { Log.w(TAG, "destravar falhou: ${e.safeSummary()}") }
     }
 
     /**

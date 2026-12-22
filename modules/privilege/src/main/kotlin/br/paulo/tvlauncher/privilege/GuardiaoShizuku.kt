@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.privilege
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.ActiveNetwork
 import android.app.AlarmManager
 import android.content.Context
@@ -74,7 +75,7 @@ object GuardiaoShizuku {
         if (!trabalhando.compareAndSet(false, true)) return               // já tem uma tentativa em curso
         fila.execute {
             try { executar(app, motivo, forcar = mesmoSemFalta) } catch (e: Throwable) {
-                anotar(app, "erro inesperado: ${e.javaClass.simpleName}: ${e.message}")
+                anotar(app, "erro inesperado: ${e.safeSummary()}")
             } finally { trabalhando.set(false) }
         }
     }
@@ -176,7 +177,7 @@ object GuardiaoShizuku {
             if (it) ShellHealth.markPaired(app)   // daqui em diante o comando pode conectar (ShellHealth.mayConnect)
         }
     } catch (e: Throwable) {
-        anotar(app, "pair FALHOU: ${e.javaClass.simpleName}: ${e.message}")
+        anotar(app, "pair FALHOU: ${e.safeSummary()}")
         aoFalhar(br.paulo.tvlauncher.ErroClaro.texto(app, e))   // o detalhe técnico fica no log (anotar, acima)
         false
     }
@@ -198,7 +199,7 @@ object GuardiaoShizuku {
         fila.execute {
             // Igual ao garantir: uma exceção aqui mataria a thread da fila e, com ela, o processo do launcher.
             try { executar(app, motivo, forcar = true) } catch (e: Throwable) {
-                anotar(app, "erro inesperado: ${e.javaClass.simpleName}: ${e.message}")
+                anotar(app, "erro inesperado: ${e.safeSummary()}")
             } finally { trabalhando.set(false) }
         }
     }
@@ -214,7 +215,7 @@ object GuardiaoShizuku {
             if (!esperarWifi(app)) { anotar(app, "tentativa ${n + 1}: sem Wi-Fi"); continue }
             Privilegio.religarDepuracaoSemFio(app, respeitarEspera = true)
             val m = try { AdbConnectionManager.obter(app) } catch (e: Throwable) {
-                anotar(app, "gerente ADB falhou: ${e.javaClass.simpleName}: ${e.message}"); return
+                anotar(app, "gerente ADB falhou: ${e.safeSummary()}"); return
             }
             if (!conectar(app, m, n + 1)) continue
             val id = ServidorShizuku.executar(app, m, "id")
@@ -325,12 +326,12 @@ object GuardiaoShizuku {
     private fun conectar(app: Context, m: AdbConnectionManager, n: Int): Boolean {
         if (m.isConnected) return true
         val tls = try { m.autoConnect(app, 15_000) } catch (e: Throwable) {
-            anotar(app, "tentativa $n: autoConnect falhou: ${e.javaClass.simpleName}: ${e.message}"); false
+            anotar(app, "tentativa $n: autoConnect falhou: ${e.safeSummary()}"); false
         }
         anotar(app, "tentativa $n: autoConnect (mDNS/TLS) => $tls")
         if (tls) return true
         val tcp = try { m.connect("127.0.0.1", 5555) } catch (e: Throwable) {
-            anotar(app, "tentativa $n: 127.0.0.1:5555 falhou: ${e.javaClass.simpleName}: ${e.message}"); false
+            anotar(app, "tentativa $n: 127.0.0.1:5555 falhou: ${e.safeSummary()}"); false
         }
         anotar(app, "tentativa $n: 127.0.0.1:5555 (modo TCP) => $tcp")
         return tcp

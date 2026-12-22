@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.weather
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import android.graphics.Bitmap
@@ -71,7 +72,7 @@ object MapaMundo {
     fun linhas(ctx: Context): List<Linha> = linhas ?: try {
         DataInputStream(ctx.assets.open("mapa/mundo.bin").buffered()).use { ler(it) }
     } catch (e: Exception) {
-        Log.w("TvLauncher.Ceu", "mapa: $e"); emptyList()
+        Log.w("TvLauncher.Ceu", "mapa: ${e.safeSummary()}"); emptyList()
     }.also { linhas = it }
 
     /** Lê o formato do montar-mapa.py. Público para o teste ler o arquivo de verdade. */
@@ -176,7 +177,7 @@ object NuvensSatelite {
             val gravou = tmp.outputStream().use { pronta.compress(Bitmap.CompressFormat.PNG, 100, it) }
             // disco cheio: PNG pela metade não entra no cache (caça 02/12/2026)
             if (gravou && tmp.length() > 0L && tmp.renameTo(arq)) chave.writeText(pedido) else tmp.delete()
-        } catch (e: Exception) { Log.w(TAG, "cache nuvens: $e") }
+        } catch (e: Exception) { Log.w(TAG, "cache nuvens: ${e.safeSummary()}") }
         return pronta
     }
 }
@@ -283,7 +284,7 @@ class FundoCeu(ctx: Context, private val emSegundoPlano: (() -> Unit) -> Unit) :
         if (trabalhando || (chave == feitaPara && ClockAge.of(feitaEm) < 15 * 60_000L && imagem != null)) return
         trabalhando = true
         emSegundoPlano {
-            val nova = try { DesenhoCeu.imagem(context, 960, 540, e) } catch (ex: Throwable) { Log.w("TvLauncher.Ceu", "desenho: $ex"); null }
+            val nova = try { DesenhoCeu.imagem(context, 960, 540, e) } catch (ex: Throwable) { Log.w("TvLauncher.Ceu", "desenho: ${ex.safeSummary()}"); null }
             post {
                 trabalhando = false
                 // Sem recycle() da antiga: a lista de desenho da GPU ainda pode apontar para ela; o coletor solta.

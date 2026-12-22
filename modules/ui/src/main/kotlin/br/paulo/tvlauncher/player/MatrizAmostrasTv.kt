@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.Fundo
 import android.content.Context
@@ -47,7 +48,7 @@ object MatrizAmostrasTv {
         if (rodando) return "rodando: $andamento"
         rodando = true; andamento = "lendo a matriz"
         val app = ctx.applicationContext
-        Fundo.rodar("matriz") { try { rodar(app, base) } catch (e: Throwable) { Log.w(TAG, "matriz: $e"); andamento = "erro: ${e.javaClass.simpleName}" } finally { rodando = false } }
+        Fundo.rodar("matriz") { try { rodar(app, base) } catch (e: Throwable) { Log.w(TAG, "matriz: ${e.safeSummary()}"); andamento = "erro: ${e.javaClass.simpleName}" } finally { rodando = false } }
         return "começou"
     }
 

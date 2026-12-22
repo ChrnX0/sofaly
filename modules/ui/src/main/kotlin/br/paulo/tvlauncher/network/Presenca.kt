@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.resources.R
 import android.app.AlarmManager
 import android.app.PendingIntent
@@ -149,11 +150,11 @@ object Presenca {
         val unifi: Boolean? = if (macs.isEmpty()) null else try {
             val presentes = UnifiCliente.ler(app, forcar = true).aparelhos.mapNotNull { it.mac?.lowercase() }.toSet()
             macs.any { it in presentes }
-        } catch (e: Exception) { Log.w(TAG, "roteador: ${e.message}"); null }
+        } catch (e: Exception) { Log.w(TAG, "roteador: ${e.safeSummary()}"); null }
         val ents = entidades(app)
         val ha: Boolean? = if (ents.isEmpty() || !CasaHA.configurado(app)) null else try {
             ents.mapNotNull { CasaHA.estadoDe(app, it) }.takeIf { it.isNotEmpty() }?.any { it == "home" }
-        } catch (e: Exception) { Log.w(TAG, "home assistant: ${e.message}"); null }
+        } catch (e: Exception) { Log.w(TAG, "home assistant: ${e.safeSummary()}"); null }
         val listaIps = ips(app)
         val rede: Boolean? = if (listaIps.isEmpty()) null
             else TvShell.run(app, comandoIps(listaIps), 15_000)?.let { algumVizinho(it) }

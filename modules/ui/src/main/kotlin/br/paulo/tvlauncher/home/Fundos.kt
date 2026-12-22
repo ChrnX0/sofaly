@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.dpf
 import br.paulo.tvlauncher.Fundo
 import android.content.Context
@@ -391,7 +392,7 @@ class FundoGaleria(ctx: Context, private val emSegundoPlano: (() -> Unit) -> Uni
         if (!ok || !tmp.renameTo(destino)) tmp.delete()
         bmp
     } catch (e: Exception) {
-        Log.w("TvLauncher.Galeria", "nao consegui baixar a obra ${o.id}: $e")
+        Log.w("TvLauncher.Galeria", "nao consegui baixar a obra ${o.id}: ${e.safeSummary()}")
         null
     }
 

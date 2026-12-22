@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.logFailure
 import br.paulo.tvlauncher.TvNotice
 import android.content.Context
@@ -29,7 +30,7 @@ object SofyTv {
     @Synchronized fun present(ctx: Context) {
         val app = ctx.applicationContext
         val now = now(app)
-        runCatching { phone(app, now) }.onFailure { Log.w(TAG, "celular: $it") }   // antes da TV marcar o recado como visto
+        runCatching { phone(app, now) }.onFailure { Log.w(TAG, "celular: ${it.safeSummary()}") }   // antes da TV marcar o recado como visto
         val notes = runCatching { ObserverStore.notes(app) }.logFailure("TvLauncher.Sofy", "recados").getOrDefault(emptyList()).filter { it.canAppear(now.at) }
         for (n in notes.reversed()) {   // do mais velho para o mais novo
             val d = SofyPolicy.decide(n, now)

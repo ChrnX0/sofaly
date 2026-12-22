@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.family
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.StoredFile
 import android.app.AlarmManager
 import android.app.PendingIntent
@@ -51,7 +52,7 @@ object AgendaPerfisTv {
             if (android.os.Build.VERSION.SDK_INT >= 31 && !am.canScheduleExactAlarms())
                 am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, quando, pendente(ctx))
             else am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, quando, pendente(ctx))
-        } catch (e: Exception) { Log.w(TAG, "alarme: $e") }
+        } catch (e: Exception) { Log.w(TAG, "alarme: ${e.safeSummary()}") }
     }
 
     /** Tira da agenda as trocas para o perfil [id] (apagar um perfil local, PR 6) e refaz o alarme. */

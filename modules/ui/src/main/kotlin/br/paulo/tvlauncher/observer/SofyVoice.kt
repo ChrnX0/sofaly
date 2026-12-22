@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.safeSummary
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
@@ -60,7 +61,7 @@ object SofyVoice {
                 packageName = ctx.packageName; className = javaClass.name; this.text.add(text)
             }
             am.sendAccessibilityEvent(e)
-        }.onFailure { Log.w(TAG, "anúncio falhou: $it") }
+        }.onFailure { Log.w(TAG, "anúncio falhou: ${it.safeSummary()}") }
     }
 
     private fun speak(app: Context, text: String, face: SofyDrawable?) {

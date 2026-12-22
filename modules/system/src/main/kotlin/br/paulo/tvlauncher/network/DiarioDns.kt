@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.StoredFile
 import br.paulo.tvlauncher.AppIdentity
 import android.app.admin.DevicePolicyManager
@@ -56,7 +57,7 @@ object DiarioDns {
             Extras.definirTexto(ctx, CHAVE_ERRO,
                 if (pausadoPorUsuarios(querer, outros)) ctx.getString(R.string.extras_diario_pausado) + " ($outros)" else "")
         } catch (e: Exception) {
-            Log.w(TAG, "registro de rede recusado: $e")
+            Log.w(TAG, "registro de rede recusado: ${e.safeSummary()}")
             Extras.definirTexto(ctx, CHAVE_ERRO, e.javaClass.simpleName + ": " + (e.message ?: ""))
         }
         if (!querer) apagarTudo(ctx)
@@ -91,7 +92,7 @@ object DiarioDns {
     fun receberLote(ctx: Context, token: Long) {
         if (!Extras.ligado(ctx, Extras.Chave.DIARIO_DNS)) return
         val eventos = try { dpm(ctx).retrieveNetworkLogs(admin(ctx), token) } catch (e: Exception) {
-            Log.w(TAG, "retrieveNetworkLogs falhou: $e"); null
+            Log.w(TAG, "retrieveNetworkLogs falhou: ${e.safeSummary()}"); null
         } ?: return
         registrar(ctx, eventos.filterIsInstance<DnsEvent>()   // conexões TCP também chegam; aqui só interessam os nomes
             .mapNotNull { ev -> ev.hostname?.let { Consulta(ev.packageName ?: "?", it, ev.timestamp) } })

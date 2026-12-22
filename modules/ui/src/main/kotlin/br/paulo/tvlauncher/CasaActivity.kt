@@ -183,7 +183,7 @@ class CasaActivity : Activity() {
         val lista = r.getOrElse {
             // Frase simples na tela (quem lê pode ser idoso); o detalhe técnico fica no log (teste na TV, 15/11/2026:
             // aparecia "não respondeu: não consegui falar com o Home Assistant: ConnectException").
-            android.util.Log.w("TvLauncher.Casa", "Home Assistant: ${it.message ?: it.javaClass.simpleName}")
+            android.util.Log.w("TvLauncher.Casa", "Home Assistant: ${it.safeSummary()}")
             // Nada carregado ainda: o estado vazio explica (título + o que fazer) e o Google Home fica à mão. Com aparelhos
             // já na tela, eles ficam e só o resumo avisa. A tela tenta de novo sozinha a cada VIVO_MS (Sala, 18/11/2026: a
             // frase antiga mandava "tentar de novo", mas não havia botão; a tentativa já era automática).

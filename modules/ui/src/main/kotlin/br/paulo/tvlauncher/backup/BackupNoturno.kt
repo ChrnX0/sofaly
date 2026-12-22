@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.backup
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.ErroClaro
 import br.paulo.tvlauncher.ErroMotivo
 import br.paulo.tvlauncher.resources.R
@@ -220,7 +221,7 @@ object BackupNoturno {
                 executar(app)
                 agendar(app)
             } catch (e: Throwable) {
-                Log.w(TAG, "backup noturno falhou", e)
+                Log.w(TAG, "backup noturno falhou: ${e.safeSummary()}")
                 runCatching { agendar(app) }
             } finally { fim() }
         }

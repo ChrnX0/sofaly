@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.ShortText
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -72,7 +73,7 @@ object MtpNaRede {
         // computador que parou de ler travava ligar/desligar, chamados da tela das Configurações.
         val (s, saiu, entrou) = synchronized(this) {
             val antes = armazens
-            val novo = try { lerArmazens(app) } catch (e: Exception) { Log.w(TAG, "lendo os armazenamentos: $e"); return }
+            val novo = try { lerArmazens(app) } catch (e: Exception) { Log.w(TAG, "lendo os armazenamentos: ${e.safeSummary()}"); return }
             armazens = novo
             Triple(servico ?: return, antes.filter { a -> novo.none { it.id == a.id } }, novo.filter { a -> antes.none { it.id == a.id } })
         }
@@ -95,7 +96,7 @@ object MtpNaRede {
     }
 
     private fun naFila(tarefa: () -> Unit) {
-        fila.execute { try { tarefa() } catch (e: Exception) { Log.w(TAG, "chave: $e") } }
+        fila.execute { try { tarefa() } catch (e: Exception) { Log.w(TAG, "chave: ${e.safeSummary()}") } }
     }
 
     /** Esquece todos e derruba quem está ligado: cada computador pergunta de novo na próxima vez. */
@@ -130,7 +131,7 @@ object MtpNaRede {
         val ss = try { ServerSocket(PtpIp.PORTA, 16) } catch (e: Exception) {
             // Revisor 26/11: antes desistia calado e o SSDP anunciava um MTP sem servidor ("Este Computador" mostrava a
             // TV, mas nunca abria). Agora não anuncia e tenta a porta de novo em 1 min, enquanto a chave estiver ligada.
-            Log.w(TAG, "porta ${PtpIp.PORTA} ocupada: $e (tento de novo em 1 min)")
+            Log.w(TAG, "porta ${PtpIp.PORTA} ocupada: ${e.safeSummary()} (tento de novo em 1 min)")
             val app = ctx.applicationContext
             android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
                 if (querLigado) Thread({ synchronized(this) { if (querLigado) ligarJa(app) } }, "Mtp-porta").start()
@@ -153,7 +154,7 @@ object MtpNaRede {
         AnuncioUpnp.mostrarMtp(true, app)   // só com o servidor no ar: é o que leva o Windows até ele
         Thread({
             // Sem a permissão de "todos os arquivos" o Android esconde as pastas: pede ao nosso shell antes de servir.
-            try { PainelArquivos.garantirAcesso(app) } catch (e: Exception) { Log.w(TAG, "acesso aos arquivos: $e") }
+            try { PainelArquivos.garantirAcesso(app) } catch (e: Exception) { Log.w(TAG, "acesso aos arquivos: ${e.safeSummary()}") }
             s.rodar()
         }, "Mtp-servidor").apply { isDaemon = true }.start()
         // Pendrive espetado ou tirado com a TV ligada: o Android avisa, e nós avisamos o computador.
@@ -168,7 +169,7 @@ object MtpNaRede {
             addAction(Intent.ACTION_MEDIA_REMOVED); addAction(Intent.ACTION_MEDIA_BAD_REMOVAL)
             addDataScheme("file")   // estes avisos trazem o caminho do volume como "file://..."; sem isto o filtro não casa
         }
-        try { app.registerReceiver(r, filtro); receptor = r; ondeRegistrei = app } catch (e: Exception) { Log.w(TAG, "avisos de pendrive: $e") }
+        try { app.registerReceiver(r, filtro); receptor = r; ondeRegistrei = app } catch (e: Exception) { Log.w(TAG, "avisos de pendrive: ${e.safeSummary()}") }
         nomeAnunciado = PainelVizinhos.nomeDaTv(app)
         if (vigiaNome == null) {
             // ContentObserver: o Android chama onChange quando o valor "device_name" das configurações muda
@@ -187,7 +188,7 @@ object MtpNaRede {
                 }
             }
             try { app.contentResolver.registerContentObserver(Settings.Global.getUriFor("device_name"), false, v); vigiaNome = v }
-            catch (e: Exception) { Log.w(TAG, "vigia do nome: $e") }
+            catch (e: Exception) { Log.w(TAG, "vigia do nome: ${e.safeSummary()}") }
         }
         Log.i(TAG, "MTP pela rede ligado na porta ${PtpIp.PORTA}")
     }

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.safeSummary
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -41,7 +42,7 @@ object GpuTrim {
         } catch (e: Throwable) {
             falhou = true
             ultimo = "falhou: ${e.javaClass.simpleName}"
-            Log.w(TAG, "GPU: trimMemory indisponível, desisto", e)
+            Log.w(TAG, "GPU: trimMemory indisponível, desisto: ${e.safeSummary()}")
         }
     }
 

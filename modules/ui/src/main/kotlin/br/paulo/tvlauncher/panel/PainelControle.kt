@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.ErroMotivo
 
 import br.paulo.tvlauncher.ClockAge
@@ -250,7 +251,7 @@ object PainelControle {
                 val min = s.totalTimeInForeground / 60_000
                 if (min > 0) o.put(p, min)
             }
-        } catch (e: Exception) { Log.w(TAG, "uso: $e") }
+        } catch (e: Exception) { Log.w(TAG, "uso: ${e.safeSummary()}") }
         return o
     }
 

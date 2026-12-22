@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import android.util.Log
@@ -67,7 +68,7 @@ object SofyShareTv {
         }
         val volta = EntreTvs.chamar(app, p.from, "/sofy/${p.nonce}/conferir")
         if (volta.codigo != 200 || volta.json?.optBoolean("ok") != true) return 403 to JSONObject().put("erro", "conferir")
-        Fundo.rodar("sofy-licoes") { runCatching { apply(app, p, now) }.onFailure { Log.w(TAG, "lições: $it") } }
+        Fundo.rodar("sofy-licoes") { runCatching { apply(app, p, now) }.onFailure { Log.w(TAG, "lições: ${it.safeSummary()}") } }
         return 200 to JSONObject().put("ok", true)
     }
 

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.TvShell
 import br.paulo.tvlauncher.TvOwner
@@ -62,14 +63,14 @@ fun ObserverTv.selfCheck(ctx: Context) {
     val app = ctx.applicationContext
     // Fora da trava do ObserverTv (revisor, 25/11/2026): estas vão à rede (até dezenas de segundos sem internet) e
     // leem as fichas dos apps; com a trava presa, o juiz e o logShadow do funil de teclas ficavam esperando.
-    runCatching { SofyHouseTv.daily(app, now) }.onFailure { Log.w(TAG, "casa: $it") }   // ideias 27, 29 e 31
-    runCatching { SofyGuardTv.daily(app, now) }.onFailure { Log.w(TAG, "guarda: $it") }   // ideias 46 e 48
-    runCatching { SofyShareTv.daily(app, now) }.onFailure { Log.w(TAG, "lições entre TVs: $it") }   // ideia 40
-    runCatching { SofyCommunityTv.daily(app, now) }.onFailure { Log.w(TAG, "fichas comunitárias: $it") }   // ideia 41
-    runCatching { SentryTv.daily(app, now, DesempenhoTv.lentoParaSentry(app)) }.onFailure { Log.w(TAG, "defeitos ao Sentry: $it") }   // opt-in à parte (Sentry)
-    runCatching { SofyFleetTv.daily(app, now) }.onFailure { Log.w(TAG, "rede de Sofys: $it") }   // B+, 27/11/2026
-    runCatching { SofyRecipesTv.daily(app, now) }.onFailure { Log.w(TAG, "receitas: $it") }   // rede de Sofys, passo 4 (sombra)
-    runCatching { SofyNormsTv.daily(app, now) }.onFailure { Log.w(TAG, "padrões da casa: $it") }   // plano D, passo 2
+    runCatching { SofyHouseTv.daily(app, now) }.onFailure { Log.w(TAG, "casa: ${it.safeSummary()}") }   // ideias 27, 29 e 31
+    runCatching { SofyGuardTv.daily(app, now) }.onFailure { Log.w(TAG, "guarda: ${it.safeSummary()}") }   // ideias 46 e 48
+    runCatching { SofyShareTv.daily(app, now) }.onFailure { Log.w(TAG, "lições entre TVs: ${it.safeSummary()}") }   // ideia 40
+    runCatching { SofyCommunityTv.daily(app, now) }.onFailure { Log.w(TAG, "fichas comunitárias: ${it.safeSummary()}") }   // ideia 41
+    runCatching { SentryTv.daily(app, now, DesempenhoTv.lentoParaSentry(app)) }.onFailure { Log.w(TAG, "defeitos ao Sentry: ${it.safeSummary()}") }   // opt-in à parte (Sentry)
+    runCatching { SofyFleetTv.daily(app, now) }.onFailure { Log.w(TAG, "rede de Sofys: ${it.safeSummary()}") }   // B+, 27/11/2026
+    runCatching { SofyRecipesTv.daily(app, now) }.onFailure { Log.w(TAG, "receitas: ${it.safeSummary()}") }   // rede de Sofys, passo 4 (sombra)
+    runCatching { SofyNormsTv.daily(app, now) }.onFailure { Log.w(TAG, "padrões da casa: ${it.safeSummary()}") }   // plano D, passo 2
     SofyLessonsTv.scanExits(app)   // lições da caça: travou sem foco, processo que não subiu, auxiliar morto por memória
     SofyLessonsTv.scanBus(app)     // lições da caça: contador do PIN que volta para trás (#936)
     SofyLessonsTv.scanStores(app)   // lições da caça: lista guardada que pulou itens ao ler (#974/#975)
@@ -93,7 +94,7 @@ private fun ObserverTv.selfCheckLocked(ctx: Context, now: Long): Boolean = synch
     }
     for (d in before - nowSet) ObserverStore.logShadow(app, "self_ok", "$d: voltou a funcionar")
     p.edit().putString("self_defects", nowSet.joinToString(",")).apply()
-    runCatching { versionGuard(app, p, now) }.onFailure { Log.w(TAG, "guarda da versão: $it") }
+    runCatching { versionGuard(app, p, now) }.onFailure { Log.w(TAG, "guarda da versão: ${it.safeSummary()}") }
     return true
 }
 

@@ -40,7 +40,7 @@ class CastServico : Service() {
         try {
             startForeground(NOTIF_ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK)
         } catch (e: Exception) {
-            Log.w(TAG, "primeiro plano: $e")
+            Log.w(TAG, "primeiro plano: ${e.safeSummary()}")
             stopSelf()   // sem primeiro plano o Android derruba o processo por não chamar startForeground a tempo
         }
         return START_NOT_STICKY
@@ -58,7 +58,7 @@ class CastServico : Service() {
         fun segurar(ctx: Context, destino: String) {
             if (!noPlayer()) return
             runCatching { ctx.startForegroundService(Intent(ctx, CastServico::class.java).putExtra(EXTRA_DESTINO, destino)) }
-                .onFailure { Log.w(TAG, "segurar: $it") }
+                .onFailure { Log.w(TAG, "segurar: ${it.safeSummary()}") }
         }
 
         fun soltar(ctx: Context) {

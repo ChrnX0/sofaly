@@ -150,7 +150,7 @@ internal fun OuvirServico.primeiroPlano(titulo: String, texto: String) {
             emPrimeiroPlano = true
         } else nm?.notify(OuvirServico.NOTIF_ID, n)
     } catch (e: Exception) {
-        Log.w(OuvirServico.TAG, "primeiro plano: $e")
+        Log.w(OuvirServico.TAG, "primeiro plano: ${e.safeSummary()}")
         // Sem primeiro plano o Android derruba o processo depois (ForegroundServiceDidNotStartInTime): sai antes.
         if (!emPrimeiroPlano) { soltarPlayer(); radio = null; episodio = null; ruido = null; stopSelf() }
     }

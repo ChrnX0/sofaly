@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.input
 
+import br.paulo.tvlauncher.safeSummary
 import android.app.Activity
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -338,7 +339,7 @@ object VozFoco {
                 if (Build.VERSION.SDK_INT >= 33) app.registerReceiver(r, f, Context.RECEIVER_NOT_EXPORTED) else app.registerReceiver(r, f)
             }
             ouvinteVolta = r
-        }.onFailure { Log.w(TAG, "não deu para ouvir a volta do motor de voz", it) }
+        }.onFailure { Log.w(TAG, "não deu para ouvir a volta do motor de voz: ${it.safeSummary()}") }
     }
 
     /**

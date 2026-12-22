@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.listen
 
+import br.paulo.tvlauncher.safeSummary
 import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioTrack
@@ -47,7 +48,7 @@ class SleepNoisePlayer(val cor: SleepNoise.Cor, fimEm: Long, private val aoAcaba
                     AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_FLOAT)))
                 .setTransferMode(AudioTrack.MODE_STREAM)
                 .build()
-        }.getOrElse { Log.w(TAG, "sem AudioTrack: $it"); return false }
+        }.getOrElse { Log.w(TAG, "sem AudioTrack: ${it.safeSummary()}"); return false }
         faixa = f
         linha = Thread({ laco(f) }, "RuidoDormir").apply { isDaemon = true; start() }
         return true
@@ -85,7 +86,7 @@ class SleepNoisePlayer(val cor: SleepNoise.Cor, fimEm: Long, private val aoAcaba
         } catch (e: InterruptedException) {
             // soltar() durante a pausa: só sai.
         } catch (e: Exception) {
-            Log.w(TAG, "ruído parou: $e")
+            Log.w(TAG, "ruído parou: ${e.safeSummary()}")
             if (vivo) { vivo = false; aoAcabar() }
         } finally {
             runCatching { f.pause(); f.flush() }

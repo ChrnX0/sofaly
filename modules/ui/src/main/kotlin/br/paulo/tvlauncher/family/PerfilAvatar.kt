@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.family
 
+import br.paulo.tvlauncher.safeSummary
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -80,7 +81,7 @@ object PerfilAvatar {
             )
             Images.scaled("family/PerfilAvatar", quadrado, lado, lado, true)
         } catch (e: Exception) {
-            Log.w(TAG, "foto invalida: $e")
+            Log.w(TAG, "foto invalida: ${e.safeSummary()}")
             null
         }
     }

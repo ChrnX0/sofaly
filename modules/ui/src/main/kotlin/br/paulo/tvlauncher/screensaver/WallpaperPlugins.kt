@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.screensaver
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.takeSafe
 import android.content.ComponentName
@@ -154,7 +155,7 @@ object WallpaperPlugins {
             val f = chamador.submit<List<WallpaperPluginContract.Item>?> { chamar(b, evento) }
             return runCatching { f.get(prazoMs, TimeUnit.MILLISECONDS) }.getOrElse { f.cancel(true); null }
         } catch (e: Exception) {
-            Log.w(TAG, "${p.pacote}: $e"); return null
+            Log.w(TAG, "${p.pacote}: ${e.safeSummary()}"); return null
         } finally {
             runCatching { app.unbindService(conexao) }
         }
@@ -175,7 +176,7 @@ object WallpaperPlugins {
                 override fun string() = resposta.readString()
             }) { true }
         } catch (e: Exception) {
-            Log.w(TAG, "getWallpapers: $e"); null
+            Log.w(TAG, "getWallpapers: ${e.safeSummary()}"); null
         } finally { dados.recycle(); resposta.recycle() }
     }
 

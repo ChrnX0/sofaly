@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.backup
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.TvScreens
 import android.content.Context
 import android.content.Intent
@@ -152,7 +153,7 @@ object MudarDeTv {
             headers = mapOf("Origin" to base, "X-Painel" to "1", "X-Mudar" to (segredo ?: "")))
         codigo to texto?.let { runCatching { JSONObject(it) }.getOrNull() }
     } catch (e: Exception) {
-        Log.w(TAG, "$caminho: $e"); 0 to null
+        Log.w(TAG, "$caminho: ${e.safeSummary()}"); 0 to null
     }
 
     // ---------------------------------------------------------------- a fila de apps (TV nova)

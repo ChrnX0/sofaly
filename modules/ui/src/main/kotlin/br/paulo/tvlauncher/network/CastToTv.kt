@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.safeSummary
 import android.content.Context
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.cast.CastConnection
@@ -54,7 +55,7 @@ object CastToTv {
                 if (teste && l.none { it.host in meusIps() }) l += propriaPorPorta().take(1)
                 l
             } catch (e: Exception) {
-                android.util.Log.w("TvLauncher.Cast", "procurar: $e")
+                android.util.Log.w("TvLauncher.Cast", "procurar: ${e.safeSummary()}")
                 mutableListOf()
             }
             pronto(lista)
@@ -107,7 +108,7 @@ object CastToTv {
         sender.start()
         } catch (e: Exception) {
             // Criar ou iniciar o envio falhou: sem isto o serviço de primeiro plano ficava preso e a tela sem resposta nenhuma.
-            android.util.Log.w("TvLauncher.Cast", "enviar: $e")
+            android.util.Log.w("TvLauncher.Cast", "enviar: ${e.safeSummary()}")
             ativa = null; CastFiles.fechar(); soltarServico()
             aoMudar(CastSession.State.Failed(e.message ?: e.javaClass.simpleName), false)
         }

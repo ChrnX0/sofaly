@@ -1,5 +1,6 @@
 package br.paulo.onetv.celular
 
+import br.paulo.tvlauncher.safeSummary
 import android.content.Context
 import android.webkit.CookieManager
 import br.paulo.tvlauncher.optText
@@ -420,7 +421,7 @@ object ApiTv {
 
     internal fun protegido(bloco: () -> Unit, aviso: (Context, Throwable) -> Unit = ::avisarErro) {
         try { bloco() } catch (e: Throwable) {
-            android.util.Log.w("ApiTv", "falha no trabalho de fundo: $e")
+            android.util.Log.w("ApiTv", "falha no trabalho de fundo: ${e.safeSummary()}")
             app?.let { c -> runCatching { aviso(c, e) } }
         }
     }

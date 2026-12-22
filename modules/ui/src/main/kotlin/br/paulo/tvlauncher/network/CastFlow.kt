@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.safeSummary
 import android.app.Activity
 import android.content.Context
 import br.paulo.tvlauncher.Estilo
@@ -82,7 +83,7 @@ object CastFlow {
                 }
             }
         } } catch (e: Exception) {
-            android.util.Log.w("TvLauncher.Cast", "enviar: $e")
+            android.util.Log.w("TvLauncher.Cast", "enviar: ${e.safeSummary()}")
             voltarAqui(); aviso(act.getString(R.string.cast_falhou, d.name))
         }
     }

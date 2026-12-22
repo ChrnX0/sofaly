@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.safeSummary
 import android.app.ActivityManager
 import android.content.Context
 import android.os.Build
@@ -25,7 +26,7 @@ object SofyLessonsTv {
             write(ctx, SofyLessons.note(read(ctx), l, at, detail))
             SofyBusTv.emit(ctx, SofyBus.Source.SOFY, "lesson_${l.name.lowercase()}", ok = false, detail = detail.take(SofyLessons.MAX_DETAIL))
             ObserverStore.logShadow(ctx.applicationContext, "lesson", "${l.name.lowercase()} ${detail.take(SofyLessons.MAX_DETAIL)}".trim())
-        }.onFailure { Log.w(TAG, "anotar: $it") }
+        }.onFailure { Log.w(TAG, "anotar: ${it.safeSummary()}") }
     }
 
     /** O instalador recusou a atualização (Atualizador.Resultado). */
@@ -50,7 +51,7 @@ object SofyLessonsTv {
                 write(ctx, b)
                 ObserverStore.logShadow(ctx.applicationContext, "lesson_cure", "install_system_memory reboot=${v.name.lowercase()}")
             }
-        }.onFailure { Log.w(TAG, "versão: $it") }
+        }.onFailure { Log.w(TAG, "versão: ${it.safeSummary()}") }
         scanExits(ctx)
         scanBus(ctx)
     }
@@ -74,7 +75,7 @@ object SofyLessonsTv {
             }
             val ate = novas.maxOfOrNull { it.timestamp } ?: b0.exitsSeenUntil
             if (b != b0 || ate != b0.exitsSeenUntil) write(app, b.copy(exitsSeenUntil = maxOf(ate, b0.exitsSeenUntil)))
-        }.onFailure { Log.w(TAG, "saídas: $it") }
+        }.onFailure { Log.w(TAG, "saídas: ${it.safeSummary()}") }
     }
 
     /** Lê o rastro do PIN no barramento desde a última leitura e anota o contador que voltou para trás. */
@@ -100,7 +101,7 @@ object SofyLessonsTv {
                 ObserverStore.logShadow(app, "lesson", l.name.lowercase())
             }
             write(app, b.copy(busSeenUntil = ate))
-        }.onFailure { Log.w(TAG, "barramento: $it") }
+        }.onFailure { Log.w(TAG, "barramento: ${it.safeSummary()}") }
     }
 
     /** As rotas do painel que já pediram o PIN, só na memória (volta vazio a cada início: aprende de novo). */
@@ -130,7 +131,7 @@ object SofyLessonsTv {
             write(app, b2)
             if (detalhe != null) note(app, SofyLessons.Lesson.HOME_DRAW_COST_UP, detalhe)
             if (lentos != null) note(app, SofyLessons.Lesson.HOME_JANK_UP, lentos)
-        }.onFailure { Log.w(TAG, "quadros: $it") }
+        }.onFailure { Log.w(TAG, "quadros: ${it.safeSummary()}") }
     }
 
     /** Uma rodada de trocas de mundo da barra (porcentagem de quadros lentos durante as trocas). */
@@ -140,7 +141,7 @@ object SofyLessonsTv {
             val (b, detalhe) = SofyLessons.switchRound(read(app), slowPct)
             write(app, b)
             if (detalhe != null) note(app, SofyLessons.Lesson.WORLD_SWITCH_JANK_UP, detalhe)
-        }.onFailure { Log.w(TAG, "trocas: $it") }
+        }.onFailure { Log.w(TAG, "trocas: ${it.safeSummary()}") }
     }
 
     private var vpnRefused = ""
@@ -198,7 +199,7 @@ object SofyLessonsTv {
             if (!anotou) return
             SofyBusTv.emit(ctx, SofyBus.Source.SOFY, "lesson_${l.name.lowercase()}", ok = false, detail = detail.take(SofyLessons.MAX_DETAIL))
             ObserverStore.logShadow(ctx.applicationContext, "lesson", "${l.name.lowercase()} ${detail.take(SofyLessons.MAX_DETAIL)}".trim())
-        }.onFailure { Log.w(TAG, "anotar estado: $it") }
+        }.onFailure { Log.w(TAG, "anotar estado: ${it.safeSummary()}") }
     }
 
     /**
@@ -211,7 +212,7 @@ object SofyLessonsTv {
             val antes = p.getString(KEY_DISK, null)
             val novo = SofyLessons.diskSamplesToString(SofyLessons.diskSample(SofyLessons.diskSamplesOf(antes), at, mb))
             if (novo != antes) p.edit().putString(KEY_DISK, novo).apply()
-        }.onFailure { Log.w(TAG, "disco: $it") }
+        }.onFailure { Log.w(TAG, "disco: ${it.safeSummary()}") }
     }
 
     private const val KEY_DISK = "disk_samples"

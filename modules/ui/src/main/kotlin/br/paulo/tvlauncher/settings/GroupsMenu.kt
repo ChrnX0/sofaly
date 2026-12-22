@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.settings
 
+import br.paulo.tvlauncher.safeSummary
 import android.os.SystemClock
 import android.os.Trace
 import android.text.TextUtils
@@ -191,7 +192,7 @@ private fun ConfigLauncherActivity.montarAbaDoGrupo(m: MontagemGrupo, t: Int) {
     val inicio = coluna.childCount
     val secoesAntes = m.secoes.size
     Trace.beginSection("cfg:grupo:aba$t")
-    try { abas[t].montar(coluna) } catch (e: Exception) { Log.w(TAG_GRUPOS, "aba $t no grupo $g: ${e.message}") }
+    try { abas[t].montar(coluna) } catch (e: Exception) { Log.w(TAG_GRUPOS, "aba $t no grupo $g: ${e.safeSummary()}") }
     finally { Trace.endSection() }
     for (k in secoesAntes until m.secoes.size) m.abaDe[m.secoes[k].second] = t
     val filhos = (inicio until coluna.childCount).map { coluna.getChildAt(it) }
@@ -244,7 +245,7 @@ internal fun ConfigLauncherActivity.grupoDaSecao(aba: Int, titulo: String): Grup
     val antes = indexando
     val tamanho = indiceMontando.size
     indexando = aba
-    try { abas[aba].montar(fora) } catch (e: Exception) { Log.w(TAG_GRUPOS, "seção $titulo da aba $aba: ${e.message}") }
+    try { abas[aba].montar(fora) } catch (e: Exception) { Log.w(TAG_GRUPOS, "seção $titulo da aba $aba: ${e.safeSummary()}") }
     finally {
         indexando = antes
         while (indiceMontando.size > tamanho) indiceMontando.removeAt(indiceMontando.size - 1)   // o índice da busca não muda

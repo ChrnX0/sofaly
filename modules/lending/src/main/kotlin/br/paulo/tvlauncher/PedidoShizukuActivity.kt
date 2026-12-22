@@ -96,7 +96,7 @@ class PedidoShizukuActivity : Activity() {
             Shizuku.dispatchPermissionConfirmationResult(uid, pid, requestCode, dados)
             ServidorShizuku.anotar(this, "[emprestimo] pedido uid=$uid: ${if (permitido) "PERMITIDO" else "negado"}")
         } catch (e: Throwable) {
-            Log.w(ServidorShizuku.TAG, "dispatchPermissionConfirmationResult falhou: $e")
+            Log.w(ServidorShizuku.TAG, "dispatchPermissionConfirmationResult falhou: ${e.safeSummary()}")
         }
         finish()
     }

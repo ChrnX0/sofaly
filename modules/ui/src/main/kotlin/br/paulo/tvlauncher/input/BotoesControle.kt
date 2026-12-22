@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.input
 
+import br.paulo.tvlauncher.safeSummary
 import android.content.Context
 import android.content.Intent
 import android.os.Handler
@@ -84,7 +85,7 @@ object BotoesControle {
                         ctx.startActivity(Intent(ctx, EscolherAppActivity::class.java)
                             .putExtra(EscolherAppActivity.EXTRA_TECLA, b.tecla)
                             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-                    } catch (e: Exception) { Log.w(TAG, "não abriu a lista de apps: $e") }
+                    } catch (e: Exception) { Log.w(TAG, "não abriu a lista de apps: ${e.safeSummary()}") }
                 }.also { principal.postDelayed(it, SEGURAR_MS) }
             }
             KeyEvent.ACTION_UP -> {
@@ -155,7 +156,7 @@ object BotoesControle {
                     Fundo.rodar { Log.i(TAG, Cenas.rodar(ctx.applicationContext, nome, "tecla")) }
                 }
             }
-        } catch (e: Exception) { Log.w(TAG, "gesto falhou: $e") }   // processo da HOME: nada aqui pode derrubá-lo
+        } catch (e: Exception) { Log.w(TAG, "gesto falhou: ${e.safeSummary()}") }   // processo da HOME: nada aqui pode derrubá-lo
     }
 
     private var homeLongo: Runnable? = null
@@ -196,7 +197,7 @@ object BotoesControle {
         try {
             ctx.startActivity(Intent(ctx, CasaActivity::class.java)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP))
-        } catch (e: Exception) { Log.w(TAG, "não abriu a Casa: $e") }   // processo da HOME: nada aqui pode derrubá-lo
+        } catch (e: Exception) { Log.w(TAG, "não abriu a Casa: ${e.safeSummary()}") }   // processo da HOME: nada aqui pode derrubá-lo
     }
 
     /** VOLTAR segurado: a mesma conta do "segurar" da ajuda (toque curto passa intacto para o app; ver [CuidarDeLonge.Segurar]). */
@@ -253,6 +254,6 @@ object BotoesControle {
             return
         }
         try { ctx.startActivity(abrir.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); br.paulo.tvlauncher.observer.SofyRepairTv.expectApp(ctx, pacote) }
-        catch (e: Exception) { Log.w(TAG, "não abriu $pacote: $e") }
+        catch (e: Exception) { Log.w(TAG, "não abriu $pacote: ${e.safeSummary()}") }
     }
 }

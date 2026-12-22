@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.privilege
 
+import br.paulo.tvlauncher.safeSummary
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ApplicationInfo
@@ -111,7 +112,7 @@ object DebloatCatalog {
 
     fun catalogo(ctx: Context): Catalog = cache ?: runCatching {
         ctx.assets.open(ARQUIVO).bufferedReader().use { parse(it.readText()) }
-    }.getOrElse { Log.w(TAG, "catálogo ilegível: $it"); Catalog(0, emptyMap()) }.also { cache = it }
+    }.getOrElse { Log.w(TAG, "catálogo ilegível: ${it.safeSummary()}"); Catalog(0, emptyMap()) }.also { cache = it }
 
     /** Proteção que só a TV sabe: quem é HOME, o teclado, a acessibilidade ligada, o WebView, os persistentes. */
     fun protegidosAgora(ctx: Context): Set<String> {

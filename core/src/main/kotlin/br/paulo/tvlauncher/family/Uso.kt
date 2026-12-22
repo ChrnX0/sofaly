@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.family
 
+import br.paulo.tvlauncher.safeSummary
 import android.app.usage.UsageEvents
 import android.app.usage.UsageStatsManager
 import android.content.Context
@@ -63,7 +64,7 @@ object Uso {
             }
             mapa
         } catch (e: Exception) {
-            Log.w(TAG, "falhou: $e")
+            Log.w(TAG, "falhou: ${e.safeSummary()}")
             emptyMap()
         }
     }

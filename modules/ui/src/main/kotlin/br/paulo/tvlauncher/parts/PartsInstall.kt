@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.parts
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.ClockAge
 
 import br.paulo.tvlauncher.GitHubFiles
@@ -81,7 +82,7 @@ object PartsInstall {
         prefs(app).edit().putLong("tentou_$part", agora).apply()
         Fundo.rodar("parte-$part") {
             try { note(app, part, installFromRelease(app, part)) }
-            catch (e: Exception) { note(app, part, "erro: ${e.javaClass.simpleName} ${e.message}") }
+            catch (e: Exception) { note(app, part, "erro: ${e.safeSummary()}") }
             finally { ocupado.set(false) }
         }
     }

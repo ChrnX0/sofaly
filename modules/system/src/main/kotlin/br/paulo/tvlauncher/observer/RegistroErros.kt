@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.safeSummary
 import android.content.Context
 import android.os.Build
 import android.util.Log
@@ -72,7 +73,7 @@ object RegistroErros {
         dir.mkdirs()
         File(dir, nomeArquivo(agora)).writeText(texto)
         podar(dir, MAXIMO)
-        Log.e(TAG, "erro gravado em ${dir.path}", e)
+        Log.e(TAG, "erro gravado em ${dir.path}: ${e.safeSummary()}")
     }
 
     /**

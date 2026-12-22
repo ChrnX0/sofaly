@@ -17,7 +17,7 @@ class LembreteReceiver : BroadcastReceiver() {
                     LembretesTv.ACAO_VARRER -> LembretesTv.varrer(app)
                 }
             } catch (e: Exception) {
-                Log.w("TvLauncher.Lembrete", "falhou: $e")
+                Log.w("TvLauncher.Lembrete", "falhou: ${e.safeSummary()}")
             } finally { r.finish() }
         }
     }

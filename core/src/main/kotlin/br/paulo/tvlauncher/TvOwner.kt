@@ -77,7 +77,7 @@ object TvOwner {
             screenTimeout(ctx) == ms
         }
     } catch (e: Exception) {
-        Log.w(TAG_DONO, "definirTempoDescanso falhou: $e"); false
+        Log.w(TAG_DONO, "definirTempoDescanso falhou: ${e.safeSummary()}"); false
     }
 
     private const val TAG_DONO = "TvLauncher.DO"
@@ -91,6 +91,6 @@ object TvOwner {
         if (!isOwner(ctx)) return "o Sofaly não é mais o dono do aparelho (Device Owner)"
         return try {
             ctx.getSystemService(DevicePolicyManager::class.java).reboot(AppIdentity.admin(ctx)); null
-        } catch (e: Exception) { Log.w("TvLauncher.PainelCtl", "reboot: $e"); "o Android recusou: ${e.javaClass.simpleName}" }
+        } catch (e: Exception) { Log.w("TvLauncher.PainelCtl", "reboot: ${e.safeSummary()}"); "o Android recusou: ${e.javaClass.simpleName}" }
     }
 }

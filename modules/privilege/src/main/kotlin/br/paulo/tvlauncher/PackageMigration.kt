@@ -298,14 +298,14 @@ object PackageMigration {
         // 3. Segredos: trancados de novo pelo Keystore deste app (as cópias cifradas pelo antigo não abrem aqui).
         try {
             segredos.getString("backup")?.let { MigrationSecrets.restore(app, org.json.JSONObject(it)) }
-        } catch (e: Exception) { Log.w(TAG, "secrets: $e") }
+        } catch (e: Exception) { Log.w(TAG, "secrets: ${e.safeSummary()}") }
         try {
             val chave = segredos.getByteArray("painel_tls_key"); val ca = segredos.getByteArray("painel_tls_ca")
             val srv = segredos.getByteArray("painel_tls_server")
             if (chave != null && ca != null && srv != null) PainelTls.restorePlainKey(app, chave, ca, srv)
         } catch (e: Exception) {
             // Os ajustes já estão aqui; só um segredo não passou (ex.: o Home Assistant pede o token de novo). Não trava.
-            Log.w(TAG, "secrets: $e")
+            Log.w(TAG, "secrets: ${e.safeSummary()}")
         }
         prefs(app).edit().putInt(FILES, arquivos).putLong(BYTES, total).commit()
         mark(app, Step.IMPORTED, "copied $arquivos files from $antigo")
@@ -335,7 +335,7 @@ object PackageMigration {
         runCatching {
             app.startActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
                 .setComponent(ComponentName(app, TvScreens.className(TvScreens.MAIN))).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        }.onFailure { Log.w(TAG, "home: $it") }
+        }.onFailure { Log.w(TAG, "home: ${it.safeSummary()}") }
         // Fora da thread da tela (o shell espera até 20 s): o papel de HOME e o outro app fora de cena.
         Thread({ leaveStage(app, outro) }, "migration-hide").start()
         // Recomeço DEPOIS que o outro lado saiu (ele sai sozinho em 20 s). Na Sala (20/11/2026) o recomeço em 5 s achou as
@@ -374,7 +374,7 @@ object PackageMigration {
             GuardiaoShizuku.comando(app, "cmd role add-role-holder android.app.role.HOME ${app.packageName} 0", mesmoNuncaPareado = true)
             if (!PrivilegioDO.ocultar(app, outro, true) && !Congelar.definir(app, outro, true))
                 Log.w(TAG, "$outro is still visible (hide and freeze failed)")
-        } catch (e: Exception) { Log.w(TAG, "leave stage: $e") }
+        } catch (e: Exception) { Log.w(TAG, "leave stage: ${e.safeSummary()}") }
     }
 
     /** Nosso serviço de acessibilidade no lugar do de [de] (precisa de WRITE_SECURE_SETTINGS, dada pelo shell). */
@@ -386,7 +386,7 @@ object PackageMigration {
             Settings.Secure.putString(cr, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES,
                 PackageMigrationRules.swapAccessibility(atual, de, meu))
             Settings.Secure.putInt(cr, Settings.Secure.ACCESSIBILITY_ENABLED, 1)
-        } catch (e: Exception) { Log.w(TAG, "accessibility: $e") }
+        } catch (e: Exception) { Log.w(TAG, "accessibility: ${e.safeSummary()}") }
     }
 
     /**

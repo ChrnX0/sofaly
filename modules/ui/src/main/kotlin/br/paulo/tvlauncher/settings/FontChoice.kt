@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.settings
 
+import br.paulo.tvlauncher.safeSummary
 import android.app.Activity
 import android.content.Context
 import android.graphics.Typeface
@@ -82,7 +83,7 @@ object FontChoice {
         val app = ctx.applicationContext
         if (ready(app, f)) { gravar(app, f); pronto(true); return }
         Fundo.rodar("fonte-${f.id}") {
-            val ok = runCatching { baixar(app, f) }.onFailure { Log.w(TAG, "baixar ${f.id}: $it") }.getOrDefault(false)
+            val ok = runCatching { baixar(app, f) }.onFailure { Log.w(TAG, "baixar ${f.id}: ${it.safeSummary()}") }.getOrDefault(false)
             if (ok) gravar(app, f)
             android.os.Handler(android.os.Looper.getMainLooper()).post { pronto(ok) }
         }

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.family
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.AbrirOuAvisar
 import br.paulo.tvlauncher.resources.R
 import android.app.Activity
@@ -131,7 +132,7 @@ object ModoHospede {
             if (android.os.Build.VERSION.SDK_INT >= 31 && !am.canScheduleExactAlarms())
                 am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, s, pendente(ctx))
             else am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, s, pendente(ctx))
-        } catch (e: Exception) { Log.w(TAG, "alarme da saída: $e") }
+        } catch (e: Exception) { Log.w(TAG, "alarme da saída: ${e.safeSummary()}") }
     }
 
     /** Rede de segurança (HOME voltou, processo novo): a saída passou e o alarme não veio (TV fora da tomada). */

@@ -54,7 +54,7 @@ class CalculoTela(private val tela: Handler, nome: String) {
                     if (g != geracao) return@post
                     pendente = 0
                     fim?.invoke()
-                    r.onSuccess(aplicar).onFailure { Log.w("TvLauncher.Calculo", "conta da tela falhou: $it") }
+                    r.onSuccess(aplicar).onFailure { Log.w("TvLauncher.Calculo", "conta da tela falhou: ${it.safeSummary()}") }
                 }
             }
         } catch (e: java.util.concurrent.RejectedExecutionException) {

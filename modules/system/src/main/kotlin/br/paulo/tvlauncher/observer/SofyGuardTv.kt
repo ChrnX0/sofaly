@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.TvNotice
 import android.content.Context
@@ -84,8 +85,8 @@ object SofyGuardTv {
         val p = prefs(app)
         if (ClockAge.of(p.getLong("guard_daily_at", 0L), now) < 20 * 3_600_000L) return
         p.edit().putLong("guard_daily_at", now).apply()
-        runCatching { newApps(app, now) }.onFailure { Log.w(TAG, "apps novos: $it") }
-        runCatching { systemChecks(app, now) }.onFailure { Log.w(TAG, "checagens: $it") }
+        runCatching { newApps(app, now) }.onFailure { Log.w(TAG, "apps novos: ${it.safeSummary()}") }
+        runCatching { systemChecks(app, now) }.onFailure { Log.w(TAG, "checagens: ${it.safeSummary()}") }
     }
 
     private fun newApps(app: Context, now: Long) {

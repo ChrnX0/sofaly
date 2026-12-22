@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.listen
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.logFailure
 import br.paulo.tvlauncher.ClockAge
 import android.content.Context
@@ -243,7 +244,7 @@ object Podcasts {
      */
     private val fila = java.util.concurrent.Executors.newSingleThreadExecutor { r -> Thread(r, "podcast-fila").apply { isDaemon = true } }
     fun naFila(tarefa: () -> Unit) {
-        fila.execute { try { tarefa() } catch (t: Throwable) { Log.w(TAG, "fila: $t") } }
+        fila.execute { try { tarefa() } catch (t: Throwable) { Log.w(TAG, "fila: ${t.safeSummary()}") } }
     }
 
     /**
@@ -344,7 +345,7 @@ object Podcasts {
                         val p = android.util.Xml.newPullParser()
                         val en = PodcastFeed.Entrada(e, PodcastFeed.MAX_BYTES).also { entrada = it }
                         p.setInput(en, null)
-                        runCatching { PodcastFeed.ler(p) }.onFailure { Log.w(TAG, "feed: $it") }.getOrNull()
+                        runCatching { PodcastFeed.ler(p) }.onFailure { Log.w(TAG, "feed: ${it.safeSummary()}") }.getOrNull()
                     }
                     if (entrada?.estourou == true) return@call Leitura.Erro("o servidor demorou demais")
                     if (entrada?.recusou == true) return@call Leitura.Erro("não é um feed de podcast")

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.alarm
 
+import br.paulo.tvlauncher.safeSummary
 import android.content.Context
 import android.media.AudioAttributes
 import android.media.AudioFocusRequest
@@ -63,7 +64,7 @@ object SonsDeDormir {
                 .setAudioFormat(AudioFormat.Builder().setSampleRate(NoiseGen.TAXA_HZ).setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
                     .setEncoding(AudioFormat.ENCODING_PCM_16BIT).build())
                 .setTransferMode(AudioTrack.MODE_STREAM).setBufferSizeInBytes(maxOf(minimo, bloco.size * 4)).build()
-        } catch (e: Exception) { Log.w(TAG, "sem AudioTrack: $e"); return }
+        } catch (e: Exception) { Log.w(TAG, "sem AudioTrack: ${e.safeSummary()}"); return }
         val gerador = NoiseGen(tipo, System.nanoTime())
         try {
             faixa.play()
@@ -71,7 +72,7 @@ object SonsDeDormir {
                 gerador.preencher(bloco)
                 if (faixa.write(bloco, 0, bloco.size) < 0) break   // a escrita bloqueia até haver espaço: é o relógio do laço
             }
-        } catch (e: Exception) { Log.w(TAG, "ruído parou: $e") }
+        } catch (e: Exception) { Log.w(TAG, "ruído parou: ${e.safeSummary()}") }
         finally { runCatching { faixa.stop() }; faixa.release() }
     }
 }

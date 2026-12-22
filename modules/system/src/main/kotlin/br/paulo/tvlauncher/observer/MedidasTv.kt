@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.safeSummary
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.Fundo
@@ -31,7 +32,7 @@ object MedidasTv {
             val tmp = File(pasta(ctx), "$chave.json.tmp")
             tmp.writeText(texto)
             if (!tmp.renameTo(arquivo(ctx, chave))) Log.w(TAG, "rename $chave falhou")
-        } catch (e: Exception) { Log.w(TAG, "gravar $chave: $e") }
+        } catch (e: Exception) { Log.w(TAG, "gravar $chave: ${e.safeSummary()}") }
     }
 
     @Synchronized fun lerTexto(ctx: Context, chave: String): String? =

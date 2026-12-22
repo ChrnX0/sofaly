@@ -78,7 +78,7 @@ class LauncherApp : Application() {
         try {
             if (android.os.Build.VERSION.SDK_INT >= 28 && getProcessName() == base.packageName && bootNovo(base))
                 br.paulo.tvlauncher.home.BootCurtain.show(base)
-        } catch (e: Exception) { android.util.Log.w("TvLauncher.Cortina", "cortina do boot: $e") }
+        } catch (e: Exception) { android.util.Log.w("TvLauncher.Cortina", "cortina do boot: ${e.safeSummary()}") }
     }
 
     /** Processo aberto no boot? Relógio dentro da janela do boot e BOOT_COUNT lido (uma leitura do Settings, ~1 ms). */

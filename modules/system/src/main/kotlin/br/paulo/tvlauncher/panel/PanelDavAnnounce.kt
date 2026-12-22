@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.safeSummary
 import android.content.Context
 import android.util.Log
 
@@ -33,7 +34,7 @@ object AnuncioDav {
             override fun onUnregistrationFailed(i: android.net.nsd.NsdServiceInfo, e: Int) {}
         }
         try { m.registerService(info, android.net.nsd.NsdManager.PROTOCOL_DNS_SD, r); registro = r }
-        catch (e: Exception) { Log.w(TAG, "mDNS indisponível: $e") }
+        catch (e: Exception) { Log.w(TAG, "mDNS indisponível: ${e.safeSummary()}") }
         MtpNaRede.ligar(app)     // e em "Este Computador", como um celular (MTP pela rede); anuncia o SSDP se a porta abriu
     }
 

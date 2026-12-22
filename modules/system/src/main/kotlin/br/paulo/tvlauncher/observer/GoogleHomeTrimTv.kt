@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.TvShell
 import android.content.Context
 import android.util.Log
@@ -40,7 +41,7 @@ object GoogleHomeTrimTv {
                     .apply()
                 if (pid != null) Log.i(TAG, "launcherx parado em segundo plano encerrado (pid $pid)")
             } catch (e: Exception) {
-                Log.w(TAG, "enxugar: $e")
+                Log.w(TAG, "enxugar: ${e.safeSummary()}")
             } finally { running.set(false) }
         }
     }
