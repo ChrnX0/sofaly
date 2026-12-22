@@ -72,11 +72,21 @@ class SaudeAcessoTest {
     }
 
     @Test fun jsonDoItem() {
-        val o = SaudeRegras.jsonItem(SaudeRegras.Item(ok = false, foraDesde = 0), 45 * min)
+        val o = SaudeRegras.jsonItem(SaudeRegras.Item(ok = false, foraDesde = 0), 45 * min, esperado = true)
         assertEquals("fora", o.getString("estado"))
         assertEquals(45, o.getLong("foraHaMin"))
-        assertEquals("ok", SaudeRegras.jsonItem(SaudeRegras.Item(ok = true), 0).getString("estado"))
-        assertFalse(SaudeRegras.jsonItem(SaudeRegras.Item(), 0).has("foraHaMin"))
+        assertEquals("ok", SaudeRegras.jsonItem(SaudeRegras.Item(ok = true), 0, esperado = true).getString("estado"))
+        assertFalse(SaudeRegras.jsonItem(SaudeRegras.Item(), 0, esperado = false).has("foraHaMin"))
+    }
+
+    /** Sala 22/12/2026: o processo acabou de subir e o MCP disse "desligado" com o shell e o túnel funcionando. */
+    @Test fun semLeituraAindaNaoEDesligado() {
+        val semLeitura = SaudeRegras.Item()
+        assertEquals("ainda_nao_medido", SaudeRegras.estado(semLeitura, esperado = true))
+        assertEquals("desligado", SaudeRegras.estado(semLeitura, esperado = false))
+        // Já medido: a leitura vale, esperado ou não.
+        assertEquals("ok", SaudeRegras.estado(SaudeRegras.observar(semLeitura, true, 0), esperado = false))
+        assertEquals("fora", SaudeRegras.estado(SaudeRegras.observar(semLeitura, false, 0), esperado = true))
     }
 
     /** Sala 25/11/2026: fora desde 6h19, launcher reinstalado às 7h26; o aviso dizia "caiu há 1 min". A hora guardada vence. */
