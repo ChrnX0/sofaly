@@ -171,6 +171,9 @@ class GuiaDownloadTest {
         }
     }
 
+    /** Como a última tentativa, de qualquer processo, deixa o disco quando falha sem internet. */
+    private fun falhouSemInternet() = java.io.File(PlayerArmazem.pasta(ctx), "guia.tentativa").writeText(FalhaGuia.SEM_INTERNET.name)
+
     @Test fun semInternetTentaDeNovoQuandoElaVoltaENaoAntes() {
         soltar.countDown(); internet(false); status = "503 X"
         assertTrue(PlayerCarga.guiaNaoCarregou(ctx, PlayerCarga.guia(ctx, canais)))
@@ -185,6 +188,38 @@ class GuiaDownloadTest {
         assertEquals(setOf("um.br"), g.comProgramaAgora(agora))
         assertNull("deu certo: a falha some", PlayerCarga.falhaDoGuia(ctx))
         assertFalse(PlayerCarga.guiaNaoCarregou(ctx, g))
+    }
+
+    /** Codex, #2341: a internet volta, a HOME começa antes e a TV ao vivo pergunta no meio. Ela espera e recebe o guia. */
+    @Test fun comAHomeBaixandoATvAoVivoEsperaEmVezDeFicarComOVelho() {
+        falhouSemInternet(); internet(true)
+        thread(isDaemon = true) { PlayerCarga.guia(ctx, canais) }
+        assertTrue(chegou.await(20, TimeUnit.SECONDS))
+        assertTrue("download em andamento", PlayerCarga.guiaVelho(ctx))
+        thread(isDaemon = true) { Thread.sleep(500); soltar.countDown() }
+        assertEquals(setOf("um.br"), PlayerCarga.guia(ctx, canais).comProgramaAgora(agora))
+        assertEquals(1, pedidos.get())
+        assertFalse("acabou: nada a esperar", PlayerCarga.guiaVelho(ctx))
+        // A trava de fora deste objeto (o outro processo) também conta.
+        java.io.RandomAccessFile(java.io.File(PlayerArmazem.pasta(ctx), "guia.lock"), "rw").use { a ->
+            a.channel.lock().use { assertTrue(PlayerCarga.guiaVelho(ctx)) }
+        }
+        assertFalse(PlayerCarga.guiaVelho(ctx))
+    }
+
+    /** Codex, #2341: guia novo pela data, sem nada no ar, cuja troca falhou sem internet. */
+    @Test fun guiaNovoSemNadaNoArTambemVoltaComAInternet() {
+        soltar.countDown(); internet(true)
+        val bom = corpo
+        corpo = "<tv>" + bom.substringAfter("<tv>").split("</programme>").drop(6).joinToString("</programme>")   // só daqui a 5 h
+        assertTrue(PlayerCarga.guia(ctx, canais).comProgramaAgora(agora).isEmpty())
+        internet(false); falhouSemInternet()
+        assertFalse(PlayerCarga.guiaVelho(ctx))
+        corpo = bom; internet(true)
+        assertTrue(PlayerCarga.guiaVelho(ctx))
+        assertEquals(setOf("um.br"), PlayerCarga.guia(ctx, canais).comProgramaAgora(agora))
+        falhouSemInternet()
+        assertFalse("falhou, mas o guia guardado serve", PlayerCarga.guiaVelho(ctx))
     }
 
     @Test fun falhaDoServidorEsperaUmaHora() {

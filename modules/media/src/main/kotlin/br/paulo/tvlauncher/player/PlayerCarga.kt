@@ -359,14 +359,17 @@ object PlayerCarga {
     }
 
     /**
-     * O guia está velho (passou da validade ou nem existe) e já dá para tentar de novo? Barato (só a data do arquivo):
-     * a PlayerActivity chama ao voltar para a frente e, se for o caso, recarrega o guia fora da thread da tela.
+     * O guia está velho (passou da validade ou nem existe) e já dá para tentar de novo? Também vale o guia novo pela data que
+     * não tem nada no ar e cuja troca falhou. Download em andamento = true: quem chama entra na fila de [guia] e recebe o guia
+     * novo; sem isso, com a internet de volta e a HOME na frente, a TV ao vivo aberta ficava com o antigo (Codex, #2341).
+     * Barato (só a data do arquivo, fora de falha): a PlayerActivity chama ao voltar para a frente e, se for o caso, recarrega o guia fora da thread da tela.
      */
     fun guiaVelho(ctx: Context): Boolean {
         val agora = System.currentTimeMillis()
         val arquivo = arquivoGuia(ctx)
         val velho = !arquivo.exists() || ClockAge.of(arquivo.lastModified(), agora) >= VALIDADE_GUIA
-        return velho && podeTentarGuia(ctx, agora)
+            || (falhaDoGuia(ctx) != null && guiaGuardado(ctx)?.let { guiaNaoCarregou(ctx, it) } == true)
+        return baixandoGuia(ctx) || (velho && podeTentarGuia(ctx, agora))
     }
 
     /**
@@ -409,7 +412,7 @@ object PlayerCarga {
             // Fresco pela data mas sem NENHUM programa passando agora (visto na Sala 16/11/2026: todo canal "Sem guia de
             // programação" até forçar o download, que trouxe 1232 canais com programa): baixa de novo, no máximo 1 vez por hora.
             abrirGuia(arquivo)?.let { g ->
-                if (!podeTentarGuia(ctx, agora) || g.comProgramaAgora(agora).isNotEmpty()) return g
+                if (g.comProgramaAgora(agora).isNotEmpty() || !(baixandoGuia(ctx) || podeTentarGuia(ctx, agora))) return g
                 Log.i(TAG, "guia sem nada passando agora: baixando de novo")
             }
         }
@@ -434,6 +437,16 @@ object PlayerCarga {
     fun guiaGuardado(ctx: Context): Guia? = abrirGuia(arquivoGuia(ctx))
 
     private val travaGuia = Any()
+    @Volatile private var travaMinha = false   // uma thread deste processo está dentro da trava
+
+    /** Algum processo está baixando o guia agora? Pergunta à própria trava: se o outro morrer no meio, ela já está solta. */
+    private fun baixandoGuia(ctx: Context): Boolean = travaMinha || synchronized(travaGuia) {
+        val trava = File(PlayerArmazem.pasta(ctx), "guia.lock")
+        if (!trava.exists()) return false
+        // null = outro processo segura. Sem conseguir perguntar (disco), segue como se ninguém baixasse.
+        runCatching { java.io.RandomAccessFile(trava, "rw").use { a -> a.channel.tryLock()?.release() == null } }
+            .getOrElse { it is java.nio.channels.OverlappingFileLockException }
+    }
 
     /**
      * O synchronized vale entre as threads do processo; o FileLock (guia.lock), entre a HOME e o :player (igual ao
@@ -443,7 +456,8 @@ object PlayerCarga {
         val arq = runCatching { java.io.RandomAccessFile(File(PlayerArmazem.pasta(ctx), "guia.lock"), "rw") }.getOrNull()
         try {
             val lock = runCatching { arq?.channel?.lock() }.getOrNull()
-            try { bloco() } finally { runCatching { lock?.release() } }
+            travaMinha = true
+            try { bloco() } finally { travaMinha = false; runCatching { lock?.release() } }
         } finally { runCatching { arq?.close() } }
     }
 
