@@ -142,11 +142,13 @@ NAO = (':id/permission_deny_button', ':id/permission_deny_and_dont_ask_again_but
 def caso(rotulo, acao=None, espera=4):
     print('CASO', rotulo, '| antes:', flags(), flush=True)
     sh('logcat', '-c')
+    pagina()
     apertar('Câmera na TV')
     visivel = botao(*NAO) is not None
     time.sleep(2)
     if visivel and acao: acao()
     time.sleep(espera)
+    if botao(*NAO) is not None: print('CASO', rotulo, '| a pergunta CONTINUA aberta, fechando com voltar'); voltar(); time.sleep(3)
     print('CASO', rotulo, '| pergunta visível:', visivel, '| aviso do app:', botao('android:id/button2') is not None, '| depois:', flags())
     for l in sh('logcat', '-d', '-s', 'SONDA').splitlines():
         if 'SONDA' in l: print('  SONDA', l.split('SONDA', 1)[1][1:].strip(' :'))
