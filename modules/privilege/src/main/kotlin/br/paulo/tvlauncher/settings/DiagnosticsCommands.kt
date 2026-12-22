@@ -44,6 +44,8 @@ internal object DiagnosticsCommands {
         // Pen drive (29/11/2026): quanto o Sofaly ocupa em cada pasta (KB), no interno e no pen drive. Só leitura.
         "storage_usage" -> br.paulo.tvlauncher.backup.StorageUsage.json(ctx).toString()
         "leveza" -> LevezaTv.json(ctx).toString()   // degrau 2: memória e tempo da HOME (volte à HOME umas vezes antes)
+        // As últimas rodadas de quadros da HOME com as duas contagens, a da régua e a do prazo do Android (#714). Só leitura.
+        "rodadas" -> br.paulo.tvlauncher.observer.DesempenhoTv.rodadas(ctx)
         "observer" -> ObserverTv.report(ctx)
         "observer_notes" -> ObserverStore.notesRaw(ctx)   // diagnóstico só de leitura: a fila de recados como está no disco
         // Desfazer dos limites que a Sofy ajusta sozinha (ideia 35, 24/11/2026): voltam todos ao de fábrica.
