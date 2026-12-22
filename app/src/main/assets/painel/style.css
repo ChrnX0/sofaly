@@ -1894,7 +1894,7 @@ html[data-contraste="alto"] svg.i { color: currentColor !important; }
    ficavam com 23-40 px de altura (links de texto, resumos de <details>, índice lateral das páginas de ajustes, botão de religar, caixa "apps do sistema"). */
 .link, button.link { min-height: 44px; display: inline-flex; align-items: center; }
 details > summary { min-height: 44px; display: flex; align-items: center; }
-.botao-primario, .botao-secundario { min-height: 44px; }
+.botao-primario, .botao-secundario, #dispensarApp { min-height: 44px; }   /* "Agora não" media 23,9 px no CI (abaixo dos 24 px do WCAG 2.5.8) */
 label.marcar { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; }
 @media (min-width: 900px) { .indice-item { min-height: 44px; display: flex; align-items: center; } }
 

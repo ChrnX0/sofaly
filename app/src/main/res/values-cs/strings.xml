@@ -488,6 +488,8 @@
     </plurals>
     <string name="player_acao_guia">Programový průvodce</string>
     <string name="player_sem_guia_curto">Žádný programový průvodce</string>
+    <string name="player_guia_carregando">Načítání programového průvodce…</string>
+    <string name="player_guia_falhou">Programového průvodce se nepodařilo načíst</string>
     <string name="player_busca_dica">Název kanálu nebo pořadu</string>
     <string name="player_busca_nada">Pro „%1$s“ nebylo nic nalezeno.</string>
     <string name="player_filtro_qualquer">Libovolná</string>

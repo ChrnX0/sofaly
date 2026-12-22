@@ -46,6 +46,9 @@ object GuiaBanco {
             }
         }
 
+        /** Apaga o que começa em [de] ou depois e diz quantas linhas saíram (LimiteGuia). Vale dentro do lote: erro desfaz junto. */
+        fun cortar(de: Long): Int = db.compileStatement("DELETE FROM programa WHERE inicio >= ?").use { it.bindLong(1, de); it.executeUpdateDelete() }
+
         /**
          * Fecha o arquivo. Com `indexar`, cria o índice antes (criar no fim é bem mais rápido que manter durante as
          * dezenas de milhares de inserções).

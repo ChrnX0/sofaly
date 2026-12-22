@@ -423,6 +423,8 @@
     <string name="series_temporada">Staffel %1$d</string>
     <string name="player_acao_guia">Programmführer</string>
     <string name="player_sem_guia_curto">Kein Programmführer</string>
+    <string name="player_guia_carregando">Programmführer wird geladen…</string>
+    <string name="player_guia_falhou">Programmführer konnte nicht geladen werden</string>
     <string name="player_busca_dica">Name von Sender oder Sendung</string>
     <string name="player_busca_nada">Nichts gefunden für „%1$s“.</string>
     <string name="player_filtro_qualquer">Beliebig</string>

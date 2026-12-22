@@ -1414,8 +1414,9 @@ let estadoNoturno = null;   // o último estado lido: o <select> volta para ele 
 
 function desenharNoturno(r) {
   estadoNoturno = r;
-  $('estadoNoturno').textContent = !r.temSenha ? 'Desligado: defina a senha primeiro.'
-    : `${r.ligado ? 'Ligado' : 'Desligado'} · senha definida · última vez: ${r.ultimo || 'nunca'}`;
+  // Em pedaços (um nó de texto cada), para o tradutor alcançar cada um: numa frase só, "Ligado" ficava em português.
+  $('estadoNoturno').replaceChildren(...(!r.temSenha ? ['Desligado: defina a senha primeiro.']
+    : [r.ligado ? 'Ligado' : 'Desligado', ' · ', 'senha definida', ' · ', 'última vez:', ' ', r.ultimo || 'nunca']));
   $('contasNoturno').hidden = !r.contasIlegiveis;
   $('chkNoturnoLigado').checked = r.ligado;
   $('chkNoturnoLigado').disabled = !r.temSenha;   // ligar sem senha a TV recusa: nem deixa marcar
@@ -1961,7 +1962,7 @@ function desenharSync(bloco, s, r, botao, agir) {
       const nomeOp = campo === 'interesses' && s.id === 'simkl' ? 'Interesses (Plan to Watch)' : rotulo;
       const linha = document.createElement('label'); linha.className = 'linha-check';
       const c = document.createElement('input'); c.type = 'checkbox'; c.checked = !!y.opcoes[campo];
-      const t = document.createElement('span'); t.textContent = ` ${nomeOp}. `;
+      const t = document.createElement('span'); t.append(' ', nomeOp, '. ');   // o ponto fora do nome: o tradutor acha "Já assistidos"
       const d = document.createElement('span'); d.className = 'aviso-curto'; d.textContent = explica;
       linha.append(c, t, d);
       c.addEventListener('change', async () => {
@@ -3269,7 +3270,8 @@ function desenharMcp(r) {
   if (document.activeElement !== $('campoAtalhos')) $('campoAtalhos').value = r.atalhos || '';
   $('estadoMcp').textContent = r.ligado ? 'Ligado.' : 'Desligado.';
   $('passoTitulo').textContent = r.passo.titulo;
-  $('passoTexto').textContent = r.passo.texto;
+  // Uma linha por nó de texto: o tradutor (i18n.js) troca nó por nó, e o texto da TV vem com várias frases numa string só.
+  $('passoTexto').replaceChildren(...r.passo.texto.split('\n').flatMap((l, i) => (i ? ['\n', l] : [l])));
   const qr = r.passo.qr;
   $('passoQr').hidden = !qr;
   $('passoLink').hidden = !qr;

@@ -10,6 +10,8 @@ import android.net.wifi.WifiManager
 import android.os.SystemClock
 import android.util.Log
 import br.paulo.tvlauncher.Avisos
+import br.paulo.tvlauncher.Fundo
+import br.paulo.tvlauncher.player.PlayerCarga
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.TvIdle
 import br.paulo.tvlauncher.observer.DiskTrend
@@ -149,6 +151,8 @@ object HistoricoRede {
                     val v = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
                     val antes = ultimoValidado
                     ultimoValidado = v
+                    // O guia da TV ao vivo que falhou por falta de internet: a confirmação do Android é a hora de tentar.
+                    if (v && antes != true) Fundo.rodar("guia-rede") { PlayerCarga.guiaQuandoAInternetVolta(app) }
                     val tipo = when {
                         caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN) -> "VPN"
                         caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> "Wi-Fi"

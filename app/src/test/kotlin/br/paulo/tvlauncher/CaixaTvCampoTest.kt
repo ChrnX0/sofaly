@@ -1,0 +1,139 @@
+package br.paulo.tvlauncher
+
+import android.app.Activity
+import android.content.DialogInterface
+import android.graphics.Insets
+import android.text.InputType
+import android.view.KeyEvent
+import android.view.View
+import android.view.ViewGroup
+import android.view.WindowInsets
+import android.view.inputmethod.EditorInfo
+import android.widget.EditText
+import android.widget.LinearLayout
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.Robolectric
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.android.controller.ActivityController
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.ConscryptMode
+import org.robolectric.shadows.ShadowLooper
+
+/**
+ * Digitar numa pergunta da TV (Sala, 22/12/2026), na peça comum a todas as telas ([CaixaTv]):
+ * - Enter no teclado ia para "Cancelar" nas telas que esqueceram de ligar o atalho: agora a caixa liga sozinha;
+ * - com o teclado aberto, a caixa de dois campos ficava com os botões cobertos: agora ela encolhe e os campos rolam.
+ */
+@RunWith(RobolectricTestRunner::class)
+@ConscryptMode(ConscryptMode.Mode.OFF)
+@Config(sdk = [34], qualifiers = "pt-w960dp-h540dp-land-television-xhdpi")
+class CaixaTvCampoTest {
+    private lateinit var controle: ActivityController<Activity>
+    private lateinit var tela: Activity
+    private var confirmou = 0
+
+    @Before fun preparar() { controle = Robolectric.buildActivity(Activity::class.java).setup(); tela = controle.get(); confirmou = 0 }
+    @After fun fechar() { controle.pause().stop().destroy(); ShadowLooper.idleMainLooper() }
+
+    private fun campo(tipo: Int = InputType.TYPE_CLASS_TEXT) = EditText(tela).apply { inputType = tipo; isFocusableInTouchMode = true }
+
+    private fun abrir(vararg campos: View, ajuste: CaixaTv.() -> Unit = {}): CaixaTv.Janela {
+        val corpo = LinearLayout(tela).apply { orientation = LinearLayout.VERTICAL; campos.forEach { addView(it) } }
+        return CaixaTv(tela).setTitle("Título").setView(corpo).setNegativeButton("Cancelar", null)
+            .setPositiveButton("OK") { _, _ -> confirmou++ }.apply(ajuste).show().also { ShadowLooper.idleMainLooper() }
+    }
+
+    private fun enter(c: View) {
+        c.requestFocus()
+        c.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_ENTER))
+        c.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_ENTER))
+        ShadowLooper.idleMainLooper()
+    }
+
+    @Test fun enterConfirmaSemATelaPedir() {
+        val c = campo(); val d = abrir(c)
+        enter(c)
+        assertEquals("Enter aperta o OK uma vez", 1, confirmou)
+        assertFalse(d.isShowing)
+    }
+
+    @Test fun teclaDoTecladoDaTvTambemConfirma() {
+        val c = campo(); abrir(c)
+        assertEquals(EditorInfo.IME_ACTION_DONE, c.imeOptions and EditorInfo.IME_MASK_ACTION)
+        c.onEditorAction(EditorInfo.IME_ACTION_DONE)
+        assertEquals(1, confirmou)
+    }
+
+    @Test fun comDoisCamposEnterPassaAoProximoEDepoisConfirma() {
+        val cep = campo(); val numero = campo(InputType.TYPE_CLASS_NUMBER); val d = abrir(cep, numero)
+        assertEquals(EditorInfo.IME_ACTION_NEXT, cep.imeOptions and EditorInfo.IME_MASK_ACTION)
+        enter(cep)
+        assertTrue("foi para o número", numero.isFocused); assertEquals(0, confirmou); assertTrue(d.isShowing)
+        enter(numero)
+        assertEquals(1, confirmou)
+    }
+
+    @Test fun campoEscondidoNaoSeguraOEnter() {
+        val a = campo(); val b = campo().apply { visibility = View.GONE }; abrir(a, b)
+        enter(a)
+        assertEquals(1, confirmou)
+    }
+
+    @Test fun variasLinhasContinuaQuebrandoLinha() {
+        val c = campo(InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE); val d = abrir(c)
+        enter(c)
+        assertEquals(0, confirmou); assertTrue(d.isShowing)
+    }
+
+    /** PIN que só o controle físico confirma: o Enter do teclado não aperta o OK. */
+    @Test fun desligadoOEnterNaoConfirma() {
+        val c = campo(); val d = abrir(c) { enterConfirma(false) }
+        enter(c)
+        assertEquals(0, confirmou); assertTrue(d.isShowing)
+    }
+
+    @Test fun aLupaDaBuscaContinua() {
+        val c = campo().apply { imeOptions = EditorInfo.IME_ACTION_SEARCH }; abrir(c)
+        assertEquals(EditorInfo.IME_ACTION_SEARCH, c.imeOptions and EditorInfo.IME_MASK_ACTION)
+        c.onEditorAction(EditorInfo.IME_ACTION_SEARCH)
+        assertEquals(1, confirmou)
+    }
+
+    // ---- teclado por cima da caixa
+
+    private fun dp(v: Int) = (v * tela.resources.displayMetrics.density).toInt()
+    private fun medir(raiz: View) {
+        raiz.measure(View.MeasureSpec.makeMeasureSpec(dp(640), View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(dp(540), View.MeasureSpec.AT_MOST))
+        raiz.layout(0, 0, raiz.measuredWidth, raiz.measuredHeight)
+    }
+    private fun teclado(raiz: View, altura: Int) {
+        raiz.dispatchApplyWindowInsets(WindowInsets.Builder().setInsets(WindowInsets.Type.ime(), Insets.of(0, 0, 0, altura))
+            .setVisible(WindowInsets.Type.ime(), altura > 0).build())
+        medir(raiz)
+    }
+    private fun fundo(v: View, raiz: View): Int {
+        var y = v.height; var x: View = v
+        while (x !== raiz) { y += x.top - (x.parent as View).scrollY; x = x.parent as ViewGroup }
+        return y
+    }
+
+    @Test fun comTecladoOsBotoesFicamAcimaDele() {
+        val d = abrir(campo(), campo(), campo())
+        val raiz = d.window!!.decorView; val ok = d.getButton(DialogInterface.BUTTON_POSITIVE)!!
+        medir(raiz)
+        val inteira = raiz.height; val altura = ok.height
+        val coberto = dp(90)
+        assertTrue("sem o conserto o OK estaria coberto", fundo(ok, raiz) > inteira - coberto)
+        teclado(raiz, coberto)
+        assertTrue("OK acaba em ${fundo(ok, raiz)}, o teclado começa em ${inteira - coberto}", fundo(ok, raiz) <= inteira - coberto)
+        assertEquals("o botão não é espremido", altura, ok.height)
+        teclado(raiz, 0)
+        assertEquals("fechado o teclado, volta ao tamanho", inteira, raiz.height)
+    }
+}

@@ -59,6 +59,7 @@ object PinNaTela {
             .setView(android.widget.FrameLayout(tela).apply { setPaddingRelative(dp(20), dp(8), dp(20), 0); addView(campo) })
             .setPositiveButton(tela.getString(android.R.string.ok)) { _, _ -> conferir(campo.text.toString()) }
             .setNegativeButton(tela.getString(R.string.cl_cancelar)) { _, _ -> aoCancelar?.invoke() }
+            .enterConfirma(!soControle)   // só o OK do controle físico confirma; o Enter do teclado só leva o foco a ele
             .create()
         d.setOnCancelListener { if (!acertou) aoCancelar?.invoke() }   // BACK
         val ok = d.getButton(android.content.DialogInterface.BUTTON_POSITIVE)

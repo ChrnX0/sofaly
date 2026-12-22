@@ -423,6 +423,8 @@
     <string name="series_temporada">Saison %1$d</string>
     <string name="player_acao_guia">Guide des programmes</string>
     <string name="player_sem_guia_curto">Pas de guide</string>
+    <string name="player_guia_carregando">Chargement du guide…</string>
+    <string name="player_guia_falhou">Impossible de charger le guide</string>
     <string name="player_busca_dica">Nom de chaîne ou de programme</string>
     <string name="player_busca_nada">Rien trouvé pour « %1$s ».</string>
     <string name="player_filtro_qualquer">Tous</string>

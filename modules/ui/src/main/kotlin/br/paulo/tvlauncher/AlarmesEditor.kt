@@ -209,13 +209,12 @@ internal class AlarmesEditor(private val act: AlarmesActivity, val orig: Despert
             setSingleLine()
             hint = act.getString(R.string.al_op_nome_dica)
         }
-        val d = CaixaTv(act)
+        CaixaTv(act)
             .setTitle(act.getString(R.string.al_op_nome))
             .setView(campo)
             .setPositiveButton(act.getString(R.string.rot_salvar)) { _, _ -> v = v.copy(nome = campo.text.toString().trim()); preencher() }
             .setNegativeButton(act.getString(R.string.comum_cancelar), null)
             .show()
-        CampoTv.enterConfirma(campo, d)
         campo.requestFocus()
     }
 

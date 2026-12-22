@@ -195,6 +195,7 @@
     <string name="rt_internet">Internet : %1$s</string>
     <string name="rt_sem_queda">aucune coupure</string>
     <string name="rt_titulo">Votre semaine de TV</string>
+    <string name="rt_medir_agora">Mesurer maintenant</string>
     <string name="rt_player">TV et films</string>
     <string name="pi_bloqueado">Bloqué dans les Confirmations de la TV.</string>
     <string name="pi_nao_entendi">Je n’ai pas compris la demande.</string>

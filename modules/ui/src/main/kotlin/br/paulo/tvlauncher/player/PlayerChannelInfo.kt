@@ -76,8 +76,12 @@ internal fun PlayerActivity.carregar() {
             juntoPendente?.let { juntoPendente = null; juntoCanal(it) }
         }
         // O guia vem depois: pode levar alguns segundos (arquivo grande) e o canal já está tocando.
+        // Enquanto isso vale o guia guardado: antes a tela dizia "Sem guia de programação" até o download acabar.
+        val guardado = runCatching { PlayerCarga.guiaGuardado(this) }.getOrNull() ?: Guia(emptyList())
+        tela.post { if (!isDestroyed) usarGuia(guardado) }
         val g = PlayerCarga.guia(this, lidos)
-        tela.post { recarregandoGuia = false; if (!isDestroyed) usarGuia(g) }
+        val falhou = PlayerCarga.guiaNaoCarregou(this, g)
+        tela.post { recarregandoGuia = false; if (!isDestroyed) usarGuia(g, falhou); esperarInternetSeFalhou() }
         // Lista vencida: baixa a nova agora que o canal já toca; só troca se algo mudou (mesmos ids na mesma ordem = nada a fazer).
         if (vencida) {
             val novos = PlayerCarga.canais(this)

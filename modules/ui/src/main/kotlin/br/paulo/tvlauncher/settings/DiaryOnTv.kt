@@ -71,11 +71,17 @@ private fun Activity.webhookDoDiarioNaTv(foco: Int = 0) {
     }
 }
 
-/** A semana medida agora (sem esperar o domingo), no idioma da TV. Lê o uso dos apps: fora da thread da tela. */
-internal fun textoDaSemana(ctx: Context): String {
-    val r = Retrospectiva.montar(ctx)
+/**
+ * A semana, no idioma da TV, com as datas que ela cobre. Lê o uso dos apps: fora da thread da tela.
+ * 22/12/2026: mostra a guardada, a mesma da HOME. Antes media de novo a cada abertura, e a HOME dizia 30 h enquanto esta
+ * caixa dizia 34 h (Sala). [medir] = a pessoa pediu os últimos 7 dias até agora; o resultado é guardado e vale para as duas.
+ */
+internal fun textoDaSemana(ctx: Context, medir: Boolean = false): String {
+    val r = (if (medir) null else Retrospectiva.ultimaMedida(ctx)) ?: Retrospectiva.montar(ctx)
+    val periodo = android.text.format.DateUtils.formatDateRange(ctx, r.desde, r.ate,
+        android.text.format.DateUtils.FORMAT_SHOW_DATE or android.text.format.DateUtils.FORMAT_ABBREV_MONTH)
     val (a, b) = Retrospectiva.linhas(r, Retrospectiva.Frases(
         deTv = { ctx.getString(R.string.rt_de_tv, it) }, internet = { ctx.getString(R.string.rt_internet, it) },
         semQueda = ctx.getString(R.string.rt_sem_queda), quedas = { ctx.resources.getQuantityString(R.plurals.rt_quedas, it, it) }))
-    return listOf(a, b).filter { it.isNotBlank() }.joinToString("\n")
+    return listOf(periodo, a, b).filter { it.isNotBlank() }.joinToString("\n")
 }

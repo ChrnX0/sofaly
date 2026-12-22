@@ -64,6 +64,9 @@ object Retrospectiva {
         return agora - domingo in 0..VALIDADE_CARTAO_MS && ate >= domingo - 3_600_000L
     }
 
+    /** Regra pura: o resumo montado em [ate] ainda é o da vez, isto é, nenhum domingo às [HORA]h passou depois dele. */
+    fun aindaEhAUltima(agora: Long, ate: Long, cal: Calendar = Calendar.getInstance()): Boolean = ate >= ultimoDomingo(agora, cal) - 3_600_000L
+
     /** Chave do tempo do próprio player no mapa de uso (não é pacote; [montar] dá o nome). */
     const val CHAVE_PLAYER = "#player"
     /** Telas do próprio launcher em que a pessoa está assistindo/ouvindo. */
@@ -169,13 +172,14 @@ object Retrospectiva {
     fun ultima(ctx: Context): Resumo? = deJson(prefs(ctx).getString("ultima", null))
 
     /**
-     * A da última semana para quem pergunta (MCP, painel). Se a guardada saiu sem medida (0 min e sem consumo de rede:
+     * A da última semana para quem pergunta (Extras, MCP, painel): a MESMA guardada que a HOME e o descanso mostram. Se a guardada saiu sem medida (0 min e sem consumo de rede:
      * a permissão de uso estava negada quando o domingo chegou) e hoje a permissão existe, refaz na hora. Sala,
-     * 17/11/2026: a semana dizia "0 min de TV" com a permissão já liberada. FORA da thread da tela.
+     * 17/11/2026: a semana dizia "0 min de TV" com a permissão já liberada. Também refaz a que ficou velha (chave desligada
+     * ou TV sem energia no domingo): sem o alarme, a de um mês atrás passava por "última". FORA da thread da tela.
      */
     fun ultimaMedida(ctx: Context): Resumo? {
         val r = ultima(ctx)
-        val semMedida = r == null || (r.minutosTv < 1 && r.bytes == null)
+        val semMedida = r == null || (r.minutosTv < 1 && r.bytes == null) || !aindaEhAUltima(System.currentTimeMillis(), r.ate)
         return if (semMedida && Uso.liberado(ctx)) runCatching { montar(ctx) }.getOrNull() ?: r else r
     }
 

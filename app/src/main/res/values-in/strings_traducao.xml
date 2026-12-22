@@ -195,6 +195,7 @@
     <string name="rt_internet">Internet: %1$s</string>
     <string name="rt_sem_queda">tanpa gangguan</string>
     <string name="rt_titulo">Minggu Anda di TV</string>
+    <string name="rt_medir_agora">Ukur sekarang</string>
     <string name="rt_player">TV dan film</string>
     <string name="pi_bloqueado">Diblokir di Konfirmasi TV.</string>
     <string name="pi_nao_entendi">Saya tidak memahami permintaan itu.</string>

@@ -52,7 +52,7 @@ internal fun PlayerListaTela.mostrarDetalhe(c: Canal?) {
     val atual = prox.firstOrNull()?.takeIf { agora >= it.inicio }
     if (atual == null) {
         detTitulo.text = c.nome
-        detHorario.text = if (prox.isEmpty()) act.getString(R.string.player_sem_guia) else ""
+        detHorario.text = if (prox.isEmpty()) act.getString(estadoGuia.semPrograma(c, curto = false)) else ""
         detBarra.visibility = View.INVISIBLE
         detDescricao.text = ""
     } else {

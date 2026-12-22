@@ -149,7 +149,6 @@ class CasasActivity : Activity() {
         val d = CaixaTv(this).setTitle(getString(R.string.casas_digitar)).setView(moldura)
             .setPositiveButton(getString(R.string.casas_conectar)) { _, _ -> usar(campo.text.toString()) }
             .setNegativeButton(android.R.string.cancel, null).create()
-        CampoTv.enterConfirma(campo, d)
         d.setOnShowListener { campo.requestFocus() }
         d.show()
     }

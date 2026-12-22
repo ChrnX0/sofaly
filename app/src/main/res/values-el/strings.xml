@@ -487,6 +487,8 @@
     </plurals>
     <string name="player_acao_guia">Οδηγός προγράμματος</string>
     <string name="player_sem_guia_curto">Χωρίς οδηγό προγράμματος</string>
+    <string name="player_guia_carregando">Φόρτωση οδηγού προγράμματος…</string>
+    <string name="player_guia_falhou">Δεν ήταν δυνατή η φόρτωση του οδηγού</string>
     <string name="player_busca_dica">Όνομα καναλιού ή προγράμματος</string>
     <string name="player_busca_nada">Δεν βρέθηκε τίποτα για «%1$s».</string>
     <string name="player_filtro_qualquer">Οποιαδήποτε</string>

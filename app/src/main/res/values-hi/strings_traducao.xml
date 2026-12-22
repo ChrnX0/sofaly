@@ -195,6 +195,7 @@
     <string name="rt_internet">इंटरनेट: %1$s</string>
     <string name="rt_sem_queda">कोई रुकावट नहीं</string>
     <string name="rt_titulo">TV पर आपका हफ़्ता</string>
+    <string name="rt_medir_agora">अभी मापें</string>
     <string name="rt_player">TV और फ़िल्में</string>
     <string name="pi_bloqueado">TV की पुष्टियों में ब्लॉक।</string>
     <string name="pi_nao_entendi">अनुरोध समझ नहीं आया।</string>

@@ -31,6 +31,7 @@ class CaixaTv(private val ctx: Context, @Suppress("UNUSED_PARAMETER") tema: Int 
     private var neutro: Pair<CharSequence, ((DialogInterface, Int) -> Unit)?>? = null
     private var aoCancelar: (() -> Unit)? = null
     private var aoFechar: (() -> Unit)? = null
+    private var enterConfirma = true
 
     fun setTitle(t: CharSequence?) = apply { titulo = t }
     fun setTitle(id: Int) = apply { titulo = ctx.getString(id) }
@@ -45,6 +46,12 @@ class CaixaTv(private val ctx: Context, @Suppress("UNUSED_PARAMETER") tema: Int 
     fun setOnCancelListener(f: (DialogInterface) -> Unit) = apply { aoCancelar = { f(janela!!) } }
     fun setOnDismissListener(f: (DialogInterface) -> Unit) = apply { aoFechar = { f(janela!!) } }
 
+    /**
+     * Enter no campo = botão de ação ([CampoTv.enterConfirma]) já vem ligado. Desligar só onde o OK tem de vir do controle
+     * físico (PinNaTela com soControle): lá o Enter do teclado apenas leva o foco ao OK.
+     */
+    fun enterConfirma(sim: Boolean) = apply { enterConfirma = sim }
+
     private var janela: Janela? = null
 
     /** O Dialog pronto. getButton(BUTTON_*) devolve a pílula, como no AlertDialog. */
@@ -56,7 +63,7 @@ class CaixaTv(private val ctx: Context, @Suppress("UNUSED_PARAMETER") tema: Int 
     fun create(): Janela {
         val d = Janela(ctx)
         janela = d
-        val cartao = LinearLayout(ctx).apply {
+        val cartao = Cartao(ctx).apply {
             orientation = LinearLayout.VERTICAL
             clipChildren = false; clipToPadding = false
             setPaddingRelative(dp(Estilo.E3 + 8), dp(Estilo.E3 + 8), dp(Estilo.E3 + 8), dp(Estilo.E3 + 8))
@@ -82,10 +89,17 @@ class CaixaTv(private val ctx: Context, @Suppress("UNUSED_PARAMETER") tema: Int 
                 addView(Estilo.texto(ctx, Estilo.Papel.LEGENDA, it).apply { textSize = 18f; setLineSpacing(0f, 1.25f) })
             }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(Estilo.E1 + 4) })
         }
+        val campos = ArrayList<EditText>()
         corpo?.let { v ->
             (v.parent as? ViewGroup)?.removeView(v)
-            estilizarCampos(v)
-            cartao.addView(v, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(Estilo.E2) })
+            estilizarCampos(v, campos)
+            // Com campo, o corpo rola: o peso 1 com altura do conteúdo só ENCOLHE quando o cartão não cabe (teclado aberto).
+            val conteudo = if (campos.isEmpty() || temRolagem(v)) v else ScrollView(ctx).apply {
+                isVerticalScrollBarEnabled = false; isFocusable = false   // não é parada do controle; quem rola é o foco dos campos
+                addView(v, ViewGroup.LayoutParams(-1, -2))
+            }
+            cartao.addView(conteudo, LinearLayout.LayoutParams(-1, -2, if (conteudo is ScrollView && campos.isNotEmpty()) 1f else 0f)
+                .apply { topMargin = dp(Estilo.E2) })
         }
         // Ordem do Estilo.dialogo: o seguro à esquerda (Cancelar), o neutro no meio, a ação à direita.
         val linha = LinearLayout(ctx).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.END; clipChildren = false }
@@ -109,6 +123,10 @@ class CaixaTv(private val ctx: Context, @Suppress("UNUSED_PARAMETER") tema: Int 
             setDimAmount(0.6f)
             setLayout(dp(640), ViewGroup.LayoutParams.WRAP_CONTENT)
         }
+        if (campos.isNotEmpty()) {
+            caberAcimaDoTeclado(d, cartao)
+            if (enterConfirma && positivo != null) CampoTv.enterConfirma(campos, d)
+        }
         aoCancelar?.let { f -> d.setOnCancelListener { f() } }
         aoFechar?.let { f -> d.setOnDismissListener { f() } }
         // Sem campo, o foco começa no botão seguro; com campo, quem chama põe o foco nele (setOnShowListener).
@@ -120,9 +138,45 @@ class CaixaTv(private val ctx: Context, @Suppress("UNUSED_PARAMETER") tema: Int 
 
     private fun dp(v: Int) = Estilo.dp(ctx, v)
 
-    /** Campos de texto no padrão das Configurações: superfície escura, fio claro e borda branca no foco. */
-    private fun estilizarCampos(v: View) {
+    /** O cartão, com um teto de altura opcional ([teto] em px; 0 = sem teto). */
+    private class Cartao(ctx: Context) : LinearLayout(ctx) {
+        var teto = 0
+            set(v) { if (field != v) { field = v; requestLayout() } }
+        override fun onMeasure(w: Int, h: Int) {
+            val cabe = if (MeasureSpec.getMode(h) == MeasureSpec.UNSPECIFIED) Int.MAX_VALUE else MeasureSpec.getSize(h)
+            super.onMeasure(w, if (teto in 1 until cabe) MeasureSpec.makeMeasureSpec(teto, MeasureSpec.AT_MOST) else h)
+        }
+    }
+
+    /**
+     * Teclado aberto: o Android centra a caixa na área livre, mas não a encolhe; a de dois campos (CEP e número) ficava com
+     * os botões embaixo do teclado (Sala, 22/12/2026). Aqui o cartão perde exatamente o pedaço coberto e os campos rolam.
+     * O teto fica até o teclado fechar: solto antes, o cartão cresceria e seria coberto de novo, sem parar.
+     */
+    private fun caberAcimaDoTeclado(d: Janela, cartao: Cartao) {
+        // Sem isto o corpo rolável faria o Android trocar sozinho para "resize", que põe margem por conta própria.
+        d.window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_PAN)
+        if (android.os.Build.VERSION.SDK_INT < 30) return   // antes do Android 11 o sistema não diz a altura do teclado
+        // Na raiz da janela, e não no cartão: o Android gasta os recuos antes de eles chegarem ao conteúdo.
+        d.window?.decorView?.setOnApplyWindowInsetsListener { v, insets ->
+            val teclado = android.view.WindowInsets.Type.ime()
+            val coberto = insets.getInsets(teclado).bottom
+            when {
+                !insets.isVisible(teclado) -> cartao.teto = 0
+                coberto > 0 && v.height > coberto -> cartao.teto = v.height - coberto
+                coberto > 0 && v.height == 0 -> v.post { v.requestApplyInsets() }   // teclado chegou antes da 1ª medida
+            }
+            v.onApplyWindowInsets(insets)   // o que a raiz já fazia
+        }
+    }
+
+    private fun temRolagem(v: View): Boolean =
+        v is ScrollView || v is ViewGroup && (0 until v.childCount).any { temRolagem(v.getChildAt(it)) }
+
+    /** Campos de texto no padrão das Configurações: superfície escura, fio claro e borda branca no foco. Junta-os em [campos]. */
+    private fun estilizarCampos(v: View, campos: MutableList<EditText>) {
         if (v is EditText) {
+            campos += v
             val normal = Estilo.fundo(ctx, Estilo.SUPERFICIE_ALTA, Estilo.RAIO_PEQUENO)
             val focado = Estilo.fundo(ctx, Estilo.SUPERFICIE_ALTA, Estilo.RAIO_PEQUENO, Estilo.FOCO, 2)
             v.background = if (v.isFocused) focado else normal
@@ -135,7 +189,7 @@ class CaixaTv(private val ctx: Context, @Suppress("UNUSED_PARAMETER") tema: Int 
             if (v.inputType == InputType.TYPE_NULL) v.inputType = InputType.TYPE_CLASS_TEXT
             return
         }
-        if (v is ViewGroup) for (i in 0 until v.childCount) estilizarCampos(v.getChildAt(i))
+        if (v is ViewGroup) for (i in 0 until v.childCount) estilizarCampos(v.getChildAt(i), campos)
         if (v is TextView && v !is EditText) v.setTextColor(Estilo.TEXTO_2)
     }
 }

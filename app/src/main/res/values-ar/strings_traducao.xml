@@ -195,6 +195,7 @@
     <string name="rt_internet">الإنترنت: %1$s</string>
     <string name="rt_sem_queda">لا انقطاعات</string>
     <string name="rt_titulo">أسبوعك على التلفزيون</string>
+    <string name="rt_medir_agora">القياس الآن</string>
     <string name="rt_player">التلفزيون والأفلام</string>
     <string name="pi_bloqueado">محظور في تأكيدات التلفزيون.</string>
     <string name="pi_nao_entendi">لم أفهم الطلب.</string>

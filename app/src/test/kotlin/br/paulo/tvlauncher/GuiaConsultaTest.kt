@@ -5,6 +5,7 @@ import br.paulo.tvlauncher.player.Guia
 import br.paulo.tvlauncher.player.GuiaConsulta
 import br.paulo.tvlauncher.player.GuiaExtra
 import br.paulo.tvlauncher.player.M3u
+import br.paulo.tvlauncher.player.PlayerGrade
 import br.paulo.tvlauncher.player.Programa
 import br.paulo.tvlauncher.player.Xmltv
 import java.io.IOException
@@ -143,8 +144,15 @@ class GuiaConsultaTest {
         assertTrue(GuiaConsulta.proximos(l, 0, -1).isEmpty())
     }
 
-    @Test fun janelaDe1hAtrasA14hAFrente() {
-        assertEquals((10 * h - h) to (10 * h + 14 * h), GuiaConsulta.janela(10 * h))
+    @Test fun janelaVaiAteDepoisDaProximaMadrugada() {
+        // Sala, 21/12/2026: com 14 h, o guia baixado de madrugada acabava à tarde. A madrugada pula guia de menos de 6 h,
+        // então ele precisa durar 24 + 6 h.
+        assertEquals((10 * h - h) to (10 * h + 32 * h), GuiaConsulta.janela(10 * h, 2792))
+        assertTrue(GuiaConsulta.HORAS_MAX >= 24 + 6)
+        // Lista enorme: menos horas, para o fim do arquivo não ficar sem guia; nunca menos que o alcance da grade.
+        val (de, ate) = GuiaConsulta.janela(0, 7000)
+        assertTrue(7000L * ((ate - de) / h) <= Xmltv.MAX_PROGRAMAS_BANCO)
+        assertEquals(PlayerGrade.ALCANCE, GuiaConsulta.janela(0, 50_000).second)
         assertEquals(1f, GuiaConsulta.progresso(p("a", 0, h, "x"), 2 * h))
     }
 

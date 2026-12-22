@@ -223,6 +223,7 @@
         <item quantity="other">%d avbrott</item>
     </plurals>
     <string name="rt_titulo">Din vecka med tv</string>
+    <string name="rt_medir_agora">Mät nu</string>
     <string name="rt_player">Tv och filmer</string>
     <string name="pi_bloqueado">Blockerat i tv:ns Bekräftelser.</string>
     <string name="pi_nao_entendi">Jag förstod inte förfrågan.</string>

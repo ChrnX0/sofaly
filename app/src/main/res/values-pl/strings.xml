@@ -423,6 +423,8 @@
     <string name="series_temporada">Sezon %1$d</string>
     <string name="player_acao_guia">Program TV</string>
     <string name="player_sem_guia_curto">Brak programu TV</string>
+    <string name="player_guia_carregando">Ładowanie programu TV…</string>
+    <string name="player_guia_falhou">Nie udało się wczytać programu TV</string>
     <string name="player_busca_dica">Nazwa kanału lub audycji</string>
     <string name="player_busca_nada">Nic nie znaleziono dla „%1$s”.</string>
     <string name="player_filtro_qualquer">Dowolna</string>

@@ -487,6 +487,8 @@
     </plurals>
     <string name="player_acao_guia">Műsorújság</string>
     <string name="player_sem_guia_curto">Nincs műsorújság</string>
+    <string name="player_guia_carregando">Műsorújság betöltése…</string>
+    <string name="player_guia_falhou">Nem sikerült betölteni a műsorújságot</string>
     <string name="player_busca_dica">Csatorna vagy műsor neve</string>
     <string name="player_busca_nada">Nincs találat erre: „%1$s”.</string>
     <string name="player_filtro_qualquer">Bármelyik</string>

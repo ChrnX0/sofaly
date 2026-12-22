@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.network.estadoInternet
 import br.paulo.tvlauncher.AppContext
 import br.paulo.tvlauncher.ClockAge
 import android.content.Context
@@ -21,7 +22,7 @@ import java.net.URL
  *
  * Tudo aqui faz rede ou disco: chamar FORA da thread da tela. Regras:
  * - Lista: vale 12 h no cache. Sem rede, usa o cache velho (melhor um canal que talvez mudou do que tela vazia).
- * - Guia: vale 6 h, só os canais da lista e só de 1 h atrás até 14 h à frente, num banco SQLite consultado por canal
+ * - Guia: vale 6 h, só os canais da lista e só de 1 h atrás até 32 h à frente, num banco SQLite consultado por canal
  *   (GuiaBanco; o arquivo inteiro não cabe na memória).
  * - Tetos de tamanho: 30 MB para a lista, 150 MB para o guia (lido em fluxo, nunca inteiro na memória).
  * - O endereço nunca vai para o log (no Xtream ele leva a senha): só o nome do servidor.
@@ -298,14 +299,27 @@ object PlayerCarga {
     /**
      * A última tentativa de QUALQUER processo (o :player e a HOME baixam o guia cada um): a data de um arquivo vazio
      * na pasta do player. Antes era só a variável do processo, e cada processo novo baixava o guia inteiro de novo
-     * (até 150 MB) quando o fornecedor atrasa o XMLTV.
+     * (até 150 MB) quando o fornecedor atrasa o XMLTV. O conteúdo diz por que ela falhou ([FalhaGuia]); vazio = não falhou.
      */
     private fun marcaTentativa(ctx: Context) = File(PlayerArmazem.pasta(ctx), "guia.tentativa")
     private fun ultimaTentativa(ctx: Context) = maxOf(ultimaTentativaGuia, marcaTentativa(ctx).lastModified())
-    private fun anotarTentativa(ctx: Context, agora: Long) {
+    internal fun anotarTentativa(ctx: Context, agora: Long, falha: FalhaGuia? = null) {
         ultimaTentativaGuia = agora
-        runCatching { marcaTentativa(ctx).let { if (!it.exists()) it.createNewFile(); it.setLastModified(agora) } }
+        runCatching { marcaTentativa(ctx).let { it.writeText(falha?.name.orEmpty()); it.setLastModified(agora) } }
+            .onFailure { Log.w(TAG, "guia: não anotei a tentativa (${it.javaClass.simpleName})") }
     }
+
+    /** Por que o último download do guia (de qualquer processo) não trouxe nada; null = não falhou. Disco: fora da tela. */
+    fun falhaDoGuia(ctx: Context): FalhaGuia? = FalhaGuia.ler(runCatching { marcaTentativa(ctx).takeIf { it.exists() }?.readText() }.getOrNull())
+
+    private fun podeTentarGuia(ctx: Context, agora: Long) =
+        FalhaGuia.podeTentar(falhaDoGuia(ctx), ultimaTentativa(ctx), agora) { estadoInternet(ctx).first }
+
+    /** O último download falhou e [g] não tem nada passando agora: a tela diz que não carregou, e não "sem guia". Disco. */
+    fun guiaNaoCarregou(ctx: Context, g: Guia): Boolean = falhaDoGuia(ctx) != null && g.comProgramaAgora(System.currentTimeMillis()).isEmpty()
+
+    /** A internet voltou (HistoricoRede): baixa o guia se a última tentativa falhou por falta dela. Fora da thread da tela. */
+    fun guiaQuandoAInternetVolta(ctx: Context): Boolean = falhaDoGuia(ctx) == FalhaGuia.SEM_INTERNET && guiaEmSegundoPlano(ctx)
 
     /**
      * Percorre o guia guardado (nunca baixa): cada programa que começa entre [desde] e [ate]. Abre só para leitura e
@@ -332,7 +346,7 @@ object PlayerCarga {
     /**
      * Atualiza o guia sem ninguém abrir a TV ao vivo (Sala, v490854, 07/12/2026: conta nova com 2.414 canais e "0 títulos
      * do guia"; "Hoje na TV", "Meu time" e "Próximo jogo" ficam vazios porque só o player baixava o guia). Chamada pela
-     * manutenção da madrugada e pela HOME. Só baixa se o guia está velho ou ausente; [guia] já limita (janela de 15 h,
+     * manutenção da madrugada e pela HOME. Só baixa se o guia está velho ou ausente; [guia] já limita (janela de até 33 h,
      * só os canais da lista, 150 MB de XML lidos em fluxo, 150 mil programas, 1 tentativa por hora). Rede e disco: FORA
      * da thread da tela. true = tentou baixar.
      */
@@ -345,14 +359,17 @@ object PlayerCarga {
     }
 
     /**
-     * O guia está velho (passou da validade ou nem existe) e já dá para tentar de novo? Barato (só a data do arquivo):
-     * a PlayerActivity chama ao voltar para a frente e, se for o caso, recarrega o guia fora da thread da tela.
+     * O guia está velho (passou da validade ou nem existe) e já dá para tentar de novo? Também vale o guia novo pela data que
+     * não tem nada no ar e cuja troca falhou. Download em andamento = true: quem chama entra na fila de [guia] e recebe o guia
+     * novo; sem isso, com a internet de volta e a HOME na frente, a TV ao vivo aberta ficava com o antigo (Codex, #2341).
+     * Barato (só a data do arquivo, fora de falha): a PlayerActivity chama ao voltar para a frente e, se for o caso, recarrega o guia fora da thread da tela.
      */
     fun guiaVelho(ctx: Context): Boolean {
         val agora = System.currentTimeMillis()
         val arquivo = arquivoGuia(ctx)
         val velho = !arquivo.exists() || ClockAge.of(arquivo.lastModified(), agora) >= VALIDADE_GUIA
-        return velho && ClockAge.of(ultimaTentativa(ctx), agora) >= 3_600_000L
+            || (falhaDoGuia(ctx) != null && guiaGuardado(ctx)?.let { guiaNaoCarregou(ctx, it) } == true)
+        return baixandoGuia(ctx) || (velho && podeTentarGuia(ctx, agora))
     }
 
     /**
@@ -395,18 +412,53 @@ object PlayerCarga {
             // Fresco pela data mas sem NENHUM programa passando agora (visto na Sala 16/11/2026: todo canal "Sem guia de
             // programação" até forçar o download, que trouxe 1232 canais com programa): baixa de novo, no máximo 1 vez por hora.
             abrirGuia(arquivo)?.let { g ->
-                if (ClockAge.of(ultimaTentativa(ctx), agora) < 3_600_000L || g.comProgramaAgora(agora).isNotEmpty()) return g
+                if (g.comProgramaAgora(agora).isNotEmpty() || !(baixandoGuia(ctx) || podeTentarGuia(ctx, agora))) return g
                 Log.i(TAG, "guia sem nada passando agora: baixando de novo")
             }
         }
-        // Sem guia usável (a lista não casa nenhum tvg-id, o xmltv deu erro, banco ilegível), cada abertura do player
-        // baixava de novo (até 150 MB, 3 tentativas). Também aqui: no máximo 1 vez por hora.
-        if (!forcar && ClockAge.of(ultimaTentativa(ctx), agora) < 3_600_000L) return abrirGuia(arquivo) ?: Guia(emptyList())
-        val guardar = !forcar
-        anotarTentativa(ctx, agora)   // antes do "sem tvg-id" abaixo: senão cada zapping abria uma thread à toa
-        val ids = canais.mapNotNull { it.guiaId.ifEmpty { null } }.toSet()
-        if (ids.isEmpty()) return Guia(emptyList())
-        return baixarGuia(ctx, canais, ids, pasta, arquivo, agora, guardar)
+        // Um download por vez entre os processos (a HOME e o :player). Antes quem chegava no meio via a tentativa do outro
+        // anotada, voltava na hora com o guia vazio e ficava com ele: a TV ao vivo aberta enquanto a HOME baixava seguia sem
+        // guia. Agora espera o outro terminar e abre o que ele gravou.
+        return comTravaDoGuia(ctx) {
+            // Sem guia usável (a lista não casa nenhum tvg-id, o xmltv deu erro, banco ilegível), cada abertura do player
+            // baixava de novo (até 150 MB, 3 tentativas). Também aqui: no máximo 1 vez por hora, ou quando a internet volta.
+            val ja = System.currentTimeMillis()   // a espera pela trava pode ter sido de minutos
+            if (!forcar && !podeTentarGuia(ctx, ja)) return@comTravaDoGuia abrirGuia(arquivo) ?: Guia(emptyList())
+            anotarTentativa(ctx, ja)   // antes do "sem tvg-id" abaixo: senão cada zapping abria uma thread à toa
+            val ids = canais.mapNotNull { it.guiaId.ifEmpty { null } }.toSet()
+            if (ids.isEmpty()) Guia(emptyList()) else baixarGuia(ctx, canais, ids, pasta, arquivo, ja, guardar = !forcar)
+        }
+    }
+
+    /**
+     * O guia que está no disco agora, do jeito que está (nunca baixa nem espera): a TV ao vivo mostra ele enquanto o novo
+     * não chega, e troca por ele quando outro processo baixou. Sem mudança no arquivo devolve o MESMO objeto. null = não há.
+     */
+    fun guiaGuardado(ctx: Context): Guia? = abrirGuia(arquivoGuia(ctx))
+
+    private val travaGuia = Any()
+    @Volatile private var travaMinha = false   // uma thread deste processo está dentro da trava
+
+    /** Algum processo está baixando o guia agora? Pergunta à própria trava: se o outro morrer no meio, ela já está solta. */
+    private fun baixandoGuia(ctx: Context): Boolean = travaMinha || synchronized(travaGuia) {
+        val trava = File(PlayerArmazem.pasta(ctx), "guia.lock")
+        if (!trava.exists()) return false
+        // null = outro processo segura. Sem conseguir perguntar (disco), segue como se ninguém baixasse.
+        runCatching { java.io.RandomAccessFile(trava, "rw").use { a -> a.channel.tryLock()?.release() == null } }
+            .getOrElse { it is java.nio.channels.OverlappingFileLockException }
+    }
+
+    /**
+     * O synchronized vale entre as threads do processo; o FileLock (guia.lock), entre a HOME e o :player (igual ao
+     * podcasts.lock). O sistema solta o FileLock se o processo morrer no meio do download.
+     */
+    private fun <T> comTravaDoGuia(ctx: Context, bloco: () -> T): T = synchronized(travaGuia) {
+        val arq = runCatching { java.io.RandomAccessFile(File(PlayerArmazem.pasta(ctx), "guia.lock"), "rw") }.getOrNull()
+        try {
+            val lock = runCatching { arq?.channel?.lock() }.getOrNull()
+            travaMinha = true
+            try { bloco() } finally { travaMinha = false; runCatching { lock?.release() } }
+        } finally { runCatching { arq?.close() } }
     }
 
     /**

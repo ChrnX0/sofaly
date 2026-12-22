@@ -423,6 +423,8 @@
     <string name="series_temporada">Musim %1$d</string>
     <string name="player_acao_guia">Panduan acara</string>
     <string name="player_sem_guia_curto">Tidak ada panduan acara</string>
+    <string name="player_guia_carregando">Memuat panduan acara…</string>
+    <string name="player_guia_falhou">Gagal memuat panduan acara</string>
     <string name="player_busca_dica">Nama saluran atau acara</string>
     <string name="player_busca_nada">Tidak ditemukan apa pun untuk “%1$s”.</string>
     <string name="player_filtro_qualquer">Semua</string>

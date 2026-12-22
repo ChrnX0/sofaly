@@ -423,6 +423,8 @@
     <string name="series_temporada">Сезон %1$d</string>
     <string name="player_acao_guia">Телепрограмма</string>
     <string name="player_sem_guia_curto">Нет телепрограммы</string>
+    <string name="player_guia_carregando">Загрузка телепрограммы…</string>
+    <string name="player_guia_falhou">Не удалось загрузить телепрограмму</string>
     <string name="player_busca_dica">Название канала или передачи</string>
     <string name="player_busca_nada">По запросу «%1$s» ничего не найдено.</string>
     <string name="player_filtro_qualquer">Любое</string>

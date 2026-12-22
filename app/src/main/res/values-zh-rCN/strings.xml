@@ -423,6 +423,8 @@
     <string name="series_temporada">第 %1$d 季</string>
     <string name="player_acao_guia">节目指南</string>
     <string name="player_sem_guia_curto">无节目指南</string>
+    <string name="player_guia_carregando">正在加载节目指南…</string>
+    <string name="player_guia_falhou">无法加载节目指南</string>
     <string name="player_busca_dica">频道或节目名称</string>
     <string name="player_busca_nada">未找到“%1$s”。</string>
     <string name="player_filtro_qualquer">任意</string>

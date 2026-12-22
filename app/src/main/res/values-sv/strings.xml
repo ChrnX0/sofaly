@@ -487,6 +487,8 @@
     </plurals>
     <string name="player_acao_guia">Programguide</string>
     <string name="player_sem_guia_curto">Ingen programguide</string>
+    <string name="player_guia_carregando">Läser in programguiden…</string>
+    <string name="player_guia_falhou">Det gick inte att läsa in programguiden</string>
     <string name="player_busca_dica">Kanal- eller programnamn</string>
     <string name="player_busca_nada">Inget hittades för ”%1$s”.</string>
     <string name="player_filtro_qualquer">Alla</string>

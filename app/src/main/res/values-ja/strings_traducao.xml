@@ -195,6 +195,7 @@
     <string name="rt_internet">インターネット: %1$s</string>
     <string name="rt_sem_queda">切断なし</string>
     <string name="rt_titulo">今週の TV</string>
+    <string name="rt_medir_agora">今すぐ測定</string>
     <string name="rt_player">TV と映画</string>
     <string name="pi_bloqueado">TV の「確認」でブロックされています。</string>
     <string name="pi_nao_entendi">リクエストがわかりませんでした。</string>
