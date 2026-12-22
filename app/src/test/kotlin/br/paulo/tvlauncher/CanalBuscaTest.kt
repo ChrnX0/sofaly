@@ -144,6 +144,39 @@ class CanalBuscaTest {
         assertEquals("SBT (4): sem programação no guia.", CanalBusca.textoAgora(lista[2], Guia(progs), 0L, TimeZone.getTimeZone("UTC")))
     }
 
+    // 22/12/2026, Sala: "Discovery Channel" caía na FHD, que vem sem guia do provedor, e respondia "sem programação" com a
+    // grade cheia (a lista junta as qualidades e usa o guia de outra delas).
+    private val discovery = listOf(
+        canal("d:1", "Discovery Channel FHD", 134, grupo = "Discovery"),
+        canal("d:2", "Discovery Channel HD", 135, grupo = "Discovery", guia = "discovery"),
+        canal("d:3", "Discovery Turbo FHD", 153, grupo = "Discovery"),
+    )
+
+    private fun oQuePassa(canal: String, permitido: (Canal) -> Boolean): Pair<ComandosIa.Plano, Set<String>> {
+        val h = 3_600_000L
+        var lidos = emptySet<String>()
+        val dados = CanalBusca.Dados(discovery, permitido, { ids -> lidos = ids
+            Guia(listOf(Programa("discovery", 17 * h, 18 * h, "Ed Stafford")).filter { it.guiaId in ids }) })
+        val plano = ComandosIa.conferir("""{"acoes":[{"tipo":"o_que_passa","canal":"$canal"}]}""", emptyMap())
+        return CanalBusca.resolver(plano, dados, 17 * h + 600_000L, TimeZone.getTimeZone("UTC")) to lidos
+    }
+
+    @Test fun oQuePassaUsaOGuiaDeOutraQualidadeDoMesmoCanal() {
+        for (pedido in listOf("Discovery Channel", "134")) {
+            val (r, lidos) = oQuePassa(pedido) { true }
+            assertEquals("Discovery Channel (134) agora: Ed Stafford (até 18:00).", r.acoes.single().descricao)
+            assertEquals(setOf("discovery"), lidos)
+        }
+        // Canal sem guia em nenhuma qualidade continua dizendo que não tem, e não pega o do vizinho.
+        assertEquals("Discovery Turbo FHD (153): sem programação no guia.", oQuePassa("Discovery Turbo") { true }.first.acoes.single().descricao)
+    }
+
+    @Test fun oQuePassaNaoLeOGuiaDeVarianteBloqueada() {
+        val (r, lidos) = oQuePassa("134") { it.id != "d:2" }
+        assertEquals("Discovery Channel FHD (134): sem programação no guia.", r.acoes.single().descricao)
+        assertTrue(lidos.isEmpty())
+    }
+
     @Test fun frasesDeVoz() {
         fun t(f: String) = (CanalBusca.interpretarFrase(f) as? CanalBusca.PedidoVoz.Tocar)?.canal
         fun q(f: String) = (CanalBusca.interpretarFrase(f) as? CanalBusca.PedidoVoz.OQuePassa)?.canal
