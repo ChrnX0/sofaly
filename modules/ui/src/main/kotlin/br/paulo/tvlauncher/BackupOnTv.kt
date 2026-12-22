@@ -21,7 +21,7 @@ import br.paulo.tvlauncher.settings.dataEHora
 import br.paulo.tvlauncher.settings.foraDaTela
 import br.paulo.tvlauncher.settings.gravarNaTv
 import br.paulo.tvlauncher.settings.ladoDoQr
-import br.paulo.tvlauncher.settings.lendoNaTv
+import br.paulo.tvlauncher.settings.fazendoNaTv
 import br.paulo.tvlauncher.settings.listaNaTv
 import br.paulo.tvlauncher.settings.mostrarQrNaTv
 import br.paulo.tvlauncher.settings.pastaParaGravarNaTv
@@ -99,7 +99,7 @@ internal fun BackupNoturnoActivity.backupCompletoEmArquivo() {
             if (outra != senha) { mostrar(getString(R.string.bkn_senha_diferente)); return@caixaSenha }
             pastaParaGravarNaTv(titulo) { pasta ->
                 val app = applicationContext
-                lendoNaTv(titulo, {
+                fazendoNaTv(titulo, {
                     FilePickOnTv.gravar(app, pasta, "launcher-backup-completo.json", BackupCompleto.exportar(app, senha))
                         .also { PainelArmazem.registrar(app, REGISTRO_TV, "baixar backup completo", "ok") }
                 }) { nome -> mostrar(if (nome == null) getString(R.string.tvp_nao_gravou) else getString(R.string.tvc_salvo) + "\n" + nome) }
@@ -132,7 +132,7 @@ fun BackupNoturnoActivity.levarParaTvNova() {
     textoNaTv(titulo, getString(R.string.tvp_levar_codigo), max = 300, endereco = true) { codigo ->
         confirmarNaTv(titulo, getString(R.string.tvp_levar_p), getString(android.R.string.ok)) {
             // O motivo volta como código da frase: a mensagem de MudarDeTv é a chave, em português, do painel.
-            lendoNaTv(titulo, {
+            fazendoNaTv(titulo, {
                 try {
                     MudarDeTv.enviar(app, codigo)
                     PainelArmazem.registrar(app, REGISTRO_TV, "levar para TV nova", "ok")

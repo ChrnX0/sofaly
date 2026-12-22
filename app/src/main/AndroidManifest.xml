@@ -84,6 +84,12 @@
          pelo próprio shell na primeira vez (PainelArquivos.garantirAcesso). Sem isso, só enxergaria as pastas dele. -->
     <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
         tools:ignore="ScopedStorage" />
+    <!-- Android 10: não existe o "acesso a todos os arquivos"; o seletor de arquivos da TV (FilePickOnTv) lê e grava com
+         a permissão comum, pedida na hora. Do 11 em diante ela não é declarada (vale a de cima). -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29" />
 
     <!-- Listar todos os apps instalados: painel no navegador (aba Aplicativos, fichas, permissões por app). Até 12/11/2026
          também servia ao Shizuku sob demanda, que saiu junto com o servidor do Shizuku embutido. -->
@@ -140,6 +146,7 @@
     <!-- android:name: LauncherApp liga o registro local de erros (RegistroErros.kt) em todo processo do app. -->
     <application
         android:name=".LauncherApp"
+        android:requestLegacyExternalStorage="true"
         android:supportsRtl="true"
         android:allowBackup="false"
         android:dataExtractionRules="@xml/extracao"

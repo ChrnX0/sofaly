@@ -4,6 +4,7 @@ import android.app.Activity
 import android.app.Dialog
 import android.text.InputFilter
 import android.text.InputType
+import android.text.method.DigitsKeyListener
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -66,6 +67,8 @@ internal fun Activity.textoNaTv(
     inicial: String? = null,
     max: Int = 60,
     numero: Boolean = false,
+    /** Com [numero]: aceita centavos, com ponto ou vírgula (o teclado em português mostra vírgula). */
+    decimal: Boolean = false,
     endereco: Boolean = false,
     senha: Boolean = false,
     vazio: Boolean = false,
@@ -81,6 +84,10 @@ internal fun Activity.textoNaTv(
             numero -> InputType.TYPE_CLASS_NUMBER
             endereco -> InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI   // sem maiúscula nem corretor
             else -> InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
+        }
+        if (numero && decimal) {
+            keyListener = DigitsKeyListener.getInstance("0123456789.,")
+            setRawInputType(InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL)   // o teclado numérico
         }
         if (inicial != null) { setText(inicial); setSelection(inicial.length.coerceAtMost(max)) }
     }

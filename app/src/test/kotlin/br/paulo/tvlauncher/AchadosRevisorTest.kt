@@ -17,10 +17,8 @@ import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.settings.FilePickOnTv
 import br.paulo.tvlauncher.settings.iaDaSofyNaTv
-import br.paulo.tvlauncher.telas.ChaveiroDeTeste
-import br.paulo.tvlauncher.telas.RedeDeTeste
-import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -53,12 +51,12 @@ class AchadosRevisorTest {
         """<outline type="rss" text="Teste" xmlUrl="http://feed.exemplo.invalid/rss"/></body></opml>"""
 
     @Before fun preparar() {
-        ChaveiroDeTeste.instalar(); AppContext.app = app
+        AppContext.app = app
         InstrumentationRegistry.getInstrumentation().setInTouchMode(false)
-        RedeDeTeste.ligar { null }
     }
 
-    @After fun limpar() { RedeDeTeste.desligar() }
+    /** A lista do arquivo foi assinada? (A casa já vem com alguns podcasts: contar não serve.) */
+    private fun assinou() = Podcasts.assinaturas(app).any { it.url == "http://feed.exemplo.invalid/rss" }
 
     private fun esperar(ms: Long = 1500) =
         repeat((ms / 50).toInt()) { Thread.sleep(50); ShadowLooper.idleMainLooper(50, TimeUnit.MILLISECONDS) }
@@ -148,7 +146,7 @@ class AchadosRevisorTest {
             janela().getButton(DialogInterface.BUTTON_NEGATIVE)!!.performClick()
         } finally { trava.countDown() }
         esperar(3000)
-        assertEquals("cancelado não assina nada", 0, Podcasts.assinaturas(app).size)
+        assertFalse("cancelado não assina nada", assinou())
     }
 
     @Test @Config(sdk = [29]) fun importarOpmlSemCancelarContinuaImportando() {
@@ -157,7 +155,7 @@ class AchadosRevisorTest {
         val tela = abrir(PodcastsActivity::class.java)
         tela.importarListaNaTv(); esperar()
         ateALinha("lista.opml").performClick(); esperar(3000)
-        assertEquals(1, Podcasts.assinaturas(app).size)
+        assertTrue(assinou())
     }
 
     @Test @Config(sdk = [29]) fun gravarAListaDePodcastsNaoFingeQueCancela() {
