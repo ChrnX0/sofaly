@@ -4,6 +4,10 @@
     <!-- Leitor de QR (ZXing). A câmera só abre quando a pessoa toca em "Ler o QR da TV". -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <!-- Microfone do painel dentro do app ("Falar na TV", "Medir o som"): pedido só quando a pessoa toca no botão. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
     <!-- Controle na notificação e na tela bloqueada (estudo global 20/11, ideia 16). Pedida só ao abrir o controle. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Vibração em cada tecla do controle nativo (ideia 14). -->

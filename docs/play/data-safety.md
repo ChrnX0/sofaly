@@ -37,6 +37,7 @@ passa pelo aparelho não conta como "coletado". Marquei de forma conservadora.
 | Compras | Coletado pela Google Play (não por nós) | o app só lê o plano |
 | Vídeos (recado em vídeo, degrau 4) | Não (fica na TV) | opt-in de quem mora; vídeo de até 30 s mandado pela família pelo link da casa, guardado só na TV e apagado em 30 dias |
 | Áudio (som no fone, degrau 4) | Não | o som do nosso player vai do aparelho para celulares da MESMA rede de casa, só enquanto a pessoa pede; não passa por servidor |
+| App do celular: câmera e microfone (painel da TV dentro do app: "Câmera na TV", "Falar na TV", "Medir o som", "Calibrar a imagem", ler QR) | Não | pedidos só ao tocar no botão; imagem, voz ou só os números da medição vão do celular para a TV da própria casa (ou pela rede Tailscale da própria pessoa), nada passa por servidor nosso |
 | Atividade (sessão junto / continuar em outra TV, degrau 4) | Não | opt-in "TVs da família": título, posição e pausa vão direto de uma TV da casa para outra da mesma conta Tailscale |
 
 Política de privacidade: [privacidade-sofaly.md](privacidade-sofaly.md) publicada no site antes de enviar.
