@@ -14,12 +14,14 @@ function desenharCertificado(c) {
     link.hidden = true;
     return;
   }
-  let texto = `Endereço com cadeado: ${c.endereco}. Válido até ${dataCurta(c.validoAte)}. ` +
-    `Impressão digital: ${c.impressao.slice(0, 23)}…`;
-  if (c.diasRestantes < 60) texto += ` Vence em ${c.diasRestantes} dias: gere um novo e instale de novo nos aparelhos.`;
-  if (c.nomeNoCertificado === false) texto += ` O nome "${c.nome}" ainda não está no certificado: toque em Gerar certificado novo.`;
-  if (!c.ipNoCertificado) texto += ' O IP da TV mudou desde o certificado: pelo nome continua funcionando; pelo IP, gere um novo.';
-  mostrar($('textoCertificado'), texto);
+  const frases = [`Endereço com cadeado: ${c.endereco}. Válido até ${dataCurta(c.validoAte)}. ` +
+    `Impressão digital: ${c.impressao.slice(0, 23)}…`];
+  if (c.diasRestantes < 60) frases.push(`Vence em ${c.diasRestantes} dias: gere um novo e instale de novo nos aparelhos.`);
+  if (c.nomeNoCertificado === false) frases.push(`O nome "${c.nome}" ainda não está no certificado: toque em Gerar certificado novo.`);
+  if (!c.ipNoCertificado) frases.push('O IP da TV mudou desde o certificado: pelo nome continua funcionando; pelo IP, gere um novo.');
+  mostrar($('textoCertificado'), frases.join(' '));
+  // Uma frase por nó de texto, para o tradutor (i18n.js) trocar cada uma.
+  $('textoCertificado').replaceChildren(...frases.flatMap((f, i) => (i ? [' ', f] : [f])));
   // Já está no https? Então o link não tem para onde levar.
   link.hidden = location.protocol === 'https:' && location.port === String(c.porta);
   link.href = c.endereco;
