@@ -20,8 +20,8 @@ object ReturnToSleep {
     private const val TAG = "TvLauncher.Reinicio"
     private const val EVERY_MS = 3_000L
 
-    /** [keyAt]: a hora da última tecla lida quando o boot começou; se mudou, alguém está usando. */
-    fun start(ctx: Context, keyAt: Long) {
+    /** Desiste se alguém mexeu desde que o processo subiu, mesmo antes daqui ([TvIdle.used]). */
+    fun start(ctx: Context) {
         val app = ctx.applicationContext
         val since = SystemClock.elapsedRealtime()
         Fundo.rodar("voltar-a-dormir") {
@@ -30,7 +30,7 @@ object ReturnToSleep {
             while (true) {
                 val answered = paired && VolumeLg.naRede(app) && VolumeLg.entrada(app) != null
                 val step = AutomaticRebootRules.next(SystemClock.elapsedRealtime() - since, paired, answered,
-                    used = TvIdle.lastKeyAt != keyAt, busy = !SaudeAcesso.naHome(app) || playing(app), screenOn = Desligamento.telaAcesa(app))
+                    used = TvIdle.used, busy = !SaudeAcesso.naHome(app) || playing(app), screenOn = Desligamento.telaAcesa(app))
                 if (step == Step.WAIT) { Thread.sleep(EVERY_MS); continue }
                 Log.i(TAG, "depois do reinício automático: $step (LG respondeu=$answered)")
                 if (step == Step.SLEEP) Handler(Looper.getMainLooper()).post { Desligamento.desligarTudo(app) }

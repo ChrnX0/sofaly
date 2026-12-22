@@ -6,6 +6,7 @@ import br.paulo.tvlauncher.alarm.AutomaticRebootRules.Step
 import br.paulo.tvlauncher.alarm.AutomaticRebootRules.isNextBoot
 import br.paulo.tvlauncher.alarm.AutomaticRebootRules.next
 import br.paulo.tvlauncher.alarm.AutomaticRebootRules.returnToSleep
+import br.paulo.tvlauncher.network.LgNetcast
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -23,6 +24,26 @@ class AutomaticRebootTest {
         assertTrue(returnToSleep(false, null, 7))
         assertFalse(returnToSleep(false, null, 8))
         assertFalse(returnToSleep(false, null, 21))
+    }
+
+    /** A LG com IP novo (DHCP) não responde no antigo: isso não é "desligada" (revisão do #2346). */
+    @Test fun lgComIpNovoNaoEDesligada() {
+        assertEquals(true, LgNetcast.ligada(responde = false, procuravel = true) { true })
+        assertEquals(false, LgNetcast.ligada(responde = false, procuravel = true) { false })
+        assertEquals("sem busca, não sabe", null, LgNetcast.ligada(responde = false, procuravel = false) { error("não procura") })
+        assertEquals(true, LgNetcast.ligada(responde = true, procuravel = false) { error("não procura") })
+        assertTrue(LgNetcast.mesmaFaixa("10.0.5.20", setOf("10.0.5.7")))
+        assertFalse(LgNetcast.mesmaFaixa("10.0.5.20", setOf("10.0.6.7")))
+        assertTrue(CodeSource.file("AutomaticReboot.kt").readText().contains("VolumeLg.ligada(app)"))
+    }
+
+    /** Tecla apertada com a HOME ainda subindo conta; a tela acender sozinha, não (revisão do #2346). */
+    @Test fun teclaAntesDoFimDoBootConta() {
+        assertTrue(CodeSource.file("ReturnToSleep.kt").readText().contains("used = TvIdle.used"))
+        val s = CodeSource.file("AutoDesligar.kt").readText()
+        assertTrue(s.contains("ACTION_SCREEN_ON) contarDeNovo()"))
+        assertTrue(s.substringAfter("fun atividade() {").substringBefore("}").contains("TvIdle.used = true"))
+        assertFalse(s.substringAfter("private fun contarDeNovo() {").substringBefore("\n    }").contains("TvIdle.used"))
     }
 
     @Test fun aMarcaValeUmaPartida() {

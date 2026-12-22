@@ -48,6 +48,16 @@ object LgNetcast {
         return p[0] == 10 || (p[0] == 172 && p[1] in 16..31) || (p[0] == 192 && p[1] == 168)
     }
 
+    /** A TV está na mesma faixa /24 de [ip]? Só nela a busca da LG pelo uuid vale. */
+    fun mesmaFaixa(ip: String, nossos: Set<String>): Boolean = nossos.any { it.substringBeforeLast('.') == ip.substringBeforeLast('.') }
+
+    /** Ligada, desligada ou null (não dá para saber): calada no IP guardado só é "desligada" se a busca também não a achar. */
+    fun ligada(responde: Boolean, procuravel: Boolean, achou: () -> Boolean): Boolean? = when {
+        responde -> true
+        !procuravel -> null
+        else -> achou()
+    }
+
     /** O erro do ROAP (200 = ok), ou null se a resposta não for do ROAP. */
     fun erro(xml: String): Int? = tag(xml, "ROAPError")?.toIntOrNull()
 

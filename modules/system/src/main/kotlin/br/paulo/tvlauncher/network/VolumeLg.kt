@@ -87,6 +87,17 @@ object VolumeLg {
         } catch (_: Exception) { false }
     }
 
+    /**
+     * A LG está ligada? Como [naRede], mas sem confundir "mudou de IP" com "desligada": sem resposta no IP guardado,
+     * procura a TV na rede inteira pelo uuid (até ~10 s, sem o intervalo de [reencontrar]). null = não dá para saber.
+     */
+    fun ligada(ctx: Context): Boolean? {
+        val p = prefs(ctx)
+        val antigo = p.getString(K_IP, null) ?: return null
+        val procuravel = p.getString(K_UUID, null) != null && LgNetcast.mesmaFaixa(antigo, HomeLan.ips())
+        return LgNetcast.ligada(naRede(ctx), procuravel) { synchronized(trava) { buscar(ctx) != null } }
+    }
+
     /** Aperta a tecla de energia da LG (desliga). false = não respondeu (já desligada, fora da rede ou não pareada). */
     fun desligar(ctx: Context): Boolean = synchronized(trava) { apertar(ctx, LgNetcast.TECLA_ENERGIA, 1) }
 
@@ -294,12 +305,16 @@ object VolumeLg {
 
     /** A LG mudou de IP? Procura o mesmo uuid na rede /24 do IP antigo (no máximo a cada 10 min). */
     private fun reencontrar(ctx: Context): String? {
+        val agora = SystemClock.elapsedRealtime()
+        if (ultimaBusca != 0L && ClockAge.of(ultimaBusca, agora) < BUSCA_A_CADA_MS) return null
+        return buscar(ctx)
+    }
+
+    private fun buscar(ctx: Context): String? {
         val p = prefs(ctx)
         val uuid = p.getString(K_UUID, null) ?: return null
         val antigo = p.getString(K_IP, null) ?: return null
-        val agora = SystemClock.elapsedRealtime()
-        if (ultimaBusca != 0L && ClockAge.of(ultimaBusca, agora) < BUSCA_A_CADA_MS) return null
-        ultimaBusca = agora
+        ultimaBusca = SystemClock.elapsedRealtime()
         val novo = procurar(antigo).firstOrNull { it.second.uuid == uuid }?.first ?: return null
         if (novo != antigo) { Log.i(TAG, "LG mudou de IP: $antigo -> $novo"); p.edit().putString(K_IP, novo).apply() }
         return novo

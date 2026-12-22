@@ -75,7 +75,6 @@ class BootReceiver : BroadcastReceiver() {
     }
 
     private fun ligarNoFundo(context: Context) {
-        val teclaAntes = TvIdle.lastKeyAt
         // O próprio Sofaly reiniciou a TV com a tela apagada (conserto): ela volta a dormir (ReturnToSleep.kt).
         val voltarADormir = AutomaticReboot.takeReturnToSleep(context)
         Rotinas.agendar(context)
@@ -97,6 +96,6 @@ class BootReceiver : BroadcastReceiver() {
         AcordarComLg.iniciar(context)
         if (!voltarADormir) StartupApp.aoReiniciar(context)   // "Ao ligar a TV": o app escolhido em Tela e energia (StartupApp.kt)
         DebloatPosOta.talvezReaplicar(context)   // a OTA desfez a limpeza? oculta de novo (DebloatPosOta.kt)
-        if (voltarADormir) ReturnToSleep.start(context, teclaAntes)
+        if (voltarADormir) ReturnToSleep.start(context)
     }
 }

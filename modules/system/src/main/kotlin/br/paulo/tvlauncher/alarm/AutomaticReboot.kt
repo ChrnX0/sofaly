@@ -28,7 +28,7 @@ object AutomaticReboot {
         val app = ctx.applicationContext
         val screenOn = app.getSystemService(PowerManager::class.java)?.isInteractive != false
         // Sem Wi-Fi (o caso do HistoricoRede) ou sem LG pareada, não há como saber se alguém vê a TV por outra entrada.
-        val lgOn = if (!screenOn && VolumeLg.configurado(app) && ActiveNetwork.isWifi(app)) VolumeLg.naRede(app) else null
+        val lgOn = if (!screenOn && VolumeLg.configurado(app) && ActiveNetwork.isWifi(app)) VolumeLg.ligada(app) else null
         val boot = bootCount(app)
         val back = boot > 0 && AutomaticRebootRules.returnToSleep(screenOn, lgOn, Calendar.getInstance().get(Calendar.HOUR_OF_DAY))
         val p = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)

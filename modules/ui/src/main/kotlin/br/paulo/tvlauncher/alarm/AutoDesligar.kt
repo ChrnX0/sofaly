@@ -103,7 +103,7 @@ object AutoDesligar {
             // Tela acendeu = alguém ligou a TV (ou o despertador): conta do zero. Apagou: some com o aviso.
             a.registerReceiver(object : BroadcastReceiver() {
                 override fun onReceive(c: Context, i: Intent) {
-                    if (i.action == Intent.ACTION_SCREEN_ON) atividade() else fecharAviso()
+                    if (i.action == Intent.ACTION_SCREEN_ON) contarDeNovo() else fecharAviso()
                     reagendar()
                 }
             }, IntentFilter().apply { addAction(Intent.ACTION_SCREEN_ON); addAction(Intent.ACTION_SCREEN_OFF) }, null, principal)
@@ -137,6 +137,11 @@ object AutoDesligar {
 
     /** Alguém mexeu (tecla do controle ou do painel). Barato: só a hora. */
     fun atividade() {
+        TvIdle.used = true
+        contarDeNovo()
+    }
+
+    private fun contarDeNovo() {
         ultima = SystemClock.elapsedRealtime()
         if (janela != null) principal.post { fecharAviso(); reagendar() }
     }
