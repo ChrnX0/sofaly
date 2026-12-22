@@ -107,7 +107,7 @@ object SofyGuardTv {
             ObserverStore.logShadow(app, "app_powerful", "$pkg pede: ${powers.joinToString(", ")}")
             runCatching { Diario.anotar(app, "tv", "Sofy: app novo com muito poder", "$nome ($pkg): ${powers.joinToString(", ")}") }
             SofyBusTv.emit(app, SofyBus.Source.SOFY, "app_powerful", ok = false, detail = powers.joinToString(","))
-            ObserverStore.enqueueNote(app, ObserverCore.sofyNote(ObserverCore.Kind.APP_POWERFUL, now, ObserverCore.Step.SUGGESTS, listOf(nome, powers.size.toString())))
+            ObserverStore.enqueueNote(app, ObserverCore.sofyNote(ObserverCore.Kind.APP_POWERFUL, now, ObserverCore.Step.SUGGESTS, listOf(nome, powers.size.toString()), apps = listOf(pkg)))
         }
     }
 

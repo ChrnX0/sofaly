@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.panel
 
 import android.content.Context
+import android.content.pm.PackageManager
 import br.paulo.tvlauncher.TvOwner
 import br.paulo.tvlauncher.home.Organizacao
 import br.paulo.tvlauncher.optText
@@ -13,6 +14,21 @@ import org.json.JSONObject
  * com a marca de oculto, para poder mostrar de volta.
  */
 object HiddenApps {
+    /**
+     * Quem lê um texto que cita apps (o resumo da semana, os avisos da Sofy, a mídia da ilha) sem ser o dono.
+     * [shows] recebe os pacotes citados; null = informação antiga, sem pacote: só aparece se nada estiver escondido.
+     */
+    class Viewer(private val hidden: (String) -> Boolean, anyHidden: () -> Boolean) {
+        private val anyHidden by lazy(anyHidden)
+        fun shows(apps: List<String>?): Boolean = apps?.none(hidden) ?: !anyHidden
+    }
+
+    fun viewer(ctx: Context): Viewer = Viewer(rule(ctx)) {
+        Organizacao.ocultos(ctx).isNotEmpty() || ctx.packageManager
+            .getInstalledApplications(PackageManager.MATCH_UNINSTALLED_PACKAGES or PackageManager.MATCH_DISABLED_COMPONENTS)
+            .any { TvOwner.isHidden(ctx, it.packageName) }
+    }
+
     /** Escondido = tirado da tela inicial, ou ocultado/congelado pelo Android. */
     fun rule(ctx: Context): (String) -> Boolean {
         val offHome = Organizacao.ocultos(ctx)
@@ -46,18 +62,5 @@ object HiddenApps {
         val pkg = now.optText("pacote")
         return if (pkg.isEmpty() || canSee(role, pkg, hidden)) now
         else JSONObject().put("ligado", true).put("nada", true)
-    }
-
-    /** Linhas da ilha que citam apps pelo nome sem dizer o pacote (mais usados da semana, avisos da Sofy): só o dono. */
-    val ISLAND_OWNER_ONLY = setOf("resumo", "sofy")
-
-    /** O "Hoje na TV" de quem não é o dono: sem as linhas acima e sem a mídia de app escondido. Muda [today] no lugar. */
-    fun trimIsland(today: JSONObject, playingHidden: Boolean) {
-        val island = today.optJSONObject("island") ?: return
-        val items = island.optJSONArray("itens") ?: return
-        val drop = if (playingHidden) ISLAND_OWNER_ONLY + "tocando" else ISLAND_OWNER_ONLY
-        island.put("itens", JSONArray().also { out ->
-            for (i in 0 until items.length()) items.getJSONObject(i).let { if (it.optText("tipo") !in drop) out.put(it) }
-        })
     }
 }

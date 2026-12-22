@@ -122,7 +122,7 @@ object SofyCommunityTv {
             val n = homes[SofyShare.key(l)] ?: SofyShare.COMMUNITY_MIN_HOMES
             ObserverStore.logShadow(app, "community_lesson", "${l.pkg} v${l.ver} ${l.kind} em $n casas")
             val kind = if (l.kind == "crashy") ObserverCore.Kind.HOMES_CRASHY else ObserverCore.Kind.HOMES_SLOWER
-            ObserverStore.enqueueNote(app, ObserverCore.sofyNote(kind, now, ObserverCore.Step.OBSERVED, listOf(nome, n.toString())))
+            ObserverStore.enqueueNote(app, ObserverCore.sofyNote(kind, now, ObserverCore.Step.OBSERVED, listOf(nome, n.toString()), apps = listOf(l.pkg)))
         }
         pr.edit().putString("community_told", told.toString()).apply()
     }

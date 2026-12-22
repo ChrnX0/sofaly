@@ -12,6 +12,7 @@ import br.paulo.tvlauncher.alarm.ConsumoRede
 import br.paulo.tvlauncher.network.ConsumoRedeTv
 import br.paulo.tvlauncher.network.HistoricoRede
 import br.paulo.tvlauncher.network.ResumoRede
+import br.paulo.tvlauncher.panel.HiddenApps
 import br.paulo.tvlauncher.family.Uso
 import br.paulo.tvlauncher.settings.Extras
 import java.util.Calendar
@@ -34,7 +35,7 @@ object Retrospectiva {
     /** Quanto o cartão fica no protetor depois do domingo 20h: 40 h (até terça ao meio-dia). */
     const val VALIDADE_CARTAO_MS = 40 * 3_600_000L
 
-    data class App(val nome: String, val minutos: Long)
+    data class App(val nome: String, val minutos: Long, val pkg: String = "")
     data class Resumo(val desde: Long, val ate: Long, val minutosTv: Long, val apps: List<App>, val bytes: Long?, val quedas: Int?, val foraMin: Long?)
 
     /** Regra pura: o próximo domingo às [HORA]h depois de [agora] (no fuso do [cal]). */
@@ -93,7 +94,7 @@ object Retrospectiva {
     fun resumir(desde: Long, ate: Long, usoMs: Map<String, Long>, nomes: (String) -> String, proprio: String,
                 bytes: Long?, quedas: Int?, foraMin: Long?): Resumo {
         val semProprio = usoMs.filterKeys { it != proprio }.filterValues { it >= 60_000L }
-        val apps = semProprio.entries.sortedByDescending { it.value }.take(3).map { App(nomes(it.key), it.value / 60_000) }
+        val apps = semProprio.entries.sortedByDescending { it.value }.take(3).map { App(nomes(it.key), it.value / 60_000, it.key) }
         return Resumo(desde, ate, semProprio.values.sum() / 60_000, apps, bytes, quedas, foraMin)
     }
 
@@ -111,15 +112,19 @@ object Retrospectiva {
         return cima to partes.joinToString(" · ")
     }
 
+    /** O resumo como [viewer] pode ver: o total fica, os nomes de app escondido saem. */
+    fun paraQuem(r: Resumo, viewer: HiddenApps.Viewer): Resumo =
+        r.copy(apps = r.apps.filter { viewer.shows(if (it.pkg.isEmpty()) null else listOf(it.pkg)) })
+
     fun paraJson(r: Resumo): JSONObject = JSONObject().put("desde", r.desde).put("ate", r.ate).put("minutosTv", r.minutosTv)
-        .put("apps", JSONArray().apply { r.apps.forEach { put(JSONObject().put("nome", it.nome).put("minutos", it.minutos)) } })
+        .put("apps", JSONArray().apply { r.apps.forEach { put(JSONObject().put("nome", it.nome).put("minutos", it.minutos).put("pacote", it.pkg)) } })
         .put("bytes", r.bytes ?: JSONObject.NULL).put("quedas", r.quedas ?: JSONObject.NULL).put("foraMin", r.foraMin ?: JSONObject.NULL)
 
     fun deJson(texto: String?): Resumo? = try {
         val o = JSONObject(texto ?: return null)
         val a = o.optJSONArray("apps") ?: JSONArray()
         Resumo(o.getLong("desde"), o.getLong("ate"), o.optLong("minutosTv"),
-            (0 until a.length()).mapNotNull { a.optJSONObject(it)?.let { j -> App(j.optText("nome"), j.optLong("minutos")) } },
+            (0 until a.length()).mapNotNull { a.optJSONObject(it)?.let { j -> App(j.optText("nome"), j.optLong("minutos"), j.optText("pacote")) } },
             if (o.isNull("bytes")) null else o.optLong("bytes"), if (o.isNull("quedas")) null else o.optInt("quedas"),
             if (o.isNull("foraMin")) null else o.optLong("foraMin"))
     } catch (_: Exception) { null }
@@ -184,12 +189,12 @@ object Retrospectiva {
     }
 
     /** O cartão do protetor (título, linha 1, linha 2) enquanto valer, ou null. */
-    fun cartao(ctx: Context, agora: Long = System.currentTimeMillis()): Triple<String, String, String>? {
+    fun cartao(ctx: Context, agora: Long = System.currentTimeMillis(), viewer: HiddenApps.Viewer? = null): Triple<String, String, String>? {
         if (!Extras.ligado(ctx, Extras.Chave.RETROSPECTIVA)) return null
         val r = ultima(ctx) ?: return null
         if (!cartaoVale(agora, r.ate)) return null
         if (r.minutosTv < 1) return null   // sem uso medido (ou sem permissão): "0 min de TV" só confunde
-        val (a, b) = linhas(r, Frases(deTv = { ctx.getString(R.string.rt_de_tv, it) }, internet = { ctx.getString(R.string.rt_internet, it) },
+        val (a, b) = linhas(if (viewer == null) r else paraQuem(r, viewer), Frases(deTv = { ctx.getString(R.string.rt_de_tv, it) }, internet = { ctx.getString(R.string.rt_internet, it) },
             semQueda = ctx.getString(R.string.rt_sem_queda), quedas = { ctx.resources.getQuantityString(R.plurals.rt_quedas, it, it) }))
         // Energia (Sofy, ideia 30): só quando a casa disse os watts (não inventamos o consumo da TV).
         val e = br.paulo.tvlauncher.observer.SofyHouse.energy(r.minutosTv,

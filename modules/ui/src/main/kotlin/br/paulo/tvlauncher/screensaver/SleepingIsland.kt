@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.screensaver
 
+import br.paulo.tvlauncher.panel.HiddenApps
 import android.content.Context
 import br.paulo.tvlauncher.LembretesTv
 import br.paulo.tvlauncher.TimeText
@@ -32,7 +33,8 @@ object SleepingIsland {
     class Leitura(val estado: BarraIlha.Estado)
 
     /** [idle] = o descanso de tela (a TV parada): só ele mostra "Sua TV no ano" ([resumo]); player e painel não. */
-    fun ler(ctx: Context, agora: Long = System.currentTimeMillis(), comMidia: Boolean = true, idle: Boolean = false): Leitura {
+    fun ler(ctx: Context, agora: Long = System.currentTimeMillis(), comMidia: Boolean = true, idle: Boolean = false,
+            viewer: HiddenApps.Viewer? = null): Leitura {
         val visita = runCatching { ModoVisita.ativo(ctx) }.logFailure(TAG_ILHA, "visita").getOrDefault(false)
         val hm = { ms: Long -> TimeText.clock(ms) }
         // Pelo arquivo: a ilha do rádio e dos vídeos roda no ":player", onde o campo em memória fica 0 (caça r31).
@@ -50,6 +52,7 @@ object SleepingIsland {
         // agora no descanso", SleepingHome.nowPlaying), que antes só valia no Clássico (caça r29).
         val midia = if (!comMidia) null
             else runCatching { TocandoAgoraTv.paraDescanso(ctx, exigeChave = !SleepingHome.nowPlaying(ctx)) }.logFailure(TAG_ILHA, "midia").getOrNull()
+                ?.takeIf { viewer == null || viewer.shows(listOf(it.pacote)) }
         // As 3 propostas da ilha útil (03/12/2026), só no descanso e cada uma com a sua chave (ligadas por padrão desde 10/12/2026).
         fun opcao(k: String) = idle && runCatching { SleepingHome.islandOption(ctx, k) }.logFailure(TAG_ILHA, "opcao $k").getOrDefault(false)
         val contagem = opcao(SleepingHome.KEY_ISLAND_COUNTDOWN)
@@ -87,12 +90,12 @@ object SleepingIsland {
                     ?.takeIf { br.paulo.tvlauncher.weather.NightSky.naIlha(it, agora) }
                     ?.let { br.paulo.tvlauncher.weather.NightSkyTv.textoIlha(ctx, it) }
             }.logFailure(TAG_ILHA, "ceu").getOrNull(),
-            sofy = runCatching { br.paulo.tvlauncher.observer.SofyTv.islandLine(ctx)?.text }.logFailure(TAG_ILHA, "sofy").getOrNull(),
+            sofy = runCatching { br.paulo.tvlauncher.observer.SofyTv.islandLine(ctx, viewer)?.text }.logFailure(TAG_ILHA, "sofy").getOrNull(),
             recado = runCatching {
                 Mural.linhaIlha(Mural.visiveis(ctx), { ctx.getString(R.string.mur_ilha_um, it) },
                     { n, u -> ctx.getString(R.string.mur_ilha_varios, n, u) })
             }.logFailure(TAG_ILHA, "recado").getOrNull(),
-            resumo = runCatching { resumo(ctx, agora, idle) }.logFailure(TAG_ILHA, "resumo").getOrNull(),
+            resumo = runCatching { resumo(ctx, agora, idle, viewer) }.logFailure(TAG_ILHA, "resumo").getOrNull(),
             amanha = runCatching { br.paulo.tvlauncher.weather.TomorrowLine.ler(ctx, agora) }.logFailure(TAG_ILHA, "amanha").getOrNull(),
             clima = clima,
             amanhaAgenda = amanhaAgenda,
@@ -109,11 +112,11 @@ object SleepingIsland {
      * descanso"), não na ilha da HOME ativa, no player ou no painel; a da semana segue a chave dela. No modo visita, nada:
      * os apps mais vistos, as horas e o canal favorito são da casa, como a agenda.
      */
-    fun resumo(ctx: Context, agora: Long = System.currentTimeMillis(), idle: Boolean = false): String? {
+    fun resumo(ctx: Context, agora: Long = System.currentTimeMillis(), idle: Boolean = false, viewer: HiddenApps.Viewer? = null): String? {
         if (runCatching { ModoVisita.ativo(ctx) }.logFailure(TAG_ILHA, "visita").getOrDefault(false)) return null
         return BarraIlha.linhaResumo(
-            runCatching { br.paulo.tvlauncher.Retrospectiva.cartao(ctx, agora) }.logFailure(TAG_ILHA, "retrospectiva").getOrNull()
-                ?: if (idle) runCatching { br.paulo.tvlauncher.family.RetrospectivaAno.cartao(ctx, agora) }.logFailure(TAG_ILHA, "retrospectivaAno").getOrNull() else null)
+            runCatching { br.paulo.tvlauncher.Retrospectiva.cartao(ctx, agora, viewer) }.logFailure(TAG_ILHA, "retrospectiva").getOrNull()
+                ?: if (idle) runCatching { br.paulo.tvlauncher.family.RetrospectivaAno.cartao(ctx, agora, viewer) }.logFailure(TAG_ILHA, "retrospectivaAno").getOrNull() else null)
     }
 
     /**

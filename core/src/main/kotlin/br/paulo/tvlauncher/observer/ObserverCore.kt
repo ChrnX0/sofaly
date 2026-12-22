@@ -265,6 +265,8 @@ object ObserverCore {
         val titleKey: String, val textKey: String, val args: List<String>,
         val undoKey: String?, val typeKey: String,
         val expiresAt: Long, val seen: Boolean = false,
+        /** Pacotes de que o recado fala (vazio = nenhum); null = gravado antes deste campo, não dá para saber. */
+        val apps: List<String>? = emptyList(),
     ) {
         /**
          * A regra ÚNICA de quando um recado ainda pode aparecer em alguma tela (aviso, Ilha, resumo da manhã), 25/11/2026.
@@ -286,10 +288,10 @@ object ObserverCore {
      * ACTED_FELT: a pessoa pode ter sentido (voz, loja, Cast pararam), então a Sofy pode aparecer por cima, feliz ("consertei").
      * [args] = [nome do app, o que parou já em texto no idioma da TV].
      */
-    fun freezeUndoneNote(at: Long, appLabel: String, brokeText: String): Note {
+    fun freezeUndoneNote(at: Long, appLabel: String, brokeText: String, pkg: String): Note {
         val base = "observer_freeze_undone"
         return Note("FREEZE_UNDONE-$at", at, Kind.FREEZE_UNDONE, Severity.WARNING, Step.ACTED_FELT, State.DONE,
-            base + "_title", base + "_text", listOf(appLabel, brokeText), null, "freeze_undone", at + NOTE_TTL_MS)
+            base + "_title", base + "_text", listOf(appLabel, brokeText), null, "freeze_undone", at + NOTE_TTL_MS, apps = listOf(pkg))
     }
 
     /**
@@ -306,10 +308,11 @@ object ObserverCore {
      * Uma fala da Sofy que não vem do juiz (24/11/2026): [step] diz onde ela aparece (SUGGESTS = Ilha da home, com o
      * freio de sempre). Chaves observer_<kind>_title/_text em todas as línguas (SofyStringsTest).
      */
-    fun sofyNote(kind: Kind, at: Long, step: Step, args: List<String> = emptyList(), severity: Severity = Severity.WARNING): Note {
+    fun sofyNote(kind: Kind, at: Long, step: Step, args: List<String> = emptyList(), severity: Severity = Severity.WARNING,
+                 apps: List<String> = emptyList()): Note {
         val base = "observer_" + kind.name.lowercase()
         return Note("${kind.name}-$at", at, kind, severity, step, State.DONE,
-            base + "_title", base + "_text", args, null, kind.name.lowercase(), at + NOTE_TTL_MS)
+            base + "_title", base + "_text", args, null, kind.name.lowercase(), at + NOTE_TTL_MS, apps = apps)
     }
 
     /** Fase 1: o Observador só observa, então todo recado é OBSERVED + DONE, sem desfazer. */
@@ -385,7 +388,8 @@ object ObserverCore {
                     o.getString("titleKey"), o.getString("textKey"),
                     if (args == null) emptyList() else (0 until args.length()).map { args.getString(it) },
                     if (o.isNull("undoKey")) null else o.optText("undoKey"), o.getString("typeKey"),
-                    o.getLong("expiresAt"), o.optBoolean("seen"))
+                    o.getLong("expiresAt"), o.optBoolean("seen"),
+                    o.optJSONArray("apps")?.let { a -> (0 until a.length()).map { a.getString(it) } })
             }.getOrNull()
         }.filter { it.expiresAt > now }
     }
@@ -406,7 +410,8 @@ object ObserverCore {
             .put("severity", n.severity.name).put("step", n.step.name).put("state", n.state.name)
             .put("titleKey", n.titleKey).put("textKey", n.textKey).put("args", JSONArray(n.args))
             .put("undoKey", n.undoKey ?: JSONObject.NULL).put("typeKey", n.typeKey)
-            .put("expiresAt", n.expiresAt).put("seen", n.seen))
+            .put("expiresAt", n.expiresAt).put("seen", n.seen)
+            .also { o -> n.apps?.let { o.put("apps", JSONArray(it)) } })
     }
 
     private fun prepend(stored: String?, entry: JSONObject, max: Int, keep: (JSONObject) -> Boolean): String {

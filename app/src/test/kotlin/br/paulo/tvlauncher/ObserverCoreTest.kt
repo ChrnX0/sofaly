@@ -147,11 +147,12 @@ class ObserverCoreTest {
     }
 
     @Test fun recadoDeCongelamentoDesfeito() {
-        val n = ObserverCore.freezeUndoneNote(1000L, "Fila de impressão", "o Cast")
+        val n = ObserverCore.freezeUndoneNote(1000L, "Fila de impressão", "o Cast", "print.spooler")
         assertEquals(ObserverCore.Step.ACTED_FELT, n.step)
         assertEquals(ObserverCore.State.DONE, n.state)
         assertEquals("observer_freeze_undone_title", n.titleKey)
         assertEquals(listOf("Fila de impressão", "o Cast"), n.args)
+        assertEquals(listOf("print.spooler"), n.apps)
         assertEquals(n, ObserverCore.readNotes(ObserverCore.enqueue(null, n, 1000L), 1000L).first())
     }
 
@@ -167,7 +168,7 @@ class ObserverCoreTest {
         val agora = 1_000_000L
         val sem = ObserverCore.Finding(ObserverCore.Kind.NO_INTERNET, ObserverCore.Severity.CRITICAL, "x")
         var fila = ObserverCore.enqueue(null, ObserverCore.noteFor(sem, agora), agora)
-        fila = ObserverCore.enqueue(fila, ObserverCore.freezeUndoneNote(agora, "App", "a voz"), agora)
+        fila = ObserverCore.enqueue(fila, ObserverCore.freezeUndoneNote(agora, "App", "a voz", "app.pkg"), agora)
         fila = ObserverCore.dropCleared(fila, listOf(ObserverCore.Kind.NO_INTERNET, ObserverCore.Kind.FREEZE_UNDONE), agora + 1)
         val ficou = ObserverCore.readNotes(fila, agora + 1)
         assertEquals(listOf(ObserverCore.Kind.FREEZE_UNDONE), ficou.map { it.kind })   // o que a Sofy FEZ continua

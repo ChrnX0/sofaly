@@ -279,7 +279,7 @@ object AppProfileTv {
             if (ok) {
                 val nome = runCatching { app.packageManager.getApplicationLabel(app.packageManager.getApplicationInfo(tip.pkg, 0)).toString() }.getOrDefault(tip.pkg)
                 addPending(app, "on_demand", "${tip.pkg}|$now")
-                ObserverStore.enqueueNote(app, ObserverCore.sofyNote(ObserverCore.Kind.APP_ON_DEMAND, now, ObserverCore.Step.ACTED_REVERSIBLE, listOf(nome)))
+                ObserverStore.enqueueNote(app, ObserverCore.sofyNote(ObserverCore.Kind.APP_ON_DEMAND, now, ObserverCore.Step.ACTED_REVERSIBLE, listOf(nome), apps = listOf(tip.pkg)))
                 runCatching { Diario.anotar(app, "tv", "Sofy: app sob demanda", "$nome: ${tip.why}") }
             }
             ObserverStore.logShadow(app, "acted_on_demand", "${tip.why}: ${if (ok) "sob demanda" else "não deu ($motivo)"}")

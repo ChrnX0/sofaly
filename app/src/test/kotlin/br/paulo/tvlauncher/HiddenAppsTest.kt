@@ -1,6 +1,8 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.family.RetrospectivaAno
 import br.paulo.tvlauncher.home.BarraIlha
+import br.paulo.tvlauncher.observer.ObserverCore
 import br.paulo.tvlauncher.panel.HiddenApps
 import br.paulo.tvlauncher.panel.PapeisPainel.Papel
 import org.json.JSONArray
@@ -53,21 +55,54 @@ class HiddenAppsTest {
         assertEquals("x", HiddenApps.playing(Papel.DONO, now, hidden).getString("titulo"))
     }
 
-    private fun islandFor(playingHidden: Boolean): List<String> {
-        val items = JSONArray()
-        for (kind in listOf("tocando", "timer", "resumo", "sofy")) items.put(JSONObject().put("tipo", kind))
-        val today = JSONObject().put("island", JSONObject().put("itens", items))
-        HiddenApps.trimIsland(today, playingHidden)
-        val out = today.getJSONObject("island").getJSONArray("itens")
-        return (0 until out.length()).map { out.getJSONObject(it).getString("tipo") }
+    private fun viewer(hiddenApps: Set<String>) = HiddenApps.Viewer({ it in hiddenApps }) { hiddenApps.isNotEmpty() }
+    private val nothingHidden = viewer(emptySet())
+    private val secretHidden = viewer(setOf("secret.app"))
+
+    private val week = Retrospectiva.Resumo(0, 1, 90, listOf(
+        Retrospectiva.App("Open", 60, "open.app"), Retrospectiva.App("Secret", 30, "secret.app")), null, null, null)
+    private fun note(apps: List<String>) = ObserverCore.sofyNote(ObserverCore.Kind.APP_CRASHY, 1, ObserverCore.Step.SUGGESTS,
+        listOf("Name", "3"), apps = apps)
+
+    @Test fun familyWithNothingHiddenSeesEverything() {
+        assertEquals(week, Retrospectiva.paraQuem(week, nothingHidden))
+        assertTrue(nothingHidden.shows(note(listOf("secret.app")).apps))
+        assertTrue(nothingHidden.shows(null))
     }
 
-    @Test fun theIslandLosesWhatNamesApps() {
-        assertEquals(listOf("timer"), islandFor(playingHidden = true))
-        assertEquals(listOf("tocando", "timer"), islandFor(playingHidden = false))
+    @Test fun onlyWhatIsAboutTheHiddenAppGoes() {
+        val shown = Retrospectiva.paraQuem(week, secretHidden)
+        assertEquals(listOf("Open"), shown.apps.map { it.nome })
+        assertEquals(90, shown.minutosTv)
+        assertFalse(secretHidden.shows(note(listOf("secret.app")).apps))
+        assertTrue(secretHidden.shows(note(listOf("open.app")).apps))
+        assertTrue(secretHidden.shows(note(emptyList()).apps))
+        val year = RetrospectivaAno.Ano(2026, 90, listOf("Open", "Secret"), null, 0, listOf("open.app", "secret.app"))
+        assertEquals(listOf("Open"), RetrospectivaAno.paraQuem(year, secretHidden).apps)
     }
 
-    /** Tipo novo na ilha: se o texto cita app, entra em [HiddenApps.ISLAND_OWNER_ONLY] (ou é filtrado pelo pacote). */
+    /** Guardado antes de haver pacote: só some de quem não é o dono quando existe algum app escondido. */
+    @Test fun oldEntriesWithoutPackageHideOnlyWhenSomethingIsHidden() {
+        val old = week.copy(apps = listOf(Retrospectiva.App("Old", 10)))
+        assertEquals(old, Retrospectiva.paraQuem(old, nothingHidden))
+        assertTrue(Retrospectiva.paraQuem(old, secretHidden).apps.isEmpty())
+        val stored = JSONArray(ObserverCore.toJson(listOf(note(listOf("open.app")))).toString())
+        assertEquals(listOf("open.app"), ObserverCore.readNotes(stored.toString(), 2).single().apps)
+        stored.getJSONObject(0).remove("apps")
+        val legacy = ObserverCore.readNotes(stored.toString(), 2).single()
+        assertNull(legacy.apps)
+        assertFalse(secretHidden.shows(legacy.apps))
+    }
+
+    /** Recado que cita um app pelo nome ("nome") tem de levar o pacote junto. */
+    @Test fun everyNoteThatNamesAnAppCarriesItsPackage() {
+        for (file in listOf("SofyGuardTv.kt", "AppProfileTv.kt", "AppProfileSignals.kt", "SofyCommunityTv.kt", "SofyShareTv.kt")) {
+            val calls = CodeSource.file(file).readLines().filter { "listOf(nome" in it }
+            assertTrue(file, calls.isNotEmpty() && calls.all { "apps = listOf(" in it })
+        }
+    }
+
+    /** Tipo novo na ilha: se o texto cita app, passa pelo [HiddenApps.Viewer] em SleepingIsland. */
     @Test fun everyIslandKindWasCheckedForAppNames() {
         val checked = setOf("sem_internet", "campainha", "servico_fora", "timer", "alarme", "lembrete", "voltar", "comeca",
             "tocando", "sofy", "recado", "lembrete_casa", "agenda", "clima", "aniversario", "jogo", "vencimento",
@@ -86,7 +121,7 @@ class HiddenAppsTest {
             "POST /api/recado", "POST /api/extras/recado-foto")
         assertEquals(withAppData + without, routes)
         val server = CodeSource.file("PanelRoutes.kt").readText()
-        for (call in listOf("HiddenApps.appIn(", "HiddenApps.list(", "HiddenApps.usage(", "HiddenApps.playing(", "HiddenApps.trimIsland(", "currentPackage(app)",
+        for (call in listOf("HiddenApps.appIn(", "HiddenApps.list(", "HiddenApps.usage(", "HiddenApps.playing(", "HiddenApps.viewer(app)", "currentPackage(app)",
             "visibleTo(token)", "\"sem capa\"")) assertTrue(call, call in server)
     }
 }
