@@ -117,10 +117,22 @@ class CaixaTvCampoTest {
         raiz.measure(View.MeasureSpec.makeMeasureSpec(dp(640), View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(dp(540), View.MeasureSpec.AT_MOST))
         raiz.layout(0, 0, raiz.measuredWidth, raiz.measuredHeight)
     }
+    private var recuos: WindowInsets? = null
     private fun teclado(raiz: View, altura: Int, aberto: Boolean = altura > 0) {
-        raiz.dispatchApplyWindowInsets(WindowInsets.Builder().setInsets(WindowInsets.Type.ime(), Insets.of(0, 0, 0, altura))
-            .setVisible(WindowInsets.Type.ime(), aberto).build())
+        if (recuos == null) repetirRecuos(raiz)
+        recuos = WindowInsets.Builder().setInsets(WindowInsets.Type.ime(), Insets.of(0, 0, 0, altura))
+            .setVisible(WindowInsets.Type.ime(), aberto).build()
+        raiz.dispatchApplyWindowInsets(recuos)
         medir(raiz)
+    }
+    /**
+     * Na TV todo aviso de recuos repete o estado do teclado; o Robolectric diz "fechado" a cada mudança da janela.
+     * Aqui a caixa recebe sempre o último estado que o teste pôs.
+     */
+    private fun repetirRecuos(raiz: View) {
+        val daCaixa = ReflectionHelpers.getField<View.OnApplyWindowInsetsListener>(
+            ReflectionHelpers.callInstanceMethod<Any>(raiz, "getListenerInfo"), "mOnApplyWindowInsetsListener")
+        raiz.setOnApplyWindowInsetsListener { v, _ -> daCaixa.onApplyWindowInsets(v, recuos!!) }
     }
     private fun fundo(v: View, raiz: View): Int {
         var y = v.height; var x: View = v
@@ -171,10 +183,9 @@ class CaixaTvCampoTest {
     @Test fun alturaQueChegaLogoDepoisCancelaASubida() {
         val d = abrir(campo(), campo(), campo())
         val raiz = d.window!!.decorView; medir(raiz)
-        val topo = (tela.resources.displayMetrics.heightPixels - raiz.height) / 2
         teclado(raiz, 0, aberto = true)
         teclado(raiz, dp(90))
-        esperar(TecladoSemAltura.ESPERA_MS - 50); porEm(raiz, topo); esperar(100)
+        esperar(TecladoSemAltura.ESPERA_MS - 50); porEm(raiz, (tela.resources.displayMetrics.heightPixels - raiz.height) / 2); esperar(100)
         assertEquals(Gravity.CENTER, d.window!!.attributes.gravity)
     }
 
