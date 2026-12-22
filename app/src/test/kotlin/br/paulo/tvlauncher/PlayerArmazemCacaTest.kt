@@ -77,6 +77,15 @@ class PlayerArmazemCacaTest {
         assertNull(PlayerArmazem.capaHome(ctx, serie = false).ficha)
     }
 
+    /** O gancho do LauncherApp: o lembrete do canal que só a conta apagada tinha sai junto. */
+    @Test fun apagarContaTiraOLembreteDoCanalDela() {
+        val a = PlayerArmazem.adicionar(ctx, "A", FonteTv.TIPO_M3U, "http://a.example/lista.m3u", "", "", "").getOrThrow()
+        val daqui = System.currentTimeMillis() + 3_600_000L
+        LembretesTv.editar(ctx) { listOf(br.paulo.tvlauncher.alarm.Lembretes.Lembrete("${a.id}:n:canal|", "Canal A", "Jogo", daqui, daqui + 60_000L)) }
+        assertTrue(PlayerArmazem.apagar(ctx, a.id))
+        assertTrue(LembretesTv.listar(ctx).isEmpty())
+    }
+
     @Test fun capaHomeNaoCortaEmojiAoMeioEmGeneroESinopse() {
         val emoji = "\uD83C\uDFAC" // claquete (par substituto UTF-16: 2 chars)
         val genero = "a".repeat(79) + emoji
