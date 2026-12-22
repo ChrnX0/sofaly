@@ -2086,10 +2086,11 @@ function desenharAcesso(a) {
     const r = document.createElement('span'); r.textContent = rotulo;
     d.append(v, r); caixa.appendChild(d);
   };
-  const estado = (x, desligado) => (x.estado === 'ok' ? 'no ar'
-    : x.estado === 'fora' ? `fora há ${duracao((x.foraHaMin || 0) * 60000)}` : desligado);
-  item('acesso avançado do Sofaly', estado(a.shell, 'sem leitura ainda'), a.shell.estado === 'fora');
-  item('túnel do Claude', a.tunel.faltaLogin ? 'falta entrar no Tailscale' : estado(a.tunel, 'desligado'),
+  const estado = (x) => (x.estado === 'ok' ? 'no ar'
+    : x.estado === 'fora' ? `fora há ${duracao((x.foraHaMin || 0) * 60000)}`
+      : x.estado === 'ainda_nao_medido' ? 'sem leitura ainda' : 'desligado');
+  item('acesso avançado do Sofaly', estado(a.shell), a.shell.estado === 'fora');
+  item('túnel do Claude', a.tunel.faltaLogin ? 'falta entrar no Tailscale' : estado(a.tunel),
     a.tunel.estado === 'fora' || !!a.tunel.faltaLogin);
   const m = a.manutencao || {};
   const falhas = (m.passos || []).filter((p) => p.resultado === 'falhou').length;
