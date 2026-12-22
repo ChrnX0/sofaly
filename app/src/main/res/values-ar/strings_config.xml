@@ -37,6 +37,7 @@
     <string name="cl_atualizar_conta_det">يسأل الخادم مجددًا</string>
     <string name="cl_apagar_conta_titulo">حذف الحساب \"%1$s\"؟</string>
     <string name="cl_apagar_conta_msg">تختفي قنواته من التلفزيون المباشر. لاستعادتها، عليك إضافته مجددًا.</string>
+    <string name="cl_apagar_conta_agenda">الجداول التي ستُلغى أيضًا: %1$d</string>
     <string name="cl_cad_xtream">إضافة حساب Xtream</string>
     <string name="cl_cad_xtream_det">الخادم واسم المستخدم وكلمة المرور (ما يرسله مزوّد IPTV)</string>
     <string name="cl_cad_m3u">إضافة قائمة قنوات (M3U)</string>

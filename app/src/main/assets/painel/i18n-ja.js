@@ -3299,4 +3299,5 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 ["^ação não permitida para (.+)$","$1 にはこの操作はできません"],
 ["^não achei \\(endereço fica (.+)\\)$","見つかりません(アドレスは $1)"],
 ["^não troquei (.+)$","$1 を置き換えませんでした"],
+["^Os canais dela somem do player da TV\\. Para voltar, é preciso cadastrar de novo\\. Agendamentos que serão cancelados junto: (\\d+)\\.$","そのチャンネルはテレビのプレーヤーから消えます。戻すには再度追加する必要があります。一緒にキャンセルされる予約（リマインダーと録画）：$1。"]
 ]});

@@ -37,6 +37,7 @@
     <string name="cl_atualizar_conta_det">Снова запрашивает сервер</string>
     <string name="cl_apagar_conta_titulo">Удалить аккаунт «%1$s»?</string>
     <string name="cl_apagar_conta_msg">Его каналы исчезнут из ТВ. Чтобы вернуть их, придётся добавить аккаунт снова.</string>
+    <string name="cl_apagar_conta_agenda">Также будут отменены напоминания и записи по расписанию: %1$d</string>
     <string name="cl_cad_xtream">Добавить аккаунт Xtream</string>
     <string name="cl_cad_xtream_det">Сервер, имя пользователя и пароль (их присылает IPTV-провайдер)</string>
     <string name="cl_cad_m3u">Добавить список каналов (M3U)</string>

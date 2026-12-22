@@ -3299,4 +3299,5 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 ["^ação não permitida para (.+)$","tindakan tidak diizinkan untuk $1"],
 ["^não achei \\(endereço fica (.+)\\)$","tidak ditemukan (alamatnya $1)"],
 ["^não troquei (.+)$","$1 tidak diganti"],
+["^Os canais dela somem do player da TV\\. Para voltar, é preciso cadastrar de novo\\. Agendamentos que serão cancelados junto: (\\d+)\\.$","Salurannya hilang dari pemutar TV. Untuk mengembalikannya, Anda harus menambahkannya lagi. Pengingat dan rekaman terjadwal yang ikut dibatalkan: $1."]
 ]});

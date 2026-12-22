@@ -22,6 +22,9 @@ object MediaHost {
     /** Guia novo gravado: os lembretes do "Meu time" se refazem com ele (LembretesTv.varrerDepois, no app). */
     @Volatile var onGuideUpdated: (Context) -> Unit = {}
 
+    /** Conta de TV ao vivo apagada: o que estava agendado nos canais dela passa para outra conta ou sai (ContaApagada). */
+    @Volatile var onAccountRemoved: (Context, String, () -> List<Canal>) -> Unit = { _, _, _ -> }
+
     /** Ids do Simkl já sabidos pela biblioteca sincronizada da pessoa (ServicosSync, no app). Sem o app: nenhum. */
     @Volatile var simklLibraryIds: (Context) -> Map<String, Int> = { emptyMap() }
 }

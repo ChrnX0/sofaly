@@ -240,9 +240,39 @@ object PlayerArmazem {
         }.toList()
     }
 
-    fun apagar(ctx: Context, id: String): Boolean = mudarContas(ctx, false) { atuais ->
-        if (atuais.none { it.id == id }) false
-        else { PlayerCarga.apagarCache(ctx, id); gravar(ctx, atuais.filter { it.id != id }) }
+    fun apagar(ctx: Context, id: String): Boolean {
+        var antes: List<FonteTv> = emptyList()
+        val apagou = mudarContas(ctx, false) { atuais ->
+            antes = atuais
+            atuais.any { it.id == id } && gravar(ctx, atuais.filter { it.id != id })
+        }
+        if (!apagou) return false
+        // Fora da trava das contas (lembretes e gravações têm a deles) e antes de apagar o cache, que diz quais canais
+        // as outras contas têm.
+        MediaHost.onAccountRemoved(ctx, id) { PlayerCarga.canaisDoCache(ctx, antes) }
+        PlayerCarga.apagarCache(ctx, id)
+        esquecerCanalDaConta(ctx, id)
+        return true
+    }
+
+    /**
+     * O último canal (cartão TV e "Continuar assistindo") e a volta da ilha guardam nome e id do canal. Se ele era da conta
+     * apagada, somem junto: senão a HOME seguiria oferecendo um canal que não existe mais (visto na TV em 22/12/2026).
+     */
+    private fun esquecerCanalDaConta(ctx: Context, conta: String) {
+        val prefixo = "$conta:"   // PlayerDados.juntar põe a conta na frente do id
+        if (ultimo(ctx)?.id?.startsWith(prefixo) == true) File(pasta(ctx), "ultimo.json").delete()
+        if (prefs(ctx).getString("ultimo", null)?.startsWith(prefixo) == true) prefs(ctx).edit().remove("ultimo").apply()
+        if (saida(ctx)?.first?.startsWith(prefixo) == true) limparSaida(ctx)
+        tirarCapasDaConta(ctx, prefixo)
+    }
+
+    /** O destaque de Filmes/Séries da HOME (e o "Continuar" do painel) também guarda o título: sai se era desta conta. */
+    private fun tirarCapasDaConta(ctx: Context, prefixo: String) {
+        for (serie in listOf(false, true)) {
+            val chave = capaHome(ctx, serie).ficha?.chave ?: continue
+            if (chave.startsWith(prefixo)) tirarCapaHome(ctx, serie, chave)
+        }
     }
 
     // ---------------------------------------------------------------- favoritos, recentes e categoria escolhida

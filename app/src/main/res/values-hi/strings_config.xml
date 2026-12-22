@@ -37,6 +37,7 @@
     <string name="cl_atualizar_conta_det">सर्वर से फिर पूछता है</string>
     <string name="cl_apagar_conta_titulo">खाता “%1$s” हटाएँ?</string>
     <string name="cl_apagar_conta_msg">इसके चैनल लाइव TV से गायब हो जाएँगे। वापस पाने के लिए इसे फिर से जोड़ना होगा।</string>
+    <string name="cl_apagar_conta_agenda">साथ में रद्द होने वाले तय रिमाइंडर और रिकॉर्डिंग: %1$d</string>
     <string name="cl_cad_xtream">Xtream खाता जोड़ें</string>
     <string name="cl_cad_xtream_det">सर्वर, यूज़रनेम और पासवर्ड (जो आपका IPTV प्रदाता भेजता है)</string>
     <string name="cl_cad_m3u">चैनल सूची (M3U) जोड़ें</string>

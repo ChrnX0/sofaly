@@ -37,6 +37,7 @@
     <string name="cl_atualizar_conta_det">Bertanya lagi ke server</string>
     <string name="cl_apagar_conta_titulo">Hapus akun \"%1$s\"?</string>
     <string name="cl_apagar_conta_msg">Salurannya hilang dari TV Langsung. Untuk mendapatkannya lagi, Anda harus menambahkannya lagi.</string>
+    <string name="cl_apagar_conta_agenda">Pengingat dan rekaman terjadwal yang ikut dibatalkan: %1$d</string>
     <string name="cl_cad_xtream">Tambah akun Xtream</string>
     <string name="cl_cad_xtream_det">Server, nama pengguna, dan kata sandi (yang dikirim penyedia IPTV Anda)</string>
     <string name="cl_cad_m3u">Tambah daftar saluran (M3U)</string>

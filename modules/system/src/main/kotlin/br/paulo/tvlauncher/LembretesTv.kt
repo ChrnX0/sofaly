@@ -13,6 +13,7 @@ import br.paulo.tvlauncher.family.ModoVisita
 import br.paulo.tvlauncher.games.MeuTimeAdiante
 import br.paulo.tvlauncher.games.ProximoJogo
 import br.paulo.tvlauncher.player.Canal
+import br.paulo.tvlauncher.player.ContaApagada
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.player.PlayerCarga
 import br.paulo.tvlauncher.player.Programa
@@ -121,6 +122,23 @@ object LembretesTv {
         val salvo = editar(ctx) { l -> achou = l.any { it.chave == chave }; l.filterNot { it.chave == chave } }
         agendar(ctx)
         return achou && salvo != null
+    }
+
+    /** Os marcados à mão que só existem na [conta]: a confirmação de apagar diz quantos vão junto. Lê disco. */
+    fun perdidosCom(ctx: Context, conta: String, canais: () -> List<Canal>): Int {
+        val dela = listar(ctx).filter { it.manual && it.fim > System.currentTimeMillis() && ContaApagada.daConta(it.canalId, conta) }
+        if (dela.isEmpty()) return 0
+        val outros = canais()
+        return dela.count { ContaApagada.substituto(conta, it.canalNome, outros) == null }
+    }
+
+    /** A [conta] foi apagada. Os automáticos se refazem na varredura seguinte, já sem ela. */
+    fun contaApagada(ctx: Context, conta: String, canais: () -> List<Canal>) {
+        if (listar(ctx).none { ContaApagada.daConta(it.canalId, conta) }) return
+        val outros = canais()
+        editar(ctx) { l -> ContaApagada.mover(l, conta, outros, { it.canalId }, { it.canalNome }, { it.inicio }) { x, novo -> x.copy(canalId = novo) } }
+        agendar(ctx)
+        varrerDepois(ctx)
     }
 
     /**

@@ -3299,4 +3299,5 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 ["^ação não permitida para (.+)$","дію для $1 не дозволено"],
 ["^não achei \\(endereço fica (.+)\\)$","не знайдено (адреса: $1)"],
 ["^não troquei (.+)$","не замінено $1"],
+["^Os canais dela somem do player da TV\\. Para voltar, é preciso cadastrar de novo\\. Agendamentos que serão cancelados junto: (\\d+)\\.$","Його канали зникнуть із плеєра телевізора. Щоб повернути їх, доведеться додати його знову. Також буде скасовано запланованих нагадувань і записів: $1."]
 ]});

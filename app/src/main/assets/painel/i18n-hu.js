@@ -3299,4 +3299,5 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 ["^ação não permitida para (.+)$","a művelet nem engedélyezett ehhez: $1"],
 ["^não achei \\(endereço fica (.+)\\)$","nem található (a cím: $1)"],
 ["^não troquei (.+)$","nem cseréltem le: $1"],
+["^Os canais dela somem do player da TV\\. Para voltar, é preciso cadastrar de novo\\. Agendamentos que serão cancelados junto: (\\d+)\\.$","A csatornái eltűnnek a TV lejátszójából. A visszahozáshoz újra hozzá kell adnia. Vele együtt törlődő ütemezett emlékeztetők és felvételek: $1."]
 ]});

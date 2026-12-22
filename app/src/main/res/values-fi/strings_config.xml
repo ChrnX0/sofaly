@@ -37,6 +37,7 @@
     <string name="cl_atualizar_conta_det">Kysyy palvelimelta uudelleen</string>
     <string name="cl_apagar_conta_titulo">Poistetaanko tili \"%1$s\"?</string>
     <string name="cl_apagar_conta_msg">Sen kanavat katoavat Suorasta TV:stä. Saadaksesi ne takaisin sinun on lisättävä se uudelleen.</string>
+    <string name="cl_apagar_conta_agenda">Myös nämä ajastetut muistutukset ja tallennukset perutaan: %1$d</string>
     <string name="cl_cad_xtream">Lisää Xtream-tili</string>
     <string name="cl_cad_xtream_det">Palvelin, käyttäjänimi ja salasana (mitä IPTV-palveluntarjoajasi lähettää)</string>
     <string name="cl_cad_m3u">Lisää kanavalista (M3U)</string>

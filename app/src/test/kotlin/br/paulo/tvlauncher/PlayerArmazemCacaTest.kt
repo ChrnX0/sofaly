@@ -53,6 +53,39 @@ class PlayerArmazemCacaTest {
         if (instalouChaveiro) java.security.Security.removeProvider("AndroidKeyStore")
     }
 
+    @Test fun apagarContaEsqueceOUltimoCanalDelaEMantemODasOutras() {
+        val a = PlayerArmazem.adicionar(ctx, "A", FonteTv.TIPO_M3U, "http://a.example/lista.m3u", "", "", "").getOrThrow()
+        val b = PlayerArmazem.adicionar(ctx, "B", FonteTv.TIPO_M3U, "http://b.example/lista.m3u", "", "", "").getOrThrow()
+        PlayerArmazem.definirUltimoCanal(ctx, Canal(id = "${a.id}:n:canal|", nome = "Canal A", numero = 1, url = "http://a.example/1.ts"))
+        PlayerArmazem.marcarSaida(ctx, "${a.id}:n:canal|")
+        PlayerArmazem.definirCapaHome(ctx, serie = false, poster = "", cenas = emptyList(),
+            ficha = PlayerArmazem.FichaHome(titulo = "Filme de A", chave = "${a.id}:f1"))
+        PlayerArmazem.definirCapaHome(ctx, serie = true, poster = "", cenas = emptyList(),
+            ficha = PlayerArmazem.FichaHome(titulo = "Série de B", chave = "${b.id}:s1:1:1"))
+
+        assertTrue(PlayerArmazem.apagar(ctx, b.id))
+        assertEquals("Canal A", PlayerArmazem.ultimo(ctx)?.nome)   // conta alheia apagada: o que é de A fica
+        assertEquals("Filme de A", PlayerArmazem.capaHome(ctx, serie = false).ficha?.titulo)
+        assertNull(PlayerArmazem.capaHome(ctx, serie = true).ficha)
+
+        val sobra = File(PlayerArmazem.pasta(ctx), "${a.id}.m3u-canais.json.tmp-0a1b2c3d").apply { writeText("x") }
+        assertTrue(PlayerArmazem.apagar(ctx, a.id))
+        assertTrue(!sobra.exists())
+        assertNull(PlayerArmazem.ultimo(ctx))
+        assertNull(PlayerArmazem.ultimoCanal(ctx))
+        assertNull(PlayerArmazem.saida(ctx))
+        assertNull(PlayerArmazem.capaHome(ctx, serie = false).ficha)
+    }
+
+    /** O gancho do LauncherApp: o lembrete do canal que só a conta apagada tinha sai junto. */
+    @Test fun apagarContaTiraOLembreteDoCanalDela() {
+        val a = PlayerArmazem.adicionar(ctx, "A", FonteTv.TIPO_M3U, "http://a.example/lista.m3u", "", "", "").getOrThrow()
+        val daqui = System.currentTimeMillis() + 3_600_000L
+        LembretesTv.editar(ctx) { listOf(br.paulo.tvlauncher.alarm.Lembretes.Lembrete("${a.id}:n:canal|", "Canal A", "Jogo", daqui, daqui + 60_000L)) }
+        assertTrue(PlayerArmazem.apagar(ctx, a.id))
+        assertTrue(LembretesTv.listar(ctx).isEmpty())
+    }
+
     @Test fun capaHomeNaoCortaEmojiAoMeioEmGeneroESinopse() {
         val emoji = "\uD83C\uDFAC" // claquete (par substituto UTF-16: 2 chars)
         val genero = "a".repeat(79) + emoji

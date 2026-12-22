@@ -37,6 +37,7 @@
     <string name="cl_atualizar_conta_det">Frågar servern igen</string>
     <string name="cl_apagar_conta_titulo">Ta bort kontot \"%1$s\"?</string>
     <string name="cl_apagar_conta_msg">Dess kanaler försvinner från Direkt-tv. För att få tillbaka dem måste du lägga till det igen.</string>
+    <string name="cl_apagar_conta_agenda">Schemalagda påminnelser och inspelningar som också avbryts: %1$d</string>
     <string name="cl_cad_xtream">Lägg till ett Xtream-konto</string>
     <string name="cl_cad_xtream_det">Server, användarnamn och lösenord (det din IPTV-leverantör skickar)</string>
     <string name="cl_cad_m3u">Lägg till en kanallista (M3U)</string>

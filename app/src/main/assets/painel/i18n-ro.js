@@ -3299,4 +3299,5 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 ["^ação não permitida para (.+)$","acțiune nepermisă pentru $1"],
 ["^não achei \\(endereço fica (.+)\\)$","negăsit (adresa este $1)"],
 ["^não troquei (.+)$","$1 nu a fost înlocuit"],
+["^Os canais dela somem do player da TV\\. Para voltar, é preciso cadastrar de novo\\. Agendamentos que serão cancelados junto: (\\d+)\\.$","Canalele lui dispar din playerul TV-ului. Pentru a le readuce, trebuie să-l adăugați din nou. Mementouri și înregistrări programate care vor fi și ele anulate: $1."]
 ]});

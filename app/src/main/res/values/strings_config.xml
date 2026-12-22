@@ -37,6 +37,7 @@
     <string name="cl_atualizar_conta_det">Asks the server again</string>
     <string name="cl_apagar_conta_titulo">Delete the account \"%1$s\"?</string>
     <string name="cl_apagar_conta_msg">Its channels disappear from Live TV. To get them back, you\'ll have to add it again.</string>
+    <string name="cl_apagar_conta_agenda">Scheduled reminders and recordings that will be cancelled too: %1$d</string>
     <string name="cl_cad_xtream">Add an Xtream account</string>
     <string name="cl_cad_xtream_det">Server, username and password (what your IPTV provider sends)</string>
     <string name="cl_cad_m3u">Add a channel list (M3U)</string>

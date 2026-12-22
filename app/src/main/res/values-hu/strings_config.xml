@@ -37,6 +37,7 @@
     <string name="cl_atualizar_conta_det">Újra lekérdezi a szervert</string>
     <string name="cl_apagar_conta_titulo">Törli a(z) \"%1$s\" fiókot?</string>
     <string name="cl_apagar_conta_msg">A csatornái eltűnnek az Élő TV-ből. A visszaszerzésükhöz újra hozzá kell adnia.</string>
+    <string name="cl_apagar_conta_agenda">Vele együtt törlődő ütemezett emlékeztetők és felvételek: %1$d</string>
     <string name="cl_cad_xtream">Xtream-fiók hozzáadása</string>
     <string name="cl_cad_xtream_det">Szerver, felhasználónév és jelszó (amit az IPTV-szolgáltatója küld)</string>
     <string name="cl_cad_m3u">Csatornalista hozzáadása (M3U)</string>

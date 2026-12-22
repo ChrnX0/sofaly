@@ -37,6 +37,7 @@
     <string name="cl_atualizar_conta_det">Fragt den Server erneut</string>
     <string name="cl_apagar_conta_titulo">Das Konto \"%1$s\" löschen?</string>
     <string name="cl_apagar_conta_msg">Seine Sender verschwinden aus Live-TV. Um sie zurückzubekommen, musst du es erneut hinzufügen.</string>
+    <string name="cl_apagar_conta_agenda">Geplante Erinnerungen und Aufnahmen, die ebenfalls abgebrochen werden: %1$d</string>
     <string name="cl_cad_xtream">Xtream-Konto hinzufügen</string>
     <string name="cl_cad_xtream_det">Server, Benutzername und Passwort (was dein IPTV-Anbieter schickt)</string>
     <string name="cl_cad_m3u">Senderliste (M3U) hinzufügen</string>

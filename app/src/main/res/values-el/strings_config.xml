@@ -37,6 +37,7 @@
     <string name="cl_atualizar_conta_det">Ρωτά ξανά τον διακομιστή</string>
     <string name="cl_apagar_conta_titulo">Διαγραφή του λογαριασμού \"%1$s\";</string>
     <string name="cl_apagar_conta_msg">Τα κανάλια του εξαφανίζονται από τη Ζωντανή TV. Για να τα επαναφέρετε, θα πρέπει να τον προσθέσετε ξανά.</string>
+    <string name="cl_apagar_conta_agenda">Προγραμματισμένες υπενθυμίσεις και εγγραφές που θα ακυρωθούν επίσης: %1$d</string>
     <string name="cl_cad_xtream">Προσθήκη λογαριασμού Xtream</string>
     <string name="cl_cad_xtream_det">Διακομιστής, όνομα χρήστη και κωδικός (αυτά που στέλνει ο πάροχος IPTV)</string>
     <string name="cl_cad_m3u">Προσθήκη λίστας καναλιών (M3U)</string>
