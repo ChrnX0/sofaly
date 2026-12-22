@@ -181,7 +181,7 @@ kbd { font: 700 13px/1 "Nunito", system-ui, sans-serif; padding: 4px 8px; border
 /* Ação principal = pílula branca, como o foco na TV */
 /* Botão principal = a cor do foco (branco no escuro, Noite no claro), igual ao botão focado na TV e ao do app do celular. */
 .botao-primario { background: var(--selecao); color: var(--selecao-texto); }
-.botao-primario:hover { background: var(--foco-hover); }
+.botao-primario:hover { background: var(--foco-hover); color: var(--foco-texto); }
 .botao-secundario { background: var(--superficie2); color: var(--texto); border-color: var(--borda); }
 .botao-secundario:hover { background: var(--superficie-hover); border-color: var(--borda-forte); }
 .botao-perigo { background: transparent; color: var(--perigo); border-color: var(--perigo-borda); }
@@ -1215,7 +1215,7 @@ button.botao-secundario[aria-pressed="true"] { box-shadow: inset 0 -3px 0 var(--
 
 /* ---------------------------------------------------------------- Seus atalhos, "Conversa com" e Desfazer (PR 4; shortcuts.js) */
 /* Estrela: contorno quando solta, cheia na cor de foco quando fixada. Alvo de 44 px, mesmo dentro do título. */
-.cartao > h2:has(.estrela) { display: flex; align-items: center; gap: 8px; }
+.cartao > h2:has(.estrela) { display: flex; align-items: center; gap: 8px; overflow-wrap: anywhere; min-width: 0; }
 .estrela { flex: none; display: inline-grid; place-items: center; width: 48px; height: 48px; margin: -8px -8px -8px auto; padding: 0;
   border: none; border-radius: 50%; background: none; color: var(--texto-fraco); cursor: pointer;
   transition: color var(--t-ms-quick), background-color var(--t-ms-quick); }
@@ -2173,3 +2173,34 @@ label.marcar { min-height: 44px; display: inline-flex; align-items: center; gap:
   #abaControle .touchpad { height: 76px; }
 }
 #listaLoja .loja-repo { font-size: 13px; color: var(--texto-fraco); opacity: .75; overflow-wrap: anywhere; }
+
+/* Painel UX v15 (22/12/2026): endereço de plugin não alarga a tela.
+   Porquê: o endereço da página de um plugin não tem espaço e empurrava a Tela inicial 124 px para o lado no celular.
+   Para quê: a página cabe na tela e a barra de baixo fica inteira. Como: o endereço quebra em qualquer ponto. */
+.link-plugin { overflow-wrap: anywhere; }
+
+/* Painel UX v16 (22/12/2026): a idade do modo infantil aparece inteira no celular.
+   Porquê: a opção cortava em "só as categoria". Para quê: dá para ler o que está escolhido. Como: a lista desce para a linha de baixo. */
+@media (max-width: 600px) {
+  .linha-valor:has(#cfgIdadeInfantil) { flex-wrap: wrap; }
+  .linha-valor select#cfgIdadeInfantil { max-width: 100%; }
+}
+
+/* Painel UX v17 (22/12/2026): risco solto nas chaves de Rotinas e Despertador, e dica cortada em "Acordar o computador".
+   Porquê: a chave herdava a divisória das linhas de opção, e os campos de MAC e IP cortavam a própria dica.
+   Para quê: a linha fica limpa e dá para ler o que digitar. */
+.pagina-ajustes .cartao .rotina-linha label.rotina-liga:has(> input[type="checkbox"]) { display: inline-flex; border: none; margin: 0; }
+#macWol, #ipWol { min-width: min(100%, 340px); }
+
+/* Painel UX v18 (22/12/2026): línguas de palavras longas (e letra maior) não alargam a tela do celular.
+   Porquê: em russo, alemão, tcheco e árabe, botões ao lado de título ou campo e listas de escolha passavam da borda.
+   Para quê: a página cabe em qualquer língua. Como: o que não cabe na linha desce, e a lista nunca passa da largura. */
+@media (max-width: 600px) {
+  .form-pasta, .cabeca-modal { flex-wrap: wrap; }
+  .form-pasta input { flex-basis: 12em; }
+  select { max-width: 100%; min-width: 0; }
+  .rapido { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rapido button { min-width: 0; overflow-wrap: anywhere; }
+  .portas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .porta, .porta .t { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+}

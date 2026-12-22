@@ -79,7 +79,8 @@
       // Lista única (26/11/2026): hora -1 = o dia todo; feito false = só a pílula e o aviso (vem do cartão da tela inicial).
       const h = l.hora < 0 ? '' : hhmm(l.hora * 60 + l.minuto);
       const situacao = hoje.get(l.id + '@' + h);
-      linha.appendChild(Object.assign(document.createElement('span'), { textContent: (h || '—') + '  ' + l.texto }));
+      const nomeLemb = Object.assign(document.createElement('span'), { id: 'lemb-' + l.id + '-' + (h || 'dia'), textContent: (h || '—') + '  ' + l.texto });
+      linha.appendChild(nomeLemb);
       const marca = (t) => { linha.append(' · '); linha.appendChild(Object.assign(document.createElement('span'), { textContent: t })); };
       if (l.hora < 0) marca('o dia todo');
       if (l.feito === false) marca('só aviso');
@@ -92,6 +93,7 @@
         try { const r = await comPin('Apagar lembrete', () => cuidar('POST', '/lembrete', { acao: 'remover', id: l.id })); if (r) desenhar(r); }
         catch (err) { mostrar($('statusCuidar'), textoErro(err)); }
       });
+      nomearComItem(b, nomeLemb);   // o leitor de tela diz qual lembrete este "Apagar" apaga
       linha.appendChild(b);
       lc.appendChild(linha);
     }
