@@ -263,6 +263,15 @@ object CanalBusca {
         // Cada pedido é procurado UMA vez (a busca compara com todos os canais): o guia usa as mesmas escolhas.
         val escolhas = HashMap<String, Escolha>()
         fun escolha(pedido: String) = escolhas.getOrPut(pedido) { escolher(dados!!.canais, pedido, dados.permitido, dados.paisUsuario) }
+        // "O que passa" responde pelo canal que a lista e a grade mostram: as qualidades do mesmo canal viram um só, que usa
+        // o guia de qualquer uma delas. Na Sala (22/12/2026) a escolha caía na "Discovery Channel FHD", sem guia na lista
+        // do provedor, e a resposta era "sem programação" com a grade cheia. Só junta canais permitidos, como a tela.
+        val familias by lazy(LazyThreadSafetyMode.NONE) { VariantesCanal.agrupar(dados!!.canais.filter(dados.permitido)) }
+        val naTela = HashMap<String, Canal>()
+        fun daTela(c: Canal): Canal = naTela.getOrPut(c.id) {
+            val id = familias.representante(c.id)
+            familias.canais.firstOrNull { it.id == id } ?: c
+        }
         for (a in plano.acoes) {
             val (tipo, pedido) = when (a) {
                 is ComandosIa.Acao.TocarCanal -> "tocar_canal" to a.pedido
@@ -280,8 +289,8 @@ object CanalBusca {
                     ComandosIa.Acao.TocarCanal(pedido, e.canal.id, e.canal.nome, e.canal.numero)
                 } else {
                     // O guia é lido uma vez só, já com os canais de todos os "o que passa" deste pedido.
-                    val g = guia ?: dados.guia(pedidosGuia(plano) { escolha(it) }).also { guia = it }
-                    ComandosIa.Acao.OQuePassa(pedido, textoAgora(e.canal, g, agora, fuso))
+                    val g = guia ?: dados.guia(pedidosGuia(plano) { p -> (escolha(p) as? Escolha.Achou)?.let { daTela(it.canal) } }).also { guia = it }
+                    ComandosIa.Acao.OQuePassa(pedido, textoAgora(daTela(e.canal), g, agora, fuso))
                 }
             }
         }
@@ -289,9 +298,9 @@ object CanalBusca {
     }
 
     /** Os guiaIds de todos os "o que passa" do pedido, para ler o cache do guia UMA vez só. */
-    private fun pedidosGuia(plano: ComandosIa.Plano, escolha: (String) -> Escolha): Set<String> =
+    private fun pedidosGuia(plano: ComandosIa.Plano, canalDoPedido: (String) -> Canal?): Set<String> =
         plano.acoes.filterIsInstance<ComandosIa.Acao.OQuePassa>().mapNotNull { a ->
-            (escolha(a.pedido) as? Escolha.Achou)?.canal?.guiaId?.ifEmpty { null }
+            canalDoPedido(a.pedido)?.guiaId?.ifEmpty { null }
         }.toSet()
 
     // ---------------------------------------------------------------- frases de voz
