@@ -38,6 +38,8 @@ class TvsActivity : Activity() {
         const val EXTRA_ESCOLHER = "escolher_tv"
         /** A pessoa já negou a câmera uma vez: a 1ª abertura não abre mais o leitor sozinha (o botão fica). */
         private const val NEGOU_CAMERA = "negou_camera"
+        /** O leitor de QR daqui já levou um "não" para a câmera: o painel usa isto para reconhecer o bloqueio. */
+        fun negouCameraNoLeitor(c: Context) = c.getSharedPreferences("primeiro_uso", Context.MODE_PRIVATE).getBoolean(NEGOU_CAMERA, false)
         /**
          * Resultado do "Juntar TVs" que terminou sem tela na frente (girou, saiu da tela): a Activity nova mostra no onResume.
          * Antes o aviso era descartado e a pessoa nunca soube se as TVs foram ligadas (caça 09/12/2026).

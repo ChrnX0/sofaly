@@ -214,7 +214,9 @@ class PainelActivity : Activity() {
         if (checkSelfPermission(permissao) == PackageManager.PERMISSION_GRANTED) return false
         val marcas = getSharedPreferences("permissoes", MODE_PRIVATE)
         if (shouldShowRequestPermissionRationale(permissao)) { marcas.edit().putBoolean(permissao, true).apply(); return false }
-        return permissao in podiaExplicar || marcas.getBoolean(permissao, false)
+        return permissao in podiaExplicar || marcas.getBoolean(permissao, false) ||
+            // As duas negativas podem ter sido no leitor de QR do próprio app, que não passa por aqui.
+            (permissao == Manifest.permission.CAMERA && TvsActivity.negouCameraNoLeitor(this))
     }
 
     private fun avisarBloqueada(permissao: String) {
