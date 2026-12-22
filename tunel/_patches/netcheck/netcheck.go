@@ -1027,6 +1027,9 @@ func (c *Client) GetReport(ctx context.Context, dm *tailcfg.DERPMap, opts *GetRe
 		}
 		c.mu.Unlock()
 		for rid, reg := range dm.Regions {
+			if !sweepAll && tailcfg.DERPRegionID(rid) != preferredDERP {
+				continue
+			}
 			if !rs.haveRegionLatency(tailcfg.DERPRegionID(rid)) && reg.CanServeDERP() && !reg.Avoid && !reg.NoMeasureNoHome {
 				need = append(need, reg)
 			}
