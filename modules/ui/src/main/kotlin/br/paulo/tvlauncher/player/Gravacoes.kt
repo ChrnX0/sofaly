@@ -185,14 +185,14 @@ object Gravacoes {
         val dela = agendadas(ctx).filter { ContaApagada.daConta(it.canal, conta) }
         if (dela.isEmpty()) return 0
         val outros = canais()
-        return dela.count { ContaApagada.substituto(conta, it.nome, outros) == null }
+        return dela.count { ContaApagada.substituto(conta, it.canalNome, outros) == null }
     }
 
     /** A [conta] foi apagada: cada agendada dela passa para o mesmo canal de outra conta, ou sai. */
     fun contaApagada(ctx: Context, conta: String, canais: () -> List<Canal>) = synchronized(this) {
         val lista = agendadas(ctx)
         if (lista.none { ContaApagada.daConta(it.canal, conta) }) return@synchronized
-        salvar(ctx, ContaApagada.mover(lista, conta, canais(), { it.canal }, { it.nome }, { it.inicio }) { a, novo -> a.copy(canal = novo) })
+        salvar(ctx, ContaApagada.mover(lista, conta, canais(), { it.canal }, { it.canalNome }, { it.inicio }) { a, novo -> a.copy(canal = novo) })
         armar(ctx)
     }
 
