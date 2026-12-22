@@ -15,7 +15,7 @@ import javax.xml.parsers.DocumentBuilderFactory
 class CameraNegadaTest {
     private val raiz = listOf(File(".."), File(".")).first { File(it, "celular/src/main/res/values").isDirectory }
     private val fonte = File(raiz, "celular/src/main/kotlin/br/paulo/onetv/celular/TvsActivity.kt").readText()
-    private val novos = listOf("cel_camera_negada", "cel_camera_bloqueada", "cel_abrir_ajustes")
+    private val novos = listOf("cel_camera_negada", "cel_camera_no_access", "cel_abrir_ajustes")
 
     private fun corpo(fun_: String): String {
         val i = fonte.indexOf("fun $fun_(")
@@ -29,7 +29,7 @@ class CameraNegadaTest {
         val checa = ler.indexOf("checkSelfPermission(Manifest.permission.CAMERA)")
         val abre = ler.indexOf("abrirLeitor()")
         assertTrue("lerQr tem de conferir a câmera", checa >= 0)
-        assertTrue("lerQr tem de pedir a câmera", ler.contains("permissionAsk.ask("))
+        assertTrue("lerQr tem de pedir a câmera", ler.contains("requestPermissions("))
         assertTrue("lerQr só abre o leitor depois de conferir", abre > checa)
         // O leitor (QrScannerActivity) só é aberto por abrirLeitor, que só é chamado com a câmera liberada.
         assertEquals(1, Regex("QrScannerActivity::class").findAll(fonte).count())

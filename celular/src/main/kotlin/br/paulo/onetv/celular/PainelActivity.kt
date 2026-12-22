@@ -73,7 +73,6 @@ class PainelActivity : Activity() {
     private var midia: PermissionRequest? = null
     private val pedidoMidia = 42
     private var aviso: AlertDialog? = null
-    private val permissionAsk = PermissionAsk(this)
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -169,7 +168,7 @@ class PainelActivity : Activity() {
             if (faltam.isEmpty()) { pedido.grant(recursos.toTypedArray()); return }
             midia?.deny()   // um pedido esquecido deixaria a página esperando para sempre
             midia = pedido
-            permissionAsk.ask(faltam.toTypedArray(), pedidoMidia)
+            requestPermissions(faltam.toTypedArray(), pedidoMidia)
         }
 
         override fun onPermissionRequestCanceled(pedido: PermissionRequest) { if (midia === pedido) midia = null }
@@ -201,19 +200,18 @@ class PainelActivity : Activity() {
         // Confere o estado em vez da resposta: cobre a pergunta fechada sem resposta (resultados vazios).
         val dados = pedido.resources.filter { r -> PERMISSOES[r]?.let { checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED } == true }
         if (dados.isEmpty()) pedido.deny() else pedido.grant(dados.toTypedArray())
-        permissoes.firstOrNull { permissionAsk.blocked(it) }?.let { avisarBloqueada(it) }
+        // Negada e o Android não sugere explicar: pode ser bloqueio de vez ou só a pergunta fechada, e ele não diz qual.
+        // Por isso o aviso não afirma "bloqueada": diz que não há acesso e oferece os ajustes para o caso de ele não perguntar.
+        permissoes.firstOrNull {
+            checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED && !shouldShowRequestPermissionRationale(it)
+        }?.let { avisarSemAcesso(it) }
     }
 
-    override fun onWindowFocusChanged(hasFocus: Boolean) {
-        super.onWindowFocusChanged(hasFocus)
-        permissionAsk.focusChanged(hasFocus)
-    }
-
-    private fun avisarBloqueada(permissao: String) {
+    private fun avisarSemAcesso(permissao: String) {
         if (isFinishing || isDestroyed) return
         aviso?.dismiss()
         aviso = AlertDialog.Builder(this)
-            .setMessage(if (permissao == Manifest.permission.CAMERA) R.string.cel_camera_bloqueada else R.string.cel_microfone_bloqueado)
+            .setMessage(if (permissao == Manifest.permission.CAMERA) R.string.cel_camera_no_access else R.string.cel_mic_no_access)
             .setPositiveButton(R.string.cel_abrir_ajustes) { _, _ ->
                 runCatching { startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null))) }
             }
