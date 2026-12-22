@@ -121,6 +121,24 @@ object CanalBusca {
     /** Quantos erros aceitar: palavra curta tem de vir certa ("sbt" não pode virar "sic"); longa aceita 1 ou 2. */
     private fun tolerancia(tamanho: Int): Int = when { tamanho <= 3 -> 0; tamanho <= 6 -> 1; else -> 2 }
 
+    /**
+     * Distância entre dois textos quando dá para dizer que é o MESMO nome com um erro de digitação/voz; null = é outro nome.
+     * Vale o tamanho do MENOR ("nasa" x "asa": palavra de 3 letras tem de vir certa, dos dois lados; 22/12/2026 o pedido
+     * "NASA" abria a "Globo TV Asa Branca"), número tem de ser o mesmo ("sportv 2" não é "sportv 3") e, em palavra de até
+     * 4 letras, a primeira letra também ("nasa" não é "casa").
+     */
+    private fun typoDistance(a: String, b: String): Int? {
+        if (a == b) return 0
+        // Número é o nome do canal: só vale como erro o algarismo no lugar da letra parecida ("glob0"). "espn 2" não é "ESPNU".
+        if (a.filter { it.isDigit() } != b.filter { it.isDigit() } && (a.length != b.length ||
+                a.indices.any { a[it] != b[it] && (a[it].isDigit() || b[it].isDigit()) && "${a[it]}${b[it]}" !in LOOK_ALIKE })) return null
+        val shorter = minOf(a.length, b.length)
+        if (shorter <= SHORT_WORD && a.firstOrNull() != b.firstOrNull()) return null
+        return distanciaDigitacao(a, b).takeIf { it <= tolerancia(shorter) }
+    }
+    private const val SHORT_WORD = 4
+    private val LOOK_ALIKE = setOf("0o", "o0", "1i", "i1", "1l", "l1")
+
     /** O quanto o termo (já em chave) bate com o nome (já em chave). 0 = não bate. */
     fun nota(termo: String, nome: String): Int {
         if (termo.isEmpty() || nome.isEmpty()) return 0
@@ -130,7 +148,8 @@ object CanalBusca {
         if (termo.replace(" ", "") == nome.replace(" ", "")) return 950
         val pt = termo.split(' '); val pn = nome.split(' ')
         if (nome.startsWith("$termo ")) return 800            // "globo" -> "globo news"
-        if (termo.startsWith("$nome ")) return 700            // "globo sp" -> "globo"
+        // "globo sp" -> "globo". Com número sobrando é outro canal ("sportv 2" não é a "sportv"); só o "1" é o próprio.
+        if (termo.startsWith("$nome ") && termo.removePrefix("$nome ").let { it == "1" || it.none(Char::isDigit) }) return 700
         if (pt.all { it in pn }) return 600                   // todas as palavras, em outra ordem
         // Pedaço de palavra: só no começo ("band" -> "bandeirantes"), ou no meio com 4+ letras. Senão "sic" casaria
         // com "music box" e "classic movies" (palavra curta tem de vir certa). CJK (nome sem espaço, uma palavra só): no
@@ -138,14 +157,9 @@ object CanalBusca {
         if (pt.all { p -> pn.any { it.startsWith(p) || (p.codePointCount(0, p.length) >= PlayerFiltro.insideMatchMinLength(p) && it.contains(p)) } }) return 500
         // Erro pequeno: o nome inteiro ("glbo" -> "globo"; "sport tv" -> "sportv") ou palavra por palavra. Só em letra de
         // alfabeto: em CJK, kana, hangul, abugidas e árabe/hebraico um caractere a mais ou a menos é outro canal.
-        val inteiro = distanciaDigitacao(termo.replace(" ", ""), nome.replace(" ", ""))
-        if (inteiro <= tolerancia(termo.length)) return 400 - 50 * inteiro
+        typoDistance(termo.replace(" ", ""), nome.replace(" ", ""))?.let { return 400 - 50 * it }
         var soma = 0
-        for (p in pt) {
-            val melhor = pn.minOf { distanciaDigitacao(p, it) }
-            if (melhor > tolerancia(p.length)) return 0
-            soma += melhor
-        }
+        for (p in pt) soma += pn.mapNotNull { typoDistance(p, it) }.minOrNull() ?: return 0
         return 300 - 10 * soma
     }
 
