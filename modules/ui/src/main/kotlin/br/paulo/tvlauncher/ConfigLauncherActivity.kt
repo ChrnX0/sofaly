@@ -232,6 +232,8 @@ class ConfigLauncherActivity : Activity() {
     /** Mostra o grupo [g] à direita, como o foco no item dele faz (os testes de tela usam para chegar a um grupo). */
     fun abrirGrupo(g: Grupo) { grupoAtual = g; ui.removeCallbacks(trocarGrupo); esquecerGrupos(); mostrarGrupo(g); pintarGrupos() }
     var abaMontada = -1   // qual aba está desenhada no conteúdo agora
+    /** Aba cujas linhas estão sendo criadas num grupo ([abaMontada] é a 1ª do grupo, não a da linha). */
+    internal var abaEmMontagem = -1
     // Elevação 12.2: busca nos ajustes. [indexando] = a aba sendo montada só para o índice (-1 = montagem de verdade).
     internal var indexando = -1
     internal var indice: List<BuscaAjustes.Entrada>? = null
@@ -683,6 +685,7 @@ class ConfigLauncherActivity : Activity() {
         LinhaCfg(this, focavel = true).apply {
             this.anterior = anterior
             chaveUso = "opcao:$titulo"
+            val aba = if (abaEmMontagem >= 0) abaEmMontagem else abaMontada   // a da linha, guardada ao criar
             if (indexando >= 0) indiceMontando += BuscaAjustes.Entrada(indexando, titulo, detalhe)
             montarLinha(titulo, detalhe)
             if (chave != null) ligado(chave)
@@ -691,7 +694,7 @@ class ConfigLauncherActivity : Activity() {
             setOnClickListener {
                 if (modoGrupos) esquecerGrupos()   // clique sem foco (TalkBack, MCP) também muda linhas de outros grupos
                 UsoLocal.contar(this@ConfigLauncherActivity, "opcao:$titulo")   // ideia 67
-                if (abaMontada >= 0) lembrarRecente(abaMontada, titulo)          // elevação 12.2: "mexidos há pouco"
+                if (aba >= 0) lembrarRecente(aba, titulo)                        // elevação 12.2: "mexidos há pouco"
                 aoClicar()
             }
         }
