@@ -132,7 +132,7 @@ print([l.strip() for l in sh('shell', 'dumpsys', 'package', PKG).splitlines() if
 
 def reset():
     sh('shell', 'pm', 'revoke', PKG, CAM)
-    sh('shell', 'pm', 'clear-permission-flags', PKG, CAM, 'user-set', 'user-fixed')
+    for f in ('user-set', 'user-fixed'): sh('shell', 'pm', 'clear-permission-flags', PKG, CAM, f)
     sh('shell', 'am', 'force-stop', PKG); time.sleep(1)
 def flags():
     return next((l.strip() for l in sh('shell', 'dumpsys', 'package', PKG).splitlines() if CAM + ': granted' in l), '-')
