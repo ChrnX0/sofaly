@@ -86,7 +86,8 @@ object SofyTv {
             .filter { viewer == null || viewer.shows(it.apps) }
         val n = SofyPolicy.islandNote(notes, now, on.toSet()) ?: return null
         val title = texto(app, n.titleKey, n.args) ?: return null
-        if (n.id !in on) {
+        // Consulta de família ou convidado ([viewer]) só lê: pode escolher outro recado que o da TV e não gasta o teto dela.
+        if (viewer == null && n.id !in on) {
             registrarFala(app, now.at)
             p.edit().putString("island", (on + n.id).takeLast(20).joinToString(",")).apply()
             runCatching { Diario.anotar(app, "tv", "Sofy na Ilha", title) }
