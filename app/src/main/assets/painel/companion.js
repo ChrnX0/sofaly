@@ -140,6 +140,7 @@
       for (let i = 0, j = 0; i < d.length; i += 4, j += 3) { soma[j] += d[i]; soma[j + 1] += d[i + 1]; soma[j + 2] += d[i + 2]; }
       await espera(70);
     }
+    if (cancelada) throw new Error('cancelada');   // câmera fechada no meio: o quadro preto não vira medida
     for (let j = 0; j < soma.length; j++) soma[j] /= n;
     return { w, h, rgb: soma };
   }
@@ -352,6 +353,8 @@
   $('btnCorAoVivo')?.addEventListener('click', () => { mostrar($('statusCelularImagem'), ''); corAoVivo(); });
   $('visorCancelar')?.addEventListener('click', () => { cancelada = true; aoVivo = false; });
   $('visorTerminar')?.addEventListener('click', () => { aoVivo = false; });
+  // Painel escondido: a calibração e a cor ao vivo param e soltam a câmera; cancelar faz o laço sair sem gravar o que não viu.
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelada = true; aoVivo = false; fecharCamera(); } });
 
   document.addEventListener('aba', (ev) => { if (ev.detail === 'celular') carregar(); });
   window.carregarCelular = carregar;

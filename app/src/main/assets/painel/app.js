@@ -1284,6 +1284,8 @@ function pararQrMudar() {
 }
 $('btnFecharQrMudarTv').addEventListener('click', pararQrMudar);
 document.addEventListener('aba', () => { if (paginaAtual !== 'sistema') pararQrMudar(); });
+// Painel escondido (outro app por cima, tela apagada): câmera esquecida aberta não fica, como no microfone e no QR de addon.
+document.addEventListener('visibilitychange', () => { if (document.hidden) { pararQrRestaurar(); pararQrMudar(); } });
 $('btnLerMudarTv').addEventListener('click', async () => {
   const status = $('statusMudarTv');
   if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
