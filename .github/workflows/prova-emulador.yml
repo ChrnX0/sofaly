@@ -18,13 +18,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: temurin
-          java-version: '21'
-      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6
-      - name: APK de depuração do mesmo código do v512319
-        run: bash gradlew :celular:assembleDebug -q
       - name: KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -45,7 +38,9 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim -noaudio -camera-back emulated -camera-front emulated
           script: |
             adb logcat -b all -v time > prova/logcat.txt 2>&1 &
-            APK=celular/build/outputs/apk/debug/celular-debug.apk RODADA=${{ matrix.rodada }} python3 prova/prova.py
+            RODADA=${{ matrix.rodada }} python3 prova/prova.py
+      - if: always()   # se o qemu morrer no hospedeiro, o motivo aparece aqui
+        run: sudo dmesg -T | tail -300 > prova/dmesg.txt; free -h >> prova/dmesg.txt
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
@@ -53,3 +48,4 @@ jobs:
           path: |
             prova/saida
             prova/logcat.txt
+            prova/dmesg.txt
