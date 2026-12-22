@@ -8,6 +8,10 @@ permissions:
 jobs:
   prova:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [30, 34]
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -22,22 +26,32 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
       - name: APK exato do release v512037, conferido pelo sha256
         run: |
           curl -fsSL -o sofaly-phone.apk https://github.com/ChrnX0/sofaly/releases/download/v512037/sofaly-phone.apk
           echo "2d63061d8fc12c9bdcb5164e0c1022144d0442cad29778bdf8445c271a89ce49  sofaly-phone.apk" | sha256sum -c -
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6
+      - name: APK da main com registro da sonda
+        run: |
+          python3 prova/patch_sonda.py
+          bash gradlew :celular:assembleDebug -q
       - run: pip install websocket-client
       - uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: ${{ matrix.api }}
           target: google_apis
           arch: x86_64
           profile: pixel_6
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim -noaudio -camera-back emulated -camera-front emulated
-          script: python3 prova/prova.py
+          script: python3 prova/sonda.py
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: prova
+          name: prova-${{ matrix.api }}
           path: |
             prova/saida

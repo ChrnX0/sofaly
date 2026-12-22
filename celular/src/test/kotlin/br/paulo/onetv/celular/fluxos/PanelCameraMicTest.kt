@@ -139,6 +139,16 @@ class PanelCameraMicTest {
         assertNull(aviso())
     }
 
+    /** Negada duas vezes no leitor de QR do próprio app: o painel também não pode ficar só no erro genérico. */
+    @Test fun blockedInTheNativeQrReaderAlsoOffersTheSettings() {
+        val leitor = Robolectric.buildActivity(br.paulo.onetv.celular.TvsActivity::class.java).setup().get()
+        leitor.onRequestPermissionsResult(8, arrayOf(Manifest.permission.CAMERA), intArrayOf(PackageManager.PERMISSION_DENIED))
+        ShadowLooper.idleMainLooper()
+        aviso()?.dismiss()
+        negar(Manifest.permission.CAMERA, camera, explicaDepois = false)
+        assertEquals(app.getString(R.string.cel_camera_bloqueada), shadowOf(aviso()!!).message.toString())
+    }
+
     @Test fun onlyThePinnedHttpsOfTheTvGets() {
         shadowOf(app).grantPermissions(Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO)
         val a = abrir()
