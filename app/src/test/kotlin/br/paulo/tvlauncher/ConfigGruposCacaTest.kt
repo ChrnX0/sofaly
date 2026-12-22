@@ -104,4 +104,23 @@ class ConfigGruposCacaTest {
         assertEquals("grupoMontado deve permanecer SISTEMA", Grupo.SISTEMA, lerCampo(a, "grupoMontado"))
         a.finish()
     }
+
+    // Sala 22/12: "Mexidos há pouco" mostrava "Arquivos · Tela e energia": no grupo, a linha gravava a 1ª aba do grupo.
+    @Test fun mexidosHaPoucoGuardaAAbaDaLinha() {
+        val a = Robolectric.buildActivity(ConfigLauncherActivity::class.java, Intent(app, ConfigLauncherActivity::class.java)).setup().get()
+        ShadowLooper.idleMainLooper(500, TimeUnit.MILLISECONDS)
+        assertTrue("deve estar no modo de 7 grupos", a.modoGrupos)
+        a.abrirGrupo(Grupo.CASA)
+        ShadowLooper.idleMainLooper(500, TimeUnit.MILLISECONDS)
+        val titulo = a.getString(br.paulo.tvlauncher.resources.R.string.tvp_digital)
+        val linha = todas(a.window.decorView).first { v ->
+            v.isClickable && v is ViewGroup && todas(v).any { (it as? android.widget.TextView)?.text?.toString() == titulo }
+        }
+        linha.performClick()
+        ShadowLooper.idleMainLooper(500, TimeUnit.MILLISECONDS)
+        val recente = br.paulo.tvlauncher.settings.BuscaAjustes.ler(
+            app.getSharedPreferences("config_busca", 0).getString("recentes", null)).first { it.titulo == titulo }
+        assertEquals("a aba gravada é a do Acesso remoto, onde a linha nasce", 5, recente.aba)
+        a.finish()
+    }
 }
