@@ -115,7 +115,7 @@ subprocess.run('openssl req -x509 -newkey rsa:2048 -nodes -days 2 -subj /CN=tv -
 fp = hashlib.sha256(ssl.PEM_cert_to_DER_cert(open('prova/cert.pem').read())).hexdigest()
 srv = subprocess.Popen(['python3', 'tvfalsa.py', os.path.abspath('app/src/main/assets/painel'), 'log.txt'], cwd='prova', stdout=open(f'{OUT}/srv.txt', 'w'), stderr=subprocess.STDOUT)
 time.sleep(2)
-apk = 'celular/build/outputs/apk/debug/celular-debug.apk'
+apk = 'sofaly-phone.apk'   # o do release, sem tocar em nada
 print(sh('install', apk))
 sh('shell', 'cmd', 'locale', 'set-app-locales', PKG, '--locales', 'pt-BR')
 link = f"http://10.0.2.2:8080/#qr={'a1'*24}&fp={fp}"
@@ -124,6 +124,32 @@ print(sh('shell', f"am start -W -a android.intent.action.VIEW -d '{link}' -n {PK
 n = esperar(lambda: achar(rid='android:id/button1'), 40); ok(n is not None, 'o link do QR pergunta antes de conectar'); tocar(n)
 time.sleep(8); foto('01-pareado')
 ok(not concedida(CAM) and not concedida(MIC), 'depois de parear: nenhuma permissão concedida')
+
+print([l.strip() for l in sh('shell', 'dumpsys', 'package', PKG).splitlines() if 'versionCode' in l or 'versionName' in l])
+
+# ---------------- 0: câmera bloqueada no leitor de QR do próprio app (antes de qualquer marca do painel)
+AVISO = 'A câmera está bloqueada para este app.'
+sh('shell', 'am', 'force-stop', PKG); time.sleep(1)
+sh('shell', 'am', 'start', '-W', '-n', f'{PKG}/br.paulo.onetv.celular.TvsActivity'); time.sleep(3)
+tocar(esperar(lambda: achar('Ler o QR da TV'))); time.sleep(3)
+q = pergunta_do_android(); ok(q is not None, 'leitor de QR (1ª vez): o Android pergunta'); tocar(q); time.sleep(3)
+tocar(esperar(lambda: achar(rid='android:id/button1'))); time.sleep(3)   # "tentar de novo"
+q = pergunta_do_android(); ok(q is not None, 'leitor de QR (2ª vez): o Android pergunta'); tocar(q); time.sleep(3)
+ok(any(x.startswith(AVISO) for x in textos()), 'leitor de QR: aviso de câmera bloqueada'); foto('00-leitor-bloqueado')
+tocar(achar(rid='android:id/button2')); time.sleep(1)
+abrir_painel(); apertar('Câmera na TV')
+ok(pergunta_do_android() is None and any(x.startswith(AVISO) for x in textos()), 'painel depois do bloqueio no leitor: o app avisa')
+foto('00-painel-apos-leitor')
+n = esperar(lambda: achar(rid='android:id/button1'), 5)
+ok(n is not None and n.get('text', '').lower() == 'abrir ajustes', 'painel depois do leitor: botão "Abrir ajustes"')
+tocar(n); time.sleep(4)
+ok('com.android.settings' in topo(), 'painel depois do leitor: caiu nos ajustes do Android')
+foto('00-ajustes-apos-leitor')
+sh('shell', 'input', 'keyevent', 'KEYCODE_BACK')
+for p in (CAM, MIC):
+    sh('shell', 'pm', 'revoke', PKG, p)
+    sh('shell', 'pm', 'clear-permission-flags', PKG, p, 'user-set', 'user-fixed')
+sh('shell', 'am', 'force-stop', PKG); time.sleep(1)
 
 # ---------------- 1: concedida pela própria pergunta
 abrir_painel()

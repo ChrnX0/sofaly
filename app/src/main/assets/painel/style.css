@@ -1803,8 +1803,10 @@ html[data-contraste="alto"] svg.i { color: currentColor !important; }
 .previa-icones, .previa-barra { display: none; }
 @media (min-width: 900px) and (min-height: 800px) {
   #abaNatv .linha-hub { min-height: clamp(260px, 30vh, 330px); }
-  #abaNatv .previa-icones { display: flex; gap: 10px; margin-top: 20px; overflow: hidden; }
+  #abaNatv .previa-icones { display: flex; flex-wrap: wrap; gap: 10px; align-self: stretch; height: 44px; margin-top: 20px; overflow: hidden; }
   #abaNatv .previa-icones:empty { display: none; }
+  #abaNatv .previa-icones span { width: 44px; height: 44px; border-radius: 12px; background: var(--superficie2); display: flex; align-items: center; justify-content: center; flex: none; }
+  #abaNatv .previa-icones > :nth-child(n+9) { display: none; }
   #abaNatv .previa-icones img { width: 44px; height: 44px; border-radius: 12px; background: var(--superficie2); object-fit: cover; flex: none; }
   #abaNatv .previa-barra { display: block; margin-top: 20px; height: 10px; border-radius: 6px; background: var(--superficie2); overflow: hidden; }
   #abaNatv .previa-barra > span { display: block; height: 100%; width: 0; border-radius: 6px; background: var(--acento); }

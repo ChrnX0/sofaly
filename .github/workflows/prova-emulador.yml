@@ -17,17 +17,15 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6
       - name: KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-      - name: APK do PR (só liga o depurador do WebView, para o teste conseguir tocar nos botões)
+      - name: APK exato do release v512037, conferido pelo sha256
         run: |
-          sed -i 's|setContentView(FrameLayout(this).apply { addView(web, -1, -1); addView(semTv, -1, -1) })|WebView.setWebContentsDebuggingEnabled(true); &|' celular/src/main/kotlin/br/paulo/onetv/celular/PainelActivity.kt
-          grep -c setWebContentsDebuggingEnabled celular/src/main/kotlin/br/paulo/onetv/celular/PainelActivity.kt
-          ./gradlew :celular:assembleDebug -q || bash gradlew :celular:assembleDebug -q
+          curl -fsSL -o sofaly-phone.apk https://github.com/ChrnX0/sofaly/releases/download/v512037/sofaly-phone.apk
+          echo "2d63061d8fc12c9bdcb5164e0c1022144d0442cad29778bdf8445c271a89ce49  sofaly-phone.apk" | sha256sum -c -
       - run: pip install websocket-client
       - uses: reactivecircus/android-emulator-runner@v2
         with:

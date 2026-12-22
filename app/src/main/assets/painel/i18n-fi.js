@@ -3299,4 +3299,5 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 ["^ação não permitida para (.+)$","toiminto ei ole sallittu kohteelle $1"],
 ["^não achei \\(endereço fica (.+)\\)$","ei löytynyt (osoite on $1)"],
 ["^não troquei (.+)$","kohdetta $1 ei vaihdettu"],
+["^Os canais dela somem do player da TV\\. Para voltar, é preciso cadastrar de novo\\. Agendamentos que serão cancelados junto: (\\d+)\\.$","Sen kanavat katoavat TV:n soittimesta. Palauttaaksesi ne sinun on lisättävä se uudelleen. Myös nämä ajastetut muistutukset ja tallennukset perutaan: $1."]
 ]});

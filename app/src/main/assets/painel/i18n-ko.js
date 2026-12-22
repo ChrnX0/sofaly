@@ -3299,4 +3299,5 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 ["^ação não permitida para (.+)$","$1에는 허용되지 않는 작업입니다"],
 ["^não achei \\(endereço fica (.+)\\)$","찾을 수 없음(주소는 $1)"],
 ["^não troquei (.+)$","$1 을(를) 바꾸지 않았습니다"],
+["^Os canais dela somem do player da TV\\. Para voltar, é preciso cadastrar de novo\\. Agendamentos que serão cancelados junto: (\\d+)\\.$","채널이 TV 플레이어에서 사라집니다. 되돌리려면 다시 추가해야 합니다. 함께 취소되는 예약 알림 및 녹화: $1."]
 ]});

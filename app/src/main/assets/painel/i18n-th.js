@@ -3299,4 +3299,5 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 ["^ação não permitida para (.+)$","ไม่อนุญาตให้ทำกับ $1"],
 ["^não achei \\(endereço fica (.+)\\)$","ไม่พบ (ที่อยู่คือ $1)"],
 ["^não troquei (.+)$","ไม่ได้เปลี่ยน $1"],
+["^Os canais dela somem do player da TV\\. Para voltar, é preciso cadastrar de novo\\. Agendamentos que serão cancelados junto: (\\d+)\\.$","ช่องของบัญชีนี้จะหายไปจากเครื่องเล่นทีวี หากต้องการคืน ต้องเพิ่มใหม่ การเตือนและการบันทึกที่ตั้งเวลาไว้ซึ่งจะถูกยกเลิกด้วย: $1"]
 ]});

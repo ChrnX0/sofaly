@@ -680,10 +680,17 @@ async function carregarApps() {
 function desenharPreviaApps(lista) {
   const alvo = $('previaNatvApps');
   if (!alvo) return;
-  alvo.replaceChildren(...lista.filter((a) => !a.sistema).slice(0, 8).map((a) => {
+  // Os escondidos só aparecem depois do PIN (prateleira Escondidos): não entram na prévia. Vão até 16 candidatos; o CSS
+  // mostra no máximo 8, numa linha só de ícones inteiros (Sala, v511662, 22/12/2026: fileira com espaço vazio e o último ícone cortado).
+  alvo.replaceChildren(...lista.filter((a) => !a.sistema && !a.oculto).slice(0, 16).map((a) => {
     const img = document.createElement('img');
-    img.alt = ''; img.loading = 'lazy'; img.src = '/api/apps/' + encodeURIComponent(a.pacote) + '/icone';
-    img.onerror = () => { img.style.visibility = 'hidden'; };
+    img.alt = ''; img.src = '/api/apps/' + encodeURIComponent(a.pacote) + '/icone';
+    // Ícone que não chegou vira o desenho padrão de app, no mesmo lugar: a falha continua à vista, sem buraco.
+    img.onerror = () => {
+      const padrao = document.createElement('span');
+      padrao.innerHTML = '<svg class="i" aria-hidden="true"><use href="#i-apps"/></svg>';
+      img.replaceWith(padrao);
+    };
     return img;
   }));
 }
@@ -2762,7 +2769,8 @@ async function carregarTv() {
       const apagar = document.createElement('button');
       apagar.type = 'button'; apagar.className = 'botao-perigo'; apagar.textContent = 'Apagar';
       apagar.addEventListener('click', async () => {
-        const ok = await confirmar(`Apagar a conta "${c.nome}"?`, 'Os canais dela somem do player da TV. Para voltar, é preciso cadastrar de novo.',
+        const somem = c.agendados > 0 ? ` Agendamentos que serão cancelados junto: ${c.agendados}.` : '';
+        const ok = await confirmar(`Apagar a conta "${c.nome}"?`, 'Os canais dela somem do player da TV. Para voltar, é preciso cadastrar de novo.' + somem,
           'Apagar', () => chamar('POST', '/api/tv/contas/apagar', { id: c.id }));
         if (ok) { mostrar($('statusTv'), 'Conta apagada.'); carregarTv(); }
       });
