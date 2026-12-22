@@ -28,6 +28,10 @@ def achar(texto=None, rid=None):
         if texto and (n.get('text') == texto or n.get('content-desc') == texto): return n
         if rid and n.get('resource-id', '').endswith(rid): return n
 def tocar(n):
+    if n is None:
+        foto('erro'); print('TOPO:', topo()); print('TELA:', textos())
+        print(sh('logcat', '-d', '-t', '200', '*:E'))
+        raise SystemExit('não achei o que tocar')
     a, b, c, d = map(int, re.findall(r'\d+', n.get('bounds')))
     sh('shell', 'input', 'tap', str((a + c) // 2), str((b + d) // 2))
 def esperar(f, s=20):
@@ -114,7 +118,8 @@ apk = 'celular/build/outputs/apk/debug/celular-debug.apk'
 print(sh('install', apk))
 sh('shell', 'cmd', 'locale', 'set-app-locales', PKG, '--locales', 'pt-BR')
 link = f"http://10.0.2.2:8080/#qr={'a1'*24}&fp={fp}"
-sh('shell', f"am start -a android.intent.action.VIEW -d '{link}' {PKG}")
+sh('shell', 'settings', 'put', 'global', 'hide_error_dialogs', '1')
+print(sh('shell', f"am start -W -a android.intent.action.VIEW -d '{link}' -n {PKG}/br.paulo.onetv.celular.TvsActivity"))
 n = esperar(lambda: achar(rid='android:id/button1'), 40); ok(n is not None, 'o link do QR pergunta antes de conectar'); tocar(n)
 time.sleep(8); foto('01-pareado')
 ok(not concedida(CAM) and not concedida(MIC), 'depois de parear: nenhuma permissão concedida')
