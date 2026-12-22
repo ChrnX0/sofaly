@@ -64,7 +64,7 @@
     <string name="cuidar_item_ajuda">Als je om hulp vraagt (%1$s 3 seconden ingedrukt houden), met een foto van het scherm</string>
     <string name="cuidar_item_lembrete">Als een herinnering niet binnen %1$d minuten wordt bevestigd</string>
     <string name="cuidar_item_nao_ligou">Als de tv niet is aangezet op de gebruikelijke tijd</string>
-    <string name="cuidar_pode_desligar">Je kunt dit altijd uitzetten: Instellingen › Gezin › Zorgen op afstand.</string>
+    <string name="cuidar_pode_desligar">Je kunt dit altijd uitzetten: Instellingen › Huis en telefoon › Zorgen op afstand.</string>
     <string name="cuidar_nao_aceito">Ik ga niet akkoord</string>
     <string name="cuidar_aceito">Ik ga akkoord</string>
     <string name="cuidar_so_controle">Ga akkoord met de afstandsbediening van de tv.</string>
@@ -78,7 +78,7 @@
     <string name="cuidar_avisado">%1$s heeft een bericht gekregen</string>
     <string name="cuidar_pode_esperar">Je kunt wachten.</string>
     <string name="cuidar_nao_avisado">Kon %1$s geen bericht sturen</string>
-    <string name="cuidar_sem_aparelho">Er is geen telefoon ingesteld om te ontvangen. Controleer Instellingen › Gezin › Zorgen op afstand.</string>
+    <string name="cuidar_sem_aparelho">Er is geen telefoon ingesteld om te ontvangen. Controleer Instellingen › Huis en telefoon › Zorgen op afstand.</string>
     <string name="cuidar_sem_internet">Controleer het internet en probeer het opnieuw.</string>
     <string name="cuidar_lembrete_sobre">Herinnering · %1$s</string>
     <string name="cuidar_lembrete_explica">Druk op OK als het gedaan is.</string>

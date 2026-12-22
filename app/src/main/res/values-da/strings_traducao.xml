@@ -175,7 +175,7 @@
     <string name="bc_filme">Film · %1$s</string>
     <string name="bc_serie">Serie · %1$s</string>
     <string name="bc_nao_gravou">kunne ikke gemme · prøv igen</string>
-    <string name="bc_nenhum_canal">ingen kanaler: tilføj en konto i Indstillinger › Tv og film, og brug \"Test og genindlæs kanaler\"</string>
+    <string name="bc_nenhum_canal">ingen kanaler: tilføj en konto i Indstillinger › Se, og brug \"Test og genindlæs kanaler\"</string>
     <string name="bc_limite">blokeringsgrænsen er nået</string>
     <string name="bc_parental_on">forældrekontrol TIL</string>
     <string name="bc_parental_off">forældrekontrol fra (blokering gælder først, når du slår den til)</string>

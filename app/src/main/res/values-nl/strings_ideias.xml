@@ -32,7 +32,7 @@
     <string name="dono_usuarios">De extra gebruikers op de tv worden ook VERWIJDERD, met hun gegevens: %s.</string>
     <string name="dono_ok">Eigenaar maken</string>
     <string name="dono_andando">Sofaly eigenaar maken… (tot 1 minuut)</string>
-    <string name="dono_sem_shell">De eigen shell antwoordde niet. Koppel hem in Instellingen › Systeem › Geavanceerd › Sofaly-shell.</string>
+    <string name="dono_sem_shell">De eigen shell antwoordde niet. Koppel hem in Instellingen › Systeem en geavanceerd › Sofaly-shell.</string>
     <string name="bv_dev">Ontwikkelaarsopties aanzetten</string>
     <string name="bv_dev_det">Ga in Info omlaag naar \"Android TV OS-build\" en druk 7 keer op OK. Kom dan hier terug.</string>
     <string name="bv_parear">Sofaly met de tv koppelen</string>
@@ -53,5 +53,5 @@
     <string name="home_devolver">Beginscherm teruggeven aan Google</string>
     <string name="home_retomar">Sofaly als beginscherm gebruiken</string>
     <string name="home_devolver_det">Sofaly blijft geïnstalleerd, er wordt niets gewist. Open het pictogram op het Google-beginscherm om het terug te halen.</string>
-    <string name="dono_desfazer">Wat verandert: Sofaly wordt het beginscherm en kan apps verbergen. Zo maak je het ongedaan: Instellingen > Systeem > “Beginscherm teruggeven aan Google” (Sofaly blijft geïnstalleerd en het Google-beginscherm komt meteen terug).</string>
+    <string name="dono_desfazer">Wat verandert: Sofaly wordt het beginscherm en kan apps verbergen. Zo maak je het ongedaan: Instellingen > Systeem en geavanceerd > “Beginscherm teruggeven aan Google” (Sofaly blijft geïnstalleerd en het Google-beginscherm komt meteen terug).</string>
 </resources>

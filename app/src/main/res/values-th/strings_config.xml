@@ -143,7 +143,7 @@
     <string name="cl_pin_atual">PIN ปัจจุบัน</string>
     <string name="cl_entrar_celular">ลงชื่อเข้าใช้จากโทรศัพท์</string>
     <string name="cl_entrar_celular_det">แสดงคิวอาร์โค้ด: โทรศัพท์สแกนแล้วเปิดแผงควบคุมได้โดยไม่ต้องใช้ PIN</string>
-    <string name="cl_ligue_painel">เปิดแผงควบคุมในเบราว์เซอร์ก่อน (การตั้งค่า › การเข้าถึงระยะไกล)</string>
+    <string name="cl_ligue_painel">เปิดแผงควบคุมในเบราว์เซอร์ก่อน (การตั้งค่า › บ้านและโทรศัพท์)</string>
     <string name="cl_pin_painel">PIN ของแผงควบคุม</string>
     <string name="cl_ultimos">การเข้าถึงล่าสุด</string>
     <string name="cl_nenhum_ainda">ยังไม่มี</string>
@@ -239,7 +239,7 @@
     <string name="cl_ci_venceu_ha">หมดอายุเมื่อ %1$d วันที่แล้ว</string>
     <string name="cl_ci_formato_data">d MMM yyyy</string>
     <string name="cl_vd_ja_dono">Sofaly เป็น Device Owner อยู่แล้ว</string>
-    <string name="cl_vd_sem_shell">เชลล์ในตัวไม่ตอบสนอง (จับคู่ได้ใน การตั้งค่า › ระบบ › ขั้นสูง › เชลล์ของ Sofaly)</string>
+    <string name="cl_vd_sem_shell">เชลล์ในตัวไม่ตอบสนอง (จับคู่ได้ใน การตั้งค่า › ระบบและขั้นสูง › เชลล์ของ Sofaly)</string>
     <string name="cl_vd_usuario">Android ไม่อนุญาตให้ลบผู้ใช้ %1$s</string>
     <string name="cl_vd_mudou">ผู้ใช้ของทีวีเปลี่ยนไปตั้งแต่คุณยืนยัน (ตอนนี้: %1$s) ไม่มีอะไรถูกลบ เริ่มใหม่อีกครั้ง</string>
     <string name="cl_vd_google">Android ไม่อนุญาตให้หยุด Google ชั่วคราว</string>

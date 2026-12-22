@@ -255,7 +255,7 @@
     <string name="dns_meus">Sunucularım</string>
     <string name="dns_adicionar">+  Sunucu ekle</string>
     <string name="dns_adicionar_det">Korumalı bir sunucunun adresi, örneğin dns.ornek.com</string>
-    <string name="dns_sem_permissao">İnternet sunucusunu değiştirme izni yok. Web paneli bu izni henüz veremiyor: Ayarlar › Sistem › Gelişmiş bölümünden Sofaly gelişmiş erişimini açın.</string>
+    <string name="dns_sem_permissao">İnternet sunucusunu değiştirme izni yok. Web paneli bu izni henüz veremiyor: Ayarlar › Sistem ve gelişmiş bölümünden Sofaly gelişmiş erişimini açın.</string>
     <string name="dns_troque_antes">bunu kaldırmadan önce sunucu değiştirin</string>
     <string name="dns_remover_q">%1$s kaldırılsın mı?</string>
     <string name="dns_remover">Kaldır</string>
@@ -446,7 +446,7 @@
     <string name="infantil_carregando">kategoriler yükleniyor…</string>
     <string name="infantil_coluna_itens">İçindekiler</string>
     <string name="infantil_so_categoria">sol sütunda tüm kategoriyi işaretleyin</string>
-    <string name="infantil_vazio">kategori yok: Ayarlar › TV ve filmler içinde hesap ekleyin ve kanalları yeniden yükleyin</string>
+    <string name="infantil_vazio">kategori yok: Ayarlar › İzleme içinde hesap ekleyin ve kanalları yeniden yükleyin</string>
     <string name="infantil_limite">yetişkin kategorisi çocuk kategorisi olamaz</string>
     <string name="infantil_resumo_ligado">%2$d kategoriden %1$d tanesi çocuk için işaretli · çocuk modu AÇIK</string>
     <string name="infantil_resumo_desligado">%2$d kategoriden %1$d tanesi çocuk için işaretli · çocuk modu kapalı</string>
@@ -640,7 +640,7 @@
     <string name="legenda_nenhuma">Bu video için TV dilinde altyazı yok</string>
     <string name="legenda_erro">Altyazılar aranamadı. İnterneti kontrol edip tekrar deneyin.</string>
     <string name="legenda_invalida">İndirilen dosya bir altyazı değil</string>
-    <string name="legenda_sem_conta">OpenSubtitles anahtarınızı Ayarlar › TV ve filmler › Filmler ve diziler’e ekleyin</string>
+    <string name="legenda_sem_conta">OpenSubtitles anahtarınızı Ayarlar › İzleme › Filmler ve diziler’e ekleyin</string>
     <string name="legenda_escolher">«%1$s» için altyazı</string>
     <string name="legenda_surdos">işitme engelli</string>
     <string name="legenda_bate">bu dosya için</string>
@@ -781,7 +781,7 @@
     <string name="st_titulo">USB bellek ve depolama</string>
     <string name="st_explica">TV\'nin USB belleği nasıl kullanacağını seçin. Yer mi az? Ağır uygulamalar için TV belleği olabilir.</string>
     <string name="st_linha_det">USB belleği TV depolaması olarak kullan</string>
-    <string name="st_sem_shell">TV\'nin gelişmiş erişimi gerekir (Ayarlar › Sistem › Gelişmiş).</string>
+    <string name="st_sem_shell">TV\'nin gelişmiş erişimi gerekir (Ayarlar › Sistem ve gelişmiş).</string>
     <string name="st_sem_pen">USB bellek takılı değil.</string>
     <string name="st_tv_livre">TV belleği: %2$s içinde %1$s boş</string>
     <string name="st_pen">USB bellek · %1$s · %2$s</string>
@@ -848,7 +848,7 @@
     <string name="aviso_simples_titulo">Kolay ekran kapalı</string>
     <string name="aviso_simples_texto">TV tam ana ekrana döndü.</string>
     <string name="aviso_sync_titulo">Bağlı hesap yok</string>
-    <string name="aviso_sync_texto">Bu TV\'de %1$s hesabı yok. Ayarlar › TV ve filmler\'den bağlayın.</string>
+    <string name="aviso_sync_texto">Bu TV\'de %1$s hesabı yok. Ayarlar › İzleme\'den bağlayın.</string>
     <!-- Rótulos de "O que mudou" / "Conferir na TV" e da troca de pacote (revisão de lógica, 24/11/2026) -->
     <string name="ver_novidades">Yenilikler</string>
     <string name="ver_novidades_det">%2$s sürümünde %1$d değişiklik</string>

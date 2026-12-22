@@ -64,7 +64,7 @@
     <string name="cuidar_item_ajuda">Když požádáte o pomoc (podržíte %1$s 3 sekundy), s fotkou obrazovky</string>
     <string name="cuidar_item_lembrete">Když připomenutí není potvrzeno do %1$d minut</string>
     <string name="cuidar_item_nao_ligou">Když televizor není zapnut do obvyklé doby</string>
-    <string name="cuidar_pode_desligar">Můžete to kdykoli vypnout: Nastavení › Rodina › Péče na dálku.</string>
+    <string name="cuidar_pode_desligar">Můžete to kdykoli vypnout: Nastavení › Domov a telefon › Péče na dálku.</string>
     <string name="cuidar_nao_aceito">Nesouhlasím</string>
     <string name="cuidar_aceito">Souhlasím</string>
     <string name="cuidar_so_controle">Odsouhlaste ovladačem televizoru.</string>
@@ -78,7 +78,7 @@
     <string name="cuidar_avisado">%1$s dostal(a) upozornění</string>
     <string name="cuidar_pode_esperar">Můžete počkat.</string>
     <string name="cuidar_nao_avisado">Nepodařilo se upozornit: %1$s</string>
-    <string name="cuidar_sem_aparelho">Žádný telefon není nastaven k příjmu. Zkontrolujte Nastavení › Rodina › Péče na dálku.</string>
+    <string name="cuidar_sem_aparelho">Žádný telefon není nastaven k příjmu. Zkontrolujte Nastavení › Domov a telefon › Péče na dálku.</string>
     <string name="cuidar_sem_internet">Zkontrolujte internet a zkuste to znovu.</string>
     <string name="cuidar_lembrete_sobre">Připomenutí · %1$s</string>
     <string name="cuidar_lembrete_explica">Stiskněte OK, až to bude hotové.</string>

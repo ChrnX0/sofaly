@@ -64,7 +64,7 @@
     <string name="cuidar_item_ajuda">Når du ber om hjelp (hold %1$s i 3 sekunder), med et bilde av skjermen</string>
     <string name="cuidar_item_lembrete">Når en påminnelse ikke bekreftes innen %1$d minutter</string>
     <string name="cuidar_item_nao_ligou">Når TV-en ikke slås på innen det vanlige tidspunktet</string>
-    <string name="cuidar_pode_desligar">Du kan slå dette av når som helst: Innstillinger › Familie › Omsorg på avstand.</string>
+    <string name="cuidar_pode_desligar">Du kan slå dette av når som helst: Innstillinger › Hjem og telefon › Omsorg på avstand.</string>
     <string name="cuidar_nao_aceito">Jeg godtar ikke</string>
     <string name="cuidar_aceito">Jeg godtar</string>
     <string name="cuidar_so_controle">Godta med TV-ens fjernkontroll.</string>
@@ -78,7 +78,7 @@
     <string name="cuidar_avisado">%1$s ble varslet</string>
     <string name="cuidar_pode_esperar">Du kan vente.</string>
     <string name="cuidar_nao_avisado">Kunne ikke varsle %1$s</string>
-    <string name="cuidar_sem_aparelho">Ingen telefon er satt opp til å motta. Sjekk Innstillinger › Familie › Omsorg på avstand.</string>
+    <string name="cuidar_sem_aparelho">Ingen telefon er satt opp til å motta. Sjekk Innstillinger › Hjem og telefon › Omsorg på avstand.</string>
     <string name="cuidar_sem_internet">Sjekk internettet og prøv igjen.</string>
     <string name="cuidar_lembrete_sobre">Påminnelse · %1$s</string>
     <string name="cuidar_lembrete_explica">Trykk OK når det er gjort.</string>

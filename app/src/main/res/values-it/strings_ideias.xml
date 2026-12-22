@@ -33,7 +33,7 @@
     <string name="dono_usuarios">Anche gli utenti aggiuntivi della TV verranno RIMOSSI, con i loro dati: %s.</string>
     <string name="dono_ok">Rendi proprietario</string>
     <string name="dono_andando">Sofaly sta diventando proprietario… (fino a 1 minuto)</string>
-    <string name="dono_sem_shell">La shell integrata non ha risposto. Abbinala in Impostazioni › Sistema › Avanzate › Shell di Sofaly.</string>
+    <string name="dono_sem_shell">La shell integrata non ha risposto. Abbinala in Impostazioni › Sistema e avanzate › Shell di Sofaly.</string>
     <string name="bv_dev">Attiva le opzioni sviluppatore</string>
     <string name="bv_dev_det">In Informazioni, scendi fino a «Build del sistema operativo Android TV» e premi OK 7 volte. Poi torna qui.</string>
     <string name="bv_parear">Abbina Sofaly alla TV</string>
@@ -54,5 +54,5 @@
     <string name="home_devolver">Restituisci la schermata Home a Google</string>
     <string name="home_retomar">Usa Sofaly come schermata Home</string>
     <string name="home_devolver_det">Sofaly resta installato, non viene cancellato nulla. Apri la sua icona nella Home di Google per riaverlo.</string>
-    <string name="dono_desfazer">Cosa cambia: Sofaly diventa la schermata Home e può nascondere le app. Come annullare: Impostazioni > Sistema > “Restituisci la schermata Home a Google” (Sofaly resta installato e la Home di Google torna subito).</string>
+    <string name="dono_desfazer">Cosa cambia: Sofaly diventa la schermata Home e può nascondere le app. Come annullare: Impostazioni > Sistema e avanzate > “Restituisci la schermata Home a Google” (Sofaly resta installato e la Home di Google torna subito).</string>
 </resources>

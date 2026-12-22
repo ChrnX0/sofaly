@@ -187,7 +187,7 @@
     <string name="bc_filme">Фільм · %1$s</string>
     <string name="bc_serie">Серіал · %1$s</string>
     <string name="bc_nao_gravou">не вдалося зберегти · спробуйте ще раз</string>
-    <string name="bc_nenhum_canal">немає каналів: додайте обліковий запис у Налаштування › ТБ і фільми й скористайтеся \"Перевірити й перезавантажити канали\"</string>
+    <string name="bc_nenhum_canal">немає каналів: додайте обліковий запис у Налаштування › Перегляд й скористайтеся \"Перевірити й перезавантажити канали\"</string>
     <string name="bc_limite">досягнуто ліміту блокувань</string>
     <string name="bc_parental_on">батьківський контроль УВІМК.</string>
     <string name="bc_parental_off">батьківський контроль вимк. (блокування діє лише після ввімкнення)</string>

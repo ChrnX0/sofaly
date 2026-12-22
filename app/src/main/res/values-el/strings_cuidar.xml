@@ -64,7 +64,7 @@
     <string name="cuidar_item_ajuda">Όταν ζητάτε βοήθεια (κρατώντας το %1$s για 3 δευτερόλεπτα), με φωτογραφία της οθόνης</string>
     <string name="cuidar_item_lembrete">Όταν μια υπενθύμιση δεν επιβεβαιωθεί μέσα σε %1$d λεπτά</string>
     <string name="cuidar_item_nao_ligou">Όταν η τηλεόραση δεν ανοίξει ως τη συνηθισμένη ώρα</string>
-    <string name="cuidar_pode_desligar">Μπορείτε να το απενεργοποιήσετε οποτεδήποτε: Ρυθμίσεις › Οικογένεια › Φροντίδα από μακριά.</string>
+    <string name="cuidar_pode_desligar">Μπορείτε να το απενεργοποιήσετε οποτεδήποτε: Ρυθμίσεις › Σπίτι και κινητό › Φροντίδα από μακριά.</string>
     <string name="cuidar_nao_aceito">Δεν συμφωνώ</string>
     <string name="cuidar_aceito">Συμφωνώ</string>
     <string name="cuidar_so_controle">Συμφωνήστε με το τηλεχειριστήριο της τηλεόρασης.</string>
@@ -78,7 +78,7 @@
     <string name="cuidar_avisado">Ο/Η %1$s ειδοποιήθηκε</string>
     <string name="cuidar_pode_esperar">Μπορείτε να περιμένετε.</string>
     <string name="cuidar_nao_avisado">Δεν ήταν δυνατή η ειδοποίηση του/της %1$s</string>
-    <string name="cuidar_sem_aparelho">Κανένα κινητό δεν έχει οριστεί να λαμβάνει. Ελέγξτε Ρυθμίσεις › Οικογένεια › Φροντίδα από μακριά.</string>
+    <string name="cuidar_sem_aparelho">Κανένα κινητό δεν έχει οριστεί να λαμβάνει. Ελέγξτε Ρυθμίσεις › Σπίτι και κινητό › Φροντίδα από μακριά.</string>
     <string name="cuidar_sem_internet">Ελέγξτε το internet και δοκιμάστε ξανά.</string>
     <string name="cuidar_lembrete_sobre">Υπενθύμιση · %1$s</string>
     <string name="cuidar_lembrete_explica">Πατήστε OK όταν γίνει.</string>

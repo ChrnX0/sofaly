@@ -50,7 +50,7 @@
     <string name="oc_oculto">приховано</string>
     <string name="oc_aparece">на головному екрані</string>
     <string name="oc_aviso_titulo">Застосунок приховано</string>
-    <string name="oc_aviso">Щоб показати знову: Налаштування › Головний екран › Приховані застосунки</string>
+    <string name="oc_aviso">Щоб показати знову: Налаштування › Головний екран і вигляд › Приховані застосунки</string>
     <string name="extras_LER_FOCO">Читати вголос те, що у фокусі, на кожному екрані Sofaly</string>
     <!-- Ideia 44: sugestões -->
     <string name="sug_desligar_titulo">Вимикати телевізор самостійно?</string>
@@ -61,7 +61,7 @@
     <string name="sug_agora_nao">Не зараз</string>
     <string name="sug_nunca">Більше не пропонувати</string>
     <string name="sug_feito_titulo">Готово</string>
-    <string name="sug_feito">Щоб змінити пізніше: Налаштування › Екран і живлення</string>
+    <string name="sug_feito">Щоб змінити пізніше: Налаштування › День, ніч і сповіщення</string>
     <!-- Ideia 47: tamanho do texto -->
     <string name="tt_titulo">Розмір тексту</string>
     <string name="tt_det">На кожному екрані Sofaly. Фільми, серіали й ТБ наживо вже були більшими й зростають разом</string>

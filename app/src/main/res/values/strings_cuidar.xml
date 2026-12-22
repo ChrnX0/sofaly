@@ -64,7 +64,7 @@
     <string name="cuidar_item_ajuda">When you ask for help (hold %1$s for 3 seconds), with a photo of the screen</string>
     <string name="cuidar_item_lembrete">When a reminder is not confirmed within %1$d minutes</string>
     <string name="cuidar_item_nao_ligou">When the TV is not turned on by the usual time</string>
-    <string name="cuidar_pode_desligar">You can turn this off any time: Settings › Family › Care from afar.</string>
+    <string name="cuidar_pode_desligar">You can turn this off any time: Settings › Home and phone › Care from afar.</string>
     <string name="cuidar_nao_aceito">I don\'t agree</string>
     <string name="cuidar_aceito">I agree</string>
     <string name="cuidar_so_controle">Agree using the TV remote.</string>
@@ -78,7 +78,7 @@
     <string name="cuidar_avisado">%1$s was notified</string>
     <string name="cuidar_pode_esperar">You can wait.</string>
     <string name="cuidar_nao_avisado">Could not notify %1$s</string>
-    <string name="cuidar_sem_aparelho">No phone is set to receive. Check Settings › Family › Care from afar.</string>
+    <string name="cuidar_sem_aparelho">No phone is set to receive. Check Settings › Home and phone › Care from afar.</string>
     <string name="cuidar_sem_internet">Check the internet and try again.</string>
     <string name="cuidar_lembrete_sobre">Reminder · %1$s</string>
     <string name="cuidar_lembrete_explica">Press OK when it is done.</string>

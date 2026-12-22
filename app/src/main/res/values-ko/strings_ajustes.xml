@@ -46,7 +46,7 @@
     <string name="oc_oculto">숨김</string>
     <string name="oc_aparece">홈 화면에 표시</string>
     <string name="oc_aviso_titulo">앱 숨김</string>
-    <string name="oc_aviso">다시 표시하려면: 설정 › 홈 화면 › 숨긴 앱</string>
+    <string name="oc_aviso">다시 표시하려면: 설정 › 홈 화면과 모양 › 숨긴 앱</string>
     <string name="extras_LER_FOCO">Sofaly의 모든 화면에서 포커스된 항목 읽어 주기</string>
     <string name="sug_desligar_titulo">TV가 자동으로 꺼지게 할까요?</string>
     <string name="sug_desligar">이번 주에 %1$d일 밤 자정 이후에도 TV가 켜져 있었습니다. 아무도 리모컨을 사용하지 않은 지 2시간이 지나면 끌까요? (60초 전에 알려 줍니다.)</string>
@@ -56,7 +56,7 @@
     <string name="sug_agora_nao">나중에</string>
     <string name="sug_nunca">다시 제안하지 않기</string>
     <string name="sug_feito_titulo">완료</string>
-    <string name="sug_feito">나중에 변경하려면: 설정 › 화면 및 전원</string>
+    <string name="sug_feito">나중에 변경하려면: 설정 › 낮, 밤과 알림</string>
     <string name="tt_titulo">글자 크기</string>
     <string name="tt_det">Sofaly의 모든 화면에 적용. 영화, 시리즈, 실시간 TV는 이미 더 크며 함께 커집니다</string>
     <string name="tt_normal">보통</string>

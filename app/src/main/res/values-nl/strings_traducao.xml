@@ -175,7 +175,7 @@
     <string name="bc_filme">Film · %1$s</string>
     <string name="bc_serie">Serie · %1$s</string>
     <string name="bc_nao_gravou">kon niet opslaan · probeer het opnieuw</string>
-    <string name="bc_nenhum_canal">geen zenders: voeg een account toe in Instellingen › Tv en films en gebruik \"Testen en zenders opnieuw laden\"</string>
+    <string name="bc_nenhum_canal">geen zenders: voeg een account toe in Instellingen › Kijken en gebruik \"Testen en zenders opnieuw laden\"</string>
     <string name="bc_limite">blokkeerlimiet bereikt</string>
     <string name="bc_parental_on">ouderlijk toezicht AAN</string>
     <string name="bc_parental_off">ouderlijk toezicht uit (blokkeren geldt pas als je het aanzet)</string>

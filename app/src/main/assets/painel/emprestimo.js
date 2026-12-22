@@ -5,7 +5,7 @@
 
 const MODOS_EMPRESTIMO = { DESLIGADO: 'desligado', SOB_DEMANDA: 'quando um app precisar', SEMPRE: 'sempre ligado' };
 const PARADO_EMPRESTIMO = {
-  DESLIGADO: 'Desligado na TV: Configurações › Sistema › Avançado › Emprestar poderes do sistema.',
+  DESLIGADO: 'Desligado na TV: Configurações › Sistema e avançado › Emprestar poderes do sistema.',
   PLANO: 'Faz parte dos planos pagos.',
   SHIZUKU_OFICIAL: 'O app Shizuku está instalado nesta TV, então o Sofaly não entra no caminho dele. Desinstale-o para usar o do Sofaly.',
 };
@@ -55,7 +55,7 @@ async function carregarEmprestimo() {
 
 // Cartão "Controle de dono emprestado" (Dhizuku; rotas em PainelShizuku.kt, PainelDono). Autorizar app novo só na TV.
 const PARADO_DONO = {
-  DESLIGADO: 'Desligado na TV: Configurações › Sistema › Avançado › Emprestar poderes do sistema.',
+  DESLIGADO: 'Desligado na TV: Configurações › Sistema e avançado › Emprestar poderes do sistema.',
   PLANO: 'Faz parte dos planos pagos.',
   SEM_DONO: 'O Sofaly não é o dono desta TV: não há o que emprestar.',
 };

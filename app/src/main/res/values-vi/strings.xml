@@ -308,7 +308,7 @@
     <string name="dns_meus">Máy chủ của tôi</string>
     <string name="dns_adicionar">+  Thêm máy chủ</string>
     <string name="dns_adicionar_det">Địa chỉ của một máy chủ được bảo vệ, như dns.vidu.com</string>
-    <string name="dns_sem_permissao">Không có quyền đổi máy chủ internet. Bảng điều khiển web chưa cấp được quyền này: hãy bật quyền truy cập nâng cao của Sofaly trong Cài đặt › Hệ thống › Nâng cao.</string>
+    <string name="dns_sem_permissao">Không có quyền đổi máy chủ internet. Bảng điều khiển web chưa cấp được quyền này: hãy bật quyền truy cập nâng cao của Sofaly trong Cài đặt › Hệ thống và nâng cao.</string>
     <string name="dns_troque_antes">hãy đổi máy chủ trước khi xóa máy chủ này</string>
     <string name="dns_remover_q">Xóa %1$s?</string>
     <string name="dns_remover">Xóa</string>
@@ -510,7 +510,7 @@
     <string name="infantil_carregando">đang tải danh mục…</string>
     <string name="infantil_coluna_itens">Bên trong có gì</string>
     <string name="infantil_so_categoria">đánh dấu cả danh mục ở cột bên trái</string>
-    <string name="infantil_vazio">không có danh mục: thêm tài khoản trong Cài đặt › TV và phim rồi tải lại kênh</string>
+    <string name="infantil_vazio">không có danh mục: thêm tài khoản trong Cài đặt › Xem rồi tải lại kênh</string>
     <string name="infantil_limite">danh mục người lớn không thể là danh mục trẻ em</string>
     <string name="infantil_resumo_ligado">%1$d trên %2$d danh mục được đánh dấu trẻ em · chế độ trẻ em BẬT</string>
     <string name="infantil_resumo_desligado">%1$d trên %2$d danh mục được đánh dấu trẻ em · chế độ trẻ em tắt</string>
@@ -717,7 +717,7 @@
     <string name="legenda_nenhuma">Không có phụ đề theo ngôn ngữ của TV cho video này</string>
     <string name="legenda_erro">Không tìm được phụ đề. Hãy kiểm tra internet và thử lại.</string>
     <string name="legenda_invalida">Tệp đã tải không phải phụ đề</string>
-    <string name="legenda_sem_conta">Thêm khóa OpenSubtitles của bạn trong Cài đặt › TV và phim › Phim và phim bộ</string>
+    <string name="legenda_sem_conta">Thêm khóa OpenSubtitles của bạn trong Cài đặt › Xem › Phim và phim bộ</string>
     <string name="legenda_escolher">Phụ đề cho \"%1$s\"</string>
     <string name="legenda_surdos">cho người khiếm thính</string>
     <string name="legenda_bate">làm cho tệp này</string>
@@ -820,7 +820,7 @@
     <string name="st_titulo">Ổ USB và bộ nhớ</string>
     <string name="st_explica">Chọn cách TV dùng ổ USB. Thiếu dung lượng? Nó có thể làm bộ nhớ TV cho các ứng dụng nặng.</string>
     <string name="st_linha_det">Dùng ổ USB làm bộ nhớ TV</string>
-    <string name="st_sem_shell">Cần quyền truy cập nâng cao của TV (Cài đặt › Hệ thống › Nâng cao).</string>
+    <string name="st_sem_shell">Cần quyền truy cập nâng cao của TV (Cài đặt › Hệ thống và nâng cao).</string>
     <string name="st_sem_pen">Chưa cắm ổ USB.</string>
     <string name="st_tv_livre">Bộ nhớ TV: trống %1$s trên %2$s</string>
     <string name="st_pen">Ổ USB · %1$s · %2$s</string>
@@ -887,7 +887,7 @@
     <string name="aviso_simples_titulo">Màn hình dễ dùng đã tắt</string>
     <string name="aviso_simples_texto">TV đã trở lại màn hình chính đầy đủ.</string>
     <string name="aviso_sync_titulo">Chưa kết nối tài khoản</string>
-    <string name="aviso_sync_texto">Không có tài khoản %1$s trên TV này. Hãy kết nối trong Cài đặt › TV và phim.</string>
+    <string name="aviso_sync_texto">Không có tài khoản %1$s trên TV này. Hãy kết nối trong Cài đặt › Xem.</string>
     <string name="dns_nota_familia">gia đình, chặn trang người lớn</string>
     <string name="dns_nota_malware">chặn phần mềm độc hại</string>
     <!-- Diagnóstico "Em uma frase" (InternetEmUmaFrase.PT_TEXTOS: mesmas chaves) -->

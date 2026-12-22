@@ -175,7 +175,7 @@
     <string name="bc_filme">Phim · %1$s</string>
     <string name="bc_serie">Phim bộ · %1$s</string>
     <string name="bc_nao_gravou">không lưu được · hãy thử lại</string>
-    <string name="bc_nenhum_canal">không có kênh: thêm tài khoản trong Cài đặt › TV và phim và dùng \"Kiểm tra và tải lại kênh\"</string>
+    <string name="bc_nenhum_canal">không có kênh: thêm tài khoản trong Cài đặt › Xem và dùng \"Kiểm tra và tải lại kênh\"</string>
     <string name="bc_limite">đã đạt giới hạn chặn</string>
     <string name="bc_parental_on">kiểm soát của phụ huynh BẬT</string>
     <string name="bc_parental_off">kiểm soát của phụ huynh tắt (việc chặn chỉ áp dụng sau khi bạn bật)</string>

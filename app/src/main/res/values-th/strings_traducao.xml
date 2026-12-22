@@ -175,7 +175,7 @@
     <string name="bc_filme">ภาพยนตร์ · %1$s</string>
     <string name="bc_serie">ซีรีส์ · %1$s</string>
     <string name="bc_nao_gravou">บันทึกไม่ได้ · ลองอีกครั้ง</string>
-    <string name="bc_nenhum_canal">ไม่มีช่อง: เพิ่มบัญชีใน การตั้งค่า › ทีวีและภาพยนตร์ แล้วใช้ \"ทดสอบและโหลดช่องใหม่\"</string>
+    <string name="bc_nenhum_canal">ไม่มีช่อง: เพิ่มบัญชีใน การตั้งค่า › การดู แล้วใช้ \"ทดสอบและโหลดช่องใหม่\"</string>
     <string name="bc_limite">บล็อกครบจำนวนแล้ว</string>
     <string name="bc_parental_on">การควบคุมโดยผู้ปกครอง เปิด</string>
     <string name="bc_parental_off">การควบคุมโดยผู้ปกครอง ปิด (การบล็อกจะมีผลหลังจากคุณเปิดเท่านั้น)</string>

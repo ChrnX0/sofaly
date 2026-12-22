@@ -64,7 +64,7 @@
     <string name="cuidar_item_ajuda">Quand vous demandez de l’aide (maintenez %1$s 3 secondes), avec une photo de l’écran</string>
     <string name="cuidar_item_lembrete">Quand un rappel n’est pas confirmé en %1$d minutes</string>
     <string name="cuidar_item_nao_ligou">Quand la TV n’est pas allumée à l’heure habituelle</string>
-    <string name="cuidar_pode_desligar">Vous pouvez le désactiver à tout moment : Paramètres › Famille › Veiller à distance.</string>
+    <string name="cuidar_pode_desligar">Vous pouvez le désactiver à tout moment : Paramètres › Maison et téléphone › Veiller à distance.</string>
     <string name="cuidar_nao_aceito">Je refuse</string>
     <string name="cuidar_aceito">J’accepte</string>
     <string name="cuidar_so_controle">Acceptez avec la télécommande de la TV.</string>
@@ -78,7 +78,7 @@
     <string name="cuidar_avisado">%1$s a été alerté(e)</string>
     <string name="cuidar_pode_esperar">Vous pouvez patienter.</string>
     <string name="cuidar_nao_avisado">Impossible d’alerter %1$s</string>
-    <string name="cuidar_sem_aparelho">Aucun téléphone n’est configuré pour recevoir. Vérifiez Paramètres › Famille › Veiller à distance.</string>
+    <string name="cuidar_sem_aparelho">Aucun téléphone n’est configuré pour recevoir. Vérifiez Paramètres › Maison et téléphone › Veiller à distance.</string>
     <string name="cuidar_sem_internet">Vérifiez internet et réessayez.</string>
     <string name="cuidar_lembrete_sobre">Rappel · %1$s</string>
     <string name="cuidar_lembrete_explica">Appuyez sur OK quand c’est fait.</string>

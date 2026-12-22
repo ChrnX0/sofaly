@@ -46,7 +46,7 @@
     <string name="oc_oculto">nascosta</string>
     <string name="oc_aparece">nella schermata Home</string>
     <string name="oc_aviso_titulo">App nascosta</string>
-    <string name="oc_aviso">Per mostrarla di nuovo: Impostazioni › Schermata Home › App nascoste</string>
+    <string name="oc_aviso">Per mostrarla di nuovo: Impostazioni › Schermata iniziale e aspetto › App nascoste</string>
     <string name="extras_LER_FOCO">Leggi ad alta voce ciò che ha il focus, in ogni schermata di Sofaly</string>
     <string name="sug_desligar_titulo">Spegnere la TV da sola?</string>
     <string name="sug_desligar">Questa settimana la TV è rimasta accesa dopo mezzanotte per %1$d notti. Spegnerla dopo 2 ore senza che nessuno usi il telecomando? (Avvisa 60 secondi prima.)</string>
@@ -56,7 +56,7 @@
     <string name="sug_agora_nao">Non ora</string>
     <string name="sug_nunca">Non suggerire più</string>
     <string name="sug_feito_titulo">Fatto</string>
-    <string name="sug_feito">Per cambiarlo in seguito: Impostazioni › Schermo ed energia</string>
+    <string name="sug_feito">Per cambiarlo in seguito: Impostazioni › Giorno, notte e avvisi</string>
     <string name="tt_titulo">Dimensione del testo</string>
     <string name="tt_det">In ogni schermata di Sofaly. Film, serie e TV in diretta erano già più grandi e crescono insieme</string>
     <string name="tt_normal">Normale</string>

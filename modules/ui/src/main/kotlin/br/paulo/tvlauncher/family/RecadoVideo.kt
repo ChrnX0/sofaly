@@ -228,11 +228,11 @@ object RecadoVideo {
     }
 
     /**
-     * "Para assistir: Configurações › Família › Família conectada › Vídeos da família." (caça 03/12/2026): a lista mora
-     * dentro da Família conectada, não direto na aba Família. Montado com os nomes que a TV mostra, em qualquer língua.
+     * "Para assistir: Configurações › Família e visitas › Família conectada › Vídeos da família." (caça 03/12/2026): a lista mora
+     * dentro da Família conectada, não direto no grupo da família. Montado com os nomes que a TV mostra, em qualquer língua.
      */
     fun whereToWatch(c: Context): String = c.getString(R.string.vid_onde,
-        listOf(R.string.cfg_titulo, R.string.cfg2_aba_familia, R.string.famc_titulo, R.string.vid_lista).joinToString(" › ") { c.getString(it) })
+        listOf(R.string.cfg_titulo, R.string.cfgg_g3, R.string.famc_titulo, R.string.vid_lista).joinToString(" › ") { c.getString(it) })
 
     fun marcarVisto(ctx: Context, arquivo: String) {
         synchronized(this) { gravarLista(ctx, lista(ctx).map { if (it.arquivo == arquivo) it.copy(visto = true) else it }) }

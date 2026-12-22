@@ -32,12 +32,12 @@ class MenuPathsTest {
 
     @Test @Config(qualifiers = "en")
     fun familyVideoNoticeGoesThroughFamilyLink() {
-        assertEquals("To watch: Settings › Family › Family link › Family videos.", RecadoVideo.whereToWatch(ctx))
+        assertEquals("To watch: Settings › Family and visitors › Family link › Family videos.", RecadoVideo.whereToWatch(ctx))
     }
 
     @Test @Config(qualifiers = "pt")
     fun avisoDoVideoPassaPelaFamiliaConectada() {
-        assertEquals("Para assistir: Configurações › Família › Família conectada › Vídeos da família.", RecadoVideo.whereToWatch(ctx))
+        assertEquals("Para assistir: Configurações › Família e visitas › Família conectada › Vídeos da família.", RecadoVideo.whereToWatch(ctx))
     }
 
     @Test fun ratingSourceFollowsContractAndKeys() {

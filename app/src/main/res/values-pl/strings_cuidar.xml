@@ -64,7 +64,7 @@
     <string name="cuidar_item_ajuda">Gdy prosisz o pomoc (przytrzymaj %1$s przez 3 sekundy), ze zdjęciem ekranu</string>
     <string name="cuidar_item_lembrete">Gdy przypomnienie nie zostanie potwierdzone w ciągu %1$d minut</string>
     <string name="cuidar_item_nao_ligou">Gdy telewizor nie zostanie włączony do zwykłej godziny</string>
-    <string name="cuidar_pode_desligar">Możesz to wyłączyć w każdej chwili: Ustawienia › Rodzina › Opieka na odległość.</string>
+    <string name="cuidar_pode_desligar">Możesz to wyłączyć w każdej chwili: Ustawienia › Dom i telefon › Opieka na odległość.</string>
     <string name="cuidar_nao_aceito">Nie zgadzam się</string>
     <string name="cuidar_aceito">Zgadzam się</string>
     <string name="cuidar_so_controle">Zgódź się pilotem telewizora.</string>
@@ -78,7 +78,7 @@
     <string name="cuidar_avisado">Powiadomiono: %1$s</string>
     <string name="cuidar_pode_esperar">Możesz poczekać.</string>
     <string name="cuidar_nao_avisado">Nie udało się powiadomić: %1$s</string>
-    <string name="cuidar_sem_aparelho">Żaden telefon nie jest ustawiony do odbioru. Sprawdź Ustawienia › Rodzina › Opieka na odległość.</string>
+    <string name="cuidar_sem_aparelho">Żaden telefon nie jest ustawiony do odbioru. Sprawdź Ustawienia › Dom i telefon › Opieka na odległość.</string>
     <string name="cuidar_sem_internet">Sprawdź internet i spróbuj ponownie.</string>
     <string name="cuidar_lembrete_sobre">Przypomnienie · %1$s</string>
     <string name="cuidar_lembrete_explica">Naciśnij OK, gdy będzie zrobione.</string>

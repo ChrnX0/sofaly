@@ -33,7 +33,7 @@
     <string name="dono_usuarios">TV के अतिरिक्त उपयोगकर्ता भी उनके डेटा के साथ हटा दिए जाएँगे: %s।</string>
     <string name="dono_ok">ओनर बनाएँ</string>
     <string name="dono_andando">Sofaly को ओनर बनाया जा रहा है… (1 मिनट तक)</string>
-    <string name="dono_sem_shell">अपने शेल ने जवाब नहीं दिया। सेटिंग्स › सिस्टम › उन्नत › Sofaly शेल में पेयर करें।</string>
+    <string name="dono_sem_shell">अपने शेल ने जवाब नहीं दिया। सेटिंग्स › सिस्टम और उन्नत › Sofaly शेल में पेयर करें।</string>
     <string name="bv_dev">डेवलपर विकल्प चालू करें</string>
     <string name="bv_dev_det">जानकारी में “Android TV OS बिल्ड” तक नीचे जाएँ और OK 7 बार दबाएँ। फिर यहाँ लौटें।</string>
     <string name="bv_parear">Sofaly को TV से पेयर करें</string>
@@ -54,5 +54,5 @@
     <string name="home_devolver">होम स्क्रीन Google को लौटाएँ</string>
     <string name="home_retomar">Sofaly को होम स्क्रीन बनाएँ</string>
     <string name="home_devolver_det">Sofaly इंस्टॉल रहता है, कुछ नहीं मिटता। उसे वापस लाने के लिए Google की होम स्क्रीन पर उसका आइकन खोलें।</string>
-    <string name="dono_desfazer">क्या बदलता है: Sofaly होम स्क्रीन बन जाता है और ऐप छिपा सकता है। कैसे पलटें: सेटिंग्स > सिस्टम > “होम स्क्रीन Google को लौटाएँ” (Sofaly इंस्टॉल रहता है और Google की होम स्क्रीन तुरंत लौट आती है)।</string>
+    <string name="dono_desfazer">क्या बदलता है: Sofaly होम स्क्रीन बन जाता है और ऐप छिपा सकता है। कैसे पलटें: सेटिंग्स > सिस्टम और उन्नत > “होम स्क्रीन Google को लौटाएँ” (Sofaly इंस्टॉल रहता है और Google की होम स्क्रीन तुरंत लौट आती है)।</string>
 </resources>

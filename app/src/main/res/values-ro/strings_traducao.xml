@@ -181,7 +181,7 @@
     <string name="bc_filme">Film · %1$s</string>
     <string name="bc_serie">Serial · %1$s</string>
     <string name="bc_nao_gravou">nu s-a putut salva · încercați din nou</string>
-    <string name="bc_nenhum_canal">niciun canal: adăugați un cont în Setări › TV și filme și folosiți \"Testează și reîncarcă canalele\"</string>
+    <string name="bc_nenhum_canal">niciun canal: adăugați un cont în Setări › Vizionare și folosiți \"Testează și reîncarcă canalele\"</string>
     <string name="bc_limite">limita de blocări atinsă</string>
     <string name="bc_parental_on">control parental ACTIVAT</string>
     <string name="bc_parental_off">control parental dezactivat (blocarea se aplică doar după ce îl activați)</string>

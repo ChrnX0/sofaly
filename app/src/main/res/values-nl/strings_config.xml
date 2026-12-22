@@ -143,7 +143,7 @@
     <string name="cl_pin_atual">Huidige pincode</string>
     <string name="cl_entrar_celular">Inloggen vanaf je telefoon</string>
     <string name="cl_entrar_celular_det">Toont een QR-code: je telefoon scant hem en opent het paneel zonder de pincode</string>
-    <string name="cl_ligue_painel">zet eerst het Browserpaneel aan (Instellingen › Toegang op afstand)</string>
+    <string name="cl_ligue_painel">zet eerst het Browserpaneel aan (Instellingen › Huis en telefoon)</string>
     <string name="cl_pin_painel">Pincode van het paneel</string>
     <string name="cl_ultimos">Recente toegang</string>
     <string name="cl_nenhum_ainda">nog geen</string>
@@ -239,7 +239,7 @@
     <string name="cl_ci_venceu_ha">%1$d dagen geleden verlopen</string>
     <string name="cl_ci_formato_data">d MMM yyyy</string>
     <string name="cl_vd_ja_dono">Sofaly is al de eigenaar van het apparaat</string>
-    <string name="cl_vd_sem_shell">de ingebouwde shell antwoordde niet (koppel hem in Instellingen › Systeem › Geavanceerd › Sofaly-shell)</string>
+    <string name="cl_vd_sem_shell">de ingebouwde shell antwoordde niet (koppel hem in Instellingen › Systeem en geavanceerd › Sofaly-shell)</string>
     <string name="cl_vd_usuario">Android stond niet toe gebruiker %1$s te verwijderen</string>
     <string name="cl_vd_mudou">De gebruikers van de tv zijn veranderd sinds je bevestigde (nu: %1$s). Er is niets verwijderd; begin opnieuw.</string>
     <string name="cl_vd_google">Android stond niet toe Google even te pauzeren</string>

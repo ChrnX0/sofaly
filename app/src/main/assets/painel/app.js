@@ -2951,7 +2951,7 @@ async function alternarParental(corpo) {
 }
 
 function desenharBloqueio(r) {
-  if (r.vazio) { mostrar($('statusBloqueio'), 'nenhum canal: cadastre uma conta em Configurações › TV e filmes e use "Testar e recarregar canais"'); }
+  if (r.vazio) { mostrar($('statusBloqueio'), 'nenhum canal: cadastre uma conta em Configurações › Assistir e use "Testar e recarregar canais"'); }
   const linhas = r.categorias.map((c) => {
     const bloco = document.createElement('div');
     bloco.className = 'linha-canal';

@@ -32,7 +32,7 @@
     <string name="dono_usuarios">Οι επιπλέον χρήστες της τηλεόρασης θα ΑΦΑΙΡΕΘΟΥΝ επίσης, με τα δεδομένα τους: %s.</string>
     <string name="dono_ok">Ορισμός ως κάτοχος</string>
     <string name="dono_andando">Ο Sofaly γίνεται κάτοχος… (ως 1 λεπτό)</string>
-    <string name="dono_sem_shell">Το δικό του shell δεν απάντησε. Κάντε σύζευξη στις Ρυθμίσεις › Σύστημα › Για προχωρημένους › Shell του Sofaly.</string>
+    <string name="dono_sem_shell">Το δικό του shell δεν απάντησε. Κάντε σύζευξη στις Ρυθμίσεις › Σύστημα και προχωρημένα › Shell του Sofaly.</string>
     <string name="bv_dev">Ενεργοποίηση επιλογών για προγραμματιστές</string>
     <string name="bv_dev_det">Στις Πληροφορίες, πηγαίνετε κάτω στο \"Android TV OS build\" και πατήστε OK 7 φορές. Μετά επιστρέψτε εδώ.</string>
     <string name="bv_parear">Σύζευξη του Sofaly με την τηλεόραση</string>
@@ -53,5 +53,5 @@
     <string name="home_devolver">Επιστροφή της αρχικής οθόνης στη Google</string>
     <string name="home_retomar">Χρήση του Sofaly ως αρχικής οθόνης</string>
     <string name="home_devolver_det">Το Sofaly παραμένει εγκατεστημένο, δεν διαγράφεται τίποτα. Ανοίξτε το εικονίδιό του στην αρχική οθόνη της Google για να το επαναφέρετε.</string>
-    <string name="dono_desfazer">Τι αλλάζει: το Sofaly γίνεται η αρχική οθόνη και μπορεί να κρύβει εφαρμογές. Πώς το αναιρείτε: Ρυθμίσεις > Σύστημα > «Επιστροφή της αρχικής οθόνης στη Google» (το Sofaly μένει εγκατεστημένο και η αρχική οθόνη της Google επιστρέφει αμέσως).</string>
+    <string name="dono_desfazer">Τι αλλάζει: το Sofaly γίνεται η αρχική οθόνη και μπορεί να κρύβει εφαρμογές. Πώς το αναιρείτε: Ρυθμίσεις > Σύστημα και προχωρημένα > «Επιστροφή της αρχικής οθόνης στη Google» (το Sofaly μένει εγκατεστημένο και η αρχική οθόνη της Google επιστρέφει αμέσως).</string>
 </resources>

@@ -255,7 +255,7 @@
     <string name="dns_meus">मेरे सर्वर</string>
     <string name="dns_adicionar">+  सर्वर जोड़ें</string>
     <string name="dns_adicionar_det">सुरक्षित सर्वर का पता, जैसे dns.example.com</string>
-    <string name="dns_sem_permissao">इंटरनेट सर्वर बदलने की अनुमति नहीं है। वेब पैनल अभी यह अनुमति नहीं दे सकता: सेटिंग्स › सिस्टम › उन्नत में Sofaly की उन्नत पहुँच चालू करें।</string>
+    <string name="dns_sem_permissao">इंटरनेट सर्वर बदलने की अनुमति नहीं है। वेब पैनल अभी यह अनुमति नहीं दे सकता: सेटिंग्स › सिस्टम और उन्नत में Sofaly की उन्नत पहुँच चालू करें।</string>
     <string name="dns_troque_antes">इसे हटाने से पहले दूसरा सर्वर चुनें</string>
     <string name="dns_remover_q">%1$s हटाएँ?</string>
     <string name="dns_remover">हटाएँ</string>
@@ -446,7 +446,7 @@
     <string name="infantil_carregando">श्रेणियाँ लोड हो रही हैं…</string>
     <string name="infantil_coluna_itens">इसमें क्या है</string>
     <string name="infantil_so_categoria">बाएँ कॉलम में पूरी श्रेणी चिह्नित करें</string>
-    <string name="infantil_vazio">कोई श्रेणी नहीं: सेटिंग्स › TV और फ़िल्में में खाता जोड़ें और चैनल फिर लोड करें</string>
+    <string name="infantil_vazio">कोई श्रेणी नहीं: सेटिंग्स › देखना में खाता जोड़ें और चैनल फिर लोड करें</string>
     <string name="infantil_limite">वयस्क श्रेणी बच्चों की श्रेणी नहीं हो सकती</string>
     <string name="infantil_resumo_ligado">%2$d में से %1$d श्रेणियाँ बच्चों की चिह्नित · बच्चों का मोड चालू</string>
     <string name="infantil_resumo_desligado">%2$d में से %1$d श्रेणियाँ बच्चों की चिह्नित · बच्चों का मोड बंद</string>
@@ -640,7 +640,7 @@
     <string name="legenda_nenhuma">इस वीडियो के लिए TV की भाषा में सबटाइटल नहीं</string>
     <string name="legenda_erro">सबटाइटल नहीं खोजे जा सके। इंटरनेट जाँचें और फिर कोशिश करें।</string>
     <string name="legenda_invalida">डाउनलोड की गई फ़ाइल सबटाइटल नहीं है</string>
-    <string name="legenda_sem_conta">सेटिंग्स › TV और फ़िल्में › फ़िल्में और सीरीज़ में अपनी OpenSubtitles कुंजी जोड़ें</string>
+    <string name="legenda_sem_conta">सेटिंग्स › देखना › फ़िल्में और सीरीज़ में अपनी OpenSubtitles कुंजी जोड़ें</string>
     <string name="legenda_escolher">“%1$s” के सबटाइटल</string>
     <string name="legenda_surdos">श्रवण-बाधितों के लिए</string>
     <string name="legenda_bate">इसी फ़ाइल के लिए</string>
@@ -781,7 +781,7 @@
     <string name="st_titulo">USB ड्राइव और स्टोरेज</string>
     <string name="st_explica">चुनें कि टीवी USB ड्राइव का कैसे उपयोग करे। जगह कम है? यह भारी ऐप्स के लिए टीवी स्टोरेज बन सकती है।</string>
     <string name="st_linha_det">USB ड्राइव को टीवी स्टोरेज बनाएं</string>
-    <string name="st_sem_shell">TV का उन्नत एक्सेस चाहिए (सेटिंग्स › सिस्टम › उन्नत)।</string>
+    <string name="st_sem_shell">TV का उन्नत एक्सेस चाहिए (सेटिंग्स › सिस्टम और उन्नत)।</string>
     <string name="st_sem_pen">कोई USB ड्राइव नहीं लगी।</string>
     <string name="st_tv_livre">टीवी स्टोरेज: %2$s में से %1$s खाली</string>
     <string name="st_pen">USB ड्राइव · %1$s · %2$s</string>
@@ -848,7 +848,7 @@
     <string name="aviso_simples_titulo">आसान स्क्रीन बंद है</string>
     <string name="aviso_simples_texto">टीवी पूरी होम स्क्रीन पर लौट आया।</string>
     <string name="aviso_sync_titulo">कोई खाता जुड़ा नहीं</string>
-    <string name="aviso_sync_texto">इस टीवी पर %1$s का कोई खाता नहीं है। सेटिंग्स › टीवी और फ़िल्में में जोड़ें।</string>
+    <string name="aviso_sync_texto">इस टीवी पर %1$s का कोई खाता नहीं है। सेटिंग्स › देखना में जोड़ें।</string>
     <!-- Rótulos de "O que mudou" / "Conferir na TV" e da troca de pacote (revisão de lógica, 24/11/2026) -->
     <string name="ver_novidades">नया क्या है</string>
     <string name="ver_novidades_det">संस्करण %2$s में %1$d बदलाव</string>

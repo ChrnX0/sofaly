@@ -46,7 +46,7 @@
     <string name="oc_oculto">escondido</string>
     <string name="oc_aparece">no ecrã inicial</string>
     <string name="oc_aviso_titulo">App escondido</string>
-    <string name="oc_aviso">Para mostrar de volta: Definições › Ecrã inicial › Apps escondidos</string>
+    <string name="oc_aviso">Para mostrar de volta: Definições › Ecrã inicial e aspeto › Apps escondidos</string>
     <string name="extras_LER_FOCO">Ler em voz alta o que está em foco, em todos os ecrãs da Sofaly</string>
     <string name="sug_desligar_titulo">Desligar a TV sozinha?</string>
     <string name="sug_desligar">A TV ficou ligada depois da meia-noite em %1$d noites esta semana. Desligar depois de 2 horas sem ninguém mexer no comando? (Ela avisa 60 segundos antes.)</string>
@@ -56,7 +56,7 @@
     <string name="sug_agora_nao">Agora não</string>
     <string name="sug_nunca">Não sugerir mais</string>
     <string name="sug_feito_titulo">Pronto</string>
-    <string name="sug_feito">Para mudar depois: Definições › Ecrã e energia</string>
+    <string name="sug_feito">Para mudar depois: Definições › Dia, noite e avisos</string>
     <string name="tt_titulo">Tamanho do texto</string>
     <string name="tt_det">Em todos os ecrãs da Sofaly. Filmes, séries e TV em direto já eram maiores e crescem também</string>
     <string name="tt_normal">Normal</string>

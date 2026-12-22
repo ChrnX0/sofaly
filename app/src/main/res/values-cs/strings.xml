@@ -308,7 +308,7 @@
     <string name="dns_meus">Moje servery</string>
     <string name="dns_adicionar">+  Přidat server</string>
     <string name="dns_adicionar_det">Adresa chráněného serveru, např. dns.priklad.com</string>
-    <string name="dns_sem_permissao">Chybí oprávnění ke změně internetového serveru. Webový panel ho zatím udělit neumí: zapněte pokročilý přístup Sofaly v Nastavení › Systém › Pokročilé.</string>
+    <string name="dns_sem_permissao">Chybí oprávnění ke změně internetového serveru. Webový panel ho zatím udělit neumí: zapněte pokročilý přístup Sofaly v Nastavení › Systém a pokročilé.</string>
     <string name="dns_troque_antes">před odebráním tohoto serveru přepněte na jiný</string>
     <string name="dns_remover_q">Odebrat %1$s?</string>
     <string name="dns_remover">Odebrat</string>
@@ -511,7 +511,7 @@
     <string name="infantil_carregando">načítají se kategorie…</string>
     <string name="infantil_coluna_itens">Co obsahuje</string>
     <string name="infantil_so_categoria">označte celou kategorii v levém sloupci</string>
-    <string name="infantil_vazio">žádné kategorie: přidejte účet v Nastavení › TV a filmy a znovu načtěte kanály</string>
+    <string name="infantil_vazio">žádné kategorie: přidejte účet v Nastavení › Sledování a znovu načtěte kanály</string>
     <string name="infantil_limite">kategorie pro dospělé nemůže být dětská</string>
     <string name="infantil_resumo_ligado">%1$d z %2$d kategorií označeno jako dětské · dětský režim ZAPNUT</string>
     <string name="infantil_resumo_desligado">%1$d z %2$d kategorií označeno jako dětské · dětský režim vypnut</string>
@@ -720,7 +720,7 @@
     <string name="legenda_nenhuma">Pro toto video nejsou titulky v jazyce televizoru</string>
     <string name="legenda_erro">Titulky se nepodařilo vyhledat. Zkontrolujte internet a zkuste to znovu.</string>
     <string name="legenda_invalida">Stažený soubor nejsou titulky</string>
-    <string name="legenda_sem_conta">Přidejte svůj klíč OpenSubtitles v Nastavení › TV a filmy › Filmy a seriály</string>
+    <string name="legenda_sem_conta">Přidejte svůj klíč OpenSubtitles v Nastavení › Sledování › Filmy a seriály</string>
     <string name="legenda_escolher">Titulky pro \"%1$s\"</string>
     <string name="legenda_surdos">pro neslyšící</string>
     <string name="legenda_bate">vytvořeno pro tento soubor</string>
@@ -823,7 +823,7 @@
     <string name="st_titulo">USB disk a úložiště</string>
     <string name="st_explica">Vyberte, jak televizor používá USB disk. Málo místa? Může se stát úložištěm televizoru pro náročné aplikace.</string>
     <string name="st_linha_det">Použít USB disk jako úložiště televizoru</string>
-    <string name="st_sem_shell">Vyžaduje pokročilý přístup televizoru (Nastavení › Systém › Pokročilé).</string>
+    <string name="st_sem_shell">Vyžaduje pokročilý přístup televizoru (Nastavení › Systém a pokročilé).</string>
     <string name="st_sem_pen">Není připojen žádný USB disk.</string>
     <string name="st_tv_livre">Úložiště televizoru: volno %1$s z %2$s</string>
     <string name="st_pen">USB disk · %1$s · %2$s</string>
@@ -890,7 +890,7 @@
     <string name="aviso_simples_titulo">Snadná obrazovka je vypnutá</string>
     <string name="aviso_simples_texto">Televizor se vrátil na plnou domovskou obrazovku.</string>
     <string name="aviso_sync_titulo">Žádný připojený účet</string>
-    <string name="aviso_sync_texto">Na tomto televizoru není účet %1$s. Připojte ho v Nastavení › TV a filmy.</string>
+    <string name="aviso_sync_texto">Na tomto televizoru není účet %1$s. Připojte ho v Nastavení › Sledování.</string>
     <string name="dns_nota_familia">rodina, blokuje weby pro dospělé</string>
     <string name="dns_nota_malware">blokuje malware</string>
     <!-- Diagnóstico "Em uma frase" (InternetEmUmaFrase.PT_TEXTOS: mesmas chaves) -->

@@ -143,7 +143,7 @@
     <string name="cl_pin_atual">Текущий PIN</string>
     <string name="cl_entrar_celular">Войти с телефона</string>
     <string name="cl_entrar_celular_det">Показывает QR-код: телефон сканирует его и открывает панель без PIN</string>
-    <string name="cl_ligue_painel">сначала включите «Панель в браузере» (Настройки › Удалённый доступ)</string>
+    <string name="cl_ligue_painel">сначала включите «Панель в браузере» (Настройки › Дом и телефон)</string>
     <string name="cl_pin_painel">PIN панели</string>
     <string name="cl_ultimos">Недавние входы</string>
     <string name="cl_nenhum_ainda">пока нет</string>
@@ -239,7 +239,7 @@
     <string name="cl_ci_venceu_ha">истёк %1$d дн. назад</string>
     <string name="cl_ci_formato_data">d MMM yyyy</string>
     <string name="cl_vd_ja_dono">Sofaly уже владелец устройства</string>
-    <string name="cl_vd_sem_shell">встроенная оболочка не ответила (выполните сопряжение в Настройки › Система › Расширенные › Оболочка Sofaly)</string>
+    <string name="cl_vd_sem_shell">встроенная оболочка не ответила (выполните сопряжение в Настройки › Система и дополнительно › Оболочка Sofaly)</string>
     <string name="cl_vd_usuario">Android не позволил удалить пользователя %1$s</string>
     <string name="cl_vd_mudou">Пользователи телевизора изменились после подтверждения (сейчас: %1$s). Ничего не удалено; начните заново.</string>
     <string name="cl_vd_google">Android не позволил ненадолго приостановить Google</string>

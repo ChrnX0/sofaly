@@ -46,7 +46,7 @@
     <string name="oc_oculto">gizli</string>
     <string name="oc_aparece">ana ekranda</string>
     <string name="oc_aviso_titulo">Uygulama gizlendi</string>
-    <string name="oc_aviso">Yeniden göstermek için: Ayarlar › Ana ekran › Gizli uygulamalar</string>
+    <string name="oc_aviso">Yeniden göstermek için: Ayarlar › Ana ekran ve görünüm › Gizli uygulamalar</string>
     <string name="extras_LER_FOCO">Odaktakini her Sofaly ekranında sesli oku</string>
     <string name="sug_desligar_titulo">TV kendiliğinden kapansın mı?</string>
     <string name="sug_desligar">TV bu hafta %1$d gece gece yarısından sonra açıktı. Kumandayı kimse kullanmazsa 2 saat sonra kapatılsın mı? (60 saniye önce uyarır.)</string>
@@ -56,7 +56,7 @@
     <string name="sug_agora_nao">Şimdi değil</string>
     <string name="sug_nunca">Bir daha önerme</string>
     <string name="sug_feito_titulo">Tamam</string>
-    <string name="sug_feito">Sonra değiştirmek için: Ayarlar › Ekran ve güç</string>
+    <string name="sug_feito">Sonra değiştirmek için: Ayarlar › Gündüz, gece ve uyarılar</string>
     <string name="tt_titulo">Metin boyutu</string>
     <string name="tt_det">Her Sofaly ekranında. Filmler, diziler ve canlı TV zaten daha büyüktü ve birlikte büyür</string>
     <string name="tt_normal">Normal</string>

@@ -50,7 +50,7 @@
     <string name="oc_oculto">hidden</string>
     <string name="oc_aparece">on the home screen</string>
     <string name="oc_aviso_titulo">App hidden</string>
-    <string name="oc_aviso">To show it again: Settings › Home screen › Hidden apps</string>
+    <string name="oc_aviso">To show it again: Settings › Home screen and look › Hidden apps</string>
     <string name="extras_LER_FOCO">Read aloud what has the focus, on every Sofaly screen</string>
     <!-- Ideia 44: sugestões -->
     <string name="sug_desligar_titulo">Turn the TV off by itself?</string>
@@ -61,7 +61,7 @@
     <string name="sug_agora_nao">Not now</string>
     <string name="sug_nunca">Don\'t suggest again</string>
     <string name="sug_feito_titulo">Done</string>
-    <string name="sug_feito">To change it later: Settings › Screen and power</string>
+    <string name="sug_feito">To change it later: Settings › Day, night and alerts</string>
     <!-- Ideia 47: tamanho do texto -->
     <string name="tt_titulo">Text size</string>
     <string name="tt_det">On every Sofaly screen. Movies, series and live TV were already larger and grow along</string>

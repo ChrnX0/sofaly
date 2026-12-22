@@ -33,7 +33,7 @@
     <string name="dono_usuarios">Também serão REMOVIDOS os utilizadores extras da TV, com os dados deles: %s.</string>
     <string name="dono_ok">Tornar dono</string>
     <string name="dono_andando">A tornar o Sofaly dono… (até 1 minuto)</string>
-    <string name="dono_sem_shell">O shell próprio não respondeu. Pareie em Definições › Sistema › Avançado › Shell do Sofaly.</string>
+    <string name="dono_sem_shell">O shell próprio não respondeu. Pareie em Definições › Sistema e avançado › Shell do Sofaly.</string>
     <string name="bv_dev">Ativar as opções do desenvolvedor</string>
     <string name="bv_dev_det">Em Sobre, desça até \"Build do Android TV\" (ou \"Build do SO\") e prima OK 7 vezes. Depois volte aqui.</string>
     <string name="bv_parear">Emparelhar o Sofaly com a TV</string>
@@ -54,5 +54,5 @@
     <string name="home_devolver">Devolver o ecrã inicial à Google</string>
     <string name="home_retomar">Usar a Sofaly como ecrã inicial</string>
     <string name="home_devolver_det">A Sofaly continua instalada, nada é apagado. Abra o ícone dela no ecrã inicial da Google para a trazer de volta.</string>
-    <string name="dono_desfazer">O que muda: a Sofaly passa a ser o ecrã inicial e pode esconder apps. Como desfazer: Definições > Sistema > “Devolver o ecrã inicial à Google” (a Sofaly continua instalada e o ecrã inicial da Google volta logo).</string>
+    <string name="dono_desfazer">O que muda: a Sofaly passa a ser o ecrã inicial e pode esconder apps. Como desfazer: Definições > Sistema e avançado > “Devolver o ecrã inicial à Google” (a Sofaly continua instalada e o ecrã inicial da Google volta logo).</string>
 </resources>

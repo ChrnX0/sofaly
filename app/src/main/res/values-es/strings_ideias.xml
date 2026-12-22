@@ -33,7 +33,7 @@
     <string name="dono_usuarios">Los usuarios extra de la TV también se QUITARÁN, con sus datos: %s.</string>
     <string name="dono_ok">Hacer owner</string>
     <string name="dono_andando">Haciendo de Sofaly el owner… (hasta 1 minuto)</string>
-    <string name="dono_sem_shell">El shell propio no respondió. Vincúlalo en Ajustes › Sistema › Avanzado › Shell de Sofaly.</string>
+    <string name="dono_sem_shell">El shell propio no respondió. Vincúlalo en Ajustes › Sistema y avanzado › Shell de Sofaly.</string>
     <string name="bv_dev">Activar las opciones para desarrolladores</string>
     <string name="bv_dev_det">En Acerca de, baja hasta “Compilación del SO de Android TV” y pulsa OK 7 veces. Luego vuelve aquí.</string>
     <string name="bv_parear">Vincular Sofaly con la TV</string>
@@ -54,5 +54,5 @@
     <string name="home_devolver">Devolver la pantalla de inicio a Google</string>
     <string name="home_retomar">Usar Sofaly como pantalla de inicio</string>
     <string name="home_devolver_det">Sofaly sigue instalado y no se borra nada. Abre su icono en la pantalla de inicio de Google para recuperarlo.</string>
-    <string name="dono_desfazer">Qué cambia: Sofaly pasa a ser la pantalla de inicio y puede ocultar apps. Cómo deshacerlo: Ajustes > Sistema > «Devolver la pantalla de inicio a Google» (Sofaly sigue instalado y la pantalla de inicio de Google vuelve al instante).</string>
+    <string name="dono_desfazer">Qué cambia: Sofaly pasa a ser la pantalla de inicio y puede ocultar apps. Cómo deshacerlo: Ajustes > Sistema y avanzado > «Devolver la pantalla de inicio a Google» (Sofaly sigue instalado y la pantalla de inicio de Google vuelve al instante).</string>
 </resources>

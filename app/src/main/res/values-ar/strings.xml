@@ -255,7 +255,7 @@
     <string name="dns_meus">خوادمي</string>
     <string name="dns_adicionar">+  إضافة خادم</string>
     <string name="dns_adicionar_det">عنوان خادم محمي، مثل dns.example.com</string>
-    <string name="dns_sem_permissao">لا توجد صلاحية لتغيير خادم الإنترنت. لا تستطيع لوحة الويب منحها بعد: فعّل الوصول المتقدم في Sofaly من الإعدادات › النظام › متقدم.</string>
+    <string name="dns_sem_permissao">لا توجد صلاحية لتغيير خادم الإنترنت. لا تستطيع لوحة الويب منحها بعد: فعّل الوصول المتقدم في Sofaly من الإعدادات › النظام والمتقدم.</string>
     <string name="dns_troque_antes">بدّل الخادم قبل إزالة هذا</string>
     <string name="dns_remover_q">إزالة %1$s؟</string>
     <string name="dns_remover">إزالة</string>
@@ -446,7 +446,7 @@
     <string name="infantil_carregando">جارٍ تحميل الفئات…</string>
     <string name="infantil_coluna_itens">ما تحتويه</string>
     <string name="infantil_so_categoria">حدّد الفئة بالكامل في العمود الأيسر</string>
-    <string name="infantil_vazio">لا فئات: أضف حسابًا في الإعدادات › التلفزيون والأفلام وأعد تحميل القنوات</string>
+    <string name="infantil_vazio">لا فئات: أضف حسابًا في الإعدادات › المشاهدة وأعد تحميل القنوات</string>
     <string name="infantil_limite">لا يمكن أن تكون فئة البالغين فئة للأطفال</string>
     <string name="infantil_resumo_ligado">%1$d من %2$d فئات محددة للأطفال · وضع الأطفال مفعّل</string>
     <string name="infantil_resumo_desligado">%1$d من %2$d فئات محددة للأطفال · وضع الأطفال متوقف</string>
@@ -640,7 +640,7 @@
     <string name="legenda_nenhuma">لا توجد ترجمة بلغة التلفزيون لهذا الفيديو</string>
     <string name="legenda_erro">تعذّر البحث عن الترجمات. تحقّق من الإنترنت وحاول مرة أخرى.</string>
     <string name="legenda_invalida">الملف الذي نُزّل ليس ترجمة</string>
-    <string name="legenda_sem_conta">أضف مفتاح OpenSubtitles في الإعدادات › التلفزيون والأفلام › أفلام ومسلسلات</string>
+    <string name="legenda_sem_conta">أضف مفتاح OpenSubtitles في الإعدادات › المشاهدة › أفلام ومسلسلات</string>
     <string name="legenda_escolher">ترجمة لـ\"%1$s\"</string>
     <string name="legenda_surdos">لضعاف السمع</string>
     <string name="legenda_bate">مصممة لهذا الملف</string>
@@ -793,7 +793,7 @@
     <string name="st_titulo">ذاكرة USB والتخزين</string>
     <string name="st_explica">اختر كيف يستخدم التلفزيون ذاكرة USB. المساحة قليلة؟ يمكن أن تصبح تخزينًا للتلفزيون للتطبيقات الكبيرة.</string>
     <string name="st_linha_det">استخدام ذاكرة USB كتخزين للتلفزيون</string>
-    <string name="st_sem_shell">يحتاج إلى الوصول المتقدم للتلفزيون (الإعدادات › النظام › متقدم).</string>
+    <string name="st_sem_shell">يحتاج إلى الوصول المتقدم للتلفزيون (الإعدادات › النظام والمتقدم).</string>
     <string name="st_sem_pen">لا توجد ذاكرة USB.</string>
     <string name="st_tv_livre">تخزين التلفزيون: %1$s متاحة من %2$s</string>
     <string name="st_pen">ذاكرة USB · %1$s · %2$s</string>
@@ -860,7 +860,7 @@
     <string name="aviso_simples_titulo">الشاشة السهلة متوقفة</string>
     <string name="aviso_simples_texto">عاد التلفاز إلى الشاشة الرئيسية الكاملة.</string>
     <string name="aviso_sync_titulo">لا يوجد حساب متصل</string>
-    <string name="aviso_sync_texto">لا يوجد حساب %1$s على هذا التلفاز. اربطه من الإعدادات › التلفاز والأفلام.</string>
+    <string name="aviso_sync_texto">لا يوجد حساب %1$s على هذا التلفاز. اربطه من الإعدادات › المشاهدة.</string>
     <!-- Rótulos de "O que mudou" / "Conferir na TV" e da troca de pacote (revisão de lógica, 24/11/2026) -->
     <string name="ver_novidades">ما الجديد</string>
     <string name="ver_novidades_det">%1$d تغييرات في الإصدار %2$s</string>

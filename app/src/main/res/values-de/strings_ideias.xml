@@ -33,7 +33,7 @@
     <string name="dono_usuarios">Die zusätzlichen Benutzer des Fernsehers werden ebenfalls ENTFERNT, mit ihren Daten: %s.</string>
     <string name="dono_ok">Zum Owner machen</string>
     <string name="dono_andando">Sofaly wird zum Owner … (bis zu 1 Minute)</string>
-    <string name="dono_sem_shell">Die eigene Shell hat nicht geantwortet. Koppeln unter Einstellungen › System › Erweitert › Sofaly-Shell.</string>
+    <string name="dono_sem_shell">Die eigene Shell hat nicht geantwortet. Koppeln unter Einstellungen › System und Erweitert › Sofaly-Shell.</string>
     <string name="bv_dev">Entwickleroptionen einschalten</string>
     <string name="bv_dev_det">Geh unter Info nach unten zu „Android TV OS-Build“ und drücke 7-mal OK. Dann komm hierher zurück.</string>
     <string name="bv_parear">Sofaly mit dem Fernseher koppeln</string>
@@ -54,5 +54,5 @@
     <string name="home_devolver">Startbildschirm an Google zurückgeben</string>
     <string name="home_retomar">Sofaly als Startbildschirm verwenden</string>
     <string name="home_devolver_det">Sofaly bleibt installiert, nichts wird gelöscht. Öffne sein Symbol auf dem Google-Startbildschirm, um es zurückzuholen.</string>
-    <string name="dono_desfazer">Was sich ändert: Sofaly wird der Startbildschirm und kann Apps ausblenden. So machst du es rückgängig: Einstellungen > System > „Startbildschirm an Google zurückgeben“ (Sofaly bleibt installiert und der Google-Startbildschirm kommt sofort zurück).</string>
+    <string name="dono_desfazer">Was sich ändert: Sofaly wird der Startbildschirm und kann Apps ausblenden. So machst du es rückgängig: Einstellungen > System und Erweitert > „Startbildschirm an Google zurückgeben“ (Sofaly bleibt installiert und der Google-Startbildschirm kommt sofort zurück).</string>
 </resources>

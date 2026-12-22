@@ -33,7 +33,7 @@
     <string name="dono_usuarios">TV’deki ek kullanıcılar da verileriyle birlikte KALDIRILACAK: %s.</string>
     <string name="dono_ok">Sahip yap</string>
     <string name="dono_andando">Sofaly sahip yapılıyor… (1 dakikaya kadar)</string>
-    <string name="dono_sem_shell">Kendi kabuğu yanıt vermedi. Ayarlar › Sistem › Gelişmiş › Sofaly kabuğu’nda eşleştirin.</string>
+    <string name="dono_sem_shell">Kendi kabuğu yanıt vermedi. Ayarlar › Sistem ve gelişmiş › Sofaly kabuğu’nda eşleştirin.</string>
     <string name="bv_dev">Geliştirici seçeneklerini aç</string>
     <string name="bv_dev_det">Hakkında’da «Android TV OS derlemesi»ne inin ve 7 kez OK’ye basın. Sonra buraya dönün.</string>
     <string name="bv_parear">Sofaly uygulamasını TV ile eşleştir</string>
@@ -54,5 +54,5 @@
     <string name="home_devolver">Ana ekranı Google’a geri ver</string>
     <string name="home_retomar">Sofaly’yi ana ekran olarak kullan</string>
     <string name="home_devolver_det">Sofaly yüklü kalır, hiçbir şey silinmez. Geri getirmek için Google ana ekranında simgesini açın.</string>
-    <string name="dono_desfazer">Ne değişir: Sofaly ana ekran olur ve uygulamaları gizleyebilir. Nasıl geri alınır: Ayarlar > Sistem > “Ana ekranı Google’a geri ver” (Sofaly yüklü kalır ve Google ana ekranı hemen geri gelir).</string>
+    <string name="dono_desfazer">Ne değişir: Sofaly ana ekran olur ve uygulamaları gizleyebilir. Nasıl geri alınır: Ayarlar > Sistem ve gelişmiş > “Ana ekranı Google’a geri ver” (Sofaly yüklü kalır ve Google ana ekranı hemen geri gelir).</string>
 </resources>

@@ -143,7 +143,7 @@
     <string name="cl_pin_atual">Aktuální PIN</string>
     <string name="cl_entrar_celular">Přihlásit se z telefonu</string>
     <string name="cl_entrar_celular_det">Ukáže QR kód: telefon ho naskenuje a otevře panel bez PINu</string>
-    <string name="cl_ligue_painel">nejprve zapněte Panel v prohlížeči (Nastavení › Vzdálený přístup)</string>
+    <string name="cl_ligue_painel">nejprve zapněte Panel v prohlížeči (Nastavení › Domov a telefon)</string>
     <string name="cl_pin_painel">PIN panelu</string>
     <string name="cl_ultimos">Nedávné přístupy</string>
     <string name="cl_nenhum_ainda">zatím žádné</string>
@@ -239,7 +239,7 @@
     <string name="cl_ci_venceu_ha">vypršelo před %1$d dny</string>
     <string name="cl_ci_formato_data">d. M. yyyy</string>
     <string name="cl_vd_ja_dono">Sofaly už je vlastníkem zařízení</string>
-    <string name="cl_vd_sem_shell">vestavěný shell neodpověděl (spárujte ho v Nastavení › Systém › Pokročilé › Shell Sofaly)</string>
+    <string name="cl_vd_sem_shell">vestavěný shell neodpověděl (spárujte ho v Nastavení › Systém a pokročilé › Shell Sofaly)</string>
     <string name="cl_vd_usuario">Android nepovolil odebrat uživatele %1$s</string>
     <string name="cl_vd_mudou">Uživatelé televizoru se od vašeho potvrzení změnili (nyní: %1$s). Nic nebylo odebráno; začněte znovu.</string>
     <string name="cl_vd_google">Android nepovolil na chvíli pozastavit Google</string>

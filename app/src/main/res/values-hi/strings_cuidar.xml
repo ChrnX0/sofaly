@@ -64,7 +64,7 @@
     <string name="cuidar_item_ajuda">जब आप मदद मांगें (%1$s को 3 सेकंड दबाए रखें), स्क्रीन की फ़ोटो के साथ</string>
     <string name="cuidar_item_lembrete">जब किसी रिमाइंडर की %1$d मिनट में पुष्टि न हो</string>
     <string name="cuidar_item_nao_ligou">जब सामान्य समय तक टीवी चालू न हो</string>
-    <string name="cuidar_pode_desligar">आप इसे कभी भी बंद कर सकते हैं: सेटिंग्स › परिवार › दूर से देखभाल।</string>
+    <string name="cuidar_pode_desligar">आप इसे कभी भी बंद कर सकते हैं: सेटिंग्स › घर और फ़ोन › दूर से देखभाल।</string>
     <string name="cuidar_nao_aceito">मैं सहमत नहीं हूं</string>
     <string name="cuidar_aceito">मैं सहमत हूं</string>
     <string name="cuidar_so_controle">टीवी के रिमोट से सहमति दें।</string>
@@ -78,7 +78,7 @@
     <string name="cuidar_avisado">%1$s को सूचना दे दी गई</string>
     <string name="cuidar_pode_esperar">आप इंतज़ार कर सकते हैं।</string>
     <string name="cuidar_nao_avisado">%1$s को सूचना नहीं दी जा सकी</string>
-    <string name="cuidar_sem_aparelho">पाने के लिए कोई फ़ोन सेट नहीं है। सेटिंग्स › परिवार › दूर से देखभाल देखें।</string>
+    <string name="cuidar_sem_aparelho">पाने के लिए कोई फ़ोन सेट नहीं है। सेटिंग्स › घर और फ़ोन › दूर से देखभाल देखें।</string>
     <string name="cuidar_sem_internet">इंटरनेट जांचें और फिर कोशिश करें।</string>
     <string name="cuidar_lembrete_sobre">रिमाइंडर · %1$s</string>
     <string name="cuidar_lembrete_explica">काम हो जाने पर OK दबाएं।</string>

@@ -308,7 +308,7 @@
     <string name="dns_meus">Serverele mele</string>
     <string name="dns_adicionar">+  Adaugă server</string>
     <string name="dns_adicionar_det">Adresa unui server protejat, precum dns.exemplu.com</string>
-    <string name="dns_sem_permissao">Nu ai permisiunea de a schimba serverul de internet. Panoul web încă nu o poate acorda: activează accesul avansat Sofaly în Setări › Sistem › Avansat.</string>
+    <string name="dns_sem_permissao">Nu ai permisiunea de a schimba serverul de internet. Panoul web încă nu o poate acorda: activează accesul avansat Sofaly în Setări › Sistem și avansat.</string>
     <string name="dns_troque_antes">schimbați serverul înainte de a-l elimina pe acesta</string>
     <string name="dns_remover_q">Eliminați %1$s?</string>
     <string name="dns_remover">Elimină</string>
@@ -511,7 +511,7 @@
     <string name="infantil_carregando">se încarcă categoriile…</string>
     <string name="infantil_coluna_itens">Ce conține</string>
     <string name="infantil_so_categoria">marcați întreaga categorie în coloana din stânga</string>
-    <string name="infantil_vazio">fără categorii: adăugați un cont în Setări › TV și filme și reîncărcați canalele</string>
+    <string name="infantil_vazio">fără categorii: adăugați un cont în Setări › Vizionare și reîncărcați canalele</string>
     <string name="infantil_limite">o categorie pentru adulți nu poate fi pentru copii</string>
     <string name="infantil_resumo_ligado">%1$d din %2$d categorii marcate pentru copii · mod copii ACTIVAT</string>
     <string name="infantil_resumo_desligado">%1$d din %2$d categorii marcate pentru copii · mod copii dezactivat</string>
@@ -720,7 +720,7 @@
     <string name="legenda_nenhuma">Nicio subtitrare în limba TV-ului pentru acest videoclip</string>
     <string name="legenda_erro">Nu s-au putut căuta subtitrările. Verifică internetul și încearcă din nou.</string>
     <string name="legenda_invalida">Fișierul descărcat nu este o subtitrare</string>
-    <string name="legenda_sem_conta">Adăugați cheia OpenSubtitles în Setări › TV și filme › Filme și seriale</string>
+    <string name="legenda_sem_conta">Adăugați cheia OpenSubtitles în Setări › Vizionare › Filme și seriale</string>
     <string name="legenda_escolher">Subtitrări pentru \"%1$s\"</string>
     <string name="legenda_surdos">pentru persoane cu deficiențe de auz</string>
     <string name="legenda_bate">făcută pentru acest fișier</string>
@@ -823,7 +823,7 @@
     <string name="st_titulo">Stick USB și stocare</string>
     <string name="st_explica">Alegeți cum folosește TV-ul un stick USB. Spațiu puțin? Poate deveni stocare TV pentru aplicațiile mari.</string>
     <string name="st_linha_det">Folosește un stick USB ca stocare TV</string>
-    <string name="st_sem_shell">Are nevoie de accesul avansat al televizorului (Setări › Sistem › Avansat).</string>
+    <string name="st_sem_shell">Are nevoie de accesul avansat al televizorului (Setări › Sistem și avansat).</string>
     <string name="st_sem_pen">Niciun stick USB conectat.</string>
     <string name="st_tv_livre">Stocare TV: %1$s libere din %2$s</string>
     <string name="st_pen">Stick USB · %1$s · %2$s</string>
@@ -890,7 +890,7 @@
     <string name="aviso_simples_titulo">Ecranul simplu este dezactivat</string>
     <string name="aviso_simples_texto">TV-ul a revenit la ecranul principal complet.</string>
     <string name="aviso_sync_titulo">Niciun cont conectat</string>
-    <string name="aviso_sync_texto">Nu există niciun cont %1$s pe acest TV. Conectați-l în Setări › TV și filme.</string>
+    <string name="aviso_sync_texto">Nu există niciun cont %1$s pe acest TV. Conectați-l în Setări › Vizionare.</string>
     <string name="dns_nota_familia">familie, blochează site-urile pentru adulți</string>
     <string name="dns_nota_malware">blochează malware</string>
     <!-- Diagnóstico "Em uma frase" (InternetEmUmaFrase.PT_TEXTOS: mesmas chaves) -->

@@ -143,7 +143,7 @@
     <string name="cl_pin_atual">PIN-ul curent</string>
     <string name="cl_entrar_celular">Conectare de pe telefon</string>
     <string name="cl_entrar_celular_det">Arată un cod QR: telefonul îl scanează și deschide panoul fără PIN</string>
-    <string name="cl_ligue_painel">activați mai întâi Panou în browser (Setări › Acces la distanță)</string>
+    <string name="cl_ligue_painel">activați mai întâi Panou în browser (Setări › Casă și telefon)</string>
     <string name="cl_pin_painel">PIN-ul panoului</string>
     <string name="cl_ultimos">Accesări recente</string>
     <string name="cl_nenhum_ainda">încă niciuna</string>
@@ -239,7 +239,7 @@
     <string name="cl_ci_venceu_ha">a expirat acum %1$d zile</string>
     <string name="cl_ci_formato_data">d MMM yyyy</string>
     <string name="cl_vd_ja_dono">Sofaly este deja proprietarul dispozitivului</string>
-    <string name="cl_vd_sem_shell">shellul propriu nu a răspuns (asociați-l în Setări › Sistem › Avansat › Shellul Sofaly)</string>
+    <string name="cl_vd_sem_shell">shellul propriu nu a răspuns (asociați-l în Setări › Sistem și avansat › Shellul Sofaly)</string>
     <string name="cl_vd_usuario">Android nu a permis eliminarea utilizatorului %1$s</string>
     <string name="cl_vd_mudou">Utilizatorii TV-ului s-au schimbat de când ați confirmat (acum: %1$s). Nu s-a eliminat nimic; reluați.</string>
     <string name="cl_vd_google">Android nu a permis întreruperea Google pentru un moment</string>

@@ -143,7 +143,7 @@
     <string name="cl_pin_atual">Τρέχον PIN</string>
     <string name="cl_entrar_celular">Σύνδεση από το κινητό</string>
     <string name="cl_entrar_celular_det">Δείχνει κωδικό QR: το κινητό τον σαρώνει και ανοίγει τον πίνακα χωρίς το PIN</string>
-    <string name="cl_ligue_painel">ενεργοποιήστε πρώτα τον Πίνακα browser (Ρυθμίσεις › Απομακρυσμένη πρόσβαση)</string>
+    <string name="cl_ligue_painel">ενεργοποιήστε πρώτα τον Πίνακα browser (Ρυθμίσεις › Σπίτι και κινητό)</string>
     <string name="cl_pin_painel">PIN του πίνακα</string>
     <string name="cl_ultimos">Πρόσφατη πρόσβαση</string>
     <string name="cl_nenhum_ainda">καμία ακόμα</string>
@@ -239,7 +239,7 @@
     <string name="cl_ci_venceu_ha">έληξε πριν από %1$d ημέρες</string>
     <string name="cl_ci_formato_data">d MMM yyyy</string>
     <string name="cl_vd_ja_dono">ο Sofaly είναι ήδη ο κάτοχος συσκευής</string>
-    <string name="cl_vd_sem_shell">το ενσωματωμένο shell δεν απάντησε (κάντε σύζευξη στις Ρυθμίσεις › Σύστημα › Για προχωρημένους › Shell του Sofaly)</string>
+    <string name="cl_vd_sem_shell">το ενσωματωμένο shell δεν απάντησε (κάντε σύζευξη στις Ρυθμίσεις › Σύστημα και προχωρημένα › Shell του Sofaly)</string>
     <string name="cl_vd_usuario">Το Android δεν επέτρεψε την αφαίρεση του χρήστη %1$s</string>
     <string name="cl_vd_mudou">Οι χρήστες της τηλεόρασης άλλαξαν από τότε που επιβεβαιώσατε (τώρα: %1$s). Δεν αφαιρέθηκε τίποτα· ξεκινήστε ξανά.</string>
     <string name="cl_vd_google">Το Android δεν επέτρεψε την προσωρινή παύση της Google</string>

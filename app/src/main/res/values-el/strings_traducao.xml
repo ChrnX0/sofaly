@@ -175,7 +175,7 @@
     <string name="bc_filme">Ταινία · %1$s</string>
     <string name="bc_serie">Σειρά · %1$s</string>
     <string name="bc_nao_gravou">δεν αποθηκεύτηκε · δοκιμάστε ξανά</string>
-    <string name="bc_nenhum_canal">χωρίς κανάλια: προσθέστε λογαριασμό στις Ρυθμίσεις › TV και ταινίες και χρησιμοποιήστε το \"Δοκιμή και νέα φόρτωση καναλιών\"</string>
+    <string name="bc_nenhum_canal">χωρίς κανάλια: προσθέστε λογαριασμό στις Ρυθμίσεις › Παρακολούθηση και χρησιμοποιήστε το \"Δοκιμή και νέα φόρτωση καναλιών\"</string>
     <string name="bc_limite">έφτασε το όριο αποκλεισμών</string>
     <string name="bc_parental_on">γονικός έλεγχος ΕΝΕΡΓΟΣ</string>
     <string name="bc_parental_off">γονικός έλεγχος ανενεργός (ο αποκλεισμός ισχύει μόνο αφού τον ενεργοποιήσετε)</string>

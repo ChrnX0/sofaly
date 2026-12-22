@@ -33,7 +33,7 @@
     <string name="dono_usuarios">سيُزال أيضًا المستخدمون الإضافيون على التلفزيون، مع بياناتهم: %s.</string>
     <string name="dono_ok">اجعله مالكًا</string>
     <string name="dono_andando">جارٍ جعل Sofaly مالكًا… (حتى دقيقة)</string>
-    <string name="dono_sem_shell">الصدفة الخاصة لم تستجب. أقرنها في الإعدادات › النظام › متقدم › صدفة Sofaly.</string>
+    <string name="dono_sem_shell">الصدفة الخاصة لم تستجب. أقرنها في الإعدادات › النظام والمتقدم › صدفة Sofaly.</string>
     <string name="bv_dev">تفعيل خيارات المطوّر</string>
     <string name="bv_dev_det">في حول، انزل إلى \"Android TV OS build\" واضغط OK سبع مرات. ثم عد إلى هنا.</string>
     <string name="bv_parear">إقران Sofaly بالتلفزيون</string>
@@ -54,5 +54,5 @@
     <string name="home_devolver">إعادة الشاشة الرئيسية إلى Google</string>
     <string name="home_retomar">استخدام Sofaly كشاشة رئيسية</string>
     <string name="home_devolver_det">يبقى Sofaly مثبّتًا ولا يُمحى شيء. افتح أيقونته في شاشة Google الرئيسية لإعادته.</string>
-    <string name="dono_desfazer">ما الذي يتغيّر: يصبح Sofaly الشاشة الرئيسية ويمكنه إخفاء التطبيقات. كيف تتراجع: الإعدادات > النظام > «إعادة الشاشة الرئيسية إلى Google» (يبقى Sofaly مثبّتًا وتعود شاشة Google فورًا).</string>
+    <string name="dono_desfazer">ما الذي يتغيّر: يصبح Sofaly الشاشة الرئيسية ويمكنه إخفاء التطبيقات. كيف تتراجع: الإعدادات > النظام والمتقدم > «إعادة الشاشة الرئيسية إلى Google» (يبقى Sofaly مثبّتًا وتعود شاشة Google فورًا).</string>
 </resources>

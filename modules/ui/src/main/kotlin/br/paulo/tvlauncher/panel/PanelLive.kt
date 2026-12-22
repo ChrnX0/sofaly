@@ -274,7 +274,7 @@ internal fun PainelWeb.abrirIdiomaNaTv(ip: String): Resposta = try {
     PainelArmazem.registrar(app, ip, "abrir o idioma da TV", "ok")
     json(200, JSONObject().put("ok", true))
 } catch (e: Exception) {
-    erro(500, "não consegui abrir: na TV, vá em Configurações > Sistema > Idioma")
+    erro(500, "não consegui abrir: na TV, vá em Configurações > Sistema e avançado > Idioma")
 }
 
 /** PIN redigitado para uma ação sem volta: a sessão fica "elevada" por 5 min. */
@@ -336,4 +336,4 @@ internal fun PainelWeb.entrarPorConvite(req: Requisicao, ip: String): Resposta {
 internal fun PainelWeb.confirmarNaTv(a: Confirmacoes.Acao, oQue: String, ip: String): Resposta? =
     if (ConfirmacoesTv.permitir(app, a, oQue, txt(R.string.cf_quem_painel, ip))) null
     else erro(403, if (ConfirmacoesTv.modo(app, a) == Confirmacoes.Modo.BLOQUEAR)
-        "bloqueado na TV (Configurações › Sistema › Avançado › Confirmações)" else "negado na TV, ou ninguém respondeu em 60 s") { put("negadoNaTv", true) }
+        "bloqueado na TV (Configurações › Sistema e avançado › Confirmações)" else "negado na TV, ou ninguém respondeu em 60 s") { put("negadoNaTv", true) }

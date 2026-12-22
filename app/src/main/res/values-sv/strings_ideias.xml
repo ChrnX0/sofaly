@@ -32,7 +32,7 @@
     <string name="dono_usuarios">De extra användarna på tv:n kommer också att TAS BORT, med sina data: %s.</string>
     <string name="dono_ok">Gör till ägare</string>
     <string name="dono_andando">Gör Sofaly till ägare… (upp till 1 minut)</string>
-    <string name="dono_sem_shell">Det egna skalet svarade inte. Koppla det i Inställningar › System › Avancerat › Sofalys skal.</string>
+    <string name="dono_sem_shell">Det egna skalet svarade inte. Koppla det i Inställningar › System och avancerat › Sofalys skal.</string>
     <string name="bv_dev">Slå på utvecklaralternativ</string>
     <string name="bv_dev_det">I Om, gå ner till \"Android TV OS-version\" och tryck på OK 7 gånger. Kom sedan tillbaka hit.</string>
     <string name="bv_parear">Koppla Sofaly till tv:n</string>
@@ -53,5 +53,5 @@
     <string name="home_devolver">Ge tillbaka startskärmen till Google</string>
     <string name="home_retomar">Använd Sofaly som startskärm</string>
     <string name="home_devolver_det">Sofaly förblir installerat, inget raderas. Öppna dess ikon på Googles startskärm för att få tillbaka det.</string>
-    <string name="dono_desfazer">Vad som ändras: Sofaly blir startskärmen och kan dölja appar. Så ångrar du: Inställningar > System > ”Ge tillbaka startskärmen till Google” (Sofaly förblir installerat och Googles startskärm kommer tillbaka direkt).</string>
+    <string name="dono_desfazer">Vad som ändras: Sofaly blir startskärmen och kan dölja appar. Så ångrar du: Inställningar > System och avancerat > ”Ge tillbaka startskärmen till Google” (Sofaly förblir installerat och Googles startskärm kommer tillbaka direkt).</string>
 </resources>

@@ -32,7 +32,7 @@
     <string name="dono_usuarios">Додаткових користувачів на телевізорі також буде ВИДАЛЕНО разом з їхніми даними: %s.</string>
     <string name="dono_ok">Зробити власником</string>
     <string name="dono_andando">Sofaly стає власником… (до 1 хвилини)</string>
-    <string name="dono_sem_shell">Власна оболонка не відповіла. Сполучіть її в Налаштування › Система › Додатково › Оболонка Sofaly.</string>
+    <string name="dono_sem_shell">Власна оболонка не відповіла. Сполучіть її в Налаштування › Система і додатково › Оболонка Sofaly.</string>
     <string name="bv_dev">Увімкніть параметри розробника</string>
     <string name="bv_dev_det">У розділі Про пристрій опустіться до \"Android TV OS build\" і натисніть OK 7 разів. Потім поверніться сюди.</string>
     <string name="bv_parear">Сполучіть Sofaly із телевізором</string>
@@ -53,5 +53,5 @@
     <string name="home_devolver">Повернути головний екран Google</string>
     <string name="home_retomar">Використовувати Sofaly як головний екран</string>
     <string name="home_devolver_det">Sofaly залишається встановленим, нічого не видаляється. Відкрийте його значок на головному екрані Google, щоб повернути його.</string>
-    <string name="dono_desfazer">Що змінюється: Sofaly стає головним екраном і може приховувати застосунки. Як скасувати: Налаштування > Система > «Повернути головний екран Google» (Sofaly залишається встановленим, а головний екран Google одразу повертається).</string>
+    <string name="dono_desfazer">Що змінюється: Sofaly стає головним екраном і може приховувати застосунки. Як скасувати: Налаштування > Система і додатково > «Повернути головний екран Google» (Sofaly залишається встановленим, а головний екран Google одразу повертається).</string>
 </resources>

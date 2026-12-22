@@ -175,7 +175,7 @@
     <string name="bc_filme">Film · %1$s</string>
     <string name="bc_serie">Sorozat · %1$s</string>
     <string name="bc_nao_gravou">nincs mentve · próbálja újra</string>
-    <string name="bc_nenhum_canal">nincsenek csatornák: adjon hozzá fiókot a Beállítások › TV és filmek menüben, és használja a \"Tesztelés és a csatornák újratöltése\" lehetőséget</string>
+    <string name="bc_nenhum_canal">nincsenek csatornák: adjon hozzá fiókot a Beállítások › Nézés menüben, és használja a \"Tesztelés és a csatornák újratöltése\" lehetőséget</string>
     <string name="bc_limite">elérte a letiltások korlátját</string>
     <string name="bc_parental_on">szülői felügyelet BEKAPCSOLVA</string>
     <string name="bc_parental_off">szülői felügyelet kikapcsolva (a letiltás csak a bekapcsolása után érvényes)</string>

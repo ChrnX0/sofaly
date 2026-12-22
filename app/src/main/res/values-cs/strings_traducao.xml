@@ -181,7 +181,7 @@
     <string name="bc_filme">Film · %1$s</string>
     <string name="bc_serie">Seriál · %1$s</string>
     <string name="bc_nao_gravou">nepodařilo se uložit · zkuste znovu</string>
-    <string name="bc_nenhum_canal">žádné kanály: přidejte účet v Nastavení › TV a filmy a použijte \"Otestovat a znovu načíst kanály\"</string>
+    <string name="bc_nenhum_canal">žádné kanály: přidejte účet v Nastavení › Sledování a použijte \"Otestovat a znovu načíst kanály\"</string>
     <string name="bc_limite">dosažen limit blokování</string>
     <string name="bc_parental_on">rodičovská kontrola ZAPNUTA</string>
     <string name="bc_parental_off">rodičovská kontrola vypnuta (blokování platí až po jejím zapnutí)</string>

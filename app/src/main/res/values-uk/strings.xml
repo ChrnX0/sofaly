@@ -308,7 +308,7 @@
     <string name="dns_meus">Мої сервери</string>
     <string name="dns_adicionar">+  Додати сервер</string>
     <string name="dns_adicionar_det">Адреса захищеного сервера, наприклад dns.pryklad.com</string>
-    <string name="dns_sem_permissao">Немає дозволу змінювати інтернет-сервер. Вебпанель поки не може його надати: увімкніть розширений доступ Sofaly у Налаштування › Система › Додатково.</string>
+    <string name="dns_sem_permissao">Немає дозволу змінювати інтернет-сервер. Вебпанель поки не може його надати: увімкніть розширений доступ Sofaly у Налаштування › Система і додатково.</string>
     <string name="dns_troque_antes">перемкніть сервер, перш ніж видаляти цей</string>
     <string name="dns_remover_q">Видалити %1$s?</string>
     <string name="dns_remover">Видалити</string>
@@ -512,7 +512,7 @@
     <string name="infantil_carregando">завантаження категорій…</string>
     <string name="infantil_coluna_itens">Що всередині</string>
     <string name="infantil_so_categoria">позначте всю категорію в лівій колонці</string>
-    <string name="infantil_vazio">немає категорій: додайте обліковий запис у Налаштування › ТБ і фільми й перезавантажте канали</string>
+    <string name="infantil_vazio">немає категорій: додайте обліковий запис у Налаштування › Перегляд й перезавантажте канали</string>
     <string name="infantil_limite">категорія для дорослих не може бути дитячою</string>
     <string name="infantil_resumo_ligado">%1$d з %2$d категорій позначено як дитячі · дитячий режим УВІМК.</string>
     <string name="infantil_resumo_desligado">%1$d з %2$d категорій позначено як дитячі · дитячий режим вимк.</string>
@@ -723,7 +723,7 @@
     <string name="legenda_nenhuma">Немає субтитрів мовою телевізора для цього відео</string>
     <string name="legenda_erro">Не вдалося знайти субтитри. Перевірте інтернет і повторіть спробу.</string>
     <string name="legenda_invalida">Завантажений файл не є субтитрами</string>
-    <string name="legenda_sem_conta">Додайте свій ключ OpenSubtitles у Налаштування › ТБ і фільми › Фільми й серіали</string>
+    <string name="legenda_sem_conta">Додайте свій ключ OpenSubtitles у Налаштування › Перегляд › Фільми й серіали</string>
     <string name="legenda_escolher">Субтитри для \"%1$s\"</string>
     <string name="legenda_surdos">для людей з порушенням слуху</string>
     <string name="legenda_bate">зроблено для цього файлу</string>
@@ -826,7 +826,7 @@
     <string name="st_titulo">USB-накопичувач і сховище</string>
     <string name="st_explica">Виберіть, як телевізор використовує USB-накопичувач. Мало місця? Він може стати сховищем телевізора для важких застосунків.</string>
     <string name="st_linha_det">Використовувати USB-накопичувач як сховище телевізора</string>
-    <string name="st_sem_shell">Потрібен розширений доступ ТВ (Налаштування › Система › Додатково).</string>
+    <string name="st_sem_shell">Потрібен розширений доступ ТВ (Налаштування › Система і додатково).</string>
     <string name="st_sem_pen">USB-накопичувач не підключено.</string>
     <string name="st_tv_livre">Сховище телевізора: вільно %1$s з %2$s</string>
     <string name="st_pen">USB-накопичувач · %1$s · %2$s</string>
@@ -893,7 +893,7 @@
     <string name="aviso_simples_titulo">Простий екран вимкнено</string>
     <string name="aviso_simples_texto">Телевізор повернувся до повного головного екрана.</string>
     <string name="aviso_sync_titulo">Обліковий запис не підключено</string>
-    <string name="aviso_sync_texto">На цьому телевізорі немає облікового запису %1$s. Підключіть його в Налаштування › ТБ і фільми.</string>
+    <string name="aviso_sync_texto">На цьому телевізорі немає облікового запису %1$s. Підключіть його в Налаштування › Перегляд.</string>
     <string name="dns_nota_familia">сімейний, блокує сайти для дорослих</string>
     <string name="dns_nota_malware">блокує шкідливе ПЗ</string>
     <!-- Diagnóstico "Em uma frase" (InternetEmUmaFrase.PT_TEXTOS: mesmas chaves) -->

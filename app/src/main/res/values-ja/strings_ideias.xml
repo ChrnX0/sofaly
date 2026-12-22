@@ -33,7 +33,7 @@
     <string name="dono_usuarios">TV の追加ユーザーもデータごと削除されます: %s。</string>
     <string name="dono_ok">オーナーにする</string>
     <string name="dono_andando">Sofalyをオーナーにしています…（最大 1 分）</string>
-    <string name="dono_sem_shell">専用シェルが応答しませんでした。設定 › システム › 詳細 › Sofalyのシェル でペアリングしてください。</string>
+    <string name="dono_sem_shell">専用シェルが応答しませんでした。設定 › システムと詳細設定 › Sofalyのシェル でペアリングしてください。</string>
     <string name="bv_dev">開発者向けオプションをオン</string>
     <string name="bv_dev_det">「デバイス情報」で「Android TV OS ビルド」まで下がり、OK を 7 回押します。その後ここに戻ってください。</string>
     <string name="bv_parear">Sofalyを TV とペアリング</string>
@@ -54,5 +54,5 @@
     <string name="home_devolver">ホーム画面を Google に戻す</string>
     <string name="home_retomar">Sofaly をホーム画面にする</string>
     <string name="home_devolver_det">Sofaly はインストールされたままで、何も消えません。戻すには、Google のホーム画面でそのアイコンを開きます。</string>
-    <string name="dono_desfazer">変わること: Sofaly がホーム画面になり、アプリを非表示にできます。元に戻す方法: 設定 > システム > 「ホーム画面を Google に戻す」（Sofaly はインストールされたまま、Google のホーム画面がすぐ戻ります）。</string>
+    <string name="dono_desfazer">変わること: Sofaly がホーム画面になり、アプリを非表示にできます。元に戻す方法: 設定 > システムと詳細設定 > 「ホーム画面を Google に戻す」（Sofaly はインストールされたまま、Google のホーム画面がすぐ戻ります）。</string>
 </resources>

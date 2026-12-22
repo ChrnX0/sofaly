@@ -32,7 +32,7 @@
     <string name="wp_icone_original">Αρχικό εικονίδιο</string>
     <string name="wp_icone_sugerido">Προτεινόμενα</string>
     <string name="wp_icone_voltar">Ακολουθεί το πακέτο εικονιδίων</string>
-    <string name="wp_icone_sem_pacote">Κανένα πακέτο εικονιδίων εγκατεστημένο. Βρείτε ένα στις Ρυθμίσεις › Αρχική οθόνη › Plugins.</string>
+    <string name="wp_icone_sem_pacote">Κανένα πακέτο εικονιδίων εγκατεστημένο. Βρείτε ένα στις Ρυθμίσεις › Αρχική οθόνη και εμφάνιση › Plugins.</string>
     <string name="wp_d_aerial">Αργά εναέρια βίντεο πόλεων και φύσης</string>
     <string name="wp_d_overflight">Εναέρια βίντεο του Apple TV, ή οποιαδήποτε λίστα βίντεο επιλέξετε</string>
     <string name="wp_d_daily">Μια νέα φωτογραφία της ημέρας, κάθε μέρα</string>

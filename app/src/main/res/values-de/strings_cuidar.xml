@@ -64,7 +64,7 @@
     <string name="cuidar_item_ajuda">Wenn du um Hilfe bittest (%1$s 3 Sekunden halten), mit einem Foto des Bildschirms</string>
     <string name="cuidar_item_lembrete">Wenn eine Erinnerung nicht innerhalb von %1$d Minuten bestätigt wird</string>
     <string name="cuidar_item_nao_ligou">Wenn der Fernseher bis zur üblichen Zeit nicht eingeschaltet wird</string>
-    <string name="cuidar_pode_desligar">Du kannst das jederzeit ausschalten: Einstellungen › Familie › Aus der Ferne kümmern.</string>
+    <string name="cuidar_pode_desligar">Du kannst das jederzeit ausschalten: Einstellungen › Zuhause und Handy › Aus der Ferne kümmern.</string>
     <string name="cuidar_nao_aceito">Nicht einverstanden</string>
     <string name="cuidar_aceito">Einverstanden</string>
     <string name="cuidar_so_controle">Mit der Fernbedienung des Fernsehers zustimmen.</string>
@@ -78,7 +78,7 @@
     <string name="cuidar_avisado">%1$s wurde benachrichtigt</string>
     <string name="cuidar_pode_esperar">Du kannst warten.</string>
     <string name="cuidar_nao_avisado">%1$s konnte nicht benachrichtigt werden</string>
-    <string name="cuidar_sem_aparelho">Kein Handy ist zum Empfang eingerichtet. Prüfe Einstellungen › Familie › Aus der Ferne kümmern.</string>
+    <string name="cuidar_sem_aparelho">Kein Handy ist zum Empfang eingerichtet. Prüfe Einstellungen › Zuhause und Handy › Aus der Ferne kümmern.</string>
     <string name="cuidar_sem_internet">Prüfe das Internet und versuche es erneut.</string>
     <string name="cuidar_lembrete_sobre">Erinnerung · %1$s</string>
     <string name="cuidar_lembrete_explica">Drücke OK, wenn es erledigt ist.</string>

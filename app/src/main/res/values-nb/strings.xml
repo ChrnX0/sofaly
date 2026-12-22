@@ -308,7 +308,7 @@
     <string name="dns_meus">Mine servere</string>
     <string name="dns_adicionar">+  Legg til server</string>
     <string name="dns_adicionar_det">Adressen til en beskyttet server, for eksempel dns.eksempel.com</string>
-    <string name="dns_sem_permissao">Ingen tillatelse til å bytte internettserver. Nettpanelet kan ikke gi den ennå: slå på Sofalys avanserte tilgang under Innstillinger › System › Avansert.</string>
+    <string name="dns_sem_permissao">Ingen tillatelse til å bytte internettserver. Nettpanelet kan ikke gi den ennå: slå på Sofalys avanserte tilgang under Innstillinger › System og avansert.</string>
     <string name="dns_troque_antes">bytt server før du fjerner denne</string>
     <string name="dns_remover_q">Fjerne %1$s?</string>
     <string name="dns_remover">Fjern</string>
@@ -510,7 +510,7 @@
     <string name="infantil_carregando">laster inn kategorier…</string>
     <string name="infantil_coluna_itens">Hva den inneholder</string>
     <string name="infantil_so_categoria">merk hele kategorien i venstre kolonne</string>
-    <string name="infantil_vazio">ingen kategorier: legg til en konto i Innstillinger › TV og filmer og last inn kanalene på nytt</string>
+    <string name="infantil_vazio">ingen kategorier: legg til en konto i Innstillinger › Se og last inn kanalene på nytt</string>
     <string name="infantil_limite">en voksenkategori kan ikke være en barnekategori</string>
     <string name="infantil_resumo_ligado">%1$d av %2$d kategorier merket som barn · barnemodus PÅ</string>
     <string name="infantil_resumo_desligado">%1$d av %2$d kategorier merket som barn · barnemodus av</string>
@@ -717,7 +717,7 @@
     <string name="legenda_nenhuma">Ingen undertekster på TV-ens språk for denne videoen</string>
     <string name="legenda_erro">Kunne ikke søke etter undertekster. Sjekk internett og prøv igjen.</string>
     <string name="legenda_invalida">Den nedlastede filen er ikke en undertekst</string>
-    <string name="legenda_sem_conta">Legg til OpenSubtitles-nøkkelen din i Innstillinger › TV og filmer › Filmer og serier</string>
+    <string name="legenda_sem_conta">Legg til OpenSubtitles-nøkkelen din i Innstillinger › Se › Filmer og serier</string>
     <string name="legenda_escolher">Undertekster for \"%1$s\"</string>
     <string name="legenda_surdos">for hørselshemmede</string>
     <string name="legenda_bate">laget for denne filen</string>
@@ -820,7 +820,7 @@
     <string name="st_titulo">USB-stasjon og lagring</string>
     <string name="st_explica">Velg hvordan TV-en bruker en USB-stasjon. Lite plass? Den kan bli TV-lagring for tunge apper.</string>
     <string name="st_linha_det">Bruk en USB-stasjon som TV-lagring</string>
-    <string name="st_sem_shell">Trenger TV-ens avanserte tilgang (Innstillinger › System › Avansert).</string>
+    <string name="st_sem_shell">Trenger TV-ens avanserte tilgang (Innstillinger › System og avansert).</string>
     <string name="st_sem_pen">Ingen USB-stasjon tilkoblet.</string>
     <string name="st_tv_livre">TV-lagring: %1$s ledig av %2$s</string>
     <string name="st_pen">USB-stasjon · %1$s · %2$s</string>
@@ -887,7 +887,7 @@
     <string name="aviso_simples_titulo">Enkel skjerm er av</string>
     <string name="aviso_simples_texto">TV-en er tilbake til den fullstendige startskjermen.</string>
     <string name="aviso_sync_titulo">Ingen konto tilkoblet</string>
-    <string name="aviso_sync_texto">Det finnes ingen %1$s-konto på denne TV-en. Koble den til i Innstillinger › TV og filmer.</string>
+    <string name="aviso_sync_texto">Det finnes ingen %1$s-konto på denne TV-en. Koble den til i Innstillinger › Se.</string>
     <string name="dns_nota_familia">familie, blokkerer voksennettsteder</string>
     <string name="dns_nota_malware">blokkerer skadelig programvare</string>
     <!-- Diagnóstico "Em uma frase" (InternetEmUmaFrase.PT_TEXTOS: mesmas chaves) -->

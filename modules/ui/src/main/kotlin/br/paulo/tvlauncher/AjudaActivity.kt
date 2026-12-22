@@ -33,7 +33,14 @@ class AjudaActivity : Activity() {
         fun texto(ctx: Context, id: String, parte: Manual.Parte): String {
             val nome = Manual.recurso(id, parte, BuildConfig.PLAY)
             // O corpo mora em assets/help/ (fora do resources.arsc, HelpText.kt); título e resumo seguem nos recursos.
-            if (parte == Manual.Parte.TEXTO) return HelpText.escolher(nome, corpos(ctx, ctx.getString(R.string.aj_lingua)), corpos(ctx, "values") ?: emptyMap())
+            if (parte == Manual.Parte.TEXTO) {
+                val corpo = HelpText.escolher(nome, corpos(ctx, ctx.getString(R.string.aj_lingua)), corpos(ctx, "values") ?: emptyMap())
+                // {@cfgg_g5} e afins: o nome do menu vem do mesmo recurso que o menu usa.
+                return HelpText.referencias(corpo) { r ->
+                    val id = ctx.resources.getIdentifier(r, "string", ctx.packageName)
+                    if (id != 0) ctx.getString(id) else ""
+                }
+            }
             val res = ctx.resources.getIdentifier(nome, "string", ctx.packageName)
             return if (res != 0) ctx.getString(res) else ""
         }

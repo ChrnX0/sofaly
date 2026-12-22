@@ -32,7 +32,7 @@
     <string name="dono_usuarios">The extra users on the TV will also be REMOVED, with their data: %s.</string>
     <string name="dono_ok">Make owner</string>
     <string name="dono_andando">Making Sofaly the owner… (up to 1 minute)</string>
-    <string name="dono_sem_shell">The own shell did not answer. Pair it in Settings › System › Advanced › Sofaly shell.</string>
+    <string name="dono_sem_shell">The own shell did not answer. Pair it in Settings › System and advanced › Sofaly shell.</string>
     <string name="bv_dev">Turn on developer options</string>
     <string name="bv_dev_det">In About, go down to \"Android TV OS build\" and press OK 7 times. Then come back here.</string>
     <string name="bv_parear">Pair Sofaly with the TV</string>
@@ -53,5 +53,5 @@
     <string name="home_devolver">Give the home screen back to Google</string>
     <string name="home_retomar">Use Sofaly as the home screen</string>
     <string name="home_devolver_det">Sofaly stays installed, nothing is erased. Open its icon in the Google home screen to bring it back.</string>
-    <string name="dono_desfazer">What changes: Sofaly becomes the home screen and can hide apps. How to undo: Settings > System > "Give the home screen back to Google" (Sofaly stays installed and the Google home comes back right away).</string>
+    <string name="dono_desfazer">What changes: Sofaly becomes the home screen and can hide apps. How to undo: Settings > System and advanced > "Give the home screen back to Google" (Sofaly stays installed and the Google home comes back right away).</string>
 </resources>

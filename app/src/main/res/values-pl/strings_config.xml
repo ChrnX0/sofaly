@@ -143,7 +143,7 @@
     <string name="cl_pin_atual">Bieżący PIN</string>
     <string name="cl_entrar_celular">Logowanie z telefonu</string>
     <string name="cl_entrar_celular_det">Pokazuje kod QR: telefon go skanuje i otwiera panel bez PIN-u</string>
-    <string name="cl_ligue_painel">najpierw włącz Panel w przeglądarce (Ustawienia › Dostęp zdalny)</string>
+    <string name="cl_ligue_painel">najpierw włącz Panel w przeglądarce (Ustawienia › Dom i telefon)</string>
     <string name="cl_pin_painel">PIN panelu</string>
     <string name="cl_ultimos">Ostatnie dostępy</string>
     <string name="cl_nenhum_ainda">jeszcze brak</string>
@@ -239,7 +239,7 @@
     <string name="cl_ci_venceu_ha">wygasło dni temu: %1$d</string>
     <string name="cl_ci_formato_data">d MMM yyyy</string>
     <string name="cl_vd_ja_dono">Sofaly jest już właścicielem urządzenia</string>
-    <string name="cl_vd_sem_shell">wbudowana powłoka nie odpowiedziała (sparuj ją w Ustawienia › System › Zaawansowane › Powłoka Sofaly)</string>
+    <string name="cl_vd_sem_shell">wbudowana powłoka nie odpowiedziała (sparuj ją w Ustawienia › System i zaawansowane › Powłoka Sofaly)</string>
     <string name="cl_vd_usuario">Android nie pozwolił usunąć użytkownika %1$s</string>
     <string name="cl_vd_mudou">Użytkownicy telewizora zmienili się po potwierdzeniu (teraz: %1$s). Nic nie usunięto; zacznij od nowa.</string>
     <string name="cl_vd_google">Android nie pozwolił na chwilę wstrzymać Google</string>

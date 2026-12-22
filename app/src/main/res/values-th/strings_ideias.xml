@@ -32,7 +32,7 @@
     <string name="dono_usuarios">ผู้ใช้เพิ่มเติมในทีวีจะถูกลบด้วย พร้อมข้อมูลของพวกเขา: %s</string>
     <string name="dono_ok">ทำให้เป็นผู้ดูแล</string>
     <string name="dono_andando">กำลังทำให้ Sofaly เป็นผู้ดูแล… (สูงสุด 1 นาที)</string>
-    <string name="dono_sem_shell">เชลล์ของตัวเองไม่ตอบสนอง จับคู่ได้ใน การตั้งค่า › ระบบ › ขั้นสูง › เชลล์ของ Sofaly</string>
+    <string name="dono_sem_shell">เชลล์ของตัวเองไม่ตอบสนอง จับคู่ได้ใน การตั้งค่า › ระบบและขั้นสูง › เชลล์ของ Sofaly</string>
     <string name="bv_dev">เปิดตัวเลือกสำหรับนักพัฒนาซอฟต์แวร์</string>
     <string name="bv_dev_det">ใน เกี่ยวกับ เลื่อนลงไปที่ \"Android TV OS build\" แล้วกด OK 7 ครั้ง จากนั้นกลับมาที่นี่</string>
     <string name="bv_parear">จับคู่ Sofaly กับทีวี</string>
@@ -53,5 +53,5 @@
     <string name="home_devolver">คืนหน้าจอหลักให้ Google</string>
     <string name="home_retomar">ใช้ Sofaly เป็นหน้าจอหลัก</string>
     <string name="home_devolver_det">Sofaly ยังติดตั้งอยู่และไม่มีอะไรถูกลบ เปิดไอคอนของ Sofaly บนหน้าจอหลักของ Google เพื่อนำกลับมา</string>
-    <string name="dono_desfazer">สิ่งที่เปลี่ยน: Sofaly เป็นหน้าจอหลักและซ่อนแอปได้ วิธียกเลิก: การตั้งค่า > ระบบ > “คืนหน้าจอหลักให้ Google” (Sofaly ยังติดตั้งอยู่ และหน้าจอหลักของ Google กลับมาทันที)</string>
+    <string name="dono_desfazer">สิ่งที่เปลี่ยน: Sofaly เป็นหน้าจอหลักและซ่อนแอปได้ วิธียกเลิก: การตั้งค่า > ระบบและขั้นสูง > “คืนหน้าจอหลักให้ Google” (Sofaly ยังติดตั้งอยู่ และหน้าจอหลักของ Google กลับมาทันที)</string>
 </resources>

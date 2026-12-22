@@ -32,7 +32,7 @@
     <string name="dono_usuarios">TV:n ylimääräiset käyttäjät myös POISTETAAN tietoineen: %s.</string>
     <string name="dono_ok">Tee omistajaksi</string>
     <string name="dono_andando">Tehdään Sofaly-sovelluksesta omistaja… (enintään 1 minuutti)</string>
-    <string name="dono_sem_shell">Oma komentotulkki ei vastannut. Parita se kohdassa Asetukset › Järjestelmä › Lisäasetukset › Sofaly-komentotulkki.</string>
+    <string name="dono_sem_shell">Oma komentotulkki ei vastannut. Parita se kohdassa Asetukset › Järjestelmä ja lisäasetukset › Sofaly-komentotulkki.</string>
     <string name="bv_dev">Kytke kehittäjäasetukset päälle</string>
     <string name="bv_dev_det">Siirry kohdassa Tietoja alas kohtaan \"Android TV OS -koontiversio\" ja paina OK 7 kertaa. Palaa sitten tänne.</string>
     <string name="bv_parear">Parita Sofaly TV:n kanssa</string>
@@ -53,5 +53,5 @@
     <string name="home_devolver">Palauta aloitusnäyttö Googlelle</string>
     <string name="home_retomar">Käytä Sofalya aloitusnäyttönä</string>
     <string name="home_devolver_det">Sofaly pysyy asennettuna, mitään ei poisteta. Avaa sen kuvake Googlen aloitusnäytöllä, niin saat sen takaisin.</string>
-    <string name="dono_desfazer">Mikä muuttuu: Sofalysta tulee aloitusnäyttö ja se voi piilottaa sovelluksia. Näin perut: Asetukset > Järjestelmä > ”Palauta aloitusnäyttö Googlelle” (Sofaly pysyy asennettuna ja Googlen aloitusnäyttö palaa heti).</string>
+    <string name="dono_desfazer">Mikä muuttuu: Sofalysta tulee aloitusnäyttö ja se voi piilottaa sovelluksia. Näin perut: Asetukset > Järjestelmä ja lisäasetukset > ”Palauta aloitusnäyttö Googlelle” (Sofaly pysyy asennettuna ja Googlen aloitusnäyttö palaa heti).</string>
 </resources>

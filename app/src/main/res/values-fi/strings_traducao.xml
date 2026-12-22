@@ -175,7 +175,7 @@
     <string name="bc_filme">Elokuva · %1$s</string>
     <string name="bc_serie">Sarja · %1$s</string>
     <string name="bc_nao_gravou">tallentaminen epäonnistui · yritä uudelleen</string>
-    <string name="bc_nenhum_canal">ei kanavia: lisää tili kohdassa Asetukset › TV ja elokuvat ja käytä \"Testaa ja lataa kanavat uudelleen\"</string>
+    <string name="bc_nenhum_canal">ei kanavia: lisää tili kohdassa Asetukset › Katselu ja käytä \"Testaa ja lataa kanavat uudelleen\"</string>
     <string name="bc_limite">estojen raja saavutettu</string>
     <string name="bc_parental_on">lapsilukko PÄÄLLÄ</string>
     <string name="bc_parental_off">lapsilukko pois (esto koskee vasta, kun kytket sen päälle)</string>

@@ -46,7 +46,7 @@
     <string name="oc_oculto">非表示</string>
     <string name="oc_aparece">ホーム画面に表示</string>
     <string name="oc_aviso_titulo">アプリを非表示にしました</string>
-    <string name="oc_aviso">再表示するには: 設定 › ホーム画面 › 非表示のアプリ</string>
+    <string name="oc_aviso">再表示するには: 設定 › ホーム画面と見た目 › 非表示のアプリ</string>
     <string name="extras_LER_FOCO">Sofaly のすべての画面で、フォーカスのある項目を読み上げる</string>
     <string name="sug_desligar_titulo">TV を自動で消しますか？</string>
     <string name="sug_desligar">今週は %1$d 晩、深夜 0 時を過ぎても TV がついていました。リモコン操作が 2 時間なければ消しますか？（60 秒前に警告します。）</string>
@@ -56,7 +56,7 @@
     <string name="sug_agora_nao">今はしない</string>
     <string name="sug_nunca">今後提案しない</string>
     <string name="sug_feito_titulo">完了</string>
-    <string name="sug_feito">後で変更するには: 設定 › 画面と電源</string>
+    <string name="sug_feito">後で変更するには: 設定 › 昼・夜・お知らせ</string>
     <string name="tt_titulo">文字サイズ</string>
     <string name="tt_det">Sofaly のすべての画面に適用。映画、シリーズ、ライブ TV はもともと大きく、さらに大きくなります</string>
     <string name="tt_normal">標準</string>

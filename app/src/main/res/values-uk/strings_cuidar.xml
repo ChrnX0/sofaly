@@ -64,7 +64,7 @@
     <string name="cuidar_item_ajuda">Коли ви просите допомоги (утримуєте %1$s 3 секунди), зі знімком екрана</string>
     <string name="cuidar_item_lembrete">Коли нагадування не підтверджено протягом %1$d хв</string>
     <string name="cuidar_item_nao_ligou">Коли телевізор не ввімкнено до звичного часу</string>
-    <string name="cuidar_pode_desligar">Вимкнути можна будь-коли: Налаштування › Сім\'я › Турбота на відстані.</string>
+    <string name="cuidar_pode_desligar">Вимкнути можна будь-коли: Налаштування › Дім і телефон › Турбота на відстані.</string>
     <string name="cuidar_nao_aceito">Не погоджуюся</string>
     <string name="cuidar_aceito">Погоджуюся</string>
     <string name="cuidar_so_controle">Погодьтеся за допомогою пульта телевізора.</string>
@@ -78,7 +78,7 @@
     <string name="cuidar_avisado">%1$s отримав сповіщення</string>
     <string name="cuidar_pode_esperar">Можете зачекати.</string>
     <string name="cuidar_nao_avisado">Не вдалося сповістити %1$s</string>
-    <string name="cuidar_sem_aparelho">Жоден телефон не налаштовано на отримання. Перевірте Налаштування › Сім\'я › Турбота на відстані.</string>
+    <string name="cuidar_sem_aparelho">Жоден телефон не налаштовано на отримання. Перевірте Налаштування › Дім і телефон › Турбота на відстані.</string>
     <string name="cuidar_sem_internet">Перевірте інтернет і спробуйте ще раз.</string>
     <string name="cuidar_lembrete_sobre">Нагадування · %1$s</string>
     <string name="cuidar_lembrete_explica">Натисніть OK, коли буде зроблено.</string>

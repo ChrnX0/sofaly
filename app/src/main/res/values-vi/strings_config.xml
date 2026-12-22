@@ -143,7 +143,7 @@
     <string name="cl_pin_atual">PIN hiện tại</string>
     <string name="cl_entrar_celular">Đăng nhập từ điện thoại</string>
     <string name="cl_entrar_celular_det">Hiện mã QR: điện thoại quét và mở bảng điều khiển không cần PIN</string>
-    <string name="cl_ligue_painel">hãy bật Bảng điều khiển trình duyệt trước (Cài đặt › Truy cập từ xa)</string>
+    <string name="cl_ligue_painel">hãy bật Bảng điều khiển trình duyệt trước (Cài đặt › Nhà và điện thoại)</string>
     <string name="cl_pin_painel">PIN bảng điều khiển</string>
     <string name="cl_ultimos">Truy cập gần đây</string>
     <string name="cl_nenhum_ainda">chưa có</string>
@@ -239,7 +239,7 @@
     <string name="cl_ci_venceu_ha">đã hết hạn %1$d ngày trước</string>
     <string name="cl_ci_formato_data">d MMM, yyyy</string>
     <string name="cl_vd_ja_dono">Sofaly đã là device owner</string>
-    <string name="cl_vd_sem_shell">shell tích hợp không phản hồi (ghép nối trong Cài đặt › Hệ thống › Nâng cao › Shell của Sofaly)</string>
+    <string name="cl_vd_sem_shell">shell tích hợp không phản hồi (ghép nối trong Cài đặt › Hệ thống và nâng cao › Shell của Sofaly)</string>
     <string name="cl_vd_usuario">Android không cho xóa người dùng %1$s</string>
     <string name="cl_vd_mudou">Người dùng trên TV đã thay đổi từ lúc bạn xác nhận (hiện tại: %1$s). Không có gì bị xóa; hãy bắt đầu lại.</string>
     <string name="cl_vd_google">Android không cho tạm dừng Google một lát</string>

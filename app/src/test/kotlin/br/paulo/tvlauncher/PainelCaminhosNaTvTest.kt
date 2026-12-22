@@ -36,9 +36,9 @@ class PainelCaminhosNaTvTest {
         val shell = (t["cfg_sec_shizuku"] ?: error("sem cfg_sec_shizuku")).replace(Regex("""\s*[（(][^（()）]*[)）]\s*$"""), "")
         return mapOf(
             "remoto" to c("cfg_titulo", "cfgg_g5"),   // nas Configurações em grupos (o padrão) é o grupo "Casa e celular"
-            "foto" to c("cfg_titulo", "cl_aba_conta", "fp_linha"),
-            "confirmacoes" to c("cfg_titulo", "cl_aba_sistema", "cfg2_aba_avancado", "cl_sec_confirmacoes"),
-            "shell" to c("cfg_titulo", "cl_aba_sistema", "cfg2_aba_avancado") + " › " + shell,
+            "foto" to c("cfg_titulo", "cfgg_g1", "fp_linha"),   // a linha da foto mora no grupo "Tela inicial e visual"
+            "confirmacoes" to c("cfg_titulo", "cfgg_g6", "cl_sec_confirmacoes"),
+            "shell" to c("cfg_titulo", "cfgg_g6") + " › " + shell,
         )
     }
 

@@ -46,7 +46,7 @@
     <string name="oc_oculto">скрыто</string>
     <string name="oc_aparece">на главном экране</string>
     <string name="oc_aviso_titulo">Приложение скрыто</string>
-    <string name="oc_aviso">Чтобы показать снова: Настройки › Главный экран › Скрытые приложения</string>
+    <string name="oc_aviso">Чтобы показать снова: Настройки › Главный экран и вид › Скрытые приложения</string>
     <string name="extras_LER_FOCO">Озвучивать элемент в фокусе на всех экранах Sofaly</string>
     <string name="sug_desligar_titulo">Выключать ТВ автоматически?</string>
     <string name="sug_desligar">На этой неделе ТВ был включён после полуночи %1$d ночей. Выключать его через 2 часа, если никто не трогает пульт? (Предупреждает за 60 секунд.)</string>
@@ -56,7 +56,7 @@
     <string name="sug_agora_nao">Не сейчас</string>
     <string name="sug_nunca">Больше не предлагать</string>
     <string name="sug_feito_titulo">Готово</string>
-    <string name="sug_feito">Изменить позже: Настройки › Экран и питание</string>
+    <string name="sug_feito">Изменить позже: Настройки › День, ночь и уведомления</string>
     <string name="tt_titulo">Размер текста</string>
     <string name="tt_det">На всех экранах Sofaly. Фильмы, сериалы и ТВ уже были крупнее и растут вместе</string>
     <string name="tt_normal">Обычный</string>

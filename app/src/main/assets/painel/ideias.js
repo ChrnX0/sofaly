@@ -91,7 +91,7 @@ function deB64url(s) {
 $('btnAvisosInscrever').addEventListener('click', async () => {
   const st = $('statusAvisos');
   if (!window.isSecureContext || !('serviceWorker' in navigator) || !('PushManager' in window)) {
-    mostrar(st, 'Este navegador não recebe avisos por aqui. Abra o painel com cadeado (https, porta 8444) no Chrome do celular: veja Configurações › Acesso remoto › "Instalar como app (https)".');
+    mostrar(st, 'Este navegador não recebe avisos por aqui. Abra o painel com cadeado (https, porta 8444) no Chrome do celular: veja Configurações › Casa e celular › "Instalar como app (https)".');
     return;
   }
   if (!chaveVapid) { mostrar(st, 'A TV não criou a chave dos avisos. Tente de novo.'); return; }
@@ -516,7 +516,7 @@ async function carregarReceitas() {
 function textoAvisoReceita(a) {
   return {
     PRENDE: 'A Tela fácil só fecha com o PIN. Confira se alguém da casa sabe o PIN.',
-    SEM_PIN: 'Ainda não há PIN: qualquer um pode desligar isto. Crie o PIN em Configurações › Acesso remoto.',
+    SEM_PIN: 'Ainda não há PIN: qualquer um pode desligar isto. Crie o PIN em Configurações › Casa e celular.',
     PLANO: 'Parte desta receita precisa de um plano pago e fica desligada.',
   }[a] || '';
 }

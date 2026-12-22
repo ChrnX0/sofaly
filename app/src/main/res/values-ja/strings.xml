@@ -255,7 +255,7 @@
     <string name="dns_meus">自分のサーバー</string>
     <string name="dns_adicionar">+  サーバーを追加</string>
     <string name="dns_adicionar_det">保護されたサーバーのアドレス（例: dns.example.com）</string>
-    <string name="dns_sem_permissao">インターネットサーバーを変更する権限がありません。Web パネルはまだこの権限を付与できません。設定 › システム › 詳細設定 で Sofaly の高度なアクセスをオンにしてください。</string>
+    <string name="dns_sem_permissao">インターネットサーバーを変更する権限がありません。Web パネルはまだこの権限を付与できません。設定 › システムと詳細設定 › 詳細設定 で Sofaly の高度なアクセスをオンにしてください。</string>
     <string name="dns_troque_antes">削除する前に別のサーバーに切り替えてください</string>
     <string name="dns_remover_q">%1$s を削除しますか？</string>
     <string name="dns_remover">削除</string>
@@ -446,7 +446,7 @@
     <string name="infantil_carregando">カテゴリを読み込み中…</string>
     <string name="infantil_coluna_itens">内容</string>
     <string name="infantil_so_categoria">左の列でカテゴリ全体を選んでください</string>
-    <string name="infantil_vazio">カテゴリがありません: 設定 › TV と映画 でアカウントを追加し、チャンネルを再読み込みしてください</string>
+    <string name="infantil_vazio">カテゴリがありません: 設定 › 視聴 でアカウントを追加し、チャンネルを再読み込みしてください</string>
     <string name="infantil_limite">成人向けカテゴリは子ども向けにできません</string>
     <string name="infantil_resumo_ligado">%2$d 個中 %1$d 個のカテゴリが子ども向け · キッズモード オン</string>
     <string name="infantil_resumo_desligado">%2$d 個中 %1$d 個のカテゴリが子ども向け · キッズモード オフ</string>
@@ -640,7 +640,7 @@
     <string name="legenda_nenhuma">この動画には TV の言語の字幕がありません</string>
     <string name="legenda_erro">字幕を検索できませんでした。インターネットを確認して、もう一度お試しください。</string>
     <string name="legenda_invalida">ダウンロードしたファイルは字幕ではありません</string>
-    <string name="legenda_sem_conta">設定 › TV と映画 › 映画とシリーズ で OpenSubtitles のキーを追加してください</string>
+    <string name="legenda_sem_conta">設定 › 視聴 › 映画とシリーズ で OpenSubtitles のキーを追加してください</string>
     <string name="legenda_escolher">「%1$s」の字幕</string>
     <string name="legenda_surdos">聴覚障がい者向け</string>
     <string name="legenda_bate">このファイル用</string>
@@ -778,7 +778,7 @@
     <string name="st_titulo">USB メモリとストレージ</string>
     <string name="st_explica">TV で USB メモリをどう使うか選びます。容量不足なら、重いアプリ用の TV ストレージにできます。</string>
     <string name="st_linha_det">USB メモリを TV のストレージにする</string>
-    <string name="st_sem_shell">テレビの高度なアクセスが必要です（設定 › システム › 詳細設定）。</string>
+    <string name="st_sem_shell">テレビの高度なアクセスが必要です（設定 › システムと詳細設定 › 詳細設定）。</string>
     <string name="st_sem_pen">USB メモリがありません。</string>
     <string name="st_tv_livre">TV のストレージ: %2$s 中 %1$s 空き</string>
     <string name="st_pen">USB メモリ · %1$s · %2$s</string>
@@ -845,7 +845,7 @@
     <string name="aviso_simples_titulo">かんたん画面はオフです</string>
     <string name="aviso_simples_texto">テレビは通常のホーム画面に戻りました。</string>
     <string name="aviso_sync_titulo">アカウントが未接続</string>
-    <string name="aviso_sync_texto">このテレビに%1$sのアカウントはありません。設定 › テレビと映画で接続してください。</string>
+    <string name="aviso_sync_texto">このテレビに%1$sのアカウントはありません。設定 › 視聴で接続してください。</string>
     <!-- Rótulos de "O que mudou" / "Conferir na TV" e da troca de pacote (revisão de lógica, 24/11/2026) -->
     <string name="ver_novidades">新機能</string>
     <string name="ver_novidades_det">バージョン %2$s の変更 %1$d 件</string>
