@@ -181,7 +181,7 @@ kbd { font: 700 13px/1 "Nunito", system-ui, sans-serif; padding: 4px 8px; border
 /* Ação principal = pílula branca, como o foco na TV */
 /* Botão principal = a cor do foco (branco no escuro, Noite no claro), igual ao botão focado na TV e ao do app do celular. */
 .botao-primario { background: var(--selecao); color: var(--selecao-texto); }
-.botao-primario:hover { background: var(--foco-hover); }
+.botao-primario:hover { background: var(--foco-hover); color: var(--foco-texto); }
 .botao-secundario { background: var(--superficie2); color: var(--texto); border-color: var(--borda); }
 .botao-secundario:hover { background: var(--superficie-hover); border-color: var(--borda-forte); }
 .botao-perigo { background: transparent; color: var(--perigo); border-color: var(--perigo-borda); }
@@ -2178,3 +2178,16 @@ label.marcar { min-height: 44px; display: inline-flex; align-items: center; gap:
    Porquê: o endereço da página de um plugin não tem espaço e empurrava a Tela inicial 124 px para o lado no celular.
    Para quê: a página cabe na tela e a barra de baixo fica inteira. Como: o endereço quebra em qualquer ponto. */
 .link-plugin { overflow-wrap: anywhere; }
+
+/* Painel UX v16 (22/12/2026): a idade do modo infantil aparece inteira no celular.
+   Porquê: a opção cortava em "só as categoria". Para quê: dá para ler o que está escolhido. Como: a lista desce para a linha de baixo. */
+@media (max-width: 600px) {
+  .linha-valor:has(#cfgIdadeInfantil) { flex-wrap: wrap; }
+  .linha-valor select#cfgIdadeInfantil { max-width: 100%; }
+}
+
+/* Painel UX v17 (22/12/2026): risco solto nas chaves de Rotinas e Despertador, e dica cortada em "Acordar o computador".
+   Porquê: a chave herdava a divisória das linhas de opção, e os campos de MAC e IP cortavam a própria dica.
+   Para quê: a linha fica limpa e dá para ler o que digitar. */
+.pagina-ajustes .cartao .rotina-linha label.rotina-liga:has(> input[type="checkbox"]) { display: inline-flex; border: none; margin: 0; }
+#macWol, #ipWol { min-width: min(100%, 340px); }
