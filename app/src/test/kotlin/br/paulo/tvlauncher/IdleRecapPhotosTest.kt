@@ -144,7 +144,7 @@ class IdleRecapPhotosTest {
         // atualizarIlha saiu para HomeIslandUpdate.kt (refatoração G, 08/12/2026).
         val atualizar = fonte("HomeIslandUpdate.kt").substringAfter("internal fun MainActivity.atualizarIlha()").substringBefore("\n}")
         assertTrue(atualizar.contains("resumo = ilha.resumo"))
-        assertTrue(fonte("SleepingIsland.kt").contains("resumo = runCatching { resumo(ctx, agora, idle) }"))
+        assertTrue(fonte("SleepingIsland.kt").contains("resumo = runCatching { resumo(ctx, agora, idle, viewer) }"))
         assertTrue("o descanso pede o ano", fonte("SleepingHome.kt").contains("SleepingIsland.ler(ctx, idle = true)"))
     }
 

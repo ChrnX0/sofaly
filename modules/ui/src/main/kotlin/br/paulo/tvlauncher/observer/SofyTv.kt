@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.panel.HiddenApps
 import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.logFailure
 import br.paulo.tvlauncher.TvNotice
@@ -76,15 +77,17 @@ object SofyTv {
      * O recado da Sofy para a pílula da Ilha agora ([SofyPolicy.islandNote]), ou null. Fora da thread da tela (lê prefs).
      * A primeira vez que um recado entra na Ilha conta no teto de falas; depois ele só continua lá.
      */
-    @Synchronized fun islandLine(ctx: Context): IslandLine? {
+    @Synchronized fun islandLine(ctx: Context, viewer: HiddenApps.Viewer? = null): IslandLine? {
         val app = ctx.applicationContext
         val now = now(app)
         val p = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val on = p.getString("island", "").orEmpty().split(',').filter { it.isNotEmpty() }
         val notes = runCatching { ObserverStore.notes(app) }.logFailure("TvLauncher.Sofy", "recados").getOrDefault(emptyList())
+            .filter { viewer == null || viewer.shows(it.apps) }
         val n = SofyPolicy.islandNote(notes, now, on.toSet()) ?: return null
         val title = texto(app, n.titleKey, n.args) ?: return null
-        if (n.id !in on) {
+        // Consulta de família ou convidado ([viewer]) só lê: pode escolher outro recado que o da TV e não gasta o teto dela.
+        if (viewer == null && n.id !in on) {
             registrarFala(app, now.at)
             p.edit().putString("island", (on + n.id).takeLast(20).joinToString(",")).apply()
             runCatching { Diario.anotar(app, "tv", "Sofy na Ilha", title) }

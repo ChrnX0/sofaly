@@ -41,7 +41,7 @@ internal fun AppProfileTv.withCrashes(ctx: Context, dev: android.content.SharedP
         told.put(c.pkg, now)
         val nome = runCatching { ctx.packageManager.getApplicationLabel(ctx.packageManager.getApplicationInfo(c.pkg, 0)).toString() }.getOrDefault(c.pkg)
         val kind = if (AppProfile.crashesSinceUpdate(c, now)) ObserverCore.Kind.APP_CRASHY_UPDATE else ObserverCore.Kind.APP_CRASHY
-        ObserverStore.enqueueNote(ctx, ObserverCore.sofyNote(kind, now, ObserverCore.Step.SUGGESTS, listOf(nome, n.toString())))
+        ObserverStore.enqueueNote(ctx, ObserverCore.sofyNote(kind, now, ObserverCore.Step.SUGGESTS, listOf(nome, n.toString()), apps = listOf(c.pkg)))
         SofyBusTv.emit(ctx, SofyBus.Source.SOFY, "app_crashy", ok = false)
         ObserverStore.logShadow(ctx, "app_crashy", "${c.pkg} travou $n vezes em 7 dias${if (kind == ObserverCore.Kind.APP_CRASHY_UPDATE) ", desde a versão nova" else ""}")
     }

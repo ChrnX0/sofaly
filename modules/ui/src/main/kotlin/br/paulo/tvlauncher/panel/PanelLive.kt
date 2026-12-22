@@ -62,7 +62,7 @@ internal fun PainelWeb.transmitirEventos(token: String?, saida: java.io.OutputSt
     val usm = app.getSystemService(Context.USAGE_STATS_SERVICE) as android.app.usage.UsageStatsManager
     val inicio = System.currentTimeMillis()
     var desde = inicio
-    var naTela = PainelApps.naTela(app)
+    var naTela = PainelApps.naTela(app, visibleTo(token))
     var enviado: String? = null
     var ultimaEscrita = inicio
     while (true) {
@@ -81,8 +81,8 @@ internal fun PainelWeb.transmitirEventos(token: String?, saida: java.io.OutputSt
                 }
             } catch (_: Exception) {} // o cliente do painel fechou a conexão; não há para quem avisar
             naTela = when {
-                ultimo != null -> PainelApps.rotuloNaTela(app, ultimo)
-                naTela == "em espera" -> PainelApps.naTela(app)   // acordou sem abrir nada novo: recalcula inteiro
+                ultimo != null -> PainelApps.rotuloNaTela(app, ultimo, visibleTo(token))
+                naTela == "em espera" -> PainelApps.naTela(app, visibleTo(token))   // acordou sem abrir nada novo: recalcula inteiro
                 else -> naTela
             }
         }

@@ -88,7 +88,7 @@ object SofyShareTv {
             val nome = runCatching { pm.getApplicationLabel(pm.getApplicationInfo(l.pkg, 0)).toString() }.getOrDefault(l.pkg)
             ObserverStore.logShadow(app, "lesson_from_tv", "$tv: ${l.pkg} v${l.ver} ${l.kind}")
             val kind = if (l.kind == "crashy") ObserverCore.Kind.OTHER_TV_CRASHY else ObserverCore.Kind.OTHER_TV_SLOWER
-            ObserverStore.enqueueNote(app, ObserverCore.sofyNote(kind, now, ObserverCore.Step.OBSERVED, listOf(nome, tv)))
+            ObserverStore.enqueueNote(app, ObserverCore.sofyNote(kind, now, ObserverCore.Step.OBSERVED, listOf(nome, tv), apps = listOf(l.pkg)))
         }
         pr.edit().putString("share_told", told.toString()).apply()
     }

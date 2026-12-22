@@ -243,7 +243,7 @@
     <string name="cl_vd_usuario">Το Android δεν επέτρεψε την αφαίρεση του χρήστη %1$s</string>
     <string name="cl_vd_mudou">Οι χρήστες της τηλεόρασης άλλαξαν από τότε που επιβεβαιώσατε (τώρα: %1$s). Δεν αφαιρέθηκε τίποτα· ξεκινήστε ξανά.</string>
     <string name="cl_vd_google">Το Android δεν επέτρεψε την προσωρινή παύση της Google</string>
-    <string name="cl_vd_conta">Ο λογαριασμός Google είναι ακόμη ενεργός μετά από 10 δευτερόλεπτα. Δεν άλλαξε τίποτα. Δοκιμάστε ξανά.</string>
+    <string name="cl_vd_conta">Ο λογαριασμός Google είναι ακόμη ενεργός μετά από 10 δευτερόλεπτα. Το Sofaly δεν έγινε κάτοχος και οι πρόσθετοι χρήστες, αν υπήρχαν, έχουν ήδη καταργηθεί. Δοκιμάστε ξανά.</string>
     <string name="cl_vd_recusou">Το Android αρνήθηκε: %1$s</string>
     <string name="cl_vd_sem_resposta">καμία απάντηση</string>
     <string name="cl_vd_pronto">έγινε: ο Sofaly είναι τώρα ο κάτοχος συσκευής</string>

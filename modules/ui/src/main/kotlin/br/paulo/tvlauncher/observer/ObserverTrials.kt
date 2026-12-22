@@ -90,7 +90,7 @@ fun ObserverTv.checkTrials(ctx: Context): Unit = synchronized(this) {
                 runCatching {
                     val nome = runCatching { ctx.packageManager.getApplicationInfo(t.pkg, 0).loadLabel(ctx.packageManager).toString() }.getOrDefault(t.pkg)
                     val parou = v.broke.joinToString(", ") { checkLabel(ctx, it) }
-                    p.edit().putString("notes", ObserverCore.enqueue(p.getString("notes", null), ObserverCore.freezeUndoneNote(agora, nome, parou), agora)).apply()
+                    p.edit().putString("notes", ObserverCore.enqueue(p.getString("notes", null), ObserverCore.freezeUndoneNote(agora, nome, parou, t.pkg), agora)).apply()
                     avisarSofy = true
                 }
                 Log.w(TAG, "prova: ${t.pkg} quebrou ${v.broke}; descongelado=$voltou")

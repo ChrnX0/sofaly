@@ -243,7 +243,7 @@
     <string name="cl_vd_usuario">Android tillät inte att användaren %1$s togs bort</string>
     <string name="cl_vd_mudou">Tv:ns användare har ändrats sedan du bekräftade (nu: %1$s). Inget togs bort; börja om.</string>
     <string name="cl_vd_google">Android tillät inte att Google pausades en stund</string>
-    <string name="cl_vd_conta">Google-kontot är fortfarande aktivt efter 10 sekunder. Inget ändrades; försök igen.</string>
+    <string name="cl_vd_conta">Google-kontot är fortfarande aktivt efter 10 sekunder. Sofaly blev inte ägare, och eventuella extra användare har redan tagits bort. Försök igen.</string>
     <string name="cl_vd_recusou">Android vägrade: %1$s</string>
     <string name="cl_vd_sem_resposta">inget svar</string>
     <string name="cl_vd_pronto">klart: Sofaly är nu enhetens ägare</string>

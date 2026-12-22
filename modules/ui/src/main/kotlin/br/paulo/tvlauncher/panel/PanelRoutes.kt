@@ -175,6 +175,11 @@ internal fun PainelWeb.rotear(req: Requisicao, ip: String, https: Boolean): Resp
     val papel = sessoes.papel(token) ?: return erro(401, "entre com o PIN")
     if (!PapeisPainel.permite(papel, req.metodo, req.caminho))
         return erro(403, "seu acesso a esta TV não inclui isto") { put("papel", papel.chave) }
+    // App escondido não existe para família e convidado (HiddenApps.kt): a trava fica aqui, antes de qualquer rota de app.
+    val hidden = if (papel == PapeisPainel.Papel.DONO) { _: String -> false } else HiddenApps.rule(app)
+    HiddenApps.appIn(req.caminho, if (req.caminho == "/api/today/open") corpoJson(req)?.optText("id") else null)?.let {
+        if (!HiddenApps.canSee(papel, it, hidden)) return erro(404, "app não encontrado")
+    }
     when (req.caminho) {
         "/api/papeis" -> if (req.metodo == "GET") return json(200, JSONObject().put("convites",
             JSONArray().apply { convites().forEach { put(PapeisPainel.publico(it)) } }))
@@ -204,7 +209,8 @@ internal fun PainelWeb.rotear(req: Requisicao, ip: String, https: Boolean): Resp
     }
     if (req.caminho == "/api/today" || req.caminho == "/api/today/open") {   // 15/12/2026: "Hoje na TV" do celular (TodayOnTv.kt)
         TodayOnTv.rotear(app, req.metodo, req.caminho.removePrefix("/api/today"),
-            if (req.metodo == "POST") corpoJson(req) else null, papel == PapeisPainel.Papel.CONVIDADO, ip)
+            if (req.metodo == "POST") corpoJson(req) else null, papel == PapeisPainel.Papel.CONVIDADO, ip,
+            if (papel == PapeisPainel.Papel.DONO) null else HiddenApps.viewer(app))
             ?.let { return json(it.first, it.second) }
     }
     if (req.caminho == "/api/addons" || req.caminho.startsWith("/api/addons/")) {   // 16/11/2026: PainelAddons.kt
@@ -244,8 +250,11 @@ internal fun PainelWeb.rotear(req: Requisicao, ip: String, https: Boolean): Resp
         // Ícones da cruz (21/11/2026, PanelIcons.kt): conjunto, troca item a item e a prévia de cada desenho.
         when {
             // Capa do que está tocando (15/12/2026): o cartão "Tocando agora" do celular; o JSON diz se há ("capa").
+            req.caminho == "/api/extras/tocando" && papel != PapeisPainel.Papel.DONO && playingIsHidden(papel, hidden) ->
+                return if (req.metodo == "GET") json(200, HiddenApps.playing(papel, br.paulo.tvlauncher.listen.TocandoAgoraTv.json(app), hidden))
+                    else erro(409, "nada tocando (ou a chave está desligada)")
             req.caminho == "/api/extras/tocando/capa" && req.metodo == "GET" ->
-                return br.paulo.tvlauncher.listen.TocandoAgoraTv.capa(app)?.let { Resposta(200, "image/jpeg", it) } ?: erro(404, "sem capa")
+                return if (papel != PapeisPainel.Papel.DONO && playingIsHidden(papel, hidden)) erro(404, "sem capa") else br.paulo.tvlauncher.listen.TocandoAgoraTv.capa(app)?.let { Resposta(200, "image/jpeg", it) } ?: erro(404, "sem capa")
             req.caminho == "/api/extras/icons/image" && req.metodo == "GET" ->
                 return PanelIcons.image(app, req.consulta["style"], req.consulta["type"])
                     ?.let { Resposta(200, "image/webp", it) } ?: erro(404, "não existe")
@@ -265,7 +274,8 @@ internal fun PainelWeb.rotear(req: Requisicao, ip: String, https: Boolean): Resp
         "/api/confirmar" -> if (req.metodo == "POST") return confirmar(req, token, ip)
         // Estudo do painel (PR 5): "Escondidos" dos Apps só abre com o PIN conferido há pouco, igual à TV.
         "/api/elevada" -> if (req.metodo == "GET") return if (sessoes.elevada(token)) json(200, JSONObject().put("ok", true)) else precisaPin()
-        "/api/apps" -> if (req.metodo == "GET") return json(200, JSONObject().put("apps", PainelApps.listar(app)))
+        "/api/apps" -> if (req.metodo == "GET")
+            return json(200, JSONObject().put("apps", HiddenApps.list(papel, PainelApps.listar(app), hidden)))
         "/api/backup" -> if (req.metodo == "GET") return baixarBackup(ip)
         "/api/backup/anterior" -> if (req.metodo == "GET") return backupAnterior()
         "/api/backup/restaurar" -> if (req.metodo == "POST") return restaurar(req, token, ip)
@@ -399,7 +409,7 @@ internal fun PainelWeb.rotear(req: Requisicao, ip: String, https: Boolean): Resp
             "GET" -> return json(200, estadoClima())
             "POST" -> return mudarClima(req, ip)
         }
-        "/api/uso" -> if (req.metodo == "GET") return json(200, JSONObject().put("minutos", PainelControle.usoHoje(app)))
+        "/api/uso" -> if (req.metodo == "GET") return json(200, JSONObject().put("minutos", HiddenApps.usage(papel, PainelControle.usoHoje(app), hidden)))
         "/api/mcp" -> if (req.metodo == "GET") return json(200, mcpEstado())
         "/api/mcp/config" -> if (req.metodo == "POST") return mcpConfig(req, token, ip)
         "/api/mcp/qr" -> if (req.metodo == "GET") {
@@ -562,6 +572,21 @@ internal fun PainelWeb.rotear(req: Requisicao, ip: String, https: Boolean): Resp
     return erro(404, "não existe")
 }
 
+/** O que o dono desta sessão pode ver pelo nome (o que está na tela): para família e convidado, nada escondido. */
+internal fun PainelWeb.visibleTo(token: String?): (String) -> Boolean {
+    val role = sessoes.papel(token) ?: PapeisPainel.Papel.CONVIDADO
+    if (role == PapeisPainel.Papel.DONO) return { true }
+    val hidden = HiddenApps.rule(app)
+    return { HiddenApps.canSee(role, it, hidden) }
+}
+
+/** O que está tocando é de um app que este papel não vê? */
+private fun PainelWeb.playingIsHidden(role: PapeisPainel.Papel, hidden: (String) -> Boolean): Boolean {
+    // Não pelo json(): com a chave da HOME desligada ele não traz pacote, e a ilha do descanso ainda mostra a mídia.
+    val pkg = br.paulo.tvlauncher.listen.TocandoAgoraTv.currentPackage(app) ?: return false
+    return !HiddenApps.canSee(role, pkg, hidden)
+}
+
 internal fun PainelWeb.estado(token: String?): Resposta {
     // existe() e não valida(): a página consulta isto sozinha a cada 30 s, e isso não pode manter a sessão
     // viva para sempre (a sessão tem de cair com 30 min sem ninguém mexer).
@@ -569,7 +594,7 @@ internal fun PainelWeb.estado(token: String?): Resposta {
     val o = JSONObject().put("logado", logado)
     if (logado) {
         o.put("aparelho", DeviceName.or(app, "TV"))
-        o.put("naTela", PainelApps.naTela(app))
+        o.put("naTela", PainelApps.naTela(app, visibleTo(token)))
         o.put("elevada", sessoes.elevada(token))
         // Alto contraste da TV vale também no painel (e no app do celular, que mostra o painel): estudo global, ideia 3.
         o.put("altoContraste", AltoContraste.ligado(app))

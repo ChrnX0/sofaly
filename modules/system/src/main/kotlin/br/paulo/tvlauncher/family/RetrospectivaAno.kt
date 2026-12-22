@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.family
 
+import br.paulo.tvlauncher.panel.HiddenApps
 import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.StoredFile
 import android.app.usage.UsageStatsManager
@@ -27,7 +28,8 @@ object RetrospectivaAno {
     const val MES = Calendar.DECEMBER
     const val MAX_CANAIS = 300
 
-    data class Ano(val ano: Int, val minutosTv: Long, val apps: List<String>, val canal: String?, val minutosCanal: Long)
+    data class Ano(val ano: Int, val minutosTv: Long, val apps: List<String>, val canal: String?, val minutosCanal: Long,
+                   val pacotes: List<String> = emptyList())
 
     // ---------------------------------------------------------------- puro
 
@@ -58,8 +60,14 @@ object RetrospectivaAno {
 
     fun resumir(ano: Int, usoMs: Map<String, Long>, nomes: (String) -> String, proprio: String, canal: Pair<String, Long>?): Ano {
         val uso = usoMs.filterKeys { it != proprio }.filterValues { it >= 60_000L }
-        return Ano(ano, uso.values.sum() / 60_000, uso.entries.sortedByDescending { it.value }.take(3).map { nomes(it.key) },
-            canal?.first, canal?.second ?: 0)
+        val top = uso.entries.sortedByDescending { it.value }.take(3)
+        return Ano(ano, uso.values.sum() / 60_000, top.map { nomes(it.key) }, canal?.first, canal?.second ?: 0, top.map { it.key })
+    }
+
+    /** O ano como [viewer] pode ver: os nomes de app escondido saem ([Ano.pacotes] é paralelo a [Ano.apps]). */
+    fun paraQuem(a: Ano, viewer: HiddenApps.Viewer): Ano {
+        val keep = a.apps.indices.filter { viewer.shows(a.pacotes.getOrNull(it)?.let(::listOf)) }
+        return a.copy(apps = keep.map { a.apps[it] }, pacotes = keep.mapNotNull { a.pacotes.getOrNull(it) })
     }
 
     /** "812 h de TV · YouTube, Netflix, Globoplay" e "Canal favorito: Globo (120 h)". Frases vêm de fora (idioma). */
@@ -71,12 +79,13 @@ object RetrospectivaAno {
     }
 
     private fun paraJson(a: Ano, em: Long) = JSONObject().put("em", em).put("ano", a.ano).put("min", a.minutosTv)
-        .put("apps", org.json.JSONArray(a.apps)).put("canal", a.canal ?: JSONObject.NULL).put("minCanal", a.minutosCanal)
+        .put("apps", org.json.JSONArray(a.apps)).put("pacotes", org.json.JSONArray(a.pacotes)).put("canal", a.canal ?: JSONObject.NULL).put("minCanal", a.minutosCanal)
 
     private fun deJson(t: String?): Pair<Ano, Long>? = runCatching {
         val o = JSONObject(t ?: return null)
         val apps = o.optJSONArray("apps")?.let { a -> (0 until a.length()).map { a.optText(it) } }.orEmpty()
-        Ano(o.getInt("ano"), o.optLong("min"), apps, if (o.isNull("canal")) null else o.optText("canal"), o.optLong("minCanal")) to o.optLong("em")
+        val pacotes = o.optJSONArray("pacotes")?.let { a -> (0 until a.length()).map { a.optText(it) } }.orEmpty()
+        Ano(o.getInt("ano"), o.optLong("min"), apps, if (o.isNull("canal")) null else o.optText("canal"), o.optLong("minCanal"), pacotes) to o.optLong("em")
     }.getOrNull()
 
     // ---------------------------------------------------------------- na TV
@@ -111,7 +120,7 @@ object RetrospectivaAno {
     }
 
     /** O cartão do protetor (título, linha 1, linha 2) em dezembro, ou null. Remonta no máximo uma vez por dia. */
-    fun cartao(ctx: Context, agora: Long = System.currentTimeMillis()): Triple<String, String, String>? {
+    fun cartao(ctx: Context, agora: Long = System.currentTimeMillis(), viewer: HiddenApps.Viewer? = null): Triple<String, String, String>? {
         val c = Calendar.getInstance().apply { timeInMillis = agora }
         if (!ehEpoca(c) || !Extras.ligado(ctx, Extras.Chave.RETROSPECTIVA_ANO)) return null
         val p = ctx.getSharedPreferences("retrospectiva", Context.MODE_PRIVATE)
@@ -119,7 +128,7 @@ object RetrospectivaAno {
         val a = if (cache != null && cache.first.ano == c.get(Calendar.YEAR) && agora - cache.second in 0..24 * 3_600_000L) cache.first
             else montar(ctx, agora).also { p.edit().putString("ano", paraJson(it, agora).toString()).apply() }
         if (a.minutosTv < 60) return null   // TV quase sem uso (ou sem permissão de uso): não há o que contar
-        val (l1, l2) = linhas(a, deTv = { ctx.getString(R.string.rt_de_tv, it) }, canalFav = { n, h -> ctx.getString(R.string.ra_canal, n, h) })
+        val (l1, l2) = linhas(if (viewer == null) a else paraQuem(a, viewer), deTv = { ctx.getString(R.string.rt_de_tv, it) }, canalFav = { n, h -> ctx.getString(R.string.ra_canal, n, h) })
         return Triple(ctx.getString(R.string.ra_titulo, a.ano), l1, l2)
     }
 }

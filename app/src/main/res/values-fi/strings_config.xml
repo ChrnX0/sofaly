@@ -243,7 +243,7 @@
     <string name="cl_vd_usuario">Android ei sallinut käyttäjän %1$s poistamista</string>
     <string name="cl_vd_mudou">TV:n käyttäjät muuttuivat vahvistuksesi jälkeen (nyt: %1$s). Mitään ei poistettu; aloita alusta.</string>
     <string name="cl_vd_google">Android ei sallinut Googlen keskeyttämistä hetkeksi</string>
-    <string name="cl_vd_conta">Google-tili on yhä käytössä 10 sekunnin jälkeen. Mitään ei muutettu; yritä uudelleen.</string>
+    <string name="cl_vd_conta">Google-tili on yhä käytössä 10 sekunnin jälkeen. Sofalysta ei tullut omistajaa, ja mahdolliset lisäkäyttäjät on jo poistettu. Yritä uudelleen.</string>
     <string name="cl_vd_recusou">Android kieltäytyi: %1$s</string>
     <string name="cl_vd_sem_resposta">ei vastausta</string>
     <string name="cl_vd_pronto">valmis: Sofaly on nyt laitteen omistaja</string>

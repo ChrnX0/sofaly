@@ -434,7 +434,7 @@ object PainelApps {
      * Pelo histórico de uso (PACKAGE_USAGE_STATS, já liberada para o "ordenar por uso"): o último app que veio para
      * a frente nas últimas 6 h. Sem a permissão, devolve só ligada/em espera.
      */
-    fun naTela(ctx: Context): String {
+    fun naTela(ctx: Context, visible: (String) -> Boolean = { true }): String {
         val pm = ctx.getSystemService(PowerManager::class.java)
         if (pm != null && !pm.isInteractive) return "em espera"
         return try {
@@ -447,11 +447,11 @@ object PainelApps {
                 eventos.getNextEvent(e)
                 if (e.eventType == UsageEvents.Event.ACTIVITY_RESUMED) ultimo = e.packageName
             }
-            if (ultimo == null) "ligada" else rotuloNaTela(ctx, ultimo)
+            if (ultimo == null) "ligada" else rotuloNaTela(ctx, ultimo, visible)
         } catch (e: Exception) { "ligada" }
     }
 
     /** Como [naTela] descreve um pacote que acabou de ir para a frente (usado também pelos eventos ao vivo do painel). */
-    fun rotuloNaTela(ctx: Context, pacote: String): String =
-        if (pacote == ctx.packageName) "na tela inicial" else infoApp(ctx, pacote)?.let { nome(ctx.packageManager, it) } ?: pacote
+    fun rotuloNaTela(ctx: Context, pacote: String, visible: (String) -> Boolean = { true }): String =
+        if (pacote == ctx.packageName) "na tela inicial" else if (!visible(pacote)) "ligada" else infoApp(ctx, pacote)?.let { nome(ctx.packageManager, it) } ?: pacote
 }

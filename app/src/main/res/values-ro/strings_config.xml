@@ -243,7 +243,7 @@
     <string name="cl_vd_usuario">Android nu a permis eliminarea utilizatorului %1$s</string>
     <string name="cl_vd_mudou">Utilizatorii TV-ului s-au schimbat de când ați confirmat (acum: %1$s). Nu s-a eliminat nimic; reluați.</string>
     <string name="cl_vd_google">Android nu a permis întreruperea Google pentru un moment</string>
-    <string name="cl_vd_conta">Contul Google este încă activ după 10 secunde. Nu s-a modificat nimic; încercați din nou.</string>
+    <string name="cl_vd_conta">Contul Google este încă activ după 10 secunde. Sofaly nu a devenit proprietar, iar utilizatorii suplimentari, dacă existau, au fost deja eliminați. Încercați din nou.</string>
     <string name="cl_vd_recusou">Android a refuzat: %1$s</string>
     <string name="cl_vd_sem_resposta">niciun răspuns</string>
     <string name="cl_vd_pronto">gata: Sofaly este acum proprietarul dispozitivului</string>

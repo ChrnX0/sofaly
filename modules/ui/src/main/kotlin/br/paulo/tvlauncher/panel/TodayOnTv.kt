@@ -39,13 +39,14 @@ import org.json.JSONObject
  * sem a agenda da família, sem os apps escondidos da visita e com a ilha só no que não é pessoal ([TodayRules.ILHA_DO_CONVIDADO]).
  */
 object TodayOnTv {
-    fun rotear(app: Context, metodo: String, rota: String, corpo: JSONObject?, convidado: Boolean, ip: String): Pair<Int, JSONObject>? = when {
-        metodo == "GET" && rota == "" -> 200 to hoje(app, convidado)
+    fun rotear(app: Context, metodo: String, rota: String, corpo: JSONObject?, convidado: Boolean, ip: String,
+               viewer: HiddenApps.Viewer? = null): Pair<Int, JSONObject>? = when {
+        metodo == "GET" && rota == "" -> 200 to hoje(app, convidado, viewer)
         metodo == "POST" && rota == "/open" -> abrir(app, corpo?.optText("id"), ip)
         else -> null
     }
 
-    fun hoje(app: Context, convidado: Boolean): JSONObject {
+    fun hoje(app: Context, convidado: Boolean, viewer: HiddenApps.Viewer? = null): JSONObject {
         val esconderPessoal = TodayRules.esconderPessoal(convidado, ModoVisita.ativo(app))
         return JSONObject()
             .put("continue", JSONArray().also { a -> runCatching { continuar(app) }.getOrDefault(emptyList()).forEach { c ->
@@ -59,7 +60,7 @@ object TodayOnTv {
                 a.put(JSONObject().put("title", e.titulo).put("start", e.inicio).put("end", e.fim).put("allDay", e.diaInteiro))
             } })
             .put("island", JSONObject().put("itens", JSONArray().also { a ->
-                runCatching { BarraIlha.fila(SleepingIsland.ler(app).estado) }.getOrDefault(emptyList()).forEach { e ->
+                runCatching { BarraIlha.fila(SleepingIsland.ler(app, viewer = viewer).estado) }.getOrDefault(emptyList()).forEach { e ->
                     val tipo = e.tipo.name.lowercase()
                     if (TodayRules.ilhaPodeVer(tipo, esconderPessoal))
                         a.put(JSONObject().put("tipo", tipo).put("texto", e.texto).put("atencao", e.atencao).put("tocando", e.tocando))
