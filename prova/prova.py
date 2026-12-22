@@ -98,7 +98,7 @@ def achar_web(rotulo, classe=None, nav=False):
             if not (t == rotulo if nav else t.startswith(rotulo)): continue   # o botão se chama 'Mostrar na TV – Câmera na TV'
             if classe and not n.get('class', '').endswith(classe): continue
             a, b, c, d = map(int, re.findall(r'\d+', n.get('bounds')))
-            if d - b > 20 and c - a > 20 and (nav or (b + d) // 2 < 2100): return n
+            if d - b > 20 and c - a > 20 and (nav or (b + d) // 2 < 1900): return n   # abaixo disso a barra de baixo cobre o botão
         if not nav: sh('shell', 'input', 'swipe', '540', '1700', '540', '1000', '400')
         time.sleep(1.5)
     return None
@@ -233,7 +233,7 @@ def so_desta_vez():
     sh('shell', 'am', 'force-stop', PKG); time.sleep(75)
     ok(not concedida(CAM), '"só desta vez": expirou sozinha (' + marcas(CAM) + ')')
 
-for r in range(1, 4):
+for r in [int(os.environ['RODADA'])]:   # uma rodada por emulador, para caber no limite de tempo
     antes = len(falhas); print(f'======== RODADA {r}', flush=True)
     for nome in (() if os.environ.get('SO_HISTORICO') else ('Câmera na TV', 'Falar na TV')):
         reset()
