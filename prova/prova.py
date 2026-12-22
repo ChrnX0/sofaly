@@ -1,5 +1,5 @@
 """Prova no emulador: permissão concedida, negada e bloqueada no painel dentro do app, contra uma TV de mentira."""
-import hashlib, json, os, re, ssl, subprocess, time, urllib.request
+import hashlib, json, os, re, ssl, subprocess, sys, time, urllib.request
 import xml.etree.ElementTree as ET
 import websocket
 
@@ -126,9 +126,9 @@ def apertar(nome):
 # ---------------- preparo
 subprocess.run('openssl req -x509 -newkey rsa:2048 -nodes -days 2 -subj /CN=tv -keyout key.pem -out cert.pem', shell=True, cwd='prova', check=True, capture_output=True)
 fp = hashlib.sha256(ssl.PEM_cert_to_DER_cert(open('prova/cert.pem').read())).hexdigest()
-srv = subprocess.Popen(['python3', 'tvfalsa.py', os.path.abspath('app/src/main/assets/painel'), 'log.txt'], cwd='prova', stdout=open(f'{OUT}/srv.txt', 'w'), stderr=subprocess.STDOUT)
+srv = subprocess.Popen([sys.executable, 'tvfalsa.py', os.path.abspath('app/src/main/assets/painel'), 'log.txt'], cwd='prova', stdout=open(f'{OUT}/srv.txt', 'w'), stderr=subprocess.STDOUT)
 time.sleep(2)
-apk = 'sofaly-phone.apk'   # o arquivo do release, sha256 conferido no workflow
+apk = os.environ.get('APK') or 'sofaly-phone.apk'   # o arquivo do release, sha256 conferido no workflow
 print(sh('install', apk))
 # Android 11 não tem idioma por app (só a partir do 13): muda o idioma do emulador inteiro
 if int(sh('shell', 'getprop', 'ro.build.version.sdk')) < 33:
