@@ -49,6 +49,8 @@ object DesempenhoTv {
     // Como foi a rodada (#714, 30/11/2026): na Sala, testes de 5 jeitos davam ~1% de quadros acima do limite e o uso real
     // ~27%. Duração, os muito lentos e o pior quadro dizem se foi animação longa, aperto de memória ou um tranco.
     private var obsInicio = 0L
+    /** A rodada começou sem tela na ponta do HDMI (HdmiLink, #714). */
+    private var obsSemTela = false
     private var obsMuitoLentos = 0
     private var obsPior = 0.0
     // Custo fixo de cada quadro na RenderThread ("issue draw commands", #714): a rodada guarda o de cada quadro (µs).
@@ -83,7 +85,7 @@ object DesempenhoTv {
         val pct = (trocaLentos * 100L / trocaQuadros).toInt()
         val aquecendo = Desempenho.aquecendo(trocaInicio, android.os.Process.getStartUptimeMillis())
         trocaQuadros = 0; trocaLentos = 0
-        if (!aquecendo) Fundo.rodar("sofy-trocas") { if (contaParaSofy(app)) SofyLessonsTv.switchRound(app, pct) }
+        if (!aquecendo) Fundo.rodar("sofy-trocas") { if (contaParaSofy(app) && !HdmiLink.read(app).noScreen) SofyLessonsTv.switchRound(app, pct) }
     }
 
     /**
@@ -107,7 +109,7 @@ object DesempenhoTv {
         if (SystemClock.uptimeMillis() < contarDesde) return   // montar a tela não conta
         val agora = SystemClock.uptimeMillis()
         contarTroca(ms, agora, app)
-        if (obsQuadros == 0) obsInicio = agora
+        if (obsQuadros == 0) { obsInicio = agora; obsSemTela = HdmiLink.read(app).noScreen }
         if (obsTrechoDesde == 0L) obsTrechoDesde = agora
         obsUltimoQuadro = agora
         if (obsQuadros < OBS_RODADA) obsIssue[obsQuadros] = issueUs
@@ -122,10 +124,14 @@ object DesempenhoTv {
             else {
                 val pct = obsLentos * 100L / obsQuadros
                 // Lição da caça (#714): a mediana do custo fixo da rodada vai para a Sofy comparar com as anteriores.
+                val semTela = obsSemTela
                 val mediana = obsIssue.copyOf(obsQuadros.coerceAtMost(OBS_RODADA)).sorted().let { it[it.size / 2] }
                 Fundo.rodar("sofy-quadros") {
                     // Versão recém-instalada ainda sem a nossa compilação AOT: interpretada, não vira SLOW_HOME (#714, 03/12).
                     if (!viraSinal(app)) { ultimaRodada = "sem AOT: $resumo"; return@rodar }
+                    // Sem tela na ponta do HDMI (TV em standby, #714, 22/12/2026) os quadros atrasam e ninguém os vê: 3 dos 5
+                    // alarmes de um dia na Sala eram assim. No começo OU no fim: a LG conecta uns 30 s depois de acordar.
+                    if (semTela || HdmiLink.read(app).noScreen) { ultimaRodada = "sem tela HDMI: $resumo"; return@rodar }
                     ultimaRodada = resumo
                     ObserverStore.onPublish(ObserverCore.Signal.SLOW_FRAMES_PCT, pct)
                     if (contaParaSofy(app)) SofyLessonsTv.drawRound(app, mediana, pct.toInt())
@@ -139,7 +145,7 @@ object DesempenhoTv {
         if (rodada < MovimentoAdaptativo.AMOSTRA) return
         val pesada = MovimentoAdaptativo.pesado(lentos, rodada)
         rodada = 0; lentos = 0
-        if (pesada) acao()
+        if (pesada && !HdmiLink.read(app).noScreen) acao()   // lentidão que ninguém vê não tira movimento da HOME
     }
 
     private fun zerarRodadaObs() {
