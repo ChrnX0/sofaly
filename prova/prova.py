@@ -30,6 +30,8 @@ def achar(texto=None, rid=None):
 def tocar(n):
     if n is None:
         foto('erro'); print('TOPO:', topo()); print('TELA:', textos())
+        print('CRASH:', sh('logcat', '-b', 'crash', '-d', '-t', '80'))
+        print('APP:', '\n'.join(l for l in sh('logcat', '-d').splitlines() if re.search(r'PainelActivity|Process tv\.sofaly|Force finishing|am_crash|AndroidRuntime|chromium.*(ERR|SSL)', l))[-6000:])
         print(sh('logcat', '-d', '-t', '200', '*:E'))
         raise SystemExit('não achei o que tocar')
     a, b, c, d = map(int, re.findall(r'\d+', n.get('bounds')))
@@ -93,7 +95,7 @@ def achar_web(rotulo, classe=None, nav=False):
     for volta in range(10):
         for n in nos():
             t = n.get('text') or n.get('content-desc') or ''
-            if not (t == rotulo if nav or classe else t.startswith(rotulo)): continue
+            if not (t == rotulo if nav else t.startswith(rotulo)): continue   # o botão se chama 'Mostrar na TV – Câmera na TV'
             if classe and not n.get('class', '').endswith(classe): continue
             a, b, c, d = map(int, re.findall(r'\d+', n.get('bounds')))
             if d - b > 20 and c - a > 20 and (nav or (b + d) // 2 < 2100): return n
