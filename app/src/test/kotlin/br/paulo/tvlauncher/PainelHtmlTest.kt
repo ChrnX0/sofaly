@@ -42,7 +42,7 @@ class PainelHtmlTest {
     /**
      * 04/12/2026 (desempenho): os scripts do painel são "defer" para a página desenhar sem esperar por eles. Um script
      * sem defer depois de um com defer rodaria ANTES dele e quebraria a ordem (o app.js precisa vir depois do
-     * i18n-<língua>.js, que o i18n.js enfileira com defer). Só i18n.js e cadeado.js (redireciona para https) ficam
+     * i18n-<língua>.js, que o i18n.js enfileira com defer). Só compat.js (navegador velho), i18n.js e cadeado.js (redireciona para https) ficam
      * síncronos, no começo.
      */
     @Test fun scriptsDoPainelSaoDeferNaOrdem() {
@@ -54,7 +54,7 @@ class PainelHtmlTest {
             if (i >= primeiroDefer) assertTrue("script sem defer depois de um com defer: $t", "defer" in t)
         }
         val sincronos = tags.take(primeiroDefer).map { Regex("""src="([^"]+)"""").find(it)!!.groupValues[1] }
-        assertEquals(listOf("i18n.js", "cadeado.js"), sincronos)
+        assertEquals(listOf("compat.js", "i18n.js", "cadeado.js"), sincronos)
         val i18n = listOf("src/main/assets/painel/i18n.js", "app/src/main/assets/painel/i18n.js").map(::File).first { it.isFile }.readText()
         assertTrue("o i18n.js tem de enfileirar a língua com defer", i18n.contains("document.write('<script defer src=\"i18n-'"))
     }

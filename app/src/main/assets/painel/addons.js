@@ -64,7 +64,7 @@ function desenharAddons() {
     barra.appendChild(b);
   }
   const passa = (x) => !filtroAddon || x.grupo === filtroAddon;
-  const nomeGrupo = (id) => (r.grupos || []).find((g) => g.id === id)?.nome || '';
+  const nomeGrupo = (id) => ((r.grupos || []).find((g) => g.id === id) || {}).nome || '';
   lista.replaceChildren();
   const instalados = r.addons.filter(passa);
   if (!instalados.length) {

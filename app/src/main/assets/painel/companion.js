@@ -349,10 +349,10 @@
 
   // ---------------------------------------------------------------- botões
 
-  $('btnCalibrarImagem')?.addEventListener('click', () => { mostrar($('statusCelularImagem'), ''); medir(); });
-  $('btnCorAoVivo')?.addEventListener('click', () => { mostrar($('statusCelularImagem'), ''); corAoVivo(); });
-  $('visorCancelar')?.addEventListener('click', () => { cancelada = true; aoVivo = false; });
-  $('visorTerminar')?.addEventListener('click', () => { aoVivo = false; });
+  if ($('btnCalibrarImagem')) $('btnCalibrarImagem').addEventListener('click', () => { mostrar($('statusCelularImagem'), ''); medir(); });
+  if ($('btnCorAoVivo')) $('btnCorAoVivo').addEventListener('click', () => { mostrar($('statusCelularImagem'), ''); corAoVivo(); });
+  if ($('visorCancelar')) $('visorCancelar').addEventListener('click', () => { cancelada = true; aoVivo = false; });
+  if ($('visorTerminar')) $('visorTerminar').addEventListener('click', () => { aoVivo = false; });
   // Painel escondido: a calibração e a cor ao vivo param e soltam a câmera; cancelar faz o laço sair sem gravar o que não viu.
   document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelada = true; aoVivo = false; fecharCamera(); } });
 
@@ -507,7 +507,7 @@
     }
   }
 
-  $('btnMedirSom')?.addEventListener('click', medirSom);
+  if ($('btnMedirSom')) $('btnMedirSom').addEventListener('click', medirSom);
   document.addEventListener('aba', (ev) => { if (ev.detail === 'celular') mostrarEstado(); });
 })();
 
@@ -556,7 +556,7 @@
     try { desenhar(await chamar('GET', '/api/companion/remotes')); } catch (e) { mostrar($('statusCelularControle'), textoErro(e)); }
   }
 
-  $('btnTremerControle')?.addEventListener('click', async () => {
+  if ($('btnTremerControle')) $('btnTremerControle').addEventListener('click', async () => {
     try {
       const r = await chamar('POST', '/api/companion/remotes/ring');
       desenhar(r);
@@ -642,8 +642,8 @@
     $('btnMicTv').textContent = 'Falar na TV';
     soltarTela();
   }
-  $('micGanho')?.addEventListener('input', () => { if (mic) mic.ganho.gain.value = parseFloat($('micGanho').value) || 1; });
-  $('btnMicTv')?.addEventListener('click', ligarMic);
+  if ($('micGanho')) $('micGanho').addEventListener('input', () => { if (mic) mic.ganho.gain.value = parseFloat($('micGanho').value) || 1; });
+  if ($('btnMicTv')) $('btnMicTv').addEventListener('click', ligarMic);
 
   // ----- câmera
   let cam = null;   // { ws, fluxo, relogio, q }
@@ -689,7 +689,7 @@
       $('btnCamVirar').hidden = false;
       manterAcesa();
       // Celular em pé = faixa fina no meio da TV. Deitado enche a tela.
-      const deitado = video.videoWidth >= video.videoHeight || screen.orientation?.type?.startsWith('landscape');
+      const deitado = video.videoWidth >= video.videoHeight || ((screen.orientation || {}).type || '').startsWith('landscape');
       mostrar(status, deitado ? 'Ao vivo na TV. Deixe a tela do celular acesa.' : 'Ao vivo na TV. Deite o celular para encher a tela da TV.');
     } catch (e) { pararCam(); mostrar(status, textoErro(e)); }
     finally { ligandoCam = false; }
@@ -707,10 +707,10 @@
     $('btnCamVirar').hidden = true;
     soltarTela();
   }
-  $('btnCamTv')?.addEventListener('click', ligarCam);
+  if ($('btnCamTv')) $('btnCamTv').addEventListener('click', ligarCam);
   // Virar a câmera troca só o fluxo, na MESMA conexão: reconectar fechava e abria a tela da TV (piscava por cima do
   // programa) e podia esbarrar no "um por vez" (revisão, 25/11/2026).
-  $('btnCamVirar')?.addEventListener('click', async () => {
+  if ($('btnCamVirar')) $('btnCamVirar').addEventListener('click', async () => {
     frente = !frente;
     if (!cam || ligandoCam) return;
     ligandoCam = true;

@@ -375,7 +375,7 @@ details summary { cursor: pointer; color: var(--texto-fraco); margin-top: 12px; 
 .linha-uso .info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
 .linha-uso .nome { font-size: 17px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .linha-uso .barra { height: 4px; border-radius: var(--t-radius-pill); background: var(--superficie2); position: relative; overflow: hidden; }
-.linha-uso .barra::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--p); background: var(--acento); border-radius: inherit; }
+.linha-uso .barra::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: var(--p); background: var(--acento); border-radius: inherit; }
 .linha-uso .tempo { font-size: 15px; color: var(--texto-fraco); white-space: nowrap; }
 
 /* Números (Saúde e Início) */
@@ -474,11 +474,11 @@ details summary { cursor: pointer; color: var(--texto-fraco); margin-top: 12px; 
 .nome-arquivo:hover { text-decoration: underline; text-underline-offset: 3px; }
 #abaArquivos, #abaControle { position: relative; }
 #abaArquivos.soltando, #abaControle.soltando { outline: 2px dashed var(--foco); outline-offset: -6px; border-radius: var(--raio); background: var(--superficie2); }
-#abaArquivos.soltando::after, #abaControle.soltando::after { content: attr(data-soltar); position: absolute; inset: 0; display: grid; place-items: center;
+#abaArquivos.soltando::after, #abaControle.soltando::after { content: attr(data-soltar); position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: grid; place-items: center;
   font-size: 17px; font-weight: 700; color: var(--texto); background: var(--veu); border-radius: var(--raio); pointer-events: none; }
 
 /* ---------------------------------------------------------------- janelas */
-.modal { position: fixed; inset: 0; z-index: 8; background: var(--veu); backdrop-filter: blur(6px);
+.modal { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 8; background: var(--veu); backdrop-filter: blur(6px);
   display: flex; align-items: center; justify-content: center; padding: 20px; }
 #modal { z-index: 10; }   /* a confirmação (com PIN) abre por cima do quadro de permissões */
 .modal-conteudo { background: var(--flutuante); border: 1px solid var(--borda-forte); border-radius: 22px; padding: 24px;
@@ -1048,7 +1048,7 @@ input[type=time]:focus-within, input[type=date]:focus-within { border-color: var
 @media print {
   body.imprimindo-recuperacao * { visibility: hidden; }
   body.imprimindo-recuperacao #mostraRecuperacao, body.imprimindo-recuperacao #mostraRecuperacao * { visibility: visible; }
-  body.imprimindo-recuperacao #mostraRecuperacao { position: absolute; inset: 0 auto auto 0; color: #000; }
+  body.imprimindo-recuperacao #mostraRecuperacao { position: absolute; top: 0; left: 0; color: #000; }
   body.imprimindo-recuperacao #mostraRecuperacao .barra-acoes { display: none; }
 }
 
@@ -1339,13 +1339,15 @@ label[data-atalho] > .estrela { margin: -8px -8px -8px auto; }
 .lista-medidas .medida strong { font-weight: 700; }
 .lista-medidas .medida span { color: var(--texto-fraco); }
 body.com-visor { overflow: hidden; }
-.visor { position: fixed; inset: 0; z-index: 900; background: #000; color: #fff; display: flex; flex-direction: column; }
+.visor { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 900; background: #000; color: #fff; display: flex; flex-direction: column; }
 .visor[hidden] { display: none !important; }
-.visor video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .9; }
+.visor video { position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: .9; }
 /* A moldura tem o formato da tela da TV (--tela-tv = largura/altura, vem da TV; 16:9 se não vier) e cabe entre a barra
    de cima e a folha de baixo. Antes era um recorte fixo da tela do celular: em pé saía quase quadrado (25/11/2026). */
 .visor-cantos { position: absolute; left: 50%; top: 38%; transform: translate(-50%, -50%); pointer-events: none;
-  width: min(88vw, calc(44vh * var(--tela-tv, 1.7778))); aspect-ratio: var(--tela-tv, 1.7778); }
+  width: min(88vw, calc(44vh * var(--tela-tv, 1.7778)));
+  height: min(calc(88vw / var(--tela-tv, 1.7778)), 44vh);   /* sem aspect-ratio (Chrome 88) a moldura ficava sem altura */
+  aspect-ratio: var(--tela-tv, 1.7778); }
 .visor-cantos span { position: absolute; width: 36px; height: 36px; border: 3px solid #fff; }
 .visor-cantos span:nth-child(1) { top: 0; left: 0; border-right: 0; border-bottom: 0; border-top-left-radius: 12px; }
 .visor-cantos span:nth-child(2) { top: 0; right: 0; border-left: 0; border-bottom: 0; border-top-right-radius: 12px; }
@@ -1409,13 +1411,13 @@ body.com-visor { overflow: hidden; }
 @media (max-width: 420px) { .objetivos { gap: 8px; } .objetivo { padding: 10px 12px; gap: 10px; font-size: 16px; } .objetivo .ic { width: 30px; height: 30px; } }
 
 /* A TV não respondeu (Brainstorm 26/11/2026, item 15): faixa presa no topo, acima de tudo, até a TV voltar. */
-.faixa-semtv { position: fixed; top: 0; inset-inline: 0; z-index: 50; display: flex; align-items: center; gap: 16px;
+.faixa-semtv { position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: flex; align-items: center; gap: 16px;
   padding: 12px 20px; background: var(--t-night-deep); border-bottom: 2px solid var(--t-attention); }
 .faixa-semtv .faixa-texto { flex: 1; min-width: 0; margin: 0; font-size: 18px; line-height: 1.4; }
 .faixa-semtv .faixa-texto strong { font-weight: 800; color: var(--t-attention); }
 
 /* A TV está pedindo texto (Brainstorm 26/11/2026, item 7): faixa no pé da tela, acima de tudo, com o botão que leva ao Teclado. */
-.faixa-pedetexto { position: fixed; bottom: 0; inset-inline: 0; z-index: 49; display: flex; align-items: center; gap: 16px;
+.faixa-pedetexto { position: fixed; bottom: 0; left: 0; right: 0; z-index: 49; display: flex; align-items: center; gap: 16px;
   padding: 12px 20px; background: var(--t-night-deep); border-top: 2px solid var(--t-orange); }
 .faixa-pedetexto .faixa-texto { flex: 1; min-width: 0; margin: 0; font-size: 18px; line-height: 1.4; }
 .faixa-pedetexto .faixa-texto strong { font-weight: 800; }
@@ -1528,7 +1530,7 @@ html[data-contraste="alto"] svg.i { color: currentColor !important; }
     border: 0; padding: 0; border-radius: 12px; overflow: hidden; background: #0b0b0b; box-shadow: 0 0 0 1px var(--borda-forte); cursor: pointer; }
   .heroi > .miniatura img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .heroi > .miniatura:has(img[hidden]) { display: block; background: radial-gradient(120% 120% at 20% 10%, #2a2420, #0b0b0b); }
-  .heroi > .miniatura::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,.55)); pointer-events: none; }
+  .heroi > .miniatura::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,.55)); pointer-events: none; }
   .heroi > .miniatura:hover { box-shadow: 0 0 0 2px var(--acento); }
   .heroi-texto { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; gap: 6px; }
   .heroi .rotulo { font-size: 14px; letter-spacing: .08em; color: var(--texto-fraco); margin: 0; }
@@ -1890,7 +1892,7 @@ html[data-contraste="alto"] svg.i { color: currentColor !important; }
 .marca-mundo.mundo-play { --cor-mundo: var(--t-world-play); }
 .marca-mundo .marca-icone { width: 1.05em; height: 1.05em; border-radius: 28%; display: grid; place-items: center; flex: none; background: var(--cor-mundo); color: #0b0b0b; }
 .marca-mundo .marca-icone svg.i { width: 62%; height: 62%; stroke-width: 2.2; }
-.marca-mundo::after { content: ""; position: absolute; inset-inline-start: 0; bottom: 0; height: 3px; width: calc(1.05em + 40px); max-width: 100%; border-radius: 99px; background: var(--cor-mundo); }
+.marca-mundo::after { content: ""; position: absolute; left: 0; inset-inline-start: 0; bottom: 0; height: 3px; width: calc(1.05em + 40px); max-width: 100%; border-radius: 99px; background: var(--cor-mundo); }
 
 /* 11/12/2026 - Regra 3 (Fitts, alvo de toque >= 44 px) em todo o painel, também no computador. Medido com Playwright em 1280 e 390 de largura: estes
    ficavam com 23-40 px de altura (links de texto, resumos de <details>, índice lateral das páginas de ajustes, botão de religar, caixa "apps do sistema"). */
@@ -1980,7 +1982,7 @@ label.marcar { min-height: 44px; display: inline-flex; align-items: center; gap:
 .miniatura-vazia { display: none; }
 @media (min-width: 900px) {
   .heroi > .miniatura { position: relative; }
-  .miniatura-vazia { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; text-align: center; font-size: 15px; font-weight: 700; color: var(--texto-fraco); }
+  .miniatura-vazia { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; text-align: center; font-size: 15px; font-weight: 700; color: var(--texto-fraco); }
   .miniatura-vazia svg.i { width: 56px; height: 56px; }
   .heroi > .miniatura:hover .miniatura-vazia { color: var(--texto); }
   .miniatura:has(img:not([hidden])) .miniatura-vazia { display: none; }

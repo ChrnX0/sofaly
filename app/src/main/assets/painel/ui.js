@@ -184,10 +184,10 @@ async function carregarPoderes() {
   const explica = $('poderesExplica');
   explica.hidden = !faltam.length;
   explica.textContent = faltam.length ? (caiu[0] || faltam[0]).sem : '';
-  passoReligar = caiu.find((p) => p.passo)?.passo || null;
+  passoReligar = (caiu.find((p) => p.passo) || {}).passo || null;
   $('btnReligarPoder').hidden = !passoReligar;
 }
-$('btnReligarPoder')?.addEventListener('click', async () => {
+if ($('btnReligarPoder')) $('btnReligarPoder').addEventListener('click', async () => {
   if (!passoReligar) return;
   try { await chamar('POST', '/api/primeira/poderes', { passo: passoReligar }); aviso('Abriu na TV. Use o controle.', 'ok'); }
   catch (e) { aviso(textoErro(e), 'erro'); }

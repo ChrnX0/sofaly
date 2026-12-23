@@ -45,10 +45,10 @@ function vizinhos() {
 
 /** O nome que o link mostra: o título do bloco e, se mora em outra página, o nome dela ("Hora de dormir · Família"). */
 function nomeDoBloco(cartao, deOnde) {
-  const t = cartao.querySelector(':scope > h2')?.textContent.trim() || '';
+  const t = (cartao.querySelector(':scope > h2') && cartao.querySelector(':scope > h2').textContent.trim()) || '';
   const pagina = cartao.closest('.painel-aba');
   if (!pagina || pagina === deOnde) return t;
-  return t + ' · ' + (pagina.querySelector('.titulo-pagina')?.textContent.trim() || '');
+  return t + ' · ' + ((pagina.querySelector('.titulo-pagina') && pagina.querySelector('.titulo-pagina').textContent.trim()) || '');
 }
 
 function montarConversas() {
