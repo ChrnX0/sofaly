@@ -139,7 +139,11 @@ class HomeEventosLeitorTest {
         sam.setTouchExplorationEnabled(true)
         check(am().isEnabled) { "AccessibilityManager.isEnabled continua false" }
 
-        val a = Robolectric.buildActivity(MainActivity::class.java).setup().get()
+        val tela = Robolectric.buildActivity(MainActivity::class.java).setup()
+        // O Android dá o foco da janela à HOME à vista; o Robolectric não. Sem ele a HOME se acha coberta por outra janela
+        // e para de se mexer (HomeCovered.kt, 23/12/2026), e a fase do texto andando não provaria nada.
+        tela.windowFocusChanged(true)
+        val a = tela.get()
         ShadowLooper.idleMainLooper(1500, TimeUnit.MILLISECONDS)
         val ate = System.currentTimeMillis() + 8000
         while (a.focoInicialNaTv && System.currentTimeMillis() < ate) { Thread.sleep(50); ShadowLooper.idleMainLooper(50, TimeUnit.MILLISECONDS) }
