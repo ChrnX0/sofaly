@@ -52,7 +52,7 @@ jobs:
       # 23/12/2026: sintaxe ou API mais nova que o WebView do Android 10 (o mínimo do app do celular) não volta.
       - name: Navegador velho (Chrome 74)
         run: |
-          npm install --no-save --no-package-lock acorn@8.15.0 acorn-walk@8.3.4
+          npm install --no-save --no-package-lock --ignore-scripts acorn@8.15.0 acorn-walk@8.3.4
           node scripts/panel-old-browsers.mjs
       - name: playwright-core (sem navegador)
         run: npm install --no-save --no-package-lock playwright-core@1.63.0

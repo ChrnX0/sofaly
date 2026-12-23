@@ -14,6 +14,8 @@ const NOVAS = {
   allSettled: 76, any: 85, groupBy: 117, withResolvers: 119, randomUUID: 92, structuredClone: 98, checkVisibility: 105,
   showPicker: 99, reportError: 95,
 };
+// Estes compat.js completa, mas só o painel o carrega: nas páginas familia/ e fone/ continuam proibidos.
+const SO_NO_PAINEL = { replaceChildren: 86 };
 const CLASSES = { WeakRef: 84, FinalizationRegistry: 84, CompressionStream: 80, DecompressionStream: 80 };
 
 function conferirJs(nome, codigo) {
@@ -29,6 +31,9 @@ function conferirJs(nome, codigo) {
     if (n.type === 'CallExpression') {
       const c = n.callee;
       const chamada = c.type === 'Identifier' ? c.name : c.type === 'MemberExpression' && !c.computed ? c.property.name : '';
+      if (!nome.startsWith('painel/') && Object.prototype.hasOwnProperty.call(SO_NO_PAINEL, chamada)) {
+        falhas.push(`${onde()}: ${chamada}() pede Chrome ${SO_NO_PAINEL[chamada]} e esta página não carrega compat.js`);
+      }
       if (Object.prototype.hasOwnProperty.call(NOVAS, chamada)) falhas.push(`${onde()}: ${chamada}() pede Chrome ${NOVAS[chamada]}`);
     }
     if (n.type === 'NewExpression' && Object.prototype.hasOwnProperty.call(CLASSES, n.callee.name)) {
