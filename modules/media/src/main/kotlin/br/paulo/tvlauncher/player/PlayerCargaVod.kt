@@ -3,6 +3,7 @@ package br.paulo.tvlauncher.player
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.ClockAge
+import br.paulo.tvlauncher.DiskWriteQueue
 import br.paulo.tvlauncher.JsonEmFluxo
 import java.io.File
 
@@ -189,8 +190,7 @@ fun PlayerCarga.fichaSerieGuardada(ctx: Context, s: Serie): FichaSerie? = lerGua
 private fun PlayerCarga.pastaFichas(ctx: Context) = br.paulo.tvlauncher.ExternalStore.cache(ctx, "fichas", File(ctx.cacheDir, "fichas"))
 
 private fun <T> PlayerCarga.lerGuardada(ctx: Context, nome: String, ler: (String) -> T?): T? {
-    val arq = File(pastaFichas(ctx), nome)
-    return if (arq.exists()) runCatching { ler(arq.readText()) }.getOrNull() else null
+    return textoGuardado(File(pastaFichas(ctx), nome))?.let { t -> runCatching { ler(t) }.getOrNull() }
 }
 
 /**
@@ -203,16 +203,24 @@ private fun <T> PlayerCarga.fichaComDisco(ctx: Context, nome: String, ler: (Stri
     val daRede = runCatching { baixar() }.onFailure { Log.w(TAG, "ficha: ${it.javaClass.simpleName}") }.getOrNull()
     val lida = daRede?.let { t -> runCatching { ler(t) }.getOrNull() }
     if (lida != null && daRede != null) {
-        runCatching {
+        // A tela não espera o pen drive (DiskWriteQueue): a ficha abre e a cópia é gravada quando a tela ficar quieta.
+        gravarFichas.put(arq, daRede.toByteArray(Charsets.UTF_8)) { alvo, bytes ->
             pasta.mkdirs()
-            gravarAtomico(arq, daRede)
+            gravarAtomico(alvo, bytes.toString(Charsets.UTF_8))
             val todos = pasta.listFiles().orEmpty().associate { it.name to it.lastModified() }
             FimDoVideo.podar(todos).forEach { File(pasta, it).delete() }
         }
         return lida
     }
-    return if (arq.exists()) runCatching { ler(arq.readText()) }.getOrNull() else null
+    return textoGuardado(arq)?.let { t -> runCatching { ler(t) }.getOrNull() }
 }
+
+/** Fichas que esperam a gravação. Teto pequeno: são textos, e a ficha perdida é baixada de novo. */
+private val gravarFichas = DiskWriteQueue(2L * 1024 * 1024)
+
+/** O texto guardado de uma ficha: o que ainda espera a gravação ou o do disco. */
+private fun textoGuardado(arq: File): String? = gravarFichas.pending(arq)?.toString(Charsets.UTF_8)
+    ?: DiskWriteQueue.reading { runCatching { if (arq.exists()) arq.readText() else null }.getOrNull() }
 
 // ---------------------------------------------------------------- séries (só contas Xtream)
 

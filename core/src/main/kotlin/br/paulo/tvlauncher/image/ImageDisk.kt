@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.image
 
+import br.paulo.tvlauncher.ClockAge
+import br.paulo.tvlauncher.DiskWriteQueue
 import java.io.File
 import java.security.MessageDigest
 import java.util.concurrent.atomic.AtomicInteger
@@ -11,6 +13,7 @@ import java.util.concurrent.atomic.AtomicInteger
  */
 object ImageDisk {
     private const val PRUNE_EVERY = 40
+    private const val USED_EVERY_MS = 24 * 60 * 60_000L
     private val written = AtomicInteger()
 
     /** O que veio: os bytes, o arquivo deles e se vieram do disco (estragado do disco: [Read.file] pode ser apagado). */
@@ -18,28 +21,39 @@ object ImageDisk {
 
     fun file(dir: File, url: String): File = File(dir, sha1(url))
 
+    /** Capas que chegaram da rede e esperam a vez de ir para o disco (teto de memória: ~80 pôsteres). */
+    private val queue = DiskWriteQueue(8L * 1024 * 1024)
+
     /**
-     * Os bytes de [url]: do disco, se já estão lá, ou de [download] (null = não veio), gravados para a próxima vez.
+     * Os bytes de [url]: da fila de gravação, do disco ou de [download] (null = não veio). O que veio da rede volta na
+     * hora e é gravado depois, por [writes]: o pen drive pode parar por segundos, e a tela não espera por ele.
+     */
+    fun read(dir: File, url: String, maxBytes: Long, writes: DiskWriteQueue = queue, download: (String) -> ByteArray?): Read? {
+        val arquivo = file(dir, url)
+        writes.pending(arquivo)?.let { return Read(it, arquivo, false) }
+        // Sem conferir exists() antes (caça 02/12/2026): a poda de outra thread ou processo podia apagar o arquivo entre
+        // as duas coisas, e o readBytes lançava. Arquivo que sumiu = não estava no disco: baixa de novo.
+        DiskWriteQueue.reading { runCatching { arquivo.readBytes() }.getOrNull() }?.let {
+            // O "último uso" da poda. Uma vez por dia basta: gravar a data a cada leitura também ocupa o pen drive.
+            if (ClockAge.of(arquivo.lastModified()) > USED_EVERY_MS) arquivo.setLastModified(System.currentTimeMillis())
+            return Read(it, arquivo, true)
+        }
+        val bytes = download(url) ?: return null
+        writes.put(arquivo, bytes) { alvo, b -> write(dir, alvo, b, maxBytes) }
+        return Read(bytes, arquivo, false)
+    }
+
+    /**
      * Grava num temporário de nome único e renomeia: a HOME e o processo do player escrevem na mesma pasta, e com nome
      * fixo um truncava o do outro e o rename publicava um arquivo cortado. A cada [PRUNE_EVERY] gravações, poda até
      * [maxBytes] (o Android só limpa cache de app quando o aparelho já está sem espaço).
      */
-    fun read(dir: File, url: String, maxBytes: Long, download: (String) -> ByteArray?): Read? {
-        val arquivo = file(dir, url)
-        // Sem conferir exists() antes (caça 02/12/2026): a poda de outra thread ou processo podia apagar o arquivo entre
-        // as duas coisas, e o readBytes lançava. Arquivo que sumiu = não estava no disco: baixa de novo.
-        runCatching { arquivo.readBytes() }.getOrNull()?.let {
-            arquivo.setLastModified(System.currentTimeMillis())   // lido agora: vira o "último uso"
-            return Read(it, arquivo, true)
-        }
-        val bytes = download(url) ?: return null
-        runCatching {
-            dir.mkdirs()
-            val tmp = File.createTempFile(arquivo.name, ".tmp", dir)
-            try { tmp.writeBytes(bytes); tmp.renameTo(arquivo) } finally { tmp.delete() }
-            if (written.incrementAndGet() % PRUNE_EVERY == 1) prune(dir, maxBytes)
-        }
-        return Read(bytes, arquivo, false)
+    private fun write(dir: File, arquivo: File, bytes: ByteArray, maxBytes: Long) {
+        dir.mkdirs()
+        val tmp = File.createTempFile(arquivo.name, ".tmp", dir)
+        var ok = false
+        try { tmp.writeBytes(bytes); ok = tmp.renameTo(arquivo) } finally { if (!ok) tmp.delete() }
+        if (written.incrementAndGet() % PRUNE_EVERY == 1) prune(dir, maxBytes)
     }
 
     fun prune(dir: File, maxBytes: Long) {
