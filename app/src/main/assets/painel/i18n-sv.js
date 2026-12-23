@@ -1438,6 +1438,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Host repetido":"Upprepad Host",
 "IP inválido (ex.: 192.168.1.10)":"Ogiltig IP (t.ex. 192.168.1.10)",
 "JSON inválido":"Ogiltig JSON",
+"Teto inválido: use um número de 0 para cima (0 = sem teto).":"Ogiltigt tak: ange ett tal från 0 och uppåt (0 = inget tak).",
 "MAC inválido (ex.: AA:BB:CC:DD:EE:FF)":"Ogiltig MAC (t.ex. AA:BB:CC:DD:EE:FF)",
 "PIN errado demais: o painel foi desligado. Religue na TV, em Configurações › Casa e celular.":"För många fel pinkoder: panelen stängdes av. Slå på den igen på tv:n under Inställningar › Hem och telefon.",
 "PIN errado":"Fel PIN-kod",

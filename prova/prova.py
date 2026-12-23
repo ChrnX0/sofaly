@@ -233,6 +233,25 @@ def so_desta_vez():
     sh('shell', 'am', 'force-stop', PKG); time.sleep(75)
     ok(not concedida(CAM), '"só desta vez": expirou sozinha (' + marcas(CAM) + ')')
 
+if os.environ.get('PARTE') == 'painel':   # passe curto: o app contra o painel da TV final (main 60e966b50e)
+    sh('shell', 'pm', 'grant', PKG, CAM); sh('shell', 'pm', 'grant', PKG, MIC)
+    sh('logcat', '-c'); abrir_painel(); foto('painel-1-inicio')
+    tocar(achar_web('Tudo', nav=True)); time.sleep(2); tocar(achar_web('Celular e TV')); time.sleep(3); foto('painel-2-celular-e-tv')
+    ok(achar_web('Mostrar na TV', classe='Button') is not None, 'painel: Celular e TV mostra o botão da câmera')
+    ok('PainelActivity' in topo(), 'painel completo continua na frente')
+    for _ in range(4):
+        if 'ControleActivity' in topo(): break
+        sh('shell', 'input', 'keyevent', 'KEYCODE_BACK'); time.sleep(2)
+    n = esperar(lambda: achar('Transmitir para outra TV'))
+    ok(n is not None, 'controle tem o botão Transmitir para outra TV')
+    if n is not None:
+        tocar(n); time.sleep(8); foto('painel-3-transmitir'); t = textos(); print('  TELA', t)
+        ok('TransmitirActivity' in topo(), 'Transmitir para outra TV abriu')
+        ok('Transmitir para outra TV' in t and len(t) > 1, 'Transmitir mostra título e situação')
+    crash = sh('logcat', '-b', 'crash', '-d'); ok(PKG not in crash, 'nenhuma queda do app no logcat')
+    print(open('prova/log.txt').read()[-1500:]); srv.kill()
+    print('\n%d falha(s)' % len(falhas)); raise SystemExit(1 if falhas else 0)
+
 for r in [int(os.environ['RODADA'])]:   # uma rodada por emulador, para caber no limite de tempo
     antes = len(falhas); print(f'======== RODADA {r}', flush=True)
     parte = os.environ.get('PARTE', '')   # o emulador do Android 14 não aguenta a rodada inteira
