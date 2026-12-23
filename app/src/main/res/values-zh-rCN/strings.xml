@@ -528,6 +528,7 @@
     <string name="rede_tecla_segurar">长按 OK</string>
     <string name="rede_tecla_voltar">返回</string>
     <string name="rede_erro">服务器无响应。请重试。</string>
+    <string name="ficha_copia_guardada">服务器无响应。这是已保存的信息。</string>
     <string name="rede_erro_senha">服务器不接受该用户名或密码。</string>
     <string name="rede_erro_pasta">服务器有响应，但没有该名称的文件夹。</string>
     <string name="rede_erro_servidor">找不到服务器。请检查地址以及它是否在同一网络中。</string>

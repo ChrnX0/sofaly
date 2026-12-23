@@ -528,6 +528,7 @@
     <string name="rede_tecla_segurar">OK दबाए रखें</string>
     <string name="rede_tecla_voltar">BACK</string>
     <string name="rede_erro">सर्वर ने जवाब नहीं दिया। फिर कोशिश करें।</string>
+    <string name="ficha_copia_guardada">सर्वर ने जवाब नहीं दिया। यह सहेजी गई जानकारी है।</string>
     <string name="rede_erro_senha">सर्वर ने यूज़रनेम या पासवर्ड स्वीकार नहीं किया।</string>
     <string name="rede_erro_pasta">सर्वर ने जवाब दिया, पर उस नाम का कोई फ़ोल्डर नहीं है।</string>
     <string name="rede_erro_servidor">सर्वर नहीं मिला। पता और कि वह उसी नेटवर्क पर है, जाँचें।</string>

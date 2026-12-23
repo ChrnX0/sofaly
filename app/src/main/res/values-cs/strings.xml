@@ -603,6 +603,7 @@
     <string name="rede_tecla_segurar">podržet OK</string>
     <string name="rede_tecla_voltar">ZPĚT</string>
     <string name="rede_erro">Server neodpověděl. Zkuste to znovu.</string>
+    <string name="ficha_copia_guardada">Server neodpověděl. Toto jsou uložené podrobnosti.</string>
     <string name="rede_erro_senha">Server nepřijal uživatelské jméno nebo heslo.</string>
     <string name="rede_erro_pasta">Server odpověděl, ale nemá složku s tímto názvem.</string>
     <string name="rede_erro_servidor">Server nebyl nalezen. Zkontrolujte adresu a že je ve stejné síti.</string>

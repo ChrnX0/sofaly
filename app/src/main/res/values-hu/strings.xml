@@ -600,6 +600,7 @@
     <string name="rede_tecla_segurar">OK nyomva tartása</string>
     <string name="rede_tecla_voltar">VISSZA</string>
     <string name="rede_erro">A szerver nem válaszolt. Próbálja újra.</string>
+    <string name="ficha_copia_guardada">A szerver nem válaszolt. Ezek a mentett adatok.</string>
     <string name="rede_erro_senha">A szerver nem fogadta el a felhasználónevet vagy a jelszót.</string>
     <string name="rede_erro_pasta">A szerver válaszolt, de nincs ilyen nevű mappája.</string>
     <string name="rede_erro_servidor">A szerver nem található. Ellenőrizze a címet, és hogy ugyanazon a hálózaton van-e.</string>

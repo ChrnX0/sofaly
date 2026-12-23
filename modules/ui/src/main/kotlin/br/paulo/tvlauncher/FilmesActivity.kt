@@ -481,7 +481,7 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
     }
 
     // As fichas já lidas do disco (null = não tem guardada), só as últimas 60: a TV tem 2 GB.
-    private val fichasRapidas = object : LinkedHashMap<String, FichaFilme?>(64, 0.75f, true) {
+    internal val fichasRapidas = object : LinkedHashMap<String, FichaFilme?>(64, 0.75f, true) {
         override fun removeEldestEntry(e: MutableMap.MutableEntry<String, FichaFilme?>) = size > 60
     }
     /** Nota de fora (Trakt) já guardada, para a faixa da ficha rápida; lidas no Fundo. */

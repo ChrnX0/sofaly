@@ -600,6 +600,7 @@
     <string name="rede_tecla_segurar">κρατήστε OK</string>
     <string name="rede_tecla_voltar">ΠΙΣΩ</string>
     <string name="rede_erro">Ο διακομιστής δεν απάντησε. Δοκιμάστε ξανά.</string>
+    <string name="ficha_copia_guardada">Ο διακομιστής δεν απάντησε. Αυτά είναι τα αποθηκευμένα στοιχεία.</string>
     <string name="rede_erro_senha">Ο διακομιστής δεν δέχτηκε το όνομα χρήστη ή τον κωδικό.</string>
     <string name="rede_erro_pasta">Ο διακομιστής απάντησε, αλλά δεν έχει φάκελο με αυτό το όνομα.</string>
     <string name="rede_erro_servidor">Ο διακομιστής δεν βρέθηκε. Ελέγξτε τη διεύθυνση και ότι είναι στο ίδιο δίκτυο.</string>

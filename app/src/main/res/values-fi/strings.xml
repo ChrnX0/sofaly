@@ -600,6 +600,7 @@
     <string name="rede_tecla_segurar">pidä OK</string>
     <string name="rede_tecla_voltar">TAKAISIN</string>
     <string name="rede_erro">Palvelin ei vastannut. Yritä uudelleen.</string>
+    <string name="ficha_copia_guardada">Palvelin ei vastannut. Nämä ovat tallennetut tiedot.</string>
     <string name="rede_erro_senha">Palvelin ei hyväksynyt käyttäjätunnusta tai salasanaa.</string>
     <string name="rede_erro_pasta">Palvelin vastasi, mutta sillä ei ole sen nimistä kansiota.</string>
     <string name="rede_erro_servidor">Palvelinta ei löytynyt. Tarkista osoite ja että se on samassa verkossa.</string>

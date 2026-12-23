@@ -606,6 +606,7 @@
     <string name="rede_tecla_segurar">утримуйте OK</string>
     <string name="rede_tecla_voltar">НАЗАД</string>
     <string name="rede_erro">Сервер не відповів. Спробуйте ще раз.</string>
+    <string name="ficha_copia_guardada">Сервер не відповів. Показано збережені відомості.</string>
     <string name="rede_erro_senha">Сервер не прийняв ім\'я користувача або пароль.</string>
     <string name="rede_erro_pasta">Сервер відповів, але папки з такою назвою немає.</string>
     <string name="rede_erro_servidor">Сервер не знайдено. Перевірте адресу і що він у тій самій мережі.</string>

@@ -528,6 +528,7 @@
     <string name="rede_tecla_segurar">tieni premuto OK</string>
     <string name="rede_tecla_voltar">INDIETRO</string>
     <string name="rede_erro">Il server non ha risposto. Riprova.</string>
+    <string name="ficha_copia_guardada">Il server non ha risposto. Questa è la scheda salvata.</string>
     <string name="rede_erro_senha">Nome utente o password non accettati dal server.</string>
     <string name="rede_erro_pasta">Il server ha risposto, ma non ha una cartella con quel nome.</string>
     <string name="rede_erro_servidor">Server non trovato. Controlla l’indirizzo e che sia sulla stessa rete.</string>

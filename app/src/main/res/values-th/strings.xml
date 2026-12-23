@@ -600,6 +600,7 @@
     <string name="rede_tecla_segurar">กด OK ค้าง</string>
     <string name="rede_tecla_voltar">BACK</string>
     <string name="rede_erro">เซิร์ฟเวอร์ไม่ตอบสนอง โปรดลองอีกครั้ง</string>
+    <string name="ficha_copia_guardada">เซิร์ฟเวอร์ไม่ตอบสนอง นี่คือรายละเอียดที่บันทึกไว้</string>
     <string name="rede_erro_senha">เซิร์ฟเวอร์ไม่ยอมรับชื่อผู้ใช้หรือรหัสผ่าน</string>
     <string name="rede_erro_pasta">เซิร์ฟเวอร์ตอบกลับ แต่ไม่มีโฟลเดอร์ชื่อนี้</string>
     <string name="rede_erro_servidor">ไม่พบเซิร์ฟเวอร์ ตรวจสอบที่อยู่และดูว่าอยู่ในเครือข่ายเดียวกัน</string>

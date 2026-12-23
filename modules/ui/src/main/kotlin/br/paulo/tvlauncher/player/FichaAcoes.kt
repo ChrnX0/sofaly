@@ -166,6 +166,12 @@ object FichaAcoes {
         lista.addView(v, LinearLayout.LayoutParams(-1, -2).apply { if (lista.childCount > 0) topMargin = dp(ctx, 6) })
     }
 
+    /** A linha "o servidor não respondeu, esta é a ficha guardada", embaixo dos dados (SavedDetails, 23/12/2026). */
+    fun avisoCopia(ctx: Context): TextView = TextView(ctx).apply {
+        text = ctx.getString(R.string.ficha_copia_guardada); tag = "copia"
+        textSize = Estilo.Leitura.DICA; setTextColor(Estilo.TEXTO_2); setPaddingRelative(0, Estilo.dp(ctx, 6), 0, 0)
+    }
+
     /** A sinopse cortada passou de [linhas]? Só se sabe depois de desenhada. */
     fun cortada(t: TextView): Boolean = t.layout?.let { l -> l.lineCount > 0 && l.getEllipsisCount(l.lineCount - 1) > 0 } == true
 

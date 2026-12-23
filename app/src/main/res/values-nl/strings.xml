@@ -600,6 +600,7 @@
     <string name="rede_tecla_segurar">OK ingedrukt houden</string>
     <string name="rede_tecla_voltar">TERUG</string>
     <string name="rede_erro">De server reageerde niet. Probeer het opnieuw.</string>
+    <string name="ficha_copia_guardada">De server reageerde niet. Dit zijn de opgeslagen gegevens.</string>
     <string name="rede_erro_senha">Gebruikersnaam of wachtwoord niet geaccepteerd door de server.</string>
     <string name="rede_erro_pasta">De server antwoordde, maar heeft geen map met die naam.</string>
     <string name="rede_erro_servidor">Server niet gevonden. Controleer het adres en of hij op hetzelfde netwerk zit.</string>

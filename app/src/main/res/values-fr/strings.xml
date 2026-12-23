@@ -528,6 +528,7 @@
     <string name="rede_tecla_segurar">maintenir OK</string>
     <string name="rede_tecla_voltar">RETOUR</string>
     <string name="rede_erro">Le serveur n’a pas répondu. Réessayez.</string>
+    <string name="ficha_copia_guardada">Le serveur n’a pas répondu. Voici la fiche enregistrée.</string>
     <string name="rede_erro_senha">Nom d’utilisateur ou mot de passe refusé par le serveur.</string>
     <string name="rede_erro_pasta">Le serveur a répondu, mais n’a aucun dossier de ce nom.</string>
     <string name="rede_erro_servidor">Serveur introuvable. Vérifiez l’adresse et qu’il est sur le même réseau.</string>

@@ -528,6 +528,7 @@
     <string name="rede_tecla_segurar">tahan OK</string>
     <string name="rede_tecla_voltar">BACK</string>
     <string name="rede_erro">Server tidak merespons. Coba lagi.</string>
+    <string name="ficha_copia_guardada">Server tidak merespons. Ini detail yang tersimpan.</string>
     <string name="rede_erro_senha">Nama pengguna atau kata sandi ditolak server.</string>
     <string name="rede_erro_pasta">Server menjawab, tetapi tidak punya folder dengan nama itu.</string>
     <string name="rede_erro_servidor">Server tidak ditemukan. Periksa alamatnya dan pastikan berada di jaringan yang sama.</string>

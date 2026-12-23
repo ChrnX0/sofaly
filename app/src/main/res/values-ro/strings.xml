@@ -603,6 +603,7 @@
     <string name="rede_tecla_segurar">țineți OK</string>
     <string name="rede_tecla_voltar">ÎNAPOI</string>
     <string name="rede_erro">Serverul nu a răspuns. Încercați din nou.</string>
+    <string name="ficha_copia_guardada">Serverul nu a răspuns. Acestea sunt detaliile salvate.</string>
     <string name="rede_erro_senha">Numele de utilizator sau parola nu au fost acceptate de server.</string>
     <string name="rede_erro_pasta">Serverul a răspuns, dar nu are un folder cu acest nume.</string>
     <string name="rede_erro_servidor">Serverul nu a fost găsit. Verificați adresa și că este în aceeași rețea.</string>

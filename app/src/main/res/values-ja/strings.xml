@@ -528,6 +528,7 @@
     <string name="rede_tecla_segurar">OK 長押し</string>
     <string name="rede_tecla_voltar">戻る</string>
     <string name="rede_erro">サーバーが応答しませんでした。もう一度お試しください。</string>
+    <string name="ficha_copia_guardada">サーバーが応答しませんでした。保存済みの情報を表示しています。</string>
     <string name="rede_erro_senha">ユーザー名またはパスワードがサーバーに受け付けられませんでした。</string>
     <string name="rede_erro_pasta">サーバーは応答しましたが、その名前のフォルダがありません。</string>
     <string name="rede_erro_servidor">サーバーが見つかりません。アドレスと、同じネットワークにあるかを確認してください。</string>
