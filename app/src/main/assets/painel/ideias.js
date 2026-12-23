@@ -485,7 +485,7 @@ async function carregarFino() {
     const j = lerCodigoVisual(r.codigo) || {};
     if (j.f) $('finoLetra').value = j.f;
     const a = j.a || {};
-    document.querySelectorAll('[data-fino]').forEach(s => { s.value = String(a[s.dataset.fino] ?? FINO_PADRAO[s.dataset.fino]); });
+    document.querySelectorAll('[data-fino]').forEach(s => { s.value = String(a[s.dataset.fino] != null ? a[s.dataset.fino] : FINO_PADRAO[s.dataset.fino]); });
   } catch (err) { mostrar($('statusFino'), textoErro(err)); }
 }
 

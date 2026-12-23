@@ -223,8 +223,8 @@ function pararVideo() {
   $(alvo.parar).hidden = true;
 }
 
-$('btnVideoExtras')?.addEventListener('click', () => verAoVivo());   // o cartão "Tela ao vivo" juntou-se ao Controle (painel v3)
-$('btnPararVideoExtras')?.addEventListener('click', pararVideo);
+if ($('btnVideoExtras')) $('btnVideoExtras').addEventListener('click', () => verAoVivo());   // o cartão "Tela ao vivo" juntou-se ao Controle (painel v3)
+if ($('btnPararVideoExtras')) $('btnPararVideoExtras').addEventListener('click', pararVideo);
 
 // ---------- recado com foto (a página reduz a foto antes de mandar) ----------
 
@@ -399,9 +399,9 @@ function resumoAcao(a) {
   const partes = t.campos.map((c) => {
     if (c.hora) return String(a.hora).padStart(2, '0') + ':' + String(a.minuto).padStart(2, '0');
     if (c.dias) return (c.op.find(([v]) => v === (a.dias || []).join(',')) || ['', ''])[1];
-    if (c.app) return (appsCena || []).find(([v]) => v === a[c.k])?.[1] || a[c.k];
-    if (c.casa) return (casaCena || []).find(([v]) => v === a[c.k])?.[1] || a[c.k];
-    if (c.plugin) return (botoesCena || []).find(([v]) => v === a[c.k])?.[1] || a[c.k];
+    if (c.app) return ((appsCena || []).find(([v]) => v === a[c.k]) || [])[1] || a[c.k];
+    if (c.casa) return ((casaCena || []).find(([v]) => v === a[c.k]) || [])[1] || a[c.k];
+    if (c.plugin) return ((botoesCena || []).find(([v]) => v === a[c.k]) || [])[1] || a[c.k];
     if (c.op) return (c.op.find(([v]) => v === String(a[c.k])) || ['', a[c.k]])[1];
     if (c.num) return a[c.k] + ' ' + c.sufixo.split(' ')[0];
     return a[c.k] ? `"${a[c.k]}"` : '';

@@ -47,7 +47,7 @@
     // "erro na TV: sem espaço livre"). "$1" continua cru: um nome de app que é chave de T não pode mudar de língua.
     function trocarPadrao(t, rx, e) {
       if (!/\$T\d/.test(e)) return t.replace(rx, e);
-      return t.replace(rx, (...a) => e.replace(/\$(T?)(\d)/g, (_, tr, n) => { const g = a[+n] == null ? '' : String(a[+n]); return tr ? (dono(g) ?? g) : g; }));
+      return t.replace(rx, (...a) => e.replace(/\$(T?)(\d)/g, (_, tr, n) => { const g = a[+n] == null ? '' : String(a[+n]); if (!tr) return g; const d = dono(g); return d != null ? d : g; }));
     }
     function traduzir(bruto) {
       const t = bruto.replace(/\s+/g, ' ').trim();

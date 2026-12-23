@@ -22,7 +22,7 @@ function todosOsItens() {
   // Painel v3: as 4 seções, as páginas (linhas de "Na TV" e "Configurações") e cada cartão pelo título dele,
   // para achar "Hora de dormir" sem saber em que página mora.
   for (const b of document.querySelectorAll('nav.abas .aba:not(.sub), .linha-hub')) {
-    const nome = b.querySelector('.t')?.textContent || b.querySelector('span:not(.ic)')?.textContent || b.textContent;
+    const nome = (b.querySelector('.t') || {}).textContent || (b.querySelector('span:not(.ic)') || {}).textContent || b.textContent;
     r.push({ tipo: 'Página', nome, icone: b.querySelector('.ic svg') || '›', fazer: () => mudarAba(b.dataset.aba) });
   }
   // Todo bloco com título entra (navigation.js dá id a quem não tem), e a frase que explica o bloco também conta:
@@ -32,8 +32,8 @@ function todosOsItens() {
     const cartao = h.parentElement;
     if (cartao.hidden || cartao.parentElement.closest('.cartao')) continue;
     const pagina = cartao.closest('.painel-aba');
-    const onde = pagina.querySelector('.titulo-pagina')?.textContent || '';
-    const sobre = cartao.querySelector(':scope > p')?.textContent || '';
+    const onde = (pagina.querySelector('.titulo-pagina') || {}).textContent || '';
+    const sobre = (cartao.querySelector(':scope > p') || {}).textContent || '';
     r.push({ tipo: onde, nome: h.textContent, sobre, icone: '›', fazer: () => irPara('x.' + cartao.id) });
   }
   for (const [nome, tecla, icone] of ACOES_BUSCA) {
@@ -151,7 +151,7 @@ $('caixaBusca').addEventListener('click', (ev) => { if (ev.target === $('caixaBu
 $('btnBusca').addEventListener('click', abrirBusca);
 
 document.addEventListener('keydown', (ev) => {
-  const digitando = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '') || document.activeElement?.isContentEditable;
+  const digitando = /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '') || (document.activeElement || {}).isContentEditable;
   if ((ev.key === 'k' || ev.key === 'K') && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); if ($('modal').hidden && !$('modalPerm').hidden) fecharPermissoes(); abrirBusca(); }
   else if (ev.key === '/' && !digitando && !document.querySelector('dialog[open]') && $('modal').hidden) { ev.preventDefault(); if (!$('modalPerm').hidden) fecharPermissoes(); abrirBusca(); }
 });

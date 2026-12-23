@@ -75,7 +75,7 @@
   function desenharLista() {
     const l = $('listaAlarmes');
     l.textContent = '';
-    const lista = Array.isArray(estado?.alarmes) ? estado.alarmes : [];
+    const lista = Array.isArray((estado || {}).alarmes) ? estado.alarmes : [];
     lista.forEach((a) => l.appendChild(linha(a)));
     $('alarmesVazio').hidden = lista.length > 0;
   }
@@ -128,16 +128,16 @@
     $('almHora').value = edicao.horario || (pad2(edicao.hora) + ':' + pad2(edicao.minuto));
     $('almNome').value = edicao.nome || '';
     marcarDias(Number(edicao.dias) || 0);
-    opcoes($('almSom'), SONS, edicao.som ?? 0);
-    const rampasLista = Array.isArray(estado?.rampas) && estado.rampas.length
+    opcoes($('almSom'), SONS, edicao.som != null ? edicao.som : 0);
+    const rampasLista = Array.isArray((estado || {}).rampas) && estado.rampas.length
       ? estado.rampas.map((s) => {
           const found = RAMPAS.find((x) => x[0] === Number(s));
           return found || [s, RAMPAS[0][1]];
         })
       : RAMPAS;
-    opcoes($('almRampa'), rampasLista, edicao.rampa ?? 90);
+    opcoes($('almRampa'), rampasLista, edicao.rampa != null ? edicao.rampa : 90);
     $('almBomDia').checked = edicao.bomDia !== false;
-    const cenasLista = [['', 'Nenhuma']].concat((Array.isArray(estado?.cenas) ? estado.cenas : []).map((n) => [n, n]));
+    const cenasLista = [['', 'Nenhuma']].concat((Array.isArray((estado || {}).cenas) ? estado.cenas : []).map((n) => [n, n]));
     if (edicao.cena && !cenasLista.some((c) => c[0] === edicao.cena)) cenasLista.push([edicao.cena, edicao.cena]);
     opcoes($('almCena'), cenasLista, edicao.cena || '');
     $('editorAlarme').hidden = false;

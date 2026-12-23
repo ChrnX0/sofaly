@@ -85,14 +85,14 @@ const comPrevia = () => itensPasta.filter((i) => !i.pasta && tipoDoArquivo(i.nom
 
 function andarPrevia(passo) {
   const l = comPrevia();
-  const i = l.findIndex((x) => x.nome === previaAtual?.nome);
+  const i = l.findIndex((x) => x.nome === (previaAtual || {}).nome);
   const prox = l[i + passo];
   if (prox) abrirPrevia(prox);
 }
 
 function atualizarSetas() {
   const l = comPrevia();
-  const i = l.findIndex((x) => x.nome === previaAtual?.nome);
+  const i = l.findIndex((x) => x.nome === (previaAtual || {}).nome);
   $('anteriorPrevia').disabled = i <= 0;
   $('proximaPrevia').disabled = i < 0 || i >= l.length - 1;
   $('posicaoPrevia').textContent = l.length > 1 && i >= 0 ? `${i + 1} de ${l.length}` : '';
@@ -122,7 +122,7 @@ $('conteudoPrevia').addEventListener('touchend', (ev) => {
   if (toqueX === null) return;
   const dx = ev.changedTouches[0].clientX - toqueX;
   toqueX = null;
-  if (Math.abs(dx) > 60 && tipoDoArquivo(previaAtual?.nome || '') === 'imagem') andarPrevia(dx < 0 ? 1 : -1);
+  if (Math.abs(dx) > 60 && tipoDoArquivo((previaAtual || {}).nome || '') === 'imagem') andarPrevia(dx < 0 ? 1 : -1);
 });
 
 // ---------- organizar: renomear, mover, apagar ----------

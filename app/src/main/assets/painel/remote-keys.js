@@ -67,7 +67,7 @@
   }
 
   function desenhar() {
-    const teclas = Array.isArray(estado?.teclas) ? estado.teclas : [];
+    const teclas = Array.isArray((estado || {}).teclas) ? estado.teclas : [];
     const sel = $('tecBotaoSelect');
     const valorAntes = sel.value;
     sel.textContent = '';
@@ -103,7 +103,7 @@
     if (apps) return apps;
     try {
       const r = await chamar('GET', '/api/apps');
-      apps = (Array.isArray(r?.apps) ? r.apps : []).filter((a) => a.abrivel && !a.oculto)
+      apps = (Array.isArray((r || {}).apps) ? r.apps : []).filter((a) => a.abrivel && !a.oculto)
         .sort((a, b) => (a.nome || '').localeCompare(b.nome || ''));
     } catch (e) { apps = []; }
     return apps;
@@ -123,7 +123,7 @@
       });
       sel.appendChild(grpApps);
     }
-    const listaCenas = Array.isArray(estado?.cenas) ? estado.cenas : [];
+    const listaCenas = Array.isArray((estado || {}).cenas) ? estado.cenas : [];
     if (listaCenas.length) {
       const grpCenas = el('optgroup'); grpCenas.label = 'Cena';
       listaCenas.forEach((nomeCena) => {
@@ -141,7 +141,7 @@
   }
 
   async function abrirEditor(codigo) {
-    const teclas = Array.isArray(estado?.teclas) ? estado.teclas : [];
+    const teclas = Array.isArray((estado || {}).teclas) ? estado.teclas : [];
     const t = teclas.find((x) => Number(x.codigo) === Number(codigo));
     if (!t) return;
     teclaAtual = t.codigo;
