@@ -99,7 +99,7 @@ object ManutencaoNoturna {
         // Mesmo defeito do backup noturno (22/12): o alarme é inexato e um reinício antes da entrega o trocava pelo de
         // amanhã. Passou há pouco e não tocou = toca daqui a 5 min (quem julga a janela da madrugada é o [aoTocar]).
         val armado = prefs(ctx).getLong("armado_para", 0L)
-        val perdido = quando == null && agora - armado < 2 * 60 * 60_000L &&
+        val perdido = quando == null && br.paulo.tvlauncher.ClockAge.of(armado, agora) < 2 * 60 * 60_000L &&
             BackupNoturnoRegras.alarmePerdido(armado, prefs(ctx).getLong("ultimo_alarme_em", 0L), 0L, agora)
         if (perdido) alvo = agora + 5 * 60_000L
         else prefs(ctx).edit().putLong("armado_para", alvo).apply()   // perdido: não regrava, outro reinício ainda o vê
