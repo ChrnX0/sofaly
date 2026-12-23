@@ -381,7 +381,7 @@ class AlarmeTocandoActivity : Activity() {
             Log.i("TvLauncher.Alarme", "Ouvir tocando: ${if (doTimer) "pausa" else "para"} para o alarme")
             br.paulo.tvlauncher.listen.OuvirEstado.comandar(app,
                 if (doTimer) br.paulo.tvlauncher.listen.OuvirEstado.PAUSAR_E_VOLTAR else br.paulo.tvlauncher.listen.OuvirEstado.PARAR)
-            if (doTimer) pausouOuvir = true   // direto: pelo runOnUiThread a tela podia fechar antes e o CONTINUAR não ia
+            if (doTimer) pausouOuvir = true   // direto: pelo runOnUiThread a tela podia fechar antes e o pedido de voltar não ia
         }
     }
 
@@ -488,7 +488,7 @@ class AlarmeTocandoActivity : Activity() {
         // Abre os toques da fila só agora, com esta tela já fechada (senão o Android os entregaria a ela de novo). Depois,
         // o que rotinas e lembretes pediram para abrir enquanto o alarme tocava (RingingAlarm).
         if (isFinishing) {
-            if (pausouOuvir) br.paulo.tvlauncher.listen.OuvirEstado.comandar(applicationContext, br.paulo.tvlauncher.listen.OuvirEstado.CONTINUAR)
+            if (pausouOuvir) br.paulo.tvlauncher.listen.OuvirEstado.comandar(applicationContext, br.paulo.tvlauncher.listen.OuvirEstado.VOLTAR_SE_LIVRE)
             for (i in fila + RingingAlarm.release()) {
                 try { applicationContext.startActivity(Intent(i).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
                 catch (e: Exception) { Log.w("TvLauncher.Alarme", "não reabri o toque da fila: ${e.safeSummary()}") }

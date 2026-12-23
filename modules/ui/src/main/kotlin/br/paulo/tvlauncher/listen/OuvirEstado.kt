@@ -36,12 +36,14 @@ object OuvirEstado {
     const val ALTERNAR = "alternar"
     const val PAUSAR = "pausar"
     const val CONTINUAR = "continuar"
-    /** Pausa de quem vai pedir [CONTINUAR] (o fim do timer): o som de quem pausou não conta como "outro app tocou". */
+    /** Pausa de quem vai pedir [VOLTAR_SE_LIVRE] (o fim do timer): o som de quem pausou não conta como "outro app tocou". */
     const val PAUSAR_E_VOLTAR = "pausar_e_voltar"
     const val PARAR = "parar"
+    /** Fecha um [PAUSAR_E_VOLTAR]: continua, ou para de vez se outro app ficou tocando enquanto isso. */
+    const val VOLTAR_SE_LIVRE = "voltar_se_livre"
     const val AVANCAR = "avancar"   // podcast: +30 s
     const val VOLTAR = "voltar"     // podcast: -15 s
-    val COMANDOS = setOf(ALTERNAR, PAUSAR, PAUSAR_E_VOLTAR, CONTINUAR, PARAR, AVANCAR, VOLTAR)
+    val COMANDOS = setOf(ALTERNAR, PAUSAR, PAUSAR_E_VOLTAR, VOLTAR_SE_LIVRE, CONTINUAR, PARAR, AVANCAR, VOLTAR)
 
     /**
      * [tipo] "radio" (depois "podcast"); [id] da fonte; [titulo] = o nome da rádio; [detalhe] = a música que ela manda

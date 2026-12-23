@@ -36,6 +36,7 @@ class OuvirRegrasTest {
         assertTrue(outro(vaiVoltar = false))
         assertFalse(outro(vaiVoltar = false, ha = 500))
         assertTrue(fonte("AlarmeTocandoActivity.kt").contains("OuvirEstado.PAUSAR_E_VOLTAR"))
+        assertTrue(fonte("AlarmeTocandoActivity.kt").contains("OuvirEstado.VOLTAR_SE_LIVRE"))
     }
 
     /** listen-7: um laço de texto da fala por episódio (A → B → A não começa o 2º). */
