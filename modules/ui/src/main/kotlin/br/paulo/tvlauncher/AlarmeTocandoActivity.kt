@@ -380,7 +380,7 @@ class AlarmeTocandoActivity : Activity() {
             if (br.paulo.tvlauncher.listen.OuvirEstado.ler(app)?.tocando != true) return@rodar
             Log.i("TvLauncher.Alarme", "Ouvir tocando: ${if (doTimer) "pausa" else "para"} para o alarme")
             br.paulo.tvlauncher.listen.OuvirEstado.comandar(app,
-                if (doTimer) br.paulo.tvlauncher.listen.OuvirEstado.PAUSAR else br.paulo.tvlauncher.listen.OuvirEstado.PARAR)
+                if (doTimer) br.paulo.tvlauncher.listen.OuvirEstado.PAUSAR_E_VOLTAR else br.paulo.tvlauncher.listen.OuvirEstado.PARAR)
             if (doTimer) pausouOuvir = true   // direto: pelo runOnUiThread a tela podia fechar antes e o CONTINUAR não ia
         }
     }

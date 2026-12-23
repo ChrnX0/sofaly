@@ -36,10 +36,12 @@ object OuvirEstado {
     const val ALTERNAR = "alternar"
     const val PAUSAR = "pausar"
     const val CONTINUAR = "continuar"
+    /** Pausa de quem vai pedir [CONTINUAR] (o fim do timer): o som de quem pausou não conta como "outro app tocou". */
+    const val PAUSAR_E_VOLTAR = "pausar_e_voltar"
     const val PARAR = "parar"
     const val AVANCAR = "avancar"   // podcast: +30 s
     const val VOLTAR = "voltar"     // podcast: -15 s
-    val COMANDOS = setOf(ALTERNAR, PAUSAR, CONTINUAR, PARAR, AVANCAR, VOLTAR)
+    val COMANDOS = setOf(ALTERNAR, PAUSAR, PAUSAR_E_VOLTAR, CONTINUAR, PARAR, AVANCAR, VOLTAR)
 
     /**
      * [tipo] "radio" (depois "podcast"); [id] da fonte; [titulo] = o nome da rádio; [detalhe] = a música que ela manda
@@ -52,6 +54,14 @@ object OuvirEstado {
                       val pid: Int, val desde: Long, val ate: Long = 0L)
 
     // ---------------------------------------------------------------- puro
+
+    /**
+     * Pausada e com som no aparelho: é de outro app, para de vez? Não quando alguém vai devolver o som ([passageira]: o
+     * Assistente; [vaiVoltar]: o timer, cujo toque é o som que se ouve), nem logo depois de pausar ([pausadoHaMs]: o
+     * nosso próprio som ainda pode constar como ativo).
+     */
+    fun outroAppTocou(ativo: Boolean, pausado: Boolean, passageira: Boolean, vaiVoltar: Boolean, pausadoHaMs: Long,
+                      temSom: Boolean): Boolean = ativo && pausado && !passageira && !vaiVoltar && pausadoHaMs >= 2_000 && temSom
 
     fun paraJson(e: Estado): String = JSONObject().put("tipo", e.tipo).put("id", e.id).put("titulo", e.titulo)
         .put("detalhe", e.detalhe).put("tocando", e.tocando).put("pid", e.pid).put("desde", e.desde).put("ate", e.ate).toString()
