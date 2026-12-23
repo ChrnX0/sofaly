@@ -505,6 +505,7 @@ object PainelWeb {
     private val TIPOS = mapOf(
         "/" to ("index.html" to "text/html; charset=utf-8"),
         "/app.js" to ("app.js" to "text/javascript; charset=utf-8"),
+        "/compat.js" to ("compat.js" to "text/javascript; charset=utf-8"),   // navegador velho (23/12/2026)
         "/i18n.js" to ("i18n.js" to "text/javascript; charset=utf-8"),   // ideia 76: escolhe a língua do navegador
         "/i18n-en.js" to ("i18n-en.js" to "text/javascript; charset=utf-8"),   // as línguas do app (14 em 17/11/2026, 26 em 24/11/2026)
         "/i18n-es.js" to ("i18n-es.js" to "text/javascript; charset=utf-8"),

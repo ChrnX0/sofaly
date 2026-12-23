@@ -464,7 +464,7 @@ const idDaAba = (nome) => 'aba' + nome.charAt(0).toUpperCase() + nome.slice(1);
 
 let paginaAtual = 'inicio';
 /** A página aberta tem os cartões da aba antiga [antiga]? (Para os relógios que só atualizam com a aba à vista.) */
-const abaAberta = (antiga) => !$('telaPainel').hidden && (PAGINAS[paginaAtual]?.acorda || []).includes(antiga);
+const abaAberta = (antiga) => !$('telaPainel').hidden && ((PAGINAS[paginaAtual] || {}).acorda || []).includes(antiga);
 
 /**
  * Mostra uma página e esconde as outras. [historico]=false quando veio do botão Voltar do navegador (não empilha de
@@ -1619,7 +1619,7 @@ $('btnDriveCancelar').addEventListener('click', async () => {
 });
 $('btnDriveDesconectar').addEventListener('click', async () => {
   const r = await confirmar('Desconectar o Google Drive?',
-    `A TV deixa de enviar cópias para ${estadoNoturno?.drive || 'a conta'} e o acesso é tirado também no Google. As cópias que já estão no Drive ficam lá.`,
+    `A TV deixa de enviar cópias para ${(estadoNoturno || {}).drive || 'a conta'} e o acesso é tirado também no Google. As cópias que já estão no Drive ficam lá.`,
     'Desconectar', () => chamar('POST', '/api/backup/drive/desconectar'));
   if (r) { desenharNoturno(r); aviso('Google Drive desconectado.', 'ok'); }
 });
@@ -1698,21 +1698,21 @@ function desenharConfig(r) {
   $('cfgCartaoDescanso').value = r.cartaoDescanso || 'line';
   $('cfgIlhaDescanso').value = r.ilhaDescanso || 'card_beside';
   $('cfgModoDescanso').value = r.modoDescanso || 'dim';
-  $('cfgComecarDescanso').value = String(r.comecarDescanso ?? 1);
+  $('cfgComecarDescanso').value = String(r.comecarDescanso != null ? r.comecarDescanso : 1);
   $('cfgIlhaClima').checked = !!r.ilhaClima;
   $('cfgIlhaContagem').checked = !!r.ilhaContagem;
   $('cfgIlhaAmanha').checked = !!r.ilhaAmanha;
-  $('cfgRodarFaixa').value = String(r.rodarFaixa ?? 15);
-  $('cfgSomDormir').value = String(r.somDormir ?? 0);
-  $('cfgEnergiaWatts').value = String(r.energiaWatts ?? 0);
-  $('cfgEnergiaCentavos').value = String(r.energiaCentavos ?? 0);
+  $('cfgRodarFaixa').value = String(r.rodarFaixa != null ? r.rodarFaixa : 15);
+  $('cfgSomDormir').value = String(r.somDormir != null ? r.somDormir : 0);
+  $('cfgEnergiaWatts').value = String(r.energiaWatts != null ? r.energiaWatts : 0);
+  $('cfgEnergiaCentavos').value = String(r.energiaCentavos != null ? r.energiaCentavos : 0);
   soClassicoDescanso();
   $('cfgLugarDescanso').value = r.lugarDescanso || 'top_start';
   $('cfgParental').checked = r.parental;
   $('cfgParentalDet').textContent = `(${r.parentalCanais} canal(is) ou categoria(s) escolhidos)`;
   $('cfgInfantil').checked = r.infantil;
   $('cfgInfantilDet').textContent = `(${r.infantis} categoria(s) infantil(is))`;
-  $('cfgIdadeInfantil').value = String(r.idadeInfantil ?? -1);
+  $('cfgIdadeInfantil').value = String(r.idadeInfantil != null ? r.idadeInfantil : -1);
   $('cfgVisita').checked = r.visita;
   $('cfgUnidadeRede').checked = r.unidadeRede;
   $('cfgUnidadeRedeEndereco').textContent = r.unidadeRede ? (r.unidadeRedeEndereco || 'ligue o https (Acesso remoto › Instalar como app)') : 'desligada';
@@ -2477,7 +2477,7 @@ async function transmitirPara(de, nome, ancora, status) {
   let r;
   try { r = await chamar('GET', '/api/cast/aparelhos'); } catch (e) { mostrar(status, textoErro(e)); return; }
   // Resposta sem a lista ({}: outra versão da TV) mostra o aviso padrão, não "nenhuma TV".
-  if (!Array.isArray(r?.aparelhos)) { mostrar(status, MSG_RESPOSTA_INESPERADA); return; }
+  if (!Array.isArray((r || {}).aparelhos)) { mostrar(status, MSG_RESPOSTA_INESPERADA); return; }
   if (!r.aparelhos.length) { mostrar(status, 'Nenhuma TV encontrada.'); return; }
   const lista = document.createElement('span');
   lista.className = 'cast-escolha';
@@ -2523,7 +2523,7 @@ $('btnCastAgora').addEventListener('click', async () => {
   if (!atual()) return;
   lista.replaceChildren();
   // Resposta sem a lista ({}: outra versão da TV) mostra o aviso padrão, não "nenhuma TV".
-  if (!Array.isArray(r?.aparelhos)) { mostrar(status, MSG_RESPOSTA_INESPERADA); return; }
+  if (!Array.isArray((r || {}).aparelhos)) { mostrar(status, MSG_RESPOSTA_INESPERADA); return; }
   if (!r.aparelhos.length) { mostrar(status, 'Nenhuma TV encontrada.'); return; }
   for (const a of r.aparelhos) {
     const b = document.createElement('button');
@@ -3769,7 +3769,7 @@ $('arquivosEnviar').addEventListener('change', (ev) => {
 
 // Arrastar arquivos do computador para a aba Arquivos envia para a pasta aberta (mesmo caminho do botão).
 $('abaArquivos').addEventListener('dragover', (ev) => {
-  if (![...(ev.dataTransfer?.types || [])].includes('Files')) return;
+  if (![...((ev.dataTransfer || {}).types || [])].includes('Files')) return;
   ev.preventDefault();
   $('abaArquivos').dataset.soltar = 'Solte para enviar para ' + (pastaAtual ? pastaAtual.split('/').pop() : 'a memória interna');
   $('abaArquivos').classList.add('soltando');
@@ -3777,7 +3777,7 @@ $('abaArquivos').addEventListener('dragover', (ev) => {
 $('abaArquivos').addEventListener('dragleave', (ev) => { if (ev.target === $('abaArquivos')) $('abaArquivos').classList.remove('soltando'); });
 $('abaArquivos').addEventListener('drop', (ev) => {
   $('abaArquivos').classList.remove('soltando');
-  if (!ev.dataTransfer?.files?.length) return;
+  if (!((ev.dataTransfer || {}).files || []).length) return;
   ev.preventDefault();
   // Pasta arrastada vem como "arquivo" de 0 byte sem tipo: o envio dela falharia; avisa em vez de mandar.
   const arquivos = [...ev.dataTransfer.files].filter((f) => f.size > 0 || f.type);
@@ -3794,7 +3794,7 @@ const PASTA_NA_TV = 'Movies';
 // aberta (ouvinte próprio dela); em qualquer outra aba, manda para a TV e toca.
 const naAbaArquivos = (ev) => $('abaArquivos').contains(ev.target) && !$('abaArquivos').hidden;
 document.addEventListener('dragover', (ev) => {
-  if (![...(ev.dataTransfer?.types || [])].includes('Files')) return;
+  if (![...((ev.dataTransfer || {}).types || [])].includes('Files')) return;
   ev.preventDefault();   // sem isto o navegador abre o arquivo ao soltar
   if (naAbaArquivos(ev)) return;
   $('abaControle').dataset.soltar = 'Solte para ver na TV';
@@ -3802,11 +3802,11 @@ document.addEventListener('dragover', (ev) => {
 });
 document.addEventListener('dragleave', (ev) => { if (!ev.relatedTarget) $('abaControle').classList.remove('soltando'); });
 document.addEventListener('drop', async (ev) => {
-  if (![...(ev.dataTransfer?.types || [])].includes('Files')) return;
+  if (![...((ev.dataTransfer || {}).types || [])].includes('Files')) return;
   ev.preventDefault();
   $('abaControle').classList.remove('soltando');
   if (naAbaArquivos(ev)) return;   // a aba Arquivos já tratou (envia para a pasta aberta)
-  const f = ev.dataTransfer.files?.[0];
+  const f = (ev.dataTransfer.files || [])[0];
   if (f) await verNaTv(f);
 });
 
@@ -4311,7 +4311,7 @@ function manterNaVista(alvo, ms = 3000) {
   manterNaVista.parar = parar;
   for (const s of SINAIS) window.addEventListener(s, parar, true);
   // Com "reduzir movimento" a rolagem é instantânea (WCAG 2.3.3), igual à de navigation.js.
-  alvo.scrollIntoView({ behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  alvo.scrollIntoView({ behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   realcar();
   let antes = noDocumento();
   const passo = () => {

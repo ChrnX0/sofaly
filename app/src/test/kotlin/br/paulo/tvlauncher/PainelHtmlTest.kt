@@ -34,7 +34,8 @@ class PainelHtmlTest {
         val i18n = html.indexOf("<script src=\"i18n.js\"")
         assertTrue("index.html carrega i18n.js", i18n >= 0)
         val outros = Regex("""<script\b[^>]*?\bsrc="([^"]+)"""").findAll(html).map { it.groupValues[1] }.toList()
-        assertEquals("i18n.js é o primeiro script", "i18n.js", outros.first())
+        // Só o compat.js vem antes: ele completa o que falta em navegador velho e o i18n.js já conta com isso.
+        assertEquals("compat.js e depois i18n.js", listOf("compat.js", "i18n.js"), outros.take(2))
         val js = listOf("src/main/assets/painel/i18n.js", "app/src/main/assets/painel/i18n.js").map(::File).first { it.isFile }.readText()
         assertTrue("só traduz fora do português", js.contains("/^pt/i.test(idioma)"))
     }
@@ -42,7 +43,7 @@ class PainelHtmlTest {
     /**
      * 04/12/2026 (desempenho): os scripts do painel são "defer" para a página desenhar sem esperar por eles. Um script
      * sem defer depois de um com defer rodaria ANTES dele e quebraria a ordem (o app.js precisa vir depois do
-     * i18n-<língua>.js, que o i18n.js enfileira com defer). Só i18n.js e cadeado.js (redireciona para https) ficam
+     * i18n-<língua>.js, que o i18n.js enfileira com defer). Só compat.js (navegador velho), i18n.js e cadeado.js (redireciona para https) ficam
      * síncronos, no começo.
      */
     @Test fun scriptsDoPainelSaoDeferNaOrdem() {
@@ -54,7 +55,7 @@ class PainelHtmlTest {
             if (i >= primeiroDefer) assertTrue("script sem defer depois de um com defer: $t", "defer" in t)
         }
         val sincronos = tags.take(primeiroDefer).map { Regex("""src="([^"]+)"""").find(it)!!.groupValues[1] }
-        assertEquals(listOf("i18n.js", "cadeado.js"), sincronos)
+        assertEquals(listOf("compat.js", "i18n.js", "cadeado.js"), sincronos)
         val i18n = listOf("src/main/assets/painel/i18n.js", "app/src/main/assets/painel/i18n.js").map(::File).first { it.isFile }.readText()
         assertTrue("o i18n.js tem de enfileirar a língua com defer", i18n.contains("document.write('<script defer src=\"i18n-'"))
     }

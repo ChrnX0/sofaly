@@ -123,7 +123,7 @@ let esperaIndice = 0;
 const pedirIndice = () => { clearTimeout(esperaIndice); esperaIndice = setTimeout(montarIndice, 120); };
 const observador = new MutationObserver((mudancas) => {
   // O próprio índice mexe na página (a fileira do celular): isso não conta.
-  if (mudancas.every((m) => m.target.closest?.('.indice-chips, .indice-pagina'))) return;
+  if (mudancas.every((m) => (m.target.closest && m.target.closest('.indice-chips, .indice-pagina')))) return;
   pedirIndice();
 });
 function observarPaginaAberta() {
@@ -168,8 +168,8 @@ function montarTudo() {
   for (const origem of ['abaNatv', 'abaAjustes']) {
     const de = $(origem);
     // Configurações tem 2 listas com título de grupo (Dia a dia / Sistema e avançado); Na TV tem uma só.
-    for (const lista of de?.querySelectorAll('.lista-hub') || []) {
-      const grupo = lista.previousElementSibling?.classList.contains('titulo-grupo') ? lista.previousElementSibling.textContent : '';
+    for (const lista of de && de.querySelectorAll('.lista-hub') || []) {
+      const grupo = lista.previousElementSibling && lista.previousElementSibling.classList.contains('titulo-grupo') ? lista.previousElementSibling.textContent : '';
       const titulo = document.createElement('h2');
       titulo.className = 'titulo-grupo';
       titulo.textContent = de.querySelector('.titulo-pagina').textContent + (grupo ? ' · ' + grupo : '');
@@ -190,7 +190,7 @@ function montarTudo() {
 
 /** Na barra de baixo do celular: Apps acende na página Apps; Tudo, em qualquer página de Na TV ou Configurações. */
 function acenderBarraDoCelular() {
-  const grupo = PAGINAS[paginaAtual]?.grupo || paginaAtual;
+  const grupo = (PAGINAS[paginaAtual] || {}).grupo || paginaAtual;
   for (const b of document.querySelectorAll('nav.abas .so-celular')) {
     const ativa = b.dataset.aba === 'apps' ? paginaAtual === 'apps'
       : paginaAtual === 'tudo' || (paginaAtual !== 'apps' && (grupo === 'natv' || grupo === 'ajustes'));
@@ -204,7 +204,7 @@ function acenderBarraDoCelular() {
 }
 const PAGINAS_TUDO = Object.keys(PAGINAS).filter((n) => ['natv', 'ajustes'].includes(PAGINAS[n].grupo));
 
-$('btnBuscaTudo')?.addEventListener('click', () => abrirBusca());
+if ($('btnBuscaTudo')) $('btnBuscaTudo').addEventListener('click', () => abrirBusca());
 
 document.addEventListener('aba', () => {
   acenderBarraDoCelular();
@@ -219,7 +219,9 @@ pedirIndice();
 
 // WCAG 2.4.1: "Pular para o conteúdo". O hash do painel é a rota das abas, então o clique não muda o endereço:
 // só leva o foco ao <main> (tabindex -1), e o próximo Tab cai no primeiro controle da página aberta.
-document.getElementById('pularConteudo')?.addEventListener('click', (e) => {
+const pular = document.getElementById('pularConteudo');
+if (pular) pular.addEventListener('click', (e) => {
   e.preventDefault();
-  document.getElementById('conteudoPrincipal')?.focus({ preventScroll: false });
+  const c = document.getElementById('conteudoPrincipal');
+  if (c) c.focus({ preventScroll: false });
 });

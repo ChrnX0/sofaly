@@ -7,6 +7,9 @@ on:
   pull_request:
     paths:
       - 'app/src/main/assets/painel/**'
+      - 'app/src/main/assets/familia/**'
+      - 'app/src/main/assets/fone/**'
+      - 'scripts/panel-old-browsers.mjs'
       - 'scripts/painel-navegador.mjs'
       - 'scripts/painel-medidas.mjs'
       - 'scripts/painel-tv-falsa.mjs'
@@ -46,6 +49,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+      # 23/12/2026: sintaxe ou API mais nova que o WebView do Android 10 (o mínimo do app do celular) não volta.
+      - name: Navegador velho (Chrome 74)
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts acorn@8.15.0 acorn-walk@8.3.4
+          node scripts/panel-old-browsers.mjs
       - name: playwright-core (sem navegador)
         run: npm install --no-save --no-package-lock playwright-core@1.63.0
       # PIN pedido/cancelado/errado, sessão caída, Copiar da IA e cada botão (TV de mentira que muda de comportamento).
