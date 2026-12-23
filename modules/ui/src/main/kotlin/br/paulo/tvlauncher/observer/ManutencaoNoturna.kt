@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.backup.BackupNoturnoRegras
 import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.resources.R
@@ -94,7 +95,14 @@ object ManutencaoNoturna {
         // Adiada (TV em uso às 4h) para daqui a 1 h: um reagendar comum (boot, acessibilidade religando) não pode trocar
         // as 5h pelas 4h de amanhã e perder a noite. O adiamento vale enquanto estiver no futuro e antes da hora normal.
         val adiado = prefs(ctx).getLong("adiado_para", 0L)
-        val alvo = quando ?: if (adiado in (agora + 1)..normal) adiado else normal
+        var alvo = quando ?: if (adiado in (agora + 1)..normal) adiado else normal
+        // Mesmo defeito do backup noturno (22/12): o alarme é inexato e um reinício antes da entrega o trocava pelo de
+        // amanhã. Passou há pouco e não tocou = toca daqui a 5 min (quem julga a janela da madrugada é o [aoTocar]).
+        val armado = prefs(ctx).getLong("armado_para", 0L)
+        val perdido = quando == null && agora - armado < 2 * 60 * 60_000L &&
+            BackupNoturnoRegras.alarmePerdido(armado, prefs(ctx).getLong("ultimo_alarme_em", 0L), 0L, agora)
+        if (perdido) alvo = agora + 5 * 60_000L
+        else prefs(ctx).edit().putLong("armado_para", alvo).apply()   // perdido: não regrava, outro reinício ainda o vê
         if (quando != null) prefs(ctx).edit().putLong("adiado_para", if (quando < normal) quando else 0L).apply()
         // Inexato de propósito (setAndAllowWhileIdle): 4h ou 4h10 tanto faz, e o Android junta com outros despertares.
         try { am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, alvo, pendente(ctx)) } catch (e: Exception) { Log.w(TAG, "não agendei: ${e.safeSummary()}") }
@@ -103,6 +111,7 @@ object ManutencaoNoturna {
     /** O alarme tocou. Fora da thread da tela, segurando o aparelho acordado até [MAX_ESPERA_MS]. */
     fun aoTocar(ctx: Context) {
         val app = ctx.applicationContext
+        prefs(app).edit().putLong("ultimo_alarme_em", System.currentTimeMillis()).apply()
         val trava = try {
             app.getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "tvlauncher:manutencao")
                 .apply { acquire(MAX_ESPERA_MS) }

@@ -73,6 +73,15 @@ object BackupNoturnoRegras {
         return if (podeAdiantar && atrasado(ultimoOk, ligadoDesde, agora) && adiantado < noite) adiantado else noite
     }
 
+    /**
+     * O alarme armado para [armadoPara] passou e não rodou? (22/12: o alarme é inexato, com janela de 1 h; um reinício
+     * do app dentro da janela chamava o agendar(), que via a hora passada e o trocava pelo do dia seguinte.)
+     * Vale também para a TV desligada na hora, por quanto tempo for: roda uma vez, porque depois de rodar o
+     * [ultimoAlarme] (quando um alarme rodou pela última vez) passa a ser mais novo que [armadoPara].
+     */
+    fun alarmePerdido(armadoPara: Long, ultimoAlarme: Long, ligadoDesde: Long, agora: Long): Boolean =
+        armadoPara > 0 && armadoPara <= agora && armadoPara >= ligadoDesde && ultimoAlarme < armadoPara
+
     /** Um adiamento guardado (TV em uso) ainda vale se cai no futuro: o agendar() normal não o pode sobrescrever. */
     fun adiamentoValido(pendenteEm: Long, agora: Long): Boolean = pendenteEm > agora
 

@@ -138,7 +138,17 @@ object Retrospectiva {
     fun agendar(ctx: Context) {
         val am = ctx.getSystemService(AlarmManager::class.java) ?: return
         if (!Extras.ligado(ctx, Extras.Chave.RETROSPECTIVA)) { am.cancel(pendente(ctx)); return }
-        am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, proximoDomingo(System.currentTimeMillis()), pendente(ctx))
+        // Mesmo defeito do backup noturno (22/12): um reinício antes da entrega trocava o alarme pelo do outro domingo, e
+        // TV desligada no domingo pulava a semana. Passou e nada foi montado desde então = monta daqui a pouco.
+        val agora = System.currentTimeMillis()
+        val armado = prefs(ctx).getLong("armado_para", 0L)
+        val feita = deJson(prefs(ctx).getString("ultima", null))?.ate ?: 0L
+        if (br.paulo.tvlauncher.backup.BackupNoturnoRegras.alarmePerdido(armado, feita, 0L, agora)) {
+            am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, agora + 5 * 60_000L, pendente(ctx)); return
+        }
+        val quando = proximoDomingo(agora)
+        prefs(ctx).edit().putLong("armado_para", quando).apply()
+        am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, quando, pendente(ctx))
     }
 
     /** Monta a da última semana e guarda. FORA da thread da tela (consulta o uso e a rede). */
