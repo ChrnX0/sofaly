@@ -109,13 +109,23 @@ object HomeDrawDebug {
      *   e faz a pronta (foto + véus) nesse tamanho; a placa estica para a tela. Cada quadro da troca copia a tela cheia
      *   a partir dessa textura: com 1/4 ou 1/16 dos pixels lidos, mede se a banda de memória da GPU pesa no quadro.
      *   Muda a cara (foto mais macia, sob o véu escuro); o quarto só para ver a curva.
+     *
+     * Menu de lista (StyleList, 23/12/2026; Sala, LG ligada: 11 a 21% dos quadros acima de 34 ms andando com ▲▼, contra
+     * 0% na HOME). Valem ao abrir o menu; cada uma mede um suspeito:
+     * - lista_sem_sombra: o nome das linhas sem sombra. Letra com sombra e transparência ganha uma camada por quadro;
+     * - lista_sem_borda: a rolagem sem a borda que esmaece, que também desenha numa camada à parte;
+     * - lista_camada: o nome de cada linha numa camada de hardware (mudar tamanho e transparência não redesenha as letras);
+     * - lista_so_muda: a cada passo só se animam as linhas que mudam, e não todas;
+     * - lista_rolar_se_muda: não anima a rolagem quando a lista já está no lugar (o Android anima 250 ms de zero).
      */
     val REDUCOES = listOf("sombra_texto_leve", "recorte_banner", "sombra_foco", "camada_cards", "icones_parados", "texto_camada", "camada_fora",
         "sem_paralaxe", "capa_sem_zoom", "camada_nomes", "subir_cpu",
-        "fundo_metade", "fundo_quarto")   // fundo_opaco virou padrão (04/12/2026)
+        "fundo_metade", "fundo_quarto",   // fundo_opaco virou padrão (04/12/2026)
+        "lista_sem_sombra", "lista_sem_borda", "lista_camada", "lista_so_muda", "lista_rolar_se_muda")
 
     private val SO_NO_STRIP = setOf("camada_cards", "icones_parados", "texto_camada", "sem_paralaxe", "capa_sem_zoom", "subir_cpu",
-        "fundo_metade", "fundo_quarto")
+        "fundo_metade", "fundo_quarto",
+        "lista_sem_sombra", "lista_sem_borda", "lista_camada", "lista_so_muda", "lista_rolar_se_muda")
 
     // As reduções de "Todos os apps" (apps_*, 10/12/2026) saíram: nenhuma mudou o quadro na Sala, nem sem imagens nem com
     // meia área desenhada (UI ~1 ms, issue ~8, GPU ~11; teto do aparelho).
