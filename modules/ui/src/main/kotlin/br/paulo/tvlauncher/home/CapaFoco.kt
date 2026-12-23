@@ -84,12 +84,18 @@ class CapaFoco(ctx: Context) : View(ctx) {
     private fun movimentar(sim: Boolean) {
         if (sim && "capa_sem_zoom" in HomeDrawDebug.reducoes) return   // redução A/B da rolagem (HomeDrawDebug)
         if (sim == zoom.isStarted) return
-        if (sim) { pivotX = width.toFloat(); pivotY = 0f; zoom.start() }
+        if (sim) { pivotX = width.toFloat(); pivotY = 0f; zoom.start(); if (!naFrente()) zoom.pause() }
         else { zoom.cancel(); scaleX = escalaBase; scaleY = escalaBase }
     }
 
     /** Para o zoom (HOME saiu da frente). Volta sozinho no próximo foco num card de Assistir. */
     fun parar() = movimentar(false)
+
+    /** Janela por cima da HOME: a cena para no tamanho em que está e segue dali ao fechar ([naFrente]). */
+    override fun onWindowFocusChanged(temFoco: Boolean) {
+        super.onWindowFocusChanged(temFoco)
+        if (naFrente()) zoom.resume() else zoom.pause()
+    }
 
     override fun onDetachedFromWindow() { movimentar(false); super.onDetachedFromWindow() }
 

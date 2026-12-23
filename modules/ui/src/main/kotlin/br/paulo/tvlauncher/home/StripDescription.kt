@@ -53,6 +53,21 @@ internal fun StripLayer.pararRolagem() {
     desc.scrollTo(0, 0)
 }
 
+/** Janela por cima da HOME: a descrição para onde está, sem voltar ao começo. */
+internal fun StripLayer.pausarRolagem() {
+    removeCallbacks(tarefaRolar); removeCallbacks(tarefaVoltar)
+    rolagem?.pause()
+}
+
+/** A janela fechou: segue do ponto em que parou (no meio, no fim ou ainda no começo). */
+internal fun StripLayer.retomarRolagem() {
+    if (semAnimacao() || nivel == MovimentoAdaptativo.Nivel.PARADO) return
+    val r = rolagem
+    if (r != null && r.isStarted) { if (r.isPaused) r.resume(); return }
+    removeCallbacks(tarefaRolar); removeCallbacks(tarefaVoltar)
+    postDelayed(if (desc.scrollX > 0) tarefaVoltar else tarefaRolar, ROLA_ESPERA)
+}
+
 /** Quanto do estado passa da largura dele (px); 0 = cabe. */
 internal fun StripLayer.sobraDoTexto(): Int {
     val l = desc.layout ?: return 0
@@ -63,13 +78,14 @@ internal fun StripLayer.sobraDoTexto(): Int {
 /** Texto novo: volta ao começo e, se não cabe, anda depois de [ROLA_ESPERA]. Sem movimento (PARADO), fica parado. */
 internal fun StripLayer.rolar() {
     pararRolagem()
-    if (semAnimacao() || nivel == MovimentoAdaptativo.Nivel.PARADO) return
+    if (!naFrente() || semAnimacao() || nivel == MovimentoAdaptativo.Nivel.PARADO) return   // coberta: retomarRolagem arma ao fechar
     postDelayed(tarefaRolar, ROLA_ESPERA)
 }
 
 internal fun StripLayer.andarTexto() {
+    removeCallbacks(tarefaRolar)
     val sobra = sobraDoTexto()
-    if (sobra <= dpi(2f) || !isShown || semAnimacao() || nivel == MovimentoAdaptativo.Nivel.PARADO) return
+    if (sobra <= dpi(2f) || !isShown || !naFrente() || semAnimacao() || nivel == MovimentoAdaptativo.Nivel.PARADO) return
     rolagem?.cancel()
     val ms = maxOf(1500L, (sobra / dm.density / ROLA_DP_S * 1000f).toLong())
     rolagem = android.animation.ValueAnimator.ofInt(0, sobra).apply {

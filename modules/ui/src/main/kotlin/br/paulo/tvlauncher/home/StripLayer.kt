@@ -170,10 +170,17 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
     private fun moverIcone() {
         if (icone == null) return
         val aVista = isShown && windowVisibility == View.VISIBLE
-        (icone.drawable as? WorldMotion)?.let { if (aVista) it.start() else it.stop() }
+        (icone.drawable as? WorldMotion)?.let { if (aVista && naFrente()) it.start() else it.stop() }
         // os ícones dos cards também param fora da tela; ao voltar, o último desenho liga de novo os que se mexem
         if (!aVista) { pararIcones(); pararRolagem() }
         else { if (cards.isNotEmpty()) post { if (isShown) ultimo?.invoke() }; rolar() }
+    }
+    /** Janela por cima: ícone e descrição pausam onde estão; ao fechar, seguem dali ([naFrente]). Os cards: HomeCruz. */
+    override fun onWindowFocusChanged(temFoco: Boolean) {
+        super.onWindowFocusChanged(temFoco)
+        val anda = isShown && naFrente()
+        (icone.drawable as? WorldMotion)?.let { if (anda) it.start() else it.stop() }
+        if (anda) retomarRolagem() else pausarRolagem()
     }
     private fun pararIcones() { for (k in cards) (k.icone.drawable as? IconeCruz)?.animar(false) }
     override fun onWindowVisibilityChanged(v: Int) { super.onWindowVisibilityChanged(v); moverIcone() }
@@ -350,7 +357,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
         if (trocouMundo || trocouAnim) {
             // Ícone vivo (24/11/2026; estilos de 25/11 no Ajuste fino): anima sem parar; sem movimento permitido, o parado.
             (icone.drawable as? WorldMotion)?.stop()
-            icone.setImageDrawable(if (WorldMotion.permitido(context) && "icones_parados" !in HomeDrawDebug.reducoes) WorldMotion(c.cat, DesignTokens.CREAM, anim = o.worldAnim).also { if (isShown) it.start() }
+            icone.setImageDrawable(if (WorldMotion.permitido(context) && "icones_parados" !in HomeDrawDebug.reducoes) WorldMotion(c.cat, DesignTokens.CREAM, anim = o.worldAnim).also { if (isShown && naFrente()) it.start() }
                 else WorldGlyph(c.cat, DesignTokens.CREAM))
             nome.text = c.nome
         }
@@ -390,7 +397,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
         // largura de cada COLUNA (na fileira comum, coluna = card)
         val larguras = (0 until nCols).map { col -> if (grade) o.cardW else larguraCard(cards[col], col == s && o.name && fmt.nomeNoFoco, o) }
         val vao = o.vao
-        val semMenu = hasWindowFocus() || br.paulo.tvlauncher.FineTuneActivity.aberto
+        val semMenu = naFrente()
         // O card em foco cresce (zoom das Fileiras) e abre espaço: os vizinhos se afastam metade do que ele cresceu.
         val zoomCard = if (focada && semMenu && fmt != StripHome.Format.ONLY && !grade) o.zoomFoco else 1f
         val abre = larguras.getOrElse(sCol) { o.cardW } * (zoomCard - 1f) / 2f
