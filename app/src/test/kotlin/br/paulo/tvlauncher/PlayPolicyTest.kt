@@ -61,9 +61,10 @@ class PlayPolicyTest {
         // executar_shell e test_mute são montadas em McpFerramentas (não nas listas): confere pelo código-fonte.
         assertTrue(fonte("McpFerramentas.kt").contains("ferramenta(\"executar_shell\""))
         assertTrue(fonte("McpFerramentas.kt").contains("ferramenta(\"test_mute\""))
+        assertTrue(fonte("McpFerramentas.kt").contains("ferramenta(\"measuring\""))
         // ver_tela é montada em McpExtras (também fora das listas): idem.
         assertTrue(fonte("McpExtras.kt").contains("ferramenta(\"ver_tela\""))
-        assertTrue(nomes.containsAll(PlayPolicy.PLAY_REMOVED_MCP_TOOLS - "executar_shell" - "test_mute" - "ver_tela"))
+        assertTrue(nomes.containsAll(PlayPolicy.PLAY_REMOVED_MCP_TOOLS - "executar_shell" - "test_mute" - "measuring" - "ver_tela"))
     }
 
     @Test fun instrucoesDaPlayNaoCitamOQueSaiu() {

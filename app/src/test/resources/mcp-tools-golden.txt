@@ -28,6 +28,7 @@ executar_shell sala 65252c5b3aec08cf
 historico_rede sala+play f78370eb7de4f9f4
 instalar_apk sala cb70169b9bf3982c
 lembretes sala+play 832224c4bc0f8a08
+measuring sala 8020370fc8382d0a
 midia sala+play f41f12bc599650c1
 mural sala+play 8abcad1a974d7dad
 observer sala+play 39dc483ff2c31766

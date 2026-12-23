@@ -19,7 +19,7 @@ object RoundLog {
 
     /**
      * [slow] = acima da régua de hoje; [missed] = passou do prazo do Android (null antes do Android 12). [state]: "ok" ou por que a
-     * rodada não vale como alarme (warm, no_aot, no_display). [test] = havia mudo de teste marcado: medida nossa, não uso da casa.
+     * rodada não vale como alarme (warm, no_aot, no_display, measuring). [test] = havia medida ou mudo de teste marcado: medida nossa, não uso da casa.
      */
     data class Round(val at: Long, val frames: Int, val slow: Int, val missed: Int?, val worstMs: Int, val issueUs: Int,
         val seconds: Int, val motion: String, val state: String, val test: Boolean)

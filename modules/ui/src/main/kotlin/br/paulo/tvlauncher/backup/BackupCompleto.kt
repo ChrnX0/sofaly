@@ -102,6 +102,7 @@ object BackupCompleto {
         "home_handover",   // HOME devolvida ao Google (HomeHandoverRules, 02/12/2026): vale só nesta TV; restaurar não pode reabrir nem desfazer a devolução
         "boot_cortina",   // último boot em que a cortina do boot entrou (BootCurtain, 08/12/2026): número do boot desta TV
         "test_mute",   // mudo de teste com prazo (TestMute, 11/12/2026): marca de horas desta TV; restaurar não pode calar outra
+        "measure_run",   // medida em andamento (MeasureRun, 23/12/2026): marca de minutos desta TV
         "wifi_owners",   // donos de rede Wi-Fi salva DESTA TV (WifiOwners, 01/12/2026): na outra são outros (relê sozinho)
           // degrau 3: o link da família não viaja no backup (restaurar = link novo)
         "emprestimo_shell", "emprestimo_dono",   // empréstimos: restaurar não pode ligar poder emprestado sem o PIN (e o uid de cada app muda entre aparelhos)
