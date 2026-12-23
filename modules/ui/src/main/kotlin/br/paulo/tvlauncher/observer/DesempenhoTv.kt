@@ -50,6 +50,7 @@ object DesempenhoTv {
     // Como foi a rodada (#714, 30/11/2026): na Sala, testes de 5 jeitos davam ~1% de quadros acima do limite e o uso real
     // ~27%. Duração, os muito lentos e o pior quadro dizem se foi animação longa, aperto de memória ou um tranco.
     private var obsInicio = 0L
+    private var obsDesde = 0L   // o mesmo começo no relógio de parede (MeasureRun)
     /** A rodada começou sem tela na ponta do HDMI (HdmiLink, #714). */
     private var obsSemTela = false
     private var obsMuitoLentos = 0
@@ -73,6 +74,7 @@ object DesempenhoTv {
     private var trocaQuadros = 0
     private var trocaLentos = 0
     private var trocaInicio = 0L
+    private var trocaDesde = 0L   // o mesmo começo no relógio de parede (MeasureRun)
     /** Quadros por rodada de trocas: ~25 trocas de ~0,5 s a 60 quadros por segundo. */
     private const val TROCA_RODADA = 720
 
@@ -81,13 +83,14 @@ object DesempenhoTv {
 
     private fun contarTroca(ms: Double, agora: Long, app: Context) {
         if (agora > trocaAte) return
-        if (trocaQuadros == 0) trocaInicio = agora
+        if (trocaQuadros == 0) { trocaInicio = agora; trocaDesde = System.currentTimeMillis() }
         trocaQuadros++
         if (ms > limiteMs) trocaLentos++
         if (trocaQuadros < TROCA_RODADA) return
         val pct = (trocaLentos * 100L / trocaQuadros).toInt()
         val aquecendo = Desempenho.aquecendo(trocaInicio, android.os.Process.getStartUptimeMillis())
         trocaQuadros = 0; trocaLentos = 0
+        if (MeasureRunMark.touches(app, trocaDesde, System.currentTimeMillis())) return   // medida nossa, não uso da casa
         if (!aquecendo) Fundo.rodar("sofy-trocas") { if (contaParaSofy(app) && !HdmiLink.read(app).noScreen) SofyLessonsTv.switchRound(app, pct) }
     }
 
@@ -123,7 +126,7 @@ object DesempenhoTv {
         if (SystemClock.uptimeMillis() < contarDesde) return   // montar a tela não conta
         val agora = SystemClock.uptimeMillis()
         contarTroca(ms, agora, app)
-        if (obsQuadros == 0) { obsInicio = agora; obsSemTela = HdmiLink.read(app).noScreen }
+        if (obsQuadros == 0) { obsInicio = agora; obsDesde = System.currentTimeMillis(); obsSemTela = HdmiLink.read(app).noScreen }
         if (obsTrechoDesde == 0L) obsTrechoDesde = agora
         obsUltimoQuadro = agora
         if (obsQuadros < OBS_RODADA) obsIssue[obsQuadros] = issueUs
@@ -139,8 +142,10 @@ object DesempenhoTv {
             val mediana = obsIssue.copyOf(obsQuadros.coerceAtMost(OBS_RODADA)).sorted().let { it[it.size / 2] }
             val crua = RoundLog.Round(System.currentTimeMillis(), obsQuadros, obsLentos, obsPerdidos, obsPior.toInt(), mediana,
                 (duracao / 1000).toInt(), "", "", false)
+            // Medida em andamento (MeasureRun, 23/12/2026): a rodada fica no registro e não vira alerta nem lição de lentidão.
+            val medindo = MeasureRunMark.touches(app, obsDesde, crua.at)
             fun guardarRodada(estado: String) = registrar(app, crua.copy(motion = MovimentoAdaptativo.naTv(app).name, state = estado,
-                test = TestMuteMark.active(app)))
+                test = medindo || TestMuteMark.active(app)))
             // Arranque do processo (versão nova, reinício): não vira sinal (Desempenho.aquecendo, #714).
             if (Desempenho.aquecendo(obsInicio, android.os.Process.getStartUptimeMillis())) {
                 ultimaRodada = "aquecimento: $resumo"
@@ -149,6 +154,7 @@ object DesempenhoTv {
                 val pct = obsLentos * 100L / obsQuadros
                 val semTela = obsSemTela
                 Fundo.rodar("sofy-quadros") {
+                    if (medindo) { ultimaRodada = "medida em andamento: $resumo"; guardarRodada("measuring"); return@rodar }
                     // Versão recém-instalada ainda sem a nossa compilação AOT: interpretada, não vira SLOW_HOME (#714, 03/12).
                     if (!viraSinal(app)) { ultimaRodada = "sem AOT: $resumo"; guardarRodada("no_aot"); return@rodar }
                     // Sem tela na ponta do HDMI (TV em standby, #714, 22/12/2026) os quadros atrasam e ninguém os vê: 3 dos 5

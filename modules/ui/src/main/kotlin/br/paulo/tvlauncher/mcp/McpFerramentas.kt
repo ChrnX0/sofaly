@@ -19,6 +19,8 @@ import br.paulo.tvlauncher.network.UnifiCliente
 import br.paulo.tvlauncher.network.VolumeLg
 import br.paulo.tvlauncher.observer.Diagnostico
 import br.paulo.tvlauncher.observer.ObserverStore
+import br.paulo.tvlauncher.observer.MeasureRun
+import br.paulo.tvlauncher.observer.MeasureRunMark
 import br.paulo.tvlauncher.panel.PainelArmazem
 import br.paulo.tvlauncher.privilege.Confirmacoes
 import br.paulo.tvlauncher.privilege.SaudeAcesso
@@ -72,6 +74,11 @@ class McpFerramentas(ctx: Context) : McpProtocolo.Ferramentas, McpProtocolo.ComC
         "test_mute" -> {
             if (argumentos.has("minutos")) TestMuteMark.set(app, argumentos.optInt("minutos", 0).coerceIn(0, TestMute.MAX_MINUTES))
             TestMuteMark.describe(app)
+        }
+        // Medida em andamento com prazo (MeasureRun, 23/12/2026): o mesmo do `EXTRAS measuring`, pelo mesmo motivo do test_mute.
+        "measuring" -> {
+            if (argumentos.has("minutos")) MeasureRunMark.set(app, argumentos.optInt("minutos", 0).coerceIn(0, MeasureRun.MAX_MINUTES))
+            MeasureRunMark.describe(app)
         }
         else -> if (McpPoder.conhece(nome)) McpPoder.chamar(app, nome, argumentos)
             else if (McpPoder2.conhece(nome)) McpPoder2.chamar(app, nome, argumentos)
@@ -190,7 +197,7 @@ class McpFerramentas(ctx: Context) : McpProtocolo.Ferramentas, McpProtocolo.ComC
         }
 
         private fun ferramenta(nome: String, descricao: String, props: JSONObject = JSONObject(), obrigatorios: List<String> = emptyList()) =
-            McpSchema.tool(nome, descricao, props, obrigatorios, readOnly = nome !in setOf("pedir_acoes", "executar_shell", "test_mute"),
+            McpSchema.tool(nome, descricao, props, obrigatorios, readOnly = nome !in setOf("pedir_acoes", "executar_shell", "test_mute", "measuring"),
                 destructive = if (nome == "executar_shell") true else null)
 
         val LISTA: JSONArray = JSONArray()
@@ -239,6 +246,11 @@ class McpFerramentas(ctx: Context) : McpProtocolo.Ferramentas, McpProtocolo.ComC
                     "appops do teste. Vencida, a autocura volta a valer. Sem minutos, só lê a marca.",
                 JSONObject().put("minutos", JSONObject().put("type", "integer").put("minimum", 0).put("maximum", TestMute.MAX_MINUTES)
                     .put("description", "prazo em minutos a partir de agora (0 tira a marca)"))))
+            .put(ferramenta("measuring", "Marca de medida em andamento, com prazo: enquanto vale, a lentidão da tela inicial causada pelo " +
+                    "teste não vira alerta nem lição da Sofy. Só isso: quedas, travamentos, falta de memória e internet continuam contando. " +
+                    "Vence sozinha. Marque antes de trocar de mundo em rajada ou medir quadros. Sem minutos, só lê a marca.",
+                JSONObject().put("minutos", JSONObject().put("type", "integer").put("minimum", 0).put("maximum", MeasureRun.MAX_MINUTES)
+                    .put("description", "prazo em minutos a partir de agora (0 encerra)"))))
             .put(ferramenta("ver_pedido", "Situação de um pedido feito com pedir_acoes: situacao (pensando, esperando, feito, " +
                     "cancelado, expirado, nada, erro), as ações entendidas, as recusadas e a mensagem (inclui a resposta de o_que_passa). " +
                     "Com esperar_s, a resposta só volta quando o pedido terminar ou o tempo acabar; sem ele, volta na hora. " +

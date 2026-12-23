@@ -122,6 +122,12 @@ internal object DiagnosticsCommands {
             if (i.hasExtra("minutos")) br.paulo.tvlauncher.privilege.TestMuteMark.set(ctx, i.getIntExtra("minutos", 0))
             br.paulo.tvlauncher.privilege.TestMuteMark.describe(ctx)
         }
+        // Medida em andamento com prazo (MeasureRun, 23/12/2026): "--ei minutos N" marca (1 a 60; 0 encerra), sem "minutos" lê.
+        // Enquanto vale, a lentidão da HOME que o teste causa não vira alerta; o resto continua contando.
+        "measuring" -> {
+            if (i.hasExtra("minutos")) br.paulo.tvlauncher.observer.MeasureRunMark.set(ctx, i.getIntExtra("minutos", 0))
+            br.paulo.tvlauncher.observer.MeasureRunMark.describe(ctx)
+        }
         "acordar" -> br.paulo.tvlauncher.observer.WakeTrace.relatorio()   // o que pesa na thread da tela ao acordar a TV (WakeTrace.kt)
         // --ez ligar true|false: fotos da pilha da thread principal nos próximos acordares (deixa o acordar mais lento)
         "acordar_amostrar" -> java.io.File(ctx.filesDir, br.paulo.tvlauncher.observer.WakeTrace.FLAG_AMOSTRAR).let { f ->

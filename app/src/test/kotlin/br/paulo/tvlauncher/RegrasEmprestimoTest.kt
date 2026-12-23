@@ -68,7 +68,7 @@ class RegrasEmprestimoTest {
     @Test fun extrasDoDonoSoSemEmprestimo() {
         for (o in listOf("migration_rollback", "migration_remove_legacy", "migration_start", "migration_auto", "hospede_desligar",
                 "receitas_aplicar", "receitas_desfazer", "dormir_apps", "home_devolver", "baseline_restore", "modo_seguro_testar", "retrato",
-                "sofy_ai", "sofy_ai_test", "screen_review", "sofy_bench", "sofy_bench_stop", "sofy_bench_dump", "sofy_bench_clear")) {
+                "sofy_ai", "sofy_ai_test", "screen_review", "sofy_bench", "sofy_bench_stop", "sofy_bench_dump", "sofy_bench_clear", "test_mute", "measuring")) {
             assertFalse(o, RegrasEmprestimo.extraPermitido(o, adbSoDoDono = false))
             assertTrue(o, RegrasEmprestimo.extraPermitido(o, adbSoDoDono = true))
         }

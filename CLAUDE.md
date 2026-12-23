@@ -166,11 +166,14 @@ It is off by default and needs the resident's consent on the TV: never turn it o
 Test mute (11/12/2026, `TestMute`): the guardian's self-heal puts the launcher's `PLAY_AUDIO` back to allow; before muting a
 night test with appops, mark it with `EXTRAS --es o test_mute --ei minutos N` (max 720, 0 clears, no `minutos` reads) and the
 self-heal leaves the mute alone until the mark expires. With shell lending on, adb refuses it: use the MCP tool `test_mute` (OAuth) instead.
+Measuring frames on a TV (23/12/2026, `MeasureRun`): before bursts of world switches or any frame measurement, mark it with
+`EXTRAS --es o measuring --ei minutos N` (max 60, 0 ends, no `minutos` reads; MCP tool `measuring` when lending is on). Frame rounds that touch
+the mark stay in `EXTRAS rodadas` as `measuring` and raise no slowness alert or lesson; crashes, freezes and low memory still count.
 `PAINEL_PIN --es pin <6-12 digits>` sets the panel PIN directly only on a TV without one; on a TV that already has a PIN
 it asks on screen and only a PHYSICAL remote OK confirms (02/12/2026). While shell lending can run (mode on with plan,
 or the server still up; `RegrasEmprestimo.adbSoDoDono`), a lent app reaches this receiver as adb, so these are refused:
 `PAINEL_PIN`, `OCULTAR`, `EXTRAS` `migration_*`, `hospede_desligar`, `receitas_aplicar`/`receitas_desfazer`, `dormir_apps`,
-`home_devolver`, `baseline_restore`, `modo_seguro_testar`, `retrato`, `sofy_ai`, `sofy_ai_test`, `screen_review`, `sofy_bench`/`_stop`/`_dump`/`_clear`, `test_mute`, `canal` with `--es canal` (reading is fine) and `chave` on a
+`home_devolver`, `baseline_restore`, `modo_seguro_testar`, `retrato`, `sofy_ai`, `sofy_ai_test`, `screen_review`, `sofy_bench`/`_stop`/`_dump`/`_clear`, `test_mute`, `measuring`, `canal` with `--es canal` (reading is fine) and `chave` on a
 PIN-protected key (`Extras.CHAVES_COM_PIN`; family keys only when turning off). Turn lending off first.
 
 ## Web panel, MCP and tunnel

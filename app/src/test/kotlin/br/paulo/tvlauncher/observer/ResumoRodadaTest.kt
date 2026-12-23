@@ -38,6 +38,16 @@ class ResumoRodadaTest {
         assertTrue("confere a versão antes de publicar", confere in 0 until publica)
     }
 
+    @Test fun medidaEmAndamentoSaiAntesDoAlertaEDasLicoes() {
+        val tv = CodeSource.file("DesempenhoTv.kt").readText()
+        val sai = tv.indexOf("if (medindo) {")
+        assertTrue("sai antes de publicar", sai in 0 until tv.indexOf("ObserverStore.onPublish(ObserverCore.Signal.SLOW_FRAMES_PCT"))
+        assertTrue("sai antes da lição", sai in 0 until tv.indexOf("SofyLessonsTv.drawRound"))
+        assertTrue("a troca também", tv.indexOf("MeasureRunMark.touches(app, trocaDesde") in 0 until tv.indexOf("SofyLessonsTv.switchRound"))
+        // Só a lentidão espera: quem cuida de queda, travamento e memória não lê a marca.
+        for (f in listOf("SofyLessonsTv.kt", "ObserverStore.kt", "ObserverTv.kt")) assertFalse(f, "MeasureRun" in CodeSource.file(f).readText())
+    }
+
     @Test fun contextoDoSlowHomeLevaRodadaETrilha() {
         val obs = CodeSource.file("ObserverTv.kt").readText()
         assertTrue(".put(\"round\", DesempenhoTv.ultimaRodada)" in obs)
