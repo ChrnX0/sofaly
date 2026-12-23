@@ -31,6 +31,9 @@ import com.hierynomus.msdtyp.AccessMask
 import com.hierynomus.mssmb2.SMB2CreateDisposition
 import com.hierynomus.mssmb2.SMB2ShareAccess
 import java.io.File
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 import java.util.EnumSet
 import java.util.concurrent.Executors
 import br.paulo.tvlauncher.BackupNoturnoReceiver
@@ -178,17 +181,32 @@ object BackupNoturno {
         if (BackupNoturnoRegras.adiamentoValido(pendenteEm, agora)) {
             armar(am, app, pendenteEm, p.getInt("adiado_tentativa", 1)); return
         }
+        // Alarme armado que passou e não rodou (ver alarmePerdido): roda daqui a pouco, pela mesma regra do ócio.
+        if (BackupNoturnoRegras.alarmePerdido(p.getLong("armado_para", 0L), p.getLong("ultimo_alarme_em", 0L),
+                p.getLong("ligado_desde", 0L), agora)) {
+            // Não regrava "armado_para": se o app reiniciar de novo antes, continua contando como perdido.
+            am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, agora + 5 * 60_000L, pendente(app, 0))
+            val perdido = p.getLong("armado_para", 0L)
+            if (p.getLong("perdido_anotado", 0L) != perdido) {   // uma linha por horário perdido, não uma por abertura
+                p.edit().putLong("perdido_anotado", perdido).apply()
+                val quando = SimpleDateFormat("dd/MM HH:mm", Locale.US).format(Date(perdido))
+                Log.i(TAG, "o backup de $quando não rodou: remarcado")
+                br.paulo.tvlauncher.observer.ObserverStore.logShadow(app, "backup_rescheduled", "o backup de $quando não rodou: remarcado para daqui a pouco")
+            }
+            return
+        }
         val quando = BackupNoturnoRegras.quandoAgendar(agora, minutoDoDia(app), ultimoOk(app), p.getLong("ligado_desde", 0L),
             ultimoAlarme = p.getLong("ultimo_alarme_em", 0L))
         armar(am, app, quando, 0)
     }
 
     private fun limparAdiamento(ctx: Context) =
-        prefs(ctx).edit().remove("adiado_para").remove("adiado_tentativa").apply()
+        prefs(ctx).edit().remove("adiado_para").remove("adiado_tentativa").remove("armado_para").apply()
 
     private fun armar(am: AlarmManager, ctx: Context, quando: Long, tentativa: Int) {
         // Inexato de propósito (não precisa ser às 3:30 em ponto) e "AllowWhileIdle": acorda a TV do standby.
         am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, quando, pendente(ctx, tentativa))
+        prefs(ctx).edit().putLong("armado_para", quando).apply()
         Log.i(TAG, "próximo backup noturno em ${(quando - System.currentTimeMillis()) / 60_000} min (tentativa $tentativa)")
     }
 

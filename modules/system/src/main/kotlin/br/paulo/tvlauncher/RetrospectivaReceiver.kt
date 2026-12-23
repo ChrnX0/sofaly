@@ -9,6 +9,7 @@ import android.util.Log
 class RetrospectivaReceiver : BroadcastReceiver() {
     override fun onReceive(ctx: Context, intent: Intent) {
         val r = goAsync(); val app = ctx.applicationContext
+        Retrospectiva.tocou(app)
         Fundo.rodar("retrospectiva") {
             try { Retrospectiva.montar(app) } catch (e: Exception) { Log.w("TvLauncher.Retro", "falhou: ${e.safeSummary()}") }
             finally { Retrospectiva.agendar(app); r.finish() }
