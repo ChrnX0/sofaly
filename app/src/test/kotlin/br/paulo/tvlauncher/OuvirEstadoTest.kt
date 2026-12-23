@@ -44,7 +44,7 @@ class OuvirEstadoTest {
 
     @Test
     fun soComandosConhecidos() {
-        assertEquals(setOf("alternar", "pausar", "continuar", "parar", "avancar", "voltar"), OuvirEstado.COMANDOS)
+        assertEquals(setOf("alternar", "pausar", "pausar_e_voltar", "voltar_se_livre", "continuar", "parar", "avancar", "voltar"), OuvirEstado.COMANDOS)
     }
 
     @Test

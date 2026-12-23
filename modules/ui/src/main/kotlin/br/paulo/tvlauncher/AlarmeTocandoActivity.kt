@@ -44,6 +44,8 @@ import br.paulo.tvlauncher.settings.Fontes
 class AlarmeTocandoActivity : Activity() {
     companion object {
         const val EXTRA_TIMER = Timer.EXTRA_TIMER
+        /** O toque anterior deixou o Ouvir pausado e este, que estava na fila, resolve: um timer volta, um despertador para. */
+        private const val EXTRA_OUVIR_PAUSADO = "ouvirPausado"
         private const val CHAVE_FILA = "filaDeToques"
     }
     private var timer = false
@@ -376,12 +378,17 @@ class AlarmeTocandoActivity : Activity() {
     private fun calarOuvir() {
         val app = applicationContext
         val doTimer = timer
+        if (intent.getBooleanExtra(EXTRA_OUVIR_PAUSADO, false)) {
+            if (doTimer) pausouOuvir = true
+            else br.paulo.tvlauncher.listen.OuvirEstado.comandar(app, br.paulo.tvlauncher.listen.OuvirEstado.PARAR)
+            return
+        }
         Fundo.rodar("alarme-ouvir") {
             if (br.paulo.tvlauncher.listen.OuvirEstado.ler(app)?.tocando != true) return@rodar
             Log.i("TvLauncher.Alarme", "Ouvir tocando: ${if (doTimer) "pausa" else "para"} para o alarme")
             br.paulo.tvlauncher.listen.OuvirEstado.comandar(app,
-                if (doTimer) br.paulo.tvlauncher.listen.OuvirEstado.PAUSAR else br.paulo.tvlauncher.listen.OuvirEstado.PARAR)
-            if (doTimer) pausouOuvir = true   // direto: pelo runOnUiThread a tela podia fechar antes e o CONTINUAR não ia
+                if (doTimer) br.paulo.tvlauncher.listen.OuvirEstado.PAUSAR_E_VOLTAR else br.paulo.tvlauncher.listen.OuvirEstado.PARAR)
+            if (doTimer) pausouOuvir = true   // direto: pelo runOnUiThread a tela podia fechar antes e o pedido de voltar não ia
         }
     }
 
@@ -488,7 +495,9 @@ class AlarmeTocandoActivity : Activity() {
         // Abre os toques da fila só agora, com esta tela já fechada (senão o Android os entregaria a ela de novo). Depois,
         // o que rotinas e lembretes pediram para abrir enquanto o alarme tocava (RingingAlarm).
         if (isFinishing) {
-            if (pausouOuvir) br.paulo.tvlauncher.listen.OuvirEstado.comandar(applicationContext, br.paulo.tvlauncher.listen.OuvirEstado.CONTINUAR)
+            // Com outro toque na fila a rádio não volta agora (voltaria por cima dele): quem decide é a próxima tela.
+            if (pausouOuvir) fila.firstOrNull()?.putExtra(EXTRA_OUVIR_PAUSADO, true)
+                ?: br.paulo.tvlauncher.listen.OuvirEstado.comandar(applicationContext, br.paulo.tvlauncher.listen.OuvirEstado.VOLTAR_SE_LIVRE)
             for (i in fila + RingingAlarm.release()) {
                 try { applicationContext.startActivity(Intent(i).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
                 catch (e: Exception) { Log.w("TvLauncher.Alarme", "não reabri o toque da fila: ${e.safeSummary()}") }

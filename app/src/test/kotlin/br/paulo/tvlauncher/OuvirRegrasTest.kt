@@ -28,6 +28,19 @@ class OuvirRegrasTest {
         assertTrue(fonte("VozFoco.kt").contains("USAGE_ASSISTANCE_ACCESSIBILITY"))
     }
 
+    /** 23/12/2026, Sala: o toque do timer contava como outro app e parava a rádio que ele tinha pausado. */
+    @Test fun oToqueDoTimerNaoParaARadioPausada() {
+        fun outro(vaiVoltar: Boolean, ha: Long = 20_000) = br.paulo.tvlauncher.listen.OuvirEstado.outroAppTocou(
+            ativo = true, pausado = true, passageira = false, vaiVoltar = vaiVoltar, pausadoHaMs = ha, temSom = true)
+        assertFalse(outro(vaiVoltar = true))
+        assertTrue(outro(vaiVoltar = false))
+        assertFalse(outro(vaiVoltar = false, ha = 500))
+        assertTrue(fonte("AlarmeTocandoActivity.kt").contains("OuvirEstado.PAUSAR_E_VOLTAR"))
+        assertTrue(fonte("AlarmeTocandoActivity.kt").contains("OuvirEstado.VOLTAR_SE_LIVRE"))
+        // Toque na fila: a volta passa para a próxima tela em vez de tocar a rádio por cima dele.
+        assertTrue(fonte("AlarmeTocandoActivity.kt").contains("fila.firstOrNull()?.putExtra(EXTRA_OUVIR_PAUSADO, true)"))
+    }
+
     /** listen-7: um laço de texto da fala por episódio (A → B → A não começa o 2º). */
     @Test fun umLacoDeTextoPorEpisodio() {
         val src = fonte("OuvirTexto.kt")

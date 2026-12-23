@@ -225,11 +225,10 @@ class OuvirServico : Service() {
      */
     private val outroTocando = object : android.media.AudioManager.AudioPlaybackCallback() {
         override fun onPlaybackConfigChanged(configs: MutableList<android.media.AudioPlaybackConfiguration>?) {
-            if (!ativo || !pausado || pausaDoFoco) return   // pausa passageira do ruído (Assistente): volta sozinha
-            // Logo depois de pausar, o nosso próprio som ainda pode constar como ativo por um instante.
-            if (SystemClock.elapsedRealtime() - pausouEm < 2_000) return
             val am = getSystemService(android.media.AudioManager::class.java) ?: return
-            if (am.isMusicActive) { Log.i(TAG, "pausada e outro app tocou: parei"); ui.post { parar() } }
+            if (OuvirEstado.outroAppTocou(ativo, pausado, pausaDoFoco, pausaParaVoltar, SystemClock.elapsedRealtime() - pausouEm, am.isMusicActive)) {
+                Log.i(TAG, "pausada e outro app tocou: parei"); ui.post { parar() }
+            }
         }
     }
 
@@ -402,12 +401,28 @@ class OuvirServico : Service() {
         ruidoPlayer?.let { if (it.pausado) continuar() else pausar(); return }
         val p = player ?: return; if (p.playWhenReady) pausar() else continuar()
     }
+    /** Pausa do fim do timer: quem pausou manda [voltarSeLivre] ao fechar. */
+    fun pausarParaVoltar() { pausar(); pausaParaVoltar = true }
+    /**
+     * A tela do timer fechou. Espera o toque dele sumir e então continua; se ainda há música no aparelho, é de outro app
+     * (a pessoa saiu do timer para ele): para de vez. Uma pausa ou um "tocar" da pessoa no meio vale mais que isto.
+     */
+    fun voltarSeLivre() { if (pausaParaVoltar) ui.postDelayed(voltarDoTimer, 1_500) }
+    private val voltarDoTimer = Runnable {
+        if (!pausaParaVoltar) return@Runnable
+        pausaParaVoltar = false
+        if (getSystemService(android.media.AudioManager::class.java)?.isMusicActive == true) {
+            Log.i(TAG, "timer fechou e outro app está tocando: parei"); parar()
+        } else continuar()
+    }
     fun pausar() {
+        pausaParaVoltar = false
         // Pausa pedida (tecla, "Ok Google, pausar"): não é a do foco, então o foco voltando não a desfaz (revisão do #809).
         ruidoPlayer?.let { it.pausar(); pausaDoFoco = false; marcarPausa(true); publicar(); return }
         player?.playWhenReady = false
     }
     fun continuar() {
+        pausaParaVoltar = false
         ruidoPlayer?.let { if (pedirFocoRuido()) { pausaDoFoco = false; it.continuar(); marcarPausa(false) }; publicar(); return }
         val p = player ?: return
         val pausadoHa = if (pausouEm > 0) SystemClock.elapsedRealtime() - pausouEm else 0L
@@ -500,6 +515,7 @@ class OuvirServico : Service() {
         }
     }
     internal var pausaDoFoco = false
+    internal var pausaParaVoltar = false
 
     /** Posição e duração do episódio (ms); duração 0 = ainda não sabe. */
     val posicaoMs: Long get() = player?.currentPosition ?: 0L
@@ -507,6 +523,7 @@ class OuvirServico : Service() {
 
     /** Para de vez: solta o player e a conexão, some da HOME e do protetor, e o serviço acaba. */
     fun parar() {
+        pausaParaVoltar = false
         fila = emptyList()
         pedidoEp++   // episódio pedido e ainda não começado não começa mais
         ui.removeCallbacks(pausaLonga); ui.removeCallbacks(salvarPeriodico); ui.removeCallbacks(dormir); dormirAte = 0L
@@ -569,7 +586,9 @@ class OuvirComandoReceiver : BroadcastReceiver() {
         when (i.getStringExtra(OuvirEstado.EXTRA_O)) {
             OuvirEstado.ALTERNAR -> s.alternar()
             OuvirEstado.PAUSAR -> s.pausar()
+            OuvirEstado.PAUSAR_E_VOLTAR -> s.pausarParaVoltar()
             OuvirEstado.CONTINUAR -> s.continuar()
+            OuvirEstado.VOLTAR_SE_LIVRE -> s.voltarSeLivre()
             OuvirEstado.PARAR -> s.parar()
             OuvirEstado.AVANCAR -> s.pular(OuvirServico.AVANCAR_MS)
             OuvirEstado.VOLTAR -> s.pular(-OuvirServico.VOLTAR_MS)
