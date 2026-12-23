@@ -18,7 +18,8 @@ object SofyPrivacy {
 
     /** Palavras que a IA precisa ver para achar defeito: placeholders de código e unidades. */
     private val KEEP = setOf("null", "nan", "undefined", "infinity", "error", "true", "false", "none", "http", "https",
-        "h", "c", "f", "x", "min", "s", "ms", "km", "kmh", "mph", "mm", "cm", "m", "kb", "mb", "gb", "tb", "hpa", "uv", "am", "pm", "fps", "hz", "db")
+        "h", "c", "f", "x", "min", "s", "ms", "km", "kmh", "mph", "mm", "cm", "m", "kb", "mb", "gb", "tb", "hpa", "uv", "am", "pm", "fps", "hz", "db",
+        "dbm", "kbps", "mbps", "gbps", "ghz")
 
     private val FORMAT = Regex("%(?:\\d+\\$)?[-#+ 0,(]*\\d*(?:\\.\\d+)?[a-zA-Z%]")
     private val WORD = Regex("\\p{L}[\\p{L}\\p{M}]*")
@@ -52,12 +53,20 @@ object SofyPrivacy {
     private fun maskWords(t: String): String =
         RUN.replace(WORD.replace(t) { m -> if (m.value.lowercase() in KEEP) m.value else MASK }, MASK)
 
+    /** Como as telas juntam vários textos do app numa caixa só: título e detalhe em linhas, medidas separadas por " · ". */
+    private val SEPARATORS = listOf("\n", " · ")
+
     /** Uma linha pronta para a IA: texto do app como está; argumentos e qualquer outra linha, com as palavras mascaradas. */
     fun line(text: String, v: Vocabulary): String {
-        val t = text.replace('\n', ' ').trim()
-        if (v.isOwn(t)) return t
-        val hit = v.template(t) ?: return maskWords(t)
-        val (tp, m) = hit
+        val t = text.trim()
+        val flat = t.replace('\n', ' ')
+        if (v.isOwn(flat)) return flat
+        val hit = v.template(t)
+        // Caixa montada com vários textos (#2382): cada pedaço é reconhecido sozinho, senão "-57 dBm" e "297 medições em
+        // 24 h" viravam números soltos e a IA acusava a tela certa. Um texto do app que já tem o separador vale inteiro.
+        val sep = SEPARATORS.firstOrNull { it in t && hit?.first?.literals?.any { l -> it in l } != true }
+        if (sep != null) return t.split(sep).joinToString(sep.replace('\n', ' ')) { line(it, v) }
+        val (tp, m) = hit ?: return maskWords(flat)
         return buildString {
             tp.literals.forEachIndexed { i, lit -> append(lit); if (i < tp.literals.size - 1) append(maskWords(m.groupValues[i + 1])) }
         }
