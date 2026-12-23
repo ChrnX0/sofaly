@@ -39,6 +39,17 @@ class SofyPrivacyTest {
         assertTrue(line("Temperatura undefined°").contains("undefined"))
     }
 
+    /** #2382: a caixa "Em uma frase" do Diagnóstico junta frase e medidas; a IA via "-57 ▢" e "297 ▢ 24 h". */
+    @Test fun caixaComVariosTextosDoAppGuardaUnidadesERotulos() {
+        val d = SofyPrivacy.Vocabulary(listOf("Está tudo ok.", "Wi-Fi: %1\$d dBm", "histórico: %1\$d medições em 24 h",
+            "Hoje, %s", "%1\$s · sinal %2\$d dBm"))
+        assertEquals("Está tudo ok. Wi-Fi: -57 dBm · histórico: 297 medições em 24 h",
+            SofyPrivacy.line("Está tudo ok.\nWi-Fi: -57 dBm · histórico: 297 medições em 24 h", d))
+        // O que não é do app continua mascarado em cada pedaço, e o argumento de um texto do app também.
+        assertEquals("$MASK · Hoje, $MASK · -40 dBm", SofyPrivacy.line("Maria Souza · Hoje, Dentista · -40 dBm", d))
+        assertEquals("$MASK · sinal -40 dBm", SofyPrivacy.line("RedeDaCasa · sinal -40 dBm", d))
+    }
+
     @Test fun formatoGenericoSoNaoLiberaQualquerCoisa() {
         // "%s" sozinho não pode virar "casa tudo": um título solto continua mascarado
         assertEquals(MASK, line("Consulta com o Dr. Fulano"))
