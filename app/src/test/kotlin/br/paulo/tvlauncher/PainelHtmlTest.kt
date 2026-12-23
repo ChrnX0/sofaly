@@ -34,7 +34,8 @@ class PainelHtmlTest {
         val i18n = html.indexOf("<script src=\"i18n.js\"")
         assertTrue("index.html carrega i18n.js", i18n >= 0)
         val outros = Regex("""<script\b[^>]*?\bsrc="([^"]+)"""").findAll(html).map { it.groupValues[1] }.toList()
-        assertEquals("i18n.js é o primeiro script", "i18n.js", outros.first())
+        // Só o compat.js vem antes: ele completa o que falta em navegador velho e o i18n.js já conta com isso.
+        assertEquals("compat.js e depois i18n.js", listOf("compat.js", "i18n.js"), outros.take(2))
         val js = listOf("src/main/assets/painel/i18n.js", "app/src/main/assets/painel/i18n.js").map(::File).first { it.isFile }.readText()
         assertTrue("só traduz fora do português", js.contains("/^pt/i.test(idioma)"))
     }
