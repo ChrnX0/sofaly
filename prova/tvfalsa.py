@@ -32,6 +32,9 @@ class H(SimpleHTTPRequestHandler):
         if s.path.startswith('/api/'):
             LOG.write('GET %s\n' % s.path)
             if s.path.startswith('/api/eventos'): s.send_error(404); return
+            if s.path == '/api/apps':
+                return s._json({'logado': True, 'apps': [dict(nome='Cinema %d' % i, pacote='tv.teste.app%d' % i, categoria='video',
+                    sistema=False, oculto=False, desativado=False, abrivel=True, versao='1.0', tamanho=1000000) for i in (1, 2, 3)]})
             return s._json({'logado': True, 'aparelho': 'TV de teste'})
         return super().do_GET()
     def do_POST(s):

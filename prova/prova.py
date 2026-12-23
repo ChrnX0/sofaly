@@ -239,9 +239,9 @@ if os.environ.get('PARTE') == 'painel':   # passe curto: o app contra o painel d
     tocar(achar_web('Tudo', nav=True)); time.sleep(2); tocar(achar_web('Celular e TV')); time.sleep(3); foto('painel-2-celular-e-tv')
     ok(achar_web('Mostrar na TV', classe='Button') is not None, 'painel: Celular e TV mostra o botão da câmera')
     time.sleep(8); foto('painel-2b-depois'); ok(not any('um jeito que esta tela' in t for t in textos()), 'sem a faixa de aviso')
-    for aba, item in (('Tudo', 'Apps'), ('Tudo', 'Arquivos'), ('Tudo', 'Celular e TV')):
-        tocar(achar_web(aba, nav=True)); time.sleep(2); foto('lista-' + item)
-    tocar(achar_web('Tudo', nav=True)); time.sleep(2); tocar(achar_web('Celular e TV')); time.sleep(2)
+    tocar(achar_web('Apps – 1', nav=True)); time.sleep(5); foto('lista-apps'); t = textos(); print('  TELA apps', t)
+    ok(sum('Cinema' in x for x in t) >= 3, 'lista de Apps desenhada com os 3 apps')
+    ok(not any('um jeito que esta tela' in x for x in t), 'Apps sem a faixa de aviso')
     ok('PainelActivity' in topo(), 'painel completo continua na frente')
     for _ in range(4):
         if 'ControleActivity' in topo(): break
