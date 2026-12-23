@@ -238,6 +238,7 @@ if os.environ.get('PARTE') == 'painel':   # passe curto: o app contra o painel d
     sh('logcat', '-c'); abrir_painel(); foto('painel-1-inicio')
     tocar(achar_web('Tudo', nav=True)); time.sleep(2); tocar(achar_web('Celular e TV')); time.sleep(3); foto('painel-2-celular-e-tv')
     ok(achar_web('Mostrar na TV', classe='Button') is not None, 'painel: Celular e TV mostra o botão da câmera')
+    time.sleep(8); foto('painel-2b-depois'); print('  AVISO_NA_TELA', any('um jeito que esta tela' in t for t in textos()))
     ok('PainelActivity' in topo(), 'painel completo continua na frente')
     for _ in range(4):
         if 'ControleActivity' in topo(): break
@@ -249,6 +250,9 @@ if os.environ.get('PARTE') == 'painel':   # passe curto: o app contra o painel d
         ok('TransmitirActivity' in topo(), 'Transmitir para outra TV abriu')
         ok('Transmitir para outra TV' in t and len(t) > 1, 'Transmitir mostra título e situação')
     crash = sh('logcat', '-b', 'crash', '-d'); ok(PKG not in crash, 'nenhuma queda do app no logcat')
+    log = sh('logcat', '-d')   # o painel escreve 'painel: <erro>' no console quando mostra o aviso de resposta inesperada
+    print('  WEBVIEW', sh('shell', 'dumpsys', 'webviewupdate').split('Current WebView package', 1)[-1].splitlines()[0])
+    print('\n'.join(l for l in log.splitlines() if 'CONSOLE' in l or 'painel:' in l)[-4000:])
     print(open('prova/log.txt').read()[-1500:]); srv.kill()
     print('\n%d falha(s)' % len(falhas)); raise SystemExit(1 if falhas else 0)
 
