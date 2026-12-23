@@ -53,6 +53,20 @@ class BackupAlarmePerdidoTest {
         assertTrue(alarme.triggerAtTime - agora in 4 * min..6 * min)
     }
 
+    /** Tocou e a montagem falhou: não remarca a cada 5 min, espera o outro domingo. */
+    @Test fun retrospectivaQueTocouNaoSeRemarca() {
+        val app = RuntimeEnvironment.getApplication()
+        val agora = System.currentTimeMillis()
+        br.paulo.tvlauncher.settings.Extras.definir(app, br.paulo.tvlauncher.settings.Extras.Chave.RETROSPECTIVA, true)
+        app.getSharedPreferences("retrospectiva", Context.MODE_PRIVATE).edit().putLong("armado_para", agora - 20 * min).commit()
+
+        br.paulo.tvlauncher.Retrospectiva.tocou(app)
+        br.paulo.tvlauncher.Retrospectiva.agendar(app)
+
+        val alarme = shadowOf(app.getSystemService(AlarmManager::class.java)).scheduledAlarms.single()
+        assertTrue(alarme.triggerAtTime - agora > 6 * min)
+    }
+
     @Test fun soEPerdidoOQueArmouENaoRodou() {
         val agora = 1_000 * h
         assertTrue(Rg.alarmePerdido(agora - h, agora - 24 * h, 0, agora))
