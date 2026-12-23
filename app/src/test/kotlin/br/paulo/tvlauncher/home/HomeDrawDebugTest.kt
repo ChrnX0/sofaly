@@ -52,6 +52,13 @@ class HomeDrawDebugTest {
         assertEquals(emptySet<String>(), HomeDrawDebug.ler("camada_nomes"))
     }
 
+    /** Os suspeitos do menu de lista (23/12/2026) são reduções, não peças. */
+    @Test fun reducoesDoMenuDeLista() {
+        val nomes = setOf("lista_sem_sombra", "lista_sem_borda", "lista_camada", "lista_so_muda", "lista_rolar_se_muda")
+        assertEquals(nomes, HomeDrawDebug.ler(nomes.joinToString(","), HomeDrawDebug.REDUCOES))
+        assertEquals(emptySet<String>(), HomeDrawDebug.ler("lista_camada"))
+    }
+
     /** As reduções de "Todos os apps" (apps_*) saíram em 10/12/2026: chave antiga é ignorada. */
     @Test fun reducoesDosAppsSairam() {
         assertEquals(emptySet<String>(),

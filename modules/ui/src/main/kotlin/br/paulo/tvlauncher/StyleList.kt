@@ -46,6 +46,7 @@ object StyleList {
             val sombra = 0x99000000.toInt()
             val anima = android.provider.Settings.Global.getFloat(ctx.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) > 0f
             val suave = curva()
+            val teste = br.paulo.tvlauncher.home.HomeDrawDebug.reducoes   // A/B pelo adb (home_pecas --es reduzir lista_*); vazio = igual
             val nomeLista = titulo.toString()   // régua: sem maiúsculas
             // Cabeçalho só com o nome da lista (crítica de design 19/11/2026: o "3 de 14" ao lado era ruído; o foco já diz onde se está).
             val cabecalho = TextView(ctx).apply {
@@ -69,18 +70,21 @@ object StyleList {
             }.apply {
                 isVerticalScrollBarEnabled = false
                 // Borda que esmaece em cima e embaixo: mostra que há mais itens.
-                isVerticalFadingEdgeEnabled = true; setFadingEdgeLength(dp(ctx, 56))
+                isVerticalFadingEdgeEnabled = "lista_sem_borda" !in teste; setFadingEdgeLength(dp(ctx, 56))
                 addView(linhas)
             }
-            class Linha(val raiz: LinearLayout, val ponto: View, val nome: TextView, val valor: TextView? = null)
+            class Linha(val raiz: LinearLayout, val ponto: View, val nome: TextView, val valor: TextView? = null) { var dist = -1 }
             val vistas = ArrayList<Linha>()
             var atual = -1
+            fun alfaDe(dist: Int) = if (dist == 0) 1f else CrossLook.alfaColuna(altoContraste)[dist] ?: LISTA_ALFA_LONGE
             fun arrumar(focada: Int, animar: Boolean) {
                 for ((i, l) in vistas.withIndex()) {
                     val dist = kotlin.math.abs(i - focada)
-                    val alfa = if (dist == 0) 1f else CrossLook.alfaColuna(altoContraste)[dist] ?: LISTA_ALFA_LONGE
+                    val alfa = alfaDe(dist)
                     val escala = if (dist == 0) 1f else LISTA_ESCALA
                     val ponto = if (dist == 0) 1f else 0f
+                    val antes = l.dist; l.dist = dist
+                    if (animar && "lista_so_muda" in teste && antes >= 0 && antes != 0 && dist != 0 && alfaDe(antes) == alfa) continue
                     if (animar) {
                         l.nome.animate().alpha(alfa).scaleX(escala).scaleY(escala).setDuration(LISTA_FOCO_MS).setInterpolator(suave).start()
                         l.valor?.animate()?.alpha(alfa)?.setDuration(LISTA_FOCO_MS)?.setInterpolator(suave)?.start()
@@ -102,7 +106,8 @@ object StyleList {
                     // peso fixo: trocar a fonte no foco mudava a largura e a quebra de linha (o texto "pulava")
                     setTextSize(TypedValue.COMPLEX_UNIT_SP, LISTA_FONTE); typeface = fonte(700); setTextColor(TEXTO)
                     includeFontPadding = false; setLineSpacing(dp(ctx, 3).toFloat(), 1f)
-                    setShadowLayer(dp(ctx, 8).toFloat(), 0f, 0f, sombra)
+                    if ("lista_sem_sombra" !in teste) setShadowLayer(dp(ctx, 8).toFloat(), 0f, 0f, sombra)
+                    if ("lista_camada" in teste) setLayerType(View.LAYER_TYPE_HARDWARE, null)
                     // encolhe pelo começo da linha (do lado do ponto), como os vizinhos da cruz
                     addOnLayoutChangeListener { v, l, t, r, _, _, _, _, _ -> v.pivotX = if (rtl) (r - l).toFloat() else 0f; v.pivotY = dp(ctx, 14).toFloat() }
                     alpha = LISTA_ALFA_LONGE; scaleX = LISTA_ESCALA; scaleY = LISTA_ESCALA
@@ -142,7 +147,11 @@ object StyleList {
                         atual = i
                         arrumar(i, animar = anima)
                         // a escolhida fica no meio da coluna (a cruz não deixa o foco grudar na borda)
-                        rolagem.post { rolagem.smoothScrollTo(0, (v.top + v.height / 2 - rolagem.height / 2).coerceAtLeast(0)) }
+                        rolagem.post {
+                            val y = (v.top + v.height / 2 - rolagem.height / 2).coerceAtLeast(0)
+                            val fim = (linhas.height - rolagem.height).coerceAtLeast(0)
+                            if ("lista_rolar_se_muda" !in teste || y.coerceAtMost(fim) != rolagem.scrollY) rolagem.smoothScrollTo(0, y)
+                        }
                     }
                 }
                 vistas += Linha(raiz, ponto, nome, valorV)
