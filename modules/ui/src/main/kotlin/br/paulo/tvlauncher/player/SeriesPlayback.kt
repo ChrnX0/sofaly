@@ -38,12 +38,10 @@ internal fun SeriesActivity.abrirSerie(s0: Serie, trocar: Boolean = false) {
     // pen drive pode parar segundos (gravando) e o servidor não espera por ele.
     Fundo.rodar {
         val guardada = PlayerCarga.fichaSerieGuardada(this, s) ?: return@rodar
-        val vindas = HistoricoEstavel.episodios(this, s, guardada)
         tela.post {
-            if (isDestroyed || aberta !== s) return@post
-            if (vindas.isNotEmpty()) posicoes = posicoes + vindas
-            if (fichaAberta == null) { fichaAberta = guardada; temporada = temporadaDeAbrir(s, guardada) }
-            else if (vindas.isEmpty()) return@post   // o servidor chegou antes e nada mudou
+            if (isDestroyed || aberta !== s || fichaAberta != null) return@post   // o servidor chegou antes
+            // Só mostra: o histórico (o que outra conta viu) espera a resposta do servidor, para não gravar pela lista antiga.
+            fichaAberta = guardada; temporada = temporadaDeAbrir(s, guardada)
             pedirDesenho()
         }
     }
