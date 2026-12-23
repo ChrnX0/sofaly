@@ -600,6 +600,7 @@
     <string name="rede_tecla_segurar">giữ OK</string>
     <string name="rede_tecla_voltar">BACK</string>
     <string name="rede_erro">Máy chủ không phản hồi. Hãy thử lại.</string>
+    <string name="ficha_copia_guardada">Máy chủ không phản hồi. Đây là thông tin đã lưu.</string>
     <string name="rede_erro_senha">Máy chủ không chấp nhận tên người dùng hoặc mật khẩu.</string>
     <string name="rede_erro_pasta">Máy chủ đã trả lời, nhưng không có thư mục với tên đó.</string>
     <string name="rede_erro_servidor">Không tìm thấy máy chủ. Hãy kiểm tra địa chỉ và xem nó có cùng mạng không.</string>

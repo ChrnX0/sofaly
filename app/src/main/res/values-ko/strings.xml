@@ -528,6 +528,7 @@
     <string name="rede_tecla_segurar">OK 길게</string>
     <string name="rede_tecla_voltar">뒤로</string>
     <string name="rede_erro">서버가 응답하지 않았습니다. 다시 시도하세요.</string>
+    <string name="ficha_copia_guardada">서버가 응답하지 않았습니다. 저장된 정보를 표시합니다.</string>
     <string name="rede_erro_senha">서버가 사용자 이름 또는 비밀번호를 허용하지 않았습니다.</string>
     <string name="rede_erro_pasta">서버가 응답했지만 그 이름의 폴더가 없습니다.</string>
     <string name="rede_erro_servidor">서버를 찾을 수 없습니다. 주소와 같은 네트워크에 있는지 확인하세요.</string>

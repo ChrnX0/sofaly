@@ -600,6 +600,7 @@
     <string name="rede_tecla_segurar">hold OK</string>
     <string name="rede_tecla_voltar">BACK</string>
     <string name="rede_erro">The server did not respond. Try again.</string>
+    <string name="ficha_copia_guardada">The server did not respond. These are the saved details.</string>
     <string name="rede_erro_senha">Username or password not accepted by the server.</string>
     <string name="rede_erro_pasta">The server answered, but has no folder with that name.</string>
     <string name="rede_erro_servidor">Server not found. Check the address and that it is on the same network.</string>

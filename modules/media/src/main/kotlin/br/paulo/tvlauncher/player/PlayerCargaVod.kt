@@ -172,9 +172,12 @@ private fun PlayerCarga.filmesDasContas(ctx: Context, forcar: Boolean, soCache: 
  * A ficha (sinopse, elenco...) de um filme. Vem da rede; sem rede, a última que deu certo (ideia 22, 14/11/2026:
  * antes, sem rede, sem ficha).
  */
-fun PlayerCarga.fichaFilme(ctx: Context, f: Filme): FichaFilme? {
+fun PlayerCarga.fichaFilme(ctx: Context, f: Filme): FichaFilme? = fichaFilmeDaRede(ctx, f) ?: fichaFilmeGuardada(ctx, f)
+
+/** Só a resposta de agora do servidor (que fica guardada); null = ele não respondeu. Quem já mostra a guardada usa esta. */
+fun PlayerCarga.fichaFilmeDaRede(ctx: Context, f: Filme): FichaFilme? {
     val conta = contaEfetiva(ctx, f.fonteId)?.xtream ?: return null
-    return fichaComDisco(ctx, FimDoVideo.nomeFicha(f.fonteId, false, f.id), { Vod.lerFicha(it) }) {
+    return fichaDaRede(ctx, FimDoVideo.nomeFicha(f.fonteId, false, f.id), { Vod.lerFicha(it) }) {
         baixarTexto(Vod.urlFichaFilme(conta, f.id), 2L * 1024 * 1024)
     }
 }
@@ -194,10 +197,10 @@ private fun <T> PlayerCarga.lerGuardada(ctx: Context, nome: String, ler: (String
 }
 
 /**
- * Rede primeiro (episódio novo aparece na hora); a resposta boa fica em cacheDir/fichas. Se a rede falhar, lê o disco.
+ * A ficha que o servidor manda agora; a resposta boa fica em cacheDir/fichas. Se a rede falhar, null.
  * cacheDir: o Android pode limpar quando falta espaço, e o backup não leva. No máximo FimDoVideo.FICHAS_MAX arquivos.
  */
-private fun <T> PlayerCarga.fichaComDisco(ctx: Context, nome: String, ler: (String) -> T?, baixar: () -> String): T? {
+private fun <T> PlayerCarga.fichaDaRede(ctx: Context, nome: String, ler: (String) -> T?, baixar: () -> String): T? {
     val pasta = pastaFichas(ctx)
     val arq = File(pasta, nome)
     val daRede = runCatching { baixar() }.onFailure { Log.w(TAG, "ficha: ${it.javaClass.simpleName}") }.getOrNull()
@@ -212,7 +215,7 @@ private fun <T> PlayerCarga.fichaComDisco(ctx: Context, nome: String, ler: (Stri
         }
         return lida
     }
-    return textoGuardado(arq)?.let { t -> runCatching { ler(t) }.getOrNull() }
+    return null
 }
 
 /** Fichas que esperam a gravação. Teto pequeno: são textos, e a ficha perdida é baixada de novo. */
@@ -247,11 +250,14 @@ private fun PlayerCarga.seriesDasContas(ctx: Context, forcar: Boolean, soCache: 
 }
 
 /** Ficha e episódios de uma série. Rede primeiro (episódio novo aparece na hora); sem rede, a do disco (ideia 22). */
-fun PlayerCarga.fichaSerie(ctx: Context, s: Serie): FichaSerie? {
+fun PlayerCarga.fichaSerie(ctx: Context, s: Serie): FichaSerie? = fichaSerieDaRede(ctx, s) ?: fichaSerieGuardada(ctx, s)
+
+/** Só a resposta de agora do servidor (que fica guardada); null = ele não respondeu. Quem já mostra a guardada usa esta. */
+fun PlayerCarga.fichaSerieDaRede(ctx: Context, s: Serie): FichaSerie? {
     val fonte = PlayerArmazem.fontes(ctx).firstOrNull { it.id == s.fonteId } ?: return null
     // Lista M3U (ideia 26): os episódios saem da própria lista; não há sinopse nem elenco.
     val conta = (contaEfetiva(ctx, s.fonteId) ?: fonte).xtream ?: return catalogoM3u(ctx, fonte, soCache = false).episodios[s.id]?.let { FichaSerie(temporadas = it) }
-    return fichaComDisco(ctx, FimDoVideo.nomeFicha(s.fonteId, true, s.id), { Series.lerFicha(it) }) {
+    return fichaDaRede(ctx, FimDoVideo.nomeFicha(s.fonteId, true, s.id), { Series.lerFicha(it) }) {
         baixarTexto(Series.urlFicha(conta, s.id), 10L * 1024 * 1024)
     }
 }

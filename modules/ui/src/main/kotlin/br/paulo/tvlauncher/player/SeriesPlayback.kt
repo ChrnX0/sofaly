@@ -34,18 +34,37 @@ internal fun SeriesActivity.abrirSerie(s0: Serie, trocar: Boolean = false) {
     telaDeTras.visibility = View.INVISIBLE
     pedirDesenho(250)
     val externoVem = InfoExternaCache.temFicha()
+    // A cópia guardada aparece sem esperar o servidor (SavedDetails, 23/12/2026); sem cópia, tudo como antes. À parte: o
+    // pen drive pode parar segundos (gravando) e o servidor não espera por ele.
     Fundo.rodar {
-        val f = PlayerCarga.fichaSerie(this, s)
+        val guardada = PlayerCarga.fichaSerieGuardada(this, s) ?: return@rodar
+        val vindas = HistoricoEstavel.episodios(this, s, guardada)
+        tela.post {
+            if (isDestroyed || aberta !== s) return@post
+            if (vindas.isNotEmpty()) posicoes = posicoes + vindas
+            if (fichaAberta == null) { fichaAberta = guardada; temporada = temporadaDeAbrir(s, guardada) }
+            else if (vindas.isEmpty()) return@post   // o servidor chegou antes e nada mudou
+            pedirDesenho()
+        }
+    }
+    Fundo.rodar {
+        val nova = PlayerCarga.fichaSerieDaRede(this, s)
+        val f = nova ?: PlayerCarga.fichaSerieGuardada(this, s)
         // O que outra conta já viu desta série vale aqui (mesma temporada e número); já gravado no disco.
         val vindas = if (f != null) HistoricoEstavel.episodios(this, s, f) else emptyMap()
         tela.post {
             if (isDestroyed || aberta !== s) return@post
-            fichaAberta = f; fichaFalhou = f == null
+            val r = SavedDetails.answer(fichaAberta ?: f.takeIf { nova == null }, nova)
+            val primeira = fichaAberta == null
+            val progressoAntes = progresso[s.chave]
+            fichaAberta = r.info; fichaFalhou = r.failed
             if (vindas.isNotEmpty()) posicoes = posicoes + vindas
-            atualizarProgresso(s, f)
-            temporada = ultimos[s.chave]?.temporada?.takeIf { f?.temporadas?.containsKey(it) == true } ?: f?.temporadas?.keys?.firstOrNull() ?: 1
+            atualizarProgresso(s, r.info)
+            // Já escolhida pela pessoa enquanto a cópia estava na tela: a temporada não muda sozinha.
+            if (primeira || r.info?.temporadas?.containsKey(temporada) != true) temporada = temporadaDeAbrir(s, r.info)
             // A ficha de fora chega 50-400 ms depois (mais com MDBList/Simkl): espera por ela para desenhar uma vez só.
-            pedirDesenho(if (externoVem && externo?.first !== s) ESPERA_EXTERNO_MS else 0)
+            if (r.redraw || vindas.isNotEmpty() || progresso[s.chave] != progressoAntes)
+                pedirDesenho(if (externoVem && externo?.first !== s) ESPERA_EXTERNO_MS else 0)
         }
         // Ficha de fora, depois da do servidor; sem chave nenhuma, não faz nada.
         if (externoVem) {
@@ -65,6 +84,10 @@ internal fun SeriesActivity.abrirSerie(s0: Serie, trocar: Boolean = false) {
         outraVersao(s)?.let { o -> PlayerCarga.fichaSerie(this, o)?.let { fo -> tela.post { if (!isDestroyed && aberta === s) outraFicha = o to fo } } }
     }
 }
+
+/** A temporada em que a ficha abre: a do último episódio visto, senão a primeira. */
+private fun SeriesActivity.temporadaDeAbrir(s: Serie, f: FichaSerie?): Int =
+    ultimos[s.chave]?.temporada?.takeIf { f?.temporadas?.containsKey(it) == true } ?: f?.temporadas?.keys?.firstOrNull() ?: 1
 
 /** "Trocar temporada": a lista das temporadas com onde parou ("✓" toda vista, "6/13" começada); escolher abre os episódios. */
 internal fun SeriesActivity.escolherTemporada(s: Serie, f: FichaSerie) {

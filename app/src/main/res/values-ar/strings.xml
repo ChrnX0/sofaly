@@ -528,6 +528,7 @@
     <string name="rede_tecla_segurar">اضغط مطولًا على OK</string>
     <string name="rede_tecla_voltar">BACK</string>
     <string name="rede_erro">الخادم لم يستجب. حاول مجددًا.</string>
+    <string name="ficha_copia_guardada">الخادم لم يستجب. هذه هي التفاصيل المحفوظة.</string>
     <string name="rede_erro_senha">الخادم لم يقبل اسم المستخدم أو كلمة المرور.</string>
     <string name="rede_erro_pasta">الخادم استجاب، لكن لا يوجد مجلد بهذا الاسم.</string>
     <string name="rede_erro_servidor">لم يُعثر على الخادم. تحقق من العنوان ومن أنه على الشبكة نفسها.</string>

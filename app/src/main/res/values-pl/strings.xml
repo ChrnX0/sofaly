@@ -528,6 +528,7 @@
     <string name="rede_tecla_segurar">przytrzymaj OK</string>
     <string name="rede_tecla_voltar">WSTECZ</string>
     <string name="rede_erro">Serwer nie odpowiedział. Spróbuj ponownie.</string>
+    <string name="ficha_copia_guardada">Serwer nie odpowiedział. To są zapisane informacje.</string>
     <string name="rede_erro_senha">Serwer nie przyjął nazwy użytkownika lub hasła.</string>
     <string name="rede_erro_pasta">Serwer odpowiedział, ale nie ma folderu o tej nazwie.</string>
     <string name="rede_erro_servidor">Nie znaleziono serwera. Sprawdź adres i czy jest w tej samej sieci.</string>

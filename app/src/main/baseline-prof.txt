@@ -1656,7 +1656,7 @@ HSPLbr/paulo/tvlauncher/player/PlayerCarga;->baixarTexto(Ljava/lang/String;J)Lja
 HSPLbr/paulo/tvlauncher/player/PlayerCarga;->catalogoM3u(Landroid/content/Context;Lbr/paulo/tvlauncher/player/FonteTv;ZZ)Lbr/paulo/tvlauncher/player/M3uVod$Catalogo;
 HSPLbr/paulo/tvlauncher/player/PlayerCarga;->catalogoVelho(Landroid/content/Context;Z)Z
 HSPLbr/paulo/tvlauncher/player/PlayerCarga;->categoriasOuFalha(Ljava/lang/String;)Ljava/util/List;
-HSPLbr/paulo/tvlauncher/player/PlayerCarga;->fichaComDisco(Landroid/content/Context;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;)Ljava/lang/Object;
+HSPLbr/paulo/tvlauncher/player/PlayerCarga;->fichaDaRede(Landroid/content/Context;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;)Ljava/lang/Object;
 HSPLbr/paulo/tvlauncher/player/PlayerCarga;->fichaFilme(Landroid/content/Context;Lbr/paulo/tvlauncher/player/Filme;)Lbr/paulo/tvlauncher/player/FichaFilme;
 HSPLbr/paulo/tvlauncher/player/PlayerCarga;->filmes$default(Lbr/paulo/tvlauncher/player/PlayerCarga;Landroid/content/Context;ZZILjava/lang/Object;)Ljava/util/List;
 HSPLbr/paulo/tvlauncher/player/PlayerCarga;->gravarAtomico(Ljava/io/File;Ljava/lang/String;)Z

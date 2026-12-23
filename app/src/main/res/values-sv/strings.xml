@@ -600,6 +600,7 @@
     <string name="rede_tecla_segurar">håll OK</string>
     <string name="rede_tecla_voltar">TILLBAKA</string>
     <string name="rede_erro">Servern svarade inte. Försök igen.</string>
+    <string name="ficha_copia_guardada">Servern svarade inte. Det här är de sparade uppgifterna.</string>
     <string name="rede_erro_senha">Användarnamnet eller lösenordet godtogs inte av servern.</string>
     <string name="rede_erro_pasta">Servern svarade, men har ingen mapp med det namnet.</string>
     <string name="rede_erro_servidor">Servern hittades inte. Kontrollera adressen och att den är på samma nätverk.</string>

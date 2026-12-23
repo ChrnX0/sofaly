@@ -528,6 +528,7 @@
     <string name="rede_tecla_segurar">OK’yi basılı tut</string>
     <string name="rede_tecla_voltar">GERİ</string>
     <string name="rede_erro">Sunucu yanıt vermedi. Yeniden deneyin.</string>
+    <string name="ficha_copia_guardada">Sunucu yanıt vermedi. Bunlar kayıtlı bilgiler.</string>
     <string name="rede_erro_senha">Kullanıcı adı veya şifre sunucu tarafından kabul edilmedi.</string>
     <string name="rede_erro_pasta">Sunucu yanıt verdi ama bu adda klasörü yok.</string>
     <string name="rede_erro_servidor">Sunucu bulunamadı. Adresi ve aynı ağda olduğunu kontrol edin.</string>

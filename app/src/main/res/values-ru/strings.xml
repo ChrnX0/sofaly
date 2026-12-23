@@ -528,6 +528,7 @@
     <string name="rede_tecla_segurar">удерживайте OK</string>
     <string name="rede_tecla_voltar">НАЗАД</string>
     <string name="rede_erro">Сервер не ответил. Попробуйте снова.</string>
+    <string name="ficha_copia_guardada">Сервер не ответил. Показаны сохранённые сведения.</string>
     <string name="rede_erro_senha">Сервер не принял имя пользователя или пароль.</string>
     <string name="rede_erro_pasta">Сервер ответил, но папки с таким именем нет.</string>
     <string name="rede_erro_servidor">Сервер не найден. Проверьте адрес и что он в той же сети.</string>

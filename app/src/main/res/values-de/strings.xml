@@ -528,6 +528,7 @@
     <string name="rede_tecla_segurar">OK halten</string>
     <string name="rede_tecla_voltar">ZURÜCK</string>
     <string name="rede_erro">Der Server hat nicht geantwortet. Versuche es erneut.</string>
+    <string name="ficha_copia_guardada">Der Server hat nicht geantwortet. Das sind die gespeicherten Details.</string>
     <string name="rede_erro_senha">Benutzername oder Passwort vom Server nicht akzeptiert.</string>
     <string name="rede_erro_pasta">Der Server hat geantwortet, hat aber keinen Ordner mit diesem Namen.</string>
     <string name="rede_erro_servidor">Server nicht gefunden. Prüfe die Adresse und ob er im selben Netzwerk ist.</string>

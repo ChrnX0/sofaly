@@ -605,6 +605,7 @@
     <string name="rede_tecla_segurar">segurar OK</string>
     <string name="rede_tecla_voltar">VOLTAR</string>
     <string name="rede_erro">O servidor não respondeu. Tente de novo.</string>
+    <string name="ficha_copia_guardada">O servidor não respondeu. Esta é a ficha guardada.</string>
     <string name="rede_erro_senha">Usuário ou senha não aceitos pelo servidor.</string>
     <string name="rede_erro_pasta">O servidor respondeu, mas não tem uma pasta com esse nome.</string>
     <string name="rede_erro_servidor">Não achei o servidor. Confira o endereço e se ele está ligado na mesma rede.</string>

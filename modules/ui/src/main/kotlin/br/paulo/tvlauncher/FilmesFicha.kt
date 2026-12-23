@@ -20,7 +20,9 @@ import br.paulo.tvlauncher.player.LegendaExterna
 import br.paulo.tvlauncher.player.OndeAssistir
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.player.PlayerCarga
-import br.paulo.tvlauncher.player.fichaFilme
+import br.paulo.tvlauncher.player.fichaFilmeDaRede
+import br.paulo.tvlauncher.player.fichaFilmeGuardada
+import br.paulo.tvlauncher.player.SavedDetails
 import br.paulo.tvlauncher.player.PlayerLista
 import br.paulo.tvlauncher.player.PlayerLogos
 import br.paulo.tvlauncher.player.Vod
@@ -90,7 +92,7 @@ internal fun FilmesActivity.desenharFicha(f: Filme, info: FichaFilme?, manterFoc
     val sinopse = info?.sinopse?.takeIf { it.isNotEmpty() } ?: ext?.detalhe?.sinopse?.takeIf { it.isNotEmpty() }
     val acaoSinopse = sinopse?.let { txt ->
         FichaAcoes.acao(this, getString(R.string.series_sinopse_mais), marca = "sinopse") { FichaAcoes.mostrarSinopse(this, Vod.nomeLimpo(f.nome), txt) }
-            .also { FichaAcoes.adicionar(acoes, it); it.visibility = View.GONE }
+            .also { FichaAcoes.adicionar(acoes, it); it.visibility = if (focoAntes == "sinopse") View.VISIBLE else View.GONE }   // com o foco nela, não some
     }
     // Achado pela busca do nome (a lista não mandou o id): "Não é este filme" refaz a busca sem ele.
     if (ext?.tmdb != null && f.tmdb == null && info?.tmdb == null) FichaAcoes.adicionar(acoes,
@@ -141,6 +143,8 @@ internal fun FilmesActivity.desenharFicha(f: Filme, info: FichaFilme?, manterFoc
             mostrar(BarraTempo.fracao(pos.ms, pos.duracao), BarraTempo.textoFaltam(context, resta, System.currentTimeMillis() + resta))
         }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(14) })
     }
+    // A cópia guardada está na tela e o servidor não respondeu: a ficha diz isso, em vez de passar por atualizada.
+    if (info != null && fichaFalhou) texto.addView(FichaAcoes.avisoCopia(this))
     topo.addView(texto, LinearLayout.LayoutParams(0, -2, 1f))
     val capa = ImageView(this).apply {
         scaleType = ImageView.ScaleType.CENTER_CROP
@@ -226,7 +230,8 @@ private fun FilmesActivity.ponto(ms: Long): String {
 internal fun FilmesActivity.abrirFicha(f0: Filme, manterFoco: Boolean = false, trocar: Boolean = false) {
     val f = if (!trocar || Vod.deveRetomar(posicoes[f0.chave])) f0 else outraVersao(f0)
         ?.takeIf { Idioma.versaoComPar(it.nome, it.grupo, f0.nome, f0.grupo) == Idioma.versaoDesejada(prefsIdioma.para(f0.chave)) } ?: f0
-    if (ficha !== f) fichaInfo = null   // outro filme: as cenas da ficha antiga não valem
+    // Outro filme: as cenas da ficha antiga não valem. A cópia que a faixa da grade já leu entra no 1º desenho (23/12/2026).
+    if (ficha !== f) fichaInfo = fichasRapidas[f.chave]
     fichaFalhou = false   // vai tentar de novo: volta a dizer "Carregando" até a resposta chegar
     ficha = f
     // A mesma ficha reaberta (volta do vídeo ou do Elenco) fica como estava até a ficha nova chegar: sem piscar.
@@ -242,11 +247,25 @@ internal fun FilmesActivity.abrirFicha(f0: Filme, manterFoco: Boolean = false, t
         }
     }
     val externoVem = InfoExternaCache.temFicha()
+    val naTela = fichaInfo
+    // Guardada no disco e ainda não na memória: aparece sem esperar o servidor. À parte: o pen drive pode parar segundos
+    // (gravando) e o servidor não espera por ele.
+    if (naTela == null) Fundo.rodar {
+        val g = PlayerCarga.fichaFilmeGuardada(this, f) ?: return@rodar
+        tela.post { if (!isDestroyed && ficha === f && fichaInfo == null) { fichaInfo = g; pedirDesenho() } }
+    }
     Fundo.rodar {
-        val info = PlayerCarga.fichaFilme(this, f)
-        // A ficha de fora chega 50-400 ms depois (mais com MDBList/Simkl): espera por ela para desenhar uma vez só.
-        tela.post { if (!isDestroyed && ficha === f) { fichaInfo = info; fichaFalhou = info == null; pedirDesenho(if (externoVem && externo?.first !== f) ESPERA_EXTERNO_MS else 0) } }
-        buscarExterno(f, info)
+        val nova = PlayerCarga.fichaFilmeDaRede(this, f)
+        val copia = if (nova == null) naTela ?: PlayerCarga.fichaFilmeGuardada(this, f) else null
+        tela.post {
+            if (isDestroyed || ficha !== f) return@post
+            val r = SavedDetails.answer(fichaInfo ?: copia, nova)
+            fichaInfo = r.info; fichaFalhou = r.failed
+            if (nova != null) fichasRapidas[f.chave] = nova
+            // A ficha de fora chega 50-400 ms depois (mais com MDBList/Simkl): espera por ela para desenhar uma vez só.
+            if (r.redraw) pedirDesenho(if (externoVem && externo?.first !== f) ESPERA_EXTERNO_MS else 0)
+        }
+        buscarExterno(f, nova ?: copia)
     }
 }
 

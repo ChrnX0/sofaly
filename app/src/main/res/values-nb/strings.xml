@@ -600,6 +600,7 @@
     <string name="rede_tecla_segurar">hold OK</string>
     <string name="rede_tecla_voltar">TILBAKE</string>
     <string name="rede_erro">Serveren svarte ikke. Prøv igjen.</string>
+    <string name="ficha_copia_guardada">Serveren svarte ikke. Dette er de lagrede opplysningene.</string>
     <string name="rede_erro_senha">Brukernavn eller passord ble ikke godtatt av serveren.</string>
     <string name="rede_erro_pasta">Serveren svarte, men har ingen mappe med det navnet.</string>
     <string name="rede_erro_servidor">Serveren ble ikke funnet. Sjekk adressen og at den er på samme nettverk.</string>

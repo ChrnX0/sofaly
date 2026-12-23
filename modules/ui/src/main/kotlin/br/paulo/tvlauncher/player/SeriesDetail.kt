@@ -119,7 +119,8 @@ internal fun SeriesActivity.desenharFicha(focarEpisodio: Int? = null) {
     val focoAntes = painel.findFocus()
     val marcaAntes = focoAntes?.tag as? String
     var focarEp = focarEpisodio
-    if (focarEp == null && verEpisodios && marcaAntes == "eps") focarEp = (focoAntes as? ListView)?.selectedItemPosition?.coerceAtLeast(0)
+    var epTopo: Int? = null   // a lista não rola sozinha quando a ficha se redesenha: a linha com foco fica na mesma altura
+    if (focarEp == null && verEpisodios && marcaAntes == "eps") (focoAntes as? ListView)?.let { focarEp = it.selectedItemPosition.coerceAtLeast(0); epTopo = it.selectedView?.let { v -> v.top - it.paddingTop } }
     if (focarEp != null) verEpisodios = true
     painel.removeAllViews()
     val linha = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; setPaddingRelative(dp(48), dp(36), dp(48), dp(24)) }
@@ -160,7 +161,7 @@ internal fun SeriesActivity.desenharFicha(focarEpisodio: Int? = null) {
     FichaAcoes.conviteSimkl(this, acoes, "s|" + s.chave)
     val acaoSinopse = sinopse?.let { txt ->
         FichaAcoes.acao(this, getString(R.string.series_sinopse_mais), marca = "sinopse") { FichaAcoes.mostrarSinopse(this, Vod.nomeLimpo(s.nome), txt) }
-            .also { FichaAcoes.adicionar(acoes, it); it.visibility = if (verEpisodios) View.VISIBLE else View.GONE }
+            .also { FichaAcoes.adicionar(acoes, it); it.visibility = if (verEpisodios || marcaAntes == "sinopse") View.VISIBLE else View.GONE }
     }
     if (acoes.childCount > 0) linha.addView(colAcoes, LinearLayout.LayoutParams(dp(FichaAcoes.LARGURA_DP), -1))
 
@@ -206,6 +207,8 @@ internal fun SeriesActivity.desenharFicha(focarEpisodio: Int? = null) {
             }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
         }
     }
+    // A cópia guardada está na tela e o servidor não respondeu: a ficha diz isso, em vez de passar por atualizada.
+    if (f != null && fichaFalhou) texto.addView(FichaAcoes.avisoCopia(this))
     topo.addView(texto, LinearLayout.LayoutParams(0, -2, 1f))
     if (!verEpisodios) {
         val capa = ImageView(this).apply {
@@ -258,7 +261,7 @@ internal fun SeriesActivity.desenharFicha(focarEpisodio: Int? = null) {
     if (ts != null && acaoSinopse != null) ts.post { if (FichaAcoes.cortada(ts)) acaoSinopse.visibility = View.VISIBLE }
     val l = lista
     when {
-        l != null && focarEp != null -> painel.post { l.requestFocus(); l.setSelection(focarEp.coerceIn(0, (l.count - 1).coerceAtLeast(0))) }
+        l != null && focarEp != null -> painel.post { l.requestFocus(); l.setSelectionFromTop(focarEp.coerceIn(0, (l.count - 1).coerceAtLeast(0)), epTopo ?: 0) }
         else -> (marcaAntes?.let { t -> acoes.findViewWithTag<View>(t)?.takeIf { it.visibility == View.VISIBLE } } ?: primeiro)?.requestFocus() ?: painel.requestFocus()
     }
     if (telaDeTras.visibility != View.INVISIBLE) telaDeTras.visibility = View.INVISIBLE   // o foco já está na ficha
