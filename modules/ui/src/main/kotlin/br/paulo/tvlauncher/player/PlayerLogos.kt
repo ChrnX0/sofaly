@@ -49,6 +49,22 @@ object PlayerLogos {
     private val querem = java.util.concurrent.ConcurrentHashMap<String, Int>()
     private val pedidoDaView = java.util.WeakHashMap<ImageView, String>()
 
+    // O que esta fila pôs em cada View. A tag não serve para isso: há tela que a escreve antes de pedir (a arte do podcast).
+    private class Mostrada(val url: String, val bmp: java.lang.ref.WeakReference<Bitmap>)
+    private val mostradas = java.util.WeakHashMap<ImageView, Mostrada>()
+
+    private fun mostrar(alvo: ImageView, url: String, bmp: Bitmap) {
+        alvo.setImageBitmap(bmp)
+        mostradas[alvo] = Mostrada(url, java.lang.ref.WeakReference(bmp))
+    }
+
+    /** A View mostra agora a imagem de [url], posta por aqui? (Outra imagem posta por cima, ou nenhuma: não.) */
+    private fun jaMostra(alvo: ImageView, url: String): Boolean {
+        val m = mostradas[alvo] ?: return false
+        val atual = (alvo.drawable as? android.graphics.drawable.BitmapDrawable)?.bitmap ?: return false
+        return m.url == url && m.bmp.get() === atual
+    }
+
     private fun largar(alvo: ImageView) {
         val antigo = pedidoDaView.remove(alvo) ?: return
         esperando[antigo]?.remove(alvo)
@@ -69,15 +85,18 @@ object PlayerLogos {
      */
     fun carregar(ctx: Context, url: String, alvo: ImageView, lado: Int = LADO_PX) {
         largar(alvo)   // esta View não espera mais a imagem de antes (foi reaproveitada)
+        // A mesma imagem que a View já mostra fica até a nova chegar (23/12/2026). A grade refaz os cards sem trocar o filme
+        // (6 a 8 s depois de abrir Filmes, ao juntar as versões) e, com o card num tamanho um pouco diferente do 1º, a capa
+        // assada é outra: apagar antes deixava até 9 das 10 capas em branco por quase 1 s (fotografado na Sala).
+        if (!jaMostra(alvo, url)) alvo.setImageDrawable(null)
         alvo.tag = url
-        alvo.setImageDrawable(null)
         if (url.isEmpty() || !M3u.urlAceita(url) || pular(url)) return
         // Capa assada (padrão desde 10/12/2026; capa_pincel volta ao pincel): o pôster vem assado no tamanho do card, com os cantos (CapaCartao), e fica no
         // cache com esse tamanho na chave.
         val assar = if (lado > LADO_PX && alvo is CapaCartao && PlayerDrawDebug.capaAssada)
             CapaCartao.tamanhoParaAssar(alvo)?.let { Triple(it.first, it.second, alvo.raioPx) } else null
         val k = chave(lado, url) + (assar?.let { "|assada|${it.first}x${it.second}|${it.third}" } ?: "")
-        ImageCache.get(k)?.let { alvo.setImageBitmap(it); return }
+        ImageCache.get(k)?.let { mostrar(alvo, url, it); return }
         pedidoDaView[alvo] = k
         querem.merge(k, 1, Int::plus)
         esperando[k]?.let { it += alvo; return }   // já está a caminho: só espera junto
@@ -111,7 +130,7 @@ object PlayerLogos {
                 if (bmp == null) { falhou[url] = SystemClock.elapsedRealtime(); return@post }
                 falhou -= url
                 ImageCache.put(k, bmp)
-                alvos.forEach { if (it.tag == url) it.setImageBitmap(bmp) }
+                alvos.forEach { if (it.tag == url) mostrar(it, url, bmp) }
             }
         }
     }
