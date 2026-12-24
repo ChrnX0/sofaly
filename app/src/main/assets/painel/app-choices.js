@@ -110,13 +110,13 @@
           'Delegar escopos do Device Owner?',
           'Este app passa a poder gerir outros apps na TV. Você pode revogar quando quiser.',
           'Delegar',
-          async () => { r = await chamar('POST', '/api/app-choices/toggle', { mode: modo, pkg: app.pkg }); }
+          async () => { r = await chamar('POST', '/api/app-choices/toggle', { mode: modo, pkg: app.pkg, marked: !app.marked }); }
         );
         if (!ok) return;
       } else if (modo === 'delegate' && app.marked) {
-        r = await chamar('POST', '/api/app-choices/toggle', { mode: modo, pkg: app.pkg });
+        r = await chamar('POST', '/api/app-choices/toggle', { mode: modo, pkg: app.pkg, marked: !app.marked });
       } else {
-        r = await comPin(() => chamar('POST', '/api/app-choices/toggle', { mode: modo, pkg: app.pkg }));
+        r = await comPin(() => chamar('POST', '/api/app-choices/toggle', { mode: modo, pkg: app.pkg, marked: !app.marked }));
       }
       if (!r || modo !== modoAtual) return;
       novoPedido('listaApps5');   // a resposta de uma leitura mais velha não volta por cima desta

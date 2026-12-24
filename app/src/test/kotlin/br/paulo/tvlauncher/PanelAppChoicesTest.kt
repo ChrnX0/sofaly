@@ -68,6 +68,16 @@ class PanelAppChoicesTest {
         assertTrue(corpo.optBoolean("precisaPin"))
     }
 
+    /** A lista do navegador estava atrasada: o app já tinha sido marcado na TV. Pedir "marcar" não pode desmarcar. */
+    @Test fun pedirOEstadoQueJaValeNaoInverte() {
+        registrarAppTv("com.exemplo.filme", "Filme")
+        for (mode in listOf("hidden", "visit", "games", "guest")) for (want in listOf(true, true, false, false)) {
+            val (cod, r) = PanelAppChoices.toggle(ctx, JSONObject().put("mode", mode).put("pkg", "com.exemplo.filme").put("marked", want), elevated = true, ip = "127.0.0.1")
+            assertEquals(200, cod)
+            assertEquals("$mode $want", want, r.getJSONArray("apps").getJSONObject(0).getBoolean("marked"))
+        }
+    }
+
     @Test fun alternaOcultosVisitaJogosEHospedeEOrdenaComoNaTv() {
         registrarAppTv("com.exemplo.zebra", "Zebra")
         registrarAppTv("com.exemplo.alpha", "Alpha")

@@ -344,6 +344,7 @@ caso('listas de apps: delegar', async ({ p }) => {
   await p.evaluate(() => $('listaAppc').querySelector('button').click());
   await darPin(p); await espera(200);
   ok(await p.evaluate(() => $('statusAppc').textContent) === 'Lista atualizada.', 'a página diz que a lista mudou');
+  ok(pedidos('POST /api/app-choices/toggle').every((c) => c.corpo.marked === true), 'o pedido diz como deve ficar (a TV pode já ter mudado)');
 });
 caso('família conectada: trocar o link', async ({ p }) => {
   comPinDepois('POST /api/family-link/rotate', RESPOSTAS['/api/family-link'] || {});

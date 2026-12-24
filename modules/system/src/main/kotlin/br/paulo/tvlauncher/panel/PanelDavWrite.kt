@@ -99,8 +99,8 @@ internal fun PainelDav.criarPasta(req: Requisicao, entrada: InputStream, saida: 
     PainelHttp.escrever(saida, 201, null, ByteArray(0), CABECALHOS)
 }
 
-/** Destino de MOVE/COPY já conferido: o caminho e se havia algo lá (apagado antes, com Overwrite: T). */
-private class Destino(val rel: String, val existia: Boolean)
+/** Destino de MOVE/COPY já conferido: o caminho, se havia algo lá e se isso sai do lugar antes ([substituir]). */
+private class Destino(val rel: String, val existia: Boolean, val tirarAntes: Boolean)
 
 /** null = já existe e o cliente pediu para não sobrescrever (412). */
 private fun PainelDav.prepararDestino(amb: Ambiente, req: Requisicao, origem: File, rel: String, movendo: Boolean): Destino? {
@@ -122,21 +122,41 @@ private fun PainelDav.prepararDestino(amb: Ambiente, req: Requisicao, origem: Fi
     val existia = alvo.exists() && !mesmo
     if (existia) {
         if (!DavLogica.sobrescrever(req.cabecalho("overwrite"))) return null
-        // MOVE de pasta do sistema seria recusado pelo mover() DEPOIS de apagar o destino: confere antes.
+        // MOVE de pasta do sistema seria recusado pelo mover(): confere antes de mexer no destino.
         if (movendo && !rel.contains('/') && origem.isDirectory && ChecagensPainel.pastaPadraoTopo(rel))
             throw PainelArquivos.Erro(403, "a pasta \"$rel\" é do sistema e fica onde está")
-        // Arquivo sobre arquivo na cópia: não apaga antes; a cópia grava num temporário e o rename substitui no fim
-        // (revisor 26/11: disco cheio no meio deixava o destino apagado e um arquivo truncado com o nome certo).
-        if (movendo || origem.isDirectory || alvo.isDirectory) PainelArquivos.apagar(dest, amb::avisar)
+        if (!dest.contains('/') && alvo.isDirectory && ChecagensPainel.pastaPadraoTopo(dest))
+            throw PainelArquivos.Erro(400, "a pasta \"$dest\" é do sistema: apague o que tem dentro dela")
     }
-    return Destino(dest, existia)
+    // Arquivo sobre arquivo na cópia: nada sai antes; a cópia grava num temporário e o rename substitui no fim
+    // (revisor 26/11: disco cheio no meio deixava o destino apagado e um arquivo truncado com o nome certo).
+    return Destino(dest, existia, existia && (movendo || origem.isDirectory || alvo.isDirectory))
+}
+
+/**
+ * Faz a troca ([fazer]) com o que havia no destino guardado de lado, na mesma pasta: só é apagado depois de dar certo e
+ * volta para o lugar se falhar. Antes (até 24/12/2026) era apagado primeiro: o mover ou a cópia recusados em seguida
+ * (nome reservado, o Android negou, disco cheio) deixavam a pessoa sem o arquivo antigo. Sem lixeira: perda definitiva.
+ */
+private fun PainelDav.substituir(amb: Ambiente, d: Destino, movendo: Boolean, fazer: () -> Unit) {
+    if (!d.tirarAntes) return fazer()
+    val alvo = PainelArquivos.resolver(d.rel)
+    val guardado = generateSequence(0) { it + 1 }.map { File(alvo.parentFile, ".${alvo.name.takeSafe(40)}.trocando$it") }.first { !it.exists() }
+    if (!alvo.renameTo(guardado)) throw PainelArquivos.Erro(500, "o Android não deixou substituir o que havia no destino")
+    try { fazer() } catch (e: Exception) {
+        // Cópia pela metade sai; no mover, o que está no lugar já é o arquivo da pessoa: fica.
+        if (!movendo && alvo.exists()) runCatching { PainelArquivos.apagar(d.rel, amb::avisar) }
+        if (!alvo.exists()) guardado.renameTo(alvo)
+        throw e
+    }
+    PainelArquivos.apagar(pai(d.rel).let { if (it.isEmpty()) guardado.name else "$it/${guardado.name}" }, amb::avisar)
 }
 
 internal fun PainelDav.mover(amb: Ambiente, req: Requisicao, saida: OutputStream, rel: String, ip: String) {
     if (rel.isEmpty()) return texto(saida, req, 403, "a raiz não se move")
     val origem = PainelArquivos.resolver(rel)
     val d = prepararDestino(amb, req, origem, rel, movendo = true) ?: return texto(saida, req, 412, "já existe no destino")
-    PainelArquivos.mover(rel, pai(d.rel), d.rel.substringAfterLast('/'), amb::avisar)
+    substituir(amb, d, movendo = true) { PainelArquivos.mover(rel, pai(d.rel), d.rel.substringAfterLast('/'), amb::avisar) }
     amb.registrar(ip, "unidade de rede: mover ${rel.take(60)} → ${d.rel.take(60)}")
     PainelHttp.escrever(saida, if (d.existia) 204 else 201, null, ByteArray(0), CABECALHOS)
 }
@@ -147,7 +167,7 @@ internal fun PainelDav.copiar(amb: Ambiente, req: Requisicao, saida: OutputStrea
     if (!(soAPasta && origem.isDirectory) && tamanhoTotal(origem) > PainelArquivos.livre()) return texto(saida, req, 507, "não cabe na TV")
     val d = prepararDestino(amb, req, origem, rel, movendo = false) ?: return texto(saida, req, 412, "já existe no destino")
     val alvo = PainelArquivos.resolver(d.rel, deveExistir = false)
-    copiarTudo(origem, alvo, soAPasta = soAPasta)
+    substituir(amb, d, movendo = false) { copiarTudo(origem, alvo, soAPasta = soAPasta) }
     amb.avisar(alvo)
     amb.registrar(ip, "unidade de rede: copiar ${rel.take(60)} → ${d.rel.take(60)}")
     PainelHttp.escrever(saida, if (d.existia) 204 else 201, null, ByteArray(0), CABECALHOS)
@@ -170,6 +190,9 @@ private fun copiarTudo(de: File, para: File, soAPasta: Boolean = false) {
             FileInputStream(de).use { i -> FileOutputStream(tmp).use { o -> i.copyTo(o, 64 * 1024); o.fd.sync() } }
             tmp.setLastModified(de.lastModified())
             if (!tmp.renameTo(para)) throw PainelArquivos.Erro(500, "não consegui dar o nome final ao arquivo")
+        } catch (e: IOException) {
+            // Disco cheio ou arquivo ilegível: com resposta. Sem ela a conexão caía muda e o computador culpava a rede.
+            tmp.delete(); throw PainelArquivos.Erro(500, "a TV não conseguiu copiar \"${de.name}\"")
         } catch (e: Exception) { tmp.delete(); throw e }
     }
 }
