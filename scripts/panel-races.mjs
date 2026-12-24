@@ -148,6 +148,50 @@ caso('vídeo ao vivo: sair da página antes de a TV responder', async ({ p }) =>
   ok(await p.evaluate(() => $('videoControle').hidden && !$('btnVideoControle').hidden), 'ao voltar, o Controle mostra a foto');
 });
 
+// Duas imagens de 320x180 em H.264, a vermelha (SPS, PPS e quadro inteiro) e a verde (só a diferença), como o screenrecord manda.
+const VERMELHO_E_VERDE = Buffer.from(
+  'AAAAAWdCwA3ZAUGfnwEQAAADABAAAAMDwPFCpIAAAAABaMuDyyAAAAFliIQK8RigACOnHAAEIeOAAI50nJycnJycnJycnJycnJycnJycnXXXXXXXXXXX'
+  + 'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX'
+  + 'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXgAAAAFBmjgX8bigDHAAEOWO'
+  + 'AAI4uJ8T4nxPifE+J8T4nxPifE+J8T4nxPifE+J8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/'
+  + 'n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8'
+  + '/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n8/n'
+  + '8/n8/n8/n8/n8/n8/n8/n8A=', 'base64');
+const NALS = VERMELHO_E_VERDE.toString('latin1').split(/(?=\0\0\0\x01)/).flatMap((n) => n.split(/(?<!\0)(?=\0\0\x01)/)).map((n) => Buffer.from(n, 'latin1'));
+const quadroDeVideo = (nal) => { const t = Buffer.alloc(4); t.writeUInt32BE(nal.length); return Buffer.concat([t, nal]); };
+const PAROU = Buffer.alloc(4);   // quadro vazio: a tela da TV parou de mudar (VideoAoVivo.repassar)
+/** A cor no meio do vídeo do Controle: 'vermelho', 'verde' ou 'preto' (nada desenhado). */
+const corDoVideo = (p) => p.evaluate(() => {
+  const c = document.createElement('canvas'); c.width = c.height = 1;
+  const x = c.getContext('2d'); x.drawImage($('videoControle'), 0, 0, 1, 1);
+  const [r, g] = x.getImageData(0, 0, 1, 1).data;
+  return r > 100 ? 'vermelho' : g > 100 ? 'verde' : 'preto';
+});
+caso('vídeo ao vivo: a tela da TV está parada', async ({ p }) => {
+  let tv;
+  rotas['GET /api/extras/video'] = (c, u, res) => { tv = res; res.writeHead(200); res.flushHeaders(); return new Promise(() => {}); };
+  await ir(p, 'controle');
+  await p.evaluate(() => $('btnVideoControle').click());
+  await ate(() => tv);
+  for (const n of NALS.slice(0, -1)) tv.write(quadroDeVideo(n));
+  tv.write(PAROU);
+  ok(await ate(async () => await corDoVideo(p) === 'vermelho'), 'o único quadro que a TV mandou aparece');
+  tv.write(PAROU);   // a TV repete o aviso a cada segundo
+  await espera(300);
+  tv.write(quadroDeVideo(NALS.at(-1))); tv.write(PAROU);
+  ok(await ate(async () => await corDoVideo(p) === 'verde'), 'a tela mudou uma vez só: aparece como ela ficou, não um passo atrás');
+  tv.end();
+});
+const PONTO = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');   // PNG de 1 ponto
+caso('vídeo ao vivo: enquanto ele não começa', async ({ p }) => {
+  rotas['GET /api/tela/foto'] = (c, u, res) => { res.writeHead(200, { 'Content-Type': 'image/png' }); res.end(PONTO); return new Promise(() => {}); };
+  rotas['GET /api/extras/video'] = () => new Promise(() => {});
+  await ir(p, 'controle');
+  await ate(() => p.evaluate(() => !$('fotoTela').hidden));
+  await p.evaluate(() => $('btnVideoControle').click());
+  ok(await p.evaluate(() => $('videoControle').poster && $('videoControle').poster === $('fotoTela').src), 'a última foto fica no lugar, não um quadro preto');
+});
+
 // ---------- listas que chegam em outra ordem ----------
 caso('apps: o tempo de uso chega antes da lista', async ({ p }) => {
   const lista = segura();

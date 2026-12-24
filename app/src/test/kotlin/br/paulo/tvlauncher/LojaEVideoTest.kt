@@ -65,6 +65,63 @@ class LojaEVideoTest {
         assertArrayEquals(b(0, 0, 0, 1, 0x65, 9, 9), saida[2])
     }
 
+    /** O fluxo do adb de mentira: cada pedaço só "chega" quando o teste já viu [antes] bytes saírem; depois do último, fecha. */
+    private class FluxoDeMentira(private val pedacos: List<Pair<Int, ByteArray>>, private val saida: java.io.ByteArrayOutputStream) : java.io.InputStream() {
+        private var i = 0
+        var fechado = false
+        override fun available(): Int {
+            if (i == pedacos.size) { fechado = true; throw java.io.IOException("Stream closed.") }
+            return if (saida.size() >= pedacos[i].first) pedacos[i].second.size else 0
+        }
+        override fun read(): Int = throw UnsupportedOperationException()
+        override fun read(b: ByteArray, off: Int, len: Int): Int {
+            if (i == pedacos.size) throw java.io.IOException("Stream closed.")
+            val d = pedacos[i++].second
+            d.copyInto(b, off)
+            return d.size
+        }
+    }
+
+    /** Os quadros que saíram: a NAL de cada um, ou vazio no aviso de tela parada. */
+    private fun quadros(b: ByteArray): List<List<Int>> {
+        val l = ArrayList<List<Int>>()
+        val d = java.io.DataInputStream(b.inputStream())
+        while (d.available() > 0) l += ByteArray(d.readInt()).also { d.readFully(it) }.map { it.toInt() and 255 }
+        return l
+    }
+
+    private fun repassar(vararg pedacos: Pair<Int, ByteArray>): List<List<Int>> {
+        val saida = java.io.ByteArrayOutputStream()
+        val ent = FluxoDeMentira(pedacos.toList(), saida)
+        val prazo = System.nanoTime() + 5_000_000_000
+        VideoAoVivo.repassar(ent, { ent.fechado }, saida) { System.nanoTime() > prazo }
+        assertTrue("o fluxo ficou esperando", ent.fechado)
+        return quadros(saida.toByteArray())
+    }
+
+    /** Tela parada (24/12/2026): o screenrecord manda um quadro e se cala. Ele ficava guardado e o painel ficava preto. */
+    @Test(timeout = 20_000) fun telaParadaEntregaOQuadroSemEsperarOProximo() {
+        val sps = b(0, 0, 0, 1, 0x67, 1); val idr = b(0, 0, 0, 1, 0x65, 9, 9); val p = b(0, 0, 0, 1, 0x41, 5)
+        val primeiro = sps.size + idr.size + 3 * 4   // o segundo quadro só chega depois de o primeiro e o aviso terem saído
+        assertEquals(listOf(sps, idr, b(), p).map { q -> q.map { it.toInt() and 255 } }, repassar(0 to sps + idr, primeiro to p))
+    }
+
+    /** O adb travou no meio de um quadro: a metade saiu no silêncio e, quando o resto chega, ele vai de novo, inteiro. */
+    @Test(timeout = 20_000) fun quadroCortadoPeloSilencioVaiDeNovoInteiro() {
+        val metade = b(0, 0, 0, 1, 0x65, 9); val resto = b(8, 7); val p = b(0, 0, 0, 1, 0x41, 5)
+        assertEquals(listOf(metade, b(), metade + resto, p).map { q -> q.map { it.toInt() and 255 } },
+            repassar(0 to metade, metade.size + 8 to resto + p))
+    }
+
+    /** Sem quadro novo nada era escrito, a TV não notava o navegador fechado e a vez ficava presa até os 2 min. */
+    @Test(timeout = 20_000) fun telaParadaNotaQueONavegadorFechou() {
+        val ent = object : java.io.InputStream() { override fun available() = 0; override fun read() = -1 }
+        val fechou = object : java.io.OutputStream() { override fun write(b: Int) = throw java.io.IOException("Broken pipe") }
+        val prazo = System.nanoTime() + 5_000_000_000
+        val r = runCatching { VideoAoVivo.repassar(ent, { false }, fechou) { System.nanoTime() > prazo } }
+        assertTrue("parou por causa do navegador", r.exceptionOrNull() is java.io.IOException)
+    }
+
     @Test fun quadroComTamanho() {
         assertArrayEquals(b(0, 0, 1, 2, 7, 7, 7) .copyOfRange(0, 4) + ByteArray(258) { 7 }, VideoAoVivo.quadro(ByteArray(258) { 7 }))
     }
