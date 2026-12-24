@@ -75,7 +75,8 @@ class AppsActivity : Activity() {
                 r.codigo == 200 && lista.isNotEmpty() -> ""
                 r.codigo == 200 -> getString(R.string.cel_apps_vazio)
                 r.codigo == 401 -> entrar()
-                else -> getString(R.string.cel_apps_so_em_casa)
+                r.codigo == 0 || r.codigo == ApiTv.DEMOROU -> getString(R.string.cel_apps_so_em_casa)
+                else -> getString(ApiTv.motivo(r.codigo))   // a TV está em casa e recusou, ou trocou de certificado
             })
             mostrar(termo)
         }
@@ -98,7 +99,7 @@ class AppsActivity : Activity() {
                 when {
                     r.codigo in 200..299 -> finish()
                     r.codigo == 401 -> situacao.dizer(entrar())
-                    else -> situacao.dizer(getString(R.string.cel_ctrl_recusou))
+                    else -> situacao.dizer(getString(ApiTv.motivo(r.codigo)))
                 }
             }
         }

@@ -338,8 +338,10 @@ class ControleActivity : Activity() {
             capa.visibility = View.GONE
             if (c.hasCover) {
                 val chave = c.coverKey
+                val alvo = tv
                 ApiTv.emSegundoPlano {
-                    val bytes = ApiTv.capa(tv)
+                    val r = ApiTv.capa(alvo)
+                    val bytes = r.bytes
                     // Capa de no máximo 512 KB (ApiTv.CAPA_MAX); decodificada já reduzida para 2x o tamanho do quadro.
                     val bmp = bytes?.let { b ->
                         val o = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
@@ -350,6 +352,8 @@ class ControleActivity : Activity() {
                             android.graphics.BitmapFactory.Options().apply { inSampleSize = amostra })
                     }
                     ui.post {
+                        // Sem resposta, a próxima volta (4 s) pede de novo: antes a capa sumia até a TV trocar de título.
+                        if (capaDe == chave && ApiTv.capaDeNovo(r.codigo)) capaDe = null
                         // Só o que toca decide se a capa ainda vale; sair e voltar à tela no meio do download não (24/12/2026).
                         if (isFinishing || capaDe != chave || bmp == null) return@post
                         capa.setImageBitmap(bmp); capa.visibility = View.VISIBLE
@@ -362,10 +366,11 @@ class ControleActivity : Activity() {
     /** Botão do cartão: a ação de mídia da TV; se ela não souber agir (fora de casa, TV antiga, sem sessão), a tecla. */
     private fun acaoDoCartao(b: NowPlayingCard.Companion.Button) {
         window.decorView.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+        val alvo = tv
         ApiTv.emOrdem {
-            val r = ApiTv.tocandoAcao(tv, b.action)
+            val r = ApiTv.tocandoAcao(alvo, b.action)
             if (NowPlayingCard.fallbackToKey(r.codigo)) {
-                val t = ApiTv.tecla(tv, b.key)
+                val t = ApiTv.tecla(alvo, b.key)
                 ui.post { tratar(t.codigo) }
             } else ui.post { tratar(r.codigo) }
         }
@@ -426,6 +431,7 @@ class ControleActivity : Activity() {
             w.setBackgroundDrawableResource(android.R.color.transparent)
             w.setLayout((resources.displayMetrics.widthPixels * 0.9).toInt(), android.view.WindowManager.LayoutParams.WRAP_CONTENT)
         }
+        d.setOnKeyListener { _, _, e -> volumeDaTv(e) }
         d.setOnDismissListener { if (janelaMais === d) janelaMais = null }
         janelaMais = d
         d.show()
@@ -460,6 +466,7 @@ class ControleActivity : Activity() {
             w.setBackgroundDrawableResource(android.R.color.transparent)
             w.setLayout((resources.displayMetrics.widthPixels * 0.9).toInt(), android.view.WindowManager.LayoutParams.WRAP_CONTENT)
         }
+        d.setOnKeyListener { _, _, e -> volumeDaTv(e) }
         d.setOnDismissListener { if (janelaHoje === d) janelaHoje = null }
         janelaHoje = d
         d.show()
@@ -470,7 +477,7 @@ class ControleActivity : Activity() {
             ui.post {
                 if (isFinishing || janelaHoje !== d) return@post
                 lista.removeAllViews()
-                if (hoje == null) { avisoDaFolha(lista, R.string.cel_ctrl_sem_tv); return@post }
+                if (hoje == null) { avisoDaFolha(lista, ApiTv.motivo(r.codigo)); return@post }   // o motivo certo: "sem TV" valia para tudo
                 preencherHoje(lista, hoje, d)
             }
         }
@@ -627,11 +634,15 @@ class ControleActivity : Activity() {
         }
     }
 
-    /** Uma tecla: vibra na hora (resposta do dedo) e manda em segundo plano; erro aparece na linha de situação. */
+    /**
+     * Uma tecla: vibra na hora (resposta do dedo) e manda em segundo plano; erro aparece na linha de situação. A TV é a da
+     * hora do toque: lida só na vez da fila, a tecla presa numa TV que não responde ia para a TV aberta depois (24/12/2026).
+     */
     private fun tecla(nome: String, origem: View? = null, depois: (() -> Unit)? = null) {
         (origem ?: window.decorView).performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+        val alvo = tv
         ApiTv.emOrdem {
-            val r = try { ApiTv.tecla(tv, nome) } finally { depois?.invoke() }
+            val r = try { ApiTv.tecla(alvo, nome) } finally { depois?.invoke() }
             ui.post { tratar(r.codigo) }
         }
     }
@@ -648,9 +659,7 @@ class ControleActivity : Activity() {
             202 -> situacao.dizer(getString(R.string.cel_ctrl_fora))   // foi pelo relay (fora de casa): ApiTv.pelaCaixa
             in 200..299 -> { situacao.dizer(""); oferecerFora(codigo); if (ativo) pedirNotificacaoDepoisDeUsar() }
             401 -> entrarPrimeiro()
-            0, ApiTv.DEMOROU -> situacao.dizer(getString(R.string.cel_ctrl_sem_tv))
-            ApiTv.CERTIFICADO_TROCOU -> situacao.dizer(getString(R.string.cel_ctrl_cert_novo))
-            else -> situacao.dizer(getString(R.string.cel_ctrl_recusou))
+            else -> situacao.dizer(getString(ApiTv.motivo(codigo)))
         }
     }
 
@@ -677,6 +686,9 @@ class ControleActivity : Activity() {
     /** Sem sessão (nunca entrou ou passou 30 min sem uso): o painel abre para o PIN, e o controle volta a valer. */
     private fun entrarPrimeiro() {
         avisarEntrar()
+        // A resposta pode chegar depois de a pessoa sair daqui: o painel abriria por cima de outra tela (24/12/2026). Ao
+        // voltar, a pergunta de 2 s vê a sessão caída e o abre.
+        if (!ativo || isFinishing) return
         painelPelaPergunta = true
         if (!abriuPainel) { abriuPainel = true; abrirPainel() }
     }
@@ -711,10 +723,11 @@ class ControleActivity : Activity() {
         // O texto sai do campo já no envio: apagado só na resposta, levava junto o que a pessoa digitou no meio, e um 2º
         // toque mandava tudo de novo (24/12/2026).
         campo.setText("")
+        val alvo = tv
         ApiTv.emOrdem {
-            val r = ApiTv.texto(tv, t)
+            val r = ApiTv.texto(alvo, t)
             val foi = r.codigo in 200..299
-            val codigo = if (foi) ApiTv.tecla(tv, "entrar").codigo else r.codigo
+            val codigo = if (foi) ApiTv.tecla(alvo, "entrar").codigo else r.codigo
             ui.post {
                 tratar(codigo)
                 if (!foi) {   // não chegou: volta para o campo, antes do que já foi digitado depois
@@ -765,17 +778,21 @@ class ControleActivity : Activity() {
     private val volumeNoAr = java.util.concurrent.atomic.AtomicInteger(0)
 
     /** Botões de volume do celular = volume da TV (como no painel). */
-    override fun dispatchKeyEvent(e: KeyEvent): Boolean {
+    override fun dispatchKeyEvent(e: KeyEvent): Boolean = volumeDaTv(e) || super.dispatchKeyEvent(e)
+
+    /**
+     * Botão de volume? Manda à TV e diz que tratou. As folhas "Mais" e "Hoje na TV" são outra janela e chamam daqui também:
+     * com uma delas aberta, a tecla não passa pela Activity e mudava o volume do celular (24/12/2026).
+     */
+    private fun volumeDaTv(e: KeyEvent): Boolean {
         val sobe = e.keyCode == KeyEvent.KEYCODE_VOLUME_UP
-        if (sobe || e.keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) {
-            // Segurado: só repete quando o volume anterior já chegou (ControleTeclas.mandaVolume, caça 02/12/2026).
-            if (e.action == KeyEvent.ACTION_DOWN && ControleTeclas.mandaVolume(e.repeatCount, volumeNoAr.get())) {
-                volumeNoAr.incrementAndGet()
-                tecla(Pareamento.teclaDoVolume(sobe), depois = { volumeNoAr.decrementAndGet() })
-            }
-            return true
+        if (!sobe && e.keyCode != KeyEvent.KEYCODE_VOLUME_DOWN) return false
+        // Segurado: só repete quando o volume anterior já chegou (ControleTeclas.mandaVolume, caça 02/12/2026).
+        if (e.action == KeyEvent.ACTION_DOWN && ControleTeclas.mandaVolume(e.repeatCount, volumeNoAr.get())) {
+            volumeNoAr.incrementAndGet()
+            tecla(Pareamento.teclaDoVolume(sobe), depois = { volumeNoAr.decrementAndGet() })
         }
-        return super.dispatchKeyEvent(e)
+        return true
     }
 
     override fun onSaveInstanceState(estado: Bundle) {

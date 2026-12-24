@@ -394,8 +394,19 @@ object ApiTv {
     /** Abre na TV um item do "Hoje na TV" (continuar ou app). 409 = a TV não conseguiu (trava, app sumiu). */
     fun hojeAbrir(tv: Pareamento.Tv, id: String): Resposta = chamar(tv, "POST", "/api/today/open", JSONObject().put("id", id))
 
-    /** Capa do que toca (JPEG pequeno), pela mesma conexão de certificado fixado. Null sem capa ou fora de casa. */
-    fun capa(tv: Pareamento.Tv): ByteArray? = conversar(tv, "GET", "/api/extras/tocando/capa", 8_000, binario = true) { }.bytes
+    /** Capa do que toca (JPEG pequeno) em [Resposta.bytes], pela mesma conexão de certificado fixado. Null sem capa ou fora de casa. */
+    fun capa(tv: Pareamento.Tv): Resposta = conversar(tv, "GET", "/api/extras/tocando/capa", 8_000, binario = true) { }
+
+    /** O pedido nem chegou a valer (sem resposta ou sessão caída): vale pedir a capa de novo. Uma recusa da TV não vale. */
+    fun capaDeNovo(codigo: Int): Boolean = codigo == 0 || codigo == DEMOROU || codigo == 401
+
+    /** O que dizer quando a TV não fez o pedido: não respondeu, trocou de certificado, pede para entrar ou recusou mesmo. */
+    fun motivo(codigo: Int): Int = when (codigo) {
+        401 -> R.string.cel_ctrl_entrar
+        0, DEMOROU -> R.string.cel_ctrl_sem_tv
+        CERTIFICADO_TROCOU -> R.string.cel_ctrl_cert_novo
+        else -> R.string.cel_ctrl_recusou
+    }
 
     /** Teto da capa: a TV manda ~288 px em JPEG (poucas dezenas de KB); acima disso algo está errado. */
     internal const val CAPA_MAX = 512 * 1024
