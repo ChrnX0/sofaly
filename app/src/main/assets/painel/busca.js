@@ -36,7 +36,8 @@ function todosOsItens() {
     const sobre = (cartao.querySelector(':scope > p') || {}).textContent || '';
     r.push({ tipo: onde, nome: h.textContent, sobre, icone: '›', fazer: () => irPara('x.' + cartao.id) });
   }
-  for (const [nome, tecla, icone] of ACOES_BUSCA) {
+  for (const [pt, tecla, icone] of ACOES_BUSCA) {
+    const nome = (window.traduzirPainel && window.traduzirPainel(pt)) || pt;   // quem usa em inglês digita "mute", não "mudo"
     r.push({ tipo: 'Ação', nome, icone, fazer: async () => { await chamar('POST', '/api/tela/tecla', { tecla }); aviso(nome + ': feito.', 'ok'); } });
   }
   // Um app = uma linha: Enter abre na TV (se tiver tela); o botão "Detalhes" da linha abre a ficha no painel.
@@ -53,7 +54,7 @@ function todosOsItens() {
 
 /** Nota de quanto o item combina com o texto: começo do nome vale mais que meio; sem combinar = -1. */
 function nota(item, q) {
-  if (!q) return item.tipo === 'Aba' ? 1 : -1;   // caixa vazia: só as abas, como atalho de navegação
+  if (!q) return item.tipo === 'Página' ? 1 : -1;   // caixa vazia: só as páginas, como atalho de navegação
   const n = semAcento(item.nome), p = semAcento(item.pacote || '');
   if (n.startsWith(q)) return 3;
   if (n.split(/\s+/).some((w) => w.startsWith(q))) return 2;
