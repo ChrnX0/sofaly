@@ -33,9 +33,11 @@ class HomeControlFlowTest {
     private val app get() = RuntimeEnvironment.getApplication()
     private val pedidos = CopyOnWriteArrayList<String>()
     @Volatile private var fora = false
+    private var instalouChaveiro = false
 
     @Before fun prepara() {
         InstrumentationRegistry.getInstrumentation().setInTouchMode(false)
+        instalouChaveiro = java.security.Security.getProvider("AndroidKeyStore") == null
         ChaveiroDeTeste.instalar()
         assertNull(CasaHA.configurar(app, "http://192.168.0.10:8123", "eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJ0ZXN0ZS1kZS10ZWxhcyJ9.c2VtLXNlZ3JlZG8tdGVzdGU"))
         RedeDeTeste.ligar { u ->
@@ -48,7 +50,11 @@ class HomeControlFlowTest {
         }
     }
 
-    @After fun limpa() = RedeDeTeste.desligar()
+    // O chaveiro vale para o processo inteiro: deixado instalado, os testes de "não consegui ler" passam a ler.
+    @After fun limpa() {
+        RedeDeTeste.desligar(); CasaHA.esquecer(app)
+        if (instalouChaveiro) java.security.Security.removeProvider("AndroidKeyStore")
+    }
 
     private fun abrir(): CasaActivity {
         val a = Robolectric.buildActivity(CasaActivity::class.java).setup().get()
