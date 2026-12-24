@@ -168,7 +168,7 @@ night test with appops, mark it with `EXTRAS --es o test_mute --ei minutos N` (m
 self-heal leaves the mute alone until the mark expires. With shell lending on, adb refuses it: use the MCP tool `test_mute` (OAuth) instead.
 Measuring frames on a TV (23/12/2026, `MeasureRun`): before bursts of world switches or any frame measurement, mark it with
 `EXTRAS --es o measuring --ei minutos N` (max 60, 0 ends, no `minutos` reads; MCP tool `measuring` when lending is on). Frame rounds that touch
-the mark stay in `EXTRAS rodadas` as `measuring` and raise no slowness alert or lesson; crashes, freezes and low memory still count.
+the mark stay in `EXTRAS rodadas` as `measuring`, raise no slowness alert or lesson and never lower the HOME motion level (`EXTRAS movimento`); crashes, freezes and low memory still count.
 `PAINEL_PIN --es pin <6-12 digits>` sets the panel PIN directly only on a TV without one; on a TV that already has a PIN
 it asks on screen and only a PHYSICAL remote OK confirms (02/12/2026). While shell lending can run (mode on with plan,
 or the server still up; `RegrasEmprestimo.adbSoDoDono`), a lent app reaches this receiver as adb, so these are refused:

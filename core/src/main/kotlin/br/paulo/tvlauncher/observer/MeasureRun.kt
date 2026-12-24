@@ -6,7 +6,7 @@ package br.paulo.tvlauncher.observer
  * Porquê: medir a HOME na Sala (trocas de mundo em rajada) enchia a Sofy de alarmes de lentidão que ninguém viveu: 27 num dia
  * viraram "fora do normal", abriram um conserto e poderiam reiniciar o launcher. Para quê: a medida não vira defeito da casa.
  * Como: a rodada de quadros que encosta na marca ([touches]) fica no registro (RoundLog, "measuring") e não vira SLOW_HOME nem
- * lição de lentidão. Só isso: queda, travamento, falta de memória, internet e tela refeita continuam contando.
+ * lição de lentidão, nem rebaixa o movimento da HOME. Só isso: queda, travamento, falta de memória, internet e tela refeita continuam contando.
  * Marcar: `EXTRAS --es o measuring --ei minutos N` (1 a [MAX_MINUTES]; 0 encerra); ler: sem `minutos`. Com o shell emprestado
  * ligado o adb recusa (RegrasEmprestimo); use a ferramenta `measuring` do MCP. Parente do mudo de teste (TestMute).
  */
