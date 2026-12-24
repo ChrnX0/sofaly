@@ -88,8 +88,8 @@ internal fun ConfigLauncherActivity.abaAvancado(c: LinearLayout) {
     // As linhas da limpeza leem o catálogo (194 KB de JSON), a lista da comunidade, todos os apps do sistema e as medidas
     // (caça 03/12/2026: travava a aba na thread da tela). Montadas fora dela, num lugar guardado logo abaixo do título; o
     // índice da busca (indexando) continua montando na hora, para achar as linhas.
-    // No modo grupos o índice monta ao abrir a tela (para saber o grupo de cada linha): sem os dados já lidos, ele segue
-    // sem as linhas de cada app e é refeito na próxima busca, quando a leitura de fundo tiver chegado.
+    // Sem os dados já lidos, o índice segue sem as linhas de cada app; elas entram nele quando a leitura de fundo chegar
+    // ([limpezaNoIndice]).
     if (indexando >= 0) {
         limpezaLida?.let { linhasDaLimpeza(c, it) } ?: run { indiceSemLimpeza = true; lerLimpezaAoFundo() }
     } else {
@@ -233,10 +233,10 @@ internal fun ConfigLauncherActivity.ligarRecurso(r: Recursos.Recurso) {
     }
 }
 
-/** Guarda a leitura da limpeza; se o índice da busca saiu sem ela, ele é refeito já, agora com as linhas de cada app. */
+/** Guarda a leitura da limpeza; se o índice da busca saiu sem ela, as linhas de cada app entram nele agora. */
 internal fun ConfigLauncherActivity.guardarLimpeza(d: DadosLimpeza) {
     limpezaLida = d
-    if (indiceSemLimpeza) { indiceSemLimpeza = false; indice = null; indiceDosAjustes() }
+    limpezaNoIndice(d)
 }
 
 /** Lê a limpeza fora da thread da tela, uma vez, só para o índice (a aba aberta lê a sua). */

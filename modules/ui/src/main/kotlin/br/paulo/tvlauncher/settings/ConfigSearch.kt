@@ -47,6 +47,7 @@ internal fun ConfigLauncherActivity.itemDaBusca(): TextView = TextView(this).app
 internal fun ConfigLauncherActivity.mostrarBusca(termo: String? = null) {
     abaMontada = BUSCA
     grupoMontado = null
+    lerLimpezaAoFundo()   // enquanto a pessoa digita, para o índice já sair com as linhas de cada app
     itensMenu.forEachIndexed { j, t -> pintarItemMenu(t, foco = t.hasFocus(), escolhido = false) }
     if (modoGrupos) pintarGrupos()
     conteudo.removeAllViews()
@@ -94,6 +95,7 @@ internal fun ConfigLauncherActivity.mostrarBusca(termo: String? = null) {
         }
     }
     val adiada = Runnable { if (abaMontada == BUSCA) desenhar() }
+    atualizarBusca = { if (abaMontada == BUSCA && campoBusca === campo && campo.hasFocus()) desenhar() }
     campo.addTextChangedListener(object : android.text.TextWatcher {
         override fun beforeTextChanged(t: CharSequence?, a: Int, b: Int, c: Int) {}
         override fun onTextChanged(t: CharSequence?, a: Int, b: Int, c: Int) {}
@@ -111,14 +113,35 @@ internal fun ConfigLauncherActivity.indiceDosAjustes(): List<BuscaAjustes.Entrad
     indice?.let { return it }
     val t0 = System.currentTimeMillis()
     indiceMontando.clear()
+    indiceSemLimpeza = false
     abas.forEachIndexed { i, aba ->
         indexando = i
         try { aba.montar(LinearLayout(this)) } catch (e: Exception) { Log.w(TAG, "índice da aba $i: ${e.javaClass.simpleName}") }
     }
     indexando = -1
-    val extras = palavrasDaBusca()
-    return indiceMontando.map { e -> extras[e.titulo]?.let { e.copy(palavras = it) } ?: e }
+    return comPalavras(indiceMontando)
         .also { indice = it; Log.i(TAG, "índice dos ajustes: ${it.size} linhas em ${System.currentTimeMillis() - t0} ms") }
+}
+
+/** As linhas do índice com as palavras extras de [palavrasDaBusca]. */
+private fun ConfigLauncherActivity.comPalavras(linhas: List<BuscaAjustes.Entrada>): List<BuscaAjustes.Entrada> {
+    val extras = palavrasDaBusca()
+    return linhas.map { e -> extras[e.titulo]?.let { e.copy(palavras = it) } ?: e }
+}
+
+/**
+ * As linhas da limpeza [d] entram no índice que saiu sem elas. Só elas são montadas: refazer o índice inteiro custava
+ * outro meio segundo na thread da tela (Sala, 24/12/2026).
+ */
+internal fun ConfigLauncherActivity.limpezaNoIndice(d: DadosLimpeza) {
+    val pronto = indice ?: return
+    if (!indiceSemLimpeza) return
+    indiceSemLimpeza = false
+    indiceMontando.clear()
+    indexando = ConfigLauncherActivity.ABA_AVANCADO
+    try { linhasDaLimpeza(LinearLayout(this), d) } finally { indexando = -1 }
+    indice = pronto + comPalavras(indiceMontando)
+    atualizarBusca?.invoke()
 }
 
 /**
@@ -167,7 +190,7 @@ fun ConfigLauncherActivity.palavrasDaBuscaTabela(): List<Pair<String, String>> {
 
 /** Grupo onde a linha [titulo] (montada pela aba [aba]) aparece no menu dos grupos. */
 private fun ConfigLauncherActivity.grupoDaLinha(aba: Int, titulo: String) =
-    grupoDoTituloNaTela()[titulo.trim()] ?: grupoPadraoDaAba(aba)
+    grupoNaAba(grupoDoTituloNaTela()[titulo.trim()], aba)
 
 /**
  * O "onde fica" de um resultado da busca: o mesmo nome que o menu à vista mostra. Com o menu por grupos, o nome do grupo;
