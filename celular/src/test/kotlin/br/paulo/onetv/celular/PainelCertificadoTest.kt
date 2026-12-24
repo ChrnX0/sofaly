@@ -19,8 +19,8 @@ class PainelCertificadoTest {
         val j = erro.indexOf("certRecusado")
         assertTrue("onReceivedError confere certRecusado", j >= 0)
         assertTrue("antes de tentar o Tailscale", j < erro.indexOf("enderecoFora"))
-        assertTrue("texto da chave trocada", erro.contains("R.string.cel_cert_outro"))
-        assertTrue("só marca quando o endereço é da TV", Regex("if \\(daTv\\) certRecusado = true").containsMatchIn(fonte))
+        assertTrue("texto da chave trocada", erro.substring(j, erro.indexOf("enderecoFora")).contains("avisarChaveTrocada(view)"))
+        assertTrue("só marca quando o endereço é da TV", Regex("if \\(casa\\) certRecusado = true").containsMatchIn(fonte))
         assertTrue("tentar de novo limpa a marca", fonte.substringAfter("private fun tentarDeNovo()").take(200).contains("certRecusado = false"))
     }
 }
