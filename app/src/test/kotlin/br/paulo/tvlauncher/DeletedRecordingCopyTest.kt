@@ -7,12 +7,17 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import br.paulo.tvlauncher.player.CloudCopyRules
+import br.paulo.tvlauncher.player.ContaMidia
 import br.paulo.tvlauncher.player.GravacaoRegras
+import br.paulo.tvlauncher.player.MidiaArmazem
 import br.paulo.tvlauncher.player.RecordingCloudCopy
 import br.paulo.tvlauncher.resources.R
+import br.paulo.tvlauncher.telas.ChaveiroDeTeste
+import br.paulo.tvlauncher.telas.RedeDeTeste
 import java.io.File
 import java.io.FileNotFoundException
 import java.io.IOException
+import java.io.RandomAccessFile
 import java.util.concurrent.TimeUnit
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -59,7 +64,12 @@ class DeletedRecordingCopyTest {
     private fun naFila(vararg c: CloudCopyRules.Copia) = File(app.filesDir, "gravacoes_copias.json").writeText(CloudCopyRules.paraJson(c.toList()))
     private val armazem get() = shadowOf(app.getSystemService(StorageManager::class.java))
 
+    private var instalouChaveiro = false
+
     @Before fun prepara() {
+        // O chaveiro de mentira vale para a JVM inteira: quem o instalou o tira no fim (outros testes contam com a falta dele).
+        instalouChaveiro = java.security.Security.getProvider("AndroidKeyStore") == null
+        ChaveiroDeTeste.instalar()
         AppContext.app = app
         pasta.mkdirs(); File(pasta, nome).writeBytes(ByteArray(1000))
         armazem.addStorageVolume(StorageVolumeBuilder("pen", pen, "Pendrive", android.os.Process.myUserHandle(), Environment.MEDIA_MOUNTED)
@@ -67,6 +77,7 @@ class DeletedRecordingCopyTest {
     }
 
     @After fun desfaz() {
+        if (instalouChaveiro) java.security.Security.removeProvider("AndroidKeyStore")
         armazem.resetStorageVolumeList(); pen.deleteRecursively(); File(app.filesDir, "gravacoes_copias.json").delete()
     }
 
@@ -105,6 +116,50 @@ class DeletedRecordingCopyTest {
         val ficaram = RecordingCloudCopy.processar(app, { vezes >= 1 }) { vezes++; RecordingCloudCopy.esquecer(app, copia().destino, nome) }
         assertEquals("a cópia começou", 1, vezes)
         assertEquals(0, ficaram)
+    }
+
+    /**
+     * Uma nuvem de mentira que recebe a gravação de 3 pedaços; [noPrimeiro] roda quando o 1º pedaço chega. Devolve quantos
+     * pedaços ela recebeu e se o envio foi fechado (é o que faz o arquivo aparecer lá).
+     */
+    private fun enviar(tipo: String, noPrimeiro: () -> Unit): Pair<Int, Boolean> {
+        val conta = MidiaArmazem.salvar(app, ContaMidia("nuvem-$tipo", tipo, "Nuvem", "nuvem.invalid", token = "r", usuarioId = "id"))!!
+        RandomAccessFile(File(pasta, nome), "rw").use { it.setLength(CloudCopyRules.PEDACO * 2 + 100) }
+        naFila(copia().copy(alvo = "conta:" + conta.id))
+        var pedacos = 0; var fechou = false
+        RedeDeTeste.ligarServidor { metodo, u ->
+            when {
+                "token" in u -> 200 to """{"access_token":"a","expires_in":3600}"""
+                "createUploadSession" in u -> 200 to """{"uploadUrl":"https://envio.invalid/s"}"""
+                u.endsWith("/start") -> 200 to """{"session_id":"s"}"""
+                u.endsWith("/finish") -> { fechou = true; 200 to "{}" }
+                metodo == "PUT" || u.endsWith("/append_v2") -> {
+                    if (++pedacos == 1) noPrimeiro()
+                    if (pedacos == 3 && tipo == ContaMidia.ONEDRIVE) fechou = true   // no OneDrive o último pedaço fecha
+                    202 to "{}"
+                }
+                else -> error("pedido inesperado: $metodo $u")
+            }
+        }
+        try { RecordingCloudCopy.processar(app, { false }) {} } finally { RedeDeTeste.desligar() }
+        return pedacos to fechou
+    }
+
+    /** O arquivo aberto segue legível depois de apagado: a gravação subia inteira mesmo assim. */
+    @Test fun apagadaNoMeioDoEnvioNaoChegaANuvem() {
+        for (tipo in listOf(ContaMidia.ONEDRIVE, ContaMidia.DROPBOX)) {
+            assertEquals("$tipo sem apagar: sobe tudo", 3 to true, enviar(tipo) {})
+            assertEquals("$tipo apagada na tela", 1 to false,
+                enviar(tipo) { File(pasta, nome).delete(); RecordingCloudCopy.esquecer(app, copia().destino, nome) })
+            assertEquals("$tipo apagada por fora", 1 to false, enviar(tipo) { File(pasta, nome).delete() })
+            assertEquals("saiu da fila", emptyList<CloudCopyRules.Copia>(), RecordingCloudCopy.fila(app))
+        }
+    }
+
+    /** Tirar o pendrive no meio some com o arquivo, mas a gravação existe: a cópia espera na fila. */
+    @Test fun pendriveTiradoNoMeioNaoTiraDaFila() {
+        assertEquals(1 to false, enviar(ContaMidia.ONEDRIVE) { armazem.resetStorageVolumeList(); pen.deleteRecursively() })
+        assertEquals(listOf(nome to 1), RecordingCloudCopy.fila(app).map { it.arquivo to it.tentativas })
     }
 
     @Test fun naRedeArquivoApagadoNaoEFalhaDeRede() {

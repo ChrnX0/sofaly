@@ -160,8 +160,13 @@ object RecordingCloudCopy {
         }
     }
 
-    /** A pessoa apagou esta parte: não há mais o que copiar. */
+    /** A parte que está subindo agora, e se a pessoa a apagou no meio do envio. Só um [processar] roda por vez. */
+    private var emCurso: CloudCopyRules.Copia? = null
+    @Volatile private var desistir = false
+
+    /** A pessoa apagou esta parte: não há mais o que copiar. Se está subindo agora, o envio para no próximo pedaço. */
     fun esquecer(ctx: Context, destino: String, arquivo: String) = synchronized(this) {
+        if (emCurso?.let { it.destino == destino && it.arquivo == arquivo } == true) desistir = true
         val atual = fila(ctx)
         val resto = atual.filter { !(it.destino == destino && it.arquivo == arquivo) }
         if (resto.size != atual.size) salvar(ctx, resto)
@@ -175,7 +180,7 @@ object RecordingCloudCopy {
         val app = ctx.applicationContext
         val feitas = HashMap<String, Int>()   // nome da nuvem -> partes copiadas (para um aviso só no fim)
         while (!parar()) {
-            val c = fila(app).firstOrNull() ?: break
+            val c = synchronized(this) { fila(app).firstOrNull().also { emCurso = it; desistir = false } } ?: break
             // As contas existem e não deu para ler agora (soluço do Keystore): não é "a conta não existe mais". Fica na
             // fila sem gastar tentativa (caça 24/12/2026: em 5 soluços a cópia era descartada com aviso de falha).
             if ((c.alvo.startsWith(CONTA) || c.destino.startsWith(CONTA)) && MidiaArmazem.contasOuNull(app) == null) {
@@ -197,6 +202,7 @@ object RecordingCloudCopy {
             val prox = if (sumiu) null else CloudCopyRules.depois(c, ok)
             // Apagada enquanto copiava ([esquecer]): não volta para a fila nem avisa que a cópia falhou.
             val esquecida = synchronized(this) {
+                emCurso = null
                 val (desta, resto) = fila(app).partition { it.destino == c.destino && it.arquivo == c.arquivo }
                 salvar(app, if (prox != null && desta.isNotEmpty()) resto + prox else resto)
                 desta.isEmpty()
@@ -215,7 +221,8 @@ object RecordingCloudCopy {
         d.use {
             val total = d.tamanho(c.arquivo)
             if (total <= 0) throw IOException("arquivo vazio")
-            d.ler(c.arquivo).use { e ->
+            vigia = { conferirOrigem(ctx, c, d) }
+            try { d.ler(c.arquivo).use { e ->
                 when {
                     c.alvo == DRIVE -> drive(ctx, c.arquivo, total, e)
                     c.alvo.startsWith(CONTA) -> {
@@ -229,9 +236,28 @@ object RecordingCloudCopy {
                     }
                     else -> throw IOException("alvo desconhecido")
                 }
-            }
+            } } finally { vigia = null }
         }
         Log.i(TAG, "copiada para a nuvem: ${c.arquivo}")
+    }
+
+    /**
+     * Chamada antes de cada pedaço e antes de fechar o envio. Um arquivo já aberto continua legível depois de apagado: sem
+     * isto a gravação apagada no meio do envio subia inteira (achado na Sala, 24/12/2026). O envio que não fecha não vira
+     * arquivo na nuvem: ela descarta sozinha os pedaços.
+     */
+    @Volatile private var vigia: (() -> Unit)? = null
+
+    /** FileNotFoundException se a gravação foi apagada: aqui na tela ([esquecer]) ou por fora (painel, computador). */
+    private fun conferirOrigem(ctx: Context, c: CloudCopyRules.Copia, d: GravacaoDestino.Destino) {
+        if (desistir) throw java.io.FileNotFoundException(c.arquivo)
+        // Numa pasta da rede a pergunta usaria a mesma conexão da leitura (o FTP não aceita as duas juntas): só a tela avisa.
+        if (c.destino.startsWith(CONTA)) return
+        try { d.tamanho(c.arquivo) } catch (e: java.io.FileNotFoundException) {
+            // Pendrive tirado também some com o arquivo, mas a gravação existe: é falha, e a cópia volta para a fila.
+            if (GravacaoDestino.abrir(ctx, c.destino)?.use { it.id } != c.destino) throw IOException("o lugar da gravação saiu")
+            throw e
+        }
     }
 
     // ---------------------------------------------------------------- HTTP
@@ -274,6 +300,7 @@ object RecordingCloudCopy {
     private fun comTentativas(envio: () -> Boolean) {
         var erro: Exception? = null
         repeat(3) { i ->
+            vigia?.invoke()   // fora do try: gravação apagada não é falha de rede, não se tenta de novo
             try { if (envio()) return } catch (x: IOException) { erro = x }
             Thread.sleep(2_000L shl i)
         }
@@ -325,6 +352,7 @@ object RecordingCloudCopy {
         if (ini.codigo !in 200..299) falha(ini, "Dropbox")
         val sessao = JSONObject(ini.corpo).getString("session_id")
         enviarDropbox(::cab, sessao, total, e)
+        vigia?.invoke()
         val fim = http("$DBX/finish", "POST", cab(CloudCopyRules.argDropboxFim(sessao, total, nome)), ByteArray(0))
         if (fim.codigo !in 200..299) falha(fim, "Dropbox")
     }
@@ -368,6 +396,7 @@ object RecordingCloudCopy {
             val bytes = e.readBytes()
             val fronteira = "sofaly" + RetornoNuvem.novoNumero()
             val corpo = NuvemBackup.corpoBox(fronteira, JSONObject().put("name", nome).put("parent", JSONObject().put("id", pasta)).toString(), nome, bytes)
+            vigia?.invoke()
             val r = http("$BOX_UP/content", "POST", mapOf("Authorization" to "Bearer ${Nuvem.acesso(c)}",
                 "Content-Type" to "multipart/form-data; boundary=$fronteira"), corpo)
             if (r.codigo !in 200..299 && r.codigo != 409) falha(r, "Box")
@@ -398,6 +427,7 @@ object RecordingCloudCopy {
                 else if (p.codigo in 500..599) false else falha(p, "Box")
             }
         }
+        vigia?.invoke()
         val digest = CloudCopyRules.digestBox(todo.digest())
         val corpo = JSONObject().put("parts", partes).toString().toByteArray()
         repeat(10) {
