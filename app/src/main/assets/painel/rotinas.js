@@ -68,6 +68,7 @@
   }
 
   function desenharLista() {
+    novoPedido('rotinas');   // uma leitura velha que ainda está no ar não volta por cima desta
     const l = $('listaRotinas');
     l.textContent = '';
     estado.rotinas.forEach((r) => l.appendChild(linha(r)));
@@ -75,11 +76,14 @@
   }
 
   async function carregar() {
+    const vale = novoPedido('rotinas');
     try {
-      estado = await rot('GET', '');
+      const r = await rot('GET', '');
+      if (!vale()) return;
+      estado = r;
       desenharLista();
       mostrar($('statusRotinas'), '');
-    } catch (e) { mostrar($('statusRotinas'), textoErro(e)); }
+    } catch (e) { if (vale()) mostrar($('statusRotinas'), textoErro(e)); }
   }
 
   async function carregarApps() {

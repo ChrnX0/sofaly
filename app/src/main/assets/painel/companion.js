@@ -51,14 +51,16 @@
   async function carregar() {
     const caixa = $('celularImagemResultado');
     if (!caixa) return;
+    const vale = novoPedido('medidas');   // a leitura de antes da medição não volta por cima da de depois
     try {
       const r = await chamar('GET', '/api/companion');
+      if (!vale()) return;
       const nome = r.displayName ? 'TV: ' + r.displayName : '';
       // A moldura do visor tem o formato da tela de verdade (16:9 na maioria; vem do modo HDMI da TV).
       if (r.aspect > 1) document.documentElement.style.setProperty('--tela-tv', String(r.aspect));
       mostrar($('celularTvNome'), nome);
       desenharResultado(r.picture || {});
-    } catch (e) { mostrar($('statusCelularImagem'), textoErro(e)); }
+    } catch (e) { if (vale()) mostrar($('statusCelularImagem'), textoErro(e)); }
   }
 
   function desenharResultado(pic) {
@@ -537,6 +539,7 @@
   }
 
   function desenhar(r) {
+    novoPedido('controles');   // uma leitura velha que ainda está no ar não volta por cima desta
     const lista = $('listaControles');
     lista.textContent = '';
     const controles = r.remotes || [];
@@ -566,7 +569,9 @@
 
   async function carregar() {
     if (!$('listaControles')) return;
-    try { desenhar(await chamar('GET', '/api/companion/remotes')); } catch (e) { mostrar($('statusCelularControle'), textoErro(e)); }
+    const vale = novoPedido('controles');
+    try { const r = await chamar('GET', '/api/companion/remotes'); if (vale()) desenhar(r); }
+    catch (e) { if (vale()) mostrar($('statusCelularControle'), textoErro(e)); }
   }
 
   if ($('btnTremerControle')) $('btnTremerControle').addEventListener('click', async () => {

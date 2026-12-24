@@ -67,6 +67,7 @@
   }
 
   function desenhar() {
+    novoPedido('botoesControle');   // uma leitura velha que ainda está no ar não volta por cima desta
     const teclas = Array.isArray((estado || {}).teclas) ? estado.teclas : [];
     const sel = $('tecBotaoSelect');
     const valorAntes = sel.value;
@@ -91,12 +92,14 @@
   }
 
   async function carregar() {
+    const vale = novoPedido('botoesControle');
     try {
       const r = await chamar('GET', '/api/remote-keys');
+      if (!vale()) return;
       estado = r && typeof r === 'object' ? r : { teclas: [], cenas: [], rotulosApps: {} };
       desenhar();
       mostrar($('statusBotoesControle'), '');
-    } catch (e) { mostrar($('statusBotoesControle'), textoErro(e)); }
+    } catch (e) { if (vale()) mostrar($('statusBotoesControle'), textoErro(e)); }
   }
 
   async function carregarApps() {

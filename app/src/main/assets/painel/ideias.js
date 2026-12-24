@@ -34,19 +34,25 @@ async function tentar(caixaId, fazer) {
   try { await fazer(); mostrar(aviso, ''); } catch (e) { mostrar(aviso, textoErro(e)); }
 }
 
+/** Uma leitura só enche a página inteira. Cada parte tem a sua vez: quem responde a um toque desenha a parte dela e passa na
+ *  frente (parteNova); a leitura da página, mais velha, não volta por cima do que a pessoa acabou de mudar. */
+const PARTES_IDEIAS = ['avisos', 'lembretes', 'mural', 'aniversarios', 'cartoes', 'radios', 'podcasts', 'semana', 'simples', 'presenca'];
+const parteNova = (parte) => novoPedido('ideias:' + parte);
+
 async function carregarIdeias() {
+  const vale = Object.fromEntries(PARTES_IDEIAS.map((x) => [x, parteNova(x)]));
   try {
     const e = await ideias('GET', 'estado');
-    desenharAvisos(e.avisos);
-    desenharLembretes(e.lembretes);
-    desenharMural(e.mural);
-    desenharAniversarios(e.aniversarios || []);
-    if (e.cartoes) desenharCartoesHome(e.cartoes);
-    desenharRadios(e.radios || []);
-    desenharPodcasts(e.podcasts || []);
-    desenharSemana(e.retrospectiva, e.desempenho);
-    desenharSimples(e.simples);
-    presencaDoEstado(e);
+    if (vale.avisos()) desenharAvisos(e.avisos);
+    if (vale.lembretes()) desenharLembretes(e.lembretes);
+    if (vale.mural()) desenharMural(e.mural);
+    if (vale.aniversarios()) desenharAniversarios(e.aniversarios || []);
+    if (e.cartoes && vale.cartoes()) desenharCartoesHome(e.cartoes);
+    if (vale.radios()) desenharRadios(e.radios || []);
+    if (vale.podcasts()) desenharPodcasts(e.podcasts || []);
+    if (vale.semana()) desenharSemana(e.retrospectiva, e.desempenho);
+    if (vale.simples()) desenharSimples(e.simples);
+    if (vale.presenca()) presencaDoEstado(e);
   } catch (err) { mostrar($('statusAvisos'), textoErro(err)); }
 }
 
@@ -55,6 +61,7 @@ async function carregarIdeias() {
 let chaveVapid = null;
 
 function desenharAvisos(a) {
+  parteNova('avisos');
   chaveVapid = a.chave;
   const lista = $('listaAvisos');
   lista.replaceChildren();
@@ -73,6 +80,7 @@ function desenharAvisos(a) {
     const rotulo = el('label');
     const caixa = el('input'); caixa.type = 'checkbox'; caixa.checked = t.ligado;
     caixa.addEventListener('change', async () => {
+      parteNova('avisos');   // esta resposta não redesenha: a leitura que está no ar desmarcaria a caixa
       try { await ideias('POST', 'avisos/tipo', { tipo: t.tipo, ligado: caixa.checked }); }
       catch (err) { caixa.checked = !caixa.checked; mostrar($('statusAvisos'), textoErro(err)); }
     });
@@ -114,6 +122,7 @@ $('btnAvisosTestar').addEventListener('click', async () => {
 // ---------- Meu time e lembretes ----------
 
 function desenharLembretes(l, gravou = false) {
+  parteNova('lembretes');
   campoDaTv($('palavrasMeuTime'), l.palavras || '', gravou);   // apagar um lembrete não apaga as palavras digitadas
   const lista = $('listaLembretes');
   lista.replaceChildren();
@@ -140,6 +149,7 @@ $('btnPalavrasMeuTime').addEventListener('click', async () => {
 // ---------- mural ----------
 
 function desenharMural(m) {
+  parteNova('mural');
   const lista = $('itensMural');
   lista.replaceChildren();
   const grupos = [['compras', 'Compras', m.compras], ['recados', 'Recados', m.recados]];
@@ -175,6 +185,7 @@ $('formMural').addEventListener('submit', async (ev) => {
 // ---------- podcasts (Ouvir parte 2, 17/11/2026) ----------
 
 function desenharPodcasts(lista) {
+  parteNova('podcasts');
   const caixa = $('itensPodcasts');
   caixa.replaceChildren();
   lista.forEach((p) => {
@@ -226,6 +237,7 @@ $('exportarOpml').addEventListener('click', async () => {
 // ---------- rádios (ideia 87) ----------
 
 function desenharRadios(lista) {
+  parteNova('radios');
   const caixa = $('itensRadios');
   caixa.replaceChildren();
   lista.forEach((r, i) => {
@@ -254,6 +266,7 @@ $('formRadio').addEventListener('submit', async (ev) => {
 const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 
 function desenharAniversarios(lista) {
+  parteNova('aniversarios');
   const caixa = $('itensAniversarios');
   caixa.replaceChildren();
   for (const p of lista) {
@@ -312,6 +325,7 @@ async function mandarCartao(corpo) {
 }
 
 function desenharCartoesHome(c, gravouMoedas = false) {
+  parteNova('cartoes');
   $('cartoesSemPlano').hidden = !!c.permitido;
   const cont = $('itensContagem'); cont.replaceChildren();
   for (const x of c.contagens) cont.append(linhaCartao([x.nome, x.data.split('-').reverse().join('/')], () => mandarCartao({ tipo: 'contagem', acao: 'remover', nome: x.nome })));
@@ -381,6 +395,7 @@ $('btnMoedas').addEventListener('click', async () => {
 
 // ---------- presença ----------
 
+let presencaLida = false;             // os campos de pessoas e IPs já vieram da TV
 let presencaEscolhidos = null;       // null = a TV ainda não disse quem conta
 const presencaMudou = new Map();     // mac -> marcado: o que a pessoa mudou e ainda não salvou
 
@@ -393,6 +408,7 @@ function presencaDaTv(macs) {
 
 function presencaDoEstado(e) {
   presencaDaTv(e.presenca);
+  presencaLida = true;
   const outras = e.presencaOutras;
   if (outras) { campoDaTv($('presencaHa'), outras.entidades || ''); campoDaTv($('presencaIps'), outras.ips || ''); }
 }
@@ -419,8 +435,10 @@ $('btnPresencaVer').addEventListener('click', async () => {
 
 $('btnPresencaSalvar').addEventListener('click', async () => {
   try {
-    if (!presencaEscolhidos) presencaDoEstado(await ideias('GET', 'estado'));   // sem saber o que a TV tem, o Salvar apagaria
+    // Sem saber o que a TV tem, o Salvar apagaria. O "ver aparelhos" traz só os aparelhos: as pessoas e os IPs vêm do estado.
+    if (!presencaEscolhidos || !presencaLida) presencaDoEstado(await ideias('GET', 'estado'));
     const r = await ideias('POST', 'presenca', { macs: [...presencaEscolhidos], entidades: $('presencaHa').value, ips: $('presencaIps').value });
+    parteNova('presenca');
     presencaMudou.clear();
     presencaDaTv(r.escolhidos);
     campoDaTv($('presencaHa'), (r.entidades || []).join(', '), true); campoDaTv($('presencaIps'), (r.ips || []).join(', '), true);
@@ -432,6 +450,7 @@ $('btnPresencaSalvar').addEventListener('click', async () => {
 // ---------- semana e desempenho ----------
 
 function desenharSemana(r, d) {
+  parteNova('semana');
   $('textoSemana').textContent = r && r.linhas ? 'Última semana: ' + r.linhas.filter(Boolean).join(' · ') : 'A semana ainda não foi montada (domingo, 20h).';
   $('textoDesempenho').textContent = d && d.situacao ? 'Desenho da HOME nesta versão: ' + d.situacao : '';
 }
@@ -446,6 +465,7 @@ $('btnSemanaMontar').addEventListener('click', async () => {
 const appsSimplesMarcados = () => [...$('appsSimples').querySelectorAll('input:checked')].map((c) => c.value);
 
 function desenharSimples(s) {
+  parteNova('simples');
   const lista = $('appsSimples');
   // Escolha ainda não salva fica: a página se redesenha a cada volta.
   const naTela = appsSimplesMarcados();
@@ -467,6 +487,7 @@ $('btnSimplesSalvar').addEventListener('click', async () => {
   if (apps.length > 6) { mostrar($('statusSimples'), 'No máximo 6 apps.'); return; }
   try {
     const r = await ideias('POST', 'simples', { apps });
+    parteNova('simples');
     $('appsSimples').dataset.daTv = apps.join(',');
     mostrar($('statusSimples'), r.apps.length ? r.apps.length + ' app(s) salvos.' : 'Sem apps marcados: vão os mais usados.');
   } catch (err) { mostrar($('statusSimples'), textoErro(err)); }
@@ -544,7 +565,8 @@ if ($('cartaoFino')) {
 document.addEventListener('aba', (ev) => { if (ev.detail === 'familia') carregarReceitas(); });
 
 async function carregarReceitas() {
-  await tentar('listaReceitas', async () => desenharReceitas(await ideias('GET', 'receitas')));
+  const vale = novoPedido('receitas');
+  await tentar('listaReceitas', async () => { const r = await ideias('GET', 'receitas'); if (vale()) desenharReceitas(r); });
 }
 
 function textoAvisoReceita(a) {
@@ -566,6 +588,7 @@ function semPinNaTv(fazer) {
 }
 
 function desenharReceitas(r) {
+  novoPedido('receitas');
   const itens = r.receitas.map((rec) => {
     const c = el('div', 'receita');
     const titulo = el('h3', null, rec.nome);

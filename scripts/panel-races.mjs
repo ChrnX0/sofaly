@@ -926,6 +926,64 @@ caso('digitado e não salvo: endereço do clima e chave do AdGuard', async ({ p 
   ok(await p.evaluate(() => $('cepClima').value) === '', 'apagar o endereço limpa o campo');
 });
 
+// Voltar a uma página lê a lista de novo com a antiga ainda na tela. A pessoa toca antes dessa leitura chegar: o que a TV
+// respondeu ao toque é o mais novo, e a leitura velha não pode desenhar por cima.
+/** [antes]/[depois]: a resposta da TV; [tocar]: o que a pessoa faz; [certo]: a tela com o que foi gravado. */
+const voltaETroca = (nome, aba, get, post, antes, depois, tocar, certo) => caso('leitura velha depois do toque: ' + nome, async ({ p }) => {
+  rotas['GET ' + get] = () => antes; rotas['POST ' + post] = () => depois;
+  await ir(p, aba); await espera(200);
+  await ir(p, 'inicio');
+  const s = segura(); let presa = false;
+  rotas['GET ' + get] = () => { presa = true; return s.espera; };
+  await ir(p, aba);
+  await ate(() => presa);
+  const n = pedidos('POST ' + post).length;
+  await p.evaluate(tocar);
+  ok(await ate(() => pedidos('POST ' + post).length > n), 'o toque foi para a TV');
+  await espera(200);
+  ok(await p.evaluate(certo), 'a tela mostra o que foi gravado');
+  s.solta(antes); await espera(250);
+  ok(await p.evaluate(certo), 'e continua depois da leitura velha');
+});
+const ROTINA = (ativa) => ({ rotinas: [{ id: 1, hora: '07:00', dias: 127, acao: 'ligar', pacote: '', ocioso: 0, ativa, cena: '' }], cenas: [] });
+voltaETroca('despertador', 'casa', '/api/alarms', '/api/alarms', ALARMES, { ...ALARMES, alarmes: ALARMES.alarmes.map((a) => ({ ...a, ativo: false })) },
+  () => document.querySelector('#listaAlarmes input[type=checkbox]').click(), () => !document.querySelector('#listaAlarmes input[type=checkbox]').checked);
+voltaETroca('rotinas', 'casa', '/api/routines', '/api/routines', ROTINA(true), ROTINA(false),
+  () => document.querySelector('#listaRotinas input[type=checkbox]').click(), () => !document.querySelector('#listaRotinas input[type=checkbox]').checked);
+const FAMILIA = (acceptVideos) => ({ on: true, link: 'https://x/f', plan: true, videoPlan: true, tvsPlan: true, acceptVideos, tvs: false, expiryDays: 0, expiryOptions: [0, 7, 30], videos: [] });
+voltaETroca('família conectada', 'familia', '/api/family-link', '/api/family-link/videos', FAMILIA(false), FAMILIA(true),
+  () => $('famcAceitarVideos').click(), () => $('famcAceitarVideos').checked);
+voltaETroca('mural', 'familia', '/api/extras/ideias/estado', '/api/extras/ideias/mural', IDEIAS(), { compras: ['leite'], recados: [], lidos: [] },
+  () => { $('textoMural').value = 'leite'; $('formMural').requestSubmit(); }, () => /leite/.test($('itensMural').textContent));
+voltaETroca('aniversários', 'familia', '/api/extras/ideias/estado', '/api/extras/ideias/aniversarios', IDEIAS(), { lista: [{ nome: 'Bia', dia: 2, mes: 3 }] },
+  () => { $('nomeAniversario').value = 'Bia'; $('dataAniversario').value = '2000-03-02'; $('formAniversario').requestSubmit(); }, () => /Bia/.test($('itensAniversarios').textContent));
+voltaETroca('ícones da tela inicial', 'telainicial', '/api/extras/icons', '/api/extras/icons',
+  { styles: [{ id: 'a', name: 'A' }, { id: 'b', name: 'B' }], set: 'a', types: [] }, { styles: [{ id: 'a', name: 'A' }, { id: 'b', name: 'B' }], set: 'b', types: [] },
+  () => { $('cfgConjuntoIcones').value = 'b'; $('cfgConjuntoIcones').onchange(); }, () => $('cfgConjuntoIcones').value === 'b');
+voltaETroca('memória da Sofy', 'sofy', '/api/sofy/memory', '/api/sofy/memory/forget', { items: [{ id: 'use', count: 18 }] }, { items: [{ id: 'use', count: 0 }] },
+  () => { document.querySelector('#listaMemoriaSofy button').click(); $('btnOkModal').click(); }, () => document.querySelector('#listaMemoriaSofy button').disabled);
+voltaETroca('Cuidar de longe', 'controle', '/api/cuidar', '/api/cuidar/lembrete', { ...RESPOSTAS['/api/cuidar'], lembretes: [{ id: 7, hora: 8, minuto: 0, texto: 'Remédio' }], lembretesHoje: [] },
+  { ...RESPOSTAS['/api/cuidar'], lembretes: [], lembretesHoje: [] },
+  () => document.querySelector('#lembretesCuidar button').click(), () => !/Remédio/.test($('lembretesCuidar').textContent));
+const EXTRAS_ESTADO = (v) => ({ chaves: { OUTRA_CHAVE: v }, abas: {}, comPin: [], dono: true, filtro: { inicio: 0, fim: 0, forca: 1 }, dormir: { inicio: 0, fim: 0, teto: 0, apps: '', dias: [] }, livre: '1 GB' });
+voltaETroca('uma chave de Avançado', 'loja', '/api/extras/estado', '/api/extras/chave', EXTRAS_ESTADO(false), EXTRAS_ESTADO(true),
+  () => document.querySelector('#chavesExtras input').click(), () => document.querySelector('#chavesExtras input').checked);
+caso('presença: o estado da TV não veio, a lista de aparelhos veio, e Salvar', async ({ p }) => {
+  let falha = true;
+  rotas['GET /api/extras/ideias/estado'] = () => (falha ? erro(500, { erro: 'x' }) : PRESENCA);
+  rotas['GET /api/extras/ideias/presenca'] = () => ({ escolhidos: ['aa'], aparelhos: [{ mac: 'aa', nome: 'A', conta: true }, { mac: 'bb', nome: 'B', conta: false }] });
+  rotas['POST /api/extras/ideias/presenca'] = (c) => ({ escolhidos: c.macs, entidades: [], ips: [] });
+  await ir(p, 'casa'); await espera(200);
+  await p.evaluate(() => $('btnPresencaVer').click());
+  await ate(() => p.evaluate(() => $('listaPresenca').querySelectorAll('input').length === 2));
+  falha = false;
+  await p.evaluate(() => { $('listaPresenca').querySelectorAll('input')[1].click(); $('btnPresencaSalvar').click(); });
+  await ate(() => pedidos('POST /api/extras/ideias/presenca').length);
+  const c = pedidos('POST /api/extras/ideias/presenca')[0].corpo;
+  ok(c.entidades === 'person.ana', `as pessoas do Home Assistant não se apagam (foi ${JSON.stringify(c)})`);
+  ok([...c.macs].sort().join() === 'aa,bb', 'e o aparelho marcado vai junto');
+});
+
 // ---------- roda ----------
 const so = opcao('--so');
 const [parte, partes] = (opcao('--parte') || '1/1').split('/').map(Number);   // --parte 1/3: um terço dos casos (rodar os três ao mesmo tempo)

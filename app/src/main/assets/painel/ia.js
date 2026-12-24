@@ -81,6 +81,7 @@
   // Ideia 61: domínios de clientes de IA liberados pelo dono (o login MCP aceita o redirect https deles).
   let hosts = null;   // null = ainda não leu (a gravação manda a lista INTEIRA: sem ler, apagaria os que já estão lá)
   function desenharHosts() {
+    novoPedido('hostsIa');   // uma leitura velha que ainda está no ar não volta por cima desta
     const ul = $('iaHosts'); ul.replaceChildren();
     for (const h of hosts) {
       const li = el('li', h + ' ');
@@ -90,7 +91,8 @@
     }
   }
   async function carregarHosts() {
-    try { hosts = (await chamar('GET', '/api/extras/mcp/hosts')).hosts; desenharHosts(); return true; }
+    const vale = novoPedido('hostsIa');
+    try { const r = await chamar('GET', '/api/extras/mcp/hosts'); if (vale()) { hosts = r.hosts; desenharHosts(); } return !!hosts; }
     catch (e) { mostrar($('iaHostsStatus'), textoErro(e)); return false; }
   }
   async function salvarHosts(nova) {

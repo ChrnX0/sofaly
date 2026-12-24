@@ -117,7 +117,9 @@ function linhaChave(chave, ligado, e) {
  * tomava o lugar: as chaves sumiam e o filtro noturno salvava 00:00-00:00. PanelScriptNamesTest recusa nome repetido.
  */
 async function carregarChavesExtras(dados, gravou = '') {   // [gravou]: 'filtro', 'noite' ou 'dormir', o cartão que acabou de ser salvo
+  const vale = novoPedido('chavesExtras');   // a resposta de ligar uma chave também passa por aqui: a leitura velha não volta por cima
   const e = dados || await chamar('GET', '/api/extras/estado');
+  if (!vale()) return;
   const abas = e.abas || {};
   const lugar = {};
   for (const c of document.querySelectorAll('.chaves-pagina[data-chaves]')) {
@@ -553,7 +555,9 @@ $('btnGatilhos').addEventListener('click', async () => {
 });
 
 async function carregarCenas() {
+  const vale = novoPedido('cenas');
   const r = await chamar('GET', '/api/extras/cenas');
+  if (!vale()) return;
   atualizarGatilhos(r);
   const lista = $('listaCenas');
   lista.replaceChildren();
@@ -613,7 +617,9 @@ desenharCena();
 // ---------- loja curada ----------
 
 async function carregarLoja() {
+  const vale = novoPedido('loja');
   const r = await chamar('GET', '/api/extras/loja');
+  if (!vale()) return;
   const lista = $('listaLoja');
   lista.replaceChildren();
   for (const a of r.apps) {
@@ -962,7 +968,9 @@ $('btnConsumo').addEventListener('click', async () => {
 const ESTADO_CASA = { on: 'ligado', off: 'desligado', unavailable: 'fora do ar', unknown: 'sem leitura' };
 
 async function carregarCasa(gravou = false) {   // [gravou]: endereço salvo ou esquecido agora
+  const vale = novoPedido('casa');
   const r = await chamar('GET', '/api/extras/casa');
+  if (!vale() && !gravou) return;   // a de quem gravou desenha sempre: é ela que diz que os campos foram salvos
   // Ligar uma luz lê a casa de novo: o que está digitado e ainda não foi salvo fica.
   campoDaTv($('casaEndereco'), r.endereco || '', gravou);
   campoDaTv($('casaSensor'), r.campainha || '', gravou === 'tudo');
@@ -1055,7 +1063,9 @@ const NOMES_ICONES = {
 document.addEventListener('aba', (ev) => { if (ev.detail === 'telainicial') carregarIcones(); });
 
 async function carregarIcones() {
-  try { desenharIcones(await chamar('GET', '/api/extras/icons')); } catch (e) { mostrar($('statusIcones'), textoErro(e)); }
+  const vale = novoPedido('icones');
+  try { const r = await chamar('GET', '/api/extras/icons'); if (vale()) desenharIcones(r); }
+  catch (e) { if (vale()) mostrar($('statusIcones'), textoErro(e)); }
 }
 
 async function mudarIcones(corpo) {
@@ -1064,6 +1074,7 @@ async function mudarIcones(corpo) {
 }
 
 function desenharIcones(r) {
+  novoPedido('icones');
   const estilos = new Map(r.styles.map((s) => [s.id, s]));
   const conjunto = $('cfgConjuntoIcones');
   conjunto.replaceChildren(...r.styles.map((s) => { const o = document.createElement('option'); o.value = s.id; o.textContent = s.name; return o; }));
@@ -1094,6 +1105,7 @@ let casasTimer = 0;
 let casasFim = null;   // o resultado ("deu certo/errado") fica na tela até a pessoa fazer outra coisa
 function pararCasas() { if (casasTimer) { clearInterval(casasTimer); casasTimer = 0; } }
 function desenharCasas(r) {
+  novoPedido('casas');
   const lista = $('listaCasas');
   lista.replaceChildren();
   if ((r.houses || []).length) {
@@ -1152,7 +1164,11 @@ function desenharCasas(r) {
     if (!casasTimer) casasTimer = setInterval(() => { if ($('abaFamilia').hidden) pararCasas(); else if (document.visibilityState === 'visible') carregarCasas().catch(() => {}); }, 3500);
   } else pararCasas();
 }
-async function carregarCasas() { desenharCasas(await chamar('GET', '/api/houses')); }
+async function carregarCasas() {
+  const vale = novoPedido('casas');
+  const r = await chamar('GET', '/api/houses');
+  if (vale()) desenharCasas(r);
+}
 async function agirCasas(titulo, texto, rotulo, caminho, corpo) {
   mostrar($('statusCasas'), '');
   try {
@@ -1182,6 +1198,7 @@ const MEMORIAS_SOFY = {
   rules: ['Regras que ela descobriu', 'Regras conferindo as telas: '],
 };
 function desenharMemoriaSofy(r) {
+  novoPedido('memoriaSofy');
   const lista = $('listaMemoriaSofy');
   lista.replaceChildren();
   for (const m of r.items || []) {
@@ -1208,7 +1225,9 @@ async function esquecerMemoriaSofy(id, titulo, texto) {
   } catch (e) { mostrar($('statusMemoriaSofy'), textoErro(e)); }
 }
 async function carregarMemoriaSofy() {
-  try { desenharMemoriaSofy(await chamar('GET', '/api/sofy/memory')); } catch (e) { mostrar($('statusMemoriaSofy'), textoErro(e)); }
+  const vale = novoPedido('memoriaSofy');
+  try { const r = await chamar('GET', '/api/sofy/memory'); if (vale()) desenharMemoriaSofy(r); }
+  catch (e) { if (vale()) mostrar($('statusMemoriaSofy'), textoErro(e)); }
 }
 $('btnEsquecerTudoSofy').addEventListener('click', () => esquecerMemoriaSofy('all', 'Esquecer tudo', 'A Sofy recomeça do zero'));
 document.addEventListener('aba', (ev) => { if (ev.detail === 'sofy') carregarMemoriaSofy(); });

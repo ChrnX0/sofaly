@@ -75,18 +75,21 @@
   function desenharLista() {
     const l = $('listaAlarmes');
     l.textContent = '';
+    novoPedido('alarmes');   // o que se desenha é o mais novo: uma leitura velha que ainda está no ar não volta por cima
     const lista = Array.isArray((estado || {}).alarmes) ? estado.alarmes : [];
     lista.forEach((a) => l.appendChild(linha(a)));
     $('alarmesVazio').hidden = lista.length > 0;
   }
 
   async function carregar() {
+    const vale = novoPedido('alarmes');
     try {
       const r = await chamar('GET', '/api/alarms');
+      if (!vale()) return;
       estado = r && typeof r === 'object' ? r : { alarmes: [], cenas: [], rampas: [90, 120] };
       desenharLista();
       mostrar($('statusAlarmes'), '');
-    } catch (e) { mostrar($('statusAlarmes'), textoErro(e)); }
+    } catch (e) { if (vale()) mostrar($('statusAlarmes'), textoErro(e)); }
   }
 
   function opcoes(sel, lista, valor) {
