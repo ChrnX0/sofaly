@@ -715,7 +715,7 @@ SCR.settings={w:'rest',t:'t_settings',r:0,m:450,
     const sw=(i,a,l,on)=>'<button type="button" class="sx srow'+f(i)+'" role="switch" aria-checked="'+on+'" data-a="'+a+'"><span>'+escH(SX(l))+'</span><span class="tg"><i></i></span></button>';
     sbody.innerHTML='<div class="sx srow'+f(0)+'" data-a="row" data-v="0"><span>'+escH(SX('st_alarm'))+'</span><span class="adj"><button type="button" data-a="dec" aria-label="−5">'+(ar?'›':'‹')+'</button><b>'+escH(tm)+'</b><button type="button" data-a="inc" aria-label="+5">'+(ar?'‹':'›')+'</button></span></div>'+sw(1,'night','st_night',this.night())+sw(2,'bt','st_text',this.big())},
   key(k){if(k==='ArrowDown'||k==='ArrowUp'){const r=clampI(this.r+(k==='ArrowDown'?1:-1),0,2);if(r!==this.r){this.r=r;Snd.play('ANDAR',r);this.render()}}
-    else if(this.r===0&&(k==='ArrowLeft'||k==='ArrowRight'))this.act(k==='ArrowRight'?'inc':'dec');
+    else if(this.r===0&&(k==='ArrowLeft'||k==='ArrowRight'))this.act(dxk(k)>0?'inc':'dec');
     else if(k==='Enter'||k===' '){if(this.r===1)this.act('night');else if(this.r===2)this.act('bt')}},
   act(a,v){if(a==='dec'||a==='inc'){this.r=0;this.m+=a==='inc'?5:-5;Snd.play('ANDAR',Math.abs(this.m/5)%6);}
     else if(a==='night'){this.r=1;const on=!this.night();stageEl.classList.toggle('night',on);lsSet('sofaly_night',on?'1':'0');Snd.play(on?'GRUPO':'BORDA',1)}
@@ -836,7 +836,7 @@ const h0=ORDER.indexOf(location.hash.slice(1));cur=h0>=0?h0:0;
 const sel0=$('lang');Object.keys(I18N).sort((a,b)=>a==='en'?-1:b==='en'?1:0).forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=(FLAG[c]||'')+' '+(I18N[c].label||c);sel0.appendChild(o)});
 /* Cada idioma vem num arquivo próprio (i18n-<l>.<hash>.js, ~25 KB; o mapa fica em SOFALY_I18N_FILES); i18n.js só traz o inglês + os nomes dos idiomas. */
 function ensureLang(c,cb){if(c==='en'||!I18N[c]||I18N[c].ui)return cb();const s=document.createElement('script');s.src='../assets/stage/'+window.SOFALY_I18N_FILES[c];
-  s.onload=cb;s.onerror=()=>{delete I18N[c];cb()};document.head.appendChild(s)}
+  s.onload=cb;s.onerror=()=>{delete I18N[c];/* o próximo idioma da pessoa também precisa do arquivo dele antes de montar a página */ensureLang(pickLang(),cb)};document.head.appendChild(s)}
 function storeGet(){try{return localStorage.getItem('sofaly_lang')}catch(e){return null}}function storeSet(v){try{localStorage.setItem('sofaly_lang',v)}catch(e){}}
 function pickLang(){const F=document.documentElement.dataset.lang;if(F&&F!=='en'&&I18N[F])return F;let q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}if(q&&I18N[q])return q;const s=storeGet();if(s&&I18N[s])return s;
   const codes=Object.keys(I18N),want=(navigator.languages||[navigator.language||'']).map(l=>l.toLowerCase());

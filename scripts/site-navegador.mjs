@@ -125,7 +125,7 @@ const VISOES = [
   { nome: 'computador', viewport: { width: 1280, height: 800 } },
   { nome: 'celular', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 },
 ];
-const falhas = []; const avisos = new Set(); let conferidas = 0;
+const falhas = []; let conferidas = 0;
 for (const l of LINGUAS) {
   const paginas = l === 'en' ? raizEn : PAGINAS_DA_LINGUA.filter((f) => fs.existsSync(path.join(SITE, l, f)));
   for (const arq of paginas) {
@@ -175,8 +175,8 @@ for (const l of LINGUAS) {
       if (estr.pulos.length) falhas.push(`${onde}: títulos pulam nível: ${estr.pulos.slice(0, 3).join(', ')}`);
       if ((l === 'ar') !== (r.dir === 'rtl')) falhas.push(`${onde}: dir="${r.dir}"`);
       for (const e of erros) {
-        if (/SyntaxError|ReferenceError/.test(e.name + e.message)) falhas.push(`${onde}: erro de script: ${e.name}: ${e.message}`);
-        else avisos.add(`${e.name}: ${e.message}`.slice(0, 160));
+        // Qualquer erro reprova: o site é nosso, e um TypeError no começo deixa a página inicial sem os cartões.
+        falhas.push(`${onde}: erro de script: ${e.name}: ${e.message}`.slice(0, 240));
       }
       await ctx.close();
     }
@@ -203,12 +203,38 @@ if (LINGUAS.includes('en')) {
   if (r.zoom) falhas.push('página inicial: engole Ctrl + roda (zoom do navegador)');
   await ctx.close();
 }
+// O arquivo de um idioma não chegou (rede ruim): a página monta no próximo idioma da pessoa, que tem o próprio arquivo.
+if (LINGUAS.includes('en')) {
+  const ctx = await navegador.newContext({ locale: 'pt-BR' });
+  const page = await ctx.newPage();
+  await page.addInitScript(() => Object.defineProperty(navigator, 'languages', { get: () => ['pt-BR', 'es'] }));
+  await page.route(/\/i18n-pt\./, (r) => r.abort());
+  await page.goto(BASE, { waitUntil: 'load' });
+  await page.waitForFunction(() => document.documentElement.classList.contains('rdy'));
+  const r = await page.evaluate(() => ({ lang: document.documentElement.lang, cartoes: document.querySelectorAll('.card').length }));
+  if (r.lang !== 'es' || !r.cartoes) falhas.push(`idioma que não carregou: a página ficou em "${r.lang}" com ${r.cartoes} cartões`);
+  await ctx.close();
+}
+// Árabe: a seta anda para o lado do botão que está na tela (o "mais" fica à esquerda).
+if (LINGUAS.includes('ar')) {
+  const ctx = await navegador.newContext({ locale: 'ar', viewport: { width: 1280, height: 800 } });
+  const page = await ctx.newPage();
+  await page.goto(BASE + 'ar/#rest', { waitUntil: 'load' });
+  await page.waitForFunction(() => document.documentElement.classList.contains('rdy'));
+  const r = await page.evaluate(() => {
+    openScreen('settings');
+    const x = (a) => document.querySelector(`[data-a=${a}]`).getBoundingClientRect().x, antes = SCR.settings.m, maisADireita = x('inc') > x('dec');
+    dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', cancelable: true }));
+    return { maisADireita, subiu: SCR.settings.m > antes };
+  });
+  if (r.maisADireita !== r.subiu) falhas.push('árabe: no alarme de exemplo a seta anda ao contrário dos botões');
+  await ctx.close();
+}
 await navegador.close();
 servidor.close();
 const linhas = ['## Site no navegador' + (LETRA !== 1 ? ` (letra ${Math.round(LETRA * 100)}%)` : ''), '', `${conferidas} páginas conferidas (${LINGUAS.length} línguas × computador e celular).`, ''];
 if (falhas.length) linhas.push(`### ${falhas.length} problema(s)`, '', ...falhas.slice(0, 200).map((f) => '- ' + f), '');
 else linhas.push('Nenhum problema.', '');
-if (avisos.size) linhas.push('### Avisos', '', ...[...avisos].slice(0, 30).map((a) => '- ' + a));
 console.log(linhas.join('\n'));
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, linhas.join('\n') + '\n');
 let letraStatus = 0;
