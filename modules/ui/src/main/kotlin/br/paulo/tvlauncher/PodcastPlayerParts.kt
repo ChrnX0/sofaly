@@ -23,7 +23,9 @@ internal class PodcastTimeBar(private val tela: PodcastPlayerActivity) : View(te
     private val cheio = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Estilo.ACENTO }
     private val pino = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Estilo.TEXTO }
     private val r = RectF()
-    override fun onDraw(c: Canvas) {
+    override fun onDraw(c: Canvas) = Rtl.espelhar(this, c) { desenhar(c) }   // em árabe enche da direita, do lado do tempo que passou
+
+    private fun desenhar(c: Canvas) {
         val a = tela.dp(if (focada) 10f else 6f)
         val y = height / 2f
         r.set(0f, y - a / 2, width.toFloat(), y + a / 2); c.drawRoundRect(r, a / 2, a / 2, trilho)

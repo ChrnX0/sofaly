@@ -190,6 +190,15 @@ object GravacaoRegras {
         return c.orEmpty() to l.orEmpty()
     }
 
+    /**
+     * O tamanho de [file] numa pasta da rede. Se a leitura falha e a pasta, lida agora, não tem o arquivo, ele foi apagado
+     * (FileNotFoundException); se a pasta também não responde, fica o erro de antes (a rede caiu, o arquivo pode estar lá).
+     */
+    fun sizeOrGone(file: String, size: () -> Long, names: () -> List<String>): Long = try { size() } catch (e: Exception) {
+        val gone = runCatching { file !in names() }.getOrDefault(false)
+        throw if (gone) java.io.FileNotFoundException(file) else e
+    }
+
     /** Só pergunta quando há escolha de verdade. */
     fun perguntarOnde(quantas: Int) = quantas >= 2
 }
