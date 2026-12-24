@@ -8,11 +8,13 @@ import br.paulo.tvlauncher.alarm.Despertador
 import br.paulo.tvlauncher.network.Cenas
 import br.paulo.tvlauncher.network.DiarioDns
 import br.paulo.tvlauncher.network.Dns
+import br.paulo.tvlauncher.observer.SofyAi
 import br.paulo.tvlauncher.settings.Extras
 import java.util.Collections
 import java.util.concurrent.CyclicBarrier
 import java.util.concurrent.TimeUnit
 import kotlin.concurrent.thread
+import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -113,6 +115,16 @@ class ConcurrentSaveTest {
             juntas { i -> DiarioDns.registrar(ctx, listOf(DiarioDns.Consulta("app$volta$i", "site$volta-$i.com", agora)), agora) }
             val depois = DiarioDns.carregar(ctx, DiarioDns.diaDe(agora)).json().toString().let { Regex("site\\d+-\\d+").findAll(it).map { m -> m.value }.toSet().size }
             assertEquals("volta $volta", antes + 8, depois)
+        }
+    }
+
+    /** O banco de prova, a revisão da noite e o "Testar" do painel somam no mesmo gasto: soma perdida = teto furado. */
+    @Test fun gastoDaIaSomaTodasAsRespostas() {
+        val somar = SofyAi::class.java.getDeclaredMethod("spend", Context::class.java, JSONObject::class.java, String::class.java).apply { isAccessible = true }
+        repeat(20) { volta ->
+            val antes = SofyAi.monthTokens(ctx)
+            juntas { somar.invoke(SofyAi, ctx, JSONObject("""{"usage":{"input_tokens":100,"output_tokens":10}}"""), "modelo") }
+            assertEquals("volta $volta", antes + 8 * 110, SofyAi.monthTokens(ctx))
         }
     }
 }
