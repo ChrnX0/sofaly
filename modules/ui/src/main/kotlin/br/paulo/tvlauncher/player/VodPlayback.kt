@@ -151,7 +151,7 @@ internal fun VodActivity.ligarJunto(direto: String?) {
     junto = JuntoNoPlayer(this, aplicar = { tocando, alvo ->
         player?.let { p -> if (alvo != null) p.seekTo(alvo); p.playWhenReady = tocando; mostrarBarra() }
     }, posicao = { player?.currentPosition ?: 0L }, tocandoAgora = { player?.isPlaying == true }).also {
-        it.tocandoTitulo(JuntoRegras.chaveVod(b.tmdb, b.temporada, b.episodio, direto ?: intent.getStringExtra(VodActivity.EXTRA_TITULO)))
+        it.tocandoTitulo(JuntoRegras.chaveVod(b.tmdb, b.temporada, b.episodio, direto ?: intent.getStringExtra(VodActivity.EXTRA_TITULO), serie))
         it.ligar()
     }
 }

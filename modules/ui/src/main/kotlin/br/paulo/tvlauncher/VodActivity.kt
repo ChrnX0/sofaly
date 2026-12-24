@@ -623,6 +623,8 @@ class VodActivity : Activity() {
         val b = buscaLegenda()
         val id = b.tmdb ?: return@lazy null
         val ep = if (b.eEpisodio) SincronizarFilmes.Ep(b.temporada!!, b.episodio!!) else null
+        // Episódio sem número: o id é o da série, e o mesmo número no TMDB é outro filme. Melhor não contar.
+        if (ep == null && serie) return@lazy null
         SincronizarFilmes.Item(if (ep == null) SincronizarFilmes.Tipo.FILME else SincronizarFilmes.Tipo.SERIE, SincronizarFilmes.Ids(tmdb = id),
             if (ep == null) b.nome else "", if (ep == null) b.ano else null) to ep
     }

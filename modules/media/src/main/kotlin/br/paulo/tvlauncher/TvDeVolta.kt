@@ -83,12 +83,13 @@ object TvDeVolta {
     /**
      * Endereço do programa que já passou. A duração vai em minutos inteiros, arredondada para cima (um programa de
      * 59,5 min não pode perder o fim). Programa que ainda está passando: pede até o fim previsto, o servidor entrega
-     * o que já existe e o player segue crescendo junto.
+     * o que já existe e o player segue crescendo junto. [hls]: o mesmo programa em `.m3u8`, para o servidor que não
+     * atende o `.ts` (o painel Xtream tem os dois formatos também no passado).
      */
-    fun urlArquivo(o: Origem, inicioMs: Long, fimMs: Long, fusoServidor: TimeZone): String {
+    fun urlArquivo(o: Origem, inicioMs: Long, fimMs: Long, fusoServidor: TimeZone, hls: Boolean = false): String {
         val minutos = ((fimMs - inicioMs + 59_999) / 60_000).coerceAtLeast(1)
         val f = SimpleDateFormat("yyyy-MM-dd:HH-mm", Locale.US).apply { timeZone = fusoServidor }
-        return "${o.conta.servidor}/timeshift/${cod(o.conta.usuario)}/${cod(o.conta.senha)}/$minutos/${f.format(inicioMs)}/${cod(o.streamId)}.ts"
+        return "${o.conta.servidor}/timeshift/${cod(o.conta.usuario)}/${cod(o.conta.senha)}/$minutos/${f.format(inicioMs)}/${cod(o.streamId)}.${if (hls) "m3u8" else "ts"}"
     }
 
     private fun base64(s: String): String {

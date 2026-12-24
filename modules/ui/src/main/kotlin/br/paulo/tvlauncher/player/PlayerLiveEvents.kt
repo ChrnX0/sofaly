@@ -98,18 +98,28 @@ internal fun PlayerActivity.ouvinteDoPlayer(): Player.Listener = object : Player
             tocar(c, aberto)
             return
         }
-        // O provedor recusou (401/403/512): pedir de novo logo agrava o bloqueio. Para, libera a conexão e tenta UMA vez
-        // depois de 60 s; a segunda recusa encerra com o aviso. Sem variantes nem reserva (é a mesma conta).
-        if (arquivo == null && !deGravacao && LiveRecusa.recusa(VodLoadPolicy.httpStatus(erro))) {
-            p.stop()
-            // Provedor que recusa o .ts (403) mas atende o .m3u8 (Sala, 07/12): troca de formato, uma vez por canal, e
-            // anota o servidor para os outros canais já abrirem em HLS. É outro endereço, não um pedido repetido.
-            val hls = FormatoAoVivo.paraHls(FormatoAoVivo.aplicar(this@ouvinteDoPlayer, tocando?.url ?: c.url))
+        // TV de volta: o servidor recusou o programa, ou mandou outra coisa, neste formato. Pede no outro (.ts <-> .m3u8), na
+        // hora só uma vez por programa; se o outro também falhar, as novas tentativas de sempre vão alternando.
+        val passado = arquivo
+        if (passado != null && !deGravacao && (LiveRecusa.recusaFormato(VodLoadPolicy.httpStatus(erro)) ||
+                FormatoAoVivo.cabecalhoNaoEHls(erro) || FormatoAoVivo.extratorNaoLe(erro))) {
+            arquivoHls = arquivoHls != true
+            if (hlsTentado.add(c.id + "|" + passado.inicio)) { tocarArquivo(passado, p.currentPosition); return }
+        }
+        // Provedor que recusa o .ts (403, ou 405) mas atende o .m3u8 (Sala, 07/12): troca de formato, uma vez por canal, e
+        // anota o servidor para os outros canais já abrirem em HLS. É outro endereço, não um pedido repetido.
+        if (arquivo == null && !deGravacao && LiveRecusa.recusaFormato(VodLoadPolicy.httpStatus(erro))) {
+            val hls = FormatoAoVivo.paraHls(aberto)
             if (hls != null && hlsTentado.add(c.id)) {
                 FormatoAoVivo.lembrarHls(this@ouvinteDoPlayer, c.url)
                 tocar(c, hls)
                 return
             }
+        }
+        // O provedor recusou (401/403/512): pedir de novo logo agrava o bloqueio. Para, libera a conexão e tenta UMA vez
+        // depois de 60 s; a segunda recusa encerra com o aviso. Sem variantes nem reserva (é a mesma conta).
+        if (arquivo == null && !deGravacao && LiveRecusa.recusa(VodLoadPolicy.httpStatus(erro))) {
+            p.stop()
             recarregarGuiaSeVelho()   // endereço com token que venceu: se a lista está vencida, busca a nova
             if (LiveRecusa.tentarDeNovo(c.id, recusaTentada)) {
                 mostrarAviso(getString(R.string.player_tentando, c.numero))

@@ -14,7 +14,7 @@ object RecordingFormat {
     fun open(ctx: Context, c: Canal): InputStream {
         val url = FormatoAoVivo.aplicar(ctx, c.url)
         return try { GravacaoCanal.abrir(url, c.agenteUsuario) } catch (e: GravacaoCanal.HttpRecusado) {
-            val hls = FormatoAoVivo.paraHls(url)?.takeIf { LiveRecusa.recusa(e.codigo) } ?: throw e
+            val hls = FormatoAoVivo.paraHls(url)?.takeIf { LiveRecusa.recusaFormato(e.codigo) } ?: throw e
             GravacaoCanal.abrir(hls, c.agenteUsuario).also { FormatoAoVivo.lembrarHls(ctx, c.url) }
         }
     }
