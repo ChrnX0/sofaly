@@ -165,6 +165,23 @@ class GravacaoTest {
             { 0L }, fimMs = h, parar = parar).rodar().motivo)
     }
 
+    @Test fun erroAoFecharOPedacoEhErroDeDestino() {
+        // Pasta da rede: o fim do arquivo sai do buffer só no close(). NAS cheio ali = gravação cortada, não "terminou".
+        class SoFalhaNoFim : ByteArrayOutputStream() { override fun close() = throw IOException("disco cheio") }
+        val r = Relogio()
+        val noFim = Gravador({ canal(r, ByteArray(50_000), min) }, { SoFalhaNoFim() }, { Long.MAX_VALUE }, { r.agora }, fimMs = 5 * min, esperar = {}).rodar()
+        assertEquals(Gravador.Motivo.DESTINO, noFim.motivo); assertEquals("disco cheio", noFim.erro?.message)
+        // No meio (virada de 1 h): para ali, em vez de seguir gravando num destino que já perdeu um pedaço.
+        val r2 = Relogio(); var abertos = 0
+        val naVirada = Gravador({ canal(r2, ByteArray(100_000), 15 * min) }, { abertos++; SoFalhaNoFim() }, { Long.MAX_VALUE }, { r2.agora }, fimMs = 5 * h).rodar()
+        assertEquals(Gravador.Motivo.DESTINO, naVirada.motivo); assertEquals(1, abertos)
+        // Motivo que já é de erro continua o dele.
+        val r3 = Relogio()
+        val conexao = Gravador({ if (r3.agora > 0L) throw IOException("caiu") else canal(r3, ByteArray(3000), min) }, { SoFalhaNoFim() },
+            { Long.MAX_VALUE }, { r3.agora }, fimMs = Long.MAX_VALUE, esperar = {}).rodar()
+        assertEquals(Gravador.Motivo.CONEXAO, conexao.motivo)
+    }
+
     // ------------------------------------------------------------ cano ao vivo (player lendo o que o gravador baixa)
 
     @Test fun canoEntregaOQueFoiEscritoEFimAoFechar() {

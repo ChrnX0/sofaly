@@ -81,7 +81,9 @@ object Smb {
                 SMB2CreateDisposition.FILE_OVERWRITE_IF, null)
             return object : java.io.FilterOutputStream(f.outputStream.buffered(256 * 1024)) {
                 override fun write(b: ByteArray, off: Int, len: Int) = out.write(b, off, len)
-                override fun close() { runCatching { super.close() }; runCatching { f.close() } }
+                // O fim do arquivo ainda está no buffer: se não couber ou a rede cair aqui, quem grava TEM de saber (antes o
+                // erro sumia, e uma gravação cortada saía como terminada). Só o fecho do descritor, com tudo já entregue, cala.
+                override fun close() { try { super.close() } finally { runCatching { f.close() } } }
             }
         }
 
