@@ -36,6 +36,13 @@ object SettingsIntents {
             .maxByOrNull { it.second }?.first
     }
 
+    /** O pedido [a] muda alguma coisa agora? Só a letra tem limite: no maior tamanho não há "maior". */
+    fun muda(ctx: android.content.Context, a: Action): Boolean = when (a) {
+        Action.TEXT_BIGGER -> TamanhoTexto.atual(ctx) != TamanhoTexto.OPCOES.last()
+        Action.TEXT_SMALLER -> TamanhoTexto.atual(ctx) != TamanhoTexto.OPCOES.first()
+        else -> true
+    }
+
     /** Faz [a] e devolve como desfazer. */
     fun fazer(ctx: android.content.Context, a: Action): () -> Unit {
         fun objetivo(g: SettingsGoals.Goal): () -> Unit { SettingsGoals.aplicar(ctx, g); return { SettingsGoals.desfazer(ctx) } }
