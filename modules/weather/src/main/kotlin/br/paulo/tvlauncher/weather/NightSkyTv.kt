@@ -18,18 +18,27 @@ import java.util.Date
  */
 object NightSkyTv {
     private const val GUARDAR_MS = 30 * 60_000L
-    @Volatile private var guardado: Pair<Long, NightSky.Event?>? = null
+    /** A resposta, quando foi feita e de que lugar: o céu da cidade antiga não vale na nova. */
+    private class Guardado(val em: Long, val lugar: Pair<Double, Double>, val evento: NightSky.Event?) {
+        /** Com folga de 0,1 grau (~11 km): a localização do Wi-Fi treme alguns metros a cada leitura. */
+        fun de(outro: Pair<Double, Double>) = Math.abs(lugar.first - outro.first) < 0.1 && Math.abs(lugar.second - outro.second) < 0.1
+        fun serve(agora: Long, lugarAgora: Pair<Double, Double>) = ClockAge.of(em, agora) < GUARDAR_MS && de(lugarAgora)
+    }
+    @Volatile private var guardado: Guardado? = null
 
     fun hoje(ctx: Context, agora: Long = System.currentTimeMillis()): NightSky.Event? {
-        guardado?.let { (em, e) -> if (ClockAge.of(em, agora) < GUARDAR_MS) return e?.takeIf { it.end > agora } }
+        val lugar = SavedWeather.place(ctx)
+        guardado?.takeIf { it.serve(agora, lugar) }?.let { g -> return g.evento?.takeIf { it.end > agora } }
         val c = ctx.getSharedPreferences(Prefs.CLIMA, Context.MODE_PRIVATE)
-        val (lat, lon) = SavedWeather.place(ctx)
+        val (lat, lon) = lugar
         val horas = WidgetsTempo.lerHoras(c.getString("horas", "").orEmpty())
         // Sem previsão não há como saber se o céu está limpo: nem baixa a órbita.
-        val e = if (horas.isEmpty()) null else runCatching {
+        // E não guarda esse "não sei": a previsão pode chegar daqui a um minuto (TV recém-ligada).
+        if (horas.isEmpty()) return null
+        val e = runCatching {
             NightSky.hoje(agora, lat, lon, horas, EstacaoEspacial.proxima(ctx, agora, lat, lon), WeatherConfig.ECLIPSES_SOLARES)
         }.getOrNull()
-        guardado = agora to e
+        guardado = Guardado(agora, lugar, e)
         return e
     }
 
@@ -40,12 +49,13 @@ object NightSkyTv {
      * recalcula em segundo plano (a órbita da Estação pode precisar baixar). O próximo tique já pega o novo.
      */
     fun semEsperar(ctx: Context, agora: Long = System.currentTimeMillis()): NightSky.Event? {
-        val g = guardado
-        if ((g == null || ClockAge.of(g.first, agora) >= GUARDAR_MS) && calculando.compareAndSet(false, true)) {
+        val lugar = SavedWeather.place(ctx)
+        val g = guardado?.takeIf { it.de(lugar) }
+        if (g?.serve(agora, lugar) != true && calculando.compareAndSet(false, true)) {
             val app = ctx.applicationContext
             br.paulo.tvlauncher.Fundo.rodar("ceu-da-noite") { try { hoje(app) } finally { calculando.set(false) } }
         }
-        return g?.second?.takeIf { it.end > agora }
+        return g?.evento?.takeIf { it.end > agora }
     }
 
     private fun hm(ctx: Context, ms: Long) = android.text.format.DateFormat.getTimeFormat(ctx).format(Date(ms))

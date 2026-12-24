@@ -158,7 +158,8 @@ internal class AlarmesLista(private val act: AlarmesActivity, focarId: Int?) {
         }
     }
 
-    fun seta(k: Int) {
+    fun seta(tecla: Int) {
+        val k = Rtl.tecla(tecla, act.conteudo)   // no árabe os atalhos ficam à esquerda da lista
         val d = when (k) { KeyEvent.KEYCODE_DPAD_UP -> -1; KeyEvent.KEYCODE_DPAD_DOWN -> 1; else -> 0 }
         if (noAtalho >= 0) {   // na coluna dos atalhos: ▲▼ entre eles, ◀ volta para a lista
             when {

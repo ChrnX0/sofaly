@@ -24,7 +24,7 @@ import java.util.Currency
  */
 internal fun ConfigLauncherActivity.listasDaCasaNaTv() {
     val app = applicationContext
-    trabalho.execute {
+    leitura.execute {
         val aniversarios = Aniversarios.ler(app).size
         val contagens = HomeCardsTv.contagens(app).size
         val lembretes = HomeCardsTv.lembretes(app).size
@@ -50,7 +50,7 @@ private fun <T> ConfigLauncherActivity.mostrarLista(
     titulo: Int, destino: DestinoPainel, max: Int, ler: () -> List<T>, linhaDe: (T) -> Pair<String, String?>,
     adicionar: () -> Unit, abrir: (T) -> Unit,
 ) {
-    trabalho.execute {
+    leitura.execute {
         val itens = ler()
         val linhas = itens.map(linhaDe)
         ui.post {
@@ -74,7 +74,7 @@ private fun ConfigLauncherActivity.mudarOuApagar(nome: String, mudar: () -> Unit
 
 /** Grava fora da tela, avisa e volta para a lista já atualizada. */
 private fun ConfigLauncherActivity.gravarLista(voltar: () -> Unit, gravar: () -> Unit) {
-    trabalho.execute {
+    leitura.execute {
         gravar()
         ui.post { if (!isDestroyed) { aviso(getString(R.string.tvm_salvo)); voltar() } }
     }
@@ -184,7 +184,7 @@ private fun ConfigLauncherActivity.editarLembreteDaCasa(antes: HomeCards.Lembret
             horaNaTv(antes?.minuto, diaTodo = true) { minuto ->
                 val novo = HomeCards.criarLembrete(texto, CuidarDeLonge.diasParaSegunda(dias), minuto)
                 if (novo == null) { aviso(getString(R.string.tvl_invalido)); lembretesDaCasaNaTv(); return@horaNaTv }
-                trabalho.execute {
+                leitura.execute {
                     // A lista é a mesma do Cuidar de longe (CuidarDeLonge.MAX_LEMBRETES): cheia lá, não entra aqui.
                     val cabe = antes != null || CuidarDeLongeTv.lembretes(app).size < CuidarDeLonge.MAX_LEMBRETES
                     if (cabe) HomeCardsTv.editarLembretes(app) { t ->
@@ -233,7 +233,7 @@ private fun ConfigLauncherActivity.editarServico(antes: HomeCards.Servico?) {
 /** OK marca e desmarca, até [HomeCards.MAX_COTACOES]; tirar a última volta às moedas de fábrica (HomeCards.escolhidas). */
 private fun ConfigLauncherActivity.moedasNaTv(foco: Int = 0) {
     val app = applicationContext
-    trabalho.execute {
+    leitura.execute {
         val casa = HomeCardsTv.moedaDaCasa()
         val opcoes = HomeCards.ATIVOS.filter { it != casa }
         val escolhidas = HomeCardsTv.moedas(app)
@@ -245,7 +245,7 @@ private fun ConfigLauncherActivity.moedasNaTv(foco: Int = 0) {
                 val m = opcoes[i]
                 if (m !in escolhidas && escolhidas.size >= HomeCards.MAX_COTACOES) {
                     aviso(getString(R.string.tvl_moedas_max, HomeCards.MAX_COTACOES)); moedasNaTv(i)
-                } else trabalho.execute {
+                } else leitura.execute {
                     HomeCardsTv.definirMoedas(app, (if (m in escolhidas) escolhidas - m else escolhidas + m).joinToString(","))
                     ui.post { if (!isDestroyed) moedasNaTv(i) }
                 }

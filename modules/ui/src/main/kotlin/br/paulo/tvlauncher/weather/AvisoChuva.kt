@@ -2,6 +2,7 @@ package br.paulo.tvlauncher.weather
 
 import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.ClockAge
+import br.paulo.tvlauncher.TimeText
 import br.paulo.tvlauncher.TvNotice
 import android.content.Context
 import android.os.Handler
@@ -48,8 +49,11 @@ object AvisoChuva {
     private val rede by lazy { Executors.newSingleThreadExecutor() }
     private var vigiando = false
 
-    /** O que avisar: [hora] = "15h", [chance] em %. */
-    data class Previsao(val hora: String, val chance: Int)
+    /** O que avisar: [hora] = 15 (a hora cheia, 0 a 23), [chance] em %. */
+    data class Previsao(val hora: Int, val chance: Int)
+
+    /** "70% de chance por volta das 15:00", com a hora no 12/24 h da TV, como no resto do app. */
+    private fun texto(ctx: Context, p: Previsao) = ctx.getString(R.string.ch_chance, p.chance, TimeText.hourMinute(p.hora, 0))
 
     fun ligado(ctx: Context) = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean("ligado", true)
     fun definirLigado(ctx: Context, sim: Boolean) {
@@ -95,19 +99,23 @@ object AvisoChuva {
         val previsao = try { buscar(app, agora) } catch (e: Exception) {
             Log.w(TAG, "previsão falhou: ${e.safeSummary()}"); return "previsão falhou: ${e.javaClass.simpleName}"
         } ?: return "sem chuva à vista"
-        val r = TvNotice.show(app, app.getString(R.string.ch_chuva), app.getString(R.string.ch_chance, previsao.chance, previsao.hora),
-            SEGUNDOS_NA_TELA, sound = false, keepIfScreenOff = false, icon = IconeLinha(IconeLinha.Tipo.CHUVA))
+        // A mesma chuva já entrou na central (e foi para o celular), mas a tela estava com um filme ou um jogo: falta só o cartão.
+        val repetido = ClockAge.of(p.getLong("na_central", 0)) < SILENCIO_H * 3_600_000L
+        val titulo = app.getString(R.string.ch_chuva); val texto = texto(app, previsao)
+        val r = AvisoDoTempo.mostrar(app, titulo, texto, SEGUNDOS_NA_TELA, IconeLinha.Tipo.CHUVA, repetido)
         if (r == TvNotice.Result.SHOWN) Gatilhos.disparar(app, Gatilhos.Evento.CHUVA)   // ideia 7
         if (r == TvNotice.Result.SHOWN) p.edit().putLong("ultimo_aviso", System.currentTimeMillis()).apply()
-        Avisos.enviar(app, Avisos.Tipo.CHUVA, app.getString(R.string.ch_chuva), app.getString(R.string.ch_chance, previsao.chance, previsao.hora))
-        Log.i(TAG, "chuva ${previsao.chance}% às ${previsao.hora}: ${r.word}")
-        return "avisou: ${previsao.chance}% às ${previsao.hora} (${r.word})"
+        if (!repetido) {
+            p.edit().putLong("na_central", System.currentTimeMillis()).apply()
+            Avisos.enviar(app, Avisos.Tipo.CHUVA, titulo, texto)
+        }
+        Log.i(TAG, "chuva ${previsao.chance}% às ${previsao.hora} h: ${r.word}")
+        return "avisou: ${previsao.chance}% às ${previsao.hora} h (${r.word})"
     }
 
     /** Só para teste (comando adb CHUVA --ez simular true): mostra o cartão sem consultar nada nem mexer no silêncio. */
     fun simular(ctx: Context): TvNotice.Result =
-        TvNotice.show(ctx, ctx.getString(R.string.ch_chuva) + " (test)", ctx.getString(R.string.ch_chance, 70, "15:00"),
-            SEGUNDOS_NA_TELA, sound = false, keepIfScreenOff = false, icon = IconeLinha(IconeLinha.Tipo.CHUVA))
+        AvisoDoTempo.mostrar(ctx, ctx.getString(R.string.ch_chuva) + " (test)", texto(ctx, Previsao(15, 70)), SEGUNDOS_NA_TELA, IconeLinha.Tipo.CHUVA)
 
     private fun buscar(app: Context, agora: Calendar): Previsao? {
         val ponto = Localizacao.atual(app) { Http.getText(it) } ?: throw IllegalStateException("sem localização")
@@ -149,7 +157,7 @@ object AvisoChuva {
             if (i >= horas.size || i >= chances.size) break
             if (chances[i] >= LIMIAR) {
                 val hh = horas[i].substringAfter('T').take(2).toIntOrNull() ?: return null
-                return Previsao("${hh}h", chances[i])
+                return Previsao(hh, chances[i])
             }
         }
         return null

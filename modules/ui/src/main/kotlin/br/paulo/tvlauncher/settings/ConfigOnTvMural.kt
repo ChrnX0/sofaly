@@ -14,7 +14,7 @@ import br.paulo.tvlauncher.resources.R
  */
 internal fun ConfigLauncherActivity.muralNaTv() {
     val titulo = getString(R.string.tvm_mural_titulo)
-    trabalho.execute {
+    leitura.execute {
         val m = Mural.ler(applicationContext)
         val ligado = Extras.ligado(applicationContext, Extras.Chave.MURAL)
         ui.post {
@@ -42,7 +42,7 @@ internal fun ConfigLauncherActivity.muralNaTv() {
 
 /** Itens de uma lista do mural: "Adicionar…" no topo, cada item abaixo, "Limpar a lista" no fim. */
 private fun ConfigLauncherActivity.muralLista(l: Mural.Lista) {
-    trabalho.execute {
+    leitura.execute {
         val m = Mural.ler(applicationContext)
         ui.post {
             if (isDestroyed) return@post
@@ -95,7 +95,7 @@ private fun ConfigLauncherActivity.muralRecado(recado: String, lido: Boolean) {
 
 /** Grava fora da tela (prefs + Ilha) e volta para a mesma lista já atualizada. */
 private fun ConfigLauncherActivity.muralMudar(l: Mural.Lista, mudar: (Mural.Conteudo) -> Mural.Conteudo) {
-    trabalho.execute {
+    leitura.execute {
         Mural.editar(applicationContext, mudar)
         ui.post {
             if (isDestroyed) return@post
