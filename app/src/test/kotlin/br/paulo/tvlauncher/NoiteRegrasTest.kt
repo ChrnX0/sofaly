@@ -38,6 +38,35 @@ class NoiteRegrasTest {
         assertFalse(HoraDormir.dentro(m(22), m(22), m(22)))   // início == fim = desligada
     }
 
+    @Test fun deQueDiaEAHoraDeDormir() {
+        val p = HoraDormir.Janela(m(21), m(6))
+        val segue = List<HoraDormir.Janela?>(7) { null }
+        assertNull(HoraDormir.diaDaJanela(4, m(20, 59), segue, p))
+        assertEquals(0, HoraDormir.diaDaJanela(4, m(21), segue, p))
+        assertEquals(-1, HoraDormir.diaDaJanela(5, m(0), segue, p))      // virou a meia-noite: ainda é a de ontem
+        assertEquals(-1, HoraDormir.diaDaJanela(5, m(5, 59), segue, p))
+        assertNull(HoraDormir.diaDaJanela(5, m(6), segue, p))
+        assertEquals(0, HoraDormir.diaDaJanela(5, m(14), segue, HoraDormir.Janela(m(13), m(15))))
+        // Sexta livre: a madrugada dela ainda é a de quinta, a noite não tem dona.
+        val sexta = segue.toMutableList().also { it[5] = HoraDormir.Janela(0, 0) }
+        assertEquals(-1, HoraDormir.diaDaJanela(5, m(3), sexta, p))
+        assertNull(HoraDormir.diaDaJanela(5, m(22), sexta, p))
+    }
+
+    @Test fun oTempoAMaisValeSoNaqueleDiaEAteAHora() {
+        val l = HoraDormir.Liberacao(20261224, 1_000L, 0L)
+        assertTrue(HoraDormir.liberado(l, 20261224, 999L, 50L))
+        assertFalse(HoraDormir.liberado(l, 20261224, 1_000L, 50L))
+        assertFalse(HoraDormir.liberado(l, 20261225, 999L, 50L))
+        assertFalse(HoraDormir.liberado(null, 20261224, 999L, 50L))
+        // Dado dentro do horário: o relógio atrasado não estica, o tempo ligado manda.
+        val dentro = l.copy(ateLigada = 80L)
+        assertTrue(HoraDormir.liberado(dentro, 20261224, 500L, 79L))
+        assertFalse(HoraDormir.liberado(dentro, 20261224, 500L, 80L))
+        assertEquals(dentro, HoraDormir.lerLiberacao(HoraDormir.escreverLiberacao(dentro)))
+        for (ruim in listOf(null, "", "x;1;2", "20261224", "20261224;x")) assertNull(ruim, HoraDormir.lerLiberacao(ruim))
+    }
+
     @Test fun bloqueiaSoForaDaListaENoHorario() {
         val ok = setOf("com.netflix.ninja")
         assertTrue(HoraDormir.bloqueia(true, m(22), m(21), m(6), "com.google.android.youtube.tv", ok))

@@ -13,6 +13,7 @@ class TvActionsTest {
         override fun homeReady(ctx: Context) = false
         override fun homeAction(ctx: Context, entity: String, action: String) = "ok"
         override fun pluginButton(ctx: Context, pkg: String) = false
+        override fun pauseApp(ctx: Context, pkg: String) {}
     }
 
     @Test fun semLigacaoNuncaDizFeito() {
