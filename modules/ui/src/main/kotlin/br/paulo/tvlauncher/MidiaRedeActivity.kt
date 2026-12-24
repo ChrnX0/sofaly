@@ -92,6 +92,10 @@ class MidiaRedeActivity : Activity() {
     internal val rede = Executors.newSingleThreadExecutor()
     internal val pilha = ArrayList<Nivel>()
     internal var ocupado = false
+    /** O número do último pedido (pasta, versão ou foto): a resposta de um que a pessoa largou não mexe mais na tela. */
+    internal var pedido = 0
+    /** Na frente? O vídeo cuja lista de versões ainda vem do servidor não abre por cima de outra tela. */
+    internal var visivel = false
     internal var procurando = false
     internal var dlna: List<Upnp.Servidor> = emptyList()
     internal var jellyAchados: List<Jellyfin.Achado> = emptyList()
@@ -159,7 +163,9 @@ class MidiaRedeActivity : Activity() {
     }
 
     // Saiu para a HOME (que não chega como tecla) ou outro app: o "próximo em 10 s" não pode tocar por cima deles.
-    override fun onStop() { super.onStop(); pararContagem() }
+    override fun onStart() { super.onStart(); visivel = true }
+
+    override fun onStop() { super.onStop(); visivel = false; pararContagem() }
 
     override fun onDestroy() {
         cancelarPlex?.set(true)
@@ -395,7 +401,10 @@ class MidiaRedeActivity : Activity() {
         if (keyCode == KeyEvent.KEYCODE_BACK) {
             if (camada.visibility == View.VISIBLE) { fecharPainel(); return true }
             if (foto.visibility == View.VISIBLE) { foto.visibility = View.GONE; foto.setImageDrawable(null); lista.requestFocus(); return true }
-            if (pilha.size > 1 && !ocupado) {
+            // Pasta carregando: VOLTAR larga o pedido e fica onde estava (antes fechava a tela inteira).
+            if (ocupado) { pedido++; ocupado = false; aviso.text = pilha.last().itens.size.let { resources.getQuantityString(R.plurals.rede_itens, it, it) }; return true }
+            if (pilha.size > 1) {
+                pedido++
                 pilha.removeAt(pilha.lastIndex)
                 if (pilha.size == 1) desenharRaiz() else desenhar(pilha.last().itens.size.let { resources.getQuantityString(R.plurals.rede_itens, it, it) })
                 return true
