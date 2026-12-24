@@ -32,7 +32,7 @@ object DiagnosticoInternet {
         val casa = redes.firstOrNull { (_, c) -> c.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) || c.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) }
         val vpnDePe = redes.any { (_, c) -> c.hasTransport(NetworkCapabilities.TRANSPORT_VPN) }
         @Suppress("DEPRECATION")
-        val dbm = (app.getSystemService(Context.WIFI_SERVICE) as android.net.wifi.WifiManager).connectionInfo?.rssi ?: -127
+        val dbm = (app.getSystemService(Context.WIFI_SERVICE) as? android.net.wifi.WifiManager)?.connectionInfo?.rssi ?: -127
         val dnsFixo = Dns.atual(app).let { if (it.modo == Dns.Modo.HOST) it.host?.let { h -> Dns.nomeDe(app, h) ?: h } else null }
 
         val exec = Executors.newFixedThreadPool(4)

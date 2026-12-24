@@ -74,6 +74,7 @@ internal fun MidiaRedeActivity.procurar() {
 internal fun MidiaRedeActivity.entrar(origem: Origem, id: String, nome: String) {
     if (ocupado) return
     ocupado = true
+    val meu = ++pedido
     aviso.text = getString(R.string.rede_abrindo)
     val pastas = pilha.drop(2).map { it.titulo } + nome   // lido aqui (thread da tela); o resto vai para a rede
     rede.execute {
@@ -83,8 +84,8 @@ internal fun MidiaRedeActivity.entrar(origem: Origem, id: String, nome: String) 
         val lidos = lidosEOrdem?.first ?: emptyMap()
         val ordem = lidosEOrdem?.second
         tela.post {
+            if (isDestroyed || meu != pedido) return@post
             ocupado = false
-            if (isDestroyed) return@post
             val entradas = r.getOrNull()
             if (entradas == null || ordem == null) { aviso.text = erroLegivel(r.exceptionOrNull()); return@post }
             pilha.last().foco = lista.selectedItemPosition
@@ -134,6 +135,7 @@ internal fun MidiaRedeActivity.buscar(b: Buscar) {
 internal fun MidiaRedeActivity.abrir(pos: Int) {
     val nivel = pilha.lastOrNull() ?: return
     val linha = nivel.itens.getOrNull(pos) as? Linha ?: return
+    pararContagem()   // OK no próximo que estava contando: com a pergunta da versão aberta, ele tocava sozinho por baixo
     when (val e = linha.alvo) {
         is ContaMidia -> when (e.tipo) {
             ContaMidia.JELLYFIN, ContaMidia.EMBY -> entrar(Origem.Jelly(e), "", e.nome)
@@ -200,11 +202,13 @@ internal fun MidiaRedeActivity.volumesUsb(): List<Volume> {
 }
 
 internal fun MidiaRedeActivity.mostrarFoto(origem: Origem?, e: Upnp.Entrada) {
+    if (ocupado) return
+    val meu = ++pedido
     aviso.text = getString(R.string.rede_abrindo)
     rede.execute {
         val bmp = runCatching { NetworkMediaFetch.photo(this, origem, e) { aparelho() } }.getOrNull()
         tela.post {
-            if (isDestroyed) return@post
+            if (isDestroyed || meu != pedido) return@post   // já saiu da pasta ou abriu outra coisa
             aviso.text = (pilha.lastOrNull()?.itens?.size ?: 0).let { resources.getQuantityString(R.plurals.rede_itens, it, it) }
             if (bmp == null) { aviso.text = getString(R.string.rede_erro); return@post }
             foto.setImageBitmap(bmp); foto.contentDescription = e.titulo; foto.visibility = View.VISIBLE // leitor de tela diz qual foto abriu

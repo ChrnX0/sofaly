@@ -105,7 +105,7 @@ object Dns {
             }
             .sortedBy { it.nome.lowercase() }
 
-    fun salvar(ctx: Context, servidor: Servidor) {
+    @Synchronized fun salvar(ctx: Context, servidor: Servidor) {
         // O conjunto devolvido pelo Android não pode ser alterado direto: copiamos antes.
         val novo = HashSet(prefs(ctx).getStringSet(CHAVE_SALVOS, emptySet()) ?: emptySet())
         novo.removeAll { it.endsWith("\t" + servidor.host) }   // mesmo servidor com outro nome: substitui
@@ -113,7 +113,7 @@ object Dns {
         prefs(ctx).edit().putStringSet(CHAVE_SALVOS, novo).apply()
     }
 
-    fun remover(ctx: Context, host: String) {
+    @Synchronized fun remover(ctx: Context, host: String) {
         val novo = HashSet(prefs(ctx).getStringSet(CHAVE_SALVOS, emptySet()) ?: emptySet())
         novo.removeAll { it.endsWith("\t" + host) }
         prefs(ctx).edit().putStringSet(CHAVE_SALVOS, novo).apply()

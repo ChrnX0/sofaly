@@ -21,9 +21,16 @@ object LegendaAoLado {
     /** Mais que isto numa pasta é sinal de que não são legendas deste vídeo (pasta de legendas de uma série inteira). */
     const val MAX = 6
 
-    // ISO 639-2 (3 letras) que aparecem em nomes de legenda -> 639-1, que é como o Media3 e a TV falam.
+    // ISO 639-2 (3 letras) e grafias antigas que aparecem em nomes de legenda -> 639-1, que é como o Media3 e a TV falam. Todas as línguas
+    // do app estão aqui (LegendaAoLadoTest): sem o código, "Filme.rus.srt" ficava sem idioma e não ligava sozinha.
     private val TRES = mapOf("por" to "pt", "pob" to "pt-BR", "eng" to "en", "spa" to "es", "fre" to "fr", "fra" to "fr",
-        "ger" to "de", "deu" to "de", "ita" to "it", "jpn" to "ja")
+        "ger" to "de", "deu" to "de", "ita" to "it", "jpn" to "ja", "ara" to "ar", "cze" to "cs", "ces" to "cs", "dan" to "da",
+        "gre" to "el", "ell" to "el", "fin" to "fi", "hin" to "hi", "hun" to "hu", "ind" to "id", "kor" to "ko", "nor" to "no",
+        "nob" to "no", "dut" to "nl", "nld" to "nl", "pol" to "pl", "rum" to "ro", "ron" to "ro", "rus" to "ru", "swe" to "sv",
+        "tha" to "th", "tur" to "tr", "ukr" to "uk", "vie" to "vi", "chi" to "zh", "zho" to "zh", "heb" to "he", "hrv" to "hr",
+        "srp" to "sr", "bul" to "bg",
+        // Dois códigos da mesma língua: o que vale é o de Idioma.idiomaDaTv, com quem estes são comparados.
+        "nb" to "no", "nn" to "no", "in" to "id", "iw" to "he")
 
     fun achar(video: String, naPasta: List<String>): List<Achada> {
         val base = video.substringBeforeLast('.', video)

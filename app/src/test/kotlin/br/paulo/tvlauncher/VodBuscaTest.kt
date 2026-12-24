@@ -109,4 +109,13 @@ class VodBuscaTest {
         assertEquals("filme", Vod.TYPE_MOVIE); assertEquals("episodio", Vod.TYPE_EPISODE)
         assertEquals(Vod.TYPE_MOVIE, VodActivity.TIPO_FILME); assertEquals(Vod.TYPE_EPISODE, VodActivity.TIPO_EPISODIO)
     }
+
+    @Test fun continuarPulaOFilmeVistoAteOFim() {
+        // Duna acabou agora; Duna Parte Dois ficou no meio ontem.
+        val d = dados(posicoes = mapOf(duna.chave to Posicao(8_990_000, 9_000_000, 50), duna2.chave to Posicao(1_200_000, 9_000_000, 10)))
+        val a = resolver("""{"tipo":"continuar"}""", d).acoes.single() as ComandosIa.Acao.Continuar
+        assertEquals("2", a.alvo!!.id)
+        val soFim = dados(posicoes = mapOf(duna.chave to Posicao(8_990_000, 9_000_000, 50)))
+        assertTrue(resolver("""{"tipo":"continuar"}""", soFim).recusadas.single().contains("nada começado"))
+    }
 }

@@ -82,7 +82,6 @@ object Idioma {
     /** O idioma da TV como as funções abaixo esperam: 2 letras minúsculas (códigos antigos do Java convertidos). */
     fun idiomaDaTv(lingua: String?): String = when (val l = lingua?.trim()?.lowercase().orEmpty()) {
         "" -> "pt"
-        "iw" -> "he"; "in" -> "id"; "ji" -> "yi"
         else -> normalizar(l) ?: l
     }
 
@@ -93,15 +92,28 @@ object Idioma {
         for (c in java.util.Locale.getISOLanguages()) runCatching { m[java.util.Locale.forLanguageTag(c).isO3Language] = c }
         m += mapOf("fre" to "fr", "ger" to "de", "chi" to "zh", "dut" to "nl", "cze" to "cs", "gre" to "el", "per" to "fa",
             "rum" to "ro", "slo" to "sk", "ice" to "is", "alb" to "sq", "arm" to "hy", "baq" to "eu", "bur" to "my",
-            "geo" to "ka", "mac" to "mk", "mao" to "mi", "may" to "ms", "tib" to "bo", "wel" to "cy", "pob" to "pt")
+            "geo" to "ka", "mac" to "mk", "mao" to "mi", "may" to "ms", "tib" to "bo", "wel" to "cy", "pob" to "pt",
+            "scc" to "sr", "scr" to "hr")
         m
     }
 
-    /** "pt-BR" → "pt", "eng" → "en", "pob" → "pt". Null = sem idioma ("und", vazio). */
+    /**
+     * Nomes diferentes da mesma língua viram um só (24/12/2026). Dois motivos: o Java antigo ("in", "iw", "ji") e o Media3,
+     * que troca o idioma da faixa ANTES de o app ver (Util.normalizeLanguageCode): "id" chega como "ms-ind", "nb" como
+     * "no-nob", "hr" como "hbs-hrv", "sr" como "hbs-srp", "bs" como "hbs-bos". Sem isto, numa TV em indonésio ou norueguês
+     * nenhuma faixa era "do idioma da TV". O norueguês (bokmål, nynorsk ou sem dizer qual) fica "no", o código que o
+     * OpenSubtitles e o tradutor de legendas usam.
+     */
+    private val MESMA_LINGUA = mapOf("iw" to "he", "in" to "id", "ji" to "yi", "nb" to "no", "nn" to "no",
+        "ms-ind" to "id", "hbs-hrv" to "hr", "hbs-srp" to "sr", "hbs-bos" to "bs")
+
+    /** "pt-BR" → "pt", "eng" → "en", "pob" → "pt", "ms-ind" → "id". Null = sem idioma ("und", vazio). */
     fun normalizar(l: String?): String? {
         val x = l?.trim()?.lowercase()?.takeIf { it.isNotEmpty() && it != "und" } ?: return null
-        val base = x.substringBefore('-').substringBefore('_')
-        return if (base.length == 3) tres[base] ?: base else base
+        val partes = x.split('-', '_')
+        if (partes.size > 1) MESMA_LINGUA[partes[0] + "-" + partes[1]]?.let { return it }
+        val base = if (partes[0].length == 3) tres[partes[0]] ?: partes[0] else partes[0]
+        return MESMA_LINGUA[base] ?: base
     }
 
     /**
@@ -283,18 +295,6 @@ object Idioma {
     /** O mesmo que replace(reMarcas, " "), sem rodar a expressão quando ela não tem como casar. */
     private fun tirarMarcas(s: String) = if (podeTerMarca(s)) s.replace(reMarcas, " ") else s
 
-    /** O mesmo que replace(Regex("[^a-z0-9]+"), " "): cada trecho de outros caracteres vira UM espaço. */
-    private fun soLetrasENumeros(s: String): String {
-        if (s.all { it in 'a'..'z' || it in '0'..'9' }) return s
-        val b = StringBuilder(s.length)
-        var noVao = false
-        for (c in s) {
-            if (c in 'a'..'z' || c in '0'..'9') { b.append(c); noVao = false }
-            else if (!noVao) { b.append(' '); noVao = true }
-        }
-        return b.toString()
-    }
-
     /**
      * Título curto para a linha de cima de Filmes e Séries (19/11/2026): "Lei e Ordem: Unidade de Vítimas Especiais - Law &
      * Order" ocupava a linha toda e escondia nota, ano e gênero. Corta na última palavra que cabe em [max] e põe "…";
@@ -313,8 +313,9 @@ object Idioma {
     }
 
     // A conta de sempre (marcas, ano, prefixo de país, acento, minúsculas, só letras e números), com as pré-checagens.
-    private fun calcularChave(nome: String): String =
-        soLetrasENumeros(semAcento(tirarMarcas(Vod.nomeLimpo(tirarMarcas(nome)))).lowercase()).trim()
+    // Título só em letras latinas dá a mesma chave de sempre; o de outra escrita guarda as letras dela (24/12/2026): antes
+    // "Брат 2" e "Елки 2" viravam os dois "2", e a ficha, a coleção e o par dublado x legendado misturavam os filmes.
+    private fun calcularChave(nome: String): String = NameFold.fold(tirarMarcas(Vod.nomeLimpo(tirarMarcas(nome))))
 
     /**
      * Chaves já calculadas, pelo nome (20/11/2026): o mesmo título passa pela [chaveTitulo] no índice das versões, na

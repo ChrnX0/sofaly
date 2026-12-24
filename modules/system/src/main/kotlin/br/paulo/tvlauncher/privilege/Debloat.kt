@@ -87,8 +87,10 @@ object Debloat {
         TvOwner.hide(ctx, pacote, ocultar)
         val mudou = TvOwner.isHidden(ctx, pacote) == ocultar
         if (mudou) {
-            val novo = ocultosPorAqui(ctx).toMutableSet().apply { if (ocultar) add(pacote) else remove(pacote) }
-            prefs(ctx).edit().putStringSet(CHAVE, novo).apply()
+            synchronized(this) {   // a limpeza da tela e a de depois de um OTA mexem juntas; sem isto o "desfazer" esquecia um app
+                val novo = ocultosPorAqui(ctx).toMutableSet().apply { if (ocultar) add(pacote) else remove(pacote) }
+                prefs(ctx).edit().putStringSet(CHAVE, novo).apply()
+            }
         }
         return mudou
     }

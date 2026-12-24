@@ -71,13 +71,13 @@ object AppStorage {
         // Pen drive montado e o app movido não existe: foi desinstalado, não "saiu com o pen drive". Sem isto o aviso
         // "sumiu" voltava a cada vez que o launcher reiniciava, para sempre. (TV com 2 pen drives adotados ao mesmo
         // tempo é rara: o Chromecast tem uma porta USB.)
-        if (uuid != null) runCatching {
+        if (uuid != null) runCatching { synchronized(this) {   // a mesma trava do [lembrar]
             val p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             val movidos = p.getStringSet(CHAVE_MOVIDOS, emptySet()).orEmpty()
             val sairam = movidos.filter { info(ctx, it) == null }
             if (sairam.isNotEmpty()) p.edit().putStringSet(CHAVE_MOVIDOS, movidos - sairam.toSet())
                 .apply { sairam.forEach { remove("nome:$it") } }.apply()
-        }
+        } }
         return uuid
     }
 
@@ -105,7 +105,7 @@ object AppStorage {
     private const val CHAVE_MOVIDOS = "moved_packages"
     @Volatile private var ultimaConferencia = 0L
 
-    private fun lembrar(ctx: Context, pacote: String, fora: Boolean) {
+    @Synchronized private fun lembrar(ctx: Context, pacote: String, fora: Boolean) {
         val p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val atual = p.getStringSet(CHAVE_MOVIDOS, emptySet()).orEmpty().toMutableSet()
         if (fora) atual += pacote else atual -= pacote
