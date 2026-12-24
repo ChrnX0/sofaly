@@ -274,4 +274,91 @@ class RemoteFollowsTheTvTest {
         val capa = todas(c.get().window.decorView).filterIsInstance<ImageView>().first()
         assertTrue("a capa nunca apareceu", TvFalsa.esperar(5_000) { capa.visibility == View.VISIBLE })
     }
+
+    /** A capa que não chegou (TV ocupada, sessão caída) é pedida de novo: antes só voltava quando o título mudava. */
+    @Test fun coverThatFailedIsAskedAgain() {
+        val png = java.io.ByteArrayOutputStream().also { Bitmap.createBitmap(4, 4, Bitmap.Config.ARGB_8888).compress(Bitmap.CompressFormat.PNG, 100, it) }.toByteArray()
+        f.responder("/api/extras/tocando", """{"ligado":true,"titulo":"Filme","app":"X","tocando":true,"capa":true}""")
+        f.responder("/api/extras/tocando/capa", """{"erro":"entre"}""", 401)
+        val a = abrir(sala()).get()
+        assertTrue(TvFalsa.esperar(10_000) { pedidos("/api/extras/tocando/capa").isNotEmpty() })
+        TvFalsa.esperar(500) { false }
+        f.responderBytes("/api/extras/tocando/capa", png)
+        voltas(5)
+        val capa = todas(a.window.decorView).filterIsInstance<ImageView>().first()
+        assertTrue("a capa não foi pedida de novo", TvFalsa.esperar(5_000) { capa.visibility == View.VISIBLE })
+    }
+
+    /** A TV respondeu que não há capa: não fica perguntando a cada volta. */
+    @Test fun refusedCoverIsNotAskedForever() {
+        f.responder("/api/extras/tocando", """{"ligado":true,"titulo":"Filme","app":"X","tocando":true,"capa":true}""")
+        f.responder("/api/extras/tocando/capa", """{"erro":"sem_capa"}""", 404)
+        abrir(sala())
+        assertTrue(TvFalsa.esperar(10_000) { pedidos("/api/extras/tocando/capa").isNotEmpty() })
+        voltas(5)
+        assertEquals(1, pedidos("/api/extras/tocando/capa").size)
+    }
+
+    // ------------------------------------------------------------------ fila de teclas, folhas e tela de trás
+
+    /** Segura a fila das teclas, como uma TV que não responde, até [soltar]. */
+    private fun prenderFila() = java.util.concurrent.CountDownLatch(1).also { t -> ApiTv.emOrdem { t.await(20, TimeUnit.SECONDS) } }
+
+    /** Teclas e texto presos na fila da TV antiga não caem na TV aberta depois. */
+    @Test fun keysWaitingInTheQueueStayWithTheirTv() {
+        val sala = sala(); val quarto = quarto()
+        val c = abrir(quarto)
+        val fila = prenderFila()
+        todas(c.get().window.decorView).first { it.contentDescription == s(R.string.cel_ctrl_play) }.performClick()
+        campo(c.get()).setText("senha do quarto")
+        campo(c.get()).onEditorAction(android.view.inputmethod.EditorInfo.IME_ACTION_SEND)
+        c.pause().newIntent(intentDe(sala)).resume(); ShadowLooper.idleMainLooper()
+        fila.countDown()
+        val fim = java.util.concurrent.CountDownLatch(1); ApiTv.emOrdem { fim.countDown() }
+        assertTrue(TvFalsa.esperar(20_000) { fim.count == 0L })
+        assertTrue("a tecla do Quarto foi para a Sala", pedidos("/api/tela/tecla").isEmpty())
+        assertTrue("o texto do Quarto foi para a Sala", pedidos("/api/tela/texto").isEmpty())
+    }
+
+    /** Com a folha "Mais" ou "Hoje na TV" aberta, o volume do celular continua sendo o da TV. */
+    @Test fun volumeButtonsReachTheTvWithASheetOpen() {
+        f.responder("/api/today", """{}""")
+        val a = abrir(sala()).get()
+        for ((i, folha) in listOf(R.string.cel_ctrl_mais, R.string.cel_hoje_botao).withIndex()) {
+            todas(a.window.decorView).filterIsInstance<TextView>().first { it.text.toString() == s(folha) }.performClick()
+            val d = org.robolectric.shadows.ShadowDialog.getLatestDialog()
+            assertTrue(d.isShowing)
+            d.dispatchKeyEvent(android.view.KeyEvent(android.view.KeyEvent.ACTION_DOWN, android.view.KeyEvent.KEYCODE_VOLUME_UP))
+            assertTrue("o volume não chegou à TV (folha $i)", TvFalsa.esperar { pedidos("/api/tela/tecla").size == i + 1 })
+            assertEquals("volume+", JSONObject(pedidos("/api/tela/tecla").last().corpo).getString("tecla"))
+            d.dismiss()
+        }
+    }
+
+    /** "Hoje na TV" com a sessão caída diz para entrar, não que a TV está desligada. */
+    @Test fun todaySheetSaysTheRealReason() {
+        f.responder("/api/today", """{"erro":"entre"}""", 401)
+        val a = abrir(sala()).get()
+        todas(a.window.decorView).filterIsInstance<TextView>().first { it.text.toString() == s(R.string.cel_hoje_botao) }.performClick()
+        val d = org.robolectric.shadows.ShadowDialog.getLatestDialog()
+        fun naFolha() = todas(d.window!!.decorView).filterIsInstance<TextView>().map { it.text.toString() }
+        assertTrue("motivo errado: ${naFolha()}", TvFalsa.esperar(10_000) { s(R.string.cel_ctrl_entrar) in naFolha() })
+        assertFalse(s(R.string.cel_ctrl_sem_tv) in naFolha())
+    }
+
+    /** A resposta "entre" chega depois de a pessoa sair do controle: o painel não abre por cima de outra tela. */
+    @Test fun lateSessionDropDoesNotOpenThePanelOverAnotherScreen() {
+        f.responder("/api/tela/tecla", """{"erro":"entre"}""", 401)
+        val c = abrir(sala())
+        val fila = prenderFila()
+        todas(c.get().window.decorView).first { it.contentDescription == s(R.string.cel_ctrl_play) }.performClick()
+        c.pause()
+        fila.countDown()
+        assertTrue(TvFalsa.esperar(10_000) { pedidos("/api/tela/tecla").isNotEmpty() })
+        TvFalsa.esperar(1_000) { false }
+        assertNull("o painel abriu com o controle fora da frente", shadowOf(c.get()).nextStartedActivity)
+        f.responder("/api/estado", """{"logado":false}""")
+        c.resume()
+        assertTrue("ao voltar, o painel não abriu para o PIN", TvFalsa.esperar(10_000) { shadowOf(c.get()).peekNextStartedActivity() != null })
+    }
 }
