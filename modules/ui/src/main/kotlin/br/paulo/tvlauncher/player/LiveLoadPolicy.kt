@@ -15,7 +15,7 @@ import androidx.media3.exoplayer.upstream.LoadErrorHandlingPolicy
 @OptIn(UnstableApi::class)
 class LiveLoadPolicy : DefaultLoadErrorHandlingPolicy() {
     override fun getRetryDelayMsFor(info: LoadErrorHandlingPolicy.LoadErrorInfo): Long =
-        if (LiveRecusa.recusa(VodLoadPolicy.httpStatus(info.exception))) C.TIME_UNSET else super.getRetryDelayMsFor(info)
+        if (LiveRecusa.recusaFormato(VodLoadPolicy.httpStatus(info.exception))) C.TIME_UNSET else super.getRetryDelayMsFor(info)
 }
 
 /** A regra pura da recusa no ao vivo. */
@@ -25,6 +25,9 @@ object LiveRecusa {
 
     /** 401/403/512: o provedor recusou (conta, limite de conexões, bloqueio). Pedir logo de novo só piora. */
     fun recusa(status: Int?): Boolean = status == 401 || status == 403 || status == 512
+
+    /** A recusa pode ser do formato (`.ts` ou `.m3u8`)? O painel Xtream responde 405 à extensão fora da lista da conta. */
+    fun recusaFormato(status: Int?): Boolean = recusa(status) || status == 405
 
     /** Nova tentativa? Só a 1ª recusa do canal ganha uma; a 2ª encerra com o aviso. [jaTentadas] = canais com uma já feita. */
     fun tentarDeNovo(canalId: String, jaTentadas: MutableSet<String>): Boolean = jaTentadas.add(canalId)

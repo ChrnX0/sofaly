@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.Http
+import java.io.BufferedInputStream
 import java.io.IOException
 import java.io.InputStream
 import java.net.HttpURLConnection
@@ -17,19 +19,34 @@ import javax.crypto.spec.SecretKeySpec
  *    Lista "mestra" (várias qualidades): fica com a de maior qualidade. Pedaços fMP4 (raro em IPTV) não são aceitos.
  *    Pedaços cifrados com AES-128 (EXT-X-KEY, comum em listas M3U; o player os toca) são decifrados aqui com a chave que
  *    a própria lista dá: antes iam cifrados para o arquivo, e a gravação de horas não tocava (caça 24/12/2026).
+ *  - Servidor que responde ao .m3u8 com MPEG-TS direto (o mesmo caso do FormatoAoVivo.tsDireto): é o fluxo do canal. Antes
+ *    ele era lido inteiro como se fosse a lista, sem nunca acabar, até faltar memória no :player.
  *
  * TLS: a verificação padrão do Android, nunca desligada. Puro (sem Android), com teste JVM (GravacaoTest).
  */
 object GravacaoCanal {
     private const val AGENTE = "TvLauncher-Player/1.0"   // o mesmo do player: a lista vê o mesmo "aparelho"
+    private const val MAX_LISTA = 4 * 1024 * 1024   // uma lista ao vivo tem alguns KB; acima disto não é uma lista
+    private const val CHAVE = 16                    // AES-128
+    private const val SINCRONIA_TS = 0x47           // todo pacote MPEG-TS começa com este byte ("G"); uma lista, com "#"
+
+    /** O servidor respondeu, mas não com 200. */
+    class HttpRecusado(val codigo: Int) : IOException("HTTP $codigo")
 
     fun abrir(url: String, agente: String = ""): InputStream {
         val (c, final) = conectar(url, agente, leitura = 20_000)
         val tipo = c.contentType.orEmpty().lowercase()
         if (!ehHls(final, tipo)) return c.inputStream
-        val texto = c.inputStream.use { it.readBytes().toString(Charsets.UTF_8) }
-        return Hls(final, texto, agente)
+        val e = BufferedInputStream(c.inputStream)
+        e.mark(1)
+        val primeiro = e.read()
+        e.reset()
+        if (primeiro == SINCRONIA_TS) return e
+        return Hls(final, lerTexto(e), agente)
     }
+
+    private fun lerTexto(e: InputStream): String =
+        (e.use { Http.readLimited(it, MAX_LISTA, cut = false) } ?: throw IOException("lista HLS grande demais")).toString(Charsets.UTF_8)
 
     fun ehHls(url: String, tipo: String) = url.substringBefore('?').endsWith(".m3u8", ignoreCase = true) ||
         "mpegurl" in tipo
@@ -49,7 +66,7 @@ object GravacaoCanal {
                 url = URL(URL(url), destino ?: throw IOException("redirecionamento sem destino")).toString()
                 return@repeat
             }
-            if (codigo != 200) { c.disconnect(); throw IOException("HTTP $codigo") }
+            if (codigo != 200) { c.disconnect(); throw HttpRecusado(codigo) }
             return c to url
         }
         throw IOException("redirecionamentos demais")
@@ -57,7 +74,7 @@ object GravacaoCanal {
 
     private fun texto(url: String, agente: String): Pair<String, String> {
         val (c, final) = conectar(url, agente, leitura = 15_000)
-        return c.inputStream.use { it.readBytes().toString(Charsets.UTF_8) } to final
+        return lerTexto(c.inputStream) to final
     }
 
     // ---------------------------------------------------------------- HLS (lógica pura, testada)
@@ -80,7 +97,7 @@ object GravacaoCanal {
 
     /** O pedaço [sequencia] em claro: AES-128-CBC com a chave de 16 bytes. */
     fun decifrar(entrada: InputStream, chave: ByteArray, iv: ByteArray?, sequencia: Long): InputStream {
-        if (chave.size != 16) throw IOException("chave do canal com ${chave.size} bytes")
+        if (chave.size != CHAVE) throw IOException("chave do canal com ${chave.size} bytes")
         val vetor = iv ?: java.nio.ByteBuffer.allocate(16).putLong(8, sequencia).array()
         val c = Cipher.getInstance("AES/CBC/PKCS5Padding")
         c.init(Cipher.DECRYPT_MODE, SecretKeySpec(chave, "AES"), IvParameterSpec(vetor))
@@ -159,7 +176,9 @@ object GravacaoCanal {
 
         private fun bytesDaChave(url: String): ByteArray {
             chaveLida?.let { if (it.first == url) return it.second }
-            return conectar(url, agente, 15_000).first.inputStream.use { it.readBytes() }.also { chaveLida = url to it }
+            // O endereço vem da lista: uma resposta sem fim não pode encher a memória.
+            val lida = conectar(url, agente, 15_000).first.inputStream.use { Http.readLimited(it, CHAVE, cut = false) }
+            return (lida ?: throw IOException("chave do canal com mais de $CHAVE bytes")).also { chaveLida = url to it }
         }
 
         override fun read(): Int { val b = ByteArray(1); return if (read(b, 0, 1) <= 0) -1 else b[0].toInt() and 0xff }

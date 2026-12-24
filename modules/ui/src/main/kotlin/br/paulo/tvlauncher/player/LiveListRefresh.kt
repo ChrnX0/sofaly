@@ -4,6 +4,7 @@ import android.os.SystemClock
 import androidx.media3.common.Player
 import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.PlayerActivity
+import br.paulo.tvlauncher.resources.R
 
 /**
  * A lista de canais que envelhece com a TV ao vivo aberta (rodada final, 24/12/2026).
@@ -25,7 +26,10 @@ internal fun PlayerActivity.atualizarLista(lidos: List<Canal>): List<Canal> {
     if (baixar) listaPedidaEm = agora
     val novos = PlayerCarga.canais(this, aceitarVencida = !baixar)
     marcaLista = PlayerCarga.marcaDaLista(this)
-    if (novos.isEmpty() || novos == lidos) return lidos
+    // Vazia por falha (servidor fora, contas ilegíveis agora) não troca nada. Vazia porque a pessoa apagou todas as contas
+    // com a TV ao vivo atrás, sim: os canais da conta apagada não ficam na memória nem na tela.
+    val semContas = novos.isEmpty() && PlayerArmazem.fontesParaBackup(this)?.isEmpty() == true
+    if (novos == lidos || (novos.isEmpty() && !semContas)) return lidos
     tela.post { if (!isDestroyed) trocarLista(novos) }
     return novos
 }
@@ -34,8 +38,20 @@ internal fun PlayerActivity.atualizarLista(lidos: List<Canal>): List<Canal> {
 internal fun PlayerActivity.comoNaLista(c: Canal): Canal =
     visiveis.firstOrNull { it.id == c.id } ?: canais.firstOrNull { it.id == c.id } ?: c
 
+/** Nenhuma conta mais: para o vídeo, fecha a lista e a grade e diz que não há canais. */
+private fun PlayerActivity.ficarSemCanais() {
+    canais = emptyList()
+    refiltrar()
+    grade.fechar(); lista.fechar()
+    cronCanal.cancelar()
+    player?.stop()
+    atual = null; tocando = null; anterior = null; ultimoQueToca = null
+    mostrarAviso(getString(R.string.player_sem_canais))
+}
+
 private fun PlayerActivity.trocarLista(novos: List<Canal>) {
     // Qual canal da lista está no vídeo: o próprio, ou a variante de qualidade dele.
+    if (novos.isEmpty()) { ficarSemCanais(); return }
     val a = atual
     val velho = tocando?.takeIf { it.id == a?.id }
     val idNoVideo = velho?.let { t -> familias.variantes[t.id]?.firstOrNull { it.url == t.url }?.id ?: t.id }

@@ -194,6 +194,7 @@ class PlayerActivity : Activity() {
     internal var arquivo: TvDeVolta.Programa? = null
     internal var arquivoLista: List<TvDeVolta.Programa> = emptyList()
     internal var arquivoFuso: java.util.TimeZone = java.util.TimeZone.getDefault()
+    internal var arquivoHls: Boolean? = null    // o programa do passado em .m3u8? null = ainda não escolhido neste canal
     internal var arquivoCanal: String? = null   // de qual canal é a lista acima
     internal var arquivoBaixadoEm = 0L          // quando veio a lista: depois de 10 min baixa de novo (programas novos)
     // Pausa curta no ao vivo (ideia 18): só na memória do player; trocar de canal ou sair descarta (PausaAoVivo)
@@ -481,7 +482,7 @@ class PlayerActivity : Activity() {
         if (!trocandoPorReserva) reservaTentados.clear()
         contarCanal(c)
         junto?.let { j -> j.tocandoTitulo(JuntoRegras.chave(JuntoRegras.Tipo.CANAL, null, nome = c.nome)); j.mudou(true, 0) }
-        arquivo = null; atualizarSelo()   // trocar de canal (ou voltar ao player) é sempre ao vivo
+        arquivo = null; arquivoHls = null; atualizarSelo()   // trocar de canal (ou voltar ao player) é sempre ao vivo
         tentativas = 0
         tentadas.clear(); travadas.zerar()
         recusaTentada.clear(); hlsTentado.clear(); tsTentado.clear()   // canal novo: a recusa do anterior não conta

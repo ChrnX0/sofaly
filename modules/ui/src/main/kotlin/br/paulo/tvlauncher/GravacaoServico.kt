@@ -18,12 +18,12 @@ import android.os.Looper
 import android.os.PowerManager
 import android.util.Log
 import br.paulo.tvlauncher.player.Canal
-import br.paulo.tvlauncher.player.GravacaoCanal
 import br.paulo.tvlauncher.player.GravacaoDestino
 import br.paulo.tvlauncher.player.GravacaoInicio
 import br.paulo.tvlauncher.player.GravacaoRegras
 import br.paulo.tvlauncher.player.Gravador
 import br.paulo.tvlauncher.player.RecordingCloudCopy
+import br.paulo.tvlauncher.player.RecordingFormat
 import br.paulo.tvlauncher.player.Gravacoes
 
 /** O alarme de uma gravação agendada. Roda no ":player" (manifest). */
@@ -190,7 +190,7 @@ class GravacaoServico : Service() {
             atualizarNotificacao(s)
             Log.i(TAG, "começou: ${s.canalNome} até ${TimeText.clock(fim)} em ${destino.nome}")
             val g = Gravador(
-                abrirCanal = { GravacaoCanal.abrir(c.url, c.agenteUsuario).also { s.canal = it } },
+                abrirCanal = { RecordingFormat.open(app, c).also { s.canal = it } },
                 abrirPedaco = { parte ->
                     val n = GravacaoRegras.nomeArquivo(inicio, s.canalNome, programa.ifEmpty { null }, parte)
                     nomes += n

@@ -91,10 +91,13 @@ object JuntoRegras {
         Tipo.ARQUIVO -> nome?.substringAfterLast('/')?.trim()?.takeIf { it.isNotEmpty() }?.let { "arquivo:${it.take(200)}" }
     }
 
-    /** A chave do que o player de filmes/séries toca: TMDB quando tem (episódio com temporada e número), senão o arquivo. */
-    fun chaveVod(tmdb: Int?, temporada: Int?, episodio: Int?, arquivo: String?): String? = when {
-        tmdb != null && tmdb > 0 && temporada != null && episodio != null && temporada > 0 && episodio > 0 -> chave(Tipo.SERIE, tmdb, temporada, episodio)
-        tmdb != null && tmdb > 0 -> chave(Tipo.FILME, tmdb)
+    /**
+     * A chave do que o player de filmes/séries toca: TMDB quando tem (episódio com temporada e número), senão o arquivo.
+     * A temporada 0 (Especiais) vale. [serie] = o id é da série: sem o número do episódio, não pode virar o filme de mesmo id.
+     */
+    fun chaveVod(tmdb: Int?, temporada: Int?, episodio: Int?, arquivo: String?, serie: Boolean = false): String? = when {
+        tmdb != null && tmdb > 0 && temporada != null && episodio != null && temporada >= 0 && episodio >= 0 -> chave(Tipo.SERIE, tmdb, temporada, episodio)
+        tmdb != null && tmdb > 0 && !serie -> chave(Tipo.FILME, tmdb)
         else -> chave(Tipo.ARQUIVO, null, nome = arquivo?.substringBefore('?'))
     }
 

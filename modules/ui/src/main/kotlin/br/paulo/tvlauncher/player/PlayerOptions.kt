@@ -240,7 +240,9 @@ internal fun PlayerActivity.tocarArquivo(p: TvDeVolta.Programa, posicao: Long) {
     val c = atual ?: return
     val o = TvDeVolta.origem(c.url) ?: return
     arquivo = p; atualizarSelo()
-    tocar(c, TvDeVolta.urlArquivo(o, p.inicio, p.fim, arquivoFuso))
+    // Servidor que só atende HLS no ao vivo: começa por ele também no passado. Recusado, o ouvinte pede no outro formato.
+    val hls = arquivoHls ?: FormatoAoVivo.deveUsarHls(this, c.url).also { arquivoHls = it }
+    tocar(c, TvDeVolta.urlArquivo(o, p.inicio, p.fim, arquivoFuso, hls))
     if (posicao > 0) player?.seekTo(posicao)
     mostrarInfo()
 }

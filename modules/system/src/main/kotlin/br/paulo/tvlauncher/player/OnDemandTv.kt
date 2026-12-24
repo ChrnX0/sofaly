@@ -49,10 +49,24 @@ object OnDemandTv {
     @Synchronized fun entries(ctx: Context): List<OnDemand.Entry> =
         cache ?: OnDemand.fromJson(ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("entries", null)).also { cache = it }
 
-    @Synchronized private fun save(ctx: Context, l: List<OnDemand.Entry>) {
+    /**
+     * Ler, trocar e gravar numa trava só: o menu, a tela que abre (thread da tela) e a batida que congela mexem na lista
+     * ao mesmo tempo. Separados, um apagava a troca do outro, e um app congelado podia sumir da lista (caça 24/12/2026).
+     */
+    @Synchronized private fun change(ctx: Context, f: (List<OnDemand.Entry>) -> List<OnDemand.Entry>) {
+        val antes = entries(ctx)
+        val l = f(antes)
+        if (l == antes) return
         cache = l
         ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("entries", OnDemand.toJson(l)).apply()
     }
+
+    /**
+     * Um app de cada vez: "conferir, congelar, gravar" e "descongelar, esperar, gravar" do MESMO app não se cruzam. O
+     * congelar pode levar ~20 s pelo shell; a trava é por pacote para não segurar os outros. Nunca na thread da tela.
+     */
+    private val locks = java.util.concurrent.ConcurrentHashMap<String, Any>()
+    private inline fun <T> alone(pkg: String, f: () -> T): T = synchronized(locks.getOrPut(pkg) { Any() }, f)
 
     fun marked(ctx: Context, pkg: String) = entries(ctx).any { it.pkg == pkg }
 
@@ -88,8 +102,10 @@ object OnDemandTv {
         val icone = runCatching { launch?.let { Images.systemIcon("player/OnDemandTv", pm, it) } ?: Images.systemIcon("player/OnDemandTv", pm, ai) }.getOrNull()
         if (icone != null) IconCache.save(app, ICONS, pkg, icone)
         val antes = runCatching { ObserverStore.onBeforeFreeze(app) }.logFailure("TvLauncher.SobDemanda", "baseline").getOrNull()
-        if (!TvOwner.hide(app, pkg, true) || !TvOwner.isHidden(app, pkg)) return "o Android não deixou congelar"
-        save(app, OnDemand.put(entries(app), OnDemand.Entry(pkg, nome)))
+        alone(pkg) {
+            if (!TvOwner.hide(app, pkg, true) || !TvOwner.isHidden(app, pkg)) return "o Android não deixou congelar"
+            change(app) { OnDemand.put(it, OnDemand.Entry(pkg, nome)) }
+        }
         if (antes != null) runCatching { ObserverStore.onStartTrial(app, pkg, antes) }
         Log.i(TAG, "sob demanda: $pkg")
         return null
@@ -98,15 +114,17 @@ object OnDemandTv {
     /** Descongela e deixa de ser sob demanda. BLOQUEIA como [mark]. Null = ok. */
     fun unmark(ctx: Context, pkg: String): String? {
         val app = ctx.applicationContext
-        if (TvOwner.isHidden(app, pkg) && !TvOwner.hide(app, pkg, false)) return "o Android não deixou descongelar"
-        save(app, entries(app).filter { it.pkg != pkg })
+        alone(pkg) {
+            if (TvOwner.isHidden(app, pkg) && !TvOwner.hide(app, pkg, false)) return "o Android não deixou descongelar"
+            change(app) { l -> l.filter { it.pkg != pkg } }
+        }
         runCatching { java.io.File(app.filesDir, "icon-cache/$ICONS/$pkg.png").delete() }
         return null
     }
 
     /** O Observador desfez o congelamento porque algo parou: deixa de ser sob demanda, sem mexer no estado dele. */
     fun forget(ctx: Context, pkg: String) {
-        if (marked(ctx, pkg)) save(ctx.applicationContext, entries(ctx).filter { it.pkg != pkg })
+        change(ctx.applicationContext) { l -> l.filter { it.pkg != pkg } }
     }
 
     /**
@@ -118,12 +136,15 @@ object OnDemandTv {
         Fundo.rodar("sob-demanda-abrir") {
             val pm = app.packageManager
             fun intent() = runCatching { pm.getLeanbackLaunchIntentForPackage(pkg) ?: pm.getLaunchIntentForPackage(pkg) }.getOrNull()
-            if (TvOwner.isHidden(app, pkg)) TvOwner.hide(app, pkg, false)
-            var i = intent()
-            val limite = System.currentTimeMillis() + OPEN_WAIT_MS
-            while (i == null && System.currentTimeMillis() < limite) { Thread.sleep(100); i = intent() }
+            val i = alone(pkg) {
+                if (TvOwner.isHidden(app, pkg)) TvOwner.hide(app, pkg, false)
+                var i = intent()
+                val limite = System.currentTimeMillis() + OPEN_WAIT_MS
+                while (i == null && System.currentTimeMillis() < limite) { Thread.sleep(100); i = intent() }
+                if (i != null) change(app) { l -> OnDemand.update(l, pkg) { it.copy(thawedAt = System.currentTimeMillis(), leftAt = 0L) } }
+                i
+            }
             if (i == null) { Log.w(TAG, "$pkg não abriu depois de descongelar"); main.post(falhou); return@rodar }
-            save(app, OnDemand.update(entries(app), pkg) { it.copy(thawedAt = System.currentTimeMillis(), leftAt = 0L) })
             val abrir = i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             main.post { runCatching { app.startActivity(abrir) }.onFailure { Log.w(TAG, "abrir $pkg: ${it.safeSummary()}"); falhou() } }
         }
@@ -136,7 +157,7 @@ object OnDemandTv {
         val agora = System.currentTimeMillis()
         val novo = OnDemand.onWindow(l, foreground?.toString(), agora)
         if (novo != l) {
-            save(ctx.applicationContext, novo)
+            change(ctx.applicationContext) { OnDemand.onWindow(it, foreground?.toString(), agora) }
             val app = ctx.applicationContext
             main.postDelayed({ tick(app) }, OnDemand.GRACE_MS + 5_000L)
         }
@@ -147,11 +168,13 @@ object OnDemandTv {
         val app = ctx.applicationContext
         if (entries(app).none { it.thawed }) return
         Fundo.rodar("sob-demanda-congelar") {
-            val vencidos = OnDemand.due(entries(app), JanelaNaFrente.pacote, playing(app), System.currentTimeMillis())
-            for (p in vencidos) {
+            fun vencidos() = OnDemand.due(entries(app), JanelaNaFrente.pacote, playing(app), System.currentTimeMillis())
+            for (p in vencidos()) alone(p) {
+                // Confere de novo: enquanto o anterior congelava, a pessoa pode ter aberto (ou desmarcado) este.
+                if (p !in vencidos()) return@alone
                 val ok = TvOwner.hide(app, p, true) && TvOwner.isHidden(app, p)
                 Log.i(TAG, "congelar de novo $p => $ok")
-                if (ok) save(app, OnDemand.update(entries(app), p) { it.copy(thawedAt = 0L, leftAt = 0L) })
+                if (ok) change(app) { l -> OnDemand.update(l, p) { it.copy(thawedAt = 0L, leftAt = 0L) } }
             }
         }
     }

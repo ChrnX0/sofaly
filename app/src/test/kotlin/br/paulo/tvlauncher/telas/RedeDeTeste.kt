@@ -38,6 +38,14 @@ object RedeDeTeste {
         System.getProperties()[CHAVE] = Function<String, Any?> { u -> respostas(u)?.let { java.util.AbstractMap.SimpleEntry(it.first, it.second) } }
     }
 
+    /** Para simular um servidor: (método, endereço) -> (código, corpo), perguntado quando a resposta é lida. Pode lançar IOException. */
+    fun ligarServidor(servidor: (String, String) -> Pair<Int, String>) {
+        instalar()
+        System.getProperties()[CHAVE] = Function<String, Any?> { u ->
+            Function<String, Any?> { metodo -> servidor(metodo, u).let { java.util.AbstractMap.SimpleEntry(it.first, it.second) } }
+        }
+    }
+
     fun desligar() { System.getProperties().remove(CHAVE) }
 
     private fun instalar() {
@@ -67,14 +75,21 @@ object RedeDeTeste {
             resposta(u)?.let { falsa(u, it) } ?: URL(base, u.toString()).openConnection()
         override fun openConnection(u: URL, p: Proxy): URLConnection =
             resposta(u)?.let { falsa(u, it) } ?: URL(base, u.toString()).openConnection(p)
-        private fun falsa(u: URL, r: Any) = if (r is Map.Entry<*, *>) Falsa(u, r.value.toString(), r.key as Int) else Falsa(u, r.toString())
+        @Suppress("UNCHECKED_CAST")
+        private fun falsa(u: URL, r: Any) = Falsa(u) { metodo ->
+            val lida = if (r is Function<*, *>) (r as Function<String, Any?>).apply(metodo) else r
+            if (lida is Map.Entry<*, *>) lida.key as Int to lida.value.toString() else 200 to lida.toString()
+        }
     }
 
-    /** Conexão que responde [codigo] com [corpo] (serve como http e https). */
-    private class Falsa(u: URL, corpo: String, private val codigo: Int = 200) : HttpsURLConnection(u) {
-        private val bytes = corpo.toByteArray(Charsets.UTF_8)
+    /** Conexão que responde o (código, corpo) de [resposta] para o método do pedido (serve como http e https). */
+    private class Falsa(u: URL, resposta: (String) -> Pair<Int, String>) : HttpsURLConnection(u) {
+        private val lida by lazy { resposta(requestMethod) }
+        private val codigo get() = lida.first
+        private val corpo get() = lida.second
+        private val bytes by lazy { corpo.toByteArray(Charsets.UTF_8) }
         private val saida = ByteArrayOutputStream()
-        private val tipo = when {
+        private val tipo get() = when {
             corpo.trimStart().startsWith("{") || corpo.trimStart().startsWith("[") -> "application/json"
             corpo.trimStart().startsWith("<") -> "application/xml"
             else -> "text/plain"

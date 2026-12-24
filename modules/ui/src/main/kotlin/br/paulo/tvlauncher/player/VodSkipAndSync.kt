@@ -122,9 +122,10 @@ internal fun VodActivity.buscaLegenda(): LegendaExterna.Busca {
     val nome = intent.getStringExtra(EXTRA_LEG_NOME)?.takeIf { it.isNotBlank() }
         ?: LegendaExterna.nomeDeBusca(intent.getStringExtra(EXTRA_TITULO).orEmpty().substringBefore(" · "))
     fun n(k: String) = intent.getIntExtra(k, 0).takeIf { it > 0 }
+    fun numero(k: String) = intent.getIntExtra(k, -1).takeIf { it >= 0 }   // a temporada 0 (Especiais) existe
     val versao = intent.getStringExtra(EXTRA_LEG_VERSAO)?.let { v -> Idioma.Versao.entries.firstOrNull { it.name == v } }
         ?: Idioma.Versao.DESCONHECIDA
-    return LegendaExterna.Busca(nome, n(EXTRA_LEG_ANO), n(EXTRA_LEG_TEMP), n(EXTRA_LEG_EP), n(EXTRA_TMDB), versao = versao)
+    return LegendaExterna.Busca(nome, n(EXTRA_LEG_ANO), numero(EXTRA_LEG_TEMP), numero(EXTRA_LEG_EP), n(EXTRA_TMDB), versao = versao)
 }
 
 internal fun VodActivity.contarFora(m: ServicosSync.Momento, ms: Long) {

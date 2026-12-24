@@ -60,6 +60,16 @@ class AddonsProtocoloTest {
         assertEquals("https://a.b/stream/series/tt1%3A1%3A2.json", AddonsProtocolo.url("https://a.b", "stream", "series", "tt1:1:2"))
     }
 
+    /** A chave ou a configuração depois do "?" vai em todos os pedidos, no fim (24/12/2026: a base saía "…/manifest.json?k=v"). */
+    @Test fun enderecoComConsulta() {
+        val b = AddonsProtocolo.base("stremio://a.b/c/manifest.json?token=x1")!!
+        assertEquals("https://a.b/c/manifest.json?token=x1", AddonsProtocolo.urlManifesto(b))
+        assertEquals("https://a.b/c/stream/movie/tt1.json?token=x1", AddonsProtocolo.url(b, "stream", "movie", "tt1"))
+        assertEquals("a base guardada relê igual", b, AddonsProtocolo.base(b))
+        assertEquals("https://a.b/manifest.json?t=1", AddonsProtocolo.urlManifesto(AddonsProtocolo.base("https://a.b/?t=1")!!))
+        assertNull(AddonsProtocolo.base("https:///manifest.json?t=1"))
+    }
+
     @Test fun manifestoLido() {
         val m = ok(manifesto)
         assertEquals(2, m.catalogos.size)

@@ -55,6 +55,8 @@ class JuntoRegrasTest {
     @Test fun chavesCasamOMesmoTituloNasDuasCasas() {
         assertEquals("tmdb:filme:603", JuntoRegras.chaveVod(603, null, null, "x.mkv"))
         assertEquals("tmdb:serie:1399:s1e2", JuntoRegras.chaveVod(1399, 1, 2, null))
+        assertEquals("Especiais", "tmdb:serie:1399:s0e3", JuntoRegras.chaveVod(1399, 0, 3, null, serie = true))
+        assertEquals("episódio sem número não é o filme 1399", "arquivo:x.mkv", JuntoRegras.chaveVod(1399, null, null, "x.mkv", serie = true))
         assertEquals("arquivo:Filme.mkv", JuntoRegras.chaveVod(null, null, null, "smb://nas/filmes/Filme.mkv?x=1"))
         assertNull(JuntoRegras.chaveVod(null, null, null, null))
         // O mesmo canal com nomes diferentes nas listas das duas casas.

@@ -28,7 +28,7 @@ object VodLaunch {
     /** Põe no Intent o que a busca de legenda precisa (sem nada, a busca usa o título da tela). */
     fun comBusca(i: Intent, b: LegendaExterna.Busca?): Intent = with(VodActivity) {
         if (b == null) i else i.putExtra(EXTRA_LEG_NOME, b.nome)
-            .putExtra(EXTRA_LEG_ANO, b.ano ?: 0).putExtra(EXTRA_LEG_TEMP, b.temporada ?: 0).putExtra(EXTRA_LEG_EP, b.episodio ?: 0).putExtra(EXTRA_TMDB, b.tmdb ?: 0)
+            .putExtra(EXTRA_LEG_ANO, b.ano ?: 0).putExtra(EXTRA_LEG_TEMP, b.temporada ?: -1).putExtra(EXTRA_LEG_EP, b.episodio ?: -1).putExtra(EXTRA_TMDB, b.tmdb ?: 0)
             .putExtra(EXTRA_LEG_VERSAO, b.versao.name)
     }
 
