@@ -3,7 +3,7 @@ package br.paulo.onetv.celular
 import android.app.Activity
 import android.content.Intent
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
+import android.graphics.ImageDecoder
 import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
@@ -102,10 +102,18 @@ class EnviarActivity : Activity() {
         }
         val mime = contentResolver.getType(uri)
         if (tamanho < 0) tamanho = contentResolver.openAssetFileDescriptor(uri, "r")?.use { it.length } ?: -1L
-        if (tamanho < 0) return@runCatching null   // a TV precisa do tamanho exato antes de receber
+        // A TV precisa do tamanho exato antes de receber. App de nuvem entrega só um fluxo, sem tamanho: conta lendo uma vez
+        // (antes o arquivo sumia da lista calado; 24/12/2026).
+        if (tamanho < 0) tamanho = contentResolver.openInputStream(uri)?.use { contar(it) } ?: return@runCatching null
         val n = Compartilhar.nomeSeguro(nome ?: uri.lastPathSegment, mime)
         Item(uri, n, mime, tamanho, Compartilhar.tipo(mime, n))
     }.getOrNull()
+
+    private fun contar(entrada: java.io.InputStream): Long {
+        val buf = ByteArray(64 * 1024)
+        var total = 0L
+        while (true) { val n = entrada.read(buf); if (n < 0) return total; total += n }
+    }
 
     private fun oferecer() {
         botoes.removeAllViews()
@@ -164,8 +172,9 @@ class EnviarActivity : Activity() {
         val existentes = conteudo(pasta) ?: return ultimoCodigo
         // Mesmo nome E mesmo tamanho já na TV = o mesmo vídeo mandado de novo: toca o que já está lá (igual ao painel).
         // Mesmo nome com outro tamanho é outro vídeo (revisor 26/11): vai com um nome livre, sem tocar o errado.
-        val mesmo = item.nome in existentes && tamanhos[item.nome] == item.tamanho
-        val nome = if (mesmo || item.nome !in existentes) item.nome else Compartilhar.nomeLivre(item.nome, existentes)
+        val jaLa = listOfNotNull(item.nome, tentados[item]).firstOrNull { it in existentes && tamanhos[it] == item.tamanho }
+        val mesmo = jaLa != null
+        val nome = jaLa ?: Compartilhar.nomeLivre(item.nome, existentes)
         if (!mesmo) {
             val r = mandar(item, pasta, nome, 0, 1)
             if (r !in 200..299) return r
@@ -173,14 +182,29 @@ class EnviarActivity : Activity() {
         return ApiTv.chamar(tv, "POST", "/api/arquivos/tocar", JSONObject().put("caminho", "$pasta/$nome")).codigo
     }
 
+    /**
+     * "Tentar de novo" continua de onde parou (24/12/2026: mandava todos outra vez e a TV ficava com "foto (2).jpg").
+     * [guardados]: a TV confirmou. [tentados]: o nome com que foi, para reconhecer na pasta o que a TV guardou sem a
+     * confirmação ter chegado (ela só dá o nome final com todos os bytes recebidos).
+     */
+    private val guardados = HashSet<Item>()
+    private val tentados = HashMap<Item, String>()
+
     private fun guardar(): Int {
         val existentes = HashMap<String, MutableSet<String>>()
         itens.forEachIndexed { i, item ->
+            if (item in guardados) return@forEachIndexed
             val pasta = Compartilhar.pasta(item.tipo)
-            val ja = existentes.getOrPut(pasta) { conteudo(pasta)?.toMutableSet() ?: return ultimoCodigo }
+            val ja = existentes.getOrPut(pasta) {
+                val nomes = conteudo(pasta) ?: return ultimoCodigo
+                itens.filterTo(guardados) { Compartilhar.pasta(it.tipo) == pasta && tentados[it].let { n -> n in nomes && tamanhos[n] == it.tamanho } }
+                nomes.toMutableSet()
+            }
+            if (item in guardados) return@forEachIndexed
             val nome = Compartilhar.nomeLivre(item.nome, ja)
             val r = mandar(item, pasta, nome, i, itens.size)
             if (r !in 200..299) return r
+            guardados += item
             ja.add(nome)
         }
         return 200
@@ -208,6 +232,7 @@ class EnviarActivity : Activity() {
     private fun mandar(item: Item, pasta: String, nome: String, indice: Int, total: Int): Int {
         if (item.tamanho > livre) return 507
         val entrada = contentResolver.openInputStream(item.uri) ?: return 415
+        tentados[item] = nome
         var ultimo = 0L
         return entrada.use {
             ApiTv.enviar(tv, pasta, nome, item.tamanho, it) { feito ->
@@ -221,13 +246,17 @@ class EnviarActivity : Activity() {
         }
     }
 
-    /** Foto em JPEG de até 960 px no lado maior, em base64: o que a rota do recado aceita (até 4 MB). */
+    /**
+     * Foto em JPEG de até 960 px no lado maior, em base64: o que a rota do recado aceita (até 4 MB). Pelo ImageDecoder,
+     * que já entrega a foto em pé: o BitmapFactory ignora o "gire 90 graus" do EXIF, e a foto tirada em pé aparecia
+     * deitada na TV (24/12/2026).
+     */
     private fun fotoReduzida(uri: Uri): String? = runCatching {
-        val limites = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-        contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, limites) }
-        if (limites.outWidth <= 0) return@runCatching null
-        val op = BitmapFactory.Options().apply { inSampleSize = Compartilhar.amostra(limites.outWidth, limites.outHeight) }
-        val lida = contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, op) } ?: return@runCatching null
+        val lida = ImageDecoder.decodeBitmap(ImageDecoder.createSource(contentResolver, uri)) { d, info, _ ->
+            d.setTargetSampleSize(Compartilhar.amostra(info.size.width, info.size.height))
+            d.allocator = ImageDecoder.ALLOCATOR_SOFTWARE   // o createScaledBitmap e o compress leem os pontos
+            d.setOnPartialImageListener { true }             // foto cortada no fim: mostra o que deu, como antes
+        }
         val (l, a) = Compartilhar.reduzido(lida.width, lida.height)
         val foto = if (l == lida.width && a == lida.height) lida else Bitmap.createScaledBitmap(lida, l, a, true)
         val saida = ByteArrayOutputStream()

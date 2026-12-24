@@ -59,6 +59,12 @@ class PainelActivity : Activity() {
     private var ponte: Baixar.Ponte? = null
     private lateinit var tv: Pareamento.Tv
     private var tentouFora = false
+    /** A página aberta agora falhou? (o WebView chama onPageFinished também para a que falhou) */
+    private var paginaFalhou = false
+    /** Alguma página já abriu: ela recebeu o "Compartilhar" e o código do QR, que não vão de novo ([resto]). */
+    private var entregue = false
+    /** Houve falha desde a última página que abriu: o histórico guarda o endereço que não respondeu. */
+    private var historicoComFalha = false
     private var certRecusado = false   // o https da TV foi recusado por causa da chave: o aviso diz isso, não "sem TV"
     private lateinit var semTvTexto: TextView
     // A página aberta agora é o https da TV (certificado fixado)? Só então a ponte de downloads grava. Lida pela ponte,
@@ -136,16 +142,25 @@ class PainelActivity : Activity() {
 
     /** Casa + o código do QR (entrar sem PIN) e, se veio de "Compartilhar", o que mandar (o painel pergunta antes). */
     private fun primeiroEndereco(): String {
-        val fragmento = intent.getStringExtra(EXTRA_FRAGMENTO).orEmpty()
         // Primeira configuração: a TV ainda não tem https pronto para o assistente; o QR é http e vale assim.
-        val base = if (fragmento.startsWith("#primeira=")) "http://${tv.ip}:${Pareamento.PORTA_HTTP}/" else Pareamento.enderecoCasa(tv)
+        val primeira = intent.getStringExtra(EXTRA_FRAGMENTO).orEmpty().startsWith("#primeira=")
+        return (if (primeira) "http://${tv.ip}:${Pareamento.PORTA_HTTP}/" else Pareamento.enderecoCasa(tv)) + resto()
+    }
+
+    /**
+     * O que vai depois do endereço: a consulta do "Compartilhar" e o código do QR. Vale igual para o endereço de casa e o
+     * de fora (24/12/2026: fora de casa o painel abria sem o link compartilhado). Vazio depois que uma página já abriu.
+     */
+    private fun resto(): String {
+        if (entregue) return ""
+        val fragmento = intent.getStringExtra(EXTRA_FRAGMENTO).orEmpty()
         val titulo = intent.getStringExtra(EXTRA_TITULO).orEmpty()
         val texto = intent.getStringExtra(EXTRA_TEXTO).orEmpty()
         val consulta = if (titulo.isEmpty() && texto.isEmpty()) "" else {
             val url = Regex("https?://\\S+").find(texto)?.value.orEmpty()
             "?titulo=" + Uri.encode(titulo) + "&texto=" + Uri.encode(if (url.isNotEmpty()) "" else texto) + "&url=" + Uri.encode(url)
         }
-        return base + consulta + fragmento
+        return consulta + fragmento
     }
 
     /** "Tentar de novo" do aviso: casa primeiro, de novo, e o Tailscale depois. */
@@ -277,12 +292,21 @@ class PainelActivity : Activity() {
 
         override fun onPageStarted(view: WebView, url: String?, favicon: android.graphics.Bitmap?) {
             paginaSegura = url != null && url.startsWith("https://") && daTv(Uri.parse(url))
+            paginaFalhou = false
         }
 
-        override fun onPageFinished(view: WebView, url: String?) { view.evaluateJavascript(Baixar.JS_NOME, null) }
+        override fun onPageFinished(view: WebView, url: String?) {
+            view.evaluateJavascript(Baixar.JS_NOME, null)
+            if (paginaFalhou) return
+            entregue = true
+            // Sem isto o Voltar ia para o endereço que não respondeu, e não para fora do painel.
+            if (historicoComFalha) { historicoComFalha = false; view.clearHistory() }
+        }
 
         override fun onReceivedError(view: WebView, req: WebResourceRequest, erro: WebResourceError) {
             if (!req.isForMainFrame) return
+            paginaFalhou = true
+            historicoComFalha = true
             if (certRecusado) {   // chave da TV mudou: tentar o Tailscale não adianta e "sem TV" seria a causa errada
                 view.stopLoading()
                 semTvTexto.text = getString(R.string.cel_cert_outro)
@@ -293,7 +317,7 @@ class PainelActivity : Activity() {
             val fora = Pareamento.enderecoFora(tv)
             if (!tentouFora && fora != null) {
                 tentouFora = true
-                view.loadUrl(fora)   // fora de casa: o https do Tailscale (o celular precisa estar na conta Tailscale)
+                view.loadUrl(fora + resto())   // fora de casa: o https do Tailscale (o celular precisa estar na conta Tailscale)
                 return
             }
             view.stopLoading()
