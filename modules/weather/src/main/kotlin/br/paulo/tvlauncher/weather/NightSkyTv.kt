@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.weather
 
+import br.paulo.tvlauncher.TimeText
 import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.ClockAge
 import android.content.Context
@@ -8,7 +9,6 @@ import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.Prefs
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.screensaver.WidgetsTempo
-import java.util.Date
 
 /**
  * O lado Android do [NightSky]: lê o lugar e a previsão hora a hora que a HOME guardou (prefs "clima"), a órbita da
@@ -48,12 +48,12 @@ object NightSkyTv {
         return g?.second?.takeIf { it.end > agora }
     }
 
-    private fun hm(ctx: Context, ms: Long) = android.text.format.DateFormat.getTimeFormat(ctx).format(Date(ms))
+    private fun hm(ms: Long) = TimeText.clock(ms)
 
     /** Curto, para a pílula da Ilha: "Estação Espacial às 19:42", "Chuva de meteoros hoje". */
     fun textoIlha(ctx: Context, e: NightSky.Event): String = when (e.kind) {
-        NightSky.Kind.ECLIPSE_SUN -> ctx.getString(R.string.cu_eclipse, hm(ctx, e.start))
-        NightSky.Kind.ISS -> ctx.getString(R.string.cu_estacao, hm(ctx, e.start))
+        NightSky.Kind.ECLIPSE_SUN -> ctx.getString(R.string.cu_eclipse, hm(e.start))
+        NightSky.Kind.ISS -> ctx.getString(R.string.cu_estacao, hm(e.start))
         NightSky.Kind.METEORS -> ctx.getString(R.string.cu_meteoros)
         NightSky.Kind.SUPERMOON -> ctx.getString(R.string.cu_superlua)
     }

@@ -15,6 +15,7 @@ import br.paulo.tvlauncher.resources.R
 // Os campos (rolagem, tarefas, card em foco) ficam na StripLayer: extensão não guarda estado.
 
 internal fun StripLayer.escreverDesc(c: HomeCruz.Categoria) {
+    catDesc = c
     if (System.currentTimeMillis() < avisoAte) return
     val fixa = fixa(c.cat)
     val itens = c.itens.map { StripHome.Itens(it.id, it.nome, it.sub, it.situacao) }

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.screensaver
 
+import br.paulo.tvlauncher.TimeText
 import android.text.TextUtils
 import android.view.Gravity
 import android.view.View
@@ -151,17 +152,16 @@ internal fun SleepingHome.linhaAr(f: ForecastData): View = linhaBase().apply {
 
 internal fun SleepingHome.linhaSol(agoraMs: Long, lat: Double, lon: Double): View? {
     val (nasce, poe) = Astronomia.nascerEPor(agoraMs, lat, lon) ?: return null
-    val hf = android.text.format.DateFormat.getTimeFormat(ctx)
     val durMin = ((poe - nasce) / 60_000L).toInt()
     val fracao = ((agoraMs - nasce).toFloat() / (poe - nasce)).coerceIn(-0.05f, 1.05f)
     return linhaBase().apply {
-        addView(celula(ctx.getString(R.string.sh_nascer), hf.format(Date(nasce)), null), LinearLayout.LayoutParams(0, -2, 1f))
+        addView(celula(ctx.getString(R.string.sh_nascer), TimeText.clock(nasce), null), LinearLayout.LayoutParams(0, -2, 1f))
         addView(ArcoSol(ctx, fracao), LinearLayout.LayoutParams(dp(150), dp(56)).apply { marginEnd = dp(24) })
-        addView(celula(ctx.getString(R.string.sh_por), hf.format(Date(poe)), null), LinearLayout.LayoutParams(0, -2, 1f))
+        addView(celula(ctx.getString(R.string.sh_por), TimeText.clock(poe), null), LinearLayout.LayoutParams(0, -2, 1f))
         if (compacto()) return@apply   // nascer, arco e pôr; duração e hora dourada só na faixa inteira
         addView(celula(ctx.getString(R.string.sh_duracao), ctx.getString(R.string.sh_horas_min, durMin / 60, durMin % 60), null), LinearLayout.LayoutParams(0, -2, 1f))
         // Hora dourada: a última hora antes do pôr do sol (luz baixa e quente; regra usual de fotografia).
-        addView(celula(ctx.getString(R.string.sh_dourada), hf.format(Date(poe - 60 * 60_000L)), null), LinearLayout.LayoutParams(0, -2, 1f))
+        addView(celula(ctx.getString(R.string.sh_dourada), TimeText.clock(poe - 60 * 60_000L), null), LinearLayout.LayoutParams(0, -2, 1f))
     }
 }
 

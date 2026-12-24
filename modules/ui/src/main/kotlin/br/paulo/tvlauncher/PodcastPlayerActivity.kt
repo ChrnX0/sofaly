@@ -8,7 +8,6 @@ import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.os.SystemClock
-import android.text.format.DateFormat
 import android.util.TypedValue
 import android.view.KeyEvent
 import android.view.View
@@ -265,7 +264,7 @@ class PodcastPlayerActivity : Activity() {
         falta.setTextIfChanged(PodcastPlayerLogic.falta(pos, dur, v))
         val fim = PodcastPlayerLogic.terminaEm(System.currentTimeMillis(), pos, dur, v)
         val dormir = PodcastPlayerLogic.minutosParaDormir(s?.dormirAte ?: 0L, SystemClock.elapsedRealtime())
-        termina.setTextIfChanged(fim?.let { getString(R.string.pl_termina, DateFormat.getTimeFormat(this).format(Date(it))) }.orEmpty())
+        termina.setTextIfChanged(fim?.let { getString(R.string.pl_termina, TimeText.clock(it)) }.orEmpty())
         // O timer vai no rótulo de cima (largo): no meio da linha dos tempos "dorme em 15 min" era cortado (Sala, v463223).
         val pausado = jaTocou && s?.episodio != null && s.pausado
         rotulo.setTextIfChanged(listOfNotNull(

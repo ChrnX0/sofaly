@@ -139,10 +139,6 @@ internal fun StripLayer.refazerCards(c: HomeCruz.Categoria, o: StripHome.Options
         // Sala v480801: colada no pé, no card em foco ela se fundia com a borda creme e o trilho sumia. Agora é uma pílula
         // recuada dentro do card (como a do Google TV e da Netflix), igual com e sem foco.
         if (item.progresso != null) porBarra(raiz, item, o)
-        // Novidade agora: etiqueta de vidro no canto com a palavra (AO VIVO, GRAVANDO, TOCANDO...), ponto da marca antes
-        // (Paulo, 28/11/2026: "pontinho não é intuitivo", escolheu a etiqueta; refs. Tubi "New Episode", Insight Timer "LIVE").
-        seloDe(item.situacao)?.let { palavra -> raiz.addView(etiqueta(palavra),
-            LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, Gravity.TOP or Gravity.END).apply { topMargin = dpi(5f); marginEnd = dpi(5f) }) }
         addView(raiz, indexOfChild(anel), LayoutParams(dpi(o.cardW), dpi(o.cardH)))
         // Redondo: o nome fica embaixo do círculo, sempre à vista (como os apps de um celular).
         val fora = if (!fmt.nomeEmbaixo || o.hideLabels) null else texto(12f, media, desc2).apply {
@@ -150,9 +146,48 @@ internal fun StripLayer.refazerCards(c: HomeCruz.Categoria, o: StripHome.Options
             alpha = 0f
         }
         fora?.let { fadeLeve(it); addView(it, indexOfChild(anel), LayoutParams(dpi(o.cardW + NOME_FORA_SOBRA), LayoutParams.WRAP_CONTENT)) }
-        cards += StripLayer.Card(item, raiz, banner, proprio, ic, nomeFoco, rotulo, fora, fundo, conteudo, own, tema)
+        cards += StripLayer.Card(item, raiz, banner, proprio, ic, nomeFoco, rotulo, fora, fundo, conteudo, own, tema).also { porSelo(it, item) }
         tingir(cards.last(), escolhido = false, focada = false)
     }
+}
+
+/**
+ * Novidade agora em [item]: etiqueta de vidro no canto com a palavra (AO VIVO, GRAVANDO, TOCANDO...), ponto da marca antes
+ * (Paulo, 28/11/2026: "pontinho não é intuitivo", escolheu a etiqueta; refs. Tubi "New Episode", Insight Timer "LIVE").
+ * Tira a que estava.
+ */
+private fun StripLayer.porSelo(k: StripLayer.Card, item: HomeCruz.Item) {
+    k.selo?.let { k.raiz.removeView(it) }
+    k.selo = seloDe(item.situacao)?.let { palavra -> etiqueta(palavra).also {
+        k.raiz.addView(it, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, Gravity.TOP or Gravity.END).apply { topMargin = dpi(5f); marginEnd = dpi(5f) })
+    } }
+}
+
+/**
+ * Os itens do mundo na tela chegaram de novo com os mesmos ids (HomeCruz.definir): os cards acompanham o que eles mostram.
+ * Sem isto a etiqueta (AO VIVO, TOCANDO, CONECTADO) e o nome só mudavam depois de sair do mundo e voltar (24/12/2026).
+ * A etiqueta troca no lugar; nome ou ícone novos refazem os cards. Devolve true quando refez (quem chama posiciona).
+ */
+internal fun StripLayer.acompanhar(c: HomeCruz.Categoria, o: StripHome.Options): Boolean {
+    if (cards.size != c.itens.size || cards.indices.any { cards[it].item.id != c.itens[it].id }) return false   // outra lista: mostrar refaz
+    if (cards.indices.any { val a = cards[it].item; val b = c.itens[it]; a.nome != b.nome || a.icone !== b.icone }) {
+        refazerCards(c, o, lookDesenhado)
+        return true
+    }
+    for ((i, k) in cards.withIndex()) {
+        val novo = c.itens[i]
+        if (seloDe(k.item.situacao) != seloDe(novo.situacao)) porSelo(k, novo)
+        // A barra anda no lugar, sem refazer o card (a TV ao vivo vai enchendo a cada minuto; Paulo, 30/11/2026). Progresso
+        // que chegou depois do card (guia carregou, internet voltou, app passou a dizer a posição): a barra nasce aqui.
+        val p = fracaoDaBarra(novo.progresso)
+        if (novo.id !in barras && p != null) porBarra(k.raiz, novo, o)
+        barras[novo.id]?.let { b ->
+            (b.parent as? View)?.visibility = if (p == null) View.GONE else View.VISIBLE
+            if (p != null && b.scaleX != p) b.scaleX = p
+        }
+        k.item = novo
+    }
+    return false
 }
 
 /**

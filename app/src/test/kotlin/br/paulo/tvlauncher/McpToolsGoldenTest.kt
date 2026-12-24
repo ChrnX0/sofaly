@@ -67,6 +67,12 @@ class McpToolsGoldenTest {
             ouro, agora)
     }
 
+    /** O aviso do shell fala do pacote instalado de verdade; com o nome antigo a IA achava que podia limpar o atual (24/12/2026). */
+    @Test fun shellWarningNamesTheInstalledPackage() {
+        val d = McpFerramentas.allTools().first { it.getString("name") == "executar_shell" }.getString("description")
+        org.junit.Assert.assertTrue(d, "desinstalar ou limpar" in d && AppIdentity.NEW_PACKAGE in d)
+    }
+
     @Test fun toolNamesAreUnique() {
         val nomes = McpFerramentas.allTools().map { it.getString("name") }
         assertEquals("nomes repetidos: ${nomes.groupBy { it }.filter { it.value.size > 1 }.keys}", nomes.size, nomes.toSet().size)
