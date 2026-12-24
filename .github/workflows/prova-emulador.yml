@@ -26,7 +26,7 @@ jobs:
             set -- $par; mkdir -p /tmp/$1 && cd /tmp/$1
             curl -sSfLO https://github.com/ChrnX0/sofaly/releases/download/$2/sofaly-phone.apk
             curl -sSfLO https://github.com/ChrnX0/sofaly/releases/download/$2/sofaly-phone.apk.sha256
-            sha256sum -c sofaly-phone.apk.sha256
+            echo "$(grep -oiE "[0-9a-f]{64}" sofaly-phone.apk.sha256 | head -1)  sofaly-phone.apk" | sha256sum -c -
             cp sofaly-phone.apk $GITHUB_WORKSPACE/prova/$1.apk; echo "$2 $1"; cat sofaly-phone.apk.sha256
             $(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)/apksigner verify --print-certs sofaly-phone.apk | grep -i 'SHA-256'
             $(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)/aapt2 dump badging sofaly-phone.apk | grep -E '^package|sdkVersion|targetSdk|uses-permission'
