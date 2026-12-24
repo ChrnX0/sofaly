@@ -81,7 +81,10 @@ class SleepNoisePlayer(val cor: SleepNoise.Cor, fimEm: Long, private val aoAcaba
                 val passo = (ganho - ganhoAntes) / buf.size
                 for (i in buf.indices) buf[i] *= ganhoAntes + passo * i
                 ganhoAntes = ganho
-                f.write(buf, 0, buf.size, AudioTrack.WRITE_BLOCKING)
+                // Negativo = o som do Android caiu (ERROR_DEAD_OBJECT) e o write volta na hora: ignorado, o laço girava mudo sem
+                // parar até o timer (24/12/2026). Vira o mesmo fim dos outros erros: a tela deixa de dizer que está tocando.
+                val escrito = f.write(buf, 0, buf.size, AudioTrack.WRITE_BLOCKING)
+                if (escrito < 0) throw java.io.IOException("AudioTrack parou ($escrito)")
             }
         } catch (e: InterruptedException) {
             // soltar() durante a pausa: só sai.

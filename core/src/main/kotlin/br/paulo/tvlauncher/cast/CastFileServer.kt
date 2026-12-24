@@ -88,10 +88,12 @@ class CastFileServer(
                 open(r.start).use { inp ->
                     var left = r.length
                     val buf = ByteArray(64 * 1024)
+                    val alive = Every(share.renewEveryMs) { share.renew(e) }
                     while (left > 0) {
                         val n = inp.read(buf, 0, minOf(buf.size.toLong(), left).toInt())
                         if (n < 0) break
                         out.write(buf, 0, n); left -= n
+                        alive.tick()
                     }
                 }
                 out.flush()
@@ -131,6 +133,7 @@ class CastFileServer(
                     val text = up.stream()?.use { CastRelay.readPlaylist(it) }
                     if (text == null) { plain(502); answered = true; return@f }
                     val me = "http://" + (hostFor() ?: "0.0.0.0") + ":" + (server?.localPort ?: 0)
+                    relay.listSeen(up.url, CastRelay.refsIn(text))
                     val body = CastRelay.rewritePlaylist(text, up.url) { u -> me + relay.add(u, target.userAgent, up.url) }
                         .toByteArray(Charsets.UTF_8)
                     val sb = StringBuilder("HTTP/1.1 200 OK\r\nContent-Type: application/vnd.apple.mpegurl\r\nContent-Length: ${body.size}\r\nCache-Control: no-store\r\n${CORS}Connection: close\r\n\r\n")
@@ -147,13 +150,21 @@ class CastFileServer(
                 out.write(sb.toString().toByteArray(Charsets.ISO_8859_1)); answered = true
                 if (get) up.stream()?.use { inp ->
                     val buf = ByteArray(32 * 1024)
-                    while (true) { val n = inp.read(buf); if (n < 0) break; out.write(buf, 0, n) }
+                    val alive = Every(relay.renewEveryMs) { relay.find(seg[2]) }
+                    while (true) { val n = inp.read(buf); if (n < 0) break; out.write(buf, 0, n); alive.tick() }
                 }
                 out.flush()
             }
         } catch (e: java.io.IOException) {
             if (!answered) runCatching { plain(502) }   // o Chromecast fechando no meio, ou a origem caindo
         }
+    }
+
+    /** Renova a ficha enquanto o aparelho lê: um filme inteiro num pedido só passa do prazo sem nenhum pedido novo. */
+    private class Every(private val ms: Long, private val run: () -> Unit) {
+        private fun nextTurn() = System.nanoTime() + ms * 1_000_000   // relógio que só anda para a frente
+        private var next = nextTurn()
+        fun tick() { if (System.nanoTime() - next >= 0) { next = nextTurn(); run() } }
     }
 
     private companion object {

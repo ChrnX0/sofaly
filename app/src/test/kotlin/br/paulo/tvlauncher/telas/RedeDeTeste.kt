@@ -32,6 +32,12 @@ object RedeDeTeste {
         System.getProperties()[CHAVE] = Function<String, Any?> { respostas(it) }
     }
 
+    /** Como [ligar], com o código HTTP junto: endereço -> (código, corpo). Só tipos do Java passam pelas propriedades. */
+    fun ligarComCodigo(respostas: (String) -> Pair<Int, String>?) {
+        instalar()
+        System.getProperties()[CHAVE] = Function<String, Any?> { u -> respostas(u)?.let { java.util.AbstractMap.SimpleEntry(it.first, it.second) } }
+    }
+
     fun desligar() { System.getProperties().remove(CHAVE) }
 
     private fun instalar() {
@@ -58,13 +64,14 @@ object RedeDeTeste {
             return f.apply(u.toString())
         }
         override fun openConnection(u: URL): URLConnection =
-            resposta(u)?.let { Falsa(u, it.toString()) } ?: URL(base, u.toString()).openConnection()
+            resposta(u)?.let { falsa(u, it) } ?: URL(base, u.toString()).openConnection()
         override fun openConnection(u: URL, p: Proxy): URLConnection =
-            resposta(u)?.let { Falsa(u, it.toString()) } ?: URL(base, u.toString()).openConnection(p)
+            resposta(u)?.let { falsa(u, it) } ?: URL(base, u.toString()).openConnection(p)
+        private fun falsa(u: URL, r: Any) = if (r is Map.Entry<*, *>) Falsa(u, r.value.toString(), r.key as Int) else Falsa(u, r.toString())
     }
 
-    /** Conexão que responde 200 com [corpo] (serve como http e https). */
-    private class Falsa(u: URL, corpo: String) : HttpsURLConnection(u) {
+    /** Conexão que responde [codigo] com [corpo] (serve como http e https). */
+    private class Falsa(u: URL, corpo: String, private val codigo: Int = 200) : HttpsURLConnection(u) {
         private val bytes = corpo.toByteArray(Charsets.UTF_8)
         private val saida = ByteArrayOutputStream()
         private val tipo = when {
@@ -75,10 +82,10 @@ object RedeDeTeste {
         override fun connect() { connected = true }
         override fun disconnect() {}
         override fun usingProxy() = false
-        override fun getResponseCode() = 200
-        override fun getResponseMessage() = "OK"
-        override fun getInputStream(): InputStream = ByteArrayInputStream(bytes)
-        override fun getErrorStream(): InputStream? = null
+        override fun getResponseCode() = codigo
+        override fun getResponseMessage() = if (codigo == 200) "OK" else "Erro"
+        override fun getInputStream(): InputStream = if (codigo < 400) ByteArrayInputStream(bytes) else throw IOException("HTTP $codigo")
+        override fun getErrorStream(): InputStream? = if (codigo < 400) null else ByteArrayInputStream(bytes)
         override fun getOutputStream(): OutputStream = saida
         override fun getContentType() = "$tipo; charset=utf-8"
         override fun getContentLength() = bytes.size
