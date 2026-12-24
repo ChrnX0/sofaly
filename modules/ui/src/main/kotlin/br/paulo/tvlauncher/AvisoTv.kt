@@ -34,7 +34,8 @@ import br.paulo.tvlauncher.observer.SofyDrawable
  * fechar antes da hora, o VOLTAR do controle fecha o aviso (o serviço de teclas pergunta a [teclaVoltar] primeiro);
  * esse VOLTAR não chega ao app da frente, para não sair do filme sem querer.
  *
- * TV com a tela apagada: o recado fica GUARDADO e aparece quando a tela acender (até [VALIDADE_PENDENTE_MS]);
+ * TV com a tela apagada: o recado fica GUARDADO ([KeptNotices]) e aparece quando a tela acender (até [VALIDADE_PENDENTE_MS]),
+ * um por vez, na ordem em que chegaram;
  * o aviso de chuva não espera ([mostrar] com guardarSeApagada = false), porque passaria da hora.
  */
 object AvisoTv {
@@ -78,10 +79,7 @@ object AvisoTv {
         if (TvAccessibility.service == null) return Resultado.SEM_ACESSIBILIDADE
         if (!telaAcesa(app)) {
             if (!guardarSeApagada) return Resultado.DESCARTADO.also { Log.i(TAG, "tela apagada: aviso descartado ($titulo)") }
-            app.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
-                .putString("titulo", titulo).putString("texto", texto).putInt("segundos", segundos)
-                .putBoolean("som", som).putLong("em", System.currentTimeMillis())
-                .putString("visto", vistoId).apply()
+            mudarGuardados(app) { KeptNotices.add(it, KeptNotices.Item(titulo, texto, segundos, som, System.currentTimeMillis(), vistoId)) }
             principal.post { esperarTelaAcender(app) }
             return Resultado.GUARDADO
         }
@@ -176,7 +174,7 @@ object AvisoTv {
     fun retomar(ctx: Context) {
         val app = ctx.applicationContext
         Fundo.rodar("aviso-guardado") {
-            if (!app.getSharedPreferences(PREFS, Context.MODE_PRIVATE).contains("titulo")) return@rodar
+            if (mudarGuardados(app) { it }.isEmpty()) return@rodar
             principal.post { if (telaAcesa(app)) entregarGuardado(app) else esperarTelaAcender(app) }
         }
     }
@@ -196,26 +194,42 @@ object AvisoTv {
         }, IntentFilter(Intent.ACTION_SCREEN_ON))
     }
 
-    private fun entregarGuardado(app: Context) {
+    /**
+     * Lê e muda a fila guardada, já sem os vencidos; devolve como ficou. Com trava: um recado pode chegar pelo painel no
+     * meio da entrega, e sumiria. Quem atualizou com um aviso no formato antigo (um só, campos soltos) não o perde.
+     */
+    @Synchronized private fun mudarGuardados(app: Context, f: (List<KeptNotices.Item>) -> List<KeptNotices.Item>): List<KeptNotices.Item> {
         val p = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        val em = p.getLong("em", 0)
-        val titulo = p.getString("titulo", null)
-        val texto = p.getString("texto", null)
-        val segundos = p.getInt("segundos", 60)
-        val som = p.getBoolean("som", true)
-        val visto = p.getString("visto", null)
-        if (titulo == null || texto == null || ClockAge.of(em) > VALIDADE_PENDENTE_MS) { p.edit().clear().apply(); return }
-        val h = TimeText.clock(em)
+        val antigo = p.getString("titulo", null)?.let {
+            KeptNotices.Item(it, p.getString("texto", null).orEmpty(), p.getInt("segundos", 60), p.getBoolean("som", true), p.getLong("em", 0), p.getString("visto", null))
+        }
+        val antes = listOfNotNull(antigo) + KeptNotices.read(p.getString("lista", null))
+        val depois = f(antes.filter { ClockAge.of(it.at) <= VALIDADE_PENDENTE_MS })
+        if (antigo != null || depois != antes) p.edit().clear().apply { if (depois.isNotEmpty()) putString("lista", KeptNotices.write(depois)) }.apply()
+        return depois
+    }
+
+    private var abrindoGuardado = false   // o aviso guardado já foi pedido e a janela dele ainda não abriu
+
+    /** Mostra o guardado mais antigo. O seguinte vem quando este fechar ([fechar]); com um aviso na tela, espera a vez. */
+    private fun entregarGuardado(app: Context) {
+        if (janela != null || abrindoGuardado) return
+        val g = mudarGuardados(app) { it }.firstOrNull() ?: return
         // historico = false: o aviso já entrou na central quando chegou; entregar de novo o repetia lá com "(enviado às
         // 14:09)" (Sala, 18/11/2026: o mesmo "Aparelho novo na rede" duas vezes).
-        val r = mostrar(app, app.getString(R.string.av_enviado_as, titulo, h), texto, segundos, som, guardarSeApagada = false,
-            historico = false, vistoId = visto)
+        val r = mostrar(app, app.getString(R.string.av_enviado_as, g.title, TimeText.clock(g.at)), g.text, g.seconds, g.sound,
+            guardarSeApagada = false, historico = false, vistoId = g.seenId)
         when (r) {
-            Resultado.SEM_ACESSIBILIDADE -> {}   // fica guardado: [retomar] entrega quando o serviço voltar
+            Resultado.SEM_ACESSIBILIDADE -> {}   // ficam guardados: [retomar] entrega quando o serviço voltar
             // A tela apagou de novo antes da entrega: espera a próxima, com o recado e a hora de chegada intactos (guardar
-            // outra vez gravava "(enviado às…)" dentro do título e contava as 12 h do zero).
-            Resultado.DESCARTADO -> if (telaAcesa(app)) p.edit().clear().apply() else esperarTelaAcender(app)
-            else -> p.edit().clear().apply()
+            // outra vez gravava "(enviado às…)" dentro do título e contava as 12 h do zero). Com a tela acesa é o modo
+            // jogo: ficam só na central, como os que chegam durante o jogo.
+            Resultado.DESCARTADO -> if (telaAcesa(app)) mudarGuardados(app) { emptyList() } else esperarTelaAcender(app)
+            else -> {
+                mudarGuardados(app) { l -> l - g }
+                abrindoGuardado = true
+                principal.post { abrindoGuardado = false }   // roda logo depois da abertura da janela, pedida pelo mostrar
+            }
         }
     }
 
@@ -333,7 +347,11 @@ object AvisoTv {
     private fun fechar() {
         fecharDepois?.let { principal.removeCallbacks(it) }
         fecharDepois = null
-        janela?.let { j -> try { j.context.getSystemService(WindowManager::class.java).removeView(j) } catch (_: Exception) {} }   // limpeza: se já estava fechado/solto, não muda nada
+        janela?.let { j ->
+            try { j.context.getSystemService(WindowManager::class.java).removeView(j) } catch (_: Exception) {}   // limpeza: se já estava fechado/solto, não muda nada
+            val app = j.context.applicationContext
+            principal.postDelayed({ entregarGuardado(app) }, 1000)   // há outro guardado? É a vez dele (se nada novo ocupou a tela)
+        }
         janela = null
         vistoAtual = null
     }

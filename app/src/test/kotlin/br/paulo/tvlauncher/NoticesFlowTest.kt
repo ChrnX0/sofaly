@@ -4,6 +4,8 @@ import android.accessibilityservice.AccessibilityService
 import android.content.Context
 import android.content.Intent
 import android.os.PowerManager
+import android.view.KeyEvent
+import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
 import androidx.test.platform.app.InstrumentationRegistry
 import br.paulo.tvlauncher.ScreenTestKit.clickable
@@ -11,6 +13,7 @@ import br.paulo.tvlauncher.ScreenTestKit.texts
 import br.paulo.tvlauncher.ScreenTestKit.waitFor
 import br.paulo.tvlauncher.family.FamiliaConectada
 import br.paulo.tvlauncher.resources.R
+import java.util.concurrent.TimeUnit
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -24,7 +27,9 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.ConscryptMode
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadow.api.Shadow
 import org.robolectric.shadows.ShadowLooper
+import org.robolectric.shadows.ShadowWindowManagerImpl
 
 /** Recados e lembretes que se perdiam no caminho (rodada de depuração, 24/12/2026). */
 @RunWith(RobolectricTestRunner::class)
@@ -73,10 +78,36 @@ class NoticesFlowTest {
         tela(true)
         app.sendBroadcast(Intent(Intent.ACTION_SCREEN_ON))
         ShadowLooper.idleMainLooper(5, java.util.concurrent.TimeUnit.SECONDS)
-        assertEquals("sem o serviço nada foi mostrado, então o recado fica", "Recado da Ana", guardado.getString("titulo", null))
+        assertTrue("sem o serviço nada foi mostrado, então o recado fica", "Recado da Ana" in guardado.all.toString())
         TvAccessibility.source = { servico }
         AvisoTv.retomar(app)
-        assertTrue("o recado não foi entregue na volta", waitFor { !guardado.contains("titulo") })
+        assertTrue("o recado não foi entregue na volta", waitFor { guardado.all.isEmpty() })
+    }
+
+    /**
+     * Dois avisos com a tela apagada: o segundo ("Aparelho novo na rede") não apaga o recado da família. Ao acender aparecem
+     * os dois, um por vez; Voltar no primeiro chama o segundo.
+     */
+    @Test fun avisosGuardadosAparecemTodosUmPorVez() {
+        val servico = Robolectric.buildService(Servico::class.java).get()
+        TvAccessibility.source = { servico }
+        tela(false)
+        for ((t, x) in listOf("Recado da Ana" to "O jantar está pronto", "Aparelho novo na rede" to "Celular"))
+            AvisoTv.mostrar(app, t, x, 30, som = false, guardarSeApagada = true, historico = false)
+        ShadowLooper.idleMainLooper()
+        val janelas = Shadow.extract<ShadowWindowManagerImpl>(servico.getSystemService(WindowManager::class.java))
+        fun naTela() = janelas.views.flatMap { texts(it) }
+        tela(true)
+        app.sendBroadcast(Intent(Intent.ACTION_SCREEN_ON))
+        ShadowLooper.idleMainLooper(4, TimeUnit.SECONDS)
+        assertTrue("o recado da Ana sumiu: ${naTela()}", naTela().any { "Recado da Ana" in it })
+        assertTrue("um por vez: ${naTela()}", naTela().none { "Aparelho novo" in it })
+        assertTrue(AvisoTv.teclaVoltar(KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_BACK)))
+        ShadowLooper.idleMainLooper(2, TimeUnit.SECONDS)
+        assertTrue("o segundo não veio: ${naTela()}", naTela().any { "Aparelho novo" in it })
+        ShadowLooper.idleMainLooper(40, TimeUnit.SECONDS)
+        assertTrue("sobrou aviso: ${naTela()}", naTela().isEmpty())
+        assertTrue(guardado.all.isEmpty())
     }
 
     /** A TV já mostra um lembrete e chega a hora de outro programa: a pergunta passa a ser a do novo. */
