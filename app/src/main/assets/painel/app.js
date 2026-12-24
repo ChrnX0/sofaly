@@ -4558,6 +4558,7 @@ async function enviarCompartilhado() {
 }
 
 (async () => {
+  await cadeado.decidido;   // com código no endereço: antes de gastá-lo, saber se a página troca para o https
   if (location.hash.startsWith('#primeira=')) return;   // ideia 97: o assistente da 1ª configuração (primeira.js) cuida
   // Elevação 18.1: link de convite (família ou visita). O código sai do endereço na hora (não fica no histórico).
   if (location.hash.startsWith('#convite=')) {
