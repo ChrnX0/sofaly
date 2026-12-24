@@ -50,9 +50,7 @@ object ReceitasTv {
             Receitas.Ajuste.HOSPEDE -> if (v == 1) ModoHospede.ligar(app) else ModoHospede.desligar(app)
             Receitas.Ajuste.VISITA -> ModoVisita.definir(app, v == 1)
             Receitas.Ajuste.MODO_SIMPLES -> chave(Extras.Chave.MODO_SIMPLES, v)
-            Receitas.Ajuste.INFANTIL -> PlayerArmazem.parental(app).let { r ->
-                if (r.infantil != (v == 1)) PlayerArmazem.definirParental(app, r.copy(infantil = v == 1))
-            }
+            Receitas.Ajuste.INFANTIL -> PlayerArmazem.mudarParental(app) { it.copy(infantil = v == 1) }
             Receitas.Ajuste.HORA_DORMIR -> chave(Extras.Chave.HORA_DORMIR, v)
             Receitas.Ajuste.TAMANHO_TEXTO -> TamanhoTexto.definir(app, v)
             Receitas.Ajuste.LER_FOCO -> chave(Extras.Chave.LER_FOCO, v)

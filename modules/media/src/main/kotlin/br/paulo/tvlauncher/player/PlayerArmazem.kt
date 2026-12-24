@@ -298,8 +298,7 @@ object PlayerArmazem {
         val contas = fontes(ctx).mapTo(HashSet()) { it.id }   // conta por conta: a que está fora do ar espera (IdCanal.migrar)
         IdCanal.migrar(favoritos(ctx).toList(), canais, contas)?.let { definirFavoritos(ctx, it.toCollection(LinkedHashSet())) }
         IdCanal.migrar(recentes(ctx), canais, contas)?.let { definirRecentes(ctx, it) }
-        val p = parental(ctx)
-        IdCanal.migrar(p.canais.toList(), canais, contas)?.let { definirParental(ctx, p.copy(canais = it.toCollection(LinkedHashSet()))) }
+        mudarParental(ctx) { p -> IdCanal.migrar(p.canais.toList(), canais, contas)?.let { p.copy(canais = it.toCollection(LinkedHashSet())) } ?: p }
         // O último canal de antes de 06/11 (preferência "player") podia guardar a URL: não serve mais, sai.
         if (prefs(ctx).contains("ultimo")) prefs(ctx).edit().remove("ultimo").apply()
         val u = ultimo(ctx) ?: return
@@ -533,6 +532,18 @@ object PlayerArmazem {
     fun definirParental(ctx: Context, r: ControleParental.Regras): Boolean {
         gravarArquivo(ctx, "parental.json", ControleParental.paraJson(r))
         return parental(ctx) == r   // confere lendo de volta: gravarArquivo não diz se falhou
+    }
+
+    /**
+     * Muda as regras de AGORA: lê, aplica [f] e grava na mesma trava. A TV, o painel, a troca de perfil e a migração de ids
+     * mexem no mesmo arquivo; quem gravava uma cópia lida antes desfazia o bloqueio ou o modo infantil que outro acabara de
+     * ligar. Devolve como ficou, ou null se não gravou. [f] não pode chamar outra função com trava daqui.
+     */
+    @Synchronized
+    fun mudarParental(ctx: Context, f: (ControleParental.Regras) -> ControleParental.Regras): ControleParental.Regras? = comTravaDeDados(ctx) {
+        val antes = parental(ctx)
+        val nova = f(antes)
+        if (nova == antes || definirParental(ctx, nova)) nova else null
     }
 
     /**

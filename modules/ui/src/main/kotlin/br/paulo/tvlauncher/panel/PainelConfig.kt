@@ -286,16 +286,14 @@ object PainelConfig {
             "parental", "infantil" -> {
                 val b = v as? Boolean ?: return Resultado.Erro("valor inválido")
                 if (!elevada) return Resultado.PrecisaPin
-                val atual = PlayerArmazem.parental(app)
-                val nova = if (campo == "parental") atual.copy(ligado = b) else atual.copy(infantil = b)
-                if (!PlayerArmazem.definirParental(app, nova)) return Resultado.Erro("não consegui gravar; tente de novo")
+                PlayerArmazem.mudarParental(app) { if (campo == "parental") it.copy(ligado = b) else it.copy(infantil = b) } ?: return Resultado.Erro("não consegui gravar; tente de novo")
                 registrar((if (campo == "parental") "controle parental: " else "modo infantil: ") + b)
             }
             // Ideia 91: idade máxima no modo infantil (Classificacao.OPCOES; -1 = só as categorias infantis). Pede o PIN.
             "idadeInfantil" -> {
                 val n = (v as? Number)?.toInt()?.takeIf { it in Classificacao.OPCOES } ?: return Resultado.Erro("valor inválido")
                 if (!elevada) return Resultado.PrecisaPin
-                if (!PlayerArmazem.definirParental(app, PlayerArmazem.parental(app).copy(idadeMax = n))) return Resultado.Erro("não consegui gravar; tente de novo")
+                PlayerArmazem.mudarParental(app) { it.copy(idadeMax = n) } ?: return Resultado.Erro("não consegui gravar; tente de novo")
                 registrar("idade máxima no modo infantil: $n")
             }
             // PIN das crianças: "" apaga. Igual ao do painel não vale (PinFamilia.conferirNovo).

@@ -51,9 +51,8 @@ internal fun ConfigLauncherActivity.abaParental(c: LinearLayout) {
     lateinit var chave: LinhaCfg
     chave = linha(getString(R.string.cl_aba_parental), if (r.ligado) getString(R.string.cl_ligado_resumo, resumo(r)) else getString(R.string.cl_desligado_resumo, resumo(r)), chave = r.ligado) {
         pedirPinParental {
-            val atual = PlayerArmazem.parental(this)
-            val nova = atual.copy(ligado = !atual.ligado)
-            if (PlayerArmazem.definirParental(this, nova)) {
+            val nova = PlayerArmazem.mudarParental(this) { it.copy(ligado = !it.ligado) }
+            if (nova != null) {
                 chave.ligado(nova.ligado)
                 chave.detalhe(if (nova.ligado) getString(R.string.cl_ligado_resumo, resumo(nova)) else getString(R.string.cl_desligado_resumo, resumo(nova)))
             } else chave.detalhe(getString(R.string.cl_nao_gravei_tente))
@@ -78,7 +77,7 @@ internal fun ConfigLauncherActivity.abaParental(c: LinearLayout) {
                     .setMessage(getString(R.string.cl_liberar_todos_msg))
                     .setPositiveButton(getString(R.string.cl_liberar)) { _, _ ->
                         // copy: o modo infantil e as categorias infantis ficam como estão
-                        if (PlayerArmazem.definirParental(this, PlayerArmazem.parental(this).copy(canais = emptySet(), grupos = emptySet()))) recarregarAba()
+                        if (PlayerArmazem.mudarParental(this) { it.copy(canais = emptySet(), grupos = emptySet()) } != null) recarregarAba()
                         else aviso(getString(R.string.cl_nao_gravei_tente))   // como as outras linhas desta aba
                     }
                     .setNegativeButton(getString(R.string.cl_cancelar), null)
@@ -92,9 +91,8 @@ internal fun ConfigLauncherActivity.abaParental(c: LinearLayout) {
     fun detalheInf(r: ControleParental.Regras) = getString(if (r.infantil) R.string.cfg_infantil_ligado else R.string.cfg_infantil_desligado, r.infantis.size)
     chaveInf = linha(getString(R.string.cfg_infantil), detalheInf(r), chave = r.infantil) {
         pedirPinParental {
-            val atual = PlayerArmazem.parental(this)
-            val nova = atual.copy(infantil = !atual.infantil)
-            if (PlayerArmazem.definirParental(this, nova)) { chaveInf.ligado(nova.infantil); chaveInf.detalhe(detalheInf(nova)) }
+            val nova = PlayerArmazem.mudarParental(this) { it.copy(infantil = !it.infantil) }
+            if (nova != null) { chaveInf.ligado(nova.infantil); chaveInf.detalhe(detalheInf(nova)) }
             else chaveInf.detalhe(getString(R.string.cl_nao_gravei_tente))
         }
     }
@@ -113,8 +111,8 @@ internal fun ConfigLauncherActivity.abaParental(c: LinearLayout) {
             val atual = PlayerArmazem.parental(this)
             Estilo.lista(this, getString(R.string.idade_titulo), Classificacao.OPCOES.map { nomeIdade(it) },
                 listOf(Classificacao.OPCOES.indexOf(atual.idadeMax))) { i ->
-                val nova = PlayerArmazem.parental(this).copy(idadeMax = Classificacao.OPCOES[i])
-                if (PlayerArmazem.definirParental(this, nova)) linhaIdade.valor(nomeIdade(nova.idadeMax))
+                val nova = PlayerArmazem.mudarParental(this) { it.copy(idadeMax = Classificacao.OPCOES[i]) }
+                if (nova != null) linhaIdade.valor(nomeIdade(nova.idadeMax))
                 else linhaIdade.detalhe(getString(R.string.cl_nao_gravei_tente))
             }
         }

@@ -33,8 +33,7 @@ object PerfilCriancaTv {
         PerfilCrianca.Estado(PlayerArmazem.parental(ctx).infantil, Extras.ligado(ctx, Extras.Chave.HORA_DORMIR))
 
     private fun aplicar(ctx: Context, e: PerfilCrianca.Estado) {
-        val r = PlayerArmazem.parental(ctx)
-        if (r.infantil != e.infantil) PlayerArmazem.definirParental(ctx, r.copy(infantil = e.infantil))
+        PlayerArmazem.mudarParental(ctx) { it.copy(infantil = e.infantil) }
         if (Extras.ligado(ctx, Extras.Chave.HORA_DORMIR) != e.dormir) Extras.alternar(ctx, Extras.Chave.HORA_DORMIR)
     }
 
