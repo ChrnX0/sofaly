@@ -174,4 +174,25 @@ class JuntoEpisodioTest {
         // pulso pausado (1 min) fica muito abaixo do limite: pausa longa não derruba a sessão
         assertEquals(true, br.paulo.tvlauncher.player.JuntoNoPlayer.PAUSADO_MS * 10 < JuntoRegras.SESSAO_PARADA_MS)
     }
+
+    /** A regra de antes de 24/12/2026, copiada SÓ aqui: nome em letras latinas tem de dar a mesma chave nas duas TVs. */
+    private fun canalAntes(nome: String): String {
+        var n = java.text.Normalizer.normalize(nome.lowercase(), java.text.Normalizer.Form.NFD).replace(Regex("\\p{M}+"), "")
+        n = n.replace(Regex("\\[[^]]*]|\\([^)]*\\)"), " ")
+        n = n.replace(Regex("\\b(fhd|uhd|hd|sd|4k|h265|hevc|br|pt|1080p|720p)\\b"), " ")
+        return n.replace(Regex("[^a-z0-9]+"), " ").trim().replace(' ', '-')
+    }
+
+    @Test fun nomeDeCanalLatinoDaAMesmaChaveDeSempre() {
+        for (n in listOf("Globo HD", "GLOBO FHD ²", "[BR] Globo", "BR: TV Cultura (SP) 4K", "SporTV 2 | FHD", "Rádio Nação", "ESPN Extra H265",
+            "PT - RTP 1", "HD", "A&E", "Canal+ Ação HEVC", "TVØ 2", "24h Séries", "  "))
+            assertEquals(n, canalAntes(n), JuntoRegras.normalizarCanal(n))
+    }
+
+    @Test fun canalDeOutraEscritaTemChavePropria() {
+        fun k(n: String) = JuntoRegras.chave(JuntoRegras.Tipo.CANAL, null, nome = n)
+        assertEquals("canal:россия-1", k("Россия 1 HD"))
+        assertEquals("canal:нтв-1", k("[RU] НТВ 1"))
+        assertEquals("canal:الجزيره", k("الجزيرة FHD"))
+    }
 }

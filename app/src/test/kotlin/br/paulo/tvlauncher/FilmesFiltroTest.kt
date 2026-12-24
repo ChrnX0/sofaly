@@ -109,4 +109,10 @@ class FilmesFiltroTest {
         // Lista escolhida que não carregou: nada passa (não ignora o filtro calado).
         assertEquals(emptyList<Filme>(), FilmesFiltro.filtrar(todos, FilmesFiltro.Criterios(lista = "x:mdblist:1"), emptyMap()))
     }
+
+    @Test fun colecaoEmOutraEscritaNaoJuntaFilmesDiferentes() {
+        fun f(id: String, nome: String, ano: Int) = Filme(id, "c", "$nome ($ano)", grupo = "Кино", ano = ano)
+        val brat = f("1", "Брат", 1997); val brat2 = f("2", "Брат 2", 2000); val elki2 = f("3", "Ёлки 2", 2011)
+        assertEquals(listOf("1", "2"), FilmesFiltro.colecao(listOf(elki2, brat2, brat), brat2).map { it.id })
+    }
 }

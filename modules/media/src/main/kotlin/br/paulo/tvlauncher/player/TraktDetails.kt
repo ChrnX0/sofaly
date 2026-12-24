@@ -29,7 +29,8 @@ object TraktDetails {
     private fun plural(serie: Boolean) = if (serie) "shows" else "movies"
 
     /** Idioma da TV no formato das traduções do Trakt: ("pt", "br"). */
-    fun idioma(l: Locale = Locale.getDefault()): Pair<String, String> = l.language.ifBlank { "en" }.lowercase() to l.country.lowercase()
+    fun idioma(l: Locale = Locale.getDefault()): Pair<String, String> =
+        br.paulo.tvlauncher.LanguageCode.of(l).ifBlank { "en" } to l.country.lowercase()
 
     fun urlBusca(nome: String, ano: Int?, serie: Boolean): String =
         "${api()}/search/${tipo(serie)}?query=${cod(nome)}&extended=full&limit=10" + (ano?.let { "&years=${it - 1}-${it + 1}" } ?: "")

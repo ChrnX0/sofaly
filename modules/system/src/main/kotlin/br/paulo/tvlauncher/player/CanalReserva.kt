@@ -19,7 +19,8 @@ object CanalReserva {
         n = n.replace(COPIA, " ").replace(Regex("\\s+"), " ").trim()
         // "br globo" (país na frente, comum nas listas): o país sozinho no começo sai.
         val p = n.split(' ')
-        if (p.size > 1 && p[0].length == 2) n = p.drop(1).joinToString(" ")
+        // Só sigla em letras latinas: "湖南 卫视" e "ТВ Центр" também começam com 2 letras, e são o nome do canal.
+        if (p.size > 1 && p[0].length == 2 && p[0].all { it in 'a'..'z' }) n = p.drop(1).joinToString(" ")
         return n
     }
 
@@ -36,15 +37,18 @@ object CanalReserva {
 
     /**
      * A próxima variante de [atual] em [canais], fora as de [tentados] (ids e endereços que já falharam) e as que
-     * [permitido] recusa. null = não há reserva (aí sim a mensagem de "sem sinal").
+     * [permitido] recusa. null = não há reserva (aí sim a mensagem de "sem sinal"). Canal de mesmo nome de OUTRO país não é
+     * reserva ("BR: Globo" caiu, "PT: Globo" é outra programação); quando a lista não diz o país de um dos dois, vale o nome.
      */
     fun proxima(canais: List<Canal>, atual: Canal, tentados: Set<String>, permitido: (Canal) -> Boolean = { true }): Canal? {
         val chave = base(atual.nome)
         if (chave.isEmpty()) return null
         val q = qualidade(atual.nome)
+        val pais = CanalBusca.paisDoCanal(atual)
+        fun mesmoPais(c: Canal) = pais == null || CanalBusca.paisDoCanal(c).let { it == null || it == pais }
         return canais.asSequence()
             .filter { it.id != atual.id && it.url != atual.url && it.id !in tentados && it.url !in tentados }
-            .filter { base(it.nome) == chave && permitido(it) }
+            .filter { base(it.nome) == chave && permitido(it) && mesmoPais(it) }
             .sortedWith(compareBy<Canal>({ if (qualidade(it.nome) == q) 0 else 1 }, { qualidade(it.nome) }, { it.numero }))
             .firstOrNull()
     }

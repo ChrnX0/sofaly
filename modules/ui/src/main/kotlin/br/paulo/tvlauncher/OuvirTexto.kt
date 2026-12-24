@@ -65,7 +65,7 @@ internal fun OuvirServico.gerarTexto() {
     if (!lacosTexto.add(chave)) return
     val dur = duracaoMs.takeIf { it > 0 } ?: (e.ep.duracaoS * 1000L)
     val pos = posicaoMs
-    val idioma = java.util.Locale.getDefault().language
+    val idioma = LanguageCode.of()
     Fundo.rodar("transcricao-nuvem") {
         var erro = ""
         try {
@@ -93,7 +93,7 @@ internal fun OuvirServico.pedirResumo(aoTerminar: (erro: String) -> Unit) {
     if (resumindo || texto.isEmpty()) return
     resumindo = true
     val l = texto; val guid = e.ep.guid
-    val idioma = java.util.Locale.getDefault().language
+    val idioma = LanguageCode.of()
     Fundo.rodar("resumo-sofy") {
         var erro = ""
         val r = try { TranscricaoNuvem.resumir(e.ep.titulo, l, idioma) } catch (x: TranscricaoNuvem.SemCota) { erro = "cota"; null } catch (x: Exception) { null }
