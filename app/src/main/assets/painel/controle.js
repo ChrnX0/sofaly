@@ -60,7 +60,7 @@ $('btnVideoControle').addEventListener('click', () => {
   $('btnVideoControle').hidden = true;
   verAoVivo(ALVO_CONTROLE);   // extras.js
 });
-$('btnPararVideoControle').addEventListener('click', () => { pararVideo(); mostrarFotoDeNovo(); });
+$('btnPararVideoControle').addEventListener('click', pararVideo);   // devolve a foto pelo fim() do alvo
 
 // ---------- digitar ao vivo ----------
 
