@@ -114,12 +114,13 @@ object PainelServicos {
                 if (ServicosContas.conta(app, s) == null) return Resultado.Erro(400, "entre no ${s.nome} primeiro")
                 val campo = o.optText("campo").takeIf { it in OPCOES } ?: return Resultado.Erro(400, "opção desconhecida")
                 val v = o.optBoolean("valor")
-                val a = ServicosSync.opcoes(app, s)
-                val nova = when (campo) {
-                    "interesses" -> a.copy(interesses = v); "assistidos" -> a.copy(assistidos = v)
-                    "continuar" -> a.copy(continuar = v); else -> a.copy(contar = v)
+                val mudou = ServicosSync.mudarOpcoes(app, s) { a ->
+                    when (campo) {
+                        "interesses" -> a.copy(interesses = v); "assistidos" -> a.copy(assistidos = v)
+                        "continuar" -> a.copy(continuar = v); else -> a.copy(contar = v)
+                    }
                 }
-                if (!ServicosSync.definirOpcoes(app, s, nova)) return Resultado.Erro(409, "no Modo visita e no perfil infantil a sincronização não muda")
+                if (!mudou) return Resultado.Erro(409, "no Modo visita e no perfil infantil a sincronização não muda")
                 registrar("${s.nome}: $campo", if (v) "ligado" else "desligado")
             }
             "sincronizar" -> {

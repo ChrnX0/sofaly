@@ -57,7 +57,7 @@ class SyncSignOutListsTest {
         assertEquals(listOf(trakt, mdblist), ServicosSync.listas(ctx))
     }
 
-    /** Troca de dono da sincronização (definirOpcoes/esquecerPerfil chamam o esquecer): as listas da casa ficam. */
+    /** Troca de dono da sincronização (mudarOpcoes/esquecerPerfil chamam o esquecer): as listas da casa ficam. */
     @Test fun esquecerSozinhoNaoTiraAsListas() {
         escolher()
         ServicosSync.esquecer(ctx, Servico.TRAKT)

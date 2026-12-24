@@ -33,6 +33,8 @@ object AddonsTv {
     fun aceitou(ctx: Context): Boolean = prefs(ctx).getBoolean(ACEITE, false)
     fun aceitar(ctx: Context) = prefs(ctx).edit().putBoolean(ACEITE, true).apply()
 
+    /** Uma troca da lista por vez (a tela da TV e o painel instalam e tiram): sem a trava, uma apagava a outra. */
+    @Synchronized
     fun remover(ctx: Context, base: String) = gravar(ctx, instalados(ctx).filter { it.base != base })
 
     sealed class Resultado {
@@ -41,6 +43,13 @@ object AddonsTv {
         object Cheio : Resultado()
         object SemRede : Resultado()
         object SemAceite : Resultado()
+    }
+
+    /** Põe [novo] na lista de agora (a rede já foi, fora da trava). false = lista cheia. */
+    @Synchronized
+    fun guardar(ctx: Context, novo: AddonsProtocolo.Instalado): Boolean {
+        gravar(ctx, AddonsProtocolo.instalar(instalados(ctx), novo) ?: return false)
+        return true
     }
 
     /** Lê o manifesto do endereço colado e instala (ou atualiza). Precisa do aceite dos termos antes. */
@@ -52,9 +61,7 @@ object AddonsTv {
             is AddonsProtocolo.Leitura.Recusado -> Resultado.Recusado(l.motivo)
             is AddonsProtocolo.Leitura.Ok -> {
                 val novo = AddonsProtocolo.Instalado(base, l.m)
-                val lista = AddonsProtocolo.instalar(instalados(ctx), novo) ?: return Resultado.Cheio
-                gravar(ctx, lista)
-                Resultado.Ok(novo)
+                if (guardar(ctx, novo)) Resultado.Ok(novo) else Resultado.Cheio
             }
         }
     }

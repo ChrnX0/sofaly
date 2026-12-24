@@ -115,6 +115,8 @@ object TranscricaoNuvem {
     private fun prefs(ctx: Context) = ctx.getSharedPreferences("ouvir", Context.MODE_PRIVATE)
     private fun hoje() = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.ROOT).format(java.util.Date())
     fun restanteHoje(ctx: Context): Float = prefs(ctx).let { restante(it.getString("nuvem_dia", "").orEmpty(), it.getFloat("nuvem_min", 0f), hoje()) }
+    /** Lê, soma e grava numa trava só: duas transcrições juntas perdiam a conta de uma delas. */
+    @Synchronized
     private fun gastar(ctx: Context, min: Float) {
         val p = prefs(ctx); val h = hoje()
         val usado = if (p.getString("nuvem_dia", "") == h) p.getFloat("nuvem_min", 0f) else 0f

@@ -152,7 +152,9 @@ object LojaCurada {
         NaTv(i, pacoteGuardado(ctx, i.id)?.let { instalado(ctx, it) } ?: false, i.id.startsWith(PREFIXO_EXTRA))
     }
 
-    /** Soma ou tira um repositório. Erro em texto, ou null se deu certo. Tirar não apaga a assinatura guardada. */
+    /** Soma ou tira um repositório. Erro em texto, ou null se deu certo. Tirar não apaga a assinatura guardada.
+     * Uma troca por vez: a tela da TV e o painel mexem na mesma lista. */
+    @Synchronized
     fun definirRepo(ctx: Context, texto: String, remover: Boolean): String? {
         val repo = repoDeEndereco(texto) ?: return "endereço inválido: use dono/nome ou o link do GitHub"
         val atual = repos(ctx)
