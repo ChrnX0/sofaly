@@ -9,7 +9,7 @@ import java.security.SecureRandom
  * ou o painel da TV seria dar acesso demais, então cada transmissão cria UMA ficha para UM arquivo.
  * Para quê: "Transmitir" funcionar também para o que não está na internet, sem expor mais nada da TV.
  * Como: [add] devolve o caminho `/cast/<ficha>/<nome>`; só esse caminho responde; a ficha tem 128 bits aleatórios, vence
- * em [ttlMs] e some em [revoke]; só GET e HEAD. O arquivo nunca é escolhido pelo pedido (sem `..`, sem pasta).
+ * [ttlMs] depois do último uso e some em [revokeAll]; só GET e HEAD. O arquivo nunca é escolhido pelo pedido (sem `..`, sem pasta).
  * Liga com: [CastPlan] (vê a extensão no nome), CastFileServer no :ui (os sockets), [CastCompat] (o endereço é da rede, não loopback).
  */
 class CastShare(
@@ -35,7 +35,20 @@ class CastShare(
     @Synchronized fun count(): Int { purge(); return entries.size }
 
     @Synchronized private fun purge() { val now = clock(); entries.values.removeAll { it.expiresAt <= now } }
-    @Synchronized private fun find(token: String): Entry? { purge(); return entries[token] }
+    /** Renova o prazo de quem é pedido: com o prazo contado do cadastro, um filme acima de 2 h virava 404 no meio (24/12/2026). */
+    @Synchronized private fun find(token: String): Entry? {
+        purge()
+        val e = entries[token] ?: return null
+        return e.copy(expiresAt = clock() + ttlMs).also { entries[token] = it }
+    }
+
+    /** De quanto em quanto tempo quem está mandando um arquivo longo deve chamar [renew] para a ficha não vencer no meio. */
+    val renewEveryMs: Long get() = ttlMs / 8
+
+    /** O arquivo de [e] ainda está sendo lido pelo aparelho: a ficha continua valendo. */
+    @Synchronized fun renew(e: Entry) {
+        entries.entries.firstOrNull { it.value.path == e.path }?.let { it.setValue(it.value.copy(expiresAt = clock() + ttlMs)) }
+    }
 
     /** O que o servidor deve fazer: [status] e cabeçalhos; se [body] não for null, mandar [length] bytes do arquivo a partir de [start]. */
     data class Reply(
