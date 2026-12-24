@@ -418,6 +418,25 @@ caso('backup da noite: "Fazer agora" que passa de 1 minuto', async ({ p }) => {
   await ate(async () => /Ainda rodando/.test(await p.evaluate(() => $('statusNoturno').textContent)));
   ok(/Ainda rodando/.test(await p.evaluate(() => $('statusNoturno').textContent)), 'diz que ainda está rodando, não que falhou');
 });
+caso('restaurar do Google Drive: o Drive demora a entregar a cópia', async ({ p }) => {
+  const drive = segura();
+  rotas['POST /api/backup/drive/restaurar'] = () => drive.espera;
+  await p.clock.install();
+  await p.evaluate(() => { window.fim = ''; chamar('POST', '/api/backup/drive/restaurar', { id: 'x', senha: 'y' }).then((r) => { fim = 'chaves ' + r.chaves; }, (e) => { fim = 'erro: ' + e.message; }); });
+  await ate(() => pedidos('POST /api/backup/drive/restaurar').length);
+  await p.clock.fastForward(75000);   // 15 s para conectar e até 60 s pela resposta (DriveBackup.pedir)
+  drive.solta({ chaves: 40 });
+  await ate(() => p.evaluate(() => fim));
+  ok(await p.evaluate(() => fim) === 'chaves 40', 'não diz que falhou com a TV ainda restaurando');
+});
+caso('editar no painel uma cena feita na TV', async ({ p }) => {
+  rotas['GET /api/extras/cenas'] = () => ({ cenas: [{ nome: 'Silencio', acoes: '{"acoes":[{"tipo":"volume","acao":"mudo"}]}' }], gatilhos: {}, so_se: {}, perfis: [] });
+  await ir(p, 'extras');
+  await p.evaluate(() => carregarCenas());
+  await p.evaluate(() => [...$('listaCenas').querySelectorAll('button')].find((b) => b.textContent === 'Editar').click());
+  const resumo = await p.evaluate(() => $('resumoCenaTexto').textContent);
+  ok(resumo === 'Volume: Mudo', `a TV grava "mudo" sem o número de passos: o resumo não inventa ("${resumo}")`);
+});
 
 // ---------- roda ----------
 const so = opcao('--so');

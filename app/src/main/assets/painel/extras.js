@@ -420,7 +420,7 @@ function resumoAcao(a) {
     if (c.casa) return ((casaCena || []).find(([v]) => v === a[c.k]) || [])[1] || a[c.k];
     if (c.plugin) return ((botoesCena || []).find(([v]) => v === a[c.k]) || [])[1] || a[c.k];
     if (c.op) return (c.op.find(([v]) => v === String(a[c.k])) || ['', a[c.k]])[1];
-    if (c.num) return a[c.k] + ' ' + c.sufixo.split(' ')[0];
+    if (c.num) return a[c.k] == null ? '' : a[c.k] + ' ' + c.sufixo.split(' ')[0];   // a TV grava "mudo" sem passos
     return a[c.k] ? `"${a[c.k]}"` : '';
   }).filter(Boolean);
   return t.nome + (partes.length ? ': ' + partes.join(', ') : '');
