@@ -97,8 +97,8 @@ def parear(fp):
     link = f"http://10.0.2.2:8080/#qr={'a1'*24}" + (f'&fp={fp}' if fp else '')
     sh('shell', f"am start -W -a android.intent.action.VIEW -d '{link}' -n {ACT}TvsActivity")
     n = esperar(lambda: achar(rid='android:id/button1'), 40); ok(n is not None, 'o link do QR pergunta antes de conectar'); tocar(n); time.sleep(6)
-def compartilhar(nomes):
-    sh('shell', 'am', 'start', '-W', '-n', 'prova.galeria/.Galeria', '--es', 'nomes', nomes); time.sleep(3)
+def compartilhar(nomes, tarefa='false'):
+    sh('shell', 'am', 'start', '-W', '-n', 'prova.galeria/.Galeria', '--es', 'nomes', nomes, '--ez', 'tarefa', tarefa); time.sleep(3)
 def original(n): return open('prova/galeria/m/assets/' + n, 'rb').read()
 def chegou(n):
     p = [os.path.join(d, n) for d, _, fs in os.walk('prova/recebido') if n in fs]
@@ -178,11 +178,14 @@ if PARTE == 'painel':
 if PARTE == 'semqr':
     parear(None); foto('sem-fp'); print(topo(), textos()[:12])
     sh('shell', 'am', 'force-stop', PKG); d = len(log())
-    compartilhar('a.jpg'); foto('lista-1'); ok(tela('TvsActivity') and ver('Mandar para qual TV?') is not None, 'sem QR a lista fica aberta com o arquivo: %s' % textos())
+    compartilhar('a.jpg', 'true'); foto('lista-1'); ok(tela('TvsActivity') and ver('Mandar para qual TV?') is not None, 'sem QR a lista fica aberta com o arquivo: %s' % textos())
     n = achar('TV de teste') or achar('10.0.2.2') or achar('TV'); tocar(n); time.sleep(1); foto('lista-aviso'); ok(tela('TvsActivity'), 'tocar na TV sem QR mantém a lista')
     ok(not envios(d), 'nada foi mandado sem o certificado'); print('LISTA', textos())
     parear(fp); time.sleep(3); foto('depois-qr'); print(topo(), textos())
-    ok(tela('EnviarActivity') or comeca('Mandar para') is not None or ver('Mandar para qual TV?', 3) is not None, 'depois de ler o QR o arquivo continua à mão')
+    if tela('PainelActivity'): voltar()
+    ok(ver('Mandar para qual TV?') is not None, 'depois de ler o QR o arquivo continua à mão: %s' % textos())
+    n = achar('TV de teste') or achar('10.0.2.2') or achar('TV'); tocar(n); tocar(ver('Guardar na TV'))
+    ok(ver('Pronto. Está na TV.') is not None and chegou('a.jpg'), 'e vai para a TV pareada'); foto('depois-qr-2')
 
 queda = [l for l in sh('logcat', '-b', 'crash', '-d').splitlines() if PKG in l or 'br.paulo.onetv' in l]
 ok(not queda, 'nenhuma queda do app: %s' % queda[:8])

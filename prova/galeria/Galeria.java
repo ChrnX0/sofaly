@@ -16,6 +16,7 @@ public class Galeria extends Activity {
     i.setType("image/jpeg");
     if (uris.size() == 1) i.putExtra(Intent.EXTRA_STREAM, uris.get(0)); else i.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris);
     i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+    if (getIntent().getBooleanExtra("tarefa", false)) i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);   // o QR chega na mesma tela depois
     startActivity(i); finish();
   }
 }
