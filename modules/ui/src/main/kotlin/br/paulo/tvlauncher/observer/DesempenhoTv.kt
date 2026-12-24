@@ -40,6 +40,7 @@ object DesempenhoTv {
     @Volatile var limiteMs = MovimentoAdaptativo.limiteQuadroMs(60f)
     @Volatile private var contarDesde = 0L
     private var rodada = 0
+    private var rodadaDesde = 0L   // o começo dela no relógio de parede (MeasureRun)
     /** Quadros por rodada do Observador: ~10 s de HOME animando a 60 quadros por segundo. */
     private const val OBS_RODADA = 600
     private var lentos = 0
@@ -169,12 +170,15 @@ object DesempenhoTv {
             zerarRodadaObs()
         }
         val acao = aoPesado ?: return
+        if (rodada == 0) rodadaDesde = System.currentTimeMillis()
         rodada++
         if (ms > limiteMs) lentos++
         if (rodada < MovimentoAdaptativo.AMOSTRA) return
         val pesada = MovimentoAdaptativo.pesado(lentos, rodada)
         rodada = 0; lentos = 0
-        if (pesada && !HdmiLink.read(app).noScreen) acao()   // lentidão que ninguém vê não tira movimento da HOME
+        // Lentidão que ninguém vê não tira movimento da HOME: nem sem tela no HDMI, nem a de uma medida nossa (as rajadas de
+        // 22/12/2026 deixaram a Sala no nível econômico por 7 dias).
+        if (pesada && !HdmiLink.read(app).noScreen && !MeasureRunMark.touches(app, rodadaDesde, System.currentTimeMillis())) acao()
     }
 
     private fun zerarRodadaObs() {
