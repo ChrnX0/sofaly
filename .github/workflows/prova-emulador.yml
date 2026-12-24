@@ -9,8 +9,8 @@ concurrency:
   group: prova-emulador
   cancel-in-progress: true
 env:
-  NOVO: v513363     # o release a provar
-  ANTIGO: v513035   # o release instalado antes, na parte "cima"
+  NOVO: v515317     # o release a provar
+  ANTIGO: v513363   # o release instalado antes, na parte "cima"
 jobs:
   apks:
     runs-on: ubuntu-latest

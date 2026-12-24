@@ -108,6 +108,11 @@ def abrir_controle():
     if n is not None: tocar(n); time.sleep(1)
 def tecla_na_tv(rotulo, t='A', m=None):
     d = len(log(t)); tocar(ver('Início', 15)); ok(chegou_log('TECLA inicio', t, d), m or rotulo)
+    if PARTE != 'controle': permitir()
+def permitir():   # Android 13+: a permissão de notificação é pedida depois da 1ª tecla aceita
+    if int(sh('shell', 'getprop', 'ro.build.version.sdk')) < 33: return
+    n = esperar(lambda: achar(rid=':id/permission_allow_button'), 4)
+    if n is not None: tocar(n); time.sleep(2)
 def apps_do_painel():
     tocar(ver('Painel completo')); ok(ver('Tudo', 40) is not None, 'painel abre dentro do app'); foto('painel')
     n = ver('Apps – 1'); tocar(n); time.sleep(5); t = textos(); foto('painel-apps')
