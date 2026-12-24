@@ -31,6 +31,13 @@ class TesteSemMarca(unittest.TestCase):
     def test_autor_reprova(self):
         self.assertEqual(self.rodar("Conserto", "Claude <x@example.com>"), 1)
 
+    def test_push_novo_nao_cancela_a_conferencia_do_anterior(self):
+        # Cada execução olha só o próprio push: cancelada, os commits dela entravam na main sem ninguém conferir.
+        fluxo = os.path.join(os.path.dirname(SCRIPT), "..", ".github", "workflows", "no-ai-marks.yml")
+        with open(fluxo, encoding="utf-8") as f:
+            linhas = [li.split("#")[0].strip() for li in f]
+        self.assertFalse([li for li in linhas if li.startswith(("concurrency:", "cancel-in-progress:"))])
+
 
 if __name__ == "__main__":
     unittest.main()

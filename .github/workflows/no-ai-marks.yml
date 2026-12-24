@@ -12,9 +12,9 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: no-ai-marks-${{ github.ref }}
-  cancel-in-progress: true
+# Sem "concurrency" de propósito (24/12/2026): cada execução confere só os commits do próprio push. Com "cancelar a
+# anterior", dois merges em seguida deixavam o primeiro sem conferência nenhuma (5 dos 100 últimos pushes na main,
+# #2291 a #2326), e a execução seguinte não olhava para trás. São ~10 s por execução: não há o que economizar.
 
 jobs:
   conferir:
