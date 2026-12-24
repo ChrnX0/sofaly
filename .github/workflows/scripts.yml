@@ -1,0 +1,28 @@
+# Testes dos scripts do repo (24/12/2026): existiam (amostras, bancada) e nenhum workflow rodava, e a trava do merge não
+# tinha teste nenhum. Segundos de execução; só em PR que mexe em scripts/.
+name: Scripts
+
+on:
+  pull_request:
+    paths: ['scripts/**', '.github/workflows/scripts.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Sintaxe
+        run: |
+          for f in $(git ls-files 'scripts/*.sh'); do bash -n "$f" || exit 1; done
+          python3 -m compileall -q scripts
+          for f in $(git ls-files 'scripts/*.mjs' 'scripts/*.js'); do node --check "$f" || exit 1; done
+      - name: Python
+        run: python3 -m unittest discover -s scripts -p 'test_*.py'
+      - name: Trava do merge
+        run: bash scripts/test_merge_gate.sh
