@@ -90,6 +90,37 @@ export function quotaFor(env, id, ip, now = () => Date.now()) {
   };
 }
 
+// Teto do dia da IA para TODAS as TVs juntas, em neurônios (a unidade de cobrança do Workers AI). Por quê: a transcrição
+// nasceu no plano Free, que PARA em 10.000 neurônios por dia. A conta passou para Workers Paid em 12/2026, e nele o que
+// passa disso é cobrado (US$ 0,011 por 1.000) sem parar nunca; os tetos por aparelho e por rede não seguram muitos
+// aparelhos ou redes juntos. 10.000 mantém o combinado (grátis, ~3,5 h de áudio por dia). Para aumentar sem publicar
+// versão: variável AI_NEURONS_PER_DAY no painel da Cloudflare.
+export const AI_NEURONS_PER_DAY = 10_000;
+
+/**
+ * Reserva [estimate] neurônios. null = acabou por hoje (a rota responde 429 e a TV diz para voltar amanhã). Senão devolve
+ * settle(gasto): acerta a conta pelo gasto de verdade depois da resposta. Contador fora do ar recusa, como nos FAIL_CLOSED.
+ */
+export async function reserveAi(env, estimate, now = Date.now()) {
+  if (!env.QUOTA) return async () => {};
+  const set = Number(env.AI_NEURONS_PER_DAY);
+  const limit = env.AI_NEURONS_PER_DAY != null && env.AI_NEURONS_PER_DAY !== '' && Number.isFinite(set) && set >= 0 ? set : AI_NEURONS_PER_DAY;
+  const day = utcDayMs(now);
+  const reserved = Math.ceil(estimate);
+  try {
+    const stub = env.QUOTA.get(env.QUOTA.idFromName('ai:all'));
+    if (!(await stub.spend('neurons', reserved, limit, day))) { console.warn('quota: teto do dia da IA alcançado'); return null; }
+    return async (actual) => {
+      const delta = Math.ceil(actual) - reserved;
+      if (!delta) return;
+      try { await stub.adjust('neurons', delta, day); } catch (e) { console.error('quota: acerto da IA falhou:', String(e?.message ?? e)); }
+    };
+  } catch (e) {
+    console.error('quota: contador da IA fora do ar, pedido recusado:', String(e?.message ?? e));
+    return null;
+  }
+}
+
 // Leituras que entregam dado do dono e por isso também valem uma vez só (revisão de segurança 04/12/2026: quem gravou um
 // GET /v1/inbox/pending assinado lia a caixa de novo durante 5 min). Um segundo pedido no MESMO segundo (assinatura
 // igual) volta 409; a TV e o celular tratam qualquer resposta que não seja 200 como "não falou com o servidor" e

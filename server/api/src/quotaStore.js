@@ -69,4 +69,21 @@ export class Quota extends DurableObject {
     await this.arm((day + 2) * 86_400_000);
     return true;
   }
+  /** Reserva [amount] se ainda cabe no teto do dia (gasto de tamanho variável). Um pedido por vez: dois não cabem na mesma sobra. */
+  async spend(bucket, amount, limit, day) {
+    this.schema();
+    this.sql.exec('DELETE FROM used WHERE day < ?', day - 1);
+    const n = this.sql.exec('SELECT n FROM used WHERE bucket = ? AND day = ?', bucket, day).toArray()[0]?.n ?? 0;
+    if (n + amount > limit) return false;
+    await this.adjust(bucket, amount, day);
+    return true;
+  }
+
+  /** Acerta a reserva pelo gasto de verdade (positivo ou negativo; nunca abaixo de zero). */
+  async adjust(bucket, delta, day) {
+    this.schema();
+    this.sql.exec('INSERT INTO used (bucket, day, n) VALUES (?, ?, MAX(0, ?)) ON CONFLICT(bucket, day) DO UPDATE SET n = MAX(0, n + ?)',
+      bucket, day, delta, delta);
+    await this.arm((day + 2) * 86_400_000);
+  }
 }

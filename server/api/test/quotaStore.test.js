@@ -87,3 +87,16 @@ test('depois da faxina que apaga o objeto, a mesma instância volta a contar e a
   await o.q.alarm({ retryCount: 0, isRetry: false });
   await o.q.alarm({ retryCount: 0, isRetry: false });   // alarme repetido sobre o objeto já apagado não falha
 });
+
+test('gasto variável: reserva só o que cabe, acerta para mais ou para menos e zera no outro dia', async () => {
+  const o = objeto();
+  assert.equal(await o.q.spend('neurons', 60, 100, 5), true);
+  assert.equal(await o.q.spend('neurons', 41, 100, 5), false);
+  await o.q.adjust('neurons', -20, 5);
+  assert.equal(await o.q.spend('neurons', 60, 100, 5), true);
+  assert.equal(await o.q.spend('neurons', 1, 100, 5), false);
+  assert.equal(await o.q.spend('neurons', 100, 100, 6), true);
+  await o.q.adjust('neurons', -500, 6);
+  assert.equal(o.db.prepare('SELECT n FROM used WHERE day = 6').get().n, 0);
+  assert.ok(o.alarme() > 0);
+});
