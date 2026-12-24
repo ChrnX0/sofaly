@@ -139,9 +139,17 @@ object LegendaBaixar {
     /** [antesDeGravar] roda sob a [TRAVA], logo antes de gravar a legenda que chegou (o player para a tradução ali). */
     fun baixar(ctx: Context, chaveVideo: String, c: LegendaExterna.Candidata, antesDeGravar: () -> Unit = {}): Result<File> = runCatching {
         val conta = contaEmUso(ctx) ?: throw Falha(ctx.getString(R.string.legenda_sem_conta))
+        val guardado = token != null
         entrar(conta)
-        val r = pedir("${LegendaExterna.BASE}/download", conta, LegendaExterna.corpoDownload(c.arquivo), comToken = true)
-        if (r.codigo == 401) token = null
+        val pedido = "${LegendaExterna.BASE}/download"
+        var r = pedir(pedido, conta, LegendaExterna.corpoDownload(c.arquivo), comToken = true)
+        if (r.codigo == 401) {
+            // O token vence e o processo do player pode viver mais que ele: com um de antes, o 401 é do token, não
+            // da conta. Entra de novo e pede outra vez; antes dizia "conta recusada" (24/12/2026).
+            token = null
+            if (guardado) { entrar(conta); r = pedir(pedido, conta, LegendaExterna.corpoDownload(c.arquivo), comToken = true) }
+            if (r.codigo == 401) token = null
+        }
         // Limite do dia (406 na doc; a mensagem fala em "allowed ... subtitles"): frase clara no idioma da TV.
         if (LegendaExterna.acabouLimite(r.codigo, r.corpo)) throw Falha(ctx.getString(R.string.sv_limite_dia))
         if (r.codigo !in 200..299) throw Falha(mensagem(ctx, r.codigo, r.corpo))

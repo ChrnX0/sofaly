@@ -53,6 +53,8 @@ class PodcastsActivity : Activity() {
     private var leu = false
     /** Resultado da busca (título da prateleira, lista), só com a busca ligada ([PodcastBusca]). */
     internal var resultados: Pair<String, List<PodcastBusca.Resultado>>? = null
+    /** A última busca pedida: a resposta de uma anterior, que chega depois, não entra por cima. */
+    internal var buscaAtual: Any? = null
     /** O assunto que encheu o [resultados] (Voltar nele leva de volta à prateleira Assuntos), ou null. */
     internal var deAssunto: PodcastAssuntos.Assunto? = null
     /** Os podcasts que vêm no app, do idioma da TV ([PodcastStarter]). */

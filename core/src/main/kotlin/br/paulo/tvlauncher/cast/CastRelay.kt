@@ -12,7 +12,7 @@ import java.security.SecureRandom
  * Como: [add] guarda o endereço real e devolve um caminho curto e temporário `/relay/<ficha>/<nome>`; o servidor da TV
  * busca o real e repassa o fluxo. Lista HLS (.m3u8) é reescrita: cada segmento e subvídeo vira uma ficha nova ([rewritePlaylist]),
  * então nem o conteúdo da lista mostra o endereço real. A ficha vence por ociosidade ([ttlMs]) e sai por uso (as mais antigas
- * saem primeiro); o pedido nunca escolhe o destino: só fichas que nós mesmos cadastramos. Alvo local (loopback) é recusado.
+ * saem primeiro, com lugar para cada lista inteira); o pedido nunca escolhe o destino: só fichas que nós mesmos cadastramos. Alvo local (loopback) é recusado.
  * Liga com: [CastFileServer] (os sockets), [CastCompat.isLocalHost] (recusa de alvo), CastFiles/CastToTv no :ui (decidem quando usar).
  */
 class CastRelay(
@@ -27,25 +27,52 @@ class CastRelay(
     private val tokens = LinkedHashMap<String, Target>(16, 0.75f, true)
     private val byUrl = HashMap<String, String>()
 
+    /**
+     * Quantos endereços cada lista HLS recente citou ([listSeen]). Uma lista de filme cita TODOS os segmentos de uma vez (2 h em
+     * pedaços de 6 s = 1200) e o aparelho a lê uma vez só: com o teto fixo de [maxEntries] as fichas do começo do filme saíam
+     * enquanto a própria lista era cadastrada, e o 1º segmento já respondia 404 (24/12/2026).
+     */
+    private val lists = object : LinkedHashMap<String, Int>(16, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, Int>?) = size > MAX_LISTS
+    }
+    /** Antes desta hora nenhuma ficha vence: a varredura de [purge] não precisa rodar a cada endereço de uma lista grande. */
+    private var purgeAt = 0L
+
+    /** De quanto em quanto tempo quem está repassando um fluxo longo deve chamar [find] de novo para a ficha não vencer no meio. */
+    val renewEveryMs: Long get() = ttlMs / 8
+
+    /** A lista [url] vai cadastrar [refs] endereços: abre lugar para ela inteira, além do teto normal. Chamar antes dos [add]. */
+    @Synchronized fun listSeen(url: String, refs: Int) { lists[url] = refs }
+
+    private fun limit() = minOf(maxEntries.toLong() + lists.values.sumOf { it.toLong() }, MAX_TOTAL.toLong()).toInt()
+
     /** Cadastra [url] e devolve `/relay/<ficha>/<nome>`; o mesmo endereço volta com a mesma ficha. */
     @Synchronized fun add(url: String, userAgent: String? = null, parent: String? = null): String {
         purge()
         val key = (userAgent ?: "") + "\n" + (parent ?: "") + "\n" + url
         byUrl[key]?.let { t -> tokens[t]?.let { it.expiresAt = clock() + ttlMs; return "/relay/$t/${nameOf(url)}" } }
-        while (tokens.size >= maxEntries) removeOldest()
+        val limit = limit()
+        while (tokens.size >= limit) removeOldest()
         val token = ByteArray(16).also(random::nextBytes).joinToString("") { "%02x".format(it) }
         tokens[token] = Target(url, userAgent, parent).also { it.expiresAt = clock() + ttlMs }
         byUrl[key] = token
         return "/relay/$token/${nameOf(url)}"
     }
 
-    /** O destino da ficha (e renova o prazo dela), ou null se não existe ou venceu. */
+    /**
+     * O destino da ficha, ou null se não existe ou venceu. Renova o prazo dela e o das que vieram da mesma lista: quem está no
+     * meio de um filme ainda vai pedir os segmentos do fim, cadastrados lá no começo (acima de 2 h eles venciam sem uso).
+     */
     @Synchronized fun find(token: String): Target? {
         purge()
-        return tokens[token]?.also { it.expiresAt = clock() + ttlMs }
+        val t = tokens[token] ?: return null
+        val until = clock() + ttlMs
+        t.expiresAt = until
+        if (t.parent != null) tokens.values.forEach { if (it.parent == t.parent) it.expiresAt = until }
+        return t
     }
 
-    @Synchronized fun revokeAll() { tokens.clear(); byUrl.clear() }
+    @Synchronized fun revokeAll() { tokens.clear(); byUrl.clear(); lists.clear() }
     @Synchronized fun count(): Int { purge(); return tokens.size }
 
     private fun removeOldest() {
@@ -56,8 +83,10 @@ class CastRelay(
 
     private fun purge() {
         val now = clock()
+        if (now < purgeAt) return
         val dead = tokens.filterValues { it.expiresAt <= now }.keys
         if (dead.isNotEmpty()) { tokens.keys.removeAll(dead); byUrl.values.removeAll(dead) }
+        purgeAt = tokens.values.minOfOrNull { it.expiresAt } ?: (now + ttlMs)
     }
 
     /** O que a TV pergunta ao servidor de origem; o :ui liga isto ao `Http.call`. */
@@ -72,10 +101,17 @@ class CastRelay(
     companion object {
         const val PREFIX = "/relay/"
         private const val MAX_PLAYLIST = 2 * 1024 * 1024
+        /** Listas lembradas em [listSeen] (vídeo, áudio, legenda e as versões) e o teto de fichas somando todas. */
+        private const val MAX_LISTS = 8
+        private const val MAX_TOTAL = 20_000
+
+        /** Quantos endereços a lista pode cadastrar (linhas de endereço e as com `URI="..."`), por cima. */
+        fun refsIn(playlist: String): Int = playlist.lineSequence().count { it.isNotBlank() && (!it.startsWith("#") || "URI=\"" in it) }
 
         /**
          * Vale repassar? Só quando o endereço carrega credencial: usuário@ no endereço, parâmetro de senha/token, ou o
-         * desenho do Xtream (`/live|movie|series/usuario/senha/id`, e a forma curta `/usuario/senha/id`). O resto vai direto:
+         * desenho do Xtream (`/live|movie|series/usuario/senha/id`, o programa que já passou `/timeshift/usuario/senha/minutos/inicio/id`
+         * e a forma curta `/usuario/senha/id`). O resto vai direto:
          * repassar dobra o uso do Wi-Fi da TV (entra e sai o mesmo vídeo), então não se faz sem motivo.
          */
         fun needsRelay(url: String): Boolean {
@@ -91,7 +127,7 @@ class CastRelay(
         }
 
         private val CREDENTIAL_KEYS = setOf("username", "password", "user", "pass", "pwd", "token", "key", "apikey", "api_key", "auth", "access_token", "sig", "signature")
-        private val XTREAM = Regex("""^(?:(?:live|movie|series|timeshift)/[^/]+/[^/]+/[^/]+|[^/]+/[^/]+/\d+(?:\.\w{1,5})?)$""")
+        private val XTREAM = Regex("""^(?:(?:live|movie|series)/[^/]+/[^/]+/[^/]+|timeshift/[^/]+/[^/]+/.+|[^/]+/[^/]+/\d+(?:\.\w{1,5})?)$""")
 
         /** Só http/https e nunca o próprio aparelho: uma lista maliciosa não pode mandar a TV buscar o painel dela. */
         fun allowedTarget(url: String): Boolean {

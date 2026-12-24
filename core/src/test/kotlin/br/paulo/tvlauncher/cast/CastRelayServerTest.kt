@@ -132,6 +132,61 @@ class CastRelayServerTest {
         assertNull(CastFileServer({ true }, hostFor = { null }, fetch = { _, _, _, _ -> }).publishRelay("http://h.com/a"))
         assertNull(CastFileServer({ true }, hostFor = { "127.0.0.1" }).publishRelay("http://h.com/a"))
     }
+
+    // Filme em HLS (24/12/2026): 1200 segmentos numa lista só; com o teto de 512 fichas o 1º já respondia 404.
+    @Test fun filmeComMaisSegmentosQueOTetoTocaDoComecoAoFim() {
+        val lista = "#EXTM3U\n" + (1..1200).joinToString("") { "#EXTINF:6,\nseg$it.ts\n" }
+        val filme = CastFileServer({ true }, hostFor = { "127.0.0.1" }, fetch = { url, _, _, use ->
+            if (url.endsWith(".m3u8")) use(up(200, url, mapOf("Content-Type" to "application/vnd.apple.mpegurl"), lista.toByteArray()))
+            else use(up(200, url, mapOf("Content-Type" to "video/mp2t"), url.substringAfterLast('/').toByteArray()))
+        })
+        try {
+            val (_, corpo) = get(filme.publishRelay("http://h.com/movie/u/p/9.m3u8")!!)
+            val segs = String(corpo).lines().filter { it.startsWith("http") }
+            assertEquals(1200, segs.size)
+            for (i in listOf(0, 599, 1199)) {
+                val (h, b) = get(segs[i])
+                assertTrue(h, h.startsWith("HTTP/1.1 200"))
+                assertEquals("seg${i + 1}.ts", String(b))
+            }
+        } finally { filme.stop() }
+    }
+
+    /** Um fluxo que demora mais que o prazo da ficha (o filme inteiro num pedido só). */
+    private fun lento(pedacos: Int) = object : InputStream() {
+        private var n = 0
+        override fun read(): Int = if (n++ < pedacos) { Thread.sleep(60); 1 } else -1
+        override fun read(b: ByteArray, off: Int, len: Int): Int { val r = read(); if (r < 0) return -1; b[off] = 1; return 1 }
+    }
+
+    @Test fun arquivoLongoDaTvNaoVenceEnquantoOAparelhoLe() {
+        val s = CastFileServer({ true }, share = CastShare(ttlMs = 400), hostFor = { "127.0.0.1" })
+        try {
+            val u = s.publish("filme.mp4", "video/mp4", 15) { de -> if (de == 0L) lento(15) else ByteArrayInputStream(ByteArray(15)) }!!
+            assertEquals(15, get(u).second.size)   // ~900 ms, mais que o dobro do prazo
+            val (h, _) = get(u, "Range: bytes=5-")
+            assertTrue(h, h.startsWith("HTTP/1.1 206"))   // avançar depois disso continua valendo
+        } finally { s.stop() }
+    }
+
+    @Test fun repasseLongoNaoVenceEnquantoOAparelhoLe() {
+        var vez = 0
+        val s = CastFileServer({ true }, hostFor = { "127.0.0.1" }, relay = CastRelay(ttlMs = 400), fetch = { url, _, _, use ->
+            val corpo = if (vez++ == 0) lento(15) else ByteArrayInputStream(ByteArray(3))
+            use(object : CastRelay.Upstream {
+                override val code = 200
+                override val url = url
+                override fun header(name: String): String? = null
+                override fun stream() = corpo
+            })
+        })
+        try {
+            val u = s.publishRelay("http://h.com/movie/u/p/m.mp4")!!
+            assertEquals(15, get(u).second.size)
+            val (h, _) = get(u)
+            assertTrue(h, h.startsWith("HTTP/1.1 200"))
+        } finally { s.stop() }
+    }
 }
 
 /** Fechar tudo: parar a transmissão, o receptor cair ou a origem travar não pode deixar fluxo aberto gastando Wi-Fi. */

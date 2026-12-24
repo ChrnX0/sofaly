@@ -130,6 +130,7 @@ object ServicosFilmes {
         409 -> Espera.Fim(Motivo.USADO)
         410 -> Espera.Fim(Motivo.VENCEU)
         418 -> Espera.Fim(Motivo.RECUSADO)
+        in 500..599 -> Espera.Pendente   // o serviço tropeçou: o código continua valendo até o prazo dele
         else -> Espera.Fim(Motivo.ERRO)
     }
 
@@ -217,6 +218,7 @@ object ServicosFilmes {
         if (http in 200..299) return lerToken(json, agoraMs) ?: Espera.Fim(Motivo.ERRO)
         if (http == 429) return Espera.MaisDevagar
         if (http == 401) return Espera.Fim(Motivo.INVALIDO)
+        if (http in 500..599) return Espera.Pendente   // como no Trakt: um tropeço do serviço não encerra o login
         val erro = TmdbJson.top(json, TokenReply.serializer())?.error.orEmpty()
         return when (erro) {
             "authorization_pending" -> Espera.Pendente

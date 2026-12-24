@@ -12,6 +12,8 @@ class CastRelayTest {
         assertTrue(CastRelay.needsRelay("http://h.com:8080/live/user/pass/12.m3u8"))
         assertTrue(CastRelay.needsRelay("http://h.com/movie/user/pass/9.mp4"))
         assertTrue(CastRelay.needsRelay("http://h.com/user/pass/123"))
+        // o programa que já passou leva a mesma senha, com minutos e início no meio do caminho (24/12/2026)
+        assertTrue(CastRelay.needsRelay("http://h.com:8080/timeshift/user/pass/60/2026-12-24:20-00/12.m3u8"))
         assertTrue(CastRelay.needsRelay("https://u:p@h.com/a.m3u8"))
         assertTrue(CastRelay.needsRelay("https://h.com/get.php?username=a&password=b&type=m3u"))
         assertTrue(CastRelay.needsRelay("https://h.com/a.m3u8?token=abc"))
@@ -64,6 +66,29 @@ class CastRelayTest {
         r.add("http://h.com/3.ts")
         assertNotNull(r.find(keep))
         assertEquals(3, r.count())
+    }
+
+    // Filme em HLS com mais de 2 h (24/12/2026): o aparelho lê a lista uma vez e pede o último segmento horas depois.
+    @Test fun assistirUmSegmentoRenovaOsOutrosDaMesmaLista() {
+        var t = 0L
+        val r = CastRelay(ttlMs = 1000, clock = { t })
+        val pai = "http://h.com/filme.m3u8"
+        val primeiro = r.add("http://h.com/1.ts", parent = pai).split('/')[2]
+        val ultimo = r.add("http://h.com/2.ts", parent = pai).split('/')[2]
+        val deOutra = r.add("http://h.com/3.ts", parent = "http://h.com/outra.m3u8").split('/')[2]
+        t = 800; assertNotNull(r.find(primeiro))
+        t = 1500; assertNotNull("o fim do filme ainda vale", r.find(ultimo))
+        assertNull("lista que ninguém lê mais vence", r.find(deOutra))
+    }
+
+    @Test fun listaMaiorQueOTetoCabeInteiraEAAoVivoNaoCresceSemFim() {
+        val r = CastRelay(maxEntries = 5)
+        r.listSeen("http://h.com/filme.m3u8", 20)
+        val fichas = (1..20).map { r.add("http://h.com/$it.ts", parent = "http://h.com/filme.m3u8").split('/')[2] }
+        fichas.forEach { assertNotNull(r.find(it)) }
+        val vivo = CastRelay(maxEntries = 5)
+        for (n in 1..200) { vivo.listSeen("http://h.com/vivo.m3u8", 3); for (k in n..n + 2) vivo.add("http://h.com/$k.ts", parent = "http://h.com/vivo.m3u8") }
+        assertEquals(8, vivo.count())
     }
 
     @Test fun reescreveListaResolvendoRelativosEUri() {
