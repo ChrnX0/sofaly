@@ -141,7 +141,9 @@ class TvsActivity : Activity() {
     private fun AlertDialog.Builder.mostrar(): AlertDialog = show().also { abertos += it }
 
     override fun onResume() {
-        super.onResume(); naFrente = true; ativa = this; desenhar(); procurar()
+        super.onResume(); naFrente = true; ativa = this
+        // A busca nova apaga o "não deu para procurar" da anterior: desenhar vem depois, senão o aviso ficava na tela.
+        procurar(); desenhar()
         avisoPendente?.let { avisoPendente = null; avisar(it) }
     }
     override fun onDestroy() {

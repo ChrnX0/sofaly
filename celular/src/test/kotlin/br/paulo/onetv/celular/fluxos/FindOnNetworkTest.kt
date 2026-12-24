@@ -432,6 +432,17 @@ class FindOnNetworkTest {
         assertTrue("sem busca nova: ${buscas().size}", buscas().size == 2 && buscas().last() !== morta)
     }
 
+    /** Ligar o Wi-Fi nos ajustes e voltar: a busca recomeça sozinha, então o aviso da busca que falhou sai da tela. */
+    @Test fun comingBackWithTheNetworkOnClearsTheNotice() {
+        val c = Robolectric.buildActivity(TvsActivity::class.java).setup()
+        val a = c.get()
+        buscas().single().onStartDiscoveryFailed(tipo, 0)
+        ShadowLooper.idleMainLooper()
+        comTexto(a, s(R.string.cel_busca_falhou))
+        c.pause(); c.resume(); ShadowLooper.idleMainLooper()
+        assertTrue("o aviso ficou com a busca nova no ar", todos(a).none { it == s(R.string.cel_busca_falhou) })
+    }
+
     @Test fun typedHomeAddressOpensThePanelWithThePin() {
         val a = lista()
         buscas().single().onStartDiscoveryFailed(tipo, 0)
