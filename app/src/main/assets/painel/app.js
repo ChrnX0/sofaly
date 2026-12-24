@@ -297,7 +297,6 @@ $('formEntrar').addEventListener('submit', async (ev) => {
     await chamar('POST', '/api/entrar', { pin });
     mostrar($('avisoEntrar'), '');
     await abrirPainel();
-    enviarCompartilhado();   // ideia 55: o compartilhar chegou antes do login
   } catch (e) {
     let msg = textoErro(e);
     if (e.dados && e.dados.restantes) msg += ` (mais ${e.dados.restantes} tentativa(s) antes de bloquear)`;
@@ -329,6 +328,9 @@ async function abrirPainel() {
     throw e;
   }
   mudarAba(location.hash.slice(1) || 'inicio', false);
+  // Ideia 55: o compartilhar pode ter chegado antes do login. Aqui vale para toda entrada (PIN, digital, QR, convite):
+  // quem entrava pela digital ficava sem o quadro "Mandar para a TV?".
+  if (!$('telaPainel').hidden) enviarCompartilhado();
 }
 
 let ultimoEstado = {};
@@ -633,7 +635,8 @@ function confirmar(titulo, texto, rotuloOk, fazer, perigo = true) {
           $('pinModal').hidden = true;   // confirmado: uma nova tentativa da ação não reenvia o PIN
         }
         const r = await fazer();
-        fechar(r);
+        // Ação feita que não devolve nada não pode sair igual a "cancelou" (null): quem chama testa o resultado.
+        fechar(r === undefined ? true : r);
       } catch (e) {
         if (meu !== modalAtual) return;
         if (e instanceof PrecisaPin) {
@@ -2559,9 +2562,11 @@ async function acompanharEnvio(status) {
 async function transmitirPara(de, nome, ancora, status) {
   const antiga = ancora.parentElement.querySelector('.cast-escolha');
   if (antiga) { antiga.remove(); return; }
+  const atual = novoPedido('castItem');   // a procura leva uns segundos: um segundo toque não põe duas listas
   mostrar(status, 'Procurando TVs…');
   let r;
-  try { r = await chamar('GET', '/api/cast/aparelhos'); } catch (e) { mostrar(status, textoErro(e)); return; }
+  try { r = await chamar('GET', '/api/cast/aparelhos'); } catch (e) { if (atual()) mostrar(status, textoErro(e)); return; }
+  if (!atual()) return;
   // Resposta sem a lista ({}: outra versão da TV) mostra o aviso padrão, não "nenhuma TV".
   if (!Array.isArray((r || {}).aparelhos)) { mostrar(status, MSG_RESPOSTA_INESPERADA); return; }
   if (!r.aparelhos.length) { mostrar(status, 'Nenhuma TV encontrada.'); return; }
@@ -2897,6 +2902,7 @@ $('btnCarregarTv').addEventListener('click', async () => {
   mostrar($('statusTv'), 'Baixando a lista e o guia de cada conta (pode levar até um minuto)...');
   try {
     const r = await chamar('POST', '/api/tv/carregar');
+    bloqueioCarregado = false;   // canais novos: a lista de "Escolher canais bloqueados" é lida de novo ao abrir
     const semCanal = r.contas.filter((c) => c.canais === 0).length;
     mostrar($('statusTv'), `${r.canais} canais, ${r.comGuia} com programação agora (${(r.ms / 1000).toFixed(1)} s).` +
       (semCanal ? ` ${semCanal} conta(s) sem nenhum canal: confira o link, o usuário e a senha.` : ''));
@@ -3113,7 +3119,7 @@ async function carregarCanaisDaCategoria(grupo, caixa) {
 }
 
 async function carregarBloqueio() {
-  try { desenharBloqueio(await chamar('GET', '/api/parental/categories')); bloqueioCarregado = true; }
+  try { const r = await chamar('GET', '/api/parental/categories'); desenharBloqueio(r); bloqueioCarregado = !r.vazio; }
   catch (e) { mostrar($('statusBloqueio'), textoErro(e)); }
 }
 
@@ -3164,9 +3170,10 @@ async function escolherDns(corpo) {
   mostrar($('statusDns'), '');
   const r = await confirmar('DNS privado', '',
     'Trocar', () => chamar('POST', '/api/dns', corpo), false);
-  if (!r) return;
+  if (!r) return false;
   desenharDns(r);
   mostrar($('statusDns'), r.voltou ? 'O novo servidor não respondeu. Voltei para o anterior.' : 'Pronto.');
+  return !r.voltou;
 }
 
 async function removerDns(host) {
@@ -3192,8 +3199,8 @@ $('formDns').addEventListener('submit', async (ev) => {
   ev.preventDefault();
   const host = $('campoEnderecoDns').value.trim();
   if (!host) return;
-  await escolherDns({ modo: 'host', host, nome: $('campoNomeDns').value.trim() });
-  $('campoEnderecoDns').value = ''; $('campoNomeDns').value = '';
+  // Cancelou ou o servidor não respondeu: o endereço digitado fica, para corrigir sem digitar tudo de novo.
+  if (await escolherDns({ modo: 'host', host, nome: $('campoNomeDns').value.trim() })) { $('campoEnderecoDns').value = ''; $('campoNomeDns').value = ''; }
 });
 
 // ---------- roteador UniFi (só leitura; UnifiCliente.kt) ----------
@@ -3201,9 +3208,18 @@ $('formDns').addEventListener('submit', async (ev) => {
 const TIPOS_APARELHO = { WIRED: 'cabo', WIRELESS: 'Wi-Fi', VPN: 'VPN', TELEPORT: 'Teleport' };
 let certLido = null;
 
-function desenharRoteador(r) {
-  if (document.activeElement !== $('campoEnderecoRoteador')) $('campoEnderecoRoteador').value = r.endereco || '';
-  $('campoChaveRoteador').value = '';
+/**
+ * Põe no campo o valor da TV, menos quando a pessoa mudou o campo e ainda não gravou: uma resposta de outra ação (ligar
+ * uma chave, a pergunta de 3 em 3 s, um erro) apagava o que estava digitado. [gravou]: o que está no campo foi aceito agora.
+ */
+function campoDaTv(campo, valor, gravou = false) {
+  if (gravou || campo.value === (campo.dataset.daTv || '')) campo.value = valor;
+  campo.dataset.daTv = valor;
+}
+
+function desenharRoteador(r, gravado = {}) {
+  campoDaTv($('campoEnderecoRoteador'), r.endereco || '', 'endereco' in gravado);
+  if ('chave' in gravado) $('campoChaveRoteador').value = '';
   $('chaveAtualRoteador').textContent = r.chave ? `(guardada: ${r.chave})` : '(nenhuma guardada)';
   $('certAtualRoteador').textContent = r.certificado ? `Confirmado: ${r.certificado}` : 'Nenhum certificado confirmado ainda.';
   $('chkRoteadorLigado').checked = r.ligado;
@@ -3259,7 +3275,7 @@ async function salvarRoteador(corpo, texto) {
   mostrar($('statusRoteador'), 'Salvando…');
   try {
     const r = await chamar('POST', '/api/roteador/config', corpo);
-    desenharRoteador(r);
+    desenharRoteador(r, corpo);
     mostrar($('statusRoteador'), texto || 'Salvo.');
     if (r.pronto) carregarAparelhos(true); else $('estadoRoteador').textContent = faltaRoteador(r);
   } catch (e) { mostrar($('statusRoteador'), textoErro(e)); carregarRoteador(); }
@@ -3363,18 +3379,18 @@ $('btnConfiarCert').addEventListener('click', async () => {
 $('btnEsquecerRoteador').addEventListener('click', async () => {
   const r = await confirmar('Esquecer o roteador?', 'Apaga o endereço, a chave guardada, o certificado e a lista de aparelhos conhecidos.',
     'Esquecer', () => chamar('POST', '/api/roteador/esquecer'));
-  if (r) { desenharRoteador(r); $('listaAparelhos').replaceChildren(); $('estadoRoteador').textContent = faltaRoteador(r); }
+  if (r) { desenharRoteador(r, { endereco: '', chave: '' }); $('listaAparelhos').replaceChildren(); $('estadoRoteador').textContent = faltaRoteador(r); }
 });
 
 // ---------- Claude pela internet (McpServidor.kt + TunelTailscale.kt) ----------
 
 let qrMcpAtual = null;
 let timerMcp = null;
-function desenharMcp(r) {
+function desenharMcp(r, gravado = {}) {
   novoPedido('mcp');   // uma pergunta mais velha que ainda está no ar não desenha por cima desta resposta
   $('chkMcpLigado').checked = r.ligado;
   $('chkMcpRede').checked = r.rede;
-  if (document.activeElement !== $('campoAtalhos')) $('campoAtalhos').value = r.atalhos || '';
+  campoDaTv($('campoAtalhos'), (r.atalhos || '').replace(/\r\n?/g, '\n'), 'atalhos' in gravado);
   $('estadoMcp').textContent = r.ligado ? 'Ligado.' : 'Desligado.';
   $('passoTitulo').textContent = r.passo.titulo;
   // Uma linha por nó de texto: o tradutor (i18n.js) troca nó por nó, e o texto da TV vem com várias frases numa string só.
@@ -3414,7 +3430,7 @@ async function carregarMcp() {
 
 async function salvarMcp(corpo, texto) {
   mostrar($('statusMcp'), 'Salvando…');
-  try { desenharMcp(await chamar('POST', '/api/mcp/config', corpo)); mostrar($('statusMcp'), texto || 'Salvo.'); setTimeout(carregarMcp, 4000); }
+  try { desenharMcp(await chamar('POST', '/api/mcp/config', corpo), corpo); mostrar($('statusMcp'), texto || 'Salvo.'); setTimeout(carregarMcp, 4000); }
   catch (e) { mostrar($('statusMcp'), textoErro(e)); carregarMcp(); }
 }
 
@@ -3425,7 +3441,7 @@ async function salvarMcp(corpo, texto) {
 async function abrirMcp(corpo, titulo, texto, ok, caixa) {
   mostrar($('statusMcp'), '');
   const r = await confirmar(titulo, texto, 'Ligar', () => chamar('POST', '/api/mcp/config', corpo));
-  if (r) { desenharMcp(r); mostrar($('statusMcp'), ok); setTimeout(carregarMcp, 4000); }
+  if (r) { desenharMcp(r, corpo); mostrar($('statusMcp'), ok); setTimeout(carregarMcp, 4000); }
   else { if (caixa) caixa.checked = false; carregarMcp(); }
 }
 
@@ -4093,11 +4109,12 @@ for (const b of document.querySelectorAll('[data-tecla]')) {
 $('formTexto').addEventListener('submit', async (ev) => {
   ev.preventDefault();
   if ($('aoVivo').checked) return;   // ao vivo cada letra já foi (controle.js)
-  const t = paraTv($('campoTexto').value);   // ideia 56: acento vai junto (pela acessibilidade da TV)
+  const digitado = $('campoTexto').value;
+  const t = paraTv(digitado);   // ideia 56: acento vai junto (pela acessibilidade da TV)
   if (!t) { mostrar($('statusControle'), 'texto inválido (até 500 caracteres, sem emoji nem quebra de linha)'); return; }
   try {
     await chamar('POST', '/api/tela/texto', { texto: t });
-    $('campoTexto').value = '';
+    if ($('campoTexto').value === digitado) $('campoTexto').value = '';   // o que foi digitado durante o envio fica
     mostrar($('statusControle'), '');
     setTimeout(atualizarFoto, 400);
   } catch (e) { mostrar($('statusControle'), textoErro(e)); }
@@ -4105,12 +4122,12 @@ $('formTexto').addEventListener('submit', async (ev) => {
 
 $('formRecado').addEventListener('submit', async (ev) => {
   ev.preventDefault();
-  const texto = $('campoRecado').value.trim();
+  const digitado = $('campoRecado').value, texto = digitado.trim();
   if (!texto) { mostrar($('statusControle'), 'Escreva o recado.'); return; }
   try {
     const r = await chamar('POST', '/api/recado', {
       texto, segundos: Number($('duracaoRecado').value), som: $('somRecado').checked });
-    $('campoRecado').value = '';
+    if ($('campoRecado').value === digitado) $('campoRecado').value = '';
     mostrar($('statusControle'), r.situacao === 'guardado'
       ? 'A tela da TV está apagada: o recado aparece quando ela ligar.'
       : r.situacao === 'segurado'
@@ -4220,6 +4237,7 @@ async function carregarAutoDesligar() {
       o.value = String(m); o.textContent = rotuloMinutos(m); o.selected = m === r.minutos;
       sel.appendChild(o);
     }
+    sel.dataset.gravado = String(r.minutos);
     $('statusDesligar').textContent = r.ultimoDesligamento
       ? 'Última vez que desligou sozinha: ' + new Date(r.ultimoDesligamento).toLocaleString(localPainel()) : '';
   } catch (e) { $('statusDesligar').textContent = textoErro(e); }
@@ -4228,8 +4246,12 @@ async function carregarAutoDesligar() {
 $('autoDesligar').addEventListener('change', async () => {
   try {
     const r = await chamar('POST', '/api/tv/autodesligar', { minutos: Number($('autoDesligar').value) });
+    $('autoDesligar').dataset.gravado = String(r.minutos);
     $('statusDesligar').textContent = 'Gravado: ' + rotuloMinutos(r.minutos).toLowerCase() + '.';
-  } catch (e) { $('statusDesligar').textContent = textoErro(e); }
+  } catch (e) {
+    $('autoDesligar').value = $('autoDesligar').dataset.gravado;   // não gravou: a tela volta ao que vale na TV
+    $('statusDesligar').textContent = textoErro(e);
+  }
 });
 
 // ---------- histórico de rede (aba Rede) ----------
@@ -4496,7 +4518,7 @@ async function enviarCompartilhado() {
   if (qr && await entrarPeloQr(qr)) return;
   try {
     const e = await chamar('GET', '/api/estado');
-    if (e.logado) { await abrirPainel(); if (qr) irPara(qr.ir); enviarCompartilhado(); } else mostrarEntrar();
+    if (e.logado) { await abrirPainel(); if (qr) irPara(qr.ir); } else mostrarEntrar();
   } catch (e) {
     mostrarEntrar();
   }

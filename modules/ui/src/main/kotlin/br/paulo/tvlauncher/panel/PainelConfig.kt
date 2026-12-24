@@ -69,6 +69,9 @@ object PainelConfig {
             .put("objetivo", br.paulo.tvlauncher.settings.SettingsGoals.ativo(app)?.name?.lowercase() ?: JSONObject.NULL)
             .put("pedidoFrases", app.getString(br.paulo.tvlauncher.resources.R.string.si_frases))
             .put("pedidoFeito", pedidoFeito?.name?.lowercase() ?: JSONObject.NULL)
+            // Letra já no maior (ou menor) tamanho: a busca do painel não oferece o pedido, como a da TV.
+            .put("pedidosSemEfeito", org.json.JSONArray(br.paulo.tvlauncher.settings.SettingsIntents.Action.entries
+                .filterNot { br.paulo.tvlauncher.settings.SettingsIntents.muda(app, it) }.map { it.name.lowercase() }))
             .put("altoContraste", AltoContraste.ligado(app))
             .put("avisoChuva", AvisoChuva.ligado(app))
             .put("taxaQuadros", TaxaQuadros.ligada(app))
@@ -176,7 +179,8 @@ object PainelConfig {
                     val a = SettingsIntents.Action.entries.firstOrNull { it.name.equals(frase, ignoreCase = true) }
                         ?: SettingsIntents.entender(frase, SettingsIntents.modelos(app.getString(br.paulo.tvlauncher.resources.R.string.si_frases)))
                         ?: return Resultado.Erro("não entendi o pedido")
-                    desfazerPedido = SettingsIntents.fazer(app, a); pedidoFeito = a; registrar("pedido: ${a.name.lowercase()}")
+                    // Sem nada a mudar, o Desfazer do pedido anterior continua valendo e o diário não conta o que não houve.
+                    if (SettingsIntents.muda(app, a)) { desfazerPedido = SettingsIntents.fazer(app, a); pedidoFeito = a; registrar("pedido: ${a.name.lowercase()}") }
                 }
             }
             "tamanhoTexto" -> {

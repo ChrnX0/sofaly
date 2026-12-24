@@ -123,6 +123,7 @@ function entenderPedido(frase) {
 function itemDoPedido(frase) {
   const a = entenderPedido(frase);
   if (!a || !PEDIDOS[a]) return null;
+  if ((estadoConfig.pedidosSemEfeito || []).includes(a)) return null;   // letra já no limite: a TV não teria o que mudar
   const nome = PEDIDOS[a];
   return { tipo: 'Fazer agora', nome, icone: '✓', fazer: async () => {
     desenharConfig(await chamar('POST', '/api/config', { campo: 'pedido', valor: a }));

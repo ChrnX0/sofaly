@@ -273,6 +273,14 @@ caso('Transmitir: a TV some no meio do envio', async ({ p }) => {
 });
 
 // ---------- atalhos e Desfazer ----------
+caso('Transmitir uma foto: dois toques enquanto a TV procura', async ({ p }) => {
+  const s = segura();
+  rotas['GET /api/cast/aparelhos'] = () => s.espera;
+  await p.evaluate(() => { const b = botaoTransmitir('foto', 'a.jpg', $('statusFotos')); $('gradeFotos').append(b); b.click(); b.click(); });
+  await ate(() => pedidos('GET /api/cast/aparelhos').length === 2);
+  s.solta({ aparelhos: [{ id: '1', nome: 'Quarto' }] }); await espera(250);
+  ok(await p.evaluate(() => document.querySelectorAll('.cast-escolha').length) === 1, 'uma lista de TVs só');
+});
 caso('estrelas: duas seguidas antes de a TV responder', async ({ p }) => {
   let gravado = [];
   rotas['GET /api/config'] = () => ({ atalhos: gravado });
@@ -298,6 +306,110 @@ caso('Desfazer que falha não engana a próxima mudança', async ({ p }) => {
   await p.evaluate(() => avisoDesfazer('Outro', true, async () => {}));
   await espera(100);
   ok(await p.evaluate(() => !!document.querySelector('#toasts .toast-desfazer button')), 'a mudança seguinte ganha o próprio Desfazer');
+});
+
+// ---------- a ação feita não pode parecer cancelada ----------
+/** Responde "falta o PIN" até a página confirmar o PIN; depois, [resposta]. */
+const comPinDepois = (rota, resposta) => {
+  let confirmado = false;
+  rotas['POST /api/confirmar'] = () => { confirmado = true; return { ok: true }; };
+  rotas[rota] = () => (confirmado ? resposta : PRECISA_PIN);
+};
+const darPin = async (p) => {
+  await p.waitForSelector('#modal:not([hidden])');
+  await p.click('#btnOkModal');
+  await p.waitForSelector('#pinModal:not([hidden])');
+  await p.fill('#pinModal', '123456'); await p.click('#btnOkModal');
+  await p.waitForSelector('#modal', { state: 'hidden' });
+};
+caso('despertador: salvar que pede o PIN', async ({ p }) => {
+  const nova = { ...ALARMES, alarmes: [{ id: 9, horario: '06:15', dias: 0, nome: 'Criado', ativo: true, som: 0 }] };
+  rotas['GET /api/alarms'] = () => ALARMES;
+  comPinDepois('POST /api/alarms', nova);
+  await ir(p, 'casa');
+  await p.evaluate(() => { $('btnNovoAlarme').click(); $('editorAlarme').querySelector('button[type=submit]').click(); });
+  await darPin(p); await espera(200);
+  ok(await p.evaluate(() => $('editorAlarme').hidden && /Criado/.test($('listaAlarmes').innerText)), 'depois do PIN o editor fecha e a lista mostra o alarme');
+});
+caso('listas de apps: delegar', async ({ p }) => {
+  const lista = (marcado) => ({ mode: 'delegate', delegateAvailable: true, apps: [{ pkg: 'com.a', name: 'App A', marked: marcado }] });
+  rotas['GET /api/app-choices'] = (c, u) => ({ ...lista(false), mode: u.searchParams.get('mode') });
+  comPinDepois('POST /api/app-choices/toggle', lista(true));
+  await ir(p, 'apps');
+  await p.evaluate(() => [...$('appcModos').querySelectorAll('button')].find((b) => /Delegar/.test(b.textContent)).click());
+  await ate(() => p.evaluate(() => !!$('listaAppc').querySelector('button')));
+  await p.evaluate(() => $('listaAppc').querySelector('button').click());
+  await darPin(p); await espera(200);
+  ok(await p.evaluate(() => $('statusAppc').textContent) === 'Lista atualizada.', 'a página diz que a lista mudou');
+});
+caso('família conectada: trocar o link', async ({ p }) => {
+  comPinDepois('POST /api/family-link/rotate', RESPOSTAS['/api/family-link'] || {});
+  await ir(p, 'casa');
+  await p.evaluate(() => $('btnFamcTrocar').click());
+  await darPin(p); await espera(200);
+  ok(await p.evaluate(() => $('statusFamiliaConectada').textContent) === 'Link trocado.', 'a página diz que o link foi trocado');
+});
+caso('busca: pedir letra maior com a letra já no máximo', async ({ p }) => {
+  const itens = (semEfeito) => p.evaluate((s) => {
+    estadoConfig = { ...(estadoConfig || {}), pedidoFrases: 'TEXT_BIGGER=letra maior', pedidosSemEfeito: s };
+    return !!itemDoPedido('deixa a letra maior');
+  }, semEfeito);
+  ok(await itens([]), 'com espaço para crescer, "Fazer agora" aparece');
+  ok(!await itens(['text_bigger']), 'no limite, a página não promete o que a TV não faz');
+});
+
+// ---------- o que a pessoa digitou não some ----------
+const ROTEADOR = { endereco: '', chave: '', certificado: '', ligado: false, avisoNovos: false, conhecidos: 0, pronto: false };
+caso('roteador: endereço e chave digitados, e a chave de ligar tocada antes de Salvar', async ({ p }) => {
+  rotas['GET /api/roteador'] = () => ROTEADOR;
+  rotas['POST /api/roteador/config'] = (c) => (c.endereco ? erro(400, { erro: 'endereço inválido' }) : { ...ROTEADOR, ligado: true });
+  await p.evaluate(() => carregarRoteador());
+  await p.evaluate(() => { $('campoEnderecoRoteador').value = '10.0.0.1'; $('campoChaveRoteador').value = 'chave-comprida'; $('chkRoteadorLigado').click(); });
+  await ate(() => p.evaluate(() => $('statusRoteador').textContent === 'Salvo.'));
+  const campos = () => p.evaluate(() => $('campoEnderecoRoteador').value + '|' + $('campoChaveRoteador').value);
+  ok(await campos() === '10.0.0.1|chave-comprida', 'ligar a leitura não apaga o que foi digitado');
+  await p.evaluate(() => { $('campoEnderecoRoteador').value = '10.0.0.1'; $('campoChaveRoteador').value = 'chave-comprida'; $('formRoteador').requestSubmit(); });
+  await ate(() => pedidos('GET /api/roteador').length === 2); await espera(200);
+  ok(await campos() === '10.0.0.1|chave-comprida', 'a TV recusou: os campos ficam para corrigir');
+});
+caso('Claude pela internet: atalhos digitados enquanto a página pergunta o passo', async ({ p }) => {
+  rotas['GET /api/mcp'] = () => ({ ligado: true, rede: false, atalhos: 'velho', logins: 0, passo: { id: 'login', titulo: 'T', texto: 'x' } });
+  await p.evaluate(() => carregarMcp());
+  await p.evaluate(() => { $('campoAtalhos').value = 'novo atalho'; $('campoAtalhos').blur(); return carregarMcp(); });
+  ok(await p.evaluate(() => $('campoAtalhos').value) === 'novo atalho', 'o texto digitado fica');
+});
+caso('DNS: endereço digitado e o quadro cancelado', async ({ p }) => {
+  await p.evaluate(() => { $('campoEnderecoDns').value = 'dns.exemplo.com'; $('formDns').requestSubmit(); });
+  await p.waitForSelector('#modal:not([hidden])'); await p.click('#btnCancelarModal'); await espera(150);
+  ok(await p.evaluate(() => $('campoEnderecoDns').value) === 'dns.exemplo.com', 'o endereço continua no campo');
+});
+caso('Controle: digitar enquanto o texto anterior vai', async ({ p }) => {
+  const s = segura();
+  rotas['POST /api/tela/texto'] = () => s.espera;
+  await ir(p, 'controle');
+  await p.evaluate(() => { $('aoVivo').checked = false; $('campoTexto').value = 'um'; $('formTexto').requestSubmit(); });
+  await ate(() => pedidos('POST /api/tela/texto').length);
+  await p.evaluate(() => { $('campoTexto').value = 'um dois'; });
+  s.solta({ ok: true }); await espera(250);
+  ok(await p.evaluate(() => $('campoTexto').value) === 'um dois', 'o texto novo fica');
+});
+caso('desligar sozinha: a TV não gravou', async ({ p }) => {
+  rotas['GET /api/tv/autodesligar'] = () => ({ minutos: 0, opcoes: [0, 60, 120] });
+  rotas['POST /api/tv/autodesligar'] = () => CAI;
+  await p.evaluate(() => carregarAutoDesligar());
+  await p.evaluate(() => { $('autoDesligar').value = '120'; $('autoDesligar').dispatchEvent(new Event('change')); }); await espera(300);
+  ok(await p.evaluate(() => $('autoDesligar').value) === '0', 'a escolha volta ao que vale na TV');
+});
+caso('canais bloqueados: a conta foi cadastrada depois de abrir a lista vazia', async ({ p }) => {
+  let vazio = true;
+  rotas['GET /api/parental/categories'] = () => (vazio ? { vazio: true, categorias: [], infantis: [] } : { categorias: [{ nome: 'Filmes', canais: 3 }], infantis: [] });
+  const abrir = async () => { await p.evaluate(() => { $('detBloqueio').open = false; }); await espera(80); await p.evaluate(() => { $('detBloqueio').open = true; }); await espera(250); };
+  await abrir(); vazio = false; await abrir();
+  ok(/Filmes/.test(await p.evaluate(() => $('listaBloqueio').textContent)), 'ao abrir de novo, as categorias aparecem');
+});
+caso('compartilhar do celular: entrar pela digital', async ({ p }) => {
+  await p.evaluate(() => { history.replaceState(null, '', '/?texto=oi'); return abrirPainel(); }); await espera(200);
+  ok(await p.evaluate(() => !$('modal').hidden && /oi/.test($('textoModal').textContent)), 'pergunta se manda para a TV');
 });
 
 // ---------- entrar, primeira configuração e endereço seguro ----------
