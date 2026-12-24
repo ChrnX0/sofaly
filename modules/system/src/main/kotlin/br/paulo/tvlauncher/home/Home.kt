@@ -286,7 +286,12 @@ object Home {
 
     fun estadoDaHome(ctx: Context): String = "devolvida=${devolvida(ctx)} launcherx=${launcherxAtivo(ctx)} dono=${br.paulo.tvlauncher.TvOwner.isOwner(ctx)}"
 
-    /** Abre a nossa HOME como o sistema abriria (onNewIntent com CATEGORY_HOME volta o foco ao primeiro app). */
+    /**
+     * Abre a nossa HOME como o sistema abriria (onNewIntent com CATEGORY_HOME volta o foco ao primeiro app).
+     * É o caminho de todo "volta para a HOME" do app, inclusive das regras que fecham um app (hora de dormir, tempo de
+     * tela, pausa infantil). Não usar GLOBAL_ACTION_HOME para isso (HomeIntentGateTest): ele abre a HOME do launcherx (prioridade 2) e depende de um evento de janela para trocar pela nossa. Na Sala
+     * (24/12/2026) a troca não veio depois de a hora de dormir fechar o YouTube e o launcherx ficou na frente por 57 s.
+     */
     fun irParaHome(ctx: Context) {
         if (devolvida(ctx)) {   // a tela inicial é a do Google agora: o "ir para a HOME" de dentro do app a abre, não a nossa
             try { ctx.startActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }

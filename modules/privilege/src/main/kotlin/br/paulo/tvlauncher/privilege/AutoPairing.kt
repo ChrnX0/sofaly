@@ -212,7 +212,7 @@ object AutoPairing {
         watchScreen(false)
         a.listener?.let { l -> runCatching { (a.app.getSystemService(Context.NSD_SERVICE) as NsdManager).stopServiceDiscovery(l) } }
         // Volta para a HOME (a caixinha do código fecha sozinha ao parear; sem parear, sai das Configurações do mesmo jeito).
-        TvAccessibility.service?.performGlobalAction(AccessibilityService.GLOBAL_ACTION_HOME)
+        br.paulo.tvlauncher.home.Home.irParaHome(a.app)
         log(a.app, (if (ok) "consertado: " else "não consertou: ") + why)
         // Onde se perdeu: o caminho (passos repetidos juntados) e o que a tela mostrava, sem números (sem IP/porta/código).
         if (!ok) {

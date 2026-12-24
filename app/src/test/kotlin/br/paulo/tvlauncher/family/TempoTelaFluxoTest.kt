@@ -8,6 +8,7 @@ import android.view.accessibility.AccessibilityEvent
 import br.paulo.tvlauncher.AppContext
 import br.paulo.tvlauncher.alarm.NaoPerturbe
 import br.paulo.tvlauncher.TvNotice
+import br.paulo.tvlauncher.TvScreens
 import br.paulo.tvlauncher.alarm.HoraDormir
 import br.paulo.tvlauncher.settings.Extras
 import org.junit.After
@@ -66,11 +67,13 @@ class TempoTelaFluxoTest {
         Extras.definirTexto(ctx, TempoTela.CHAVE_ESTADO, TempoTela.escrever(TempoTela.Estado(hoje(), minutos * 60_000L, 0)))
     }
 
-    private fun janelaCom(pacote: String, classe: String? = null): List<Int> {
+    private fun janelaCom(pacote: String, classe: String? = null): List<String> {
         val s = Robolectric.setupService(Servico::class.java)
         ViewingFront.set(pacote, classe)
         TempoTelaTv.janela(s)
-        return shadowOf(s).globalActionsPerformed
+        assertEquals("a HOME do sistema é a do Google", emptyList<Int>(), shadowOf(s).globalActionsPerformed)
+        return generateSequence { shadowOf(RuntimeEnvironment.getApplication()).nextStartedActivity }
+            .mapNotNull { it.component?.className }.toList()
     }
 
     private fun chave(ligada: Boolean) = Extras.prefs(ctx).edit().putBoolean(Extras.Chave.TEMPO_TELA.name, ligada).commit()
@@ -78,7 +81,7 @@ class TempoTelaFluxoTest {
     @Test fun desligadaDeFabricaNaoFechaNada() {
         assertEquals(false, Extras.ligado(ctx, Extras.Chave.TEMPO_TELA))
         usado(45)
-        assertEquals(emptyList<Int>(), janelaCom("com.netflix.ninja"))
+        assertEquals(emptyList<String>(), janelaCom("com.netflix.ninja"))
         assertEquals(emptyList<String>(), avisos)
     }
 
@@ -86,7 +89,7 @@ class TempoTelaFluxoTest {
         chave(true); usado(30)
         // O aviso sai no máximo a cada 10 s (elapsedRealtime). Na TV o relógio já passou disso; o do Robolectric começa em 0,1 s.
         org.robolectric.shadows.ShadowSystemClock.advanceBy(java.time.Duration.ofSeconds(11))
-        assertEquals(listOf(AccessibilityService.GLOBAL_ACTION_HOME), janelaCom("com.netflix.ninja"))
+        assertEquals(listOf(TvScreens.className(TvScreens.MAIN)), janelaCom("com.netflix.ninja"))
         assertEquals(1, avisos.size)
         assertTrue(avisos[0], avisos[0].startsWith(ctx.getString(br.paulo.tvlauncher.resources.R.string.tela_titulo) + "|"))
         assertTrue(avisos[0], avisos[0].endsWith("|" + ctx.getString(br.paulo.tvlauncher.resources.R.string.tela_acabou)))
@@ -94,30 +97,30 @@ class TempoTelaFluxoTest {
 
     @Test fun comTempoSobrandoNaoFecha() {
         chave(true); usado(10)
-        assertEquals(emptyList<Int>(), janelaCom("com.netflix.ninja"))
+        assertEquals(emptyList<String>(), janelaCom("com.netflix.ninja"))
         assertEquals(TempoTelaTv.restanteMs(ctx), 20 * 60_000L)
     }
 
     @Test fun aHomeEOsAppsLiberadosNaoFecham() {
         chave(true); usado(30)
         Extras.definirTexto(ctx, HoraDormir.CHAVE_PERMITIDOS, "com.google.android.youtube.tvkids")
-        assertEquals("app liberado pelos pais", emptyList<Int>(), janelaCom("com.google.android.youtube.tvkids"))
-        assertEquals("a nossa HOME", emptyList<Int>(), janelaCom(ctx.packageName, "br.paulo.tvlauncher.MainActivity"))
-        assertEquals("as Configurações da TV", emptyList<Int>(), janelaCom("com.android.tv.settings"))
+        assertEquals("app liberado pelos pais", emptyList<String>(), janelaCom("com.google.android.youtube.tvkids"))
+        assertEquals("a nossa HOME", emptyList<String>(), janelaCom(ctx.packageName, "br.paulo.tvlauncher.MainActivity"))
+        assertEquals("as Configurações da TV", emptyList<String>(), janelaCom("com.android.tv.settings"))
     }
 
     @Test fun maisTrintaMinutosReabremODia() {
         chave(true); usado(30)
         TempoTelaTv.darMais(ctx)
         assertEquals(30 * 60_000L, TempoTelaTv.restanteMs(ctx))
-        assertEquals(emptyList<Int>(), janelaCom("com.netflix.ninja"))
+        assertEquals(emptyList<String>(), janelaCom("com.netflix.ninja"))
     }
 
     @Test fun ontemNaoContaHoje() {
         chave(true)
         TempoTelaTv.definirCota(ctx, 30)
         Extras.definirTexto(ctx, TempoTela.CHAVE_ESTADO, TempoTela.escrever(TempoTela.Estado(20000101, 99 * 60_000L, 0)))
-        assertEquals(emptyList<Int>(), janelaCom("com.netflix.ninja"))
+        assertEquals(emptyList<String>(), janelaCom("com.netflix.ninja"))
         assertEquals(30 * 60_000L, TempoTelaTv.restanteMs(ctx))
     }
 }

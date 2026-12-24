@@ -175,7 +175,7 @@ object KidsBreakTv {
 
     private fun fecharNaPausa(servico: AccessibilityService, pacote: String?, classe: String?) {
         if (!conta(servico, pacote, classe)) return
-        servico.performGlobalAction(AccessibilityService.GLOBAL_ACTION_HOME)
+        br.paulo.tvlauncher.home.Home.irParaHome(servico)
         val agora = SystemClock.elapsedRealtime()
         if (ClockAge.of(ultimoAviso, agora) > 10_000) {
             ultimoAviso = agora
@@ -331,7 +331,7 @@ object KidsBreakTv {
                 avisar(app, app.getString(R.string.kids_break_now, KidsBreak.minutosDescanso(p.estado)))
                 val servico = TvAccessibility.service
                 if (servico != null && conta(app, pacote, classe))
-                    servico.performGlobalAction(AccessibilityService.GLOBAL_ACTION_HOME)
+                    br.paulo.tvlauncher.home.Home.irParaHome(servico)
             }
             KidsBreak.Evento.LIBERAR -> avisar(app, app.getString(R.string.kids_break_over))
             KidsBreak.Evento.NADA -> if (liberouNoReinicio) avisar(app, app.getString(R.string.kids_break_over))
