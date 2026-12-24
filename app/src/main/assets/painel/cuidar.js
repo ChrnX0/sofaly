@@ -46,6 +46,7 @@
 
   // [campos] falso: a resposta é de outra ação (lembrete, teste, pergunta na TV); o que está escolhido e ainda não foi gravado fica.
   function desenhar(e, campos = !mexeu || !atual) {
+    novoPedido('cuidar');   // uma leitura velha que ainda está no ar não volta por cima desta
     atual = e;
     let estado;
     if (!e.plano) estado = 'Disponível no plano Ultra.';
@@ -112,7 +113,9 @@
   function marcadas(id) { return [...$(id).querySelectorAll('input[type=checkbox]')].filter((c) => c.checked).map((c) => c.value); }
 
   async function carregar() {
-    try { desenhar(await cuidar('GET', '')); } catch (err) { mostrar($('statusCuidar'), textoErro(err)); }
+    const vale = novoPedido('cuidar');
+    try { const r = await cuidar('GET', ''); if (vale()) desenhar(r); }
+    catch (err) { if (vale()) mostrar($('statusCuidar'), textoErro(err)); }
   }
 
   $('cartaoCuidar').addEventListener('input', (ev) => { if (!ev.target.closest('#formLembreteCuidar')) mexeu = true; });

@@ -87,6 +87,7 @@ async function cadastrarDigital() {
 $('btnCadastrarDigital').addEventListener('click', cadastrarDigital);
 
 function desenharChaves(r) {
+  novoPedido('digitais');   // uma leitura velha que ainda está no ar não volta por cima desta
   const lista = $('listaDigitais');
   lista.replaceChildren();
   if (!r.disponivel) {
@@ -114,7 +115,8 @@ function desenharChaves(r) {
 }
 
 async function carregarChaves() {
-  try { const r = await chamar('GET', '/api/chave/lista'); desenharChaves(r); if (r.disponivel && !desafioGuardado) prepararDesafio(); } catch (e) { mostrar($('digitalTexto'), textoErro(e)); }
+  const vale = novoPedido('digitais');
+  try { const r = await chamar('GET', '/api/chave/lista'); if (!vale()) return; desenharChaves(r); if (r.disponivel && !desafioGuardado) prepararDesafio(); } catch (e) { mostrar($('digitalTexto'), textoErro(e)); }
 }
 
 // Tela de entrar: o botão só aparece onde dá certo (endereço do Tailscale, navegador com WebAuthn, digital cadastrada).

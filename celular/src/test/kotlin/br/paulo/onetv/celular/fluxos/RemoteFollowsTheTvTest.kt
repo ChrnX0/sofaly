@@ -361,4 +361,15 @@ class RemoteFollowsTheTvTest {
         c.resume()
         assertTrue("ao voltar, o painel não abriu para o PIN", TvFalsa.esperar(10_000) { shadowOf(c.get()).peekNextStartedActivity() != null })
     }
+
+    /** Troca de TV com a pergunta de 2 s no ar: a resposta da Sala não pode dar o nome dela ao Quarto. */
+    @Test fun lateAnswerDoesNotRenameTheNextTv() {
+        val sala = sala(); val quarto = quarto()
+        f.atrasoDe["/api/estado"] = 1_000
+        val c = abrir(sala)
+        assertTrue("a pergunta não chegou na Sala", TvFalsa.esperar { pedidos("/api/estado").isNotEmpty() })
+        c.newIntent(intentDe(quarto))
+        TvFalsa.drenar()
+        assertEquals("o Quarto ficou com o nome da Sala", "Quarto", Tvs.lista(app).first { it.ip == "127.0.0.2" }.nome)
+    }
 }

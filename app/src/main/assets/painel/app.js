@@ -1157,7 +1157,9 @@ const NOMES_PAPEL = { familia: 'Família', convidado: 'Visita de um dia' };
 async function carregarConvites() {
   const lista = $('listaConvites');
   let r;
-  try { r = await chamar('GET', '/api/papeis'); } catch (e) { mostrar($('statusConvites'), textoErro(e)); return; }
+  const vale = novoPedido('convites');
+  try { r = await chamar('GET', '/api/papeis'); } catch (e) { if (vale()) mostrar($('statusConvites'), textoErro(e)); return; }
+  if (!vale()) return;
   lista.replaceChildren();
   const convites = (r && r.convites) || [];
   if (!convites.length) { const p = document.createElement('p'); p.className = 'aviso'; p.textContent = 'Nenhum convite ativo.'; lista.append(p); return; }
@@ -1182,7 +1184,9 @@ document.addEventListener('aba', (ev) => { if (ev.detail === 'remoto' && documen
 async function carregarCelulares() {
   const lista = $('listaCelulares');
   let r;
-  try { r = await chamar('GET', '/api/aparelhos'); } catch (e) { mostrar($('statusCelulares'), textoErro(e)); return; }
+  const vale = novoPedido('celulares');
+  try { r = await chamar('GET', '/api/aparelhos'); } catch (e) { if (vale()) mostrar($('statusCelulares'), textoErro(e)); return; }
+  if (!vale()) return;
   lista.replaceChildren();
   const aparelhos = (r && r.aparelhos) || [];
   if (!aparelhos.length) { const p = document.createElement('p'); p.className = 'aviso'; p.textContent = 'Nenhum celular com acesso.'; lista.append(p); return; }
@@ -2318,11 +2322,13 @@ async function desenharSofy(agora) {
     const consertos = $('sofyAjudarConsertos');
     const falhas = $('sofyRelatoriosFalhas');
     const mostrar = (r) => {
+      novoPedido('sofyOpcoes');   // uma leitura velha que ainda está no ar não volta por cima desta
       ajudar.checked = !!r.community_share; consertos.checked = !!r.fleet_consent; consertos.disabled = !r.community_share;
       // Relatórios de falhas: independente de "Ajudar outras casas" (como na TV); some se o build não tem o serviço.
       if ('sentry_on' in r) { $('blocoSentry').hidden = !r.sentry_available; falhas.checked = !!r.sentry_on; }
     };
-    try { mostrar(await chamar('GET', '/api/sofy')); } catch (e) { /* fica como está */ }
+    const vale = novoPedido('sofyOpcoes');
+    try { const r = await chamar('GET', '/api/sofy'); if (vale()) mostrar(r); } catch (e) { /* fica como está */ }
     if (!ajudar.dataset.ligada) {
       ajudar.dataset.ligada = '1';
       ajudar.addEventListener('change', async () => {
@@ -2704,7 +2710,9 @@ $('arquivoVideos').addEventListener('change', async (ev) => {
 async function carregarPerfis() {
   const lista = $('listaPerfis');
   let r;
-  try { r = await chamar('GET', '/api/perfil'); } catch (e) { mostrar($('statusPerfil'), textoErro(e)); return; }
+  const vale = novoPedido('perfis');
+  try { r = await chamar('GET', '/api/perfil'); } catch (e) { if (vale()) mostrar($('statusPerfil'), textoErro(e)); return; }
+  if (!vale()) return;
   lista.replaceChildren();
   if (faltaLista(r, 'contas')) { mostrar($('statusPerfil'), textoErro(RESPOSTA_INCOMPLETA())); return; }
   $('dicaPerfilGoogle').hidden = !r.google;
@@ -3120,9 +3128,11 @@ function desenharBloqueio(r) {
 // (data-ate), e marcar um canal recarrega a mesma quantidade. Antes o painel parava nos 300 primeiros.
 const CANAIS_POR_PAGINA = 300;
 async function carregarCanaisDaCategoria(grupo, caixa) {
+  const vale = novoPedido('canais:' + grupo);   // bloquear dois canais seguidos: vale a última leitura
   try {
     const ate = Number(caixa.dataset.ate) || CANAIS_POR_PAGINA;
     const r = await chamar('GET', '/api/parental/channels?grupo=' + encodeURIComponent(grupo) + '&ate=' + ate);
+    if (!vale()) return;
     const itens = r.canais.map((c) => itemAlternavel(c.nome, null, c.bloqueado || r.bloqueadaInteira,
       r.bloqueadaInteira ? 'bloqueado pela categoria' : 'bloqueado', async () => {
         if (r.bloqueadaInteira) { mostrar($('statusBloqueio'), 'a categoria inteira está bloqueada'); return; }
@@ -3141,11 +3151,12 @@ async function carregarCanaisDaCategoria(grupo, caixa) {
       itens.push(mais);
     }
     caixa.replaceChildren(...itens);
-  } catch (e) { mostrar($('statusBloqueio'), textoErro(e)); }
+  } catch (e) { if (vale()) mostrar($('statusBloqueio'), textoErro(e)); }
 }
 
 async function carregarBloqueio() {
-  try { const r = await chamar('GET', '/api/parental/categories'); desenharBloqueio(r); bloqueioCarregado = !r.vazio; }
+  const vale = novoPedido('bloqueio');
+  try { const r = await chamar('GET', '/api/parental/categories'); if (!vale()) return; desenharBloqueio(r); bloqueioCarregado = !r.vazio; }
   catch (e) { mostrar($('statusBloqueio'), textoErro(e)); }
 }
 

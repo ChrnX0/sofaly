@@ -322,7 +322,7 @@ cenarios['receitas'] = async () => {
       try { return await fazer(); } catch (e) { c.erro = e.message; c.pin = e instanceof PrecisaPin; return null; }
     },
   });
-  rodar(ctx, funcoesDe('ideias.js', 'el', 'botao', 'textoAvisoReceita', 'semPinNaTv', 'desenharReceitas', 'aplicarReceita', 'desfazerReceita'));
+  rodar(ctx, funcoes('novoPedido') + '\n' + funcoesDe('ideias.js', 'el', 'botao', 'textoAvisoReceita', 'semPinNaTv', 'desenharReceitas', 'aplicarReceita', 'desfazerReceita'));
   ctx.desenharReceitas(R(null));
   const textos = (e) => (typeof e === 'string' ? [e] : [e.textContent, ...e.filhos.flatMap(textos)]).filter(Boolean);
   const cartoes = () => $('listaReceitas').filhos;

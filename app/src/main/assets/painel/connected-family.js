@@ -97,6 +97,7 @@
 
   function desenhar(e) {
     if (!e || typeof e !== 'object') return;
+    novoPedido('familiaConectada');   // uma leitura velha que ainda está no ar não volta por cima desta
     atual = e;
     const ligado = !!e.on;
     const link = e.link || '';
@@ -131,10 +132,13 @@
   }
 
   async function carregar() {
+    const vale = novoPedido('familiaConectada');
     try {
-      desenhar(await fam('GET', ''));
+      const r = await fam('GET', '');
+      if (!vale()) return;
+      desenhar(r);
       mostrar($('statusFamiliaConectada'), '');
-    } catch (err) { mostrar($('statusFamiliaConectada'), textoErro(err)); }
+    } catch (err) { if (vale()) mostrar($('statusFamiliaConectada'), textoErro(err)); }
   }
 
   function iniciar() {

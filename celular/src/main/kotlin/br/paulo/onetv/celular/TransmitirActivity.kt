@@ -83,7 +83,9 @@ class TransmitirActivity : Activity() {
     private fun enviar(ap: TransmitirRegras.Aparelho) {
         val minha = ++rodada
         situacao.dizer(getString(R.string.cel_cast_enviando, ap.nome))
-        ApiTv.emSegundoPlano {
+        // Enviar e parar vão na mesma fila, na ordem do toque: soltos, o "Parar" podia chegar antes do envio e a TV seguia
+        // transmitindo com a tela dizendo "parada" (24/12/2026).
+        ApiTv.emOrdem {
             val r = ApiTv.chamar(tv, "POST", TransmitirRegras.caminhoEnviar(ap.id))
             ui.post {
                 if (!vivo(minha)) return@post
@@ -132,7 +134,7 @@ class TransmitirActivity : Activity() {
 
     private fun pararTransmissao() {
         val minha = ++rodada
-        ApiTv.emSegundoPlano {
+        ApiTv.emOrdem {
             val r = ApiTv.chamar(tv, "POST", TransmitirRegras.PARAR)
             ui.post {
                 if (!vivo(minha)) return@post
