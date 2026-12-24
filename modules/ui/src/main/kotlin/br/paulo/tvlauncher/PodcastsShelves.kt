@@ -121,7 +121,7 @@ internal fun PodcastsActivity.montarPrincipal(l: MutableList<CruzOuvir.Prateleir
         l += CruzOuvir.Prateleira("buscar", getString(R.string.pod_procurar), IconeOuvir.Tipo.BUSCAR, listOf(
             CruzOuvir.Item("buscar", getString(R.string.pod_buscar), getString(R.string.pod_atribuicao), IconeOuvir.Tipo.BUSCAR, abrir = { pedirBusca() }),
             CruzOuvir.Item("em_alta", getString(R.string.pod_em_alta), getString(R.string.pod_atribuicao), IconeOuvir.Tipo.EM_ALTA, abrir = {
-                procurar(getString(R.string.pod_em_alta)) { PodcastBusca.emAlta(Locale.getDefault().language) }
+                procurar(getString(R.string.pod_em_alta)) { PodcastBusca.emAlta(LanguageCode.of()) }
             })))
     }
     l += CruzOuvir.Prateleira("adicionar", getString(R.string.pod_adicionar), IconeOuvir.Tipo.ADICIONAR, listOf(

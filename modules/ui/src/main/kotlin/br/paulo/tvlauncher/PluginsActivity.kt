@@ -35,6 +35,8 @@ import br.paulo.tvlauncher.home.PluginsTv
 class PluginsActivity : Activity() {
     private val trabalho = Executors.newSingleThreadExecutor { r -> Thread(r, "Plugins").apply { isDaemon = true } }
     private var aberto: android.app.Dialog? = null
+    /** As linhas da tela desenhada agora: (seção, item) -> linha. Refazer a tela devolve o foco à mesma ([montarCom]). */
+    private var linhas: Map<Pair<String, String>, android.view.View> = emptyMap()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -86,13 +88,20 @@ class PluginsActivity : Activity() {
         // Molde das telas de ajuste (ColumnsScreen; passada da Sala 27/11/2026: esta ainda era a coluna única esticada,
         // com os títulos de seção no meio da lista). Agora cada tipo de plugin é uma seção do trilho à esquerda.
         val t = ColumnsScreen(this, getString(R.string.plg_titulo), getString(R.string.wp_det))
+        // Escolher um pacote de ícones, instalar um plugin ou voltar da Play Store refaz a tela: quem estava numa linha
+        // continua nela (24/12/2026; antes o foco caía sempre no 1º item do trilho). A linha que sumiu cede à 1ª da seção.
+        val ondeEstava = linhas.entries.firstOrNull { it.value.hasFocus() }?.key
+        val novas = LinkedHashMap<Pair<String, String>, android.view.View>()
+        var secao = ""
+        fun abrir(nome: String) = t.section(nome).also { secao = nome }
+        fun android.widget.LinearLayout.por(item: String, linha: android.view.View) { novas[secao to item] = linha; addView(linha, t.lpRow()) }
         var coluna: android.widget.LinearLayout
         val fundos = c.fundos
         val pacotes = c.pacotes
         val cartoes = c.cartoes
 
         // ---- Fundos
-        coluna = t.section(getString(R.string.wp_secao_fundos))
+        coluna = abrir(getString(R.string.wp_secao_fundos))
         if (fundos.isEmpty()) coluna.addView(Estilo.texto(this, Estilo.Papel.LEGENDA, getString(R.string.wp_nenhum_fundo)))
         val escolhido = WallpaperPlugins.escolhidoId(this)
         for (f in fundos) {
@@ -100,35 +109,35 @@ class PluginsActivity : Activity() {
             val valor = Estilo.valor(this, if (emUso) getString(R.string.wp_em_uso) else "", seta = !emUso)
             // Desligado pela guarda de saúde (ExtensionHealth): o motivo no lugar do tipo, até o dono ligar de novo.
             val sub = (if (!emUso) PluginsTv.motivoDesligado(this, f.pacote) else null) ?: getString(R.string.wp_tipo_fundo)
-            coluna.addView(Estilo.linhaOpcao(this, f.nome, sub, valor).apply {
+            coluna.por(f.id, Estilo.linhaOpcao(this, f.nome, sub, valor).apply {
                 setOnClickListener { menuFundo(f, emUso) }
-            }, t.lpRow())
+            })
         }
 
         // ---- Ícones
-        coluna = t.section(getString(R.string.wp_secao_icones))
+        coluna = abrir(getString(R.string.wp_secao_icones))
         if (pacotes.isEmpty()) coluna.addView(Estilo.texto(this, Estilo.Papel.LEGENDA, getString(R.string.wp_nenhum_icone)))
         for ((pac, nome) in pacotes) {
             val emUso = PacoteIcones.escolhido(this) == pac
             val valor = Estilo.valor(this, if (emUso) getString(R.string.wp_em_uso) else getString(R.string.wp_usar_icones), seta = !emUso)
-            coluna.addView(Estilo.linhaOpcao(this, nome, getString(R.string.wp_icones_det), valor).apply {
+            coluna.por(pac, Estilo.linhaOpcao(this, nome, getString(R.string.wp_icones_det), valor).apply {
                 setOnClickListener {
                     if (!pro()) return@setOnClickListener
                     PacoteIcones.escolher(this@PluginsActivity, if (emUso) "" else pac)   // de novo no que está em uso = desliga
                     montar()
                 }
-            }, t.lpRow())
+            })
         }
 
         // ---- Cartões
-        coluna = t.section(getString(R.string.wp_secao_cartoes))
+        coluna = abrir(getString(R.string.wp_secao_cartoes))
         if (cartoes.isEmpty()) coluna.addView(Estilo.texto(this, Estilo.Papel.LEGENDA, getString(R.string.plg_nenhum)))
         for (p in cartoes) {
             val valor = Estilo.valor(this, "", seta = false)
             fun pintar() { valor.text = getString(if (PluginsTv.permitido(this, p.pacote)) R.string.plg_ligado else R.string.plg_desligado) }
             pintar()
             val sub = (if (!PluginsTv.permitido(this, p.pacote)) PluginsTv.motivoDesligado(this, p.pacote) else null) ?: p.pacote
-            coluna.addView(Estilo.linhaOpcao(this, p.nome, sub, valor).apply {
+            coluna.por(p.pacote, Estilo.linhaOpcao(this, p.nome, sub, valor).apply {
                 setOnClickListener {
                     val novo = !PluginsTv.permitido(this@PluginsActivity, p.pacote)
                     if (novo && !PlanosTv.pedir(this@PluginsActivity, Planos.Recurso.PLUGINS)) return@setOnClickListener   // ligar: Pro
@@ -136,19 +145,19 @@ class PluginsActivity : Activity() {
                         android.widget.Toast.makeText(this@PluginsActivity, getString(R.string.plg_limite, PluginCartao.MAX_PLUGINS), android.widget.Toast.LENGTH_LONG).show()
                     pintar()
                 }
-            }, t.lpRow())
+            })
         }
 
         // ---- Botões do painel rápido (PluginTile, 24/11/2026)
         val botoes = c.botoes
-        coluna = t.section(getString(R.string.ext_secao_botoes))
+        coluna = abrir(getString(R.string.ext_secao_botoes))
         if (botoes.isEmpty()) coluna.addView(Estilo.texto(this, Estilo.Papel.LEGENDA, getString(R.string.ext_nenhum_botao)))
         for (p in botoes) {
             val valor = Estilo.valor(this, "", seta = false)
             fun pintar() { valor.text = getString(if (PluginTilesTv.permitido(this, p.pacote)) R.string.plg_ligado else R.string.plg_desligado) }
             pintar()
             val sub = (if (!PluginTilesTv.permitido(this, p.pacote)) PluginsTv.motivoDesligado(this, p.pacote) else null) ?: p.pacote
-            coluna.addView(Estilo.linhaOpcao(this, p.nome, sub, valor).apply {
+            coluna.por(p.pacote, Estilo.linhaOpcao(this, p.nome, sub, valor).apply {
                 setOnClickListener {
                     val novo = !PluginTilesTv.permitido(this@PluginsActivity, p.pacote)
                     if (novo && !PlanosTv.pedir(this@PluginsActivity, Planos.Recurso.PLUGINS)) return@setOnClickListener
@@ -156,44 +165,46 @@ class PluginsActivity : Activity() {
                         android.widget.Toast.makeText(this@PluginsActivity, getString(R.string.plg_limite, PluginTile.MAX), android.widget.Toast.LENGTH_LONG).show()
                     pintar()
                 }
-            }, t.lpRow())
+            })
         }
 
         // ---- Widgets de outros apps (PluginWidgetsTv, 24/11/2026): vivos na HOME; o modo de edição põe, move e tira.
         if (PluginWidgetsTv.existe(this)) {
-            coluna = t.section(getString(R.string.ext_secao_widgets))
+            coluna = abrir(getString(R.string.ext_secao_widgets))
             val n = PluginWidgetsTv.escolhidos(this).size
-            coluna.addView(Estilo.linhaOpcao(this, getString(R.string.wdg_titulo), getString(R.string.wdg_det),
+            coluna.por("widgets", Estilo.linhaOpcao(this, getString(R.string.wdg_titulo), getString(R.string.wdg_det),
                 Estilo.valor(this, "$n / ${PluginWidget.MAX}")).apply {
                 setOnClickListener { if (pro()) startActivity(TvScreens.intent(this@PluginsActivity, TvScreens.WIDGET_LAYOUT)) }
-            }, t.lpRow())
+            })
         }
 
         // ---- Loja curada (21/12/2026): os mesmos apps e repositórios do painel. Some onde a loja não pode instalar APK (Play).
         c.loja?.let { loja ->
-            coluna = t.section(getString(R.string.tvr_loja))
+            coluna = abrir(getString(R.string.tvr_loja))
             for (a in loja) {
                 val valor = Estilo.valor(this, if (a.instalado) getString(R.string.wp_instalado) else "", seta = true)
-                coluna.addView(Estilo.linhaOpcao(this, a.item.nome, a.item.repo, valor).apply { setOnClickListener { oferecerApp(a) } }, t.lpRow())
+                coluna.por(a.item.id, Estilo.linhaOpcao(this, a.item.nome, a.item.repo, valor).apply { setOnClickListener { oferecerApp(a) } })
             }
-            coluna.addView(Estilo.linhaOpcao(this, getString(R.string.tvr_somar), getString(R.string.tvr_somar_det)).apply {
+            coluna.por("somar", Estilo.linhaOpcao(this, getString(R.string.tvr_somar), getString(R.string.tvr_somar_det)).apply {
                 setOnClickListener { somarRepositorio() }
-            }, t.lpRow())
+            })
         }
 
         // ---- Conseguir plugins (vitrine)
-        coluna = t.section(getString(R.string.wp_secao_descobrir))
+        coluna = abrir(getString(R.string.wp_secao_descobrir))
         for ((e, ja) in c.vitrine) {
             val tipo = getString(if (e.tipo == PluginCatalog.Tipo.FUNDO) R.string.wp_tipo_fundo else R.string.wp_tipo_icones)
             val valor = Estilo.valor(this, if (ja) getString(R.string.wp_instalado) else "", seta = !ja)
-            coluna.addView(Estilo.linhaOpcao(this, e.nome, listOf(tipo, PluginsTv.descricao(this, e)).filter { it.isNotEmpty() }.joinToString(" · "), valor).apply {
+            coluna.por(e.nome, Estilo.linhaOpcao(this, e.nome, listOf(tipo, PluginsTv.descricao(this, e)).filter { it.isNotEmpty() }.joinToString(" · "), valor).apply {
                 setOnClickListener { if (ja) montar() else oferecer(e) }
-            }, t.lpRow())
+            })
         }
         AjustarNoCelular.naColuna(this, t, coluna, DestinoPainel.PLUGINS, getString(R.string.plg_titulo))
         coluna.addView(Estilo.texto(this, Estilo.Papel.LEGENDA, getString(R.string.plg_seguranca)).apply { setPaddingRelative(0, dp(12), 0, 0) })
         setContentView(t.root)
-        t.start()   // começa no trilho: o tipo de plugin primeiro, como nas Configurações
+        linhas = novas
+        // Ao abrir começa no trilho: o tipo de plugin primeiro, como nas Configurações.
+        t.start(ondeEstava?.let { novas[it] ?: t.firstRowOf(it.first) })
     }
 
     private fun instaladoNoSistema(p: String) =

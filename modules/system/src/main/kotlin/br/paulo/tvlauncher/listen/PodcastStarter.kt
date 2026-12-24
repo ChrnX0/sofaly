@@ -55,7 +55,7 @@ object PodcastStarter {
 
     /** A lista do idioma da TV: "pt-br" se existir, senão "pt", senão a [RESERVA]. */
     fun doIdioma(mapa: Map<String, List<Sugestao>>, local: Locale): List<Sugestao> {
-        val lingua = local.language.lowercase(Locale.ROOT)
+        val lingua = br.paulo.tvlauncher.LanguageCode.of(local)
         val pais = local.country.lowercase(Locale.ROOT)
         return listOf("$lingua-$pais", lingua, RESERVA).firstNotNullOfOrNull { mapa[it] }.orEmpty()
     }

@@ -72,6 +72,10 @@ class AddonsActivity : Activity() {
     internal val rede = Executors.newSingleThreadExecutor()
     internal val pilha = ArrayList<Nivel>()
     internal var ocupado = false
+    /** O número do último pedido à rede: a resposta de um que a pessoa largou (VOLTAR) não mexe mais na tela. */
+    internal var pedido = 0
+    /** Na frente? O próximo episódio só começa sozinho com a pessoa aqui (a busca das fontes leva segundos). */
+    internal var visivel = false
     private var semSpoiler = false
     private var posicoes: Map<String, Posicao> = emptyMap()
 
@@ -126,7 +130,9 @@ class AddonsActivity : Activity() {
         }
     }
 
-    override fun onStop() { super.onStop(); pararContagem() }
+    override fun onStart() { super.onStart(); visivel = true }
+
+    override fun onStop() { super.onStop(); visivel = false; pararContagem() }
 
     override fun onDestroy() { tela.removeCallbacksAndMessages(null); rede.shutdownNow(); super.onDestroy() }
 
@@ -201,6 +207,9 @@ class AddonsActivity : Activity() {
         val nivel = pilha.lastOrNull() ?: return
         val linha = nivel.itens.getOrNull(pos) as? Linha ?: return
         nivel.foco = pos
+        // OK durante o "próximo em N s": começa já. A contagem para aqui; se seguisse, tocava por cima da lista de fontes.
+        val contava = contando != null
+        pararContagem()
         when (val a = linha.alvo) {
             Buscar -> pedirBusca()
             Adicionar -> AddonInstallDialog.mostrar(this) { desenharRaiz() }
@@ -209,7 +218,7 @@ class AddonsActivity : Activity() {
             is AddonsTv.Linha -> abrirCatalogo(a)
             is Mais -> abrirCatalogo(a.linha, a.skip, a.busca)
             is ItemDe -> abrirItem(a)
-            is EpisodioDe -> abrirFontes(a.ficha.item.nome, a.ficha.item.tipo, a.v.id, a.ficha, a.v, a.ficha.item)
+            is EpisodioDe -> if (contava) seguir(a.ficha, a.v) else abrirFontes(a.ficha.item.nome, a.ficha.item.tipo, a.v.id, a.ficha, a.v, a.ficha.item)
             is FonteDe -> { seguidos = 0; tocar(a, nivel.ficha, nivel.video, nivel.ficha?.item?.nome ?: nivel.titulo) }
         }
     }
@@ -266,7 +275,9 @@ class AddonsActivity : Activity() {
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
         if (keyCode == KeyEvent.KEYCODE_BACK) {
             if (camada.visibility == View.VISIBLE) { fecharPainel(); return true }
-            if (pilha.size > 1 && !ocupado) {
+            // Carregando: VOLTAR larga o pedido e fica onde estava (antes fechava a tela inteira).
+            if (ocupado) { pedido++; ocupado = false; aviso.text = contagem(pilha.last()); return true }
+            if (pilha.size > 1) {
                 pilha.removeAt(pilha.lastIndex)
                 desenhar(contagem(pilha.last()))
                 return true

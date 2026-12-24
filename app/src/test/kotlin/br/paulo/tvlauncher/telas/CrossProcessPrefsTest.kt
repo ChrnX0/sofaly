@@ -159,6 +159,35 @@ class CrossProcessPrefsTest {
 
     private fun nosso(classe: String) = classe.startsWith("br.paulo.tvlauncher.")
 
+    /**
+     * 24/12/2026: a cópia do :player era mudada no lugar enquanto outra thread lia sem trava. Entre o clear e o put da
+     * MESMA gravação a chave sumia e a leitura devolvia o padrão; e copiar tudo (getAll) no meio quebrava.
+     */
+    @Test fun quemLeNuncaVeOMeioDeUmaGravacao() {
+        dono.edit().putInt("fixa", 1).commit()
+        val p = player()
+        assertEquals(1, p.getInt("fixa", -1))
+        val fim = java.util.concurrent.atomic.AtomicBoolean(false)
+        val erro = java.util.concurrent.atomic.AtomicReference<String?>(null)
+        val leitor = Thread {
+            while (!fim.get() && erro.get() == null) runCatching {
+                if (p.getInt("fixa", -1) != 1) erro.compareAndSet(null, "leu o padrão no meio da gravação")
+                if (p.all["fixa"] != 1) erro.compareAndSet(null, "getAll sem a chave")
+            }.onFailure { erro.compareAndSet(null, it.toString()) }
+        }.apply { start() }
+        for (i in 0 until 3000) {
+            if (erro.get() != null) break
+            p.edit().clear().putInt("fixa", 1).apply { for (k in 0 until 40) putInt("n$i-$k", k) }.apply()
+        }
+        fim.set(true); leitor.join()
+        // A fila de gravações é do processo: espera a última chegar ao dono, senão o resto cai em cima do próximo teste.
+        p.edit().putInt("ultima", 1).apply()
+        val limite = System.nanoTime() + 60_000_000_000L
+        while (!dono.contains("ultima") && System.nanoTime() < limite) Thread.sleep(5)
+        assertTrue("as gravações chegaram ao dono", dono.contains("ultima"))
+        assertNull(erro.get(), erro.get())
+    }
+
     @Test fun arquivoGrandeFicaLocal() {
         val grande = "x".repeat((CrossProcessPrefs.MAX_BYTES + 10).toInt())
         dono.edit().putString("cache", grande).commit()

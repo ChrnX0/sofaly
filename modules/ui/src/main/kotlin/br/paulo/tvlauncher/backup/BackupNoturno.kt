@@ -340,6 +340,13 @@ object BackupNoturno {
     }
 
     /**
+     * Escreve e só volta com os bytes no disco (fsync). Sem isto a troca do .tmp pelo definitivo pode chegar ao disco
+     * antes do conteúdo: a luz cai logo depois e sobra um arquivo de 0 byte com o nome certo (já visto no backup diário,
+     * ver BackupAutomatico).
+     */
+    fun escreverNoDisco(f: File, bytes: ByteArray) = java.io.FileOutputStream(f).use { it.write(bytes); it.fd.sync() }
+
+    /**
      * Grava a cópia [nome] em [dir] e deixa só as 7 mais novas.
      * Porquê: disco cheio, pendrive tirado no meio ou luz que cai deixavam um "<nome>.tmp" que nada limpava (nem a
      * rotação, nem a manutenção), e com 7 cópias velhas e o disco cheio nenhuma cópia nova entrava nunca mais.
@@ -348,7 +355,7 @@ object BackupNoturno {
      * troca pelo destino com renameTo direto e só apaga o antigo se o sistema não substituir.
      * [escrever] só existe para o teste simular disco cheio.
      */
-    fun gravarLocal(dir: File, nome: String, bytes: ByteArray, escrever: (File, ByteArray) -> Unit = { f, b -> f.writeBytes(b) }) {
+    fun gravarLocal(dir: File, nome: String, bytes: ByteArray, escrever: (File, ByteArray) -> Unit = ::escreverNoDisco) {
         if (!dir.isDirectory && !dir.mkdirs()) throw ErroMotivo.SemDestino("não criei a pasta ${dir.name}")
         dir.list()?.filter { it.endsWith(".tmp") && BackupNoturnoRegras.nomeValido(it.removeSuffix(".tmp")) }
             ?.forEach { File(dir, it).delete() }

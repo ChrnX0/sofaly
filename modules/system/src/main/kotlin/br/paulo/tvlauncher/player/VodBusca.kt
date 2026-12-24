@@ -92,7 +92,9 @@ object VodBusca {
                         ?: run { recusadas += "$tipo: a série não abriu (sem internet?)" }
                 }
                 is ComandosIa.Acao.Continuar -> {
-                    val i = recentes(d, 1).firstOrNull()
+                    // Filme visto até o fim não é "o que eu estava vendo": ia para o player e recomeçava do zero, com outro
+                    // parado no meio logo atrás. Vale a regra da linha Continuar das telas (24/12/2026).
+                    val i = recentes(d, Int.MAX_VALUE).firstOrNull { it !is Item.DeFilme || Vod.deveRetomar(d.posicoes[it.filme.chave]) }
                     if (i == null) recusadas += "$tipo: nada começado em Filmes e Séries"
                     else continuarItem(i, d)?.let { acoes += ComandosIa.Acao.Continuar(it) } ?: run { recusadas += "$tipo: a série não abriu (sem internet?)" }
                 }

@@ -281,8 +281,8 @@
     <string name="diag_lat">%1$d ms do internetu</string>
     <string name="diag_sem_resp">brak odpowiedzi z internetu</string>
     <string name="diag_wifi">%1$s · sygnał %2$d dBm · %3$d Mb/s · %4$s</string>
-    <string name="diag_validou">Android zweryfikował Wi-Fi</string>
-    <string name="diag_nao_validou">Android NIE zweryfikował Wi-Fi</string>
+    <string name="diag_validou">Android zweryfikował sieć</string>
+    <string name="diag_nao_validou">Android NIE zweryfikował sieci</string>
     <string name="diag_net_ok">działa (test w %1$d ms) · %2$s</string>
     <string name="diag_net_falhou">test nie dotarł do Google · %1$s</string>
     <string name="diag_net_estranha">dziwna odpowiedź (%1$d): sieć może wymagać logowania · %2$s</string>

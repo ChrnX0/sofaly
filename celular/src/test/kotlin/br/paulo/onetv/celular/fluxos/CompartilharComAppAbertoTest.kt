@@ -40,4 +40,20 @@ class CompartilharComAppAbertoTest {
         val depois = mutableListOf<String>().also { textos(c.get().window.decorView, it) }
         assertEquals(true, depois.contains(app.getString(R.string.cel_mandar_para)))
     }
+
+    /** Foto para a única TV, que foi salva sem o QR: a lista fica aberta (ler o QR e mandar), em vez de fechar e perder a foto. */
+    @Test fun arquivoParaTvUnicaSemQrDeixaAListaAberta() {
+        Tvs.guardar(app, Pareamento.Tv("Sala", "192.168.1.50", "", "", "aaaa0001", ""))
+        val foto = Intent(Intent.ACTION_SEND).setType("image/jpeg")
+            .putExtra(Intent.EXTRA_STREAM, android.net.Uri.parse("content://galeria/1"))
+        val fria = Robolectric.buildActivity(TvsActivity::class.java, foto).setup().get()
+        assertEquals("fechou e perdeu a foto", false, fria.isFinishing)
+        val aberta = Robolectric.buildActivity(TvsActivity::class.java, Intent(Intent.ACTION_MAIN)).setup()
+        aberta.newIntent(foto)
+        assertEquals("fechou e perdeu a foto (app já aberto)", false, aberta.get().isFinishing)
+        // Texto continua indo direto para o painel, que aceita o PIN.
+        val texto = Robolectric.buildActivity(TvsActivity::class.java,
+            Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, "oi")).setup().get()
+        assertEquals(true, texto.isFinishing)
+    }
 }

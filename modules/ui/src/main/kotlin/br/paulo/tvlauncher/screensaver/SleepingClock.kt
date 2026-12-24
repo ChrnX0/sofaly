@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.screensaver
 
+import br.paulo.tvlauncher.TimeText
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Paint
@@ -18,7 +19,6 @@ import br.paulo.tvlauncher.DesignTokens
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.weather.ForecastData
-import java.util.Date
 import kotlin.math.cos
 import kotlin.math.sin
 
@@ -260,10 +260,9 @@ class SleepingClock(
             val agoraMs = System.currentTimeMillis()
             faixas = if (f == null) emptyList() else ReguaConta.faixasDeChuva(f.hChuva.drop(f.i0).take(HORAS + 1), CHUVA_NA_REGUA)
             solEm = porDoSol?.let { ((it - agoraMs) / 3_600_000f / HORAS).takeIf { x -> x in 0f..1f } }
-            val hf = android.text.format.DateFormat.getTimeFormat(ctx)
             val r = mutableListOf<Triple<Float, String, Int>>()
             r += Triple(0f, listOfNotNull(ctx.getString(R.string.pv_agora).lowercase(), tempAgora?.let { "$it°" }).joinToString(" "), Estilo.TEXTO_2)
-            solEm?.let { s -> if (s in 0.18f..0.72f) r += Triple(s, "☀ " + hf.format(Date(porDoSol!!)), Estilo.OURO) }
+            solEm?.let { s -> if (s in 0.18f..0.72f) r += Triple(s, "☀ " + TimeText.clock(porDoSol!!), Estilo.OURO) }
             if (f != null) {
                 val i12 = f.i0 + HORAS
                 if (i12 < f.hTempo.size) r += Triple(1f, "${br.paulo.tvlauncher.weather.ForecastText.hora(ctx, f.hTempo[i12].substring(11, 13).toInt())} ${Math.round(f.hTemp[i12]).toInt()}°", Estilo.TEXTO_2)

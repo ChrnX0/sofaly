@@ -12,6 +12,7 @@ import java.security.KeyFactory
 import java.security.KeyPair
 import java.security.KeyPairGenerator
 import java.security.MessageDigest
+import java.security.spec.InvalidKeySpecException
 import java.security.spec.PKCS8EncodedKeySpec
 import java.security.spec.X509EncodedKeySpec
 import kotlin.concurrent.thread
@@ -47,14 +48,19 @@ object ShellProprio {
         val fPub = File(ctx.filesDir, "adb_key.x509")
         val kf = KeyFactory.getInstance("RSA")
         if (fPriv.exists() && fPub.exists()) {
-            val priv = kf.generatePrivate(PKCS8EncodedKeySpec(fPriv.readBytes()))
-            val pub = kf.generatePublic(X509EncodedKeySpec(fPub.readBytes()))
-            return KeyPair(pub, priv)
+            val bPriv = fPriv.readBytes(); val bPub = fPub.readBytes()   // erro de leitura (disco) sobe: a chave pode estar boa
+            try {
+                return KeyPair(kf.generatePublic(X509EncodedKeySpec(bPub)), kf.generatePrivate(PKCS8EncodedKeySpec(bPriv)))
+            } catch (e: InvalidKeySpecException) {
+                // Lido inteiro e não é uma chave (0 byte: a luz caiu logo depois de gravar). Esta não volta mais; antes o
+                // erro se repetia para sempre e nem parear de novo funcionava. Uma chave nova só pede parear outra vez.
+                Log.w(TAG, "chave ADB estragada (${bPriv.size} e ${bPub.size} bytes): gerando outra; precisa parear de novo")
+            }
         }
         val kp = KeyPairGenerator.getInstance("RSA").apply { initialize(2048) }.generateKeyPair()
         fun gravar(destino: File, bytes: ByteArray) {
             val tmp = File(destino.path + ".tmp")
-            tmp.writeBytes(bytes)
+            java.io.FileOutputStream(tmp).use { it.write(bytes); it.fd.sync() }   // no disco antes da troca (queda de luz)
             if (!tmp.renameTo(destino)) { destino.writeBytes(bytes); tmp.delete() }
         }
         gravar(fPub, kp.public.encoded)

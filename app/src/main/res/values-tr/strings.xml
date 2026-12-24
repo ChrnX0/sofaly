@@ -281,8 +281,8 @@
     <string name="diag_lat">internete %1$d ms</string>
     <string name="diag_sem_resp">internetten yanıt yok</string>
     <string name="diag_wifi">%1$s · sinyal %2$d dBm · %3$d Mbps · %4$s</string>
-    <string name="diag_validou">Android Wi-Fi’yi doğruladı</string>
-    <string name="diag_nao_validou">Android Wi-Fi’yi DOĞRULAMADI</string>
+    <string name="diag_validou">Android ağı doğruladı</string>
+    <string name="diag_nao_validou">Android ağı DOĞRULAMADI</string>
     <string name="diag_net_ok">çalışıyor (test %1$d ms) · %2$s</string>
     <string name="diag_net_falhou">test Google’a ulaşmadı · %1$s</string>
     <string name="diag_net_estranha">tuhaf yanıt (%1$d): ağ oturum açma isteyebilir · %2$s</string>

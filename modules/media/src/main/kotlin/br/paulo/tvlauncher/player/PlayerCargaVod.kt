@@ -22,11 +22,17 @@ internal fun PlayerCarga.arquivoSeries(ctx: Context, id: String) = File(PlayerAr
  * O catálogo de filmes ou séries no disco precisa ser baixado de novo (algum arquivo falta ou passou da validade)?
  * Barato (só a data dos arquivos). As telas de Filmes e Séries abrem pelo cache e, se for o caso, atualizam em segundo
  * plano (12/11/2026: com o cache vencido a tela esperava o download inteiro, ~10 s na Sala).
+ * Na lista M3U, filmes e séries saem do cache dos canais: sem olhar para ele, quem só abre Filmes e Séries ficava com a
+ * lista do primeiro dia para sempre (24/12/2026).
  */
 fun PlayerCarga.catalogoVelho(ctx: Context, series: Boolean): Boolean {
     val agora = System.currentTimeMillis()
-    return PlayerArmazem.fontes(ctx).filter { it.xtream != null }.any { f ->
-        val a = if (series) arquivoSeries(ctx, f.id) else arquivoFilmes(ctx, f.id)
+    return PlayerArmazem.fontes(ctx).any { f ->
+        val a = when {
+            f.xtream == null -> arquivoCanais(ctx, f)
+            series -> arquivoSeries(ctx, f.id)
+            else -> arquivoFilmes(ctx, f.id)
+        }
         !a.exists() || ClockAge.of(a.lastModified(), agora) >= VALIDADE_LISTA
     }
 }

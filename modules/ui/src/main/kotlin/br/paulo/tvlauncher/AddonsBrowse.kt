@@ -26,12 +26,13 @@ import br.paulo.tvlauncher.search.BuscaOutrosApps
 internal fun <T> AddonsActivity.emSegundo(trabalho: () -> T, pronto: (T) -> Unit) {
     if (ocupado || rede.isShutdown) return
     ocupado = true
+    val meu = ++pedido
     aviso.text = getString(R.string.ad_carregando)
     rede.execute {
         val r = runCatching(trabalho).getOrNull()
         tela.post {
+            if (isDestroyed || meu != pedido) return@post
             ocupado = false
-            if (isDestroyed) return@post
             if (r == null) aviso.text = getString(R.string.ad_falhou) else pronto(r)
         }
     }
@@ -108,7 +109,7 @@ internal fun AddonsActivity.abrirItem(d: ItemDe) {
 internal fun AddonsActivity.abrirFontes(nome: String, tipo: String, videoId: String, serie: AddonsProtocolo.Ficha?, video: AddonsProtocolo.Video?,
                         item: AddonsProtocolo.Item?, tocarGrupo: String? = null) {
     emSegundo({ AddonsTv.fontes(this, tipo, videoId) }) { fontes ->
-        if (tocarGrupo != null) {
+        if (tocarGrupo != null && visivel) {
             AddonsProtocolo.mesmaMaratona(fontes.map { it.second }, tocarGrupo)?.let { f ->
                 val a = fontes.first { it.second == f }.first
                 tocar(FonteDe(a, f), serie, video, nome); return@emSegundo

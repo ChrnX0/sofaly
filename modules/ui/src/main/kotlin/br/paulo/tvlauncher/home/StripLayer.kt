@@ -116,13 +116,17 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
     private val placa = View(ctx)
     internal val anel = View(ctx)
 
-    internal class Card(val item: HomeCruz.Item, val raiz: FrameLayout, val banner: ImageView, val proprio: LinearLayout,
+    internal class Card(var item: HomeCruz.Item, val raiz: FrameLayout, val banner: ImageView, val proprio: LinearLayout,
                        val icone: ImageView, val nomeFoco: TextView, val rotulo: TextView?, val fora: TextView?,
                        val fundo: GradientDrawable, val conteudo: Boolean, val own: StripHome.Own?,
                        /** Pele do tema do sistema nos cards nossos (vidro, ícone na cor dele); null = o jeito antigo. */
                        val tema: CardSkin.OwnLook? = null) {
         var pediu = false
         var temBanner = false
+        /** O tamanho em que o último desenho deixou o card (em foco ele cresce): é para onde o "aperto" do OK volta. */
+        var escala = 1f
+        /** A etiqueta de novidade no canto (AO VIVO, TOCANDO...), se houver. */
+        var selo: View? = null
     }
     internal val cards = ArrayList<Card>()
 
@@ -144,6 +148,10 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
     internal var formatoDesenhado: StripHome.Format = StripHome.DEFAULT.format
     private var idsDesenhados: List<String> = emptyList()
     internal var avisoAte = 0L
+    /** O mundo que a descrição conta: o que volta a aparecer quando um aviso termina. */
+    internal var catDesc: HomeCruz.Categoria? = null
+    /** Fim do [aviso]: a descrição volta ao que era ("Depois volta ao texto de antes", HomeCruz.naoAbriu). */
+    private val fimDoAviso = Runnable { avisoAte = 0L; desc.setTextColor(desc2); catDesc?.let { escreverDesc(it) }; requestLayout() }
     private val linhaAnimando = false   // (25/11/2026) a linha não anda mais inteira: o ícone voa e os textos entram
     /** Quanto movimento a HOME pode ter agora (a [HomeCruz] passa antes de cada desenho; PARADO sem animações). */
     var nivel: MovimentoAdaptativo.Nivel = MovimentoAdaptativo.Nivel.COMPLETO
@@ -388,6 +396,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
         // O tema do sistema também refaz os cards: trocado em Ajustes, vale na volta para a home (o tema vale em TODO o sistema).
         val look = br.paulo.tvlauncher.settings.SystemLook.atual
         if (mundoNovo || o != opcoesDesenhadas || look != lookDesenhado) { refazerCards(c, o, look); opcoesDesenhadas = o; lookDesenhado = look }
+        else acompanhar(c, o)
         // Trilha (#714, 30/11/2026): o mundo na tela entra no contexto do SLOW_HOME e no arquivo de queda.
         if (mundoNovo) br.paulo.tvlauncher.observer.ScreenTrail.marcar("mundo_" + c.cat.id, "Home")
         mundoDesenhado = cat; idsDesenhados = ids; formatoDesenhado = fmt
@@ -421,6 +430,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
             k.nomeFoco.visibility = if (escolhido && o.name && fmt.nomeNoFoco) View.VISIBLE else View.GONE
             val cresce = if (escolhido) zoomCard else 1f
             val escala = (if (fmt == StripHome.Format.ONLY) soEscolhido(k, escolhido) else 1f) * cresce
+            k.escala = escala
             tingir(k, escolhido, focada)
             moverIconeDoCard(k, escolhido, focada && semMenu && visivel, kotlin.math.abs(col - sCol), o)
             camadaDoCard(k, escolhido && focada)
@@ -497,18 +507,11 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
     /** O texto do mundo mudou (o que tem agora); a linha fica onde está. */
     fun atualizarTexto(cats: List<HomeCruz.Categoria>, cat: Int) {
         val c = cats.getOrNull(cat) ?: return
+        // O próximo redesenho sozinho (volta à tela, mudança de tamanho) parte destes itens, não dos de antes.
+        if (ultimo != null) ultimo = { mostrar(cats, cat, selDesc, focadaDesc, false, 0) }
         escreverDesc(c)
-        // A barra anda no lugar, sem refazer o card (a TV ao vivo vai enchendo a cada minuto; Paulo, 30/11/2026).
-        for (item in c.itens) {
-            // Progresso que chegou depois do card (guia carregou, internet voltou, app passou a dizer a posição): a barra nasce aqui.
-            if (item.id !in barras && fracaoDaBarra(item.progresso) != null) {
-                val o = opcoesDesenhadas ?: continue
-                cards.firstOrNull { it.item.id == item.id }?.let { k -> porBarra(k.raiz, item, o) }
-            }
-            barras[item.id]?.let { b -> val p = fracaoDaBarra(item.progresso)
-                (b.parent as? View)?.visibility = if (p == null) View.GONE else View.VISIBLE
-                if (p != null && b.scaleX != p) b.scaleX = p }
-        }
+        val o = opcoesDesenhadas
+        if (o != null && catDosCards == c.cat && acompanhar(c, o)) ultimo?.invoke()
     }
 
     /** A barra de progresso do card: pílula recuada no pé, trilho cinza claro com a parte vista em laranja. */
@@ -528,7 +531,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
     }
 
     /** O progresso que vira barra: entre 1% e 99,5% (fora disso não há "onde parou" para mostrar). */
-    private fun fracaoDaBarra(p: Float?): Float? = ProgressRules.shown(p)
+    internal fun fracaoDaBarra(p: Float?): Float? = ProgressRules.shown(p)
 
     /** id do item -> o preenchimento laranja da barra dele (o pai é o trilho), para a barra andar sem refazer o card. */
     internal var barras = HashMap<String, View>()
@@ -556,17 +559,21 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
         desc.text = texto
         desc.setTextColor(Estilo.ACENTO)
         barrinha.visibility = View.VISIBLE
-        postDelayed({ avisoAte = 0L; desc.setTextColor(desc2); requestLayout() }, ms)
+        removeCallbacks(fimDoAviso)   // um aviso novo não termina na hora do antigo
+        postDelayed(fimDoAviso, ms)
     }
 
     /** O card escolhido "aperta" e volta: o OK foi entendido. */
     fun apertar(sel: Int) {
-        val k = cards.getOrNull(sel)?.raiz ?: return
+        val card = cards.getOrNull(sel) ?: return
         if (semAnimacao()) return
-        k.animate().cancel()
+        // Volta ao tamanho de antes: em foco o card é maior que 1, e voltando a 1 ele ficava pequeno dentro da borda do foco até
+        // a tecla seguinte (app que não abre, rádio que toca sem sair da HOME). Só a escala muda aqui: um OK no meio de um
+        // passo não pode parar o card no caminho (cancelar tudo parava).
+        val k = card.raiz; val cheio = card.escala
         k.pivotX = k.width / 2f; k.pivotY = k.height / 2f
-        k.animate().scaleX(0.94f).scaleY(0.94f).setDuration(br.paulo.tvlauncher.DesignTokens.MS_MICRO).withEndAction {
-            k.animate().scaleX(1f).scaleY(1f).setDuration(br.paulo.tvlauncher.DesignTokens.MS_FAST).setInterpolator(android.view.animation.OvershootInterpolator(2f)).start()
+        k.animate().scaleX(cheio * 0.94f).scaleY(cheio * 0.94f).setStartDelay(0).setDuration(br.paulo.tvlauncher.DesignTokens.MS_MICRO).withEndAction {
+            k.animate().scaleX(cheio).scaleY(cheio).setDuration(br.paulo.tvlauncher.DesignTokens.MS_FAST).setInterpolator(android.view.animation.OvershootInterpolator(2f)).start()
         }.start()
     }
 

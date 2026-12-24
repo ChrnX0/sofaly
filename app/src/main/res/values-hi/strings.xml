@@ -281,8 +281,8 @@
     <string name="diag_lat">इंटरनेट तक %1$d ms</string>
     <string name="diag_sem_resp">इंटरनेट से कोई जवाब नहीं</string>
     <string name="diag_wifi">%1$s · सिग्नल %2$d dBm · %3$d Mbps · %4$s</string>
-    <string name="diag_validou">Android ने Wi-Fi को सत्यापित किया</string>
-    <string name="diag_nao_validou">Android ने Wi-Fi को सत्यापित नहीं किया</string>
+    <string name="diag_validou">Android ने नेटवर्क को सत्यापित किया</string>
+    <string name="diag_nao_validou">Android ने नेटवर्क को सत्यापित नहीं किया</string>
     <string name="diag_net_ok">काम कर रहा है (जाँच %1$d ms में) · %2$s</string>
     <string name="diag_net_falhou">जाँच Google तक नहीं पहुँची · %1$s</string>
     <string name="diag_net_estranha">अजीब जवाब (%1$d): नेटवर्क लॉगिन माँग सकता है · %2$s</string>

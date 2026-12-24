@@ -230,6 +230,26 @@ if (LINGUAS.includes('ar')) {
   if (r.maisADireita !== r.subiu) falhas.push('árabe: no alarme de exemplo a seta anda ao contrário dos botões');
   await ctx.close();
 }
+// Visual compartilhado pela TV (visual.html#código): a página diz todo tamanho de texto que o app oferece. A lista sai do
+// próprio app (TamanhoTexto.OPCOES), para um tamanho novo lá não sumir calado aqui.
+if (LINGUAS.includes('en')) {
+  const kt = fs.readFileSync(path.join(RAIZ, 'core/src/main/kotlin/br/paulo/tvlauncher/settings/TamanhoTexto.kt'), 'utf8');
+  const tamanhos = (kt.match(/val OPCOES = listOf\(([\d, ]+)\)/)?.[1] || '').split(',').map(Number).filter(Boolean);
+  if (!tamanhos.length) falhas.push('visual.html: não achei TamanhoTexto.OPCOES no app');
+  const ctx = await navegador.newContext({ locale: 'en' });
+  const page = await ctx.newPage();
+  const vistos = new Set();
+  for (const x of tamanhos) {
+    const codigo = 'sofaly-visual:1:' + Buffer.from(JSON.stringify({ t: 'ESCURO', x })).toString('base64url');
+    await page.goto('about:blank');
+    await page.goto(BASE + 'visual.html#' + codigo, { waitUntil: 'load' });
+    const linha = await page.evaluate(() => [...document.querySelectorAll('#recebido_lista li')].map((li) => li.textContent).find((s) => s.startsWith('Text: ')));
+    if (!linha) falhas.push(`visual.html: não diz o tamanho do texto ${x}%`);
+    else if (vistos.has(linha)) falhas.push(`visual.html: dois tamanhos com o mesmo nome (${linha})`);
+    vistos.add(linha);
+  }
+  await ctx.close();
+}
 await navegador.close();
 servidor.close();
 const linhas = ['## Site no navegador' + (LETRA !== 1 ? ` (letra ${Math.round(LETRA * 100)}%)` : ''), '', `${conferidas} páginas conferidas (${LINGUAS.length} línguas × computador e celular).`, ''];

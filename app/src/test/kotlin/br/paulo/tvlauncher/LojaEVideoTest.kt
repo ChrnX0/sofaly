@@ -6,6 +6,7 @@ import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** Loja curada (escolha do APK, confiança no 1º uso) e vídeo ao vivo (corte do H.264). gradlew testReleaseUnitTest. */
@@ -70,5 +71,13 @@ class LojaEVideoTest {
 
     @Test(expected = IllegalStateException::class) fun nalGiganteEhLixo() {
         VideoAoVivo.SeparadorNal(maximo = 10).colocar(ByteArray(20))
+    }
+
+    @Test fun enderecoDoApkNaoDependeDeMaiuscula() {
+        val url = "https://github.com/Dono/App/releases/download/v1/app.apk"
+        assertTrue(LojaCurada.doProjeto(url, "Dono/App"))
+        assertTrue("digitado em minúsculas", LojaCurada.doProjeto(url, "dono/app"))
+        assertTrue("outro projeto", !LojaCurada.doProjeto(url, "dono/app2"))
+        assertTrue("outro site", !LojaCurada.doProjeto("https://github.com.evil.example/dono/app/releases/download/v1/app.apk", "dono/app"))
     }
 }

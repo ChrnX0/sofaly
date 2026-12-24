@@ -94,7 +94,7 @@ object TimerRegras {
  *
  * A lista fica nas preferências "timer" (JSON em "lista") e UM alarme do Android tipo despertador (setAlarmClock) fica
  * armado para o que acaba primeiro; ao tocar, a tela do alarme (AlarmeTocandoActivity, modo timer) tira os vencidos
- * ([tocou]) e arma o próximo. A HOME mostra o próximo embaixo da data (HomePillTasks.timer); OK ali cancela esse.
+ * ([tocou]) e arma o próximo. Quem muda a lista é @Synchronized: tela, painel e MCP mexem ao mesmo tempo (24/12/2026). A HOME mostra o próximo embaixo da data (HomePillTasks.timer); OK ali cancela esse.
  */
 object Timer {
     private const val TAG = "TvLauncher.Timer"
@@ -124,7 +124,7 @@ object Timer {
     /** O que acaba primeiro (ou null). */
     fun ativo(ctx: Context): Ativo? = ativos(ctx).firstOrNull()
 
-    fun iniciar(ctx: Context, segundos: Int, nome: String) {
+    @Synchronized fun iniciar(ctx: Context, segundos: Int, nome: String) {
         val agora = System.currentTimeMillis()
         val novo = TimerRegras.Item(agora, agora, agora + segundos * 1000L, nome.trim().take(40))
         val l = TimerRegras.adicionar(lista(ctx), novo, agora)
@@ -148,7 +148,7 @@ object Timer {
      * alarmes agendados. Arma de novo o próximo; os que venceram com a TV desligada somem (tocar atrasado, ao ligar,
      * assustaria mais do que ajudaria).
      */
-    fun reagendar(ctx: Context) {
+    @Synchronized fun reagendar(ctx: Context) {
         val l = TimerRegras.correndo(lista(ctx), System.currentTimeMillis())
         gravar(ctx, l)
         if (l.isEmpty()) { cancelarAlarme(ctx); return }
@@ -157,7 +157,7 @@ object Timer {
     }
 
     /** Cancela TODOS os timers ("Não avisar"). Devolve true se havia algum correndo. */
-    fun cancelar(ctx: Context): Boolean {
+    @Synchronized fun cancelar(ctx: Context): Boolean {
         val havia = ativo(ctx) != null
         gravar(ctx, emptyList())
         cancelarAlarme(ctx)
@@ -165,7 +165,7 @@ object Timer {
     }
 
     /** Cancela só o que acaba primeiro (OK na pílula da HOME). Devolve true se havia algum. */
-    fun cancelarProximo(ctx: Context): Boolean {
+    @Synchronized fun cancelarProximo(ctx: Context): Boolean {
         val l = TimerRegras.correndo(lista(ctx), System.currentTimeMillis())
         if (l.isEmpty()) return false
         gravar(ctx, l.drop(1))
@@ -176,7 +176,7 @@ object Timer {
     private fun cancelarAlarme(ctx: Context) { ctx.getSystemService(AlarmManager::class.java)?.cancel(pendente(ctx)) }
 
     /** O alarme tocou (a tela já abriu): tira os vencidos, arma o próximo e devolve o nome para mostrar. */
-    fun tocou(ctx: Context): String {
+    @Synchronized fun tocou(ctx: Context): String {
         val (vencidos, ficam) = TimerRegras.separarVencidos(lista(ctx), System.currentTimeMillis())
         gravar(ctx, ficam)
         reagendar(ctx)

@@ -40,6 +40,22 @@ class CanalReservaTest {
         assertEquals("7", r?.id)   // o HD da outra conta
     }
 
+    @Test fun outroPaisNaoEhReserva() {
+        val l = listOf(c("br", "BR: Globo HD", 1), c("pt", "PT: Globo HD", 2), c("s", "Globo SD", 3))
+        assertEquals("s", CanalReserva.proxima(l, l[0], setOf("br"))?.id)   // sem país na lista: vale o nome
+        assertNull(CanalReserva.proxima(l, l[0], setOf("br", "s")))         // a de Portugal é outra programação
+        assertEquals("pt", CanalReserva.proxima(l, l[2], setOf("s", "br"))?.id)
+    }
+
+    @Test fun canalDeOutraEscritaNaoCaiEmOutroCanal() {
+        val l = listOf(c("r1", "Россия 1 HD", 1), c("n1", "НТВ 1", 2), c("r1s", "Россия 1", 3), c("t", "ТВ Центр", 4), c("c", "Центр", 5),
+            c("h", "湖南 卫视", 6), c("w", "湖北 卫视", 7))
+        assertEquals("r1s", CanalReserva.proxima(l, l[0], setOf("r1"))?.id)
+        assertNull(CanalReserva.proxima(l, l[1], setOf("n1")))
+        assertNull(CanalReserva.proxima(l, l[3], setOf("t")))
+        assertNull(CanalReserva.proxima(l, l[5], setOf("h")))
+    }
+
     @Test fun canalSemVarianteNaoTroca() {
         assertNull(CanalReserva.proxima(lista, lista[5], setOf("6")))
     }

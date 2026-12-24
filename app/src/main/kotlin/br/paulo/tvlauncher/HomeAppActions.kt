@@ -64,10 +64,14 @@ internal fun MainActivity.liberarArquivos(pacote: String) {
         runOnUiThread {
             if (isFinishing || isDestroyed) return@runOnUiThread
             mostrarAviso(if (motivo == null) getString(R.string.home_arquivos_liberado, nome)
-                else getString(R.string.home_arquivos_falhou, nome, motivo))
+                else getString(R.string.home_arquivos_falhou, nome, motivoDosArquivos(this, motivo)))
         }
     }
 }
+
+/** O motivo do [PainelPermissoes.liberarArquivos] vem em português (o painel o traduz); na TV sai no idioma dela. */
+internal fun motivoDosArquivos(ctx: android.content.Context, motivo: String): String =
+    if ("acesso avançado" in motivo) ctx.getString(R.string.home_instalar_lugar_sem_shell) else AppFailureReason.onTv(ctx, motivo)
 
 internal fun MainActivity.mudarArmazenamento(pacote: String, paraExterno: Boolean, confirmado: Boolean = false) {
     val nome = nomeDe(pacote)
@@ -94,7 +98,7 @@ internal fun MainActivity.mudarArmazenamento(pacote: String, paraExterno: Boolea
                 motivo == null -> getString(R.string.home_instalado_dispositivo, nome)
                 motivo == "sem_adotado" -> getString(R.string.home_instalar_lugar_falhou, nome, getString(R.string.home_instalar_lugar_sem_pendrive))
                 motivo == "shell" -> getString(R.string.home_instalar_lugar_falhou, nome, getString(R.string.home_instalar_lugar_sem_shell))
-                else -> getString(R.string.home_instalar_lugar_falhou, nome, motivo)
+                else -> getString(R.string.home_instalar_lugar_falhou, nome, StorageActivity.textoDoMotivo(this, motivo))
             })
         }
     }

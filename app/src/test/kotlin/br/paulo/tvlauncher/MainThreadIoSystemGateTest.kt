@@ -101,7 +101,7 @@ class MainThreadIoSystemGateTest {
         val erros = trecho("DiagnosticoActivity.kt", "private fun mostrarErrosDoLauncher(", "/** Mostra um texto longo")
         assertFalse(erros.contains("RegistroErros.listar("))
         assertFalse(erros.contains("VitaisTv.item("))
-        soDepois("DiagnosticoActivity apagar", erros, "trabalho.execute", "RegistroErros.apagarTodos(")
+        soDepois("DiagnosticoActivity apagar", erros, "Fundo.rodar(\"Diagnostico\")", "RegistroErros.apagarTodos(")
     }
 
     @Test fun telasLeemArquivosNoFundo() {

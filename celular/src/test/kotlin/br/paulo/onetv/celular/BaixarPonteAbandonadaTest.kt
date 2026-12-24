@@ -33,19 +33,23 @@ class BaixarPonteAbandonadaTest {
             val apagados = CopyOnWriteArrayList<Uri>()
             val liberados = CopyOnWriteArrayList<Uri>()
             @Volatile var proximo = 1
+            @Volatile var recusaLiberar = false
         }
         override fun onCreate() = true
         override fun insert(uri: Uri, v: ContentValues?): Uri = Uri.parse("content://media/external/downloads/${proximo++}")
         override fun openFile(uri: Uri, modo: String): ParcelFileDescriptor =
             ParcelFileDescriptor.open(File.createTempFile("dlx", ".bin"), ParcelFileDescriptor.MODE_READ_WRITE)
         override fun delete(uri: Uri, s: String?, a: Array<String>?): Int { apagados += uri; return 1 }
-        override fun update(uri: Uri, v: ContentValues?, s: String?, a: Array<String>?): Int { liberados += uri; return 1 }
+        override fun update(uri: Uri, v: ContentValues?, s: String?, a: Array<String>?): Int {
+            if (recusaLiberar) throw IllegalStateException("disco cheio")
+            liberados += uri; return 1
+        }
         override fun query(uri: Uri, p: Array<String>?, s: String?, a: Array<String>?, o: String?): Cursor? = null
         override fun getType(uri: Uri): String? = null
     }
 
     @Before fun preparar() {
-        MediaFalso.apagados.clear(); MediaFalso.liberados.clear()
+        MediaFalso.apagados.clear(); MediaFalso.liberados.clear(); MediaFalso.recusaLiberar = false
         Robolectric.setupContentProvider(MediaFalso::class.java, "media")
     }
 
@@ -77,5 +81,17 @@ class BaixarPonteAbandonadaTest {
         ponte.abandonar()
         assertEquals(1, MediaFalso.liberados.size)
         assertTrue(MediaFalso.apagados.isEmpty())
+    }
+
+    /** O Android recusa liberar o arquivo no fim: o aviso é de falha (não "baixado") e o pendente é apagado. */
+    @Test fun falhaAoLiberarAvisaEApaga() {
+        MediaFalso.recusaLiberar = true
+        val ponte = Baixar.Ponte(RuntimeEnvironment.getApplication()) { true }
+        val id = ponte.inicio("backup.zip", "application/zip")
+        ponte.parte(id, Base64.encodeToString(ByteArray(10), Base64.NO_WRAP))
+        ponte.fim(id, true)
+        org.robolectric.shadows.ShadowLooper.idleMainLooper()
+        assertEquals(RuntimeEnvironment.getApplication().getString(R.string.cel_baixar_falhou), org.robolectric.shadows.ShadowToast.getTextOfLatestToast())
+        assertEquals(1, MediaFalso.apagados.size)
     }
 }

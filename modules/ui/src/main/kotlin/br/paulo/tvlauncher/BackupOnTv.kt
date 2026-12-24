@@ -75,18 +75,20 @@ internal fun BackupNoturnoActivity.copiasAutomaticas() {
                     val texto = (BackupAutomatico.arquivo(app, nome) ?: throw java.io.FileNotFoundException(nome)).readText()
                     val n = BackupConfig.importar(app, texto)
                     PainelArmazem.registrar(app, REGISTRO_TV, "restaurar cópia automática $nome", "ok, $n chaves")
+                    runOnUiThread { reiniciarDepoisDeRestaurar() }   // aqui, e não na resposta: ela não vem com a tela fechada
                     n
-                }) { n ->
-                    if (n == null) mostrar(getString(R.string.tvp_nao_gravou)) else reiniciarDepoisDeRestaurar()
-                }
+                }) { n -> if (n == null) mostrar(getString(R.string.tvp_nao_gravou)) }
             }
         }
     }
 }
 
-/** Várias telas leem as preferências só ao abrir: o processo reinicia e o Android o sobe de novo, como no painel. */
+/**
+ * Várias telas leem as preferências só ao abrir: o processo reinicia e o Android o sobe de novo, como no painel. Vale também
+ * com a tela já fechada: os dados novos estão no disco, e o app aberto com os antigos na memória gravaria por cima deles.
+ */
 internal fun BackupNoturnoActivity.reiniciarDepoisDeRestaurar() {
-    mostrar(getString(R.string.drv_restaurado))
+    if (!isDestroyed) mostrar(getString(R.string.drv_restaurado))
     Handler(Looper.getMainLooper()).postDelayed({ Process.killProcess(Process.myPid()) }, 2500)
 }
 

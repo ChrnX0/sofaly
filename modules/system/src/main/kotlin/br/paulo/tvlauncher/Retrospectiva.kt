@@ -70,8 +70,12 @@ object Retrospectiva {
 
     /** Chave do tempo do próprio player no mapa de uso (não é pacote; [montar] dá o nome). */
     const val CHAVE_PLAYER = "#player"
-    /** Telas do próprio launcher em que a pessoa está assistindo/ouvindo. */
-    val TELAS_PLAYER = setOf("br.paulo.tvlauncher.PlayerActivity", "br.paulo.tvlauncher.RadioActivity")
+    /**
+     * Telas do próprio launcher em que a pessoa está assistindo/ouvindo: TV ao vivo, filme ou episódio (VodActivity; sem
+     * ela a semana inteira de filmes e séries não contava, 24/12/2026), rádio e podcast.
+     */
+    val TELAS_PLAYER = setOf("br.paulo.tvlauncher.PlayerActivity", "br.paulo.tvlauncher.VodActivity",
+        "br.paulo.tvlauncher.RadioActivity", "br.paulo.tvlauncher.PodcastPlayerActivity")
 
     /** Um evento de tela do próprio app: [tipo] = UsageEvents.Event.ACTIVITY_RESUMED (1) ou ACTIVITY_PAUSED (2). */
     data class EventoTela(val tipo: Int, val classe: String, val em: Long)

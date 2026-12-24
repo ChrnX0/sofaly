@@ -138,7 +138,7 @@ object UnifiCliente {
     @Suppress("DEPRECATION")
     fun wifiDaTv(ctx: Context): WifiDaTv {
         val app = ctx.applicationContext
-        val info = (app.getSystemService(Context.WIFI_SERVICE) as android.net.wifi.WifiManager).connectionInfo
+        val info = (app.getSystemService(Context.WIFI_SERVICE) as? android.net.wifi.WifiManager)?.connectionInfo   // null: TV sem Wi-Fi, só cabo
         val dbm = info?.rssi ?: -127
         val noWifi = dbm in -126..-1
         val ipInt = info?.ipAddress ?: 0
@@ -170,7 +170,7 @@ object UnifiCliente {
     /** IP da TV no Wi-Fi ("192.168.x.y") ou null. */
     @Suppress("DEPRECATION")
     fun ipDaTv(ctx: Context): String? {
-        val n = (ctx.applicationContext.getSystemService(Context.WIFI_SERVICE) as android.net.wifi.WifiManager).connectionInfo?.ipAddress ?: 0
+        val n = (ctx.applicationContext.getSystemService(Context.WIFI_SERVICE) as? android.net.wifi.WifiManager)?.connectionInfo?.ipAddress ?: 0
         return if (n == 0) null else "${n and 255}.${n shr 8 and 255}.${n shr 16 and 255}.${n shr 24 and 255}"
     }
 

@@ -18,6 +18,8 @@ on:
       - 'scripts/padrao-visual*'
       - 'site/**'
       - 'website/**'
+      # O teste do site lê daqui os tamanhos de texto do app (visual.html).
+      - 'core/src/main/kotlin/br/paulo/tvlauncher/settings/TamanhoTexto.kt'
       - '.github/workflows/painel.yml'
 
 permissions:

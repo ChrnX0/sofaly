@@ -79,10 +79,17 @@ object Baixar {
         return uri to s
     }
 
-    private fun fechar(ctx: Context, uri: Uri, s: OutputStream, ok: Boolean) {
-        try { s.close() } catch (_: Exception) {} // limpeza do fluxo já terminado
-        if (ok) ctx.contentResolver.update(uri, ContentValues().apply { put(MediaStore.Downloads.IS_PENDING, 0) }, null, null)
-        else try { ctx.contentResolver.delete(uri, null, null) } catch (_: Exception) {} // limpeza do arquivo parcial; se não apagar, o sistema recolhe depois
+    /**
+     * Fecha e libera o arquivo ([ok]) ou o apaga. Devolve se ele ficou mesmo pronto em Downloads: com o disco cheio, o
+     * fechar ou o liberar falham, e o aviso dizia "baixado" (ou o app caía, na thread do download direto; 24/12/2026).
+     */
+    private fun fechar(ctx: Context, uri: Uri, s: OutputStream, ok: Boolean): Boolean {
+        val gravado = try { s.close(); true } catch (_: Exception) { false }
+        val pronto = ok && gravado && try {
+            ctx.contentResolver.update(uri, ContentValues().apply { put(MediaStore.Downloads.IS_PENDING, 0) }, null, null) > 0
+        } catch (_: Exception) { false }
+        if (!pronto) try { ctx.contentResolver.delete(uri, null, null) } catch (_: Exception) {} // limpeza do arquivo parcial; se não apagar, o sistema recolhe depois
+        return pronto
     }
 
     /** Arquivo servido pela TV: baixa aqui, em segundo plano. */
@@ -124,7 +131,7 @@ object Baixar {
                     }
                 } finally { c.disconnect() }
             } catch (_: Exception) { ok = false }
-            destino?.let { (uri, s) -> fechar(app, uri, s, ok) }
+            destino?.let { (uri, s) -> ok = fechar(app, uri, s, ok) }
             if (caiu) Handler(Looper.getMainLooper()).post {
                 Toast.makeText(app, app.getString(R.string.cel_ctrl_entrar), Toast.LENGTH_LONG).show()
                 aoCair?.invoke()
@@ -180,8 +187,7 @@ OneTvBaixar.fim(id,true);}catch(e){OneTvBaixar.fim(id,false);}})()"""
 
         @JavascriptInterface @Synchronized fun fim(id: Int, ok: Boolean) {
             val a = abertos.remove(id) ?: run { if (id < 0) aviso(ctx, false, ""); return }
-            fechar(ctx, a.first, a.second, ok)
-            aviso(ctx, ok, a.third)
+            aviso(ctx, fechar(ctx, a.first, a.second, ok), a.third)
         }
     }
 }

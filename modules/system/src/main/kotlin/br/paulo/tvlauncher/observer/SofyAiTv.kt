@@ -51,8 +51,8 @@ object SofyAi {
 
     private fun usd(v: Double) = String.format(java.util.Locale.US, "US$ %.2f", v)
 
-    /** Soma o gasto desta resposta ao mês (zera na virada). */
-    private fun spend(ctx: Context, answer: JSONObject?, model: String = "") {
+    /** Soma o gasto desta resposta ao mês (zera na virada). Uma por vez: duas somas juntas perdiam uma, e o teto deixava passar. */
+    @Synchronized private fun spend(ctx: Context, answer: JSONObject?, model: String = "") {
         val n = answer?.let { SofyAiRules.usage(it) } ?: 0L
         val mes = SofyAiRules.month(System.currentTimeMillis())
         val p = prefs(ctx)

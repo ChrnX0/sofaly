@@ -53,15 +53,29 @@ object WebDav {
         return lerMultistatus(r.corpo, c, alvo)
     }
 
-    /** O caminho (já codificado, como o servidor o escreve) da pasta base da conta, sem a barra do fim. */
-    fun caminhoBase(c: ContaMidia): String = URI(c.servidor).rawPath.orEmpty().trimEnd('/')
+    /** O caminho (codificado: "/files/jo%C3%A3o") da pasta base da conta, sem a barra do fim. É o que vai no pedido. */
+    fun caminhoBase(c: ContaMidia): String = URI(URI(c.servidor).toASCIIString()).rawPath.orEmpty().trimEnd('/')
+
+    /**
+     * As partes de um caminho, decodificadas, para comparar. O mesmo caminho pode vir escrito de vários jeitos: a pessoa
+     * digita ".../files/ana@casa.com" ou ".../files/joão", e o Nextcloud responde "ana%40casa.com" e "jo%C3%A3o" (ou %c3%a3).
+     * Comparando letra por letra, tudo parecia de fora da conta e a pasta aparecia vazia (24/12/2026). Parte por parte, um
+     * "%2F" no nome não vira divisão de pasta. Nulo = codificação inválida.
+     */
+    private fun partes(caminho: String): List<String>? = runCatching {
+        caminho.trimEnd('/').split('/').map {
+            java.text.Normalizer.normalize(URLDecoder.decode(it.replace("+", "%2B"), "UTF-8"), java.text.Normalizer.Form.NFC)
+        }
+    }.getOrNull()
 
     /** Só caminhos debaixo da pasta da conta: o servidor não consegue nos mandar ler outro lugar. */
     fun caminhoPermitido(c: ContaMidia, caminho: String): Boolean {
         if (!caminho.startsWith("/") || caminho.contains("://") || caminho.length > 2048) return false
-        val decod = runCatching { URLDecoder.decode(caminho.replace("+", "%2B"), "UTF-8") }.getOrNull() ?: return false
-        if (decod.split('/').any { it == ".." } || decod.any { it.code < 32 }) return false
-        return caminho == caminhoBase(c) + "/" || caminho.startsWith(caminhoBase(c) + "/")
+        val aqui = partes(caminho) ?: return false
+        if (aqui.any { p -> p.split('/').any { it == ".." } || p.any { it.code < 32 } }) return false
+        val base = partes(caminhoBase(c)) ?: return false
+        if (aqui.size == base.size && !caminho.endsWith("/")) return false   // a própria pasta só com a barra, como sempre
+        return aqui.size >= base.size && aqui.subList(0, base.size) == base
     }
 
     /** "https://nuvem:443" (sem caminho). */
@@ -71,13 +85,13 @@ object WebDav {
         val doc = documento(xml)
         val respostas = doc.getElementsByTagNameNS("DAV:", "response")
         val pastas = ArrayList<Upnp.Entrada>(); val arquivos = ArrayList<Upnp.Entrada>()
-        val pedidoSemBarra = pedido.trimEnd('/')
+        val aPropria = partes(pedido)
         for (i in 0 until respostas.length) {
             val r = respostas.item(i) as Element
             var href = texto(r, "href") ?: continue
             // Alguns servidores devolvem o endereço completo (http://host/caminho): fica só o caminho.
             if (href.startsWith("http://") || href.startsWith("https://")) href = runCatching { URI(href).rawPath }.getOrNull() ?: continue
-            if (href.trimEnd('/') == pedidoSemBarra) continue              // a própria pasta
+            if (partes(href) == aPropria) continue                         // a própria pasta
             if (!caminhoPermitido(c, href)) continue
             val pasta = r.getElementsByTagNameNS("DAV:", "collection").length > 0
             val ultimo = href.trimEnd('/').substringAfterLast('/')

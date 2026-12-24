@@ -83,10 +83,12 @@ object Cenas {
         if (plano.acoes.isEmpty()) return "erro: nenhuma ação válida" + plano.recusadas.joinToString("; ", " (", ")")
         // Cena dentro de cena (14/11/2026): recusada ao criar, para nunca haver cadeia nem laço (A roda B, B roda A).
         if (plano.acoes.any { it is ComandosIa.Acao.RodarCena }) return "erro: " + ComandosIa.t(R.string.acao_cena_em_cena)
-        val atuais = lista(ctx).filter { it.nome != n }
-        if (atuais.size >= MAX_CENAS) return "erro: limite de $MAX_CENAS cenas"
         val token = gerarToken()
-        gravar(ctx, atuais + Cena(n, acoesJson, resumo(token)))
+        synchronized(this) {   // ler e gravar juntos: TV, painel e MCP criam ao mesmo tempo
+            val atuais = lista(ctx).filter { it.nome != n }
+            if (atuais.size >= MAX_CENAS) return "erro: limite de $MAX_CENAS cenas"
+            gravar(ctx, atuais + Cena(n, acoesJson, resumo(token)))
+        }
         return token
     }
 
@@ -114,7 +116,7 @@ object Cenas {
         if (t.startsWith("[")) JSONArray(t).length() else JSONObject(t).optJSONArray("acoes")?.length() ?: 0
     } catch (e: Exception) { 0 }
 
-    fun apagar(ctx: Context, nome: String): Boolean {
+    @Synchronized fun apagar(ctx: Context, nome: String): Boolean {
         val l = lista(ctx); val nova = l.filter { it.nome != nome }
         if (nova.size == l.size) return false
         gravar(ctx, nova); return true
