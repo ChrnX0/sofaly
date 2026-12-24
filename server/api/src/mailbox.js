@@ -67,7 +67,12 @@ export class Mailbox extends DurableObject {
     const expires = t + LIMITS.envelopeTtlSec;
     this.sql.exec('INSERT INTO envelopes VALUES (?, ?, ?, ?, ?)', id, sender, t, expires, data);
     await this.scheduleCleanup(expires);
-    for (const ws of this.ctx.getWebSockets()) ws.send(this.message({ id, sender, created: t, data }));
+    const msg = this.message({ id, sender, created: t, data });
+    for (const ws of this.ctx.getWebSockets()) {
+      // Conexão que está fechando ainda aparece na lista e send() nela lança erro. O envelope já está guardado (sai na
+      // próxima conexão): o erro de uma não pode virar "falhou" para quem mandou, que reenviaria em dobro.
+      try { ws.send(msg); } catch (e) { console.warn('mailbox: conexão fechada', e?.name); }
+    }
     return { id };
   }
 

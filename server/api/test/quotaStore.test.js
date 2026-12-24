@@ -73,3 +73,17 @@ test('o runtime chama alarm({retryCount, isRetry}): o objeto não vira relógio 
   assert.equal(a.apagou(), 0);
   assert.ok(Number.isFinite(a.alarme()));
 });
+
+test('depois da faxina que apaga o objeto, a mesma instância volta a contar e a anotar assinatura', async () => {
+  const o = objeto();
+  await o.q.once('h1', 2000, 1000);
+  await o.q.alarm(3000 * 1000);
+  assert.equal(o.apagou(), 1);
+  // A Cloudflare mantém a instância viva na memória por um tempo: o construtor não roda de novo.
+  assert.equal(await o.q.once('h2', 5000, 4000), true);
+  assert.equal(await o.q.once('h2', 5000, 4000), false);
+  assert.equal(await o.q.take('report', 1, 5), true);
+  assert.equal(await o.q.take('report', 1, 5), false);
+  await o.q.alarm({ retryCount: 0, isRetry: false });
+  await o.q.alarm({ retryCount: 0, isRetry: false });   // alarme repetido sobre o objeto já apagado não falha
+});

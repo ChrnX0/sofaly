@@ -19,6 +19,9 @@ export class Reports extends DurableObject {
     this.sql.exec('DELETE FROM polls WHERE at < ?', now - POLL_KEEP_DAYS * 86_400_000);
   }
 
+  /** A noite (cron): os prazos valem mesmo sem ninguém mandar nem ler relato. */
+  async nightly(now) { this.limpar(now); return { ok: true }; }
+
   async add(device, report, now) {
     this.limpar(now);
     // Tetos separados: relatos do grupo de testadores (tg-...) contam só contra MAX_TESTER_ROWS e os da TV só contra

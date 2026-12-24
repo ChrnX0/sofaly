@@ -46,7 +46,7 @@ import { handleRecipes, nightly } from './recipes.js';
 import { handleHold } from './updates.js';
 import { healthBody, deepAllowed } from './health.js';
 import { identify, quotaFor, firstUse } from './quota.js';
-import { handleReportPost, handleReportList } from './reports.js';
+import { handleReportPost, handleReportList, store as reportsStore } from './reports.js';
 import { handleRemindersPut, handleRemindersGet, handleRemindersDelete } from './reminders.js'
 import { handleVaultPut, handleVaultGet, handleVaultDelete, MAX_BYTES as VAULT_MAX } from './vault.js';
 import { handleWebhook, handleAnnounce, weeklyPolls, WEEKLY_CRON } from './telegram.js';
@@ -68,12 +68,18 @@ const json = (obj, status = 200) => new Response(JSON.stringify(obj), {
 const fail = (r) => json({ error: r.error }, r.status ?? 400);
 
 const handler = {
-  // Crons em wrangler.toml. Toda noite: a rede de Sofys refaz o resumo e as receitas. Sexta: as enquetes dos
+  // Crons em wrangler.toml. Toda noite: a rede de Sofys refaz o resumo e as receitas, e os
+  // relatos vencidos somem. Sexta: as enquetes dos
   // testadores (src/telegram.js, só com TESTER_POLLS = "1"). Com DISABLED=1, nada.
   async scheduled(event, env, ctx) {
     if (env.DISABLED === '1') return;
     if (event.cron === WEEKLY_CRON) ctx.waitUntil(weeklyPolls(env, event.scheduledTime ?? Date.now()));
-    else ctx.waitUntil(nightly(env, event.scheduledTime ?? Date.now()));
+    else {
+      const now = event.scheduledTime ?? Date.now();
+      // Separados: um que falha não impede o outro, e o erro de cada um aparece no painel da Cloudflare.
+      ctx.waitUntil(nightly(env, now));
+      if (env.REPORTS) ctx.waitUntil(reportsStore(env).nightly(now));
+    }
   },
 
   async fetch(req, env) {
