@@ -3,15 +3,16 @@
 //                                    resposta: {"segments":[{"start":0.0,"end":3.2,"text":"…"}]} (tempos no pedaço)
 //   POST /v1/summary?lang=pt        corpo = {"title":"…","text":"…"} (até 24 mil letras) → {"summary":"…","ads":[[ini,fim],…]}
 // Por quê: só uma parte dos podcasts publica a transcrição (podcast:transcript); a TV pede a dos outros aqui.
-// Grátis de verdade: Workers AI no plano Free dá 10.000 neurônios por dia e PARA quando acaba (não cobra). O Whisper
-// turbo custa US$ 0,000513 por minuto de áudio = ~47 neurônios/min, então ~3,5 h de áudio por dia para todas as TVs.
-// A TV também tem um teto próprio por dia (TranscricaoNuvem.kt). Acabou a cota: 429, a TV diz "volte amanhã".
-// Por que o Base64 já vem pronto da TV: no plano Free o Worker tem 10 ms de CPU por pedido; codificar 2 MB aqui
-// gastaria isso. Assim o corpo passa direto para o modelo.
+// Grátis de verdade: o Workers AI dá 10.000 neurônios por dia. No Workers Paid (a conta de hoje) o que passa disso é
+// cobrado, então quem para é o teto daqui (reserveAi em quota.js). O Whisper turbo gasta 46,63 neurônios por minuto de
+// áudio, então ~3,5 h de áudio por dia para todas as TVs. A TV também tem um teto próprio por dia (TranscricaoNuvem.kt). Acabou a cota: 429, a TV diz "volte amanhã".
+// Por que o Base64 já vem pronto da TV: codificar 2 MB aqui gasta CPU do Worker (cobrada) em todo pedido. Assim o corpo
+// passa direto para o modelo.
 // Privacidade: só áudio de podcast público e o texto dele; nada da casa. Workers AI não guarda o pedido (zero retention).
 
 import { readTextCapped } from './body.js';
 import { homeNet } from './community.js';
+import { reserveAi } from './quota.js';
 
 export const MAX_B64 = 2_800_000;   // ~2 MB de MP3
 export const MAX_TEXT = 24_000;
@@ -88,6 +89,13 @@ async function allowed(limiter, key) {
   }
 }
 
+// Neurônios (li em developers.cloudflare.com/workers-ai/platform/pricing, 24/12/2026).
+const WHISPER_PER_MIN = 46.63;
+/** Antes da resposta só se sabe o tamanho: conta como MP3 a 64 kbps (a 128 kbps sobra, e o acerto devolve). */
+export const audioNeurons = (b64Length) => (b64Length * 0.75 * 8 / 64_000 / 60) * WHISPER_PER_MIN;
+/** Resumo: entrada a ~3 letras por token (4.119 por milhão) e os 500 tokens de saída do teto (34.868 por milhão). */
+export const summaryNeurons = (chars) => ((chars + 1_200) / 3 * 4_119 + 500 * 34_868) / 1e6;
+
 const quotaError = (e) => /quota|limit|neuron|429|capacity/i.test(String(e?.message ?? e));
 
 // AI Gateway da Cloudflare (opcional). Porquê: o Workers AI direto não mostra quantos pedidos, quanto custo nem quanto
@@ -113,10 +121,16 @@ export async function handleTranscribe(kind, req, url, env, { ip, take = async (
     if (audio.length > MAX_B64) return reply({ error: 'too large' }, 413);
     if (!looksBase64(audio)) return reply({ error: 'bad audio' }, 400);
     if (!(await take(kind))) return reply({ error: 'quota' }, 429);
+    const settle = await reserveAi(env, audioNeurons(audio.length));
+    if (!settle) return reply({ error: 'quota' }, 429);
     try {
       const res = await env.AI.run(WHISPER, { audio, task: 'transcribe', vad_filter: true, ...(lang ? { language: lang } : {}) }, gatewayOptions(env));
+      // A duração de verdade vem na resposta; sem ela, fica a estimativa.
+      const sec = Number(res?.transcription_info?.duration);
+      if (Number.isFinite(sec) && sec > 0) await settle(sec / 60 * WHISPER_PER_MIN);
       return reply({ segments: cleanSegments(res) });
     } catch (e) {
+      await settle(0);   // o modelo não respondeu: devolve a reserva
       return quotaError(e) ? reply({ error: 'quota' }, 429) : reply({ error: 'failed' }, 502);
     }
   }
@@ -130,6 +144,8 @@ export async function handleTranscribe(kind, req, url, env, { ip, take = async (
   const text = String(body.text ?? '').slice(0, MAX_TEXT);
   if (text.length < 200) return reply({ error: 'too short' }, 400);
   if (!(await take(kind))) return reply({ error: 'quota' }, 429);
+  const settle = await reserveAi(env, summaryNeurons(text.length));
+  if (!settle) return reply({ error: 'quota' }, 429);
   try {
     const res = await env.AI.run(LLM, { messages: summaryPrompt(String(body.title ?? '').slice(0, 200), text, lang || 'en'), max_tokens: 500 }, gatewayOptions(env));
     const out = parseSummary(res);
@@ -137,6 +153,7 @@ export async function handleTranscribe(kind, req, url, env, { ip, take = async (
     console.log(JSON.stringify({ ev: 'summary_ai', rawType: typeof res, responseType: res?.response === null ? 'null' : typeof res?.response, keys: res && typeof res === 'object' ? Object.keys(res).slice(0, 8) : [], emptySummary: !out.summary }));
     return reply(out);
   } catch (e) {
+    await settle(0);
     return quotaError(e) ? reply({ error: 'quota' }, 429) : reply({ error: 'failed' }, 502);
   }
 }
