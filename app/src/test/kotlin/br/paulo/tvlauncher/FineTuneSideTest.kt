@@ -5,6 +5,7 @@ import android.view.KeyEvent
 import android.view.ViewGroup
 import java.util.concurrent.TimeUnit
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -26,7 +27,13 @@ class FineTuneSideTest {
     @Test fun ingles() = conferir(naDireita = true)
 
     private fun conferir(naDireita: Boolean) {
-        val a = Robolectric.buildActivity(FineTuneActivity::class.java).setup().visible().get()
+        val c = Robolectric.buildActivity(FineTuneActivity::class.java).setup().visible()
+        // Fechar de verdade: `FineTuneActivity.aberto` vale para o processo e mudaria os testes da HOME que vêm depois.
+        try { conferir(c.get(), naDireita) } finally { c.pause().stop().destroy() }
+        assertFalse(FineTuneActivity.aberto)
+    }
+
+    private fun conferir(a: FineTuneActivity, naDireita: Boolean) {
         ShadowLooper.idleMainLooper(2, TimeUnit.SECONDS)
         val painel = ((a.findViewById<ViewGroup>(android.R.id.content)).getChildAt(0) as ViewGroup).getChildAt(0)
         val x = IntArray(2).also { painel.getLocationInWindow(it) }[0]
