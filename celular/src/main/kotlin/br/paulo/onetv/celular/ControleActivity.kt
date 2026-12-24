@@ -41,6 +41,7 @@ class ControleActivity : Activity() {
         const val EXTRA_CHAVE = "chave"
         private const val PERGUNTAR_MS = 2_000L
         private const val TECLADO_ABERTO = "teclado_aberto"
+        private const val CHAVE_ABERTA = "chave_aberta"
         /** As 4 setas da área de deslizar como ações do leitor de tela: id da ação -> (nome falado, tecla). */
         private val ACOES_DA_AREA: Map<Int, Pair<Int, String>> = mapOf(
             R.id.acao_area_cima to (R.string.cel_ctrl_cima to "cima"),
@@ -51,6 +52,7 @@ class ControleActivity : Activity() {
 
     private val ui = Handler(Looper.getMainLooper())
     private lateinit var tv: Pareamento.Tv
+    private lateinit var nome: TextView
     private lateinit var situacao: TextView
     /** "Usar fora de casa": só aparece em casa, enquanto este celular não tem as chaves do relay desta TV. */
     private lateinit var fora: TextView
@@ -61,13 +63,30 @@ class ControleActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         Visual.atualizar(this)
-        tv = Tvs.porChave(this, intent.getStringExtra(EXTRA_CHAVE)) ?: ApiTv.ultima(this) ?: run { finish(); return }
+        // A TV salva no estado vem antes: a tela pode ter trocado de TV (onNewIntent) desde a Intent original.
+        tv = Tvs.porChave(this, savedInstanceState?.getString(CHAVE_ABERTA)) ?: tvDa(intent) ?: run { finish(); return }
         if (!ApiTv.podeUsar(tv)) { abrirPainel(); finish(); return }
         ApiTv.lembrar(this, tv)
         window.statusBarColor = Visual.FUNDO; window.navigationBarColor = Visual.FUNDO
         setContentView(montar())
         // Recriada com o teclado aberto: volta aberto (o texto do campo o Android devolve pelo id).
         if (savedInstanceState?.getBoolean(TECLADO_ABERTO) == true) { tecladoAberto = true; campo.visibility = View.VISIBLE }
+    }
+
+    /** A TV que a Intent pede; sem nenhuma (o bloco das Configurações rápidas), a última usada. */
+    private fun tvDa(i: Intent): Pareamento.Tv? = Tvs.porChave(this, i.getStringExtra(EXTRA_CHAVE)) ?: ApiTv.ultima(this)
+
+    /**
+     * Notificação ou bloco tocados com um controle já aberto (singleTop): se for outra TV, a tela se refaz para ela. Antes a
+     * Intent era ignorada e a pessoa mexia na TV errada (24/12/2026).
+     */
+    override fun onNewIntent(nova: Intent) {
+        super.onNewIntent(nova)
+        setIntent(nova)
+        val outra = tvDa(nova) ?: return
+        if (Pareamento.chave(outra) == Pareamento.chave(tv)) return
+        tv = outra
+        recreate()
     }
 
     // Vieses rodada 3 (15/12/2026): a permissão de notificação (o controle na barra) era pedida ao ABRIR, antes de a pessoa
@@ -87,7 +106,18 @@ class ControleActivity : Activity() {
     // Cada volta à tela começa uma rodada nova de perguntas. Uma resposta da rodada anterior que chega depois (o pedido
     // leva até 12 s fora de casa) não agenda mais nada: antes, ela abria uma 2ª fila de perguntas a cada 2 s.
     private var rodada = 0
-    override fun onResume() { super.onResume(); ativo = true; rodada++; abriuPainel = false; ui.removeCallbacks(perguntar); ui.post(perguntar); ControleNotificacao.mostrar(this, tv) }
+    override fun onResume() {
+        super.onResume()
+        if (isFinishing) return
+        // Enquanto outra tela estava na frente a TV pode ter sido esquecida, renomeada ou mudado de IP (24/12/2026).
+        tv = Tvs.atual(this, tv) ?: run { finish(); return }
+        nome.text = tv.nome.ifEmpty { tv.ip }
+        ativo = true; rodada++; abriuPainel = false
+        ui.removeCallbacks(perguntar); ui.post(perguntar)
+        // A TV desta tela é a última usada e a da notificação: as duas sempre juntas.
+        ApiTv.lembrar(this, tv)
+        ControleNotificacao.mostrar(this, tv)
+    }
     override fun onPause() { ativo = false; ui.removeCallbacks(perguntar); super.onPause() }
 
     private fun dp(v: Int) = Visual.dp(this, v)
@@ -110,7 +140,7 @@ class ControleActivity : Activity() {
         orientation = LinearLayout.VERTICAL; setBackgroundColor(Visual.FUNDO)
         setPadding(dp(20), dp(24), dp(20), dp(20))
         // Cabeçalho: o nome da TV (Nunito, como na TV) e o painel completo à direita, como link discreto.
-        val nome = Visual.texto(context, tv.nome.ifEmpty { tv.ip }, 24f, negrito = true, cabecalho = true)
+        nome = Visual.texto(context, tv.nome.ifEmpty { tv.ip }, 24f, negrito = true, cabecalho = true)
         val linkApps = Visual.texto(context, getString(R.string.cel_ctrl_apps), 16f, Visual.TEXTO_2).apply {
             paintFlags = paintFlags or android.graphics.Paint.UNDERLINE_TEXT_FLAG
             minHeight = dp(48); gravity = Gravity.CENTER_VERTICAL; setPadding(dp(8), 0, dp(8), 0)
@@ -305,7 +335,6 @@ class ControleActivity : Activity() {
             capaDe = c.coverKey
             capa.visibility = View.GONE
             if (c.hasCover) {
-                val minha = rodada
                 val chave = c.coverKey
                 ApiTv.emSegundoPlano {
                     val bytes = ApiTv.capa(tv)
@@ -319,7 +348,8 @@ class ControleActivity : Activity() {
                             android.graphics.BitmapFactory.Options().apply { inSampleSize = amostra })
                     }
                     ui.post {
-                        if (isFinishing || minha != rodada || capaDe != chave || bmp == null) return@post
+                        // Só o que toca decide se a capa ainda vale; sair e voltar à tela no meio do download não (24/12/2026).
+                        if (isFinishing || capaDe != chave || bmp == null) return@post
                         capa.setImageBitmap(bmp); capa.visibility = View.VISIBLE
                     }
                 }
@@ -644,9 +674,22 @@ class ControleActivity : Activity() {
 
     /** Sem sessão (nunca entrou ou passou 30 min sem uso): o painel abre para o PIN, e o controle volta a valer. */
     private fun entrarPrimeiro() {
-        situacao.dizer(getString(R.string.cel_ctrl_entrar))
+        avisarEntrar()
+        painelPelaPergunta = true
         if (!abriuPainel) { abriuPainel = true; abrirPainel() }
     }
+
+    /** "Entre no painel" na linha de situação, que a próxima resposta com a sessão viva apaga. */
+    private fun avisarEntrar() {
+        situacao.dizer(getString(R.string.cel_ctrl_entrar))
+        erroNaLinha = true; erroEm = System.nanoTime()
+    }
+
+    /**
+     * O painel já abriu para o PIN nesta queda de sessão: a pergunta de 2 s não o abre de novo sozinha. Reabrindo a cada volta à tela, quem
+     * não queria entrar ficava preso no painel (24/12/2026). A tecla da pessoa continua abrindo ([entrarPrimeiro]).
+     */
+    private var painelPelaPergunta = false
 
     private fun abrirPainel() = startActivity(Intent(this, PainelActivity::class.java)
         .putExtra(PainelActivity.EXTRA_IP, tv.ip).putExtra(PainelActivity.EXTRA_CHAVE, Pareamento.chave(tv)))
@@ -663,10 +706,20 @@ class ControleActivity : Activity() {
         val t = campo.text.toString()
         if (t.isEmpty()) return
         campo.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
+        // O texto sai do campo já no envio: apagado só na resposta, levava junto o que a pessoa digitou no meio, e um 2º
+        // toque mandava tudo de novo (24/12/2026).
+        campo.setText("")
         ApiTv.emOrdem {
             val r = ApiTv.texto(tv, t)
-            if (r.codigo in 200..299) ApiTv.tecla(tv, "entrar")
-            ui.post { tratar(r.codigo); if (r.codigo in 200..299) campo.setText("") }
+            val foi = r.codigo in 200..299
+            val codigo = if (foi) ApiTv.tecla(tv, "entrar").codigo else r.codigo
+            ui.post {
+                tratar(codigo)
+                if (!foi) {   // não chegou: volta para o campo, antes do que já foi digitado depois
+                    campo.setText(t + campo.text); campo.setSelection(campo.text.length)
+                    if (!tecladoAberto) mostrarTeclado(true)
+                }
+            }
         }
     }
 
@@ -688,7 +741,9 @@ class ControleActivity : Activity() {
                 val tocando = if (perguntaTocando) ApiTv.tocando(tv).let { t -> if (t.codigo == 200) NowPlayingCard.from(t.json) else null } else null
                 ui.post {
                     if (isFinishing || !ativo || minha != rodada) return@post
-                    if (semSessao && !voltou) { entrarPrimeiro(); return@post }
+                    if (semSessao && !voltou) {
+                        if (painelPelaPergunta) avisarEntrar() else entrarPrimeiro()
+                    } else if (r.codigo == 200) painelPelaPergunta = false
                     if (!semSessao) oferecerFora(r.codigo)
                     // Caça 09/12/2026: "Entre no painel" / "sem TV" ficava na tela depois de a pessoa entrar (ou a TV voltar)
                     // até a próxima tecla; a pergunta de 2 s já sabe que a TV respondeu e está logada.
@@ -724,6 +779,7 @@ class ControleActivity : Activity() {
     override fun onSaveInstanceState(estado: Bundle) {
         super.onSaveInstanceState(estado)
         estado.putBoolean(TECLADO_ABERTO, tecladoAberto)
+        if (::tv.isInitialized) estado.putString(CHAVE_ABERTA, Pareamento.chave(tv))
     }
 
     override fun onDestroy() { ui.removeCallbacksAndMessages(null); janelaFora?.dismiss(); janelaFora = null; janelaMais?.dismiss(); janelaMais = null; janelaHoje?.dismiss(); janelaHoje = null; super.onDestroy() }

@@ -11,11 +11,11 @@ class AvisoChuvaTest {
     private val horas = listOf("2026-11-05T14:00", "2026-11-05T15:00", "2026-11-05T16:00", "2026-11-05T17:00")
 
     @Test fun avisaQuandoAChuvaChegaNaProximaHora() {
-        assertEquals(AvisoChuva.Previsao("15h", 70), AvisoChuva.decidir(horas, listOf(10, 70, 80, 20), "2026-11-05T14"))
+        assertEquals(AvisoChuva.Previsao(15, 70), AvisoChuva.decidir(horas, listOf(10, 70, 80, 20), "2026-11-05T14"))
     }
 
     @Test fun avisaDuasHorasAntes() {
-        assertEquals(AvisoChuva.Previsao("16h", 60), AvisoChuva.decidir(horas, listOf(10, 30, 60, 90), "2026-11-05T14"))
+        assertEquals(AvisoChuva.Previsao(16, 60), AvisoChuva.decidir(horas, listOf(10, 30, 60, 90), "2026-11-05T14"))
     }
 
     @Test fun naoAvisaTresHorasAntes() {
@@ -32,7 +32,7 @@ class AvisoChuvaTest {
 
     @Test fun usaAHoraDeAgoraMesmoQueAListaComeceAntes() {
         // A lista começa às 14h, mas agora são 15h: a "próxima hora" é 16h.
-        assertEquals(AvisoChuva.Previsao("16h", 75), AvisoChuva.decidir(horas, listOf(90, 10, 75, 0), "2026-11-05T15"))
+        assertEquals(AvisoChuva.Previsao(16, 75), AvisoChuva.decidir(horas, listOf(90, 10, 75, 0), "2026-11-05T15"))
     }
 
     @Test fun horaFora() {

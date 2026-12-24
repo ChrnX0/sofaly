@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.settings
 
+import br.paulo.tvlauncher.dp
 import android.app.Activity
 import android.app.Dialog
 import android.text.InputFilter
@@ -93,7 +94,7 @@ internal fun Activity.textoNaTv(
     }
     val corpo = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        setPaddingRelative(48, 16, 48, 0)
+        setPaddingRelative(dp(24), dp(8), dp(24), 0)
         addView(campo)
     }
     CaixaTv(this)

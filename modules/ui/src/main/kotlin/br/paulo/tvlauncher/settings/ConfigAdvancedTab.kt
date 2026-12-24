@@ -237,8 +237,6 @@ internal fun ConfigLauncherActivity.guardarLimpeza(d: DadosLimpeza) {
     if (indiceSemLimpeza) { indiceSemLimpeza = false; indice = null; indiceDosAjustes() }
 }
 
-private var lendoLimpeza = false
-
 /** Lê a limpeza fora da thread da tela, uma vez, só para o índice (a aba aberta lê a sua). */
 internal fun ConfigLauncherActivity.lerLimpezaAoFundo() {
     if (lendoLimpeza || limpezaLida != null) return

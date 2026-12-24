@@ -16,7 +16,8 @@ on:
       - 'core/src/main/kotlin/br/paulo/tvlauncher/web/**'
       - 'scripts/browser-sites/**'
       - '.github/workflows/navegador-sites.yml'
-  # Depois de cada "Build e Release" (a cada versão publicada).
+  # Depois de cada versão publicada. O workflow_run dispara em TODO fim do "Build e Release" (PR, push, falha, cancelado);
+  # o "if" do job "scripts" deixa passar só o Release de verdade: à mão, na main, com sucesso (24/12/2026).
   workflow_run:
     workflows: ['Build e Release']
     types: [completed]
@@ -29,6 +30,11 @@ permissions:
 
 jobs:
   scripts:
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.event == 'workflow_dispatch' &&
+        github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.head_branch == 'main')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

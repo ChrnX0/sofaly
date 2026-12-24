@@ -34,7 +34,16 @@ class GravacaoReceiver : BroadcastReceiver() {
         // armar lê e grava a lista no disco: fora da thread principal do :player (a do player), segurando o broadcast
         // até acabar (o alarme exato ainda deixa começar o serviço em primeiro plano dentro dele).
         val pendente = goAsync()
-        Fundo.rodar("gravacoes-armar") { try { Gravacoes.armar(ctx) } finally { pendente.finish() } }
+        Fundo.rodar("gravacoes-armar") {
+            try {
+                Gravacoes.armar(ctx)
+                // Outro canal gravando nesta hora: antes a agendada sumia sem dizer nada. Se der tempo, começa quando ele acabar.
+                Gravacoes.seguradaPorOutra(ctx)?.let { (a, g) ->
+                    Avisos.enviar(ctx, Avisos.Tipo.GRAVACAO, ctx.getString(R.string.grv_nao_gravou, a.programa.ifEmpty { a.canalNome }),
+                        ctx.getString(R.string.grv_conflito, g.canalNome, TimeText.clock(g.fim)))
+                }
+            } finally { pendente.finish() }
+        }
     }
 }
 
@@ -103,7 +112,7 @@ class GravacaoServico : Service() {
         val ja = Gravacoes.atual
         if (ja != null) {
             // Já grava: o mesmo canal só estica o fim; outro canal fica de fora (1 conexão).
-            if (ja.canalId == canalId) { ja.fim = maxOf(ja.fim, fim); Gravacoes.escreverEstado(this, ja); atualizarNotificacao(ja); Gravacoes.avisarOuvintes() }
+            if (ja.canalId == canalId) { agendadaId?.let { ja.agendadas += it }; ja.fim = maxOf(ja.fim, fim); Gravacoes.escreverEstado(this, ja); atualizarNotificacao(ja); Gravacoes.avisarOuvintes() }
             else {
                 Log.w(TAG, "já gravando ${ja.canalNome}: ignorei $nome")
                 // A tela que pediu volta ao canal direto já e diz por quê. Antes ela esperava os 20 s parada, e a rede
@@ -218,7 +227,9 @@ class GravacaoServico : Service() {
         Gravacoes.atual = null
         Gravacoes.escreverEstado(app, null)
         Gravacoes.avisarOuvintes()
-        agendadaId?.let { Gravacoes.concluir(app, it) }
+        s.agendadas.forEach { Gravacoes.concluir(app, it) }
+        // Uma agendada de outro canal cuja hora chegou durante esta gravação ainda pega o resto do programa.
+        Gravacoes.armar(app)
         val texto = when {
             r.motivo == Gravador.Motivo.SEM_ESPACO -> getString(R.string.grv_parou_espaco, destino.nome)
             r.motivo == Gravador.Motivo.CONEXAO -> getString(R.string.grv_parou_conexao)

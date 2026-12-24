@@ -36,7 +36,7 @@ private fun ConfigLauncherActivity.campo(dica: String, texto: String? = null, se
 private fun ConfigLauncherActivity.caixaDeCampos(vararg campos: EditText): LinearLayout =
     LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        setPaddingRelative(48, 16, 48, 0)
+        setPaddingRelative(dp(24), dp(8), dp(24), 0)
         campos.forEach { addView(it) }
     }
 
@@ -57,7 +57,7 @@ internal fun ConfigLauncherActivity.casaEndereco() {
         .setPositiveButton("OK") { _, _ ->
             val e = end.text.toString().trim()
             val t = tok.text.toString().trim()
-            trabalho.execute {
+            leitura.execute {
                 val erro = if (t.isEmpty() && temToken) CasaHA.trocarEndereco(this, e) else CasaHA.configurar(this, e, t)
                 ui.post { if (!isDestroyed) { aviso(erro ?: getString(R.string.tvc_salvo)); recarregarAba() } }
             }
@@ -78,7 +78,7 @@ internal fun ConfigLauncherActivity.timeNaTv() {
         .setView(caixaDeCampos(palavras))
         .setPositiveButton("OK") { _, _ ->
             val t = palavras.text.toString()
-            trabalho.execute {
+            leitura.execute {
                 LembretesTv.definirPalavras(this, t)
                 ui.post { if (!isDestroyed) aviso(getString(R.string.tvc_salvo)) }
             }
@@ -144,7 +144,7 @@ private fun ConfigLauncherActivity.roteadorEndereco() {
         .setPositiveButton("OK") { _, _ ->
             val e = Unifi.enderecoValido(end.text.toString())
             if (e == null) { aviso(getString(R.string.tvc_un_endereco_err)); caixaRoteador() }
-            else trabalho.execute {
+            else leitura.execute {
                 // Gravar usa commit() (disco): fora da thread da tela, como casaNaTv/timeNaTv.
                 if (e != UnifiArmazem.endereco(this)) UnifiArmazem.definirEndereco(this, e)   // apaga chave e certificado, como no painel
                 UnifiCliente.limparCache()
@@ -166,7 +166,7 @@ private fun ConfigLauncherActivity.roteadorChave() {
             val bruta = chave.text.toString()
             val valida = Unifi.chaveValida(bruta)
             if (!bruta.isBlank() && valida == null) { aviso(getString(R.string.tvc_un_chave_err)); caixaRoteador() }
-            else trabalho.execute {
+            else leitura.execute {
                 // Cifrar no Keystore (binder) e gravar com commit() (disco): fora da thread da tela.
                 val ok = if (bruta.isBlank()) { UnifiArmazem.definirChave(this, null); true }
                          else UnifiArmazem.definirChave(this, valida)

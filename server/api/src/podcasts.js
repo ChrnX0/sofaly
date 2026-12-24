@@ -112,7 +112,7 @@ export async function handlePodcasts(kind, url, env, { fetchFn = fetch, cache = 
   // A chave do cache é o pedido já limpo (maiúsculas, espaços e parâmetros extras não multiplicam as entradas).
   const lang = cleanLang(url.searchParams.get('lang'));
   const max = cleanMax(url.searchParams.get('max'));
-  const cacheKey = new Request(`https://cache.sofaly.internal/podcasts/${kind}?u=${encodeURIComponent(upstream)}&lang=${lang}&max=${max}`);
+  const cacheKey = new Request(`https://cache.sofaly.internal/podcasts/${kind}?u=${encodeURIComponent(upstream.toLowerCase())}&lang=${lang}&max=${max}`);
   const hit = cache ? await cache.match(cacheKey) : null;
   if (hit) return hit;
 

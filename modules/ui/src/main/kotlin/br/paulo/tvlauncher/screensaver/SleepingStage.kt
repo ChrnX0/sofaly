@@ -51,6 +51,8 @@ internal class SleepingStage(private val home: SleepingHome) {
         override fun run() {
             val p = palco ?: return
             if (home.solto || midias.isEmpty()) return
+            // Um item só: não há o que trocar. Antes o vídeo único apagava e recomeçava do zero a cada minuto.
+            if (midias.size == 1 && naTela != null) return
             home.ui.postDelayed(this, FotosProtetor.TROCA_MS)
             val sai = naTela
             if (sai == null) { entrarMidia(p, null); return }

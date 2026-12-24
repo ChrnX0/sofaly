@@ -216,7 +216,7 @@ export async function saveTester(env, author, text, now = Date.now()) {
   try {
     const saved = await store(env).add(tag, r, now);
     return saved.ok ? { ok: true, n: saved.n } : { ok: false };
-  } catch { return { ok: false }; }
+  } catch (e) { console.error('telegram: relato não gravado', e?.name); return { ok: false }; }
 }
 
 /** POST /v1/telegram/webhook. Sempre 200 para o Telegram (senão ele reenvia), menos segredo errado/ausente. */
@@ -230,7 +230,7 @@ export async function handleWebhook(req, env) {
   const p = plan(update, { group: env.TELEGRAM_GROUP_ID ?? '', botName: env.TELEGRAM_BOT_NAME ?? '', joinUrl: env.TESTER_JOIN_URL ?? '' });
   if (p.migrated) console.log(`telegram: o grupo virou supergrupo; TELEGRAM_GROUP_ID mudou de ${p.migrated.from} para ${p.migrated.to}`);
   if (p.poll) {
-    try { await store(env).setPollCounts(p.poll.id, p.poll.counts, p.poll.voters, p.poll.closed); } catch { /* fica a contagem antiga */ }
+    try { await store(env).setPollCounts(p.poll.id, p.poll.counts, p.poll.voters, p.poll.closed); } catch (e) { console.error('telegram: contagem não gravada', e?.name); /* fica a antiga */ }
     return json({ ok: true });
   }
   const result = p.save ? await saveTester(env, p.save.author, p.save.text) : null;
@@ -286,13 +286,16 @@ export const WEEKLY = [
 export async function weeklyPolls(env, now = Date.now(), fetcher = fetch) {
   if (env.TESTER_POLLS !== '1' || !env.TELEGRAM_GROUP_ID || !env.TELEGRAM_BOT_TOKEN || !env.REPORTS) return { ok: false, skipped: true };
   const sent = [];
+  let why = '';
   for (const q of WEEKLY) {
     const r = await telegramCall(env, 'sendPoll', {
       chat_id: env.TELEGRAM_GROUP_ID, question: q.question, options: q.options.map((text) => ({ text })), is_anonymous: true,
     }, fetcher);
     const id = r.ok ? r.result?.poll?.id : null;
-    if (id) { await store(env).addPoll(id, now, q.question, q.options); sent.push(String(id)); }
+    if (id) { await store(env).addPoll(id, now, q.question, q.options); sent.push(String(id)); } else why = r.description ?? 'no poll id';
   }
+  // O retorno do cron não aparece em lugar nenhum: sem isto, uma sexta sem enquete passava calada.
+  if (sent.length < WEEKLY.length) console.error(`telegram: ${sent.length} de ${WEEKLY.length} enquetes enviadas`, why);
   return { ok: sent.length === WEEKLY.length, sent: sent.length };
 }
 
