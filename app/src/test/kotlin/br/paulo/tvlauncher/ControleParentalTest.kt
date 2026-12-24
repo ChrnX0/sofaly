@@ -134,4 +134,19 @@ class ModoInfantilTest {
         val r = ControleParental.resolver(existe = true, lida = true, texto = "{\"ligado\":false}", ultimaBoa = ControleParental.FALHA_FECHADA)
         assertFalse(r.ativo)
     }
+
+    /** Lista do navegador atrasada ou dois toques: "bloquear" o que já está bloqueado não pode liberar. */
+    @Test fun pedidoDoPainelDizComoFicaENaoInverte() {
+        for ((tipo, valor) in listOf("canal" to "a:1", "grupo" to "Filmes", "infantil" to "Desenhos")) {
+            var r = ControleParental.Regras()
+            for (quer in listOf(true, true, false, false)) {
+                r = ControleParental.pedir(r, tipo, valor, quer)
+                assertEquals("$tipo $quer", quer, ControleParental.marcado(r, tipo, valor))
+            }
+            assertEquals("$tipo: página antiga inverte", true, ControleParental.marcado(ControleParental.pedir(r, tipo, valor, null), tipo, valor))
+        }
+        val adulta = ControleParental.pedir(ControleParental.Regras(), "infantil", "Adultos", true)
+        assertEquals("categoria adulta nunca vira infantil", false, ControleParental.marcado(adulta, "infantil", "Adultos"))
+        assertEquals(null, ControleParental.marcado(ControleParental.Regras(), "outro", "x"))
+    }
 }

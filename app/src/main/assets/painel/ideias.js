@@ -46,8 +46,7 @@ async function carregarIdeias() {
     desenharPodcasts(e.podcasts || []);
     desenharSemana(e.retrospectiva, e.desempenho);
     desenharSimples(e.simples);
-    presencaEscolhidos = new Set(e.presenca);
-    if (e.presencaOutras) { $('presencaHa').value = e.presencaOutras.entidades || ''; $('presencaIps').value = e.presencaOutras.ips || ''; }
+    presencaDoEstado(e);
   } catch (err) { mostrar($('statusAvisos'), textoErro(err)); }
 }
 
@@ -114,8 +113,8 @@ $('btnAvisosTestar').addEventListener('click', async () => {
 
 // ---------- Meu time e lembretes ----------
 
-function desenharLembretes(l) {
-  $('palavrasMeuTime').value = l.palavras || '';
+function desenharLembretes(l, gravou = false) {
+  campoDaTv($('palavrasMeuTime'), l.palavras || '', gravou);   // apagar um lembrete não apaga as palavras digitadas
   const lista = $('listaLembretes');
   lista.replaceChildren();
   if (!l.lembretes.length) lista.append(el('p', 'aviso', 'Nenhum lembrete nas próximas 24 h.'));
@@ -133,7 +132,7 @@ function desenharLembretes(l) {
 
 $('btnPalavrasMeuTime').addEventListener('click', async () => {
   try {
-    desenharLembretes(await ideias('POST', 'palavras', { texto: $('palavrasMeuTime').value }));
+    desenharLembretes(await ideias('POST', 'palavras', { texto: $('palavrasMeuTime').value }), true);
     mostrar($('statusLembretes'), 'Salvo. A TV procura no guia em alguns segundos; abra esta aba de novo para ver os lembretes.');
   } catch (err) { mostrar($('statusLembretes'), textoErro(err)); }
 });
@@ -169,7 +168,7 @@ $('formMural').addEventListener('submit', async (ev) => {
   if (!texto) return;
   await tentar('itensMural', async () => {
     desenharMural(await ideias('POST', 'mural', { lista: $('listaMural').value, acao: 'adicionar', texto }));
-    $('textoMural').value = '';
+    if ($('textoMural').value.trim() === texto) $('textoMural').value = '';   // o que foi digitado durante o envio fica
   });
 });
 
@@ -308,11 +307,11 @@ function linhaCartao(partes, aoTirar) {
 }
 
 async function mandarCartao(corpo) {
-  try { desenharCartoesHome((await ideias('POST', 'cartoes', corpo)).cartoes); return true; }
+  try { desenharCartoesHome((await ideias('POST', 'cartoes', corpo)).cartoes, corpo.tipo === 'moedas'); return true; }
   catch (err) { mostrar($('statusCartoesHome'), textoErro(err)); return false; }
 }
 
-function desenharCartoesHome(c) {
+function desenharCartoesHome(c, gravouMoedas = false) {
   $('cartoesSemPlano').hidden = !!c.permitido;
   const cont = $('itensContagem'); cont.replaceChildren();
   for (const x of c.contagens) cont.append(linhaCartao([x.nome, x.data.split('-').reverse().join('/')], () => mandarCartao({ tipo: 'contagem', acao: 'remover', nome: x.nome })));
@@ -333,15 +332,21 @@ function desenharCartoesHome(c) {
   for (const x of c.servicos) srv.append(linhaCartao([x.nome, x.url, x.fora ? 'fora do ar' : 'no ar'], () => mandarCartao({ tipo: 'servico', acao: 'remover', nome: x.nome })));
   if (!c.servicos.length) srv.append(el('p', 'aviso', 'Nenhum serviço.'));
 
-  const moe = $('moedasCotacao'); moe.replaceChildren();
+  // Moeda marcada e ainda não salva fica marcada quando a resposta é de outro cartão (contagem, lembrete, serviço).
+  const moe = $('moedasCotacao');
+  const naTela = [...moe.querySelectorAll('input:checked')].map((x) => x.value).join(',');
+  const mudou = !gravouMoedas && moe.dataset.daTv !== undefined && naTela !== moe.dataset.daTv;
+  const marcadas = mudou ? naTela.split(',') : c.moedas;
+  moe.replaceChildren();
   const valor = Object.fromEntries((c.cotacoes || []).map((q) => [q.codigo, q]));
   for (const m of c.ativos.filter((a) => a !== c.moedaCasa)) {
     const r = el('label');
-    const cb = el('input'); cb.type = 'checkbox'; cb.value = m; cb.checked = c.moedas.includes(m);
+    const cb = el('input'); cb.type = 'checkbox'; cb.value = m; cb.checked = marcadas.includes(m);
     const q = valor[m];
     r.append(cb, ' ', el('span', '', m + (q ? ' = ' + q.valor.toLocaleString(undefined, { maximumFractionDigits: q.valor < 100 ? 2 : 0 }) + ' ' + c.moedaCasa : '')));
     moe.append(r, ' ');
   }
+  moe.dataset.daTv = [...moe.querySelectorAll('input')].map((x) => x.value).filter((m) => c.moedas.includes(m)).join(',');
 }
 
 $('formContagem').addEventListener('submit', async (ev) => {
@@ -376,7 +381,21 @@ $('btnMoedas').addEventListener('click', async () => {
 
 // ---------- presença ----------
 
-let presencaEscolhidos = new Set();
+let presencaEscolhidos = null;       // null = a TV ainda não disse quem conta
+const presencaMudou = new Map();     // mac -> marcado: o que a pessoa mudou e ainda não salvou
+
+/** Quem conta, segundo a TV, com o que a pessoa mudou por cima: a volta à página lia a TV de novo e a escolha não salva
+ *  sumia do que o Salvar manda, com a caixa ainda marcada na tela. */
+function presencaDaTv(macs) {
+  presencaEscolhidos = new Set(macs);
+  for (const [mac, conta] of presencaMudou) { if (conta) presencaEscolhidos.add(mac); else presencaEscolhidos.delete(mac); }
+}
+
+function presencaDoEstado(e) {
+  presencaDaTv(e.presenca);
+  const outras = e.presencaOutras;
+  if (outras) { campoDaTv($('presencaHa'), outras.entidades || ''); campoDaTv($('presencaIps'), outras.ips || ''); }
+}
 
 $('btnPresencaVer').addEventListener('click', async () => {
   const st = $('statusPresenca');
@@ -384,13 +403,14 @@ $('btnPresencaVer').addEventListener('click', async () => {
   try {
     const r = await ideias('GET', 'presenca');
     mostrar(st, r.erro ? 'Roteador: ' + r.erro : '');
-    presencaEscolhidos = new Set(r.escolhidos);
+    presencaDaTv(r.escolhidos);
     const lista = $('listaPresenca');
     lista.replaceChildren();
     for (const a of (r.aparelhos || [])) {
       const rotulo = el('label');
-      const caixa = el('input'); caixa.type = 'checkbox'; caixa.checked = a.conta; caixa.value = a.mac;
-      caixa.addEventListener('change', () => { if (caixa.checked) presencaEscolhidos.add(a.mac); else presencaEscolhidos.delete(a.mac); });
+      const caixa = el('input'); caixa.type = 'checkbox'; caixa.value = a.mac;
+      caixa.checked = presencaMudou.has(a.mac) ? presencaMudou.get(a.mac) : a.conta;
+      caixa.addEventListener('change', () => { presencaMudou.set(a.mac, caixa.checked); presencaDaTv(presencaEscolhidos); });
       rotulo.append(caixa, ' ' + (a.nome || 'sem nome') + ' (' + a.mac + ')');
       lista.append(rotulo);
     }
@@ -399,8 +419,11 @@ $('btnPresencaVer').addEventListener('click', async () => {
 
 $('btnPresencaSalvar').addEventListener('click', async () => {
   try {
+    if (!presencaEscolhidos) presencaDoEstado(await ideias('GET', 'estado'));   // sem saber o que a TV tem, o Salvar apagaria
     const r = await ideias('POST', 'presenca', { macs: [...presencaEscolhidos], entidades: $('presencaHa').value, ips: $('presencaIps').value });
-    $('presencaHa').value = (r.entidades || []).join(', '); $('presencaIps').value = (r.ips || []).join(', ');
+    presencaMudou.clear();
+    presencaDaTv(r.escolhidos);
+    campoDaTv($('presencaHa'), (r.entidades || []).join(', '), true); campoDaTv($('presencaIps'), (r.ips || []).join(', '), true);
     const n = r.escolhidos.length + (r.entidades || []).length + (r.ips || []).length;
     mostrar($('statusPresenca'), n + ' aparelho(s) ou pessoa(s) contam como "alguém em casa".');
   } catch (err) { mostrar($('statusPresenca'), textoErro(err)); }
@@ -414,14 +437,21 @@ function desenharSemana(r, d) {
 }
 
 $('btnSemanaMontar').addEventListener('click', async () => {
-  try { await ideias('POST', 'retrospectiva/montar'); carregarIdeias(); } catch (err) { $('textoSemana').textContent = textoErro(err); }
+  // Só a semana: ler a página inteira de novo apagava o que estava marcado e ainda não salvo nos outros cartões.
+  try { await ideias('POST', 'retrospectiva/montar'); const e = await ideias('GET', 'estado'); desenharSemana(e.retrospectiva, e.desempenho); } catch (err) { $('textoSemana').textContent = textoErro(err); }
 });
 
 // ---------- modo simples ----------
 
+const appsSimplesMarcados = () => [...$('appsSimples').querySelectorAll('input:checked')].map((c) => c.value);
+
 function desenharSimples(s) {
-  const marcados = new Set(s.apps);
   const lista = $('appsSimples');
+  // Escolha ainda não salva fica: a página se redesenha a cada volta.
+  const naTela = appsSimplesMarcados();
+  const naoSalvo = lista.dataset.daTv !== undefined && naTela.join(',') !== lista.dataset.daTv;
+  const marcados = new Set(naoSalvo ? naTela : s.apps);
+  lista.dataset.daTv = s.instalados.map((a) => a.pacote).filter((p) => s.apps.includes(p)).join(',');
   lista.replaceChildren();
   for (const a of s.instalados) {
     const rotulo = el('label');
@@ -432,10 +462,12 @@ function desenharSimples(s) {
 }
 
 $('btnSimplesSalvar').addEventListener('click', async () => {
-  const apps = [...$('appsSimples').querySelectorAll('input:checked')].map((c) => c.value);
+  if (!$('appsSimples').querySelector('input')) return;   // a lista não chegou: salvar assim apagaria a escolha da TV
+  const apps = appsSimplesMarcados();
   if (apps.length > 6) { mostrar($('statusSimples'), 'No máximo 6 apps.'); return; }
   try {
     const r = await ideias('POST', 'simples', { apps });
+    $('appsSimples').dataset.daTv = apps.join(',');
     mostrar($('statusSimples'), r.apps.length ? r.apps.length + ' app(s) salvos.' : 'Sem apps marcados: vão os mais usados.');
   } catch (err) { mostrar($('statusSimples'), textoErro(err)); }
 });
@@ -480,26 +512,28 @@ function codigoVisual(j) {
 
 async function carregarFino() {
   if (!$('cartaoFino')) return;
+  const antes = new Map([$('finoLetra'), ...document.querySelectorAll('[data-fino]')].map(s => [s, s.value]));
+  const daTv = (s, v) => { if (s.value === antes.get(s)) s.value = v; };   // trocado enquanto a TV respondia: fica o da pessoa
   try {
     const r = await ideias('GET', 'visual');
     const j = lerCodigoVisual(r.codigo) || {};
-    if (j.f) $('finoLetra').value = j.f;
+    if (j.f) daTv($('finoLetra'), j.f);
     const a = j.a || {};
-    document.querySelectorAll('[data-fino]').forEach(s => { s.value = String(a[s.dataset.fino] != null ? a[s.dataset.fino] : FINO_PADRAO[s.dataset.fino]); });
+    document.querySelectorAll('[data-fino]').forEach(s => daTv(s, String(a[s.dataset.fino] != null ? a[s.dataset.fino] : FINO_PADRAO[s.dataset.fino])));
   } catch (err) { mostrar($('statusFino'), textoErro(err)); }
 }
 
-async function mandarFino() {
-  const a = {};
-  document.querySelectorAll('[data-fino]').forEach(s => { a[s.dataset.fino] = Number(s.value); });
+/** Manda só o que a pessoa trocou: com a página inteira, um ajuste mudado na TV (ou ainda não lido) voltava ao de antes. */
+async function mandarFino(s) {
+  const j = s.dataset.fino ? { a: { [s.dataset.fino]: Number(s.value) } } : { f: s.value };
   try {
-    await ideias('POST', 'visual', { codigo: codigoVisual({ f: $('finoLetra').value, a }) });
+    await ideias('POST', 'visual', { codigo: codigoVisual(j) });
     mostrar($('statusFino'), 'Ajuste aplicado na TV.');
   } catch (err) { mostrar($('statusFino'), textoErro(err)); }
 }
 
 if ($('cartaoFino')) {
-  $('cartaoFino').addEventListener('change', (ev) => { if (ev.target.matches('select')) mandarFino(); });
+  $('cartaoFino').addEventListener('change', (ev) => { if (ev.target.matches('select')) mandarFino(ev.target); });
   document.addEventListener('aba', (ev) => { if (ev.detail === 'telainicial') carregarFino(); });
 }
 

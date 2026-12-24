@@ -230,7 +230,14 @@ async function desenharAtalhos() {
     else if (tipo === 'bloco' && $(nome)) linhas.push(linhaBloco($(nome)));
     // o resto (chave que a TV não tem mais, bloco que saiu) fica guardado e não aparece
   }
-  lista.replaceChildren(...linhas);
+  // A Início se refaz a cada 20 s: se nada mudou, a lista fica como está (trocar tirava o foco do teclado e do leitor de tela).
+  const cara = (l) => { const c = l.querySelector('input'); return [l.dataset.atalho, c && c.checked, (l.querySelector('.nome-chave') || l.querySelector('button[data-ir]')).textContent].join('|'); };
+  if (linhas.map(cara).join('\n') !== [...lista.children].map(cara).join('\n')) {
+    const foco = lista.contains(document.activeElement) && document.activeElement.closest('[data-atalho]:not(.estrela)').dataset.atalho;
+    lista.replaceChildren(...linhas);
+    const volta = foco && [...lista.children].find((l) => l.dataset.atalho === foco);
+    if (volta) volta.querySelector('input, button').focus({ preventScroll: true });
+  }
   $('vazioAtalhos').hidden = linhas.length > 0;
   // vieses rodada 4 (15/12/2026): cartão vazio no topo do Início rouba o lugar nobre; some até a 1ª estrela
   $('cartaoSeusAtalhos').hidden = linhas.length === 0;

@@ -261,6 +261,45 @@ class DavServidorTest {
         assertEquals("olá mundo", File(raiz, "Download/ola.txt").readText())
     }
 
+    /**
+     * A troca que falha no meio (disco cheio, arquivo ilegível) devolve o que havia no destino: antes ele já tinha sido
+     * apagado. O arquivo ilegível é um socket: abrir falha até para o root da CI. Por reflexão: não existe no android.jar.
+     */
+    @Test fun trocaQueFalhaNoMeioDevolveODestino() {
+        File(raiz, "Download/Nova").mkdirs(); File(raiz, "Download/Nova/a.txt").writeText("a")
+        File(raiz, "Download/Velha").mkdirs(); File(raiz, "Download/Velha/fotos.txt").writeText("antigo")
+        val onde = Class.forName("java.net.UnixDomainSocketAddress").getMethod("of", String::class.java)
+            .invoke(null, File(raiz, "Download/Nova/s").path) as java.net.SocketAddress
+        val canal = java.nio.channels.ServerSocketChannel::class.java
+        (canal.getMethod("open", java.net.ProtocolFamily::class.java).invoke(null, java.net.StandardProtocolFamily.valueOf("UNIX")) as java.nio.channels.ServerSocketChannel).use { sock ->
+            sock.bind(onde)
+            val r = runCatching { pedir("COPY", "/dav/Download/Nova/", mapOf("Destination" to "/dav/Download/Velha/", "Overwrite" to "T")).codigo }
+            assertTrue("o que havia no destino sumiu", File(raiz, "Download/Velha/fotos.txt").exists())
+            assertEquals("a conexão caiu sem resposta", 500, r.getOrNull())
+        }
+        assertEquals(listOf("fotos.txt"), File(raiz, "Download/Velha").list()!!.toList())
+        assertEquals("antigo", File(raiz, "Download/Velha/fotos.txt").readText())
+        assertEquals(emptyList<String>(), File(raiz, "Download").list()!!.filter { it.startsWith(".") })
+    }
+
+    /** Pasta por cima de pasta: a antiga sai inteira (não se misturam) e não sobra nada escondido. */
+    @Test fun substituirPastaTrocaOConteudoInteiro() {
+        for (m in listOf("COPY", "MOVE")) {
+            File(raiz, "Download/Nova").mkdirs(); File(raiz, "Download/Nova/n.txt").writeText("n")
+            File(raiz, "Download/Velha/dentro").mkdirs(); File(raiz, "Download/Velha/dentro/v.txt").writeText("v")
+            assertEquals(204, pedir(m, "/dav/Download/Nova/", mapOf("Destination" to "/dav/Download/Velha/", "Overwrite" to "T")).codigo)
+            assertEquals(m, listOf("n.txt"), File(raiz, "Download/Velha").list()!!.toList())
+            assertEquals(m, emptyList<String>(), File(raiz, "Download").list()!!.filter { it.startsWith(".") })
+        }
+        assertFalse(File(raiz, "Download/Nova").exists())
+    }
+
+    @Test fun substituirPastaDoSistemaERecusado() {
+        File(raiz, "Outra").mkdirs()
+        assertEquals(400, pedir("MOVE", "/dav/Outra", mapOf("Destination" to "/dav/Download", "Overwrite" to "T")).codigo)
+        assertTrue(File(raiz, "Download/ola.txt").exists() && File(raiz, "Outra").exists())
+    }
+
     @Test fun moverPastaDoSistemaNaoApagaODestinoAntes() {
         File(raiz, "Outra").mkdirs(); File(raiz, "Outra/x.txt").writeText("x")
         val r = pedir("MOVE", "/dav/Download", mapOf("Destination" to "/dav/Outra", "Overwrite" to "T"))

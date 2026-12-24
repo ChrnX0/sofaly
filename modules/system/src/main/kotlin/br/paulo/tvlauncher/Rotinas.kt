@@ -82,7 +82,8 @@ object Rotinas {
     private const val ARMADA_ID = "armada_id"
     private const val ARMADA_EM = "armada_em"
 
-    fun salvar(ctx: Context, r: Rotina): Rotina {
+    /** Ler, mudar e gravar juntos (24/12/2026): duas rotinas criadas ao mesmo tempo pelo MCP ficavam uma só. */
+    @Synchronized fun salvar(ctx: Context, r: Rotina): Rotina {
         val lista = listar(ctx).toMutableList()
         val nova = if (r.id == 0) r.copy(id = (lista.maxOfOrNull { it.id } ?: 0) + 1) else r
         lista.removeAll { it.id == nova.id }
@@ -91,7 +92,11 @@ object Rotinas {
         return nova
     }
 
-    fun apagar(ctx: Context, id: Int) = gravar(ctx, listar(ctx).filter { it.id != id })
+    @Synchronized fun apagar(ctx: Context, id: Int) = gravar(ctx, listar(ctx).filter { it.id != id })
+
+    /** Desliga as "uma vez" [ids] que rodaram ou perderam a hora, sem reagendar (quem chama reagenda). */
+    @Synchronized private fun desligarUmaVez(ctx: Context, ids: Set<Int>) =
+        gravar(ctx, listar(ctx).map { if (it.id in ids) it.copy(ativa = false) else it }, reagendar = false)
 
     // ---------------------------------------------------------------- agendar
 
@@ -112,7 +117,13 @@ object Rotinas {
      * TV) e não roda aqui sozinha.
      */
     fun agendar(ctx: Context, desde: Long = System.currentTimeMillis(), recuperar: Boolean = true) {
-        val am = ctx.getSystemService(AlarmManager::class.java) ?: return
+        // Rodar fica fora da trava: a rotina abre app, desliga a TV ou roda uma cena, e isso demora.
+        agendarOuPerdida(ctx, desde, recuperar)?.let { rodar(ctx, it, peloAlarme = true) }
+    }
+
+    /** Arma a próxima na trava da lista. Devolve a que passou da hora há pouco e precisa rodar já (aí não arma nada). */
+    @Synchronized private fun agendarOuPerdida(ctx: Context, desde: Long, recuperar: Boolean): Int? {
+        val am = ctx.getSystemService(AlarmManager::class.java) ?: return null
         val sp = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         // A armada passou da hora há pouco (até 15 min) sem rodar: a TV reiniciou bem na hora, ou o alarme inexato da
         // Play ainda não tinha chegado quando a HOME reagendou. Roda já; antes o agendar abaixo a empurrava para amanhã
@@ -122,17 +133,16 @@ object Rotinas {
         // Só se ela ainda existe e está ligada: desligar a rotina logo depois da hora também passa por aqui (gravar).
         if (recuperar && recuperavel(armadaId, armadaEm, System.currentTimeMillis()) && listar(ctx).any { it.id == armadaId && it.ativa }) {
             Log.w(TAG, "rotina $armadaId não rodou na hora: rodando agora")
-            rodar(ctx, armadaId, peloAlarme = true)
-            return
+            return armadaId
         }
         // "Uma vez" que perdeu a hora (TV desligada da tomada, sem alarme naquele minuto): desliga em vez de rodar amanhã
         // (caça 02/12/2026; o Despertador já fazia isso no AlarmePerdido).
         perdida(sp.getInt(ARMADA_ID, 0), sp.getLong(ARMADA_EM, 0), System.currentTimeMillis(), listar(ctx))?.let { id ->
             Log.w(TAG, "rotina $id (uma vez) perdeu a hora: desligada")
-            gravar(ctx, listar(ctx).map { if (it.id == id) it.copy(ativa = false) else it }, reagendar = false)
+            desligarUmaVez(ctx, setOf(id))
         }
         val prox = proxima(ctx, desde)
-        if (prox == null) { am.cancel(pendente(ctx, 0)); sp.edit().remove(ARMADA_ID).remove(ARMADA_EM).apply(); return }
+        if (prox == null) { am.cancel(pendente(ctx, 0)); sp.edit().remove(ARMADA_ID).remove(ARMADA_EM).apply(); return null }
         val pi = pendente(ctx, prox.first.id)
         try {
             // Sem alarme exato (build da Play no Android 14 antes do shell próprio liberar): o inexato, com minutos de
@@ -146,6 +156,7 @@ object Rotinas {
         sp.edit().putInt(ARMADA_ID, prox.first.id).putLong(ARMADA_EM, prox.second).apply()
         Log.i(TAG, "próxima: ${Despertador.horaTexto(Despertador.Alarme(0, prox.first.hora, prox.first.minuto, 0, "", true))} " +
             "${prox.first.acao} (id ${prox.first.id}) em ${(prox.second - System.currentTimeMillis()) / 60000} min")
+        return null
     }
 
     /**
@@ -198,7 +209,7 @@ object Rotinas {
             val p = proximaVez(r.copy(ativa = true), agora - 2 * 3600_000L)
             if (p != null && p <= agora) {
                 val perdidas = (listOf(r) + mesmoHorario(todas, r, p)).filter { it.dias == 0 }.map { it.id }.toSet()
-                if (perdidas.isNotEmpty()) gravar(ctx, listar(ctx).map { if (it.id in perdidas) it.copy(ativa = false) else it }, reagendar = false)
+                if (perdidas.isNotEmpty()) desligarUmaVez(ctx, perdidas)
             }
             agendar(ctx)
             return
@@ -218,7 +229,7 @@ object Rotinas {
         juntas.forEach { executar(ctx, it) }
         // Uma vez só (sem dias marcados): desliga depois de rodar.
         val umaVez = juntas.filter { it.dias == 0 }.map { it.id }.toSet()
-        if (umaVez.isNotEmpty()) gravar(ctx, listar(ctx).map { if (it.id in umaVez) it.copy(ativa = false) else it }, reagendar = false)
+        if (umaVez.isNotEmpty()) desligarUmaVez(ctx, umaVez)
         // A próxima conta a partir da hora desta (até 5 min atrás): uma rotina 1 min depois, com este alarme chegando
         // atrasado, ainda roda (o alarme no passado dispara na hora) em vez de pular para amanhã.
         agendar(ctx, maxOf(previsto, agora - 5 * 60_000L))

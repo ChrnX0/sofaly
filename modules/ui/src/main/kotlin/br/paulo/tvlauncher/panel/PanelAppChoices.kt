@@ -85,11 +85,25 @@ object PanelAppChoices {
             })
     }
 
+    private fun isMarked(app: Context, mode: Mode, pkg: String): Boolean = when (mode) {
+        Mode.HIDDEN -> pkg in Organizacao.ocultos(app)
+        Mode.VISIT -> ModoVisita.escondeNaVisita(app, pkg)
+        Mode.GAMES -> JogosTv.ehJogo(app, pkg)
+        Mode.GUEST -> pkg in (ModoHospede.escolhidos(app) ?: ModoHospede.paraLimpar(app).toSet())
+        Mode.DELEGATE -> DelegacaoDono.delegado(app, pkg)
+    }
+
+    /**
+     * "marked" = como a pessoa quer que fique. Com a lista do navegador atrasada (a TV ou outro celular mudou antes), só
+     * inverter fazia o contrário do toque: "Revogar" delegava de novo. Sem "marked" (página antiga aberta), inverte.
+     */
     fun toggle(app: Context, body: JSONObject?, elevated: Boolean, ip: String): Pair<Int, JSONObject> {
         val o = body ?: return err(400, "JSON inválido")
         val mode = Mode.from(o.optText("mode")) ?: return err(400, "modo inválido")
         val pkg = o.optText("pkg").trim()
         if (!ChecagensPainel.pacoteValido(pkg) || HomeApps.isOurs(app, pkg)) return err(400, "pacote inválido")
+
+        if (o.has("marked") && o.optBoolean("marked") == isMarked(app, mode, pkg)) return state(app, mode.id)
 
         if (mode == Mode.DELEGATE) {
             val already = DelegacaoDono.delegado(app, pkg)

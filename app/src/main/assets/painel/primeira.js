@@ -203,11 +203,11 @@ async function terminarPrimeira() {
 
 $('formPrimeira').addEventListener('submit', async (ev) => {
   ev.preventDefault();
-  const btn = $('btnPrimeiraOk');
+  const btn = $('btnPrimeiraOk'), aqui = primeira.passo;
   btn.disabled = true;
   mostrar($('erroPrimeira'), '');
   try {
-    if (!await gravarPassoPrimeira()) return;
+    if (!await gravarPassoPrimeira() || primeira.passo !== aqui) return;   // já tocou em Pular ou Voltar: não anda de novo
     if (PASSOS_PRIMEIRA[primeira.passo].fim) { await terminarPrimeira(); return; }
     primeira.passo++;
     mostrarPassoPrimeira();

@@ -734,18 +734,20 @@
   // Virar a câmera troca só o fluxo, na MESMA conexão: reconectar fechava e abria a tela da TV (piscava por cima do
   // programa) e podia esbarrar no "um por vez" (revisão, 25/11/2026).
   if ($('btnCamVirar')) $('btnCamVirar').addEventListener('click', async () => {
-    frente = !frente;
-    if (!cam || ligandoCam) return;
+    if (!cam || ligandoCam) return;   // o segundo toque trocava só o "frente" e o próximo reabria a mesma câmera
     ligandoCam = true;
+    frente = !frente;
+    let virou = false;
     try {
       const novo = await abrirFluxoCam();
       if (!novo) return;   // desligada enquanto a outra câmera abria
+      virou = true;
       const velho = cam.fluxo;
       cam.fluxo = novo;
       const video = $('camPrevia'); video.srcObject = novo; await video.play().catch(() => {});
       velho.getTracks().forEach((t) => t.stop());
     } catch (e) { mostrar($('statusCelularCam'), textoErro(e)); }
-    finally { ligandoCam = false; }
+    finally { if (!virou) frente = !frente; ligandoCam = false; }
   });
 
   // Saiu da página ou escondeu o painel: desliga tudo (microfone aberto esquecido é a pior surpresa).

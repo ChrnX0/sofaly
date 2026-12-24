@@ -25,6 +25,7 @@ const PRECISA_PIN = erro(403, { precisaPin: true, erro: 'PIN' });
 /** rotas['GET /api/x'] = (corpo, url) => resposta | erro(...) | CAI | promessa disso. Sem rota: a TV de exemplo. */
 let rotas = {};
 let chamadas = [];
+let cssAntigo = false;
 const pedidos = (rota) => chamadas.filter((c) => c.rota === rota);
 /** Uma resposta segurada: a rota espera [solta](valor). */
 function segura() { let solta; const espera = new Promise((ok) => { solta = ok; }); return { espera, solta }; }
@@ -52,6 +53,8 @@ const servidor = http.createServer((req, res) => {
   const arq = path.join(PAINEL, path.normalize(url.pathname === '/' ? 'index.html' : url.pathname.slice(1)).replace(/^(\.\.[/\\])+/, ''));
   if (!arq.startsWith(PAINEL) || !fs.existsSync(arq) || fs.statSync(arq).isDirectory()) { res.writeHead(404); res.end(); return; }
   res.writeHead(200, { 'Content-Type': TIPOS[path.extname(arq)] || 'application/octet-stream' });
+  // cssAntigo: o Chrome 74 a 104 descarta a regra inteira que usa :has(); aqui o nome trocado faz o Chrome novo descartar também.
+  if (cssAntigo && arq.endsWith('.css')) { res.end(fs.readFileSync(arq, 'utf8').replace(/:has\(/g, ':sem-has(')); return; }
   fs.createReadStream(arq).pipe(res);
 });
 await new Promise((r) => servidor.listen(0, '127.0.0.1', r));
@@ -191,6 +194,19 @@ caso('despertador: a chave de um alarme com o editor de outro aberto', async ({ 
   await ate(() => pedidos('POST /api/alarms').length); await espera(200);
   ok(await p.evaluate(() => !$('editorAlarme').hidden && $('almNome').value === 'Nome novo'), 'o editor continua aberto com o que foi digitado');
 });
+caso('despertador e rotinas: a chave da lista só manda o ligado', async ({ p }) => {
+  rotas['GET /api/alarms'] = () => ALARMES;
+  rotas['POST /api/alarms'] = () => ALARMES;
+  const ROT = { rotinas: [{ id: 3, hora: '07:00', dias: 127, acao: 'ligar', pacote: '', cena: '', ocioso: 0, ativa: true }], cenas: [], ociosoOpcoes: [0] };
+  rotas['GET /api/routines'] = () => ROT;
+  rotas['POST /api/routines'] = () => ROT;
+  await ir(p, 'casa');
+  await p.evaluate(() => { document.querySelector('#listaAlarmes input[type=checkbox]').click(); document.querySelector('#listaRotinas input[type=checkbox]').click(); });
+  await ate(() => pedidos('POST /api/alarms').length && pedidos('POST /api/routines').length);
+  const a = pedidos('POST /api/alarms')[0].corpo; const r = pedidos('POST /api/routines')[0].corpo;
+  ok(a.ativo === false && !('horario' in a), 'o alarme vai sem a hora que o painel tinha guardado');
+  ok(r.ativa === false && !('hora' in r), 'a rotina vai sem a hora que o painel tinha guardado');
+});
 caso('despertador: dois toques em Salvar', async ({ p }) => {
   const s = segura();
   rotas['GET /api/alarms'] = () => ALARMES;
@@ -273,6 +289,14 @@ caso('Transmitir: a TV some no meio do envio', async ({ p }) => {
 });
 
 // ---------- atalhos e Desfazer ----------
+caso('Transmitir uma foto: dois toques enquanto a TV procura', async ({ p }) => {
+  const s = segura();
+  rotas['GET /api/cast/aparelhos'] = () => s.espera;
+  await p.evaluate(() => { const b = botaoTransmitir('foto', 'a.jpg', $('statusFotos')); $('gradeFotos').append(b); b.click(); b.click(); });
+  await ate(() => pedidos('GET /api/cast/aparelhos').length === 2);
+  s.solta({ aparelhos: [{ id: '1', nome: 'Quarto' }] }); await espera(250);
+  ok(await p.evaluate(() => document.querySelectorAll('.cast-escolha').length) === 1, 'uma lista de TVs só');
+});
 caso('estrelas: duas seguidas antes de a TV responder', async ({ p }) => {
   let gravado = [];
   rotas['GET /api/config'] = () => ({ atalhos: gravado });
@@ -298,6 +322,147 @@ caso('Desfazer que falha não engana a próxima mudança', async ({ p }) => {
   await p.evaluate(() => avisoDesfazer('Outro', true, async () => {}));
   await espera(100);
   ok(await p.evaluate(() => !!document.querySelector('#toasts .toast-desfazer button')), 'a mudança seguinte ganha o próprio Desfazer');
+});
+
+// ---------- a ação feita não pode parecer cancelada ----------
+/** Responde "falta o PIN" até a página confirmar o PIN; depois, [resposta]. */
+const comPinDepois = (rota, resposta) => {
+  let confirmado = false;
+  rotas['POST /api/confirmar'] = () => { confirmado = true; return { ok: true }; };
+  rotas[rota] = () => (confirmado ? resposta : PRECISA_PIN);
+};
+const darPin = async (p) => {
+  await p.waitForSelector('#modal:not([hidden])');
+  await p.click('#btnOkModal');
+  await p.waitForSelector('#pinModal:not([hidden])');
+  await p.fill('#pinModal', '123456'); await p.click('#btnOkModal');
+  await p.waitForSelector('#modal', { state: 'hidden' });
+};
+caso('despertador: salvar que pede o PIN', async ({ p }) => {
+  const nova = { ...ALARMES, alarmes: [{ id: 9, horario: '06:15', dias: 0, nome: 'Criado', ativo: true, som: 0 }] };
+  rotas['GET /api/alarms'] = () => ALARMES;
+  comPinDepois('POST /api/alarms', nova);
+  await ir(p, 'casa');
+  await p.evaluate(() => { $('btnNovoAlarme').click(); $('editorAlarme').querySelector('button[type=submit]').click(); });
+  await darPin(p); await espera(200);
+  ok(await p.evaluate(() => $('editorAlarme').hidden && /Criado/.test($('listaAlarmes').innerText)), 'depois do PIN o editor fecha e a lista mostra o alarme');
+});
+caso('listas de apps: delegar', async ({ p }) => {
+  const lista = (marcado) => ({ mode: 'delegate', delegateAvailable: true, apps: [{ pkg: 'com.a', name: 'App A', marked: marcado }] });
+  rotas['GET /api/app-choices'] = (c, u) => ({ ...lista(false), mode: u.searchParams.get('mode') });
+  comPinDepois('POST /api/app-choices/toggle', lista(true));
+  await ir(p, 'apps');
+  await p.evaluate(() => [...$('appcModos').querySelectorAll('button')].find((b) => /Delegar/.test(b.textContent)).click());
+  await ate(() => p.evaluate(() => !!$('listaAppc').querySelector('button')));
+  await p.evaluate(() => $('listaAppc').querySelector('button').click());
+  await darPin(p); await espera(200);
+  ok(await p.evaluate(() => $('statusAppc').textContent) === 'Lista atualizada.', 'a página diz que a lista mudou');
+  ok(pedidos('POST /api/app-choices/toggle').every((c) => c.corpo.marked === true), 'o pedido diz como deve ficar (a TV pode já ter mudado)');
+});
+caso('controle parental: o pedido diz como o canal deve ficar', async ({ p }) => {
+  rotas['GET /api/parental/categories'] = () => ({ categorias: [{ nome: 'Filmes', canais: 1, bloqueada: false }], infantis: [{ nome: 'Desenhos', tv: 1, filmes: 0, series: 0, marcada: true }] });
+  rotas['GET /api/parental/channels'] = () => ({ total: 1, canais: [{ id: 'a:1', nome: 'Canal 1', bloqueado: false }] });
+  rotas['POST /api/parental/toggle'] = (c) => ({ marcado: c.marked, limite: false });
+  await p.evaluate(() => carregarBloqueio());
+  await p.evaluate(() => $('listaBloqueio').querySelector('.link').click());
+  await ate(() => p.evaluate(() => !!$('listaBloqueio').querySelector('.canais-da-categoria button')));
+  await p.evaluate(() => { $('listaBloqueio').querySelector('.canais-da-categoria button').click(); });
+  await ate(() => pedidos('POST /api/parental/toggle').length === 1);
+  await p.evaluate(() => { $('listaInfantis').querySelector('button').click(); $('listaBloqueio').querySelector('button').click(); });
+  await ate(() => pedidos('POST /api/parental/toggle').length === 3);
+  const quer = Object.fromEntries(pedidos('POST /api/parental/toggle').map((c) => [c.corpo.tipo, c.corpo.marked]));
+  ok(quer.canal === true && quer.grupo === true && quer.infantil === false, 'bloquear pede "bloqueado": com a lista atrasada não libera');
+});
+caso('AdGuard: serviço marcado e ainda não salvo, e a pausa acaba', async ({ p }) => {
+  const conta = () => ({ chave: 'x…y', ligada: true, dnsAtivo: true, pausaAte: 0, familia: { ligada: true, youtubeSeguro: false, buscaSegura: false, adulto: true, servicos: ['roblox'] } });
+  rotas['GET /api/adguard'] = conta;
+  rotas['GET /api/adguard/stats'] = () => ({ consultas: 0, bloqueadas: 0, porcento: 0, dominios: [] });
+  rotas['GET /api/adguard/services'] = () => ({ servicos: [{ id: 'roblox', nome: 'Roblox' }, { id: 'tiktok', nome: 'TikTok' }] });
+  rotas['POST /api/adguard/family'] = (c) => ({ ...conta(), familia: c });
+  await p.evaluate(() => carregarAdGuard());
+  await p.evaluate(() => $('btnServicosAdGuard').click());
+  await ate(() => p.evaluate(() => $('servicosAdGuard').querySelectorAll('input').length === 2));
+  await p.evaluate(() => { $('servicosAdGuard').querySelectorAll('input')[1].click(); $('chkAdgYoutube').click(); });
+  await p.evaluate(() => carregarAdGuard());
+  ok(await p.evaluate(() => $('chkAdgYoutube').checked && $('servicosAdGuard').querySelectorAll('input')[1].checked), 'o que foi marcado continua na tela');
+  await p.evaluate(() => { $('btnSalvarFamiliaAdGuard').click(); });
+  await p.click('#btnOkModal');
+  await ate(() => pedidos('POST /api/adguard/family').length === 1);
+  const c = (pedidos('POST /api/adguard/family')[0] || { corpo: { servicos: [] } }).corpo;
+  ok(c.servicos.includes('tiktok') && c.servicos.includes('roblox') && c.youtubeSeguro, 'Salvar manda o que a tela mostra');
+  await espera(200);
+  rotas['GET /api/adguard'] = () => ({ ...conta(), familia: { ...conta().familia, servicos: [] } });
+  await p.evaluate(() => carregarAdGuard());
+  ok(await p.evaluate(() => !$('servicosAdGuard').querySelector('input:checked')), 'sem nada pendente, as caixas seguem a TV');
+});
+caso('família conectada: trocar o link', async ({ p }) => {
+  comPinDepois('POST /api/family-link/rotate', RESPOSTAS['/api/family-link'] || {});
+  await ir(p, 'casa');
+  await p.evaluate(() => $('btnFamcTrocar').click());
+  await darPin(p); await espera(200);
+  ok(await p.evaluate(() => $('statusFamiliaConectada').textContent) === 'Link trocado.', 'a página diz que o link foi trocado');
+});
+caso('busca: pedir letra maior com a letra já no máximo', async ({ p }) => {
+  const itens = (semEfeito) => p.evaluate((s) => {
+    estadoConfig = { ...(estadoConfig || {}), pedidoFrases: 'TEXT_BIGGER=letra maior', pedidosSemEfeito: s };
+    return !!itemDoPedido('deixa a letra maior');
+  }, semEfeito);
+  ok(await itens([]), 'com espaço para crescer, "Fazer agora" aparece');
+  ok(!await itens(['text_bigger']), 'no limite, a página não promete o que a TV não faz');
+});
+
+// ---------- o que a pessoa digitou não some ----------
+const ROTEADOR = { endereco: '', chave: '', certificado: '', ligado: false, avisoNovos: false, conhecidos: 0, pronto: false };
+caso('roteador: endereço e chave digitados, e a chave de ligar tocada antes de Salvar', async ({ p }) => {
+  rotas['GET /api/roteador'] = () => ROTEADOR;
+  rotas['POST /api/roteador/config'] = (c) => (c.endereco ? erro(400, { erro: 'endereço inválido' }) : { ...ROTEADOR, ligado: true });
+  await p.evaluate(() => carregarRoteador());
+  await p.evaluate(() => { $('campoEnderecoRoteador').value = '10.0.0.1'; $('campoChaveRoteador').value = 'chave-comprida'; $('chkRoteadorLigado').click(); });
+  await ate(() => p.evaluate(() => $('statusRoteador').textContent === 'Salvo.'));
+  const campos = () => p.evaluate(() => $('campoEnderecoRoteador').value + '|' + $('campoChaveRoteador').value);
+  ok(await campos() === '10.0.0.1|chave-comprida', 'ligar a leitura não apaga o que foi digitado');
+  await p.evaluate(() => { $('campoEnderecoRoteador').value = '10.0.0.1'; $('campoChaveRoteador').value = 'chave-comprida'; $('formRoteador').requestSubmit(); });
+  await ate(() => pedidos('GET /api/roteador').length === 2); await espera(200);
+  ok(await campos() === '10.0.0.1|chave-comprida', 'a TV recusou: os campos ficam para corrigir');
+});
+caso('Claude pela internet: atalhos digitados enquanto a página pergunta o passo', async ({ p }) => {
+  rotas['GET /api/mcp'] = () => ({ ligado: true, rede: false, atalhos: 'velho', logins: 0, passo: { id: 'login', titulo: 'T', texto: 'x' } });
+  await p.evaluate(() => carregarMcp());
+  await p.evaluate(() => { $('campoAtalhos').value = 'novo atalho'; $('campoAtalhos').blur(); return carregarMcp(); });
+  ok(await p.evaluate(() => $('campoAtalhos').value) === 'novo atalho', 'o texto digitado fica');
+});
+caso('DNS: endereço digitado e o quadro cancelado', async ({ p }) => {
+  await p.evaluate(() => { $('campoEnderecoDns').value = 'dns.exemplo.com'; $('formDns').requestSubmit(); });
+  await p.waitForSelector('#modal:not([hidden])'); await p.click('#btnCancelarModal'); await espera(150);
+  ok(await p.evaluate(() => $('campoEnderecoDns').value) === 'dns.exemplo.com', 'o endereço continua no campo');
+});
+caso('Controle: digitar enquanto o texto anterior vai', async ({ p }) => {
+  const s = segura();
+  rotas['POST /api/tela/texto'] = () => s.espera;
+  await ir(p, 'controle');
+  await p.evaluate(() => { $('aoVivo').checked = false; $('campoTexto').value = 'um'; $('formTexto').requestSubmit(); });
+  await ate(() => pedidos('POST /api/tela/texto').length);
+  await p.evaluate(() => { $('campoTexto').value = 'um dois'; });
+  s.solta({ ok: true }); await espera(250);
+  ok(await p.evaluate(() => $('campoTexto').value) === 'um dois', 'o texto novo fica');
+});
+caso('desligar sozinha: a TV não gravou', async ({ p }) => {
+  rotas['GET /api/tv/autodesligar'] = () => ({ minutos: 0, opcoes: [0, 60, 120] });
+  rotas['POST /api/tv/autodesligar'] = () => CAI;
+  await p.evaluate(() => carregarAutoDesligar());
+  await p.evaluate(() => { $('autoDesligar').value = '120'; $('autoDesligar').dispatchEvent(new Event('change')); }); await espera(300);
+  ok(await p.evaluate(() => $('autoDesligar').value) === '0', 'a escolha volta ao que vale na TV');
+});
+caso('canais bloqueados: a conta foi cadastrada depois de abrir a lista vazia', async ({ p }) => {
+  let vazio = true;
+  rotas['GET /api/parental/categories'] = () => (vazio ? { vazio: true, categorias: [], infantis: [] } : { categorias: [{ nome: 'Filmes', canais: 3 }], infantis: [] });
+  const abrir = async () => { await p.evaluate(() => { $('detBloqueio').open = false; }); await espera(80); await p.evaluate(() => { $('detBloqueio').open = true; }); await espera(250); };
+  await abrir(); vazio = false; await abrir();
+  ok(/Filmes/.test(await p.evaluate(() => $('listaBloqueio').textContent)), 'ao abrir de novo, as categorias aparecem');
+});
+caso('compartilhar do celular: entrar pela digital', async ({ p }) => {
+  await p.evaluate(() => { history.replaceState(null, '', '/?texto=oi'); return abrirPainel(); }); await espera(200);
+  ok(await p.evaluate(() => !$('modal').hidden && /oi/.test($('textoModal').textContent)), 'pergunta se manda para a TV');
 });
 
 // ---------- entrar, primeira configuração e endereço seguro ----------
@@ -438,6 +603,328 @@ caso('editar no painel uma cena feita na TV', async ({ p }) => {
   ok(resumo === 'Volume: Mudo', `a TV grava "mudo" sem o número de passos: o resumo não inventa ("${resumo}")`);
 });
 
+// ---------- a resposta de um botão não apaga o que está nos outros cartões ----------
+const ESTADO_EXTRAS = () => ({ chaves: { DORMIR: true }, abas: {}, comPin: [], noite: { inicio: 1320, fim: 420 },
+  filtro: { inicio: 1200, fim: 360, forca: 30 }, mac: '', pcIp: '', dormir: { inicio: 1320, fim: 360, teto: 20, apps: '', dias: [] }, livre: '3 GB' });
+caso('recursos da TV: horário ainda não salvo e uma chave ligada', async ({ p }) => {
+  let filtro = { inicio: 1200, fim: 360, forca: 30 };
+  rotas['GET /api/extras/estado'] = ESTADO_EXTRAS;
+  rotas['POST /api/extras/filtro'] = (c) => { filtro = c; return { ...ESTADO_EXTRAS(), filtro }; };
+  await ir(p, 'extras');
+  await p.evaluate(() => carregarChavesExtras());
+  ok(await p.evaluate(() => $('filtroInicio').value + ' ' + $('dormirTeto').value) === '20:00 20', 'os campos começam com o que a TV tem');
+  await p.evaluate(async () => {
+    $('macWol').value = 'AA:BB'; $('dormirApps').value = 'com.x'; $('noiteInicio').value = '23:15';
+    document.querySelector('#dormirDias input[data-dia="2"][data-campo="inicio"]').value = '21:00';
+    $('filtroForca').value = '55'; $('btnFiltroExtras').click();
+  });
+  await ate(async () => /salvo/.test(await p.evaluate(() => $('statusFiltro').textContent)));
+  const v = await p.evaluate(() => [$('macWol').value, $('dormirApps').value, $('noiteInicio').value,
+    document.querySelector('#dormirDias input[data-dia="2"][data-campo="inicio"]').value, $('filtroForca').value].join(' '));
+  ok(v === 'AA:BB com.x 23:15 21:00 55', `o digitado nos outros cartões continua (${v})`);
+});
+caso('Home Assistant: digitar um sensor e acender uma luz', async ({ p }) => {
+  rotas['GET /api/extras/casa'] = () => ({ configurado: true, endereco: 'http://ha:8123', aparelhos: [{ id: 'light.sala', nome: 'Sala', estado: 'on' }] });
+  await ir(p, 'extras');
+  await p.evaluate(() => carregarCasa());
+  await p.evaluate(() => { $('casaSensor').value = 'binary_sensor.porta'; $('listaCasa').querySelector('button').click(); });
+  await ate(() => pedidos('GET /api/extras/casa').length >= 3);
+  await espera(150);
+  ok(await p.evaluate(() => $('casaSensor').value) === 'binary_sensor.porta', 'o sensor digitado continua');
+});
+caso('cenas: escolher um evento e apagar outra cena', async ({ p }) => {
+  let cenas = [{ nome: 'Cinema', acoes: '[]' }, { nome: 'Velha', acoes: '[]' }];
+  rotas['GET /api/extras/cenas'] = () => ({ cenas, gatilhos: {}, so_se: {}, perfis: [] });
+  await ir(p, 'extras');
+  await p.evaluate(() => carregarCenas());
+  await p.evaluate(() => { const s = $('gatilhosLista').querySelector('select[data-evento="tv_ligou"]'); s.value = 'Cinema'; s.dispatchEvent(new Event('change', { bubbles: true })); });
+  cenas = cenas.slice(0, 1);
+  await p.evaluate(() => carregarCenas());
+  ok(await p.evaluate(() => $('gatilhosLista').querySelector('select[data-evento="tv_ligou"]').value) === 'Cinema', 'a escolha não salva continua');
+});
+caso('cenas: editar uma cena com um app que saiu da TV', async ({ p }) => {
+  rotas['GET /api/apps'] = () => ({ apps: [{ pacote: 'com.a', nome: 'App A' }] });
+  rotas['GET /api/extras/cenas'] = () => ({ cenas: [{ nome: 'Filme', acoes: '{"acoes":[{"tipo":"abrir_app","pacote":"com.sumiu"}]}' }], gatilhos: {}, so_se: {}, perfis: [] });
+  await ir(p, 'extras');
+  await p.evaluate(() => carregarCenas());
+  await p.evaluate(() => [...$('listaCenas').querySelectorAll('button')].find((b) => b.textContent === 'Editar').click());
+  await espera(300);
+  ok(/com\.sumiu/.test(await p.evaluate(() => $('acoesCena').value)), 'salvar de novo não troca o app pelo primeiro da lista');
+});
+caso('cenas: editar uma cena com ação que a lista não monta', async ({ p }) => {
+  rotas['GET /api/extras/cenas'] = () => ({ cenas: [{ nome: 'IA', acoes: '{"acoes":[{"tipo":"o_que_estava_vendo"}]}' }], gatilhos: {}, so_se: {}, perfis: [] });
+  await ir(p, 'extras');
+  await p.evaluate(() => carregarCenas());
+  await p.evaluate(() => [...$('listaCenas').querySelectorAll('button')].find((b) => b.textContent === 'Editar').click());
+  ok(await p.evaluate(() => $('statusCena').textContent) !== '', 'diz por que não abriu');
+});
+caso('diário: link digitado e um Desfazer', async ({ p }) => {
+  rotas['GET /api/extras/diario-tv'] = () => ({ itens: [], webhook: '', origens: ['PAINEL'], ultimo: '', passos: [] });
+  await ir(p, 'extras');
+  await p.evaluate(() => $('btnDiario').click()); await espera(200);
+  await p.evaluate(() => { $('campoWebhook').value = 'https://casa.exemplo/x'; $('btnDiario').click(); }); await espera(250);
+  ok(await p.evaluate(() => $('campoWebhook').value) === 'https://casa.exemplo/x', 'o link não salvo continua');
+});
+caso('agenda da família: apagar uma troca com outra pessoa escolhida', async ({ p }) => {
+  await ir(p, 'extras');
+  const v = await p.evaluate(() => {
+    agendaFamilia = { ...agendaFamilia, perfis: [{ conta: 'a', nome: 'A' }, { conta: 'b', nome: 'B' }], entradas: [] };
+    desenharAgendaFamilia(); $('agendaConta').value = 'b'; desenharAgendaFamilia(); return $('agendaConta').value;
+  });
+  ok(v === 'b', 'a pessoa escolhida continua');
+});
+const IDEIAS = () => ({ avisos: { aparelhos: [], tipos: [] }, lembretes: { palavras: 'Santos', lembretes: [{ chave: 'k', hora: '20:00', titulo: 'Jogo', canal: 'X' }] },
+  mural: { compras: [], recados: [] }, aniversarios: [], radios: [], podcasts: [], simples: { apps: [], instalados: [] }, presenca: [], presencaOutras: { entidades: '', ips: '' },
+  retrospectiva: { linhas: ['10 h de filme'] }, desempenho: null });
+caso('Meu time: palavras digitadas e um lembrete apagado', async ({ p }) => {
+  rotas['GET /api/extras/ideias/estado'] = IDEIAS;
+  rotas['POST /api/extras/ideias/lembretes/apagar'] = () => ({ palavras: 'Santos', lembretes: [] });
+  await ir(p, 'extras'); await p.evaluate(() => carregarIdeias());
+  await p.evaluate(() => { $('palavrasMeuTime').value = 'Santos, Brasil'; $('listaLembretes').querySelector('button').click(); });
+  await ate(() => p.evaluate(() => !$('listaLembretes').querySelector('button')));
+  ok(await p.evaluate(() => $('palavrasMeuTime').value) === 'Santos, Brasil', 'as palavras não salvas continuam');
+});
+caso('semana: montar agora com a presença preenchida e não salva', async ({ p }) => {
+  rotas['GET /api/extras/ideias/estado'] = IDEIAS;
+  await ir(p, 'extras'); await p.evaluate(() => carregarIdeias());
+  await p.evaluate(() => { $('presencaIps').value = '192.168.1.20'; $('textoSemana').textContent = ''; $('btnSemanaMontar').click(); });
+  await ate(async () => /10 h/.test(await p.evaluate(() => $('textoSemana').textContent)));
+  await espera(100);
+  ok(await p.evaluate(() => $('presencaIps').value) === '192.168.1.20', 'a presença digitada continua');
+});
+caso('Cuidar de longe: escolhas não gravadas e um lembrete apagado', async ({ p }) => {
+  comPinDepois('POST /api/cuidar/lembrete', { ...RESPOSTAS['/api/cuidar'], lembretes: [] });
+  await ir(p, 'familia');
+  await ate(() => p.evaluate(() => !!$('lembretesCuidar').querySelector('button')));
+  await p.evaluate(() => { $('nomeCuidar').value = 'Bia'; $('acenderCuidar').checked = false; $('lembretesCuidar').querySelector('button').click(); });
+  await darPin(p);
+  await ate(() => p.evaluate(() => !$('lembretesCuidar').querySelector('button')));
+  ok(await p.evaluate(() => !$('lembretesCuidar').querySelector('button')), 'o lembrete apagado sai da lista');
+  const v = await p.evaluate(() => $('nomeCuidar').value + ' ' + $('acenderCuidar').checked);
+  ok(v === 'Bia false', `o que não foi gravado continua (${v})`);
+});
+let sofyCai = true;
+caso('Início: rosto da Sofy volta depois de uma falha', async ({ p }) => {
+  await p.evaluate(() => carregarFaixaSofy());
+  sofyCai = false;
+  await p.evaluate(() => carregarFaixaSofy());
+  ok(await p.evaluate(() => !$('faixaSofyRosto').hidden && !$('faixaSofy').hidden), 'o rosto aparece de novo');
+}, { rotas: () => {
+  sofyCai = true;
+  rotas['GET /api/sofy'] = () => (sofyCai ? erro(500, { erro: 'x' }) : RESPOSTAS['/api/sofy']);
+  rotas['GET /api/observer'] = () => ({ notes: [{ title: 'Oi', text: 'x', at: 1 }] });
+} });
+caso('Início: a volta dos 20 s não tira o foco dos atalhos', async ({ p }) => {
+  rotas['GET /api/config'] = () => ({ ...(RESPOSTAS['/api/config'] || {}), atalhos: ['chave:DORMIR'] });
+  rotas['GET /api/extras/estado'] = ESTADO_EXTRAS;
+  await ir(p, 'inicio');
+  await p.evaluate(() => desenharAtalhos());
+  await p.evaluate(() => $('listaAtalhos').querySelector('input').focus());
+  await p.evaluate(() => desenharAtalhos());
+  ok(await p.evaluate(() => $('listaAtalhos').contains(document.activeElement)), 'o foco continua na chave');
+});
+
+caso('Início no navegador antigo (sem :has): o controle total caiu', async ({ p }) => {
+  await ir(p, 'inicio');
+  await ate(() => p.evaluate(() => !$('linhaPoderes').hidden));
+  ok(await p.evaluate(() => $('btnReligarPoder').offsetHeight > 0), '"Religar na TV" aparece');
+  ok(await p.evaluate(() => document.querySelector('#linhaPoderes [data-ir]').offsetHeight > 0), '"Ver detalhes" aparece');
+}, { cssAntigo: true, contexto: { viewport: { width: 390, height: 844 } }, rotas: () => {
+  rotas['GET /api/primeira/poderes'] = () => ({ dono: true, shell: false, teclas: true });
+} });
+caso('Início no navegador antigo (sem :has): a foto da TV no computador', async ({ p }) => {
+  await ir(p, 'inicio');
+  await p.evaluate(() => { $('inicioMiniatura').hidden = false; });
+  ok(await p.evaluate(() => document.querySelector('.miniatura-vazia').offsetHeight) === 0, '"Abrir o controle" não fica por cima da foto');
+  await p.evaluate(() => { $('inicioMiniatura').hidden = true; });
+  ok(await p.evaluate(() => document.querySelector('.miniatura-vazia').offsetHeight) > 0, 'sem foto, o convite volta');
+}, { cssAntigo: true });
+caso('Início no celular: com o controle total ativo não sobra botão', async ({ p }) => {
+  await ir(p, 'inicio');
+  await ate(() => p.evaluate(() => !$('linhaPoderes').hidden));
+  ok(await p.evaluate(() => document.querySelector('#linhaPoderes .botoes-linha').offsetHeight) === 0, 'a linha fica calma, sem botões');
+}, { contexto: { viewport: { width: 390, height: 844 } }, rotas: () => {
+  rotas['GET /api/primeira/poderes'] = () => ({ dono: true, shell: true, teclas: true });
+} });
+const PRESENCA = { ...IDEIAS(), presenca: ['aa'], presencaOutras: { entidades: 'person.ana', ips: '' } };
+caso('presença: escolha não salva, volta à página e Salvar', async ({ p }) => {
+  rotas['GET /api/extras/ideias/estado'] = () => PRESENCA;
+  rotas['GET /api/extras/ideias/presenca'] = () => ({ escolhidos: ['aa'], aparelhos: [{ mac: 'aa', nome: 'A', conta: true }, { mac: 'bb', nome: 'B', conta: false }] });
+  rotas['POST /api/extras/ideias/presenca'] = (c) => ({ escolhidos: c.macs, entidades: ['person.ana'], ips: [] });
+  await ir(p, 'casa'); await p.evaluate(() => carregarIdeias());
+  await p.evaluate(() => $('btnPresencaVer').click());
+  await ate(() => p.evaluate(() => $('listaPresenca').querySelectorAll('input').length === 2));
+  await p.evaluate(() => { $('listaPresenca').querySelectorAll('input')[1].click(); $('presencaIps').value = '192.168.1.20'; });
+  await p.evaluate(() => carregarIdeias());
+  await p.evaluate(() => $('btnPresencaSalvar').click());
+  await ate(() => pedidos('POST /api/extras/ideias/presenca').length);
+  const c = pedidos('POST /api/extras/ideias/presenca')[0].corpo;
+  ok(c.macs.sort().join() === 'aa,bb', `o celular marcado vai no Salvar (foi ${c.macs})`);
+  ok(c.ips === '192.168.1.20' && c.entidades === 'person.ana', 'o que foi digitado também');
+});
+caso('presença: salvar sem a TV ter dito quem conta', async ({ p }) => {
+  let falha = true;
+  rotas['GET /api/extras/ideias/estado'] = () => (falha ? erro(500, { erro: 'x' }) : PRESENCA);
+  rotas['POST /api/extras/ideias/presenca'] = (c) => ({ escolhidos: c.macs, entidades: [], ips: [] });
+  await ir(p, 'casa'); await espera(200);
+  falha = false;
+  await p.evaluate(() => { $('presencaIps').value = '192.168.1.20'; $('btnPresencaSalvar').click(); });
+  await ate(() => pedidos('POST /api/extras/ideias/presenca').length);
+  const c = pedidos('POST /api/extras/ideias/presenca')[0].corpo;
+  ok(c.macs.join() === 'aa' && c.entidades === 'person.ana', `os celulares e pessoas da TV não se apagam (foi ${JSON.stringify(c)})`);
+});
+caso('modo simples: marcado e não salvo na volta; lista que não chegou', async ({ p }) => {
+  let falha = true;
+  const SIMPLES = { ...IDEIAS(), simples: { apps: ['a'], instalados: [{ pacote: 'a', nome: 'A' }, { pacote: 'b', nome: 'B' }] } };
+  rotas['GET /api/extras/ideias/estado'] = () => (falha ? erro(500, { erro: 'x' }) : SIMPLES);
+  rotas['POST /api/extras/ideias/simples'] = (c) => ({ apps: c.apps });
+  await ir(p, 'telainicial'); await espera(200);
+  await p.evaluate(() => $('btnSimplesSalvar').click()); await espera(200);
+  ok(!pedidos('POST /api/extras/ideias/simples').length, 'sem a lista, Salvar não apaga a escolha da TV');
+  falha = false;
+  await p.evaluate(() => carregarIdeias());
+  await p.evaluate(() => $('appsSimples').querySelectorAll('input')[1].click());
+  await p.evaluate(() => carregarIdeias());
+  ok(await p.evaluate(() => [...$('appsSimples').querySelectorAll('input:checked')].map((c) => c.value).join()) === 'a,b', 'o app marcado continua');
+});
+caso('ajuste fino: trocar um item manda só ele', async ({ p }) => {
+  rotas['GET /api/extras/ideias/visual'] = () => erro(500, { erro: 'x' });
+  rotas['POST /api/extras/ideias/visual'] = () => ({ ok: true });
+  await ir(p, 'telainicial'); await espera(200);
+  await p.evaluate(() => { const s = document.querySelector('[data-fino]'); s.selectedIndex = 1; s.dispatchEvent(new Event('change', { bubbles: true })); });
+  await ate(() => pedidos('POST /api/extras/ideias/visual').length);
+  const j = await p.evaluate((c) => lerCodigoVisual(c), pedidos('POST /api/extras/ideias/visual')[0].corpo.codigo);
+  ok(!('f' in j) && Object.keys(j.a).length === 1, `a letra e os outros ajustes da TV não mudam (foi ${JSON.stringify(j)})`);
+});
+caso('turma do Discord: digitado e não salvo', async ({ p }) => {
+  rotas['GET /api/extras/turma'] = () => ({ servidor: '1', webhook: true });
+  rotas['POST /api/extras/turma'] = () => ({ servidor: '1', webhook: false });
+  await ir(p, 'extras'); await p.evaluate(() => carregarTurma());
+  await p.evaluate(() => { $('idTurma').value = '22'; $('webhookTurma').value = 'https://discord.com/api/webhooks/x'; });
+  await p.evaluate(() => carregarTurma());
+  const v = () => p.evaluate(() => $('idTurma').value + ' ' + ($('webhookTurma').value !== ''));
+  ok(await v() === '22 true', `a volta à página não apaga (${await v()})`);
+  await p.evaluate(() => $('btnTirarWebhookTurma').click());
+  await ate(() => p.evaluate(() => $('btnTirarWebhookTurma').hidden));
+  ok(await p.evaluate(() => $('idTurma').value) === '22', 'tirar o webhook não apaga o ID digitado');
+});
+caso('addons: aceite marcado enquanto a lista demora', async ({ p }) => {
+  const s = segura();
+  await ir(p, 'config'); await espera(200);
+  rotas['GET /api/addons'] = () => s.espera;
+  await p.evaluate(() => { carregarAddons(); $('aceiteAddons').checked = true; });
+  s.solta({ addons: [], sugeridos: [], grupos: [], aceite: false }); await espera(200);
+  ok(await p.evaluate(() => $('aceiteAddons').checked), 'o aceite da pessoa continua');
+});
+caso('agenda da família: troca feita na TV com o painel aberto', async ({ p }) => {
+  const naTv = { max: 12, perfis: [{ conta: 'a', nome: 'Ana' }], entradas: [{ conta: 'a', nome: 'Ana', dias: 127, min: 480 }] };
+  rotas['GET /api/extras/agenda-familia'] = () => JSON.parse(JSON.stringify(naTv));
+  comPinDepois('POST /api/extras/agenda-familia', { total: 3 });
+  await ir(p, 'familia');
+  await ate(() => p.evaluate(() => !!$('listaAgendaFamilia').querySelector('button')));
+  naTv.entradas.push({ conta: 'a', nome: 'Ana', dias: 62, min: 600 });
+  await p.evaluate(() => $('formAgendaFamilia').requestSubmit());
+  await darPin(p);
+  const n = pedidos('POST /api/extras/agenda-familia').pop().corpo.entradas.length;
+  ok(n === 3, `a troca da TV fica junto da nova (foram ${n})`);
+});
+caso('Cuidar de longe: escolha não gravada na volta, e gravar sem ter lido a TV', async ({ p }) => {
+  let falha = true;
+  rotas['GET /api/cuidar'] = () => (falha ? erro(500, { erro: 'x' }) : RESPOSTAS['/api/cuidar']);
+  rotas['POST /api/cuidar'] = () => RESPOSTAS['/api/cuidar'];
+  await ir(p, 'familia'); await espera(200);
+  await p.evaluate(() => $('btnGravarCuidar').click()); await espera(200);
+  ok(!pedidos('POST /api/cuidar').length, 'sem as escolhas da TV, Gravar não apaga tudo');
+  falha = false;
+  await p.evaluate(() => $('btnGravarCuidar').click());
+  await ate(() => p.evaluate(() => $('aparelhosCuidar').querySelectorAll('input').length === 2));
+  await p.evaluate(() => $('aparelhosCuidar').querySelectorAll('input')[1].click());
+  await ir(p, 'inicio'); await ir(p, 'familia'); await espera(200);
+  ok(await p.evaluate(() => $('aparelhosCuidar').querySelectorAll('input')[1].checked), 'o celular marcado continua');
+});
+caso('objetivos: o clique diz como a pessoa quer que fique', async ({ p }) => {
+  rotas['POST /api/config'] = () => erro(500, { erro: 'x' });
+  await ir(p, 'ajustes');
+  await p.evaluate(() => desenharObjetivos({ objetivo: null }));
+  await p.evaluate(() => document.querySelector('#objetivos .objetivo').click());
+  await ate(() => pedidos('POST /api/config').length);
+  ok(pedidos('POST /api/config')[0].corpo.ligado === true, 'ligar vai como ligar, mesmo se a TV já ligou');
+});
+caso('certificado: nome digitado e não gerado', async ({ p }) => {
+  rotas['GET /api/certificado'] = () => ({ nome: 'tv', pronto: false });
+  await ir(p, 'extras'); await p.evaluate(() => carregarCertificado());
+  await p.evaluate(() => { $('nomeCertificado').value = 'tv-sala'; $('nomeCertificado').blur(); });
+  await p.evaluate(() => carregarCertificado());
+  ok(await p.evaluate(() => $('nomeCertificado').value) === 'tv-sala', 'o nome continua');
+});
+caso('plugins e empréstimo: a lista velha chega depois da nova', async ({ p }) => {
+  const t = { fundos: 'F', icones: 'I', cartoes: 'C', botoes: 'B', descobrir: 'D', ligado: 'on', desligado: 'off' };
+  const plug = (nome) => ({ textos: t, fundos: [], icones: [], cartoes: [{ nome, pacote: 'x', ligado: true }], botoes: [], vitrine: [] });
+  const app = (nome) => ({ modo: 'SEMPRE', rodando: true, parado: 'NAO', apps: [{ nome, pacote: 'x', permitido: true, total: false }] });
+  await ir(p, 'extras'); await espera(200);
+  for (const [rota, fn, lista, dado] of [['plugins', 'carregarPlugins', 'listaPlugins', plug], ['shizuku', 'carregarEmprestimo', 'listaEmprestimo', app], ['dono', 'carregarDono', 'listaDono', app]]) {
+    const s = segura(); let vez = 0;
+    rotas['GET /api/' + rota] = () => (++vez === 1 ? s.espera : dado('NOVO'));
+    await p.evaluate((f) => { window[f] ? window[f]() : eval(f + '()'); }, fn);
+    await ate(() => vez === 1);
+    await p.evaluate((f) => { window[f](); }, fn);
+    await ate(() => p.evaluate((l) => /NOVO/.test($(l).textContent), lista));
+    s.solta(dado('VELHO')); await espera(200);
+    ok(await p.evaluate((l) => /NOVO/.test($(l).textContent), lista), rota + ': fica a lista nova');
+  }
+});
+
+caso('leitura velha chega depois da troca: a tela fica com o que foi gravado', async ({ p }) => {
+  const cfg = (v) => ({ temas: [], confirmacoes: { liberarTudo: false, acoes: [] }, altoContraste: v });
+  let s = segura();
+  await ir(p, 'telainicial'); await espera(200);
+  rotas['GET /api/config'] = () => s.espera;
+  rotas['POST /api/config'] = () => cfg(true);
+  await p.evaluate(() => { carregarConfig(); });
+  await p.evaluate(() => gravarConfig({ campo: 'altoContraste', valor: true }, 'ok'));
+  s.solta(cfg(false)); await espera(200);
+  ok(await p.evaluate(() => $('cfgAltoContraste').checked), 'Configurações');
+  s = segura();
+  const noite = (ligado) => ({ temSenha: true, ligado, minutoDoDia: 210, copias: [], nas: [], nuvens: [], destino: '' });
+  await ir(p, 'backup'); await espera(200);
+  rotas['GET /api/backup/noturno'] = () => s.espera;
+  rotas['POST /api/backup/noturno/config'] = () => noite(true);
+  await p.evaluate(() => { carregarNoturno(); });
+  await p.evaluate(() => gravarNoturno({ ligado: true }, 'ok'));
+  s.solta(noite(false)); await espera(200);
+  ok(await p.evaluate(() => $('chkNoturnoLigado').checked), 'backup noturno');
+  s = segura();
+  const rot = (ligado) => ({ endereco: 'r', chave: 'x', certificado: 'y', ligado, avisoNovos: false, pronto: false });
+  rotas['GET /api/roteador'] = () => s.espera;
+  rotas['POST /api/roteador/config'] = () => rot(true);
+  await p.evaluate(() => { carregarRoteador(); });
+  await p.evaluate(() => salvarRoteador({ ligado: true }));
+  s.solta(rot(false)); await espera(200);
+  ok(await p.evaluate(() => $('chkRoteadorLigado').checked), 'roteador');
+  s = segura();
+  rotas['GET /api/tv/autodesligar'] = () => ({ opcoes: [0, 60], minutos: 0 });
+  await p.evaluate(() => carregarAutoDesligar());
+  rotas['GET /api/tv/autodesligar'] = () => s.espera;
+  rotas['POST /api/tv/autodesligar'] = () => ({ minutos: 60 });
+  await p.evaluate(() => { carregarAutoDesligar(); $('autoDesligar').value = '60'; $('autoDesligar').dispatchEvent(new Event('change')); });
+  await espera(150); s.solta({ opcoes: [0, 60], minutos: 0 }); await espera(200);
+  ok(await p.evaluate(() => $('autoDesligar').value) === '60', 'desligar sozinha');
+});
+caso('digitado e não salvo: endereço do clima e chave do AdGuard', async ({ p }) => {
+  const fixo = { fixo: { cep: '01001000', numero: '1', descricao: 'x' }, usado: null };
+  rotas['GET /api/clima'] = () => fixo;
+  await ir(p, 'rede'); await espera(200);
+  await p.evaluate(() => carregarClima());
+  ok(await p.evaluate(() => $('cepClima').value) === '01001000', 'o endereço da TV aparece');
+  await p.evaluate(() => { $('cepClima').value = '20040002'; $('campoChaveAdGuard').value = 'abc'; });
+  await p.evaluate(() => Promise.all([carregarClima(), carregarAdGuard()]));
+  ok(await p.evaluate(() => $('cepClima').value) === '20040002', 'o CEP digitado fica');
+  ok(await p.evaluate(() => $('campoChaveAdGuard').value) === 'abc', 'a chave digitada fica');
+  rotas['POST /api/clima'] = () => ({ fixo: null, usado: null });
+  await p.evaluate(() => $('btnClimaAuto').click()); await espera(200);
+  ok(await p.evaluate(() => $('cepClima').value) === '', 'apagar o endereço limpa o campo');
+});
+
 // ---------- roda ----------
 const so = opcao('--so');
 const [parte, partes] = (opcao('--parte') || '1/1').split('/').map(Number);   // --parte 1/3: um terço dos casos (rodar os três ao mesmo tempo)
@@ -445,7 +932,7 @@ for (const [i, c] of casos.entries()) {
   if ((so && !c.nome.includes(so)) || i % partes !== parte - 1) continue;
   casoAtual = c.nome;
   console.log(c.nome);
-  rotas = {}; chamadas = [];
+  rotas = {}; chamadas = []; cssAntigo = !!c.cssAntigo;
   if (c.rotas) c.rotas();
   const ctx = await navegador.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'block', locale: 'pt-BR', ...c.contexto });
   const p = await ctx.newPage();

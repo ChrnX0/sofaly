@@ -11,9 +11,11 @@ let ultimoPlugins = null;
 async function carregarPlugins() {
   const status = $('statusPlugins');
   if (!status) return;
+  const atual = novoPedido('plugins');
   mostrar(status, '');
   let r;
-  try { r = await chamar('GET', '/api/plugins'); } catch (e) { mostrar(status, textoErro(e)); return; }
+  try { r = await chamar('GET', '/api/plugins'); } catch (e) { if (atual()) mostrar(status, textoErro(e)); return; }
+  if (!atual()) return;   // a lista de antes de uma mudança não volta por cima
   if (faltaLista(r, 'fundos', 'icones', 'cartoes', 'botoes', 'vitrine')) { mostrar(status, textoErro(RESPOSTA_INCOMPLETA())); return; }
   ultimoPlugins = r;
   desenharPlugins();
@@ -40,7 +42,7 @@ async function mudarPlugin(titulo, texto, rotulo, rota, corpo) {
   mostrar(status, '');
   try {
     const r = await confirmar(titulo, texto, rotulo, () => chamar('POST', `/api/plugins/${rota}`, corpo), false);
-    if (r) { ultimoPlugins = r; desenharPlugins(); }
+    if (r) { novoPedido('plugins'); ultimoPlugins = r; desenharPlugins(); }
   } catch (e) { mostrar(status, textoErro(e)); }
 }
 

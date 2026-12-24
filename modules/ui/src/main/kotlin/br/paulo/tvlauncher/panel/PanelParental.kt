@@ -75,7 +75,8 @@ internal fun PainelWeb.parentalCanais(req: Requisicao): Resposta {
 }
 
 /**
- * {"tipo":"grupo"|"canal"|"infantil","valor":"<categoria ou id do canal>"}: liga ou desliga aquele item (como OK na TV).
+ * {"tipo":"grupo"|"canal"|"infantil","valor":"<categoria ou id do canal>","marked":true|false}: deixa aquele item como pedido
+ * (sem "marked", inverte, como OK na TV).
  * Pede o PIN de novo. A resposta diz como ficou: {"marcado":true|false,"limite":true quando bateu no teto ou a categoria é adulta}.
  */
 internal fun PainelWeb.parentalAlternar(req: Requisicao, token: String?, ip: String): Resposta {
@@ -85,25 +86,17 @@ internal fun PainelWeb.parentalAlternar(req: Requisicao, token: String?, ip: Str
     val valor = o.optText("valor")
     if (valor.isEmpty() || valor.length > 2000) return erro(400, "valor inválido")
     val antes = PlayerArmazem.parental(app)
-    val depois = when (tipo) {
-        "grupo" -> ControleParental.alternarGrupo(antes, valor)
-        "canal" -> ControleParental.alternarCanal(antes, valor)
-        "infantil" -> ControleParental.alternarInfantil(antes, valor)
-        else -> return erro(400, "valor inválido")
-    }
+    if (ControleParental.marcado(antes, tipo, valor) == null) return erro(400, "valor inválido")
+    val quer = if (o.has("marked")) o.optBoolean("marked") else null
+    val depois = ControleParental.pedir(antes, tipo, valor, quer)
     if (depois == antes) {
-        // Nada mudou: bateu no teto de bloqueios ou a categoria é adulta (não pode ser infantil). Mesmos avisos da TV.
-        return json(200, JSONObject().put("marcado", estaMarcado(antes, tipo, valor)).put("limite", true))
+        // Nada mudou: já estava como a pessoa pediu, ou bateu no teto de bloqueios, ou a categoria é adulta (não pode ser infantil).
+        val como = ControleParental.marcado(antes, tipo, valor)
+        return json(200, JSONObject().put("marcado", como).put("limite", quer != como))
     }
     if (!PlayerArmazem.definirParental(app, depois)) return erro(500, "não consegui gravar; tente de novo")
     PainelArmazem.registrar(app, ip, "parental: $tipo", if (tipo == "canal") "1 canal" else valor.take(60))
-    return json(200, JSONObject().put("marcado", estaMarcado(depois, tipo, valor)).put("limite", false)
+    return json(200, JSONObject().put("marcado", ControleParental.marcado(depois, tipo, valor)).put("limite", false)
         .put("canaisBloqueados", depois.canais.size).put("categoriasBloqueadas", depois.grupos.size)
         .put("infantis", depois.infantis.size))
-}
-
-private fun estaMarcado(r: ControleParental.Regras, tipo: String, valor: String): Boolean = when (tipo) {
-    "grupo" -> valor.trim() in r.grupos
-    "canal" -> valor in r.canais
-    else -> valor.trim() in r.infantis
 }
