@@ -37,8 +37,17 @@ class M3uCatalogRefreshTest {
     private fun lista(vararg filmes: String) = "#EXTM3U\n" + filmes.mapIndexed { i, n ->
         "#EXTINF:-1 group-title=\"Filmes\",$n\nhttp://lista.invalid/movie/u/p/${100 + i}.mkv\n" }.joinToString("")
 
-    @Before fun antes() { ChaveiroDeTeste.instalar() }
-    @After fun depois() { RedeDeTeste.desligar() }
+    private var instalouChaveiro = false
+
+    @Before fun antes() {
+        // O chaveiro de mentira é global na JVM: quem o instalou o tira no fim (UnreadableStoreTest depende de NÃO haver).
+        instalouChaveiro = java.security.Security.getProvider("AndroidKeyStore") == null
+        ChaveiroDeTeste.instalar()
+    }
+    @After fun depois() {
+        RedeDeTeste.desligar()
+        if (instalouChaveiro) java.security.Security.removeProvider("AndroidKeyStore")
+    }
 
     private fun guardarLista(): java.io.File {
         val f = PlayerArmazem.adicionar(ctx, "Lista", FonteTv.TIPO_M3U, "http://lista.invalid/lista.m3u").getOrThrow()
