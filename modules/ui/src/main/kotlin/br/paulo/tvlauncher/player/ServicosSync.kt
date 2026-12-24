@@ -41,6 +41,8 @@ object ServicosSync {
     internal const val MAX_POR_ENVIO = 100
     internal val versao get() = BuildConfig.VERSION_CODE
     internal val trava = Any()
+    /** Opções e dono da sincronização (prefs). Sempre pega antes da [trava] do estado, nunca depois. */
+    private val travaOpcoes = Any()
 
     private fun prefs(ctx: Context) = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
@@ -50,11 +52,12 @@ object ServicosSync {
         SincronizarFilmes.opcoesDeJson(runCatching { JSONObject(prefs(ctx).getString("opcoes_${s.id}", null) ?: "") }.getOrNull())
 
     /**
-     * Grava as opções. Ligar a primeira opção amarra a sincronização ao perfil ativo agora. Recusa (false) no Modo
+     * Muda as opções de AGORA (a tela da TV e o painel ligam uma por vez: uma não desfaz a outra). Ligar a primeira opção amarra a sincronização ao perfil ativo agora. Recusa (false) no Modo
      * visita e no perfil infantil: o dono liga isso no perfil dele.
      */
-    fun definirOpcoes(ctx: Context, s: Servico, o: Opcoes): Boolean {
+    fun mudarOpcoes(ctx: Context, s: Servico, f: (Opcoes) -> Opcoes): Boolean = synchronized(travaOpcoes) {
         if (bloqueado(ctx)) return false
+        val o = f(opcoes(ctx, s))
         val e = prefs(ctx).edit().putString("opcoes_${s.id}", SincronizarFilmes.opcoesParaJson(o).toString())
         val antigo = prefs(ctx).getString("perfil", null)
         if (SincronizarFilmes.assumeDono(antigo, nenhumaLigada(ctx))) {
@@ -72,11 +75,11 @@ object ServicosSync {
     /**
      * O perfil [chave] foi apagado (perfil local, PR 6): se a sincronização era dele, solta (sem isso ficaria presa a
      * um id que não existe mais) e esquece as fotos de lá (eram dele; o próximo dono começa do zero, como na troca de
-     * dono do [definirOpcoes]). A sincronização fica PARADA: as opções desligam e o dono vira [SincronizarFilmes.SEM_DONO]
+     * dono do [mudarOpcoes]). A sincronização fica PARADA: as opções desligam e o dono vira [SincronizarFilmes.SEM_DONO]
      * (tirar a chave liberaria para qualquer perfil, mandando o que ele vê para a conta de quem foi apagado). As contas
      * ficam conectadas; o próximo perfil que ligar uma opção assume.
      */
-    fun esquecerPerfil(ctx: Context, chave: String) {
+    fun esquecerPerfil(ctx: Context, chave: String): Unit = synchronized(travaOpcoes) {
         val antigo = prefs(ctx).getString("perfil", null)
         val novo = SincronizarFilmes.donoDepoisDeApagar(antigo, chave)
         if (novo == antigo) return

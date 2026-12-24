@@ -154,7 +154,7 @@ class SincronizarActivity : Activity() {
 
     private fun mudar(foco: Int, f: (SincronizarFilmes.Opcoes) -> SincronizarFilmes.Opcoes) {
         rede.execute {
-            ServicosSync.definirOpcoes(this, servico, f(ServicosSync.opcoes(this, servico)))
+            ServicosSync.mudarOpcoes(this, servico, f)
             ui.post { if (!isDestroyed) desenhar(foco) }
         }
     }

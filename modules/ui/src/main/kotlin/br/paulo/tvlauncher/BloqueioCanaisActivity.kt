@@ -101,13 +101,13 @@ class BloqueioCanaisActivity : Activity() {
         listaCats.setOnItemClickListener { _, _, pos, _ ->
             if (modoInfantis) { alternarInfantil(pos); return@setOnItemClickListener }
             val g = grupos.getOrNull(pos - 1)?.first ?: return@setOnItemClickListener   // "Todas" não bloqueia nada
-            mudar(ControleParental.alternarGrupo(regras, g))
+            mudar("grupo", g, getString(R.string.bc_limite))
         }
         listaCanais.setOnItemClickListener { _, _, pos, _ ->
             if (modoInfantis) { subtitulo.text = getString(R.string.infantil_so_categoria); return@setOnItemClickListener }
             val c = daCategoria.getOrNull(pos) ?: return@setOnItemClickListener
             if (c.grupo.trim() in regras.grupos) { subtitulo.text = getString(R.string.bc_categoria_bloqueada, c.grupo.trim()); return@setOnItemClickListener }
-            mudar(ControleParental.alternarCanal(regras, c.id))
+            mudar("canal", c.id, getString(R.string.bc_limite))
         }
         if (modoInfantis) carregarInfantis() else carregar()
     }
@@ -148,12 +148,7 @@ class BloqueioCanaisActivity : Activity() {
 
     private fun alternarInfantil(pos: Int) {
         val g = categoriasInf.getOrNull(pos)?.nome ?: return
-        val novas = ControleParental.alternarInfantil(regras, g)
-        if (novas == regras) { subtitulo.text = getString(R.string.infantil_limite); return }
-        gravarRegras(novas)
-        regras = novas
-        atualizarSubtitulo()
-        adaptadorCats.notifyDataSetChanged()
+        mudar("infantil", g, getString(R.string.infantil_limite))
     }
 
     private fun carregar() {
@@ -189,29 +184,38 @@ class BloqueioCanaisActivity : Activity() {
 
     private val filaRegras = Fundo.Fila("bloqueio-gravar")
 
+    /** Toques que ainda não chegaram ao disco (só na thread da tela). */
+    private var gravando = 0
+
     /**
-     * Grava no fundo, em fila (caça 03/12/2026: cada toque gravava e relia o arquivo na thread da tela). A tela já mostra
-     * [novas]; cada toque leva o conjunto inteiro, então o último a gravar vence. Falhou: volta ao que está no disco e avisa.
+     * O OK num item: marca o que está desmarcado na tela e desmarca o que está marcado. Grava no fundo, em fila (caça
+     * 03/12/2026: cada toque gravava e relia o arquivo na thread da tela), e só ESTE item, sobre as regras de agora: esta
+     * tela oferece fazer o mesmo pelo celular, e gravar a cópia lida na abertura desfazia o que o celular bloqueou nesse meio
+     * tempo. No fim da fila a tela mostra o que está no disco. Falhou: volta ao que está lá e avisa.
      */
-    private fun gravarRegras(novas: ControleParental.Regras) {
+    private fun mudar(tipo: String, valor: String, limite: String) {
+        val quer = ControleParental.marcado(regras, tipo, valor) == false
+        val novas = ControleParental.pedir(regras, tipo, valor, quer)
+        if (novas == regras) { subtitulo.text = limite; return }
+        regras = novas
+        mostrarRegras()
         val app = applicationContext
+        gravando++
         filaRegras.rodar {
-            if (PlayerArmazem.definirParental(app, novas)) return@rodar
-            val r = PlayerArmazem.parental(app)
+            val r = PlayerArmazem.mudarParental(app) { ControleParental.pedir(it, tipo, valor, quer) }
+            val vale = r ?: PlayerArmazem.parental(app)
             tela.post {
-                if (isDestroyed) return@post
-                regras = r
-                adaptadorCats.notifyDataSetChanged()
-                adaptadorCanais.notifyDataSetChanged()
-                subtitulo.text = getString(R.string.bc_nao_gravou)
+                gravando--
+                if (isDestroyed || (r != null && (gravando > 0 || regras == vale))) return@post
+                regras = vale
+                mostrarRegras()
+                if (r == null) subtitulo.text = getString(R.string.bc_nao_gravou)
+                else if (ControleParental.marcado(vale, tipo, valor) != quer) subtitulo.text = limite
             }
         }
     }
 
-    private fun mudar(novas: ControleParental.Regras) {
-        if (novas == regras) { subtitulo.text = getString(R.string.bc_limite); return }
-        gravarRegras(novas)
-        regras = novas
+    private fun mostrarRegras() {
         atualizarSubtitulo()
         adaptadorCats.notifyDataSetChanged()
         adaptadorCanais.notifyDataSetChanged()

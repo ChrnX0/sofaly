@@ -85,16 +85,16 @@ internal fun PainelWeb.parentalAlternar(req: Requisicao, token: String?, ip: Str
     val tipo = o.optText("tipo")
     val valor = o.optText("valor")
     if (valor.isEmpty() || valor.length > 2000) return erro(400, "valor inválido")
-    val antes = PlayerArmazem.parental(app)
-    if (ControleParental.marcado(antes, tipo, valor) == null) return erro(400, "valor inválido")
+    if (ControleParental.marcado(ControleParental.Regras(), tipo, valor) == null) return erro(400, "valor inválido")
     val quer = if (o.has("marked")) o.optBoolean("marked") else null
-    val depois = ControleParental.pedir(antes, tipo, valor, quer)
+    var antes = ControleParental.Regras()
+    val depois = PlayerArmazem.mudarParental(app) { antes = it; ControleParental.pedir(it, tipo, valor, quer) }
+        ?: return erro(500, "não consegui gravar; tente de novo")
     if (depois == antes) {
         // Nada mudou: já estava como a pessoa pediu, ou bateu no teto de bloqueios, ou a categoria é adulta (não pode ser infantil).
         val como = ControleParental.marcado(antes, tipo, valor)
         return json(200, JSONObject().put("marcado", como).put("limite", quer != como))
     }
-    if (!PlayerArmazem.definirParental(app, depois)) return erro(500, "não consegui gravar; tente de novo")
     PainelArmazem.registrar(app, ip, "parental: $tipo", if (tipo == "canal") "1 canal" else valor.take(60))
     return json(200, JSONObject().put("marcado", ControleParental.marcado(depois, tipo, valor)).put("limite", false)
         .put("canaisBloqueados", depois.canais.size).put("categoriasBloqueadas", depois.grupos.size)
