@@ -112,7 +112,7 @@ object TempoTelaTv {
     private fun fecharSeAcabou(servico: AccessibilityService, pacote: String?, classe: String?) {
         if (!TempoTela.conta(pacote, HoraDormirTv.permitidos(servico), classe)) return
         if (!TempoTela.acabou(estado(servico), hoje(servico), cota(servico))) return
-        servico.performGlobalAction(AccessibilityService.GLOBAL_ACTION_HOME)
+        br.paulo.tvlauncher.home.Home.irParaHome(servico)
         val agora = SystemClock.elapsedRealtime()
         if (ClockAge.of(ultimoAviso, agora) > 10_000) {
             ultimoAviso = agora

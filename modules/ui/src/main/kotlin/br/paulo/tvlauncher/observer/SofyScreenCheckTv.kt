@@ -384,14 +384,14 @@ object SofyScreenCheckTv {
 
     /**
      * Fecha a tela lida com VOLTAR (volta para a nossa HOME que está atrás) em vez do HOME do sistema: o HOME chamava o
-     * HOME do Google (prioridade 2) e a nossa só voltava segundos depois, por cima da próxima tela aberta. HOME do
-     * sistema só se o VOLTAR não bastou.
+     * HOME do Google (prioridade 2) e a nossa só voltava segundos depois, por cima da próxima tela aberta. A nossa
+     * HOME por Intent só se o VOLTAR não bastou.
      */
     private fun voltar(s: AccessibilityService) {
         val home = TvScreens.className(TvScreens.MAIN)
         runCatching { s.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK) }
         if (esperarFrente(VOLTAR_MS) { it == home }) return
-        runCatching { s.performGlobalAction(AccessibilityService.GLOBAL_ACTION_HOME) }
+        br.paulo.tvlauncher.home.Home.irParaHome(s)
         esperarFrente(FRENTE_MS) { it == home }
     }
 

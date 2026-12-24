@@ -8,6 +8,7 @@ import br.paulo.tvlauncher.TvNotice
 import br.paulo.tvlauncher.TvScreensaver
 import br.paulo.tvlauncher.family.TempoTela
 import br.paulo.tvlauncher.family.ViewingFront
+import br.paulo.tvlauncher.home.Home
 import android.accessibilityservice.AccessibilityService
 import android.content.Context
 import android.media.AudioManager
@@ -194,7 +195,7 @@ object HoraDormirTv {
         if (pausar) TvActions.pauseApp(servico.applicationContext, p)
         // O nosso descanso por cima do app: voltar para a HOME o fecharia e acenderia a TV. Quando ele sair, o próximo tique fecha.
         if (pausar && TvScreensaver.isOpen()) return
-        servico.performGlobalAction(AccessibilityService.GLOBAL_ACTION_HOME)
+        Home.irParaHome(servico)
         val agora = SystemClock.elapsedRealtime()
         if (ClockAge.of(ultimoAviso, agora) > 10_000) {
             ultimoAviso = agora

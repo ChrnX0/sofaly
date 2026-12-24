@@ -72,14 +72,16 @@ class HoraDormirFluxoTest {
         Extras.definir(ctx, Extras.Chave.HORA_DORMIR, true)
     }
 
-    private fun janela(pacote: String, classe: String? = null): List<Int> {
+    private fun janela(pacote: String, classe: String? = null): List<String> {
         val s = Robolectric.setupService(Servico::class.java)
         HoraDormirTv.janela(s, pacote, classe)
-        return shadowOf(s).globalActionsPerformed
+        assertEquals("a HOME do sistema é a do Google", emptyList<Int>(), shadowOf(s).globalActionsPerformed)
+        return generateSequence { shadowOf(RuntimeEnvironment.getApplication()).nextStartedActivity }
+            .mapNotNull { it.component?.className }.toList()
     }
 
-    private val casa = listOf(AccessibilityService.GLOBAL_ACTION_HOME)
-    private val nada = emptyList<Int>()
+    private val casa = listOf(TvScreens.className(TvScreens.MAIN))
+    private val nada = emptyList<String>()
 
     @Test fun desligadaDeFabricaNaoFechaNada() {
         assertFalse(Extras.ligado(ctx, Extras.Chave.HORA_DORMIR))

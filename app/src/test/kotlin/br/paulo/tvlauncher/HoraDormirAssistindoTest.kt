@@ -63,8 +63,15 @@ class HoraDormirAssistindoTest {
     private var agora = 0L
     private val formato = TimeText.patternSource
     private lateinit var servico: Servico
-    private val casa = AccessibilityService.GLOBAL_ACTION_HOME
-    private val fechou get() = shadowOf(servico).globalActionsPerformed.count { it == casa }
+    private var idas = 0
+    /** Quantas vezes o serviço de agora trouxe a NOSSA HOME; o GLOBAL_ACTION_HOME abriria a do Google (24/12/2026). */
+    private val fechou: Int get() {
+        assertFalse(AccessibilityService.GLOBAL_ACTION_HOME in shadowOf(servico).globalActionsPerformed)
+        while (true) {
+            val i = shadowOf(RuntimeEnvironment.getApplication()).nextStartedActivity ?: return idas
+            if (i.component?.className == TvScreens.className(TvScreens.MAIN)) idas++
+        }
+    }
 
     @Before fun prepara() {
         AppContext.app = RuntimeEnvironment.getApplication()
@@ -113,6 +120,7 @@ class HoraDormirAssistindoTest {
         esquecer(HoraDormirTv, "armado", false); esquecer(HoraDormirTv, "avisadoPara", 0L); esquecer(HoraDormirTv, "ultimoAviso", 0L)
         esquecer(ViewingFront, "frente", null); esquecer(JanelaNaFrente, "pacote", null); esquecer(JanelaNaFrente, "classe", null)
         org.robolectric.shadows.ShadowSystemClock.advanceBy(java.time.Duration.ofSeconds(11))
+        shadowOf(RuntimeEnvironment.getApplication()).clearNextStartedActivities(); idas = 0
         servico = Robolectric.setupService(Servico::class.java)
     }
 
