@@ -411,14 +411,15 @@ class PodcastPlayerActivity : Activity() {
                 // Com capítulos, OK na barra abre a lista deles; sem, pausa/continua. Segurar OK não repete.
                 else -> if (ok && e.repeatCount == 0) { if (s?.capitulos.isNullOrEmpty()) s?.alternar() else escolherCapitulo() }
             }
-            ANDAR_BOTOES -> when (e.keyCode) {
+            // Em árabe as duas fileiras são desenhadas da direita para a esquerda: a seta segue o que se vê (24/12/2026).
+            ANDAR_BOTOES -> when (Rtl.tecla(e.keyCode, botoes)) {
                 KeyEvent.KEYCODE_DPAD_LEFT -> if (botao > 0) { botao--; desenharFoco(true) }
                 KeyEvent.KEYCODE_DPAD_RIGHT -> if (botao < Acao.entries.size - 1) { botao++; desenharFoco(true) }
                 KeyEvent.KEYCODE_DPAD_UP -> { andar = ANDAR_BARRA; desenharFoco(true) }
                 KeyEvent.KEYCODE_DPAD_DOWN -> if (aSeguir.isNotEmpty()) { andar = ANDAR_SEGUIR; naFila = 0; desenharFoco(true) }
                 else -> if (ok && e.repeatCount == 0) acionar(Acao.entries[botao])
             }
-            ANDAR_SEGUIR -> when (e.keyCode) {
+            ANDAR_SEGUIR -> when (Rtl.tecla(e.keyCode, fila)) {
                 KeyEvent.KEYCODE_DPAD_LEFT -> if (naFila > 0) { naFila--; desenharFoco(true) }
                 KeyEvent.KEYCODE_DPAD_RIGHT -> if (naFila < minOf(aSeguir.size, fila.childCount) - 1) { naFila++; desenharFoco(true) }
                 KeyEvent.KEYCODE_DPAD_UP -> { andar = ANDAR_BOTOES; desenharFoco(true) }
