@@ -219,7 +219,6 @@ class ConfigLauncherActivity : Activity() {
     /** A pessoa entrou nas opções deste grupo: ele não é guardado (ver [esquecerGrupos]). */
     internal var grupoMexido = false
     internal var mapaTitulos: Map<String, Grupo>? = null
-    internal var abasPorGrupo: Map<Grupo, Set<Int>>? = null
     internal val gruposDasSecoes = HashMap<String, Grupo>()   // "aba|seção" -> grupo, para as pílulas "Conversa com"
     internal var cartoesAbertos = false
     // Marcas de atrace (`atrace -a tv.sofaly.launcher view`): mostram quanto custa montar o grupo/aba à direita a cada
@@ -246,8 +245,10 @@ class ConfigLauncherActivity : Activity() {
     internal var limpezaLida: br.paulo.tvlauncher.settings.DadosLimpeza? = null
     /** A leitura da limpeza desta tela está em andamento (era do processo: uma tela fechada no meio segurava a da outra). */
     internal var lendoLimpeza = false
-    /** O índice foi montado sem as linhas da limpeza (ainda não lidas): refazer na próxima busca. */
+    /** O índice foi montado sem as linhas da limpeza (ainda não lidas): elas entram nele quando a leitura chegar. */
     internal var indiceSemLimpeza = false
+    /** Refaz a lista da busca que está na tela, se a pessoa ainda está na caixa (o índice ganhou linhas). */
+    internal var atualizarBusca: (() -> Unit)? = null
     /**
      * A linha que a busca pediu ([irPara]) e que ainda não estava na aba: as linhas da limpeza (aba Avançado) chegam do
      * fundo depois da montagem, e quem chega procura o alvo aqui (revisão da caça 03/12/2026).

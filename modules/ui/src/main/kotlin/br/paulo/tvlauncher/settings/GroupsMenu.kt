@@ -67,19 +67,28 @@ internal fun ConfigLauncherActivity.grupoDoTituloNaTela(): Map<String, Grupo> {
     return m
 }
 
-/** Que abas têm linhas de cada grupo (pelo índice da busca) mais a aba de origem do grupo. */
-private fun ConfigLauncherActivity.abasDoGrupo(g: Grupo): List<Int> {
-    val porGrupo = abasPorGrupo ?: HashMap<Grupo, MutableSet<Int>>().also { mapa ->
-        val titulos = grupoDoTituloNaTela()
-        runCatching { indiceDosAjustes() }.getOrDefault(emptyList()).forEach { e ->
-            val gr = titulos[e.titulo.trim()] ?: return@forEach
-            mapa.getOrPut(gr) { sortedSetOf() } += e.aba
-        }
-        abasPorGrupo = mapa
-    }
-    val padrao = abas.indices.filter { grupoPadraoDaAba(it) == g }
-    return ((porGrupo[g] ?: emptySet()) + padrao).filter { it in abas.indices }.distinct().sorted()
+/**
+ * Que abas têm linhas de cada grupo; a aba de origem dele ([grupoPadraoDaAba]) está sempre aqui. Uma tabela fixa, e não o
+ * índice da busca: montar o índice monta as 9 abas fora da tela, e isso segurava cerca de meio segundo toda abertura das
+ * Configurações (Sala, v515317, 24/12/2026). ConfigIndiceUmaVezTest confere a tabela com as linhas de verdade; uma linha
+ * que escape dela não some, fica no grupo da aba onde nasce ([grupoNaAba]).
+ */
+fun abasDoGrupo(g: Grupo): List<Int> = when (g) {
+    Grupo.TELA_INICIAL -> listOf(0, 1, 6)
+    Grupo.ASSISTIR -> listOf(0, 1, 3)   // 0: "Entradas HDMI", só em TV com entrada
+    Grupo.FAMILIA -> listOf(2)
+    Grupo.ROTINA -> listOf(0, 2, 3, 8)   // 8: avisos da casa, só com o Home Assistant
+    Grupo.CASA -> listOf(2, 4, 5, 6, 8)
+    Grupo.SISTEMA -> listOf(3, 6, 8)
+    Grupo.AJUDA -> listOf(7)
 }
+
+/**
+ * O grupo [g] de uma linha, visto da [aba] onde ela nasce: se ele não monta essa aba, a linha fica no grupo da aba. Sem
+ * isso ela sairia de um grupo sem entrar no outro: o assunto "Serviços de filmes e séries" da Ajuda tem o nome de um
+ * ajuste de Assistir e não aparecia em nenhum dos dois.
+ */
+internal fun grupoNaAba(g: Grupo?, aba: Int): Grupo = g?.takeIf { aba in abasDoGrupo(it) } ?: grupoPadraoDaAba(aba)
 
 /**
  * O grupo de uma linha montada: pela chave do Extras, pelo título, ou null (fica com a vizinha de cima). Um texto solto só
@@ -210,7 +219,7 @@ private fun ConfigLauncherActivity.montarAbaDoGrupo(m: MontagemGrupo, t: Int) {
                 ?: grupoPadraoDaAba(t)
             continue
         }
-        var gv = grupoDaView(v, titulos) ?: atual ?: grupoPadraoDaAba(t)
+        var gv = grupoNaAba(grupoDaView(v, titulos) ?: atual, t)
         val nome = tituloDaView(v)
         // Porta com grupo próprio que também fica no grupo da aba (Extras em Sistema): conta como da aba.
         if (nome != null && nome in tambemNaAba) gv = grupoPadraoDaAba(t).takeIf { it == g } ?: gv
@@ -263,7 +272,7 @@ internal fun ConfigLauncherActivity.grupoDaSecao(aba: Int, titulo: String): Grup
         if (achou) grupoDaView(v, titulos)?.let { grupo = it }
         if (grupo != null) break
     }
-    return (grupo ?: grupoPadraoDaAba(aba)).also { gruposDasSecoes[chave] = it }
+    return grupoNaAba(grupo, aba).also { gruposDasSecoes[chave] = it }
 }
 
 /** O "Conversa com" no modo grupos: a pílula leva o nome do grupo de destino quando ele é outro. */
