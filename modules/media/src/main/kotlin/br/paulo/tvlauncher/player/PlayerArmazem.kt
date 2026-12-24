@@ -324,9 +324,24 @@ object PlayerArmazem {
      * última leitura dela. null = esquece a posição.
      */
     @Synchronized
-    fun definirPosicao(ctx: Context, chave: String, p: Posicao?) {
+    fun definirPosicao(ctx: Context, chave: String, p: Posicao?) = comTravaDeDados(ctx) {
         val m = posicoes(ctx)
         definirPosicoes(ctx, if (p == null) m - chave else Vod.registrar(m, chave, p))
+    }
+
+    /**
+     * Ler, mudar e gravar sob uma trava de ARQUIVO (24/12/2026): o player e as telas de Filmes e Séries (:player) gravam os
+     * mesmos arquivos que a voz, o painel e a sincronia (processo do launcher), e o @Synchronized só vale dentro de um
+     * processo. Sem conseguir a trava (disco cheio), grava assim mesmo: perder o ponto do vídeo seria pior que a corrida.
+     * Quem chama já está no @Synchronized: dois FileLock do mesmo processo dariam OverlappingFileLockException.
+     */
+    private fun <T> comTravaDeDados(ctx: Context, f: () -> T): T {
+        val arq = runCatching { java.io.RandomAccessFile(File(pasta(ctx), "dados.lock"), "rw") }
+            .onFailure { Log.w(TAG, "dados.lock: ${it.javaClass.simpleName}") }.getOrNull() ?: return f()
+        return arq.use { r ->
+            val trava = runCatching { r.channel.lock() }.onFailure { Log.w(TAG, "dados.lock: ${it.javaClass.simpleName}") }.getOrNull()
+            try { f() } finally { trava?.release() }
+        }
     }
 
     /**
@@ -334,7 +349,7 @@ object PlayerArmazem {
      * com Trakt/Simkl e a ficha de série gravavam um mapa lido antes e apagavam o que outro caminho gravou no meio.
      */
     @Synchronized
-    fun mudarPosicoes(ctx: Context, f: (Map<String, Posicao>) -> Map<String, Posicao>) {
+    fun mudarPosicoes(ctx: Context, f: (Map<String, Posicao>) -> Map<String, Posicao>) = comTravaDeDados(ctx) {
         val m = posicoes(ctx)
         val n = f(m)
         if (n != m) definirPosicoes(ctx, n)
@@ -360,17 +375,28 @@ object PlayerArmazem {
      * tinha na memória e apagava o que a sincronia acabara de trazer (e a sincronia seguinte tirava do serviço também).
      */
     @Synchronized
-    fun mudarInteresses(ctx: Context, series: Boolean, f: (Set<String>) -> Set<String>): Set<String> {
+    fun mudarInteresses(ctx: Context, series: Boolean, f: (Set<String>) -> Set<String>): Set<String> = comTravaDeDados(ctx) {
         val atuais = interesses(ctx, series)
         val novos = f(atuais)
         if (novos != atuais) definirInteresses(ctx, series, novos)
-        return novos
+        novos
     }
     private fun arquivoInteresses(series: Boolean) = if (series) "interesses_series.json" else "interesses_filmes.json"
 
     /** Último episódio aberto em cada série (chave = Serie.chave). */
     fun ultimosEpisodios(ctx: Context): Map<String, UltimoEpisodio> = Series.ultimosDeJson(lerDoPerfil(ctx, "series_ultimos.json"))
     fun definirUltimosEpisodios(ctx: Context, u: Map<String, UltimoEpisodio>) = gravarNoPerfil(ctx, "series_ultimos.json", Series.ultimosParaJson(u))
+
+    /**
+     * Muda o "Continuar" das séries sobre uma leitura NOVA (24/12/2026): a tela de Séries gravava a cópia da memória e
+     * trazia de volta a série que a voz ou o painel tinham tirado, e apagava a que eles tinham acabado de abrir.
+     */
+    @Synchronized
+    fun mudarUltimosEpisodios(ctx: Context, f: (Map<String, UltimoEpisodio>) -> Map<String, UltimoEpisodio>) = comTravaDeDados(ctx) {
+        val m = ultimosEpisodios(ctx)
+        val n = f(m)
+        if (n != m) definirUltimosEpisodios(ctx, n)
+    }
 
     /**
      * Arte do último filme e da última série abertos (files/player/capas_home.json), para o fundo dos cards Filmes e
@@ -443,8 +469,9 @@ object PlayerArmazem {
     /** Séries que a pessoa tirou do Continuar à mão, com o último episódio daquela hora (o Trakt só as traz de volta se for além). */
     fun seriesTiradas(ctx: Context): Map<String, Pair<Int, Int>> = Series.tiradasDeJson(lerDoPerfil(ctx, "series_tirados.json"))
     @Synchronized
-    fun lembrarTirada(ctx: Context, serieChave: String, ultimo: UltimoEpisodio) =
+    fun lembrarTirada(ctx: Context, serieChave: String, ultimo: UltimoEpisodio) = comTravaDeDados(ctx) {
         gravarNoPerfil(ctx, "series_tirados.json", Series.tiradasParaJson((seriesTiradas(ctx) - serieChave) + (serieChave to (ultimo.temporada to ultimo.numero))))
+    }
 
     /** O histórico por título (HistoricoEstavel), por perfil: sobrevive à troca de conta IPTV. */
     fun historicoEstavel(ctx: Context): List<HistoricoEstavel.Entrada> = HistoricoEstavel.deJson(lerDoPerfil(ctx, "historico_estavel.json"))
@@ -457,8 +484,25 @@ object PlayerArmazem {
     }
 
     /** Quantos episódios de cada série já foram vistos (chave = Serie.chave), para a etiqueta e os "Assistidos". */
-    fun progressoSeries(ctx: Context): Map<String, ProgressoSerie> = Series.progressoDeJson(lerArquivo(ctx, "series_progresso.json"))
-    fun definirProgressoSeries(ctx: Context, p: Map<String, ProgressoSerie>) = gravarArquivo(ctx, "series_progresso.json", Series.progressoParaJson(p))
+    fun progressoSeries(ctx: Context): Map<String, ProgressoSerie> = Series.progressoDeJson(lerDoPerfil(ctx, "series_progresso.json"))
+    fun definirProgressoSeries(ctx: Context, p: Map<String, ProgressoSerie>) = gravarNoPerfil(ctx, "series_progresso.json", Series.progressoParaJson(p))
+
+    /** Como [mudarUltimosEpisodios], para o progresso. */
+    @Synchronized
+    fun mudarProgressoSeries(ctx: Context, f: (Map<String, ProgressoSerie>) -> Map<String, ProgressoSerie>) = comTravaDeDados(ctx) {
+        val m = progressoSeries(ctx)
+        val n = f(m)
+        if (n != m) definirProgressoSeries(ctx, n)
+    }
+
+    /**
+     * O progresso de UMA série. Guarda só as que ainda estão no "último episódio" (até 200) mais esta: o arquivo não
+     * cresce sem fim.
+     */
+    fun guardarProgressoSerie(ctx: Context, chave: String, p: ProgressoSerie) = mudarProgressoSeries(ctx) { m ->
+        val abertas = ultimosEpisodios(ctx)
+        m.filterKeys { it in abertas || it == chave } + (chave to p)
+    }
 
     /**
      * Controle parental (ControleParental): canais e categorias bloqueados, e se está ligado. Arquivo, e não prefs: quem
