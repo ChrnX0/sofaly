@@ -65,8 +65,8 @@ object RemapTeclas {
 
     fun da(ctx: Context, tecla: Int): Map<Gesto, String> = todas(ctx)[tecla] ?: emptyMap()
 
-    /** Grava os gestos de uma tecla (vazio = apaga a tecla). */
-    fun salvar(ctx: Context, tecla: Int, gestos: Map<Gesto, String>) {
+    /** Grava os gestos de uma tecla (vazio = apaga a tecla). Uma por vez: o painel e a TV gravam o mesmo mapa. */
+    @Synchronized fun salvar(ctx: Context, tecla: Int, gestos: Map<Gesto, String>) {
         val m = todas(ctx).toMutableMap()
         val bons = gestos.filterValues { atalhoValido(it) }
         if (bons.isEmpty()) m.remove(tecla) else m[tecla] = bons

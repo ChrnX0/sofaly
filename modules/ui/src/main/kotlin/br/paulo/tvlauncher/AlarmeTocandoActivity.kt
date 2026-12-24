@@ -273,17 +273,25 @@ class AlarmeTocandoActivity : Activity() {
                 // O mesmo motor e a mesma fonte do player de TV (o User-Agent do canal), sem foco de áudio: nada para
                 // disputar às 6 da manhã.
                 val http = PlayerEngine.data(this, userAgent = c.agenteUsuario, readTimeoutMs = 15_000)
-                val item = PlayerEngine.item(c.url).build()
+                // LiveLoadPolicy: a recusa (403) volta na hora, sem repetir o pedido, e sobra tempo dos 20 s para o outro formato.
+                val fabrica = androidx.media3.exoplayer.source.DefaultMediaSourceFactory(http)
+                    .setLoadErrorHandlingPolicy(br.paulo.tvlauncher.player.LiveLoadPolicy())
+                val fonte = br.paulo.tvlauncher.alarm.AlarmChannelSource.of(this, c.url)
                 canal = PlayerEngine.build(this, contentType = androidx.media3.common.C.AUDIO_CONTENT_TYPE_MUSIC, audioFocus = false).also { p ->
                     p.addListener(object : androidx.media3.common.Player.Listener {
                         override fun onPlaybackStateChanged(estado: Int) {
                             if (estado == androidx.media3.common.Player.STATE_READY) ui.removeCallbacks(canalNaoAbriu)
                         }
                         override fun onPlayerError(error: androidx.media3.common.PlaybackException) {
-                            Log.i("TvLauncher.Alarme", "canal falhou (${error.errorCodeName}): som suave"); trocarParaSom()
+                            val outro = fonte.next(error)
+                            if (outro == null) {
+                                Log.i("TvLauncher.Alarme", "canal falhou (${error.errorCodeName}): som suave"); trocarParaSom(); return
+                            }
+                            Log.i("TvLauncher.Alarme", "canal falhou (${error.errorCodeName}): tenta o outro formato")
+                            p.setMediaSource(fabrica.createMediaSource(outro.item())); p.prepare()
                         }
                     })
-                    p.setMediaSource(androidx.media3.exoplayer.source.DefaultMediaSourceFactory(http).createMediaSource(item))
+                    p.setMediaSource(fabrica.createMediaSource(fonte.current.item()))
                     p.volume = volumeRampa()
                     p.prepare()
                     p.playWhenReady = true

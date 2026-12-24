@@ -162,4 +162,16 @@ class TransmitirActivityTest {
         assertTrue(esperarTexto(a, s(R.string.cel_cast_sem_sinal)))
         assertFalse(com(a, s(R.string.cel_cast_parar))!!.visibility == View.VISIBLE)
     }
+
+    /** Parar enquanto a tela procura as TVs cancela a procura: o "Procurar de novo" volta, senão a tela fica vazia. */
+    @Test fun stoppingDuringTheSearchLeavesAWayToSearchAgain() {
+        val a = abrir { it.responder("/api/cast/aparelhos", aparelhos); it.responder("/api/cast/estado", """{"situacao":"tocando","destino":"Quarto"}""")
+            it.responder("/api/cast/parar", """{"ok":true}""") }
+        assertTrue(esperarTexto(a, s(R.string.cel_cast_tocando, "Quarto")))
+        tv!!.atrasoDe["/api/cast/aparelhos"] = 1_500
+        com(a, s(R.string.cel_cast_de_novo))!!.performClick()
+        com(a, s(R.string.cel_cast_parar))!!.performClick()
+        assertTrue(esperarTexto(a, s(R.string.cel_cast_parada)))
+        assertEquals("sem TVs na lista e sem procurar de novo", View.VISIBLE, com(a, s(R.string.cel_cast_de_novo))!!.visibility)
+    }
 }

@@ -117,6 +117,7 @@ object BackupCompleto {
         "desfazer",   // elevação 2.11: os passos de desfazer são desta TV e destes dias
         "nao_perturbe", "config_busca",   // elevação 11.4/12.2: fila de avisos guardados e "mexidos há pouco" são passageiros
         "mtp_permitidos", "painel_log", "atualizador", "aviso_tv", "loja_curada",
+        "permission_ask",   // permissões já negadas NESTA instalação (PermissionAsk, 24/12/2026)
         "parts",   // refatoração G: última tentativa e resultado de cada parte sob demanda, desta TV (refaz sozinho)
         "cartoes_cache",   // cartões da tela inicial (HomeCards): cotação guardada e falhas dos serviços medidas daqui
         "weather_scene",   // cena do fundo "Com o tempo" (StripBackground.PREFS_SCENE): relógio monotônico desta TV e deste boot

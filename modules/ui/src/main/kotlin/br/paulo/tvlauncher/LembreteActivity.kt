@@ -45,6 +45,26 @@ class LembreteActivity : Activity() {
     override fun onCreate(estado: Bundle?) {
         super.onCreate(estado)
         if (VigiaAtualizacao.fechada(this)) return
+        montar()
+    }
+
+    /**
+     * Outro programa vai começar com a pergunta anterior ainda na tela (a tela é singleTop: o pedido novo chega aqui). Sem
+     * isto o segundo lembrete sumia, até o "Troque sozinho" (24/12/2026). O que saiu da tela vira aviso curto.
+     */
+    override fun onNewIntent(novo: android.content.Intent) {
+        super.onNewIntent(novo)
+        val antes = intent
+        setIntent(novo)
+        ui.removeCallbacksAndMessages(null)
+        aberta = false; alguemMexeu = false; tentativasTv = 0
+        if (antes.getStringExtra("canal") != novo.getStringExtra("canal") || antes.getLongExtra("inicio", 0L) != novo.getLongExtra("inicio", 0L))
+            TvNotice.quick(applicationContext, getString(R.string.lb_comeca_as, TimeText.clock(antes.getLongExtra("inicio", 0L))),
+                listOf(antes.getStringExtra("titulo").orEmpty(), antes.getStringExtra("nome").orEmpty()).filter { it.isNotBlank() }.joinToString(" · "), 12)
+        montar()
+    }
+
+    private fun montar() {
         if (intent.getBooleanExtra("acordar", false)) {
             AcenderTela.em(this)
             aberta = true

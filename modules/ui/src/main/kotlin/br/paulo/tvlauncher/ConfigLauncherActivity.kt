@@ -441,7 +441,7 @@ class ConfigLauncherActivity : Activity() {
 
     @Deprecated("Activity simples, sem AndroidX")
     override fun onRequestPermissionsResult(codigo: Int, permissoes: Array<out String>, resultados: IntArray) {
-        if (codigo == PEDIDO_RECURSOS) recarregarAba()
+        if (codigo == PEDIDO_RECURSOS) { PermissionAsk.answered(this, permissoes); recarregarAba() }
     }
 
     /** Uso "Simples"/"Para quem cuida" (UsoTv, degrau 2): as abas técnicas somem do menu (a aberta agora fica). */

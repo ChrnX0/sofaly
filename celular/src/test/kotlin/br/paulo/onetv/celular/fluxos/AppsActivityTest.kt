@@ -96,4 +96,16 @@ class AppsActivityTest {
         assertTrue("Alfa não voltou", esperarTexto(b, "Alfa"))
         assertEquals("a busca digitada foi ignorada ao recarregar", null, com(b, "Beta"))
     }
+
+    /** Em casa e a TV recusou: não é "só funciona no Wi-Fi de casa". E a TV que sumiu ao abrir um app "não respondeu". */
+    @Test fun failureSaysTheRealReason() {
+        val a = abrir { it.responder("/api/apps", """{"erro":"x"}""", 500) }
+        assertTrue(esperarTexto(a, s(R.string.cel_ctrl_recusou)))
+        TvFalsa.drenar(); tv!!.parar()
+        val b = abrir { it.responder("/api/apps", """{"apps":[{"nome":"Foo","pacote":"com.foo","abrivel":true}]}""") }
+        assertTrue(esperarTexto(b, "Foo"))
+        tv!!.parar()
+        com(b, "Foo")!!.performClick()
+        assertTrue("culpou a TV por recusar", TvFalsa.esperar(20_000) { com(b, s(R.string.cel_ctrl_sem_tv)) != null })
+    }
 }

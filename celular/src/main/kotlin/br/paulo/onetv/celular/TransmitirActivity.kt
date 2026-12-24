@@ -136,6 +136,8 @@ class TransmitirActivity : Activity() {
             val r = ApiTv.chamar(tv, "POST", TransmitirRegras.PARAR)
             ui.post {
                 if (!vivo(minha)) return@post
+                // Parar durante a procura a cancela: sem o botão de volta, a tela ficava sem TVs e sem saída (24/12/2026).
+                denovo.visibility = View.VISIBLE
                 if (r.codigo in 200..299) { parar.visibility = View.GONE; situacao.dizer(getString(R.string.cel_cast_parada)) }
                 else situacao.dizer(textoDeFalha(TransmitirRegras.envio(r.codigo)))
             }

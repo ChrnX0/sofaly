@@ -35,11 +35,12 @@ object Organizacao {
         prefs(ctx).edit().putStringSet("ocultos", HashSet(pacotes)).apply()
     }
 
-    fun ocultar(ctx: Context, pacote: String) {
+    // Uma troca por vez: o painel atende cada toque numa thread, e dois juntos liam a mesma lista e um apagava o outro.
+    @Synchronized fun ocultar(ctx: Context, pacote: String) {
         salvarOcultos(ctx, ocultos(ctx) + pacote)
     }
 
-    fun mostrar(ctx: Context, pacote: String) {
+    @Synchronized fun mostrar(ctx: Context, pacote: String) {
         salvarOcultos(ctx, ocultos(ctx) - pacote)
     }
 }

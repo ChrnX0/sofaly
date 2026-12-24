@@ -39,8 +39,7 @@ internal fun CasaActivity.passoCor(passo: Int) {
     val tom = ajusteCores[ajusteCor]
     if (ajustePct == 0) ajustePct = 100   // escolher um tom acende a luz
     c.mostrarTom(nomeTom(tom), ajustePct)
-    ui.removeCallbacks(mandarCor)
-    ui.postDelayed(mandarCor, 350)
+    mandarDepois(mandarCor, 350)
 }
 
 internal fun CasaActivity.nomeTom(t: HomeAssistantLight.Tone): String = getString(when (t) {
@@ -56,12 +55,18 @@ internal fun CasaActivity.nomeTom(t: HomeAssistantLight.Tone): String = getStrin
     HomeAssistantLight.Tone.ROSA -> R.string.casa_cor_rosa
 })
 
+/** Espera a última tecla antes de falar com o Home Assistant. */
+private fun CasaActivity.mandarDepois(envio: Runnable, ms: Long) {
+    ui.removeCallbacks(envio)
+    porMandar += envio
+    ui.postDelayed(envio, ms)
+}
+
 internal fun CasaActivity.sairDoAjuste() {
     val c = ajuste ?: return
+    // O que a pessoa acabou de escolher e ainda esperava a última tecla vai agora: descartar deixava a luz como estava.
+    porMandar.toList().forEach { ui.removeCallbacks(it); it.run() }
     ajuste = null
-    ui.removeCallbacks(mandarBrilho)
-    ui.removeCallbacks(mandarCor)
-    ui.removeCallbacks(mandarTemp)
     ajusteClima = null
     c.ajustando = false
     entidades.firstOrNull { cartoes[it.id] === c }?.let { atualizar(c, it) }
@@ -74,14 +79,12 @@ internal fun CasaActivity.passoBrilho(passo: Int) {
     ajusteClima?.let { clima ->
         ajusteTemp = CasaHA.proximaTemp(ajusteTemp, passo, clima)
         c.mostrarTexto(getString(R.string.casa_temp_ajuste, formatarGraus(ajusteTemp)))
-        ui.removeCallbacks(mandarTemp)
-        ui.postDelayed(mandarTemp, 500)
+        mandarDepois(mandarTemp, 500)
         return
     }
     ajustePct = HomeAssistantLight.nextBrightness(ajustePct, passo)
     c.mostrarAjuste(ajustePct, ajusteCores.isNotEmpty())
-    ui.removeCallbacks(mandarBrilho)
-    ui.postDelayed(mandarBrilho, 350)
+    mandarDepois(mandarBrilho, 350)
 }
 
 internal fun CasaActivity.rotuloEstado(e: CasaHA.Entidade, estado: String, brilho: Int?): String {

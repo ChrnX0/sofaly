@@ -52,7 +52,9 @@ class RelatarProblemaActivity : Activity() {
         val situacao: TextView = Estilo.texto(this, Estilo.Papel.CORPO, "").apply { visibility = android.view.View.GONE }
         val botoes = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         val enviar = Estilo.linhaOpcao(this, getString(R.string.rel_enviar))
+        val fechar = Estilo.linhaOpcao(this, getString(R.string.fp_fechar)).apply { setOnClickListener { finish() } }
         enviar.setOnClickListener {
+            fechar.requestFocus()   // a linha desligada perde o foco, e ele ia para o campo de texto (abria o teclado)
             enviar.isEnabled = false
             situacao.visibility = android.view.View.VISIBLE; situacao.text = getString(R.string.rel_enviando)
             val relato = RelatarProblema.envio(d, campo.text?.toString().orEmpty())
@@ -66,10 +68,10 @@ class RelatarProblemaActivity : Activity() {
                         RelatarProblema.Resultado.FALHOU -> R.string.rel_falhou
                     })
                     enviar.isEnabled = res == RelatarProblema.Resultado.FALHOU   // falhou: pode tentar de novo
+                    if (enviar.isEnabled) enviar.requestFocus()
                 }
             }
         }
-        val fechar = Estilo.linhaOpcao(this, getString(R.string.fp_fechar)).apply { setOnClickListener { finish() } }
         botoes.addView(enviar, LinearLayout.LayoutParams(dp(260), -2))
         botoes.addView(fechar, LinearLayout.LayoutParams(dp(200), -2).apply { marginStart = dp(16) })
         texto.addView(botoes, LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(20) })

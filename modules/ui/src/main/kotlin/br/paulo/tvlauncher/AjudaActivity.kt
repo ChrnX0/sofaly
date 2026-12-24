@@ -131,9 +131,11 @@ class AjudaActivity : Activity() {
     }
 
     override fun dispatchKeyEvent(e: KeyEvent): Boolean {
-        if (e.action == KeyEvent.ACTION_DOWN) when (e.keyCode) {
+        // Folhear é na ordem de leitura: no árabe o próximo assunto fica para a ◀ (Rtl.tecla).
+        val tecla = Rtl.tecla(e.keyCode, window.decorView)
+        if (e.action == KeyEvent.ACTION_DOWN) when (tecla) {
             KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_RIGHT -> {
-                atual = Manual.vizinho(atual, if (e.keyCode == KeyEvent.KEYCODE_DPAD_LEFT) -1 else 1, topicos.size)
+                atual = Manual.vizinho(atual, if (tecla == KeyEvent.KEYCODE_DPAD_LEFT) -1 else 1, topicos.size)
                 mostrar()
                 return true
             }

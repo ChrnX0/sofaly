@@ -260,7 +260,7 @@ class CalendarioActivity : Activity() {
     }.timeInMillis
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
-        when (keyCode) {
+        when (Rtl.tecla(keyCode, window.decorView)) {   // no árabe a grade do mês corre da direita para a esquerda
             KeyEvent.KEYCODE_DPAD_LEFT -> { mes.add(Calendar.MONTH, -1); desenharSoMes(); return true }
             KeyEvent.KEYCODE_DPAD_RIGHT -> { mes.add(Calendar.MONTH, 1); desenharSoMes(); return true }
         }
