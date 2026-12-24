@@ -274,12 +274,22 @@ class PainelActivity : Activity() {
     private inner class Cliente : WebViewClient() {
         override fun onReceivedSslError(view: WebView, handler: SslErrorHandler, erro: SslError) {
             val u = Uri.parse(erro.url)
-            val daTv = u.scheme == "https" && u.host == tv.ip && u.port == Pareamento.PORTA_HTTPS
+            val casa = u.scheme == "https" && u.host == tv.ip && u.port == Pareamento.PORTA_HTTPS
             val der = try { erro.certificate.x509Certificate?.encoded } catch (_: Exception) { null }
-            if (daTv && Pareamento.confere(tv, der)) { handler.proceed(); return }
+            if (casa && Pareamento.confere(tv, der)) { handler.proceed(); return }
             handler.cancel()
-            if (daTv) certRecusado = true
-            Toast.makeText(this@PainelActivity, R.string.cel_cert_outro, Toast.LENGTH_LONG).show()
+            if (casa) certRecusado = true
+            // O aviso sai daqui: depois do cancel() o WebView não chama onReceivedError, e a tela ficava preta, sem dizer
+            // nada e sem botão (Android 14 no emulador, 24/12/2026). Imagem de outro site recusada não é a chave da TV.
+            if (daTv(u)) avisarChaveTrocada(view)
+        }
+
+        private fun avisarChaveTrocada(view: WebView) {
+            paginaFalhou = true
+            historicoComFalha = true
+            view.stopLoading()
+            semTvTexto.text = getString(R.string.cel_cert_outro)
+            semTv.visibility = View.VISIBLE
         }
 
         // Só endereços da própria TV ficam no app; o resto (ajuda, sites) abre no navegador.
@@ -308,9 +318,7 @@ class PainelActivity : Activity() {
             paginaFalhou = true
             historicoComFalha = true
             if (certRecusado) {   // chave da TV mudou: tentar o Tailscale não adianta e "sem TV" seria a causa errada
-                view.stopLoading()
-                semTvTexto.text = getString(R.string.cel_cert_outro)
-                semTv.visibility = View.VISIBLE
+                avisarChaveTrocada(view)
                 return
             }
             semTvTexto.text = getString(R.string.cel_ctrl_sem_tv)
