@@ -26,10 +26,13 @@ class LegendaTokenVencidoTest {
     private val ctx get() = RuntimeEnvironment.getApplication()
     private val legenda = LegendaExterna.Candidata(7L, "pt-BR", "Filme", baixadas = 0, surdos = false)
     private var logins = 0
+    private var instalouChaveiro = false
     /** Quantos logins o servidor exige para o token de agora valer. */
     private var valeDesde = 1
 
     @Before fun antes() {
+        // O chaveiro de mentira é global na JVM: quem o instalou o tira no fim (UnreadableStoreTest depende de NÃO haver).
+        instalouChaveiro = java.security.Security.getProvider("AndroidKeyStore") == null
         ChaveiroDeTeste.instalar()
         LegendaBaixar.definirConta(ctx, LegendaBaixar.Conta("chaveDeTeste1234", "alguem", "senha")).getOrThrow()
         RedeDeTeste.ligarComCodigo { u ->
@@ -42,7 +45,10 @@ class LegendaTokenVencidoTest {
         }
     }
 
-    @After fun depois() { RedeDeTeste.desligar(); LegendaBaixar.definirConta(ctx, null) }
+    @After fun depois() {
+        RedeDeTeste.desligar(); LegendaBaixar.definirConta(ctx, null)
+        if (instalouChaveiro) java.security.Security.removeProvider("AndroidKeyStore")
+    }
 
     @Test fun tokenVencidoEntraDeNovoEBaixa() {
         assertTrue(LegendaBaixar.baixar(ctx, "vod:1", legenda).isSuccess)

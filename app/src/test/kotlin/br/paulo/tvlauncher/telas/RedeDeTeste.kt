@@ -56,6 +56,8 @@ object RedeDeTeste {
     }
 
     private class Tratador(private val base: URL) : URLStreamHandler() {
+        // O padrão (-1) mudaria o defaultPort de toda URL criada depois, nos testes que rodam em seguida nesta JVM.
+        override fun getDefaultPort() = base.defaultPort
         private fun resposta(u: URL): Any? {
             @Suppress("UNCHECKED_CAST")
             val f = System.getProperties()[CHAVE] as? Function<String, Any?> ?: return null
