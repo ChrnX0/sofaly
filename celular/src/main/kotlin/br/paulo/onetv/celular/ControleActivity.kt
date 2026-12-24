@@ -751,13 +751,20 @@ class ControleActivity : Activity() {
                 // Sessão caiu: com a chave de aparelho, entra de novo sem PIN antes de abrir o painel.
                 val semSessao = r.codigo == 200 && r.json?.optBoolean("logado") == false
                 val voltou = semSessao && ApiTv.reentrar(alvo)
-                if (r.codigo == 200) r.json?.optText("aparelho")?.let { Tvs.renomear(applicationContext, alvo, it) }   // caça 27/11
+                // Caça 27/11: a TV diz o próprio nome.
+                val renomeada = r.codigo == 200 && Tvs.renomear(applicationContext, alvo, r.json?.optText("aparelho"))
                 if (r.codigo == 200) Visual.guardarLook(applicationContext, r.json?.optText("visual"))   // tema da TV (28/11/2026)
                 // "Tocando agora" a cada 2ª volta (4 s); fora de casa a rota não passa pelo relay e o cartão some.
                 val perguntaTocando = r.codigo == 200 && volta++ % 2 == 0
                 val tocando = if (perguntaTocando) ApiTv.tocando(alvo).let { t -> if (t.codigo == 200) NowPlayingCard.from(t.json) else null } else null
                 ui.post {
                     if (isFinishing || !ativo || minha != rodada) return@post
+                    // O título e a notificação acompanham na hora (24/12/2026): depois do 1º QR ficavam "TV" até sair e voltar.
+                    if (renomeada) Tvs.atual(this@ControleActivity, alvo)?.let { nova ->
+                        tv = nova; nome.text = nova.nome
+                        ApiTv.lembrar(this@ControleActivity, nova)
+                        ControleNotificacao.mostrar(this@ControleActivity, nova)
+                    }
                     if (semSessao && !voltou) {
                         if (painelPelaPergunta) avisarEntrar() else entrarPrimeiro()
                     } else if (r.codigo == 200) painelPelaPergunta = false

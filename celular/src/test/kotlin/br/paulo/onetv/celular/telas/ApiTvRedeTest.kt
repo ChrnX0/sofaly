@@ -1,9 +1,18 @@
 package br.paulo.onetv.celular.telas
 
+import android.app.NotificationManager
+import android.content.Intent
+import android.view.View
+import android.view.ViewGroup
 import android.webkit.CookieManager
+import android.widget.TextView
 import br.paulo.onetv.celular.ApiTv
+import br.paulo.onetv.celular.ControleActivity
+import br.paulo.onetv.celular.ControleNotificacao
 import br.paulo.onetv.celular.Pareamento
+import br.paulo.onetv.celular.R
 import br.paulo.onetv.celular.TransmitirRegras
+import br.paulo.onetv.celular.Tvs
 import java.io.BufferedInputStream
 import java.io.ByteArrayInputStream
 import java.io.File
@@ -23,8 +32,12 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowLooper
 
 /**
  * A camada de rede do app do celular contra um painel de mentira com TLS de verdade (03/12/2026, checklist 407-409, 412-413).
@@ -180,5 +193,28 @@ class ApiTvRedeTest {
         respostas["/api/cast/enviar"] = 409 to """{"erro":"nada está tocando para transmitir"}"""
         assertEquals(TransmitirRegras.Envio.NADA_TOCANDO,
             TransmitirRegras.envio(ApiTv.chamar(tv, "POST", TransmitirRegras.caminhoEnviar("x")).codigo))
+    }
+
+    private fun textos(v: View): List<String> =
+        if (v is ViewGroup) (0 until v.childCount).flatMap { textos(v.getChildAt(it)) }
+        else listOfNotNull((v as? TextView)?.takeIf { it.visibility == View.VISIBLE }?.text?.toString())
+
+    /** Prova no emulador (24/12/2026): depois do 1º QR a tela e a notificação ficavam "TV", e os 3 botões tinham o mesmo ícone. */
+    @Test fun nomeQueATvDizChegaAoTituloEANotificacaoNaHoraECadaBotaoTemSeuDesenho() {
+        respostas["/api/estado"] = 200 to """{"logado":true,"aparelho":"Sala de teste"}"""
+        val app = RuntimeEnvironment.getApplication()
+        val nova = tv.copy(nome = "TV")
+        Tvs.guardar(app, nova)
+        val tela = Robolectric.buildActivity(ControleActivity::class.java, Intent(app, ControleActivity::class.java).putExtra("chave", Pareamento.chave(nova))).setup()
+        val nm = shadowOf(app.getSystemService(NotificationManager::class.java))
+        fun titulo() = nm.getNotification(ControleNotificacao.ID)?.extras?.getCharSequence("android.title")?.toString()
+        val fim = System.currentTimeMillis() + 15_000
+        while (titulo() != "Sala de teste" && System.currentTimeMillis() < fim) { ShadowLooper.idleMainLooper(); Thread.sleep(50) }
+        assertEquals("Sala de teste", titulo())
+        val naTela = textos(tela.get().window.decorView)
+        assertTrue(naTela.toString(), "Sala de teste" in naTela)
+        assertEquals(listOf(R.drawable.ic_vol_menos, R.drawable.ic_tocar_pausar, R.drawable.ic_vol_mais),
+            nm.getNotification(ControleNotificacao.ID).actions.map { it.getIcon().resId })
+        tela.pause().destroy()
     }
 }
