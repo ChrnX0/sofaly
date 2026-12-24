@@ -284,8 +284,8 @@ class GuiaDownloadTest {
 
     @Test fun oPlayerMostraOGuiaGuardadoAntesDeBaixar() {
         val carga = CodeSource.file("PlayerChannelInfo.kt").readText()
-        assertTrue(carga.indexOf("PlayerCarga.guiaGuardado(this)") in 0 until carga.indexOf("PlayerCarga.guia(this, lidos)"))
-        val recarga = CodeSource.file("PlayerActivity.kt").readText().substringAfter("private fun recarregarGuiaSeVelho()").substringBefore("private val redesenharGuia")
+        assertTrue(carga.indexOf("PlayerCarga.guiaGuardado(this)") in 0 until carga.indexOf("PlayerCarga.guia(this, atualizarLista(lidos))"))
+        val recarga = CodeSource.file("PlayerActivity.kt").readText().substringAfter("fun recarregarGuiaSeVelho()").substringBefore("private val redesenharGuia")
         assertTrue(recarga.contains("PlayerCarga.guiaGuardado(this)") && recarga.contains("it !== guia"))
     }
 }

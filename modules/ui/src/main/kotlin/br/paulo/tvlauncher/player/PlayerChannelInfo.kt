@@ -40,7 +40,7 @@ internal fun PlayerActivity.carregar() {
         runCatching { android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_DEFAULT) }
         val t0 = android.os.SystemClock.elapsedRealtime()
         // Abre com a lista do cache mesmo vencida e atualiza depois, em segundo plano (#1595: baixar parava a abertura por segundos).
-        val vencida = PlayerCarga.listaVencida(this)
+        marcaLista = PlayerCarga.marcaDaLista(this)
         val lidos = PlayerCarga.canais(this, aceitarVencida = true)   // "lidos", não "lista": lista é a tela de canais
         android.util.Log.i("TvLauncher.Player", "carregar: ${lidos.size} canais em ${android.os.SystemClock.elapsedRealtime() - t0} ms")   // #1595: onde vai a espera do "Carregando os canais…"
         PlayerArmazem.migrarIdsAntigos(this, lidos)   // player-8: favoritos com a URL como id viram o id estável
@@ -79,14 +79,10 @@ internal fun PlayerActivity.carregar() {
         // Enquanto isso vale o guia guardado: antes a tela dizia "Sem guia de programação" até o download acabar.
         val guardado = runCatching { PlayerCarga.guiaGuardado(this) }.getOrNull() ?: Guia(emptyList())
         tela.post { if (!isDestroyed) usarGuia(guardado) }
-        val g = PlayerCarga.guia(this, lidos)
+        // A lista antes do guia: o guia pode ter 30 MB, e até ele acabar os canais ficavam com o endereço (e o token) de ontem.
+        val g = PlayerCarga.guia(this, atualizarLista(lidos))
         val falhou = PlayerCarga.guiaNaoCarregou(this, g)
         tela.post { recarregandoGuia = false; if (!isDestroyed) usarGuia(g, falhou); esperarInternetSeFalhou() }
-        // Lista vencida: baixa a nova agora que o canal já toca; só troca se algo mudou (mesmos ids na mesma ordem = nada a fazer).
-        if (vencida) {
-            val novos = PlayerCarga.canais(this)
-            if (novos.map { it.id } != lidos.map { it.id }) tela.post { if (!isDestroyed) { canais = novos; refiltrar() } }
-        }
     }
 }
 
