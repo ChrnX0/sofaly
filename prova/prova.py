@@ -26,6 +26,11 @@ def achar(texto=None, rid=None):
     for n in nos():
         if texto and (n.get('text') == texto or n.get('content-desc') == texto): return n
         if rid and n.get('resource-id', '').endswith(rid): return n
+def daLista():
+    # Elemento sem filhos vale False no ElementTree: 'a or b' pulava o que achou.
+    for t in ('TV de teste', '10.0.2.2', 'TV'):
+        n = achar(t)
+        if n is not None: return n
 def tocar(n):
     if n is None:
         foto('erro'); print('TOPO:', topo()); print('TELA:', textos())
@@ -179,12 +184,12 @@ if PARTE == 'semqr':
     parear(None); foto('sem-fp'); print(topo(), textos()[:12])
     sh('shell', 'am', 'force-stop', PKG); d = len(log())
     compartilhar('a.jpg', 'true'); foto('lista-1'); ok(tela('TvsActivity') and ver('Mandar para qual TV?') is not None, 'sem QR a lista fica aberta com o arquivo: %s' % textos())
-    n = achar('TV de teste') or achar('10.0.2.2') or achar('TV'); tocar(n); time.sleep(1); foto('lista-aviso'); ok(tela('TvsActivity'), 'tocar na TV sem QR mantém a lista')
+    n = daLista(); tocar(n); time.sleep(1); foto('lista-aviso'); ok(tela('TvsActivity'), 'tocar na TV sem QR mantém a lista')
     ok(not envios(d), 'nada foi mandado sem o certificado'); print('LISTA', textos())
     parear(fp); time.sleep(3); foto('depois-qr'); print(topo(), textos())
     if tela('PainelActivity'): voltar()
     ok(ver('Mandar para qual TV?') is not None, 'depois de ler o QR o arquivo continua à mão: %s' % textos())
-    n = achar('TV de teste') or achar('10.0.2.2') or achar('TV'); tocar(n); tocar(ver('Guardar na TV'))
+    n = daLista(); tocar(n); tocar(ver('Guardar na TV'))
     ok(ver('Pronto. Está na TV.') is not None and chegou('a.jpg'), 'e vai para a TV pareada'); foto('depois-qr-2')
 
 queda = [l for l in sh('logcat', '-b', 'crash', '-d').splitlines() if PKG in l or 'br.paulo.onetv' in l]
