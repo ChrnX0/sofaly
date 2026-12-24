@@ -281,8 +281,8 @@
     <string name="diag_lat">%1$d مللي ث إلى الإنترنت</string>
     <string name="diag_sem_resp">لا رد من الإنترنت</string>
     <string name="diag_wifi">%1$s · إشارة %2$d dBm · %3$d ميغابت/ث · %4$s</string>
-    <string name="diag_validou">Android تحقّق من Wi-Fi</string>
-    <string name="diag_nao_validou">Android لم يتحقق من Wi-Fi</string>
+    <string name="diag_validou">Android تحقّق من الشبكة</string>
+    <string name="diag_nao_validou">Android لم يتحقق من الشبكة</string>
     <string name="diag_net_ok">يعمل (اختبار في %1$d مللي ث) · %2$s</string>
     <string name="diag_net_falhou">الاختبار لم يصل إلى Google · %1$s</string>
     <string name="diag_net_estranha">رد غريب (%1$d): قد تطلب الشبكة تسجيل دخول · %2$s</string>

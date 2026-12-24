@@ -89,4 +89,16 @@ class SentryEnvelopeTest {
         assertEquals("na fila 3: enviados 1, cortados pelo teto do dia 2", SentryEnvelope.summary(3, 1, 2, null))
         assertEquals("post 403 (na fila 2, enviados 0)", SentryEnvelope.summary(2, 0, 0, "post 403"))
     }
+
+    /** O envio que falhou devolve só a vaga dele: antes a conta do dia zerava, e o teto deixava de valer. */
+    @Test fun falhaDevolveSoAVagaDela() {
+        val m = HashMap<String, Int>()
+        SentryEnvelope.allow(m, "a"); SentryEnvelope.allow(m, "a"); SentryEnvelope.allow(m, "b")
+        SentryEnvelope.giveBack(m, "b")
+        assertEquals(mapOf("a" to 2, "*" to 2), m)
+        assertFalse("o teto de \"a\" continua valendo", SentryEnvelope.allow(m, "a"))
+        assertTrue("a vaga de \"b\" voltou", SentryEnvelope.allow(m, "b"))
+        SentryEnvelope.giveBack(m, "nunca saiu")
+        assertEquals(2, m["*"])
+    }
 }

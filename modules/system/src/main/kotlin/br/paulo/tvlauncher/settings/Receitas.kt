@@ -60,9 +60,9 @@ object Receitas {
         PLANO,
     }
 
-    /** O valor válido de [a]: binário vira 0/1; o tamanho cai no mais próximo de 100/110/120 (TamanhoTexto.OPCOES). */
+    /** O valor válido de [a]: binário vira 0/1; o tamanho cai no mais próximo de TamanhoTexto.OPCOES. */
     fun normalizar(a: Ajuste, v: Int): Int = if (a.binario) (if (v != 0) 1 else 0)
-        else listOf(100, 110, 120).minByOrNull { kotlin.math.abs(it - v) }!!
+        else TamanhoTexto.OPCOES.minByOrNull { kotlin.math.abs(it - v) }!!
 
     /**
      * O que aplicar de [r] partindo de [agora]: só os ajustes que mudam de valor, sem os que o plano não deixa

@@ -336,8 +336,8 @@
     <string name="diag_lat">%1$d ms ถึงอินเทอร์เน็ต</string>
     <string name="diag_sem_resp">อินเทอร์เน็ตไม่ตอบสนอง</string>
     <string name="diag_wifi">%1$s · สัญญาณ %2$d dBm · %3$d Mbps · %4$s</string>
-    <string name="diag_validou">Android ยืนยัน Wi-Fi แล้ว</string>
-    <string name="diag_nao_validou">Android ยังไม่ยืนยัน Wi-Fi</string>
+    <string name="diag_validou">Android ยืนยันเครือข่ายแล้ว</string>
+    <string name="diag_nao_validou">Android ยังไม่ยืนยันเครือข่าย</string>
     <string name="diag_net_ok">ใช้งานได้ (ทดสอบใน %1$d ms) · %2$s</string>
     <string name="diag_net_falhou">การทดสอบไปไม่ถึง Google · %1$s</string>
     <string name="diag_net_estranha">การตอบกลับผิดปกติ (%1$d): เครือข่ายอาจต้องให้เข้าสู่ระบบ · %2$s</string>

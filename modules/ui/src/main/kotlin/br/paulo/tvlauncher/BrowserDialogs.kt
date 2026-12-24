@@ -96,6 +96,12 @@ internal fun BrowserActivity.abrirHistorico() {
     d.show()
 }
 
+/** Tirar uma linha refaz a lista da caixa: o foco vai para a que tomou o lugar dela (o mesmo botão), não para o alto. */
+private fun focarLinha(coluna: LinearLayout, i: Int) {
+    val linha = coluna.getChildAt(i.coerceAtMost(coluna.childCount - 1))
+    ((linha as? android.view.ViewGroup)?.let { it.getChildAt(it.childCount - 1) } ?: linha)?.requestFocus()
+}
+
 internal fun BrowserActivity.abrirAbas() {
     val coluna = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
@@ -115,7 +121,7 @@ internal fun BrowserActivity.abrirAbas() {
             }, LinearLayout.LayoutParams(0, -2, 1f))
             if (abas.tabs.size > 1) linha.addView(Estilo.botao(this, "✕", false).apply {
                 contentDescription = getString(R.string.browser_tabs_close)
-                setOnClickListener { fecharAba(t.id); montar() }
+                setOnClickListener { val i = coluna.indexOfChild(linha); fecharAba(t.id); montar(); focarLinha(coluna, i) }
             }, LinearLayout.LayoutParams(-2, -2).apply { marginStart = Estilo.dp(this@abrirAbas, Estilo.E2) })
             coluna.addView(linha, LinearLayout.LayoutParams(-1, -2).apply { topMargin = Estilo.dp(this@abrirAbas, Estilo.E1) })
         }
@@ -185,8 +191,9 @@ internal fun BrowserActivity.abrirFavoritos() {
             val ja = BrowserFavorites.has(lista, atual)
             coluna.addView(Estilo.botao(this, getString(if (ja) R.string.browser_fav_remove else R.string.browser_fav_save)).apply {
                 setOnClickListener {
+                    val i = coluna.indexOfChild(this)
                     guardarFavoritos(if (ja) BrowserFavorites.remove(lista, atual) else BrowserFavorites.add(lista, atual, web.title.orEmpty()))
-                    montar()
+                    montar(); focarLinha(coluna, i)
                 }
             }, LinearLayout.LayoutParams(-1, -2))
         }
@@ -198,7 +205,7 @@ internal fun BrowserActivity.abrirFavoritos() {
             }, LinearLayout.LayoutParams(0, -2, 1f))
             linha.addView(Estilo.botao(this, "✕", false).apply {
                 contentDescription = getString(R.string.browser_fav_remove)
-                setOnClickListener { guardarFavoritos(BrowserFavorites.remove(favoritos(), f.url)); montar() }
+                setOnClickListener { val i = coluna.indexOfChild(linha); guardarFavoritos(BrowserFavorites.remove(favoritos(), f.url)); montar(); focarLinha(coluna, i) }
             }, LinearLayout.LayoutParams(-2, -2).apply { marginStart = Estilo.dp(this@abrirFavoritos, Estilo.E2) })
             coluna.addView(linha, LinearLayout.LayoutParams(-1, -2).apply { topMargin = Estilo.dp(this@abrirFavoritos, Estilo.E1) })
         }

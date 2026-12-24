@@ -336,8 +336,8 @@
     <string name="diag_lat">%1$d ms az internetig</string>
     <string name="diag_sem_resp">nincs válasz az internetről</string>
     <string name="diag_wifi">%1$s · jel %2$d dBm · %3$d Mbps · %4$s</string>
-    <string name="diag_validou">Az Android ellenőrizte a Wi-Fi-t</string>
-    <string name="diag_nao_validou">Az Android NEM ellenőrizte a Wi-Fi-t</string>
+    <string name="diag_validou">Az Android ellenőrizte a hálózatot</string>
+    <string name="diag_nao_validou">Az Android NEM ellenőrizte a hálózatot</string>
     <string name="diag_net_ok">működik (teszt %1$d ms alatt) · %2$s</string>
     <string name="diag_net_falhou">a teszt nem érte el a Google-t · %1$s</string>
     <string name="diag_net_estranha">furcsa válasz (%1$d): a hálózat bejelentkezést kérhet · %2$s</string>

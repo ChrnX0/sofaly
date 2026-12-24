@@ -79,12 +79,12 @@ object CuidarDeLongeTv {
         val antes = config(ctx)
         val novo = f(antes)
         // Os lembretes moram à parte, nas prefs "extras" (vão no backup); a configuração (com o consentimento) não vai.
-        gravarLembretes(ctx, novo.lembretes)
+        val guardados = gravarEscolhidos(ctx, antes.lembretes, novo.lembretes)
         prefs(ctx).edit().putString("config", CuidarDeLonge.paraJson(novo.copy(lembretes = emptyList())).toString()).apply()
         ajudaLigada = Planos.permite(ctx, Planos.Recurso.CUIDAR_DE_LONGE) && CuidarDeLonge.ativo(novo, CuidarDeLonge.Aviso.AJUDA)
         teclaAjuda = novo.tecla.codigo
         agendar(ctx)
-        return novo
+        return novo.copy(lembretes = guardados)
     }
 
     // ---------------------------------------------------------------- a lista única de lembretes da casa (26/11/2026)
@@ -105,13 +105,20 @@ object CuidarDeLongeTv {
     @Synchronized
     fun editarLembretes(ctx: Context, f: (List<CuidarDeLonge.Lembrete>) -> List<CuidarDeLonge.Lembrete>): List<CuidarDeLonge.Lembrete> {
         val antes = lembretes(ctx)
-        val novo = f(antes)
-        gravarLembretes(ctx, novo)
+        val novo = gravarEscolhidos(ctx, antes, f(antes))
         // Lembrete com Feito apagado: as marcas do dia dele saem junto (o id pode voltar num lembrete novo).
         val idsSairam = antes.filter { it.feito }.map { it.id }.toSet() - novo.filter { it.feito }.map { it.id }.toSet()
         if (idsSairam.isNotEmpty()) mudarEstado(ctx) { e -> idsSairam.fold(e) { acc, id -> CuidarDeLonge.esquecerLembrete(acc, id) } }
         agendar(ctx)
         return novo
+    }
+
+    /** Grava o que a pessoa acabou de criar ou mudar: o novo vale daqui para a frente ([CuidarDeLonge.aPartirDeAgora]). */
+    private fun gravarEscolhidos(ctx: Context, antes: List<CuidarDeLonge.Lembrete>, novos: List<CuidarDeLonge.Lembrete>): List<CuidarDeLonge.Lembrete> {
+        val (lista, esquecer) = CuidarDeLonge.aPartirDeAgora(antes, novos, System.currentTimeMillis(), fuso)
+        gravarLembretes(ctx, lista)
+        if (esquecer.isNotEmpty()) mudarEstado(ctx) { e -> esquecer.fold(e) { acc, id -> CuidarDeLonge.esquecerLembrete(acc, id) } }
+        return lista
     }
 
     /*
