@@ -54,6 +54,8 @@ jobs:
     # então teste novo cai nela sem ninguém lembrar. Rebalancear: ver os tempos no artefato (test-results) de cada parte.
     # 08/12/2026: telas-2 e telas-resto passavam de 10 min (228 s e 299 s de teste, main 71a3c81); a telas-3 leva parte
     # das duas (~175 s de teste em cada uma das três).
+    # 24/12/2026: a telas-resto chegou a 14 min (544 s de teste) e a telas-3 a 12 (328 s; só o JanelaDevolveFocoTest leva
+    # ~220 s). Entra a telas-4 e as classes mais pesadas do resto são divididas: ~260 s de teste em cada uma das quatro.
     strategy:
       fail-fast: false
       matrix:
@@ -67,11 +69,13 @@ jobs:
           - parte: telas-1
             filtro: -PtelasSo=TelasTest,WorldMenuScreenTest,AppsExtremosTest,ScreenStyleScreenTest
           - parte: telas-2
-            filtro: -PtelasSo=CicloDeVidaTelaTest,NodeNamesScreenTest,SleepingHomeTelaTest,StripScreenTest,SobreEComoFuncionaTest,AllAppsLayoutScreenTest
+            filtro: -PtelasSo=CicloDeVidaTelaTest,NodeNamesScreenTest,SleepingHomeTelaTest,StripScreenTest,SobreEComoFuncionaTest,AllAppsLayoutScreenTest,DiscoNasTelasCasaTest
           - parte: telas-3
-            filtro: -PtelasSo=SleepingIslandTelaTest,PlacarNoItemTvTest,PainelNoNavegadorFluxoTest,JanelaDevolveFocoTest,TocandoAgoraFluxoTest,TelaFechadaSoltaTest,ConfigAbasSoltaTest
+            filtro: -PtelasSo=JanelaDevolveFocoTest,PainelNoNavegadorFluxoTest,ConfigAbasSoltaTest
+          - parte: telas-4
+            filtro: -PtelasSo=TodoBotaoFazAlgoTest,ClimaTelaTest,BinderNaTelaTest,PrefsAquecidasTest,SleepingIslandTelaTest,PlacarNoItemTvTest,TocandoAgoraFluxoTest,TelaFechadaSoltaTest
           - parte: telas-resto
-            filtro: -PtelasSem=TelasComDadosTest,AuditoriaTelasTest,TelasTest,WorldMenuScreenTest,AppsExtremosTest,ScreenStyleScreenTest,CicloDeVidaTelaTest,NodeNamesScreenTest,SleepingHomeTelaTest,StripScreenTest,SobreEComoFuncionaTest,AllAppsLayoutScreenTest,SleepingIslandTelaTest,PlacarNoItemTvTest,PainelNoNavegadorFluxoTest,JanelaDevolveFocoTest,TocandoAgoraFluxoTest,TelaFechadaSoltaTest,ConfigAbasSoltaTest
+            filtro: -PtelasSem=TelasComDadosTest,AuditoriaTelasTest,TelasTest,WorldMenuScreenTest,AppsExtremosTest,ScreenStyleScreenTest,CicloDeVidaTelaTest,NodeNamesScreenTest,SleepingHomeTelaTest,StripScreenTest,SobreEComoFuncionaTest,AllAppsLayoutScreenTest,DiscoNasTelasCasaTest,JanelaDevolveFocoTest,PainelNoNavegadorFluxoTest,ConfigAbasSoltaTest,TodoBotaoFazAlgoTest,ClimaTelaTest,BinderNaTelaTest,PrefsAquecidasTest,SleepingIslandTelaTest,PlacarNoItemTvTest,TocandoAgoraFluxoTest,TelaFechadaSoltaTest
     name: telas (${{ matrix.parte }})
     concurrency:
       group: telas-${{ matrix.parte }}-${{ github.ref }}
@@ -145,7 +149,7 @@ jobs:
           if [ -s "$f" ]; then
             # O teste que travou (o "Main Thread" do Robolectric que está RUNNABLE) e, de cada amostra, as linhas do nosso código.
             grep -n -A60 'Main Thread.*runnable' "$f" | grep -E 'amostra|Main Thread|br\.paulo|android\.(os|view|widget)\.' | head -300
-          else echo "Sem pilha: o teste não passou de 17 min."; fi
+          else echo "Sem pilha: o teste não passou de 24 min."; fi
 
       - name: Resumo
         if: always()
@@ -260,7 +264,7 @@ jobs:
           if [ -s "$f" ]; then
             # O teste que travou (o "Main Thread" do Robolectric que está RUNNABLE) e, de cada amostra, as linhas do nosso código.
             grep -n -A60 'Main Thread.*runnable' "$f" | grep -E 'amostra|Main Thread|br\.paulo|android\.(os|view|widget)\.' | head -300
-          else echo "Sem pilha: o teste não passou de 17 min."; fi
+          else echo "Sem pilha: o teste não passou de 24 min."; fi
 
       - name: Resumo
         if: always()

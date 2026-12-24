@@ -29,6 +29,18 @@ fi
 
 agora_main() { gh api "repos/$repo/commits/main" --jq .sha; }
 agora_head() { gh api "repos/$repo/pulls/$pr" --jq .head.sha; }
+# Os arquivos do PR (nome novo e, se mudou de lugar, o antigo), página por página: nas sessões em nuvem o --paginate para
+# calado na primeira.
+arquivos_do_pr() {
+  local n=1 pagina
+  while :; do
+    pagina=$(gh api "repos/$repo/pulls/$pr/files?per_page=100&page=$n" --jq '(length), (.[] | .filename, (.previous_filename // empty))') || return 1
+    [ -n "$pagina" ] || return 1
+    printf '%s\n' "$pagina" | tail -n +2
+    [ "$(printf '%s\n' "$pagina" | head -1)" -lt 100 ] && return 0
+    n=$((n + 1))
+  done
+}
 
 # A main está vermelha? Na main só o build do commit mais novo roda (os outros são cancelados), então uma quebra some
 # da vista assim que outro merge entra. Procura o último build da main que chegou ao fim (sucesso ou falha).
@@ -42,14 +54,24 @@ esac
 # já não é a que vai entrar: rode de novo. Se não mexem, o risco que sobra é o de sempre (o CI da main confere).
 conferir_depois() {
   local testada=$1 cabeca=$2 main_ag head_ag
-  main_ag=$(agora_main); head_ag=$(agora_head)
+  # Resposta que não veio não é "nada mudou" (24/12/2026): com a API fora do ar o compare voltava vazio e o gate dizia
+  # "a main andou, mas em outros arquivos" sem ter conferido nada. Agora é erro de rede (sai 2): rode de novo.
+  main_ag=$(agora_main) && head_ag=$(agora_head) && [ -n "$main_ag" ] && [ -n "$head_ag" ] \
+    || { echo "merge-gate: não consegui ler a main ou o PR depois do teste (rede). Rode de novo."; exit 2; }
   if [ "$head_ag" != "$cabeca" ]; then
     echo "merge-gate: o PR #$pr recebeu commits novos durante a conferência ($cabeca -> $head_ag). Rode de novo."; return 1
   fi
   [ "$main_ag" = "$testada" ] && return 0
-  local comuns
-  comuns=$(comm -12 <(gh api "repos/$repo/compare/$testada...$main_ag" --jq '.files[].filename' | sort -u) \
-                    <(gh api --paginate "repos/$repo/pulls/$pr/files" --jq '.[].filename' | sort -u))
+  local comuns da_main do_pr
+  da_main=$(gh api "repos/$repo/compare/$testada...$main_ag" --jq '(.files | length), (.files[] | .filename, (.previous_filename // empty))') \
+    && [ -n "$da_main" ] && do_pr=$(arquivos_do_pr) && [ -n "$do_pr" ] \
+    || { echo "merge-gate: não consegui ler o que mudou na main durante o teste (rede). Rode de novo."; exit 2; }
+  # O compare lista no máximo 300 arquivos: na lista cheia o que ficou de fora não foi conferido.
+  if [ "$(printf '%s\n' "$da_main" | head -1)" -ge 300 ]; then
+    echo "merge-gate: a main mudou 300 arquivos ou mais durante a conferência; não dá para comparar. Rode de novo."; return 1
+  fi
+  da_main=$(printf '%s\n' "$da_main" | tail -n +2)
+  comuns=$(comm -12 <(printf '%s\n' "$da_main" | grep . | sort -u) <(printf '%s\n' "$do_pr" | grep . | sort -u))
   if [ -n "$comuns" ]; then
     echo "merge-gate: a main andou durante a conferência e mexeu em arquivos deste PR:"; echo "$comuns" | head -20
     echo "merge-gate: rode de novo."; return 1
@@ -123,7 +145,8 @@ head=$(git rev-parse FETCH_HEAD)
 
 # A base que o CI do PR testou: o passo de checkout do job "build" escreve "Merge <head> into <base>".
 testada=""
-run=$(gh api "repos/$repo/actions/workflows/release.yml/runs?event=pull_request&head_sha=$head&per_page=1" --jq '.workflow_runs[0].id // empty')
+run=$(gh api "repos/$repo/actions/workflows/release.yml/runs?event=pull_request&head_sha=$head&per_page=1" --jq '.workflow_runs[0] | select(.conclusion=="success") | .id')
+# Só o CI que terminou VERDE serve de atalho (24/12/2026): antes bastava ter rodado sobre a main atual, mesmo vermelho.
 if [ -n "$run" ]; then
   job=$(gh api "repos/$repo/actions/runs/$run/jobs" --jq '.jobs[] | select(.name=="build") | .id' | head -1)
   [ -n "$job" ] && testada=$(gh api "repos/$repo/actions/jobs/$job/logs" 2>/dev/null \
