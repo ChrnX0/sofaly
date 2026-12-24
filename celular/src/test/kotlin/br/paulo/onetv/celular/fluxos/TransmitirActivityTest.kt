@@ -147,6 +147,21 @@ class TransmitirActivityTest {
         assertEquals(View.GONE, com(a, s(R.string.cel_cast_parar))!!.visibility)
     }
 
+    /** Escolher uma TV e tocar logo em "Parar": o "Parar" só sai depois do envio, senão a TV começaria a transmitir depois. */
+    @Test fun pararLogoDepoisDeEnviarChegaDepoisDoEnvio() {
+        val a = abrir { it.responder("/api/cast/aparelhos", aparelhos); it.responder("/api/cast/estado", """{"situacao":"tocando","destino":"cozinha"}""")
+            it.responder("/api/cast/enviar", """{"ok":true}"""); it.responder("/api/cast/parar", """{"ok":true}""") }
+        assertTrue(esperarTexto(a, s(R.string.cel_cast_tocando, "cozinha")))
+        tv!!.atrasoDe["/api/cast/enviar"] = 1_500
+        fun chegou(rota: String) = tv!!.pedidos.any { it.caminho.startsWith("/api/cast/$rota") }
+        com(a, "Quarto")!!.performClick()
+        com(a, s(R.string.cel_cast_parar))!!.performClick()
+        assertTrue("o envio não chegou", TvFalsa.esperar { chegou("enviar") })
+        assertFalse("o Parar passou na frente do envio", TvFalsa.esperar(600) { chegou("parar") })
+        assertTrue("o Parar não chegou", TvFalsa.esperar(10_000) { chegou("parar") })
+        assertTrue(esperarTexto(a, s(R.string.cel_cast_parada)))
+    }
+
     @Test fun semOutrasTvsDizQueNaoAchouEDeixaProcurarDeNovo() {
         val a = abrir { it.responder("/api/cast/aparelhos", """{"aparelhos":[]}"""); it.responder("/api/cast/estado", """{"transmitindo":false}""") }
         assertTrue(esperarTexto(a, s(R.string.cel_cast_nenhuma)))

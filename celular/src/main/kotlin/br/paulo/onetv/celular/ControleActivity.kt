@@ -526,7 +526,7 @@ class ControleActivity : Activity() {
 
     private fun abrirNaTv(id: String, d: android.app.Dialog) {
         val alvo = tv
-        ApiTv.emSegundoPlano {
+        ApiTv.emOrdem {   // na fila das teclas: dois toques seguidos chegam na TV na ordem em que foram dados
             val ok = ApiTv.hojeAbrir(alvo, id).codigo == 200
             ui.post {
                 if (isFinishing) return@post
@@ -744,16 +744,18 @@ class ControleActivity : Activity() {
         override fun run() {
             val minha = rodada
             val inicio = System.nanoTime()
+            // A TV desta pergunta: a tela pode trocar de TV com ela no ar, e a nova ganhava o nome da antiga (24/12/2026).
+            val alvo = tv
             ApiTv.emSegundoPlano {
-                val r = ApiTv.estado(tv)
+                val r = ApiTv.estado(alvo)
                 // Sessão caiu: com a chave de aparelho, entra de novo sem PIN antes de abrir o painel.
                 val semSessao = r.codigo == 200 && r.json?.optBoolean("logado") == false
-                val voltou = semSessao && ApiTv.reentrar(tv)
-                if (r.codigo == 200) r.json?.optText("aparelho")?.let { Tvs.renomear(applicationContext, tv, it) }   // caça 27/11
+                val voltou = semSessao && ApiTv.reentrar(alvo)
+                if (r.codigo == 200) r.json?.optText("aparelho")?.let { Tvs.renomear(applicationContext, alvo, it) }   // caça 27/11
                 if (r.codigo == 200) Visual.guardarLook(applicationContext, r.json?.optText("visual"))   // tema da TV (28/11/2026)
                 // "Tocando agora" a cada 2ª volta (4 s); fora de casa a rota não passa pelo relay e o cartão some.
                 val perguntaTocando = r.codigo == 200 && volta++ % 2 == 0
-                val tocando = if (perguntaTocando) ApiTv.tocando(tv).let { t -> if (t.codigo == 200) NowPlayingCard.from(t.json) else null } else null
+                val tocando = if (perguntaTocando) ApiTv.tocando(alvo).let { t -> if (t.codigo == 200) NowPlayingCard.from(t.json) else null } else null
                 ui.post {
                     if (isFinishing || !ativo || minha != rodada) return@post
                     if (semSessao && !voltou) {
