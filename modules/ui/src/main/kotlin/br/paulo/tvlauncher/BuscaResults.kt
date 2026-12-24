@@ -125,8 +125,11 @@ internal fun BuscaActivity.itemPrograma(c: Lembretes.Candidato, agora: Long, mot
         if (p.inicio <= System.currentTimeMillis()) tocar(c.canalId, c.canalNome)
         else Fundo.rodar("busca-lembrete") {
             val canal = dados?.canais?.firstOrNull { it.id == c.canalId } ?: return@rodar
-            val sim = LembretesTv.alternar(applicationContext, canal, p) ?: return@rodar
-            ui.post { AvisoTv.rapido(applicationContext, getString(if (sim) R.string.bu_lembrete_sim else R.string.bu_lembrete_nao), "${p.titulo}, ${TimeText.clock(p.inicio)}") }
+            val sim = LembretesTv.alternar(applicationContext, canal, p)
+            ui.post {
+                if (sim == null) AvisoTv.rapido(applicationContext, p.titulo, getString(R.string.bc_nao_gravou))
+                else AvisoTv.rapido(applicationContext, getString(if (sim) R.string.bu_lembrete_sim else R.string.bu_lembrete_nao), "${p.titulo}, ${TimeText.clock(p.inicio)}")
+            }
         }
     }
 }
@@ -180,7 +183,7 @@ private fun BuscaActivity.diaDaCasa(): List<Grupo> {
     val apps = runCatching { TodayOnTv.apps(app) }.getOrDefault(emptyList()).take(4)
         .map { (pkg, nome) -> Item(nome, "", abrir("app:$pkg")) }
     val agenda = runCatching { TodayOnTv.agenda(app) }.getOrDefault(emptyList())
-        .map { e -> Item(e.titulo, if (e.diaInteiro) getString(R.string.cal_dia_todo) else TimeText.clock(e.inicio)) {} }
+        .map { e -> Item(e.titulo, if (e.diaInteiro) getString(R.string.cal_dia_todo) else TimeText.clock(e.inicio)) { AbrirOuAvisar.tela(this, TvScreens.intent(this, TvScreens.CALENDAR)) } }
     return listOfNotNull(
         continuar.takeIf { it.isNotEmpty() }?.let { Grupo(getString(R.string.tvm_k_continuar), it) },
         apps.takeIf { it.isNotEmpty() }?.let { Grupo(getString(R.string.cruz_aplicativos), it) },

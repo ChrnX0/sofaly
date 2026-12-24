@@ -37,8 +37,29 @@ class HospedeBoasVindasActivity : Activity() {
         texto.addView(Estilo.texto(this, Estilo.Papel.LEGENDA, getString(R.string.hos_bv_privacidade)).apply { textSize = 18f },
             LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(20) })
         val ok = Estilo.linhaOpcao(this, getString(R.string.hos_bv_ok)).apply { setOnClickListener { finish() } }
-        texto.addView(ok, LinearLayout.LayoutParams(dp(260), -2).apply { topMargin = dp(24) })
-        raiz.addView(texto, LinearLayout.LayoutParams(0, -2, 1f))
+        // As regras vão até 600 caracteres: com texto comprido (ou letra grande) a coluna passava da altura da tela e o "OK"
+        // ficava fora dela. O texto rola e o botão fica sempre à vista; ▲ ▼ rolam sem tirar o foco dele (como na Ajuda).
+        val rolagem = object : android.widget.ScrollView(this) {
+            // Só o que sobra depois do botão: o LinearLayout mede o 1º filho com a altura toda e deixava o botão com zero.
+            override fun onMeasure(larguraSpec: Int, alturaSpec: Int) {
+                ok.measure(MeasureSpec.UNSPECIFIED, MeasureSpec.UNSPECIFIED)
+                val resta = MeasureSpec.getSize(alturaSpec) - ok.measuredHeight - dp(24)
+                super.onMeasure(larguraSpec, MeasureSpec.makeMeasureSpec(resta.coerceAtLeast(0), MeasureSpec.AT_MOST))
+            }
+        }.apply {
+            isVerticalScrollBarEnabled = false; isFocusable = false
+            isVerticalFadingEdgeEnabled = true; setFadingEdgeLength(dp(Estilo.E3))
+            addView(texto)
+        }
+        ok.setOnKeyListener { _, tecla, e ->
+            val lado = when (tecla) { android.view.KeyEvent.KEYCODE_DPAD_UP -> -1; android.view.KeyEvent.KEYCODE_DPAD_DOWN -> 1; else -> 0 }
+            if (lado != 0 && e.action == android.view.KeyEvent.ACTION_DOWN) rolagem.smoothScrollBy(0, lado * rolagem.height * 2 / 5)
+            lado != 0
+        }
+        val coluna1 = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER_VERTICAL }
+        coluna1.addView(rolagem, LinearLayout.LayoutParams(-1, -2))
+        coluna1.addView(ok, LinearLayout.LayoutParams(dp(260), -2).apply { topMargin = dp(24) })
+        raiz.addView(coluna1, LinearLayout.LayoutParams(0, -1, 1f))
 
         val qr = WifiVisita.textoQr(this)
         if (qr != null) {

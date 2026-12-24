@@ -127,7 +127,10 @@ class ModoSimplesActivity : Activity() {
         br.paulo.tvlauncher.home.TravaCartaoTv.doIntent(intent)?.let { abrirApp(it) }
     }
 
+    private var pedindoAjuda = false
+
     private fun montar(temTv: Boolean, apps: List<Triple<String, String, Int>>) {
+        val antes = grade.findFocus()?.contentDescription   // de volta de um app, o foco fica no cartão dele
         grade.removeAllViews()
         val cards = ArrayList<View>()
         if (temTv) cards += card("TV", null, DesignTokens.WORLD_WATCH) {
@@ -137,13 +140,19 @@ class ModoSimplesActivity : Activity() {
         // Só aparece quando há como avisar (Brainstorm 26/11, item 1): sem celular inscrito o card prometia ajuda que não
         // vinha. E só diz "avisei" depois que pelo menos um celular aceitou o aviso; senão manda ligar para alguém.
         if (Avisos.podeAvisar(this, Avisos.Tipo.AJUDA)) cards += card(getString(R.string.ms_pedir_ajuda), null, Estilo.ATENCAO) {
+            if (pedindoAjuda) return@card   // OK várias vezes seguidas enquanto o 1º aviso sai mandava vários ao celular
+            pedindoAjuda = true
             val app = applicationContext
             val tv = DeviceName.or(this, "TV")
             val titulo = getString(R.string.ms_pedido_ajuda)
             val texto = getString(R.string.ms_alguem_pediu, tv)
             Fundo.rodar("pedir-ajuda") {
-                val (aceitos, _) = Avisos.enviarAgora(app, Avisos.Tipo.AJUDA, titulo, texto)
+                // Erro no envio também é "ninguém recebeu": a pessoa precisa saber que deve ligar para alguém.
+                val (aceitos, _) = try { Avisos.enviarAgora(app, Avisos.Tipo.AJUDA, titulo, texto) } catch (e: Exception) {
+                    android.util.Log.w("TvLauncher.Simples", "pedido de ajuda: ${e.safeSummary()}"); 0 to 0
+                }
                 runOnUiThread {
+                    pedindoAjuda = false
                     if (aceitos > 0) {
                         falar(getString(R.string.ms_avisei_falado))
                         TvNotice.quick(app, titulo, getString(R.string.ms_avisei))
@@ -170,7 +179,7 @@ class ModoSimplesActivity : Activity() {
                 else sair()
             }
         }, LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(8) })
-        cards.firstOrNull()?.requestFocus()
+        (cards.firstOrNull { antes != null && it.contentDescription == antes } ?: cards.firstOrNull())?.requestFocus()
     }
 
     private fun card(nome: String, pacote: String?, cor: Int, abrir: () -> Unit): View = FrameLayout(this).apply {

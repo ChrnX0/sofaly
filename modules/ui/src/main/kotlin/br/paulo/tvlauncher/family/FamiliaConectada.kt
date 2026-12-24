@@ -135,12 +135,13 @@ object FamiliaConectada {
         val t = texto?.let { Recado.limpar(it) }
         if (foto == null && t == null) return "vazio"
         if (foto != null && (foto.size > MAX_FOTO || RecadoImagem.tipo(foto) == null)) return "foto"
+        // Abre a foto antes de contar: a que não abre gastava a cota do dia e deixava um "visto" sem recado (24/12/2026).
+        val bmp = foto?.let { RecadoImagem.decodificar(it) ?: return "foto" }
         if (!podeMandar(app)) return "limite"
         val titulo = app.getString(R.string.famc_de, quem)
         val calado = Regras.silencioso(java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY))
         val vistoId = FamiliaVistos.registrar(app, rid, quem, t, foto != null)   // "❤ Vi": OK no aviso avisa quem mandou
         if (foto != null) {
-            val bmp = RecadoImagem.decodificar(foto) ?: return "foto"
             // Também nas fotos do protetor (a pasta tem limite: cheia, só não guarda; o cartão aparece mesmo assim).
             val nome = "familia-" + java.text.SimpleDateFormat("yyyyMMdd-HHmmss", java.util.Locale.US).format(java.util.Date()) +
                 when (RecadoImagem.tipo(foto)) { RecadoImagem.Tipo.PNG -> ".png"; RecadoImagem.Tipo.WEBP -> ".webp"; else -> ".jpg" }

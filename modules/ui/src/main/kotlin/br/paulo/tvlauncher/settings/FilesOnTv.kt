@@ -99,7 +99,7 @@ private fun Activity.opcoesDoArquivo(pasta: String, a: ArquivoTv) {
 private fun Activity.destinoDoArquivo(destino: String, a: ArquivoTv, origem: String) {
     val app = applicationContext
     foraDaTela({ ler(destino).filter { it.pasta && it.caminho != a.caminho } }) { pastas ->
-        val l = pastas ?: return@foraDaTela
+        val l = pastas ?: return@foraDaTela AvisoTv.rapido(this, a.nome, getString(R.string.dp_erro), 8)
         val subir = { if (destino.isEmpty()) arquivosDaTvNaTv(origem) else destinoDoArquivo(destino.substringBeforeLast('/', ""), a, origem) }
         Estilo.lista(this, getString(R.string.st_mover) + ": " + a.nome, listOf<CharSequence>(Estilo.comInfo(getString(R.string.dp_salvar_aqui), "/$destino")) + l.map { it.nome + "/" },
             aoVoltar = subir) { i ->

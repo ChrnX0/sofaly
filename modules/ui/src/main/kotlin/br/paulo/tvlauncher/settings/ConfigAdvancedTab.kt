@@ -21,6 +21,7 @@ import br.paulo.tvlauncher.privilege.FactoryBaselineRules
 import br.paulo.tvlauncher.privilege.ShellHealth
 import br.paulo.tvlauncher.TvAccessibility
 import br.paulo.tvlauncher.TvShell
+import br.paulo.tvlauncher.PermissionAsk
 import br.paulo.tvlauncher.PEDIDO_RECURSOS
 import br.paulo.tvlauncher.TvOwner
 
@@ -221,7 +222,8 @@ internal fun ConfigLauncherActivity.ligarRecurso(r: Recursos.Recurso) {
         virarDono()
     } else if (p == Recursos.PEDIR_PERMISSAO) {
         val faltam = Recursos.perigosasFaltando(this)
-        if (faltam.isNotEmpty()) requestPermissions(faltam, PEDIDO_RECURSOS)
+        // Negada de vez: abriu os detalhes do app; na volta a aba é refeita com o que mudou lá.
+        if (faltam.isNotEmpty() && !PermissionAsk.ask(this, faltam, PEDIDO_RECURSOS)) reconstruirAoVoltar = true
     } else if (p is Intent) {
         // Algumas TVs não têm a tela de uso/sobreposição: cai nas Configurações gerais em vez de travar.
         reconstruirAoVoltar = true

@@ -57,7 +57,7 @@ class BoasVindasActivity : Activity() {
     override fun onRestart() { super.onRestart(); montar() }   // voltou das Configurações do Android
 
     @Deprecated("Activity simples, sem AndroidX")
-    override fun onRequestPermissionsResult(codigo: Int, permissoes: Array<out String>, resultados: IntArray) { montar() }
+    override fun onRequestPermissionsResult(codigo: Int, permissoes: Array<out String>, resultados: IntArray) { PermissionAsk.answered(this, permissoes); montar() }
 
     /**
      * Degrau 2 (UsoTv): antes de tudo, a pergunta "como esta TV vai ser usada?". Três linhas grandes; a escolha some
@@ -151,7 +151,7 @@ class BoasVindasActivity : Activity() {
         if (!PainelArmazem.temPin(this)) passo(getString(R.string.pc_titulo), getString(R.string.pc_linha_det)) {
             abrir(TvScreens.intent(this, TvScreens.PANEL_QR))
         }
-        if (faltam.isNotEmpty()) passo(getString(R.string.bv_perm), getString(R.string.bv_perm_det)) { requestPermissions(faltam, PEDIDO) }
+        if (faltam.isNotEmpty()) passo(getString(R.string.bv_perm), getString(R.string.bv_perm_det)) { PermissionAsk.ask(this, faltam, PEDIDO) }
         if (!TvAccessibility.on) passo(getString(R.string.bv_teclas), getString(R.string.bv_teclas_det)) {
             abrir(TvScreens.intent(this, TvScreens.ACCESSIBILITY_DISCLOSURE))
         }
