@@ -5,8 +5,16 @@ export class Quota extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
     this.sql = ctx.storage.sql;
+    this.schema();
+  }
+
+  // Fora do construtor também: a faxina (alarm) apaga as tabelas e a Cloudflare ainda usa esta mesma instância por um
+  // tempo. Sem recriar, o próximo pedido do aparelho dava "no such table".
+  schema() {
+    if (this.ready) return;
     this.sql.exec('CREATE TABLE IF NOT EXISTS used (bucket TEXT NOT NULL, day INTEGER NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (bucket, day))');
     this.sql.exec('CREATE TABLE IF NOT EXISTS sigs (h TEXT PRIMARY KEY, until INTEGER NOT NULL)');
+    this.ready = true;
   }
 
   /**
@@ -17,6 +25,7 @@ export class Quota extends DurableObject {
    * então o "já vi?" e o "anota" não correm em paralelo.
    */
   async once(hash, untilSec, nowSec) {
+    this.schema();
     this.sql.exec('DELETE FROM sigs WHERE until < ?', nowSec);
     if (this.sql.exec('SELECT 1 AS x FROM sigs WHERE h = ?', hash).toArray().length) return false;
     this.sql.exec('INSERT INTO sigs (h, until) VALUES (?, ?)', hash, untilSec);
@@ -35,13 +44,14 @@ export class Quota extends DurableObject {
 
   // O runtime chama alarm({retryCount, isRetry}); só um número (teste) vale como relógio. Antes o objeto virava NaN no SQL e o alarme falhava.
   async alarm(info) {
+    this.schema();
     const agoraMs = typeof info === 'number' ? info : Date.now();
     this.sql.exec('DELETE FROM sigs WHERE until < ?', Math.floor(agoraMs / 1000));
     const dia = Math.floor(agoraMs / 86_400_000);
     this.sql.exec('DELETE FROM used WHERE day < ?', dia - 1);
     const sig = this.sql.exec('SELECT MIN(until) AS m FROM sigs').one().m;
     const uso = this.sql.exec('SELECT MIN(day) AS m FROM used').one().m;
-    if (sig == null && uso == null) { await this.ctx.storage.deleteAll(); return; }
+    if (sig == null && uso == null) { this.ready = false; await this.ctx.storage.deleteAll(); return; }
     const proximos = [];
     if (sig != null) proximos.push(sig * 1000 + 1000);
     if (uso != null) proximos.push((uso + 2) * 86_400_000);
@@ -50,6 +60,7 @@ export class Quota extends DurableObject {
 
   /** Soma 1 se ainda cabe. */
   async take(bucket, limit, day) {
+    this.schema();
     this.sql.exec('DELETE FROM used WHERE day < ?', day - 1);
     const row = this.sql.exec('SELECT n FROM used WHERE bucket = ? AND day = ?', bucket, day).toArray()[0];
     const n = row ? row.n : 0;

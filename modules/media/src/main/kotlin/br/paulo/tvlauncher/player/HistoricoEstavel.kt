@@ -305,8 +305,8 @@ object HistoricoEstavel {
             val livro = Livro(PlayerArmazem.historicoEstavel(ctx))
             val r = series(livro, catalogo, ultimos, progresso)
             if (!r.novos.vazio()) {
-                if (r.novos.ultimos.isNotEmpty()) PlayerArmazem.definirUltimosEpisodios(ctx, PlayerArmazem.ultimosEpisodios(ctx).let { m -> m + r.novos.ultimos.filterKeys { it !in m } })
-                if (r.novos.progresso.isNotEmpty()) PlayerArmazem.definirProgressoSeries(ctx, PlayerArmazem.progressoSeries(ctx).let { m -> m + r.novos.progresso.filterKeys { it !in m } })
+                if (r.novos.ultimos.isNotEmpty()) PlayerArmazem.mudarUltimosEpisodios(ctx) { m -> m + r.novos.ultimos.filterKeys { it !in m } }
+                if (r.novos.progresso.isNotEmpty()) PlayerArmazem.mudarProgressoSeries(ctx) { m -> m + r.novos.progresso.filterKeys { it !in m } }
             }
             if (r.mudou) PlayerArmazem.definirHistoricoEstavel(ctx, livro.lista())
             assinaturaSeries = 31 * (31 * (31 * PlayerArmazem.ultimosEpisodios(ctx).hashCode() + PlayerArmazem.progressoSeries(ctx).hashCode()) + catalogo.size) + PlayerArmazem.assinaturaLivro(ctx)
@@ -330,6 +330,7 @@ object HistoricoEstavel {
      * A conta vai ser apagada: antes de o cache do catálogo dela sumir, copia o histórico dela para o livro (é a última
      * hora em que os títulos dela são conhecidos). Chamado pelo PlayerArmazem.apagar.
      */
+    @Synchronized
     fun arquivar(ctx: Context, filmes: List<Filme>, series: List<Serie>) {
         runCatching {
             val posicoes = PlayerArmazem.posicoes(ctx)

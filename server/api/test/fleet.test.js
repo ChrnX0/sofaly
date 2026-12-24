@@ -1,7 +1,7 @@
 // Roda com: cd server/api && node --test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cleanPacket, minHomes, summarize, MAX_CASES } from '../src/fleet.js';
+import { cleanPacket, handleFleetPost, minHomes, summarize, MAX_CASES } from '../src/fleet.js';
 
 const device = { maker: 'Google', model: 'Chromecast HD', platform: 'googletv', sdk: 31, abi: '32', ram: '1-2', disk: '4-8' };
 const caso = (o = {}) => ({
@@ -99,4 +99,15 @@ test('texto que chega como array é recusado (caça 02/12/2026: o SQL quebrava c
   assert.equal(cleanPacket(pacote({ device: { ...device, maker: ['Google'] } })), null);
   assert.equal(cleanPacket(pacote({ device: { ...device, model: ['Chromecast HD'] } })), null);
   assert.notEqual(cleanPacket(pacote()), null);
+});
+
+test('limite por casa: trocar o fim do IPv6 não ganha outra cota', async () => {
+  const keys = [];
+  const env = { FLEET: {}, COMMUNITY_IP_LIMITER: { limit: async ({ key }) => { keys.push(key); return { success: false }; } } };
+  for (const ip of ['2001:db8:1:2::1', '2001:db8:1:2:aaaa::9', '203.0.113.7']) {
+    const r = await handleFleetPost(new Request('https://x/v1/fleet', { method: 'POST', body: '{}' }), env, { ip });
+    assert.equal(r.status, 429);
+  }
+  assert.equal(keys[0], keys[1]);
+  assert.equal(keys[2], '203.0.113.7');
 });

@@ -69,7 +69,7 @@ for (const l of LINGUAS) for (const v0 of VISOES) {
     await page.evaluate((n) => mudarAba(n, false), p);
     await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
     await page.waitForTimeout(600);
-    const largura = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    const largura = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     if (largura > 1) achados.push(`${onde}: rolagem para o lado (${largura}px)`);
     // Língua e direção da página, botão/campo sem nome para o leitor de tela e texto cortado com reticências.
     const q = await page.evaluate(() => {

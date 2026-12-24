@@ -58,8 +58,7 @@ internal fun SeriesActivity.trazerEpisodiosVistos(s: Serie, f: FichaSerie, tmdb:
             // já está aberta e o que foi visto fora já está guardado). Quem já tem Continuar aqui não muda.
             if (s.chave !in ultimos) Series.ultimoVisto(f, { t, n -> SincronizarFilmes.Ep(t, n) in fora }, agora, tirada)?.let { u ->
                 ultimos = ultimos + (s.chave to u)
-                val copia = ultimos
-                Fundo.rodar { PlayerArmazem.definirUltimosEpisodios(this, copia) }
+                Fundo.rodar { PlayerArmazem.mudarUltimosEpisodios(this) { m -> if (s.chave in m) m else m + (s.chave to u) } }
             }
             val novas = HashMap(posicoes)
             var mudou = false
@@ -87,10 +86,8 @@ internal fun SeriesActivity.atualizarProgresso(s: Serie, f: FichaSerie?) {
     f ?: return
     val novo = Series.progressoDaFicha(s, f, posicoes, progresso[s.chave]) ?: return
     if (novo == progresso[s.chave] || (novo.vistos == 0 && s.chave !in progresso)) return   // nada visto: não guarda
-    // Guarda só séries que ainda estão no "último episódio" (até 200) mais esta: o arquivo não cresce sem fim.
-    progresso = progresso.filterKeys { it in ultimos || it == s.chave } + (s.chave to novo)
-    val copia = progresso
-    Fundo.rodar { PlayerArmazem.definirProgressoSeries(this, copia) }
+    progresso = progresso + (s.chave to novo)
+    Fundo.rodar { PlayerArmazem.guardarProgressoSerie(this, s.chave, novo) }   // só esta série, sobre o disco de agora
     adaptadorGrade.notifyDataSetChanged(); recalcular(ModoGrade.IGUAL)
 }
 
@@ -101,10 +98,9 @@ internal fun SeriesActivity.menuPoster(s: Serie) {
     if (s.chave in ultimos) opcoes += getString(R.string.coluna_menu_tirar_continuar) to {
         val tirado = ultimos[s.chave]
         ultimos = ultimos - s.chave
-        val copia = ultimos
         Fundo.rodar {
             tirado?.let { PlayerArmazem.lembrarTirada(this, s.chave, it) }   // o Trakt só a traz de volta se for além
-            PlayerArmazem.definirUltimosEpisodios(this, copia)
+            PlayerArmazem.mudarUltimosEpisodios(this) { it - s.chave }
         }
         adaptadorGrade.notifyDataSetChanged(); recalcular(ModoGrade.MANTER_LUGAR)
         avisoBreve(getString(R.string.coluna_tirado_continuar, Vod.nomeLimpo(s.nome)))

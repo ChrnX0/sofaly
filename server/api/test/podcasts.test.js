@@ -74,7 +74,7 @@ test('com os secrets: assina, devolve o formato do app e guarda no cache', async
   assert.equal(r1.status, 200);
   assert.match(r1.headers.get('cache-control'), /max-age=21600/);
   assert.equal((await r1.json()).feeds[0].title, 'NerdCast');
-  const r2 = await handlePodcasts('search', new URL('https://api/v1/podcasts/search?q=nerd&lang=PT&extra=1'), env, { fetchFn, cache, nowSec: 2 });
+  const r2 = await handlePodcasts('search', new URL('https://api/v1/podcasts/search?q=NERD&lang=PT&extra=1'), env, { fetchFn, cache, nowSec: 2 });
   assert.equal((await r2.json()).feeds.length, 1);
   assert.equal(pedidos, 1, 'a segunda pergunta igual sai do cache');
 });

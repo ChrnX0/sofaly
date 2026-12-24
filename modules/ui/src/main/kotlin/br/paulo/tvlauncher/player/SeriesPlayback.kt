@@ -115,8 +115,8 @@ internal fun SeriesActivity.tocar(s: Serie, ep: Episodio, doComeco: Boolean) {
             if (mudou != null) { val p = novas[mudou]; Fundo.rodar { PlayerArmazem.definirPosicao(this, mudou, p) } }
         }
     }
-    ultimos = Series.registrarUltimo(ultimos, s.chave, UltimoEpisodio(ep.id, ep.temporada, ep.numero, ep.titulo, ep.extensao, agora))
-    val copia = ultimos
+    val ultimo = UltimoEpisodio(ep.id, ep.temporada, ep.numero, ep.titulo, ep.extensao, agora)
+    ultimos = Series.registrarUltimo(ultimos, s.chave, ultimo)
     // Capa e cena do card Séries na HOME: só de série de categoria visível (nada de adulto/oculto na HOME).
     val paraHome = s.grupo.trim() !in ocultas
     val capa = s.capa
@@ -126,7 +126,7 @@ internal fun SeriesActivity.tocar(s: Serie, ep: Episodio, doComeco: Boolean) {
         ano = s.ano, genero = fichaAberta?.genero.orEmpty(), duracaoMin = ep.duracaoMin,
         sinopse = ep.sinopse.ifEmpty { fichaAberta?.sinopse.orEmpty() }, chave = ep.chave(s.fonteId))
     Fundo.rodar {
-        PlayerArmazem.definirUltimosEpisodios(this, copia)
+        PlayerArmazem.mudarUltimosEpisodios(this) { Series.registrarUltimo(it, s.chave, ultimo) }
         if (paraHome) PlayerArmazem.definirCapaHome(this, serie = true, poster = capa, cenas = cenas, ficha = fichaHome)
     }
     // Dublado x legendado: com a outra versão carregada, o ▼ do player troca no mesmo ponto. Se a pessoa já trocou

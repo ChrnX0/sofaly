@@ -1,9 +1,11 @@
-# Testes do servidor da Sofaly (API em JS + DNS em Go). Só roda em PR que mexe em server/.
+# Testes do servidor da Sofaly (API e emulador em JS, DNS e túnel em Go). Roda em PR que mexe neles.
+# 24/12/2026: entraram os testes do emulador e do túnel (tunel/ é o Go que vai dentro do APK), que existiam e nenhum
+# workflow rodava, e o prazo do job (sem ele, um teste preso segurava o runner pelas 6 h do padrão do GitHub).
 name: Servidor
 
 on:
   pull_request:
-    paths: ['server/**', 'wrangler.toml', '.github/workflows/server.yml']
+    paths: ['server/**', 'tunel/**', 'wrangler.toml', '.github/workflows/server.yml']
 
 permissions:
   contents: read
@@ -11,6 +13,10 @@ permissions:
 jobs:
   testes:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: servidor-${{ github.ref }}
+      cancel-in-progress: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -18,8 +24,16 @@ jobs:
       - name: API (regras puras)
         working-directory: server/api
         run: node --test
+      - name: Emulador (regras puras)
+        working-directory: server/emulator
+        run: npm test
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with: { go-version-file: server/dns/go.mod, cache-dependency-path: server/dns/go.sum }
       - name: DNS
         working-directory: server/dns
+        run: go vet ./... && go test ./...
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with: { go-version-file: tunel/go.mod, cache-dependency-path: tunel/go.sum }
+      - name: Túnel
+        working-directory: tunel
         run: go vet ./... && go test ./...
