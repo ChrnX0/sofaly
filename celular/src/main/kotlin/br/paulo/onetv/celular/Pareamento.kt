@@ -138,10 +138,13 @@ object Pareamento {
         return if (tv.ip != ip && tv.fp.isNotEmpty()) tv.copy(ip = ip) else null
     }
 
-    /** 10.x, 172.16-31.x, 192.168.x: o painel só atende a rede de casa. */
+    /**
+     * 10.x, 172.16-31.x, 192.168.x: o painel só atende a rede de casa. Só um IPv4 escrito certo ([IPV4]): "10.x.1.2.3" e
+     * "10.999.1.1" passavam, e em "010.1.2.3" o WebView lê octal e abriria 8.1.2.3, público (24/12/2026).
+     */
     fun privado(ip: String): Boolean {
-        val p = ip.split('.').mapNotNull { it.toIntOrNull() }
-        if (p.size != 4) return false
+        if (!IPV4.matches(ip)) return false
+        val p = ip.split('.').map { it.toInt() }
         return p[0] == 10 || (p[0] == 172 && p[1] in 16..31) || (p[0] == 192 && p[1] == 168)
     }
 

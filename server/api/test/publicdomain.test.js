@@ -72,3 +72,16 @@ test('Archive fora do ar = 502, sem quebrar', async () => {
   const r = await handlePublicDomain(`${BASE_PATH}/catalog/movie/pd.json`, async () => { throw new Error('x'); });
   assert.equal(r.status, 502);
 });
+
+test('busca com AND, OR ou NOT vira palavra comum, não operador do Archive', () => {
+  for (const s of ['AND', 'the end AND', 'NOT dead']) assert.doesNotMatch(parseExtra(`search=${encodeURIComponent(s)}`).search, /\b(AND|OR|NOT)\b/);
+  assert.equal(parseExtra('search=Nosferatu%20OR%20Drácula').search, 'Nosferatu or Drácula');
+});
+
+test('erro do Archive não fica guardado na borda por 6 h', async () => {
+  let cf;
+  await handlePublicDomain(`${BASE_PATH}/catalog/movie/pd.json`, async (_u, init) => { cf = init.cf; return new Response('{}', { status: 503 }); });
+  assert.equal(cf.cacheTtl, undefined);   // cacheTtl vale para qualquer status, erro incluído
+  assert.equal(cf.cacheTtlByStatus['200-299'], 6 * 3600);
+  assert.equal(cf.cacheTtlByStatus['300-599'], 0);
+});

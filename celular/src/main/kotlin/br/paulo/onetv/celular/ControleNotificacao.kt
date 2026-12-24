@@ -18,13 +18,15 @@ import android.service.quicksettings.TileService
  * Para quê: pausar e mudar o volume da TV direto da notificação, inclusive com o celular bloqueado, ou pelo bloco
  * "Controle da TV" nas Configurações rápidas do Android.
  * Como: depois de abrir o controle uma vez, fica uma notificação discreta (sem som, a pessoa pode deslizar para tirar)
- * com ⏯, Vol − e Vol +; cada botão manda a tecla pela [ApiTv] para a última TV usada.
+ * com ⏯, Vol − e Vol +; cada botão manda a tecla pela [ApiTv] para a TV do título.
  */
 object ControleNotificacao {
     private const val CANAL = "controle"
     const val ID = 1
     const val ACAO = "br.paulo.onetv.celular.TECLA"
     const val EXTRA_TECLA = "tecla"
+    /** A TV do título: os botões são dela, mesmo que outra tenha sido usada depois (24/12/2026). */
+    const val EXTRA_CHAVE = "chave"
 
     fun mostrar(ctx: Context, tv: Pareamento.Tv) {
         val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
@@ -33,7 +35,8 @@ object ControleNotificacao {
         })
         fun acao(rotulo: Int, tecla: String, req: Int) = Notification.Action.Builder(
             Icon.createWithResource(ctx, R.drawable.ic_controle), ctx.getString(rotulo),
-            PendingIntent.getBroadcast(ctx, req, Intent(ctx, TeclaRecebedor::class.java).setAction(ACAO).putExtra(EXTRA_TECLA, tecla),
+            PendingIntent.getBroadcast(ctx, req, Intent(ctx, TeclaRecebedor::class.java).setAction(ACAO).putExtra(EXTRA_TECLA, tecla)
+                .putExtra(EXTRA_CHAVE, Pareamento.chave(tv)),
                 PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)).build()
         val abrir = PendingIntent.getActivity(ctx, 0, Intent(ctx, ControleActivity::class.java)
             .putExtra(ControleActivity.EXTRA_CHAVE, Pareamento.chave(tv)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
@@ -61,7 +64,7 @@ class TeclaRecebedor : BroadcastReceiver() {
         if (i.action != ControleNotificacao.ACAO) return
         val tecla = i.getStringExtra(ControleNotificacao.EXTRA_TECLA) ?: return
         if (tecla !in setOf("play", "volume+", "volume-", "mudo")) return   // só as teclas que a notificação oferece
-        val tv = ApiTv.ultima(ctx) ?: return
+        val tv = Tvs.porChave(ctx, i.getStringExtra(ControleNotificacao.EXTRA_CHAVE)) ?: ApiTv.ultima(ctx) ?: return
         val fim = goAsync()
         // Na mesma fila das teclas do controle (caça 03/12/2026): uma Thread por toque deixava "Vol −, ⏯, Vol +" chegar
         // trocado na TV quando os toques vinham seguidos.
@@ -72,10 +75,17 @@ class TeclaRecebedor : BroadcastReceiver() {
             try {
                 if (android.os.SystemClock.elapsedRealtime() - pedidaEm <= ESPERA_MAX_MS) {
                     // Caça 09/12/2026: sessão caída (401) deixava o botão mudo; agora um aviso diz que é preciso entrar de novo.
-                    if (ApiTv.tecla(tv, tecla).codigo == 401) {
+                    // O mesmo para a TV que não respondeu e para o certificado trocado (24/12/2026).
+                    val aviso = when (ApiTv.tecla(tv, tecla).codigo) {
+                        401 -> R.string.cel_ctrl_entrar
+                        0, ApiTv.DEMOROU -> R.string.cel_ctrl_sem_tv
+                        ApiTv.CERTIFICADO_TROCOU -> R.string.cel_ctrl_cert_novo
+                        else -> 0
+                    }
+                    if (aviso != 0) {
                         val app = ctx.applicationContext
                         android.os.Handler(android.os.Looper.getMainLooper()).post {
-                            android.widget.Toast.makeText(app, app.getString(R.string.cel_ctrl_entrar), android.widget.Toast.LENGTH_LONG).show()
+                            android.widget.Toast.makeText(app, app.getString(aviso), android.widget.Toast.LENGTH_LONG).show()
                         }
                     }
                 }

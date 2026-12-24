@@ -78,8 +78,8 @@ internal fun ConfigLauncherActivity.abaParental(c: LinearLayout) {
                     .setMessage(getString(R.string.cl_liberar_todos_msg))
                     .setPositiveButton(getString(R.string.cl_liberar)) { _, _ ->
                         // copy: o modo infantil e as categorias infantis ficam como estão
-                        PlayerArmazem.definirParental(this, PlayerArmazem.parental(this).copy(canais = emptySet(), grupos = emptySet()))
-                        recarregarAba()
+                        if (PlayerArmazem.definirParental(this, PlayerArmazem.parental(this).copy(canais = emptySet(), grupos = emptySet()))) recarregarAba()
+                        else aviso(getString(R.string.cl_nao_gravei_tente))   // como as outras linhas desta aba
                     }
                     .setNegativeButton(getString(R.string.cl_cancelar), null)
                     .show()
@@ -170,7 +170,7 @@ internal fun ConfigLauncherActivity.pinFamilia() {
             pedirPin(getString(R.string.cl_pin_de_novo)) { pin2 ->
                 if (pin2 != pin) { aviso(getString(R.string.cl_pin_nao_bateu)); return@pedirPin }
                 aviso(getString(R.string.cl_gravando))
-                trabalho.execute {
+                leitura.execute {
                     // Igual ao do painel não vale (PinFamilia.conferirNovo). PBKDF2: fora da thread da tela.
                     val r = PinFamilia.conferirNovo(pin, PinSeguro.valido(pin) && PainelArmazem.conferirPin(this, pin))
                     if (r == PinFamilia.Novo.OK) PainelArmazem.definirPinFamilia(this, pin)
@@ -190,7 +190,7 @@ internal fun ConfigLauncherActivity.pinFamilia() {
     if (!PainelArmazem.temPinFamilia(this)) { definir(); return }
     Estilo.lista(this, getString(R.string.fam_pin), listOf(getString(R.string.fam_trocar), getString(R.string.fam_apagar))) { i ->
         if (i == 0) definir()
-        else trabalho.execute { PainelArmazem.apagarPinFamilia(this); ui.post { if (!isDestroyed) { aviso(getString(R.string.fam_apagado)); recarregarAba() } } }
+        else leitura.execute { PainelArmazem.apagarPinFamilia(this); ui.post { if (!isDestroyed) { aviso(getString(R.string.fam_apagado)); recarregarAba() } } }
     }
 }
 
@@ -223,7 +223,7 @@ internal fun ConfigLauncherActivity.pedirPinParental(titulo: String = getString(
     val espera = PinCounter.waitMs(this, br.paulo.tvlauncher.Prefs.CONFIG_PIN)
     if (espera > 0) { aviso(getString(R.string.player_pin_espere, TentativasPin.minutos(espera))); return }
     pedirPin(titulo) { pin ->
-        trabalho.execute {
+        leitura.execute {
             val pinCerto = PainelArmazem.conferirPin(this, pin)
             // Só o PIN dos pais vale aqui. Grava antes de voltar à tela: sair logo depois de errar não apaga o erro.
             // null = a espera começou depois que a caixa abriu: nenhum PIN vale (nem o certo), e o aviso diz quanto falta.

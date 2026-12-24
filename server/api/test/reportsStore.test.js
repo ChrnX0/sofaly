@@ -9,7 +9,7 @@ const fake = 'data:text/javascript,' + encodeURIComponent(
 register('data:text/javascript,' + encodeURIComponent(
   `export async function resolve(s, c, next) { return s === 'cloudflare:workers' ? { url: ${JSON.stringify(fake)}, shortCircuit: true } : next(s, c); }`));
 const { Reports, POLL_KEEP_DAYS } = await import('../src/reportsStore.js');
-const { MAX_ROWS, MAX_TESTER_ROWS } = await import('../src/reports.js');
+const { KEEP_DAYS, MAX_ROWS, MAX_TESTER_ROWS } = await import('../src/reports.js');
 
 function ctx() {
   const db = new DatabaseSync(':memory:');
@@ -53,4 +53,14 @@ test('testadores têm teto próprio; a TV continua com o teto inteiro', async ()
   for (let i = 0; i < MAX_ROWS - 1; i++) r.sql.exec('INSERT INTO reports (at, device, data) VALUES (?, ?, ?)', NOW, '0123456789ab', '{}');
   assert.equal((await r.add('0123456789ab', { kind: 'tv', text: 'travou' }, NOW)).ok, true);
   assert.deepEqual(await r.add('0123456789ab', { kind: 'tv', text: 'de novo' }, NOW), { ok: false, error: 'full' });
+});
+
+test('a noite apaga o relato vencido mesmo sem ninguém mandar nem ler', async () => {
+  const r = new Reports(ctx(), {});
+  await r.add('0123456789ab', { kind: 'tv', text: 'velho' }, NOW - (KEEP_DAYS + 1) * 86_400_000);
+  await r.add('0123456789ab', { kind: 'tv', text: 'novo' }, NOW - 86_400_000);
+  // add() também limpa: volta o velho à mão para sobrar só a faxina da noite.
+  r.sql.exec('INSERT INTO reports (at, device, data) VALUES (?, ?, ?)', NOW - (KEEP_DAYS + 1) * 86_400_000, 'x', '{}');
+  await r.nightly(NOW);
+  assert.equal(r.sql.exec('SELECT COUNT(*) AS n FROM reports').one().n, 1);
 });

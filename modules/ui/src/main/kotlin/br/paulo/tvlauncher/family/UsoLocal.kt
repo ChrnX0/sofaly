@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.family
 
+import br.paulo.tvlauncher.dp
 import android.app.Activity
 import android.content.Context
 import android.widget.LinearLayout
@@ -68,7 +69,7 @@ object UsoLocal {
         // Uma linha por item, cada uma focável: o D-pad anda linha a linha (a rolagem segue o foco) e qualquer seta
         // chega a todas; um texto único maior que a janela ficava fora do alcance das setas que vêm dos botões.
         val lista = LinearLayout(a).apply { orientation = LinearLayout.VERTICAL }
-        linhas.forEach { l -> lista.addView(Estilo.texto(a, Estilo.Papel.LEGENDA, l).apply { setPaddingRelative(48, 6, 48, 6); isFocusable = true }) }
+        linhas.forEach { l -> lista.addView(Estilo.texto(a, Estilo.Papel.LEGENDA, l).apply { setPaddingRelative(a.dp(24), a.dp(3), a.dp(24), a.dp(3)); isFocusable = true }) }
         val corpo = android.widget.ScrollView(a).apply {
             // A rolagem não pega o foco: ele abre na primeira linha, que fica destacada.
             isFocusable = false

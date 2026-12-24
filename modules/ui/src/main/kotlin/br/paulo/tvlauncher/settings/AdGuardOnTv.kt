@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.settings
 
+import br.paulo.tvlauncher.dp
 import android.app.Activity
 import android.content.Context
 import android.text.InputFilter
@@ -176,7 +177,7 @@ private fun Activity.chaveAdGuard(voltar: () -> Unit) {
         .setMessage(getString(R.string.adgt_dica_chave))
         .setView(LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPaddingRelative(48, 16, 48, 0)
+            setPaddingRelative(dp(24), dp(8), dp(24), 0)
             addView(campo)
         })
         .setPositiveButton(getString(R.string.rot_salvar)) { _, _ ->

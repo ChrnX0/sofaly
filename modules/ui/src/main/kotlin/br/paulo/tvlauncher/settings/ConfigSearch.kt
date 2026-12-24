@@ -261,6 +261,9 @@ internal fun ConfigLauncherActivity.lembrarRecente(aba: Int, titulo: String) {
 private var desfazerPedido: (() -> Unit)? = null
 private var pedidoFeito: SettingsIntents.Action? = null
 
+/** Tela aberta de novo (não refeita): o pedido da visita anterior não tem mais "Desfazer". */
+internal fun esquecerPedidoDaBusca() { desfazerPedido = null; pedidoFeito = null }
+
 private fun ConfigLauncherActivity.nomePedido(a: SettingsIntents.Action): String = getString(when (a) {
     SettingsIntents.Action.TEXT_BIGGER -> R.string.si_maior
     SettingsIntents.Action.TEXT_SMALLER -> R.string.si_menor
@@ -277,9 +280,10 @@ private fun ConfigLauncherActivity.nomePedido(a: SettingsIntents.Action): String
 private fun ConfigLauncherActivity.pedido(resultados: LinearLayout, a: SettingsIntents.Action) {
     val nome = nomePedido(a)
     val feito = pedidoFeito == a && desfazerPedido != null
+    if (!feito && !SettingsIntents.muda(this, a)) return   // letra já no maior (ou menor) tamanho: não prometer o que não acontece
     resultados.addView(linha(getString(if (feito) R.string.si_desfazer else R.string.si_fazer, nome), getString(R.string.si_fazer_det), seta = true) {
         if (feito) { desfazerPedido?.invoke(); desfazerPedido = null; pedidoFeito = null; aviso(getString(R.string.goal_desfeito, nome)) }
-        else { desfazerPedido = SettingsIntents.fazer(this, a); pedidoFeito = a; aviso(getString(R.string.goal_feito, nome)) }
+        else { desfazerPedido = SettingsIntents.fazer(applicationContext, a); pedidoFeito = a; aviso(getString(R.string.goal_feito, nome)) }
         // A letra muda a própria tela: refaz (a busca some; a pessoa vê o resultado já maior). O resto redesenha a lista.
         if (a == SettingsIntents.Action.TEXT_BIGGER || a == SettingsIntents.Action.TEXT_SMALLER || a == SettingsIntents.Action.GOAL_READ) recreateOnce()
         else campoBusca?.let { it.text = it.text }

@@ -76,7 +76,7 @@ class DimClock(private val ctx: Context) : LinearLayout(ctx) {
             addView(fioTempo, lpFio()); addView(tempo, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT))
             addView(fioDica, lpFio()); addView(dica, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT))
         }, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply { topMargin = dp(10) })
-        preencher(Forecast.recente())
+        preencher(Forecast.recente(ctx))
     }
 
     private val atualizar = object : Runnable {

@@ -4,7 +4,7 @@ Decisão do Paulo (17/11/2026): **API na Cloudflare (Workers + Durable Objects) 
 começando com duas e somando máquinas/regiões conforme o app cresce. Levantamento de custo e termos:
 `tv-launcher/estrategia-projectivy/sofaly-nuvem-passo0-custos-2026-11-17.md` (pasta do projeto).
 
-Estado (18/11/2026): API **no ar** em `https://api.sofaly.tv` (Worker `sofaly-api`, plano grátis). As máquinas de DNS ainda não existem.
+Estado (24/12/2026): API **no ar** em `https://api.sofaly.tv` (Worker `sofaly-api`, Workers Paid) e `lan.sofaly.tv` delegado a `ns1`/`ns2.sofaly.tv` (as duas máquinas de DNS).
 Nomes públicos e técnicos (domínios, Workers, rotas, campos, pastas, arquivos) ficam em **inglês** (regra do Paulo, 18/11/2026); comentários seguem em português.
 
 ## As duas peças
@@ -74,6 +74,6 @@ cd ../dns && go test ./...                           # nomes, servidor DNS de ve
   Secrets (ex.: Podcast Index) também de dentro de `server/api`: `npx wrangler secret put NOME`.
 - **Publicação automática:** o Worker `sofaly-api` está ligado a este repositório pelo Workers Builds da Cloudflare
   (`npx wrangler deploy` na RAIZ a cada merge na main). Por isso existe o `wrangler.toml` da raiz, cópia deste com
-  `main` apontando para `server/api/src/index.js`; `test/config.test.js` falha se os dois divergirem. Plano grátis serve até ~1.000 TVs (estimativa); depois, Workers Paid (US$ 5/mês).
+  `main` apontando para `server/api/src/index.js`; `test/config.test.js` falha se os dois divergirem.
 - DNS: `go build` (GOOS=linux), copiar para cada máquina, rodar como serviço com permissão só para a porta 53
   (`setcap cap_net_bind_service`), apontar `ns1`/`ns2.sofaly.tv` (registros A no domínio) e delegar `lan.sofaly.tv`.

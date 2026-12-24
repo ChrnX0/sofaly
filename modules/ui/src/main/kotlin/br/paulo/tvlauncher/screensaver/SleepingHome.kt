@@ -356,7 +356,7 @@ class SleepingHome(internal val ctx: Context) {
         val estilo = SleepingLook.island(ctx)
         if (estilo == SleepingLook.Island.CLASSIC) return null
         val il = SleepingIslandLayout(ctx, estilo, fina, leve, !semMovimento()).also { ilha = it }
-        preencher(Forecast.recente())
+        preencher(Forecast.recente(ctx))
         Fundo.rodar("descanso-previsao") {
             val f = Forecast.recenteOuBusca(ctx)
             ui.post { if (!solto) preencher(f) }
@@ -429,7 +429,7 @@ class SleepingHome(internal val ctx: Context) {
     /** Relê previsão, agenda, resumos (aniversário, jogo), céu e recados fora da thread da tela e repinta. */
     private fun recarregar() {
         Fundo.rodar("descanso-previsao") {
-            val f = try { Forecast.load(ctx) } catch (_: Exception) { null } ?: Forecast.recente()
+            val f = try { Forecast.load(ctx) } catch (_: Exception) { null } ?: Forecast.recente(ctx)
             val ag = lerAgenda()
             val rs = lerResumos()
             val c = lerCeu()

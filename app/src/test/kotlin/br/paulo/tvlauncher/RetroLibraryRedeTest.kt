@@ -78,6 +78,22 @@ class RetroLibraryRedeTest {
         assertTrue("parou antes de ver tudo", f.listagens < 7)
     }
 
+    /** 24/12/2026: com uma pasta funda demais (ou um NAS acima dos tetos), a primeira lista valia para sempre. */
+    @Test fun jogoNovoApareceMesmoComPastaFundaDemais() {
+        val fundo = (1..RetroLibraryRede.MAX_NIVEIS + 3).joinToString("/") { "n$it" } + "/Snes/Fundo.sfc"
+        val v = RetroLibraryRede.varrer(fs(fundo, "Snes/Novo.sfc"), "")
+        assertTrue(v.cortada); assertFalse(v.semTempo)
+        assertEquals("o novo entra e o apagado sai", listOf("Snes/Novo.sfc"), RetroLibraryRede.juntar(v, listOf("Snes/Apagado.sfc")))
+    }
+
+    @Test fun semTempoDeVerTudoSomaENaoTroca() {
+        var agora = 0L
+        val v = RetroLibraryRede.varrer(fs("Snes/Novo.sfc", "a/b/c/Snes/Velho.sfc"), "") { agora.also { agora += RetroLibraryRede.MAX_MS / 3 } }
+        assertTrue(v.semTempo)
+        assertEquals(setOf("Snes/Novo.sfc", "a/b/c/Snes/Velho.sfc"), RetroLibraryRede.juntar(v, listOf("a/b/c/Snes/Velho.sfc")).toSet())
+        assertEquals("fora do ar: fica a guardada", listOf("x"), RetroLibraryRede.juntar(null, listOf("x")))
+    }
+
     @Test fun nomeComBarraNaoEscapaDaPasta() {
         val falsa = object : PastaArquivos {
             override fun listar(caminho: String) = listOf(PastaArquivos.Item("../../etc/Snes.sfc", false, 1), PastaArquivos.Item("ok/x\\y.sfc", false, 1), PastaArquivos.Item("Bom.sfc", false, 1))

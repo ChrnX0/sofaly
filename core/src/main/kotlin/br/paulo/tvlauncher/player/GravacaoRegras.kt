@@ -125,6 +125,17 @@ object GravacaoRegras {
     }
 
     /**
+     * Depois de gravar [a] em [agora]: "toda semana" vai para a próxima; as outras saem (null). Se o Gravacoes.armar
+     * já a avançou (a gravação esticou além do fim dela, ou a seguinte começou no minuto em que ela acabou), fica como
+     * está: avançar de novo pulava uma semana inteira (caça 24/12/2026).
+     */
+    fun concluida(a: Agendada, agora: Long): Agendada? = when {
+        !a.semanal -> null
+        a.comecaEm > agora -> a
+        else -> a.copy(inicio = maisSemanas(a.inicio, 1), fim = maisSemanas(a.fim, 1))
+    }
+
+    /**
      * [ms] mais [n] semanas no relógio da parede (caça 02/12/2026): somar 7x24 h em ms andava 1 h depois de uma troca de
      * horário de verão, e o programa das 21h passava a ser gravado das 22h (ou das 20h) para sempre.
      */

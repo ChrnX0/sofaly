@@ -136,3 +136,50 @@ test('falha de rede ao enviar não gasta o teto do dia (só resposta do serviço
   assert.equal(n, MAX_SENDS_PER_DAY + 5);
   assert.equal((await r.meta()).count, MAX_SENDS_PER_DAY + 5); // todos seguem agendados para nova tentativa
 });
+
+// Enquanto o alarme espera o serviço de push, a Cloudflare deixa outro pedido entrar no mesmo objeto.
+function boxDuring(status, during) {
+  const c = ctx(); const r = new Reminders(c, {});
+  const calls = [];
+  r.send = async (url, init) => { calls.push({ url, init }); if (calls.length === 1) await during(r); return { status }; };
+  return { c, r, calls };
+}
+const EP2 = 'https://fcm.googleapis.com/fcm/send/novo';
+
+test('plano novo durante o envio: o velho para, o novo fica inteiro e com alarme', async () => {
+  const { c, r, calls } = boxDuring(201, (x) => x.plan(EP2, [it('b', NOW + 9000)], NOW + 1500));
+  await r.plan(EP, [it('a', NOW + 1000), it('b', NOW + 1001)], NOW);
+  await r.alarm(NOW + 2000);
+  assert.equal(calls.length, 1);   // "b" mudou de hora: não sai na hora velha
+  assert.deepEqual(await r.meta(), { count: 1, next: NOW + 9000 });
+  assert.equal(c.alarm(), NOW + 9000);
+  assert.equal(r.sql.exec('SELECT sent FROM home WHERE k = 1').toArray()[0].sent, 1);   // o que saiu conta no teto
+});
+
+test('inscrição velha morta (410) durante a troca de endereço não apaga o plano novo', async () => {
+  for (const status of [410, 404, 302]) {
+    const { r } = boxDuring(status, (x) => x.plan(EP2, [it('n', NOW + 9000)], NOW + 1500));
+    await r.plan(EP, [it('a', NOW + 1000)], NOW);
+    await r.alarm(NOW + 2000);
+    assert.deepEqual(await r.meta(), { count: 1, next: NOW + 9000 }, String(status));
+    assert.equal(r.sql.exec('SELECT endpoint FROM home WHERE k = 1').toArray()[0].endpoint, EP2);
+  }
+});
+
+test('desligar os lembretes durante o envio: nenhum outro sai', async () => {
+  const { c, r, calls } = boxDuring(201, (x) => x.wipe());
+  await r.plan(EP, [it('a', NOW + 1000), it('b', NOW + 1001)], NOW);
+  await r.alarm(NOW + 2000);
+  assert.equal(calls.length, 1);
+  assert.deepEqual(await r.meta(), { count: 0, next: null });
+  assert.equal(c.alarm(), null);
+});
+
+test('plano reenviado durante o envio com o mesmo lembrete: o que já saiu não sai de novo', async () => {
+  const { r, calls } = boxDuring(201, (x) => x.plan(EP, [it('a', NOW + 1000), it('c', NOW + 9000)], NOW + 1500));
+  await r.plan(EP, [it('a', NOW + 1000)], NOW);
+  await r.alarm(NOW + 2000);
+  await r.alarm(NOW + 3000);
+  assert.equal(calls.length, 1);
+  assert.deepEqual(await r.meta(), { count: 1, next: NOW + 9000 });
+});

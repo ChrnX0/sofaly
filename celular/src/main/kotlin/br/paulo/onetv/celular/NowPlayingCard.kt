@@ -13,6 +13,8 @@ data class NowPlayingCard(
     val artist: String,
     val app: String,
     val playing: Boolean,
+    /** O que é, quando o Sofaly é quem toca: "radio", "podcast" ou "ruido"; vazio nos outros apps. */
+    val kind: String,
     /** Posição e duração em ms; -1 = a TV não sabe. Duração -1 com posição conhecida = ao vivo. */
     val positionMs: Long,
     val durationMs: Long,
@@ -22,15 +24,19 @@ data class NowPlayingCard(
     val fraction: Float?
         get() = if (positionMs < 0 || durationMs <= 0) null else (positionMs.toFloat() / durationMs).coerceIn(0f, 1f)
 
-    /** Ao vivo: a TV não dá duração (rádio, canal de TV). A barra some e aparece o selo "Ao vivo". */
-    val live: Boolean get() = durationMs < 0
+    /**
+     * Ao vivo: anda sem ter fim (canal de TV: posição sem duração) ou é a nossa rádio. A barra some e aparece o selo "Ao
+     * vivo". Sem posição E sem duração a TV só não sabe o tempo: podcast, ruído e apps que não dizem nada apareciam como
+     * "Ao vivo" (24/12/2026).
+     */
+    val live: Boolean get() = kind == "radio" || (durationMs < 0 && positionMs >= 0)
 
     /** Minutos que faltam, arredondados para cima ("falta 1 min" até o último segundo); null sem barra. */
     val minutesLeft: Int?
         get() = if (fraction == null) null else (((durationMs - positionMs).coerceAtLeast(0) + 59_999) / 60_000).toInt()
 
-    /** Chave do que toca: a capa só é baixada de novo quando ela muda. */
-    val coverKey: String get() = "$app|$title|$artist"
+    /** Chave do que toca: a capa só é baixada de novo quando ela muda. A capa pode chegar depois do título: conta também. */
+    val coverKey: String get() = "$app|$title|$artist|$hasCover"
 
     companion object {
 
@@ -44,6 +50,7 @@ data class NowPlayingCard(
                 artist = json.optText("artista").trim(),
                 app = json.optText("app").trim(),
                 playing = json.optBoolean("tocando"),
+                kind = json.optText("tipo"),
                 positionMs = json.optLong("posicao_ms", -1),
                 durationMs = json.optLong("duracao_ms", -1),
                 hasCover = json.optBoolean("capa"),

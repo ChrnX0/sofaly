@@ -190,13 +190,21 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
         conferirServidor()   // voltou de Gerenciar contas: o endereço pode ter mudado
         // O controle parental pode ter mudado nas Configurações (igual à tela de Filmes): relê as categorias ocultas.
         val lista = catalogo
+        val ultimosAntes = ultimos; val progressoAntes = progresso
         if (lista.isNotEmpty()) Fundo.rodar {
             val oc = PlayerArmazem.gruposOcultos(this, lista.map { it.grupo })
+            // A voz e o painel (outro processo) abrem e tiram séries do Continuar com esta tela por trás.
+            val u = PlayerArmazem.ultimosEpisodios(this); val pr = PlayerArmazem.progressoSeries(this)
             val pi = IdiomaPlayer.prefs(this)   // trocar o áudio num episódio muda a escolha da série
             val fi = IdadesTmdb.filtro(this, lista.map { it.grupo }, serie = true)
             tela.post {
                 if (isDestroyed) return@post
                 prefsIdioma = pi
+                // Só se a própria tela não mudou nada enquanto o disco era lido (tocou ou tirou uma série agora).
+                val mudou = (ultimos === ultimosAntes && u != ultimos) || (progresso === progressoAntes && pr != progresso)
+                if (ultimos === ultimosAntes) ultimos = u
+                if (progresso === progressoAntes) progresso = pr
+                if (mudou) { adaptadorGrade.notifyDataSetChanged(); recalcular(if (chave == CONTINUAR) ModoGrade.MANTER_LUGAR else ModoGrade.IGUAL) }
                 if (oc == ocultas && fi?.max == porIdade?.max) return@post
                 ocultas = oc; porIdade = fi
                 if (aberta?.let { !mostrarOcultas && it.grupo.trim() in oc } == true) fecharFicha()

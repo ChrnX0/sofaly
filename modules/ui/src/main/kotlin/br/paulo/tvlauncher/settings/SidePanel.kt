@@ -129,6 +129,10 @@ object SidePanel {
             duration = ms
             interpolator = Estilo.curva()
             addUpdateListener { if (!a.isDestroyed) w.setDimAmount(it.animatedValue as Float) }
+            // Acabou: solta. Este objeto vive com o processo, e a animação segurava a tela já fechada até abrir outro painel.
+            addListener(object : android.animation.AnimatorListenerAdapter() {
+                override fun onAnimationEnd(x: android.animation.Animator) { if (animDim === x) animDim = null }
+            })
             start()
         }
     }

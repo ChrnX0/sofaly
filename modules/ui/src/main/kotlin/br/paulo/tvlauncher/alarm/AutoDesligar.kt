@@ -245,7 +245,12 @@ object AutoDesligar {
         try {
             servico.getSystemService(WindowManager::class.java).addView(caixa, p)
             janela = caixa
-        } catch (e: Exception) { Log.w(TAG, "aviso não abriu: ${e.safeSummary()}"); return }
+        } catch (e: Exception) {
+            // Sem o aviso não desliga (a pessoa não teria como dizer "estou aqui"), mas tenta de novo: antes a contagem parava
+            // aqui, e a TV só voltava a se desligar sozinha depois de alguém apertar um botão.
+            Log.w(TAG, "aviso não abriu: ${e.safeSummary()}")
+            principal.postDelayed(verificar, 10 * 60_000L); return
+        }
         Log.i(TAG, "aviso: desliga em $AVISO_S s")
         contar()
     }

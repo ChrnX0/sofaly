@@ -55,6 +55,8 @@ object SonoSuave {
      * devolver o volume a uma LG já desligada. -1 = nada a devolver.
      */
     fun tomarLgAntes(): Int { val v = lgAntes; lgAntes = -1; return v }
+    /** O volume que a LG está recebendo de volta agora (pela rede, demora): quem recomeça a descida parte dele, não do que ler no meio. */
+    @Volatile private var lgVoltando = -1
     private var fim = 0L
     private var inicio = 0L
 
@@ -83,6 +85,7 @@ object SonoSuave {
             if (volumeAntes < 0) volumeAntes = try {
                 app.getSystemService(AudioManager::class.java).getStreamVolume(AudioManager.STREAM_MUSIC)
             } catch (_: Exception) { -1 }
+            if (lgAntes < 0) lgAntes = lgVoltando
             if (lgAntes < 0 && VolumeLg.configurado(app)) Fundo.rodar("SonoSuave-lg") {
                 VolumeLg.nivel(app)?.let { if (lgAntes < 0) lgAntes = it.nivel }
             }
@@ -105,12 +108,20 @@ object SonoSuave {
             volumeAntes = -1
             val lg = lgAntes
             lgAntes = -1
-            if (lg > 0) ui.postDelayed({ Fundo.rodar("SonoSuave-lg") { VolumeLg.irPara(app, lg) } }, esperarMs)
-            if (v > 0) ui.postDelayed({
+            if (lg > 0) {
+                lgVoltando = lg
+                depois(esperarMs) { Fundo.rodar("SonoSuave-lg") { try { VolumeLg.irPara(app, lg) } finally { lgVoltando = -1 } } }
+            }
+            if (v > 0) depois(esperarMs) {
                 try { app.getSystemService(AudioManager::class.java).setStreamVolume(AudioManager.STREAM_MUSIC, v, 0) } catch (_: Exception) {} // o passo de volume é um entre muitos; o próximo passo corrige
-            }, esperarMs)
+            }
         }
     }
 
-
+    /**
+     * Sem espera, roda NA HORA (já estamos na thread da tela). Pela fila, a devolução do volume caía depois do [comecar]
+     * que vem logo atrás (trocar "desligar em 5 min" por "em 3 min"): ele lia o volume já baixo como se fosse o de antes,
+     * e a TV ficava com ele baixo.
+     */
+    private fun depois(ms: Long, acao: () -> Unit) { if (ms <= 0) acao() else ui.postDelayed(acao, ms) }
 }

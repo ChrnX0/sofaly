@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.settings.esquecerPedidoDaBusca
 import br.paulo.tvlauncher.settings.proximaDentro
 import br.paulo.tvlauncher.settings.abaEnergia
 import br.paulo.tvlauncher.settings.linhasEnergia
@@ -144,7 +145,11 @@ class ConfigLauncherActivity : Activity() {
     }
 
     internal val trabalho = Executors.newSingleThreadExecutor()   // rede, PBKDF2 e PackageManager fora da thread da tela
-    /** Leituras locais rápidas (contas de TV no Keystore): fila separada, para não esperar uma consulta de rede da `trabalho`. */
+    /**
+     * Leituras e GRAVAÇÕES locais (contas de TV e PIN no Keystore, listas, parental): fila separada, para não esperar uma
+     * consulta de rede da `trabalho`. Ao fechar a tela ela termina o que já foi pedido (`shutdown`); a `trabalho` não
+     * (`shutdownNow`), então nada que grava pode ir nela: sair logo depois do OK perdia a mudança (24/12/2026).
+     */
     internal val leitura = Executors.newSingleThreadExecutor()
     @Volatile internal var medindoVelocidade = false
     internal val ui = Handler(Looper.getMainLooper())
@@ -239,6 +244,8 @@ class ConfigLauncherActivity : Activity() {
     internal var indice: List<BuscaAjustes.Entrada>? = null
     /** O que a limpeza de apps leu fora da thread da tela (dadosDaLimpeza), para o índice não ler de novo nela. */
     internal var limpezaLida: br.paulo.tvlauncher.settings.DadosLimpeza? = null
+    /** A leitura da limpeza desta tela está em andamento (era do processo: uma tela fechada no meio segurava a da outra). */
+    internal var lendoLimpeza = false
     /** O índice foi montado sem as linhas da limpeza (ainda não lidas): refazer na próxima busca. */
     internal var indiceSemLimpeza = false
     /**
@@ -270,6 +277,7 @@ class ConfigLauncherActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (savedInstanceState == null) esquecerPedidoDaBusca()   // o "Desfazer" do pedido é só desta visita
         guiado = br.paulo.tvlauncher.home.ScreenStyle.guided(this)
         linhaGuiada = guiado
         janelaPainel = SidePanel.janela(this, br.paulo.tvlauncher.home.ScreenStyle.panel(this))
@@ -413,7 +421,7 @@ class ConfigLauncherActivity : Activity() {
         super.onDestroy()
         ui.removeCallbacksAndMessages(null)
         trabalho.shutdownNow()
-        leitura.shutdownNow()
+        leitura.shutdown()   // grava o que ainda está na fila
     }
 
     override fun onStop() {
@@ -556,12 +564,16 @@ class ConfigLauncherActivity : Activity() {
         val focado = conteudo.findFocus()
         val indice = antes.indexOfFirst { it === focado || (focado != null && ehAncestral(it, focado)) }
         val tinhaFocoNoConteudo = focado != null
+        val nome = (antes.getOrNull(indice) as? LinhaCfg)?.chaveUso
         if (tinhaFocoNoConteudo) itemDoMenu(abaAtual)?.requestFocus()
         recarregando = true
         try { mostrarAba(abaAtual) } finally { recarregando = false }
         if (tinhaFocoNoConteudo) conteudo.post {
             val depois = focaveis(conteudo)
-            (depois.getOrNull(indice) ?: depois.firstOrNull())?.requestFocus()
+            // Pelo nome da linha (a mais perto de onde estava) e só depois pela posição: linhas que apareceram ou sumiram
+            // acima levavam o foco para outra opção, e o próximo OK mudava o que ninguém escolheu (24/12/2026).
+            val mesma = nome?.let { n -> depois.withIndex().filter { (it.value as? LinhaCfg)?.chaveUso == n }.minByOrNull { kotlin.math.abs(it.index - indice) }?.value }
+            (mesma ?: depois.getOrNull(indice) ?: depois.firstOrNull())?.requestFocus()
         }
     }
 

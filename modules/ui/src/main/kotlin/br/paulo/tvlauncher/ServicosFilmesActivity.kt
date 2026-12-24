@@ -155,7 +155,7 @@ class ServicosFilmesActivity : Activity() {
             }
         }
         val caixa = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL; setPaddingRelative(48, 16, 48, 0)
+            orientation = LinearLayout.VERTICAL; setPaddingRelative(dp(24), dp(8), dp(24), 0)
             addView(Estilo.texto(this@ServicosFilmesActivity, Estilo.Papel.LEGENDA, texto).apply { textSize = Estilo.Leitura.ITEM_DETALHE })
             if (erro != null) addView(Estilo.texto(this@ServicosFilmesActivity, Estilo.Papel.LEGENDA, erro).apply {
                 textSize = Estilo.Leitura.ITEM_DETALHE; setTextColor(0xFFFF8A80.toInt())

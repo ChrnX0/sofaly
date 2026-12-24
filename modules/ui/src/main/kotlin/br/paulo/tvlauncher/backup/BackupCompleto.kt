@@ -225,8 +225,8 @@ object BackupCompleto {
             for (k in chaves) if (hoje.has(k)) alvo.put(k, hoje.get(k)) else alvo.remove(k)
         }
     }
-    /** No máximo tantas cópias por perfil vão no backup (8 contas x 5 arquivos já sobra). */
-    const val MAX_COPIAS_PERFIL = 84
+    /** No máximo tantas cópias por perfil vão no backup (12 perfis x 8 arquivos; BackupCompletoTiposTest confere). */
+    const val MAX_COPIAS_PERFIL = 96
 
     /**
      * Arquivo de files/player que vai no backup: os fixos e, desde a ideia 11 (perfis de verdade), as cópias de cada

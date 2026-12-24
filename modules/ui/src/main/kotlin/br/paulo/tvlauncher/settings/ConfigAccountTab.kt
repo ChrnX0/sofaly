@@ -74,23 +74,32 @@ internal fun ConfigLauncherActivity.contasTv(c: LinearLayout) {
 internal fun ConfigLauncherActivity.abaContaResto(c: LinearLayout) {
     // Áudio de filmes e séries (Idioma, 11/11/2026). OK alterna. Cada filme ou série lembra a troca feita no player.
     secao(c, getString(R.string.idioma_secao))
-    var atual = Idioma.Pref.DUBLADO
-    val linhaAudio = linha(getString(R.string.idioma_titulo), getString(R.string.idioma_det), valor = "…") {}
-    linhaAudio.setOnClickListener {
-        atual = if (atual == Idioma.Pref.ORIGINAL) Idioma.Pref.DUBLADO else Idioma.Pref.ORIGINAL
-        linhaAudio.valor(IdiomaPlayer.rotulo(this, atual))
-        val nova = atual
-        leitura.execute { IdiomaPlayer.definirPadrao(this, nova) }
+    // OK troca o que está GRAVADO, lido na mesma fila que grava: antes trocava um valor suposto pela tela, e o OK dado
+    // antes de a leitura chegar gravava por cima da escolha da pessoa (24/12/2026).
+    lateinit var linhaAudio: LinhaCfg
+    linhaAudio = linha(getString(R.string.idioma_titulo), getString(R.string.idioma_det), valor = "…") {
+        leitura.execute {
+            val nova = if (IdiomaPlayer.prefs(this).padrao == Idioma.Pref.ORIGINAL) Idioma.Pref.DUBLADO else Idioma.Pref.ORIGINAL
+            IdiomaPlayer.definirPadrao(this, nova)
+            ui.post { if (!isDestroyed) linhaAudio.valor(IdiomaPlayer.rotulo(this, nova)) }
+        }
     }
     c.addView(linhaAudio)
     // Elevação 16.2: audiodescrição e legenda para surdos, escolhidas uma vez (valem em todo filme e série).
-    var ad = false; var sdh = false
     lateinit var linhaAd: LinhaCfg; lateinit var linhaSdh: LinhaCfg
     linhaAd = linha(getString(R.string.elv_ad_titulo), getString(R.string.elv_ad_det), chave = false) {
-        ad = !ad; linhaAd.ligado(ad); val v = ad; leitura.execute { IdiomaPlayer.definirAudiodescricao(this, v) }
+        leitura.execute {
+            val v = !IdiomaPlayer.prefs(this).audiodescricao
+            IdiomaPlayer.definirAudiodescricao(this, v)
+            ui.post { if (!isDestroyed) linhaAd.ligado(v) }
+        }
     }
     linhaSdh = linha(getString(R.string.elv_sdh_titulo), getString(R.string.elv_sdh_det), chave = false) {
-        sdh = !sdh; linhaSdh.ligado(sdh); val v = sdh; leitura.execute { IdiomaPlayer.definirSurdos(this, v) }
+        leitura.execute {
+            val v = !IdiomaPlayer.prefs(this).surdos
+            IdiomaPlayer.definirSurdos(this, v)
+            ui.post { if (!isDestroyed) linhaSdh.ligado(v) }
+        }
     }
     c.addView(linhaAd, lp()); c.addView(linhaSdh, lp())
     // Serviços de filmes e séries (14/11/2026): Trakt, Simkl, MDBList, TMDB e OpenSubtitles numa tela só. A chave do
@@ -183,8 +192,8 @@ internal fun ConfigLauncherActivity.abaContaResto(c: LinearLayout) {
         val tem = LegendaBaixar.temConta(this)
         ui.post {
             if (isDestroyed) return@post
-            atual = p; linhaAudio.valor(IdiomaPlayer.rotulo(this, p))
-            ad = todas.audiodescricao; sdh = todas.surdos; linhaAd.ligado(ad); linhaSdh.ligado(sdh)
+            linhaAudio.valor(IdiomaPlayer.rotulo(this, p))
+            linhaAd.ligado(todas.audiodescricao); linhaSdh.ligado(todas.surdos)
             linhaLeg.valor(getString(if (tem) R.string.legenda_conta_sim else R.string.legenda_conta_nao))
         }
     }
@@ -204,7 +213,7 @@ internal fun ConfigLauncherActivity.pedirContaLegenda(erro: String? = null, aoGr
     val senha = campo(getString(R.string.cl_os_senha), T or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD)
         .apply { contentDescription = hint }   // senha não é lida: o leitor de tela diz o nome do campo
     val caixa = LinearLayout(this).apply {
-        orientation = LinearLayout.VERTICAL; setPaddingRelative(48, 16, 48, 0)
+        orientation = LinearLayout.VERTICAL; setPaddingRelative(dp(24), dp(8), dp(24), 0)
         if (erro != null) addView(Estilo.texto(this@pedirContaLegenda, Estilo.Papel.LEGENDA, erro).apply { setTextColor(coral) })
         addView(chave); addView(usuario); addView(senha)
     }
@@ -307,7 +316,7 @@ internal fun ConfigLauncherActivity.montarContasTv(caixa: LinearLayout, contas: 
             // Com o controle parental ligado, apagar e cadastrar pedem o PIN: cadastrar de novo muda o id dos canais e
             // os bloqueados por canal deixariam de valer.
             exigirPinSeParental {
-                trabalho.execute {
+                leitura.execute {
                 val somem = runCatching { br.paulo.tvlauncher.player.schedulesLostWith(this, f.id) }.getOrDefault(0)
                 ui.post post@{
                 if (isDestroyed) return@post
@@ -317,7 +326,7 @@ internal fun ConfigLauncherActivity.montarContasTv(caixa: LinearLayout, contas: 
                         if (somem > 0) "\n\n" + getString(R.string.cl_apagar_conta_agenda, somem) else "")
                     .setPositiveButton(getString(R.string.cl_apagar)) { _, _ ->
                         // Apagar mexe no cofre (Keystore) e nos caches da conta: fora da thread da tela (caça 03/12/2026).
-                        trabalho.execute {
+                        leitura.execute {
                             PlayerArmazem.apagar(this, f.id)
                             ui.post { if (!isDestroyed) recarregarAba() }
                         }
@@ -384,7 +393,7 @@ internal fun ConfigLauncherActivity.pedirContaTv(tipo: String, antes: List<Strin
         T or android.text.InputType.TYPE_TEXT_VARIATION_URI, antes?.getOrNull(3))
     val caixa = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        setPaddingRelative(48, 16, 48, 0)
+        setPaddingRelative(dp(24), dp(8), dp(24), 0)
         if (erro != null) addView(Estilo.texto(this@pedirContaTv, Estilo.Papel.LEGENDA, erro).apply { setTextColor(coral) })
         addView(endereco)
         if (xtream) { addView(usuario); addView(senha); addView(reservas) }
@@ -396,7 +405,7 @@ internal fun ConfigLauncherActivity.pedirContaTv(tipo: String, antes: List<Strin
         .setPositiveButton(getString(R.string.cl_cadastrar)) { _, _ ->
             val campos = listOf(nome.text.toString(), endereco.text.toString(), usuario.text.toString(), senha.text.toString(), reservas.text.toString())
             // Cadastrar grava no cofre (Keystore): fora da thread da tela; a resposta volta nela (caça 03/12/2026).
-            trabalho.execute {
+            leitura.execute {
                 val r = PlayerArmazem.adicionar(this, campos[0], tipo, campos[1], campos[2], campos[3], reservas = campos[4])
                 ui.post {
                     if (isDestroyed) return@post
@@ -421,7 +430,7 @@ internal fun ConfigLauncherActivity.trocarEnderecoTv(f: FonteTv, digitado: Strin
     }
     val caixa = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        setPaddingRelative(48, 16, 48, 0)
+        setPaddingRelative(dp(24), dp(8), dp(24), 0)
         if (erro != null) addView(Estilo.texto(this@trocarEnderecoTv, Estilo.Papel.LEGENDA, erro).apply { setTextColor(coral) })
         addView(Estilo.texto(this@trocarEnderecoTv, Estilo.Papel.LEGENDA, getString(R.string.cl_trocar_endereco_det)))
         addView(campo)
@@ -432,7 +441,7 @@ internal fun ConfigLauncherActivity.trocarEnderecoTv(f: FonteTv, digitado: Strin
         .setPositiveButton(getString(R.string.cl_trocar_endereco_ok)) { _, _ ->
             val novo = campo.text.toString()
             // Grava no cofre (Keystore): fora da thread da tela.
-            trabalho.execute {
+            leitura.execute {
                 val r = PlayerArmazem.trocarEndereco(this, f.id, novo)
                 ui.post {
                     if (isDestroyed) return@post

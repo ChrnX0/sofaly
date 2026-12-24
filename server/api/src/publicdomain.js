@@ -44,9 +44,14 @@ export const MANIFEST = Object.freeze({
 // 1º caractere letra ou número: "pd:.." passava e virava https://archive.org/metadata/.. (a página inicial do Archive).
 const ID_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$/;
 
-/** Termo de busca seguro para a consulta do Archive (só letras, números e espaço; até 60). Vazio = sem busca. */
+/**
+ * Termo de busca seguro para a consulta do Archive (só letras, números e espaço; até 60). Vazio = sem busca.
+ * AND, OR e NOT em maiúsculas são operadores do Archive (só "AND" voltava vazio; "and" acha filmes). Em minúsculas são
+ * palavras comuns.
+ */
 export function cleanSearch(s) {
-  return String(s ?? '').normalize('NFKC').replace(/[^\p{L}\p{N} ]+/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 60);
+  return String(s ?? '').normalize('NFKC').replace(/[^\p{L}\p{N} ]+/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 60)
+    .replace(/\b(AND|OR|NOT)\b/g, (w) => w.toLowerCase());
 }
 
 /** Lê os extras do caminho do Stremio ("skip=50&search=nosferatu"). */
@@ -154,7 +159,9 @@ const reply = (obj, status = 200) => new Response(JSON.stringify(obj), {
 async function getJson(url, fetcher) {
   const r = await fetcher(url, {
     headers: { 'User-Agent': USER_AGENT, Accept: 'application/json' },
-    cf: { cacheTtl: CACHE_SEC, cacheEverything: true },
+    // Só resposta boa fica na borda. Com cacheTtl a Cloudflare guarda qualquer status: um 503 de um segundo do Archive
+    // deixava aquela página do catálogo fora do ar por 6 h.
+    cf: { cacheEverything: true, cacheTtlByStatus: { '200-299': CACHE_SEC, '300-599': 0 } },
   });
   if (!r.ok) throw new Error(`archive ${r.status}`);
   return r.json();

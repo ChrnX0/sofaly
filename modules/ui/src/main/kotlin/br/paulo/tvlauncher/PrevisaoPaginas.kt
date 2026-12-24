@@ -256,15 +256,16 @@ internal fun PrevisaoActivity.paginaDetalhes(q: PrevisaoQuadro): PaginaDetalhes 
 
     val sol = cartao(getString(R.string.pt_sol))
     val nascerMin = minutos(d.dNascer[0]); val poenteMin = minutos(d.dPoente[0])
-    sol.contentDescription = "${getString(R.string.pt_sol)}: ↑ ${d.dNascer[0].substring(11)}, ↓ ${d.dPoente[0].substring(11)}"
+    val nasce = TimeText.minuteOfDay(nascerMin); val poe = TimeText.minuteOfDay(poenteMin)   // no 12/24 h da TV, como o relógio
+    sol.contentDescription = "${getString(R.string.pt_sol)}: ↑ $nasce, ↓ $poe"
     sol.addView(ArcoSol(this, ((agoraMin - nascerMin).toFloat() / (poenteMin - nascerMin)).coerceIn(-0.05f, 1.05f)).apply { minimumHeight = dp(64) },
         // O arco fica com o que sobra: com altura fixa ele espremia a linha dos horários embaixo (letras saíam da
         // caixa, 24/11/2026, checagem de corte vertical).
         LinearLayout.LayoutParams(-1, 0, 1f).apply { topMargin = dp(4) })
     sol.addView(LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
-        addView(texto(18f, textoSuave).apply { text = "↑ ${d.dNascer[0].substring(11)}" }, LinearLayout.LayoutParams(0, -2, 1f))
-        addView(texto(18f, textoSuave).apply { text = "↓ ${d.dPoente[0].substring(11)}"; gravity = Gravity.END }, LinearLayout.LayoutParams(0, -2, 1f))
+        addView(texto(18f, textoSuave).apply { text = "↑ $nasce" }, LinearLayout.LayoutParams(0, -2, 1f))
+        addView(texto(18f, textoSuave).apply { text = "↓ $poe"; gravity = Gravity.END }, LinearLayout.LayoutParams(0, -2, 1f))
     })
 
     val lua = cartao(getString(R.string.pt_lua))

@@ -26,7 +26,6 @@ export class Fleet extends DurableObject {
 
   /** Hash da rede [prefix] no dia [day] (16 hex). Só o sal de hoje fica guardado. */
   async netKey(prefix, day) {
-    this.sql.exec('DELETE FROM salts WHERE day < ?', day);
     let salt = this.sql.exec('SELECT salt FROM salts WHERE day = ?', day).toArray()[0]?.salt;
     if (!salt) {
       salt = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -40,6 +39,8 @@ export class Fleet extends DurableObject {
   clean(day) {
     this.sql.exec('DELETE FROM cases WHERE day < ?', day - KEEP_DAYS);
     this.sql.exec('DELETE FROM homes WHERE day < ?', day - KEEP_DAYS);
+    // Aqui, e não só no próximo pacote: a noite (nightly) passa mesmo num dia em que nenhuma casa manda nada.
+    this.sql.exec('DELETE FROM salts WHERE day < ?', day);
   }
 
   async add(p, now, prefix = 'none') {
