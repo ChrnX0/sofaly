@@ -1,0 +1,42 @@
+# Descartável: o que o screenrecord manda com a tela parada (vídeo ao vivo do painel). Não vai para a main.
+name: Prova do vídeo com a tela parada
+on:
+  push:
+    branches: [prova-celular-lote2]
+permissions:
+  contents: read
+concurrency:
+  group: prova-video
+  cancel-in-progress: true
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { api: 34, target: android-tv, arch: x86, profile: tv_1080p }
+          - { api: 30, target: default, arch: x86_64, profile: pixel_6 }
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: ${{ matrix.target }}
+          ram-size: 4096M
+          arch: ${{ matrix.arch }}
+          profile: ${{ matrix.profile }}
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim -noaudio -camera-back none -camera-front none
+          script: python3 -u prova/video_parado.py
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: video-${{ matrix.api }}
+          path: prova/saida-video
