@@ -254,8 +254,9 @@ internal fun ConfigLauncherActivity.abaAparencia(c: LinearLayout) {
     linhaEndereco = linha(getString(R.string.cl_end_clima), detalheEndereco(), seta = true) {
         pedirEndereco { cep, numero ->
             linhaEndereco.detalhe(getString(R.string.cl_procurando_end))
-            trabalho.execute {
-                val r = LocalClima.definirPorCep(this, cep, numero)
+            // Fora da `trabalho`: ela morre com a tela, e sair durante a busca perdia o endereço digitado.
+            br.paulo.tvlauncher.Fundo.rodar("Endereco") {
+                val r = LocalClima.definirPorCep(applicationContext, cep, numero)
                 ui.post { if (!isDestroyed) linhaEndereco.detalhe(r.fold({ detalheEndereco() }, { getString(R.string.cl_nao_deu, br.paulo.tvlauncher.ErroClaro.mensagem(this, it)) })) }
             }
         }
