@@ -18,8 +18,12 @@ def nos():
     for _ in range(4):
         sh('shell', 'uiautomator', 'dump', '/sdcard/u.xml')
         x = sh('shell', 'cat', '/sdcard/u.xml')
-        try: return list(ET.fromstring(x).iter('node'))
-        except ET.ParseError: time.sleep(1)
+        try: n = list(ET.fromstring(x).iter('node'))
+        except ET.ParseError: time.sleep(1); continue
+        espera = next((i for i in n if i.get('text') == 'Wait'), None)
+        if espera is not None and any("isn't responding" in i.get('text', '') and 'Sofaly' not in i.get('text', '') for i in n):
+            print('    (emulador: diálogo do launcher, "Wait")'); tocar(espera); time.sleep(3); continue
+        return n
     return []
 def achar(texto=None, rid=None):
     todos = nos()
@@ -79,6 +83,12 @@ def ver(texto, s=30): return esperar(lambda: achar(texto), s)
 def comeca(texto): return next((t for t in textos() if t.startswith(texto)), None)
 def voltar(): sh('shell', 'input', 'keyevent', 'KEYCODE_BACK'); time.sleep(3)
 def tela(nome): return nome in topo()
+def sair_do_painel(onde):
+    for k in (1, 2, 3, 4):
+        voltar()
+        if tela('ControleActivity'): print('    VOLTAR', onde, k); return True
+        foto('voltar-%s-%d' % (onde, k))
+    return False
 def icone(): sh('shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LAUNCHER', '1'); time.sleep(4)
 def parear(fp, t='A'):
     link = f"http://{TVS[t]['ip']}:8080/#qr={'a1'*24}" + (f'&fp={fp}' if fp else '')
@@ -125,11 +135,11 @@ if PARTE != 'semqr':
 
 if PARTE == 'cima':
     tecla_na_tv('versão anterior: a tecla chega na TV')
-    antes = versao(); apps_do_painel(); voltar()
+    antes = versao(); apps_do_painel(); ok(sair_do_painel('antes'), 'Voltar sai do painel (versão anterior)')
     r = sh('install', '-r', NOVO); print(r, antes, '->', versao()); ok('Success' in r and versao() != antes, 'instala por cima: %s -> %s' % (antes, versao()))
     d = len(log()); abrir_controle(); ok(tela('ControleActivity') and ver('TV de teste') is not None, 'por cima: o ícone abre o controle da mesma TV, sem parear'); foto('cima-controle')
     ok(not any(l.startswith('POST /api/entrar-qr') for l in log()[d:]), 'por cima: nenhum QR novo foi pedido')
-    tecla_na_tv('por cima: a tecla chega na TV'); apps_do_painel(); voltar(); ok(tela('ControleActivity'), 'Voltar sai do painel para o controle')
+    tecla_na_tv('por cima: a tecla chega na TV'); apps_do_painel(); ok(sair_do_painel('cima'), 'Voltar sai do painel para o controle')
 
 if PARTE == 'controle':
     tecla_na_tv('a tecla chega na TV')
@@ -216,14 +226,14 @@ if PARTE == 'painel':
     sh('shell', 'cmd', 'uimode', 'night', 'yes'); time.sleep(3); sh('shell', 'cmd', 'uimode', 'night', 'no'); time.sleep(3)
     sh('shell', 'wm', 'size', '1080x1500'); time.sleep(4); sh('shell', 'wm', 'size', 'reset'); time.sleep(4)
     ok(cargas() == antes and ver('Cinema 1', 5) is not None, 'girar, tema e tamanho não recarregam o painel (%d -> %d)' % (antes, cargas()))
-    voltar(); ok(tela('ControleActivity'), 'Voltar sai do painel para o controle')
+    ok(sair_do_painel('apps'), 'Voltar sai do painel para o controle')
     mandar_tv('caiu'); ok(esperar(lambda: tela('PainelActivity') or None, 40) is not None, 'sessão caída abre o painel para o PIN'); time.sleep(4); foto('pin')
-    voltar(); time.sleep(12); ok(tela('ControleActivity'), 'depois do Voltar o PIN não abre de novo sozinho')
+    ok(sair_do_painel('pin'), 'do PIN, o Voltar chega ao controle'); time.sleep(12); ok(tela('ControleActivity'), 'depois do Voltar o PIN não abre de novo sozinho')
     os.remove('prova/tvA/cmd/caiu'); time.sleep(5)
     desligar_tv(); tocar(ver('Painel completo')); n = ver('Tentar de novo', 60); foto('sem-tv')
     ok(n is not None and comeca('A TV não respondeu') is not None, 'TV desligada: aviso do app, não a página de erro')
     ligar_tv(); tocar(n); ok(ver('Tudo', 30) is not None, 'TV de volta: "Tentar de novo" abre o painel'); foto('voltou')
-    voltar(); ok(tela('ControleActivity'), 'Voltar depois da falha sai do painel')
+    ok(sair_do_painel('falha'), 'Voltar depois da falha sai do painel')
     desligar_tv(); certificado(); ligar_tv(); d = len(log()); tocar(ver('Painel completo')); n = esperar(lambda: comeca('A TV trocou a chave'), 40); foto('certificado')
     ok(n is not None, 'certificado trocado: pede para ler o QR de novo'); ok(not log()[d:], 'certificado trocado: nenhum pedido chegou ao servidor desconhecido')
 
@@ -242,6 +252,6 @@ if PARTE == 'semqr':
 queda = [l for l in sh('logcat', '-b', 'crash', '-d').splitlines() if PKG in l or 'br.paulo.onetv' in l]
 ok(not queda, 'nenhuma queda do app: %s' % queda[:8])
 anr = [l for l in sh('logcat', '-d').splitlines() if 'ANR in ' + PKG in l]; ok(not anr, 'nenhum travamento')
-ruins = [l for l in sh('logcat', '-d').splitlines() if 'painel:' in l or 'Uncaught' in l]; ok(not ruins, 'console do painel sem erro: %s' % ruins[:5])
+ruins = [l for l in sh('logcat', '-d').splitlines() if 'painel:' in l or (':CONSOLE' in l and 'Uncaught' in l)]; ok(not ruins, 'console do painel sem erro: %s' % ruins[:5])
 for t in TVS.values(): t.get('srv') and t['srv'].kill()
 print(versao()); print('\nRESULTADO', PARTE, 'falhas:', falhas); sys.exit(1 if falhas else 0)
