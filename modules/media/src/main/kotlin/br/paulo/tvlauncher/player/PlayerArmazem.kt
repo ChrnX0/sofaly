@@ -85,7 +85,8 @@ object PlayerArmazem {
 
     /**
      * Para o backup completo: as contas, ou null se o arquivo existe e não deu para ler. [fontes] devolve lista vazia
-     * nesse caso, e o backup guardava "nenhuma conta"; restaurar a cópia depois apagava as contas da TV.
+     * nesse caso, e o backup guardava "nenhuma conta"; restaurar a cópia depois apagava as contas da TV. A TV ao vivo
+     * aberta usa para distinguir "apagou todas" de "não deu para ler agora".
      */
     fun fontesParaBackup(ctx: Context): List<FonteTv>? = if (!contasExistem()) emptyList() else fontesOuNull(ctx)
 

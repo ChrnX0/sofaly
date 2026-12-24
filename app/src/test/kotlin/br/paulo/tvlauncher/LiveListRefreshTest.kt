@@ -111,6 +111,29 @@ class LiveListRefreshTest {
         esperar("lista do disco") { tokens(a) == setOf("2") }
     }
 
+    @Test fun apagarTodasAsContasTiraOsCanaisDaTela() {
+        guardar(token = 1, horas = 1); lista = ""
+        val a = abrir()
+        esperar("canal da lista guardada") { campo<Canal?>(a, "atual") != null && !campo<Boolean>(a, "recarregandoGuia") }
+        tela!!.pause().stop()
+        assertTrue(PlayerArmazem.apagar(ctx, fonte.id))
+        tela!!.start().resume()
+        esperar("sem canais") { campo<List<Canal>>(a, "canais").isEmpty() }
+        assertEquals(null, campo<Canal?>(a, "atual"))
+        assertEquals(null, campo<Canal?>(a, "tocando"))
+    }
+
+    @Test fun servidorForaDoArNaoTiraOsCanais() {
+        guardar(token = 1, horas = 1); lista = ""
+        val a = abrir()
+        esperar("canal da lista guardada") { campo<Canal?>(a, "atual") != null && !campo<Boolean>(a, "recarregandoGuia") }
+        tela!!.pause().stop()
+        PlayerArmazem.arquivoCanais(ctx, fonte).delete()   // sem cópia e sem servidor: a lista nova sai vazia
+        tela!!.start().resume()
+        esperar("conferência acabar") { !campo<Boolean>(a, "recarregandoGuia") }
+        assertEquals(setOf("1"), tokens(a))
+    }
+
     @Test fun semListaTentaDeNovoAoVoltar() {
         lista = ""
         val a = abrir()
