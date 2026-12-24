@@ -116,7 +116,7 @@ function linhaChave(chave, ligado, e) {
  * Nome próprio (03/12/2026): chamava carregarChaves, o mesmo da digital em chave.js, e a de chave.js (carregada depois)
  * tomava o lugar: as chaves sumiam e o filtro noturno salvava 00:00-00:00. PanelScriptNamesTest recusa nome repetido.
  */
-async function carregarChavesExtras(dados) {
+async function carregarChavesExtras(dados, gravou = '') {   // [gravou]: 'filtro', 'noite' ou 'dormir', o cartão que acabou de ser salvo
   const e = dados || await chamar('GET', '/api/extras/estado');
   const abas = e.abas || {};
   const lugar = {};
@@ -132,20 +132,22 @@ async function carregarChavesExtras(dados) {
     if (cartao) { cartao.querySelector('.lista-chaves').append(linhaChave(chave, ligado, e)); cartao.hidden = false; }
     else lista.append(linhaChave(chave, ligado, e));
   }
-  if (e.noite) { $('noiteInicio').value = hhmm(e.noite.inicio); $('noiteFim').value = hhmm(e.noite.fim); }
-  $('filtroInicio').value = hhmm(e.filtro.inicio);
-  $('filtroFim').value = hhmm(e.filtro.fim);
-  $('filtroForca').value = e.filtro.forca;
-  $('macWol').value = e.mac || '';
-  $('ipWol').value = e.pcIp || '';
+  // Esta resposta também é a de ligar uma chave: o que está digitado nos outros cartões e ainda não foi salvo fica.
+  if (e.noite) { campoDaTv($('noiteInicio'), hhmm(e.noite.inicio), gravou === 'noite'); campoDaTv($('noiteFim'), hhmm(e.noite.fim), gravou === 'noite'); }
+  campoDaTv($('filtroInicio'), hhmm(e.filtro.inicio), gravou === 'filtro');
+  campoDaTv($('filtroFim'), hhmm(e.filtro.fim), gravou === 'filtro');
+  campoDaTv($('filtroForca'), String(e.filtro.forca), gravou === 'filtro');
+  campoDaTv($('macWol'), e.mac || '');
+  campoDaTv($('ipWol'), e.pcIp || '');
   mostrar($('otaExtras'), e.otaPendente ? 'Há uma atualização do sistema esperando a janela das 3h.' : '');
   if (e.diarioErro) mostrar($('statusExtras'), 'Diário de acessos: ' + e.diarioErro);
   // 2ª leva (10/11/2026)
-  $('dormirInicio').value = hhmm(e.dormir.inicio);
-  $('dormirFim').value = hhmm(e.dormir.fim);
-  $('dormirTeto').value = e.dormir.teto;
-  $('dormirApps').value = e.dormir.apps;
-  desenharDias(e.dormir.dias || []);
+  const dormiu = gravou === 'dormir';
+  campoDaTv($('dormirInicio'), hhmm(e.dormir.inicio), dormiu);
+  campoDaTv($('dormirFim'), hhmm(e.dormir.fim), dormiu);
+  campoDaTv($('dormirTeto'), String(e.dormir.teto), dormiu);
+  campoDaTv($('dormirApps'), e.dormir.apps, dormiu);
+  desenharDias(e.dormir.dias || [], dormiu);
   mostrar($('livreExtras'), 'Espaço livre na TV: ' + e.livre);
   if (e.chaves.TOCANDO_AGORA) verTocando();
 }
@@ -154,7 +156,7 @@ $('btnFiltroExtras').addEventListener('click', async () => {
   try {
     await carregarChavesExtras(await chamar('POST', '/api/extras/filtro', {
       inicio: minutos($('filtroInicio').value), fim: minutos($('filtroFim').value), forca: Number($('filtroForca').value),
-    }));
+    }), 'filtro');
     mostrar($('statusFiltro'), 'Filtro salvo.');   // no cartão do filtro (Tela e energia); #statusExtras fica em Avançado
   } catch (e) { mostrar($('statusFiltro'), textoErro(e)); }
 });
@@ -164,7 +166,7 @@ $('btnFiltroExtras').addEventListener('click', async () => {
 $('btnNoiteCasa').addEventListener('click', async () => {
   if (!$('noiteInicio').value || !$('noiteFim').value) return;   // campos ainda vazios (estado não chegou): não grava 00:00
   try {
-    await carregarChavesExtras(await chamar('POST', '/api/extras/noite', { inicio: minutos($('noiteInicio').value), fim: minutos($('noiteFim').value) }));
+    await carregarChavesExtras(await chamar('POST', '/api/extras/noite', { inicio: minutos($('noiteInicio').value), fim: minutos($('noiteFim').value) }), 'noite');
     mostrar($('statusNoiteCasa'), 'Noite da casa salva.');
   } catch (e) { mostrar($('statusNoiteCasa'), textoErro(e)); }
 });
@@ -314,14 +316,14 @@ async function listaApps() {
   return appsCena;
 }
 async function listaBotoes() {
-  if (!botoesCena) {
+  if (!botoesCena || !botoesCena.length) {   // vazia: pode ter sido ligado um botão depois
     const r = await chamar('GET', '/api/plugins');
     botoesCena = (r.botoes || []).filter((b) => b.ligado).map((b) => [b.pacote, b.nome]);
   }
   return botoesCena;
 }
 async function listaCasa() {
-  if (!casaCena) {
+  if (!casaCena || !casaCena.length) {   // vazia: a casa pode ter sido configurada depois
     const r = await chamar('GET', '/api/extras/casa');
     casaCena = (r.aparelhos || []).map((a) => [a.id, a.nome]);
   }
@@ -377,9 +379,12 @@ function camposDe(a, i) {
       const s = menu(c.app ? 'App' : c.plugin ? 'Botão de outro app' : 'Aparelho', [[a[c.k] || '', 'Carregando…']], a[c.k] || '', (v) => { a[c.k] = v; atualizarCena(); });
       caixa.append(s);
       (c.app ? listaApps() : c.plugin ? listaBotoes() : listaCasa()).then((l) => {
-        if (!l.length) { s.options[0].textContent = c.casa ? 'Casa não configurada' : c.plugin ? 'Nenhum botão ligado' : 'Nenhum app'; return; }
-        s.replaceChildren(...l.map(([v, t]) => { const o = document.createElement('option'); o.value = v; o.textContent = t; return o; }));
-        if (!a[c.k] || !l.some(([v]) => v === a[c.k])) a[c.k] = l[0][0];
+        if (!l.length && !a[c.k]) { s.options[0].textContent = c.casa ? 'Casa não configurada' : c.plugin ? 'Nenhum botão ligado' : 'Nenhum app'; return; }
+        // O que a cena já usa e não está mais na lista (app removido, aparelho fora do ar) continua no menu: trocar pelo
+        // primeiro da lista fazia "Salvar" gravar outra coisa sem a pessoa pedir.
+        const itens = a[c.k] && !l.some(([v]) => v === a[c.k]) ? [[a[c.k], a[c.k]], ...l] : l;
+        s.replaceChildren(...itens.map(([v, t]) => { const o = document.createElement('option'); o.value = v; o.textContent = t; return o; }));
+        if (!a[c.k]) a[c.k] = l[0][0];
         s.value = a[c.k]; atualizarCena();
       }).catch((e) => { s.options[0].textContent = 'Não consegui listar'; mostrar($('statusCena'), textoErro(e)); });
     }
@@ -511,7 +516,8 @@ function desenharGatilhos(gatilhos, cenas, soSe, perfis) {
   }
 }
 
-$('btnGatilhos').addEventListener('click', async () => {
+/** O que está escolhido na tela: { corpo: evento -> cena, soSe: evento -> condições }. */
+function lerGatilhos() {
   const corpo = {};
   const soSe = {};
   for (const sel of $('gatilhosLista').querySelectorAll('select[data-evento]')) if (sel.value) corpo[sel.dataset.evento] = sel.value;
@@ -522,17 +528,32 @@ $('btnGatilhos').addEventListener('click', async () => {
     if (p) l.push(p);
     if (l.length) soSe[ss.dataset.evento] = l;
   }
+  return { corpo, soSe };
+}
+
+/** Criar ou apagar uma cena lê tudo de novo: as escolhas de evento que ainda não foram salvas continuam na tela. */
+let gatilhosDaTv = null;
+function atualizarGatilhos(r) {
+  const antes = lerGatilhos();
+  const mudou = gatilhosDaTv !== null && JSON.stringify(antes) !== gatilhosDaTv;
+  desenharGatilhos(r.gatilhos || {}, r.cenas, r.so_se || {}, r.perfis || []);
+  gatilhosDaTv = JSON.stringify(lerGatilhos());
+  if (mudou) desenharGatilhos(antes.corpo, r.cenas, antes.soSe, r.perfis || []);
+}
+
+$('btnGatilhos').addEventListener('click', async () => {
+  const { corpo, soSe } = lerGatilhos();
   try {
     if (await comPin('Eventos', 'Salvar os eventos que rodam cenas?', 'Salvar', async () => {
       await chamar('POST', '/api/extras/cenas/gatilhos', corpo);
       return chamar('POST', '/api/extras/cenas/so-se', soSe);
-    })) mostrar($('statusGatilhos'), 'Salvo.');
+    })) { gatilhosDaTv = JSON.stringify({ corpo, soSe }); mostrar($('statusGatilhos'), 'Salvo.'); }
   } catch (e) { mostrar($('statusGatilhos'), textoErro(e)); }
 });
 
 async function carregarCenas() {
   const r = await chamar('GET', '/api/extras/cenas');
-  desenharGatilhos(r.gatilhos || {}, r.cenas, r.so_se || {}, r.perfis || []);
+  atualizarGatilhos(r);
   const lista = $('listaCenas');
   lista.replaceChildren();
   if (!r.cenas.length) { const p = document.createElement('p'); p.className = 'aviso'; p.textContent = 'Nenhuma cena ainda.'; lista.append(p); }
@@ -541,7 +562,11 @@ async function carregarCenas() {
     const nome = document.createElement('strong'); nome.textContent = c.nome;
     const editar = document.createElement('button'); editar.type = 'button'; editar.className = 'botao-secundario'; editar.textContent = 'Editar';
     editar.addEventListener('click', () => {
-      try { const o = JSON.parse(c.acoes); acoesCena = (Array.isArray(o) ? o : o.acoes || []).slice(0, MAX_ACOES_CENA); } catch (e) { acoesCena = []; }
+      let l;
+      try { const o = JSON.parse(c.acoes); l = (Array.isArray(o) ? o : o.acoes || []).slice(0, MAX_ACOES_CENA); } catch (e) { l = []; }
+      // Cena criada pelo Claude pode ter um tipo que esta lista não monta: diz, em vez de o botão não fazer nada.
+      if (l.some((a) => !a || !TIPO_POR_NOME[a.tipo])) { mostrar($('statusCena'), 'JSON inválido ou com tipo que a lista não conhece: {"acoes":[...]}.'); return; }
+      acoesCena = l;
       $('nomeCena').value = c.nome; desenharCena();
       mostrar($('statusCena'), 'Salvar com o mesmo nome substitui a cena e gera um link novo (o antigo para de funcionar).');
       $('nomeCena').scrollIntoView({ block: 'center' });
@@ -621,7 +646,7 @@ async function mudarRepoLoja(repo, remover, botao) {
   try {
     const res = await comPin(remover ? 'Tirar' : 'Somar', remover ? `Tirar ${repo} da loja?` : `Somar ${repo} à loja? A TV vai aceitar instalar o que esse projeto publicar.`,
       remover ? 'Tirar' : 'Somar', () => chamar('POST', '/api/extras/loja/repo', { repo, remover }));
-    if (res) { $('repoLoja').value = ''; carregarLoja(); }
+    if (res) { if (!remover) $('repoLoja').value = ''; carregarLoja(); }
   } catch (e) { mostrar($('statusLoja'), textoErro(e)); }
   if (botao) botao.disabled = false;
 }
@@ -763,8 +788,10 @@ $('btnApagarDiario').addEventListener('click', async () => {
 const DIAS = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
 
 /** Uma linha por dia, com início e fim; os dois vazios = segue o padrão. */
-function desenharDias(dias) {
+function desenharDias(dias, gravou = false) {
   const lista = $('dormirDias');
+  const naTela = () => [...lista.querySelectorAll('input')].map((i) => i.value).join(',');
+  if (!gravou && lista.dataset.daTv !== undefined && naTela() !== lista.dataset.daTv) return;   // horário digitado e não salvo fica
   lista.replaceChildren();
   DIAS.forEach((nome, d) => {
     const linha = document.createElement('p');
@@ -776,6 +803,7 @@ function desenharDias(dias) {
     linha.append(nome.padEnd(8, ' ') + ' ', ini, ' até ', fim);
     lista.append(linha);
   });
+  lista.dataset.daTv = naTela();
 }
 
 /** Os 7 dias para mandar: os dois horários preenchidos = horário próprio; senão null (segue o padrão). */
@@ -793,7 +821,7 @@ $('btnDormir').addEventListener('click', async () => {
   try {
     const r = await comPin('Hora de dormir', 'Salvar o horário, o teto do volume e os apps liberados', 'Salvar',
       () => chamar('POST', '/api/extras/dormir', corpo));
-    if (r) { carregarChavesExtras(r); mostrar($('statusDormir'), 'Salvo.'); }
+    if (r) { carregarChavesExtras(r, 'dormir'); mostrar($('statusDormir'), 'Salvo.'); }
   } catch (e) { mostrar($('statusDormir'), textoErro(e)); }
 });
 
@@ -850,8 +878,10 @@ const NOMES_ORIGEM = { painel: 'painel', claude: 'Claude', adb: 'adb', tv: 'TV' 
 $('btnDiario').addEventListener('click', async () => {
   try {
     const d = await chamar('GET', '/api/extras/diario-tv');
-    $('campoWebhook').value = d.webhook || '';
-    for (const c of $('origensWebhook').querySelectorAll('input')) c.checked = d.origens.includes(c.value);
+    // "Desfazer" uma mudança lê o diário de novo: o link digitado e as origens marcadas, ainda não salvos, ficam.
+    const intocado = $('campoWebhook').value === ($('campoWebhook').dataset.daTv || '');
+    campoDaTv($('campoWebhook'), d.webhook || '');
+    if (intocado) for (const c of $('origensWebhook').querySelectorAll('input')) c.checked = d.origens.includes(c.value);
     if (d.webhook && d.ultimo) mostrar($('statusWebhook'), 'Última chamada do link: ' + d.ultimo);
     const linhas = d.itens.map((i) => {
       const quando = new Date(i.quando).toLocaleString(localPainel(), { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
@@ -924,13 +954,14 @@ $('btnConsumo').addEventListener('click', async () => {
 /** Estados do Home Assistant que aparecem para todo aparelho; os outros (valor de sensor, "heat"...) ficam como vêm. */
 const ESTADO_CASA = { on: 'ligado', off: 'desligado', unavailable: 'fora do ar', unknown: 'sem leitura' };
 
-async function carregarCasa() {
+async function carregarCasa(gravou = false) {   // [gravou]: endereço salvo ou esquecido agora
   const r = await chamar('GET', '/api/extras/casa');
-  $('casaEndereco').value = r.endereco || '';
-  $('casaSensor').value = r.campainha || '';
-  $('casaCamera').value = r.camera || '';
-  $('casaPessoa').value = r.pessoa || '';
-  $('casaAlarme').value = r.alarme || '';
+  // Ligar uma luz lê a casa de novo: o que está digitado e ainda não foi salvo fica.
+  campoDaTv($('casaEndereco'), r.endereco || '', gravou);
+  campoDaTv($('casaSensor'), r.campainha || '', gravou === 'tudo');
+  campoDaTv($('casaCamera'), r.camera || '', gravou === 'tudo');
+  campoDaTv($('casaPessoa'), r.pessoa || '', gravou === 'tudo');
+  campoDaTv($('casaAlarme'), r.alarme || '', gravou === 'tudo');
   const lista = $('listaCasa');
   lista.replaceChildren();
   if (r.erroCasa) mostrar($('statusCasa'), r.erroCasa);
@@ -969,7 +1000,7 @@ $('formCasa').addEventListener('submit', async (ev) => {
   try {
     if (await comPin('Home Assistant', 'Guardar o endereço e a chave de acesso na TV?', 'Guardar',
       () => chamar('POST', '/api/extras/casa/config', { endereco, token }))) {
-      $('casaToken').value = ''; mostrar($('statusCasa'), 'Guardado.'); carregarCasa().catch((e) => mostrar($('statusCasa'), textoErro(e)));
+      $('casaToken').value = ''; mostrar($('statusCasa'), 'Guardado.'); casaCena = null; carregarCasa('endereco').catch((e) => mostrar($('statusCasa'), textoErro(e)));
     }
   } catch (e) { mostrar($('statusCasa'), textoErro(e)); }
 });
@@ -995,7 +1026,7 @@ $('formAvisos').addEventListener('submit', async (ev) => {
 $('btnCasaEsquecer').addEventListener('click', async () => {
   try {
     if (await comPin('Esquecer', 'Apagar o endereço e a chave de acesso do Home Assistant da TV?', 'Apagar',
-      () => chamar('POST', '/api/extras/casa/esquecer'))) carregarCasa().catch((e) => mostrar($('statusCasa'), textoErro(e)));
+      () => chamar('POST', '/api/extras/casa/esquecer'))) { casaCena = null; carregarCasa('tudo').catch((e) => mostrar($('statusCasa'), textoErro(e))); }
   } catch (e) { mostrar($('statusCasa'), textoErro(e)); }
 });
 
@@ -1193,8 +1224,9 @@ function desenharAgendaFamilia() {
     linha.append(texto, apagar);
     lista.append(linha);
   }
-  const sel = $('agendaConta'); sel.replaceChildren();
+  const sel = $('agendaConta'), escolhida = sel.value; sel.replaceChildren();
   for (const p of agendaFamilia.perfis) { const o = document.createElement('option'); o.value = p.conta; o.textContent = p.nome; sel.append(o); }
+  if (agendaFamilia.perfis.some((p) => p.conta === escolhida)) sel.value = escolhida;   // apagar uma troca não muda de quem é a nova
   const h = $('agendaHora');
   if (!h.options.length) for (let m = 0; m < 24 * 60; m += 30) { const o = document.createElement('option'); o.value = m; o.textContent = horaAgenda(m); h.append(o); }
   if (!h.dataset.pronto) { h.value = String(14 * 60); h.dataset.pronto = '1'; }

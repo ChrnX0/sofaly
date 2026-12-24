@@ -133,7 +133,7 @@
       try {
         const r = await chamar('POST', '/api/extras/comando', { frase });
         mostrar($('statusComando'), r.texto || '');
-        if (r.entendeu) campo.value = '';
+        if (r.entendeu && campo.value.trim() === frase) campo.value = '';   // o que foi digitado durante o envio fica
         for (const x of (r.exemplos || [])) {
           const li = document.createElement('li');
           li.textContent = x;   // texto sempre por textContent

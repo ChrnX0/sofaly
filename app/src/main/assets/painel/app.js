@@ -3213,8 +3213,9 @@ let certLido = null;
  * uma chave, a pergunta de 3 em 3 s, um erro) apagava o que estava digitado. [gravou]: o que está no campo foi aceito agora.
  */
 function campoDaTv(campo, valor, gravou = false) {
-  if (gravou || campo.value === (campo.dataset.daTv || '')) campo.value = valor;
-  campo.dataset.daTv = valor;
+  const intocado = campo.value === (campo.dataset.daTv === undefined ? '' : campo.dataset.daTv);
+  if (gravou || intocado) campo.value = valor;
+  campo.dataset.daTv = gravou || intocado ? campo.value : valor;   // o que ficou no campo: o navegador pode arrumar o texto
 }
 
 function desenharRoteador(r, gravado = {}) {

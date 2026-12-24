@@ -114,8 +114,8 @@ $('btnAvisosTestar').addEventListener('click', async () => {
 
 // ---------- Meu time e lembretes ----------
 
-function desenharLembretes(l) {
-  $('palavrasMeuTime').value = l.palavras || '';
+function desenharLembretes(l, gravou = false) {
+  campoDaTv($('palavrasMeuTime'), l.palavras || '', gravou);   // apagar um lembrete não apaga as palavras digitadas
   const lista = $('listaLembretes');
   lista.replaceChildren();
   if (!l.lembretes.length) lista.append(el('p', 'aviso', 'Nenhum lembrete nas próximas 24 h.'));
@@ -133,7 +133,7 @@ function desenharLembretes(l) {
 
 $('btnPalavrasMeuTime').addEventListener('click', async () => {
   try {
-    desenharLembretes(await ideias('POST', 'palavras', { texto: $('palavrasMeuTime').value }));
+    desenharLembretes(await ideias('POST', 'palavras', { texto: $('palavrasMeuTime').value }), true);
     mostrar($('statusLembretes'), 'Salvo. A TV procura no guia em alguns segundos; abra esta aba de novo para ver os lembretes.');
   } catch (err) { mostrar($('statusLembretes'), textoErro(err)); }
 });
@@ -169,7 +169,7 @@ $('formMural').addEventListener('submit', async (ev) => {
   if (!texto) return;
   await tentar('itensMural', async () => {
     desenharMural(await ideias('POST', 'mural', { lista: $('listaMural').value, acao: 'adicionar', texto }));
-    $('textoMural').value = '';
+    if ($('textoMural').value.trim() === texto) $('textoMural').value = '';   // o que foi digitado durante o envio fica
   });
 });
 
@@ -308,11 +308,11 @@ function linhaCartao(partes, aoTirar) {
 }
 
 async function mandarCartao(corpo) {
-  try { desenharCartoesHome((await ideias('POST', 'cartoes', corpo)).cartoes); return true; }
+  try { desenharCartoesHome((await ideias('POST', 'cartoes', corpo)).cartoes, corpo.tipo === 'moedas'); return true; }
   catch (err) { mostrar($('statusCartoesHome'), textoErro(err)); return false; }
 }
 
-function desenharCartoesHome(c) {
+function desenharCartoesHome(c, gravouMoedas = false) {
   $('cartoesSemPlano').hidden = !!c.permitido;
   const cont = $('itensContagem'); cont.replaceChildren();
   for (const x of c.contagens) cont.append(linhaCartao([x.nome, x.data.split('-').reverse().join('/')], () => mandarCartao({ tipo: 'contagem', acao: 'remover', nome: x.nome })));
@@ -333,15 +333,21 @@ function desenharCartoesHome(c) {
   for (const x of c.servicos) srv.append(linhaCartao([x.nome, x.url, x.fora ? 'fora do ar' : 'no ar'], () => mandarCartao({ tipo: 'servico', acao: 'remover', nome: x.nome })));
   if (!c.servicos.length) srv.append(el('p', 'aviso', 'Nenhum serviço.'));
 
-  const moe = $('moedasCotacao'); moe.replaceChildren();
+  // Moeda marcada e ainda não salva fica marcada quando a resposta é de outro cartão (contagem, lembrete, serviço).
+  const moe = $('moedasCotacao');
+  const naTela = [...moe.querySelectorAll('input:checked')].map((x) => x.value).join(',');
+  const mudou = !gravouMoedas && moe.dataset.daTv !== undefined && naTela !== moe.dataset.daTv;
+  const marcadas = mudou ? naTela.split(',') : c.moedas;
+  moe.replaceChildren();
   const valor = Object.fromEntries((c.cotacoes || []).map((q) => [q.codigo, q]));
   for (const m of c.ativos.filter((a) => a !== c.moedaCasa)) {
     const r = el('label');
-    const cb = el('input'); cb.type = 'checkbox'; cb.value = m; cb.checked = c.moedas.includes(m);
+    const cb = el('input'); cb.type = 'checkbox'; cb.value = m; cb.checked = marcadas.includes(m);
     const q = valor[m];
     r.append(cb, ' ', el('span', '', m + (q ? ' = ' + q.valor.toLocaleString(undefined, { maximumFractionDigits: q.valor < 100 ? 2 : 0 }) + ' ' + c.moedaCasa : '')));
     moe.append(r, ' ');
   }
+  moe.dataset.daTv = [...moe.querySelectorAll('input')].map((x) => x.value).filter((m) => c.moedas.includes(m)).join(',');
 }
 
 $('formContagem').addEventListener('submit', async (ev) => {
@@ -414,7 +420,8 @@ function desenharSemana(r, d) {
 }
 
 $('btnSemanaMontar').addEventListener('click', async () => {
-  try { await ideias('POST', 'retrospectiva/montar'); carregarIdeias(); } catch (err) { $('textoSemana').textContent = textoErro(err); }
+  // Só a semana: ler a página inteira de novo apagava o que estava marcado e ainda não salvo nos outros cartões.
+  try { await ideias('POST', 'retrospectiva/montar'); const e = await ideias('GET', 'estado'); desenharSemana(e.retrospectiva, e.desempenho); } catch (err) { $('textoSemana').textContent = textoErro(err); }
 });
 
 // ---------- modo simples ----------

@@ -550,6 +550,127 @@ caso('editar no painel uma cena feita na TV', async ({ p }) => {
   ok(resumo === 'Volume: Mudo', `a TV grava "mudo" sem o número de passos: o resumo não inventa ("${resumo}")`);
 });
 
+// ---------- a resposta de um botão não apaga o que está nos outros cartões ----------
+const ESTADO_EXTRAS = () => ({ chaves: { DORMIR: true }, abas: {}, comPin: [], noite: { inicio: 1320, fim: 420 },
+  filtro: { inicio: 1200, fim: 360, forca: 30 }, mac: '', pcIp: '', dormir: { inicio: 1320, fim: 360, teto: 20, apps: '', dias: [] }, livre: '3 GB' });
+caso('recursos da TV: horário ainda não salvo e uma chave ligada', async ({ p }) => {
+  let filtro = { inicio: 1200, fim: 360, forca: 30 };
+  rotas['GET /api/extras/estado'] = ESTADO_EXTRAS;
+  rotas['POST /api/extras/filtro'] = (c) => { filtro = c; return { ...ESTADO_EXTRAS(), filtro }; };
+  await ir(p, 'extras');
+  await p.evaluate(() => carregarChavesExtras());
+  ok(await p.evaluate(() => $('filtroInicio').value + ' ' + $('dormirTeto').value) === '20:00 20', 'os campos começam com o que a TV tem');
+  await p.evaluate(async () => {
+    $('macWol').value = 'AA:BB'; $('dormirApps').value = 'com.x'; $('noiteInicio').value = '23:15';
+    document.querySelector('#dormirDias input[data-dia="2"][data-campo="inicio"]').value = '21:00';
+    $('filtroForca').value = '55'; $('btnFiltroExtras').click();
+  });
+  await ate(async () => /salvo/.test(await p.evaluate(() => $('statusFiltro').textContent)));
+  const v = await p.evaluate(() => [$('macWol').value, $('dormirApps').value, $('noiteInicio').value,
+    document.querySelector('#dormirDias input[data-dia="2"][data-campo="inicio"]').value, $('filtroForca').value].join(' '));
+  ok(v === 'AA:BB com.x 23:15 21:00 55', `o digitado nos outros cartões continua (${v})`);
+});
+caso('Home Assistant: digitar um sensor e acender uma luz', async ({ p }) => {
+  rotas['GET /api/extras/casa'] = () => ({ configurado: true, endereco: 'http://ha:8123', aparelhos: [{ id: 'light.sala', nome: 'Sala', estado: 'on' }] });
+  await ir(p, 'extras');
+  await p.evaluate(() => carregarCasa());
+  await p.evaluate(() => { $('casaSensor').value = 'binary_sensor.porta'; $('listaCasa').querySelector('button').click(); });
+  await ate(() => pedidos('GET /api/extras/casa').length >= 3);
+  await espera(150);
+  ok(await p.evaluate(() => $('casaSensor').value) === 'binary_sensor.porta', 'o sensor digitado continua');
+});
+caso('cenas: escolher um evento e apagar outra cena', async ({ p }) => {
+  let cenas = [{ nome: 'Cinema', acoes: '[]' }, { nome: 'Velha', acoes: '[]' }];
+  rotas['GET /api/extras/cenas'] = () => ({ cenas, gatilhos: {}, so_se: {}, perfis: [] });
+  await ir(p, 'extras');
+  await p.evaluate(() => carregarCenas());
+  await p.evaluate(() => { const s = $('gatilhosLista').querySelector('select[data-evento="tv_ligou"]'); s.value = 'Cinema'; s.dispatchEvent(new Event('change', { bubbles: true })); });
+  cenas = cenas.slice(0, 1);
+  await p.evaluate(() => carregarCenas());
+  ok(await p.evaluate(() => $('gatilhosLista').querySelector('select[data-evento="tv_ligou"]').value) === 'Cinema', 'a escolha não salva continua');
+});
+caso('cenas: editar uma cena com um app que saiu da TV', async ({ p }) => {
+  rotas['GET /api/apps'] = () => ({ apps: [{ pacote: 'com.a', nome: 'App A' }] });
+  rotas['GET /api/extras/cenas'] = () => ({ cenas: [{ nome: 'Filme', acoes: '{"acoes":[{"tipo":"abrir_app","pacote":"com.sumiu"}]}' }], gatilhos: {}, so_se: {}, perfis: [] });
+  await ir(p, 'extras');
+  await p.evaluate(() => carregarCenas());
+  await p.evaluate(() => [...$('listaCenas').querySelectorAll('button')].find((b) => b.textContent === 'Editar').click());
+  await espera(300);
+  ok(/com\.sumiu/.test(await p.evaluate(() => $('acoesCena').value)), 'salvar de novo não troca o app pelo primeiro da lista');
+});
+caso('cenas: editar uma cena com ação que a lista não monta', async ({ p }) => {
+  rotas['GET /api/extras/cenas'] = () => ({ cenas: [{ nome: 'IA', acoes: '{"acoes":[{"tipo":"o_que_estava_vendo"}]}' }], gatilhos: {}, so_se: {}, perfis: [] });
+  await ir(p, 'extras');
+  await p.evaluate(() => carregarCenas());
+  await p.evaluate(() => [...$('listaCenas').querySelectorAll('button')].find((b) => b.textContent === 'Editar').click());
+  ok(await p.evaluate(() => $('statusCena').textContent) !== '', 'diz por que não abriu');
+});
+caso('diário: link digitado e um Desfazer', async ({ p }) => {
+  rotas['GET /api/extras/diario-tv'] = () => ({ itens: [], webhook: '', origens: ['PAINEL'], ultimo: '', passos: [] });
+  await ir(p, 'extras');
+  await p.evaluate(() => $('btnDiario').click()); await espera(200);
+  await p.evaluate(() => { $('campoWebhook').value = 'https://casa.exemplo/x'; $('btnDiario').click(); }); await espera(250);
+  ok(await p.evaluate(() => $('campoWebhook').value) === 'https://casa.exemplo/x', 'o link não salvo continua');
+});
+caso('agenda da família: apagar uma troca com outra pessoa escolhida', async ({ p }) => {
+  await ir(p, 'extras');
+  const v = await p.evaluate(() => {
+    agendaFamilia = { ...agendaFamilia, perfis: [{ conta: 'a', nome: 'A' }, { conta: 'b', nome: 'B' }], entradas: [] };
+    desenharAgendaFamilia(); $('agendaConta').value = 'b'; desenharAgendaFamilia(); return $('agendaConta').value;
+  });
+  ok(v === 'b', 'a pessoa escolhida continua');
+});
+const IDEIAS = () => ({ avisos: { aparelhos: [], tipos: [] }, lembretes: { palavras: 'Santos', lembretes: [{ chave: 'k', hora: '20:00', titulo: 'Jogo', canal: 'X' }] },
+  mural: { compras: [], recados: [] }, aniversarios: [], radios: [], podcasts: [], simples: { apps: [], instalados: [] }, presenca: [], presencaOutras: { entidades: '', ips: '' },
+  retrospectiva: { linhas: ['10 h de filme'] }, desempenho: null });
+caso('Meu time: palavras digitadas e um lembrete apagado', async ({ p }) => {
+  rotas['GET /api/extras/ideias/estado'] = IDEIAS;
+  rotas['POST /api/extras/ideias/lembretes/apagar'] = () => ({ palavras: 'Santos', lembretes: [] });
+  await ir(p, 'extras'); await p.evaluate(() => carregarIdeias());
+  await p.evaluate(() => { $('palavrasMeuTime').value = 'Santos, Brasil'; $('listaLembretes').querySelector('button').click(); });
+  await ate(() => p.evaluate(() => !$('listaLembretes').querySelector('button')));
+  ok(await p.evaluate(() => $('palavrasMeuTime').value) === 'Santos, Brasil', 'as palavras não salvas continuam');
+});
+caso('semana: montar agora com a presença preenchida e não salva', async ({ p }) => {
+  rotas['GET /api/extras/ideias/estado'] = IDEIAS;
+  await ir(p, 'extras'); await p.evaluate(() => carregarIdeias());
+  await p.evaluate(() => { $('presencaIps').value = '192.168.1.20'; $('textoSemana').textContent = ''; $('btnSemanaMontar').click(); });
+  await ate(async () => /10 h/.test(await p.evaluate(() => $('textoSemana').textContent)));
+  await espera(100);
+  ok(await p.evaluate(() => $('presencaIps').value) === '192.168.1.20', 'a presença digitada continua');
+});
+caso('Cuidar de longe: escolhas não gravadas e um lembrete apagado', async ({ p }) => {
+  comPinDepois('POST /api/cuidar/lembrete', { ...RESPOSTAS['/api/cuidar'], lembretes: [] });
+  await ir(p, 'familia');
+  await ate(() => p.evaluate(() => !!$('lembretesCuidar').querySelector('button')));
+  await p.evaluate(() => { $('nomeCuidar').value = 'Bia'; $('acenderCuidar').checked = false; $('lembretesCuidar').querySelector('button').click(); });
+  await darPin(p);
+  await ate(() => p.evaluate(() => !$('lembretesCuidar').querySelector('button')));
+  ok(await p.evaluate(() => !$('lembretesCuidar').querySelector('button')), 'o lembrete apagado sai da lista');
+  const v = await p.evaluate(() => $('nomeCuidar').value + ' ' + $('acenderCuidar').checked);
+  ok(v === 'Bia false', `o que não foi gravado continua (${v})`);
+});
+let sofyCai = true;
+caso('Início: rosto da Sofy volta depois de uma falha', async ({ p }) => {
+  await p.evaluate(() => carregarFaixaSofy());
+  sofyCai = false;
+  await p.evaluate(() => carregarFaixaSofy());
+  ok(await p.evaluate(() => !$('faixaSofyRosto').hidden && !$('faixaSofy').hidden), 'o rosto aparece de novo');
+}, { rotas: () => {
+  sofyCai = true;
+  rotas['GET /api/sofy'] = () => (sofyCai ? erro(500, { erro: 'x' }) : RESPOSTAS['/api/sofy']);
+  rotas['GET /api/observer'] = () => ({ notes: [{ title: 'Oi', text: 'x', at: 1 }] });
+} });
+caso('Início: a volta dos 20 s não tira o foco dos atalhos', async ({ p }) => {
+  rotas['GET /api/config'] = () => ({ ...(RESPOSTAS['/api/config'] || {}), atalhos: ['chave:DORMIR'] });
+  rotas['GET /api/extras/estado'] = ESTADO_EXTRAS;
+  await ir(p, 'inicio');
+  await p.evaluate(() => desenharAtalhos());
+  await p.evaluate(() => $('listaAtalhos').querySelector('input').focus());
+  await p.evaluate(() => desenharAtalhos());
+  ok(await p.evaluate(() => $('listaAtalhos').contains(document.activeElement)), 'o foco continua na chave');
+});
+
 // ---------- roda ----------
 const so = opcao('--so');
 const [parte, partes] = (opcao('--parte') || '1/1').split('/').map(Number);   // --parte 1/3: um terço dos casos (rodar os três ao mesmo tempo)
