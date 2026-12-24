@@ -146,18 +146,23 @@ class VaultActivity : Activity() {
                     } catch (e: Exception) {
                         getString(R.string.drv_falhou, BackupCompleto.motivoNaTela(this, e))
                     }
-                    runOnUiThread {
-                        if (isDestroyed) return@runOnUiThread
-                        rodando = false; atualizar()
-                        if (msg != null) { mostrar(msg); return@runOnUiThread }
-                        mostrar(getString(R.string.drv_restaurado))
-                        // Igual ao restaurar do Drive: o processo recomeça para ler as preferências novas.
-                        android.os.Handler(android.os.Looper.getMainLooper())
-                            .postDelayed({ android.os.Process.killProcess(android.os.Process.myPid()) }, 2500)
-                    }
+                    runOnUiThread { terminouRestaurar(msg) }
                 }
             }
         }
+    }
+
+    /**
+     * Fim da restauração ([erro] null = deu certo). Igual ao restaurar do Drive, o processo recomeça para ler as preferências
+     * novas, também quando a pessoa já saiu desta tela: sem o reinício, o resto do app seguia com o que estava na memória e
+     * gravava por cima do que acabou de voltar (24/12/2026).
+     */
+    internal fun terminouRestaurar(erro: String?) {
+        val texto = erro ?: getString(R.string.drv_restaurado)
+        if (isDestroyed) AvisoTv.rapido(applicationContext, getString(R.string.vlt_titulo), texto)
+        else { rodando = false; atualizar(); mostrar(texto) }
+        if (erro == null) android.os.Handler(android.os.Looper.getMainLooper())
+            .postDelayed({ android.os.Process.killProcess(android.os.Process.myPid()) }, 2500)
     }
 
     private fun apagar() {

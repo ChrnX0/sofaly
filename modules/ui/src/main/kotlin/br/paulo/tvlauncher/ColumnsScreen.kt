@@ -147,15 +147,18 @@ class ColumnsScreen(private val a: Activity, titulo: String, subtitulo: String? 
         val single = sections.size < 2
         railScroll.visibility = if (single) View.GONE else View.VISIBLE
         if (single) (middleScroll.layoutParams as LinearLayout.LayoutParams).marginStart = -dp(Estilo.E1)
+        // No árabe a tela espelha: o trilho fica à direita das linhas, e o "voltar ao trilho" é a ▶ (24/12/2026).
+        // Lido da configuração: aqui a janela ainda não resolveu a direção das views.
+        val rtl = a.resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL
         for (s in sections) {
             if (s.rail.id == View.NO_ID) s.rail.id = View.generateViewId()
             for (i in 0 until s.rows.childCount) {
                 val r = s.rows.getChildAt(i)
-                if (r.isFocusable && !single) r.nextFocusLeftId = s.rail.id
+                if (r.isFocusable && !single) { if (rtl) r.nextFocusRightId = s.rail.id else r.nextFocusLeftId = s.rail.id }
             }
             firstRow(s)?.let { f ->
                 if (f.id == View.NO_ID) f.id = View.generateViewId()
-                s.rail.nextFocusRightId = f.id
+                if (rtl) s.rail.nextFocusLeftId = f.id else s.rail.nextFocusRightId = f.id
             }
         }
         ouvirFoco()

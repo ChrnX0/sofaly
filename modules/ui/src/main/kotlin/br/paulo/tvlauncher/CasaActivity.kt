@@ -57,6 +57,8 @@ class CasaActivity : Activity() {
     /** Cartão que tinha o foco, para devolver o foco ao mesmo aparelho quando a grade é refeita. */
     private var focoId: String? = null
     private var carregando = false
+    /** Até quando o erro da última ação fica no resumo (relógio do sistema). */
+    private var erroAte = 0L
     private var aberta = false
 
     /** Ajuste de brilho em andamento (segurou OK numa luz): o cartão e o valor que está na tela. */
@@ -201,6 +203,7 @@ class CasaActivity : Activity() {
     }
 
     internal fun escreverResumo() {
+        if (SystemClock.elapsedRealtime() < erroAte) return   // o erro fica o tempo de ler; a conferida 700 ms depois o apagava
         val aparelhos = entidades.filter { !cena(it) && !it.somenteLeitura && !it.camera }
         val ligados = aparelhos.count { CasaHA.ligado(it.dominio, estadoDe(it)) }
         resumo.text = when {
@@ -316,11 +319,15 @@ class CasaActivity : Activity() {
     /** Manda uma ação ao Home Assistant fora da tela; erro aparece no resumo e o cartão volta ao estado real. */
     private fun enviar(id: String, acao: (android.content.Context) -> Unit) {
         val app = applicationContext
+        erroAte = 0L   // tentou de novo: o erro de antes já não vale
         Fundo.rodar {
             val msg = try { acao(app); null } catch (ex: Exception) { ErroClaro.mensagem(this@CasaActivity, ex) }
             runOnUiThread {
                 if (isFinishing) return@runOnUiThread
-                if (msg != null) { otimista.remove(id); resumo.text = getString(R.string.casa_erro, msg) }
+                if (msg != null) {
+                    otimista.remove(id); resumo.text = getString(R.string.casa_erro, msg)
+                    erroAte = SystemClock.elapsedRealtime() + ERRO_MS
+                }
                 // Confere logo depois (o Home Assistant leva um instante para refletir a mudança no estado).
                 ui.postDelayed({ if (aberta && ajuste == null) carregar() }, 700)
             }
@@ -356,7 +363,11 @@ class CasaActivity : Activity() {
     internal var ajusteClima: CasaHA.Clima? = null
     internal var ajusteTemp = 24.0
 
-    internal val mandarTemp = Runnable {
+    /** Ajustes na tela que ainda não foram para o Home Assistant: sair do ajuste manda na hora, não descarta (24/12/2026). */
+    internal val porMandar = LinkedHashSet<Runnable>()
+
+    internal val mandarTemp: Runnable = Runnable {
+        porMandar -= mandarTemp
         val c = ajuste ?: return@Runnable
         val id = cartoes.entries.firstOrNull { it.value === c }?.key ?: return@Runnable
         val g = ajusteTemp
@@ -367,7 +378,8 @@ class CasaActivity : Activity() {
     internal var ajusteCores: List<HomeAssistantLight.Tone> = emptyList()
     internal var ajusteCor = -1
 
-    internal val mandarCor = Runnable {
+    internal val mandarCor: Runnable = Runnable {
+        porMandar -= mandarCor
         val c = ajuste ?: return@Runnable
         val tom = ajusteCores.getOrNull(ajusteCor) ?: return@Runnable
         val id = cartoes.entries.firstOrNull { it.value === c }?.key ?: return@Runnable
@@ -375,7 +387,8 @@ class CasaActivity : Activity() {
         enviar(id) { CasaHA.ajustarCor(it, id, tom) }
     }
 
-    internal val mandarBrilho = Runnable {
+    internal val mandarBrilho: Runnable = Runnable {
+        porMandar -= mandarBrilho
         val c = ajuste ?: return@Runnable
         val id = cartoes.entries.firstOrNull { it.value === c }?.key ?: return@Runnable
         val pct = ajustePct
@@ -416,6 +429,8 @@ class CasaActivity : Activity() {
         private const val FORA = "fora_do_ar"
         /** Quanto tempo o estado otimista vale sem confirmação (depois disso, vale o que o Home Assistant disser). */
         private const val PRAZO_MS = 6_000L
+        /** Quanto tempo o erro de uma ação fica escrito no alto. */
+        private const val ERRO_MS = 6_000L
         /** Áreas (cômodos) mudam pouco: relidas a cada 2 min com a tela aberta, não a cada 5 s. */
         private const val AREAS_MS = 120_000L
         private const val SECAO = "secao"

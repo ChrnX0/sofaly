@@ -124,7 +124,10 @@ class CasasActivity : Activity() {
     }
 
     /** A lista de casas mudou: remonta a tela depois de dar tempo de ler o resultado. */
-    private fun recreateDepois() = vigia.postDelayed({ if (!isDestroyed) { val t = estado.text; val n = codigoGrande.text; montar(); estado.text = t; codigoGrande.text = n } }, 300)
+    private fun recreateDepois() = vigia.postDelayed({ if (!isDestroyed) remontar() }, 300)
+
+    /** Refaz a lista sem apagar o que a coluna da direita mostra: um código de outra casa pode estar na tela esperando. */
+    private fun remontar() { val t = estado.text; val n = codigoGrande.text; montar(); estado.text = t; codigoGrande.text = n }
 
     private fun pedirCodigo() {
         val app = applicationContext
@@ -195,7 +198,7 @@ class CasasActivity : Activity() {
             // No fundo (caça 03/12/2026): o remover espera a trava do relay, que a busca da caixa segura durante o HTTP.
             if (i == 0) {
                 val app = applicationContext
-                Fundo.rodar("casas-remover") { RelayCasas.remover(app, c.id); runOnUiThread { if (!isDestroyed) montar() } }
+                Fundo.rodar("casas-remover") { RelayCasas.remover(app, c.id); runOnUiThread { if (!isDestroyed) remontar() } }
             }
         }
     }

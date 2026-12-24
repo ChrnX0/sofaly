@@ -18,10 +18,19 @@ import br.paulo.tvlauncher.family.RecadoVideo
 class FamiliaConectadaActivity : Activity() {
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
-        montar()
+        montar(b?.getInt(LINHA, -1) ?: -1)
     }
 
-    private fun montar() {
+    /** Ligar ou trocar algo refaz a tela: o foco volta à linha em que a pessoa estava, não ao "Fechar" lá de cima. */
+    private var coluna: LinearLayout? = null
+    override fun onSaveInstanceState(estado: Bundle) {
+        super.onSaveInstanceState(estado)
+        coluna?.let { c -> estado.putInt(LINHA, (0 until c.childCount).indexOfFirst { c.getChildAt(it).isFocused }) }
+    }
+
+    private companion object { const val LINHA = "linha" }
+
+    private fun montar(linha: Int) {
         if (!FamiliaConectada.ligado(this)) FamiliaConectada.novoLink(this)
         val link = FamiliaConectada.link(this)
         val raiz = LinearLayout(this).apply {
@@ -31,6 +40,7 @@ class FamiliaConectadaActivity : Activity() {
             setPaddingRelative(dp(Estilo.MARGEM_LATERAL), dp(Estilo.MARGEM_VERTICAL + 9), dp(Estilo.MARGEM_LATERAL), dp(Estilo.MARGEM_VERTICAL))
         }
         val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        coluna = col
         col.addView(Estilo.tituloTela(this, getString(R.string.famc_titulo)))
         col.addView(Estilo.texto(this, Estilo.Papel.CORPO, getString(if (link != null) R.string.famc_texto else R.string.famc_sem_tunel)).apply { textSize = 20f },
             LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(16) })
@@ -112,7 +122,7 @@ class FamiliaConectadaActivity : Activity() {
                 LinearLayout.LayoutParams(lado, lado).apply { marginStart = dp(40) })
         }
         setContentView(raiz)
-        pronto.requestFocus()
+        (col.getChildAt(linha)?.takeIf { it.isFocusable } ?: pronto).requestFocus()
     }
 
 }

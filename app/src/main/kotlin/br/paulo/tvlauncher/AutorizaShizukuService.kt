@@ -78,6 +78,7 @@ class AutorizaShizukuService : AccessibilityService() {
             AcordarComLg.iniciar(app)   // LG ligada pelo controle dela acorda o Chromecast: volta também quando o processo renasce com a tela apagada
             ManutencaoNoturna.agendar(app)   // o alarme da manutenção de madrugada (o vigia fica abaixo, na tela)
         }
+        AvisoTv.retomar(app)   // recado guardado com a tela apagada: continua esperando depois de o processo renascer
         AvisoChuva.vigiar(this)   // aviso de chuva por cima de qualquer tela (a cada 30 min, só com a tela acesa)
         UnifiCliente.vigiar(this) // aparelho novo no roteador UniFi (a cada 5 min, só com o aviso ligado no painel)
         FiltroNoturno.iniciar(this)   // película âmbar à noite (só com a chave ligada em Extras)

@@ -169,6 +169,18 @@ object AvisoTv {
 
     // ---------------------------------------------------------------- recado guardado (tela apagada)
 
+    /**
+     * O processo voltou (serviço de acessibilidade ligado de novo): um recado guardado com a tela apagada continua no disco,
+     * mas quem esperava a tela acender morreu com o processo. Sem isto ele nunca aparecia (24/12/2026).
+     */
+    fun retomar(ctx: Context) {
+        val app = ctx.applicationContext
+        Fundo.rodar("aviso-guardado") {
+            if (!app.getSharedPreferences(PREFS, Context.MODE_PRIVATE).contains("titulo")) return@rodar
+            principal.post { if (telaAcesa(app)) entregarGuardado(app) else esperarTelaAcender(app) }
+        }
+    }
+
     private fun esperarTelaAcender(app: Context) {
         if (ouvindoTela) return
         ouvindoTela = true
@@ -192,13 +204,19 @@ object AvisoTv {
         val segundos = p.getInt("segundos", 60)
         val som = p.getBoolean("som", true)
         val visto = p.getString("visto", null)
-        p.edit().clear().apply()
-        if (titulo == null || texto == null || ClockAge.of(em) > VALIDADE_PENDENTE_MS) return
+        if (titulo == null || texto == null || ClockAge.of(em) > VALIDADE_PENDENTE_MS) { p.edit().clear().apply(); return }
         val h = TimeText.clock(em)
         // historico = false: o aviso já entrou na central quando chegou; entregar de novo o repetia lá com "(enviado às
         // 14:09)" (Sala, 18/11/2026: o mesmo "Aparelho novo na rede" duas vezes).
-        mostrar(app, app.getString(R.string.av_enviado_as, titulo, h), texto, segundos, som, guardarSeApagada = true,
+        val r = mostrar(app, app.getString(R.string.av_enviado_as, titulo, h), texto, segundos, som, guardarSeApagada = false,
             historico = false, vistoId = visto)
+        when (r) {
+            Resultado.SEM_ACESSIBILIDADE -> {}   // fica guardado: [retomar] entrega quando o serviço voltar
+            // A tela apagou de novo antes da entrega: espera a próxima, com o recado e a hora de chegada intactos (guardar
+            // outra vez gravava "(enviado às…)" dentro do título e contava as 12 h do zero).
+            Resultado.DESCARTADO -> if (telaAcesa(app)) p.edit().clear().apply() else esperarTelaAcender(app)
+            else -> p.edit().clear().apply()
+        }
     }
 
     // ---------------------------------------------------------------- janela

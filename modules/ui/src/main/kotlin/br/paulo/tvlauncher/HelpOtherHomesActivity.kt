@@ -75,6 +75,8 @@ class HelpOtherHomesActivity : Activity() {
 
     private enum class View0 { ASK, HOW, SETTINGS, TODAY }
     private var tela = View0.ASK
+    private var antesDoDetalhe = View0.ASK
+    private fun abrirDetalhe() { antesDoDetalhe = tela; tela = View0.HOW; montar() }
 
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
@@ -85,9 +87,9 @@ class HelpOtherHomesActivity : Activity() {
 
     @Deprecated("Activity simples, sem AndroidX")
     override fun onBackPressed() {
-        // Voltar no detalhe volta para a pergunta; na pergunta, BACK = "Agora não" (ninguém fica preso aqui).
+        // Voltar no detalhe volta para de onde ele foi aberto (a pergunta ou as Configurações); na pergunta, BACK = "Agora não" (ninguém fica preso aqui).
         when (tela) {
-            View0.HOW -> { tela = View0.ASK; montar() }
+            View0.HOW -> { tela = antesDoDetalhe; montar() }
             View0.TODAY -> { tela = View0.SETTINGS; montar() }
             else -> @Suppress("DEPRECATION") super.onBackPressed()
         }
@@ -164,7 +166,7 @@ class HelpOtherHomesActivity : Activity() {
         val linha = if (intent.getBooleanExtra(EXTRA_REASK, false)) R.string.hoh_line_changed else R.string.hoh_line
         r.addView(frase(getString(linha)), LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(Estilo.E1); gravity = Gravity.CENTER_HORIZONTAL })
         val nao = agoraNao()
-        r.addView(botoes(sim(), nao, botao(R.string.hoh_how) { tela = View0.HOW; montar() }),
+        r.addView(botoes(sim(), nao, botao(R.string.hoh_how) { abrirDetalhe() }),
             LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(Estilo.E3 + 8) })
         setContentView(r)
         nao.requestFocus()
@@ -216,7 +218,7 @@ class HelpOtherHomesActivity : Activity() {
             lista.addView(l, t.lpRow())
             if (primeira == null) primeira = l
         }
-        if (!fleet) linha(R.string.hoh_start, R.string.hoh_start_det) { tela = View0.HOW; montar() }
+        if (!fleet) linha(R.string.hoh_start, R.string.hoh_start_det) { abrirDetalhe() }
         if (on) linha(R.string.hoh_stop, R.string.hoh_stop_det) { comPin { SofyCommunityTv.setSharing(this, false); montar() } }
         // Defeitos ao Sentry (opt-in à parte, desligado de fábrica; sem DSN no build a linha nem aparece).
         if (SentryTv.available()) {
