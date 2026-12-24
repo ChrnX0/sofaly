@@ -7,6 +7,7 @@ import br.paulo.tvlauncher.cast.CastPlan
 import br.paulo.tvlauncher.cast.CastSession
 import br.paulo.tvlauncher.cast.CastSubtitle
 import br.paulo.tvlauncher.panel.Pastas
+import br.paulo.tvlauncher.player.IdiomaPlayer
 import br.paulo.tvlauncher.player.LegendaAoLado
 import br.paulo.tvlauncher.player.MidiaArmazem
 import br.paulo.tvlauncher.player.MidiaContas
@@ -57,7 +58,7 @@ object CastFiles {
     /** A legenda ao lado de [f] já publicada, ou null (não é vídeo, não há, é grande demais, ilegível ou sem rede). */
     private fun legendaAoLado(f: File): CastSession.Subtitle? = runCatching {
         if (!ehVideo(f.name)) return@runCatching null
-        val achada = CastSubtitle.escolher(LegendaAoLado.achar(f.name, f.parentFile?.list()?.toList().orEmpty()), java.util.Locale.getDefault().language)
+        val achada = CastSubtitle.escolher(LegendaAoLado.achar(f.name, f.parentFile?.list()?.toList().orEmpty()), IdiomaPlayer.idiomaDaTv())
             ?: return@runCatching null
         val arq = File(f.parentFile, achada.nome)
         if (!arq.isFile || arq.length() > CastSubtitle.MAX_BYTES) return@runCatching null
@@ -94,7 +95,7 @@ object CastFiles {
             val legenda = runCatching {
                 if (!ehVideo(nome)) return@runCatching null
                 Pastas.abrir(conta).use { p ->
-                    val achada = CastSubtitle.escolher(LegendaAoLado.achar(nome, p.listar(pasta).filter { !it.pasta }.map { it.nome }), java.util.Locale.getDefault().language)
+                    val achada = CastSubtitle.escolher(LegendaAoLado.achar(nome, p.listar(pasta).filter { !it.pasta }.map { it.nome }), IdiomaPlayer.idiomaDaTv())
                         ?: return@use null
                     val cam = MidiaContas.juntar(pasta, achada.nome)
                     if (p.tamanho(cam) > CastSubtitle.MAX_BYTES) return@use null

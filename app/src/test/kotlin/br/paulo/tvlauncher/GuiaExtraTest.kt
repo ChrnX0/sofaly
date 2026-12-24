@@ -56,4 +56,13 @@ class GuiaExtraTest {
         assertTrue(GuiaExtra.Mescla(emptyMap()).vazia)
         assertTrue(GuiaExtra.Mescla(GuiaExtra.faltando(listOf("a" to "A"), setOf("a"))).vazia)
     }
+
+    @Test fun nomeDeOutraEscritaCasaSoComOProprioCanal() {
+        assertEquals("россия1", GuiaExtra.normalizarNome("Россия 1 HD"))
+        val m = GuiaExtra.Mescla(mapOf("r1" to "Россия 1 FHD", "n1" to "НТВ 1"))
+        m.canal("extra-n1", listOf("НТВ 1"))
+        m.canal("extra-r1", listOf("Россия 1"))
+        assertEquals(listOf("n1"), m.destinos("extra-n1"))   // antes os dois viravam "1" e levavam a programação um do outro
+        assertEquals(listOf("r1"), m.destinos("extra-r1"))
+    }
 }
