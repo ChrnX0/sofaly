@@ -336,8 +336,8 @@
     <string name="diag_lat">%1$d ms internetiin</string>
     <string name="diag_sem_resp">internet ei vastaa</string>
     <string name="diag_wifi">%1$s · signaali %2$d dBm · %3$d Mbps · %4$s</string>
-    <string name="diag_validou">Android vahvisti Wi-Fin</string>
-    <string name="diag_nao_validou">Android EI vahvistanut Wi-Fiä</string>
+    <string name="diag_validou">Android vahvisti verkon</string>
+    <string name="diag_nao_validou">Android EI vahvistanut verkkoa</string>
     <string name="diag_net_ok">toimii (testi %1$d ms) · %2$s</string>
     <string name="diag_net_falhou">testi ei tavoittanut Googlea · %1$s</string>
     <string name="diag_net_estranha">outo vastaus (%1$d): verkko saattaa vaatia kirjautumisen · %2$s</string>

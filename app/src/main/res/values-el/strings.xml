@@ -336,8 +336,8 @@
     <string name="diag_lat">%1$d ms ως το internet</string>
     <string name="diag_sem_resp">καμία απάντηση από το internet</string>
     <string name="diag_wifi">%1$s · σήμα %2$d dBm · %3$d Mbps · %4$s</string>
-    <string name="diag_validou">Το Android επικύρωσε το Wi-Fi</string>
-    <string name="diag_nao_validou">Το Android ΔΕΝ επικύρωσε το Wi-Fi</string>
+    <string name="diag_validou">Το Android επικύρωσε το δίκτυο</string>
+    <string name="diag_nao_validou">Το Android ΔΕΝ επικύρωσε το δίκτυο</string>
     <string name="diag_net_ok">λειτουργεί (δοκιμή σε %1$d ms) · %2$s</string>
     <string name="diag_net_falhou">η δοκιμή δεν έφτασε στη Google · %1$s</string>
     <string name="diag_net_estranha">παράξενη απάντηση (%1$d): το δίκτυο ίσως θέλει σύνδεση · %2$s</string>

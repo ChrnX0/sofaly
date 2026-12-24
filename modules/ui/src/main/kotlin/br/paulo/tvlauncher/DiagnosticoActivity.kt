@@ -150,7 +150,7 @@ class DiagnosticoActivity : Activity() {
                 if (isDestroyed || g != geracao) return@post
                 linha.mostrar(r)
                 // Wi-Fi com falha vira botão que abre o Wi-Fi do sistema: o erro passa a ter saída (crítica de design 19/11/2026).
-                if (i == 0 && r.nivel == 2) virarAcao(linha) {
+                if (i == 0 && r.nivel == 2 && r.titulo != Diagnostico.CABO) virarAcao(linha) {
                     try { startActivity(android.content.Intent(android.provider.Settings.ACTION_WIFI_SETTINGS)) } catch (e: Exception) { /* TV sem tela de Wi-Fi: o botão só não abre nada, o erro já está na linha */ }
                 }
             }

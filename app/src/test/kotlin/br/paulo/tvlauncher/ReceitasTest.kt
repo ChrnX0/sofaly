@@ -93,4 +93,15 @@ class ReceitasTest {
         assertEquals(Receita.VO, Receitas.dePalavra(" vo "))
         assertEquals(null, Receitas.dePalavra("bisa"))
     }
+
+    /** A letra vai de 80% a 120% (TamanhoTexto.OPCOES): a foto guardava 80 como 100, e o Desfazer não devolvia a escolhida. */
+    @Test fun desfazerDevolveALetraMenor() {
+        for (letra in listOf(80, 90)) {
+            val antes = fabrica + (Ajuste.TAMANHO_TEXTO to letra)
+            assertEquals(antes, Receitas.deTexto(Receitas.paraTexto(antes)))
+            val depois = gravar(antes, Receitas.mudancas(Receita.VO, antes))
+            val desfazer = Receitas.desfazer(Receitas.guardar(null, antes), depois).toMap()
+            assertEquals(letra, desfazer[Ajuste.TAMANHO_TEXTO])
+        }
+    }
 }

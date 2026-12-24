@@ -336,8 +336,8 @@
     <string name="diag_lat">%1$d ms naar het internet</string>
     <string name="diag_sem_resp">geen antwoord van het internet</string>
     <string name="diag_wifi">%1$s · signaal %2$d dBm · %3$d Mbps · %4$s</string>
-    <string name="diag_validou">Android heeft de wifi gevalideerd</string>
-    <string name="diag_nao_validou">Android heeft de wifi NIET gevalideerd</string>
+    <string name="diag_validou">Android heeft het netwerk gevalideerd</string>
+    <string name="diag_nao_validou">Android heeft het netwerk NIET gevalideerd</string>
     <string name="diag_net_ok">werkt (test in %1$d ms) · %2$s</string>
     <string name="diag_net_falhou">de test bereikte Google niet · %1$s</string>
     <string name="diag_net_estranha">vreemd antwoord (%1$d): het netwerk wil misschien een login · %2$s</string>

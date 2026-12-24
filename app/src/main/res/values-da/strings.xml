@@ -336,8 +336,8 @@
     <string name="diag_lat">%1$d ms til internettet</string>
     <string name="diag_sem_resp">intet svar fra internettet</string>
     <string name="diag_wifi">%1$s · signal %2$d dBm · %3$d Mbit/s · %4$s</string>
-    <string name="diag_validou">Android godkendte wifi</string>
-    <string name="diag_nao_validou">Android godkendte IKKE wifi</string>
+    <string name="diag_validou">Android godkendte netværket</string>
+    <string name="diag_nao_validou">Android godkendte IKKE netværket</string>
     <string name="diag_net_ok">virker (test på %1$d ms) · %2$s</string>
     <string name="diag_net_falhou">testen nåede ikke Google · %1$s</string>
     <string name="diag_net_estranha">mærkeligt svar (%1$d): netværket vil måske have et login · %2$s</string>

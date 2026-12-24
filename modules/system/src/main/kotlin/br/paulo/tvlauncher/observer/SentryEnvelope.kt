@@ -142,4 +142,12 @@ object SentryEnvelope {
         counts["*"] = (counts["*"] ?: 0) + 1
         return true
     }
+
+    /** O inverso de [allow]: o envio falhou, a vaga volta. Só a dele: os que já saíram hoje continuam contando no teto. */
+    fun giveBack(counts: MutableMap<String, Int>, fingerprint: String) {
+        for (k in listOf(fingerprint, "*")) {
+            val n = (counts[k] ?: 0) - 1
+            if (n > 0) counts[k] = n else counts.remove(k)
+        }
+    }
 }
