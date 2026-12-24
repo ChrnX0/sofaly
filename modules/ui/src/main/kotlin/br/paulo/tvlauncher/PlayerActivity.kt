@@ -48,6 +48,9 @@ import br.paulo.tvlauncher.input.AvancoSegurado
 import br.paulo.tvlauncher.input.EfeitosSom
 import br.paulo.tvlauncher.player.BarraTempo
 import br.paulo.tvlauncher.player.Canal
+import br.paulo.tvlauncher.player.FonteTv
+import br.paulo.tvlauncher.player.atualizarLista
+import br.paulo.tvlauncher.player.comoNaLista
 import br.paulo.tvlauncher.player.EstadoGuia
 import br.paulo.tvlauncher.player.InternetReturn
 import br.paulo.tvlauncher.player.FonteGravacao
@@ -137,6 +140,9 @@ class PlayerActivity : Activity() {
     }
     internal var player: ExoPlayer? = null
     internal var canais: List<Canal> = emptyList()
+    // A lista envelhece com a tela viva (player/LiveListRefresh.kt).
+    @Volatile internal var marcaLista: Map<FonteTv, Long> = emptyMap()   // de quando são os arquivos que deram [canais]
+    @Volatile internal var listaPedidaEm = 0L                            // última tentativa de baixar a lista vencida
     internal var guia = Guia(emptyList())
     internal var atual: Canal? = null
     internal var ultimoQueToca: Canal? = null   // o último canal que chegou a tocar nesta tela (SemSinalFim: para onde ir quando outro cai)
@@ -299,8 +305,9 @@ class PlayerActivity : Activity() {
         marca("onStart")
         super.onStart()
         visivel = true
-        if (canais.isEmpty()) return   // 1ª abertura: o carregar() sintoniza
+        val semLista = canais.isEmpty()   // 1ª abertura: o carregar() em curso sintoniza
         recarregarGuiaSeVelho()   // singleTask: voltar à frente não passa pelo onCreate, e o guia podia ter vencido
+        if (semLista) return
         // Voltou para o player: relê o controle parental (pode ter mudado nas Configurações) e retoma o canal, se ele
         // ainda puder tocar; um canal que ficou bloqueado não volta a tocar sem o PIN.
         parental = PlayerArmazem.parental(this)
@@ -412,11 +419,15 @@ class PlayerActivity : Activity() {
     // de horas atrás ficava na tela. Aqui: se o guia do disco venceu, baixa de novo FORA da thread da tela e troca.
     // Também na troca de canal: quem deixa o player ligado a noite toda recebe o guia novo no próximo zapping.
     internal var recarregandoGuia = false
-    private fun recarregarGuiaSeVelho() {
-        if (recarregandoGuia || canais.isEmpty()) return
+    internal fun recarregarGuiaSeVelho() {
+        if (recarregandoGuia) return
+        // Não veio lista nenhuma (sem internet, servidor fora): tenta tudo de novo ao voltar à tela ou quando a internet
+        // volta. Antes o "sem canais" ficava até a pessoa fechar a TV ao vivo (24/12/2026).
+        if (canais.isEmpty()) { mostrarAviso(getString(R.string.player_carregando)); carregar(); return }
         recarregandoGuia = true
-        val lidos = canais
+        val naTela = canais
         Fundo.rodar {
+            val lidos = atualizarLista(naTela)
             // "O guia está velho?" lê a data do guia.db e a última tentativa: fora da tela, a cada troca de canal
             // (DiscoNasTelasTest, 04/12/2026).
             // Fora do prazo: baixa. No prazo, mas outro processo (a HOME, a madrugada) trocou o arquivo desde que esta tela o
@@ -451,16 +462,17 @@ class PlayerActivity : Activity() {
     }
 
     /**
-     * O guia não carregou: quando o Android confirmar a internet, tenta de novo. O aviso do HistoricoRede vive no processo da
-     * HOME; aqui é o :player. Só escuta enquanto há falha e a tela está à vista; com a internet já de pé (falha do servidor) o
+     * O guia (ou a lista toda) não carregou: quando o Android confirmar a internet, tenta de novo. O aviso do
+     * HistoricoRede vive no processo da HOME; aqui é o :player. Só escuta enquanto há falha e a tela está à vista; com a internet já de pé (falha do servidor) o
      * aviso chega na hora, e guiaVelho segura a tentativa por 1 h.
      */
     private val esperaInternet by lazy { InternetReturn(this) { tela.post { if (visivel && !isDestroyed) recarregarGuiaSeVelho() } } }
-    internal fun esperarInternetSeFalhou() { if (guiaFalhou && visivel && !isDestroyed) esperaInternet.ouvir() else esperaInternet.soltar() }
+    internal fun esperarInternetSeFalhou() { if ((guiaFalhou || canais.isEmpty()) && visivel && !isDestroyed) esperaInternet.ouvir() else esperaInternet.soltar() }
 
     // ---------------------------------------------------------------- vídeo
 
-    internal fun sintonizar(c: Canal, guardarAnterior: Boolean = true, teclaEm: Long = android.os.SystemClock.elapsedRealtime()) {
+    internal fun sintonizar(pedido: Canal, guardarAnterior: Boolean = true, teclaEm: Long = android.os.SystemClock.elapsedRealtime()) {
+        val c = comoNaLista(pedido)   // a lista ou a grade abertas podem ter o canal de antes da troca da lista
         // Gravando outro canal: a lista só deixa 1 conexão. Pergunta antes de trocar (docs/gravacao.md, item 4).
         Gravacoes.atual?.let { g -> if (g.canalId != c.id && visivel) { conflitoGravacao(c, g); return } }
         if (guardarAnterior && atual != null && atual?.id != c.id) anterior = atual

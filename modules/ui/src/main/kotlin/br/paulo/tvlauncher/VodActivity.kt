@@ -307,8 +307,13 @@ class VodActivity : Activity() {
     internal var perdidosMedidos = 0
     // Ideia 24: abertura marcada na série (AberturaSerie) e a pílula "Pular abertura · OK".
     internal var serie = false              // episódio aberto pela tela de séries (com a chave da série)
-    /** Elevação 6.4: o que a pessoa escolheu para esta série (legenda, velocidade, atraso da legenda). */
+    /**
+     * Elevação 6.4: o que a pessoa escolheu para esta série (legenda, velocidade, atraso da legenda). No filme vale só
+     * enquanto esta tela vive (não vai ao disco): devolve a escolha ao player refeito (som, atraso do áudio, ir à HOME e voltar).
+     */
     internal var memSerie: MemoriaSerie.Escolha? = null
+    /** "Desligada" foi escolha da pessoa: nenhuma legenda automática (baixada, de add-on ou traduzida) liga sozinha. */
+    internal val legendaRecusada get() = memSerie?.legenda == ""
     internal var abertura: AberturaSerie.Marca? = null
     internal var avisouPulo = false         // a pílula já apareceu neste trecho (some depois de 8 s e não volta até sair dele)
     internal val pilulaPularPronta get() = ::pilulaPular.isInitialized
@@ -646,6 +651,7 @@ class VodActivity : Activity() {
 
     // Com a cortina na frente o aviso vai para dentro dela, embaixo do título (no meio da tela ficava por cima dele).
     internal fun mostrarAviso(t: String) {
+        tela.removeCallbacks(esconderAvisoDepois)   // o fim de um aviso breve anterior não apaga este (como na TV ao vivo)
         br.paulo.tvlauncher.player.LiveAnnounce.say(aviso, t)
         cortina?.let { CortinaVideo.aviso(it, t); aviso.visibility = View.GONE; return }
         aviso.text = t; aviso.visibility = View.VISIBLE

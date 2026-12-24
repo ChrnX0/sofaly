@@ -94,9 +94,9 @@ internal fun VodActivity.aplicarMemoriaSerie(p: ExoPlayer, faixas: Tracks) {
 }
 
 internal fun VodActivity.lembrarSerie(f: (MemoriaSerie.Escolha) -> MemoriaSerie.Escolha) {
-    if (!serie) return
-    val k = chaveIdioma
     memSerie = f(memSerie ?: MemoriaSerie.Escolha())
+    if (!serie) return   // filme: só nesta tela; no disco a memória é por série
+    val k = chaveIdioma
     Fundo.rodar("memoria-serie") { MemoriaSerieTv.lembrar(this, k, f) }
 }
 

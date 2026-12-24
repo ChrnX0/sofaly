@@ -162,6 +162,12 @@ object PlayerCarga {
     }
 
     /**
+     * De quando é a lista guardada de cada conta. O player fica vivo por dias (singleTask) com a lista na memória: se
+     * isto mudou, outra tela ou processo baixou a lista de novo, ou uma conta entrou, saiu ou trocou de endereço.
+     */
+    fun marcaDaLista(ctx: Context): Map<FonteTv, Long> = PlayerArmazem.fontes(ctx).associateWith { arquivoCanais(ctx, it).lastModified() }
+
+    /**
      * [aceitarVencida]: usa o cache mesmo passado das 12 h, sem baixar (a TV ao vivo abre na hora com a lista de ontem e
      * atualiza em segundo plano, #1595: o download parava a abertura por 4,6 s). Sem cache, baixa como sempre.
      */

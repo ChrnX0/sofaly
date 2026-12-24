@@ -199,7 +199,9 @@ internal fun VodActivity.menuLegenda(): Unit = PlayerMenu.abrir(this, getString(
     itens += PlayerMenu.escolha(getString(R.string.vod_segunda_desligada), !comLegenda) { desligarLegenda() }
     itens += faixas(C.TRACK_TYPE_TEXT) { f, g, i ->
         if (f.id != null && f.id == segunda.id) { segunda.id = null; legenda2.visibility = View.GONE; seletor?.atualizar() }
-        Idioma.normalizar(f.language)?.let { l -> lembrarSerie { it.copy(legenda = l) } }
+        // Faixa sem idioma: não há o que lembrar, mas "Desligada" deixa de valer (senão a faixa sumia ao refazer o player).
+        val l = Idioma.normalizar(f.language)
+        if (l != null || legendaRecusada) lembrarSerie { it.copy(legenda = l) }
         usarFaixa(C.TRACK_TYPE_TEXT, g, i)
     }
     // "O que ele disse?" (proposta C, etapa 1): volta 10 s com legenda só nesse trecho.
@@ -217,10 +219,16 @@ internal fun VodActivity.desligarLegenda() {
     lembrarSerie { it.copy(legenda = "") }
     // A baixada também sai: antes ela voltava na próxima vez que o filme abria (Sala, 17/11/2026). O "já tentei a
     // automática" fica, então ela não é baixada de novo sozinha; "Buscar legenda" continua trazendo outra.
-    if (legendaArquivo != null) {
-        val k = chave
-        legendaArquivo = null; legendaTraduzida = false
-        Fundo.rodar { LegendaBaixar.apagar(this, k) }
+    // A tradução em andamento para aqui (24/12/2026): ela só parava ao trocar de legenda ou fechar, e o próximo pedaço
+    // ligava a legenda de novo. A marca "pela metade" sai junto: com ela, a próxima abertura traduziria outra vez.
+    pararTraducao.set(true)
+    val k = chave
+    val tinha = legendaArquivo != null
+    legendaArquivo = null; legendaTraduzida = false
+    Fundo.rodar {
+        synchronized(LegendaBaixar.TRAVA) {
+            if (tinha || LegendaTraduzida.ehTraducao(this, k)) { LegendaTraduzida.esquecer(this, k); LegendaBaixar.apagar(this, k) }
+        }
     }
 }
 
