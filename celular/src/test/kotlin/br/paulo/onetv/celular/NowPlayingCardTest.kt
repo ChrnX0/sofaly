@@ -38,6 +38,21 @@ class NowPlayingCardTest {
         assertNull(c.minutesLeft)
     }
 
+    /** Podcast e ruído do Sofaly (e app que não diz a posição) não são "ao vivo": a TV só não mandou o tempo. */
+    @Test fun semPosicaoSoRadioEAoVivo() {
+        assertFalse(NowPlayingCard.from(tocando("titulo" to "Episódio", "tipo" to "podcast"))!!.live)
+        assertFalse(NowPlayingCard.from(tocando("titulo" to "Chuva", "tipo" to "ruido"))!!.live)
+        assertFalse(NowPlayingCard.from(tocando("titulo" to "x", "posicao_ms" to -1L, "duracao_ms" to -1L))!!.live)
+        assertTrue(NowPlayingCard.from(tocando("titulo" to "Rádio", "tipo" to "radio"))!!.live)
+    }
+
+    /** O título chega antes da capa (o app da TV ainda baixava a imagem): quando ela aparece, tem de ser baixada. */
+    @Test fun capaQueChegaDepoisDoTituloMudaAChave() {
+        val sem = NowPlayingCard.from(tocando("titulo" to "A", "app" to "Y"))!!
+        val com = NowPlayingCard.from(tocando("titulo" to "A", "app" to "Y", "capa" to true))!!
+        assertTrue(sem.coverKey != com.coverKey)
+    }
+
     @Test fun camposAusentesViramDesconhecido() {
         val c = NowPlayingCard.from(tocando("titulo" to "x"))!!
         assertEquals(-1L, c.positionMs)
