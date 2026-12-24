@@ -15,7 +15,7 @@ for c in $lista; do
   texto=$(git log -1 --format='%B' "$c")
   motivo=""
   if printf '%s' "$quem" | grep -qiE 'claude|anthropic'; then motivo="autor/committer: $quem"; fi
-  linha=$(printf '%s\n' "$texto" | grep -iE '^[[:space:]]*(co-authored-by|signed-off-by):.*(claude|anthropic)|claude-session:|generated with.*claude|noreply@anthropic\.com' | head -1 || true)
+  linha=$(printf '%s\n' "$texto" | grep -iE '^[[:space:]]*(co-authored-by|signed-off-by):.*(claude|anthropic)|claude-session:|generated (with|by).*claude|noreply@anthropic\.com' | head -1 || true)
   if [ -n "$linha" ]; then motivo="${motivo:+$motivo; }texto: $linha"; fi
   if [ -n "$motivo" ]; then
     echo "::error::$(git log -1 --format='%h %s' "$c" | cut -c1-80) -> $motivo"

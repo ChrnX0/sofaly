@@ -40,6 +40,7 @@ $ErrorActionPreference = "Stop"
 # ---------------------------------------------------------------- o que este script mexe
 
 $LauncherPkg   = "tv.sofaly.launcher"   # 19/11/2026: pacote novo (TV ainda no antigo: "br.paulo.tvlauncher")
+$Classes       = "br.paulo.tvlauncher"  # as classes nao mudaram de nome com o pacote (AppIdentity.kt)
 $SetupWizard   = "com.google.android.tungsten.setupwraith"   # NUNCA desativar: guarda as credenciais do Cast (ver TrocarHome)
 $GoogleTvHome  = "com.google.android.apps.tv.launcherx"
 
@@ -79,7 +80,7 @@ function Foco($serial) {
 # Liga o servico de acessibilidade do launcher (aprova sozinho os pedidos ao Shizuku; ver AutorizaShizukuService.kt).
 # O Android DESLIGA o servico sempre que o app leva "force-stop" (inclusive quando o Shizuku revoga o app): rode de novo.
 function LigarAprovacaoShizuku($serial) {
-    $servico = "$LauncherPkg/$LauncherPkg.AutorizaShizukuService"
+    $servico = "$LauncherPkg/$Classes.AutorizaShizukuService"
     if ($DryRun) { Write-Host "[dry-run] adb shell settings put secure enabled_accessibility_services (acrescenta $servico)" -ForegroundColor DarkGray; return }
     $atual = ((& adb -s $serial shell settings get secure enabled_accessibility_services) -join "").Trim()
     if ($atual -eq "null" -or $atual -eq "") { $novo = $servico }
@@ -130,7 +131,7 @@ function DesfazerHome($serial) {
 
 function TrocarHome($serial) {
     Passo "Definindo o launcher como Home (com rollback automatico em 12 s)"
-    Adb @("-s", $serial, "shell", "am start -n $LauncherPkg/.MainActivity") | Out-Null
+    Adb @("-s", $serial, "shell", "am start -n $LauncherPkg/$Classes.MainActivity") | Out-Null
     # papel de Home: abaixo
     Adb @("-s", $serial, "shell", "cmd role add-role-holder --user 0 android.app.role.HOME $LauncherPkg") | Out-Host
     # NAO desativar o $SetupWizard (06/11/2026): ele fornece o CastInfoProvider, e sem ele o Cast perde as credenciais de

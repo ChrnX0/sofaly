@@ -3,6 +3,7 @@ import os
 import re
 import sys
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(__file__))
 import amostras  # noqa: E402
@@ -39,6 +40,15 @@ class TesteAmostras(unittest.TestCase):
         self.assertEqual(c[-1], os.path.join("saida", "l01_srt_embutida.mkv"))
         h = next(x for x in amostras.matriz() if x["id"] == "t01")
         self.assertIn(os.path.join("saida", "t01_hls") + "/seg%03d.ts", amostras.comando(h, "saida", {}))
+
+    def test_comando_do_launcher_usa_a_classe_de_verdade(self):
+        # Desde a troca de pacote (19/11/2026) o script chamava tv.sofaly.launcher.ControleShizukuAdbReceiver, que não existe:
+        # a matriz respondia "Aparelho não marcado como bancada" em qualquer aparelho.
+        with mock.patch.object(amostras, "adb") as adb:
+            amostras.extras("serie", "tv.sofaly.launcher", "bancada")
+        partes = adb.call_args.args
+        self.assertIn("tv.sofaly.launcher/br.paulo.tvlauncher.ControleShizukuAdbReceiver", partes)
+        self.assertIn("br.paulo.tvlauncher.EXTRAS", partes)
 
     def test_so_conteudo_sintetico(self):
         # Nenhuma entrada de fora: só os geradores do ffmpeg (lavfi) e as legendas escritas no próprio script.
