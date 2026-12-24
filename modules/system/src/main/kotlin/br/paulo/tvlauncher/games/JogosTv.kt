@@ -35,7 +35,7 @@ object JogosTv {
     fun escolhas(ctx: Context): Map<String, String> = Jogos.escolhasDeJson(prefs(ctx).getString(CHAVE_ESCOLHAS, null))
 
     /** [valor] = nome de um Jogos.Grupo, Jogos.FORA ou null (volta ao automático). */
-    fun escolher(ctx: Context, pacote: String, valor: String?) {
+    @Synchronized fun escolher(ctx: Context, pacote: String, valor: String?) {
         prefs(ctx).edit().putString(CHAVE_ESCOLHAS, Jogos.escolhasParaJson(Jogos.escolher(escolhas(ctx), pacote, valor))).apply()
         cacheJogo.remove(pacote)
     }

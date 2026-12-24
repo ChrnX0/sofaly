@@ -46,7 +46,7 @@ object PluginWidgetsTv {
     fun escolhidos(ctx: Context): List<PluginWidget.Escolhido> =
         PluginWidget.ler(ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("list", null))
 
-    fun salvar(ctx: Context, l: List<PluginWidget.Escolhido>) =
+    @Synchronized fun salvar(ctx: Context, l: List<PluginWidget.Escolhido>) =
         ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("list", PluginWidget.gravar(l)).apply()
 
     /** Os widgets que a HOME mostra agora: Pro, fora da lista de bloqueio. */
@@ -91,7 +91,8 @@ object PluginWidgetsTv {
         if (!PluginWidget.cabe(l, prov) || !PluginWidget.componenteValido(prov)) return Resultado.LIMITE to -1
         if (ExtensionHealth.bloqueado(ctx, info.provider.packageName)) return Resultado.BLOQUEADO to -1
         val lim = limites(info, celL, celA)
-        val lugar = PluginWidget.lugar(l, lim.minW.coerceAtLeast(3), lim.minH.coerceAtLeast(2), lim) ?: return Resultado.CHEIO to -1
+        fun lugar(l: List<PluginWidget.Escolhido>) = PluginWidget.lugar(l, lim.minW.coerceAtLeast(3), lim.minH.coerceAtLeast(2), lim)
+        if (lugar(l) == null) return Resultado.CHEIO to -1
         val awm = AppWidgetManager.getInstance(ctx)
         val h = host(ctx)
         val id = runCatching { h.allocateAppWidgetId() }.getOrElse { return Resultado.FALHOU to -1 }
@@ -104,8 +105,18 @@ object PluginWidgetsTv {
             ok = ligar()
         }
         if (!ok) { runCatching { h.deleteAppWidgetId(id) }; return Resultado.SEM_PERMISSAO to -1 }
-        val (x, y, t) = lugar
-        salvar(ctx, l + PluginWidget.Escolhido(id, prov, x, y, t.first, t.second))
+        // O shell pode ter levado 15 s, e a grade seguiu viva: o lugar sai da lista de AGORA. Com a do começo, um widget
+        // tirado nesse meio tempo voltava, e um movido voltava ao lugar antigo (24/12/2026).
+        val r = synchronized(this) {
+            val agora = escolhidos(ctx)
+            val onde = lugar(agora)
+            when {
+                !PluginWidget.cabe(agora, prov) -> Resultado.LIMITE
+                onde == null -> Resultado.CHEIO
+                else -> onde.let { (x, y, t) -> salvar(ctx, agora + PluginWidget.Escolhido(id, prov, x, y, t.first, t.second)); Resultado.OK }
+            }
+        }
+        if (r != Resultado.OK) { runCatching { h.deleteAppWidgetId(id) }; return r to -1 }
         ExtensionHealth.perdoar(ctx, info.provider.packageName)
         return Resultado.OK to id
     }
@@ -130,7 +141,7 @@ object PluginWidgetsTv {
 
     /** Tira o widget da HOME e devolve o id ao sistema. */
     fun remover(ctx: Context, id: Int) {
-        salvar(ctx, escolhidos(ctx).filterNot { it.id == id })
+        synchronized(this) { salvar(ctx, escolhidos(ctx).filterNot { it.id == id }) }
         runCatching { host(ctx).deleteAppWidgetId(id) }
     }
 

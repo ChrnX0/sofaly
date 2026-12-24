@@ -149,7 +149,8 @@ object ModoHospede {
     /** A lista escolhida pelo dono, ou null (= os apps de streaming conhecidos). */
     fun escolhidos(ctx: Context): Set<String>? = prefs(ctx).getStringSet(APPS, null)?.let { HashSet(it) }
 
-    fun alternarApp(ctx: Context, pacote: String): Boolean {
+    /** Uma troca por vez: a lista é a dos apps que perdem os dados, e com dois toques juntos no painel um app tirado voltava. */
+    @Synchronized fun alternarApp(ctx: Context, pacote: String): Boolean {
         val lista: MutableSet<String> = escolhidos(ctx)?.toMutableSet() ?: paraLimpar(ctx).toMutableSet()
         val marcado = if (pacote in lista) { lista.remove(pacote); false } else { lista.add(pacote); true }
         prefs(ctx).edit().putStringSet(APPS, lista).apply()

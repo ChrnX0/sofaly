@@ -40,7 +40,7 @@ object ModoVisita {
     fun escondeNaVisita(ctx: Context, pacote: String): Boolean = pacote in apps(ctx)
 
     /** Liga ou desliga [pacote] da lista da visita. Devolve o estado novo (true = escondido na visita). */
-    fun alternar(ctx: Context, pacote: String): Boolean {
+    @Synchronized fun alternar(ctx: Context, pacote: String): Boolean {
         val lista = apps(ctx)
         val escondido = if (pacote in lista) { lista.remove(pacote); false } else { lista.add(pacote); true }
         prefs(ctx).edit().putStringSet(APPS, lista).apply()

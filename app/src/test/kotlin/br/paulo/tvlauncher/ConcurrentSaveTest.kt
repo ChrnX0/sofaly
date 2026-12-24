@@ -3,8 +3,15 @@ package br.paulo.tvlauncher
 import android.app.AlarmManager
 import android.app.Application
 import android.content.Context
+import android.view.KeyEvent
 import br.paulo.tvlauncher.alarm.AlarmeGarantia
 import br.paulo.tvlauncher.alarm.Despertador
+import br.paulo.tvlauncher.family.ModoHospede
+import br.paulo.tvlauncher.family.ModoVisita
+import br.paulo.tvlauncher.games.Jogos
+import br.paulo.tvlauncher.games.JogosTv
+import br.paulo.tvlauncher.home.Organizacao
+import br.paulo.tvlauncher.input.RemapTeclas
 import br.paulo.tvlauncher.network.Cenas
 import br.paulo.tvlauncher.network.DiarioDns
 import br.paulo.tvlauncher.network.Dns
@@ -125,6 +132,45 @@ class ConcurrentSaveTest {
             val antes = SofyAi.monthTokens(ctx)
             juntas { somar.invoke(SofyAi, ctx, JSONObject("""{"usage":{"input_tokens":100,"output_tokens":10}}"""), "modelo") }
             assertEquals("volta $volta", antes + 8 * 110, SofyAi.monthTokens(ctx))
+        }
+    }
+
+    // ---- As listas de apps do painel: cada toque é um pedido, e dois toques rápidos chegam em threads diferentes.
+
+    @Test fun appsOcultadosJuntosFicamTodos() {
+        repeat(20) { volta ->
+            juntas { i -> Organizacao.ocultar(ctx, "app.v$volta.n$i") }
+            assertEquals("volta $volta", 8, Organizacao.ocultos(ctx).count { it.startsWith("app.v$volta.") })
+        }
+    }
+
+    @Test fun appsDaVisitaMarcadosJuntosFicamTodos() {
+        repeat(20) { volta ->
+            juntas { i -> ModoVisita.alternar(ctx, "app.v$volta.n$i") }
+            assertEquals("volta $volta", 8, ModoVisita.apps(ctx).count { it.startsWith("app.v$volta.") })
+        }
+    }
+
+    /** A lista do hóspede é a dos apps que terão os dados apagados: quem a pessoa tirou não pode voltar sozinho. */
+    @Test fun appsTiradosJuntosDaLimpezaDoHospedeSaemTodos() {
+        repeat(20) { volta ->
+            (0 until 8).forEach { ModoHospede.alternarApp(ctx, "app.v$volta.n$it") }
+            juntas { i -> ModoHospede.alternarApp(ctx, "app.v$volta.n$i") }
+            assertEquals("volta $volta", emptyList<String>(), ModoHospede.escolhidos(ctx).orEmpty().filter { it.startsWith("app.v$volta.") })
+        }
+    }
+
+    @Test fun jogosEscolhidosJuntosFicamTodos() {
+        repeat(20) { volta ->
+            juntas { i -> JogosTv.escolher(ctx, "app.v$volta.n$i", Jogos.FORA) }
+            assertEquals("volta $volta", 8, JogosTv.escolhas(ctx).keys.count { it.startsWith("app.v$volta.") })
+        }
+    }
+
+    @Test fun teclasDoControleSalvasJuntasFicamTodas() {
+        repeat(20) { volta ->
+            juntas { i -> RemapTeclas.salvar(ctx, KeyEvent.KEYCODE_1 + i, mapOf(RemapTeclas.Gesto.values().first() to "app:v$volta.n$i")) }
+            assertEquals("volta $volta", 8, RemapTeclas.todas(ctx).values.count { g -> g.values.any { it.startsWith("app:v$volta.") } })
         }
     }
 }

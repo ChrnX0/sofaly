@@ -34,24 +34,24 @@ object SofyRulesTv {
 
     /** "O que a Sofy sabe" (Brainstorm item 28): as regras que ela descobriu e ainda valem (ou estão à prova), e Esquecer. */
     fun liveCount(ctx: Context): Int = runCatching { rules(ctx).count { it.state != SofyRules.State.DROPPED } }.getOrDefault(0)
-    fun forget(ctx: Context) { prefs(ctx).edit().remove(KEY).apply() }
+    @Synchronized fun forget(ctx: Context) { prefs(ctx).edit().remove(KEY).apply() }
 
     /** Rede: chamar fora da tela (já roda no Fundo da conferência). */
     fun onScreen(ctx: Context, screen: String, texts: List<String>, readAt: Long) {
         val app = ctx.applicationContext
-        var rules = rules(app)
-        val (after, broken) = SofyRules.evaluate(rules, screen, texts)
+        val before = rules(app)
+        val (rules, broken) = SofyRules.evaluate(before, screen, texts)
         for ((r, v) in broken) {
             val why = "regra ${r.id} (${r.kind.name.lowercase()} ${r.pattern}) em $screen: \"${v.take(60)}\""
             Log.w(TAG, why)
             ObserverStore.logShadow(app, "self_defect", why)   // a tarefa diária abre a issue a partir daqui
             SofyRepairTv.signal(app, SofyRepair.Type.SCREEN_BROKEN, "rule:${r.id}", SofyPrivacy.line(v, vocabulary(app)).take(80))   // a ficha vai à IA: sem título nem nome
         }
-        for (r in after) rules.firstOrNull { it.id == r.id }?.let { old ->
+        for (r in rules) before.firstOrNull { it.id == r.id }?.let { old ->
             if (old.state != r.state) ObserverStore.logShadow(app, "ai_rule_${r.state.name.lowercase()}", "${r.pattern} ($screen)" +
                 if (r.state == SofyRules.State.DROPPED) ": alarme falso em \"${r.example}\"" else "")
         }
-        rules = after
+        var learned = emptyList<SofyRules.Rule>()
         if (SofyAi.configured(app) && texts.isNotEmpty()) {
             // Só o que é do app sai (04/12/2026): títulos da agenda, nomes de pessoas e de contatos viram "${SofyPrivacy.MASK}" antes do provedor.
             val seen = SofyPrivacy.mask(texts, vocabulary(app))
@@ -70,14 +70,24 @@ object SofyRulesTv {
                 else SofyRules.agreed(SofyAi.second(app, SofyRules.SECOND_SYSTEM, SofyRules.secondPrompt(screen, seen, review.rules), SofyRules.secondSchema()), review.rules)
             for (r in review.rules - aceitas.toSet()) ObserverStore.logShadow(app, "ai_rule_rejected", "${r.kind.name} ${r.pattern} ($screen): a segunda IA não concordou")
             for (r in aceitas) ObserverStore.logShadow(app, "ai_rule_new", "${r.kind.name} ${r.pattern} ($screen): ${r.why}")
-            rules = SofyRules.merge(rules, aceitas)
-            Log.i(TAG, "$screen: ${review.defects.size} defeitos, ${aceitas.size}/${review.rules.size} regras novas aceitas, ${rules.size} guardadas")
+            learned = aceitas
+            Log.i(TAG, "$screen: ${review.defects.size} defeitos, ${aceitas.size}/${review.rules.size} regras novas aceitas, ${rules.size} antes")
         }
-        prefs(app).edit().putString(KEY, SofyRules.toJson(rules)).apply()
+        saveChecked(app, rules, learned)
+    }
+
+    /**
+     * Junta a conferência com o que está guardado AGORA (24/12/2026): a resposta da IA leva segundos, e gravar a lista lida
+     * antes dela apagava as regras de outras casas que chegaram no meio e trazia de volta as que o dono mandou esquecer.
+     */
+    @Synchronized private fun saveChecked(app: Context, checked: List<SofyRules.Rule>, learned: List<SofyRules.Rule>) {
+        val byId = checked.associateBy { it.id }
+        val now = rules(app).map { byId[it.id] ?: it }
+        prefs(app).edit().putString(KEY, SofyRules.toJson(SofyRules.merge(now, learned))).apply()
     }
 
     /** Regras que vieram de outras casas: as que esta TV ainda não tem (nem derrubou) entram na sombra. */
-    fun addFromCommunity(ctx: Context, incoming: List<SofyRules.Rule>): Int {
+    @Synchronized fun addFromCommunity(ctx: Context, incoming: List<SofyRules.Rule>): Int {
         val app = ctx.applicationContext
         val rules = rules(app)
         val news = incoming.filter { n -> rules.none { it.id == n.id } }.take(SofyRules.PER_NIGHT)
