@@ -30,6 +30,8 @@ class TvFalsa(porta: Int = Pareamento.PORTA_HTTPS) {
     private val respostas = ConcurrentHashMap<String, Pair<Int, String>>()
     /** Cabeçalhos a mais por caminho (Set-Cookie do /api/aparelho/entrar, checklist 406). */
     private val extras = ConcurrentHashMap<String, Map<String, String>>()
+    /** Respostas que não são JSON (a capa do que toca). */
+    private val binarios = ConcurrentHashMap<String, ByteArray>()
     val fp: String
     /** O certificado do https (o mesmo do fp): o WebView o entrega ao onReceivedSslError (checklist 406). */
     val certificado: java.security.cert.X509Certificate
@@ -91,8 +93,9 @@ class TvFalsa(porta: Int = Pareamento.PORTA_HTTPS) {
         val corpo = ByteArray(tam).also { var n = 0; while (n < tam) { val r = ent.read(it, n, tam - n); if (r < 0) break; n += r } }
         pedidos += Pedido(metodo, caminho, cab, corpo.toString(Charsets.UTF_8))
         if (atrasoMs > 0) Thread.sleep(atrasoMs)
+        atrasoDe[caminho.substringBefore('?')]?.let { Thread.sleep(it) }
         val (codigo, json) = respostas[caminho.substringBefore('?')] ?: (404 to """{"erro":"nao_achado"}""")
-        val b = json.toByteArray()
+        val b = binarios[caminho.substringBefore('?')]?.takeIf { codigo == 200 } ?: json.toByteArray()
         val saida = s.getOutputStream()
         val mais = extras[caminho.substringBefore('?')].orEmpty().entries.joinToString("") { "${it.key}: ${it.value}\r\n" }
         saida.write(("HTTP/1.1 $codigo X\r\nContent-Type: application/json\r\nContent-Length: ${b.size}\r\n" + mais +
@@ -102,12 +105,18 @@ class TvFalsa(porta: Int = Pareamento.PORTA_HTTPS) {
 
     /** Demora de cada resposta, para o teste ver um pedido ainda no ar quando acaba. */
     @Volatile var atrasoMs = 0L
+    /** Demora só de um caminho (os outros respondem na hora). */
+    val atrasoDe = ConcurrentHashMap<String, Long>()
 
     /** Resposta combinada para um caminho (sem a consulta). */
     fun responder(caminho: String, json: String, codigo: Int = 200, cabecalhos: Map<String, String> = emptyMap()) {
         respostas[caminho] = codigo to json
         extras[caminho] = cabecalhos
+        binarios.remove(caminho)
     }
+
+    /** Resposta 200 com bytes crus (uma imagem). */
+    fun responderBytes(caminho: String, bytes: ByteArray) { responder(caminho, ""); binarios[caminho] = bytes }
 
     /**
      * A ordem importa: fecha a porta, espera quem aceita conexões sair e só então encerra o pool. Uma conexão aceita na

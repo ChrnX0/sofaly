@@ -51,9 +51,8 @@ object VodTv {
     fun tirarDoContinuar(app: Context, alvo: VodBusca.NoContinuar?): String? {
         if (alvo == null) return "título não conferido"
         if (alvo.serie) {
-            val atuais = PlayerArmazem.ultimosEpisodios(app)
-            atuais[alvo.chave]?.let { PlayerArmazem.lembrarTirada(app, alvo.chave, it) }   // o Trakt só a traz de volta se for além
-            PlayerArmazem.definirUltimosEpisodios(app, atuais - alvo.chave)
+            PlayerArmazem.ultimosEpisodios(app)[alvo.chave]?.let { PlayerArmazem.lembrarTirada(app, alvo.chave, it) }   // o Trakt só a traz de volta se for além
+            PlayerArmazem.mudarUltimosEpisodios(app) { it - alvo.chave }
         }
         else {
             PlayerArmazem.definirPosicao(app, alvo.chave, null)
@@ -68,9 +67,8 @@ object VodTv {
         if (alvo == null) return "título não conferido"
         val ep = alvo.episodio
         if (ep != null) Fundo.rodar {
-            val u = Series.registrarUltimo(PlayerArmazem.ultimosEpisodios(app), alvo.serieChave,
-                UltimoEpisodio(ep.id, ep.temporada, ep.numero, ep.titulo, ep.extensao, System.currentTimeMillis()))
-            PlayerArmazem.definirUltimosEpisodios(app, u)
+            val u = UltimoEpisodio(ep.id, ep.temporada, ep.numero, ep.titulo, ep.extensao, System.currentTimeMillis())
+            PlayerArmazem.mudarUltimosEpisodios(app) { Series.registrarUltimo(it, alvo.serieChave, u) }
         }
         app.startActivity(TvScreens.vodIntent(app, alvo.tipo, alvo.fonteId, alvo.id, alvo.extensao, alvo.titulo, alvo.doComeco))
         return null

@@ -7,6 +7,16 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class PareamentoTest {
+    /**
+     * "Digitar o endereço": só um IPv4 escrito certo é de casa. "10.x.1.2.3" e "10.999.1.1" passavam, e em "010.1.2.3" o
+     * WebView lê o 010 como octal: abria 8.1.2.3, um endereço público, por http dentro do app (24/12/2026).
+     */
+    @Test fun privadoExigeUmIpv4Certo() {
+        listOf("10.0.0.5", "172.16.0.1", "172.31.255.254", "192.168.1.20").forEach { assertTrue(it, Pareamento.privado(it)) }
+        listOf("010.1.2.3", "10.999.1.1", "10.x.1.2.3", "10.1.2.3.", "192.168.01.20", "192.168.1.-1", " 10.0.0.5", "8.8.8.8", "172.32.0.1", "")
+            .forEach { assertFalse(it, Pareamento.privado(it)) }
+    }
+
     private val cod = "0123456789abcdef0123456789abcdef0123456789abcdef"
     private val fp = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
 

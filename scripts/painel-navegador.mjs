@@ -231,24 +231,31 @@ console.log(relatorio);
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, relatorio + '\n');
 // Medidas (Sofy, 04/12/2026, ~30 s): contraste, foco invisível com Tab e alvo < 24 px no celular reprovam também.
 import { spawnSync } from 'node:child_process';
-const medidas = LETRA !== 1 ? { status: 0 } : spawnSync(process.execPath, [path.join(RAIZ, 'scripts/painel-medidas.mjs'), '--reprova', '--saida', path.join(RAIZ, 'app/build/painel-medidas')], { encoding: 'utf8' });
-if (medidas.status) console.error(medidas.stderr || medidas.stdout);
+// Conferência filha que morre por sinal ou estoura o maxBuffer volta com status null: conta como falha (24/12/2026; antes
+// "null" passava como se tivesse dado certo).
+const falhou = (r) => r.status !== 0;
+const SAIDA_GRANDE = { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 };
+// --sem-extras (24/12/2026, painel.yml): só as páginas e as medidas. A TV caindo, a letra a 130% e o site rodam em outro
+// job, em paralelo; o job único levava ~14,5 min. Sem a opção roda tudo, como sempre.
+const EXTRAS = LETRA === 1 && !arg('--linguas') && !args.includes('--sem-extras');
+const medidas = LETRA !== 1 ? { status: 0 } : spawnSync(process.execPath, [path.join(RAIZ, 'scripts/painel-medidas.mjs'), '--reprova', '--saida', path.join(RAIZ, 'app/build/painel-medidas')], SAIDA_GRANDE);
+if (falhou(medidas)) console.error(medidas.stderr || medidas.stdout);
 // TV falhando no meio do uso (caça 04/12/2026, ~1 min): nenhuma página pode ficar muda depois de um erro.
-const semTv = LETRA !== 1 || arg('--linguas') ? { status: 0, stdout: '' } : spawnSync(process.execPath, [path.join(RAIZ, 'scripts/panel-tv-drops.mjs'), ...(chrome ? ['--chrome', chrome] : [])], { encoding: 'utf8' });
+const semTv = !EXTRAS ? { status: 0, stdout: '' } : spawnSync(process.execPath, [path.join(RAIZ, 'scripts/panel-tv-drops.mjs'), ...(chrome ? ['--chrome', chrome] : [])], SAIDA_GRANDE);
 console.log(semTv.stdout);
-if (semTv.status) console.error(semTv.stderr);
+if (falhou(semTv)) console.error(semTv.stderr);
 // Letra grande (Sofy, 09/12/2026): a mesma conferência com o texto a 130%, em línguas de palavras longas (de, ru, cs), pt, en e árabe.
 let letraStatus = 0;
-if (LETRA === 1 && !arg('--linguas')) {
-  const g = spawnSync(process.execPath, [fileURLToPath(import.meta.url), '--letra', '1.3', '--linguas', 'pt,en,de,ru,cs,ar'], { encoding: 'utf8' });
-  letraStatus = g.status || 0;
+if (EXTRAS) {
+  const g = spawnSync(process.execPath, [fileURLToPath(import.meta.url), '--letra', '1.3', '--linguas', 'pt,en,de,ru,cs,ar'], SAIDA_GRANDE);
+  letraStatus = falhou(g) ? 1 : 0;
   if (letraStatus) console.error('### Letra a 130%\n' + (g.stdout || g.stderr));
 }
 // Site sofaly.tv (Sofy, 09/12/2026): textos sem tradução, controles sem nome, letra a 130%; o job do painel já roda em site/** e website/**.
 let siteStatus = 0;
-if (LETRA === 1 && !arg('--linguas')) {
-  const g = spawnSync(process.execPath, [path.join(RAIZ, 'scripts/site-navegador.mjs')], { encoding: 'utf8' });
-  siteStatus = g.status || 0;
+if (EXTRAS) {
+  const g = spawnSync(process.execPath, [path.join(RAIZ, 'scripts/site-navegador.mjs')], SAIDA_GRANDE);
+  siteStatus = falhou(g) ? 1 : 0;
   if (siteStatus) console.error('### Site\n' + (g.stdout || g.stderr));
 }
-process.exit(falhas.length || medidas.status || semTv.status || letraStatus || siteStatus ? 1 : 0);
+process.exit(falhas.length || falhou(medidas) || falhou(semTv) || letraStatus || siteStatus ? 1 : 0);

@@ -1,6 +1,6 @@
 # Elevação 18.4 (17/11/2026): o painel web num navegador de verdade, em todo PR que mexe nele.
 # Todas as páginas, computador e celular, as 26 línguas (+ pt), acessibilidade básica e rolagem para o lado
-# (scripts/painel-navegador.mjs). Usa o Chrome que já vem no runner: nada de baixar navegador. Dois jobs em paralelo: navegador (~13 min) e navegador-interacao (~11 min).
+# (scripts/painel-navegador.mjs). Usa o Chrome que já vem no runner: nada de baixar navegador. Três jobs em paralelo: navegador (~7 min), navegador-extras (~7 min) e navegador-interacao (~11 min).
 name: Painel no navegador
 
 on:
@@ -9,12 +9,12 @@ on:
       - 'app/src/main/assets/painel/**'
       - 'app/src/main/assets/familia/**'
       - 'app/src/main/assets/fone/**'
-      - 'scripts/panel-old-browsers.mjs'
-      - 'scripts/painel-navegador.mjs'
-      - 'scripts/painel-medidas.mjs'
-      - 'scripts/painel-tv-falsa.mjs'
-      - 'scripts/painel-interacao.mjs'
-      - 'scripts/panel-races.mjs'
+      # Curinga, não lista (24/12/2026): faltavam o panel-tv-drops, o painel-estados e o guarda-leitor, e mudar um deles não
+      # rodava o teste que os usa.
+      - 'scripts/panel-*.mjs'
+      - 'scripts/painel-*.mjs'
+      - 'scripts/guarda-leitor.mjs'
+      - 'scripts/site-navegador.mjs'
       - 'scripts/padrao-visual*'
       - 'site/**'
       - 'website/**'
@@ -30,7 +30,7 @@ concurrency:
 jobs:
   navegador:
     runs-on: ubuntu-latest
-    timeout-minutes: 35   # TV caindo (panel-tv-drops) soma ~4 min; estourou os 25 em 21/12
+    timeout-minutes: 20   # 24/12/2026: era 35 com os extras dentro (~14,5 min); as páginas e as medidas levam ~7
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -39,7 +39,27 @@ jobs:
       - name: playwright-core (sem navegador)
         run: npm install --no-save --no-package-lock playwright-core@1.63.0
       - name: Todas as páginas, 27 línguas, computador e celular
-        run: node scripts/painel-navegador.mjs
+        run: node scripts/painel-navegador.mjs --sem-extras
+
+  # 24/12/2026: saíram do job de cima (mesmos scripts e opções, ~14,5 min viraram ~7 + ~7). Cada passo roda mesmo que o
+  # anterior falhe, e a saída vai inteira para o log: antes só aparecia quando dava errado.
+  navegador-extras:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: playwright-core (sem navegador)
+        run: npm install --no-save --no-package-lock playwright-core@1.63.0
+      - name: Painel com a TV falhando no meio
+        run: node scripts/panel-tv-drops.mjs
+      - name: Painel com a letra a 130%
+        if: ${{ !cancelled() }}
+        run: node scripts/painel-navegador.mjs --letra 1.3 --linguas pt,en,de,ru,cs,ar
+      - name: Site em todas as línguas
+        if: ${{ !cancelled() }}
+        run: node scripts/site-navegador.mjs
 
   # 21/12/2026: o job único chegou a 24 min num teto de 25 (13 das páginas + 10,5 dos fluxos) e travava PRs.
   # Divididos em dois jobs em paralelo, com os mesmos scripts: a cobertura é a mesma e o teto não sobe.

@@ -6,8 +6,12 @@ import android.content.Context
 object Tvs {
     private fun prefs(ctx: Context) = ctx.getSharedPreferences("tvs", Context.MODE_PRIVATE)
     fun lista(ctx: Context): List<Pareamento.Tv> = Pareamento.deJson(prefs(ctx).getString("lista", null))
-    /** [antiga] = a entrada que o QR lido substitui ([Pareamento.guardar]). */
-    fun guardar(ctx: Context, tv: Pareamento.Tv, antiga: Pareamento.Tv? = null) {
+    /**
+     * [antiga] = a entrada que o QR lido substitui ([Pareamento.guardar]). Quem muda a lista é um por vez (@Synchronized
+     * aqui, em [esquecer] e em [renomear]): a tela e as perguntas de fundo leem, mudam e regravam a lista inteira, e ao
+     * mesmo tempo uma apagava a TV que a outra acabara de salvar (24/12/2026).
+     */
+    @Synchronized fun guardar(ctx: Context, tv: Pareamento.Tv, antiga: Pareamento.Tv? = null) {
         val l = lista(ctx)
         val mover = Pareamento.chavesParaMover(l, tv, antiga)
         prefs(ctx).edit().putString("lista", Pareamento.paraJson(Pareamento.guardar(l, tv, antiga))).apply()
@@ -43,7 +47,7 @@ object Tvs {
      * A "última TV" é conferida ANTES de tirar a TV da lista: [ApiTv.ultima] procura na lista, e depois de regravada ela
      * não achava mais nada, então a notificação do controle e a "última TV" ficavam para uma TV esquecida (caça 03/12).
      */
-    fun esquecer(ctx: Context, tv: Pareamento.Tv) {
+    @Synchronized fun esquecer(ctx: Context, tv: Pareamento.Tv) {
         val eraUltima = ApiTv.ultima(ctx)?.let { Pareamento.mesma(it, tv) } == true
         val ficam = lista(ctx).filter { !Pareamento.mesma(it, tv) }
         prefs(ctx).edit().putString("lista", Pareamento.paraJson(ficam)).apply()
@@ -59,10 +63,16 @@ object Tvs {
         }
     }
     /** A TV disse o próprio nome ([Pareamento.renomear]): atualiza a lista sem mudar a ordem. */
-    fun renomear(ctx: Context, tv: Pareamento.Tv, nome: String?) {
+    @Synchronized fun renomear(ctx: Context, tv: Pareamento.Tv, nome: String?) {
         val nova = Pareamento.renomear(lista(ctx), tv, nome) ?: return
         prefs(ctx).edit().putString("lista", Pareamento.paraJson(nova)).apply()
     }
     fun porChave(ctx: Context, chave: String?): Pareamento.Tv? = lista(ctx).firstOrNull { Pareamento.chave(it) == chave }
+    /**
+     * A [tv] como está salva AGORA (IP, nome ou certificado novos), ou null se foi esquecida. Pela chave; se ela mudou (a TV
+     * ganhou nome no Tailscale), pelo certificado fixado, que é o mesmo.
+     */
+    fun atual(ctx: Context, tv: Pareamento.Tv): Pareamento.Tv? =
+        porChave(ctx, Pareamento.chave(tv)) ?: lista(ctx).firstOrNull { tv.fp.isNotEmpty() && it.fp == tv.fp }
     fun porIp(ctx: Context, ip: String?): Pareamento.Tv? = lista(ctx).firstOrNull { it.ip == ip }
 }

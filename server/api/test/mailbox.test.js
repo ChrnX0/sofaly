@@ -187,3 +187,17 @@ test('page(limit): devolve os mais antigos, more avisa que sobrou, ack libera a 
   assert.equal(box.page(0).envelopes.length, 1);   // sem limite = tudo (cliente antigo)
   assert.equal(box.pending().length, 1);
 });
+
+test('envelope guardado: uma conexão já fechada não vira erro para quem mandou nem cala as outras', async () => {
+  const s = storage();
+  const box = new Mailbox(s.ctx, {});
+  box.claim();
+  const chegou = [];
+  // A Cloudflare ainda devolve em getWebSockets() a conexão que está fechando; send() nela lança TypeError.
+  const morta = { send() { throw new TypeError("Can't call WebSocket send() after close()."); } };
+  s.ctx.getWebSockets = () => [morta, { send: (m) => chegou.push(JSON.parse(m)) }];
+  const r = await box.deliver(B, ENV());
+  assert.ok(r.id);
+  assert.deepEqual(chegou.map((e) => e.id), [r.id]);
+  assert.equal(box.pending().length, 1);
+});
