@@ -56,7 +56,7 @@
     const acoes = el('div', 'acoes');
     const sw = el('label', 'rotina-liga');
     const c = el('input'); c.type = 'checkbox'; c.checked = r.ativa; c.setAttribute('aria-label', 'Ativa');
-    c.addEventListener('change', () => salvar({ ...r, ativa: c.checked }, c));
+    c.addEventListener('change', () => salvar({ id: r.id, ativa: c.checked }, c));
     sw.appendChild(c);
     const ed = el('button', 'botao-secundario', 'Editar'); ed.type = 'button';
     ed.addEventListener('click', () => abrirEditor(r));

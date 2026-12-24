@@ -46,8 +46,7 @@ async function carregarIdeias() {
     desenharPodcasts(e.podcasts || []);
     desenharSemana(e.retrospectiva, e.desempenho);
     desenharSimples(e.simples);
-    presencaEscolhidos = new Set(e.presenca);
-    if (e.presencaOutras) { $('presencaHa').value = e.presencaOutras.entidades || ''; $('presencaIps').value = e.presencaOutras.ips || ''; }
+    presencaDoEstado(e);
   } catch (err) { mostrar($('statusAvisos'), textoErro(err)); }
 }
 
@@ -382,7 +381,21 @@ $('btnMoedas').addEventListener('click', async () => {
 
 // ---------- presença ----------
 
-let presencaEscolhidos = new Set();
+let presencaEscolhidos = null;       // null = a TV ainda não disse quem conta
+const presencaMudou = new Map();     // mac -> marcado: o que a pessoa mudou e ainda não salvou
+
+/** Quem conta, segundo a TV, com o que a pessoa mudou por cima: a volta à página lia a TV de novo e a escolha não salva
+ *  sumia do que o Salvar manda, com a caixa ainda marcada na tela. */
+function presencaDaTv(macs) {
+  presencaEscolhidos = new Set(macs);
+  for (const [mac, conta] of presencaMudou) { if (conta) presencaEscolhidos.add(mac); else presencaEscolhidos.delete(mac); }
+}
+
+function presencaDoEstado(e) {
+  presencaDaTv(e.presenca);
+  const outras = e.presencaOutras;
+  if (outras) { campoDaTv($('presencaHa'), outras.entidades || ''); campoDaTv($('presencaIps'), outras.ips || ''); }
+}
 
 $('btnPresencaVer').addEventListener('click', async () => {
   const st = $('statusPresenca');
@@ -390,13 +403,14 @@ $('btnPresencaVer').addEventListener('click', async () => {
   try {
     const r = await ideias('GET', 'presenca');
     mostrar(st, r.erro ? 'Roteador: ' + r.erro : '');
-    presencaEscolhidos = new Set(r.escolhidos);
+    presencaDaTv(r.escolhidos);
     const lista = $('listaPresenca');
     lista.replaceChildren();
     for (const a of (r.aparelhos || [])) {
       const rotulo = el('label');
-      const caixa = el('input'); caixa.type = 'checkbox'; caixa.checked = a.conta; caixa.value = a.mac;
-      caixa.addEventListener('change', () => { if (caixa.checked) presencaEscolhidos.add(a.mac); else presencaEscolhidos.delete(a.mac); });
+      const caixa = el('input'); caixa.type = 'checkbox'; caixa.value = a.mac;
+      caixa.checked = presencaMudou.has(a.mac) ? presencaMudou.get(a.mac) : a.conta;
+      caixa.addEventListener('change', () => { presencaMudou.set(a.mac, caixa.checked); presencaDaTv(presencaEscolhidos); });
       rotulo.append(caixa, ' ' + (a.nome || 'sem nome') + ' (' + a.mac + ')');
       lista.append(rotulo);
     }
@@ -405,8 +419,11 @@ $('btnPresencaVer').addEventListener('click', async () => {
 
 $('btnPresencaSalvar').addEventListener('click', async () => {
   try {
+    if (!presencaEscolhidos) presencaDoEstado(await ideias('GET', 'estado'));   // sem saber o que a TV tem, o Salvar apagaria
     const r = await ideias('POST', 'presenca', { macs: [...presencaEscolhidos], entidades: $('presencaHa').value, ips: $('presencaIps').value });
-    $('presencaHa').value = (r.entidades || []).join(', '); $('presencaIps').value = (r.ips || []).join(', ');
+    presencaMudou.clear();
+    presencaDaTv(r.escolhidos);
+    campoDaTv($('presencaHa'), (r.entidades || []).join(', '), true); campoDaTv($('presencaIps'), (r.ips || []).join(', '), true);
     const n = r.escolhidos.length + (r.entidades || []).length + (r.ips || []).length;
     mostrar($('statusPresenca'), n + ' aparelho(s) ou pessoa(s) contam como "alguém em casa".');
   } catch (err) { mostrar($('statusPresenca'), textoErro(err)); }
@@ -426,9 +443,15 @@ $('btnSemanaMontar').addEventListener('click', async () => {
 
 // ---------- modo simples ----------
 
+const appsSimplesMarcados = () => [...$('appsSimples').querySelectorAll('input:checked')].map((c) => c.value);
+
 function desenharSimples(s) {
-  const marcados = new Set(s.apps);
   const lista = $('appsSimples');
+  // Escolha ainda não salva fica: a página se redesenha a cada volta.
+  const naTela = appsSimplesMarcados();
+  const naoSalvo = lista.dataset.daTv !== undefined && naTela.join(',') !== lista.dataset.daTv;
+  const marcados = new Set(naoSalvo ? naTela : s.apps);
+  lista.dataset.daTv = s.instalados.map((a) => a.pacote).filter((p) => s.apps.includes(p)).join(',');
   lista.replaceChildren();
   for (const a of s.instalados) {
     const rotulo = el('label');
@@ -439,10 +462,12 @@ function desenharSimples(s) {
 }
 
 $('btnSimplesSalvar').addEventListener('click', async () => {
-  const apps = [...$('appsSimples').querySelectorAll('input:checked')].map((c) => c.value);
+  if (!$('appsSimples').querySelector('input')) return;   // a lista não chegou: salvar assim apagaria a escolha da TV
+  const apps = appsSimplesMarcados();
   if (apps.length > 6) { mostrar($('statusSimples'), 'No máximo 6 apps.'); return; }
   try {
     const r = await ideias('POST', 'simples', { apps });
+    $('appsSimples').dataset.daTv = apps.join(',');
     mostrar($('statusSimples'), r.apps.length ? r.apps.length + ' app(s) salvos.' : 'Sem apps marcados: vão os mais usados.');
   } catch (err) { mostrar($('statusSimples'), textoErro(err)); }
 });
@@ -487,26 +512,28 @@ function codigoVisual(j) {
 
 async function carregarFino() {
   if (!$('cartaoFino')) return;
+  const antes = new Map([$('finoLetra'), ...document.querySelectorAll('[data-fino]')].map(s => [s, s.value]));
+  const daTv = (s, v) => { if (s.value === antes.get(s)) s.value = v; };   // trocado enquanto a TV respondia: fica o da pessoa
   try {
     const r = await ideias('GET', 'visual');
     const j = lerCodigoVisual(r.codigo) || {};
-    if (j.f) $('finoLetra').value = j.f;
+    if (j.f) daTv($('finoLetra'), j.f);
     const a = j.a || {};
-    document.querySelectorAll('[data-fino]').forEach(s => { s.value = String(a[s.dataset.fino] != null ? a[s.dataset.fino] : FINO_PADRAO[s.dataset.fino]); });
+    document.querySelectorAll('[data-fino]').forEach(s => daTv(s, String(a[s.dataset.fino] != null ? a[s.dataset.fino] : FINO_PADRAO[s.dataset.fino])));
   } catch (err) { mostrar($('statusFino'), textoErro(err)); }
 }
 
-async function mandarFino() {
-  const a = {};
-  document.querySelectorAll('[data-fino]').forEach(s => { a[s.dataset.fino] = Number(s.value); });
+/** Manda só o que a pessoa trocou: com a página inteira, um ajuste mudado na TV (ou ainda não lido) voltava ao de antes. */
+async function mandarFino(s) {
+  const j = s.dataset.fino ? { a: { [s.dataset.fino]: Number(s.value) } } : { f: s.value };
   try {
-    await ideias('POST', 'visual', { codigo: codigoVisual({ f: $('finoLetra').value, a }) });
+    await ideias('POST', 'visual', { codigo: codigoVisual(j) });
     mostrar($('statusFino'), 'Ajuste aplicado na TV.');
   } catch (err) { mostrar($('statusFino'), textoErro(err)); }
 }
 
 if ($('cartaoFino')) {
-  $('cartaoFino').addEventListener('change', (ev) => { if (ev.target.matches('select')) mandarFino(); });
+  $('cartaoFino').addEventListener('change', (ev) => { if (ev.target.matches('select')) mandarFino(ev.target); });
   document.addEventListener('aba', (ev) => { if (ev.detail === 'telainicial') carregarFino(); });
 }
 

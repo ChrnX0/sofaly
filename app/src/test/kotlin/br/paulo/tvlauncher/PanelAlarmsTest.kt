@@ -37,6 +37,17 @@ class PanelAlarmsTest {
         assertTrue(st.has("cenas"))
     }
 
+    /** O painel aberto com 06:45, a TV mudou para 08:10: a chave da lista não pode devolver a hora antiga. */
+    @Test fun aChaveDaListaSoMudaOLigado() {
+        val id = PanelAlarms.save(ctx, JSONObject().put("horario", "06:45").put("nome", "Trabalho")).getInt("id")
+        Despertador.salvar(ctx, Despertador.listar(ctx).single { it.id == id }.copy(hora = 8, minuto = 10, nome = "Folga"))
+        PanelAlarms.save(ctx, JSONObject().put("id", id).put("ativo", false))
+        val a = Despertador.listar(ctx).single { it.id == id }
+        assertEquals("8:10 Folga", "${a.hora}:${a.minuto} ${a.nome}")
+        assertFalse(a.ativo)
+        falha { PanelAlarms.save(ctx, JSONObject().put("ativo", false)) }   // sem id não há o que ligar
+    }
+
     @Test fun criaEditaAlternaEApagaAlarme() {
         val criado = PanelAlarms.save(ctx, JSONObject()
             .put("horario", "06:45")

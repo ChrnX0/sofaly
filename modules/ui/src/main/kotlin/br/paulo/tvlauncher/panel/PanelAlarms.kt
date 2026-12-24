@@ -36,7 +36,14 @@ object PanelAlarms {
     fun save(ctx: Context, o: JSONObject): JSONObject {
         val id = o.optInt("id", 0)
         if (id < 0) throw IllegalArgumentException("id inválido")
-        if (id > 0 && Despertador.listar(ctx).none { it.id == id }) throw IllegalArgumentException("alarme não encontrado")
+        val guardado = if (id > 0) Despertador.listar(ctx).firstOrNull { it.id == id }
+            ?: throw IllegalArgumentException("alarme não encontrado") else null
+        // A chave da lista manda só {"id","ativo"}: o resto fica como está na TV. Mandar o alarme inteiro devolvia a
+        // hora antiga quando alguém a tinha mudado no controle com o painel aberto.
+        if (guardado != null && o.has("ativo") && !o.has("hora") && !o.has("horario")) {
+            Despertador.salvar(ctx, guardado.copy(ativo = o.optBoolean("ativo", guardado.ativo)))
+            return state(ctx).put("ok", true).put("id", id)
+        }
 
         val hora: Int
         val minuto: Int

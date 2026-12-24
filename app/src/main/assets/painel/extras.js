@@ -153,6 +153,7 @@ async function carregarChavesExtras(dados, gravou = '') {   // [gravou]: 'filtro
 }
 
 $('btnFiltroExtras').addEventListener('click', async () => {
+  if (!$('filtroInicio').value || !$('filtroFim').value) return;   // como na noite da casa: vazio não vira 00:00
   try {
     await carregarChavesExtras(await chamar('POST', '/api/extras/filtro', {
       inicio: minutos($('filtroInicio').value), fim: minutos($('filtroFim').value), forca: Number($('filtroForca').value),
@@ -673,18 +674,23 @@ $('btnAcordar').addEventListener('click', async () => {
 // O "Chamar a turma" da TV só aparece com o webhook de um canal guardado. A TV nunca devolve o webhook (o GET só diz se
 // existe): o campo fica sempre vazio e só vai no POST quando preenchido, para guardar o ID sem apagar o webhook de antes.
 
-function mostrarTurma(t) {
-  $('idTurma').value = t.servidor || '';
-  $('webhookTurma').value = '';
+/** [gravado] = o que acabou de ser aceito: a volta à página e o "Tirar webhook" não apagam o que está digitado e não foi salvo. */
+function mostrarTurma(t, gravado = {}) {
+  campoDaTv($('idTurma'), t.servidor || '', 'servidor' in gravado);
+  if (gravado.webhook) $('webhookTurma').value = '';
   mostrar($('turmaWebhookEstado'), t.webhook ? 'Webhook guardado na TV (por segurança, ele não aparece aqui).'
     : 'Sem webhook: o botão Chamar a turma não aparece na TV.');
   $('btnTirarWebhookTurma').hidden = !t.webhook;
 }
 
-async function carregarTurma() { mostrarTurma(await chamar('GET', '/api/extras/turma')); }
+async function carregarTurma() {
+  const atual = novoPedido('turma');
+  const t = await chamar('GET', '/api/extras/turma');
+  if (atual()) mostrarTurma(t);
+}
 
 async function guardarTurma(corpo) {
-  try { mostrarTurma(await chamar('POST', '/api/extras/turma', corpo)); mostrar($('statusTurma'), 'Guardado na TV.'); }
+  try { const t = await chamar('POST', '/api/extras/turma', corpo); novoPedido('turma'); mostrarTurma(t, corpo); mostrar($('statusTurma'), 'Guardado na TV.'); }
   catch (e) { mostrar($('statusTurma'), textoErro(e)); }
 }
 
@@ -816,6 +822,7 @@ function lerDias() {
 }
 
 $('btnDormir').addEventListener('click', async () => {
+  if (!$('dormirInicio').value || !$('dormirFim').value) return;   // idem
   const corpo = { inicio: minutos($('dormirInicio').value), fim: minutos($('dormirFim').value),
     teto: Number($('dormirTeto').value), apps: $('dormirApps').value, dias: lerDias() };
   try {
@@ -1219,7 +1226,10 @@ function desenharAgendaFamilia() {
     const dias = document.createElement('span'); dias.textContent = NOMES_DIAS_AGENDA[e.dias] || 'Alguns dias';
     texto.append(horaAgenda(e.min) + ' · ' + e.nome + ' · ', dias);
     const apagar = document.createElement('button'); apagar.type = 'button'; apagar.className = 'botao-secundario'; apagar.textContent = 'Apagar';
-    apagar.addEventListener('click', () => gravarAgendaFamilia(agendaFamilia.entradas.filter(x => x !== e), 'Apagar esta troca?',
+    apagar.addEventListener('click', () => gravarAgendaFamilia((lista) => {
+        const i = lista.findIndex((x) => x.conta === e.conta && x.dias === e.dias && x.min === e.min);
+        return lista.filter((_, j) => j !== i);
+      }, 'Apagar esta troca?',
       horaAgenda(e.min) + ' · ' + e.nome, 'Apagar'));
     linha.append(texto, apagar);
     lista.append(linha);
@@ -1231,15 +1241,22 @@ function desenharAgendaFamilia() {
   if (!h.options.length) for (let m = 0; m < 24 * 60; m += 30) { const o = document.createElement('option'); o.value = m; o.textContent = horaAgenda(m); h.append(o); }
   if (!h.dataset.pronto) { h.value = String(14 * 60); h.dataset.pronto = '1'; }
 }
-async function gravarAgendaFamilia(entradas, titulo, texto, rotulo) {
+/** A TV recebe a lista inteira: [mudar] parte da que está nela AGORA. A desta página pode ser velha, e a troca feita na TV
+ *  com o painel aberto se perdia. */
+async function gravarAgendaFamilia(mudar, titulo, texto, rotulo) {
   try {
-    const feito = await comPin(titulo, texto, rotulo, () => chamar('POST', '/api/extras/agenda-familia',
-      { entradas: entradas.map(x => ({ conta: x.conta, dias: x.dias, min: x.min })) }));
+    const feito = await comPin(titulo, texto, rotulo, async () => {
+      const entradas = mudar((await chamar('GET', '/api/extras/agenda-familia')).entradas);
+      return chamar('POST', '/api/extras/agenda-familia', { entradas: entradas.map(x => ({ conta: x.conta, dias: x.dias, min: x.min })) });
+    });
     if (feito) { mostrar($('statusAgendaFamilia'), ''); await carregarAgendaFamilia(); }
   } catch (e) { mostrar($('statusAgendaFamilia'), textoErro(e)); }
 }
 async function carregarAgendaFamilia() {
-  agendaFamilia = await chamar('GET', '/api/extras/agenda-familia');
+  const atual = novoPedido('agendaFamilia');
+  const r = await chamar('GET', '/api/extras/agenda-familia');
+  if (!atual()) return;
+  agendaFamilia = r;
   desenharAgendaFamilia();
 }
 $('formAgendaFamilia').addEventListener('submit', (ev) => {
@@ -1248,6 +1265,6 @@ $('formAgendaFamilia').addEventListener('submit', (ev) => {
   if (!agendaFamilia.perfis.length) { mostrar($('statusAgendaFamilia'), 'Ainda não há perfis nesta TV (contas Google).'); return; }
   const conta = $('agendaConta').value;
   const nova = { conta, nome: '', dias: Number($('agendaDias').value), min: Number($('agendaHora').value) };
-  gravarAgendaFamilia([...agendaFamilia.entradas, nova], 'Adicionar troca', 'De quem, que dias e que hora.', 'Adicionar troca');
+  gravarAgendaFamilia((lista) => [...lista, nova], 'Adicionar troca', 'De quem, que dias e que hora.', 'Adicionar troca');
 });
 document.addEventListener('aba', (ev) => { if (ev.detail === 'familia') carregarAgendaFamilia().catch(() => {}); });

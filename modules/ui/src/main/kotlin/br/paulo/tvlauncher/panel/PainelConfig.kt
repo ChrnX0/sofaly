@@ -165,8 +165,11 @@ object PainelConfig {
             "objetivo" -> {
                 val g = SettingsGoals.Goal.entries.firstOrNull { it.name.equals(v as? String, ignoreCase = true) && it != SettingsGoals.Goal.KIDS }
                     ?: return Resultado.Erro("objetivo desconhecido")
-                if (SettingsGoals.ativo(app) == g) { SettingsGoals.desfazer(app); registrar("objetivo desfeito: ${g.name.lowercase()}") }
-                else { SettingsGoals.aplicar(app, g); registrar("objetivo: ${g.name.lowercase()}") }
+                // "ligado" = como a pessoa quer que fique: só alternar fazia o contrário do toque com a página velha.
+                val ativo = SettingsGoals.ativo(app) == g
+                val ligar = o.opt("ligado") as? Boolean ?: !ativo
+                if (ativo && !ligar) { SettingsGoals.desfazer(app); registrar("objetivo desfeito: ${g.name.lowercase()}") }
+                else if (!ativo && ligar) { SettingsGoals.aplicar(app, g); registrar("objetivo: ${g.name.lowercase()}") }
             }
             // Pedido em frase ("deixa a letra maior"), entendido com as frases do idioma da TV; "desfazer" volta o último.
             "pedido" -> {

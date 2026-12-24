@@ -46,7 +46,7 @@ function desenharObjetivos(r) {
     b.append(i, t);
     b.addEventListener('click', () => {
       if (id === 'kids') { mudarAba('familia'); return; }
-      gravarConfig({ campo: 'objetivo', valor: id }, ativo ? 'Desfeito.' : 'Pronto. Clique de novo para desfazer.');
+      gravarConfig({ campo: 'objetivo', valor: id, ligado: !ativo }, ativo ? 'Desfeito.' : 'Pronto. Clique de novo para desfazer.');
     });
     return b;
   }));

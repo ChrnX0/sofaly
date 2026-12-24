@@ -142,7 +142,7 @@ private fun PainelDav.substituir(amb: Ambiente, d: Destino, movendo: Boolean, fa
     if (!d.tirarAntes) return fazer()
     val alvo = PainelArquivos.resolver(d.rel)
     val guardado = generateSequence(0) { it + 1 }.map { File(alvo.parentFile, ".${alvo.name.takeSafe(40)}.trocando$it") }.first { !it.exists() }
-    if (!alvo.renameTo(guardado)) throw PainelArquivos.Erro(500, "o Android não deixou substituir o que havia no destino")
+    if (!alvo.renameTo(guardado)) throw PainelArquivos.Erro(500, "não consegui substituir o arquivo")
     try { fazer() } catch (e: Exception) {
         // Cópia pela metade sai; no mover, o que está no lugar já é o arquivo da pessoa: fica.
         if (!movendo && alvo.exists()) runCatching { PainelArquivos.apagar(d.rel, amb::avisar) }
@@ -192,7 +192,7 @@ private fun copiarTudo(de: File, para: File, soAPasta: Boolean = false) {
             if (!tmp.renameTo(para)) throw PainelArquivos.Erro(500, "não consegui dar o nome final ao arquivo")
         } catch (e: IOException) {
             // Disco cheio ou arquivo ilegível: com resposta. Sem ela a conexão caía muda e o computador culpava a rede.
-            tmp.delete(); throw PainelArquivos.Erro(500, "a TV não conseguiu copiar \"${de.name}\"")
+            tmp.delete(); throw PainelArquivos.Erro(500, "não consegui gravar")
         } catch (e: Exception) { tmp.delete(); throw e }
     }
 }

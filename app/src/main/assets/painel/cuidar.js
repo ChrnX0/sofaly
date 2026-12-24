@@ -11,6 +11,7 @@
     ESTOU_BEM: 'Estou bem: ao ligar a TV de manhã, ela pergunta se pode avisar a família',
   };
   let atual = null;
+  let mexeu = false;   // escolha feita no cartão e ainda não gravada: a volta à página (ou a resposta que demorou) não apaga
   const doisDigitos = (n) => String(n).padStart(2, '0');
   const hhmm = (min) => doisDigitos(Math.floor(min / 60)) + ':' + doisDigitos(min % 60);
   const cuidar = (metodo, rota, corpo) => chamar(metodo, '/api/cuidar' + rota, corpo);
@@ -44,7 +45,7 @@
   }
 
   // [campos] falso: a resposta é de outra ação (lembrete, teste, pergunta na TV); o que está escolhido e ainda não foi gravado fica.
-  function desenhar(e, campos = true) {
+  function desenhar(e, campos = !mexeu || !atual) {
     atual = e;
     let estado;
     if (!e.plano) estado = 'Disponível no plano Ultra.';
@@ -59,8 +60,8 @@
     desenharAjuda(e);
   }
 
-  function desenharCampos(e) {
-    if (document.activeElement !== $('nomeCuidar')) $('nomeCuidar').value = e.nome || '';
+  function desenharCampos(e, gravou = false) {
+    campoDaTv($('nomeCuidar'), e.nome || '', gravou);
     $('teclaCuidar').value = e.tecla;
 
     const ap = $('aparelhosCuidar'); ap.textContent = '';
@@ -114,7 +115,10 @@
     try { desenhar(await cuidar('GET', '')); } catch (err) { mostrar($('statusCuidar'), textoErro(err)); }
   }
 
+  $('cartaoCuidar').addEventListener('input', (ev) => { if (!ev.target.closest('#formLembreteCuidar')) mexeu = true; });
+
   $('btnGravarCuidar').addEventListener('click', async () => {
+    if (!atual) { carregar(); return; }   // sem as escolhas da TV na tela, gravar apagaria todas
     const corpo = {
       nome: $('nomeCuidar').value.trim(), tecla: $('teclaCuidar').value, aparelhos: marcadas('aparelhosCuidar'),
       avisos: marcadas('avisosCuidar'), prazo: +$('prazoCuidar').value, horaFixa: +$('horaCuidar').value,
@@ -123,7 +127,9 @@
     try {
       const r = await comPin('Gravar o Cuidar de longe', () => cuidar('POST', '', corpo));
       if (!r) return;
-      desenhar(r);
+      mexeu = false;
+      desenhar(r, false);
+      desenharCampos(r, true);
       mostrar($('statusCuidar'), r.consentido ? 'Gravado.' : 'Gravado. Para ligar, toque em "Perguntar na TV": quem mora aí aceita pelo controle.');
     } catch (err) { mostrar($('statusCuidar'), textoErro(err)); }
   });
