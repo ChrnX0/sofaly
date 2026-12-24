@@ -2,7 +2,6 @@ package br.paulo.tvlauncher
 
 import android.view.View
 import android.view.ViewGroup
-import br.paulo.tvlauncher.ScreenTestKit.waitFor
 import br.paulo.tvlauncher.family.Mural
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.ExecutorService
@@ -15,6 +14,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.ConscryptMode
+import org.robolectric.shadows.ShadowLooper
 
 /** Painel rápido: o que a pessoa pediu logo antes de fechar é feito (rodada de depuração, 24/12/2026). */
 @RunWith(RobolectricTestRunner::class)
@@ -22,6 +22,13 @@ import org.robolectric.annotation.ConscryptMode
 @Config(sdk = [34], qualifiers = "pt-w960dp-h540dp-land-television-xhdpi")
 class QuickPanelLeaveTest {
     private val app get() = RuntimeEnvironment.getApplication()
+
+    /** Espera [ok] valer girando a tela: o trabalho de fundo roda em threads de verdade. */
+    private fun waitFor(ms: Long = 10_000, ok: () -> Boolean): Boolean {
+        val ate = System.currentTimeMillis() + ms
+        while (System.currentTimeMillis() < ate) { ShadowLooper.idleMainLooper(); if (ok()) return true; Thread.sleep(20) }
+        return ok()
+    }
 
     @Test fun apagarUmRecadoEFecharLogoApagaMesmo() {
         Mural.editar(app) { Mural.adicionar(it, Mural.Lista.RECADOS, "comprar pão") }

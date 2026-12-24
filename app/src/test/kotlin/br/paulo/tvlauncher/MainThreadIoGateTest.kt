@@ -45,7 +45,7 @@ class MainThreadIoGateTest {
         Ponto("ModoHospede.kt", "prefs com apply; desligar com PIN no fundo", tem = listOf("Fundo.rodar(\"hospede-desligar\")"),
             naoTem = listOf(Regex("""\.commit\(\)"""))),
         Ponto("DiagnosticoActivity.kt", "os erros do launcher são lidos e apagados no executor",
-            tem = listOf("trabalho.execute { RegistroErros.apagarTodos(app)")),
+            tem = listOf("Fundo.rodar(\"Diagnostico\") { RegistroErros.apagarTodos(app)")),
         Ponto("MidiaRedeActivity.kt", "as contas (cifradas) são lidas no fundo", tem = listOf("leituraContas.execute", "private val leituraContas = Executors.newSingleThreadExecutor()")),
         Ponto("OuvirEstado.kt", "o estado do som é gravado na fila, em ordem com o aviso", tem = listOf("Fundo.Fila(\"ouvir-estado\")")),
         Ponto("AutoDesligar.kt", "o estado do som é lido no fundo", tem = listOf("Fundo.rodar(\"auto-desligar-som\")")),
