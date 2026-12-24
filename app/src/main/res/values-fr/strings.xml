@@ -281,8 +281,8 @@
     <string name="diag_lat">%1$d ms jusqu’à internet</string>
     <string name="diag_sem_resp">aucune réponse d’internet</string>
     <string name="diag_wifi">%1$s · signal %2$d dBm · %3$d Mbit/s · %4$s</string>
-    <string name="diag_validou">Android a validé le Wi-Fi</string>
-    <string name="diag_nao_validou">Android n’a PAS validé le Wi-Fi</string>
+    <string name="diag_validou">Android a validé le réseau</string>
+    <string name="diag_nao_validou">Android n’a PAS validé le réseau</string>
     <string name="diag_net_ok">fonctionne (test en %1$d ms) · %2$s</string>
     <string name="diag_net_falhou">le test n’a pas atteint Google · %1$s</string>
     <string name="diag_net_estranha">réponse étrange (%1$d) : le réseau demande peut-être une connexion · %2$s</string>

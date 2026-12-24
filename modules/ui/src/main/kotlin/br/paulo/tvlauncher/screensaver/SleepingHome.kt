@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.screensaver
 
+import br.paulo.tvlauncher.TimeText
 import br.paulo.tvlauncher.logFailure
 import android.content.Context
 import android.graphics.Color
@@ -264,7 +265,7 @@ class SleepingHome(internal val ctx: Context) {
             dias == 1 -> ctx.getString(R.string.pr_amanha)
             else -> SimpleDateFormat("EEEE", Locale.getDefault()).apply { timeZone = fuso }.format(Date(ms))
         }
-        return if (diaInteiro || dias < 0) dia else "$dia, ${android.text.format.DateFormat.getTimeFormat(ctx).format(Date(ms))}"
+        return if (diaInteiro || dias < 0) dia else "$dia, ${TimeText.clock(ms)}"
     }
 
     /** Lado escolhido -> gravidade horizontal (-1 começo, 0 centro, 1 fim; segue a direção da língua). */

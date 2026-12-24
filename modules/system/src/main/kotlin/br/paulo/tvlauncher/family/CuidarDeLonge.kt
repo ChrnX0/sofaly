@@ -123,9 +123,10 @@ object CuidarDeLonge {
      * ninguém confirmava). [feito] true = tela grande com "Feito" (e aviso à família se ninguém confirmar, com o
      * consentimento); false = só a pílula e o aviso na tela, como o antigo lembrete da casa. [hora] -1 = "o dia todo"
      * (só a pílula; só vale sem [feito]). [dias]: bits de domingo (1) a sábado (64), como no despertador.
+     * [desde]: o instante a partir do qual ele vale ([aPartirDeAgora]); 0 = desde sempre (listas antigas).
      */
     data class Lembrete(val id: Int, val hora: Int, val minuto: Int, val dias: Int = TODO_DIA, val texto: String,
-                        val feito: Boolean = true) {
+                        val feito: Boolean = true, val desde: Long = 0L) {
         val diaTodo: Boolean get() = hora < 0
         val hhmm: String get() = if (diaTodo) "" else TimeText.hourMinute(hora, minuto)
     }
@@ -197,8 +198,33 @@ object CuidarDeLonge {
         if (!existe && lista.size >= MAX_LEMBRETES) return lista
         // Id > 0 fica (editar, ou ler do arquivo sem renumerar: as marcas do dia usam o id); 0 = novo, o próximo livre.
         val id = if (l.id > 0) l.id else (lista.maxOfOrNull { it.id } ?: 0) + 1
-        val novo = if (diaTodo) Lembrete(id, -1, -1, dias, texto, feito = false) else Lembrete(id, l.hora, l.minuto, dias, texto, l.feito)
+        val novo = if (diaTodo) Lembrete(id, -1, -1, dias, texto, feito = false) else Lembrete(id, l.hora, l.minuto, dias, texto, l.feito, l.desde)
         return (lista.filterNot { it.id == id } + novo).sortedWith(compareBy({ it.hora }, { it.minuto }, { it.id }))
+    }
+
+    /**
+     * Um lembrete novo, ou que mudou de hora, vale da gravação em diante (24/12/2026). Antes a hora de hoje que já tinha
+     * passado contava: criar às 9:30 o "remédio às 8:00" abria a tela grande na hora e, com o consentimento, a família
+     * recebia "não confirmado" de um lembrete que nem existia às 8:00. E mudar para 20:00 o das 8:00 já confirmado pulava
+     * o das 20:00, porque a marca do dia não guarda a hora ([chave]).
+     *
+     * Devolve a lista pronta para gravar e os ids cujas marcas do dia saem ([esquecerLembrete]). Mudar só o texto não
+     * mexe em nada. O minuto corrente entra: gravar às 20:00:30 um lembrete das 20:00 mostra na hora.
+     */
+    fun aPartirDeAgora(antes: List<Lembrete>, novos: List<Lembrete>, agora: Long, fuso: TimeZone): Pair<List<Lembrete>, Set<Int>> {
+        val esquecer = HashSet<Int>()
+        val lista = novos.map { n ->
+            if (!n.feito) return@map n   // sem Feito não há tela grande nem aviso à família: é da pílula (HomeCards)
+            val a = antes.firstOrNull { it.id == n.id }
+            if (a != null && a.feito && a.hora == n.hora && a.minuto == n.minuto) {
+                val igual = n.copy(desde = a.desde)
+                val de = agora - AVISAR_ATE_MS
+                if (ocorrencias(a, de, agora, fuso) == ocorrencias(igual, de, agora, fuso)) return@map igual
+            }
+            if (a != null) esquecer += n.id
+            n.copy(desde = agora - agora.mod(60_000L))
+        }
+        return lista to esquecer
     }
 
     fun removerLembrete(lista: List<Lembrete>, id: Int) = lista.filterNot { it.id == id }
@@ -253,6 +279,7 @@ object CuidarDeLonge {
 
     fun lembreteJson(l: Lembrete): JSONObject = JSONObject().put("id", l.id).put("hora", l.hora).put("minuto", l.minuto)
         .put("dias", l.dias).put("texto", l.texto).put("feito", l.feito)
+        .apply { if (l.desde > 0L) put("desde", l.desde) }
 
     /** Lê uma lista gravada; o que não passa em [salvarLembrete] fica de fora. Sem "feito" = true (lista antiga do Cuidar). */
     fun lembretesDeJson(a: JSONArray?): List<Lembrete> {
@@ -261,7 +288,7 @@ object CuidarDeLonge {
             val x = a.optJSONObject(i) ?: continue
             val t = x.optText("texto")
             lista = salvarLembrete(lista, Lembrete(x.optInt("id"), x.optInt("hora", -1), x.optInt("minuto", -1),
-                x.optInt("dias", TODO_DIA), t, x.optBoolean("feito", true)))
+                x.optInt("dias", TODO_DIA), t, x.optBoolean("feito", true), x.optLong("desde", 0L)))
         }
         return lista
     }
@@ -357,13 +384,18 @@ object CuidarDeLonge {
         data(dia).atTime(minuto / 60, minuto % 60).atZone(fuso.toZoneId()).toInstant().toEpochMilli()
     private fun diaDaSemana(dia: Int): Int = data(dia).dayOfWeek.value % 7   // domingo = 0, como em ProximoAlarme
 
-    /** As ocorrências de [l] em [de, ate] (de hoje e de ontem, que é o que importa aqui), da mais velha para a mais nova. */
+    /**
+     * As ocorrências de [l] em [de, ate] (de hoje e de ontem, que é o que importa aqui), da mais velha para a mais nova.
+     * As de antes de [Lembrete.desde] não existiram. Um "desde" no futuro (gravado com o relógio adiantado) é ignorado:
+     * senão o lembrete calaria até lá.
+     */
     fun ocorrencias(l: Lembrete, de: Long, ate: Long, fuso: TimeZone): List<Long> {
         if (l.diaTodo) return emptyList()   // sem hora: só a pílula, nada a mostrar nem a confirmar
         val hoje = dia(ate, fuso)
+        val inicio = if (l.desde > ate) de else maxOf(de, l.desde)
         val ontem = dia(data(hoje).minusDays(1).atStartOfDay(fuso.toZoneId()).toInstant().toEpochMilli(), fuso)
         return listOf(ontem, hoje).filter { ProximoAlarme.tocaNoDia(l.dias, diaDaSemana(it)) }
-            .map { instante(it, l.hora * 60 + l.minuto, fuso) }.filter { it in de..ate }
+            .map { instante(it, l.hora * 60 + l.minuto, fuso) }.filter { it in inicio..ate }
     }
 
     fun chave(l: Lembrete, momento: Long, fuso: TimeZone) = "${l.id}@${dia(momento, fuso)}"

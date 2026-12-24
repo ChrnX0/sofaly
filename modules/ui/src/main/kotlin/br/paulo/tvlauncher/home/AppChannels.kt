@@ -127,7 +127,10 @@ object AppChannels {
     // Capas já baixadas, reduzidas, na memória única de imagens (ImageCache, refatoração G 02/12/2026; antes um cache
     // próprio de 4 MB). A referência fraca do #1041 (capa que saiu do teto mas ainda está num cartão na tela volta sem
     // decodificar de novo) agora é do ImageCache e vale para todas as imagens.
-    private val pedidas = java.util.Collections.newSetFromMap(java.util.concurrent.ConcurrentHashMap<String, Boolean>())
+    // Quem espera cada capa em curso. Só um pedido por endereço vai à rede, mas TODOS os que pediram são avisados: a
+    // cruz redesenhada (ou a vitrine reaberta) com a busca no meio cria outro desenho da mesma capa, e ele ficava com o
+    // ícone do app até a próxima troca, porque só o primeiro (já fora da tela) recebia a imagem (24/12/2026).
+    private val esperando = HashMap<String, MutableList<(Bitmap) -> Unit>>()
     private fun chave(uri: String) = "channel|$uri"
 
     fun capaPronta(uri: String): Bitmap? = ImageCache.get(chave(uri))
@@ -135,25 +138,33 @@ object AppChannels {
     /** Busca a capa fora da tela (content://, android.resource:// ou https) e avisa em [pronta] (na thread de fundo). */
     fun pedirCapa(ctx: Context, uri: String, larguraPx: Int, pronta: (Bitmap) -> Unit) {
         capaPronta(uri)?.let { pronta(it); return }
-        if (!pedidas.add(uri)) return
+        synchronized(esperando) {
+            esperando[uri]?.let { it += pronta; return }
+            esperando[uri] = arrayListOf(pronta)
+        }
         val app = ctx.applicationContext
         Fundo.rodar("capa-canal") {
+            var bmp: Bitmap? = null
             try {
-                val bytes = if (uri.startsWith("http")) {
-                    if (!uri.startsWith("https://")) return@rodar   // nada de http aberto
-                    ImageCache.download(Http.Request(uri, connectMs = 6000, readMs = 8000), 3_000_000)
-                } else app.contentResolver.openInputStream(android.net.Uri.parse(uri))?.use { Http.readLimited(it, 3_000_000, false) }
-                val b = bytes ?: return@rodar
-                // Largura em potência de 2 e depois exatamente [larguraPx] (exactTarget): a capa fica do tamanho do cartão.
-                // Capa JPEG em RGB_565 (04/12/2026): metade da memória; na Sala eram 10 capas de 480x360, 5,8 MB em ARGB.
-                val bmp = Images.decodeSized("home/AppChannels", b, SampleSize.Mode.WIDTH_HALF, larguraPx, exactTarget = true, jpeg565 = true) { w, _ -> w > 0 }
-                    ?: return@rodar
-                ImageCache.put(chave(uri), bmp)
-                pronta(bmp)
+                bmp = baixarCapa(app, uri, larguraPx)?.also { ImageCache.put(chave(uri), it) }
             } catch (e: Exception) {
                 android.util.Log.w("TvLauncher.Canais", "capa não veio: ${e.javaClass.simpleName}")
-            } finally { pedidas.remove(uri) }
+            } finally {
+                // Sai da lista e avisa: quem pedir daqui em diante acha a capa na memória ou começa outra busca.
+                val quem = synchronized(esperando) { esperando.remove(uri) }.orEmpty()
+                bmp?.let { b -> quem.forEach { it(b) } }
+            }
         }
+    }
+
+    private fun baixarCapa(app: Context, uri: String, larguraPx: Int): Bitmap? {
+        val b = if (uri.startsWith("http")) {
+            if (!uri.startsWith("https://")) return null   // nada de http aberto
+            ImageCache.download(Http.Request(uri, connectMs = 6000, readMs = 8000), 3_000_000)
+        } else app.contentResolver.openInputStream(android.net.Uri.parse(uri))?.use { Http.readLimited(it, 3_000_000, false) }
+        // Largura em potência de 2 e depois exatamente [larguraPx] (exactTarget): a capa fica do tamanho do cartão.
+        // Capa JPEG em RGB_565 (04/12/2026): metade da memória; na Sala eram 10 capas de 480x360, 5,8 MB em ARGB.
+        return Images.decodeSized("home/AppChannels", b ?: return null, SampleSize.Mode.WIDTH_HALF, larguraPx, exactTarget = true, jpeg565 = true) { w, _ -> w > 0 }
     }
 }
 
@@ -169,11 +180,15 @@ class PosterDrawable(ctx: Context, private val uri: String?, private val reserva
     private val molde = Path()
     private val raio = Estilo.RAIO_PEQUENO * ctx.resources.displayMetrics.density
 
-    init {
-        if (bmp == null && uri != null) {
-            val ui = android.os.Handler(android.os.Looper.getMainLooper())
-            AppChannels.pedirCapa(ctx, uri, (240 * ctx.resources.displayMetrics.density).toInt()) { b -> ui.post { bmp = b; invalidateSelf() } }
-        }
+    private val app = ctx.applicationContext
+
+    init { pedirSeFalta() }
+
+    /** A capa ainda não veio (sem internet, por exemplo): pede de novo. Quem guarda o desenho chama a cada atualização. */
+    fun pedirSeFalta() {
+        if (bmp != null || uri == null) return
+        val ui = android.os.Handler(android.os.Looper.getMainLooper())
+        AppChannels.pedirCapa(app, uri, (240 * app.resources.displayMetrics.density).toInt()) { b -> ui.post { bmp = b; invalidateSelf() } }
     }
 
     override fun draw(c: Canvas) {

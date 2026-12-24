@@ -45,7 +45,11 @@ class RecadoVideoActivity : Activity() {
         ver.post { ver.requestFocus() }   // depois do layout: senão o Android devolve o foco ao primeiro botão
     }
 
+    /** O vídeo em que a pessoa estava: voltar dele, ou apagar um vizinho, não joga o foco para o alto da lista. */
+    private var emFoco: String? = null
+
     private fun montarLista(l: List<RecadoVideo.Video>) {
+        var alvo: android.view.View? = null
         val (raiz, coluna) = Estilo.telaLista(this, getString(R.string.vid_lista), getString(R.string.vid_lista_det))
         if (l.isEmpty()) coluna.addView(Estilo.linhaTexto(this, getString(R.string.vid_nenhum)), Estilo.lpLinha(this))
         val fmt = android.text.format.DateFormat.getMediumDateFormat(this)
@@ -54,10 +58,13 @@ class RecadoVideoActivity : Activity() {
             val det = listOfNotNull(if (v.visto) null else getString(R.string.vid_novo), fmt.format(java.util.Date(v.quando)),
                 v.texto.takeIf { it.isNotEmpty() }).joinToString(" · ")
             coluna.addView(Estilo.linhaOpcao(this, getString(R.string.vid_de, v.quem), det).apply {
-                setOnClickListener { RecadoVideo.tocar(this@RecadoVideoActivity, v) }
+                if (v.arquivo == emFoco) alvo = this
+                setOnClickListener { emFoco = v.arquivo; RecadoVideo.tocar(this@RecadoVideoActivity, v) }
                 setOnLongClickListener {
                     CaixaTv(this@RecadoVideoActivity).setTitle(getString(R.string.vid_apagar)).setMessage(getString(R.string.vid_de, v.quem))
                         .setPositiveButton(getString(R.string.vid_apagar)) { _, _ ->
+                            val i = l.indexOf(v)
+                            emFoco = (l.getOrNull(i + 1) ?: l.getOrNull(i - 1))?.arquivo
                             recarregar({ RecadoVideo.apagar(it, v.arquivo) }) { montarLista(it) }
                         }
                         .setNegativeButton(getString(R.string.rec_voltar), null).show()
@@ -66,6 +73,6 @@ class RecadoVideoActivity : Activity() {
             }, Estilo.lpLinha(this))
         }
         setContentView(raiz)
-        (coluna.getChildAt(0))?.requestFocus()
+        (alvo ?: coluna.getChildAt(0))?.requestFocus()
     }
 }

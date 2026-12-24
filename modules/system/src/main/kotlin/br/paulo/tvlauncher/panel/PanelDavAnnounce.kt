@@ -21,6 +21,20 @@ object AnuncioDav {
         val app = ctx.applicationContext
         val m = app.getSystemService(android.net.nsd.NsdManager::class.java) ?: return
         nsd = m
+        anunciar(app, m)
+        MtpNaRede.ligar(app)     // e em "Este Computador", como um celular (MTP pela rede); anuncia o SSDP se a porta abriu
+    }
+
+    /** O dono trocou o nome da TV (quem vigia é o [PainelVizinhos]): o anúncio sai e volta com o novo. */
+    @Synchronized fun nomeMudou(ctx: Context) {
+        val m = nsd ?: return
+        val velho = registro ?: return
+        try { m.unregisterService(velho) } catch (_: Exception) {}   // limpeza: se o anúncio velho não chegou a entrar, não há o que tirar
+        registro = null
+        anunciar(ctx.applicationContext, m)
+    }
+
+    private fun anunciar(app: Context, m: android.net.nsd.NsdManager) {
         val info = android.net.nsd.NsdServiceInfo().apply {
             serviceName = PainelVizinhos.nomeDaTv(app).take(60)
             serviceType = TIPO
@@ -35,7 +49,6 @@ object AnuncioDav {
         }
         try { m.registerService(info, android.net.nsd.NsdManager.PROTOCOL_DNS_SD, r); registro = r }
         catch (e: Exception) { Log.w(TAG, "mDNS indisponível: ${e.safeSummary()}") }
-        MtpNaRede.ligar(app)     // e em "Este Computador", como um celular (MTP pela rede); anuncia o SSDP se a porta abriu
     }
 
     @Synchronized fun desligar() {

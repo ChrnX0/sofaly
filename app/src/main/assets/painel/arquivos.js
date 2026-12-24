@@ -19,7 +19,7 @@ function tipoDoArquivo(nome) {
   return '';
 }
 
-const urlPrevia = (nome) => '/api/arquivos/baixar?ver=1&caminho=' + encodeURIComponent(juntar(pastaAtual, nome));
+const urlPrevia = (it) => '/api/arquivos/baixar?ver=1&caminho=' + encodeURIComponent(it.caminho);
 
 // ---------- prévia ----------
 
@@ -36,7 +36,7 @@ function abrirPrevia(it) {
   caixa.replaceChildren();
   $('tituloPrevia').textContent = it.nome;
   $('infoPrevia').textContent = tamanhoLegivel(it.tamanho) + ' · ' + new Date(it.modificado).toLocaleString(localPainel());
-  $('baixarPrevia').href = '/api/arquivos/baixar?caminho=' + encodeURIComponent(juntar(pastaAtual, it.nome));
+  $('baixarPrevia').href = '/api/arquivos/baixar?caminho=' + encodeURIComponent(it.caminho);
   $('baixarPrevia').setAttribute('download', it.nome);
   const tipo = tipoDoArquivo(it.nome);
   const falhou = (texto) => caixa.replaceChildren(Object.assign(document.createElement('p'), { className: 'aviso', textContent: texto }));
@@ -44,14 +44,14 @@ function abrirPrevia(it) {
     const img = document.createElement('img');
     img.alt = it.nome;
     img.onerror = () => falhou('Não consegui mostrar esta imagem. Baixe para abrir.');
-    img.src = urlPrevia(it.nome);
+    img.src = urlPrevia(it);
     caixa.appendChild(img);
   } else if (tipo === 'video' || tipo === 'audio') {
     const m = document.createElement(tipo);
     m.controls = true; m.autoplay = true; m.preload = 'metadata';
     // MKV e MOV dependem do codec: muitos tocam no Chrome, alguns não. Sem jeito de saber antes de tentar.
     m.onerror = () => falhou('O navegador não tocou este arquivo (formato ou codec sem suporte). Baixe para abrir num player.');
-    m.src = urlPrevia(it.nome);
+    m.src = urlPrevia(it);
     caixa.appendChild(m);
   } else if (tipo === 'texto') {
     const pre = document.createElement('pre');
@@ -68,7 +68,7 @@ function abrirPrevia(it) {
 /** Lê só o começo do arquivo (pedido com Range): um log enorme não vem inteiro da TV. */
 async function lerTexto(it, pre, sinal) {
   try {
-    const r = await fetch(urlPrevia(it.nome), { credentials: 'same-origin', cache: 'no-store', signal: sinal,
+    const r = await fetch(urlPrevia(it), { credentials: 'same-origin', cache: 'no-store', signal: sinal,
       headers: { Range: `bytes=0-${LIMITE_TEXTO - 1}` } });
     if (r.status === 401) { mostrarEntrar('Sessão expirada: entre de novo.'); return; }
     if (!r.ok) { const d = await r.json().catch(() => ({})); throw new Error(erroAmigavel(r.status, d.erro)); }
@@ -128,12 +128,13 @@ $('conteudoPrevia').addEventListener('touchend', (ev) => {
 // ---------- organizar: renomear, mover, apagar ----------
 
 let organizando = null;     // item escolhido
+let origemMover = '';       // pasta onde o item está
 let destinoMover = '';      // pasta de destino escolhida no seletor
 let pedidoDestino = 0;
 
 function organizarItem(it) {
   organizando = it;
-  destinoMover = pastaAtual;
+  origemMover = destinoMover = it.caminho.includes('/') ? it.caminho.slice(0, it.caminho.lastIndexOf('/')) : '';
   $('tituloOrganizar').textContent = it.nome;
   $('nomeOrganizar').value = it.nome;
   mostrar($('erroOrganizar'), '');
@@ -154,7 +155,7 @@ async function desenharDestino() {
   try {
     const r = await chamar('GET', '/api/arquivos?caminho=' + encodeURIComponent(destinoMover));
     if (meu !== pedidoDestino) return;
-    const origem = juntar(pastaAtual, organizando.nome);
+    const origem = organizando.caminho;
     const pastas = r.itens.filter((i) => i.pasta && juntar(r.caminho, i.nome) !== origem);   // não entra nela mesma
     lista.replaceChildren();
     for (const p of pastas) {
@@ -181,12 +182,12 @@ $('formOrganizar').addEventListener('submit', async (ev) => {
   ev.preventDefault();
   const nome = $('nomeOrganizar').value.trim();
   if (!nome || /[\/\\]/.test(nome) || nome === '.' || nome === '..') { mostrar($('erroOrganizar'), 'Nome inválido (sem barra).'); return; }
-  if (nome === organizando.nome && destinoMover === pastaAtual) { $('organizar').close(); return; }   // nada mudou
+  if (nome === organizando.nome && destinoMover === origemMover) { $('organizar').close(); return; }   // nada mudou
   $('salvarOrganizar').disabled = true;
   try {
-    await chamar('POST', '/api/arquivos/mover', { caminho: juntar(pastaAtual, organizando.nome), pasta: destinoMover, nome });
+    await chamar('POST', '/api/arquivos/mover', { caminho: organizando.caminho, pasta: destinoMover, nome });
     $('organizar').close();
-    const movido = destinoMover !== pastaAtual;
+    const movido = destinoMover !== origemMover;
     aviso(movido ? `${nome} foi para ${destinoMover || 'a memória interna'}.` : `Renomeado para ${nome}.`, 'ok');
     abrirPasta(pastaAtual);
   } catch (e) {

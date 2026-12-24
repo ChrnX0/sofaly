@@ -437,7 +437,7 @@ object BackupCompleto {
                 destino.parentFile?.mkdirs()
                 val tmp = File(destino.parentFile, destino.name + ".tmp")
                 try {
-                    tmp.writeBytes(b)
+                    BackupNoturno.escreverNoDisco(tmp, b)
                     if (!tmp.renameTo(destino)) throw IllegalStateException("não consegui gravar $caminho")
                 } catch (e: Exception) { tmp.delete(); throw e }   // disco cheio no meio: não deixa o .tmp pela metade
             }
@@ -474,7 +474,7 @@ object BackupCompleto {
         // Um arquivo por vez (revisor 26/11): o primeiro commit que falhava (disco cheio) parava o desfazer dos outros.
         for (nome in prefsAntes.keys()) try { BackupConfig.aplicar(app, JSONObject().put(nome, prefsAntes.getJSONObject(nome))) }
             catch (e: Exception) { inteiro = false; Log.w(TAG, "desfazer preferências $nome: ${e.safeSummary()}") }
-        for ((f, b) in arquivosAntes) try { if (b == null) f.delete() else f.writeBytes(b) } catch (e: Exception) { inteiro = false; Log.w(TAG, "desfazer ${f.name}: ${e.safeSummary()}") }
+        for ((f, b) in arquivosAntes) try { if (b == null) f.delete() else BackupNoturno.escreverNoDisco(f, b) } catch (e: Exception) { inteiro = false; Log.w(TAG, "desfazer ${f.name}: ${e.safeSummary()}") }
         if (tunelAntigo != null) {
             val pasta = TunelTailscale.pastaEstado(app)
             if (tunelAntigo.exists()) {

@@ -98,14 +98,14 @@ object DnsFallback {
      * Tenta voltar ao servidor que caiu agora? Só com TUDO isto:
      *  - há marca de queda ([caiu]) e o sistema segue no estado que a queda pôs ([noEstado]);
      *  - o Wi-Fi está validado (internet de pé; sem ela o teste falharia por outro motivo);
-     *  - nenhuma pausa do AdGuard está correndo e o servidor que caiu não é o do AdGuard (o AdGuard tem a volta dele);
+     *  - nenhuma pausa do AdGuard está correndo (aí quem volta é o fim da pausa, AdGuardTv.retomar);
      *  - chegou a hora da espera crescente ([faltaParaTentar]), ou [forcar] (rede mudou/validou) e a última tentativa
      *    foi há [MIN_ENTRE_TENTATIVAS_MS] ou mais.
      */
     fun deveTentarVoltar(caiu: String?, noEstado: Boolean, wifiValidado: Boolean, pausaAdGuard: Boolean,
-                         caiuEhDoAdGuard: Boolean, feitas: Int, agoraMs: Long, ultimaMs: Long, forcar: Boolean = false): Boolean {
+                         feitas: Int, agoraMs: Long, ultimaMs: Long, forcar: Boolean = false): Boolean {
         if (caiu.isNullOrBlank() || !noEstado) return false
-        if (!wifiValidado || pausaAdGuard || caiuEhDoAdGuard) return false
+        if (!wifiValidado || pausaAdGuard) return false
         if (faltaParaTentar(feitas, agoraMs, ultimaMs) == 0L) return true
         return forcar && ClockAge.of(ultimaMs, agoraMs) >= MIN_ENTRE_TENTATIVAS_MS
     }

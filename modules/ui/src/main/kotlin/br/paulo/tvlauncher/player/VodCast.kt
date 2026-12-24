@@ -27,17 +27,20 @@ internal fun VodActivity.transmitirParaTv() {
     val u = intent.getStringExtra(EXTRA_URL) ?: return
     val titulo = intent.getStringExtra(EXTRA_TITULO)?.substringBefore(" · ")
     val voltar = { player?.playWhenReady = true; Unit }
-    if (CastToTv.transmitindo) { CastFlow.parar(this, { mostrarAviso(it) }, voltar); return }
+    // Some sozinho, como na TV ao vivo: o aviso comum só sai quando o vídeo volta a ficar pronto, e aqui ele já está
+    // (tocando ou pausado). "Procurando…" ou "Não achei TV" ficava em cima do filme até o fim (24/12/2026).
+    val aviso = { t: String -> avisoBreve(t, 6_000) }
+    if (CastToTv.transmitindo) { CastFlow.parar(this, aviso, voltar); return }
     val posicao = player?.currentPosition ?: 0L
-    mostrarAviso(getString(R.string.cast_buscando))
+    aviso(getString(R.string.cast_buscando))
     Fundo.rodar("cast-vod") {
         val job = runCatching { CastFiles.paraJobEndereco(this, u, titulo) }.getOrNull()?.let { j ->
             if (posicao > 5_000) j.copy(startSeconds = posicao / 1000.0) else j
         }
         runOnUiThread {
             if (isFinishing || isDestroyed) return@runOnUiThread
-            if (job == null) mostrarAviso(getString(R.string.cast_nao_da))
-            else CastFlow.transmitir(this, job, { mostrarAviso(it) }, { player?.playWhenReady = false }, voltar)
+            if (job == null) aviso(getString(R.string.cast_nao_da))
+            else CastFlow.transmitir(this, job, aviso, { player?.playWhenReady = false }, voltar)
         }
     }
 }

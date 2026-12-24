@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.TimeText
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.view.View
@@ -27,7 +28,7 @@ internal fun MainActivity.atualizarIlha() {
     val fila = BarraIlha.fila(BarraIlha.Estado(
         semInternet = semRede.txt.se(semRede.pilula),
         campainha = CasaHA.campainhaEm.takeIf { it > 0 }?.let {
-            "${getString(R.string.casa_campainha)} · ${android.text.format.DateFormat.getTimeFormat(this).format(java.util.Date(it))}" },
+            "${getString(R.string.casa_campainha)} · ${TimeText.clock(it)}" },
         campainhaHaMs = CasaHA.campainhaEm.takeIf { it > 0 }?.let { agora - it },
         timer = pilulas.txtTimer.se(pilulas.timer),
         alarme = pilulas.txtAlarme.se(pilulas.alarme),

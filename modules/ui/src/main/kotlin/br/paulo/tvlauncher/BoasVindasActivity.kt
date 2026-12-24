@@ -126,7 +126,9 @@ class BoasVindasActivity : Activity() {
     private var origemAberta = false
 
     private fun montar() {
-        if (UsoTv.escolhido(this) == null) { montarEscolha(); return }
+        if (UsoTv.escolhido(this) == null) { listaAberta = null; montarEscolha(); return }
+        // "Mais opções" aberto: voltar de um passo continua nele (ou no que tomou o lugar, se ficou feito), não no 1º.
+        val antes = listaAberta?.let { it.indexOfChild(it.focusedChild) } ?: -1
         val uso = UsoTv.atual(this)
         val raiz = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -194,7 +196,8 @@ class BoasVindasActivity : Activity() {
         if (tudoAberto) {
             (passos + fixos).forEach(::add)
             lista.addView(comecar)
-            foco = lista.getChildAt(if (acabouDeAbrir) minOf(1, passos.size) else 0)
+            foco = lista.getChildAt(if (acabouDeAbrir) minOf(1, passos.size) else antes.coerceIn(0, lista.childCount - 1))
+            listaAberta = lista
         } else {
             passos.firstOrNull()?.let(::add)
             lista.addView(comecar)
@@ -211,6 +214,8 @@ class BoasVindasActivity : Activity() {
 
     /** "Mais opções" já foi aberto nesta visita: a lista inteira, como era antes de 11/12/2026. */
     private var tudoAberto = false
+    /** A lista inteira desenhada agora, para saber em que linha a pessoa estava. */
+    private var listaAberta: LinearLayout? = null
     /** Abriu agora: o foco vai para o 1º passo que estava escondido, não volta ao topo. */
     private var acabouDeAbrir = false
 

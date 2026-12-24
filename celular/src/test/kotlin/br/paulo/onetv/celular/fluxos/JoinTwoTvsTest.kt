@@ -395,14 +395,12 @@ class FakeRelay {
     val port = socket.localPort
     private val pool = Executors.newCachedThreadPool()
 
-    init {
-        Thread({
-            while (!socket.isClosed) {
-                val s = runCatching { socket.accept() }.getOrNull() ?: continue
-                pool.execute { runCatching { serve(s) }; runCatching { s.close() } }
-            }
-        }, "FakeRelay").apply { isDaemon = true }.start()
-    }
+    private val doorman = Thread({
+        while (!socket.isClosed) {
+            val s = runCatching { socket.accept() }.getOrNull() ?: continue
+            pool.execute { runCatching { serve(s) }; runCatching { s.close() } }
+        }
+    }, "FakeRelay").apply { isDaemon = true; start() }
 
     fun answer(path: String, code: Int) { status[path] = code }
 
@@ -438,4 +436,6 @@ class FakeRelay {
         answered.incrementAndGet()
     }
 
-    fun stop() { runCatching { socket.close() }; pool.shutdownNow() }}
+    /** Mesma ordem da TvFalsa.parar: quem aceita conexões sai antes de o pool encerrar (senão, RejectedExecutionException). */
+    fun stop() { runCatching { socket.close() }; doorman.join(); pool.shutdownNow() }
+}

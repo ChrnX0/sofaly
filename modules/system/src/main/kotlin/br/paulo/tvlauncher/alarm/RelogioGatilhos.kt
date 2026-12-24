@@ -21,14 +21,14 @@ object RelogioGatilhos {
     fun caiu(antes: Long, agora: Long, quando: Long?): Boolean =
         quando != null && agora - antes in 1..ATRASO_MAX_MS && quando > antes && quando <= agora
 
-    /** 9h de hoje, se hoje é aniversário de alguém da lista; senão null. */
+    /**
+     * 9h de hoje, se hoje é aniversário de alguém da lista; senão null. Quem diz o dia é [Aniversarios.proximos], a mesma
+     * regra da pílula da HOME e do protetor: com uma regra própria aqui, o 29/02 de ano comum mostrava "Hoje é
+     * aniversário" em 28/02 e disparava a cena só em 01/03 (24/12/2026).
+     */
     fun aniversarioHoje(pessoas: List<Aniversarios.Pessoa>, agora: Long, fuso: TimeZone = TimeZone.getDefault()): Long? {
         val c = Calendar.getInstance(fuso).apply { timeInMillis = agora }
-        val dia = c.get(Calendar.DAY_OF_MONTH); val mes = c.get(Calendar.MONTH) + 1
-        val ano = c.get(Calendar.YEAR)
-        val bissexto = (ano % 4 == 0 && ano % 100 != 0) || ano % 400 == 0
-        val ha = pessoas.any { p -> (p.dia == dia && p.mes == mes) || (!bissexto && p.dia == 29 && p.mes == 2 && dia == 1 && mes == 3) }
-        if (!ha) return null
+        if (Aniversarios.proximos(pessoas, c).none { it.quando == Aniversarios.Quando.HOJE }) return null
         c.set(Calendar.HOUR_OF_DAY, HORA_ANIVERSARIO); c.set(Calendar.MINUTE, 0); c.set(Calendar.SECOND, 0); c.set(Calendar.MILLISECOND, 0)
         return c.timeInMillis
     }

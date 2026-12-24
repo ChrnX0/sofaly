@@ -15,15 +15,15 @@ class DnsVoltaTest {
     private val agora = 1_800_000_000_000L
     private val min = 60_000L
     private fun tenta(caiu: String? = "security.cloudflare-dns.com", noEstado: Boolean = true, validado: Boolean = true,
-                      pausa: Boolean = false, doAdGuard: Boolean = false, feitas: Int = 0, ultima: Long = 0L,
+                      pausa: Boolean = false, feitas: Int = 0, ultima: Long = 0L,
                       forcar: Boolean = false) =
-        DnsFallback.deveTentarVoltar(caiu, noEstado, validado, pausa, doAdGuard, feitas, agora, ultima, forcar)
+        DnsFallback.deveTentarVoltar(caiu, noEstado, validado, pausa, feitas, agora, ultima, forcar)
 
     @Test fun tentaQuandoCaiuEAInternetEstaDePe() = assertTrue(tenta())
     @Test fun semMarcaNaoTenta() { assertFalse(tenta(caiu = null)); assertFalse(tenta(caiu = " ")) }
     @Test fun dnsTrocadoPorForaNaoTenta() = assertFalse(tenta(noEstado = false))
     @Test fun semInternetValidadaNaoTenta() { assertFalse(tenta(validado = false)); assertFalse(tenta(validado = false, forcar = true)) }
-    @Test fun pausaDoAdGuardNaoTenta() { assertFalse(tenta(pausa = true)); assertFalse(tenta(doAdGuard = true, forcar = true)) }
+    @Test fun pausaDoAdGuardNaoTenta() { assertFalse(tenta(pausa = true)); assertFalse(tenta(pausa = true, forcar = true)) }
 
     @Test fun esperaCresce1_2_5_15_30MinutosEDepoisFicaEm30() {
         assertEquals(listOf(1L, 2L, 5L, 15L, 30L, 30L, 30L).map { it * min }, (0..6).map { DnsFallback.espera(it) })

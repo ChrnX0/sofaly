@@ -180,13 +180,12 @@ object ObserverTv {
             runCatching { entry.put("pico_why", JSONObject().apply { pico.explain(ObserverPico.Task.WORTH_TELLING, x).take(3).forEach { (k, v) -> put(k, Math.round(v * 100) / 100.0) } }) }
             // HOME lenta com causa (ideia 6): o que estava acontecendo na hora, para o episódio virar conserto.
             if (f.kind == ObserverCore.Kind.SLOW_HOME || f.kind == ObserverCore.Kind.UNUSUAL_FRAMES) runCatching { entry.put("context", slowContext(ctx, agora)) }
-            runCatching { SofyBusTv.emit(ctx, SofyBus.Source.SOFY, "found_${f.kind.name.lowercase()}", ok = false) }
             // Ideia 37: com o critério escrito cumprido, o pico decide os avisos pequenos (WARNING): nota baixa = espera
             // [SofyScore.TELL_REAL_MS] para ver se dura; durou, o recado sai mesmo assim (picoFollow). Grave nunca espera.
             val segura = picoDecide && f.severity == ObserverCore.Severity.WARNING && nota < 0.5
-            if (segura) entry.put("pico_held", true)
-            // Só agora o registro recebe a linha: ele guarda o TEXTO dela, e a marca posta depois nunca era gravada (24/12/2026).
+            if (segura) entry.put("pico_held", true)   // antes de gravar a linha (appendLog guarda o texto)
             log = ObserverCore.appendLog(log, entry, agora)
+            runCatching { SofyBusTv.emit(ctx, SofyBus.Source.SOFY, "found_${f.kind.name.lowercase()}", ok = false) }
             if (f.severity >= ObserverCore.Severity.WARNING && !segura) notes = ObserverCore.enqueue(notes, ObserverCore.noteFor(f, agora, ObserverCore.argsFor(f.kind, snap)), agora)
             pending.put(f.kind.name, JSONObject().put("at", agora).put("s", nota).put("held", segura).put("x", org.json.JSONArray(x.toList())))
             runCatching { Diario.anotar(ctx, "tv", "Observer: ${f.kind.name}", f.why) }
@@ -257,7 +256,9 @@ object ObserverTv {
             val kind = ObserverCore.Kind.entries.firstOrNull { it.name == k }
             val xa = e?.optJSONArray("x")
             if (e == null || kind == null || xa == null) { pend.remove(k); continue }
-            val open = kind in active
+            // O que sumiu nesta batida ainda está em [active] (o juiz só tira depois): contado como aberto, o barulho nunca virava
+            // lição e o pico só aprendia que tudo vale avisar (24/12/2026).
+            val open = kind in active && kind !in cleared
             if (!open && kind !in cleared) { pend.remove(k); continue }   // sumiu sem passar pelo "voltou ao normal" (processo reiniciou)
             val label = SofyScore.tellLabel(agora - e.optLong("at"), open) ?: continue
             val x = DoubleArray(xa.length()) { xa.optDouble(it) }

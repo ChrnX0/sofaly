@@ -91,7 +91,7 @@ class ModoSimplesActivity : Activity() {
         runCatching { br.paulo.tvlauncher.weather.Forecast.topo(this).temp }.getOrNull()?.let { l += "${getString(R.string.pv_agora)}  $it°" }
         runCatching { br.paulo.tvlauncher.alarm.Despertador.proximo(this) }.getOrNull()
             ?.takeIf { it.second - System.currentTimeMillis() in 0..86_400_000L }
-            ?.let { l += "${getString(R.string.lbl_despertador)} · ${android.text.format.DateFormat.getTimeFormat(this).format(java.util.Date(it.second))}" }
+            ?.let { l += "${getString(R.string.lbl_despertador)} · ${TimeText.clock(it.second)}" }
         runCatching {
             br.paulo.tvlauncher.family.Mural.linhaIlha(br.paulo.tvlauncher.family.Mural.visiveis(this),
                 { getString(R.string.mur_ilha_um, it) }, { n, u -> getString(R.string.mur_ilha_varios, n, u) })

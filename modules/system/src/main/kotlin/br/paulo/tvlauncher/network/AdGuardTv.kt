@@ -59,7 +59,11 @@ object AdGuardTv {
     fun desligar(ctx: Context) {
         val host = AdGuardStore.hostDot(ctx)
         val antes = AdGuardStore.dnsAnterior(ctx) ?: Dns.Estado(Dns.Modo.AUTOMATICO, null)
-        if (host != null && Dns.atual(ctx).let { it.modo == Dns.Modo.HOST && it.host.equals(host, true) }) Dns.aplicar(ctx, antes.modo, antes.host)
+        // Caído, o AdGuard já saiu do DNS (ficou o Automático) e a marca da queda o traria de volta depois de desligado.
+        val caiu = host != null && Dns.servidorQueCaiu(ctx).equals(host, ignoreCase = true)
+        val noAdGuard = host != null && Dns.atual(ctx).let { it.modo == Dns.Modo.HOST && it.host.equals(host, true) }
+        if (caiu) Dns.esquecerQueCaiu(ctx)
+        if (caiu || noAdGuard) Dns.aplicar(ctx, antes.modo, antes.host)
         esquecerPausa(ctx)   // pausado, o DNS já está no de antes; só o alarme precisa sair
         AdGuardStore.esquecer(ctx)
         cacheResumo = null

@@ -105,7 +105,7 @@
       const r = await chamar('GET', '/api/apps');
       apps = (Array.isArray((r || {}).apps) ? r.apps : []).filter((a) => a.abrivel && !a.oculto)
         .sort((a, b) => (a.nome || '').localeCompare(b.nome || ''));
-    } catch (e) { apps = []; }
+    } catch (e) { return []; }   // falhou: não guarda a lista vazia, a próxima abertura pergunta de novo
     return apps;
   }
 
@@ -144,13 +144,16 @@
     const teclas = Array.isArray((estado || {}).teclas) ? estado.teclas : [];
     const t = teclas.find((x) => Number(x.codigo) === Number(codigo));
     if (!t) return;
+    const atual = novoPedido('editorTecla');
+    // Só troca de botão com os campos dele já prontos: antes, Salvar durante a carga gravava os gestos de um no outro.
+    const listaApps = await carregarApps();
+    if (!atual()) return;
     teclaAtual = t.codigo;
     $('tecBotaoSelect').value = String(t.codigo);
     mostrar($('statusBotaoForm'), '');
     const esc = $('tecEscopo');
     esc.textContent = '';
     esc.append(el('span', '', t.nome), ' — ', el('span', '', t.soNaHome ? 'Vale só na tela inicial' : 'Vale em qualquer tela'));
-    const listaApps = await carregarApps();
     const g = t.gestos || {};
     preencherSelectGesto($('tecToque'), listaApps, g.toque || '');
     preencherSelectGesto($('tecSegurar'), listaApps, g.segurar || '');
@@ -161,6 +164,7 @@
   }
 
   function fecharEditor() {
+    novoPedido('editorTecla');
     teclaAtual = null;
     $('editorBotaoControle').hidden = true;
   }

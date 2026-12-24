@@ -252,8 +252,9 @@ object Dns {
 
     /**
      * [caiuHost] (o escolhido, ou o reserva que estava no lugar dele) falhou de vez: põe o reserva protegido, ou o
-     * Automático se o reserva também não responder ou se o próprio reserva foi quem caiu. O servidor do AdGuard fica com
-     * o Automático, como antes: a pausa/volta do AdGuard cuida dele ([AdGuardTv]).
+     * Automático se o reserva também não responder ou se o próprio reserva foi quem caiu. O servidor do AdGuard não
+     * tem reserva (nenhum outro tem as listas da conta): fica o Automático até ele responder, pela mesma [agendarVolta].
+     * A volta da PAUSA é outra coisa ([AdGuardTv.retomar]) e só existe quando a pessoa pausou.
      */
     private fun trocarPorFuncionando(app: Context, caiuHost: String, wifi: android.net.Network): Boolean {
         val p = prefs(app)
@@ -289,8 +290,7 @@ object Dns {
         Fundo.escopo.launch(CoroutineName("dns-volta")) {
             try {
                 while (true) {
-                    val caiu = servidorQueCaiu(app) ?: break
-                    if (caiu.equals(AdGuardStore.hostDot(app), ignoreCase = true)) break   // o AdGuard tem a volta dele
+                    if (servidorQueCaiu(app) == null) break
                     val p = prefs(app)
                     val falta = DnsFallback.faltaParaTentar(p.getInt(CHAVE_TENTATIVAS, 0), System.currentTimeMillis(),
                         p.getLong(CHAVE_TENTOU, 0L))
@@ -332,8 +332,7 @@ object Dns {
             val agora = System.currentTimeMillis()
             val feitas = p.getInt(CHAVE_TENTATIVAS, 0)
             val ultima = p.getLong(CHAVE_TENTOU, 0L)
-            if (!DnsFallback.deveTentarVoltar(caiu, true, validado, AdGuardStore.pausaAte(ctx) != null,
-                    caiu.equals(AdGuardStore.hostDot(ctx), ignoreCase = true), feitas, agora, ultima, forcar)) return false
+            if (!DnsFallback.deveTentarVoltar(caiu, true, validado, AdGuardStore.pausaAte(ctx) != null, feitas, agora, ultima, forcar)) return false
             // Só a tentativa da hora avança a espera; a forçada (rede validou) só marca quando foi.
             val naHora = DnsFallback.faltaParaTentar(feitas, agora, ultima) == 0L
             p.edit().putLong(CHAVE_TENTOU, agora).apply { if (naHora) putInt(CHAVE_TENTATIVAS, feitas + 1) }.apply()
