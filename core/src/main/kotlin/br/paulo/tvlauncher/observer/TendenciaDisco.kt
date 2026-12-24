@@ -39,6 +39,12 @@ object TendenciaDisco {
         (l.filter { it.dia != hoje && it.dia > hoje.minusDays(GUARDAR_DIAS.toLong()) } + Ponto(hoje, livre)).sortedBy { it.dia }
 
     /**
+     * Já passou uma semana do último aviso ([avisado], null = nunca)? Uma data no futuro é de um relógio que esteve errado:
+     * não conta, senão o aviso ficava calado até o calendário chegar lá (24/12/2026).
+     */
+    fun podeAvisar(avisado: LocalDate?, hoje: LocalDate): Boolean = avisado == null || avisado > hoje || avisado <= hoje.minusDays(7)
+
+    /**
      * Dias até o livre chegar à reserva, contados de [hoje]. null = não enche no horizonte, ou faltam medidas.
      *
      * A queda por dia é a MEDIANA das quedas entre uma medida e a seguinte (27/11/2026). Antes era a reta de mínimos

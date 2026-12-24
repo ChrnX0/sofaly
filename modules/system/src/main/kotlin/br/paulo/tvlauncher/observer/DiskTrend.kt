@@ -34,7 +34,7 @@ object DiskTrend {
         val dias = TendenciaDisco.diasAteEncher(l, hoje, s.totalBytes) ?: return
         if (dias > TendenciaDisco.AVISAR_DIAS) return
         val avisado = runCatching { LocalDate.parse(p.getString("avisado", "")) }.getOrNull()
-        if (avisado != null && avisado > hoje.minusDays(7)) return
+        if (!TendenciaDisco.podeAvisar(avisado, hoje)) return
         p.edit().putString("avisado", hoje.toString()).apply()
         // Disco previsto (Sofy, ideia 45): a Ilha e o barramento também ficam sabendo, não só o celular.
         runCatching {
