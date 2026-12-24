@@ -50,6 +50,8 @@ object RedeDeTeste {
     }
 
     private class Tratador(private val base: URL) : URLStreamHandler() {
+        /** Sem isto a porta padrão vira -1 no processo inteiro (até com as respostas desligadas), e quem compara portas erra. */
+        override fun getDefaultPort() = base.defaultPort
         private fun resposta(u: URL): Any? {
             @Suppress("UNCHECKED_CAST")
             val f = System.getProperties()[CHAVE] as? Function<String, Any?> ?: return null

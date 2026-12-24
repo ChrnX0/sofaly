@@ -4,6 +4,10 @@ import java.io.IOException
 import java.io.InputStream
 import java.net.HttpURLConnection
 import java.net.URL
+import javax.crypto.Cipher
+import javax.crypto.CipherInputStream
+import javax.crypto.spec.IvParameterSpec
+import javax.crypto.spec.SecretKeySpec
 
 /**
  * Abre o canal para o gravador (14/11/2026): um fluxo de bytes MPEG-TS sem fim.
@@ -11,6 +15,8 @@ import java.net.URL
  *  - Canal .ts (o normal do Xtream): o próprio GET HTTP, que nunca acaba.
  *  - Canal HLS (.m3u8): lê a lista, baixa os pedaços .ts em ordem e entrega emendados (TS emendado continua tocando).
  *    Lista "mestra" (várias qualidades): fica com a de maior qualidade. Pedaços fMP4 (raro em IPTV) não são aceitos.
+ *    Pedaços cifrados com AES-128 (EXT-X-KEY, comum em listas M3U; o player os toca) são decifrados aqui com a chave que
+ *    a própria lista dá: antes iam cifrados para o arquivo, e a gravação de horas não tocava (caça 24/12/2026).
  *
  * TLS: a verificação padrão do Android, nunca desligada. Puro (sem Android), com teste JVM (GravacaoTest).
  */
@@ -56,7 +62,30 @@ object GravacaoCanal {
 
     // ---------------------------------------------------------------- HLS (lógica pura, testada)
 
-    class Lista(val sequencia: Long, val duracaoAlvoS: Int, val pedacos: List<String>, val fim: Boolean)
+    /** [chaves]: a chave de cada pedaço (null = em claro), na mesma ordem de [pedacos]. */
+    class Lista(val sequencia: Long, val duracaoAlvoS: Int, val pedacos: List<String>, val fim: Boolean, val chaves: List<Chave?> = emptyList())
+
+    /** AES-128 do HLS: onde pegar a chave e o vetor inicial ([iv] null = o número de sequência do pedaço, RFC 8216 5.2). */
+    class Chave(val url: String, val iv: ByteArray?)
+
+    /** A linha EXT-X-KEY: null = daqui em diante em claro. Outro método (SAMPLE-AES, DRM) não dá para gravar. */
+    fun lerChave(base: String, linha: String): Chave? {
+        val metodo = Regex("METHOD=([A-Z0-9-]+)", RegexOption.IGNORE_CASE).find(linha)?.groupValues?.get(1)?.uppercase()
+        if (metodo == "NONE") return null
+        val uri = Regex("URI=\"([^\"]+)\"", RegexOption.IGNORE_CASE).find(linha)?.groupValues?.get(1)
+        if (metodo != "AES-128" || uri == null) throw IOException("HLS cifrado com $metodo não é gravado")
+        val iv = Regex("IV=0x([0-9a-f]{1,32})", RegexOption.IGNORE_CASE).find(linha)?.groupValues?.get(1)?.padStart(32, '0')
+        return Chave(resolver(base, uri), iv?.chunked(2)?.map { it.toInt(16).toByte() }?.toByteArray())
+    }
+
+    /** O pedaço [sequencia] em claro: AES-128-CBC com a chave de 16 bytes. */
+    fun decifrar(entrada: InputStream, chave: ByteArray, iv: ByteArray?, sequencia: Long): InputStream {
+        if (chave.size != 16) throw IOException("chave do canal com ${chave.size} bytes")
+        val vetor = iv ?: java.nio.ByteBuffer.allocate(16).putLong(8, sequencia).array()
+        val c = Cipher.getInstance("AES/CBC/PKCS5Padding")
+        c.init(Cipher.DECRYPT_MODE, SecretKeySpec(chave, "AES"), IvParameterSpec(vetor))
+        return CipherInputStream(entrada, c)
+    }
 
     /** Lista mestra: o endereço da variante de maior BANDWIDTH; null se não for mestra. */
     fun variante(base: String, texto: String): String? {
@@ -75,15 +104,17 @@ object GravacaoCanal {
 
     fun lerLista(base: String, texto: String): Lista {
         var seq = 0L; var alvo = 6; var fim = false
-        val pedacos = ArrayList<String>()
+        val pedacos = ArrayList<String>(); val chaves = ArrayList<Chave?>()
+        var chave: Chave? = null   // vale para os pedaços seguintes, até a próxima EXT-X-KEY
         for (l in texto.lineSequence().map { it.trim() }) when {
             l.startsWith("#EXT-X-MEDIA-SEQUENCE:", true) -> seq = l.substringAfter(':').trim().toLongOrNull() ?: 0
             l.startsWith("#EXT-X-TARGETDURATION:", true) -> alvo = l.substringAfter(':').trim().toIntOrNull() ?: 6
             l.startsWith("#EXT-X-ENDLIST", true) -> fim = true
             l.startsWith("#EXT-X-MAP", true) -> throw IOException("HLS com fMP4 não é gravado")
-            l.isNotEmpty() && !l.startsWith("#") -> pedacos += resolver(base, l)
+            l.startsWith("#EXT-X-KEY:", true) -> chave = lerChave(base, l)
+            l.isNotEmpty() && !l.startsWith("#") -> { pedacos += resolver(base, l); chaves += chave }
         }
-        return Lista(seq, alvo.coerceIn(1, 30), pedacos, fim)
+        return Lista(seq, alvo.coerceIn(1, 30), pedacos, fim, chaves)
     }
 
     /** Os pedaços ainda não baixados: número de sequência > [ultimo]. Na primeira volta (ultimo < 0), só os 2 últimos. */
@@ -99,7 +130,9 @@ object GravacaoCanal {
         private var endereco = variante(primeira, texto) ?: primeira
         private var lista: Lista? = if (endereco == primeira) lerLista(primeira, texto) else null
         private var ultimo = -1L
-        private val fila = ArrayDeque<String>()
+        private class Pedaco(val sequencia: Long, val url: String, val chave: Chave?)
+        private val fila = ArrayDeque<Pedaco>()
+        private var chaveLida: Pair<String, ByteArray>? = null   // a última: a mesma vale para muitos pedaços
         private var atual: InputStream? = null
         private var fechado = false
 
@@ -110,7 +143,7 @@ object GravacaoCanal {
                 val l = lista ?: texto(endereco, agente).let { (t, f) -> endereco = f; lerLista(f, t) }
                 lista = null
                 val n = novos(l, ultimo)
-                n.forEach { fila.addLast(it.second) }
+                n.forEach { (seq, url) -> fila.addLast(Pedaco(seq, url, l.chaves.getOrNull((seq - l.sequencia).toInt()))) }
                 n.lastOrNull()?.let { ultimo = it.first }
                 if (fila.isEmpty()) {
                     if (l.fim) return null
@@ -118,7 +151,15 @@ object GravacaoCanal {
                     Thread.sleep(l.duracaoAlvoS * 500L)
                 }
             }
-            return conectar(fila.removeFirst(), agente, 20_000).first.inputStream
+            val p = fila.removeFirst()
+            val chave = p.chave?.let { bytesDaChave(it.url) }
+            val e = conectar(p.url, agente, 20_000).first.inputStream
+            return if (chave == null) e else decifrar(e, chave, p.chave.iv, p.sequencia)
+        }
+
+        private fun bytesDaChave(url: String): ByteArray {
+            chaveLida?.let { if (it.first == url) return it.second }
+            return conectar(url, agente, 15_000).first.inputStream.use { it.readBytes() }.also { chaveLida = url to it }
         }
 
         override fun read(): Int { val b = ByteArray(1); return if (read(b, 0, 1) <= 0) -1 else b[0].toInt() and 0xff }

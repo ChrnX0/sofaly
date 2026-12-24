@@ -80,10 +80,13 @@ object Forecast {
 
     /** A previsão da memória vale por 30 min (a do topo da HOME é renovada a cada 15). */
     const val CACHE_MS = 30 * 60_000L
+    /** A previsão e quando a busca dela COMEÇOU (antes de ler o lugar), para comparar com a troca de cidade. */
     @Volatile private var guardada: Pair<Long, ForecastData>? = null
 
-    /** A última previsão buscada, se tiver menos de [CACHE_MS]. */
-    fun recente(): ForecastData? = guardada?.takeIf { ClockAge.of(it.first) < CACHE_MS }?.second
+    /** A última previsão buscada, se tiver menos de [CACHE_MS] e for do lugar de agora (trocou a cidade = não serve mais). */
+    fun recente(ctx: Context): ForecastData? = guardada?.takeIf {
+        ClockAge.of(it.first) < CACHE_MS && !LocalClima.climaDeAntes(LocalClima.alteradoEm(ctx), it.first)
+    }?.second
 
     /**
      * A última [load] parou por falta de lugar (nenhuma fonte disse onde a TV está), não por falta de rede. A tela de
@@ -99,6 +102,7 @@ object Forecast {
         dadosDeTeste?.let { semLugar = false
             val ar = if (it.has("air_quality")) it.optJSONObject("air_quality")?.optInt("us_aqi", -1)?.takeIf { a -> a >= 0 } else 42
             return parse(it, Localizacao.Ponto(-23.55, -46.63, "teste", "Bairro de exemplo"), ar) }
+        val inicio = System.currentTimeMillis()
         val ponto = Localizacao.atual(ctx) { Http.getText(it) }
         semLugar = ponto == null
         if (ponto == null) return null
@@ -116,11 +120,11 @@ object Forecast {
             JSONObject(Http.getText("https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${ponto.lat}&longitude=${ponto.lon}&current=us_aqi")
                 ?: "{}").optJSONObject("current")?.optInt("us_aqi", -1)?.takeIf { it >= 0 }
         } catch (e: Exception) { null }
-        return parse(j, ponto, aqi).also { val agora = System.currentTimeMillis(); it.buscadaEm = agora; guardada = agora to it }
+        return parse(j, ponto, aqi).also { it.buscadaEm = System.currentTimeMillis(); guardada = inicio to it }
     }
 
     /** A guardada se for recente; senão busca. */
-    fun recenteOuBusca(ctx: Context): ForecastData? = recente() ?: try { load(ctx) } catch (e: Exception) { null }
+    fun recenteOuBusca(ctx: Context): ForecastData? = recente(ctx) ?: try { load(ctx) } catch (e: Exception) { null }
 
     /** O JSON no formato da Open-Meteo (o MET e a WeatherAPI já chegam convertidos nele) vira [ForecastData]. */
     fun parse(j: JSONObject, ponto: Localizacao.Ponto, aqi: Int?): ForecastData {

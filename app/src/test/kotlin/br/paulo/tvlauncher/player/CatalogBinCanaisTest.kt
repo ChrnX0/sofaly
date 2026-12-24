@@ -61,20 +61,19 @@ class CatalogBinCanaisTest {
             """{"id":"c","nome":"C","n":3,"g":"G","url":"http://v.invalid/3.ts","guia":"g","ua":"U","dg":"d"}]""")
     }
 
-    @Test fun copiaLeMaisRapidoQueOJson() {
+    @Test fun lerACopiaDaMenosTrabalhoQueOJson() {
         val dir = pasta()
         try {
             val arq = json(dir, "${m3u.id}.canais.json", PlayerDados.canaisParaJson(canais(20_000, xtream = false), m3u))
             CatalogBin.gravarCanais(arq, CatalogBin.marca(arq), PlayerDados.guardadosDeArray(org.json.JSONArray(arq.readText())))
-            // Compara só a parte que muda: ler a cópia × ler e converter o JSON. A regra comum
-            // (canaisDeGuardados) é igual nos dois caminhos e no PC do CI encobria a diferença (teste instável).
-            fun pelaCopia() = CatalogBin.lerCanais(arq)!!
-            fun peloJson() = PlayerDados.guardadosDeArray(org.json.JSONArray(arq.readText()))
-            repeat(2) { peloJson(); pelaCopia() }   // aquece o JIT
-            fun melhor(f: () -> Any) = (1..5).minOf { val t = System.nanoTime(); f(); System.nanoTime() - t }
-            val tJson = melhor(::peloJson); val tBin = melhor(::pelaCopia)
-            println("20.000 canais: JSON ${tJson / 1_000_000} ms, cópia ${tBin / 1_000_000} ms")
-            assertTrue("cópia ${tBin / 1_000_000} ms não é mais rápida que o JSON ${tJson / 1_000_000} ms", tBin < tJson)
+            // Só a parte que muda: ler a cópia × ler e converter o JSON (canaisDeGuardados é igual nos dois caminhos).
+            fun pelaCopia() { CatalogBin.lerCanais(arq)!! }
+            fun peloJson() { PlayerDados.guardadosDeArray(org.json.JSONArray(arq.readText())) }
+            repeat(2) { peloJson(); pelaCopia() }   // classes carregadas
+            val doJson = ThreadBytes.de(::peloJson)
+            val daCopia = ThreadBytes.de(::pelaCopia)
+            println("20.000 canais: JSON ${doJson / 1024} KB, cópia ${daCopia / 1024} KB")
+            assertTrue("a cópia alocou ${daCopia / 1024} KB, o JSON ${doJson / 1024} KB", daCopia < doJson)
         } finally { dir.deleteRecursively() }
     }
 

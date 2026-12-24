@@ -81,18 +81,27 @@ object FontChoice {
     fun choose(ctx: Context, id: String, pronto: (Boolean) -> Unit) {
         val f = byId(id)
         val app = ctx.applicationContext
+        val pedido = ultimoPedido.incrementAndGet()
         if (ready(app, f)) { gravar(app, f); pronto(true); return }
         Fundo.rodar("fonte-${f.id}") {
-            val ok = runCatching { baixar(app, f) }.onFailure { Log.w(TAG, "baixar ${f.id}: ${it.safeSummary()}") }.getOrDefault(false)
-            if (ok) gravar(app, f)
-            android.os.Handler(android.os.Looper.getMainLooper()).post { pronto(ok) }
+            // Um de cada vez: dois OK seguidos na mesma fonte gravavam o mesmo arquivo provisório ao mesmo tempo.
+            val ok = runCatching { synchronized(baixando) { ready(app, f) || baixar(app, f) } }.onFailure { Log.w(TAG, "baixar ${f.id}: ${it.safeSummary()}") }.getOrDefault(false)
+            android.os.Handler(android.os.Looper.getMainLooper()).post {
+                // Enquanto baixava, a pessoa escolheu outra: vale a última escolha, não a que chegou por último.
+                if (pedido != ultimoPedido.get()) return@post
+                if (ok) gravar(app, f)
+                pronto(ok)
+            }
         }
     }
+
+    private val ultimoPedido = java.util.concurrent.atomic.AtomicInteger()
+    private val baixando = Any()
 
     private fun gravar(ctx: Context, f: Font) {
         Extras.definirTexto(ctx, KEY, f.id)
         Fontes.limpar()
-        cache.clear()
+        synchronized(cache) { cache.clear() }
     }
 
     private fun baixar(ctx: Context, f: Font): Boolean {
