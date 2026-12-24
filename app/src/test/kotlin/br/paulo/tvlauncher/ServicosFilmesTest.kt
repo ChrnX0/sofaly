@@ -59,6 +59,15 @@ class ServicosFilmesTest {
         assertEquals(Motivo.ERRO, (ServicosFilmes.traktLerEspera(200, "{}", 0) as Espera.Fim).motivo)
     }
 
+    /** Um 502 no meio da espera encerrava o login com "deu erro", com o código ainda valendo no serviço (24/12/2026). */
+    @Test fun tropecoDoServicoNaoEncerraOLogin() {
+        for (http in listOf(500, 502, 503, 504)) {
+            assertTrue("Trakt $http", ServicosFilmes.traktLerEspera(http, "<html>Bad gateway</html>", 0) is Espera.Pendente)
+            assertTrue("Simkl $http", ServicosFilmes.simklLerEspera(http, "<html>Bad gateway</html>", 0) is Espera.Pendente)
+        }
+        assertEquals(Motivo.ERRO, (ServicosFilmes.traktLerEspera(403, "", 0) as Espera.Fim).motivo)
+    }
+
     @Test fun usuarioDoTrakt() {
         assertEquals("sean", ServicosFilmes.traktLerUsuario("""{"user":{"username":"sean","name":"Sean Rudford"}}"""))
         assertNull(ServicosFilmes.traktLerUsuario("{}"))

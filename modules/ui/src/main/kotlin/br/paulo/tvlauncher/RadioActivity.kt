@@ -289,12 +289,14 @@ class RadioActivity : Activity() {
 
     internal fun buscar(titulo: String, montarUrl: (String) -> String) {
         val app = applicationContext
-        resultado = titulo to emptyList()
+        val pedida = titulo to emptyList<Radios.Radio>()
+        resultado = pedida
         montar(focar = "res" to null)
         Fundo.rodar("radios") {
             val r = Radios.estacoes(Radios.pedir(montarUrl))
             runOnUiThread {
-                if (isDestroyed) return@runOnUiThread
+                // A pessoa já buscou outra coisa (a resposta velha entrava por cima da nova) ou saiu da tela (onStop limpa a busca).
+                if (isDestroyed || resultado !== pedida) return@runOnUiThread
                 resultado = titulo to r
                 montar(focar = "res" to null)
                 if (r.isEmpty()) AvisoTv.rapido(app, titulo, getString(R.string.ra_nada), 5)

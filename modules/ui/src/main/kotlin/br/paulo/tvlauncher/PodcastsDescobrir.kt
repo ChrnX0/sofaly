@@ -89,7 +89,7 @@ internal fun PodcastsActivity.abrirAssunto(a: PodcastAssuntos.Assunto) {
     val emAlta = emAltaPermitido()
     val titulo = nomeAssunto(a)
     deAssunto = a
-    if (!emAlta) { resultados = titulo to seus; focarDepois = "res" to null; montar(); return }
+    if (!emAlta) { buscaAtual = null; resultados = titulo to seus; focarDepois = "res" to null; montar(); return }
     procurar(titulo, deAssunto = a) {
         // Só entra o que o próprio podcast declara desse assunto: um servidor antigo (sem cat=) devolveria o
         // Em alta geral, e ele apareceria com o nome do assunto. Sem tema conhecido, fica de fora.
@@ -183,11 +183,13 @@ internal fun PodcastsActivity.textoVazio(): Int = when (PodcastBusca.ultimaFalha
 
 internal fun PodcastsActivity.procurar(titulo: String, deAssunto: PodcastAssuntos.Assunto? = null, buscar: () -> List<PodcastBusca.Resultado>) {
     this.deAssunto = deAssunto
+    val esta = Any()
+    buscaAtual = esta
     val app = applicationContext
     Fundo.rodar("podcast") {
         val r = runCatching(buscar).getOrDefault(emptyList())
         runOnUiThread {
-            if (isDestroyed) return@runOnUiThread
+            if (isDestroyed || buscaAtual !== esta) return@runOnUiThread
             resultados = titulo to r
             if (r.isEmpty()) AvisoTv.rapido(app, titulo, getString(textoVazio()), 5)
             focarDepois = "res" to null

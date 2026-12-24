@@ -160,6 +160,12 @@ class PodcastPlayerActivity : Activity() {
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
     }
 
+    /**
+     * De volta de outra tela: escondida ela não ouve o serviço ([onStop]), e o que mudou nesse meio tempo não chegou. Sem isto,
+     * episódio que acabou ou trocou lá atrás deixava aqui o anterior, com botões que não faziam nada (24/12/2026).
+     */
+    override fun onRestart() { super.onRestart(); atualizar() }
+
     override fun onStop() {
         super.onStop()
         OuvirServico.esquecer(mudou)
