@@ -32,9 +32,10 @@
       t.remove();
     }
     if (!ok) { mostrar($('statusFamiliaConectada'), 'Não deu para copiar: selecione o link e copie.'); return; }
-    const antes = botao.textContent;
+    if (botao.dataset.antes) return;   // segundo toque: guardaria "Copiado!" como o nome do botão, para sempre
+    botao.dataset.antes = botao.textContent;
     botao.textContent = 'Copiado!';
-    setTimeout(() => { botao.textContent = antes; }, 1500);
+    setTimeout(() => { botao.textContent = botao.dataset.antes; delete botao.dataset.antes; }, 1500);
   }
 
   function desenharValidade(e) {
@@ -96,6 +97,7 @@
 
   function desenhar(e) {
     if (!e || typeof e !== 'object') return;
+    novoPedido('familiaConectada');   // uma leitura velha que ainda está no ar não volta por cima desta
     atual = e;
     const ligado = !!e.on;
     const link = e.link || '';
@@ -130,10 +132,13 @@
   }
 
   async function carregar() {
+    const vale = novoPedido('familiaConectada');
     try {
-      desenhar(await fam('GET', ''));
+      const r = await fam('GET', '');
+      if (!vale()) return;
+      desenhar(r);
       mostrar($('statusFamiliaConectada'), '');
-    } catch (err) { mostrar($('statusFamiliaConectada'), textoErro(err)); }
+    } catch (err) { if (vale()) mostrar($('statusFamiliaConectada'), textoErro(err)); }
   }
 
   function iniciar() {

@@ -5,10 +5,9 @@ function dataCurta(ms) {
   return new Date(ms).toLocaleDateString(localPainel());
 }
 
-function desenharCertificado(c) {
+function desenharCertificado(c, gravou = false) {
   const link = $('linkHttps');
-  // Não sobrescreve o que a pessoa está digitando.
-  if (c.nome && document.activeElement !== $('nomeCertificado')) $('nomeCertificado').value = c.nome;
+  if (c.nome) campoDaTv($('nomeCertificado'), c.nome, gravou);
   if (!c.pronto || !c.ligado) {
     mostrar($('textoCertificado'), 'A TV ainda está gerando o certificado. Volte em 1 minuto.');
     link.hidden = true;
@@ -27,8 +26,8 @@ function desenharCertificado(c) {
   link.href = c.endereco;
 }
 
-async function carregarCertificado() {
-  try { desenharCertificado(await chamar('GET', '/api/certificado')); }
+async function carregarCertificado(gravou = false) {
+  try { desenharCertificado(await chamar('GET', '/api/certificado'), gravou); }
   catch (e) { mostrar($('textoCertificado'), textoErro(e)); }
 }
 
@@ -47,5 +46,5 @@ $('btnCertificadoNovo').addEventListener('click', async () => {
     'Gerar novo', () => chamar('POST', '/api/certificado/renovar', nome ? { nome } : {}));
   if (!ok) return;
   mostrar($('statusCertificado'), 'Certificado novo pronto. Instale de novo nos aparelhos (Passo a passo).');
-  carregarCertificado();
+  carregarCertificado(true);
 });

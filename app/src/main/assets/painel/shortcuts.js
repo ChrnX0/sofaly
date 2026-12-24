@@ -131,11 +131,16 @@ function porEstrelas() {
   document.querySelectorAll('.estrela').forEach(pintarEstrela);
 }
 
-async function alternarAtalho(atalho) {
-  if (!atalhos) atalhos = (await chamar('GET', '/api/config')).atalhos || [];
-  const tinha = atalhos.includes(atalho);
-  const nova = tinha ? atalhos.filter((a) => a !== atalho) : [...atalhos, atalho];
+// Uma estrela por vez: a TV recebe a lista inteira, e a segunda estrela tocada antes da resposta da primeira saía da
+// lista velha e apagava a primeira.
+let filaAtalhos = Promise.resolve();
+function alternarAtalho(atalho) { filaAtalhos = filaAtalhos.then(() => gravarAtalho(atalho)); return filaAtalhos; }
+
+async function gravarAtalho(atalho) {
   try {
+    if (!atalhos) atalhos = (await chamar('GET', '/api/config')).atalhos || [];
+    const tinha = atalhos.includes(atalho);
+    const nova = tinha ? atalhos.filter((a) => a !== atalho) : [...atalhos, atalho];
     const r = await chamar('POST', '/api/config', { campo: 'atalhos', valor: nova });
     atalhos = r.atalhos || nova;
     aviso(tinha ? 'Saiu da Início.' : 'Fixado na Início.', 'ok');
@@ -179,7 +184,14 @@ function linhaOpcao(campo, ligado) {
     original.dispatchEvent(new Event('change'));
   });
   rotulo.append(nome, estado, caixa);
+  rotulo.voltarPara = (v) => { caixa.checked = v; pintar(); };
   return rotulo;
+}
+
+/** A gravação falhou ou o PIN foi cancelado (gravarConfig, app.js): o interruptor daqui também volta. */
+function voltarAtalho(campo, ligado) {
+  const l = document.querySelector(`#listaAtalhos [data-atalho="config:${campo}"]`);
+  if (l && l.voltarPara) l.voltarPara(ligado);
 }
 
 function linhaBloco(cartao) {
@@ -218,7 +230,14 @@ async function desenharAtalhos() {
     else if (tipo === 'bloco' && $(nome)) linhas.push(linhaBloco($(nome)));
     // o resto (chave que a TV não tem mais, bloco que saiu) fica guardado e não aparece
   }
-  lista.replaceChildren(...linhas);
+  // A Início se refaz a cada 20 s: se nada mudou, a lista fica como está (trocar tirava o foco do teclado e do leitor de tela).
+  const cara = (l) => { const c = l.querySelector('input'); return [l.dataset.atalho, c && c.checked, (l.querySelector('.nome-chave') || l.querySelector('button[data-ir]')).textContent].join('|'); };
+  if (linhas.map(cara).join('\n') !== [...lista.children].map(cara).join('\n')) {
+    const foco = lista.contains(document.activeElement) && document.activeElement.closest('[data-atalho]:not(.estrela)').dataset.atalho;
+    lista.replaceChildren(...linhas);
+    const volta = foco && [...lista.children].find((l) => l.dataset.atalho === foco);
+    if (volta) volta.querySelector('input, button').focus({ preventScroll: true });
+  }
   $('vazioAtalhos').hidden = linhas.length > 0;
   // vieses rodada 4 (15/12/2026): cartão vazio no topo do Início rouba o lugar nobre; some até a 1ª estrela
   $('cartaoSeusAtalhos').hidden = linhas.length === 0;
@@ -231,7 +250,7 @@ let desfazendo = false;
 
 /**
  * Aviso de uma mudança feita, com "Desfazer" (8 s, parados enquanto o mouse ou o foco estiver nele: WCAG 2.2.1). [nome] é o que mudou (ou a frase pronta, com [ligado] null);
- * [desfazer] volta como era, pelo mesmo caminho (o aviso da volta é só "Desfeito.").
+ * [desfazer] volta como era, pelo mesmo caminho (o aviso da volta é só "Desfeito."), e termina quando a TV respondeu.
  */
 function avisoDesfazer(nome, ligado, desfazer) {
   if (desfazendo) { desfazendo = false; aviso('Desfeito.', 'ok'); return; }
@@ -248,7 +267,13 @@ function avisoDesfazer(nome, ligado, desfazer) {
   b.className = 'link';
   b.textContent = 'Desfazer';
   const fechar = () => { t.classList.remove('visivel'); setTimeout(() => t.remove(), 300); };
-  b.addEventListener('click', () => { fechar(); desfazendo = true; desfazer(); });
+  b.addEventListener('click', async () => {
+    fechar();
+    desfazendo = true;
+    try { await desfazer(); } catch (e) { aviso(textoErro(e), 'erro'); }
+    // Falhou, cancelou o PIN ou avisou por conta própria: sem isto a PRÓXIMA mudança dizia "Desfeito." sem ter desfeito.
+    finally { desfazendo = false; }
+  });
   t.append(n, e, b);
   $('toasts').appendChild(t);
   requestAnimationFrame(() => requestAnimationFrame(() => t.classList.add('visivel')));

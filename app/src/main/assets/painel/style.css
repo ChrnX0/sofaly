@@ -1180,7 +1180,8 @@ button.botao-secundario[aria-pressed="true"] { box-shadow: inset 0 -3px 0 var(--
 .linha-poderes .poder::before { content: "○ "; }
 .linha-poderes .poder.ligado::before { content: "● "; color: var(--ok); }
 .linha-poderes .botoes-linha { display: none; }
-.linha-poderes:has(.poder:not(.ligado)) .botoes-linha { display: flex; align-items: center; gap: 16px; margin-top: 12px; }
+/* A classe vem de carregarPoderes (ui.js), não de :has(): antes do Chrome 105 a regra inteira caía e os botões sumiam. */
+.linha-poderes.parcial .botoes-linha { display: flex; align-items: center; gap: 16px; margin-top: 12px; }
 .linha-poderes > .aviso-curto { margin: 8px 0 0; }
 .linha-poderes.alerta { padding: 20px; background: var(--atencao-fundo); box-shadow: inset 4px 0 0 var(--atencao); }
 .linha-poderes.alerta .ponto { background: var(--atencao); }
@@ -1985,7 +1986,7 @@ label.marcar { min-height: 44px; display: inline-flex; align-items: center; gap:
   .miniatura-vazia { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; text-align: center; font-size: 15px; font-weight: 700; color: var(--texto-fraco); }
   .miniatura-vazia svg.i { width: 56px; height: 56px; }
   .heroi > .miniatura:hover .miniatura-vazia { color: var(--texto); }
-  .miniatura:has(img:not([hidden])) .miniatura-vazia { display: none; }
+  .miniatura > img:not([hidden]) ~ .miniatura-vazia { display: none; }
 }
 @media (min-width: 1200px) {
   /* Herói e Pedir ocupam a largura toda; atalhos e mais usados dividem a linha de baixo. A ordem do HTML já é a da tela

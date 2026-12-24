@@ -88,6 +88,10 @@
       b.addEventListener('click', () => {
         if (modoAtual === m.id) return;
         modoAtual = m.id;
+        // A lista na tela é a do modo anterior: some já, senão o botão dela marcava o app no modo novo.
+        estadoAtual = { mode: m.id, delegateAvailable: true, apps: [] };
+        $('listaAppc').textContent = '';
+        $('appcDesc').textContent = m.desc;
         desenharModos();
         carregar();
       });
@@ -95,30 +99,33 @@
     }
   }
 
-  async function alternar(app) {
+  async function alternar(app, botao) {
     const status = $('statusAppc');
+    const modo = modoAtual;
+    botao.disabled = true;   // a rota inverte a marca: dois toques desfaziam o primeiro
     try {
       let r = null;
-      if (modoAtual === 'delegate' && !app.marked) {
+      if (modo === 'delegate' && !app.marked) {
         const ok = await confirmar(
           'Delegar escopos do Device Owner?',
           'Este app passa a poder gerir outros apps na TV. Você pode revogar quando quiser.',
           'Delegar',
-          async () => { r = await chamar('POST', '/api/app-choices/toggle', { mode: modoAtual, pkg: app.pkg }); }
+          async () => { r = await chamar('POST', '/api/app-choices/toggle', { mode: modo, pkg: app.pkg, marked: !app.marked }); }
         );
         if (!ok) return;
-      } else if (modoAtual === 'delegate' && app.marked) {
-        r = await chamar('POST', '/api/app-choices/toggle', { mode: modoAtual, pkg: app.pkg });
+      } else if (modo === 'delegate' && app.marked) {
+        r = await chamar('POST', '/api/app-choices/toggle', { mode: modo, pkg: app.pkg, marked: !app.marked });
       } else {
-        r = await comPin(() => chamar('POST', '/api/app-choices/toggle', { mode: modoAtual, pkg: app.pkg }));
+        r = await comPin(() => chamar('POST', '/api/app-choices/toggle', { mode: modo, pkg: app.pkg, marked: !app.marked }));
       }
-      if (!r) return;
+      if (!r || modo !== modoAtual) return;
+      novoPedido('listaApps5');   // a resposta de uma leitura mais velha não volta por cima desta
       estadoAtual = r;
       desenharLista();
       mostrar(status, 'Lista atualizada.');
     } catch (err) {
       mostrar(status, textoErro(err));
-    }
+    } finally { botao.disabled = false; }
   }
 
   function desenharLista() {
@@ -161,7 +168,7 @@
       if (!semDono) {
         const b = el('button', 'botao-secundario', a.marked ? meta.acaoDesmarcar : meta.acaoMarcar);
         b.type = 'button';
-        b.addEventListener('click', () => alternar(a));
+        b.addEventListener('click', () => alternar(a, b));
         linha.appendChild(b);
       }
       lista.appendChild(linha);
@@ -170,12 +177,15 @@
 
   async function carregar() {
     const status = $('statusAppc');
+    const atual = novoPedido('listaApps5');
     if (status) status.hidden = true;
     try {
       const r = await chamar('GET', '/api/app-choices?mode=' + encodeURIComponent(modoAtual));
+      if (!atual()) return;
       estadoAtual = (r && typeof r === 'object') ? r : { mode: modoAtual, delegateAvailable: false, apps: [] };
       desenharLista();
     } catch (err) {
+      if (!atual()) return;
       mostrar(status, textoErro(err));
     }
   }

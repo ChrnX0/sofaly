@@ -61,15 +61,29 @@ const cadeado = (() => {
     } catch (_) { return false; }
   }
 
-  return { testar, estado, noHttpDeCasa, ficarNoHttp };
+  // Veio com um código de uso único (QR da TV, convite, primeira configuração)? O código só pode ser gasto no endereço em
+  // que a pessoa vai ficar: gasto aqui antes da troca, ela chegava ao outro sem sessão e o painel pedia o PIN.
+  const veioComCodigo = /^#(qr|convite|primeira)=/.test(location.hash);
+
+  return { testar, estado, noHttpDeCasa, ficarNoHttp, veioComCodigo, decidido: Promise.resolve() };
 })();
 
 // Painel (index.html): no http, se este aparelho já confia, troca para o https na mesma página. Sem aviso: é o mesmo
 // painel; o login é pedido de novo uma vez (o cookie do outro endereço é outro).
+// Com código no endereço, quem o gasta (app.js e primeira.js) espera cadeado.decidido: se o aparelho confia, a página troca
+// com o código junto e entra já com cadeado; se não confia, ou se a resposta passa de 3 s, entra aqui mesmo. Ficar no http
+// sem conferir deixava a sessão e o PIN sem cifra na rede de casa em quem já tinha o certificado (24/12/2026).
 if (document.body && document.body.dataset.pagina !== 'certificado' && cadeado.noHttpDeCasa() && !cadeado.ficarNoHttp()) {
-  cadeado.testar().then((origem) => {
-    if (origem) location.replace(origem + location.pathname + location.hash);
-  }).catch(() => {});
+  cadeado.decidido = new Promise((ficar) => {
+    let ficou = !cadeado.veioComCodigo;
+    if (ficou) ficar();
+    const prazo = setTimeout(() => { ficou = true; ficar(); }, 3000);
+    cadeado.testar().catch(() => null).then((origem) => {
+      clearTimeout(prazo);
+      if (origem && !(ficou && cadeado.veioComCodigo)) location.replace(origem + location.pathname + location.hash);
+      else ficar();
+    });
+  });
 }
 
 // Página do passo a passo (certificado.html): mostra se este aparelho já confia e confere de novo a cada 3 s, para a

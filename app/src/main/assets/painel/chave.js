@@ -31,8 +31,10 @@ async function pegarDesafio() {
   if (d && Date.now() - d.em < 90000) return d;
   return chamar('POST', '/api/chave/desafio');
 }
+/** Só busca e guarda. Chamava pegarDesafio(), que chama este de novo: o navegador girava sem parar, pedindo desafios à TV e
+ *  renovando a hora de um que já tinha vencido lá (a digital falhava depois de 2 min com a tela de entrar aberta). */
 async function prepararDesafio() {
-  try { const d = await pegarDesafio(); d.em = Date.now(); desafioGuardado = d; } catch (_) { desafioGuardado = null; }
+  try { const d = await chamar('POST', '/api/chave/desafio'); d.em = Date.now(); desafioGuardado = d; } catch (_) { desafioGuardado = null; }
 }
 
 async function entrarComDigital() {
@@ -85,6 +87,7 @@ async function cadastrarDigital() {
 $('btnCadastrarDigital').addEventListener('click', cadastrarDigital);
 
 function desenharChaves(r) {
+  novoPedido('digitais');   // uma leitura velha que ainda está no ar não volta por cima desta
   const lista = $('listaDigitais');
   lista.replaceChildren();
   if (!r.disponivel) {
@@ -112,7 +115,8 @@ function desenharChaves(r) {
 }
 
 async function carregarChaves() {
-  try { const r = await chamar('GET', '/api/chave/lista'); desenharChaves(r); if (r.disponivel && !desafioGuardado) prepararDesafio(); } catch (e) { mostrar($('digitalTexto'), textoErro(e)); }
+  const vale = novoPedido('digitais');
+  try { const r = await chamar('GET', '/api/chave/lista'); if (!vale()) return; desenharChaves(r); if (r.disponivel && !desafioGuardado) prepararDesafio(); } catch (e) { mostrar($('digitalTexto'), textoErro(e)); }
 }
 
 // Tela de entrar: o botão só aparece onde dá certo (endereço do Tailscale, navegador com WebAuthn, digital cadastrada).

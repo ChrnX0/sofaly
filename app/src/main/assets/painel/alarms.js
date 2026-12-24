@@ -61,7 +61,7 @@
     const acoes = el('div', 'acoes');
     const sw = el('label', 'rotina-liga');
     const c = el('input'); c.type = 'checkbox'; c.checked = ativo; c.setAttribute('aria-label', 'Ativo');
-    c.addEventListener('change', () => salvar({ ...a, ativo: c.checked }, c));
+    c.addEventListener('change', () => salvar({ id: a.id, ativo: c.checked }, c));
     sw.appendChild(c);
     const ed = el('button', 'botao-secundario', 'Editar'); ed.type = 'button';
     ed.addEventListener('click', () => abrirEditor(a));
@@ -75,18 +75,21 @@
   function desenharLista() {
     const l = $('listaAlarmes');
     l.textContent = '';
+    novoPedido('alarmes');   // o que se desenha é o mais novo: uma leitura velha que ainda está no ar não volta por cima
     const lista = Array.isArray((estado || {}).alarmes) ? estado.alarmes : [];
     lista.forEach((a) => l.appendChild(linha(a)));
     $('alarmesVazio').hidden = lista.length > 0;
   }
 
   async function carregar() {
+    const vale = novoPedido('alarmes');
     try {
       const r = await chamar('GET', '/api/alarms');
+      if (!vale()) return;
       estado = r && typeof r === 'object' ? r : { alarmes: [], cenas: [], rampas: [90, 120] };
       desenharLista();
       mostrar($('statusAlarmes'), '');
-    } catch (e) { mostrar($('statusAlarmes'), textoErro(e)); }
+    } catch (e) { if (vale()) mostrar($('statusAlarmes'), textoErro(e)); }
   }
 
   function opcoes(sel, lista, valor) {
@@ -151,22 +154,28 @@
     $('btnNovoAlarme').hidden = false;
   }
 
+  let salvandoForm = false;   // dois toques em Salvar criavam dois alarmes iguais
   async function salvar(a, caixa) {
+    if (!caixa) { if (salvandoForm) return; salvandoForm = true; }
     try {
       const res = await comPin(() => chamar('POST', '/api/alarms', a));
       if (!res) { if (caixa) caixa.checked = !caixa.checked; return; }
-      estado = res; desenharLista(); fecharEditor();
+      estado = res; desenharLista();
+      // A chave da lista não fecha o editor (perdia o que estava sendo mudado); se é o mesmo alarme, o editor acompanha.
+      if (!caixa) fecharEditor(); else if (edicao && edicao.id === a.id) edicao = { ...edicao, ativo: a.ativo };
       mostrar($('statusAlarmes'), 'Alarme salvo');
     } catch (e) {
       if (caixa) caixa.checked = !caixa.checked;
-      mostrar(edicao ? $('statusAlarmeForm') : $('statusAlarmes'), textoErro(e));
-    }
+      mostrar(edicao && !caixa ? $('statusAlarmeForm') : $('statusAlarmes'), textoErro(e));
+    } finally { if (!caixa) salvandoForm = false; }
   }
 
   function apagar(a) {
     confirmar('Apagar este alarme?', 'Ele deixa de tocar.', 'Apagar', async () => {
-      const res = await comPin(() => chamar('POST', '/api/alarms/delete', { id: a.id }));
-      if (res) { estado = res; desenharLista(); mostrar($('statusAlarmes'), 'Alarme apagado'); }
+      // Sem comPin: este quadro já pede o PIN quando a TV exige; um quadro dentro do outro fazia perguntar duas vezes.
+      estado = await chamar('POST', '/api/alarms/delete', { id: a.id });
+      desenharLista(); mostrar($('statusAlarmes'), 'Alarme apagado');
+      if (edicao && edicao.id === a.id) fecharEditor();   // salvar um alarme que não existe mais só dava erro
     });
   }
 

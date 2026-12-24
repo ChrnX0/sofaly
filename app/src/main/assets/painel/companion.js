@@ -51,14 +51,16 @@
   async function carregar() {
     const caixa = $('celularImagemResultado');
     if (!caixa) return;
+    const vale = novoPedido('medidas');   // a leitura de antes da medição não volta por cima da de depois
     try {
       const r = await chamar('GET', '/api/companion');
+      if (!vale()) return;
       const nome = r.displayName ? 'TV: ' + r.displayName : '';
       // A moldura do visor tem o formato da tela de verdade (16:9 na maioria; vem do modo HDMI da TV).
       if (r.aspect > 1) document.documentElement.style.setProperty('--tela-tv', String(r.aspect));
       mostrar($('celularTvNome'), nome);
       desenharResultado(r.picture || {});
-    } catch (e) { mostrar($('statusCelularImagem'), textoErro(e)); }
+    } catch (e) { if (vale()) mostrar($('statusCelularImagem'), textoErro(e)); }
   }
 
   function desenharResultado(pic) {
@@ -84,8 +86,9 @@
     if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia)
       throw new Error('Para usar a câmera, abra o painel pelo endereço https (porta 8444). No http o navegador não libera a câmera.');
     try {
-      fluxo = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+      fluxo = await abrirMidia('visor', { video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });   // app.js
     } catch (e) { throw new Error('Não consegui abrir a câmera. Confira se o navegador tem permissão para usá-la.'); }
+    if (!fluxo) throw new Error('cancelada');   // painel escondido ou outra página enquanto a câmera abria
     video = $('visorVideo');
     video.srcObject = fluxo;
     await video.play().catch(() => {});
@@ -93,6 +96,7 @@
   }
 
   function fecharCamera() {
+    largarMidia('visor');
     if (fluxo) fluxo.getTracks().forEach((t) => t.stop());
     fluxo = null;
     if (video) video.srcObject = null;
@@ -228,6 +232,9 @@
 
   const PASSOS = ['Achando a TV', 'Bordas', 'Branco', 'Cor', 'Preto'];
   let cancelada = false;
+  // Uma medição por vez: a câmera leva um instante para abrir, e o segundo toque começava outra por cima (câmera do
+  // primeiro toque ligada para sempre e os dois trocando o padrão na TV).
+  let usandoVisor = false;
 
   function passo(i, texto) {
     $('visorPassos').style.setProperty('--feito', String(i / PASSOS.length));
@@ -244,6 +251,8 @@
   const julgar = (corpo) => chamar('POST', '/api/companion/picture', corpo);
 
   async function medir() {
+    if (usandoVisor) return;
+    usandoVisor = true;
     cancelada = false;
     const visor = $('visorCamera');
     try {
@@ -296,6 +305,7 @@
     } catch (e) {
       if (e.message !== 'cancelada') mostrar($('statusCelularImagem'), textoErro(e));
     } finally {
+      usandoVisor = false;
       await chamar('POST', '/api/companion/stop').catch(() => {});
       visor.hidden = true;
       document.body.classList.remove('com-visor');
@@ -309,6 +319,8 @@
   let ultimaCaixa = null, aoVivo = false;
 
   async function corAoVivo() {
+    if (usandoVisor) return;
+    usandoVisor = true;
     cancelada = false; aoVivo = true;
     const visor = $('visorCamera');
     try {
@@ -338,6 +350,7 @@
     } catch (e) {
       if (e.message !== 'cancelada') mostrar($('statusCelularImagem'), textoErro(e));
     } finally {
+      usandoVisor = false;
       aoVivo = false;
       await chamar('POST', '/api/companion/stop').catch(() => {});
       visor.hidden = true;
@@ -354,7 +367,9 @@
   if ($('visorCancelar')) $('visorCancelar').addEventListener('click', () => { cancelada = true; aoVivo = false; });
   if ($('visorTerminar')) $('visorTerminar').addEventListener('click', () => { aoVivo = false; });
   // Painel escondido: a calibração e a cor ao vivo param e soltam a câmera; cancelar faz o laço sair sem gravar o que não viu.
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelada = true; aoVivo = false; fecharCamera(); } });
+  const largarVisor = () => { cancelada = true; aoVivo = false; fecharCamera(); };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) largarVisor(); });
+  document.addEventListener('aba', (ev) => { if (ev.detail !== 'celular') largarVisor(); });   // o Voltar do navegador troca a página por baixo do visor
 
   document.addEventListener('aba', (ev) => { if (ev.detail === 'celular') carregar(); });
   window.carregarCelular = carregar;
@@ -524,6 +539,7 @@
   }
 
   function desenhar(r) {
+    novoPedido('controles');   // uma leitura velha que ainda está no ar não volta por cima desta
     const lista = $('listaControles');
     lista.textContent = '';
     const controles = r.remotes || [];
@@ -553,7 +569,9 @@
 
   async function carregar() {
     if (!$('listaControles')) return;
-    try { desenhar(await chamar('GET', '/api/companion/remotes')); } catch (e) { mostrar($('statusCelularControle'), textoErro(e)); }
+    const vale = novoPedido('controles');
+    try { const r = await chamar('GET', '/api/companion/remotes'); if (vale()) desenhar(r); }
+    catch (e) { if (vale()) mostrar($('statusCelularControle'), textoErro(e)); }
   }
 
   if ($('btnTremerControle')) $('btnTremerControle').addEventListener('click', async () => {
@@ -605,17 +623,21 @@
     if (mic) { pararMic(); mostrar(status, ''); return; }
     if (ligandoMic) return;
     ligandoMic = true;
+    let meu = null;   // o microfone DESTE toque: depois de cada espera, se já não é ele, alguém desligou no meio
     try {
       precisaHttps();
       // Ganho automático DESLIGADO: ele sobe o volume nas pausas e a voz volta pela TV em eco (revisão, 25/11/2026).
-      const fluxo = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false } })
+      const fluxo = await abrirMidia('mic', { audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false } })
         .catch(() => { throw new Error('Não consegui abrir o microfone. Confira se o navegador tem permissão para usá-lo.'); });
-      mic = { fluxo };
+      if (!fluxo) return;   // saiu da página ou escondeu o painel enquanto o navegador perguntava
+      meu = mic = { fluxo };
       // Taxa do próprio aparelho (o Firefox recusa misturar taxas); o worklet converte para os 16 kHz que a TV espera.
       const ac = new AudioContext({ latencyHint: 'interactive' });
       mic.ac = ac;
       await ac.audioWorklet.addModule('companion-worklet.js');
+      if (mic !== meu) return;
       const ws = await abrirWs('mic');
+      if (mic !== meu) { ws.close(); return; }   // senão a TV segura o microfone de quem já saiu ("Outro celular já está usando")
       mic.ws = ws;
       ws.onclose = (ev) => { if (mic && mic.ws === ws) { pararMic(); mostrar(status, motivo(ev, 'A TV encerrou o microfone.')); } };
       const ganho = ac.createGain(); ganho.gain.value = parseFloat($('micGanho').value) || 1;
@@ -628,10 +650,11 @@
       botao.textContent = 'Desligar';
       manterAcesa();
       mostrar(status, 'Microfone ligado: sua voz está saindo na TV. Deixe a tela do celular acesa.');
-    } catch (e) { pararMic(); mostrar(status, textoErro(e)); }
+    } catch (e) { if (mic === meu) { pararMic(); mostrar(status, textoErro(e)); } }
     finally { ligandoMic = false; }
   }
   function pararMic() {
+    largarMidia('mic');
     const m = mic;
     mic = null;
     if (m) {
@@ -642,28 +665,32 @@
     $('btnMicTv').textContent = 'Falar na TV';
     soltarTela();
   }
-  if ($('micGanho')) $('micGanho').addEventListener('input', () => { if (mic) mic.ganho.gain.value = parseFloat($('micGanho').value) || 1; });
+  if ($('micGanho')) $('micGanho').addEventListener('input', () => { if (mic && mic.ganho) mic.ganho.gain.value = parseFloat($('micGanho').value) || 1; });
   if ($('btnMicTv')) $('btnMicTv').addEventListener('click', ligarMic);
 
   // ----- câmera
   let cam = null;   // { ws, fluxo, relogio, q }
   let frente = false;
   let ligandoCam = false;
-  const abrirFluxoCam = () => navigator.mediaDevices.getUserMedia({ video: { facingMode: frente ? 'user' : 'environment', width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false })
+  const abrirFluxoCam = () => abrirMidia('cam', { video: { facingMode: frente ? 'user' : 'environment', width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false })
     .catch(() => { throw new Error('Não consegui abrir a câmera. Confira se o navegador tem permissão para usá-la.'); });
   async function ligarCam() {
     const status = $('statusCelularCam');
     if (cam) { pararCam(); mostrar(status, ''); return; }   // idem: some o "Ao vivo na TV"
     if (ligandoCam) return;
     ligandoCam = true;
+    let meu = null;   // como no microfone
     try {
       precisaHttps();
       const fluxo = await abrirFluxoCam();
-      cam = { fluxo, relogio: 0, q: 0.6 };   // já guarda o fluxo: se o resto falhar, pararCam() apaga a câmera
+      if (!fluxo) return;
+      meu = cam = { fluxo, relogio: 0, q: 0.6 };   // já guarda o fluxo: se o resto falhar, pararCam() apaga a câmera
       const video = $('camPrevia');
       video.srcObject = fluxo; video.hidden = false;
       await video.play().catch(() => {});
+      if (cam !== meu) return;
       const ws = await abrirWs('cam');
+      if (cam !== meu) { ws.close(); return; }
       cam.ws = ws;
       ws.onclose = (ev) => { if (cam && cam.ws === ws) { pararCam(); mostrar(status, motivo(ev, 'A TV fechou a câmera.')); } };
       const tela = document.createElement('canvas');
@@ -691,10 +718,11 @@
       // Celular em pé = faixa fina no meio da TV. Deitado enche a tela.
       const deitado = video.videoWidth >= video.videoHeight || ((screen.orientation || {}).type || '').startsWith('landscape');
       mostrar(status, deitado ? 'Ao vivo na TV. Deixe a tela do celular acesa.' : 'Ao vivo na TV. Deite o celular para encher a tela da TV.');
-    } catch (e) { pararCam(); mostrar(status, textoErro(e)); }
+    } catch (e) { if (cam === meu) { pararCam(); mostrar(status, textoErro(e)); } }
     finally { ligandoCam = false; }
   }
   function pararCam() {
+    largarMidia('cam');
     const c = cam;
     cam = null;
     if (c) {
@@ -711,18 +739,20 @@
   // Virar a câmera troca só o fluxo, na MESMA conexão: reconectar fechava e abria a tela da TV (piscava por cima do
   // programa) e podia esbarrar no "um por vez" (revisão, 25/11/2026).
   if ($('btnCamVirar')) $('btnCamVirar').addEventListener('click', async () => {
-    frente = !frente;
-    if (!cam || ligandoCam) return;
+    if (!cam || ligandoCam) return;   // o segundo toque trocava só o "frente" e o próximo reabria a mesma câmera
     ligandoCam = true;
+    frente = !frente;
+    let virou = false;
     try {
       const novo = await abrirFluxoCam();
-      if (!cam) { novo.getTracks().forEach((t) => t.stop()); return; }
+      if (!novo) return;   // desligada enquanto a outra câmera abria
+      virou = true;
       const velho = cam.fluxo;
       cam.fluxo = novo;
       const video = $('camPrevia'); video.srcObject = novo; await video.play().catch(() => {});
       velho.getTracks().forEach((t) => t.stop());
     } catch (e) { mostrar($('statusCelularCam'), textoErro(e)); }
-    finally { ligandoCam = false; }
+    finally { if (!virou) frente = !frente; ligandoCam = false; }
   });
 
   // Saiu da página ou escondeu o painel: desliga tudo (microfone aberto esquecido é a pior surpresa).
