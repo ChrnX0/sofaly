@@ -34,7 +34,7 @@ internal fun ConfigLauncherActivity.definirNovoPin(linhaAviso: LinhaCfg?, aoGrav
             if (pin2 != pin) { avisar(getString(R.string.cl_pin_nao_bateu)); return@pedirPin }
             avisar(getString(R.string.cl_gravando))
             // PBKDF2 com 100 mil voltas leva um tempo num ARMv7: fora da thread da tela.
-            trabalho.execute {
+            leitura.execute {
                 PainelArmazem.definirPin(this, pin)
                 ui.post {
                     if (isDestroyed) return@post
@@ -118,7 +118,7 @@ internal fun ConfigLauncherActivity.pedirEndereco(aoConfirmar: (String, String) 
     val numero = campo(getString(R.string.cl_numero_casa), 6, atual?.numero.orEmpty())
     val caixa = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        setPaddingRelative(48, 16, 48, 0)
+        setPaddingRelative(dp(24), dp(8), dp(24), 0)
         addView(cep); addView(numero)
     }
     CaixaTv(this, android.R.style.Theme_Material_Dialog_Alert)

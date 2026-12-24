@@ -191,7 +191,7 @@ class PluginsActivity : Activity() {
             }, t.lpRow())
         }
         AjustarNoCelular.naColuna(this, t, coluna, DestinoPainel.PLUGINS, getString(R.string.plg_titulo))
-        coluna.addView(Estilo.texto(this, Estilo.Papel.LEGENDA, getString(R.string.plg_seguranca)).apply { setPaddingRelative(0, 24, 0, 0) })
+        coluna.addView(Estilo.texto(this, Estilo.Papel.LEGENDA, getString(R.string.plg_seguranca)).apply { setPaddingRelative(0, dp(12), 0, 0) })
         setContentView(t.root)
         t.start()   // começa no trilho: o tipo de plugin primeiro, como nas Configurações
     }

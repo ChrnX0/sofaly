@@ -188,7 +188,7 @@ class CuidarDeLongeActivity : Activity() {
             textSize = Estilo.Leitura.ITEM + 2
         }
         CaixaTv(this).setTitle(getString(R.string.cuidar_nome)).setView(LinearLayout(this).apply {
-            setPaddingRelative(48, 16, 48, 0); addView(campo)
+            setPaddingRelative(dp(24), dp(8), dp(24), 0); addView(campo)
         }).setPositiveButton(getString(R.string.cuidar_ok)) { _, _ ->
             CuidarDeLongeTv.mudar(this) { it.copy(nome = CuidarDeLonge.limparNome(campo.text.toString())) }; montar()
         }.setNegativeButton(getString(R.string.cuidar_cancelar), null).show()
