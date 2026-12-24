@@ -34,28 +34,45 @@ class RecordingCloudResumeTest {
 
     @After fun depois() = RedeDeTeste.desligar()
 
-    /** As respostas na ordem; null = a conexão cai. */
-    private fun roteiro(vararg r: Pair<Int, String>?): () -> Int {
-        var i = 0
-        RedeDeTeste.ligarComCodigo { r.getOrNull(i++) ?: throw IOException("a conexão caiu") }
-        return { i }
+    /**
+     * Uma nuvem que guarda até onde recebeu. A resposta do 1º pedaço se perde (chegou, mas a TV vê a conexão cair) e o
+     * reenvio do que ela já tem é recusado com [recusa]. O GET é a situação do envio (OneDrive).
+     */
+    private inner class Nuvem(private val recusa: (Long) -> Pair<Int, String>) {
+        var recebido = 0L; var pedidos = 0
+        private val fins = CloudCopyRules.pedacos(total).map { it.last + 1 }
+        private var ordem = 0   // o pedaço que a TV está mandando: só passa ao próximo depois de recusado ou aceito
+        fun ligar() = RedeDeTeste.ligarServidor { metodo, _ ->
+            pedidos++
+            when {
+                metodo == "GET" -> 200 to """{"nextExpectedRanges":["$recebido-"]}""".also { ordem = 1 }
+                recebido == 0L -> { recebido = fins[0]; throw IOException("a conexão caiu") }
+                ordem == 0 -> recusa(recebido)
+                else -> { recebido = fins[1]; 201 to "{}" }
+            }
+        }
+        fun proximo() { ordem = 1 }
     }
 
     @Test fun oneDriveSegueDoPedacoQueJaChegou() {
-        val pedidos = roteiro(null, 416 to "{}", 200 to """{"nextExpectedRanges":["${CloudCopyRules.PEDACO}-"]}""", 201 to "{}")
+        val n = Nuvem { 416 to "{}" }.apply { ligar() }
         RecordingCloudCopy.enviarOneDrive("https://envio.invalid/s", total, arquivo())
-        assertEquals("caiu, recusou, situação, 2º pedaço", 4, pedidos())
+        assertEquals("caiu, recusou, situação, 2º pedaço", 4, n.pedidos)
+        assertEquals(total, n.recebido)
     }
 
     @Test fun oneDriveComOutroBuracoFalha() {
-        roteiro(416 to "{}", 200 to """{"nextExpectedRanges":["0-"]}""")
+        RedeDeTeste.ligarServidor { metodo, _ -> if (metodo == "GET") 200 to """{"nextExpectedRanges":["0-"]}""" else 416 to "{}" }
         assertThrows(IOException::class.java) { RecordingCloudCopy.enviarOneDrive("https://envio.invalid/s", total, arquivo()) }
     }
 
     @Test fun dropboxSegueDoPedacoQueJaChegou() {
-        val pedidos = roteiro(null, 409 to """{"error_summary":"incorrect_offset/.","error":{".tag":"incorrect_offset","correct_offset":${CloudCopyRules.PEDACO}}}""", 200 to "null")
-        RecordingCloudCopy.enviarDropbox({ mapOf("Dropbox-API-Arg" to it) }, "s1", total, arquivo())
-        assertEquals("caiu, já tinha, 2º pedaço", 3, pedidos())
+        val n = Nuvem { 409 to """{"error_summary":"incorrect_offset/.","error":{".tag":"incorrect_offset","correct_offset":$it}}""" }.apply { ligar() }
+        // O Dropbox-API-Arg do 2º pedaço traz o começo dele: é por aí que a nuvem de mentira sabe que a TV andou.
+        RecordingCloudCopy.enviarDropbox({ arg -> if (""""offset":${CloudCopyRules.PEDACO}""" in arg) n.proximo(); mapOf("Dropbox-API-Arg" to arg) },
+            "s1", total, arquivo())
+        assertEquals("caiu, já tinha, 2º pedaço", 3, n.pedidos)
+        assertEquals(total, n.recebido)
     }
 
     @Test fun respostasDeSituacao() {

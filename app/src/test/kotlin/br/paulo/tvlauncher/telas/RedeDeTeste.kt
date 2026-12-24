@@ -32,6 +32,20 @@ object RedeDeTeste {
         System.getProperties()[CHAVE] = Function<String, Any?> { respostas(it) }
     }
 
+    /** Como [ligar], com o código HTTP junto: endereço -> (código, corpo). Só tipos do Java passam pelas propriedades. */
+    fun ligarComCodigo(respostas: (String) -> Pair<Int, String>?) {
+        instalar()
+        System.getProperties()[CHAVE] = Function<String, Any?> { u -> respostas(u)?.let { java.util.AbstractMap.SimpleEntry(it.first, it.second) } }
+    }
+
+    /** Para simular um servidor: (método, endereço) -> (código, corpo), perguntado quando a resposta é lida. Pode lançar IOException. */
+    fun ligarServidor(servidor: (String, String) -> Pair<Int, String>) {
+        instalar()
+        System.getProperties()[CHAVE] = Function<String, Any?> { u ->
+            Function<String, Any?> { metodo -> servidor(metodo, u).let { java.util.AbstractMap.SimpleEntry(it.first, it.second) } }
+        }
+    }
+
     fun desligar() { System.getProperties().remove(CHAVE) }
 
     private fun instalar() {
@@ -58,16 +72,24 @@ object RedeDeTeste {
             return f.apply(u.toString())
         }
         override fun openConnection(u: URL): URLConnection =
-            resposta(u)?.let { Falsa(u, it.toString()) } ?: URL(base, u.toString()).openConnection()
+            resposta(u)?.let { falsa(u, it) } ?: URL(base, u.toString()).openConnection()
         override fun openConnection(u: URL, p: Proxy): URLConnection =
-            resposta(u)?.let { Falsa(u, it.toString()) } ?: URL(base, u.toString()).openConnection(p)
+            resposta(u)?.let { falsa(u, it) } ?: URL(base, u.toString()).openConnection(p)
+        @Suppress("UNCHECKED_CAST")
+        private fun falsa(u: URL, r: Any) = Falsa(u) { metodo ->
+            val lida = if (r is Function<*, *>) (r as Function<String, Any?>).apply(metodo) else r
+            if (lida is Map.Entry<*, *>) lida.key as Int to lida.value.toString() else 200 to lida.toString()
+        }
     }
 
-    /** Conexão que responde 200 com [corpo] (serve como http e https). */
-    private class Falsa(u: URL, corpo: String) : HttpsURLConnection(u) {
-        private val bytes = corpo.toByteArray(Charsets.UTF_8)
+    /** Conexão que responde o (código, corpo) de [resposta] para o método do pedido (serve como http e https). */
+    private class Falsa(u: URL, resposta: (String) -> Pair<Int, String>) : HttpsURLConnection(u) {
+        private val lida by lazy { resposta(requestMethod) }
+        private val codigo get() = lida.first
+        private val corpo get() = lida.second
+        private val bytes by lazy { corpo.toByteArray(Charsets.UTF_8) }
         private val saida = ByteArrayOutputStream()
-        private val tipo = when {
+        private val tipo get() = when {
             corpo.trimStart().startsWith("{") || corpo.trimStart().startsWith("[") -> "application/json"
             corpo.trimStart().startsWith("<") -> "application/xml"
             else -> "text/plain"
@@ -75,10 +97,10 @@ object RedeDeTeste {
         override fun connect() { connected = true }
         override fun disconnect() {}
         override fun usingProxy() = false
-        override fun getResponseCode() = 200
-        override fun getResponseMessage() = "OK"
-        override fun getInputStream(): InputStream = ByteArrayInputStream(bytes)
-        override fun getErrorStream(): InputStream? = null
+        override fun getResponseCode() = codigo
+        override fun getResponseMessage() = if (codigo == 200) "OK" else "Erro"
+        override fun getInputStream(): InputStream = if (codigo < 400) ByteArrayInputStream(bytes) else throw IOException("HTTP $codigo")
+        override fun getErrorStream(): InputStream? = if (codigo < 400) null else ByteArrayInputStream(bytes)
         override fun getOutputStream(): OutputStream = saida
         override fun getContentType() = "$tipo; charset=utf-8"
         override fun getContentLength() = bytes.size
