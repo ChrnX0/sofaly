@@ -151,22 +151,28 @@
     $('btnNovoAlarme').hidden = false;
   }
 
+  let salvandoForm = false;   // dois toques em Salvar criavam dois alarmes iguais
   async function salvar(a, caixa) {
+    if (!caixa) { if (salvandoForm) return; salvandoForm = true; }
     try {
       const res = await comPin(() => chamar('POST', '/api/alarms', a));
       if (!res) { if (caixa) caixa.checked = !caixa.checked; return; }
-      estado = res; desenharLista(); fecharEditor();
+      estado = res; desenharLista();
+      // A chave da lista não fecha o editor (perdia o que estava sendo mudado); se é o mesmo alarme, o editor acompanha.
+      if (!caixa) fecharEditor(); else if (edicao && edicao.id === a.id) edicao = { ...edicao, ativo: a.ativo };
       mostrar($('statusAlarmes'), 'Alarme salvo');
     } catch (e) {
       if (caixa) caixa.checked = !caixa.checked;
-      mostrar(edicao ? $('statusAlarmeForm') : $('statusAlarmes'), textoErro(e));
-    }
+      mostrar(edicao && !caixa ? $('statusAlarmeForm') : $('statusAlarmes'), textoErro(e));
+    } finally { if (!caixa) salvandoForm = false; }
   }
 
   function apagar(a) {
     confirmar('Apagar este alarme?', 'Ele deixa de tocar.', 'Apagar', async () => {
-      const res = await comPin(() => chamar('POST', '/api/alarms/delete', { id: a.id }));
-      if (res) { estado = res; desenharLista(); mostrar($('statusAlarmes'), 'Alarme apagado'); }
+      // Sem comPin: este quadro já pede o PIN quando a TV exige; um quadro dentro do outro fazia perguntar duas vezes.
+      estado = await chamar('POST', '/api/alarms/delete', { id: a.id });
+      desenharLista(); mostrar($('statusAlarmes'), 'Alarme apagado');
+      if (edicao && edicao.id === a.id) fecharEditor();   // salvar um alarme que não existe mais só dava erro
     });
   }
 

@@ -141,6 +141,7 @@ async function desenharRostoSofy(pior) {
   if (typeof Sofy === 'undefined' || !lugar) return;
   try {
     await Sofy.carregar();
+    lugar.hidden = false;
     const expr = pior ? CARA_DA_GRAVIDADE[pior] : 'HAPPY';
     let svg = lugar.querySelector('svg');
     if (!svg) { svg = Sofy.criar(expr, { tamanho: 72 }); svg.setAttribute('aria-hidden', 'true'); lugar.appendChild(svg); Sofy.tocar(svg, expr); }

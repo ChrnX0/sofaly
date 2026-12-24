@@ -41,7 +41,12 @@ async function chamar(metodo, caminho, corpo, corpoCru) {
   // religando na Saúde, o Google Drive, o roteador) ganham 45 s (revisor 26/11: acusavam "TV não respondeu").
   const corte = new AbortController();
   const lenta = /^\/api\/(saude|backup\/drive|roteador)/.test(caminho);
-  const relogio = setTimeout(() => corte.abort(), metodo !== 'GET' ? 60000 : (lenta ? 45000 : 8000));
+  // Pedidos que a TV segura por minutos (24/12/2026): instalar da loja baixa até 300 MB; o "Fazer agora" do backup só diz
+  // "ainda rodando" depois de 60 s; restaurar do Drive espera o Google e depois restaura; e o que passa pelas
+  // Confirmações espera até 60 s por um OK na TV e SÓ ENTÃO trabalha.
+  // Com 60 s o painel desistia antes e dizia que falhou, com a TV ainda fazendo. 290 s: o próprio navegador corta em 300 s.
+  const demorada = /^\/api\/(extras\/loja\/instalar|plugins\/instalar|backup\/noturno\/agora|backup\/drive\/restaurar|mcp\/config|apps\/[^/]+\/(desinstalar|parar|limpar|permissao|especial))$/.test(caminho);
+  const relogio = setTimeout(() => corte.abort(), demorada ? 290000 : (metodo !== 'GET' ? 60000 : (lenta ? 45000 : 8000)));
   opcoes.signal = corte.signal;
   try {
     resp = await fetch(caminho, opcoes);
@@ -233,6 +238,20 @@ function novoPedido(chave) {
 }
 
 /**
+ * Câmera ou microfone com dono. O navegador demora a entregar o fluxo (pergunta da permissão, câmera abrindo): se nesse
+ * meio a pessoa tocou de novo, saiu da página ou escondeu o painel, o fluxo que chega tarde não é de ninguém e ficaria
+ * ligado escondido. Aqui ele é desligado na hora e volta null. Quem fecha chama largarMidia com a mesma chave.
+ */
+async function abrirMidia(chave, pedido) {
+  const atual = novoPedido('midia:' + chave);
+  const fluxo = await navigator.mediaDevices.getUserMedia(pedido);
+  if (atual()) return fluxo;
+  fluxo.getTracks().forEach((t) => t.stop());
+  return null;
+}
+function largarMidia(chave) { novoPedido('midia:' + chave); }
+
+/**
  * PNG em base64 (o QR que a TV desenha) num <img>. A CSP do painel (PainelHttp: img-src 'self' blob:) bloqueia
  * imagem em data: (base64 no endereço), e o QR do convite e o da chave de recuperação apareciam quebrados (Sala 03/12, itens 343 e 377):
  * vira um blob: e o anterior do mesmo <img> é solto.
@@ -260,6 +279,8 @@ function mostrarEntrar(aviso) {
   mostrar($('avisoEntrar'), aviso || '');
   $('telaPainel').hidden = true;
   $('telaEntrar').hidden = false;
+  escondidosAbertos = false;   // quem entrar depois vê os apps ocultos fechados de novo
+  if (typeof desligarEventos === 'function') desligarEventos();   // ui.js (carrega depois deste): a TV só tem 2 vagas ao vivo
   const faixaTexto = $('faixaPedeTexto'); if (faixaTexto) faixaTexto.hidden = true;   // na tela de entrar não vale
   $('campoPin').value = '';
   $('campoPin').focus();
@@ -301,7 +322,12 @@ async function abrirPainel() {
   await scriptsProntos;
   $('telaEntrar').hidden = true;
   $('telaPainel').hidden = false;
-  await atualizarEstado();
+  try { await atualizarEstado(); } catch (e) {
+    // A TV não respondeu: painel sem abas nem dados não serve, e o motivo saía na tela de entrar, que estava escondida.
+    $('telaPainel').hidden = true;
+    $('telaEntrar').hidden = false;
+    throw e;
+  }
   mudarAba(location.hash.slice(1) || 'inicio', false);
 }
 
@@ -660,7 +686,8 @@ async function carregarApps() {
   estadoApps(false);
   mostrar($('statusApps'), 'Carregando…');
   try {
-    chamar('GET', '/api/uso').then((u) => { usoHoje = u.minutos || {}; desenharApps(); }).catch(() => {});
+    // O uso costuma chegar antes da lista: desenhar sem ela dizia "Nenhum app." até a lista chegar.
+    chamar('GET', '/api/uso').then((u) => { usoHoje = u.minutos || {}; if (apps.length) desenharApps(); }).catch(() => {});
     const r = await chamar('GET', '/api/apps');
     apps = r.apps.sort((a, b) => a.nome.localeCompare(b.nome, localPainel()));
     desenharApps();
@@ -1248,6 +1275,7 @@ $('btnApagarRecuperacao').addEventListener('click', async () => {
 // Restaurar: o celular lê o QR impresso e põe o código no campo da senha (o leitor de QR é o do addons.js).
 let qrRestaurarFluxo = null;
 function pararQrRestaurar() {
+  largarMidia('qrRestaurar');
   if (qrRestaurarFluxo) { qrRestaurarFluxo.getTracks().forEach((t) => t.stop()); qrRestaurarFluxo = null; }
   $('videoQrRestaurar').srcObject = null;
   $('qrRestaurar').hidden = true;
@@ -1259,8 +1287,12 @@ $('btnLerRecuperacao').addEventListener('click', async () => {
     mostrar(status, 'Para ler QR, abra o painel pelo endereço https (porta 8444). No http o navegador não libera a câmera.');
     return;
   }
-  try { qrRestaurarFluxo = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false }); }
+  pararQrRestaurar();   // segundo toque: a câmera do primeiro não fica ligada sem dono
+  let fluxo;
+  try { fluxo = await abrirMidia('qrRestaurar', { video: { facingMode: 'environment' }, audio: false }); }
   catch (e) { mostrar(status, 'Não consegui abrir a câmera. Confira se o navegador tem permissão para usá-la.'); return; }
+  if (!fluxo) return;
+  qrRestaurarFluxo = fluxo;
   const video = $('videoQrRestaurar');
   $('qrRestaurar').hidden = false;
   video.srcObject = qrRestaurarFluxo;
@@ -1268,7 +1300,7 @@ $('btnLerRecuperacao').addEventListener('click', async () => {
   let ler;
   try { ler = await leitorQr(video); } catch (e) { pararQrRestaurar(); mostrar(status, textoErro(e)); return; }
   const passo = async () => {
-    if (!qrRestaurarFluxo) return;
+    if (qrRestaurarFluxo !== fluxo) return;
     let texto = '';
     try { texto = await ler(); } catch (e) { texto = ''; }
     if (/^SOFALY-[0-9A-Z-]{40,}$/.test(texto.trim().toUpperCase())) {
@@ -1285,6 +1317,7 @@ $('btnLerRecuperacao').addEventListener('click', async () => {
 // ---------- levar para uma TV nova (elevação 19.7; PainelWeb "/api/mudar/enviar", MudarDeTv.kt) ----------
 let qrMudarFluxo = null;
 function pararQrMudar() {
+  largarMidia('qrMudar');
   if (qrMudarFluxo) { qrMudarFluxo.getTracks().forEach((t) => t.stop()); qrMudarFluxo = null; }
   $('videoQrMudarTv').srcObject = null;
   $('qrMudarTv').hidden = true;
@@ -1299,8 +1332,12 @@ $('btnLerMudarTv').addEventListener('click', async () => {
     mostrar(status, 'Para ler QR, abra o painel pelo endereço https (porta 8444). No http o navegador não libera a câmera.');
     return;
   }
-  try { qrMudarFluxo = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false }); }
+  pararQrMudar();
+  let fluxo;
+  try { fluxo = await abrirMidia('qrMudar', { video: { facingMode: 'environment' }, audio: false }); }
   catch (e) { mostrar(status, 'Não consegui abrir a câmera. Confira se o navegador tem permissão para usá-la.'); return; }
+  if (!fluxo) return;
+  qrMudarFluxo = fluxo;
   const video = $('videoQrMudarTv');
   $('qrMudarTv').hidden = false;
   video.srcObject = qrMudarFluxo;
@@ -1308,7 +1345,7 @@ $('btnLerMudarTv').addEventListener('click', async () => {
   let ler;
   try { ler = await leitorQr(video); } catch (e) { pararQrMudar(); mostrar(status, textoErro(e)); return; }
   const passo = async () => {
-    if (!qrMudarFluxo) return;
+    if (qrMudarFluxo !== fluxo) return;
     let texto = '';
     try { texto = await ler(); } catch (e) { texto = ''; }
     // Só o QR da tela "Trazer de outra TV" ("SOFALY-TV <ip>:<porta> <código>"); outro QR é ignorado.
@@ -1601,7 +1638,16 @@ function desenharDriveLogin(l) {
 }
 
 async function acompanharDrive() {
-  try { desenharDriveLogin(await chamar('GET', '/api/backup/drive/login')); } catch (e) { mostrar($('statusNoturno'), textoErro(e)); }
+  const atual = novoPedido('driveLogin');
+  try {
+    const l = await chamar('GET', '/api/backup/drive/login');
+    if (atual()) desenharDriveLogin(l);
+  } catch (e) {
+    if (!atual()) return;
+    mostrar($('statusNoturno'), textoErro(e));
+    // Uma resposta perdida no Wi-Fi não encerra a espera do código.
+    if (!$('driveLogin').hidden && abaAberta('backup') && document.visibilityState === 'visible') timerDrive = setTimeout(acompanharDrive, 3000);
+  }
 }
 
 $('btnDriveConectar').addEventListener('click', async () => {
@@ -1614,6 +1660,7 @@ $('btnDriveConectar').addEventListener('click', async () => {
 });
 $('btnDriveCancelar').addEventListener('click', async () => {
   clearTimeout(timerDrive);
+  novoPedido('driveLogin');   // a pergunta que está no ar não reabre o quadro cancelado
   $('driveLogin').hidden = true;
   try { desenharNoturno(await chamar('POST', '/api/backup/drive/cancelar')); } catch (e) { mostrar($('statusNoturno'), textoErro(e)); }
 });
@@ -1789,6 +1836,7 @@ async function gravarConfig(corpo, ok, titulo = 'Confirme o PIN', status = null)
       if (r) { desenharConfig(r); feito(); return true; }
     } else erroDeConfig(textoErro(e), status);
     if (estadoConfig) desenharConfig(estadoConfig);
+    if (typeof corpo.valor === 'boolean') voltarAtalho(corpo.campo, !corpo.valor);   // shortcuts.js
     return false;
   }
 }
@@ -1868,18 +1916,39 @@ $('btnPinPainel').addEventListener('click', async () => {
 // ---------- Serviços de filmes e séries (PainelServicos.kt): os mesmos logins da tela da TV ----------
 
 let timerServicos = null;
+// Uma conta espera o código ser confirmado no celular: a página pergunta de novo a cada 3 s (e ao voltar para ela).
+let servicosEsperando = false;
+let servicosFalhou = false;
+function agendarServicos() {
+  clearTimeout(timerServicos);
+  // Só com a aba à vista: a consulta renova a sessão do painel.
+  if (servicosEsperando && (abaAberta('config') || !$('telaPrimeira').hidden) && document.visibilityState === 'visible') timerServicos = setTimeout(carregarServicos, 3000);
+}
 const SITUACAO_SERVICO = { desligado: 'desligado', entrando: 'entrando…', conectado: 'conectado', ilegivel: 'não consegui ler agora' };
 
-function desenharServicos(r) {
+/**
+ * [soMudou]: a pergunta de 3 em 3 s troca só o serviço que mudou. Refazer tudo apagava a chave ou a senha que a pessoa
+ * estava digitando em outro serviço e tirava o foco do teclado. Depois de uma ação daqui, refaz tudo.
+ */
+function desenharServicos(r, soMudou = false) {
+  novoPedido('servicos');   // esta resposta é a mais nova: uma pergunta que ainda está no ar não desenha por cima
+  servicosEsperando = false;
   clearTimeout(timerServicos);
   const caixa = $('cfgServicos');
-  caixa.replaceChildren();
+  // O tempo que resta do código muda em toda resposta e não aparece na tela.
+  const retrato = (s) => JSON.stringify([s, r.listas], (k, v) => (k === 'restaMs' ? undefined : v));
+  const jaTem = new Map(soMudou ? [...caixa.children].map((b) => [b.dataset.servico, b]) : []);
+  if (r.servicos.map((s) => s.id).join() !== [...jaTem.keys()].join()) { caixa.replaceChildren(); jaTem.clear(); }
   $('cfgServicosTmdb').textContent = r.servicos.some((s) => s.id === 'tmdb') ? r.atribuicaoTmdb : '';
   if (r.semChaves) { mostrar($('statusServicos'), 'Esta versão do Sofaly ainda não tem as chaves destes serviços. Eles aparecem depois da próxima atualização.'); return; }
-  let esperando = false;
+  servicosEsperando = r.servicos.some((s) => s.situacao !== 'ilegivel' && !(s.situacao === 'conectado' && s.id !== 'tmdb') && s.sessao && s.sessao.estado === 'esperando');
   for (const s of r.servicos) {
+    const antigo = jaTem.get(s.id);
+    if (antigo && antigo.retrato === retrato(s)) continue;
     const bloco = document.createElement('div');
     bloco.className = 'linha-servico';
+    bloco.dataset.servico = s.id;
+    bloco.retrato = retrato(s);
     const topo = document.createElement('p');
     const nome = document.createElement('strong'); nome.textContent = s.nome;
     const est = document.createElement('span'); est.className = 'aviso-curto';
@@ -1904,7 +1973,6 @@ function desenharServicos(r) {
         `A TV esquece a conta e para de falar com o ${s.nome}. O que está lá continua lá.`, 'Sair', `${s.nome}: saiu.`), false));
       if (s.sync) desenharSync(bloco, s, r, botao, agir);
     } else if (sessao && sessao.estado === 'esperando') {
-      esperando = true;
       const passo = document.createElement('p');
       passo.className = 'aviso';
       const link = document.createElement('a');
@@ -1934,8 +2002,7 @@ function desenharServicos(r) {
       extra.append(ajuda, campo, botao('Gravar chave', () => {
         const chave = campo.value.trim();
         if (!/^[A-Za-z0-9]{16,64}$/.test(chave)) { mostrar($('statusServicos'), 'A chave do MDBList tem só letras e números.'); return; }
-        agir({ acao: 'chave', servico: s.id, chave }, 'Gravar a chave do MDBList?', 'A TV confere a chave no MDBList antes de gravar.', 'Gravar', 'MDBList conectado.')
-          .then(() => { campo.value = ''; });
+        agir({ acao: 'chave', servico: s.id, chave }, 'Gravar a chave do MDBList?', 'A TV confere a chave no MDBList antes de gravar.', 'Gravar', 'MDBList conectado.');   // deu certo: o bloco é refeito sem o campo; cancelou: a chave colada fica (#1662)
       }));
     } else if (s.login === 'senha') {
       const u = document.createElement('input'); u.autocomplete = 'username'; u.placeholder = 'Usuário do OpenSubtitles'; u.setAttribute('aria-label', 'Usuário do OpenSubtitles');
@@ -1943,13 +2010,12 @@ function desenharServicos(r) {
       bloco.append(u, p, botao('Entrar', () => {
         if (!u.value.trim() || !p.value) { mostrar($('statusServicos'), 'Digite o usuário e a senha do OpenSubtitles.'); return; }
         agir({ acao: 'senha', servico: s.id, usuario: u.value.trim(), senha: p.value }, 'Entrar no OpenSubtitles?',
-          'A TV entra na sua conta para conferir e guarda tudo cifrado.', 'Entrar', 'OpenSubtitles conectado.').then(() => { p.value = ''; });
+          'A TV entra na sua conta para conferir e guarda tudo cifrado.', 'Entrar', 'OpenSubtitles conectado.');
       }));
     }
-    caixa.appendChild(bloco);
+    if (antigo) antigo.replaceWith(bloco); else caixa.appendChild(bloco);
   }
-  // Confere a cada 3 s só com a aba à vista, enquanto algum login espera o celular.
-  if (esperando && (abaAberta('config') || !$('telaPrimeira').hidden) && document.visibilityState === 'visible') timerServicos = setTimeout(carregarServicos, 3000);
+  agendarServicos();
 }
 
 // Sincronização de uma conta conectada (a mesma tela SincronizarActivity da TV). Tudo começa desligado; LIGAR pede o PIN.
@@ -2041,7 +2107,18 @@ function desenharEscolhaListas(escolha, resp, agir) {
 }
 
 async function carregarServicos() {
-  try { desenharServicos(await chamar('GET', '/api/servicos')); } catch (e) { mostrar($('statusServicos'), textoErro(e)); }
+  const atual = novoPedido('servicos');
+  try {
+    const r = await chamar('GET', '/api/servicos');
+    if (!atual()) return;
+    desenharServicos(r, true);
+    if (servicosFalhou) { servicosFalhou = false; mostrar($('statusServicos'), ''); }   // a TV voltou a responder
+  } catch (e) {
+    if (!atual()) return;
+    servicosFalhou = true;
+    mostrar($('statusServicos'), textoErro(e));
+    agendarServicos();   // uma resposta perdida no Wi-Fi não encerra a espera do código
+  }
 }
 
 // ---------- saúde (PainelSaude.kt) ----------
@@ -2325,19 +2402,26 @@ async function carregarSaude() {
   carregarObservador();   // em paralelo também: lê só memória e prefs da TV
   const status = $('statusSaude');
   const lista = $('listaMemoria');
+  const atual = novoPedido('saude');
   mostrar(status, '');
   try {
     const rapido = await chamar('GET', '/api/saude?rapido=1');   // os números na hora; a lista leva uns segundos
+    if (!atual()) return;
     desenharNumeros(rapido);
     desenharAcesso(rapido.acesso);
     // A última lista lida aparece na hora (a nova leva ~4 s com a TV dormindo) e é trocada quando chega.
     if (rapido.apps && rapido.apps.length) desenharPesados(lista, rapido.apps);
     else lista.replaceChildren(Object.assign(document.createElement('p'), { className: 'aviso', textContent: 'Lendo…' }));
     const s = await chamar('GET', '/api/saude');
+    if (!atual()) return;
     desenharNumeros(s);
     if (s.semShell) { lista.replaceChildren(); mostrar(status, 'O acesso avançado do Sofaly não respondeu: sem a lista de memória e sem liberar (a depuração sem fio está ligada?).'); return; }
     desenharPesados(lista, s.apps || []);
-  } catch (e) { mostrar(status, textoErro(e)); }
+  } catch (e) {
+    if (!atual()) return;
+    if (!lista.querySelector('.linha-registro')) lista.replaceChildren();   // tira o "Lendo…"
+    mostrar(status, textoErro(e));
+  }
 }
 
 /** Quem mais segura memória (lista da aba Saúde): a guardada no ?rapido=1 e a nova usam o mesmo desenho. */
@@ -2458,15 +2542,17 @@ const TEXTO_CAST = {
 };
 async function acompanharEnvio(status) {
   const atual = novoPedido('castEstado');   // um envio novo cancela o acompanhamento do anterior
+  let falha = null;
   for (let i = 0; i < 20; i++) {
     await new Promise(ok => setTimeout(ok, 2000));
     if (!atual()) return;
     let r;
-    try { r = await chamar('GET', '/api/cast/estado'); } catch (e) { continue; }
+    try { r = await chamar('GET', '/api/cast/estado'); falha = null; } catch (e) { falha = e; continue; }
     if (!atual()) return;
     const t = TEXTO_CAST[r.situacao];
     if (t) { mostrar(status, t); if (r.situacao !== 'tocando' || i >= 3) return; }
   }
+  if (falha) mostrar(status, textoErro(falha));   // a TV sumiu no meio: não fica "Enviando…" para sempre
 }
 
 /** Procura as TVs com Chromecast, mostra uma lista ao lado do item e manda o arquivo. [de] = "foto" ou "video". */
@@ -3204,6 +3290,7 @@ const TEXTO_RECONECTAR = {
 
 $('btnReconectarTv').addEventListener('click', async () => {
   const st = $('statusReconectar');
+  $('btnReconectarTv').disabled = true;   // dois toques abriam dois acompanhamentos, um apagando o texto do outro
   try {
     let r = await chamar('POST', '/api/roteador/reconectar');
     mostrar(st, TEXTO_RECONECTAR[r.estado] || r.estado);
@@ -3214,6 +3301,7 @@ $('btnReconectarTv').addEventListener('click', async () => {
       mostrar(st, (TEXTO_RECONECTAR[r.estado] || r.estado) + (r.estado === 'falhou' && r.detalhe ? `: ${(window.traduzirPainel && window.traduzirPainel(r.detalhe)) || r.detalhe}` : ''));
     }
   } catch (e) { mostrar(st, textoErro(e)); }
+  finally { $('btnReconectarTv').disabled = false; }
 });
 
 $('btnWifiTv').addEventListener('click', async () => {
@@ -3283,6 +3371,7 @@ $('btnEsquecerRoteador').addEventListener('click', async () => {
 let qrMcpAtual = null;
 let timerMcp = null;
 function desenharMcp(r) {
+  novoPedido('mcp');   // uma pergunta mais velha que ainda está no ar não desenha por cima desta resposta
   $('chkMcpLigado').checked = r.ligado;
   $('chkMcpRede').checked = r.rede;
   if (document.activeElement !== $('campoAtalhos')) $('campoAtalhos').value = r.atalhos || '';
@@ -3302,11 +3391,25 @@ function desenharMcp(r) {
   clearTimeout(timerMcp);
   // Só com a página à vista: a consulta renova a sessão, e com a aba do navegador escondida ela nunca venceria.
   // Ao voltar a ficar visível, o visibilitychange (fim do arquivo) recomeça.
-  if (abaAberta('claude') && document.visibilityState === 'visible' && r.passo.id !== 'pronto' && r.passo.id !== 'desligado') timerMcp = setTimeout(carregarMcp, 3000);
+  faltaPassoMcp = r.passo.id !== 'pronto' && r.passo.id !== 'desligado';
+  agendarMcp();
+}
+let faltaPassoMcp = false;
+function agendarMcp() {
+  if (faltaPassoMcp && abaAberta('claude') && document.visibilityState === 'visible') timerMcp = setTimeout(carregarMcp, 3000);
 }
 
 async function carregarMcp() {
-  try { desenharMcp(await chamar('GET', '/api/mcp')); } catch (e) { $('estadoMcp').textContent = textoErro(e); }
+  clearTimeout(timerMcp);
+  const atual = novoPedido('mcp');
+  try {
+    const r = await chamar('GET', '/api/mcp');
+    if (atual()) desenharMcp(r);
+  } catch (e) {
+    if (!atual()) return;
+    $('estadoMcp').textContent = textoErro(e);
+    agendarMcp();   // uma resposta perdida no Wi-Fi não encerra a espera do próximo passo
+  }
 }
 
 async function salvarMcp(corpo, texto) {
@@ -3629,16 +3732,19 @@ async function abrirPasta(caminho) {
   try {
     const r = await chamar('GET', '/api/arquivos?caminho=' + encodeURIComponent(caminho));
     if (meu !== pastaPedido) return;
+    // Cada item leva o próprio caminho: quem age sobre ele (apagar, mover, baixar, tocar) não depende de qual pasta a
+    // página está mostrando na hora do toque, que pode ter mudado enquanto um quadro estava aberto.
+    itensPasta = r.itens.map((i) => ({ ...i, caminho: juntar(r.caminho, i.nome) }));
     pastaAtual = r.caminho;
-    itensPasta = r.itens;
     livreBytes = r.livre;
     desenharTrilha();
-    desenharArquivos(r);
+    desenharArquivos(r, itensPasta);
   } catch (e) {
     if (meu !== pastaPedido) return;
-    mostrar($('statusArquivos'), textoErro(e));
-    // Pasta sumiu (apagada na TV): volta para a raiz na próxima vez.
-    if (e.dados === undefined || /não existe/i.test(e.message)) pastaAtual = '';
+    // A lista na tela continua sendo a de pastaAtual: num erro de rede ela NÃO muda (mudava para a raiz com a lista
+    // antiga na tela, e enviar ou criar pasta ia para o lugar errado). Pasta que sumiu na TV: mostra a de cima.
+    if (e.status === 404 && caminho) await abrirPasta(caminho.includes('/') ? caminho.slice(0, caminho.lastIndexOf('/')) : '');
+    if (pastaPedido === meu || e.status === 404) mostrar($('statusArquivos'), textoErro(e));
   }
 }
 
@@ -3658,7 +3764,7 @@ function desenharTrilha() {
   });
 }
 
-function desenharArquivos(r) {
+function desenharArquivos(r, itens) {
   const lista = $('listaArquivos');
   lista.replaceChildren();
   $('espacoArquivos').textContent = `Livre na TV: ${tamanhoLegivel(r.livre)} de ${tamanhoLegivel(r.total)}`;
@@ -3666,7 +3772,7 @@ function desenharArquivos(r) {
   const usado = r.total > 0 ? Math.min(100, Math.max(0, Math.round((1 - r.livre / r.total) * 100))) : 0;
   $('espacoArquivos').style.setProperty('--usado', usado + '%');
   mostrar($('statusArquivos'), !r.itens.length ? 'Pasta vazia.' : (r.cortado ? 'Pasta grande: mostrando os 2000 primeiros.' : ''));
-  for (const it of r.itens) {
+  for (const it of itens) {
     const linha = document.createElement('div');
     linha.className = 'linha-app linha-arquivo';
     const tipo = document.createElement('span');
@@ -3682,13 +3788,13 @@ function desenharArquivos(r) {
     nome.id = 'arq-' + (++contaArquivos);
     nome.title = it.pasta ? 'Abrir a pasta' : tp ? 'Ver aqui' : 'Baixar';
     nome.addEventListener('click', () => {
-      if (it.pasta) abrirPasta(juntar(pastaAtual, it.nome));
+      if (it.pasta) abrirPasta(it.caminho);
       else if (tp) abrirPrevia(it);
       else {
         // Link com download, como o botão "Baixar": se a TV responder com erro, a página do painel fica (com
         // location.href o navegador trocava o painel pelo JSON do erro).
         const a = document.createElement('a');
-        a.href = '/api/arquivos/baixar?caminho=' + encodeURIComponent(juntar(pastaAtual, it.nome));
+        a.href = '/api/arquivos/baixar?caminho=' + encodeURIComponent(it.caminho);
         a.setAttribute('download', it.nome);
         a.click();
       }
@@ -3704,7 +3810,7 @@ function desenharArquivos(r) {
       ver.type = 'button'; ver.className = 'botao-secundario'; ver.textContent = 'Ver na TV';
       nomearComItem(ver, nome);
       ver.addEventListener('click', async () => {
-        try { await chamar('POST', '/api/arquivos/tocar', { caminho: juntar(pastaAtual, it.nome) }); aviso('Tocando na TV.', 'ok'); }
+        try { await chamar('POST', '/api/arquivos/tocar', { caminho: it.caminho }); aviso('Tocando na TV.', 'ok'); }
         catch (e) { aviso(textoErro(e), 'erro'); }
       });
       acoes.appendChild(ver);
@@ -3714,7 +3820,7 @@ function desenharArquivos(r) {
       const a = document.createElement('a');
       a.className = 'botao-secundario';
       a.textContent = 'Baixar';
-      a.href = '/api/arquivos/baixar?caminho=' + encodeURIComponent(juntar(pastaAtual, it.nome));
+      a.href = '/api/arquivos/baixar?caminho=' + encodeURIComponent(it.caminho);
       a.setAttribute('download', it.nome);
       nomearComItem(a, nome);
       acoes.appendChild(a);
@@ -3740,7 +3846,7 @@ function nomearComItem(botao, nomeEl) {
 }
 
 async function apagarItem(it) {
-  const caminho = juntar(pastaAtual, it.nome);
+  const caminho = it.caminho;
   const ok = await confirmar('Apagar ' + it.nome + '?',
     it.pasta ? 'Apaga a pasta e TUDO o que está dentro dela, na TV. Não tem volta.' : 'Apaga o arquivo da TV. Não tem volta.',
     'Apagar', () => chamar('POST', '/api/arquivos/apagar', { caminho }));
@@ -3863,12 +3969,13 @@ async function enviarArquivos(arquivos) {
         mostrar(status, `Enviando ${i + 1} de ${arquivos.length}: ${f.name} — ${Math.round(p * 100)}%`));
       feitos++;
     } catch (e) {
-      mostrar(status, `${f.name}: ${textoErro(e)}`);
+      // Primeiro a lista (com o que já chegou), depois o motivo: ao contrário, o "Carregando…" apagava o erro.
       if (pastaAtual === destino) await abrirPasta(destino);
+      mostrar(status, `${f.name}: ${textoErro(e)}`);
       return;
     }
   }
-  await abrirPasta(destino);
+  if (pastaAtual === destino) await abrirPasta(destino);   // já foi para outra pasta: não puxa a pessoa de volta
   mostrar(status, `${feitos} arquivo(s) enviado(s).`);
 }
 
@@ -3935,7 +4042,9 @@ async function atualizarFoto() {
       const r = await fetch('/api/tela/foto', { credentials: 'same-origin', cache: 'no-store', signal: prazo(8000) });
       if (r.status === 401) { mostrarEntrar('Sessão expirada: entre de novo.'); return; }
       if (!r.ok) { const d = await r.json().catch(() => ({})); throw new Error(erroAmigavel(r.status, d.erro)); }
-      const url = URL.createObjectURL(await r.blob());
+      const foto = await r.blob();
+      if (!$('videoControle').hidden) return;   // o vídeo ao vivo começou enquanto a foto vinha: não fica por cima dele
+      const url = URL.createObjectURL(foto);
       $('fotoTela').onerror = () => {   // veio algo que não é imagem: mostra o aviso em vez do ícone quebrado
         $('fotoTela').hidden = true; $('semFoto').hidden = false; $('semFoto').textContent = 'A foto da tela não chegou inteira. Tentando de novo…';
       };
@@ -3948,6 +4057,7 @@ async function atualizarFoto() {
       $('statusTela').replaceChildren(Date.now() < fotoRapidaAte ? 'Atualizando rápido' : 'Foto a cada 2 s',
         ' · ' + new Date().toLocaleTimeString(localPainel()));
     } catch (e) {
+      if (!$('videoControle').hidden) return;
       // Sem foto (TV em espera, por exemplo): troca a imagem pelo motivo, em vez de mostrar uma imagem quebrada.
       $('fotoTela').hidden = true;
       $('semFoto').hidden = false;
@@ -3963,6 +4073,7 @@ document.addEventListener('visibilitychange', () => {
   if (!$('abaControle').hidden) atualizarFoto();
   if (abaAberta('claude') && document.visibilityState === 'visible' && !$('telaPainel').hidden) carregarMcp();
   if (abaAberta('backup') && document.visibilityState === 'visible' && !$('telaPainel').hidden && !$('driveLogin').hidden) acompanharDrive();
+  if (document.visibilityState === 'visible' && servicosEsperando && (abaAberta('config') || !$('telaPrimeira').hidden)) carregarServicos();
 });
 
 for (const b of document.querySelectorAll('[data-tecla]')) {
@@ -4155,10 +4266,13 @@ function vazio(lista, texto) {
   const p = document.createElement('p'); p.className = 'aviso'; p.textContent = texto; lista.appendChild(p);
 }
 
+let ultimaRede = null;   // para redesenhar o gráfico quando a janela muda de tamanho, sem perguntar à TV
 async function carregarRede() {
+  const atual = novoPedido('rede');   // "7 dias" tocado antes de "24 h" responder: vale o último
   mostrar($('statusRede'), 'Carregando…');
   let r;
-  try { r = await chamar('GET', '/api/rede/historico?horas=' + horasRede); } catch (e) { mostrar($('statusRede'), textoErro(e)); return; }
+  try { r = await chamar('GET', '/api/rede/historico?horas=' + horasRede); } catch (e) { if (atual()) mostrar($('statusRede'), textoErro(e)); return; }
+  if (!atual()) return;
   // Resposta sem o formato esperado (TV em versão diferente, corpo vazio): mesma mensagem dos outros erros.
   if (!r || !Array.isArray(r.amostras) || !r.resumo || !Array.isArray(r.quedas)) {
     mostrar($('statusRede'), textoErro(new TypeError('resposta sem amostras'))); return;
@@ -4178,6 +4292,7 @@ async function carregarRede() {
     bloco('sinal médio do Wi-Fi', s.dbmMedio === null ? '—' : `${s.dbmMedio} dBm`),
     bloco('tempo medido', duracaoLegivel(s.coberturaMs)),
   );
+  ultimaRede = r;
   desenharGrafico(r);
 
   const lq = $('listaQuedas'); lq.replaceChildren();
@@ -4219,11 +4334,12 @@ function desenharGrafico(r) {
   // Fundo "sem dados" e a régua de horas.
   g.fillStyle = cor('--superficie2'); g.fillRect(0, base + 4, larg, 6);
   g.fillStyle = cor('--texto-fraco'); g.font = '11px system-ui, sans-serif'; g.textAlign = 'center';
-  const passo = horasRede > 24 ? 24 * 3600e3 : 3 * 3600e3;
+  const dias = r.agora - r.desde > 25 * 3600e3;   // do que veio na resposta, não do botão
+  const passo = dias ? 24 * 3600e3 : 3 * 3600e3;
   const primeiro = Math.ceil(r.desde / passo) * passo;
   for (let t = primeiro; t <= r.agora; t += passo) {
     const d = new Date(t);
-    const rot = horasRede > 24 ? d.toLocaleDateString(localPainel(), { weekday: 'short', day: '2-digit' }) : d.toLocaleTimeString(localPainel(), { hour: '2-digit', minute: '2-digit' });
+    const rot = dias ? d.toLocaleDateString(localPainel(), { weekday: 'short', day: '2-digit' }) : d.toLocaleTimeString(localPainel(), { hour: '2-digit', minute: '2-digit' });
     g.fillText(rot, Math.min(Math.max(x(t), 20), larg - 20), alt - 2);
   }
   const a = r.amostras;
@@ -4251,7 +4367,7 @@ for (const b of document.querySelectorAll('.periodo')) {
   });
 }
 $('btnAtualizarRede').addEventListener('click', () => carregarRede());
-window.addEventListener('resize', () => { if (abaAberta('rede')) carregarRede(); });
+window.addEventListener('resize', () => { if (ultimaRede && abaAberta('rede')) desenharGrafico(ultimaRede); });
 
 // ---------- início ----------
 
@@ -4410,7 +4526,8 @@ async function sofyIa() {
       modo.textContent = d.mode === 'stopped' ? 'Teto do mês atingido: a Sofy parou de perguntar à IA até o dia 1.'
         : d.mode === 'cheap' ? 'Já gasto 80% do teto: a Sofy usa só o modelo barato até o dia 1.' : '';
       modo.hidden = !modo.textContent;
-    } catch (e) { $('cartaoSofyIa').hidden = true; return; }
+    } catch (e) { $('cartaoSofyIa').hidden = true; delete prov.dataset.ligada; return; }   // tenta de novo na próxima visita
+    $('cartaoSofyIa').hidden = false;
     mostrar();
     prov.addEventListener('change', mostrar);
     // IA reserva: mesmo formulário, gravado com {backup:true}.
@@ -4480,9 +4597,16 @@ document.addEventListener('DOMContentLoaded', () => {
 // O contexto vem do próprio painel (título do cartão ou texto da linha), então não há texto novo para traduzir nas 26 línguas.
 // Roda de novo quando a página muda (linhas criadas depois) e é idempotente: o nome original fica em data-nome-base.
 function desambiguarNomes() {
+  const texto = (el) => (el.textContent || '').replace(/\s+/g, ' ').trim();
+  // Nome que veio do texto do botão: "Ligar" que virou "Desligar" perde o rótulo antigo e ganha outro abaixo.
+  for (const el of document.querySelectorAll('[data-nome-texto]')) {
+    if (el.dataset.nomeTexto === texto(el)) continue;
+    el.removeAttribute('aria-label');
+    delete el.dataset.nomeBase; delete el.dataset.nomeTexto;
+  }
   const nomeBase = (el) => el.dataset.nomeBase
     || el.getAttribute('aria-label')
-    || (el.textContent || '').replace(/\s+/g, ' ').trim()
+    || texto(el)
     || el.getAttribute('placeholder') || el.getAttribute('title') || '';
   const contexto = (el) => {
     const linha = el.closest('li, tr, .linha-registro');
@@ -4515,6 +4639,7 @@ function desambiguarNomes() {
       // Mesmo contexto em todos (dois "Voltar" no mesmo cartão): só o número os separa.
       const ctx = distintos ? ctxs[i] : (ctxs[i] ? ctxs[i] + ' ' : '') + (i + 1);
       if (!ctx || ctx.toLowerCase() === base.toLowerCase()) return;
+      if (!el.dataset.nomeBase && !el.hasAttribute('aria-label') && texto(el)) el.dataset.nomeTexto = texto(el);
       el.dataset.nomeBase = base;
       el.setAttribute('aria-label', base + ' – ' + ctx);
     });

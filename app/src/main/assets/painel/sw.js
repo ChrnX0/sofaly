@@ -44,6 +44,7 @@ self.addEventListener('fetch', (ev) => {
 // Tipos de Avisos.kt -> aba do painel. Tipo desconhecido (TV mais nova que este painel) abre o início.
 const ABA_DO_AVISO = {
   LEMBRETE: 'controle', AJUDA: 'controle', PRESENCA: 'controle', TV_MADRUGADA: 'controle', ALARME_PERDIDO: 'controle',
+  ALARME_TOCOU: 'controle',
   CHUVA: 'controle', ERRO_NOVO: 'sistema', DESEMPENHO: 'sistema', ARMAZENAMENTO: 'sistema', INTERNET_VOLTOU: 'avancado',
   VERSAO_NOVA: 'inicio', DIGITAR: 'controle',   // ideia 57: "Digitar na TV" abre o Controle
   SOFY: 'sofy',   // Brainstorm 26/11 item 4: o grave da Sofy abre a aba dela

@@ -17,9 +17,14 @@ let timerStorage = null;
 const mistoPorDisco = new Map();
 let avisoBackupPendente = null;   // { disco, modo, comum, arquivos, bytes, destinos }
 
-document.addEventListener('aba', (ev) => { if (ev.detail === 'sistema') carregarStorage(); else pararStorage(); });
+// Abrir Sistema solta também os eventos antigos da página (saude, extras, backup): só para de perguntar quem saiu dela.
+document.addEventListener('aba', (ev) => { if (ev.detail === 'sistema') carregarStorage(); else if (paginaAtual !== 'sistema') pararStorage(); });
 
-function pararStorage() { if (timerStorage) { clearTimeout(timerStorage); timerStorage = null; } }
+let tarefaStorage = false;   // a TV está copiando, formatando ou medindo: a pergunta de 5 em 5 s não para numa falha de rede
+function pararStorage() {
+  novoPedido('storage');   // a resposta que chegar depois de sair da página não religa a pergunta
+  if (timerStorage) { clearTimeout(timerStorage); timerStorage = null; }
+}
 
 function botaoStorage(texto, perigo, acao) {
   const b = Object.assign(document.createElement('button'), { type: 'button', textContent: texto,
@@ -103,9 +108,16 @@ function blocoBackupAntesDeFormatar(p) {
 
 async function carregarStorage() {
   pararStorage();
+  const atual = novoPedido('storage');
   const status = $('statusStorage');
   let r;
-  try { r = await chamar('GET', '/api/storage'); } catch (e) { mostrar(status, textoErro(e)); return; }
+  try { r = await chamar('GET', '/api/storage'); } catch (e) {
+    if (!atual()) return;
+    mostrar(status, textoErro(e));
+    if (tarefaStorage && !e.status) timerStorage = setTimeout(carregarStorage, 5000);
+    return;
+  }
+  if (!atual()) return;
   if (!r || typeof r.shell !== 'boolean') { mostrar(status, textoErro(RESPOSTA_INCOMPLETA())); return; }
   if (!r.shell) { mostrar(status, 'Precisa do acesso avançado do Sofaly (Configurações › Sistema e avançado).'); return; }
   $('storageTv').textContent = `Memória da TV: ${tamanhoLegivel(r.livreTv)} livres de ${tamanhoLegivel(r.totalTv)}`;
@@ -230,5 +242,6 @@ async function carregarStorage() {
       apps.appendChild(linha);
     }
   }
-  if (r.tarefa || medindoStorage) timerStorage = setTimeout(carregarStorage, 5000);
+  tarefaStorage = !!r.tarefa || medindoStorage;
+  if (tarefaStorage) timerStorage = setTimeout(carregarStorage, 5000);
 }
