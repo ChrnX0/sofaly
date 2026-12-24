@@ -42,10 +42,11 @@ const servidor = http.createServer((req, res) => {
       chamadas.push({ rota, corpo, url });
       if (url.pathname === '/api/eventos') { res.writeHead(204); res.end(); return; }
       const r = rotas[rota] ? await rotas[rota](corpo, url, res) : (RESPOSTAS[url.pathname] || {});
-      if (r === CAI) { req.socket.destroy(); return; }
+      // Cabeçalho inválido, e não só fechar a conexão: o fetch falha igual, mas o Chrome às vezes refaz sozinho o GET de uma
+      // conexão que só fechou (a página nunca via a falha, e a conta de pedidos do caso andava a mais; 24/12/2026).
+      if (r === CAI) { req.socket.end('HTTP/1.1 200 OK\r\nContent-Length: 1\r\nContent-Length: 2\r\n\r\n'); return; }
       const falhou = r && typeof r === 'object' && CAI in r;
-      // close: numa conexão reaproveitada o Chrome refaz sozinho o GET que caiu, e a falha nunca chegava à página.
-      res.writeHead(falhou ? r.status : 200, { 'Content-Type': 'application/json', Connection: 'close' });
+      res.writeHead(falhou ? r.status : 200, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify(falhou ? r.corpo : r));
     });
     return;
