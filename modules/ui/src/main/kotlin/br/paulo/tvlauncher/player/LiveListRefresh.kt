@@ -2,6 +2,7 @@ package br.paulo.tvlauncher.player
 
 import android.os.SystemClock
 import androidx.media3.common.Player
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.PlayerActivity
 
 /**
@@ -19,7 +20,7 @@ private const val LISTA_DE_NOVO_MS = 60 * 60_000L
 /** A lista que vale agora: [lidos], ou a nova se venceu ou se outro processo a baixou. Bloqueia: fora da thread da tela. */
 internal fun PlayerActivity.atualizarLista(lidos: List<Canal>): List<Canal> {
     val agora = SystemClock.elapsedRealtime()
-    val baixar = PlayerCarga.listaVencida(this) && (listaPedidaEm == 0L || agora - listaPedidaEm >= LISTA_DE_NOVO_MS)
+    val baixar = PlayerCarga.listaVencida(this) && (listaPedidaEm == 0L || ClockAge.of(listaPedidaEm, agora) >= LISTA_DE_NOVO_MS)
     if (!baixar && PlayerCarga.marcaDaLista(this) == marcaLista) return lidos
     if (baixar) listaPedidaEm = agora
     val novos = PlayerCarga.canais(this, aceitarVencida = !baixar)
