@@ -86,6 +86,8 @@ class ControleActivity : Activity() {
         val outra = tvDa(nova) ?: return
         if (Pareamento.chave(outra) == Pareamento.chave(tv)) return
         tv = outra
+        // O campo tem id e volta preenchido depois do recreate(): o rascunho para uma TV ia parar na outra.
+        campo.setText("")
         recreate()
     }
 

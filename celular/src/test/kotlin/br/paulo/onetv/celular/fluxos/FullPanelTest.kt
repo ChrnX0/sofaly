@@ -249,12 +249,27 @@ class FullPanelTest {
             cliente.onReceivedSslError(web, h, SslError(SslError.SSL_UNTRUSTED, SslCertificate(cert), url))
             assertFalse(url, h.proceeded)
             assertTrue(url, h.cancelled)
-            assertEquals(s(R.string.cel_cert_outro), ShadowToast.getTextOfLatestToast())
-            ShadowToast.reset()
         }
         recusa(outroCertificado(), base)                                  // outro aparelho no IP da TV
         recusa(falsa.certificado, "https://127.0.0.1:8443/")             // outra porta do mesmo IP
         recusa(falsa.certificado, "https://192.168.1.99:8444/")          // outro endereço
+    }
+
+    /** Depois do cancel() o WebView não avisa mais nada: o aviso e o botão têm de estar na tela, não uma página preta. */
+    @Test fun changedCertificateShowsTheNoticeAtOnce() {
+        val falsa = TvFalsa().also { tvFalsa = it }
+        val tv = salvar("c0c0c00d")
+        val (p, web) = abrirPainel(intentDoPainel(tv).putExtra(PainelActivity.EXTRA_TEXTO, "oi"))
+        val cliente = shadowOf(web).webViewClient
+        val aberto = shadowOf(web).lastLoadedUrl
+        cliente.onReceivedSslError(web, TestSslErrorHandler(), SslError(SslError.SSL_UNTRUSTED, SslCertificate(falsa.certificado), "https://imagens.example/x.jpg"))
+        assertFalse("imagem de outro site não é a chave da TV", comTexto(p, s(R.string.cel_enviar_de_novo)).isShown)
+        cliente.onReceivedSslError(web, TestSslErrorHandler(), SslError(SslError.SSL_UNTRUSTED, SslCertificate(outroCertificado()), aberto))
+        cliente.onPageFinished(web, aberto)
+        assertTrue(comTexto(p, s(R.string.cel_cert_outro)).isShown)
+        comTexto(p, s(R.string.cel_enviar_de_novo)).performClick()
+        assertEquals("o texto compartilhado ainda não foi entregue", aberto, shadowOf(web).lastLoadedUrl)
+        assertFalse(comTexto(p, s(R.string.cel_enviar_de_novo)).isShown)
     }
 
     // ------------------------------------------------------------------ 406: links
