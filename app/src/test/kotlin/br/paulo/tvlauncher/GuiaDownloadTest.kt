@@ -77,6 +77,9 @@ class GuiaDownloadTest {
     @Before fun prepara() {
         instalouChaveiro = java.security.Security.getProvider("AndroidKeyStore") == null
         ChaveiroDeTeste.instalar(); AppContext.app = ctx
+        // O PlayerCarga lembra a última tentativa na memória do processo: a de outra classe de teste (a HOME ou a TV ao vivo
+        // que pediu o guia) fazia o primeiro teste daqui nem baixar. Apagar uma conta esquece a tentativa.
+        PlayerCarga.apagarCache(ctx, "nenhuma")
         PlayerArmazem.pasta(ctx).listFiles { f -> f.name.startsWith("guia") }?.forEach { it.delete() }
         thread(isDaemon = true) {
             while (!servidor.isClosed) runCatching {
