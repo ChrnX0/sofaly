@@ -59,7 +59,7 @@ object SleepingIsland {
         val emMin = { faltaMs: Long, inicio: Long ->
             emQuanto(faltaMs)?.takeIf { contagem }?.let { ctx.getString(R.string.sh_em_min, it) } ?: hm(inicio) }
         val clima = if (!opcao(SleepingHome.KEY_ISLAND_WEATHER)) null else runCatching {
-            val f = br.paulo.tvlauncher.weather.Forecast.recente() ?: return@runCatching null
+            val f = br.paulo.tvlauncher.weather.Forecast.recente(ctx) ?: return@runCatching null
             val topo = br.paulo.tvlauncher.weather.Forecast.topo(ctx)
             val e = f.entrada(topo.temp ?: Math.round(f.temp).toInt(), topo.chovendo)
             climaMudando(e)?.let { fr -> textoClima(ctx, fr) }

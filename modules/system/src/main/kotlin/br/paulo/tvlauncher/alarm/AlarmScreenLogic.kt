@@ -12,6 +12,12 @@ object AlarmScreenLogic {
     /** Os 4 jeitos prontos de repetir, na ordem da lista "Repetir": uma vez, todo dia, segunda a sexta, fim de semana. */
     val PRONTOS = intArrayOf(0, 0b1111111, 0b0111110, 0b1000001)
 
+    /**
+     * As zonas do editor (0 hora, 1 minuto, 2 lista) na ordem em que aparecem a partir do lado onde a leitura começa. No
+     * árabe ([rtl]) a hora continua à esquerda dos minutos ("07:30"), então da direita vêm minuto, hora e a lista.
+     */
+    fun ordemZonas(rtl: Boolean): List<Int> = if (rtl) listOf(1, 0, 2) else listOf(0, 1, 2)
+
     /** Hora do rolete: ▲ soma 1, ▼ tira 1, dando a volta (23 -> 0). */
     fun girarHora(hora: Int, delta: Int): Int = ((hora + delta) % 24 + 24) % 24
 

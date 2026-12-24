@@ -28,10 +28,15 @@ object ClimaFontes {
         val chuvaAgora: Boolean = false)
 
     @Volatile private var ultimaMedida: MetarReading? = null   // a última leitura boa do aeroporto
-    @Volatile private var ultimaMedidaMs = 0L
+    @Volatile private var ultimaMedidaMs = 0L   // quando a busca dela COMEÇOU (antes de ler o lugar), para comparar com a troca de cidade
+
+    /** A última leitura boa ainda serve? Até 60 min, e nunca de antes da troca de cidade: seria o tempo da cidade antiga. Pura. */
+    fun medidaServe(medidaMs: Long, alteradoEm: Long, agora: Long): Boolean =
+        ClockAge.of(medidaMs, agora) < 60 * 60_000L && !LocalClima.climaDeAntes(alteradoEm, medidaMs)
 
     /** null = sem lugar ou sem resposta da Open-Meteo (a HOME mantém o que mostra). Erro de formato sobe como exceção. */
     fun buscar(ctx: Context): Resultado? {
+        val inicio = System.currentTimeMillis()
         // Onde estamos: Wi-Fi do Android (±dezenas de m) > IP > Config.kt. Ver Localizacao.kt.
         val ponto = Localizacao.atual(ctx) { Http.getText(it) } ?: return null
         val unidade = if (WeatherConfig.USAR_FAHRENHEIT) "&temperature_unit=fahrenheit" else ""
@@ -53,8 +58,8 @@ object ClimaFontes {
         // Se o METAR falhar (timeout acontece), vale a ultima medida boa de ate 60 min, e nao o modelo: em 01/11 as 19:13 e 19:20
         // o METAR deu timeout e o modelo mostrou 24 C e "chovendo agora" com o aeroporto em 31 C, CAVOK.
         val nova = medidaAeroporto(ponto) ?: medidaAeroporto(ponto)   // uma segunda tentativa
-        if (nova != null) { ultimaMedida = nova; ultimaMedidaMs = System.currentTimeMillis() }
-        val medida = nova ?: ultimaMedida?.takeIf { ClockAge.of(ultimaMedidaMs) < 60 * 60_000L }
+        if (nova != null) { ultimaMedida = nova; ultimaMedidaMs = inicio }
+        val medida = nova ?: ultimaMedida?.takeIf { medidaServe(ultimaMedidaMs, LocalClima.alteradoEm(ctx), System.currentTimeMillis()) }
         // O teste de fontes (CSV a cada 30 min, 01/11) já decidiu o consenso de modelos (#434); some o arquivo que ficou.
         if (!limpouComparacao) { limpouComparacao = true; runCatching { java.io.File(ctx.getExternalFilesDir(null), "comparacao_clima.csv").delete() } }
         // Umidade: a do aeroporto (calculada da temperatura e do ponto de orvalho medidos); sem ela, a do modelo.
