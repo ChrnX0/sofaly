@@ -13,6 +13,7 @@
 // nem nós voltamos do hash à rede. O IP não fica guardado. Banco cheio apaga o dia mais antigo em vez de recusar.
 // Rotas: POST /v1/community/cases (pública, opt-in na TV)   GET /v1/community/cases/summary (Bearer REPORTS_TOKEN)
 
+import { homeNet } from './community.js';
 import { sameToken } from './reports.js';
 import { readTextCapped } from './body.js';
 
@@ -204,7 +205,7 @@ const store = (env) => env.FLEET.get(env.FLEET.idFromName('fleet'));
 export async function handleFleetPost(req, env, { ip, take = async () => true }) {
   if (!env.FLEET) return json({ error: 'unavailable' }, 503);
   if (env.COMMUNITY_IP_LIMITER) {
-    const { success } = await env.COMMUNITY_IP_LIMITER.limit({ key: ip || 'none' });
+    const { success } = await env.COMMUNITY_IP_LIMITER.limit({ key: homeNet(ip) });
     if (!success) return json({ error: 'slow down' }, 429);
   }
   const text = await readTextCapped(req, MAX_BODY);

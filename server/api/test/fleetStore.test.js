@@ -132,3 +132,11 @@ test('casas por dia: redes diferentes por dia, para o resumo do teste fechado', 
   const s = await f.summary(NOW + DAY_MS, '1');
   assert.deepEqual(s.daily_homes, [{ day: DAY, homes: 2 }, { day: DAY + 1, homes: 1 }]);
 });
+
+test('a noite apaga o sal de ontem mesmo sem nenhum pacote novo', async () => {
+  const c = ctx();
+  const f = new Fleet(c, {});
+  await f.add(packet(code(1)), NOW, '203.0.113.0/24');
+  await f.nightly(NOW + DAY_MS);
+  assert.equal(c.db.prepare('SELECT COUNT(*) AS n FROM salts').get().n, 0);
+});
