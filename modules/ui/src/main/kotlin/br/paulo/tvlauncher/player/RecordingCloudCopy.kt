@@ -48,6 +48,19 @@ object CloudCopyRules {
     fun proximoDoDrive(range: String?): Long =
         range?.substringAfterLast('-')?.trim()?.toLongOrNull()?.plus(1) ?: 0L
 
+    /**
+     * OneDrive, resposta 416 (pedaço que ele já tem: a resposta da 1ª vez se perdeu na rede): a situação do envio
+     * (GET no endereço da sessão) diz de onde continuar em nextExpectedRanges, "12345-" ou "12345-55232". Null = não disse.
+     */
+    fun proximoDoOneDrive(situacao: String): Long? = runCatching {
+        JSONObject(situacao).getJSONArray("nextExpectedRanges").getString(0).substringBefore('-').trim().toLong()
+    }.getOrNull()
+
+    /** Dropbox, resposta 409 incorrect_offset (o mesmo caso): correct_offset diz até onde ele já tem. Null = outro erro. */
+    fun proximoDoDropbox(erro: String): Long? = runCatching {
+        JSONObject(erro).getJSONObject("error").takeIf { it.getString(".tag") == "incorrect_offset" }?.getLong("correct_offset")
+    }.getOrNull()
+
     fun argDropboxInicio(): String = JSONObject().put("close", false).toString()
     fun argDropboxAnexar(sessao: String, offset: Long): String =
         JSONObject().put("cursor", JSONObject().put("session_id", sessao).put("offset", offset)).put("close", false).toString()
@@ -156,6 +169,11 @@ object RecordingCloudCopy {
         val feitas = HashMap<String, Int>()   // nome da nuvem -> partes copiadas (para um aviso só no fim)
         while (!parar()) {
             val c = fila(app).firstOrNull() ?: break
+            // As contas existem e não deu para ler agora (soluço do Keystore): não é "a conta não existe mais". Fica na
+            // fila sem gastar tentativa (caça 24/12/2026: em 5 soluços a cópia era descartada com aviso de falha).
+            if ((c.alvo.startsWith(CONTA) || c.destino.startsWith(CONTA)) && MidiaArmazem.contasOuNull(app) == null) {
+                Log.w(TAG, "contas ilegíveis agora: a cópia fica para depois"); break
+            }
             val nomeAlvo = nomeDoAlvo(app, c.alvo)
             val r = if (nomeAlvo == null) Result.failure(IOException("a conta da nuvem não existe mais")) else {
                 aoComecar(nomeAlvo)
@@ -263,7 +281,11 @@ object RecordingCloudCopy {
             mapOf("Authorization" to "Bearer ${Nuvem.acesso(c)}", "Content-Type" to "application/json"),
             JSONObject().put("item", JSONObject().put("@microsoft.graph.conflictBehavior", "replace")).toString().toByteArray())
         if (s.codigo !in 200..299) falha(s, "OneDrive")
-        val url = JSONObject(s.corpo).getString("uploadUrl")
+        enviarOneDrive(JSONObject(s.corpo).getString("uploadUrl"), total, e)
+    }
+
+    /** Os pedaços de um envio já aberto no OneDrive ([url] = uploadUrl da sessão). */
+    fun enviarOneDrive(url: String, total: Long, e: InputStream) {
         require(url.startsWith("https://")) { "endereço de envio estranho" }
         val buf = ByteArray(CloudCopyRules.PEDACO.toInt())
         for (r in CloudCopyRules.pedacos(total)) {
@@ -272,7 +294,13 @@ object RecordingCloudCopy {
             // O endereço da sessão já autoriza: o token NÃO vai junto (a Microsoft pede assim).
             comTentativas {
                 val p = http(url, "PUT", mapOf("Content-Range" to CloudCopyRules.contentRange(r, total)), buf, n)
-                if (p.codigo in 200..299) true else if (p.codigo in 500..599) false else falha(p, "OneDrive")
+                when {
+                    p.codigo in 200..299 -> true
+                    p.codigo in 500..599 -> false
+                    // Já tem este pedaço (chegou e a resposta se perdeu): segue do próximo em vez de recomeçar o arquivo todo.
+                    p.codigo == 416 -> CloudCopyRules.proximoDoOneDrive(http(url, "GET", emptyMap(), null).corpo) == r.last + 1 || falha(p, "OneDrive")
+                    else -> falha(p, "OneDrive")
+                }
             }
         }
     }
@@ -287,17 +315,28 @@ object RecordingCloudCopy {
         val ini = http("$DBX/start", "POST", cab(CloudCopyRules.argDropboxInicio()), ByteArray(0))
         if (ini.codigo !in 200..299) falha(ini, "Dropbox")
         val sessao = JSONObject(ini.corpo).getString("session_id")
+        enviarDropbox(::cab, sessao, total, e)
+        val fim = http("$DBX/finish", "POST", cab(CloudCopyRules.argDropboxFim(sessao, total, nome)), ByteArray(0))
+        if (fim.codigo !in 200..299) falha(fim, "Dropbox")
+    }
+
+    /** Os pedaços de um envio já aberto no Dropbox; [cab] monta os cabeçalhos com o Dropbox-API-Arg do pedaço. */
+    fun enviarDropbox(cab: (String) -> Map<String, String>, sessao: String, total: Long, e: InputStream) {
         val buf = ByteArray(CloudCopyRules.PEDACO.toInt())
         for (r in CloudCopyRules.pedacos(total)) {
             val n = lerPedaco(e, buf, (r.last - r.first + 1).toInt())
             if (n.toLong() != r.last - r.first + 1) throw IOException("o arquivo encolheu")
             comTentativas {
                 val p = http("$DBX/append_v2", "POST", cab(CloudCopyRules.argDropboxAnexar(sessao, r.first)), buf, n)
-                if (p.codigo in 200..299) true else if (p.codigo == 429 || p.codigo in 500..599) false else falha(p, "Dropbox")
+                when {
+                    p.codigo in 200..299 -> true
+                    p.codigo == 429 || p.codigo in 500..599 -> false
+                    // Já tem este pedaço (chegou e a resposta se perdeu): segue do próximo em vez de recomeçar o arquivo todo.
+                    p.codigo == 409 && CloudCopyRules.proximoDoDropbox(p.corpo) == r.last + 1 -> true
+                    else -> falha(p, "Dropbox")
+                }
             }
         }
-        val fim = http("$DBX/finish", "POST", cab(CloudCopyRules.argDropboxFim(sessao, total, nome)), ByteArray(0))
-        if (fim.codigo !in 200..299) falha(fim, "Dropbox")
     }
 
     // ---------------------------------------------------------------- Box (pasta Sofaly-gravacoes na raiz)

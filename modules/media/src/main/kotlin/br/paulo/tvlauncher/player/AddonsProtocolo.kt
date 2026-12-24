@@ -77,21 +77,29 @@ object AddonsProtocolo {
     /**
      * O endereço base do addon a partir do que a pessoa colou: aceita `https://x/manifest.json`, `https://x/` e o
      * `stremio://x/manifest.json` que os sites dos addons usam no botão "Install" (vira https). Só http(s). Null = inválido.
+     * O que vier depois do "?" (a configuração ou a chave de alguns addons) fica no fim da base, e [juntar] o leva para o
+     * fim de cada pedido, como o Stremio. Antes a base saía "x/manifest.json?k=v" e nenhum pedido chegava (caça 24/12/2026).
      */
     fun base(colado: String): String? {
         var u = colado.trim()
         if (u.startsWith("stremio://", ignoreCase = true)) u = "https://" + u.substring("stremio://".length)
         if (!u.startsWith("https://", ignoreCase = true) && !u.startsWith("http://", ignoreCase = true)) return null
         u = u.substringBefore('#')
-        if (u.endsWith("/manifest.json")) u = u.removeSuffix("/manifest.json")
+        val consulta = u.substringAfter('?', "").let { if (it.isEmpty()) "" else "?$it" }
+        u = u.substringBefore('?').removeSuffix("/manifest.json")
         // O servidor sai antes de tirar a "/" do fim: em "https:///", tirar antes deixava "https:" e o teste passava.
-        val host = u.substringAfter("://").substringBefore('/').substringBefore('?')
-        u = u.trimEnd('/')
+        val host = u.substringAfter("://").substringBefore('/')
+        u = u.trimEnd('/') + consulta
         if (host.isEmpty() || ' ' in u) return null
         return u
     }
 
-    fun urlManifesto(base: String) = "$base/manifest.json"
+    fun urlManifesto(base: String) = juntar(base, "/manifest.json")
+
+    /** [caminho] no fim do endereço da base, antes do "?..." dela. */
+    private fun juntar(base: String, caminho: String): String = base.indexOf('?').let { i ->
+        if (i < 0) base + caminho else base.substring(0, i) + caminho + base.substring(i)
+    }
 
     /** Codifica um pedaço do caminho como o Stremio (encodeURIComponent). */
     fun cod(s: String): String = java.net.URLEncoder.encode(s, "UTF-8").replace("+", "%20")
@@ -100,7 +108,7 @@ object AddonsProtocolo {
     /** `/{recurso}/{tipo}/{id}[/{extras}].json`; extras na ordem dada, "chave=valor&...". */
     fun url(base: String, recurso: String, tipo: String, id: String, extras: List<Pair<String, String>> = emptyList()): String {
         val e = if (extras.isEmpty()) "" else "/" + extras.joinToString("&") { (k, v) -> "${cod(k)}=${cod(v)}" }
-        return "$base/$recurso/${cod(tipo)}/${cod(id)}$e.json"
+        return juntar(base, "/$recurso/${cod(tipo)}/${cod(id)}$e.json")
     }
 
     // ---------------------------------------------------------------- manifesto

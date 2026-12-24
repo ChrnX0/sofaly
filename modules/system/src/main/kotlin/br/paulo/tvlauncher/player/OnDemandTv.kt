@@ -49,7 +49,14 @@ object OnDemandTv {
     @Synchronized fun entries(ctx: Context): List<OnDemand.Entry> =
         cache ?: OnDemand.fromJson(ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("entries", null)).also { cache = it }
 
-    @Synchronized private fun save(ctx: Context, l: List<OnDemand.Entry>) {
+    /**
+     * Ler, trocar e gravar numa trava só: o menu, a tela que abre (thread da tela) e a batida que congela mexem na lista
+     * ao mesmo tempo. Separados, um apagava a troca do outro, e um app congelado podia sumir da lista (caça 24/12/2026).
+     */
+    @Synchronized private fun change(ctx: Context, f: (List<OnDemand.Entry>) -> List<OnDemand.Entry>) {
+        val antes = entries(ctx)
+        val l = f(antes)
+        if (l == antes) return
         cache = l
         ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("entries", OnDemand.toJson(l)).apply()
     }
@@ -89,7 +96,7 @@ object OnDemandTv {
         if (icone != null) IconCache.save(app, ICONS, pkg, icone)
         val antes = runCatching { ObserverStore.onBeforeFreeze(app) }.logFailure("TvLauncher.SobDemanda", "baseline").getOrNull()
         if (!TvOwner.hide(app, pkg, true) || !TvOwner.isHidden(app, pkg)) return "o Android não deixou congelar"
-        save(app, OnDemand.put(entries(app), OnDemand.Entry(pkg, nome)))
+        change(app) { OnDemand.put(it, OnDemand.Entry(pkg, nome)) }
         if (antes != null) runCatching { ObserverStore.onStartTrial(app, pkg, antes) }
         Log.i(TAG, "sob demanda: $pkg")
         return null
@@ -99,14 +106,14 @@ object OnDemandTv {
     fun unmark(ctx: Context, pkg: String): String? {
         val app = ctx.applicationContext
         if (TvOwner.isHidden(app, pkg) && !TvOwner.hide(app, pkg, false)) return "o Android não deixou descongelar"
-        save(app, entries(app).filter { it.pkg != pkg })
+        change(app) { l -> l.filter { it.pkg != pkg } }
         runCatching { java.io.File(app.filesDir, "icon-cache/$ICONS/$pkg.png").delete() }
         return null
     }
 
     /** O Observador desfez o congelamento porque algo parou: deixa de ser sob demanda, sem mexer no estado dele. */
     fun forget(ctx: Context, pkg: String) {
-        if (marked(ctx, pkg)) save(ctx.applicationContext, entries(ctx).filter { it.pkg != pkg })
+        change(ctx.applicationContext) { l -> l.filter { it.pkg != pkg } }
     }
 
     /**
@@ -123,7 +130,7 @@ object OnDemandTv {
             val limite = System.currentTimeMillis() + OPEN_WAIT_MS
             while (i == null && System.currentTimeMillis() < limite) { Thread.sleep(100); i = intent() }
             if (i == null) { Log.w(TAG, "$pkg não abriu depois de descongelar"); main.post(falhou); return@rodar }
-            save(app, OnDemand.update(entries(app), pkg) { it.copy(thawedAt = System.currentTimeMillis(), leftAt = 0L) })
+            change(app) { l -> OnDemand.update(l, pkg) { it.copy(thawedAt = System.currentTimeMillis(), leftAt = 0L) } }
             val abrir = i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             main.post { runCatching { app.startActivity(abrir) }.onFailure { Log.w(TAG, "abrir $pkg: ${it.safeSummary()}"); falhou() } }
         }
@@ -136,7 +143,7 @@ object OnDemandTv {
         val agora = System.currentTimeMillis()
         val novo = OnDemand.onWindow(l, foreground?.toString(), agora)
         if (novo != l) {
-            save(ctx.applicationContext, novo)
+            change(ctx.applicationContext) { OnDemand.onWindow(it, foreground?.toString(), agora) }
             val app = ctx.applicationContext
             main.postDelayed({ tick(app) }, OnDemand.GRACE_MS + 5_000L)
         }
@@ -151,7 +158,7 @@ object OnDemandTv {
             for (p in vencidos) {
                 val ok = TvOwner.hide(app, p, true) && TvOwner.isHidden(app, p)
                 Log.i(TAG, "congelar de novo $p => $ok")
-                if (ok) save(app, OnDemand.update(entries(app), p) { it.copy(thawedAt = 0L, leftAt = 0L) })
+                if (ok) change(app) { l -> OnDemand.update(l, p) { it.copy(thawedAt = 0L, leftAt = 0L) } }
             }
         }
     }
