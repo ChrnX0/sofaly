@@ -246,7 +246,8 @@ function iniciarPrimeira(codigo) {
   mostrarPassoPrimeira();
 }
 
-(() => {
+(async () => {
+  await cadeado.decidido;   // o código vale onde a pessoa vai ficar (cadeado.js)
   const c = pegarCodigoPrimeira();
   if (c) iniciarPrimeira(c);
   // O leitor de QR pode abrir o link numa aba já aberta no painel: aí só o fragmento muda.

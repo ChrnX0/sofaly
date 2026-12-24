@@ -499,13 +499,29 @@ caso('digital: a tela de entrar aberta não enche a TV de pedidos', async () => 
 }, { rotas: () => { rotas['GET /api/chave/estado'] = () => ({ disponivel: true, temChaves: true }); rotas['POST /api/chave/desafio'] = () => ({ desafio: 'AAAA', rpId: 'x' }); } });
 
 const COM_CADEADO = () => {   // "localhost" faz o papel do endereço https em que este aparelho confia
-  rotas['GET /api/certificado'] = () => ({ pronto: true, ligado: true, endereco: BASE.replace('127.0.0.1', 'localhost') });
-  rotas['POST /api/entrar/qr'] = () => ({ ok: true });
+  // Na página já com cadeado não há o que testar (lá ela é https): a TV de mentira responde "desligado".
+  rotas['GET /api/certificado'] = (c, u, res) => ({ pronto: true, ligado: res.req.headers.host.startsWith('127.'), endereco: BASE.replace('127.0.0.1', 'localhost') });
+  rotas['POST /api/entrar-qr'] = (c, u, res) => { gastoEm.push(res.req.headers.host.split(':')[0]); return { ok: true }; };
 };
-caso('endereço seguro: abrir pelo QR da TV não troca de endereço', async ({ p }) => {
-  await espera(800);
-  ok(new URL(p.url()).hostname === '127.0.0.1', 'fica onde a sessão do QR vale');
-}, { hash: '#qr=' + CODIGO, rotas: COM_CADEADO });
+const gastoEm = [];   // em que endereço o código do QR foi gasto (a sessão só vale nele)
+caso('endereço seguro: o QR da TV entra já no endereço com cadeado', async ({ p }) => {
+  ok(await ate(() => new URL(p.url()).hostname === 'localhost'), 'vai para o endereço com cadeado');
+  await ate(() => gastoEm.length); await espera(300);
+  ok(gastoEm.join() === 'localhost', `o código é gasto uma vez, onde a pessoa fica (foi em: ${gastoEm.join() || 'nenhum'})`);
+}, { hash: '#qr=' + CODIGO, rotas: () => { gastoEm.length = 0; COM_CADEADO(); } });
+caso('endereço seguro: QR num aparelho que não confia no certificado', async ({ p }) => {
+  ok(await ate(() => gastoEm.length), 'entra sem esperar o prazo');
+  ok(gastoEm.join() === '127.0.0.1' && new URL(p.url()).hostname === '127.0.0.1', 'entra aqui mesmo');
+}, { hash: '#qr=' + CODIGO, rotas: () => { gastoEm.length = 0; COM_CADEADO(); rotas['GET /api/certificado'] = () => ({ pronto: true, ligado: true, endereco: 'https://127.0.0.1:9' }); } });
+caso('endereço seguro: QR e a TV demora para dizer se tem cadeado', async ({ p }) => {
+  ok(await ate(() => gastoEm.length, 5000), 'entra depois de no máximo 3 s');
+  await espera(2500);
+  ok(gastoEm.join() === '127.0.0.1' && new URL(p.url()).hostname === '127.0.0.1', 'e a resposta atrasada não troca o endereço de quem já entrou');
+}, { hash: '#qr=' + CODIGO, rotas: () => { gastoEm.length = 0; COM_CADEADO(); const certo = rotas['GET /api/certificado']; rotas['GET /api/certificado'] = async (...a) => { await espera(4500); return certo(...a); }; } });
+caso('endereço seguro: a primeira configuração abre com cadeado e com o código', async ({ p }) => {
+  ok(await ate(() => new URL(p.url()).hostname === 'localhost'), 'vai para o endereço com cadeado');
+  ok(await ate(() => p.evaluate((c) => !$('telaPrimeira').hidden && primeira.codigo === c, CODIGO).catch(() => false)), 'o código chega junto');
+}, { hash: '#primeira=' + CODIGO, tela: 'telaPrimeira', rotas: COM_CADEADO });
 caso('endereço seguro: abrir sem código continua trocando', async ({ p }) => {
   ok(await ate(() => new URL(p.url()).hostname === 'localhost'), 'vai para o endereço com cadeado');
 }, { rotas: COM_CADEADO });
@@ -1000,7 +1016,7 @@ for (const [i, c] of casos.entries()) {
   if (c.inicio) await p.addInitScript(c.inicio);
   try {
     await p.goto(BASE + (c.hash || ''));
-    await p.waitForFunction(() => !document.getElementById('telaPainel').hidden);
+    await p.waitForFunction((t) => !document.getElementById(t).hidden, c.tela || 'telaPainel');
     await espera(200);
     await c.fazer({ p, ctx });
     ok(!erros.length, 'sem erro de script' + (erros.length ? ': ' + erros.join(' | ').slice(0, 200) : ''));
