@@ -153,4 +153,91 @@ class EnviarActivityTest {
         TvFalsa.drenar()
         assertEquals(null, org.robolectric.Shadows.shadowOf(a).nextStartedActivity)
     }
+
+    // ------------------------------------------------------------------ 24/12/2026
+
+    private fun nomesEnviados() = tv!!.pedidos.filter { it.caminho.startsWith("/api/arquivos/enviar") }.map { it.caminho.substringAfter("nome=") }
+
+    /** Falhou no segundo de três: "Tentar de novo" manda o segundo e o terceiro, sem duplicar o primeiro como "(2)". */
+    @Test fun tentarDeNovoContinuaDeOndeParou() {
+        val a = abrir(listOf(arquivo("a.pdf", ByteArray(3)), arquivo("b.pdf", ByteArray(4)), arquivo("c.pdf", ByteArray(5)))) {
+            pasta(it); it.falharDepoisDe["/api/arquivos/enviar"] = 1
+        }
+        assertTrue(esperarTexto(a, s(R.string.cel_enviar_guardar)))
+        com(a, s(R.string.cel_enviar_guardar))!!.performClick()
+        assertTrue("devia parar no segundo", esperarTexto(a, s(R.string.cel_enviar_de_novo)))
+        assertEquals(listOf("a.pdf", "b.pdf"), nomesEnviados())
+        tv!!.falharDepoisDe.clear()
+        tv!!.responder("/api/arquivos", """{"itens":[{"nome":"a.pdf","tamanho":3}],"livre":10000000}""")
+        com(a, s(R.string.cel_enviar_de_novo))!!.performClick()
+        com(a, s(R.string.cel_enviar_guardar))!!.performClick()
+        assertTrue(esperarTexto(a, s(R.string.cel_enviar_pronto)))
+        assertEquals(listOf("a.pdf", "b.pdf", "b.pdf", "c.pdf"), nomesEnviados())
+    }
+
+    /** A TV guardou mas a resposta se perdeu: na nova tentativa o arquivo já está lá com o mesmo tamanho e não vai de novo. */
+    @Test fun tentarDeNovoReconheceOQueATvJaGuardou() {
+        val a = abrir(listOf(arquivo("a.pdf", ByteArray(3)))) { pasta(it); it.falharDepoisDe["/api/arquivos/enviar"] = 0 }
+        assertTrue(esperarTexto(a, s(R.string.cel_enviar_guardar)))
+        com(a, s(R.string.cel_enviar_guardar))!!.performClick()
+        assertTrue(esperarTexto(a, s(R.string.cel_enviar_de_novo)))
+        tv!!.falharDepoisDe.clear()
+        tv!!.responder("/api/arquivos", """{"itens":[{"nome":"a.pdf","tamanho":3}],"livre":10000000}""")
+        com(a, s(R.string.cel_enviar_de_novo))!!.performClick()
+        com(a, s(R.string.cel_enviar_guardar))!!.performClick()
+        assertTrue(esperarTexto(a, s(R.string.cel_enviar_pronto)))
+        assertEquals(listOf("a.pdf"), nomesEnviados())
+    }
+
+    /** Um app que não informa o tamanho (fluxo, arquivo na nuvem): o arquivo é contado e vai, em vez de sumir da lista calado. */
+    @Test fun arquivoSemTamanhoInformadoTambemVai() {
+        Robolectric.setupContentProvider(SemTamanho::class.java, "semtamanho")
+        val nota = Uri.parse("content://semtamanho/nota.pdf")
+        org.robolectric.Shadows.shadowOf(app.contentResolver).registerInputStreamSupplier(nota) { "conteudo".byteInputStream() }
+        val a = abrir(listOf(arquivo("a.pdf", ByteArray(3)), nota)) { pasta(it) }
+        assertTrue(esperarTexto(a, s(R.string.cel_enviar_n, 2)))
+        com(a, s(R.string.cel_enviar_guardar))!!.performClick()
+        assertTrue(esperarTexto(a, s(R.string.cel_enviar_pronto)))
+        val e = tv!!.pedidos.last { it.caminho.startsWith("/api/arquivos/enviar") }
+        assertEquals("nota.pdf", e.caminho.substringAfter("nome="))
+        assertEquals("conteudo", e.corpo)
+    }
+
+    class SemTamanho : android.content.ContentProvider() {
+        override fun onCreate() = true
+        override fun query(u: Uri, p: Array<String>?, s: String?, a: Array<String>?, o: String?) =
+            android.database.MatrixCursor(arrayOf("_display_name", "_size")).apply { addRow(arrayOf(u.lastPathSegment, null)) }
+        override fun getType(u: Uri) = "application/pdf"
+        override fun insert(u: Uri, v: android.content.ContentValues?): Uri? = null
+        override fun delete(u: Uri, s: String?, a: Array<String>?) = 0
+        override fun update(u: Uri, v: android.content.ContentValues?, s: String?, a: Array<String>?) = 0
+        /** Só um fluxo (registrado no teste), sem descritor para medir: é o que o Android vê num cano. */
+        override fun openAssetFile(u: Uri, modo: String): android.content.res.AssetFileDescriptor? = null
+    }
+
+    /** Foto tirada em pé (gravada deitada, com "gire 90" no EXIF) chega em pé na TV. */
+    @Test @org.robolectric.annotation.GraphicsMode(org.robolectric.annotation.GraphicsMode.Mode.NATIVE)
+    fun fotoEmPeChegaEmPe() {
+        val deitada = android.graphics.Bitmap.createBitmap(1600, 800, android.graphics.Bitmap.Config.ARGB_8888).apply {
+            android.graphics.Canvas(this).apply {
+                drawColor(android.graphics.Color.BLUE)
+                // Metade esquerda vermelha: girada 90 graus no sentido do relógio, fica em cima.
+                drawRect(0f, 0f, 800f, 800f, android.graphics.Paint().apply { color = android.graphics.Color.RED })
+            }
+        }
+        val f = File(app.cacheDir, "empe.jpg")
+        f.outputStream().use { deitada.compress(android.graphics.Bitmap.CompressFormat.JPEG, 95, it) }
+        android.media.ExifInterface(f.path).apply { setAttribute(android.media.ExifInterface.TAG_ORIENTATION, "6"); saveAttributes() }
+        val a = abrir(listOf(Uri.fromFile(f))) { it.responder("/api/extras/recado-foto", """{"ok":true}""") }
+        assertTrue(esperarTexto(a, s(R.string.cel_enviar_mostrar)))
+        com(a, s(R.string.cel_enviar_mostrar))!!.performClick()
+        assertTrue(esperarTexto(a, s(R.string.cel_enviar_pronto)))
+        val corpo = org.json.JSONObject(tv!!.pedidos.last { it.caminho == "/api/extras/recado-foto" }.corpo)
+        val b = android.util.Base64.decode(corpo.getString("imagem"), android.util.Base64.DEFAULT)
+        val vista = android.graphics.BitmapFactory.decodeByteArray(b, 0, b.size)
+        assertEquals("480x960", "${vista.width}x${vista.height}")
+        val cima = vista.getPixel(240, 100); val baixo = vista.getPixel(240, 860)
+        assertTrue("em cima devia ser vermelho", android.graphics.Color.red(cima) > 200 && android.graphics.Color.blue(cima) < 60)
+        assertTrue("embaixo devia ser azul", android.graphics.Color.blue(baixo) > 200 && android.graphics.Color.red(baixo) < 60)
+    }
 }

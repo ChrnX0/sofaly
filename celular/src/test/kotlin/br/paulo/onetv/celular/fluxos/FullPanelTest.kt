@@ -313,6 +313,67 @@ class FullPanelTest {
         assertEquals("e o Tailscale de novo", "https://sala.tail.ts.net:8443/", shadowOf(web).lastLoadedUrl)
     }
 
+    /** "Compartilhar" fora de casa: o link vai junto para o endereço do Tailscale (antes chegava lá um painel sem nada para mandar). */
+    @Test fun shareGoesAlongToTheOutsideAddress() {
+        val tv = salvar("c0c0c017", fp = "d4".repeat(32), ts = "sala.tail.ts.net")
+        val (_, web) = abrirPainel(intentDoPainel(tv).putExtra(PainelActivity.EXTRA_TITULO, "Um vídeo")
+            .putExtra(PainelActivity.EXTRA_TEXTO, "https://exemplo.org/v?a=1&b=2"))
+        val consulta = "?titulo=Um%20v%C3%ADdeo&texto=&url=https%3A%2F%2Fexemplo.org%2Fv%3Fa%3D1%26b%3D2"
+        assertEquals(base + consulta, shadowOf(web).lastLoadedUrl)
+        shadowOf(web).webViewClient.onReceivedError(web, pedido(base + consulta), TestWebResourceError())
+        assertEquals("https://sala.tail.ts.net:8443/$consulta", shadowOf(web).lastLoadedUrl)
+    }
+
+    /** O código do QR (entrar sem PIN) também vai junto. */
+    @Test fun qrCodeGoesAlongToTheOutsideAddress() {
+        val tv = salvar("c0c0c018", fp = "d4".repeat(32), ts = "sala.tail.ts.net")
+        val frag = "#qr=" + "ab".repeat(24) + "&ir=apps"
+        val (_, web) = abrirPainel(intentDoPainel(tv).putExtra(PainelActivity.EXTRA_FRAGMENTO, frag))
+        assertEquals(base + frag, shadowOf(web).lastLoadedUrl)
+        shadowOf(web).webViewClient.onReceivedError(web, pedido(base), TestWebResourceError())
+        assertEquals("https://sala.tail.ts.net:8443/$frag", shadowOf(web).lastLoadedUrl)
+    }
+
+    /** Página que já abriu recebeu o link; se a TV cair depois, "Tentar de novo" não pergunta de novo se é para mandar. */
+    @Test fun shareIsNotRepeatedAfterThePageOpened() {
+        val falsa = TvFalsa().also { tvFalsa = it }
+        falsa.responder("/api/estado", """{"logado":true}""")
+        val tv = salvar("c0c0c019", ts = "sala.tail.ts.net")
+        val (p, web) = abrirPainel(intentDoPainel(tv).putExtra(PainelActivity.EXTRA_TEXTO, "oi"))
+        val cliente = shadowOf(web).webViewClient
+        val primeira = shadowOf(web).lastLoadedUrl
+        assertEquals("$base?titulo=&texto=oi&url=", primeira)
+        cliente.onPageStarted(web, primeira, null); cliente.onPageFinished(web, primeira)
+        cliente.onPageStarted(web, base, null)
+        cliente.onReceivedError(web, pedido(base), TestWebResourceError())
+        assertEquals("https://sala.tail.ts.net:8443/", shadowOf(web).lastLoadedUrl)
+        cliente.onReceivedError(web, pedido("https://sala.tail.ts.net:8443/"), TestWebResourceError())
+        comTexto(p, s(R.string.cel_enviar_de_novo)).performClick()
+        assertEquals(base, shadowOf(web).lastLoadedUrl)
+    }
+
+    /** Aberto por fora, o Voltar sai do painel em vez de voltar para o endereço de casa que não respondeu. */
+    @Test fun backDoesNotReturnToTheAddressThatFailed() {
+        val tv = salvar("c0c0c020", fp = "d4".repeat(32), ts = "sala.tail.ts.net")
+        val (_, web) = abrirPainel(intentDoPainel(tv))
+        val cliente = shadowOf(web).webViewClient
+        val fora = "https://sala.tail.ts.net:8443/"
+        cliente.onPageStarted(web, base, null)
+        cliente.onReceivedError(web, pedido(base), TestWebResourceError())
+        cliente.onPageFinished(web, base)
+        assertFalse("a página que falhou não conta como aberta", shadowOf(web).wasClearHistoryCalled())
+        cliente.onPageStarted(web, fora, null); cliente.onPageFinished(web, fora)
+        assertTrue("o histórico ainda leva à página que falhou", shadowOf(web).wasClearHistoryCalled())
+    }
+
+    /** Dividir a tela ou dobrar o celular não recria o painel (perderia a página aberta e repetiria o "Compartilhar"). */
+    @Test fun splitScreenDoesNotRecreateThePanel() {
+        val i = app.packageManager.getActivityInfo(android.content.ComponentName(app, PainelActivity::class.java), 0)
+        val quer = android.content.pm.ActivityInfo.CONFIG_SMALLEST_SCREEN_SIZE or android.content.pm.ActivityInfo.CONFIG_SCREEN_LAYOUT or
+            android.content.pm.ActivityInfo.CONFIG_SCREEN_SIZE or android.content.pm.ActivityInfo.CONFIG_ORIENTATION
+        assertEquals(quer, i.configChanges and quer)
+    }
+
     // ------------------------------------------------------------------ 406: volume
 
     @Test fun volumeKeysGoToTheTvThroughThePage() {

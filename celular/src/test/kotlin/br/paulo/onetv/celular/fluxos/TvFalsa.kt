@@ -94,6 +94,8 @@ class TvFalsa(porta: Int = Pareamento.PORTA_HTTPS) {
         pedidos += Pedido(metodo, caminho, cab, corpo.toString(Charsets.UTF_8))
         if (atrasoMs > 0) Thread.sleep(atrasoMs)
         atrasoDe[caminho.substringBefore('?')]?.let { Thread.sleep(it) }
+        // Resposta perdida no caminho: recebeu tudo e desligou sem responder.
+        falharDepoisDe[caminho.substringBefore('?')]?.let { if (vezes.merge(caminho.substringBefore('?'), 1, Int::plus)!! > it) return }
         val (codigo, json) = respostas[caminho.substringBefore('?')] ?: (404 to """{"erro":"nao_achado"}""")
         val b = binarios[caminho.substringBefore('?')]?.takeIf { codigo == 200 } ?: json.toByteArray()
         val saida = s.getOutputStream()
@@ -107,6 +109,10 @@ class TvFalsa(porta: Int = Pareamento.PORTA_HTTPS) {
     @Volatile var atrasoMs = 0L
     /** Demora só de um caminho (os outros respondem na hora). */
     val atrasoDe = ConcurrentHashMap<String, Long>()
+
+    /** Depois de N respostas a este caminho, a TV recebe e desliga sem responder. */
+    val falharDepoisDe = ConcurrentHashMap<String, Int>()
+    private val vezes = ConcurrentHashMap<String, Int>()
 
     /** Resposta combinada para um caminho (sem a consulta). */
     fun responder(caminho: String, json: String, codigo: Int = 200, cabecalhos: Map<String, String> = emptyMap()) {
