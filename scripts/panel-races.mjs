@@ -25,6 +25,7 @@ const PRECISA_PIN = erro(403, { precisaPin: true, erro: 'PIN' });
 /** rotas['GET /api/x'] = (corpo, url) => resposta | erro(...) | CAI | promessa disso. Sem rota: a TV de exemplo. */
 let rotas = {};
 let chamadas = [];
+let cssAntigo = false;
 const pedidos = (rota) => chamadas.filter((c) => c.rota === rota);
 /** Uma resposta segurada: a rota espera [solta](valor). */
 function segura() { let solta; const espera = new Promise((ok) => { solta = ok; }); return { espera, solta }; }
@@ -52,6 +53,8 @@ const servidor = http.createServer((req, res) => {
   const arq = path.join(PAINEL, path.normalize(url.pathname === '/' ? 'index.html' : url.pathname.slice(1)).replace(/^(\.\.[/\\])+/, ''));
   if (!arq.startsWith(PAINEL) || !fs.existsSync(arq) || fs.statSync(arq).isDirectory()) { res.writeHead(404); res.end(); return; }
   res.writeHead(200, { 'Content-Type': TIPOS[path.extname(arq)] || 'application/octet-stream' });
+  // cssAntigo: o Chrome 74 a 104 descarta a regra inteira que usa :has(); aqui o nome trocado faz o Chrome novo descartar também.
+  if (cssAntigo && arq.endsWith('.css')) { res.end(fs.readFileSync(arq, 'utf8').replace(/:has\(/g, ':sem-has(')); return; }
   fs.createReadStream(arq).pipe(res);
 });
 await new Promise((r) => servidor.listen(0, '127.0.0.1', r));
@@ -671,6 +674,29 @@ caso('Início: a volta dos 20 s não tira o foco dos atalhos', async ({ p }) => 
   ok(await p.evaluate(() => $('listaAtalhos').contains(document.activeElement)), 'o foco continua na chave');
 });
 
+caso('Início no navegador antigo (sem :has): o controle total caiu', async ({ p }) => {
+  await ir(p, 'inicio');
+  await ate(() => p.evaluate(() => !$('linhaPoderes').hidden));
+  ok(await p.evaluate(() => $('btnReligarPoder').offsetHeight > 0), '"Religar na TV" aparece');
+  ok(await p.evaluate(() => document.querySelector('#linhaPoderes [data-ir]').offsetHeight > 0), '"Ver detalhes" aparece');
+}, { cssAntigo: true, contexto: { viewport: { width: 390, height: 844 } }, rotas: () => {
+  rotas['GET /api/primeira/poderes'] = () => ({ dono: true, shell: false, teclas: true });
+} });
+caso('Início no navegador antigo (sem :has): a foto da TV no computador', async ({ p }) => {
+  await ir(p, 'inicio');
+  await p.evaluate(() => { $('inicioMiniatura').hidden = false; });
+  ok(await p.evaluate(() => document.querySelector('.miniatura-vazia').offsetHeight) === 0, '"Abrir o controle" não fica por cima da foto');
+  await p.evaluate(() => { $('inicioMiniatura').hidden = true; });
+  ok(await p.evaluate(() => document.querySelector('.miniatura-vazia').offsetHeight) > 0, 'sem foto, o convite volta');
+}, { cssAntigo: true });
+caso('Início no celular: com o controle total ativo não sobra botão', async ({ p }) => {
+  await ir(p, 'inicio');
+  await ate(() => p.evaluate(() => !$('linhaPoderes').hidden));
+  ok(await p.evaluate(() => document.querySelector('#linhaPoderes .botoes-linha').offsetHeight) === 0, 'a linha fica calma, sem botões');
+}, { contexto: { viewport: { width: 390, height: 844 } }, rotas: () => {
+  rotas['GET /api/primeira/poderes'] = () => ({ dono: true, shell: true, teclas: true });
+} });
+
 // ---------- roda ----------
 const so = opcao('--so');
 const [parte, partes] = (opcao('--parte') || '1/1').split('/').map(Number);   // --parte 1/3: um terço dos casos (rodar os três ao mesmo tempo)
@@ -678,7 +704,7 @@ for (const [i, c] of casos.entries()) {
   if ((so && !c.nome.includes(so)) || i % partes !== parte - 1) continue;
   casoAtual = c.nome;
   console.log(c.nome);
-  rotas = {}; chamadas = [];
+  rotas = {}; chamadas = []; cssAntigo = !!c.cssAntigo;
   if (c.rotas) c.rotas();
   const ctx = await navegador.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'block', locale: 'pt-BR', ...c.contexto });
   const p = await ctx.newPage();

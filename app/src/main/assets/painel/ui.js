@@ -174,6 +174,7 @@ async function carregarPoderes() {
   const caiu = faltam.filter((p) => p.chave !== 'dono');
   linha.hidden = false;
   linha.classList.toggle('alerta', caiu.length > 0);
+  linha.classList.toggle('parcial', faltam.length > 0);   // mostra "Religar na TV" e "Ver detalhes" (style.css)
   $('poderesResumo').textContent = faltam.length ? 'Controle total: parcial' : 'Controle total: ativo';
   $('poderesQuais').replaceChildren();
   for (const p of PODERES_TV) {
