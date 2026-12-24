@@ -65,10 +65,12 @@ function medir({ letra, ingles, lingua, igual }) {
     if (!nomeDe(el) && !el.querySelector('img[alt]:not([alt=""]), svg[aria-label], svg title')) semNome.push(el.outerHTML.slice(0, 90));
   }
   const semAlt = [...document.querySelectorAll('img')].filter((i) => visivel(i) && !i.hasAttribute('alt')).map((i) => i.src.slice(-40));
-  const largura = document.documentElement.scrollWidth - window.innerWidth;
+  // clientWidth, não innerWidth: no celular o Chrome alarga a janela junto com a página e a sobra dava 0 (igual ao painel, #2338).
+  const tela = document.documentElement.clientWidth;
+  const largura = document.documentElement.scrollWidth - tela;
   const culpados = largura > 1 ? [...document.querySelectorAll('body *')].filter((el) => {
     if (!visivel(el)) return false;
-    const fora = (x) => x.right > window.innerWidth + 1 || x.left < -1;
+    const fora = (x) => x.right > tela + 1 || x.left < -1;
     return fora(el.getBoundingClientRect()) && ![...el.children].some((c) => visivel(c) && fora(c.getBoundingClientRect()));
   }).slice(0, 3).map((el) => el.tagName.toLowerCase() + (typeof el.className === 'string' && el.className ? '.' + el.className.split(' ')[0] : '') + ' "' + el.textContent.trim().slice(0, 40) + '"') : [];
   const cortados = [];
@@ -138,8 +140,10 @@ for (const l of LINGUAS) {
       await page.goto(BASE + url, { waitUntil: 'load' });
       await page.waitForTimeout(150);
       if (PLANTAR) await page.evaluate(() => {
-        // Controle negativo: dois textos cortados de propósito (reticências e altura fixa). O detector TEM de achar os dois.
+        // Controle negativo: dois textos cortados de propósito (reticências e altura fixa) e uma caixa mais larga que o
+        // celular. O detector TEM de achar os três.
         document.body.insertAdjacentHTML('beforeend',
+          '<div class="larga-plantada" style="width:900px;height:4px">caixa larga plantada</div>' +
           '<p style="width:90px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">texto plantado bem comprido para passar da caixa</p>' +
           '<div style="width:90px;height:18px;overflow:hidden">outro texto plantado que quebra em varias linhas e perde as de baixo</div>');
       });
@@ -189,15 +193,16 @@ if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_S
 let letraStatus = 0;
 if (LETRA === 1 && !arg('--linguas')) {
   const g = spawnSync(process.execPath, [fileURLToPath(import.meta.url), '--letra', '1.3', '--linguas', 'pt,en,de,ru,cs,ar'], { encoding: 'utf8' });
-  letraStatus = g.status || 0;
+  letraStatus = g.status === 0 ? 0 : 1;   // null = morto por sinal ou saída grande demais: também reprova
   console.log(g.stdout);
 }
-// Controle negativo do detector de texto cortado: com texto plantado o teste TEM de falhar apontando os dois.
+// Controle negativo dos detectores: com texto cortado e caixa larga plantados o teste TEM de falhar apontando os três.
 let controleStatus = 0;
 if (LETRA === 1 && !arg('--linguas') && !PLANTAR) {
   const c = spawnSync(process.execPath, [fileURLToPath(import.meta.url), '--plantar', '--linguas', 'en'], { encoding: 'utf8' });
-  const achou = /texto plantado bem comprido/.test(c.stdout) && /outro texto plantado/.test(c.stdout);
-  if (c.status !== 1 || !achou) { controleStatus = 1; console.log('### Controle do detector de texto cortado FALHOU: o texto plantado não foi achado.\n' + c.stdout.slice(0, 600)); }
-  else console.log('Controle do detector de texto cortado: achou os dois textos plantados.');
+  const achou = /texto plantado bem comprido/.test(c.stdout) && /outro texto plantado/.test(c.stdout)
+    && /\/celular: rolagem para o lado/.test(c.stdout);
+  if (c.status !== 1 || !achou) { controleStatus = 1; console.log('### Controle dos detectores FALHOU: texto cortado ou caixa larga plantados não foram achados.\n' + c.stdout.slice(0, 600)); }
+  else console.log('Controle dos detectores: achou os dois textos cortados e a caixa larga plantados.');
 }
 process.exit(falhas.length || letraStatus || controleStatus ? 1 : 0);
