@@ -42,6 +42,9 @@ class FineTuneActivity : Activity() {
     private class Ajuste(val titulo: Int, val valor: () -> String, val acao: Boolean = false, val mostra: () -> Boolean = { true },
                          val trocar: (Int) -> String)
 
+    /** De que lado da tela o painel fica: 1 = direita, -1 = esquerda (árabe). Entra e sai por esse lado, e arredonda o outro. */
+    private val lado get() = if (resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL) -1 else 1
+
     override fun onCreate(salvo: Bundle?) {
         super.onCreate(salvo)
         aberto = true
@@ -56,7 +59,7 @@ class FineTuneActivity : Activity() {
                 // Opaco (teste 100%, 24/11/2026): com 0xEB o texto da HOME vazava por trás da dica e das linhas na Sala.
                 setColor(Estilo.VIDRO_TINTA or (0xFF shl 24))   // a tinta do vidro do Estilo, sem transparência
                 val r = dp(Estilo.RAIO + 8).toFloat()
-                cornerRadii = floatArrayOf(r, r, 0f, 0f, 0f, 0f, r, r)   // canto arredondado só do lado da HOME
+                cornerRadii = if (lado > 0) floatArrayOf(r, r, 0f, 0f, 0f, 0f, r, r) else floatArrayOf(0f, 0f, r, r, r, r, 0f, 0f)   // canto arredondado só do lado da HOME
             }
             addView(Estilo.tituloTela(this@FineTuneActivity, getString(R.string.ft_titulo)))
             addView(View(this@FineTuneActivity), LinearLayout.LayoutParams(1, dp(12)))   // sem a linha de teclas: Paulo, 26/11/2026: "essas dicas são absolutamente idiotas. remove de tudo" (as teclas ficam em Configurações > Ajuda)
@@ -72,7 +75,7 @@ class FineTuneActivity : Activity() {
             addView(painel, FrameLayout.LayoutParams(dp(LARGURA), -1, Gravity.END))
         })
         if (salvo == null) {   // refeito por troca de letra: sem entrar de novo
-            painel.translationX = dp(LARGURA).toFloat()
+            painel.translationX = lado * dp(LARGURA).toFloat()
             painel.alpha = 0f
             painel.animate().translationX(0f).alpha(1f).setDuration(ABRIR_MS).setInterpolator(curva).start()
         }
@@ -359,7 +362,7 @@ class FineTuneActivity : Activity() {
     private fun fechar() {
         if (fechando) return
         fechando = true
-        painel.animate().translationX(painel.width.toFloat()).alpha(0f).setDuration(FECHAR_MS).setInterpolator(curva)
+        painel.animate().translationX(lado * painel.width.toFloat()).alpha(0f).setDuration(FECHAR_MS).setInterpolator(curva)
             .withEndAction { finish(); overridePendingTransition(0, 0) }.start()
     }
 

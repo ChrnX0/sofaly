@@ -59,6 +59,13 @@ class TendenciaDiscoTest {
         assertTrue(l.first().dia > hoje.minusDays(TendenciaDisco.GUARDAR_DIAS.toLong()))
     }
 
+    @Test fun avisaUmaVezPorSemanaEDataNoFuturoNaoCala() {
+        assertTrue(TendenciaDisco.podeAvisar(null, hoje))
+        assertTrue(!TendenciaDisco.podeAvisar(hoje, hoje) && !TendenciaDisco.podeAvisar(hoje.minusDays(6), hoje))
+        assertTrue(TendenciaDisco.podeAvisar(hoje.minusDays(7), hoje))
+        assertTrue("a TV esteve com a data adiantada", TendenciaDisco.podeAvisar(hoje.plusYears(2), hoje))
+    }
+
     @Test fun textoIdaEVolta() {
         val l = serie(3, gb, mb)
         val lido = TendenciaDisco.ler(TendenciaDisco.escrever(l) + ",lixo,2026-99-01:3")

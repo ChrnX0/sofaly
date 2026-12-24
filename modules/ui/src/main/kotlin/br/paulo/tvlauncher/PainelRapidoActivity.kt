@@ -274,8 +274,8 @@ class PainelRapidoActivity : Activity() {
             addView(rolagem, FrameLayout.LayoutParams(-1, -1))
         }
         setContentView(painel)
-        // Entra deslizando da direita, como o do Google.
-        painel.translationX = dp(Estilo.E3).toFloat()
+        // Entra deslizando do lado em que fica (direita; esquerda em árabe), como o do Google.
+        painel.translationX = dp(Estilo.E3).toFloat() * (if (resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL) -1 else 1)
         painel.alpha = 0f
         painel.animate().translationX(0f).alpha(1f).setDuration(Estilo.TRANSICAO_MS).setInterpolator(Estilo.curva()).start()
         painel.post { (blocosNaTela.firstOrNull() ?: tWifi.casca).requestFocus() }   // ideia 42: o 1º bloco escolhido
