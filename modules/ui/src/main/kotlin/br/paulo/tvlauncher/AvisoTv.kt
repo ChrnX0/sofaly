@@ -42,6 +42,7 @@ object AvisoTv {
     private const val TAG = "TvLauncher.Aviso"
     private const val PREFS = "aviso_tv"
     private const val SOFY_DP = 60   // a Sofy inteira na pílula; 44 dp ficou pequeno a 3 m (Sala, 20/11/2026): agora ~50% maior
+    private const val FOTO_MIN_DP = 96   // a foto do recado encolhe até aqui para o texto caber inteiro
     private const val VALIDADE_PENDENTE_MS = 12 * 60 * 60_000L   // recado de mais de 12 h atrás já não serve
 
     private val principal = Handler(Looper.getMainLooper())
@@ -54,7 +55,7 @@ object AvisoTv {
 
     /**
      * Mostra o aviso agora (ou guarda até a tela acender). Pode chamar de qualquer thread.
-     * [segundos] = quanto tempo fica na tela; [som] = dois bipes curtos para chamar a atenção.
+     * [segundos] = quanto tempo fica na tela, no mínimo o de ler o texto ([NoticeTime]); [som] = dois bipes curtos para chamar a atenção.
      */
     fun mostrar(
         ctx: Context, titulo: String, texto: String, segundos: Int, som: Boolean, guardarSeApagada: Boolean,
@@ -251,15 +252,14 @@ object AvisoTv {
         val svc = TvAccessibility.service ?: return
         fechar()   // um aviso por vez: o novo substitui o anterior
         fun dp(v: Int) = Estilo.dp(svc, v)
-        val largura = (svc.resources.displayMetrics.widthPixels * 0.5).toInt()   // não tapa o filme: no máximo metade da largura (com 42% a frase de chuva quebrava em 2 linhas)
+        val tela = svc.resources.displayMetrics
+        val largura = (tela.widthPixels * 0.5).toInt()   // não tapa o filme: no máximo metade da largura (com 42% a frase de chuva quebrava em 2 linhas)
 
         // Mesma pílula do topo da HOME (dono, 10/11/2026: "deveria aparecer como uma pílula igual às outras"): 32 dp de
         // altura, ícone de 20 dp, uma linha só: "Chuva · 70% de chance…". O nome do aviso vem claro e forte, como o "27°"
         // da pílula do clima; a mensagem vem logo depois, no mesmo tamanho.
         // A Sofy (20/11/2026) fala por aqui com o corpo inteiro: 44 dp no lugar do ícone de 20 dp.
         val sofy = icone as? SofyDrawable
-        val iconeDp = if (sofy != null) SOFY_DP else 20
-        val maxTexto = largura - dp(12 + 14 + iconeDp + 8)
         val linha = android.text.SpannableStringBuilder().apply {
             append(titulo, object : android.text.style.MetricAffectingSpan() {   // TypefaceSpan(Typeface) só existe no Android 9+
                 override fun updateDrawState(tp: android.text.TextPaint) { tp.typeface = Estilo.fonte(600) }
@@ -269,18 +269,15 @@ object AvisoTv {
             append(texto)
         }
         val msg = Estilo.texto(svc, Estilo.Papel.CORPO, "").apply {
+            // Sem limite de linhas nem reticências (24/12/2026): o que alguém mandou aparece inteiro.
             text = linha; textSize = Estilo.Papel.LEGENDA.sp; includeFontPadding = false
-            maxWidth = maxTexto
         }
-        // Cabe numa linha = pílula. Recado comprido não cabe: aí vira cartão (raio 16, até 3 linhas), em vez de cortar
-        // o texto que alguém mandou. Com foto, idem.
-        val cabe = android.text.Layout.getDesiredWidth(linha, msg.paint) <= maxTexto   // mede com o negrito do nome (o measureText simples media a menos e cortava o fim, medido na TV)
-        val cartao = imagem != null || !cabe || vistoId != null   // recado com "OK: ❤ Vi" tem 2 linhas: sempre cartão
-        if (cartao) { msg.maxLines = 3; msg.ellipsize = android.text.TextUtils.TruncateAt.END; msg.setLineSpacing(0f, 1.15f) }
-        else { msg.isSingleLine = true; msg.ellipsize = android.text.TextUtils.TruncateAt.END }
+        var foto: android.widget.ImageView? = null
         val coluna = LinearLayout(svc).apply {
             orientation = LinearLayout.VERTICAL
-            addView(msg)
+            // WRAP_CONTENT escrito: o padrão da coluna é MATCH_PARENT, e aí quem dava a largura era o vizinho. O recado com
+            // "❤ Vi" ou com foto ficava espremido na largura do "Aperte OK" (134 dp) ou da foto.
+            addView(msg, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT))
             // A dica do "❤ Vi" em letra maior que o recado: é para quem está no sofá enxergar o que fazer.
             if (vistoId != null) addView(Estilo.texto(svc, Estilo.Papel.CORPO, svc.getString(R.string.famc_ok_vi)).apply {
                 textSize = 18f; typeface = Estilo.fonte(700); setTextColor(Estilo.ACENTO)
@@ -288,10 +285,11 @@ object AvisoTv {
             if (imagem != null) addView(android.widget.ImageView(svc).apply {
                 setImageBitmap(imagem); adjustViewBounds = true
                 importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO   // a foto não tem texto; o leitor fala o aviso inteiro pela pílula (abaixo)
-                maxHeight = (svc.resources.displayMetrics.heightPixels * 0.4).toInt()
+                maxHeight = (tela.heightPixels * 0.4).toInt()
                 maxWidth = largura
                 clipToOutline = true
                 background = Estilo.fundo(svc, 0, Estilo.RAIO_PEQUENO)
+                foto = this
             }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
                 topMargin = dp(Estilo.E1 + 4)
             })
@@ -303,15 +301,33 @@ object AvisoTv {
             // Tinta mais densa que a da pílula da HOME (teste da noite, 25/11/2026): lá só há o fundo atrás; aqui a janela
             // flutua sobre texto e filme, e com 55% o cabeçalho da HOME aparecia através do aviso da Sofy (foto na Sala).
             background = Estilo.fundo(svc, AVISO_TINTA, Estilo.RAIO)
-            if (cartao) {
-                background = Estilo.fundo(svc, AVISO_TINTA, Estilo.RAIO, Estilo.VIDRO_BORDA)
-                setPaddingRelative(dp(14), dp(12), dp(16), dp(12))
-                gravity = Gravity.TOP
-            }
             addView(coluna, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT))
         }
+        fun medir(max: Int) = pilula.measure(View.MeasureSpec.makeMeasureSpec(max, View.MeasureSpec.AT_MOST),
+            View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED))
+        medir(largura)
+        // Uma linha = pílula. Recado comprido, em várias linhas, com foto ou com "OK: ❤ Vi" = cartão de raio 16.
+        if (imagem != null || vistoId != null || msg.lineCount > 1) {
+            msg.setLineSpacing(0f, 1.15f)
+            pilula.background = Estilo.fundo(svc, AVISO_TINTA, Estilo.RAIO, Estilo.VIDRO_BORDA)
+            pilula.setPaddingRelative(dp(14), dp(12), dp(16), dp(12))
+            pilula.gravity = Gravity.TOP
+            medir(largura)
+        }
+        // Alto demais para o espaço acima da fileira de baixo (letra grande, foto): a foto encolhe, depois o cartão alarga,
+        // e só por último desce. O texto não é cortado em nenhum caso.
+        val margem = dp(Estilo.MARGEM_LATERAL)
+        val alturaMax = tela.heightPixels - dp(AVISO_Y_DP) - dp(Estilo.E2)
+        foto?.let { f ->
+            val sobra = pilula.measuredHeight - alturaMax
+            if (sobra > 0) { f.maxHeight = (f.measuredHeight - sobra).coerceAtLeast(dp(FOTO_MIN_DP)); medir(largura) }
+        }
+        for (l in listOf((tela.widthPixels * 0.7).toInt(), tela.widthPixels - 2 * margem)) if (pilula.measuredHeight > alturaMax) medir(l)
         val p = WindowManager.LayoutParams(
-            WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.WRAP_CONTENT,
+            // A largura MEDIDA, não WRAP_CONTENT (24/12/2026): numa janela WRAP_CONTENT o Android tenta primeiro a largura
+            // padrão de diálogo (config_prefDialogWidth, 440 dp nesta TV) e fica nela se ninguém reclamar. Um texto não
+            // reclama, corta: "recado de teste D…" precisava de 452 dp e havia lugar para 480 (foto da Sala).
+            pilula.measuredWidth, WindowManager.LayoutParams.WRAP_CONTENT,
             WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE,
             PixelFormat.TRANSLUCENT
@@ -322,7 +338,7 @@ object AvisoTv {
             gravity = Gravity.BOTTOM or Gravity.END
             // Acima da fileira de cards de baixo (barra única, Configurações; revisor dos dados reais, 25/11/2026: em y 76 dp o
             // aviso tapava os cards 4-6 das Configurações). Ali sobra fundo na HOME e nas Configurações.
-            x = dp(Estilo.MARGEM_LATERAL); y = dp(AVISO_Y_DP)
+            x = margem; y = minOf(dp(AVISO_Y_DP), tela.heightPixels - pilula.measuredHeight - dp(Estilo.E2)).coerceAtLeast(0)
             windowAnimations = android.R.style.Animation_Toast   // entra e sai esmaecendo, como as notificações do sistema
         }
         try {
@@ -337,8 +353,9 @@ object AvisoTv {
         sofy?.start()   // toca o movimento da expressão uma vez (até 2,5 s) e para
         vistoAtual = vistoId
         if (som) bipar()
-        fecharDepois = Runnable { fechar() }.also { principal.postDelayed(it, segundos * 1000L) }
-        Log.i(TAG, "aviso na tela por ${segundos}s: $titulo")
+        val tempo = NoticeTime.seconds(segundos, titulo, texto)   // nunca menos do que leva para ler o texto inteiro
+        fecharDepois = Runnable { fechar() }.also { principal.postDelayed(it, tempo * 1000L) }
+        Log.i(TAG, "aviso na tela por ${tempo}s: $titulo")
     }
 
     /** 90% de tinta: sem desfoque possível nesta janela, é o que deixa o aviso legível sobre qualquer coisa. */
