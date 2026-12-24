@@ -80,6 +80,15 @@ jobs:
       # PIN pedido/cancelado/errado, sessão caída, Copiar da IA e cada botão (TV de mentira que muda de comportamento).
       - name: Fluxos com PIN, sessão caída e botões
         run: node scripts/painel-interacao.mjs
+      # 24/12/2026: a TV responde devagar, fora de ordem ou cai no meio (câmera, arquivos, vídeo, listas, despertador...). ~30 s.
+      - name: Respostas fora de ordem
+        if: always()
+        run: |
+          partes=()
+          for i in 1 2 3; do node scripts/panel-races.mjs --parte "$i/3" & partes+=($!); done
+          saida=0
+          for p in "${partes[@]}"; do wait "$p" || saida=1; done
+          exit $saida
       # Padrão visual (27/11/2026): contraste, letra, fundo azulado e dica de tecla no painel e no site, escuro e claro.
       - name: Padrão visual do painel e do site
         if: always()

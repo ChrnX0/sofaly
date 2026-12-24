@@ -31,8 +31,10 @@ async function pegarDesafio() {
   if (d && Date.now() - d.em < 90000) return d;
   return chamar('POST', '/api/chave/desafio');
 }
+/** Só busca e guarda. Chamava pegarDesafio(), que chama este de novo: o navegador girava sem parar, pedindo desafios à TV e
+ *  renovando a hora de um que já tinha vencido lá (a digital falhava depois de 2 min com a tela de entrar aberta). */
 async function prepararDesafio() {
-  try { const d = await pegarDesafio(); d.em = Date.now(); desafioGuardado = d; } catch (_) { desafioGuardado = null; }
+  try { const d = await chamar('POST', '/api/chave/desafio'); d.em = Date.now(); desafioGuardado = d; } catch (_) { desafioGuardado = null; }
 }
 
 async function entrarComDigital() {

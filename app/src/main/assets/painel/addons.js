@@ -152,6 +152,7 @@ document.addEventListener('DOMContentLoaded', () => {
 let qrFluxo = null;
 
 function pararQrAddon() {
+  largarMidia('qrAddon');
   if (qrFluxo) { qrFluxo.getTracks().forEach((t) => t.stop()); qrFluxo = null; }
   const v = $('videoQrAddon');
   if (v) v.srcObject = null;
@@ -203,19 +204,23 @@ async function lerQrAddon() {
   }
   mostrar(status, '');
   const video = $('videoQrAddon');
+  pararQrAddon();   // segundo toque: a câmera do primeiro não fica ligada sem dono
+  let fluxo;
   try {
-    qrFluxo = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+    fluxo = await abrirMidia('qrAddon', { video: { facingMode: 'environment' }, audio: false });   // app.js
   } catch (e) {
     mostrar(status, 'Não consegui abrir a câmera. Confira se o navegador tem permissão para usá-la.');
     return;
   }
+  if (!fluxo) return;
+  qrFluxo = fluxo;
   $('qrAddon').hidden = false;
   video.srcObject = qrFluxo;
   await video.play().catch(() => {});
   let ler;
   try { ler = await leitorQr(video); } catch (e) { pararQrAddon(); mostrar(status, textoErro(e)); return; }
   const passo = async () => {
-    if (!qrFluxo) return;
+    if (qrFluxo !== fluxo) return;
     let texto = '';
     try { texto = await ler(); } catch (e) { texto = ''; }
     // Só aceita o que parece endereço de addon; outro QR qualquer é ignorado e a câmera continua.

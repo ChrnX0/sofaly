@@ -61,12 +61,18 @@ const cadeado = (() => {
     } catch (_) { return false; }
   }
 
-  return { testar, estado, noHttpDeCasa, ficarNoHttp };
+  // Veio com um código de uso único (QR da TV, convite, primeira configuração)? Ele vale neste endereço: o app.js já o
+  // gastou, e a troca levava para o outro sem o código e sem a sessão, pedindo o PIN de quem acabou de entrar pelo QR.
+  // Lido aqui, ao carregar, porque o app.js tira o código do endereço logo depois.
+  const veioComCodigo = /^#(qr|convite|primeira)=/.test(location.hash);
+
+  return { testar, estado, noHttpDeCasa, ficarNoHttp, veioComCodigo };
 })();
 
 // Painel (index.html): no http, se este aparelho já confia, troca para o https na mesma página. Sem aviso: é o mesmo
 // painel; o login é pedido de novo uma vez (o cookie do outro endereço é outro).
-if (document.body && document.body.dataset.pagina !== 'certificado' && cadeado.noHttpDeCasa() && !cadeado.ficarNoHttp()) {
+if (document.body && document.body.dataset.pagina !== 'certificado' && cadeado.noHttpDeCasa() && !cadeado.ficarNoHttp()
+    && !cadeado.veioComCodigo) {
   cadeado.testar().then((origem) => {
     if (origem) location.replace(origem + location.pathname + location.hash);
   }).catch(() => {});
