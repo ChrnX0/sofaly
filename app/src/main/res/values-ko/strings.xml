@@ -281,8 +281,8 @@
     <string name="diag_lat">인터넷까지 %1$d ms</string>
     <string name="diag_sem_resp">인터넷 응답 없음</string>
     <string name="diag_wifi">%1$s · 신호 %2$d dBm · %3$d Mbps · %4$s</string>
-    <string name="diag_validou">Android가 Wi-Fi를 검증함</string>
-    <string name="diag_nao_validou">Android가 Wi-Fi를 검증하지 않음</string>
+    <string name="diag_validou">Android가 네트워크를 검증함</string>
+    <string name="diag_nao_validou">Android가 네트워크를 검증하지 않음</string>
     <string name="diag_net_ok">작동 중(테스트 %1$d ms) · %2$s</string>
     <string name="diag_net_falhou">테스트가 Google에 도달하지 못함 · %1$s</string>
     <string name="diag_net_estranha">이상한 응답(%1$d): 네트워크 로그인이 필요할 수 있음 · %2$s</string>

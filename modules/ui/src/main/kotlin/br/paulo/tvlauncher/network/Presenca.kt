@@ -86,6 +86,14 @@ object Presenca {
         else -> null
     }
 
+    /**
+     * O que o Home Assistant diz, pelos [estados] das entidades escolhidas (null = o pedido falhou). "unavailable" e
+     * "unknown" são o HA dizendo que NÃO SABE (ele acabou de reiniciar, a integração do celular caiu): contam como falta de
+     * resposta. Antes valiam como "ninguém em casa": a TV apagava, e quando o HA voltava disparava o "alguém chegou".
+     */
+    fun alguemPeloHa(estados: List<String?>): Boolean? =
+        estados.filter { it != null && it != "unavailable" && it != "unknown" }.takeIf { it.isNotEmpty() }?.any { it == "home" }
+
     /** Mesma regra do [decidir], já com as fontes juntas. [alguem] null = não sei: zera e nunca desliga. */
     fun decidirJunto(alguem: Boolean?, ausenteDesde: Long?, agora: Long, minutosSemTecla: Long, telaAcesa: Boolean,
                      midiaTocando: Boolean = false): Decisao {
@@ -154,7 +162,7 @@ object Presenca {
         } catch (e: Exception) { Log.w(TAG, "roteador: ${e.safeSummary()}"); null }
         val ents = entidades(app)
         val ha: Boolean? = if (ents.isEmpty() || !CasaHA.configurado(app)) null else try {
-            ents.mapNotNull { CasaHA.estadoDe(app, it) }.takeIf { it.isNotEmpty() }?.any { it == "home" }
+            alguemPeloHa(ents.map { CasaHA.estadoDe(app, it) })
         } catch (e: Exception) { Log.w(TAG, "home assistant: ${e.safeSummary()}"); null }
         val listaIps = ips(app)
         val rede: Boolean? = if (listaIps.isEmpty()) null

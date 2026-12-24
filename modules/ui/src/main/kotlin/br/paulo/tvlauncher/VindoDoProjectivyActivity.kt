@@ -54,7 +54,11 @@ class VindoDoProjectivyActivity : Activity() {
     override fun onRestart() { super.onRestart(); montar() }   // voltou das Configurações do Android ou da lista de apps
     override fun onDestroy() { super.onDestroy(); trabalho.shutdown() }
 
+    private var passos: LinearLayout? = null
+
     private fun montar() {
+        // Cada passo leva a outra tela e volta aqui: o foco continua no passo em que a pessoa estava, não no primeiro.
+        val antes = passos?.indexOfChild(passos?.focusedChild) ?: -1
         val raiz = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             background = Estilo.fundoTela(context)
@@ -79,8 +83,9 @@ class VindoDoProjectivyActivity : Activity() {
         lista.addView(linha(getString(R.string.vp_4), getString(R.string.vp_4_det)) { abrir(TvScreens.intent(this, TvScreens.ACCESSIBILITY_DISCLOSURE)) })
         val pronto = linha(getString(R.string.vp_pronto), getString(R.string.vp_pronto_det)) { finish() }
         lista.addView(pronto)
+        passos = lista
         setContentView(raiz)
-        (0 until lista.childCount).map { lista.getChildAt(it) }.firstOrNull { it.isFocusable }?.requestFocus()
+        (lista.getChildAt(antes) ?: (0 until lista.childCount).map { lista.getChildAt(it) }.firstOrNull { it.isFocusable })?.requestFocus()
     }
 
     private fun escolherPacote() = trabalho.execute {

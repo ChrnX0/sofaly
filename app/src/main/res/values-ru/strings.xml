@@ -281,8 +281,8 @@
     <string name="diag_lat">%1$d мс до интернета</string>
     <string name="diag_sem_resp">интернет не отвечает</string>
     <string name="diag_wifi">%1$s · сигнал %2$d дБм · %3$d Мбит/с · %4$s</string>
-    <string name="diag_validou">Android проверил Wi-Fi</string>
-    <string name="diag_nao_validou">Android НЕ подтвердил Wi-Fi</string>
+    <string name="diag_validou">Android проверил сеть</string>
+    <string name="diag_nao_validou">Android НЕ подтвердил сеть</string>
     <string name="diag_net_ok">работает (тест за %1$d мс) · %2$s</string>
     <string name="diag_net_falhou">тест не дошёл до Google · %1$s</string>
     <string name="diag_net_estranha">странный ответ (%1$d): сеть может требовать вход · %2$s</string>

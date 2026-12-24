@@ -65,10 +65,24 @@ class IdiomaRapidoTest {
     }
 
     @Test fun chaveTituloIgualAntes() {
-        for (s in nomes(40_000)) {
+        for (s in nomes(40_000).filterNot(::temOutraEscrita)) {
             assertEquals("chave de <$s>", chaveAntes(s), Idioma.chaveTitulo(s))
             assertEquals("chave (memória) de <$s>", chaveAntes(s), Idioma.chaveTitulo(s))
         }
+    }
+
+    // Título com letra de outra escrita muda de propósito em 24/12/2026 (a chave antiga jogava essas letras fora).
+    private fun temOutraEscrita(s: String) = s.codePoints().anyMatch {
+        Character.isLetter(it) && Character.UnicodeScript.of(it) !in setOf(Character.UnicodeScript.LATIN, Character.UnicodeScript.COMMON)
+    }
+
+    @Test fun tituloDeOutraEscritaGuardaAsLetras() {
+        assertEquals("брат 2", Idioma.chaveTitulo("Брат 2 (2000) [L]"))
+        assertEquals("елки 2", Idioma.chaveTitulo("Ёлки 2"))
+        assertEquals("千と千尋の神隠し", Idioma.chaveTitulo("千と千尋の神隠し (2001)"))
+        assertEquals("брат 2|2000", InfoExterna.chaveNomeAno("Брат 2 4K", 2000))
+        // A parte latina de um título misto continua como sempre foi.
+        assertEquals("duna дюна", Idioma.chaveTitulo("Duna / Дюна (2021)"))
     }
 
     @Test fun versaoSemMarcaENomeLimpoIgualAntes() {
@@ -79,7 +93,7 @@ class IdiomaRapidoTest {
             assertEquals("versao de <$s>/<$g>", versaoAntes(s, g), Idioma.versao(s, g))
             assertEquals("semMarca de <$s>", semMarcaAntes(s), Idioma.semMarca(s))
             assertEquals("nomeLimpo de <$s>", nomeLimpoAntes(s), Vod.nomeLimpo(s))
-            assertEquals("chaveNomeAno de <$s>", chaveNomeAnoAntes(s, 2000 + i % 30), InfoExterna.chaveNomeAno(s, 2000 + i % 30))
+            if (!temOutraEscrita(s)) assertEquals("chaveNomeAno de <$s>", chaveNomeAnoAntes(s, 2000 + i % 30), InfoExterna.chaveNomeAno(s, 2000 + i % 30))
         }
     }
 

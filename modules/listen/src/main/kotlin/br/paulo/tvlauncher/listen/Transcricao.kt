@@ -20,7 +20,7 @@ object Transcricao {
     data class Trecho(val inicioMs: Long, val fimMs: Long, val texto: String, val quem: String = "")
 
     /** Dos formatos que o episódio oferece, o melhor para sincronizar (JSON > VTT > SRT), preferindo a língua da TV. */
-    fun escolher(l: List<PodcastFeed.Transcricao>, idioma: String = Locale.getDefault().language): PodcastFeed.Transcricao? {
+    fun escolher(l: List<PodcastFeed.Transcricao>, idioma: String = br.paulo.tvlauncher.LanguageCode.of()): PodcastFeed.Transcricao? {
         fun nota(t: PodcastFeed.Transcricao): Int {
             val tipo = t.tipo.lowercase()
             val formato = when {

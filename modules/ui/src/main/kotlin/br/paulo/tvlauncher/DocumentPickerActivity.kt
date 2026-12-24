@@ -122,6 +122,8 @@ class DocumentPickerActivity : Activity() {
     private fun desenhar(id: DocumentIds.Id, lugar: String, itens: List<TvDocumentsProvider.Companion.Item>) {
         val pastas = itens.filter { it.pasta }
         val arquivos = itens.filter { !it.pasta }
+        // Só os do tipo que o app pediu: numa pasta só com outros, a tela ficava em branco, sem dizer nada (24/12/2026).
+        val servem = if (modo == DocumentIds.Modo.ABRIR) arquivos.filter { DocumentIds.tipoServe(TvDocumentsProvider.tipoPorNome(it.nome), filtros) } else emptyList()
         montar(lugar) { c ->
             var foco: View? = null
             when (modo) {
@@ -137,13 +139,13 @@ class DocumentPickerActivity : Activity() {
             }
             for (p in pastas) linha(c, p.nome, null, true) { abrir(p.id) }
             if (modo == DocumentIds.Modo.ABRIR) {
-                for (a in arquivos.filter { DocumentIds.tipoServe(TvDocumentsProvider.tipoPorNome(it.nome), filtros) })
+                for (a in servem)
                     linha(c, a.nome, Formatter.formatShortFileSize(this, a.tamanho), false) { devolverArquivo(a.id) }
             } else if (arquivos.isNotEmpty()) {
                 // Escolhendo pasta, os arquivos não se escolhem; a contagem mostra que é a pasta certa (ex.: as ROMs).
                 legenda(c, getString(R.string.dp_arquivos, arquivos.size))
             }
-            if (pastas.isEmpty() && (modo != DocumentIds.Modo.ABRIR || arquivos.isEmpty())) legenda(c, getString(R.string.dp_vazia))
+            if (pastas.isEmpty() && (modo != DocumentIds.Modo.ABRIR || servem.isEmpty())) legenda(c, getString(R.string.dp_vazia))
             foco
         }
     }

@@ -8,6 +8,7 @@ import android.util.Log
 import br.paulo.tvlauncher.TvNotice
 import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.family.CuidarDeLongeTv
+import br.paulo.tvlauncher.TimeText
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.family.CuidarDeLonge
 import br.paulo.tvlauncher.alarm.FeriadosTv
@@ -105,7 +106,7 @@ object HomeCardsTv {
         if (!ligado(ctx, Extras.Chave.CARTAO_LEMBRETE_CASA)) return emptyList()
         // A pílula mostra a lista inteira de hoje, com e sem Feito: o "remédio às 20h" aparece desde cedo.
         return HomeCards.lembretesDeHoje(lembretes(ctx, todos = true), hoje()).map { l ->
-            ctx.getString(R.string.hc_hoje, l.texto) + (l.minuto?.let { " · %02d:%02d".format(Locale.ROOT, it / 60, it % 60) } ?: "")
+            ctx.getString(R.string.hc_hoje, l.texto) + (l.minuto?.let { " · " + TimeText.minuteOfDay(it) } ?: "")
         }
     }
 

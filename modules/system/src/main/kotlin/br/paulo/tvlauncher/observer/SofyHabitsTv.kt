@@ -57,14 +57,16 @@ object SofyHabitsTv {
         }
     }
 
-    @Synchronized private fun note(ctx: Context, id: String, hour: Int, pct: Int) {
+    // Trava do Observador, não uma própria: a batida dele chama o [note] com ela na mão e o [save] a pede pelo learning. Com
+    // duas travas, uma batida junto com a gravação do volume da LG parava as duas threads para sempre (24/12/2026).
+    private fun note(ctx: Context, id: String, hour: Int, pct: Int): Unit = synchronized(ObserverStore.lock) {
         val all = load(ctx)
         SofyHabits.noteVolume(all.getOrPut(id) { SofyHabits.Person() }, hour, pct.coerceIn(0, 100))
         val now = System.currentTimeMillis()
         if (ClockAge.of(lastSave, now) > 30 * 60_000L) { lastSave = now; save(ctx) }
     }
 
-    @Synchronized fun save(ctx: Context) {
+    fun save(ctx: Context): Unit = synchronized(ObserverStore.lock) {
         val all = people ?: return
         ObserverStore.learning(ctx).edit().putString("habits", SofyHabits.toJson(all).toString()).apply()
     }
@@ -75,14 +77,14 @@ object SofyHabitsTv {
     fun peopleCount(ctx: Context): Int = runCatching { load(ctx.applicationContext).size }.getOrDefault(0)
 
     /** Esquece os hábitos do perfil [key] (apagar um perfil local, PR 6). */
-    @Synchronized fun forgetProfile(ctx: Context, key: String) {
+    fun forgetProfile(ctx: Context, key: String): Unit = synchronized(ObserverStore.lock) {
         if (key.isEmpty()) return
         val all = load(ctx.applicationContext)
         if (all.remove(SofyHabits.profileId(key)) == null) return
         ObserverStore.learning(ctx.applicationContext).edit().putString("habits", SofyHabits.toJson(all).toString()).apply()
     }
 
-    @Synchronized fun forget(ctx: Context) {
+    fun forget(ctx: Context): Unit = synchronized(ObserverStore.lock) {
         people = HashMap(); lastSave = 0L
         ObserverStore.learning(ctx.applicationContext).edit().remove("habits").apply()
     }

@@ -111,9 +111,18 @@ private fun MainActivity.abrirSemTrava(pacote: String) {
         ?: packageManager.getLaunchIntentForPackage(pacote)
         ?: run { if (!todosAbertos) cruz?.naoAbriu(); return }   // sem tela para abrir: a cruz avisa, não falha calada
     intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-    startActivity(intent)
+    // O Android recusa a tela de abrir que o app não exporta ou protege com permissão (SecurityException), e a que sumiu
+    // numa atualização em curso (ActivityNotFoundException): a cruz avisa, em vez de a HOME cair (24/12/2026).
+    try { startActivity(intent) }
+    catch (e: SecurityException) { recusouAbrir(pacote, e); return }
+    catch (e: android.content.ActivityNotFoundException) { recusouAbrir(pacote, e); return }
     br.paulo.tvlauncher.observer.SofyRepairTv.expectApp(this, pacote)   // Sofy: o app tem que aparecer
     contarAbertura(pacote)
+}
+
+private fun MainActivity.recusouAbrir(pacote: String, e: RuntimeException) {
+    android.util.Log.w("TvLauncher.Apps", "não abriu $pacote: ${e.javaClass.simpleName}")
+    if (todosAbertos) AvisoTv.rapido(this, nomeDe(pacote), getString(R.string.cruz_nao_abriu)) else cruz?.naoAbriu()
 }
 
 internal fun MainActivity.prefsApps() = getSharedPreferences(PREFS_CRUZ_APPS, android.content.Context.MODE_PRIVATE)

@@ -5,6 +5,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import br.paulo.tvlauncher.Estilo
+import br.paulo.tvlauncher.resources.R
 
 /**
  * Os chips da gaveta da Ilha ([montarGaveta]): achar os que estão de pé, recolher os que não estão em foco para só o
@@ -16,7 +17,14 @@ private class ChipGuardado(
     val textos: List<Pair<TextView, Int>>, val padIni: Int, val padFim: Int, val minLarg: Int,
     val ultimo: View?, val margemFim: Int,
 )
-private val chipsGuardados = java.util.WeakHashMap<View, ChipGuardado>()
+/**
+ * Guardado no próprio chip (tag), não numa lista global: o [ChipGuardado] segura os textos, que seguram o chip e a HOME
+ * inteira, então um WeakHashMap<chip, guardado> nunca soltava a HOME refeita com a gaveta aberta (24/12/2026; o mesmo
+ * engano do VozFoco em 20/11).
+ */
+private var View.guardado: ChipGuardado?
+    get() = getTag(R.id.ilha_chip_guardado) as? ChipGuardado
+    set(v) = setTag(R.id.ilha_chip_guardado, v)
 
 private fun textosDe(v: View, saida: MutableList<TextView> = ArrayList()): List<TextView> {
     if (v is TextView) saida += v
@@ -47,11 +55,11 @@ private fun restaurarArvore(v: View) {
 }
 
 private fun recolherChip(c: View) {
-    if (c in chipsGuardados) return
+    if (c.guardado != null) return
     val ctx = c.context
     val textos = textosDe(c).map { it to it.visibility }
     val ultimo = (c as? ViewGroup)?.let { g -> (0 until g.childCount).map { g.getChildAt(it) }.lastOrNull { it.visibility != View.GONE } }
-    chipsGuardados[c] = ChipGuardado(textos, c.paddingStart, c.paddingEnd, c.minimumWidth, ultimo,
+    c.guardado = ChipGuardado(textos, c.paddingStart, c.paddingEnd, c.minimumWidth, ultimo,
         (ultimo?.layoutParams as? ViewGroup.MarginLayoutParams)?.marginEnd ?: 0)
     for ((t, _) in textos) t.visibility = View.GONE
     // Só o ícone: folga igual dos dois lados e sem a folga do fim, como as pílulas das asas (compactarSoIcone).
@@ -61,7 +69,8 @@ private fun recolherChip(c: View) {
 }
 
 private fun restaurarChip(c: View) {
-    val g = chipsGuardados.remove(c) ?: return
+    val g = c.guardado ?: return
+    c.guardado = null
     for ((t, vis) in g.textos) t.visibility = vis
     c.setPaddingRelative(g.padIni, c.paddingTop, g.padFim, c.paddingBottom)
     c.minimumWidth = g.minLarg

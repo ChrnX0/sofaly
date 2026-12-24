@@ -72,7 +72,8 @@ internal fun MainActivity.abrirCongelado(card: AllAppsScreen.Card) {
                 ui.post {
                     if (isDestroyed) return@post
                     if (motivo != null) { mostrarAviso(getString(R.string.aa_unfreeze_failed, card.name, AppFailureReason.onTv(this, motivo))); return@post }
-                    if (i == 1) prefsApps().edit().putStringSet("recongelar", (prefsApps().getStringSet("recongelar", null).orEmpty() + card.pkg)).apply()
+                    val marcados = prefsApps().getStringSet("recongelar", null).orEmpty()
+                    prefsApps().edit().putStringSet("recongelar", if (i == 1) marcados + card.pkg else marcados - card.pkg).apply()
                     preencherApps(); lerDadosTodos(card.pkg)
                     abrir(card.pkg)
                 }
@@ -91,12 +92,17 @@ internal fun MainActivity.recongelarPendentes() {
     // Versão da Play: nada de congelar de novo (também o que ficou marcado antes de virar a versão da Play).
     if (!podeCongelar()) return
     Fundo.rodar("Recongelar") {
-        for (p in pendentes) {
+        val falharam = pendentes.filter { p ->
             val antes = runCatching { ObserverTv.beforeFreeze(this) }.getOrNull()
             val motivo = PainelApps.ocultar(this, p, true)
             if (motivo == null && antes != null) runCatching { ObserverTv.startTrial(this, p, antes) }
             Log.i("TvLauncher.Apps", "congelar de novo $p na volta => ${motivo ?: "ok"}")
+            motivo != null
         }
+        // Sem dono quem congela é o shell, que pode ainda não ter conectado: antes o pedido era esquecido e o app ficava solto.
+        val sobra = MenuApp.aindaPorCongelar(falharam, TvOwner.isOwner(this)) { p -> runCatching { packageManager.getPackageInfo(p, 0) }.isSuccess }
+        // Na thread da tela, como as outras mudanças desta lista (e mesmo com a HOME já fechada).
+        if (sobra.isNotEmpty()) ui.post { prefsApps().edit().putStringSet("recongelar", prefsApps().getStringSet("recongelar", null).orEmpty() + sobra).apply() }
         ui.post { if (!isDestroyed) { preencherApps(); if (todosAbertos) lerDadosTodos(null) } }
     }
 }

@@ -91,7 +91,6 @@ object JuntoRegras {
         Tipo.ARQUIVO -> nome?.substringAfterLast('/')?.trim()?.takeIf { it.isNotEmpty() }?.let { "arquivo:${it.take(200)}" }
     }
 
-    /** "Globo HD", "GLOBO FHD ²", "[BR] Globo" -> "globo". Tira qualidade, país e símbolos. */
     /** A chave do que o player de filmes/séries toca: TMDB quando tem (episódio com temporada e número), senão o arquivo. */
     fun chaveVod(tmdb: Int?, temporada: Int?, episodio: Int?, arquivo: String?): String? = when {
         tmdb != null && tmdb > 0 && temporada != null && episodio != null && temporada > 0 && episodio > 0 -> chave(Tipo.SERIE, tmdb, temporada, episodio)
@@ -99,12 +98,16 @@ object JuntoRegras {
         else -> chave(Tipo.ARQUIVO, null, nome = arquivo?.substringBefore('?'))
     }
 
-    fun normalizarCanal(nome: String): String {
-        var n = java.text.Normalizer.normalize(nome.lowercase(), java.text.Normalizer.Form.NFD).replace(Regex("\\p{M}+"), "")
-        n = n.replace(Regex("\\[[^]]*]|\\([^)]*\\)"), " ")
-        n = n.replace(Regex("\\b(fhd|uhd|hd|sd|4k|h265|hevc|br|pt|1080p|720p)\\b"), " ")
-        return n.replace(Regex("[^a-z0-9]+"), " ").trim().replace(' ', '-')
-    }
+    private val entreParenteses = Regex("\\[[^]]*]|\\([^)]*\\)")
+    private val FORA_DO_NOME = setOf("fhd", "uhd", "hd", "sd", "4k", "h265", "hevc", "br", "pt", "1080p", "720p")
+
+    /**
+     * "Globo HD", "GLOBO FHD ²", "[BR] Globo" -> "globo"; "Россия 1 HD" -> "россия-1". Tira qualidade, país e símbolos.
+     * As letras de outras escritas ficam (24/12/2026): antes "Россия 1" e "НТВ 1" viravam os dois "1", e o canal reserva e
+     * o "Continuar em outra TV" abriam um canal que não era o pedido.
+     */
+    fun normalizarCanal(nome: String): String =
+        NameFold.fold(nome.replace(entreParenteses, " ")).split(' ').filter { it.isNotEmpty() && it !in FORA_DO_NOME }.joinToString("-")
 
     /**
      * A chave existe nesta versão? Canal ao vivo só vem das contas de TV, que a versão da Play não tem

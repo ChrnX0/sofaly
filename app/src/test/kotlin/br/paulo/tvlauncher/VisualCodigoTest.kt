@@ -133,4 +133,24 @@ class VisualCodigoTest {
         assertEquals(emptyList<String>(), br.paulo.tvlauncher.settings.FontChoice.FONTS.map { it.id } - VisualCodigo.LETRAS_CURTO.toSet())
         assertTrue("cabem 63 letras", VisualCodigo.LETRAS_CURTO.size <= 63)
     }
+
+    /** Todo tamanho de letra que o app oferece vai e volta, no comprido e no curto (24/12/2026: 80 e 90 sumiam calados). */
+    @Test fun todoTamanhoDeLetraVaiEVolta() {
+        for (n in br.paulo.tvlauncher.settings.TamanhoTexto.OPCOES) {
+            val x = comLetra.copy(texto = n)
+            assertEquals("comprido $n", x, VisualCodigo.decodificar(VisualCodigo.codificar(x)))
+            assertEquals("curto $n", x, VisualCodigo.decodificar(VisualCodigo.curto(x)))
+        }
+    }
+
+    /** O código da letra menor também recusa letra trocada e vizinhas invertidas (nunca vira um código do outro resto). */
+    @Test fun curtoDaLetraMenorRecusaErroDeDigitacao() {
+        for (n in listOf(80, 90)) {
+            val c = VisualCodigo.curto(comLetra.copy(texto = n)).replace("-", "")
+            for (i in c.indices) for (l in "0123456789ABCDEFGHJKMNPQRSTVWXYZ") if (l != c[i])
+                assertNull(VisualCodigo.decodificar(c.replaceRange(i, i + 1, l.toString())))
+            for (i in 0 until c.lastIndex) if (c[i] != c[i + 1])
+                assertNull(VisualCodigo.decodificar(c.substring(0, i) + c[i + 1] + c[i] + c.substring(i + 2)))
+        }
+    }
 }

@@ -281,8 +281,8 @@
     <string name="diag_lat">到互联网 %1$d 毫秒</string>
     <string name="diag_sem_resp">互联网无响应</string>
     <string name="diag_wifi">%1$s · 信号 %2$d dBm · %3$d Mbps · %4$s</string>
-    <string name="diag_validou">Android 已验证 Wi-Fi</string>
-    <string name="diag_nao_validou">Android 未验证 Wi-Fi</string>
+    <string name="diag_validou">Android 已验证网络</string>
+    <string name="diag_nao_validou">Android 未验证网络</string>
     <string name="diag_net_ok">正常（测试 %1$d 毫秒）· %2$s</string>
     <string name="diag_net_falhou">测试未能连到 Google · %1$s</string>
     <string name="diag_net_estranha">异常响应（%1$d）：网络可能需要登录 · %2$s</string>

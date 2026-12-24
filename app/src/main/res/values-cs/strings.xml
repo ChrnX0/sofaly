@@ -336,8 +336,8 @@
     <string name="diag_lat">%1$d ms k internetu</string>
     <string name="diag_sem_resp">internet neodpovídá</string>
     <string name="diag_wifi">%1$s · signál %2$d dBm · %3$d Mb/s · %4$s</string>
-    <string name="diag_validou">Android ověřil Wi-Fi</string>
-    <string name="diag_nao_validou">Android NEověřil Wi-Fi</string>
+    <string name="diag_validou">Android ověřil síť</string>
+    <string name="diag_nao_validou">Android NEověřil síť</string>
     <string name="diag_net_ok">funguje (test za %1$d ms) · %2$s</string>
     <string name="diag_net_falhou">test se nedostal ke Googlu · %1$s</string>
     <string name="diag_net_estranha">zvláštní odpověď (%1$d): síť možná vyžaduje přihlášení · %2$s</string>

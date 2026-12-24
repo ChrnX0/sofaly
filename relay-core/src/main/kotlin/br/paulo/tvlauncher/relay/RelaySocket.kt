@@ -6,6 +6,7 @@ import java.io.InputStream
 import java.io.OutputStream
 import java.net.InetSocketAddress
 import java.net.Socket
+import java.net.SocketTimeoutException
 import java.security.MessageDigest
 import javax.net.ssl.SSLSocket
 import javax.net.ssl.SSLSocketFactory
@@ -84,14 +85,22 @@ class RelaySocket private constructor(private val sock: SSLSocket, private val e
             return o.toByteArray()
         }
 
-        /** Lê um quadro do servidor (sem máscara). Devolve opcode e dados; -1 = fechou. Puro, para o teste. */
+        /**
+         * Lê um quadro do servidor (sem máscara). Devolve opcode e dados; -1 = fechou. Puro, para o teste.
+         * SocketTimeoutException só sai ANTES do primeiro byte (silêncio normal: quem chama manda ping e lê de novo).
+         * Com o quadro já começado vira IOException: lendo de novo, o resto dele passaria por cabeçalho do próximo.
+         */
         fun lerQuadro(inp: InputStream): Pair<Int, ByteArray> {
             val b0 = inp.read(); if (b0 < 0) return -1 to ByteArray(0)
+            return try { restoDoQuadro(b0, inp) } catch (e: SocketTimeoutException) { throw IOException("parou no meio do quadro", e) }
+        }
+
+        private fun restoDoQuadro(b0: Int, inp: InputStream): Pair<Int, ByteArray> {
             val b1 = inp.read(); if (b1 < 0) return -1 to ByteArray(0)
             var n = (b1 and 0x7F).toLong()
             if (n == 126L) n = ((ler(inp) shl 8) or ler(inp)).toLong()
             else if (n == 127L) { n = 0; repeat(8) { n = (n shl 8) or ler(inp).toLong() } }
-            if (n > MAX_MENSAGEM) throw IOException("mensagem grande demais")
+            if (n !in 0..MAX_MENSAGEM) throw IOException("mensagem grande demais")
             val masc = if (b1 and 0x80 != 0) ByteArray(4) { ler(inp).toByte() } else null
             val d = ByteArray(n.toInt()); var lido = 0
             while (lido < d.size) { val r = inp.read(d, lido, d.size - lido); if (r < 0) throw IOException("fechou no meio"); lido += r }

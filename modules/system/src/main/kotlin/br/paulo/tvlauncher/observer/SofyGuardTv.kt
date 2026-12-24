@@ -23,7 +23,8 @@ object SofyGuardTv {
     private const val PIN_GAP_MS = 6 * 3_600_000L
 
     private val lost = SofyGuard.LostMeter()
-    @Volatile private var lostAt = 0L
+    /** null = nunca. Com 0 no lugar, o relógio que conta desde o boot calava a dica na 1ª meia hora da TV ligada. */
+    @Volatile private var lostAt: Long? = null
     private val stuckAt = HashMap<Int, Long>()
 
     private fun prefs(ctx: Context) = ctx.getSharedPreferences(ObserverStore.PREFS, Context.MODE_PRIVATE)
@@ -32,18 +33,21 @@ object SofyGuardTv {
     fun key(ctx: Context, e: KeyEvent) {
         if (e.action != KeyEvent.ACTION_DOWN) return
         val now = SystemClock.elapsedRealtime()
-        if (e.repeatCount == 0 && lost.key(e.keyCode, now) && ClockAge.of(lostAt, now) > LOST_GAP_MS) {
+        if (e.repeatCount == 0 && lost.key(e.keyCode, now) && passou(lostAt, now, LOST_GAP_MS)) {
             lostAt = now
             lostHelp(ctx.applicationContext)
         }
         if (SofyGuard.stuck(e.keyCode, e.repeatCount)) {
-            val last = synchronized(stuckAt) { stuckAt[e.keyCode] ?: 0L }
-            if (ClockAge.of(last, now) > STUCK_GAP_MS) {
+            val last = synchronized(stuckAt) { stuckAt[e.keyCode] }
+            if (passou(last, now, STUCK_GAP_MS)) {
                 synchronized(stuckAt) { stuckAt[e.keyCode] = now }
                 stuckKey(ctx.applicationContext, e.keyCode)
             }
         }
     }
+
+    /** Nunca aconteceu, ou já faz mais de [gapMs]. */
+    private fun passou(last: Long?, now: Long, gapMs: Long) = last == null || ClockAge.of(last, now) > gapMs
 
     /** 42: a dica de como voltar, uma vez a cada meia hora, e o barramento fica sabendo. */
     private fun lostHelp(app: Context) {

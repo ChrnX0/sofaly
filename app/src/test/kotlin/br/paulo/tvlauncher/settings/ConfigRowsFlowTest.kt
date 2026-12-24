@@ -98,6 +98,30 @@ class ConfigRowsFlowTest {
         assertTrue("a palavra não foi gravada", espera { LembretesTv.palavras(app) == listOf("Palmeiras") })
     }
 
+    /** O CEP é procurado na internet: sair das Configurações durante a busca não joga fora o que foi digitado. */
+    @Test fun sairDuranteABuscaDoCepNaoPerdeOEndereco() {
+        br.paulo.tvlauncher.weather.LocalClima.limpar(app)
+        br.paulo.tvlauncher.telas.RedeDeTeste.ligar { url ->
+            if ("viacep.com.br" in url) """{"cep":"01001-000","bairro":"Sé","localidade":"São Paulo","uf":"SP"}""" else null
+        }
+        try {
+            val c = abrir {}
+            val a = c.get()
+            fila(a, "getTrabalho").execute { runCatching { solta.await(30, TimeUnit.SECONDS) } }
+            val aba = android.widget.LinearLayout(a)
+            chama(null, Class.forName("br.paulo.tvlauncher.settings.ConfigAppearanceTabKt"), "abaAparencia", a, aba)
+            linha(aba, a.getString(R.string.cl_end_clima))!!.performClick()
+            val caixa = ShadowDialog.getLatestDialog() as CaixaTv.Janela
+            todas(caixa.window!!.decorView).filterIsInstance<EditText>().first().setText("01001000")
+            caixa.getButton(DialogInterface.BUTTON_POSITIVE)!!.performClick()
+            c.pause().stop().destroy()
+            assertTrue("o endereço não foi gravado", espera { br.paulo.tvlauncher.weather.LocalClima.ler(app)?.cep == "01001000" })
+        } finally {
+            br.paulo.tvlauncher.telas.RedeDeTeste.desligar()
+            br.paulo.tvlauncher.weather.LocalClima.limpar(app)
+        }
+    }
+
     /** OK antes de a leitura chegar: quem tinha "original" gravado passa a "dublado", não fica no mesmo valor. */
     @Test fun okNoAudioTrocaOValorGravado() {
         IdiomaPlayer.definirPadrao(app, Idioma.Pref.ORIGINAL)

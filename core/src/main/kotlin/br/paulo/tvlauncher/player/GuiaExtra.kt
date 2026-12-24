@@ -17,16 +17,13 @@ import java.text.Normalizer
 object GuiaExtra {
     /** Palavras de qualidade/formato que não fazem parte do nome do canal (comparadas já normalizadas). */
     private val SUFIXOS = setOf("hd", "fhd", "sd", "uhd", "4k", "hdr", "hevc", "h264", "h265", "fullhd", "720p", "1080p", "2160p")
-    private val MARCAS = Regex("\\p{Mn}+")
-    private val SEPARADORES = Regex("[^a-z0-9]+")
 
     /**
-     * "SporTV 2 FHD" -> "sportv2"; "Globo HD (SP)" -> "globosp"; "ESPN²" -> "espn2". Vazio = sem nome que preste
-     * (aí o canal não casa por nome).
+     * "SporTV 2 FHD" -> "sportv2"; "Globo HD (SP)" -> "globosp"; "ESPN²" -> "espn2"; "Россия 1 HD" -> "россия1". Vazio =
+     * sem nome que preste (aí o canal não casa por nome). O NFKD antes do [NameFold.fold] é o que faz "²" valer "2".
      */
     fun normalizarNome(nome: String): String {
-        val semAcento = Normalizer.normalize(nome, Normalizer.Form.NFKD).replace(MARCAS, "").lowercase()
-        val palavras = semAcento.split(SEPARADORES).filter { it.isNotEmpty() }
+        val palavras = NameFold.fold(Normalizer.normalize(nome, Normalizer.Form.NFKD)).split(' ').filter { it.isNotEmpty() }
         // Tira as palavras de qualidade em qualquer posição ("Globo HD SP"), mas nunca o nome inteiro ("HD" sozinho
         // continua "hd": um canal chamado só "4K" ainda é um nome).
         val limpas = palavras.filter { it !in SUFIXOS }.ifEmpty { palavras }

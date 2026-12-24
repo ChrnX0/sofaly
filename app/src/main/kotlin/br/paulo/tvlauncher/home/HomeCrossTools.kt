@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.TimeText
 import br.paulo.tvlauncher.AlarmesActivity
 import br.paulo.tvlauncher.BrowserActivity
 import br.paulo.tvlauncher.CasaActivity
@@ -23,11 +24,10 @@ import br.paulo.tvlauncher.trocarIconeSofaly
 internal fun MainActivity.ferramentasDaCruz(): List<HomeCruz.Item> {
     // Ferramentas (21/11/2026, Paulo: entra no lugar do Continuar, "vamos ver o q colocar aqui"): o que a casa usa
     // para cuidar da TV e do dia. Começa com o que já existe; a lista é dele para mudar.
-    val hora = android.text.format.DateFormat.getTimeFormat(this)
     val ferramentas = ArrayList<HomeCruz.Item>()
     ferramentas += itemDormir()
     ferramentas += HomeCruz.Item("t:despertador", getString(R.string.pr_despertador),
-        runCatching { br.paulo.tvlauncher.alarm.Despertador.proximo(this) }.getOrNull()?.let { (_, em) -> getString(R.string.tl_proximo, hora.format(java.util.Date(em))) }
+        runCatching { br.paulo.tvlauncher.alarm.Despertador.proximo(this) }.getOrNull()?.let { (_, em) -> getString(R.string.tl_proximo, TimeText.clock(em)) }
             ?: getString(R.string.al_nenhum),
         icCruz("t:despertador", IconeCruz.Tipo.DESPERTADOR), { abrirCatalogo(AlarmesActivity::class.java) })
     ferramentas += HomeCruz.Item("t:clima", getString(R.string.cl_clima),

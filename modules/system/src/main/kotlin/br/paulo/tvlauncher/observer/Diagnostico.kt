@@ -42,23 +42,38 @@ object Diagnostico {
 
     // ---------------------------------------------------------------- rede
 
-    /** Wi-Fi: conectado, nome, sinal e latência (reaproveita o medidor do chip de rede, Rede.medir). */
+    /** O título da linha da rede quando a TV está no cabo (nome próprio, igual em todas as línguas). */
+    const val CABO = "Ethernet"
+
+    /** A TV está no cabo? */
+    private fun noCabo(ctx: Context): Boolean {
+        val cm = ctx.getSystemService(ConnectivityManager::class.java)
+        @Suppress("DEPRECATION")
+        return cm.allNetworks.any { cm.getNetworkCapabilities(it)?.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) == true }
+    }
+
+    /**
+     * Wi-Fi: conectado, nome, sinal e latência (reaproveita o medidor do chip de rede, Rede.medir). TV no cabo: a linha
+     * vira "Ethernet" com a latência (24/12/2026: dizia "Wi-Fi desconectado", e o resumo culpava o Wi-Fi, com tudo bem).
+     */
     fun wifi(ctx: Context): Item {
         val r = Rede.medir(ctx)
-        if (!r.conectado) return Item("Wi-Fi", txt(R.string.diag_wifi_desc), 2)
         val latencia = if (r.ms >= 0) txt(R.string.diag_lat, r.ms) else txt(R.string.diag_sem_resp)
+        if (!r.conectado) return if (noCabo(ctx)) Item(CABO, latencia, r.nivel) else Item("Wi-Fi", txt(R.string.diag_wifi_desc), 2)
         return Item("Wi-Fi", txt(R.string.diag_wifi, r.nome, r.dbm, r.mbps, latencia), r.nivel)
     }
 
     /**
      * Internet de verdade: baixa a página de teste do Google (responde 204, vazia) pela rede ativa — a mesma que os
-     * apps usam (com VPN ligada, passa pela VPN). Também diz se o Android "validou" o Wi-Fi.
+     * apps usam (com VPN ligada, passa pela VPN). Também diz se o Android "validou" a rede (Wi-Fi ou cabo).
      */
     fun internet(ctx: Context): Item {
         val cm = ctx.getSystemService(ConnectivityManager::class.java)
         @Suppress("DEPRECATION")
-        val wifi = cm.allNetworks.firstOrNull { cm.getNetworkCapabilities(it)?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true }
-        val validado = wifi != null && cm.getNetworkCapabilities(wifi)?.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED) == true
+        val validado = cm.allNetworks.mapNotNull { cm.getNetworkCapabilities(it) }.any {
+            (it.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) || it.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET)) &&
+                it.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+        }
         val inicio = SystemClock.elapsedRealtime()
         val codigo = try {
             Http.call(Http.Request("https://connectivitycheck.gstatic.com/generate_204", connectMs = 5000, readMs = 5000,

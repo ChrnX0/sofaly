@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.family
 
+import br.paulo.tvlauncher.TimeText
 import br.paulo.tvlauncher.safeSummary
 import br.paulo.tvlauncher.AbrirOuAvisar
 import br.paulo.tvlauncher.resources.R
@@ -107,7 +108,7 @@ object ModoHospede {
     fun textoSaida(ctx: Context): String {
         val s = saida(ctx)
         if (s <= 0L) return ctx.getString(R.string.hos_saida_nenhuma)
-        val hora = android.text.format.DateFormat.getTimeFormat(ctx).format(java.util.Date(s))
+        val hora = TimeText.clock(s)
         return when (val d = HospedeRegras.diasAte(System.currentTimeMillis(), s, zona)) {
             0 -> ctx.getString(R.string.hos_saida_hoje, hora)
             1 -> ctx.getString(R.string.hos_saida_amanha, hora)

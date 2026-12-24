@@ -102,8 +102,8 @@ object DiarioDns {
     /** Uma consulta de nome já sem o tipo do Android (o que [registrar] precisa; também é o que os testes montam). */
     class Consulta(val pacote: String, val host: String, val ms: Long)
 
-    /** Soma as consultas no arquivo do dia de cada uma e apaga os dias além de [DIAS]. Só roda com a chave ligada. */
-    fun registrar(ctx: Context, consultas: List<Consulta>, agora: Long = System.currentTimeMillis()) {
+    /** Soma as consultas no arquivo do dia de cada uma e apaga os dias além de [DIAS]. Só roda com a chave ligada. Um lote por vez. */
+    @Synchronized fun registrar(ctx: Context, consultas: List<Consulta>, agora: Long = System.currentTimeMillis()) {
         if (!Extras.ligado(ctx, Extras.Chave.DIARIO_DNS)) return
         val porDia = HashMap<String, AgregadorDns>()
         for (c in consultas) {

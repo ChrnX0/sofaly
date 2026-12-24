@@ -347,6 +347,15 @@ class IdeiasDozeTest {
         assertEquals("TV e filmes", r.apps.single().nome)
     }
 
+    /** 24/12/2026: filme e episódio tocam na VodActivity e podcast na PodcastPlayerActivity; o cartão da semana não os somava. */
+    @Test fun retrospectivaContaFilmeSerieEPodcast() {
+        val m = 60_000L
+        fun tela(nome: String) = Retrospectiva.msNasTelas(listOf(Retrospectiva.EventoTela(1, "br.paulo.tvlauncher.$nome", 0),
+            Retrospectiva.EventoTela(2, "br.paulo.tvlauncher.$nome", 90 * m)), Retrospectiva.TELAS_PLAYER, 0, 120 * m)
+        for (t in listOf("PlayerActivity", "VodActivity", "RadioActivity", "PodcastPlayerActivity")) assertEquals(t, 90 * m, tela(t))
+        for (t in listOf("MainActivity", "FilmesActivity", "SeriesActivity", "GravacoesActivity")) assertEquals(t, 0L, tela(t))
+    }
+
     // Sofy, ideia 24: lembrete que veio do Meu time (palavra) avisa 10 min antes; o marcado à mão, 2 min.
     @Test fun lembreteDoTimeAvisaDezMinutosAntes() {
         val ini = agora + 3 * h
