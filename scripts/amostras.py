@@ -259,8 +259,9 @@ def adb(aparelho, *args):
 
 
 def extras(aparelho, pacote, *pares):
-    return adb(aparelho, "shell", "am", "broadcast", "-n", f"{pacote}/.ControleShizukuAdbReceiver",
-               "-a", f"{pacote}.EXTRAS", "--es", "o", *pares)
+    # O pacote mudou para tv.sofaly.launcher, mas as classes e as ações continuam em br.paulo.tvlauncher (AppIdentity.kt).
+    return adb(aparelho, "shell", "am", "broadcast", "-n", f"{pacote}/br.paulo.tvlauncher.ControleShizukuAdbReceiver",
+               "-a", "br.paulo.tvlauncher.EXTRAS", "--es", "o", *pares)
 
 
 def rodar(aparelho, base, pasta, pacote):
