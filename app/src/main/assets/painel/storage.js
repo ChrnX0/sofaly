@@ -17,7 +17,8 @@ let timerStorage = null;
 const mistoPorDisco = new Map();
 let avisoBackupPendente = null;   // { disco, modo, comum, arquivos, bytes, destinos }
 
-document.addEventListener('aba', (ev) => { if (ev.detail === 'sistema') carregarStorage(); else pararStorage(); });
+// Abrir Sistema solta também os eventos antigos da página (saude, extras, backup): só para de perguntar quem saiu dela.
+document.addEventListener('aba', (ev) => { if (ev.detail === 'sistema') carregarStorage(); else if (paginaAtual !== 'sistema') pararStorage(); });
 
 let tarefaStorage = false;   // a TV está copiando, formatando ou medindo: a pergunta de 5 em 5 s não para numa falha de rede
 function pararStorage() {

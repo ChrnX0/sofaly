@@ -1,0 +1,413 @@
+// Painel web com a TV respondendo FORA DE ORDEM, devagar ou caindo no meio, e com a pessoa tocando duas vezes ou saindo da
+// página antes da resposta (rodada final de depuração, 24/12/2026). Os outros scripts provam que cada tela abre e que cada
+// botão reage; aqui a TV de mentira segura uma resposta escolhida até o teste mandar soltar. Cada caso é um defeito que existia.
+// Uso: node scripts/panel-races.mjs [--painel pasta-do-painel] [--so texto] [--parte 1/3] [--chrome caminho]   (sai 1 se algo falhou)
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+import { RESPOSTAS } from './painel-tv-falsa.mjs';
+
+const require = createRequire(import.meta.url);
+let pw;
+try { pw = require('playwright'); } catch { pw = require('playwright-core'); }
+const opcao = (nome) => (process.argv.includes(nome) ? process.argv[process.argv.indexOf(nome) + 1] : undefined);
+// --painel: roda contra outra cópia dos arquivos (a da main antiga, para provar que o caso falhava antes do conserto).
+const PAINEL = path.resolve(opcao('--painel') || path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'app/src/main/assets/painel'));
+const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png',
+  '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
+
+// ---------- a TV de mentira ----------
+const CAI = Symbol('a TV some no meio da resposta');
+const erro = (status, corpo) => ({ [CAI]: false, status, corpo });
+const PRECISA_PIN = erro(403, { precisaPin: true, erro: 'PIN' });
+/** rotas['GET /api/x'] = (corpo, url) => resposta | erro(...) | CAI | promessa disso. Sem rota: a TV de exemplo. */
+let rotas = {};
+let chamadas = [];
+const pedidos = (rota) => chamadas.filter((c) => c.rota === rota);
+/** Uma resposta segurada: a rota espera [solta](valor). */
+function segura() { let solta; const espera = new Promise((ok) => { solta = ok; }); return { espera, solta }; }
+
+const servidor = http.createServer((req, res) => {
+  const url = new URL(req.url, 'http://x');
+  if (url.pathname.startsWith('/api/')) {
+    let texto = '';
+    req.on('data', (d) => { texto += d; });
+    req.on('end', async () => {
+      const rota = `${req.method} ${url.pathname}`;
+      let corpo = {};
+      try { corpo = texto ? JSON.parse(texto) : {}; } catch { /* envio de arquivo */ }
+      chamadas.push({ rota, corpo, url });
+      if (url.pathname === '/api/eventos') { res.writeHead(204); res.end(); return; }
+      const r = rotas[rota] ? await rotas[rota](corpo, url, res) : (RESPOSTAS[url.pathname] || {});
+      if (r === CAI) { req.socket.destroy(); return; }
+      const falhou = r && typeof r === 'object' && CAI in r;
+      // close: numa conexão reaproveitada o Chrome refaz sozinho o GET que caiu, e a falha nunca chegava à página.
+      res.writeHead(falhou ? r.status : 200, { 'Content-Type': 'application/json', Connection: 'close' });
+      res.end(JSON.stringify(falhou ? r.corpo : r));
+    });
+    return;
+  }
+  const arq = path.join(PAINEL, path.normalize(url.pathname === '/' ? 'index.html' : url.pathname.slice(1)).replace(/^(\.\.[/\\])+/, ''));
+  if (!arq.startsWith(PAINEL) || !fs.existsSync(arq) || fs.statSync(arq).isDirectory()) { res.writeHead(404); res.end(); return; }
+  res.writeHead(200, { 'Content-Type': TIPOS[path.extname(arq)] || 'application/octet-stream' });
+  fs.createReadStream(arq).pipe(res);
+});
+await new Promise((r) => servidor.listen(0, '127.0.0.1', r));
+const BASE = `http://127.0.0.1:${servidor.address().port}/`;
+
+// ---------- o navegador ----------
+const chrome = opcao('--chrome');
+const navegador = await pw.chromium.launch(chrome ? { executablePath: chrome } : (process.env.CI ? { channel: 'chrome' } : {}));
+const falhas = [];
+let casoAtual = '';
+const ok = (cond, msg) => { if (cond) console.log('  ok:', msg); else { falhas.push(`${casoAtual}: ${msg}`); console.log('  FALHOU:', msg); } };
+const ir = async (p, aba) => { await p.evaluate((a) => mudarAba(a, false), aba); await p.waitForTimeout(250); };
+/** Espera [cond] ficar verdadeira (até [ms]); devolve se ficou. */
+async function ate(cond, ms = 3000) {
+  for (const fim = Date.now() + ms; Date.now() < fim;) { if (await cond()) return true; await new Promise((r) => setTimeout(r, 40)); }
+  return !!await cond();
+}
+const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+
+const casos = [];
+const caso = (nome, fazer, extra = {}) => casos.push({ nome, fazer, ...extra });
+
+// ---------- câmera e microfone ----------
+/** Câmera de mentira que demora: cada pedido fica preso até window.liberarMidia(); window.vivas() conta as ligadas. */
+const CAMERA_LENTA = () => {
+  const presos = [], fluxos = [];
+  window.liberarMidia = () => { while (presos.length) presos.shift()(); };
+  window.vivas = () => fluxos.filter((f) => f.getTracks().some((t) => t.readyState === 'live')).length;
+  window.pedidosDeMidia = () => presos.length;
+  window.ligacoes = 0;   // a TV aceita o microfone ou a câmera (um celular por vez)
+  window.WebSocket = class { constructor() { window.ligacoes++; this.readyState = 1; this.bufferedAmount = 0; setTimeout(() => this.onopen && this.onopen(), 20); } send() {} close() { this.readyState = 3; } };
+  Object.defineProperty(navigator.mediaDevices, 'getUserMedia', { value: () => new Promise((certo) => {
+    presos.push(() => { const f = document.createElement('canvas').captureStream(1); fluxos.push(f); certo(f); });
+  }) });
+};
+caso('câmera do QR: sair da página antes de ela abrir', async ({ p }) => {
+  await ir(p, 'sistema');
+  await p.evaluate(() => { $('btnLerRecuperacao').click(); });
+  await ate(() => p.evaluate(() => pedidosDeMidia() === 1));
+  await p.evaluate(() => { pararQrRestaurar(); liberarMidia(); });
+  await espera(400);
+  ok(await p.evaluate(() => vivas()) === 0, 'a câmera que abriu tarde é desligada');
+}, { inicio: CAMERA_LENTA });
+caso('câmera do QR: dois toques', async ({ p }) => {
+  await ir(p, 'sistema');
+  await p.evaluate(() => { $('btnLerRecuperacao').click(); $('btnLerRecuperacao').click(); });
+  await ate(() => p.evaluate(() => pedidosDeMidia() === 2));
+  await p.evaluate(() => liberarMidia());
+  await espera(400);
+  await p.evaluate(() => pararQrRestaurar());
+  ok(await p.evaluate(() => vivas()) === 0, 'fechar desliga todas as câmeras');
+}, { inicio: CAMERA_LENTA });
+caso('microfone na TV: sair da página antes de ele abrir', async ({ p }) => {
+  await ir(p, 'celular');
+  await p.evaluate(() => $('btnMicTv').click());
+  await ate(() => p.evaluate(() => pedidosDeMidia() === 1));
+  await ir(p, 'inicio');
+  await p.evaluate(() => liberarMidia());
+  await espera(500);
+  ok(await p.evaluate(() => ligacoes) === 0, 'não ocupa o microfone da TV');
+  ok(await p.evaluate(() => vivas()) === 0, 'o microfone que abriu tarde é desligado');
+}, { inicio: CAMERA_LENTA });
+
+// ---------- arquivos ----------
+const PASTAS = (corpo, url) => {
+  const c = url.searchParams.get('caminho') || '';
+  return { caminho: c, livre: 5e9, total: 8e9, cortado: false, itens: c === '' ? [{ nome: 'Filmes', pasta: true, modificado: 1 }, { nome: 'Fotos', pasta: true, modificado: 1 }]
+    : [{ nome: 'Dentro', pasta: true, modificado: 1 }, { nome: 'a.bin', pasta: false, tamanho: 10, modificado: 1 }] };
+};
+caso('arquivos: a TV falha ao abrir uma pasta', async ({ p }) => {
+  let falha = false;
+  rotas['GET /api/arquivos'] = (c, u) => (falha ? CAI : PASTAS(c, u));
+  await ir(p, 'arquivos');
+  await p.evaluate(() => abrirPasta('Filmes'));
+  falha = true;
+  await p.evaluate(() => abrirPasta('Filmes/Dentro'));
+  ok(await p.evaluate(() => pastaAtual) === 'Filmes', 'a pasta atual continua a que está na tela (não vira a raiz)');
+});
+
+// ---------- vídeo e foto ----------
+caso('vídeo ao vivo: sair da página antes de a TV responder', async ({ p }) => {
+  let caiu = false;
+  rotas['GET /api/extras/video'] = (c, u, res) => { res.on('close', () => { caiu = true; }); return new Promise(() => {}); };
+  await ir(p, 'controle');
+  await p.evaluate(() => $('btnVideoControle').click());
+  await ate(() => pedidos('GET /api/extras/video').length);
+  await ir(p, 'inicio');
+  ok(await ate(() => caiu, 1500), 'o pedido é cortado (a TV só grava para um por vez)');
+  await ir(p, 'controle');
+  ok(await p.evaluate(() => $('videoControle').hidden && !$('btnVideoControle').hidden), 'ao voltar, o Controle mostra a foto');
+});
+
+// ---------- listas que chegam em outra ordem ----------
+caso('apps: o tempo de uso chega antes da lista', async ({ p }) => {
+  const lista = segura();
+  rotas['GET /api/uso'] = () => ({ minutos: {} });
+  rotas['GET /api/apps'] = () => lista.espera;
+  await p.evaluate(() => { apps = []; });
+  await ir(p, 'apps');
+  await espera(300);
+  ok(!/Nenhum app/.test(await p.evaluate(() => $('abaApps').innerText)), 'não diz "Nenhum app" enquanto a lista não chegou');
+  lista.solta(RESPOSTAS['/api/apps']);
+});
+const REDE = (horas) => ({ agora: 1.8e12, desde: 1.8e12 - horas * 3600e3, amostras: [], quedas: [],
+  resumo: { coberturaMs: horas * 3600e3, foraMs: 0, quedasInternet: 0, quedasDns: 0, maiorQuedaMs: 0, latMedia: 10, latP95: 20, dbmMedio: -50 }, eventos: [], donos: [], intervaloMin: 5 });
+caso('rede: "7 dias" tocado antes de "24 h" responder', async ({ p }) => {
+  const dia = segura();
+  rotas['GET /api/rede/historico'] = (c, u) => (u.searchParams.get('horas') === '24' ? dia.espera : REDE(168));
+  await ir(p, 'avancado');
+  await p.evaluate(() => { horasRede = 168; return carregarRede(); });
+  const antes = await p.evaluate(() => $('abaAvancado').innerText);
+  dia.solta(REDE(24));
+  await espera(300);
+  ok(await p.evaluate(() => $('abaAvancado').innerText) === antes, 'a resposta velha não troca o que a última escolha mostrou');
+});
+caso('listas de apps: trocar de modo com a lista anterior no ar', async ({ p }) => {
+  const tela = segura();
+  rotas['GET /api/app-choices'] = (c, u) => (u.searchParams.get('mode') === 'hidden' ? tela.espera
+    : { mode: u.searchParams.get('mode'), delegateAvailable: true, apps: [{ pkg: 'com.certo', name: 'Do modo novo', marked: false }] });
+  await ir(p, 'apps');
+  await p.evaluate(() => [...$('appcModos').querySelectorAll('button')].find((b) => b.textContent === 'Jogar').click());
+  await espera(250);
+  tela.solta({ mode: 'hidden', delegateAvailable: true, apps: [{ pkg: 'com.errado', name: 'Do modo velho', marked: false }] });
+  await espera(250);
+  const t = await p.evaluate(() => $('listaAppc').innerText);
+  ok(/Do modo novo/.test(t) && !/Do modo velho/.test(t), 'fica a lista do modo escolhido por último');
+});
+
+// ---------- despertador, rotinas e botões do controle ----------
+const ALARMES = { alarmes: [{ id: 1, horario: '07:00', dias: 0, nome: 'Um', ativo: true, som: 0 }, { id: 2, horario: '08:00', dias: 0, nome: 'Dois', ativo: true, som: 0 }], cenas: [], rampas: [90, 120] };
+caso('despertador: a chave de um alarme com o editor de outro aberto', async ({ p }) => {
+  rotas['GET /api/alarms'] = () => ALARMES;
+  rotas['POST /api/alarms'] = () => ALARMES;
+  await ir(p, 'casa');
+  await p.evaluate(() => { document.querySelectorAll('#listaAlarmes .botao-secundario')[0].click(); $('almNome').value = 'Nome novo'; });
+  await p.evaluate(() => document.querySelectorAll('#listaAlarmes input[type=checkbox]')[1].click());
+  await ate(() => pedidos('POST /api/alarms').length); await espera(200);
+  ok(await p.evaluate(() => !$('editorAlarme').hidden && $('almNome').value === 'Nome novo'), 'o editor continua aberto com o que foi digitado');
+});
+caso('despertador: dois toques em Salvar', async ({ p }) => {
+  const s = segura();
+  rotas['GET /api/alarms'] = () => ALARMES;
+  rotas['POST /api/alarms'] = () => s.espera;
+  await ir(p, 'casa');
+  await p.evaluate(() => { $('btnNovoAlarme').click(); const b = $('editorAlarme').querySelector('button[type=submit]'); b.click(); b.click(); });
+  await espera(300);
+  ok(pedidos('POST /api/alarms').length === 1, `cria um alarme só (foram ${pedidos('POST /api/alarms').length})`);
+  s.solta(ALARMES);
+});
+caso('rotinas: a lista de apps falhou uma vez', async ({ p }) => {
+  let falha = true;
+  rotas['GET /api/routines'] = () => ({ rotinas: [], cenas: [], ociosoOpcoes: [0] });
+  rotas['GET /api/apps'] = () => (falha ? CAI : RESPOSTAS['/api/apps']);
+  await ir(p, 'casa');
+  await p.evaluate(() => $('btnNovaRotina').click()); await espera(300);
+  falha = false;
+  await p.evaluate(() => { $('btnCancelarRotina').click(); $('btnNovaRotina').click(); }); await espera(300);
+  ok(await p.evaluate(() => $('rotApp').options.length) > 1, 'na próxima abertura a lista de apps aparece');
+});
+caso('botões do controle: salvar enquanto o editor troca de botão', async ({ p }) => {
+  const TECLAS = { cenas: [], rotulosApps: {}, teclas: [{ codigo: 1, nome: 'Vermelho', gestos: { toque: 'app:com.a' } }, { codigo: 2, nome: 'Verde', gestos: { toque: 'app:com.b' } }] };
+  const a = segura();
+  let vez = 0;
+  rotas['GET /api/remote-keys'] = () => TECLAS;
+  rotas['POST /api/remote-keys'] = () => TECLAS;
+  rotas['GET /api/apps'] = () => (vez++ ? a.espera : CAI);   // a 1ª falha (nada guardado); a 2ª demora
+  await ir(p, 'casa');
+  await p.evaluate(() => { $('tecBotaoSelect').value = '1'; $('btnConfigurarTecla').click(); }); await espera(300);
+  await p.evaluate(() => { $('tecBotaoSelect').value = '2'; $('btnConfigurarTecla').click(); }); await espera(150);
+  await p.evaluate(() => $('editorBotaoControle').querySelector('button[type=submit]').click());
+  await ate(() => pedidos('POST /api/remote-keys').length, 1500);
+  const c = (pedidos('POST /api/remote-keys')[0] || { corpo: { gestos: {} } }).corpo;
+  ok(c.tecla !== 2 || c.gestos.toque === 'app:com.b', `o botão 2 não recebe os gestos do botão 1 (tecla ${c.tecla}, ${c.gestos.toque})`);
+  a.solta(RESPOSTAS['/api/apps']);
+});
+
+// ---------- esperas que não podem morrer numa resposta perdida ----------
+const SERVICOS = (extra = {}) => ({ listas: [], atribuicaoTmdb: '', servicos: [
+  { id: 'trakt', nome: 'Trakt', login: 'codigo', situacao: 'entrando', sessao: { estado: 'esperando', codigo: 'ABCD', url: 'https://exemplo.com', urlDireta: 'https://exemplo.com', restaMs: 1000, ...extra } },
+  { id: 'mdblist', nome: 'MDBList', login: 'chave', situacao: 'desligado' }] });
+caso('serviços: digitar a chave de um enquanto outro espera o código', async ({ p }) => {
+  let resta = 90000;
+  rotas['GET /api/servicos'] = () => SERVICOS({ restaMs: resta -= 3000 });
+  await ir(p, 'tvfilmes');
+  await p.evaluate(() => { document.querySelector('#cfgServicos input[type=password]').value = 'minhachave1234567'; });
+  const n = pedidos('GET /api/servicos').length;
+  await ate(() => pedidos('GET /api/servicos').length > n, 5000); await espera(200);
+  ok(await p.evaluate(() => document.querySelector('#cfgServicos input[type=password]').value) === 'minhachave1234567', 'a pergunta de 3 em 3 s não apaga a chave digitada');
+});
+caso('serviços: uma resposta perdida durante a espera do código', async ({ p }) => {
+  let vez = 0;
+  rotas['GET /api/servicos'] = () => (++vez === 2 ? CAI : SERVICOS());
+  await ir(p, 'tvfilmes');
+  ok(await ate(() => vez >= 3, 8000), 'a página volta a perguntar');
+});
+caso('Claude pela internet: uma resposta perdida durante a configuração', async ({ p }) => {
+  let vez = 0;
+  const MCP = { ligado: true, rede: false, endereco: '', atalhos: '', passo: { id: 'entrar', titulo: 'Entre', texto: 'x', qr: false } };
+  rotas['GET /api/mcp'] = () => (vez++ >= 2 && vez < 5 ? CAI : MCP);
+  await ir(p, 'remoto');
+  ok(await ate(() => vez >= 6, 14000), 'a página volta a perguntar');
+});
+caso('pendrive: uma resposta perdida durante a cópia', async ({ p }) => {
+  let vez = 0;
+  rotas['GET /api/storage'] = () => (++vez === 2 ? CAI : { ...RESPOSTAS['/api/storage'], tarefa: 'formatar' });
+  await ir(p, 'sistema');
+  ok(await ate(() => vez >= 3, 13000), 'a página volta a perguntar');
+});
+caso('Transmitir: a TV some no meio do envio', async ({ p }) => {
+  rotas['GET /api/cast/estado'] = () => CAI;
+  await p.evaluate(() => {   // 20 perguntas de 2 em 2 s viram 20 de 5 ms
+    const real = window.setTimeout;
+    window.setTimeout = (f, ms, ...r) => real(f, ms === 2000 ? 5 : ms, ...r);
+    mostrar($('statusConfig'), 'Enviando…'); window.fimDoEnvio = false;
+    acompanharEnvio($('statusConfig')).then(() => { window.fimDoEnvio = true; });
+  });
+  await ate(() => p.evaluate(() => fimDoEnvio), 8000);
+  ok(await p.evaluate(() => $('statusConfig').textContent) !== 'Enviando…', 'o cartão diz que a TV não respondeu');
+});
+
+// ---------- atalhos e Desfazer ----------
+caso('estrelas: duas seguidas antes de a TV responder', async ({ p }) => {
+  let gravado = [];
+  rotas['GET /api/config'] = () => ({ atalhos: gravado });
+  rotas['POST /api/config'] = async (c) => { await espera(200); if (c.campo === 'atalhos') gravado = c.valor; return { atalhos: gravado }; };
+  await p.evaluate(() => { alternarAtalho('bloco:cartaoFamilia'); alternarAtalho('bloco:cartaoMural'); });
+  await ate(() => pedidos('POST /api/config').length === 2, 2000); await espera(400);
+  ok(gravado.length === 2, `as duas ficam (${gravado.join(', ')})`);
+});
+caso('atalho da Início: PIN cancelado', async ({ p }) => {
+  const campo = await p.evaluate(() => document.querySelector('[data-atalho^="config:"] input[type=checkbox]').closest('[data-atalho]').dataset.atalho.slice(7));
+  rotas['GET /api/config'] = () => ({ atalhos: ['config:' + campo], [campo]: false });
+  rotas['POST /api/config'] = () => PRECISA_PIN;
+  await p.evaluate(() => desenharAtalhos());
+  await p.evaluate(() => document.querySelector('#listaAtalhos input[type=checkbox]').click());
+  await p.waitForSelector('#modal:not([hidden])');
+  await p.click('#btnCancelarModal'); await espera(200);
+  ok(!await p.evaluate(() => document.querySelector('#listaAtalhos input[type=checkbox]').checked), `o interruptor (${campo}) volta para desligado`);
+});
+caso('Desfazer que falha não engana a próxima mudança', async ({ p }) => {
+  await p.evaluate(() => { avisoDesfazer('Um', true, async () => { throw new Error('a TV recusou'); }); });
+  await p.evaluate(() => document.querySelector('#toasts .toast-desfazer button').click());
+  await espera(700);   // o primeiro aviso já saiu da tela
+  await p.evaluate(() => avisoDesfazer('Outro', true, async () => {}));
+  await espera(100);
+  ok(await p.evaluate(() => !!document.querySelector('#toasts .toast-desfazer button')), 'a mudança seguinte ganha o próprio Desfazer');
+});
+
+// ---------- entrar, primeira configuração e endereço seguro ----------
+caso('entrar: a TV cai logo depois do PIN', async ({ p }) => {
+  rotas['GET /api/estado'] = () => CAI;
+  await p.evaluate(() => mostrarEntrar());
+  await p.fill('#campoPin', '000000'); await p.click('#btnEntrar');
+  await ate(() => p.evaluate(() => !$('btnEntrar').disabled)); await espera(200);
+  ok(await p.isVisible('#erroEntrar'), 'a tela de entrar mostra o motivo');
+});
+const CODIGO = 'a'.repeat(48);
+caso('primeira configuração: a TV falha logo depois de criar o PIN', async ({ p }) => {
+  let vez = 0, criado = false;
+  rotas['POST /api/primeira'] = () => { if (criado) return erro(409, { erro: 'esta TV já tem PIN' }); criado = true; return { ok: true }; };
+  rotas['GET /api/primeira/tv'] = () => (++vez === 1 ? CAI : { idiomaTv: 'Português', audio: 'pt', contasTv: 0 });
+  await p.evaluate((c) => iniciarPrimeira(c), CODIGO);
+  await p.fill('#primeiraPin', '123456'); await p.fill('#primeiraPin2', '123456');
+  await p.click('#btnPrimeiraOk'); await espera(300);
+  await p.evaluate(() => { for (const i of ['primeiraPin', 'primeiraPin2']) if (!$(i).value) $(i).value = '123456'; });
+  await p.click('#btnPrimeiraOk'); await espera(400);
+  ok(await p.evaluate(() => !$('telaPrimeira').hidden && $('tituloPrimeira').textContent === 'Idioma'), 'tentar de novo segue para o passo 2');
+});
+caso('primeira configuração: Voltar por cima do passo que esta TV não tem', async ({ p }) => {
+  rotas['GET /api/tv/contas'] = () => ({ existe: false });
+  await p.evaluate((c) => { iniciarPrimeira(c); primeira.passo = 4; mostrarPassoPrimeira(); }, CODIGO);
+  await p.click('#btnPrimeiraVoltar'); await espera(400);
+  ok(await p.evaluate(() => $('tituloPrimeira').textContent) === 'Modo completo', 'volta para o passo anterior de verdade');
+});
+caso('digital: a tela de entrar aberta não enche a TV de pedidos', async () => {
+  await espera(1200);
+  const n = pedidos('POST /api/chave/desafio').length;
+  ok(n === 1, `um desafio só (foram ${n})`);
+}, { rotas: () => { rotas['GET /api/chave/estado'] = () => ({ disponivel: true, temChaves: true }); rotas['POST /api/chave/desafio'] = () => ({ desafio: 'AAAA', rpId: 'x' }); } });
+
+const COM_CADEADO = () => {   // "localhost" faz o papel do endereço https em que este aparelho confia
+  rotas['GET /api/certificado'] = () => ({ pronto: true, ligado: true, endereco: BASE.replace('127.0.0.1', 'localhost') });
+  rotas['POST /api/entrar/qr'] = () => ({ ok: true });
+};
+caso('endereço seguro: abrir pelo QR da TV não troca de endereço', async ({ p }) => {
+  await espera(800);
+  ok(new URL(p.url()).hostname === '127.0.0.1', 'fica onde a sessão do QR vale');
+}, { hash: '#qr=' + CODIGO, rotas: COM_CADEADO });
+caso('endereço seguro: abrir sem código continua trocando', async ({ p }) => {
+  ok(await ate(() => new URL(p.url()).hostname === 'localhost'), 'vai para o endereço com cadeado');
+}, { rotas: COM_CADEADO });
+
+// ---------- textos e botões que ficavam errados ----------
+caso('Ctrl+K com a caixa vazia', async ({ p }) => {
+  await p.evaluate(() => abrirBusca()); await espera(200);
+  ok(await p.evaluate(() => [...document.querySelectorAll('#resultadosBusca .tipo')].some((t) => t.textContent === 'Página')), 'mostra as páginas do painel');
+});
+caso('Copiar tocado duas vezes', async ({ p }) => {
+  rotas['GET /api/mcp'] = () => ({ ligado: true, endereco: 'https://exemplo.ts.net/mcp', passo: { id: 'pronto', titulo: '', texto: '' } });
+  await ir(p, 'remoto');
+  const antes = await p.evaluate(() => $('iaCopiar').textContent);
+  await p.evaluate(() => $('iaCopiar').click()); await espera(200);
+  await p.evaluate(() => $('iaCopiar').click()); await espera(2000);
+  ok(await p.evaluate(() => $('iaCopiar').textContent) === antes, 'o botão volta a dizer Copiar');
+}, { contexto: { permissions: ['clipboard-read', 'clipboard-write'] } });
+caso('apps de IA liberados: incluir sem ter lido a lista', async ({ p }) => {
+  let falha = true;
+  rotas['GET /api/extras/mcp/hosts'] = () => (falha ? CAI : { hosts: ['ja.estava.com'] });
+  rotas['POST /api/extras/mcp/hosts'] = (c) => ({ hosts: c.hosts });
+  await ir(p, 'remoto'); await espera(200);
+  falha = false;
+  await p.evaluate(() => { $('iaHostNovo').value = 'novo.com'; $('iaHostAdicionar').click(); });
+  await p.waitForSelector('#modal:not([hidden])', { timeout: 3000 });
+  await p.click('#btnOkModal'); await ate(() => pedidos('POST /api/extras/mcp/hosts').length);
+  ok(((pedidos('POST /api/extras/mcp/hosts')[0] || { corpo: {} }).corpo.hosts || []).includes('ja.estava.com'), 'os domínios que já estavam na TV continuam');
+});
+caso('IA da Sofy: o cartão volta depois de uma falha', async ({ p }) => {
+  let falha = true;
+  rotas['GET /api/sofy/ai'] = () => (falha ? CAI : { provider: '', budget_usd: 20 });
+  await p.evaluate(() => { delete $('sofyIaProvedor').dataset.ligada; return sofyIa(); });
+  falha = false;
+  await p.evaluate(() => sofyIa());
+  ok(await p.evaluate(() => !$('cartaoSofyIa').hidden), 'na visita seguinte o cartão aparece');
+});
+caso('Enter num link do Controle', async ({ p }) => {
+  await ir(p, 'controle');
+  await p.evaluate(() => { const d = document.createElement('details'); d.innerHTML = '<summary id="resumoTeste">Mais</summary>x'; $('abaControle').prepend(d); $('resumoTeste').focus(); });
+  await p.keyboard.press('Enter'); await espera(300);
+  ok(pedidos('POST /api/tela/tecla').length === 0 && await p.evaluate(() => $('resumoTeste').parentElement.open), 'abre a parte na página e não manda OK para a TV');
+});
+
+// ---------- roda ----------
+const so = opcao('--so');
+const [parte, partes] = (opcao('--parte') || '1/1').split('/').map(Number);   // --parte 1/3: um terço dos casos (rodar os três ao mesmo tempo)
+for (const [i, c] of casos.entries()) {
+  if ((so && !c.nome.includes(so)) || i % partes !== parte - 1) continue;
+  casoAtual = c.nome;
+  console.log(c.nome);
+  rotas = {}; chamadas = [];
+  if (c.rotas) c.rotas();
+  const ctx = await navegador.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'block', locale: 'pt-BR', ...c.contexto });
+  const p = await ctx.newPage();
+  const erros = [];
+  p.on('pageerror', (e) => erros.push(e.message));
+  if (c.inicio) await p.addInitScript(c.inicio);
+  try {
+    await p.goto(BASE + (c.hash || ''));
+    await p.waitForFunction(() => !document.getElementById('telaPainel').hidden);
+    await espera(200);
+    await c.fazer({ p, ctx });
+    ok(!erros.length, 'sem erro de script' + (erros.length ? ': ' + erros.join(' | ').slice(0, 200) : ''));
+  } catch (e) { ok(false, 'parou: ' + e.message.split('\n')[0]); }
+  await ctx.close();
+}
+await navegador.close();
+servidor.closeAllConnections();
+servidor.close();
+console.log(falhas.length ? `\n${falhas.length} falha(s):\n- ${falhas.join('\n- ')}` : '\nTudo certo.');
+process.exit(falhas.length ? 1 : 0);
