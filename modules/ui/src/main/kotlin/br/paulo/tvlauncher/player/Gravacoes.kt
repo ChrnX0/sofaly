@@ -62,6 +62,8 @@ object Gravacoes {
         val agendadaId: String?, val destino: String,
     ) {
         val cano = CanoAoVivo()
+        /** As agendadas que esta gravação cobre (a que a começou e as do mesmo canal que entraram no meio): saem juntas no fim. */
+        val agendadas: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet<String>().apply { agendadaId?.let { add(it) } }
         val parar = AtomicBoolean(false)
         @Volatile var canal: InputStream? = null
         @Volatile var bytes = 0L
@@ -198,13 +200,8 @@ object Gravacoes {
 
     /** Depois de gravar: "toda semana" vai para a próxima; as outras saem da lista. */
     fun concluir(ctx: Context, id: String) = synchronized(this) {
-        salvar(ctx, agendadas(ctx).mapNotNull { a ->
-            when {
-                a.id != id -> a
-                a.semanal -> a.copy(inicio = GravacaoRegras.maisSemanas(a.inicio, 1), fim = GravacaoRegras.maisSemanas(a.fim, 1))
-                else -> null
-            }
-        })
+        val agora = System.currentTimeMillis()
+        salvar(ctx, agendadas(ctx).mapNotNull { a -> if (a.id != id) a else GravacaoRegras.concluida(a, agora) })
         armar(ctx)
     }
 
@@ -224,7 +221,10 @@ object Gravacoes {
         if (lista != antes) salvar(app, lista)
         val am = app.getSystemService(AlarmManager::class.java) ?: return
         GravacaoRegras.gravandoAgora(lista, agora)?.let { a ->
-            if (!ocupado()) iniciar(app, TvScreens.intent(app, TvScreens.RECORDING_SERVICE).setAction(ACAO_AGENDADA).putExtra("id", a.id))
+            // Já grava o mesmo canal: o serviço só estica o fim. Outro canal: fica para quando a de agora acabar (o fim de
+            // toda gravação chama isto de novo).
+            val g = atual
+            if (!ocupado() || (g != null && g.canalId == a.canal && a.id !in g.agendadas && !g.parar.get())) iniciar(app, TvScreens.intent(app, TvScreens.RECORDING_SERVICE).setAction(ACAO_AGENDADA).putExtra("id", a.id))
         }
         // Cópias para a nuvem que ficaram para depois (a TV desligou no meio, a internet caiu): tenta de novo.
         if (!ocupado() && !copiando.get() && runCatching { RecordingCloudCopy.fila(app).isNotEmpty() }.getOrDefault(false))
@@ -233,6 +233,13 @@ object Gravacoes {
         if (prox == null) { am.cancel(pendente(app)); return }
         try { am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, prox.comecaEm, pendente(app)) }
         catch (e: SecurityException) { am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, prox.comecaEm, pendente(app)) }
+    }
+
+    /** Na hora de uma agendada com OUTRO canal gravando: (a agendada, a gravação que a segura), para avisar. Lê disco. */
+    fun seguradaPorOutra(ctx: Context): Pair<GravacaoRegras.Agendada, Sessao>? {
+        val g = atual ?: return null
+        val a = GravacaoRegras.gravandoAgora(agendadas(ctx), System.currentTimeMillis()) ?: return null
+        return if (a.canal == g.canalId || a.id in g.agendadas) null else a to g
     }
 
     // ---------------------------------------------------------------- estado para a HOME (outro processo)

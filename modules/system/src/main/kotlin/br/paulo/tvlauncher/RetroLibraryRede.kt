@@ -30,8 +30,22 @@ object RetroLibraryRede {
     const val MAX_NIVEIS = 6
     const val MAX_MS = 30_000L
 
-    /** [cortada] = parou num teto antes de ver tudo; [falhou] = nem a pasta de partida abriu (conta fora do ar). */
-    class Varredura(val arquivos: List<String>, val cortada: Boolean, val falhou: Boolean)
+    /**
+     * [cortada] = parou num teto antes de ver tudo; [falhou] = nem a pasta de partida abriu (conta fora do ar);
+     * [semTempo] = o teto foi o do relógio: a mesma pasta pode dar mais ou menos na próxima vez.
+     */
+    class Varredura(val arquivos: List<String>, val cortada: Boolean, val falhou: Boolean, val semTempo: Boolean = false)
+
+    /**
+     * A lista da conta depois de uma varredura (caminhos na conta). Fora do ar: a guardada. Sem tempo de ver tudo: a
+     * guardada e o que achou agora. Os outros tetos (pastas, arquivos, níveis) param sempre no mesmo lugar, então a lista
+     * nova vale: antes ela era jogada fora, e num NAS com uma pasta funda demais jogo novo nunca aparecia (caça 24/12/2026).
+     */
+    fun juntar(v: Varredura?, guardadas: List<String>): List<String> = when {
+        v == null || v.falhou -> guardadas
+        v.semTempo -> (guardadas + v.arquivos).distinct()
+        else -> v.arquivos
+    }
 
     /** Pastas que o sistema do servidor cria e que nunca têm jogo. */
     private fun lixo(nome: String) = nome.startsWith(".") || nome.startsWith("@") || nome.startsWith("$") ||
@@ -47,11 +61,12 @@ object RetroLibraryRede {
         val achados = ArrayList<String>()
         var fila = listOf(inicio)
         var nivel = 0; var pastas = 0; var vistos = 0; var cortada = false; var abriuAlguma = false
+        var semTempo = false
         fun parou() = pastas >= MAX_PASTAS || vistos >= MAX_ARQUIVOS || agora() > fim
         varredura@ while (fila.isNotEmpty()) {
             val proxima = ArrayList<String>()
             for (dir in fila) {
-                if (parou()) { cortada = true; break@varredura }
+                if (parou()) { cortada = true; semTempo = agora() > fim; break@varredura }
                 pastas++
                 val itens = try { pasta.listar(dir) } catch (_: Exception) { continue }
                 abriuAlguma = true
@@ -67,7 +82,7 @@ object RetroLibraryRede {
             }
             fila = proxima; nivel++
         }
-        return Varredura(achados, cortada, falhou = !abriuAlguma)
+        return Varredura(achados, cortada, falhou = !abriuAlguma, semTempo = semTempo)
     }
 
     // ---------------------------------------------------------------- cache e leitura das contas
@@ -90,21 +105,16 @@ object RetroLibraryRede {
     }
 
     /**
-     * Varre as contas agora (bloqueia; chamar fora da thread da tela). Conta fora do ar, ou varredura cortada por teto
-     * quando já havia uma lista dela, mantém a lista guardada daquela conta: um pedaço não substitui o todo.
+     * Varre as contas agora (bloqueia; chamar fora da thread da tela). O que fica de cada conta: [juntar].
      */
     fun ler(ctx: Context): List<RetroLibrary.Jogo> {
         val contas = contas(ctx)
         val antes = lerCache(ctx)
         val novas = LinkedHashMap<String, List<String>>()
         for (c in contas) {
-            val guardadas = antes[c.id].orEmpty()
+            val guardadas = antes[c.id].orEmpty().mapNotNull { RetroLibrary.lerRede(it)?.relativo }
             val v = try { Pastas.abrir(c).use { varrer(it, Pastas.inicio(c)) } } catch (_: Exception) { null }
-            novas[c.id] = when {
-                v == null || v.falhou -> guardadas
-                v.cortada && guardadas.isNotEmpty() -> guardadas
-                else -> v.arquivos.map { RetroLibrary.caminhoRede(c.id, it) }
-            }
+            novas[c.id] = juntar(v, guardadas).map { RetroLibrary.caminhoRede(c.id, it) }
         }
         try { File(ctx.cacheDir, CACHE).writeText(novas.values.flatten().joinToString("\n")) } catch (_: Exception) {} // cache é só aceleração; sem ele a lista é montada de novo
         return montar(novas.values.flatten(), novas.keys)

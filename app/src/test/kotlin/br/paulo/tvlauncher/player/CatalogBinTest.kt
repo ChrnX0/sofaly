@@ -102,17 +102,16 @@ class CatalogBinTest {
         } finally { dir.deleteRecursively() }
     }
 
-    @Test fun copiaLeMaisRapidoQueOJson() {
+    @Test fun lerACopiaDaMenosTrabalhoQueOJson() {
         val dir = pasta()
         try {
             val json = jsonFilmes(dir, filmes(22_834))
-            val l = Vod.filmesDeArquivo(json, "A")
-            CatalogBin.gravarFilmes(json, CatalogBin.marca(json), l)
-            repeat(2) { Vod.filmesDeArquivo(json, "A"); CatalogBin.lerFilmes(json, "A") }   // aquece o JIT
-            val t0 = System.nanoTime(); Vod.filmesDeArquivo(json, "A"); val tJson = System.nanoTime() - t0
-            val t1 = System.nanoTime(); CatalogBin.lerFilmes(json, "A"); val tBin = System.nanoTime() - t1
-            println("catálogo 22.834 filmes: JSON ${tJson / 1_000_000} ms, cópia ${tBin / 1_000_000} ms")
-            assertTrue("cópia ${tBin / 1_000_000} ms não é mais rápida que o JSON ${tJson / 1_000_000} ms", tBin < tJson)
+            CatalogBin.gravarFilmes(json, CatalogBin.marca(json), Vod.filmesDeArquivo(json, "A"))
+            repeat(2) { Vod.filmesDeArquivo(json, "A"); CatalogBin.lerFilmes(json, "A") }   // classes carregadas
+            val doJson = ThreadBytes.de { Vod.filmesDeArquivo(json, "A") }
+            val daCopia = ThreadBytes.de { CatalogBin.lerFilmes(json, "A")!! }
+            println("catálogo 22.834 filmes: JSON ${doJson / 1024} KB, cópia ${daCopia / 1024} KB")
+            assertTrue("a cópia alocou ${daCopia / 1024} KB, o JSON ${doJson / 1024} KB", daCopia < doJson)
         } finally { dir.deleteRecursively() }
     }
 }
