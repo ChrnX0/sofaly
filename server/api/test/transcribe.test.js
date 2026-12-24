@@ -97,3 +97,40 @@ test('parseSummary: formato OpenAI (choices[0].message.content), string ou objet
   // sem content, cai em response
   assert.equal(parseSummary({ choices: [{ message: { content: null } }], response: { summary: 'X', ads: [] } }).summary, 'X');
 });
+
+test('teto do dia da IA: soma todas as casas, acerta pela duração e para sem chamar o modelo', async () => {
+  let used = 0; let calls = 0;
+  const stub = {
+    spend: async (_b, n, limit) => { if (used + n > limit) return false; used += n; return true; },
+    adjust: async (_b, d) => { used += d; },
+  };
+  const env = {
+    AI_NEURONS_PER_DAY: '1000',
+    QUOTA: { idFromName: (n) => n, get: (n) => { assert.equal(n, 'ai:all'); return stub; } },
+    AI: { run: async () => { calls++; return { segments: [], transcription_info: { duration: 120 } }; } },
+  };
+  const audio = 'A'.repeat(2_000_000);   // ~1,5 MB: 2 min a ~100 kbps
+  const send = (ip) => handleTranscribe('transcribe', new Request('https://x/v1/transcribe', { method: 'POST', body: audio }), new URL('https://x/v1/transcribe'), env, { ip });
+  assert.equal((await send('203.0.113.1')).status, 200);
+  assert.equal(used, 94);   // 2 min x 46,63, não a estimativa
+  let last; let i = 2;
+  do { last = await send(`203.0.113.${i++}`); } while (last.status === 200 && i < 60);
+  assert.equal(last.status, 429);
+  assert.ok(used <= 1000);
+  const before = calls;
+  assert.equal((await send('198.51.100.1')).status, 429);
+  assert.equal(calls, before);
+});
+
+test('teto da IA: modelo que falha devolve a reserva; contador fora do ar recusa', async () => {
+  let used = 0;
+  const stub = { spend: async (_b, n) => { used += n; return true; }, adjust: async (_b, d) => { used += d; } };
+  const QUOTA = { idFromName: (n) => n, get: () => stub };
+  const post = (env) => handleTranscribe('transcribe', new Request('https://x/v1/transcribe', { method: 'POST', body: 'A'.repeat(4000) }), new URL('https://x/v1/transcribe'), env, { ip: '203.0.113.1' });
+  assert.equal((await post({ QUOTA, AI: { run: async () => { throw new Error('modelo caiu'); } } })).status, 502);
+  assert.equal(used, 0);
+  let called = false;
+  const down = { idFromName: (n) => n, get: () => ({ spend: async () => { throw new Error('fora'); } }) };
+  assert.equal((await post({ QUOTA: down, AI: { run: async () => { called = true; return {}; } } })).status, 429);
+  assert.equal(called, false);
+});

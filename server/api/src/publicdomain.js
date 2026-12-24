@@ -70,13 +70,17 @@ export function parseExtra(seg) {
   return out;
 }
 
-/** Endereço da busca no Archive para uma página do catálogo. */
+/**
+ * Endereço da busca no Archive para uma página do catálogo. O app manda skip = quantos títulos já mostrou, e o Archive só
+ * sabe pular páginas inteiras. Por isso arredonda PARA CIMA: página que veio incompleta era a última. Para baixo, uma busca
+ * com 27 títulos devolvia os mesmos 27 a cada "Mais", sem fim.
+ */
 export function searchUrl({ skip = 0, search = '' } = {}) {
   let q = 'collection:(feature_films) AND mediatype:(movies) AND licenseurl:(*publicdomain*)'
     + ' AND format:("h.264" OR "h.264 HD" OR "h.264 IA" OR "MPEG4" OR "512Kb MPEG4")'
     + ' AND -title:(sex OR nudist OR burlesque OR striptease) AND -subject:(sex OR nudity OR exploitation)';
   if (search) q += ` AND title:(${search})`;
-  const p = new URLSearchParams({ q, rows: String(PAGE), page: String(Math.floor(skip / PAGE) + 1), output: 'json' });
+  const p = new URLSearchParams({ q, rows: String(PAGE), page: String(Math.ceil(skip / PAGE) + 1), output: 'json' });
   for (const f of ['identifier', 'title', 'year', 'description']) p.append('fl[]', f);
   if (!search) p.append('sort[]', 'downloads desc');
   return `${IA}/advancedsearch.php?${p}`;

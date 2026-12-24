@@ -110,9 +110,10 @@ internal fun PlayerActivity.ouvinteDoPlayer(): Player.Listener = object : Player
                 tocar(c, hls)
                 return
             }
+            recarregarGuiaSeVelho()   // endereço com token que venceu: se a lista está vencida, busca a nova
             if (LiveRecusa.tentarDeNovo(c.id, recusaTentada)) {
                 mostrarAviso(getString(R.string.player_tentando, c.numero))
-                agendarNovaTentativa(LiveRecusa.ESPERA_MS) { if (atual?.id == c.id && arquivo == null) { tentadas.clear(); tocar(variante(c)) } }
+                agendarNovaTentativa(LiveRecusa.ESPERA_MS) { if (atual?.id == c.id && arquivo == null) { tentadas.clear(); tocar(variante(comoNaLista(c))) } }
             } else {
                 cronCanal.cancelar()
                 mostrarAviso(getString(R.string.player_sem_sinal, c.numero))
@@ -134,7 +135,7 @@ internal fun PlayerActivity.ouvinteDoPlayer(): Player.Listener = object : Player
             val prog = arquivo
             agendarNovaTentativa(2_000L shl (tentativas - 1)) {   // 2, 4, 8 s
                 if (atual?.id != c.id || arquivo !== prog) return@agendarNovaTentativa
-                if (prog != null) tocarArquivo(prog, p.currentPosition) else { tentadas.clear(); tocar(variante(c)) }
+                if (prog != null) tocarArquivo(prog, p.currentPosition) else { tentadas.clear(); tocar(variante(comoNaLista(c))) }
             }
         } else if (trocarPorReserva(c)) {
             return

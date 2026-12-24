@@ -157,8 +157,8 @@ internal fun VodActivity.continuarDeFora() {
     }
 }
 
-internal fun VodActivity.avisoBreve(t: String) {
-    mostrarAviso(t); tela.removeCallbacks(esconderAvisoDepois); tela.postDelayed(esconderAvisoDepois, 4_000)
+internal fun VodActivity.avisoBreve(t: String, ms: Long = 4_000) {
+    mostrarAviso(t); tela.postDelayed(esconderAvisoDepois, ms)
 }
 
 /**
@@ -167,7 +167,7 @@ internal fun VodActivity.avisoBreve(t: String) {
  * dias; desliga no menu ▼. Sem conta/chave, ou com legenda já guardada ou ao lado do vídeo, não faz nada.
  */
 internal fun VodActivity.talvezLegendaAuto(t: Tracks) {
-    if (autoTentada || legendaArquivo != null || legendasAoLado.isNotEmpty()) return
+    if (autoTentada || legendaArquivo != null || legendasAoLado.isNotEmpty() || legendaRecusada) return
     if (!getSharedPreferences(Prefs.PLAYER, android.content.Context.MODE_PRIVATE).getBoolean(LEGENDA_AUTO, true)) return
     if (!IdiomaPlayer.faltaLegenda(t, prefIdioma, idiomaTv, buscaLegenda().versao, prefAcesso.audiodescricao)) return
     autoTentada = true
@@ -186,7 +186,7 @@ internal fun VodActivity.talvezLegendaAuto(t: Tracks) {
             val r = LegendaBaixar.automatica(this, k, u, b)
             if (r.isSuccess) {
                 tela.post {
-                    if (isDestroyed || chave != k || legendaArquivo != null) return@post
+                    if (isDestroyed || chave != k || legendaArquivo != null || descartarSeRecusada(k)) return@post
                     r.onSuccess { (f, bate) ->
                         legendaArquivo = f; legendaTraduzida = false; atrasoLegenda = 0; atrasoManual = false; acertosAuto = 0
                         LegendaTraduzida.esquecer(this, k)
@@ -201,12 +201,22 @@ internal fun VodActivity.talvezLegendaAuto(t: Tracks) {
     }
 }
 
+/**
+ * A pessoa desligou a legenda enquanto a automática vinha pela rede: a que chegou agora não liga nem fica guardada para
+ * a próxima vez (rodada final, 24/12/2026: antes a legenda voltava sozinha segundos depois de "Desligada").
+ */
+private fun VodActivity.descartarSeRecusada(k: String): Boolean {
+    if (!legendaRecusada) return false
+    Fundo.rodar { LegendaBaixar.apagar(this, k) }
+    return true
+}
+
 /** Proposta 3: legenda de um add-on no idioma da TV. true = achou e vai usar. Bloqueia: chamar fora da thread da tela. */
 internal fun VodActivity.legendaDeAddon(k: String, tipo: String, id: String): Boolean {
     val (nome, texto) = runCatching { AddonsTv.legendaPara(this, tipo, id, idiomaTv) }.getOrNull() ?: return false
     val f = runCatching { LegendaBaixar.gravarDeAddon(this, k, texto) }.getOrNull() ?: return false   // disco cheio: sem legenda, sem aviso falso
     tela.post {
-        if (isDestroyed || chave != k || legendaArquivo != null) return@post
+        if (isDestroyed || chave != k || legendaArquivo != null || descartarSeRecusada(k)) return@post
         legendaArquivo = f; legendaTraduzida = false; atrasoLegenda = 0; atrasoManual = false; acertosAuto = 0
         LegendaTraduzida.esquecer(this, k)
         avisoBreve(getString(R.string.legenda_auto_pronta_nome) + " · " + nome)
@@ -223,7 +233,7 @@ internal fun VodActivity.traduzirLegenda(k: String, u: String?, b: LegendaExtern
     if (!getSharedPreferences(Prefs.PLAYER, android.content.Context.MODE_PRIVATE).getBoolean(LEGENDA_TRADUZIR, true)) return
     if (!LegendaTraduzida.suporta(idiomaTv) || pararTraducao.get()) return
     val origem = LegendaTraduzida.origem(this, k, u, b).getOrElse { return }
-    tela.post { if (!isDestroyed && chave == k && legendaArquivo == null) avisoBreve(getString(R.string.legenda_trad_traduzindo)) }
+    tela.post { if (!isDestroyed && chave == k && legendaArquivo == null && !pararTraducao.get()) avisoBreve(getString(R.string.legenda_trad_traduzindo)) }
     fun usar(f: java.io.File, aviso: Int) = tela.post {
         if (isDestroyed || chave != k || pararTraducao.get()) return@post
         if (legendaArquivo != null && !legendaTraduzida) return@post   // a pessoa já escolheu outra
@@ -279,6 +289,7 @@ internal fun VodActivity.baixarLegenda(c: LegendaExterna.Candidata) {
             r.onFailure { avisoBreve((it as? LegendaBaixar.Falha)?.message ?: getString(R.string.legenda_erro)) }
             r.onSuccess { f ->
                 pararTraducao.set(true); LegendaTraduzida.esquecer(this, k)   // a escolhida pela pessoa vale mais que a tradução
+                if (legendaRecusada) lembrarSerie { it.copy(legenda = null) }   // quis legenda de novo: "Desligada" deixou de valer
                 legendaArquivo = f; legendaTraduzida = false; atrasoLegenda = 0; atrasoManual = false; acertosAuto = 0; avisoBreve(getString(R.string.legenda_pronta) + " · " + LegendaExterna.CREDITO); recarregarComLegenda()
             }
         }

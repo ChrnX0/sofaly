@@ -126,7 +126,8 @@ simple = { limit = 60, period = 60 }
 [observability]
 enabled = true
 
-# Texto da fala e resumo (src/transcribe.js, 21/11/2026): Workers AI. No plano Free, 10 mil neurônios/dia e para (não cobra).
+# Texto da fala e resumo (src/transcribe.js, 21/11/2026): Workers AI. 10 mil neurônios/dia grátis; no Workers Paid o resto é cobrado, e quem para é o teto
+# de src/quota.js (AI_NEURONS_PER_DAY; dá para trocar por uma variável com esse nome no painel).
 [ai]
 binding = "AI"
 
