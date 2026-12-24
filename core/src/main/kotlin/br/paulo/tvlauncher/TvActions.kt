@@ -21,6 +21,8 @@ object TvActions {
         fun homeAction(ctx: Context, entity: String, action: String): String
         /** Aperta o botão de um plugin. False = não instalado, não liberado pelo dono ou fora do plano. */
         fun pluginButton(ctx: Context, pkg: String): Boolean
+        /** Pausa o que o app [pkg] está tocando (hora de dormir). Nunca o som para dormir nem o de outro app. */
+        fun pauseApp(ctx: Context, pkg: String)
     }
 
     @Volatile var actions: Actions? = null
@@ -33,6 +35,7 @@ object TvActions {
     fun homeAction(ctx: Context, entity: String, action: String): String =
         (actions ?: throw IllegalStateException(NOT_CONNECTED)).homeAction(ctx, entity, action)
     fun pluginButton(ctx: Context, pkg: String): Boolean = actions?.pluginButton(ctx, pkg) ?: false
+    fun pauseApp(ctx: Context, pkg: String) { actions?.pauseApp(ctx, pkg) }
 
     /** O null do app quer dizer "feito": por isso aqui NUNCA `actions?.x() ?: motivo`, que trocaria o feito por um motivo. */
     @VisibleForTesting

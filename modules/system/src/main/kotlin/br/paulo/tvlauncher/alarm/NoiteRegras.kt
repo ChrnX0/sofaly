@@ -107,6 +107,43 @@ object HoraDormir {
         return hojeVale || sobraDeOntem
     }
 
+    // ---- Quem já está assistindo (24/12/2026): aviso antes, fecha na hora, e o adulto dá mais tempo com o PIN.
+
+    const val CHAVE_LIBERADO = "dormir_liberado"   // "dia;ate;ateLigada" ([Liberacao])
+    const val AVISO_ANTES_MIN = 5
+
+    /**
+     * De que dia é a hora de dormir que vale no dia [dia] às [agoraMin]: 0 = a de hoje, -1 = a que começou ontem e virou
+     * a meia-noite, null = agora não é hora de dormir.
+     */
+    fun diaDaJanela(dia: Int, agoraMin: Int, dias: List<Janela?>, padrao: Janela): Int? {
+        if (!dentroNoDia(dia, agoraMin, dias, padrao)) return null
+        val hoje = doDia(dia, dias, padrao)
+        val deHoje = hoje.inicio != hoje.fim && agoraMin >= hoje.inicio && (hoje.inicio > hoje.fim || agoraMin < hoje.fim)
+        return if (deHoje) 0 else -1
+    }
+
+    /**
+     * Mais tempo dado com o PIN: a hora de dormir que começa no dia [dia] (AAAAMMDD) só passa a barrar em [ate] (hora do
+     * sistema). Presa ao dia: com o relógio errado na hora de liberar, ou outro dia, não libera nada. [ateLigada] =
+     * o mesmo fim no elapsedRealtime, quando foi dada já dentro do horário (0 = antes dele): atrasar o relógio depois
+     * não estica o tempo. Reiniciar a TV zera o elapsedRealtime, e aí vale só o [ate].
+     */
+    data class Liberacao(val dia: Int, val ate: Long, val ateLigada: Long)
+
+    fun lerLiberacao(texto: String?): Liberacao? {
+        val p = texto.orEmpty().split(';')
+        val dia = p.getOrNull(0)?.toIntOrNull() ?: return null
+        val ate = p.getOrNull(1)?.toLongOrNull() ?: return null
+        return Liberacao(dia, ate, p.getOrNull(2)?.toLongOrNull() ?: 0L)
+    }
+
+    fun escreverLiberacao(l: Liberacao): String = "${l.dia};${l.ate};${l.ateLigada}"
+
+    /** A liberação [l] vale na hora de dormir do dia [diaJanela], em [agora] (hora do sistema) e [ligada] (elapsedRealtime)? */
+    fun liberado(l: Liberacao?, diaJanela: Int, agora: Long, ligada: Long): Boolean =
+        l != null && l.dia == diaJanela && agora < l.ate && (l.ateLigada == 0L || ligada < l.ateLigada)
+
     /** Subir o volume passaria do teto? [atual] e [maximo] são passos do AudioManager. */
     fun passaDoTeto(atual: Int, maximo: Int, tetoPorcento: Int): Boolean =
         maximo > 0 && atual + 1 > maximo * tetoPorcento.coerceIn(0, 100) / 100

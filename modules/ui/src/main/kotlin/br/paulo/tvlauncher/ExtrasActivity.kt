@@ -99,6 +99,11 @@ class ExtrasActivity : Activity() {
         }
         linhaDormir({ getString(R.string.dormir_inicio) }, { TimeText.minuteOfDay(janelaSel().inicio) }, 30) { d -> mudarJanela(d, 0) }
         linhaDormir({ getString(R.string.dormir_fim) }, { TimeText.minuteOfDay(janelaSel().fim) }, 30) { d -> mudarJanela(0, d) }
+        // Mais tempo só desta vez, com o PIN (24/12/2026): o mesmo passo do tempo de tela por dia.
+        linhaDormir({ getString(R.string.tela_mais, TempoTela.EXTRA_MIN) }, { null }, 0, setas = false) { _ ->
+            val ate = if (Extras.ligado(this, Extras.Chave.HORA_DORMIR)) HoraDormirTv.darMais(this) else null
+            aviso(if (ate == null) getString(R.string.col_sleep_off) else getString(R.string.dormir_titulo) + ": " + comecaAs(ate))
+        }
         linhaDormir({ getString(R.string.dormir_voltar_padrao) }, { null }, 0) { _ ->
             if (diaSel >= 0) HoraDormirTv.definirDias(this, HoraDormirTv.dias(this).toMutableList().also { it[diaSel] = null })
             // Com "todos" já é o padrão: diz isso em vez de não fazer nada (TodoBotaoFazAlgoTest, 25/11/2026).
@@ -234,15 +239,20 @@ class ExtrasActivity : Activity() {
     /** Hora de dormir: o estado de hoje e o que vale na janela do dia em edição. */
     private fun infoDormir(): ColumnsScreen.Info {
         val hoje = HoraDormir.doDia(java.util.Calendar.getInstance().get(java.util.Calendar.DAY_OF_WEEK) - 1, HoraDormirTv.dias(this), padraoDormir())
+        val liberado = HoraDormirTv.liberadoAte(this)
         val agora = when {
             !Extras.ligado(this, Extras.Chave.HORA_DORMIR) -> getString(R.string.col_sleep_off)
-            HoraDormir.dentro(agoraMin(), hoje.inicio, hoje.fim) -> getString(R.string.col_sleep_now)
+            liberado != null -> comecaAs(liberado)
+            HoraDormirTv.noHorario(this) -> getString(R.string.col_sleep_now)   // também a de ontem que virou a meia-noite
             else -> getString(R.string.col_sleep_at, TimeText.minuteOfDay(hoje.inicio))
         }
         val j = janelaSel()
         val teto = Extras.numero(this, HoraDormir.CHAVE_TETO, HoraDormir.PADRAO_TETO)
         return ColumnsScreen.Info(getString(R.string.col_now), agora, getString(R.string.col_sleep_body, TimeText.minuteOfDay(j.inicio), TimeText.minuteOfDay(j.fim), teto))
     }
+
+    /** "Começa às 21:30": a hora de dormir com o tempo a mais dado pelo adulto. */
+    private fun comecaAs(t: Long): String = getString(R.string.col_sleep_at, TimeText.clock(t))
 
     /** Tempo de tela: quanto falta hoje e o que acontece quando acaba. */
     private fun infoTela(): ColumnsScreen.Info {
@@ -312,7 +322,8 @@ class ExtrasActivity : Activity() {
      * Linha da hora de dormir: OK = [passo] para a frente; ← → = para trás/para a frente. Com a hora de dormir ligada,
      * mudar pede o PIN (senão a criança adianta o fim); escolher o dia ([protegida] = false) não muda nada e não pede.
      */
-    private fun linhaDormir(texto: () -> String, valor: () -> String?, passo: Int, protegida: Boolean = true, aplicar: (Int) -> Unit) {
+    private fun linhaDormir(texto: () -> String, valor: () -> String?, passo: Int, protegida: Boolean = true, setas: Boolean = true,
+                            aplicar: (Int) -> Unit) {
         fun mudar(delta: Int) {
             val fazer = { aplicar(delta); atualizarTextos() }
             if (protegida && Extras.ligado(this, Extras.Chave.HORA_DORMIR) && PainelArmazem.temPin(this))
@@ -320,7 +331,7 @@ class ExtrasActivity : Activity() {
             else fazer()
         }
         val t = linha(texto, valor) { mudar(passo) }
-        t.setOnKeyListener { _, code, e ->
+        if (setas) t.setOnKeyListener { _, code, e ->
             if (e.action != KeyEvent.ACTION_DOWN) return@setOnKeyListener false
             when (code) {
                 KeyEvent.KEYCODE_DPAD_LEFT -> { mudar(-passo); true }

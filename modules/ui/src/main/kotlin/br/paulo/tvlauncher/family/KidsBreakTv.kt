@@ -201,17 +201,26 @@ object KidsBreakTv {
     /**
      * Sem janela vista neste processo ainda, a frente vem das janelas que estão na tela agora (o serviço pode lê-las:
      * flagRetrieveInteractiveWindows): o app que estava tocando quando o processo morreu volta a contar já no 1º tique
-     * (revisão do 3º turno). A classe não vem (a janela não diz a Activity): para outros apps não precisa.
+     * (revisão do 3º turno). A classe não vem (a janela não diz a Activity): para outros apps não precisa; a nossa vem da tarefa.
      */
     private fun semearFrente(servico: AccessibilityService) {
         if (ViewingFront.pacote != null || JanelaNaFrente.pacote != null) return
+        // O nosso player vive no processo ":player" e segue tocando quando só este morreu: a tela dele é a da nossa tarefa
+        // do alto (o Android só conta as nossas tarefas). Sem a classe, contava como a HOME e as regras não o fechavam.
+        val nossaTela by lazy {
+            runCatching {
+                @Suppress("DEPRECATION")
+                servico.getSystemService(android.app.ActivityManager::class.java)?.getRunningTasks(1)?.firstOrNull()?.topActivity
+            }.getOrNull()
+        }
+        fun classe(p: String?) = if (p in NOSSOS) nossaTela?.takeIf { it.packageName == p }?.className else null
+        fun muda(p: String?) = KidsBreak.mudaAFrente(p, classe(p), NOSSOS, teclados(servico), sobrepostos(servico))
         val p = runCatching {
-            servico.windows.firstOrNull { it.type == android.view.accessibility.AccessibilityWindowInfo.TYPE_APPLICATION &&
-                KidsBreak.mudaAFrente(it.root?.packageName?.toString(), null, NOSSOS, teclados(servico), sobrepostos(servico)) }
-                ?.root?.packageName?.toString()
+            servico.windows.filter { it.type == android.view.accessibility.AccessibilityWindowInfo.TYPE_APPLICATION }
+                .firstNotNullOfOrNull { w -> w.root?.packageName?.toString()?.takeIf { muda(it) } }
                 ?: servico.rootInActiveWindow?.packageName?.toString()
         }.getOrNull() ?: return
-        if (p !in NOSSOS && KidsBreak.mudaAFrente(p, null, NOSSOS, teclados(servico), sobrepostos(servico))) ViewingFront.set(p, null)
+        if (muda(p)) ViewingFront.set(p, classe(p))
     }
 
     /** A TV reiniciou desde o tique gravado: o elapsedRealtime voltou ou a conta de boots mudou. */

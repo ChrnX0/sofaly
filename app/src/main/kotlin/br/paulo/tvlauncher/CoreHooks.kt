@@ -127,6 +127,9 @@ object CoreHooks {
             override fun homeReady(ctx: Context) = br.paulo.tvlauncher.network.CasaHA.configurado(ctx)
             override fun homeAction(ctx: Context, entity: String, action: String) =
                 br.paulo.tvlauncher.network.CasaHA.acionar(ctx, entity, action)
+            override fun pauseApp(ctx: Context, pkg: String) {
+                Fundo.rodar("pausar-app") { br.paulo.tvlauncher.listen.TocandoAgoraTv.pausarApp(ctx, pkg) }
+            }
             // Só o que o dono ligou (OK + certificado) e com o plano que permite plugins; o clique roda fora da tela.
             override fun pluginButton(ctx: Context, pkg: String): Boolean {
                 val p = PluginTilesTv.instalados(ctx).firstOrNull { it.pacote == pkg }

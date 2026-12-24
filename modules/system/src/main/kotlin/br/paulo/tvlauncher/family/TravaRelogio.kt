@@ -138,7 +138,7 @@ object TravaRelogio {
                 // Só a janela de verdade: o pacoteNaFrente guardado pode ser de um app já fechado (fecharia à toa).
                 val pacote = try { servico.rootInActiveWindow?.packageName } catch (e: Exception) { null }
                 // Com a classe da frente: a nossa tela de assistir também fecha (sem ela, contava como a HOME).
-                HoraDormirTv.janela(servico, pacote, ViewingFront.classeDe(pacote))   // sem janela, fora do horário ou app liberado: não faz nada
+                HoraDormirTv.janela(servico, pacote, ViewingFront.classeDe(pacote), pausar = true)   // sem janela, fora do horário ou app liberado: não faz nada
             }
         }
     }

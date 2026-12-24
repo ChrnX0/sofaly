@@ -8,6 +8,7 @@ import android.media.MediaMetadata
 import android.media.session.MediaController
 import android.media.session.MediaSessionManager
 import android.media.session.PlaybackState
+import android.view.KeyEvent
 import br.paulo.tvlauncher.alarm.TocandoAgora
 import br.paulo.tvlauncher.listen.OuvirEstado
 import br.paulo.tvlauncher.screensaver.Protetor
@@ -267,6 +268,29 @@ object TocandoAgoraTv {
             it.optBoolean("nada") -> ctx.getString(if (it.optBoolean("acesso")) R.string.ta_nada else R.string.ta_sem_acesso)
             else -> "${if (it.optBoolean("tocando")) "▶" else "⏸"} ${it.optText("titulo")} — ${it.optText("artista")} (${it.optText("app")})"
         }
+    }
+
+    /**
+     * Pausa o que o app [pacote] está tocando (hora de dormir, 24/12/2026), e só ele. No nosso pacote o vídeo para
+     * sozinho ao sair da tela; rádio e podcast seguiriam no fundo e pausam aqui; o ruído para dormir fica. Para outro
+     * app, pela sessão de mídia dele; sem o ouvinte de notificações não dá para saber de quem é a sessão, então vai a
+     * tecla de pausa (como o fone que caiu, HeadphonesGuard), menos com o nosso som tocando: a tecla cairia nele.
+     */
+    fun pausarApp(ctx: Context, pacote: String) {
+        val nosso = nosso(ctx)?.takeIf { it.tocando }
+        if (pacote == ctx.packageName) {
+            if (nosso != null && nosso.tipo != "ruido") OuvirEstado.comandar(ctx, OuvirEstado.PAUSAR)
+            return
+        }
+        if (TvNotifications.connected) {
+            controlador(ctx, pacote)?.takeIf { it.playbackState?.state == PlaybackState.STATE_PLAYING }?.transportControls?.pause()
+            return
+        }
+        val am = ctx.getSystemService(android.media.AudioManager::class.java) ?: return
+        if (nosso != null || !am.isMusicActive) return
+        val t = android.os.SystemClock.uptimeMillis()
+        for (acao in listOf(KeyEvent.ACTION_DOWN, KeyEvent.ACTION_UP))
+            am.dispatchMediaKeyEvent(KeyEvent(t, t, acao, KeyEvent.KEYCODE_MEDIA_PAUSE, 0))
     }
 
     /** "alternar" (tocar/pausar), "proxima", "anterior". */

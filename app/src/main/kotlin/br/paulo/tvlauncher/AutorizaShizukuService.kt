@@ -83,6 +83,7 @@ class AutorizaShizukuService : AccessibilityService() {
         UnifiCliente.vigiar(this) // aparelho novo no roteador UniFi (a cada 5 min, só com o aviso ligado no painel)
         FiltroNoturno.iniciar(this)   // película âmbar à noite (só com a chave ligada em Extras)
         br.paulo.tvlauncher.family.KidsBreakTv.aoConectar(this)   // pausa no modo infantil: o relógio volta com o processo (e semeia a frente)
+        HoraDormirTv.aoConectar(this)   // hora de dormir: o relógio de quem já está assistindo volta com o processo
         TempoTelaTv.aoConectar(this)   // tempo de tela por dia: também volta com o processo, sem esperar janela nova (caça 02/12/2026)
         SaudeAcesso.vigiar(this)   // aviso "acesso remoto parado" (shell próprio / túnel), ver SaudeAcesso.kt
         ManutencaoNoturna.vigiar(this)   // manutenção de madrugada + resumo de manhã (o alarme foi agendado no fundo, acima)
