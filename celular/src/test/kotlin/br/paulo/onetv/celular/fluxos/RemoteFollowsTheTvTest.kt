@@ -139,6 +139,18 @@ class RemoteFollowsTheTvTest {
         assertEquals("Sala", titulo())
     }
 
+    /** O texto começado para o Quarto não aparece na tela da Sala: um toque em Enviar o mandaria para a TV errada. */
+    @Test fun draftForOneTvDoesNotFollowToAnother() {
+        val sala = sala(); val quarto = quarto()
+        val c = abrir(quarto)
+        campo(c.get()).setText("boa noite")
+        c.pause().newIntent(intentDe(quarto)).resume(); ShadowLooper.idleMainLooper()
+        assertEquals("a mesma TV perdeu o rascunho", "boa noite", campo(c.get()).text.toString())
+        c.pause().newIntent(intentDe(sala)).resume(); ShadowLooper.idleMainLooper()
+        assertTrue("Sala" in textos(c.get()))
+        assertEquals("", campo(c.get()).text.toString())
+    }
+
     /** "Conectar outra TV" por cima: a lista esqueceu a TV deste controle. Ao voltar, ele fecha e não traz a notificação de volta. */
     @Test fun remoteOfAForgottenTvClosesWithoutNotification() {
         val sala = sala()
