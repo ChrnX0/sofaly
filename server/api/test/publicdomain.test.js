@@ -32,6 +32,15 @@ test('extras do Stremio e busca segura', () => {
   assert.match(u.searchParams.get('q'), /title:\(a OR b\)$/);
 });
 
+test('"Mais" depois de uma página incompleta pede a página seguinte, não a mesma', () => {
+  const page = (skip) => new URL(searchUrl({ skip, search: 'dead' })).searchParams.get('page');
+  assert.equal(page(0), '1');
+  assert.equal(page(27), '2');   // a busca por "dead" tem 27 títulos: voltava a página 1 a cada "Mais"
+  assert.equal(page(49), '2');   // um título da página ficou de fora (bloqueado)
+  assert.equal(page(50), '2');
+  assert.equal(page(100), '3');
+});
+
 test('id: só pd:<identificador válido>, fora os bloqueados', () => {
   assert.equal(archiveId('pd%3Ahis_girl_friday'), 'his_girl_friday');
   assert.equal(archiveId('tt0111161'), null);
