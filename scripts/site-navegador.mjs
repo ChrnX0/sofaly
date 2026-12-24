@@ -182,6 +182,27 @@ for (const l of LINGUAS) {
     }
   }
 }
+// A raiz (inglês) mostrada no idioma que a pessoa escolheu: os links levam às páginas inteiras nesse idioma. E a página
+// inicial, que usa setas e roda como o controle da TV, não pode engolir o zoom nem o "voltar" do navegador.
+if (LINGUAS.includes('en')) {
+  const ctx = await navegador.newContext({ locale: 'en' });
+  const page = await ctx.newPage();
+  await page.addInitScript(() => localStorage.setItem('sofaly_lang', 'pt'));
+  await page.goto(BASE, { waitUntil: 'load' });
+  await page.waitForFunction(() => document.documentElement.classList.contains('rdy'));
+  const r = await page.evaluate(() => {
+    const engoliu = (ev) => { document.body.dispatchEvent(ev); return ev.defaultPrevented; };
+    const tecla = (o) => engoliu(new KeyboardEvent('keydown', { bubbles: true, cancelable: true, key: 'ArrowLeft', ...o }));
+    const links = { ...document.getElementById('sheet').dataset };
+    return { feat: links.feat, help: links.help, seta: tecla({}), voltar: tecla({ altKey: true }) || tecla({ metaKey: true }),
+      zoom: engoliu(new WheelEvent('wheel', { bubbles: true, cancelable: true, deltaY: 100, ctrlKey: true })) };
+  });
+  if (r.feat !== 'pt/features.html' || r.help !== 'help.html?l=pt') falhas.push(`raiz em português: links em outro idioma (${r.feat}, ${r.help})`);
+  if (!r.seta) falhas.push('página inicial: a seta sozinha não anda mais nos cartões');
+  if (r.voltar) falhas.push('página inicial: engole Alt/Cmd + seta (voltar do navegador)');
+  if (r.zoom) falhas.push('página inicial: engole Ctrl + roda (zoom do navegador)');
+  await ctx.close();
+}
 await navegador.close();
 servidor.close();
 const linhas = ['## Site no navegador' + (LETRA !== 1 ? ` (letra ${Math.round(LETRA * 100)}%)` : ''), '', `${conferidas} páginas conferidas (${LINGUAS.length} línguas × computador e celular).`, ''];
