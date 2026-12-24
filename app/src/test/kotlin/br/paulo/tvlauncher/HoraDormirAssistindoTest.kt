@@ -20,6 +20,7 @@ import br.paulo.tvlauncher.family.KidsBreakTv
 import br.paulo.tvlauncher.family.ViewingFront
 import br.paulo.tvlauncher.listen.TocandoAgoraTv
 import br.paulo.tvlauncher.panel.PainelExtras
+import br.paulo.tvlauncher.privilege.JanelaNaFrente
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.settings.Extras
 import org.junit.After
@@ -60,6 +61,7 @@ class HoraDormirAssistindoTest {
     private val avisos = mutableListOf<String>()
     private val pausados = mutableListOf<String>()
     private var agora = 0L
+    private val formato = TimeText.patternSource
     private lateinit var servico: Servico
     private val casa = AccessibilityService.GLOBAL_ACTION_HOME
     private val fechou get() = shadowOf(servico).globalActionsPerformed.count { it == casa }
@@ -67,6 +69,7 @@ class HoraDormirAssistindoTest {
     @Before fun prepara() {
         AppContext.app = RuntimeEnvironment.getApplication()
         HoraDormirTv.relogio = { agora }
+        TimeText.patternSource = { TimeText.H24 }   // outro teste com o app inteiro deixa o formato dele (12 h) na JVM
         processoNovo()
         TvAccessibility.source = { servico }
         TvNotice.display = object : TvNotice.Display {
@@ -92,10 +95,11 @@ class HoraDormirAssistindoTest {
         Extras.prefs(ctx).edit().clear().commit()
         ShadowLooper.idleMainLooper(2, TimeUnit.MINUTES)   // o relógio vê a chave desligada e para
         HoraDormirTv.relogio = System::currentTimeMillis
+        TimeText.patternSource = formato
         TvAccessibility.source = { null }
         TvNotice.display = null; TvActions.actions = null; TvScreensaver.screensaver = null; TvNotifications.connected = false
         esquecer(HoraDormirTv, "armado", false); esquecer(HoraDormirTv, "avisadoPara", 0L); esquecer(HoraDormirTv, "ultimoAviso", 0L)
-        esquecer(ViewingFront, "frente", null)
+        esquecer(ViewingFront, "frente", null); esquecer(JanelaNaFrente, "pacote", null); esquecer(JanelaNaFrente, "classe", null)
     }
 
     private fun esquecer(dono: Any, campo: String, valor: Any?) =
@@ -107,7 +111,7 @@ class HoraDormirAssistindoTest {
         (HoraDormirTv::class.java.getDeclaredField("principal\$delegate").apply { isAccessible = true }.get(HoraDormirTv) as Lazy<*>)
             .let { it.value as android.os.Handler }.removeCallbacksAndMessages(null)
         esquecer(HoraDormirTv, "armado", false); esquecer(HoraDormirTv, "avisadoPara", 0L); esquecer(HoraDormirTv, "ultimoAviso", 0L)
-        esquecer(ViewingFront, "frente", null)
+        esquecer(ViewingFront, "frente", null); esquecer(JanelaNaFrente, "pacote", null); esquecer(JanelaNaFrente, "classe", null)
         org.robolectric.shadows.ShadowSystemClock.advanceBy(java.time.Duration.ofSeconds(11))
         servico = Robolectric.setupService(Servico::class.java)
     }

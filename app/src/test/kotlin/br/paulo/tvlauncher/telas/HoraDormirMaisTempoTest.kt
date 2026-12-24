@@ -8,6 +8,7 @@ import android.widget.TextView
 import br.paulo.tvlauncher.AppContext
 import br.paulo.tvlauncher.ExtrasActivity
 import br.paulo.tvlauncher.Prefs
+import br.paulo.tvlauncher.TimeText
 import br.paulo.tvlauncher.alarm.HoraDormirTv
 import br.paulo.tvlauncher.family.PinCounter
 import br.paulo.tvlauncher.family.TempoTela
@@ -90,7 +91,7 @@ class HoraDormirMaisTempoTest {
         digitar(pin)
         esperar { HoraDormirTv.liberadoAte(app) != null }
         assertNotNull(HoraDormirTv.liberadoAte(app))
-        val hora = app.getString(R.string.col_sleep_at, "21:30")
+        val hora = app.getString(R.string.col_sleep_at, TimeText.minuteOfDay(21 * 60 + 30))
         esperar { textos(a.window.decorView).any { it.text.toString() == hora } }
         assertTrue("coluna da direita", textos(a.window.decorView).any { it.text.toString() == hora })
     }
