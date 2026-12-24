@@ -50,4 +50,13 @@ class HomeAppFreezeTest {
         assertFalse("HDMI não congela", MenuApp.oferecerCongelar(podeCongelar = true, entradaDaTv = true))
         assertFalse(MenuApp.oferecerCongelar(podeCongelar = false, entradaDaTv = true))
     }
+
+    /** O shell ainda não conectou na volta à HOME: o pedido de congelar de novo não pode se perder. */
+    @Test fun congelarDeNovoQueFalhouFicaParaAProximaVolta() {
+        val naTv = setOf("a", "b")
+        assertEquals(setOf("a"), MenuApp.aindaPorCongelar(listOf("a", "saiu"), dono = false) { it in naTv })
+        assertEquals("com dono a recusa é do Android", emptySet<String>(), MenuApp.aindaPorCongelar(listOf("a"), dono = true) { it in naTv })
+        val c = CodeSource.file("HomeAppFreeze.kt").readText().substringAfter("fun MainActivity.recongelarPendentes(")
+        assertTrue("a sobra volta para a lista", c.indexOf("MenuApp.aindaPorCongelar(") in 0 until c.indexOf("putStringSet(\"recongelar\""))
+    }
 }

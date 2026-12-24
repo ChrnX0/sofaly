@@ -229,10 +229,8 @@ class BackupNoturnoActivity : Activity() {
                 } catch (e: CofreBackup.SenhaErrada) { getString(R.string.drv_senha_errada) }
                 catch (e: Exception) { getString(R.string.drv_falhou, br.paulo.tvlauncher.backup.BackupCompleto.motivoNaTela(this, e)) }
                 runOnUiThread {
-                    if (isDestroyed) return@runOnUiThread
-                    rodando = false; atualizar()
-                    if (msg != null) { mostrar(msg); return@runOnUiThread }
-                    reiniciarDepoisDeRestaurar()
+                    if (!isDestroyed) { rodando = false; atualizar(); msg?.let { mostrar(it) } }
+                    if (msg == null) reiniciarDepoisDeRestaurar()
                 }
             }
         }

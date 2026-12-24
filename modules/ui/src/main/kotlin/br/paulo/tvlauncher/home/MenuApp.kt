@@ -32,6 +32,14 @@ object MenuApp {
     fun oferecerCongelar(podeCongelar: Boolean, entradaDaTv: Boolean) = podeCongelar && !entradaDaTv
 
     /**
+     * "Congelar de novo ao voltar": dos que [falharam] agora, quais ficam marcados para a próxima volta à HOME. Sem Device
+     * Owner ([dono] = false) quem congela é o shell próprio, e a falha passa quando ele conecta. Com dono a recusa é do
+     * Android e se repetiria igual a cada volta; app que saiu da TV também não volta para a lista.
+     */
+    fun aindaPorCongelar(falharam: List<String>, dono: Boolean, instalado: (String) -> Boolean): Set<String> =
+        if (dono) emptySet() else falharam.filter(instalado).toSet()
+
+    /**
      * Desinstalar só app que o usuário instalou ([sistema] = false: app de fábrica do Chromecast não sai, o Android
      * recusa; para esses fica o "Ocultar") e que não está [protegido] (ver PainelApps.protegido). O próprio launcher é
      * barrado aqui também, mesmo que alguém o tire da lista de protegidos: ele carrega a HOME, o Device Owner (perder é
