@@ -36,10 +36,18 @@ internal fun PainelWeb.rotinasEstado(): JSONObject {
         .put("ociosoOpcoes", JSONArray(Rotinas.OCIOSO_OPCOES))
 }
 
-/** {"id":0,"hora":"07:30","dias":62,"acao":"ligar|abrir|desligar|cena","pacote":"","cena":"","ocioso":0,"ativa":true}; id 0 ou ausente = nova. */
+/** {"id":0,"hora":"07:30","dias":62,"acao":"ligar|abrir|desligar|cena","pacote":"","cena":"","ocioso":0,"ativa":true}; id 0 ou ausente = nova. Só {"id","ativa"} = liga ou desliga. */
 internal fun PainelWeb.rotinasSalvar(req: Requisicao, token: String?, ip: String): Resposta {
     if (!sessoes.elevada(token)) return precisaPin()
     val o = corpoJson(req) ?: return erro(400, "JSON inválido")
+    val id = o.optInt("id", 0)
+    val guardada = if (id != 0) Rotinas.listar(app).firstOrNull { it.id == id } ?: return erro(404, "rotina não existe") else null
+    // A chave da lista manda só {"id","ativa"}: hora, dias e ação ficam como estão na TV (mudadas no controle com o painel aberto).
+    if (guardada != null && o.has("ativa") && !o.has("hora")) {
+        val salva = Rotinas.salvar(app, guardada.copy(ativa = o.optBoolean("ativa", guardada.ativa)))
+        PainelArmazem.registrar(app, ip, "rotinas: salvar", Rotinas.descricao(app, salva))
+        return json(200, rotinasEstado())
+    }
     val m = Regex("^(\\d{1,2}):(\\d{2})$").matchEntire(o.optText("hora").trim()) ?: return erro(400, "hora inválida: use HH:MM")
     val h = m.groupValues[1].toInt(); val min = m.groupValues[2].toInt()
     if (h !in 0..23 || min !in 0..59) return erro(400, "hora inválida: use HH:MM")
@@ -54,8 +62,6 @@ internal fun PainelWeb.rotinasSalvar(req: Requisicao, token: String?, ip: String
     val cena = o.optText("cena").trim()
     if (acao == Rotinas.Acao.CENA && Cenas.lista(app).none { it.nome == cena }) return erro(400, "Escolha uma cena que existe.")
     val ocioso = o.optInt("ocioso", 0).let { v -> Rotinas.OCIOSO_OPCOES.minByOrNull { kotlin.math.abs(it - v) } ?: 0 }
-    val id = o.optInt("id", 0)
-    if (id != 0 && Rotinas.listar(app).none { it.id == id }) return erro(404, "rotina não existe")
     val nova = Rotinas.salvar(app, Rotinas.Rotina(id, h, min, dias, acao,
         if (acao == Rotinas.Acao.ABRIR) pacote else "", if (acao == Rotinas.Acao.DESLIGAR) ocioso else 0,
         o.optBoolean("ativa", true), if (acao == Rotinas.Acao.CENA) cena else ""))

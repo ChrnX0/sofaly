@@ -297,7 +297,6 @@ $('formEntrar').addEventListener('submit', async (ev) => {
     await chamar('POST', '/api/entrar', { pin });
     mostrar($('avisoEntrar'), '');
     await abrirPainel();
-    enviarCompartilhado();   // ideia 55: o compartilhar chegou antes do login
   } catch (e) {
     let msg = textoErro(e);
     if (e.dados && e.dados.restantes) msg += ` (mais ${e.dados.restantes} tentativa(s) antes de bloquear)`;
@@ -329,6 +328,9 @@ async function abrirPainel() {
     throw e;
   }
   mudarAba(location.hash.slice(1) || 'inicio', false);
+  // Ideia 55: o compartilhar pode ter chegado antes do login. Aqui vale para toda entrada (PIN, digital, QR, convite):
+  // quem entrava pela digital ficava sem o quadro "Mandar para a TV?".
+  if (!$('telaPainel').hidden) enviarCompartilhado();
 }
 
 let ultimoEstado = {};
@@ -633,7 +635,8 @@ function confirmar(titulo, texto, rotuloOk, fazer, perigo = true) {
           $('pinModal').hidden = true;   // confirmado: uma nova tentativa da ação não reenvia o PIN
         }
         const r = await fazer();
-        fechar(r);
+        // Ação feita que não devolve nada não pode sair igual a "cancelou" (null): quem chama testa o resultado.
+        fechar(r === undefined ? true : r);
       } catch (e) {
         if (meu !== modalAtual) return;
         if (e instanceof PrecisaPin) {
@@ -1462,6 +1465,7 @@ function diaDaCopiaNoturna(nome) {
 let estadoNoturno = null;   // o último estado lido: o <select> volta para ele se a troca for cancelada
 
 function desenharNoturno(r) {
+  novoPedido('noturno');   // uma leitura mais velha que ainda está no ar não desenha por cima (como em desenharMcp)
   estadoNoturno = r;
   // Em pedaços (um nó de texto cada), para o tradutor alcançar cada um: numa frase só, "Ligado" ficava em português.
   $('estadoNoturno').replaceChildren(...(!r.temSenha ? ['Desligado: defina a senha primeiro.']
@@ -1554,7 +1558,9 @@ async function restaurarCopiaNoturna(c) {
 
 async function carregarNoturno() {
   mostrar($('statusNoturno'), '');
-  try { desenharNoturno(await chamar('GET', '/api/backup/noturno')); } catch (e) { mostrar($('statusNoturno'), textoErro(e)); }
+  const atual = novoPedido('noturno');
+  try { const r = await chamar('GET', '/api/backup/noturno'); if (atual()) desenharNoturno(r); }
+  catch (e) { if (atual()) mostrar($('statusNoturno'), textoErro(e)); }
 }
 
 /** Grava um campo (ligado, horário) direto: não pedem o PIN de novo. */
@@ -1712,6 +1718,7 @@ $('btnDriveListar').addEventListener('click', async () => {
 
 let estadoConfig = null;
 function desenharConfig(r) {
+  novoPedido('config');   // uma leitura mais velha que ainda está no ar não devolve a chave trocada enquanto isso
   estadoConfig = r;
   const tema = $('cfgTema');
   tema.replaceChildren(...r.temas.map((t) => { const o = document.createElement('option'); o.value = t.valor; o.textContent = t.nome; return o; }));
@@ -1794,7 +1801,9 @@ function desenharConfig(r) {
 
 async function carregarConfig() {
   mostrar($('statusConfig'), '');
-  try { desenharConfig(await chamar('GET', '/api/config')); } catch (e) { mostrar($('statusConfig'), textoErro(e)); }
+  const atual = novoPedido('config');
+  try { const r = await chamar('GET', '/api/config'); if (atual()) desenharConfig(r); }
+  catch (e) { if (atual()) mostrar($('statusConfig'), textoErro(e)); }
   carregarServicos();
 }
 
@@ -2559,9 +2568,11 @@ async function acompanharEnvio(status) {
 async function transmitirPara(de, nome, ancora, status) {
   const antiga = ancora.parentElement.querySelector('.cast-escolha');
   if (antiga) { antiga.remove(); return; }
+  const atual = novoPedido('castItem');   // a procura leva uns segundos: um segundo toque não põe duas listas
   mostrar(status, 'Procurando TVs…');
   let r;
-  try { r = await chamar('GET', '/api/cast/aparelhos'); } catch (e) { mostrar(status, textoErro(e)); return; }
+  try { r = await chamar('GET', '/api/cast/aparelhos'); } catch (e) { if (atual()) mostrar(status, textoErro(e)); return; }
+  if (!atual()) return;
   // Resposta sem a lista ({}: outra versão da TV) mostra o aviso padrão, não "nenhuma TV".
   if (!Array.isArray((r || {}).aparelhos)) { mostrar(status, MSG_RESPOSTA_INESPERADA); return; }
   if (!r.aparelhos.length) { mostrar(status, 'Nenhuma TV encontrada.'); return; }
@@ -2897,6 +2908,7 @@ $('btnCarregarTv').addEventListener('click', async () => {
   mostrar($('statusTv'), 'Baixando a lista e o guia de cada conta (pode levar até um minuto)...');
   try {
     const r = await chamar('POST', '/api/tv/carregar');
+    bloqueioCarregado = false;   // canais novos: a lista de "Escolher canais bloqueados" é lida de novo ao abrir
     const semCanal = r.contas.filter((c) => c.canais === 0).length;
     mostrar($('statusTv'), `${r.canais} canais, ${r.comGuia} com programação agora (${(r.ms / 1000).toFixed(1)} s).` +
       (semCanal ? ` ${semCanal} conta(s) sem nenhum canal: confira o link, o usuário e a senha.` : ''));
@@ -2908,9 +2920,35 @@ $('btnCarregarTv').addEventListener('click', async () => {
 
 let adgServicos = new Set();
 let adgFimPausa = 0;
+let adgFamiliaDaTv = null;
 
-function desenharAdGuard(r) {
-  $('campoChaveAdGuard').value = '';
+/** O controle dos pais como está na tela (serviços em ordem, para comparar com o da TV). */
+function lerFamiliaAdGuard() {
+  return { ligada: $('chkAdgFamilia').checked, youtubeSeguro: $('chkAdgYoutube').checked,
+    buscaSegura: $('chkAdgBusca').checked, adulto: $('chkAdgAdulto').checked, servicos: [...adgServicos].sort() };
+}
+
+/**
+ * Pausar, retomar e o fim da pausa (sozinho) também respondem com o estado inteiro: o que a pessoa marcou e ainda não
+ * salvou fica. Antes a lista voltava à da TV com as caixas ainda marcadas, e "Salvar" dizia "Salvo." sem bloquear o serviço.
+ */
+function desenharFamiliaAdGuard(f, gravou) {
+  const mudou = !gravou && adgFamiliaDaTv !== null && JSON.stringify(lerFamiliaAdGuard()) !== adgFamiliaDaTv;
+  const naTela = mudou ? lerFamiliaAdGuard() : null;
+  const por = (x) => {
+    $('chkAdgFamilia').checked = x.ligada; $('chkAdgYoutube').checked = x.youtubeSeguro;
+    $('chkAdgBusca').checked = x.buscaSegura; $('chkAdgAdulto').checked = x.adulto;
+    adgServicos = new Set(x.servicos);
+    for (const c of $('servicosAdGuard').querySelectorAll('input')) c.checked = adgServicos.has(c.value);
+  };
+  por(f);
+  adgFamiliaDaTv = JSON.stringify(lerFamiliaAdGuard());
+  if (naTela) por(naTela);
+  if (!$('servicosAdGuard').children.length) $('servicosAdGuard').textContent = f.servicos.join(', ');
+}
+
+function desenharAdGuard(r, gravou = false) {
+  novoPedido('adguard');
   $('chaveAtualAdGuard').textContent = r.chave ? `(guardada: ${r.chave})` : '(nenhuma guardada)';
   // Pausa de 5 min (AdGuardPause.kt): a TV apaga a pausa quando o bloqueio volta. Passou da hora e ainda está aqui =
   // a TV ainda não conseguiu devolver (sem rede, alarme perdido): continua "pausado", com o botão de voltar a bloquear.
@@ -2928,13 +2966,7 @@ function desenharAdGuard(r) {
     : pausado ? `Bloqueio pausado até ${new Date(r.pausaAte).toLocaleTimeString(localPainel(), { hour: '2-digit', minute: '2-digit' })}.`
     : r.dnsAtivo ? 'Ligada: a internet da TV passa pelo AdGuard.'
     : 'Ligada à conta, mas a internet da TV não passa pelo AdGuard agora.';
-  const f = r.familia;
-  $('chkAdgFamilia').checked = f.ligada;
-  $('chkAdgYoutube').checked = f.youtubeSeguro;
-  $('chkAdgBusca').checked = f.buscaSegura;
-  $('chkAdgAdulto').checked = f.adulto;
-  adgServicos = new Set(f.servicos);
-  if (!$('servicosAdGuard').children.length) $('servicosAdGuard').textContent = f.servicos.join(', ');
+  desenharFamiliaAdGuard(r.familia, gravou);
   if (r.sincronia && r.sincronia.resultado !== 'ok') mostrar($('statusAdGuard'), 'O controle dos pais não foi gravado no AdGuard da última vez.');
 }
 
@@ -2952,11 +2984,13 @@ async function carregarResumoAdGuard() {
 }
 
 async function carregarAdGuard() {
+  const atual = novoPedido('adguard');
   try {
     const r = await chamar('GET', '/api/adguard');
+    if (!atual()) return;
     desenharAdGuard(r);
     if (r.ligada) carregarResumoAdGuard(); else { $('resumoAdGuard').textContent = ''; $('dominiosAdGuard').replaceChildren(); }
-  } catch (e) { mostrar($('statusAdGuard'), textoErro(e)); }
+  } catch (e) { if (atual()) mostrar($('statusAdGuard'), textoErro(e)); }
 }
 
 $('formAdGuard').addEventListener('submit', async (ev) => {
@@ -2966,6 +3000,7 @@ $('formAdGuard').addEventListener('submit', async (ev) => {
   mostrar($('statusAdGuard'), 'Salvando…');
   try {
     desenharAdGuard(await chamar('POST', '/api/adguard/key', { chave }));
+    $('campoChaveAdGuard').value = '';   // só some quando foi guardada: a volta à página apagava a chave pela metade
     mostrar($('statusAdGuard'), 'Salvo.');
   } catch (e) { mostrar($('statusAdGuard'), textoErro(e)); }
 });
@@ -2999,7 +3034,7 @@ $('btnServicosAdGuard').addEventListener('click', async () => {
     caixa.replaceChildren(...r.servicos.map((s) => {
       const l = document.createElement('label');
       const c = document.createElement('input');
-      c.type = 'checkbox'; c.checked = adgServicos.has(s.id);
+      c.type = 'checkbox'; c.value = s.id; c.checked = adgServicos.has(s.id);
       c.addEventListener('change', () => { if (c.checked) adgServicos.add(s.id); else adgServicos.delete(s.id); });
       l.append(c, ' ', s.nome);
       return l;
@@ -3009,11 +3044,7 @@ $('btnServicosAdGuard').addEventListener('click', async () => {
 });
 
 $('btnSalvarFamiliaAdGuard').addEventListener('click', () => confirmar('Salvar o controle dos pais', '', 'Salvar', async () => {
-  const r = await chamar('POST', '/api/adguard/family', {
-    ligada: $('chkAdgFamilia').checked, youtubeSeguro: $('chkAdgYoutube').checked,
-    buscaSegura: $('chkAdgBusca').checked, adulto: $('chkAdgAdulto').checked, servicos: [...adgServicos],
-  });
-  desenharAdGuard(r);
+  desenharAdGuard(await chamar('POST', '/api/adguard/family', lerFamiliaAdGuard()), true);
   mostrar($('statusAdGuard'), 'Salvo.');
 }, false));
 
@@ -3021,7 +3052,7 @@ $('btnEsquecerAdGuard').addEventListener('click', async () => {
   const r = await confirmar('Desligar o AdGuard na TV?',
     'O servidor de internet da TV volta ao de antes e a chave é apagada da TV. Na sua conta AdGuard nada muda: apague o servidor "Sofaly · …" no site, se quiser.',
     'Desligar', () => chamar('POST', '/api/adguard/forget'));
-  if (r) { desenharAdGuard(r); $('resumoAdGuard').textContent = ''; $('dominiosAdGuard').replaceChildren(); }
+  if (r) { desenharAdGuard(r, true); $('resumoAdGuard').textContent = ''; $('dominiosAdGuard').replaceChildren(); }
 });
 
 // ---------- controle parental: escolher categorias e canais bloqueados, categorias infantis (PanelParental.kt) ----------
@@ -3041,6 +3072,7 @@ function itemAlternavel(nome, contagem, marcado, rotuloEstado, aoClicar) {
   return b;
 }
 
+// [corpo.marked] = como deve ficar: a TV pode ter mudado depois que esta lista foi lida, e só inverter liberaria o canal.
 // Grava com o PIN: tenta direto (a sessão pode já estar liberada) e, se pedir, abre a confirmação do PIN uma vez.
 async function alternarParental(corpo) {
   mostrar($('statusBloqueio'), '');
@@ -3057,7 +3089,7 @@ function desenharBloqueio(r) {
     const bloco = document.createElement('div');
     bloco.className = 'linha-canal';
     const b = itemAlternavel(c.nome, c.canais, c.bloqueada, 'bloqueada', async () => {
-      const x = await alternarParental({ tipo: 'grupo', valor: c.nome });
+      const x = await alternarParental({ tipo: 'grupo', valor: c.nome, marked: !c.bloqueada });
       if (!x) return;
       if (x.limite) { mostrar($('statusBloqueio'), 'limite de bloqueios atingido'); return; }
       carregarBloqueio();
@@ -3077,7 +3109,7 @@ function desenharBloqueio(r) {
   });
   $('listaBloqueio').replaceChildren(...linhas);
   $('listaInfantis').replaceChildren(...r.infantis.map((c) => itemAlternavel(c.nome, c.tv + c.filmes + c.series, c.marcada, null, async () => {
-    const x = await alternarParental({ tipo: 'infantil', valor: c.nome });
+    const x = await alternarParental({ tipo: 'infantil', valor: c.nome, marked: !c.marcada });
     if (!x) return;
     if (x.limite) { mostrar($('statusBloqueio'), 'categoria adulta não pode ser infantil'); return; }
     carregarBloqueio();
@@ -3094,7 +3126,7 @@ async function carregarCanaisDaCategoria(grupo, caixa) {
     const itens = r.canais.map((c) => itemAlternavel(c.nome, null, c.bloqueado || r.bloqueadaInteira,
       r.bloqueadaInteira ? 'bloqueado pela categoria' : 'bloqueado', async () => {
         if (r.bloqueadaInteira) { mostrar($('statusBloqueio'), 'a categoria inteira está bloqueada'); return; }
-        const x = await alternarParental({ tipo: 'canal', valor: c.id });
+        const x = await alternarParental({ tipo: 'canal', valor: c.id, marked: !c.bloqueado });
         if (!x) return;
         if (x.limite) { mostrar($('statusBloqueio'), 'limite de bloqueios atingido'); return; }
         await carregarCanaisDaCategoria(grupo, caixa);
@@ -3113,7 +3145,7 @@ async function carregarCanaisDaCategoria(grupo, caixa) {
 }
 
 async function carregarBloqueio() {
-  try { desenharBloqueio(await chamar('GET', '/api/parental/categories')); bloqueioCarregado = true; }
+  try { const r = await chamar('GET', '/api/parental/categories'); desenharBloqueio(r); bloqueioCarregado = !r.vazio; }
   catch (e) { mostrar($('statusBloqueio'), textoErro(e)); }
 }
 
@@ -3121,6 +3153,7 @@ $('detBloqueio').addEventListener('toggle', () => { if ($('detBloqueio').open &&
 // ---------- DNS privado da TV (PanelDns.kt; mesma função da tela DnsActivity) ----------
 
 function desenharDns(r) {
+  novoPedido('dns');
   $('estadoDns').textContent = r.rotulo;
   const linhas = [];
   const opcao = (nome, host, ativo, escolher, remover) => {
@@ -3157,16 +3190,19 @@ function desenharDns(r) {
 }
 
 async function carregarDns() {
-  try { desenharDns(await chamar('GET', '/api/dns')); } catch (e) { mostrar($('statusDns'), textoErro(e)); }
+  const atual = novoPedido('dns');
+  try { const r = await chamar('GET', '/api/dns'); if (atual()) desenharDns(r); }
+  catch (e) { if (atual()) mostrar($('statusDns'), textoErro(e)); }
 }
 
 async function escolherDns(corpo) {
   mostrar($('statusDns'), '');
   const r = await confirmar('DNS privado', '',
     'Trocar', () => chamar('POST', '/api/dns', corpo), false);
-  if (!r) return;
+  if (!r) return false;
   desenharDns(r);
   mostrar($('statusDns'), r.voltou ? 'O novo servidor não respondeu. Voltei para o anterior.' : 'Pronto.');
+  return !r.voltou;
 }
 
 async function removerDns(host) {
@@ -3192,8 +3228,8 @@ $('formDns').addEventListener('submit', async (ev) => {
   ev.preventDefault();
   const host = $('campoEnderecoDns').value.trim();
   if (!host) return;
-  await escolherDns({ modo: 'host', host, nome: $('campoNomeDns').value.trim() });
-  $('campoEnderecoDns').value = ''; $('campoNomeDns').value = '';
+  // Cancelou ou o servidor não respondeu: o endereço digitado fica, para corrigir sem digitar tudo de novo.
+  if (await escolherDns({ modo: 'host', host, nome: $('campoNomeDns').value.trim() })) { $('campoEnderecoDns').value = ''; $('campoNomeDns').value = ''; }
 });
 
 // ---------- roteador UniFi (só leitura; UnifiCliente.kt) ----------
@@ -3201,9 +3237,20 @@ $('formDns').addEventListener('submit', async (ev) => {
 const TIPOS_APARELHO = { WIRED: 'cabo', WIRELESS: 'Wi-Fi', VPN: 'VPN', TELEPORT: 'Teleport' };
 let certLido = null;
 
-function desenharRoteador(r) {
-  if (document.activeElement !== $('campoEnderecoRoteador')) $('campoEnderecoRoteador').value = r.endereco || '';
-  $('campoChaveRoteador').value = '';
+/**
+ * Põe no campo o valor da TV, menos quando a pessoa mudou o campo e ainda não gravou: uma resposta de outra ação (ligar
+ * uma chave, a pergunta de 3 em 3 s, um erro) apagava o que estava digitado. [gravou]: o que está no campo foi aceito agora.
+ */
+function campoDaTv(campo, valor, gravou = false) {
+  const intocado = campo.value === (campo.dataset.daTv === undefined ? '' : campo.dataset.daTv);
+  if (gravou || intocado) campo.value = valor;
+  campo.dataset.daTv = gravou || intocado ? campo.value : valor;   // o que ficou no campo: o navegador pode arrumar o texto
+}
+
+function desenharRoteador(r, gravado = {}) {
+  novoPedido('roteador');
+  campoDaTv($('campoEnderecoRoteador'), r.endereco || '', 'endereco' in gravado);
+  if ('chave' in gravado) $('campoChaveRoteador').value = '';
   $('chaveAtualRoteador').textContent = r.chave ? `(guardada: ${r.chave})` : '(nenhuma guardada)';
   $('certAtualRoteador').textContent = r.certificado ? `Confirmado: ${r.certificado}` : 'Nenhum certificado confirmado ainda.';
   $('chkRoteadorLigado').checked = r.ligado;
@@ -3213,12 +3260,14 @@ function desenharRoteador(r) {
 }
 
 async function carregarRoteador() {
+  const atual = novoPedido('roteador');
   try {
     const r = await chamar('GET', '/api/roteador');
+    if (!atual()) return;
     desenharRoteador(r);
     if (r.pronto) carregarAparelhos(false);
     else { $('listaAparelhos').replaceChildren(); $('estadoRoteador').textContent = faltaRoteador(r); }
-  } catch (e) { mostrar($('statusRoteador'), textoErro(e)); }
+  } catch (e) { if (atual()) mostrar($('statusRoteador'), textoErro(e)); }
 }
 
 function faltaRoteador(r) {
@@ -3259,7 +3308,7 @@ async function salvarRoteador(corpo, texto) {
   mostrar($('statusRoteador'), 'Salvando…');
   try {
     const r = await chamar('POST', '/api/roteador/config', corpo);
-    desenharRoteador(r);
+    desenharRoteador(r, corpo);
     mostrar($('statusRoteador'), texto || 'Salvo.');
     if (r.pronto) carregarAparelhos(true); else $('estadoRoteador').textContent = faltaRoteador(r);
   } catch (e) { mostrar($('statusRoteador'), textoErro(e)); carregarRoteador(); }
@@ -3363,18 +3412,18 @@ $('btnConfiarCert').addEventListener('click', async () => {
 $('btnEsquecerRoteador').addEventListener('click', async () => {
   const r = await confirmar('Esquecer o roteador?', 'Apaga o endereço, a chave guardada, o certificado e a lista de aparelhos conhecidos.',
     'Esquecer', () => chamar('POST', '/api/roteador/esquecer'));
-  if (r) { desenharRoteador(r); $('listaAparelhos').replaceChildren(); $('estadoRoteador').textContent = faltaRoteador(r); }
+  if (r) { desenharRoteador(r, { endereco: '', chave: '' }); $('listaAparelhos').replaceChildren(); $('estadoRoteador').textContent = faltaRoteador(r); }
 });
 
 // ---------- Claude pela internet (McpServidor.kt + TunelTailscale.kt) ----------
 
 let qrMcpAtual = null;
 let timerMcp = null;
-function desenharMcp(r) {
+function desenharMcp(r, gravado = {}) {
   novoPedido('mcp');   // uma pergunta mais velha que ainda está no ar não desenha por cima desta resposta
   $('chkMcpLigado').checked = r.ligado;
   $('chkMcpRede').checked = r.rede;
-  if (document.activeElement !== $('campoAtalhos')) $('campoAtalhos').value = r.atalhos || '';
+  campoDaTv($('campoAtalhos'), (r.atalhos || '').replace(/\r\n?/g, '\n'), 'atalhos' in gravado);
   $('estadoMcp').textContent = r.ligado ? 'Ligado.' : 'Desligado.';
   $('passoTitulo').textContent = r.passo.titulo;
   // Uma linha por nó de texto: o tradutor (i18n.js) troca nó por nó, e o texto da TV vem com várias frases numa string só.
@@ -3414,7 +3463,7 @@ async function carregarMcp() {
 
 async function salvarMcp(corpo, texto) {
   mostrar($('statusMcp'), 'Salvando…');
-  try { desenharMcp(await chamar('POST', '/api/mcp/config', corpo)); mostrar($('statusMcp'), texto || 'Salvo.'); setTimeout(carregarMcp, 4000); }
+  try { desenharMcp(await chamar('POST', '/api/mcp/config', corpo), corpo); mostrar($('statusMcp'), texto || 'Salvo.'); setTimeout(carregarMcp, 4000); }
   catch (e) { mostrar($('statusMcp'), textoErro(e)); carregarMcp(); }
 }
 
@@ -3425,7 +3474,7 @@ async function salvarMcp(corpo, texto) {
 async function abrirMcp(corpo, titulo, texto, ok, caixa) {
   mostrar($('statusMcp'), '');
   const r = await confirmar(titulo, texto, 'Ligar', () => chamar('POST', '/api/mcp/config', corpo));
-  if (r) { desenharMcp(r); mostrar($('statusMcp'), ok); setTimeout(carregarMcp, 4000); }
+  if (r) { desenharMcp(r, corpo); mostrar($('statusMcp'), ok); setTimeout(carregarMcp, 4000); }
   else { if (caixa) caixa.checked = false; carregarMcp(); }
 }
 
@@ -4093,11 +4142,12 @@ for (const b of document.querySelectorAll('[data-tecla]')) {
 $('formTexto').addEventListener('submit', async (ev) => {
   ev.preventDefault();
   if ($('aoVivo').checked) return;   // ao vivo cada letra já foi (controle.js)
-  const t = paraTv($('campoTexto').value);   // ideia 56: acento vai junto (pela acessibilidade da TV)
+  const digitado = $('campoTexto').value;
+  const t = paraTv(digitado);   // ideia 56: acento vai junto (pela acessibilidade da TV)
   if (!t) { mostrar($('statusControle'), 'texto inválido (até 500 caracteres, sem emoji nem quebra de linha)'); return; }
   try {
     await chamar('POST', '/api/tela/texto', { texto: t });
-    $('campoTexto').value = '';
+    if ($('campoTexto').value === digitado) $('campoTexto').value = '';   // o que foi digitado durante o envio fica
     mostrar($('statusControle'), '');
     setTimeout(atualizarFoto, 400);
   } catch (e) { mostrar($('statusControle'), textoErro(e)); }
@@ -4105,12 +4155,12 @@ $('formTexto').addEventListener('submit', async (ev) => {
 
 $('formRecado').addEventListener('submit', async (ev) => {
   ev.preventDefault();
-  const texto = $('campoRecado').value.trim();
+  const digitado = $('campoRecado').value, texto = digitado.trim();
   if (!texto) { mostrar($('statusControle'), 'Escreva o recado.'); return; }
   try {
     const r = await chamar('POST', '/api/recado', {
       texto, segundos: Number($('duracaoRecado').value), som: $('somRecado').checked });
-    $('campoRecado').value = '';
+    if ($('campoRecado').value === digitado) $('campoRecado').value = '';
     mostrar($('statusControle'), r.situacao === 'guardado'
       ? 'A tela da TV está apagada: o recado aparece quando ela ligar.'
       : r.situacao === 'segurado'
@@ -4122,15 +4172,21 @@ $('formRecado').addEventListener('submit', async (ev) => {
 
 // ---------- lugar do clima (LocalClima.kt na TV) ----------
 
-function mostrarClima(c) {
+function mostrarClima(c, gravou = false) {
+  novoPedido('clima');
   // A TV usa o Wi-Fi primeiro; o endereço vale quando o Wi-Fi não dá a posição (e antes do IP da internet).
   $('estadoClima').textContent = (c.fixo ? `cadastrado: ${c.fixo.descricao}` : 'nenhum cadastrado (a TV se acha pelo Wi-Fi ou pela internet)') +
     (c.usado ? ` · última posição usada: ${c.usado.lat.toFixed(3)}, ${c.usado.lon.toFixed(3)}` : '');
-  if (c.fixo) { $('cepClima').value = c.fixo.cep; $('numeroClima').value = c.fixo.numero; $('cidadeClima').value = c.fixo.cep ? '' : (c.fixo.nome || ''); }
+  // campoDaTv: a volta à página não apaga o endereço digitado e ainda não salvo.
+  const f = c.fixo || { cep: '', numero: '', nome: '' };
+  campoDaTv($('cepClima'), f.cep || '', gravou); campoDaTv($('numeroClima'), f.numero || '', gravou);
+  campoDaTv($('cidadeClima'), f.cep ? '' : (f.nome || ''), gravou);
 }
 
 async function carregarClima() {
-  try { mostrarClima(await chamar('GET', '/api/clima')); } catch (e) { $('estadoClima').textContent = textoErro(e); }
+  const atual = novoPedido('clima');
+  try { const c = await chamar('GET', '/api/clima'); if (atual()) mostrarClima(c); }
+  catch (e) { if (atual()) $('estadoClima').textContent = textoErro(e); }
 }
 
 // Os recados do cartão do clima vão no #statusClima, dentro dele (Sala 03/12, item 300: iam para o #statusControle,
@@ -4141,15 +4197,14 @@ $('formClima').addEventListener('submit', async (ev) => {
     mostrar($('statusClima'), 'Procurando o endereço…');
     // Sem CEP e com cidade: busca a cidade (qualquer país, ideia 40). Com CEP, o CEP vence (é mais preciso).
     const cep = $('cepClima').value.trim(), cidade = $('cidadeClima').value.trim();
-    mostrarClima(await chamar('POST', '/api/clima', !cep && cidade ? { cidade } : { cep, numero: $('numeroClima').value.trim() }));
+    mostrarClima(await chamar('POST', '/api/clima', !cep && cidade ? { cidade } : { cep, numero: $('numeroClima').value.trim() }), true);
     mostrar($('statusClima'), 'Endereço salvo.');
   } catch (e) { mostrar($('statusClima'), textoErro(e)); }
 });
 
 $('btnClimaAuto').addEventListener('click', async () => {
   try {
-    mostrarClima(await chamar('POST', '/api/clima', { automatico: true }));
-    $('cepClima').value = ''; $('numeroClima').value = ''; $('cidadeClima').value = '';
+    mostrarClima(await chamar('POST', '/api/clima', { automatico: true }), true);
     mostrar($('statusClima'), 'Endereço apagado: a TV se acha só pelo Wi-Fi ou pela internet.');
   } catch (e) { mostrar($('statusClima'), textoErro(e)); }
 });
@@ -4212,24 +4267,32 @@ function rotuloMinutos(m) {
 
 async function carregarAutoDesligar() {
   const sel = $('autoDesligar');
+  const atual = novoPedido('autoDesligar');
   try {
     const r = await chamar('GET', '/api/tv/autodesligar');
+    if (!atual()) return;   // a pessoa trocou enquanto a TV respondia: vale a troca
     sel.replaceChildren();
     for (const m of r.opcoes) {
       const o = document.createElement('option');
       o.value = String(m); o.textContent = rotuloMinutos(m); o.selected = m === r.minutos;
       sel.appendChild(o);
     }
+    sel.dataset.gravado = String(r.minutos);
     $('statusDesligar').textContent = r.ultimoDesligamento
       ? 'Última vez que desligou sozinha: ' + new Date(r.ultimoDesligamento).toLocaleString(localPainel()) : '';
-  } catch (e) { $('statusDesligar').textContent = textoErro(e); }
+  } catch (e) { if (atual()) $('statusDesligar').textContent = textoErro(e); }
 }
 
 $('autoDesligar').addEventListener('change', async () => {
+  novoPedido('autoDesligar');
   try {
     const r = await chamar('POST', '/api/tv/autodesligar', { minutos: Number($('autoDesligar').value) });
+    $('autoDesligar').dataset.gravado = String(r.minutos);
     $('statusDesligar').textContent = 'Gravado: ' + rotuloMinutos(r.minutos).toLowerCase() + '.';
-  } catch (e) { $('statusDesligar').textContent = textoErro(e); }
+  } catch (e) {
+    $('autoDesligar').value = $('autoDesligar').dataset.gravado;   // não gravou: a tela volta ao que vale na TV
+    $('statusDesligar').textContent = textoErro(e);
+  }
 });
 
 // ---------- histórico de rede (aba Rede) ----------
@@ -4496,7 +4559,7 @@ async function enviarCompartilhado() {
   if (qr && await entrarPeloQr(qr)) return;
   try {
     const e = await chamar('GET', '/api/estado');
-    if (e.logado) { await abrirPainel(); if (qr) irPara(qr.ir); enviarCompartilhado(); } else mostrarEntrar();
+    if (e.logado) { await abrirPainel(); if (qr) irPara(qr.ir); } else mostrarEntrar();
   } catch (e) {
     mostrarEntrar();
   }

@@ -44,10 +44,7 @@ internal fun PainelWeb.dnsEscolher(req: Requisicao, token: String?, ip: String):
     val anterior = Dns.atual(app)
     if (!Dns.aplicar(app, modo, host)) return erro(500, "não consegui trocar o servidor de internet da TV")
     Dns.esquecerQueCaiu(app)   // a pessoa escolheu de novo: o aviso de "voltou para o automático" deixa de valer
-    if (host != null && Dns.PRESETS.none { it.host.equals(host, ignoreCase = true) }) {
-        val nome = o.optText("nome").trim().take(40).ifEmpty { host.substringBefore('.') }
-        Dns.salvar(app, Dns.Servidor(nome, host))
-    }
+    if (host != null && Dns.PRESETS.none { it.host.equals(host, ignoreCase = true) }) Dns.salvarEscolhido(app, host, o.optText("nome"))
     // Mesma rede de segurança da tela da TV: testa a resolução e, se o novo não responder, volta ao anterior.
     val voltou = try { DnsSeguro.conferirDepoisDeTrocar(app, anterior, Dns.Estado(modo, host)) } catch (e: Exception) { false }
     PainelArmazem.registrar(app, ip, "dns: escolher", (host ?: modo.name) + if (voltou) " (voltou ao anterior)" else "")

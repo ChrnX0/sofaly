@@ -111,4 +111,15 @@ class ProfileFocusUndoTest {
         assertEquals(FocusStyle.VEIL.ordinal, Extras.numero(ctx, bia, -1))
         assertEquals(FocusStyle.LINE.ordinal, Extras.numero(ctx, chave, -1))
     }
+
+    /** Objetivo pelo painel com a página velha: "ligar" com ele já ligado (pela TV) não desliga, e "desligar" não liga. */
+    @Test fun objetivoDoPainelDizComoFicaENaoInverte() {
+        fun mudar(ligado: Boolean?) = br.paulo.tvlauncher.panel.PainelConfig.mudar(ctx,
+            org.json.JSONObject().put("campo", "objetivo").put("valor", "clean").apply { if (ligado != null) put("ligado", ligado) }, true) {}
+        SettingsGoals.aplicar(ctx, SettingsGoals.Goal.CLEAN)
+        mudar(true); assertEquals(SettingsGoals.Goal.CLEAN, SettingsGoals.ativo(ctx))
+        mudar(false); assertEquals(null, SettingsGoals.ativo(ctx))
+        mudar(false); assertEquals(null, SettingsGoals.ativo(ctx))
+        mudar(null); assertEquals(SettingsGoals.Goal.CLEAN, SettingsGoals.ativo(ctx))   // página antiga: alterna, como antes
+    }
 }

@@ -61,11 +61,14 @@ CPU usage from 61234ms to 1234ms ago (2026-11-22 10:00:00.000 to 2026-11-22 10:0
   5.1% 600/system_server: 3% user + 2.1% kernel
   0.3% 99/kworker/u8:1: 0% user + 0.3% kernel
   2% 1240/com.onestream.player: 1% user + 1% kernel
+  7% 1300/com.google.android.gms:persistent: 5% user + 2% kernel / faults: 3 minor
 45% TOTAL: 30% user + 15% kernel
 """.trimIndent()
         val m = PainelSaude.cpuPorProcesso(saida)
         assertEquals(14.0, m["com.onestream.player"]!!, 0.01)
         assertEquals(5.1, m["system_server"]!!, 0.01)
+        // Processo com dois-pontos no nome: o mesmo nome da lista da memória, senão ele sai sem uso de processador.
+        assertEquals(7.0, m["com.google.android.gms:persistent"]!!, 0.01)
         assertEquals(null, m["TOTAL"])
     }
 

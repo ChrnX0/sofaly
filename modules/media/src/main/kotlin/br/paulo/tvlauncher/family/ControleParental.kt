@@ -78,6 +78,27 @@ object ControleParental {
         else r.copy(grupos = r.grupos + g)
     }
 
+    /** O item [valor] está marcado hoje? [tipo]: "grupo", "canal" ou "infantil"; outro = null. */
+    fun marcado(r: Regras, tipo: String, valor: String): Boolean? = when (tipo) {
+        "grupo" -> valor.trim() in r.grupos
+        "canal" -> valor in r.canais
+        "infantil" -> valor.trim() in r.infantis
+        else -> null
+    }
+
+    /**
+     * O pedido do painel web. [querMarcado] = como a pessoa quer que fique: com a lista do navegador atrasada (a TV ou outro
+     * celular mudou antes) ou com dois toques seguidos, só inverter LIBERAVA o canal que a pessoa mandou bloquear.
+     * null (página antiga ainda aberta) = inverte, como o OK na TV.
+     */
+    fun pedir(r: Regras, tipo: String, valor: String, querMarcado: Boolean?): Regras = when {
+        querMarcado != null && querMarcado == marcado(r, tipo, valor) -> r
+        tipo == "grupo" -> alternarGrupo(r, valor)
+        tipo == "canal" -> alternarCanal(r, valor)
+        tipo == "infantil" -> alternarInfantil(r, valor)
+        else -> r
+    }
+
     fun paraJson(r: Regras): String = JSONObject()
         .put("ligado", r.ligado)
         .put("canais", JSONArray(r.canais.take(MAX_CANAIS)))

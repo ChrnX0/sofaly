@@ -140,6 +140,7 @@ async function carregarFaixaSofy() {
   if (typeof Sofy === 'undefined') { lugar.hidden = true; return; }
   try {
     await Sofy.carregar();
+    lugar.hidden = false;   // uma leitura que falhou antes não esconde o rosto para sempre
     const expr = recado.severity === 'CRITICAL' ? 'SURPRISED' : recado.severity === 'WARNING' ? 'WORRIED' : 'ATTENTIVE';
     let svg = lugar.querySelector('svg');
     if (!svg) { svg = Sofy.criar(expr, { tamanho: 48 }); svg.setAttribute('aria-hidden', 'true'); lugar.appendChild(svg); Sofy.tocar(svg, expr); }
@@ -173,6 +174,7 @@ async function carregarPoderes() {
   const caiu = faltam.filter((p) => p.chave !== 'dono');
   linha.hidden = false;
   linha.classList.toggle('alerta', caiu.length > 0);
+  linha.classList.toggle('parcial', faltam.length > 0);   // mostra "Religar na TV" e "Ver detalhes" (style.css)
   $('poderesResumo').textContent = faltam.length ? 'Controle total: parcial' : 'Controle total: ativo';
   $('poderesQuais').replaceChildren();
   for (const p of PODERES_TV) {

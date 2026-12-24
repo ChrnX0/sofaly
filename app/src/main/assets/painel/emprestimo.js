@@ -15,8 +15,10 @@ document.addEventListener('aba', (ev) => { if (ev.detail === 'extras') carregarE
 async function carregarEmprestimo() {
   const status = $('statusEmprestimo'), lista = $('listaEmprestimo');
   mostrar(status, '');
+  const atual = novoPedido('emprestimo');
   let r;
-  try { r = await chamar('GET', '/api/shizuku'); } catch (e) { mostrar(status, textoErro(e)); return; }
+  try { r = await chamar('GET', '/api/shizuku'); } catch (e) { if (atual()) mostrar(status, textoErro(e)); return; }
+  if (!atual()) return;
   if (faltaLista(r, 'apps')) { mostrar(status, textoErro(RESPOSTA_INCOMPLETA())); return; }
   const parado = r.parado !== 'NAO' ? ' ' + (PARADO_EMPRESTIMO[r.parado] || '') : '';
   $('estadoEmprestimo').textContent = `Modo: ${MODOS_EMPRESTIMO[r.modo] || r.modo}. ` +
@@ -65,8 +67,10 @@ document.addEventListener('aba', (ev) => { if (ev.detail === 'extras') carregarD
 async function carregarDono() {
   const status = $('statusDono'), lista = $('listaDono');
   mostrar(status, '');
+  const atual = novoPedido('dono');
   let r;
-  try { r = await chamar('GET', '/api/dono'); } catch (e) { mostrar(status, textoErro(e)); return; }
+  try { r = await chamar('GET', '/api/dono'); } catch (e) { if (atual()) mostrar(status, textoErro(e)); return; }
+  if (!atual()) return;
   if (faltaLista(r, 'apps')) { mostrar(status, textoErro(RESPOSTA_INCOMPLETA())); return; }
   $('estadoDono').textContent = r.parado === 'NAO' ? 'Ligado.' : (PARADO_DONO[r.parado] || 'Desligado.');
   lista.replaceChildren();

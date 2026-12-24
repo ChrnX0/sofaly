@@ -11,6 +11,7 @@
     ESTOU_BEM: 'Estou bem: ao ligar a TV de manhã, ela pergunta se pode avisar a família',
   };
   let atual = null;
+  let mexeu = false;   // escolha feita no cartão e ainda não gravada: a volta à página (ou a resposta que demorou) não apaga
   const doisDigitos = (n) => String(n).padStart(2, '0');
   const hhmm = (min) => doisDigitos(Math.floor(min / 60)) + ':' + doisDigitos(min % 60);
   const cuidar = (metodo, rota, corpo) => chamar(metodo, '/api/cuidar' + rota, corpo);
@@ -43,7 +44,8 @@
     return d;
   }
 
-  function desenhar(e) {
+  // [campos] falso: a resposta é de outra ação (lembrete, teste, pergunta na TV); o que está escolhido e ainda não foi gravado fica.
+  function desenhar(e, campos = !mexeu || !atual) {
     atual = e;
     let estado;
     if (!e.plano) estado = 'Disponível no plano Ultra.';
@@ -53,7 +55,13 @@
     else if (e.falta === 'AVISO') estado = 'Desligado. Falta escolher os avisos.';
     else estado = 'Pronto, mas desligado: toque em "Perguntar na TV". Quem mora aí aceita pelo controle.';
     $('estadoCuidar').textContent = estado;
-    if (document.activeElement !== $('nomeCuidar')) $('nomeCuidar').value = e.nome || '';
+    if (campos) desenharCampos(e);
+    desenharLembretes(e);
+    desenharAjuda(e);
+  }
+
+  function desenharCampos(e, gravou = false) {
+    campoDaTv($('nomeCuidar'), e.nome || '', gravou);
     $('teclaCuidar').value = e.tecla;
 
     const ap = $('aparelhosCuidar'); ap.textContent = '';
@@ -71,7 +79,9 @@
     opcoes($('horaCuidar'), horas, e.horaFixa);
     opcoes($('margemCuidar'), [60, 120, 180, 240].map((m) => [m, (m / 60) + ' h']), e.margem);
     $('acenderCuidar').checked = !!e.acender;
+  }
 
+  function desenharLembretes(e) {
     const lc = $('lembretesCuidar'); lc.textContent = '';
     const hoje = new Map((e.lembretesHoje || []).map((x) => [x.id + '@' + x.hora, x]));
     for (const l of e.lembretes) {
@@ -90,14 +100,13 @@
         : situacao.avisado ? ' · não confirmado (avisado)' : ' · esperando o Feito' }));
       const b = document.createElement('button'); b.type = 'button'; b.className = 'botao-secundario botao-pequeno'; b.textContent = 'Apagar';
       b.addEventListener('click', async () => {
-        try { const r = await comPin('Apagar lembrete', () => cuidar('POST', '/lembrete', { acao: 'remover', id: l.id })); if (r) desenhar(r); }
+        try { const r = await comPin('Apagar lembrete', () => cuidar('POST', '/lembrete', { acao: 'remover', id: l.id })); if (r) desenhar(r, false); }
         catch (err) { mostrar($('statusCuidar'), textoErro(err)); }
       });
       nomearComItem(b, nomeLemb);   // o leitor de tela diz qual lembrete este "Apagar" apaga
       linha.appendChild(b);
       lc.appendChild(linha);
     }
-    desenharAjuda(e);
   }
 
   function marcadas(id) { return [...$(id).querySelectorAll('input[type=checkbox]')].filter((c) => c.checked).map((c) => c.value); }
@@ -106,7 +115,10 @@
     try { desenhar(await cuidar('GET', '')); } catch (err) { mostrar($('statusCuidar'), textoErro(err)); }
   }
 
+  $('cartaoCuidar').addEventListener('input', (ev) => { if (!ev.target.closest('#formLembreteCuidar')) mexeu = true; });
+
   $('btnGravarCuidar').addEventListener('click', async () => {
+    if (!atual) { carregar(); return; }   // sem as escolhas da TV na tela, gravar apagaria todas
     const corpo = {
       nome: $('nomeCuidar').value.trim(), tecla: $('teclaCuidar').value, aparelhos: marcadas('aparelhosCuidar'),
       avisos: marcadas('avisosCuidar'), prazo: +$('prazoCuidar').value, horaFixa: +$('horaCuidar').value,
@@ -115,7 +127,9 @@
     try {
       const r = await comPin('Gravar o Cuidar de longe', () => cuidar('POST', '', corpo));
       if (!r) return;
-      desenhar(r);
+      mexeu = false;
+      desenhar(r, false);
+      desenharCampos(r, true);
       mostrar($('statusCuidar'), r.consentido ? 'Gravado.' : 'Gravado. Para ligar, toque em "Perguntar na TV": quem mora aí aceita pelo controle.');
     } catch (err) { mostrar($('statusCuidar'), textoErro(err)); }
   });
@@ -123,12 +137,12 @@
   $('btnPerguntarCuidar').addEventListener('click', async () => {
     try {
       const r = await comPin('Perguntar na TV', () => cuidar('POST', '/perguntar'));
-      if (r) { desenhar(r); mostrar($('statusCuidar'), 'A pergunta está na TV. Só vale o aceite pelo controle da TV, não por este painel.'); }
+      if (r) { desenhar(r, false); mostrar($('statusCuidar'), 'A pergunta está na TV. Só vale o aceite pelo controle da TV, não por este painel.'); }
     } catch (err) { mostrar($('statusCuidar'), textoErro(err)); }
   });
 
   $('btnTestarCuidar').addEventListener('click', async () => {
-    try { const r = await cuidar('POST', '/testar'); desenhar(r); mostrar($('statusCuidar'), 'Teste: ' + r.teste + '.'); }
+    try { const r = await cuidar('POST', '/testar'); desenhar(r, false); mostrar($('statusCuidar'), 'Teste: ' + r.teste + '.'); }
     catch (err) { mostrar($('statusCuidar'), textoErro(err)); }
   });
 
@@ -145,7 +159,7 @@
     if (!texto || Number.isNaN(h)) return;
     try {
       const r = await comPin('Novo lembrete', () => cuidar('POST', '/lembrete', { acao: 'salvar', hora: h, minuto: m, texto }));
-      if (r) { desenhar(r); $('textoLembreteCuidar').value = ''; }
+      if (r) { desenhar(r, false); $('textoLembreteCuidar').value = ''; }
     } catch (err) { mostrar($('statusCuidar'), textoErro(err)); }
   });
 
@@ -165,7 +179,7 @@
     ev.preventDefault();
     const texto = $('textoRespostaCuidar').value.trim();
     if (!texto) return;
-    try { await cuidar('POST', '/responder', { texto }); $('textoRespostaCuidar').value = ''; mostrar($('statusAjudaCuidar'), 'Apareceu na TV.'); }
+    try { await cuidar('POST', '/responder', { texto }); if ($('textoRespostaCuidar').value.trim() === texto) $('textoRespostaCuidar').value = ''; mostrar($('statusAjudaCuidar'), 'Apareceu na TV.'); }
     catch (err) { mostrar($('statusAjudaCuidar'), textoErro(err)); }
   });
 

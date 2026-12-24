@@ -33,12 +33,14 @@ let ultimoAddons = null;
 
 async function carregarAddons() {
   const status = $('statusAddons');
+  const atual = novoPedido('addons');
   mostrar(status, '');
   let r;
-  try { r = await chamar('GET', '/api/addons'); } catch (e) { mostrar(status, textoErro(e)); return; }
+  try { r = await chamar('GET', '/api/addons'); } catch (e) { if (atual()) mostrar(status, textoErro(e)); return; }
+  if (!atual()) return;
   if (faltaLista(r, 'addons')) { mostrar(status, textoErro(RESPOSTA_INCOMPLETA())); return; }
   $('termosAddons').textContent = TERMOS_ADDON;
-  $('aceiteAddons').checked = !!r.aceite;
+  if (r.aceite) $('aceiteAddons').checked = true;   // a TV só sabe do aceite ao instalar: não desmarca o que a pessoa marcou
   ultimoAddons = r;
   desenharAddons();
 }
