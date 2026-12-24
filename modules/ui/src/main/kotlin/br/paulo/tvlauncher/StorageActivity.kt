@@ -99,9 +99,14 @@ class StorageActivity : Activity() {
     })
 
     private fun montar() {
+        // A medida do pen termina segundos depois de a tela abrir e refaz a lista: quem já desceu continua na mesma linha
+        // (24/12/2026: o foco pulava para a 1ª, e o OK dado em "Usar..." media de novo). Outra lista: vale a 1ª.
+        val antes = if (estado == null) -1 else coluna.indexOfChild(coluna.focusedChild)
+        val quantas = coluna.childCount
         montarConteudo()
         // Também pelo celular (TV primeiro, celular dentro; Paulo 15/12/2026).
         coluna.addView(AjustarNoCelular.linha(this, DestinoPainel.STORAGE, getString(R.string.st_titulo)), LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(16) })
+        if (antes >= 0 && coluna.childCount == quantas) coluna.getChildAt(antes)?.requestFocus()
     }
 
     private fun montarConteudo() {
