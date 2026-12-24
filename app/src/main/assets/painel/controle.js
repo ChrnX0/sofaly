@@ -55,6 +55,8 @@ function mostrarFotoDeNovo() {
 
 $('btnVideoControle').addEventListener('click', () => {
   pararFoto();
+  // Até o vídeo começar, a última foto fica no lugar dele em vez de um quadro preto.
+  if (fotoUrl && !$('fotoTela').hidden) $('videoControle').poster = fotoUrl; else $('videoControle').removeAttribute('poster');
   $('fotoTela').hidden = true; $('semFoto').hidden = true;
   $('videoControle').hidden = false;
   $('btnVideoControle').hidden = true;

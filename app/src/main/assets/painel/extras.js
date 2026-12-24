@@ -175,6 +175,7 @@ $('btnNoiteCasa').addEventListener('click', async () => {
 });
 
 // ---------- tela ao vivo (H.264 cru em quadros [4 bytes de tamanho][NAL], ver VideoAoVivo.kt) ----------
+// Quadro de tamanho 0 = a tela da TV parou de mudar e não vem mais nada por agora.
 
 let video = null;   // { alvo, jmuxer, abortar }: existe desde o toque, para dar para parar enquanto a TV ainda não respondeu
 
@@ -184,7 +185,11 @@ const ALVO_EXTRAS = { node: 'videoExtras', status: 'statusVideoExtras', parar: '
 async function verAoVivo(alvo = ALVO_EXTRAS) {
   soltarVideo();
   mostrar($(alvo.status), 'Ligando o vídeo na TV...');
-  const jmuxer = new JMuxer({ node: alvo.node, mode: 'video', flushingTime: 0, fps: 30, debug: false });
+  // O JMuxer só cria o vídeo se o navegador já abriu o MediaSource quando o primeiro quadro chega. Se o quadro ganhava essa
+  // corrida, o vídeo ficava preto até o fim, mesmo com a tela mudando: por isso nada é lido antes de ele dizer que abriu.
+  let abriu;
+  const aberto = new Promise((certo) => { abriu = certo; });
+  const jmuxer = new JMuxer({ node: alvo.node, mode: 'video', flushingTime: 0, fps: 30, debug: false, onReady: abriu });
   const abortar = new AbortController();
   const meu = video = { alvo, jmuxer, abortar };
   // Fim deste vídeo. Se a pessoa já parou, saiu da página ou abriu outro, quem fez isso já arrumou a tela.
@@ -201,12 +206,33 @@ async function verAoVivo(alvo = ALVO_EXTRAS) {
   } catch (e) { acabou('Não consegui falar com a TV.'); return; }
   if (resp.status === 401) { if (acabou('')) mostrarEntrar('Sessão expirada: entre de novo.'); return; }
   if (!resp.ok) { acabou(`A TV recusou (${resp.status}).`); return; }
+  await aberto;
   if (video !== meu) return;
   const leitor = resp.body.getReader();
   $(alvo.parar).hidden = false;
   mostrar($(alvo.status), '');
   let pendente = new Uint8Array(0);
   let chegou = false;
+  let preso = false;   // entrou algo no JMuxer depois da última vez que ele mostrou tudo
+  // O JMuxer só monta um quadro quando vê o começo do seguinte. Com a tela parada não há seguinte, e o vídeo ficava preto
+  // (ou um passo atrás do que a TV mostrava). Duas marcas de fim de quadro (NAL 9, sem imagem) fazem o papel dele: a primeira
+  // fecha a última NAL, a segunda fecha o quadro.
+  const mostrarTudo = () => {
+    if (!preso) return;
+    preso = false;
+    for (let i = 0; i < 2; i++) jmuxer.feed({ video: new Uint8Array([0, 0, 0, 1, 9, 0xf0]) });
+    entregar();
+  };
+  // O navegador recusa um pedaço enquanto ainda engole o anterior, e o JMuxer só tentaria de novo no próximo quadro. No fim,
+  // pula para o último quadro: num aparelho ocupado o navegador o descartava por atraso e deixava o anterior na tela.
+  const entregar = () => {
+    const b = video === meu && jmuxer.bufferControllers;
+    if (!b) return;
+    jmuxer.releaseBuffer();
+    if (b.video.queue.length || b.video.sourceBuffer.updating) { setTimeout(entregar, 30); return; }
+    const tela = $(alvo.node);
+    if (tela.buffered.length) tela.currentTime = tela.buffered.end(tela.buffered.length - 1) - 0.001;
+  };
   try {
     for (;;) {
       const { value, done } = await leitor.read();
@@ -217,8 +243,7 @@ async function verAoVivo(alvo = ALVO_EXTRAS) {
       while (junto.length - i >= 4) {
         const n = ((junto[i] << 24) >>> 0) + (junto[i + 1] << 16) + (junto[i + 2] << 8) + junto[i + 3];
         if (junto.length - i - 4 < n) break;
-        jmuxer.feed({ video: junto.subarray(i + 4, i + 4 + n) });
-        chegou = true;
+        if (n) { jmuxer.feed({ video: junto.subarray(i + 4, i + 4 + n) }); chegou = preso = true; } else mostrarTudo();
         i += 4 + n;
       }
       pendente = junto.slice(i);
