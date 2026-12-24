@@ -239,7 +239,10 @@ object GravacaoDestino {
         override fun apagar(arquivo: String) { g.apagar(leitura(arquivo)) }
         override fun uri(arquivo: String): String = Pastas.uri(c, leitura(arquivo))
         override fun ler(arquivo: String): java.io.InputStream = p.ler(leitura(arquivo), 0)
-        override fun tamanho(arquivo: String): Long = p.tamanho(leitura(arquivo))
+        // Cada protocolo dá um erro diferente para "não existe": quem decide se o arquivo sumiu é a lista da pasta dele.
+        override fun tamanho(arquivo: String): Long = GravacaoRegras.sizeOrGone(arquivo, { p.tamanho(leitura(arquivo)) }) {
+            p.listar(if (arquivo in soNoLegado) baseLegada else base).map { it.nome }
+        }
         override fun close() = p.close()
     }
 }

@@ -160,6 +160,13 @@ object RecordingCloudCopy {
         }
     }
 
+    /** A pessoa apagou esta parte: não há mais o que copiar. */
+    fun esquecer(ctx: Context, destino: String, arquivo: String) = synchronized(this) {
+        val atual = fila(ctx)
+        val resto = atual.filter { !(it.destino == destino && it.arquivo == arquivo) }
+        if (resto.size != atual.size) salvar(ctx, resto)
+    }
+
     /**
      * Copia tudo o que está na fila, uma parte por vez (chamar numa thread de fundo; bloqueia). Para quando [parar]
      * fica true (uma gravação nova começou: ela tem prioridade na rede). Devolve quantas partes ficaram na fila.
@@ -188,11 +195,13 @@ object RecordingCloudCopy {
             // A gravação foi apagada antes de copiar (20/11/2026: o teste viu 5 tentativas à toa): sai da fila sem aviso.
             val sumiu = r.exceptionOrNull() is java.io.FileNotFoundException
             val prox = if (sumiu) null else CloudCopyRules.depois(c, ok)
-            synchronized(this) {
-                val resto = fila(app).filter { !(it.destino == c.destino && it.arquivo == c.arquivo) }
-                salvar(app, if (prox != null) resto + prox else resto)
+            // Apagada enquanto copiava ([esquecer]): não volta para a fila nem avisa que a cópia falhou.
+            val esquecida = synchronized(this) {
+                val (desta, resto) = fila(app).partition { it.destino == c.destino && it.arquivo == c.arquivo }
+                salvar(app, if (prox != null && desta.isNotEmpty()) resto + prox else resto)
+                desta.isEmpty()
             }
-            if (!ok && prox == null && !sumiu) Avisos.enviar(app, Avisos.Tipo.GRAVACAO, app.getString(R.string.grv_nao_copiou, nomeAlvo ?: "?"),
+            if (!ok && prox == null && !sumiu && !esquecida) Avisos.enviar(app, Avisos.Tipo.GRAVACAO, app.getString(R.string.grv_nao_copiou, nomeAlvo ?: "?"),
                 GravacaoRegras.lerNome(c.arquivo).second)
             if (!ok && prox != null && fila(app).all { it.tentativas > 0 }) break   // tudo já falhou uma vez: tenta mais tarde
         }

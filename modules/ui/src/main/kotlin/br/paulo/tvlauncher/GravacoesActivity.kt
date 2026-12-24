@@ -188,7 +188,10 @@ class GravacoesActivity : Activity() {
         val app = applicationContext
         Fundo.rodar("gravacoes") {
             val deleted = runCatching {
-                GravacaoDestino.abrir(app, g.destino)?.takeIf { it.id == g.destino }?.use { d -> g.partes.forEach { d.apagar(it) }; true } ?: false
+                GravacaoDestino.abrir(app, g.destino)?.takeIf { it.id == g.destino }?.use { d ->
+                    // Cada parte apagada sai também da fila da nuvem: sem isso a tela seguia com "1 na fila" até a TV reiniciar ou gravar de novo.
+                    g.partes.forEach { d.apagar(it); RecordingCloudCopy.esquecer(app, g.destino, it) }; true
+                } ?: false
             }.logFailure("TvLauncher.Gravacoes", "apagar").getOrDefault(false)
             runOnUiThread {
                 if (isDestroyed) return@runOnUiThread

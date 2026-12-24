@@ -398,10 +398,11 @@ class PodcastPlayerActivity : Activity() {
         }
         val ok = e.keyCode == KeyEvent.KEYCODE_DPAD_CENTER || e.keyCode == KeyEvent.KEYCODE_ENTER || e.keyCode == KeyEvent.KEYCODE_NUMPAD_ENTER
         when (andar) {
-            ANDAR_BARRA -> when (e.keyCode) {
+            // Em árabe a barra enche da direita para a esquerda: o pino anda para o lado que a seta aponta.
+            ANDAR_BARRA -> when (val tecla = Rtl.tecla(e.keyCode, barra)) {
                 KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_RIGHT -> {
                     val sv = servicoDoEpisodio() ?: return true
-                    val d = if (e.keyCode == KeyEvent.KEYCODE_DPAD_LEFT) -PodcastPlayerLogic.PASSO_BARRA_MS else PodcastPlayerLogic.PASSO_BARRA_MS
+                    val d = if (tecla == KeyEvent.KEYCODE_DPAD_LEFT) -PodcastPlayerLogic.PASSO_BARRA_MS else PodcastPlayerLogic.PASSO_BARRA_MS
                     // Segurando a seta, o passo cresce (10 s, 20 s, 30 s...): atravessar um episódio longo não leva minutos.
                     val vezes = 1 + minOf(e.repeatCount / 5, 5)
                     sv.irPara(PodcastPlayerLogic.andar(sv.posicaoMs, d * vezes, sv.duracaoMs)); atualizarTempo()
