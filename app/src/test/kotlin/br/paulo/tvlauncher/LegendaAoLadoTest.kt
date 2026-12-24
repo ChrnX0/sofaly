@@ -42,4 +42,14 @@ class LegendaAoLadoTest {
         assertNull(LegendaAoLado.idioma("forced"))
         assertNull(LegendaAoLado.idioma("sdh"))
     }
+
+    /** Toda língua do app tem o seu código de 3 letras: "Filme.rus.srt" liga sozinha numa TV em russo. */
+    @Test fun codigoDeTresLetrasDeTodaLinguaDoApp() {
+        for (l in listOf("ar", "cs", "da", "de", "el", "en", "es", "fi", "fr", "hi", "hu", "id", "it", "ja", "ko", "nb", "nl", "pl", "pt",
+            "ro", "ru", "sv", "th", "tr", "uk", "vi", "zh")) {
+            val tres = java.util.Locale.forLanguageTag(l).isO3Language
+            assertEquals(tres, br.paulo.tvlauncher.player.Idioma.idiomaDaTv(l), LegendaAoLado.idioma(tres))
+        }
+        assertEquals("no", LegendaAoLado.idioma("nb"))
+    }
 }

@@ -23,6 +23,15 @@ class BackupNoturnoTest {
 
     // ---------------------------------------------------------------- agendamento
 
+    /** 24/12/2026: sem fsync antes da troca, a luz que cai deixa a cópia com 0 byte. A queda não dá para simular: olha o código. */
+    @Test fun copiaERestauracaoVaoAoDiscoAntesDaTroca() {
+        for (n in listOf("BackupNoturno.kt", "BackupCompleto.kt")) {
+            val t = CodeSource.file(n).readText()
+            assertFalse("$n grava sem fsync", Regex("\\.writeBytes\\(").containsMatchIn(t))
+        }
+        assertTrue(CodeSource.file("BackupNoturno.kt").readText().contains("it.write(bytes); it.fd.sync()"))
+    }
+
     @Test fun proximaVezHojeSeAindaNaoPassou() {
         assertEquals(em(2026, 11, 11, 3, 30), Rg.proximaVez(em(2026, 11, 11, 1, 0), 3 * 60 + 30, sp))
     }

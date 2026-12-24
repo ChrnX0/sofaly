@@ -17,7 +17,6 @@ import br.paulo.tvlauncher.settings.arquivosNaTv
 import br.paulo.tvlauncher.settings.fazendoNaTv
 import br.paulo.tvlauncher.settings.lendoNaTv
 import br.paulo.tvlauncher.settings.pastaParaGravarNaTv
-import java.util.Locale
 
 /*
  * Tela Podcasts: descobrir e seguir (G fase 5, 09/12/2026). Assuntos (21/11/2026), busca e Em alta (Pro), colar o
@@ -93,7 +92,7 @@ internal fun PodcastsActivity.abrirAssunto(a: PodcastAssuntos.Assunto) {
     procurar(titulo, deAssunto = a) {
         // Só entra o que o próprio podcast declara desse assunto: um servidor antigo (sem cat=) devolveria o
         // Em alta geral, e ele apareceria com o nome do assunto. Sem tema conhecido, fica de fora.
-        val fora = PodcastBusca.emAlta(Locale.getDefault().language, a)
+        val fora = PodcastBusca.emAlta(LanguageCode.of(), a)
             .filter { a in PodcastAssuntos.de(it.categorias) }
         (seus + fora).distinctBy { Podcasts.normalizar(it.url) }
     }
@@ -166,7 +165,7 @@ internal fun PodcastsActivity.pedirBusca() {
     val d = CaixaTv(this, android.R.style.Theme_Material_Dialog_Alert).setTitle(getString(R.string.pod_buscar)).setView(moldura)
         .setPositiveButton(android.R.string.ok) { _, _ ->
             val t = campo.text.toString().trim()
-            if (t.length >= 2) procurar(getString(R.string.ra_resultado, t)) { PodcastBusca.buscar(t, Locale.getDefault().language) }
+            if (t.length >= 2) procurar(getString(R.string.ra_resultado, t)) { PodcastBusca.buscar(t, LanguageCode.of()) }
         }
         .setNegativeButton(android.R.string.cancel, null).create()
     d.setOnShowListener { campo.requestFocus() }

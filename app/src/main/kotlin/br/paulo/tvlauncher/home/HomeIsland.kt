@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.TimeText
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
@@ -139,7 +140,7 @@ internal fun MainActivity.montarIlha(raiz: FrameLayout, topo: ViewGroup) {
     // (ReaderQuiet), então o tique do minuto não vira aviso. Com fila: "fila. 14:50"; vazia: só a hora. Instalado já na
     // montagem (caça r31, 03/12/2026: só entrava quando chegava o primeiro evento, e a HOME que nascia sem fila deixava a
     // pílula muda) e lido da fila atual, que também muda só no texto (o timer contando, a música seguinte).
-    falaNaHora(pilula) { BarraIlha.falaDaPilula(ilha.fila, android.text.format.DateFormat.getTimeFormat(this).format(java.util.Date())) }
+    falaNaHora(pilula) { BarraIlha.falaDaPilula(ilha.fila, TimeText.clock(System.currentTimeMillis())) }
     // Pílula SEMPRE no centro (Paulo, 22/11/2026: "dinâmica" = se adapta ao que aparece nela). Mora numa faixa da
     // largura da tela só dela: a troca de tamanho anima nessa faixa (cresce/encolhe para os dois lados igual, como a
     // Dynamic Island) sem animar mais nada da HOME.

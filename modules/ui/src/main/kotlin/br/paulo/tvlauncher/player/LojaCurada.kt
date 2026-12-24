@@ -180,6 +180,13 @@ object LojaCurada {
             .putString(id, JSONObject().put("pacote", pacote).put("assinaturas", JSONArray(ass.toList())).toString()).apply()
     }
 
+    /**
+     * O endereço do APK é de um Release do próprio [repo]? No GitHub "Dono/App" e "dono/app" são o mesmo projeto, e a
+     * resposta traz a grafia do dono: comparando letra por letra, quem digitou em minúsculas não instalava nunca.
+     */
+    fun doProjeto(url: String, repo: String): Boolean =
+        url.startsWith("https://github.com/$repo/releases/download/", ignoreCase = true)
+
     /** Baixa e instala o item [id]. Bloqueia (minutos): fora da thread da tela. Devolve um texto para o painel. */
     fun instalar(ctx: Context, id: String): String {
         val item = itens(ctx).firstOrNull { it.id == id } ?: return "erro: app fora da lista"
@@ -196,7 +203,7 @@ object LojaCurada {
             val nome = escolherApk(nomes, Build.SUPPORTED_ABIS.toList()) ?: return "erro: o Release ${rel.optText("tag_name")} não tem APK para esta TV"
             val asset = (0 until assets.length()).map { assets.getJSONObject(it) }.first { it.optText("name") == nome }
             val url = asset.optText("browser_download_url")
-            if (!url.startsWith("https://github.com/${item.repo}/releases/download/")) return "erro: endereço do APK fora do projeto"
+            if (!doProjeto(url, item.repo)) return "erro: endereço do APK fora do projeto"
             if (asset.optLong("size") > LIMITE) return "erro: APK maior que 300 MB"
             GitHubFiles.download(url, tmp, readMs = 60_000, maxBytes = LIMITE)
             @Suppress("DEPRECATION")

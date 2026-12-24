@@ -211,14 +211,18 @@ object JogosTv {
 
     class Medida(val rede: Jogos.Rede, val ms: Int?)
 
+    /** O sinal do Wi-Fi em dBm (-127 = não sei). Em TV sem Wi-Fi o serviço vem nulo: com o cabo solto a medida quebrava (24/12/2026). */
+    @Suppress("DEPRECATION")
+    fun sinalWifi(ctx: Context): Int =
+        (ctx.getSystemService(Context.WIFI_SERVICE) as? android.net.wifi.WifiManager)?.connectionInfo?.rssi ?: -127
+
     /** Mede (até ~10 s): tipo de conexão, sinal do Wi-Fi e o menor de 3 tempos de conexão. Chamar fora da tela. */
     fun medirRede(ctx: Context): Medida {
         val app = ctx.applicationContext
         val cm = app.getSystemService(ConnectivityManager::class.java)
         val caps = cm.activeNetwork?.let { cm.getNetworkCapabilities(it) }
         val cabo = caps?.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) == true
-        @Suppress("DEPRECATION")
-        val dbm = if (cabo) 0 else (app.getSystemService(Context.WIFI_SERVICE) as android.net.wifi.WifiManager).connectionInfo?.rssi ?: -127
+        val dbm = if (cabo) 0 else sinalWifi(app)
         val ms = Rede.melhorDe3()
         return Medida(Jogos.avaliarRede(caps != null, cabo, if (dbm in -126..-1) dbm else 0, ms), ms)
     }

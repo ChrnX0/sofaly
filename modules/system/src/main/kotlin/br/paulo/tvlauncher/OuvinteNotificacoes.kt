@@ -18,6 +18,7 @@ class OuvinteNotificacoes : NotificationListenerService() {
         // (ou ESPERA_HOME_MS, se a HOME não desenhar: tela apagada); HOME já desenhada = roda na hora, como antes.
         br.paulo.tvlauncher.observer.AfterFirstFrame.run(ESPERA_HOME_MS) {
             if (instancia !== this) return@run
+            Gatilhos.ouvirSessoes(this)   // o acesso pode ter chegado agora: as sessões de mídia passam a valer sem reiniciar
             try { activeNotifications?.forEach { adiarAvisoDepuracao(it) } } catch (_: Exception) {} // adiar avisos antigos é conveniência; os novos são tratados um a um
             releiaAgora()
         }

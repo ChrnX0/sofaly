@@ -338,8 +338,8 @@
     <string name="diag_lat">%1$d ms até a internet</string>
     <string name="diag_sem_resp">sem resposta da internet</string>
     <string name="diag_wifi">%1$s · sinal %2$d dBm · %3$d Mbps · %4$s</string>
-    <string name="diag_validou">o Android validou o Wi-Fi</string>
-    <string name="diag_nao_validou">o Android NÃO validou o Wi-Fi</string>
+    <string name="diag_validou">o Android validou a rede</string>
+    <string name="diag_nao_validou">o Android NÃO validou a rede</string>
     <string name="diag_net_ok">funcionando (teste em %1$d ms) · %2$s</string>
     <string name="diag_net_falhou">o teste não chegou ao Google · %1$s</string>
     <string name="diag_net_estranha">resposta estranha (%1$d): rede pode estar pedindo login · %2$s</string>

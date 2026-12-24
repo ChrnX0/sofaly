@@ -59,11 +59,15 @@ object FontesMidia {
         return if (aceito(u)) Tocavel(u) else null
     }
 
+    // Um aviso de cada vez, na ordem (24/12/2026): ao sair do vídeo vão dois seguidos, "tocando em X" e "parou". Soltos, o
+    // primeiro podia chegar depois, e o Jellyfin/Plex ficava com a TV "assistindo" e a posição velha por cima da final.
+    private val avisos = Fundo.Fila("aviso-servidor-midia")
+
     /** Conta ao servidor (Jellyfin, Emby, Plex). Erro de rede é ignorado: o vídeo não pode parar por isso. Já em thread. */
     fun informar(ctx: Context, r: Relato?, momento: Momento, ms: Long, duracao: Long, pausado: Boolean) {
         r ?: return
         val aparelho = runCatching { PainelVizinhos.idDaTv(ctx) }.getOrDefault("tv")
-        Fundo.rodar {
+        avisos.rodar {
             runCatching {
                 when (r) {
                     is Relato.Jelly -> Jellyfin.informar(r.conta, aparelho, r.item, when (momento) {

@@ -165,7 +165,7 @@ object SentryTv {
                 val httpCode = r.getOrNull()
                 if (httpCode == null || httpCode !in 200..299) {
                     failed = httpCode?.let { "post $it" } ?: "post falhou (${r.exceptionOrNull()?.javaClass?.simpleName})"
-                    counts.clear(); break
+                    SentryEnvelope.giveBack(counts, fp!!); break
                 }
                 ok++
             }

@@ -80,7 +80,7 @@ function linhaChave(chave, ligado, e) {
   estado.className = 'estado-chave';
   const pintar = () => { estado.textContent = caixa.checked ? 'Ligado' : 'Desligado'; estado.classList.toggle('ligado', caixa.checked); };
   pintar();
-  caixa.addEventListener('change', async () => {
+  const gravar = async () => {
     pintar();
     const mudar = () => chamar('POST', '/api/extras/chave', { chave, ligado: caixa.checked });
     try {
@@ -90,10 +90,11 @@ function linhaChave(chave, ligado, e) {
       if (!r) { caixa.checked = !caixa.checked; pintar(); return; }   // cancelou
       carregarChavesExtras(r);
       // Estudo do painel (PR 4): Desfazer na própria página. O mesmo caminho de volta (PIN se a chave pedir).
-      if (typeof avisoDesfazer === 'function') avisoDesfazer(NOMES_CHAVES[chave] || chave, caixa.checked, () => { caixa.checked = !caixa.checked; caixa.dispatchEvent(new Event('change')); });
+      if (typeof avisoDesfazer === 'function') avisoDesfazer(NOMES_CHAVES[chave] || chave, caixa.checked, () => { caixa.checked = !caixa.checked; return gravar(); });
       if (typeof desenharAtalhos === 'function' && !rotulo.closest('#listaAtalhos')) desenharAtalhos();
     } catch (err) { caixa.checked = !caixa.checked; pintar(); aviso(textoErro(err), 'erro'); }
-  });
+  };
+  caixa.addEventListener('change', gravar);
   const nome = document.createElement('span');
   nome.className = 'nome-chave';
   nome.textContent = (NOMES_CHAVES[chave] || chave) + (e.comPin.includes(chave) ? ' (PIN)' : '');
@@ -170,23 +171,33 @@ $('btnNoiteCasa').addEventListener('click', async () => {
 
 // ---------- tela ao vivo (H.264 cru em quadros [4 bytes de tamanho][NAL], ver VideoAoVivo.kt) ----------
 
-let video = null;   // { leitor, jmuxer, alvo }
+let video = null;   // { alvo, jmuxer, abortar }: existe desde o toque, para dar para parar enquanto a TV ainda não respondeu
 
 // Onde o vídeo aparece: na aba Extras ou na aba Controle (no lugar da foto). Só um de cada vez (a TV só grava um).
 const ALVO_EXTRAS = { node: 'videoExtras', status: 'statusVideoExtras', parar: 'btnPararVideoExtras' };
 
 async function verAoVivo(alvo = ALVO_EXTRAS) {
-  pararVideo();
+  soltarVideo();
   mostrar($(alvo.status), 'Ligando o vídeo na TV...');
   const jmuxer = new JMuxer({ node: alvo.node, mode: 'video', flushingTime: 0, fps: 30, debug: false });
+  const abortar = new AbortController();
+  const meu = video = { alvo, jmuxer, abortar };
+  // Fim deste vídeo. Se a pessoa já parou, saiu da página ou abriu outro, quem fez isso já arrumou a tela.
+  const acabou = (texto) => {
+    if (video !== meu) return false;
+    pararVideo();
+    // No Controle a linha de estado volta a ser da foto em um segundo e apagava o motivo antes de dar para ler.
+    if (alvo.fim && texto) aviso(texto); else mostrar($(alvo.status), texto);
+    return true;
+  };
   let resp;
   try {
-    resp = await fetch('/api/extras/video', { credentials: 'same-origin', cache: 'no-store' });
-  } catch (e) { jmuxer.destroy(); mostrar($(alvo.status), 'Não consegui falar com a TV.'); if (alvo.fim) alvo.fim(); return; }
-  if (resp.status === 401) { jmuxer.destroy(); mostrar($(alvo.status), ''); if (alvo.fim) alvo.fim(); mostrarEntrar('Sessão expirada: entre de novo.'); return; }
-  if (!resp.ok) { jmuxer.destroy(); mostrar($(alvo.status), `A TV recusou (${resp.status}).`); if (alvo.fim) alvo.fim(); return; }
+    resp = await fetch('/api/extras/video', { credentials: 'same-origin', cache: 'no-store', signal: abortar.signal });
+  } catch (e) { acabou('Não consegui falar com a TV.'); return; }
+  if (resp.status === 401) { if (acabou('')) mostrarEntrar('Sessão expirada: entre de novo.'); return; }
+  if (!resp.ok) { acabou(`A TV recusou (${resp.status}).`); return; }
+  if (video !== meu) return;
   const leitor = resp.body.getReader();
-  video = { leitor, jmuxer, alvo };
   $(alvo.parar).hidden = false;
   mostrar($(alvo.status), '');
   let pendente = new Uint8Array(0);
@@ -194,7 +205,7 @@ async function verAoVivo(alvo = ALVO_EXTRAS) {
   try {
     for (;;) {
       const { value, done } = await leitor.read();
-      if (done) break;
+      if (done || video !== meu) break;
       const junto = new Uint8Array(pendente.length + value.length);
       junto.set(pendente); junto.set(value, pendente.length);
       let i = 0;
@@ -208,19 +219,25 @@ async function verAoVivo(alvo = ALVO_EXTRAS) {
       pendente = junto.slice(i);
     }
   } catch (e) { /* conexão fechada: fim */ }
-  mostrar($(alvo.status), chegou ? 'O vídeo terminou (2 min). Clique em "Ver ao vivo" para continuar.'
+  acabou(chegou ? 'O vídeo terminou (2 min). Clique em "Ver ao vivo" para continuar.'
     : 'Não chegou vídeo: o acesso avançado do Sofaly pode estar desligado, ou outra pessoa já está vendo.');
-  $(alvo.parar).hidden = true;
-  if (alvo.fim) alvo.fim();
+}
+
+/** Larga o vídeo atual (a TV para de gravar quando a conexão cai) sem mexer no resto da tela. */
+function soltarVideo() {
+  const v = video;
+  if (!v) return null;
+  video = null;
+  v.abortar.abort();
+  try { v.jmuxer.destroy(); } catch (e) {}
+  $(v.alvo.parar).hidden = true;
+  mostrar($(v.alvo.status), '');
+  return v;
 }
 
 function pararVideo() {
-  if (!video) return;
-  const { alvo } = video;
-  try { video.leitor.cancel(); } catch (e) {}
-  try { video.jmuxer.destroy(); } catch (e) {}
-  video = null;
-  $(alvo.parar).hidden = true;
+  const v = soltarVideo();
+  if (v && v.alvo.fim) v.alvo.fim();
 }
 
 if ($('btnVideoExtras')) $('btnVideoExtras').addEventListener('click', () => verAoVivo());   // o cartão "Tela ao vivo" juntou-se ao Controle (painel v3)
@@ -403,7 +420,7 @@ function resumoAcao(a) {
     if (c.casa) return ((casaCena || []).find(([v]) => v === a[c.k]) || [])[1] || a[c.k];
     if (c.plugin) return ((botoesCena || []).find(([v]) => v === a[c.k]) || [])[1] || a[c.k];
     if (c.op) return (c.op.find(([v]) => v === String(a[c.k])) || ['', a[c.k]])[1];
-    if (c.num) return a[c.k] + ' ' + c.sufixo.split(' ')[0];
+    if (c.num) return a[c.k] == null ? '' : a[c.k] + ' ' + c.sufixo.split(' ')[0];   // a TV grava "mudo" sem passos
     return a[c.k] ? `"${a[c.k]}"` : '';
   }).filter(Boolean);
   return t.nome + (partes.length ? ': ' + partes.join(', ') : '');
@@ -1094,7 +1111,7 @@ function desenharCasas(r) {
   }
   // Pergunta de novo só enquanto a ligação está aberta (código, espera ou números na tela).
   if (r.code || r.waiting || r.pending) {
-    if (!casasTimer) casasTimer = setInterval(() => { if ($('abaFamilia').hidden) pararCasas(); else carregarCasas().catch(() => {}); }, 3500);
+    if (!casasTimer) casasTimer = setInterval(() => { if ($('abaFamilia').hidden) pararCasas(); else if (document.visibilityState === 'visible') carregarCasas().catch(() => {}); }, 3500);
   } else pararCasas();
 }
 async function carregarCasas() { desenharCasas(await chamar('GET', '/api/houses')); }

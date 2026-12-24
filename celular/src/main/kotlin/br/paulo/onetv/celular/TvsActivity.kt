@@ -32,6 +32,8 @@ class TvsActivity : Activity() {
         private const val PEDIDO_CAMERA = 8
         /** Serviço que o launcher anuncia (PainelVizinhos.TIPO). */
         private const val TIPO_MDNS = "_tvlauncher._tcp."
+        /** Prazo de uma resolução mDNS: numa rede boa ela responde em menos de um segundo. */
+        private const val ESPERA_RESOLVER_MS = 10_000L
         /** O "Compartilhar" que abriu esta tela já foi usado (a tela recriada não manda de novo). */
         private const val USOU_COMPARTILHADO = "usou_compartilhado"
         /** A [EnviarActivity] devolve o "Compartilhar" com isto quando a pessoa toca "Mandar para outra TV": mostra a lista. */
@@ -114,6 +116,9 @@ class TvsActivity : Activity() {
     /** A TV que recebe o "Compartilhar" sem perguntar ([FirstRun.shareTarget]); null = mostrar a lista. */
     private fun destinoDoCompartilhar(salvas: List<Pareamento.Tv>, i: Intent?): Pareamento.Tv? =
         FirstRun.shareTarget(salvas, ApiTv.ultima(this)?.let { Pareamento.chave(it) }, i?.getBooleanExtra(EXTRA_ESCOLHER, false) == true)
+            // Arquivo só vai para TV pareada pelo QR: sem ele fica na lista (ler o QR e mandar). Antes a tela só fechava e o
+            // arquivo se perdia (24/12/2026).
+            ?.takeIf { i == null || ApiTv.podeUsar(it) || arquivosDe(i).isEmpty() }
 
     private fun prefsPrimeiroUso() = getSharedPreferences("primeiro_uso", MODE_PRIVATE)
 
@@ -449,19 +454,25 @@ class TvsActivity : Activity() {
         val b = object : NsdManager.DiscoveryListener {
             override fun onDiscoveryStarted(t: String) {}
             override fun onDiscoveryStopped(t: String) {}
-            override fun onStartDiscoveryFailed(t: String, e: Int) { buscaCaiu() }
+            override fun onStartDiscoveryFailed(t: String, e: Int) { buscaCaiu(this) }
             override fun onStopDiscoveryFailed(t: String, e: Int) {}
             // TV desligada ou fora da rede: sai da lista das achadas (antes ficava até fechar a tela e o toque não levava a nada).
             override fun onServiceLost(s: NsdServiceInfo) = tirarDasAchadas(s.serviceName)
             override fun onServiceFound(s: NsdServiceInfo) { ui.post { resolverEmFila(m, s) } }
         }
-        try { m.discoverServices(TIPO_MDNS, NsdManager.PROTOCOL_DNS_SD, b); busca = b } catch (_: Exception) { buscaCaiu() }
+        busca = b
+        try { m.discoverServices(TIPO_MDNS, NsdManager.PROTOCOL_DNS_SD, b) } catch (_: Exception) { buscaCaiu(b) }
     }
 
-    private fun buscaCaiu() { ui.post { busca = null; if (!buscaFalhou) { buscaFalhou = true; desenhar() } } }
+    /** Só a busca de agora: a falha atrasada de uma já trocada (saiu da tela e voltou) apagava a nova, que nunca mais parava. */
+    private fun buscaCaiu(b: NsdManager.DiscoveryListener) { ui.post {
+        if (busca !== b) return@post
+        busca = null; buscaFalhou = true; desenhar()
+    } }
 
     private fun tirarDasAchadas(servico: String) { ui.post {
         filaResolver.removeAll { it.serviceName == servico }
+        resolvendo?.takeIf { it.servico.serviceName == servico }?.let { it.sumiu = true; it.desistir() }
         val ip = ipDoServico.remove(servico) ?: return@post
         // Outro serviço do mesmo aparelho (o Android renomeia com "(2)") ainda aponta para o ip: a TV continua aí.
         if (ipDoServico.values.none { it == ip } && achadas.remove(ip) != null) desenhar()
@@ -472,49 +483,77 @@ class TvsActivity : Activity() {
      * FAILURE_ALREADY_ACTIVE, e com duas TVs na rede só uma aparecia. Roda na thread da tela (a fila é dela).
      */
     private val filaResolver = ArrayDeque<NsdServiceInfo>()
-    private var resolvendo = false
+    /** A resolução no ar; null = a fila pode andar. */
+    private var resolvendo: Resolucao? = null
 
     private fun resolverEmFila(m: NsdManager, s: NsdServiceInfo) {
         if (filaResolver.none { it.serviceName == s.serviceName }) filaResolver.addLast(s)
-        if (resolvendo) return
-        val prox = filaResolver.removeFirstOrNull() ?: return
-        resolvendo = true
-        fun proximo() = ui.post {
-            resolvendo = false
-            val n = filaResolver.removeFirstOrNull() ?: return@post
-            if (!isFinishing) resolverEmFila(m, n)
+        if (resolvendo == null) resolverProxima(m)
+    }
+
+    private fun resolverProxima(m: NsdManager) {
+        if (isFinishing) return
+        val r = Resolucao(m, filaResolver.removeFirstOrNull() ?: return)
+        resolvendo = r
+        ui.postDelayed(r.semResposta, ESPERA_RESOLVER_MS)
+        try { @Suppress("DEPRECATION") m.resolveService(r.servico, r) } catch (_: Exception) { ui.post { r.acabou() } }
+    }
+
+    /**
+     * Uma resolução. O Android pode nunca responder por um serviço que saiu da rede, e a fila ficava parada até fechar o
+     * app: agora ela anda quando o serviço some, quando a tela sai da frente ou depois de [ESPERA_RESOLVER_MS]
+     * (24/12/2026). A resposta que chega depois ainda vale (a TV aparece), mas não solta a fila outra vez.
+     */
+    private inner class Resolucao(private val m: NsdManager, val servico: NsdServiceInfo) : NsdManager.ResolveListener {
+        val semResposta = Runnable { desistir() }
+        /** O serviço saiu da rede com a resolução no ar: a resposta atrasada não o traz de volta. */
+        var sumiu = false
+
+        fun desistir() {
+            if (Build.VERSION.SDK_INT >= 34) try { m.stopServiceResolution(this) } catch (_: Exception) {} // já tinha acabado: nada a parar
+            acabou()
         }
-        try {
-            @Suppress("DEPRECATION")
-            m.resolveService(prox, object : NsdManager.ResolveListener {
-                    override fun onResolveFailed(s: NsdServiceInfo, e: Int) { proximo() }
-                    override fun onServiceResolved(s: NsdServiceInfo) {
-                        proximo()
-                        val ip = (if (Build.VERSION.SDK_INT >= 34) s.hostAddresses.firstOrNull { it is Inet4Address } else @Suppress("DEPRECATION") s.host)
-                            ?.hostAddress ?: return
-                        if (!Pareamento.privado(ip)) return
-                        val id = Pareamento.idValido(s.attributes["id"]?.let { String(it, Charsets.UTF_8) })
-                        val nome = Pareamento.nomeAnunciado(s.serviceName, s.attributes["nome"]?.let { String(it, Charsets.UTF_8) }, id)
-                        ui.post {
-                            // Item 8: TV salva que mudou de IP segue sozinha, sem ler o QR de novo.
-                            Pareamento.seguir(Tvs.lista(this@TvsActivity), id, ip)?.let { Tvs.guardar(this@TvsActivity, it) }
-                            // Caça 27/11: a salva com o mesmo id passa a ter o nome que a TV anuncia (não fica "TV").
-                            Tvs.lista(this@TvsActivity).firstOrNull { id.isNotEmpty() && it.id == id }?.let { Tvs.renomear(this@TvsActivity, it, nome) }
-                            // A salva sem certificado que não seguiu o IP novo ainda entra aqui, para abrir com o PIN
-                            // (checklist 403, 03/12/2026; o desenhar filtra as já salvas com Pareamento.jaSalva).
-                            // A mesma TV com outro IP (o roteador deu outro endereço): a linha antiga sai, não ficam duas.
-                            ipDoServico.put(s.serviceName, ip)?.let { antigo -> if (antigo != ip && ipDoServico.values.none { it == antigo }) achadas.remove(antigo) }
-                            if (id.isNotEmpty()) achadas.entries.removeAll { it.key != ip && it.value.second == id }
-                            if (id.isEmpty() || Tvs.lista(this@TvsActivity).none { it.id == id && (it.ip == ip || it.fp.isNotEmpty()) })
-                                achadas[ip] = nome.ifEmpty { ip } to id
-                            desenhar()
-                        }
-                    }
-                })
-        } catch (_: Exception) { proximo() }
+
+        fun acabou() {
+            if (resolvendo !== this) return
+            ui.removeCallbacks(semResposta)
+            resolvendo = null
+            resolverProxima(m)
+        }
+
+        override fun onResolveFailed(s: NsdServiceInfo, e: Int) { ui.post { acabou() } }
+
+        override fun onServiceResolved(s: NsdServiceInfo) {
+            ui.post { acabou() }
+            val ip = (if (Build.VERSION.SDK_INT >= 34) s.hostAddresses.firstOrNull { it is Inet4Address } else @Suppress("DEPRECATION") s.host)
+                ?.hostAddress ?: return
+            if (!Pareamento.privado(ip)) return
+            val id = Pareamento.idValido(s.attributes["id"]?.let { String(it, Charsets.UTF_8) })
+            val nome = Pareamento.nomeAnunciado(s.serviceName, s.attributes["nome"]?.let { String(it, Charsets.UTF_8) }, id)
+            ui.post { if (!sumiu) achou(s.serviceName, ip, nome, id) }
+        }
+    }
+
+    private fun achou(servico: String, ip: String, nome: String, id: String) {
+        // Item 8: TV salva que mudou de IP segue sozinha, sem ler o QR de novo.
+        Pareamento.seguir(Tvs.lista(this), id, ip)?.let { Tvs.guardar(this, it) }
+        // Caça 27/11: a salva com o mesmo id passa a ter o nome que a TV anuncia (não fica "TV").
+        Tvs.lista(this).firstOrNull { id.isNotEmpty() && it.id == id }?.let { Tvs.renomear(this, it, nome) }
+        // A salva sem certificado que não seguiu o IP novo ainda entra aqui, para abrir com o PIN
+        // (checklist 403, 03/12/2026; o desenhar filtra as já salvas com Pareamento.jaSalva).
+        // A mesma TV com outro IP (o roteador deu outro endereço): a linha antiga sai, não ficam duas.
+        ipDoServico.put(servico, ip)?.let { antigo -> if (antigo != ip && ipDoServico.values.none { it == antigo }) achadas.remove(antigo) }
+        if (id.isNotEmpty()) achadas.entries.removeAll { it.key != ip && it.value.second == id }
+        if (id.isEmpty() || Tvs.lista(this).none { it.id == id && (it.ip == ip || it.fp.isNotEmpty()) })
+            achadas[ip] = nome.ifEmpty { ip } to id
+        desenhar()
     }
 
     private fun parar() {
+        // A busca nova acha tudo de novo ao voltar: nada fica esperando com a tela fora da frente. Antes do Android 14 não dá
+        // para parar a resolução no ar, e outra por cima seria recusada: ela segue, com o prazo dela.
+        filaResolver.clear()
+        if (Build.VERSION.SDK_INT >= 34) resolvendo?.desistir()
         val b = busca ?: return
         busca = null
         try { nsd?.stopServiceDiscovery(b) } catch (_: Exception) {} // limpeza: se a busca já parou, não há o que fazer

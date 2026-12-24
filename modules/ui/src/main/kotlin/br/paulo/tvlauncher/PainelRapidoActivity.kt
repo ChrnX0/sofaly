@@ -315,7 +315,7 @@ class PainelRapidoActivity : Activity() {
 
     override fun onDestroy() {
         super.onDestroy()
-        fundo.shutdownNow()
+        fundo.shutdown()   // não "Now": apagar um recado e fechar logo em seguida perdia o pedido que ainda esperava a medida da rede
     }
 
     // ---------------------------------------------------------------- cabeçalho e perfis

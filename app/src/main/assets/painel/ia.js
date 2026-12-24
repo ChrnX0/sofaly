@@ -43,7 +43,9 @@
     }
     // Antes o botão dizia "Copiado!" mesmo quando o navegador recusou as duas formas.
     if (!copiou) { aviso('Não deu para copiar: selecione o link e copie.', 'erro'); return; }
-    const antes = botao.textContent; botao.textContent = 'Copiado!'; setTimeout(() => { botao.textContent = antes; }, 1500);
+    if (botao.dataset.antes) return;   // segundo toque: guardaria "Copiado!" como o nome do botão, para sempre
+    botao.dataset.antes = botao.textContent; botao.textContent = 'Copiado!';
+    setTimeout(() => { botao.textContent = botao.dataset.antes; delete botao.dataset.antes; }, 1500);
   }
 
   function desenharClientes() {
@@ -77,7 +79,7 @@
   }
 
   // Ideia 61: domínios de clientes de IA liberados pelo dono (o login MCP aceita o redirect https deles).
-  let hosts = [];
+  let hosts = null;   // null = ainda não leu (a gravação manda a lista INTEIRA: sem ler, apagaria os que já estão lá)
   function desenharHosts() {
     const ul = $('iaHosts'); ul.replaceChildren();
     for (const h of hosts) {
@@ -88,7 +90,8 @@
     }
   }
   async function carregarHosts() {
-    try { hosts = (await chamar('GET', '/api/extras/mcp/hosts')).hosts; desenharHosts(); } catch (e) { mostrar($('iaHostsStatus'), textoErro(e)); }
+    try { hosts = (await chamar('GET', '/api/extras/mcp/hosts')).hosts; desenharHosts(); return true; }
+    catch (e) { mostrar($('iaHostsStatus'), textoErro(e)); return false; }
   }
   async function salvarHosts(nova) {
     try {
@@ -100,9 +103,10 @@
 
   function iniciar() {
     if (!$('iaCopiar')) return;
-    $('iaHostAdicionar').onclick = () => {
+    $('iaHostAdicionar').onclick = async () => {
       const h = $('iaHostNovo').value.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\/.*$/, '');
-      if (h && !hosts.includes(h)) salvarHosts(hosts.concat(h));
+      if (!h || (!hosts && !await carregarHosts())) return;
+      if (!hosts.includes(h)) salvarHosts(hosts.concat(h));
     };
     const ul = $('iaExemplos'); for (const x of EXEMPLOS) ul.appendChild(el('li', x));
     $('iaCopiar').onclick = () => copiar(endereco, $('iaCopiar'));

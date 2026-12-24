@@ -66,10 +66,9 @@ internal fun RadioActivity.montar(focar: Pair<String, String?>? = null, focarIni
     if (r != null && s != null) {
         val jt = s.tocadas(r.id)
         if (jt.isNotEmpty()) {
-            val hora = android.text.format.DateFormat.getTimeFormat(this)
             l += CruzOuvir.Prateleira("ja_tocou", getString(R.string.ra_ja_tocou), IconeOuvir.Tipo.RECENTES, jt.mapIndexed { i, t ->
                 CruzOuvir.Item("jt:$i:${t.horaMs}", t.texto,
-                    CruzLogica.linhas(if (i == 0 && !s.pausado) "● " + getString(R.string.ouv_tocando_agora) else null, hora.format(java.util.Date(t.horaMs))),
+                    CruzLogica.linhas(if (i == 0 && !s.pausado) "● " + getString(R.string.ouv_tocando_agora) else null, TimeText.clock(t.horaMs)),
                     IconeOuvir.Tipo.RECENTES)
             })
         }

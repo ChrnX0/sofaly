@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.TimeText
 import br.paulo.tvlauncher.setTextIfChanged
 import br.paulo.tvlauncher.resources.R
 import android.view.SurfaceView
@@ -165,7 +166,7 @@ internal fun VodActivity.atualizarBarra() {
     if (pausado) estadoBarra.setTextIfChanged(getString(R.string.pausa_selo))
     // "termina às 22:40" (como Plex e Apple TV; proposta C, etapa 1): na velocidade atual, no formato 12/24 h da TV.
     val fim = dur?.let { EpisodeSegments.terminaEm(System.currentTimeMillis(), pos, it, p.playbackParameters.speed) }
-    val termina = fim?.let { "   ·   " + getString(R.string.seg_termina, android.text.format.DateFormat.getTimeFormat(this).format(java.util.Date(it))) }.orEmpty()
+    val termina = fim?.let { "   ·   " + getString(R.string.seg_termina, TimeText.clock(it)) }.orEmpty()
     // Só troca o que mudou: pausado com a barra fixa, o tique de 1 s reescrevia o mesmo texto e a tela redesenhava à toa
     // (TextIfChanged, 03/12/2026).
     tempo.setTextIfChanged((dur?.let { "${relogio(pos)} / ${relogio(it)}   −${relogio(it - pos)}" } ?: relogio(pos)) + termina)

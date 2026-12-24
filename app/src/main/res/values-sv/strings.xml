@@ -336,8 +336,8 @@
     <string name="diag_lat">%1$d ms till internet</string>
     <string name="diag_sem_resp">inget svar från internet</string>
     <string name="diag_wifi">%1$s · signal %2$d dBm · %3$d Mbit/s · %4$s</string>
-    <string name="diag_validou">Android godkände wifi</string>
-    <string name="diag_nao_validou">Android godkände INTE wifi</string>
+    <string name="diag_validou">Android godkände nätverket</string>
+    <string name="diag_nao_validou">Android godkände INTE nätverket</string>
     <string name="diag_net_ok">fungerar (test på %1$d ms) · %2$s</string>
     <string name="diag_net_falhou">testet nådde inte Google · %1$s</string>
     <string name="diag_net_estranha">konstigt svar (%1$d): nätverket kanske vill ha en inloggning · %2$s</string>

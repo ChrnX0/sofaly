@@ -347,6 +347,66 @@ class FindOnNetworkTest {
         assertTrue(todos(a).none { it == "Quarto" })
     }
 
+    // ------------------------------------------------------------------ 24/12/2026: resolução que nunca responde, busca antiga
+
+    /** O serviço que some no meio da resolução (o Android pode nunca responder) não segura a TV seguinte. */
+    @Test fun serviceThatVanishesWhileResolvingFreesTheQueue() {
+        val a = lista()
+        val quarto = servico("Quarto 2b3c4d5e"); val sala = servico("Sala 1a2b3c4d")
+        achar(quarto); achar(sala)
+        buscas().single().onServiceLost(quarto)
+        ShadowLooper.idleMainLooper()
+        assertEquals("a próxima começa sem esperar a que sumiu", 1, resolucoes(sala).size)
+        resolver(sala, "192.168.1.61", "Sala", "1a2b3c4d")
+        comTexto(a, "Sala")
+        // A resposta atrasada da que sumiu não a traz de volta.
+        resolver(quarto, "192.168.1.60", "Quarto", "2b3c4d5e")
+        assertTrue(todos(a).none { it == "Quarto" })
+    }
+
+    /** Resolução sem resposta nenhuma: em 10 s a fila anda; se a resposta vier depois, a TV aparece e a fila não anda em dobro. */
+    @Test fun resolveWithoutAnswerGivesUpAfterTenSeconds() {
+        val a = lista()
+        val quarto = servico("Quarto 2b3c4d5e"); val sala = servico("Sala 1a2b3c4d"); val pais = servico("Pais 3c4d5e6f")
+        achar(quarto); achar(sala); achar(pais)
+        ShadowLooper.idleMainLooper(9, java.util.concurrent.TimeUnit.SECONDS)
+        assertTrue("ainda esperando a primeira", resolucoes(sala).isEmpty())
+        ShadowLooper.idleMainLooper(2, java.util.concurrent.TimeUnit.SECONDS)
+        assertEquals(1, resolucoes(sala).size)
+        resolver(quarto, "192.168.1.60", "Quarto", "2b3c4d5e")
+        comTexto(a, "Quarto")
+        assertTrue("a resposta atrasada não pode soltar a terceira com a segunda no ar", resolucoes(pais).isEmpty())
+        resolver(sala, "192.168.1.61", "Sala", "1a2b3c4d")
+        assertEquals(1, resolucoes(pais).size)
+    }
+
+    /** Sair da tela no meio de uma resolução e voltar: a busca nova resolve de novo, sem esperar a antiga. */
+    @Test fun comingBackResolvesAgain() {
+        val c = Robolectric.buildActivity(TvsActivity::class.java).setup()
+        val a = c.get()
+        val quarto = servico("Quarto 2b3c4d5e"); val sala = servico("Sala 1a2b3c4d")
+        achar(quarto)   // nunca responde
+        c.pause(); ShadowLooper.idleMainLooper()
+        c.resume(); ShadowLooper.idleMainLooper()
+        achar(sala)
+        assertEquals("a TV achada na volta esperou a resolução de antes", 1, resolucoes(sala).size)
+        resolver(sala, "192.168.1.61", "Sala", "1a2b3c4d")
+        comTexto(a, "Sala")
+    }
+
+    /** A falha atrasada de uma busca já trocada não derruba a busca nova nem mostra o aviso. */
+    @Test fun lateFailureOfAnOldSearchDoesNotTouchTheNewOne() {
+        val c = Robolectric.buildActivity(TvsActivity::class.java).setup()
+        val a = c.get()
+        val antiga = buscas().single()
+        c.pause(); c.resume(); ShadowLooper.idleMainLooper()
+        antiga.onStartDiscoveryFailed(tipo, 0)
+        ShadowLooper.idleMainLooper()
+        assertTrue("a busca nova está no ar", todos(a).none { it == s(R.string.cel_busca_falhou) })
+        c.pause(); ShadowLooper.idleMainLooper()
+        assertTrue("a busca nova continuou depois de sair da tela", buscas().none { it !== antiga })
+    }
+
     // ------------------------------------------------------------------ a busca não começa
 
     /** Wi-Fi desligado ou serviço do sistema ocupado: o aviso diz o que fazer, em vez de só a lista vazia. */

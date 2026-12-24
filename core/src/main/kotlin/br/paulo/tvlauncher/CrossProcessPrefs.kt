@@ -278,15 +278,20 @@ class RemotePrefs(private val ctx: Context, private val name: String, private va
             putStringArrayList(CrossProcessPrefs.KEY_REMOVE, ArrayList(removes))
         }
 
-        /** A cópia local muda na hora, como no SharedPreferences do Android. */
+        /**
+         * A cópia local muda na hora, como no SharedPreferences do Android, e de uma vez só: monta um mapa novo e troca.
+         * Quem lê ([dados]) usa o mapa sem trava; mexer nele no lugar deixava outra thread ver o meio da gravação (a
+         * chave que ainda vai voltar depois do clear, o HashMap crescendo) e receber o padrão, ou getAll() quebrar.
+         */
         private fun aplicarNaCopia(): List<String> {
             val mudou = ArrayList<String>()
             synchronized(lock) {
                 versao++
-                val c = cache ?: return@synchronized
+                val c = HashMap(cache ?: return@synchronized)
                 if (clear) { mudou += c.keys; c.clear() }
                 for (k in removes) if (c.remove(k) != null) mudou += k
                 for ((k, v) in puts) if (c.put(k, v) != v) mudou += k
+                cache = c
             }
             val ls = synchronized(ouvintes) { ouvintes.keys.toList() }
             if (ls.isNotEmpty() && mudou.isNotEmpty()) principal.post { for (k in mudou.distinct()) for (l in ls) l.onSharedPreferenceChanged(this@RemotePrefs, k) }

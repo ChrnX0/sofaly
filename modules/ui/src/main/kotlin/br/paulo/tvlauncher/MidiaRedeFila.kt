@@ -20,10 +20,12 @@ internal fun MidiaRedeActivity.tocarComVersao(pos: Int, e: Upnp.Entrada, url: St
     if (v.size >= 2) { perguntarVersao(pos, e, v); return }
     val c = (pilha.lastOrNull()?.origem as? Origem.Jelly)?.c
     if (c != null && e.tipo == Upnp.Tipo.VIDEO && url.startsWith("jellyfin://") && !url.contains("?s=")) {
+        if (ocupado) return
+        val meu = ++pedido
         Fundo.rodar("versoes-jelly") {
             val l = runCatching { Jellyfin.versoes(c, e.id, aparelho()) }.getOrDefault(emptyList())
             runOnUiThread {
-                if (isDestroyed) return@runOnUiThread
+                if (isDestroyed || !visivel || meu != pedido) return@runOnUiThread   // saiu da pasta ou da tela: não toca por cima
                 if (l.size >= 2) perguntarVersao(pos, e, l) else tocar(pos, e, url)
             }
         }

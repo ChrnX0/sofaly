@@ -53,7 +53,7 @@ object InfoExterna {
 
     /** Idioma do TMDB a partir do da TV: "pt-BR", "en-US", "es-ES"... */
     fun idiomaTmdb(l: Locale = Locale.getDefault()): String {
-        val lang = l.language.ifBlank { "en" }
+        val lang = br.paulo.tvlauncher.LanguageCode.of(l).ifBlank { "en" }
         val pais = l.country.ifBlank { if (lang == "pt") "BR" else if (lang == "en") "US" else lang.uppercase() }
         return "$lang-$pais"
     }

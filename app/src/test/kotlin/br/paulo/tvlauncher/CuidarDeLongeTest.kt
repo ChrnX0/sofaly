@@ -362,4 +362,56 @@ class CuidarDeLongeTest {
         // Outra tecla não é com ele.
         assertFalse(v.evento(3, true, 0, 4000) { abriu++ })
     }
+
+    // ---------------------------------------------------------------- lembrete novo ou mudado vale daqui para a frente (24/12/2026)
+
+    private fun gravado(antes: List<Lembrete>, l: Lembrete, agora: String): List<Lembrete> =
+        CuidarDeLonge.aPartirDeAgora(antes, CuidarDeLonge.salvarLembrete(antes, l), ms(agora), fuso).first
+
+    @Test fun lembreteCriadoDepoisDaHoraSoValeAmanha() {
+        val l = gravado(emptyList(), Lembrete(0, 8, 0, texto = "Remédio"), "2026-11-15T09:30")
+        val c = aceita.copy(lembretes = l)
+        assertTrue("não abre a tela das 8h às 9:30", CuidarDeLonge.devidos(c, Estado(), ms("2026-11-15T09:30"), fuso, true).none { it is Acao.Mostrar })
+        assertTrue("a família não recebe 'não confirmado' de um lembrete que não existia",
+            CuidarDeLonge.devidos(c, Estado(), ms("2026-11-15T10:30"), fuso, true).none { it is Acao.AvisarLembrete })
+        assertEquals(1, CuidarDeLonge.devidos(c, Estado(), ms("2026-11-16T08:00"), fuso, true).count { it is Acao.Mostrar })
+        // no mesmo minuto ainda vale: gravou às 20:00:30 o das 20:00
+        val j = CuidarDeLonge.aPartirDeAgora(emptyList(), listOf(remedio), ms("2026-11-15T20:00") + 30_000, fuso).first
+        assertEquals(1, CuidarDeLonge.devidos(aceita.copy(lembretes = j), Estado(), ms("2026-11-15T20:00") + 31_000, fuso, true).count { it is Acao.Mostrar })
+    }
+
+    @Test fun mudarAHoraDeUmJaConfirmadoMostraNaHoraNova() {
+        val manha = remedio.copy(hora = 8)
+        val k = CuidarDeLonge.chave(manha, ms("2026-11-15T08:00"), fuso)
+        val feito = CuidarDeLonge.anotarConfirmado(CuidarDeLonge.anotarMostrado(Estado(), k, ms("2026-11-15T08:00")), k, ms("2026-11-15T08:01"))
+        val (l, esquecer) = CuidarDeLonge.aPartirDeAgora(listOf(manha), listOf(manha.copy(hora = 20)), ms("2026-11-15T10:00"), fuso)
+        assertEquals(setOf(1), esquecer)
+        val e = esquecer.fold(feito) { acc, id -> CuidarDeLonge.esquecerLembrete(acc, id) }
+        assertEquals(1, CuidarDeLonge.devidos(aceita.copy(lembretes = l), e, ms("2026-11-15T20:00"), fuso, true).count { it is Acao.Mostrar })
+    }
+
+    @Test fun mudarSoOTextoNaoMexeEmNada() {
+        val (l, esquecer) = CuidarDeLonge.aPartirDeAgora(listOf(remedio), listOf(remedio.copy(texto = "Remédio do coração")), ms("2026-11-15T20:10"), fuso)
+        assertEquals(emptySet<Int>(), esquecer)
+        assertEquals(listOf(remedio.copy(texto = "Remédio do coração")), l)
+        // quem já tinha um "desde" continua com ele, mesmo vindo do painel sem o campo
+        val velho = remedio.copy(desde = ms("2026-11-10T09:00"))
+        assertEquals(listOf(velho), CuidarDeLonge.aPartirDeAgora(listOf(velho), listOf(remedio), ms("2026-11-15T20:10"), fuso).first)
+    }
+
+    @Test fun marcarHojeDepoisDaHoraNaoContaHoje() {
+        // 15/11/2026 é domingo: o de segunda a sábado ganha o domingo às 21h, depois das 20h
+        val semana = remedio.copy(dias = 0b1111110)
+        val l = CuidarDeLonge.aPartirDeAgora(listOf(semana), listOf(remedio), ms("2026-11-15T21:00"), fuso).first
+        assertTrue(CuidarDeLonge.ocorrencias(l[0], ms("2026-11-15T15:00"), ms("2026-11-15T21:00"), fuso).isEmpty())
+    }
+
+    @Test fun desdeVaiEVoltaDoArquivoEOFuturoEIgnorado() {
+        val l = listOf(remedio.copy(desde = ms("2026-11-15T09:30")))
+        assertEquals(l, CuidarDeLonge.lembretesDeJson(CuidarDeLonge.lembretesParaJson(l)))
+        assertFalse("lista antiga continua igual no arquivo", CuidarDeLonge.lembreteJson(remedio).has("desde"))
+        // gravado com o relógio da TV em 2030: não pode calar o lembrete até lá
+        val adiantado = remedio.copy(desde = ms("2030-01-01T00:00"))
+        assertEquals(1, CuidarDeLonge.ocorrencias(adiantado, ms("2026-11-15T19:00"), ms("2026-11-15T20:30"), fuso).size)
+    }
 }

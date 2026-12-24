@@ -72,7 +72,7 @@ internal fun PainelRapidoActivity.trocarTimer() {
 internal fun PainelRapidoActivity.mostrarTimer() {
     val em = Desligamento.marcado(this)
     tTimer.ligado = em != null
-    tTimer.detalhe(if (em == null) "" else getString(R.string.pr_timer_as, DateFormat.getTimeFormat(this).format(Date(em))))
+    tTimer.detalhe(if (em == null) "" else getString(R.string.pr_timer_as, TimeText.clock(em)))
 }
 
 /** O próximo alarme do despertador: "Amanhã, 6:30", "Hoje, 22:00" ou "qua., 6:30". */
@@ -80,7 +80,7 @@ internal fun PainelRapidoActivity.mostrarDespertador() {
     val p = try { Despertador.proximo(this) } catch (_: Exception) { null }
     tDespertador.ligado = p != null
     tDespertador.detalhe(p?.let { (_, em) ->
-        val hora = DateFormat.getTimeFormat(this).format(Date(em))
+        val hora = TimeText.clock(em)
         val dia = when {
             DateUtils.isToday(em) -> getString(R.string.pr_hoje)
             DateUtils.isToday(em - DateUtils.DAY_IN_MILLIS) -> getString(R.string.pr_amanha)

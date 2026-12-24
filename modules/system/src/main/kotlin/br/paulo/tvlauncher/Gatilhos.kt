@@ -136,11 +136,27 @@ object Gatilhos {
         } catch (e: Exception) { Log.w(TAG, "tela: ${e.safeSummary()}") }
         iniciarRede(app)
         principal.postDelayed(relogio(app), 60_000)
-        // Sessões de mídia de outros apps: só com o acesso às notificações (sem ele, SecurityException: fica só o player).
+        ouvirSessoes(app)
+    }
+
+    private var aoMudarSessoes: MediaSessionManager.OnActiveSessionsChangedListener? = null
+
+    /**
+     * Sessões de mídia de outros apps: só com o acesso às notificações (sem ele, SecurityException: fica só o player).
+     * Chamado ao iniciar e sempre que o Android liga o nosso ouvinte de notificações ([OuvinteNotificacoes]): o acesso
+     * pode ser dado depois de iniciar, e tirar o acesso faz o Android descartar o ouvinte das sessões. Antes era tentado
+     * uma vez só, e quem dava o acesso depois ficava sem os gatilhos de mídia até o processo reiniciar (24/12/2026).
+     * Na thread principal.
+     */
+    fun ouvirSessoes(ctx: Context) {
+        if (!iniciado) return
+        val app = ctx.applicationContext
         try {
             val msm = app.getSystemService(MediaSessionManager::class.java) ?: return
             val ouvinte = TvNotifications.component(app)
-            val aoMudar = MediaSessionManager.OnActiveSessionsChangedListener { cs -> acompanhar(app, cs.orEmpty()) }
+            // Um só: o Android ignora registrar o mesmo duas vezes, mas não sabe que descartou o nosso; tira e põe.
+            val aoMudar = aoMudarSessoes?.also { msm.removeOnActiveSessionsChangedListener(it) }
+                ?: MediaSessionManager.OnActiveSessionsChangedListener { cs -> acompanhar(app, cs.orEmpty()) }.also { aoMudarSessoes = it }
             msm.addOnActiveSessionsChangedListener(aoMudar, ouvinte, principal)
             acompanhar(app, msm.getActiveSessions(ouvinte))
         } catch (e: SecurityException) { Log.i(TAG, "sem acesso às notificações: só o player próprio dispara mídia") }

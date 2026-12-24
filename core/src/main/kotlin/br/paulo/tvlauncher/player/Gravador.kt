@@ -17,7 +17,8 @@ import java.util.concurrent.atomic.AtomicBoolean
  *    (PCR) e o pacote cortado no meio desalinhava o resto, e uma gravação de 1 h aparecia com 5:36:28 no player
  *    (visto na Sala, 17/11/2026: PCR 78531 s no começo do arquivo e 3275 s no fim).
  *  - Só pacotes TS inteiros (188 bytes) vão para o arquivo; o pedaço de pacote que a queda cortou é descartado.
- *  - Erro ao escrever (pendrive arrancado, disco cheio, NAS fora): para na hora, não tenta de novo.
+ *  - Erro ao escrever (pendrive arrancado, disco cheio, NAS fora): para na hora, não tenta de novo. Vale também para o
+ *    fecho do pedaço: é nele que o fim do arquivo sai do buffer (24/12/2026; antes a gravação cortada saía como "FIM").
  *  - [aoGravar] recebe cada trecho gravado: é por ali que o player assiste o mesmo canal sem 2ª conexão.
  */
 class Gravador(
@@ -50,9 +51,14 @@ class Gravador(
         var reconectou = false          // a conexão caiu: o próximo dado vai para um pedaço novo
         fun fim(m: Motivo, e: Throwable? = null): Resultado {
             // No fim normal o último pacote incompleto também vai (é o fim do arquivo, não desalinha nada).
-            if (nResto > 0 && saida != null) runCatching { saida!!.write(resto, 0, nResto); bytes += nResto }
-            runCatching { saida?.flush() }; runCatching { saida?.close() }
-            return Resultado(m, bytes, partes, relogio() - comeco, e)
+            var falha: Throwable? = null
+            saida?.let { s ->
+                try { if (nResto > 0) { s.write(resto, 0, nResto); bytes += nResto }; s.flush() } catch (x: Exception) { falha = x }
+                try { s.close() } catch (x: Exception) { if (falha == null) falha = x }
+            }
+            // Terminou "bem", mas o fim não chegou ao destino: é erro de destino. Um motivo que já é de erro continua o dele.
+            if (falha != null && (m == Motivo.FIM || m == Motivo.PARADO)) return Resultado(Motivo.DESTINO, bytes, partes, relogio() - comeco, falha)
+            return Resultado(m, bytes, partes, relogio() - comeco, e ?: falha)
         }
         while (true) {
             if (parar.get()) return fim(Motivo.PARADO)
@@ -83,7 +89,7 @@ class Gravador(
                     if (inteiros == 0) { System.arraycopy(buf, 0, resto, nResto, n); nResto = total; continue }
                     try {
                         if (saida == null || reconectou || GravacaoRegras.novoPedaco(agora - inicioPedaco, bytesPedaco)) {
-                            runCatching { saida?.close() }
+                            saida?.let { saida = null; it.close() }   // falhou: cai no catch de baixo (destino)
                             if (!GravacaoRegras.cabe(livre(), GravacaoRegras.bitrate(bytes, agora - comeco))) return fim(Motivo.SEM_ESPACO)
                             desdeChecagem = 0
                             partes++

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.TimeText
 import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.optText
 import java.time.Instant
@@ -314,7 +315,8 @@ object InternetEmUmaFrase {
 
     // ---------------------------------------------------------------- textos de tempo
 
-    private val HM = DateTimeFormatter.ofPattern("HH:mm")
+    /** A hora no 12/24 h do relógio da tela ([TimeText]), lida a cada frase: a escolha pode mudar com o app aberto. */
+    private val HM: DateTimeFormatter get() = DateTimeFormatter.ofPattern(TimeText.pattern())
     private fun hm(t: Long, zona: ZoneId) = Instant.ofEpochMilli(t).atZone(zona).format(HM)
 
     private fun mesmoDia(a: Long, b: Long, zona: ZoneId) =

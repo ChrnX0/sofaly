@@ -24,7 +24,7 @@ elementos_na_tela sala c21a95a8a0345678
 energia sala+play 38a83e0e2e277be1
 erros_recentes sala+play 3c900b57e8001820
 estado_tv sala+play 077c289b1f70f097
-executar_shell sala 65252c5b3aec08cf
+executar_shell sala d4ba5cbd3a3d4fb3
 historico_rede sala+play f78370eb7de4f9f4
 instalar_apk sala cb70169b9bf3982c
 lembretes sala+play 832224c4bc0f8a08
