@@ -113,6 +113,17 @@ object Dns {
         prefs(ctx).edit().putStringSet(CHAVE_SALVOS, novo).apply()
     }
 
+    /**
+     * Guarda o servidor escolhido no painel. Reescolher um da lista vem sem nome ([digitado] vazio): fica o que ele já
+     * tem (dado pela pessoa ou pelo AdGuard); só um servidor novo sem nome ganha o começo do endereço.
+     */
+    fun salvarEscolhido(ctx: Context, host: String, digitado: String) {
+        val nome = digitado.trim().take(40).ifEmpty {
+            salvos(ctx).firstOrNull { it.host.equals(host, ignoreCase = true) }?.nome ?: host.substringBefore('.')
+        }
+        salvar(ctx, Servidor(nome, host))
+    }
+
     fun remover(ctx: Context, host: String) {
         val novo = HashSet(prefs(ctx).getStringSet(CHAVE_SALVOS, emptySet()) ?: emptySet())
         novo.removeAll { it.endsWith("\t" + host) }

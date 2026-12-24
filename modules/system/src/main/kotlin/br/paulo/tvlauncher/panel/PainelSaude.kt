@@ -173,11 +173,12 @@ object PainelSaude {
 
     /**
      * Da saída do `dumpsys cpuinfo`, o uso de processador de cada processo no último minuto, em %. Linha típica:
-     * "  12% 1234/com.foo: 8% user + 4% kernel / faults: 100 minor". Linhas repetidas do mesmo nome somam.
+     * "  12% 1234/com.foo: 8% user + 4% kernel / faults: 100 minor". Linhas repetidas do mesmo nome somam. O nome
+     * pode ter dois-pontos no meio ("com.foo:player"), como na lista da memória: ele só acaba no ": " final.
      */
     fun cpuPorProcesso(saida: String): Map<String, Double> {
         val m = HashMap<String, Double>()
-        val re = Regex("""^\s*([\d.]+)% \d+/([^:\s]+): """)
+        val re = Regex("""^\s*([\d.]+)% \d+/(\S+): """)
         for (linha in saida.lineSequence()) {
             val r = re.find(linha) ?: continue
             val v = r.groupValues[1].toDoubleOrNull() ?: continue
