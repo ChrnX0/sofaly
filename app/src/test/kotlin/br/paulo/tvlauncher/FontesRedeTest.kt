@@ -109,6 +109,27 @@ class FontesRedeTest {
         assertNull(MidiaContas.lerEnderecoWebDav("na s"))
     }
 
+    /** O servidor escreve o mesmo caminho de outro jeito (Nextcloud: "@" vira %40, "ã" vira %C3%A3): a pasta não fica vazia. */
+    @Test fun webdavCaminhoEscritoDeOutroJeito() {
+        fun conta(caminho: String) = dav.copy(servidor = "https://nuvem.casa.com/remote.php/dav/files/$caminho")
+        fun lista(c: ContaMidia, pasta: String): List<String> {
+            fun r(href: String, col: Boolean) = "<d:response><d:href>$href</d:href><d:propstat><d:prop><d:resourcetype>" +
+                (if (col) "<d:collection/>" else "") + "</d:resourcetype></d:prop></d:propstat></d:response>"
+            val b = "/remote.php/dav/files/$pasta"
+            val xml = "<d:multistatus xmlns:d=\"DAV:\">" + r("$b/", true) + r("$b/a%20b.mp4", false) + r("/remote.php/dav/files/outro/x.mp4", false) +
+                r("$b/%2e%2e/outro/x.mp4", false) + "</d:multistatus>"
+            return WebDav.lerMultistatus(xml.toByteArray(), c, WebDav.caminhoBase(c) + "/").map { it.titulo }
+        }
+        assertEquals(listOf("a b.mp4"), lista(conta("ana@casa.com"), "ana%40casa.com"))
+        assertEquals(listOf("a b.mp4"), lista(conta("joão"), "jo%C3%A3o"))
+        assertEquals(listOf("a b.mp4"), lista(conta("jo%C3%A3o"), "jo%c3%a3o"))
+        assertEquals("/remote.php/dav/files/jo%C3%A3o", WebDav.caminhoBase(conta("joão")))   // no pedido, sempre codificado
+        // A barra codificada é parte do nome, não uma pasta; e nome parecido com o da conta não é a conta.
+        assertNull(WebDav.urlTocar(conta("ana"), "/remote.php/dav/files%2Fana/x.mp4"))
+        assertNull(WebDav.urlTocar(conta("ana"), "/remote.php/dav/files/ana2/x.mp4"))
+        assertNull(WebDav.urlTocar(conta("ana"), "/remote.php/dav/files/ana/%2E%2E%2Foutro/x.mp4"))
+    }
+
     @Test fun webdavMultistatus() {
         val xml = """<?xml version="1.0"?>
             <d:multistatus xmlns:d="DAV:">
