@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.TimeText
 import android.graphics.drawable.Drawable
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -28,16 +29,15 @@ private const val ILHA_TRILHO_CINZA = 0xFFD9D5CF.toInt()
 /** Fora da thread da tela: o que a Ilha lê de banco/agenda/sistema. Modo visita fecha a agenda (como no "Bom dia") e o resumo de uso. */
 internal fun MainActivity.lerFontesIlha() {
     val agora = System.currentTimeMillis()
-    val hm = android.text.format.DateFormat.getTimeFormat(this)
     ilha.lembrete = runCatching {
         LembretesTv.listar(this).filter { it.inicio + BarraIlha.LEMBRETE_ATRASO_MS > agora }.minByOrNull { it.inicio }
-            ?.let { "${it.titulo} · ${hm.format(java.util.Date(it.inicio))}" to it.inicio }
+            ?.let { "${it.titulo} · ${TimeText.clock(it.inicio)}" to it.inicio }
     }.getOrNull()
     val visita = runCatching { ModoVisita.ativo(this) }.getOrDefault(false)
     ilha.agenda = if (visita) null else runCatching {
         Agenda.eventosDaTv(this, agora - BarraIlha.AGENDA_ATRASO_MS, agora + BarraIlha.AGENDA_JANELA_MS)
             .filter { !it.diaInteiro && it.inicio + BarraIlha.AGENDA_ATRASO_MS > agora }.minByOrNull { it.inicio }
-            ?.let { "${it.titulo} · ${hm.format(java.util.Date(it.inicio))}" to it.inicio }
+            ?.let { "${it.titulo} · ${TimeText.clock(it.inicio)}" to it.inicio }
     }.getOrNull()
     // Céu da noite: só evento de verdade, visível daqui, com céu limpo; a pílula entra 3 h antes e sai no fim.
     ilha.ceu = runCatching {

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.TimeText
 import br.paulo.tvlauncher.nomeDe
 import br.paulo.tvlauncher.icCruz
 import br.paulo.tvlauncher.Estilo
@@ -61,10 +62,9 @@ internal fun MainActivity.linhaAgoraTv(agora: Programa?, ms: Long, comPrograma: 
 }
 
 internal fun MainActivity.linhasTvCruz(u: PlayerArmazem.Ultimo, agora: Programa?, ms: Long, comPrograma: Boolean): String {
-    val hora = android.text.format.DateFormat.getTimeFormat(this)
     val canal = if (u.nome.isBlank()) getString(R.string.home_dest_tv, u.numero) else getString(R.string.cruz_tv_canal, u.numero, u.nome.trim())
     val linhaAgora = linhaAgoraTv(agora, ms, comPrograma)
     val depois = u.programas.firstOrNull { it.inicio >= (agora?.fim ?: ms) && it.titulo.isNotBlank() }
-        ?.let { getString(R.string.cruz_tv_depois, hora.format(java.util.Date(it.inicio)), it.titulo.trim()) }
+        ?.let { getString(R.string.cruz_tv_depois, TimeText.clock(it.inicio), it.titulo.trim()) }
     return CruzLogica.linhasTv(canal, linhaAgora, depois)
 }

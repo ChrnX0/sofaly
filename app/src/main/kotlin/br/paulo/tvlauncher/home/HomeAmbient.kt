@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.TimeText
 import android.content.Intent
 import android.view.KeyEvent
 import android.view.ViewGroup
@@ -124,7 +125,7 @@ internal fun MainActivity.itemDormir(): HomeCruz.Item {
     dormirMostradoNaCruz = marcado
     val ic = icCruz("c:dormir", IconeCruz.Tipo.DORMIR)
     return if (marcado != null) HomeCruz.Item("c:dormir",
-        getString(R.string.cruz_desliga_as, android.text.format.DateFormat.getTimeFormat(this).format(java.util.Date(marcado))),
+        getString(R.string.cruz_desliga_as, TimeText.clock(marcado)),
         "", ic, { Desligamento.cancelar(this); atualizarCruz() })
     else HomeCruz.Item("c:dormir", getString(R.string.cruz_dormir), getString(R.string.cruz_dormir_sub), ic, {
         Desligamento.agendar(this, CruzOnda3.DORMIR_MIN); atualizarCruz()

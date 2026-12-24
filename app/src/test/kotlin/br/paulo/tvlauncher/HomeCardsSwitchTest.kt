@@ -61,6 +61,19 @@ class HomeCardsSwitchTest {
         assertEquals(emptyList<String>(), HomeCardsTv.textosLembretes(ctx))
     }
 
+    /** A hora do lembrete segue o 12/24 h da TV, como o relógio ao lado (24/12/2026: ficava sempre em 24 h). */
+    @Test fun horaDoLembreteSegueORelogio() {
+        val fonte = TimeText.patternSource
+        try {
+            HomeCardsTv.editarLembretes(ctx) { listOf(HomeCards.LembreteCasa("Remédio", HomeCards.TODOS_OS_DIAS, 20 * 60)) }
+            TimeText.patternSource = { "HH:mm" }
+            assertTrue(HomeCardsTv.textosLembretes(ctx).single().endsWith(" · 20:00"))
+            TimeText.patternSource = { "h:mm" }
+            val t = HomeCardsTv.textosLembretes(ctx).single()
+            assertTrue(t, t.endsWith(" · 8:00"))
+        } finally { TimeText.patternSource = fonte }
+    }
+
     @Test fun servicoForaDoArSoComAChaveLigada() {
         HomeCardsTv.editarServicos(ctx) { listOf(HomeCards.Servico("Jellyfin", "http://192.0.2.10:8096")) }
         ctx.getSharedPreferences("cartoes_cache", 0).edit().putInt("falhas:Jellyfin", HomeCards.FALHAS_PARA_AVISAR).commit()

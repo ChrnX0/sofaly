@@ -21,7 +21,9 @@ object SofyLearnTv {
 
     // ---------------------------------------------------------------- placar (ideia 34)
 
-    @Synchronized fun record(ctx: Context, action: SofyScore.Action, outcome: SofyScore.Outcome, picoAgreed: Boolean? = null, detail: String = "") {
+    // A trava é a do Observador (ObserverStore.lock), nunca uma própria: o juiz chama o [record] com ela na mão, e o record
+    // chama o ObserverStore.learning, que a pede. Com duas travas, os dois caminhos juntos paravam para sempre (24/12/2026).
+    fun record(ctx: Context, action: SofyScore.Action, outcome: SofyScore.Outcome, picoAgreed: Boolean? = null, detail: String = ""): Unit = synchronized(ObserverStore.lock) {
         val app = ctx.applicationContext
         val now = System.currentTimeMillis()
         val l = ObserverStore.learning(app)
@@ -44,7 +46,7 @@ object SofyLearnTv {
     fun limit(ctx: Context, l: SofyLimits.Limit): Double =
         limitsJson(ctx).optJSONObject(l.name)?.optDouble("value", l.default)?.takeIf { !it.isNaN() }?.coerceIn(l.min, l.max) ?: l.default
 
-    @Synchronized private fun adjustLimits(ctx: Context, now: Long) {
+    private fun adjustLimits(ctx: Context, now: Long): Unit = synchronized(ObserverStore.lock) {
         val o = limitsJson(ctx)
         val r = records(ctx)
         var mudou = false
@@ -66,12 +68,12 @@ object SofyLearnTv {
     }
 
     /** Desfazer: todos os limites voltam ao de fábrica (adb `EXTRAS --es o sofy_limits_reset`). O histórico fica. */
-    @Synchronized fun resetLimits(ctx: Context): String {
+    fun resetLimits(ctx: Context): String = synchronized(ObserverStore.lock) {
         val o = limitsJson(ctx)
         val hist = o.optJSONArray("history") ?: JSONArray()
         ObserverStore.learning(ctx).edit().putString("limits", JSONObject().put("history", hist).toString()).apply()
         ObserverStore.logShadow(ctx, "limit_changed", "todos os limites voltaram ao de fábrica (a pedido)")
-        return "limites de fábrica: " + SofyLimits.ALL.joinToString { "${it.name}=${SofyLimits.fmt(it.default)}" }
+        "limites de fábrica: " + SofyLimits.ALL.joinToString { "${it.name}=${SofyLimits.fmt(it.default)}" }
     }
 
     // ---------------------------------------------------------------- experimento noturno (ideia 36)
@@ -83,19 +85,21 @@ object SofyLearnTv {
         ctx.getSharedPreferences(ObserverStore.PREFS, Context.MODE_PRIVATE).edit().putString("experiment", SofyExperiment.toJson(s).toString()).apply()
 
     /** De madrugada (ManutencaoNoturna): roda ou não a ação desta noite. [act] faz a ação e devolve o que fez. */
-    @Synchronized fun night(ctx: Context, act: () -> String): String {
+    fun night(ctx: Context, act: () -> String): String {
         val now = System.currentTimeMillis()
-        val s = experiment(ctx)
-        val on = SofyExperiment.armFor(s, now)
-        val n = SofyExperiment.startNight(s, now, on)
-        save(ctx, n)
+        val (on, n) = synchronized(ObserverStore.lock) {
+            val s = experiment(ctx)
+            val arm = SofyExperiment.armFor(s, now)
+            arm to SofyExperiment.startNight(s, now, arm).also { save(ctx, it) }
+        }
+        // Fora da trava: fechar apps leva segundos, e o juiz e o registro das teclas esperariam por ela.
         val feito = if (on) runCatching { act() }.getOrElse { it.javaClass.simpleName } else "noite sem a ação"
         SofyBusTv.emit(ctx, SofyBus.Source.SOFY, "experiment_night", detail = if (on) "on" else "off")
         return "experimento $EXPERIMENT: $feito${if (n.keepOn != null) " (decidido)" else ""}"
     }
 
     /** A HOME abriu em [ms] (DesempenhoTv). Entra na noite que passou; com noites suficientes, decide. */
-    @Synchronized fun homeOpened(ctx: Context, ms: Int) {
+    fun homeOpened(ctx: Context, ms: Int): Unit = synchronized(ObserverStore.lock) {
         val app = ctx.applicationContext
         val now = System.currentTimeMillis()
         val s0 = experiment(app)

@@ -235,7 +235,7 @@ class McpFerramentas(ctx: Context) : McpProtocolo.Ferramentas, McpProtocolo.ComC
             .put(ferramenta("executar_shell",
                 "Roda um comando no shell da TV (Android 14, usuário shell uid 2000, como `adb shell`): pm, am, cmd, settings, " +
                     "dumpsys, input, screencap, logcat -d etc. Devolve a saída (stdout+stderr). Conforme as Confirmações da TV, roda direto, pede OK no controle ou é recusado. " +
-                    "Cuidado: desinstalar ou limpar br.paulo.tvlauncher perde o Device Owner (irreversível), e mexer em DNS/VPN/Wi-Fi " +
+                    "Cuidado: desinstalar ou limpar o Sofaly (${br.paulo.tvlauncher.AppIdentity.NEW_PACKAGE}) perde o Device Owner (irreversível), e mexer em DNS/VPN/Wi-Fi " +
                     "pode derrubar a internet da casa. Comandos interativos ou sem fim (logcat sem -d, top) param no tempo_s.",
                 JSONObject()
                     .put("comando", JSONObject().put("type", "string").put("description", "linha de comando, ex.: dumpsys battery"))

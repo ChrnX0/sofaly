@@ -4,6 +4,7 @@ import br.paulo.tvlauncher.backup.StorageFailure
 import br.paulo.tvlauncher.panel.DestinoPainel
 import br.paulo.tvlauncher.resources.R
 import android.app.Activity
+import android.content.Context
 import android.os.Bundle
 import android.text.format.Formatter
 import android.widget.LinearLayout
@@ -167,19 +168,7 @@ class StorageActivity : Activity() {
 
     private fun mostrar(t: String) = AvisoTv.rapido(this, getString(R.string.st_titulo), t)
 
-    /** Motivo cru do backend -> frase clara. O cru só vai para o log (nunca para a tela). */
-    private fun textoDoMotivo(cru: String): String {
-        val tipo = StorageFailure.classificar(cru)
-        if (tipo == StorageFailure.Tipo.GENERICO) android.util.Log.w("Storage", "motivo sem categoria: $cru")
-        return getString(when (tipo) {
-            StorageFailure.Tipo.SEM_SHELL -> R.string.st_sem_shell
-            StorageFailure.Tipo.SEM_PENDRIVE -> R.string.home_instalar_lugar_sem_pendrive
-            StorageFailure.Tipo.SEM_ESPACO -> R.string.st_f_sem_espaco
-            StorageFailure.Tipo.ILEGIVEL -> R.string.st_f_ilegivel
-            StorageFailure.Tipo.MEDIR -> R.string.st_f_medir
-            StorageFailure.Tipo.GENERICO -> R.string.st_f_generico
-        })
-    }
+    private fun textoDoMotivo(cru: String): String = textoDoMotivo(this, cru)
 
     private fun trabalhar(aviso: String, tarefa: () -> String?, aoTerminar: ((String?) -> Unit)? = null) {
         ocupado = true
@@ -366,6 +355,20 @@ class StorageActivity : Activity() {
     }
 
     companion object {
+        /** Motivo cru do backend -> frase clara. O cru só vai para o log (nunca para a tela). A HOME usa a mesma. */
+        fun textoDoMotivo(ctx: Context, cru: String): String {
+            val tipo = StorageFailure.classificar(cru)
+            if (tipo == StorageFailure.Tipo.GENERICO) android.util.Log.w("Storage", "motivo sem categoria: $cru")
+            return ctx.getString(when (tipo) {
+                StorageFailure.Tipo.SEM_SHELL -> R.string.st_sem_shell
+                StorageFailure.Tipo.SEM_PENDRIVE -> R.string.home_instalar_lugar_sem_pendrive
+                StorageFailure.Tipo.SEM_ESPACO -> R.string.st_f_sem_espaco
+                StorageFailure.Tipo.ILEGIVEL -> R.string.st_f_ilegivel
+                StorageFailure.Tipo.MEDIR -> R.string.st_f_medir
+                StorageFailure.Tipo.GENERICO -> R.string.st_f_generico
+            })
+        }
+
         /** Aviso antes de mover um app grande (AppStorageRules.arriscado); o foco fica no Cancelar. Também no menu da home. */
         fun avisoGrande(a: android.app.Activity, nome: String, tamanho: String, continuar: () -> Unit) {
             val d = CaixaTv(a)

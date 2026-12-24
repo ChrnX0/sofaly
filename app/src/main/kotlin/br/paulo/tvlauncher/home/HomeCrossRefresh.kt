@@ -43,10 +43,12 @@ internal fun MainActivity.atualizarCruz() {
     val m = MontagemCruz(this)   // o programa no ar, os apps de cada mundo e o Continuar, na ordem de antes
     val cats = m.cats
     m.mundo(CruzLogica.Categoria.FERRAMENTAS, R.string.cruz_ferramentas, IconeCruz.Tipo.FERRAMENTAS, ferramentasDaCruz())
-    m.assistirNaCruz()
-    m.ouvirNaCruz()
-    m.jogarNaCruz()
-    m.aplicativosNaCruz()
+    deFora.capas.atualizar {
+        m.assistirNaCruz()
+        m.ouvirNaCruz()
+        m.jogarNaCruz()
+        m.aplicativosNaCruz()
+    }
 
     c.definir(comMenuDoSofaly(cats))
     c.itemAtual()?.let { vitrineDoItem(it) }   // os cartões chegam depois do 1º desenho: a vitrine se acerta
@@ -197,7 +199,7 @@ internal class MontagemCruz(val a: MainActivity) {
             CategoriaApps.destino(cd.pacote, a.categoria(cd.pacote), false, escolhasCat[cd.pacote], catsFicha?.get(cd.pacote)) == k },
             AppChannels.MAX_NA_BARRA).map { cd ->
             HomeCruz.Item("card:${cd.id}", nomeDe(cd.pacote), CruzLogica.linhas(cd.titulo, cd.detalhe.takeIf { it.isNotBlank() }, cd.canal.takeIf { it.isNotBlank() }),
-                PosterDrawable(this, cd.poster, porPacote[cd.pacote]?.let { icApp(it) }),
+                deFora.capas.de(this, cd, porPacote[cd.pacote]?.let { icApp(it) }),
                 { if (!AppChannels.abrir(this, cd)) cruz?.naoAbriu() }, opcoes = { menuAppCruz(cd.pacote) })
         } }
     // Continuar é opção (Paulo, 22/11/2026: os apps já guardam onde pararam, o item repetia a função). Desligado de

@@ -29,8 +29,11 @@ class RelogioGatilhosTest {
         val l = listOf(Aniversarios.Pessoa("Vó", 17, 11, 1950))
         assertEquals(ms(2026, 11, 17, 9), RelogioGatilhos.aniversarioHoje(l, ms(2026, 11, 17, 8), utc))
         assertNull(RelogioGatilhos.aniversarioHoje(l, ms(2026, 11, 18, 8), utc))
-        // 29/02 em ano que não é bissexto: comemora em 01/03
-        assertEquals(ms(2027, 3, 1, 9), RelogioGatilhos.aniversarioHoje(listOf(Aniversarios.Pessoa("Léo", 29, 2)), ms(2027, 3, 1, 7), utc))
+        // 29/02 em ano que não é bissexto: comemora em 28/02, o mesmo dia da pílula da HOME (Aniversarios.proximos)
+        val leo = listOf(Aniversarios.Pessoa("Léo", 29, 2))
+        assertEquals(ms(2027, 2, 28, 9), RelogioGatilhos.aniversarioHoje(leo, ms(2027, 2, 28, 7), utc))
+        assertNull(RelogioGatilhos.aniversarioHoje(leo, ms(2027, 3, 1, 7), utc))
+        assertEquals(ms(2028, 2, 29, 9), RelogioGatilhos.aniversarioHoje(leo, ms(2028, 2, 29, 7), utc))
     }
 
     @Test fun compromisso() {
