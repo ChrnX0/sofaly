@@ -101,7 +101,8 @@ internal fun MainActivity.recongelarPendentes() {
         }
         // Sem dono quem congela é o shell, que pode ainda não ter conectado: antes o pedido era esquecido e o app ficava solto.
         val sobra = MenuApp.aindaPorCongelar(falharam, TvOwner.isOwner(this)) { p -> runCatching { packageManager.getPackageInfo(p, 0) }.isSuccess }
-        if (sobra.isNotEmpty()) prefsApps().edit().putStringSet("recongelar", prefsApps().getStringSet("recongelar", null).orEmpty() + sobra).apply()
+        // Na thread da tela, como as outras mudanças desta lista (e mesmo com a HOME já fechada).
+        if (sobra.isNotEmpty()) ui.post { prefsApps().edit().putStringSet("recongelar", prefsApps().getStringSet("recongelar", null).orEmpty() + sobra).apply() }
         ui.post { if (!isDestroyed) { preencherApps(); if (todosAbertos) lerDadosTodos(null) } }
     }
 }
