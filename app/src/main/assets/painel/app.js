@@ -41,7 +41,11 @@ async function chamar(metodo, caminho, corpo, corpoCru) {
   // religando na Saúde, o Google Drive, o roteador) ganham 45 s (revisor 26/11: acusavam "TV não respondeu").
   const corte = new AbortController();
   const lenta = /^\/api\/(saude|backup\/drive|roteador)/.test(caminho);
-  const relogio = setTimeout(() => corte.abort(), metodo !== 'GET' ? 60000 : (lenta ? 45000 : 8000));
+  // Pedidos que a TV segura por minutos (24/12/2026): instalar da loja baixa até 300 MB; o "Fazer agora" do backup só diz
+  // "ainda rodando" depois de 60 s; e o que passa pelas Confirmações espera até 60 s por um OK na TV e SÓ ENTÃO trabalha.
+  // Com 60 s o painel desistia antes e dizia que falhou, com a TV ainda fazendo. 290 s: o próprio navegador corta em 300 s.
+  const demorada = /^\/api\/(extras\/loja\/instalar|plugins\/instalar|backup\/noturno\/agora|mcp\/config|apps\/[^/]+\/(desinstalar|parar|limpar|permissao|especial))$/.test(caminho);
+  const relogio = setTimeout(() => corte.abort(), demorada ? 290000 : (metodo !== 'GET' ? 60000 : (lenta ? 45000 : 8000)));
   opcoes.signal = corte.signal;
   try {
     resp = await fetch(caminho, opcoes);

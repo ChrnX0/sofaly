@@ -238,7 +238,7 @@ cenarios['gravar-config-outra-pagina'] = async () => {
   class PrecisaPin extends Error {}
   const ctx = contexto({
     chamar: async () => { throw new Error('valor inválido'); },
-    PrecisaPin, confirmar: async () => null, desenharConfig: () => {}, estadoConfig: null,
+    PrecisaPin, confirmar: async () => null, desenharConfig: () => {}, estadoConfig: null, voltarAtalho: () => {},   // shortcuts.js
     aviso: (t, tipo) => avisos.push([t, tipo]),
   });
   const telaInicial = $('abaTelainicial'); telaInicial.classList.add('painel-aba'); telaInicial.hidden = true;

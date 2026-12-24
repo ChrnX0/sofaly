@@ -383,6 +383,42 @@ caso('Enter num link do Controle', async ({ p }) => {
   ok(pedidos('POST /api/tela/tecla').length === 0 && await p.evaluate(() => $('resumoTeste').parentElement.open), 'abre a parte na página e não manda OK para a TV');
 });
 
+// ---------- pedidos que levam minutos de propósito ----------
+caso('instalar da loja: a TV leva 2 minutos para baixar', async ({ p }) => {
+  const baixa = segura();
+  rotas['POST /api/extras/loja/instalar'] = () => baixa.espera;
+  await p.clock.install();   // relógio de mentira: os 2 minutos passam na hora
+  await p.evaluate(() => { window.fim = ''; chamar('POST', '/api/extras/loja/instalar', { id: 'x' }).then((r) => { fim = r.resultado; }, (e) => { fim = 'erro: ' + e.message; }); });
+  await ate(() => pedidos('POST /api/extras/loja/instalar').length);
+  await p.clock.fastForward(120000);
+  baixa.solta({ resultado: 'instalado: App 1.0' });
+  await ate(() => p.evaluate(() => fim));
+  ok(await p.evaluate(() => fim) === 'instalado: App 1.0', 'espera o resultado da TV (não desiste em 1 minuto)');
+});
+caso('desinstalar: o OK na TV demora e a TV ainda trabalha depois dele', async ({ p }) => {
+  const tv = segura();
+  rotas['POST /api/apps/com.exemplo/desinstalar'] = () => tv.espera;
+  await p.clock.install();
+  await p.evaluate(() => { window.fim = ''; chamar('POST', '/api/apps/com.exemplo/desinstalar', {}).then(() => { fim = 'feito'; }, (e) => { fim = 'erro: ' + e.message; }); });
+  await ate(() => pedidos('POST /api/apps/com.exemplo/desinstalar').length);
+  await p.clock.fastForward(100000);   // até 60 s pela resposta na TV e até 60 s do Android
+  tv.solta({ ok: true });
+  await ate(() => p.evaluate(() => fim));
+  ok(await p.evaluate(() => fim) === 'feito', 'o painel espera a TV terminar');
+});
+caso('backup da noite: "Fazer agora" que passa de 1 minuto', async ({ p }) => {
+  const roda = segura();
+  rotas['POST /api/backup/noturno/agora'] = () => roda.espera;
+  await ir(p, 'sistema');
+  await p.clock.install();
+  await p.evaluate(() => $('btnNoturnoAgora').click());
+  await ate(() => pedidos('POST /api/backup/noturno/agora').length);
+  await p.clock.fastForward(61000);   // a TV espera 60 s antes de dizer que ainda está rodando
+  roda.solta({ ...(RESPOSTAS['/api/backup/noturno'] || {}), copias: [], nas: [], nuvens: [], resultado: null });
+  await ate(async () => /Ainda rodando/.test(await p.evaluate(() => $('statusNoturno').textContent)));
+  ok(/Ainda rodando/.test(await p.evaluate(() => $('statusNoturno').textContent)), 'diz que ainda está rodando, não que falhou');
+});
+
 // ---------- roda ----------
 const so = opcao('--so');
 const [parte, partes] = (opcao('--parte') || '1/1').split('/').map(Number);   // --parte 1/3: um terço dos casos (rodar os três ao mesmo tempo)
