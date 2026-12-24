@@ -17,6 +17,7 @@ import java.io.IOException
 import java.net.InetAddress
 import java.net.ServerSocket
 import java.util.concurrent.CopyOnWriteArrayList
+import java.util.concurrent.TimeUnit
 import kotlin.concurrent.thread
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -56,6 +57,7 @@ class AlarmChannelFormatTest {
                     val caminho = leitor.readLine().split(' ')[1]
                     while (!leitor.readLine().isNullOrEmpty()) Unit
                     pedidos += caminho
+                    if (caminho.endsWith("7.ts")) Thread.sleep(300)   // recusa que demora, como na internet
                     val (status, corpo) = when {
                         caminho == "/lista.m3u" -> "200 OK" to "#EXTM3U\n#EXTINF:-1,Canal Um\n$base/live/u/s/7.ts\n"
                         caminho.endsWith(".m3u8") -> "200 OK" to "#EXTM3U\n#EXT-X-TARGETDURATION:6\n#EXT-X-MEDIA-SEQUENCE:1\n#EXTINF:6,\n/pedaco1.ts\n"
@@ -84,7 +86,8 @@ class AlarmChannelFormatTest {
         val c = Robolectric.buildActivity(AlarmeTocandoActivity::class.java,
             Intent(ctx, AlarmeTocandoActivity::class.java).putExtra(Despertador.EXTRA_ID, alarme.id)).setup()
         val ate = System.currentTimeMillis() + 15_000
-        while (pedidos.none { it == "/pedaco1.ts" } && System.currentTimeMillis() < ate) { ShadowLooper.idleMainLooper(); Thread.sleep(20) }
+        // O relógio simulado precisa andar: a thread do player espera por ele para ver a recusa que chegou depois.
+        while (pedidos.none { it == "/pedaco1.ts" } && System.currentTimeMillis() < ate) { ShadowLooper.idleMainLooper(20, TimeUnit.MILLISECONDS); Thread.sleep(20) }
         c.pause().stop().destroy()
         val doCanal = pedidos.filter { it != "/lista.m3u" }
         assertEquals("a recusa não se repete e o outro formato vem logo depois: $doCanal", listOf("/live/u/s/7.ts", "/live/u/s/7.m3u8"), doCanal.take(2))
