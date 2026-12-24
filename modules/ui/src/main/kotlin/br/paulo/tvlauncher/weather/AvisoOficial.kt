@@ -4,6 +4,7 @@ import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.TvNotice
+import br.paulo.tvlauncher.alarm.NaoPerturbe
 import br.paulo.tvlauncher.home.IconeLinha
 import br.paulo.tvlauncher.resources.R
 import android.text.format.DateUtils
@@ -59,25 +60,28 @@ object AvisoOficial {
         val p = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val vistos = p.getStringSet("vistos", emptySet()) ?: emptySet()
         val aviso = OfficialAlerts.next(ativos, vistos) ?: return "sem aviso novo (${ativos.size} na área)"
-        val r = mostrar(app, fonte.parser.name, aviso)
-        if (r == TvNotice.Result.SHOWN) {
-            // Só guarda os avisos que ainda valem: a lista não cresce para sempre.
-            val vivos = ativos.map { OfficialAlerts.key(it) }.toSet()
-            p.edit().putStringSet("vistos", (vistos intersect vivos) + OfficialAlerts.key(aviso)).apply()
-        }
+        val chave = OfficialAlerts.key(aviso)
+        val naCentral = p.getStringSet("na_central", emptySet()) ?: emptySet()
+        val r = mostrar(app, fonte.parser.name, aviso, repetido = chave in naCentral)
+        // Só guarda os avisos que ainda valem: as listas não crescem para sempre.
+        val vivos = ativos.map { OfficialAlerts.key(it) }.toSet()
+        p.edit().putStringSet("na_central", (naCentral intersect vivos) + chave).apply {
+            if (r == TvNotice.Result.SHOWN) putStringSet("vistos", (vistos intersect vivos) + chave)
+        }.apply()
         Log.i(TAG, "${aviso.title} ${aviso.level}: ${r.word}")
         return "avisou ${aviso.title} ${aviso.level} (${r.word})"
     }
 
-    fun mostrar(ctx: Context, fonte: String, a: OfficialAlert): TvNotice.Result {
+    /** Alerta oficial é dos que passam sempre pelo Não perturbe (filme, madrugada, visita): ver [NaoPerturbe]. */
+    fun mostrar(ctx: Context, fonte: String, a: OfficialAlert, repetido: Boolean = false): TvNotice.Result {
         val nivel = ctx.getString(when (a.level) {
             AlertLevel.MINOR -> R.string.ao_nivel_minor
             AlertLevel.MODERATE -> R.string.ao_nivel_moderate
             AlertLevel.SEVERE -> R.string.ao_nivel_severe
             AlertLevel.EXTREME -> R.string.ao_nivel_extreme
         })
-        return TvNotice.show(ctx, ctx.getString(R.string.ao_titulo, fonte), corpo(ctx, a, nivel, System.currentTimeMillis()),
-            SEGUNDOS_NA_TELA, sound = false, keepIfScreenOff = false, icon = IconeLinha(IconeLinha.Tipo.CHUVA))
+        return AvisoDoTempo.mostrar(ctx, ctx.getString(R.string.ao_titulo, fonte), corpo(ctx, a, nivel, System.currentTimeMillis()),
+            SEGUNDOS_NA_TELA, IconeLinha.Tipo.CHUVA, repetido, NaoPerturbe.Tipo.ALERTA_OFICIAL)
     }
 
     /**

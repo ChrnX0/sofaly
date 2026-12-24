@@ -49,15 +49,19 @@ internal class AlarmesEditor(private val act: AlarmesActivity, val orig: Despert
     val minuto = TimeWheel(act, 60).apply { soCentro = true }
     val doisPontos = act.texto(TimeWheel.FONTE, Estilo.TEXTO, 600)
     val coluna = OptionList(act)
+    /** No árabe a tela espelha, mas a hora continua "07:30" (a hora à esquerda dos minutos), como em todo relógio. */
+    private val rtl = act.resources.configuration.layoutDirection == android.view.View.LAYOUT_DIRECTION_RTL
+    /** As zonas na ordem em que aparecem, do lado onde a leitura começa para o outro: é por ela que ◀ e ▶ andam. */
+    private val ordemZonas = AlarmScreenLogic.ordemZonas(rtl)
 
     init {
         cab.text = act.getString(if (orig == null) R.string.al_novo else R.string.al_editar)
         act.conteudo.addView(cab, act.lp(-2, -2, 48, 36))
-        act.conteudo.addView(hora, act.lp(act.dp(150), act.dp(210), 48, 96))
+        act.conteudo.addView(hora, act.lp(act.dp(150), act.dp(210), if (rtl) 238 else 48, 96))
         // ":" entre os números, na altura do número
         act.conteudo.addView(doisPontos.apply { text = ":"; gravity = Gravity.CENTER; translationY = -act.dp(6).toFloat() },
             act.lp(act.dp(40), act.dp(210), 198, 96))
-        act.conteudo.addView(minuto, act.lp(act.dp(150), act.dp(210), 238, 96))
+        act.conteudo.addView(minuto, act.lp(act.dp(150), act.dp(210), if (rtl) 48 else 238, 96))
         act.conteudo.addView(resumo, act.lp(act.dp(380), -2, 56, 322))
         act.conteudo.addView(explica, act.lp(act.dp(370), -2, 56, 392))
         act.conteudo.addView(coluna, act.lp(act.dp(470), -2, 450, 92))
@@ -134,10 +138,20 @@ internal class AlarmesEditor(private val act: AlarmesActivity, val orig: Despert
 
     fun alarme() = Despertador.Alarme(orig?.id ?: 0, v.hora, v.minuto, v.dias, v.nome.trim(), v.ativo, v.som, v.rampa, v.bomDia, v.cena)
 
-    fun seta(k: Int, segurando: Boolean) {
+    private fun andar(passo: Int) {
+        val nova = ordemZonas.getOrNull(ordemZonas.indexOf(zona) + passo)
+        if (nova != null) { zona(nova); act.som(SonsCruz.Som.ANDAR) } else act.som(SonsCruz.Som.BORDA)
+    }
+
+    fun seta(tecla: Int, segurando: Boolean) {
+        val k = if (!rtl) tecla else when (tecla) {
+            KeyEvent.KEYCODE_DPAD_LEFT -> KeyEvent.KEYCODE_DPAD_RIGHT
+            KeyEvent.KEYCODE_DPAD_RIGHT -> KeyEvent.KEYCODE_DPAD_LEFT
+            else -> tecla
+        }
         when (k) {
-            KeyEvent.KEYCODE_DPAD_LEFT -> if (zona > 0) { zona(zona - 1); act.som(SonsCruz.Som.ANDAR) } else act.som(SonsCruz.Som.BORDA)
-            KeyEvent.KEYCODE_DPAD_RIGHT -> if (zona < 2) { zona(zona + 1); act.som(SonsCruz.Som.ANDAR) } else act.som(SonsCruz.Som.BORDA)
+            KeyEvent.KEYCODE_DPAD_LEFT -> andar(-1)
+            KeyEvent.KEYCODE_DPAD_RIGHT -> andar(1)
             KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN -> {
                 val sobe = k == KeyEvent.KEYCODE_DPAD_UP
                 when (zona) {

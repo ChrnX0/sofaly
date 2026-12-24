@@ -62,7 +62,8 @@ enum class Tema(private val rotulo: Int) {
 object Fontes {
     private val cache = HashMap<String, Typeface>()
 
-    private fun carregar(ctx: Context, arquivo: String, variacao: String? = null): Typeface =
+    // Sempre com a trava, como [limpar]: a troca de fonte limpa a lista enquanto outra thread pode estar pedindo letra.
+    private fun carregar(ctx: Context, arquivo: String, variacao: String? = null): Typeface = synchronized(cache) {
         cache.getOrPut("$arquivo|$variacao") {
             try {
                 Typeface.Builder(ctx.assets, "fonts/$arquivo").apply { if (variacao != null) setFontVariationSettings(variacao) }.build()
@@ -70,6 +71,7 @@ object Fontes {
                 Typeface.DEFAULT   // arquivo faltando: a tela continua funcionando com a fonte do sistema
             }
         }
+    }
 
     // Sistema de design: os temas usam a MESMA fonte; o tema muda o fundo, não a letra. Visual Cinema+ (17/11/2026, dono
     // aprovou): Nunito, a mesma do painel web no celular e no PC, então TV, celular e PC têm a mesma cara. Títulos pesados
@@ -94,7 +96,7 @@ object Fontes {
      */
     fun ehNunito(t: Typeface): Boolean = synchronized(cache) { cache.entries.none { !it.key.startsWith("nunito|") && it.value == t } }
 
-    private fun nunitoEmbutida(ctx: Context, peso: Int): Typeface = cache.getOrPut("nunito|$peso") {
+    private fun nunitoEmbutida(ctx: Context, peso: Int): Typeface = synchronized(cache) { cache.getOrPut("nunito|$peso") {
         // Os arquivos moram em res/font (não em assets) para o tema do app usar a mesma família como fonte padrão.
         val id = when {
             peso <= 450 -> R.font.nunito_600
@@ -102,7 +104,7 @@ object Fontes {
             else -> R.font.nunito_800
         }
         try { ctx.resources.getFont(id) } catch (e: Exception) { Typeface.DEFAULT }
-    }
+    } }
 
     /** O mesmo, sem precisar de um Context à mão (usa o do app). Serve nos lugares que só tinham Typeface.create(...). */
     fun nunito(peso: Int): Typeface = nunito(AppContext.app, peso)

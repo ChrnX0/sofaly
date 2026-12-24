@@ -121,7 +121,7 @@ internal fun SleepingHome.montarDescanso(): View {
     raiz.addView(escuro, FrameLayout.LayoutParams(-1, -1))
 
     // Antes dos dados chegarem: o que a TV sabe sem rede (o topo guardado pela HOME, sol, lua e agenda).
-    preencher(Forecast.recente())
+    preencher(Forecast.recente(ctx))
     Fundo.rodar("descanso-previsao") {
         val f = Forecast.recenteOuBusca(ctx)
         val agenda = lerAgenda()
