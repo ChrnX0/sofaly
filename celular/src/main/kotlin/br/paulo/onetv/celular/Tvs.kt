@@ -63,9 +63,11 @@ object Tvs {
         }
     }
     /** A TV disse o próprio nome ([Pareamento.renomear]): atualiza a lista sem mudar a ordem. */
-    @Synchronized fun renomear(ctx: Context, tv: Pareamento.Tv, nome: String?) {
-        val nova = Pareamento.renomear(lista(ctx), tv, nome) ?: return
+    /** true = o nome mudou: quem está com a TV na tela precisa redesenhar. */
+    @Synchronized fun renomear(ctx: Context, tv: Pareamento.Tv, nome: String?): Boolean {
+        val nova = Pareamento.renomear(lista(ctx), tv, nome) ?: return false
         prefs(ctx).edit().putString("lista", Pareamento.paraJson(nova)).apply()
+        return true
     }
     fun porChave(ctx: Context, chave: String?): Pareamento.Tv? = lista(ctx).firstOrNull { Pareamento.chave(it) == chave }
     /**

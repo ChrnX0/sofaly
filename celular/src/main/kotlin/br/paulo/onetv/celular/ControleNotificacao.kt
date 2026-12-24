@@ -33,8 +33,9 @@ object ControleNotificacao {
         nm.createNotificationChannel(NotificationChannel(CANAL, ctx.getString(R.string.cel_notif_canal), NotificationManager.IMPORTANCE_LOW).apply {
             setShowBadge(false); lockscreenVisibility = Notification.VISIBILITY_PUBLIC
         })
-        fun acao(rotulo: Int, tecla: String, req: Int) = Notification.Action.Builder(
-            Icon.createWithResource(ctx, R.drawable.ic_controle), ctx.getString(rotulo),
+        // Um desenho por botão (24/12/2026): recolhida, a notificação mostra só o ícone, e os três eram o mesmo controle remoto.
+        fun acao(icone: Int, rotulo: Int, tecla: String, req: Int) = Notification.Action.Builder(
+            Icon.createWithResource(ctx, icone), ctx.getString(rotulo),
             PendingIntent.getBroadcast(ctx, req, Intent(ctx, TeclaRecebedor::class.java).setAction(ACAO).putExtra(EXTRA_TECLA, tecla)
                 .putExtra(EXTRA_CHAVE, Pareamento.chave(tv)),
                 PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)).build()
@@ -49,9 +50,9 @@ object ControleNotificacao {
             .setVisibility(Notification.VISIBILITY_PUBLIC)   // tela bloqueada: os botões aparecem (nada secreto nela)
             .setColor(DesignTokens.ORANGE)                  // a cor da marca no ícone (o único laranja: marca)
             .setOnlyAlertOnce(true)
-            .addAction(acao(R.string.cel_ctrl_vol_menos, "volume-", 1))
-            .addAction(acao(R.string.cel_ctrl_play, "play", 2))
-            .addAction(acao(R.string.cel_ctrl_vol_mais, "volume+", 3))
+            .addAction(acao(R.drawable.ic_vol_menos, R.string.cel_ctrl_vol_menos, "volume-", 1))
+            .addAction(acao(R.drawable.ic_tocar_pausar, R.string.cel_ctrl_play, "play", 2))
+            .addAction(acao(R.drawable.ic_vol_mais, R.string.cel_ctrl_vol_mais, "volume+", 3))
             .setStyle(Notification.MediaStyle().setShowActionsInCompactView(0, 1, 2))
             .build()
         runCatching { nm.notify(ID, n) }   // sem a permissão de notificação (Android 13+), simplesmente não aparece
