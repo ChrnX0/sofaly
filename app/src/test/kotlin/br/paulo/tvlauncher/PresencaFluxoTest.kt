@@ -112,4 +112,13 @@ class PresencaFluxoTest {
         assertEquals(15L, Presenca.semTeclaExigido(false))
         assertEquals(180L, Presenca.semTeclaExigido(true))
     }
+
+    @Test fun homeAssistantSemSaberNaoEQuemSaiuDeCasa() {
+        // HA reiniciou: os celulares ficam "unavailable"/"unknown". Não sei = nunca desliga.
+        assertNull(Presenca.alguemPeloHa(listOf("unavailable", "unknown", null)))
+        assertFalse(Presenca.decidirJunto(Presenca.juntar(listOf(null, Presenca.alguemPeloHa(listOf("unavailable")), null)), 0L, 60 * min, 99, true).desligar)
+        // Quem respondeu continua valendo: em casa segura, fora (ou em outra zona do HA) conta como fora.
+        assertEquals(true, Presenca.alguemPeloHa(listOf("unavailable", "home")))
+        assertEquals(false, Presenca.alguemPeloHa(listOf("not_home", "Trabalho")))
+    }
 }
