@@ -21,7 +21,7 @@ const PASSOS_PRIMEIRA = [
   { id: 'cidade', titulo: 'Sua cidade', pular: true },
   { id: 'servicos', titulo: 'Filmes e séries', fim: true },
 ];
-const primeira = { codigo: '', passo: 0, servicosDe: null };
+const primeira = { codigo: '', passo: 0, servicosDe: null, pinCriado: false };
 
 /** Tira "#primeira=<código>" do endereço (não fica no histórico) e devolve o código, ou '' se não é este caso. */
 function pegarCodigoPrimeira() {
@@ -41,7 +41,8 @@ async function comPinPrimeira(fazer) {
   }
 }
 
-function mostrarPassoPrimeira() {
+/** [sentido] = 1 indo para a frente, -1 voltando: o passo que não existe nesta TV some para o mesmo lado. */
+function mostrarPassoPrimeira(sentido = 1) {
   const p = PASSOS_PRIMEIRA[primeira.passo];
   $('passoPrimeira').textContent = `Passo ${primeira.passo + 1} de ${PASSOS_PRIMEIRA.length}`;
   $('tituloPrimeira').textContent = p.titulo;
@@ -53,14 +54,14 @@ function mostrarPassoPrimeira() {
   if (p.id === 'pin') $('primeiraPin').focus();
   if (p.id === 'servicos') emprestarServicos();
   if (p.id === 'poderes') vigiarPoderes(); else pararPoderes();
-  if (p.id === 'tv') pularTvSeNaoExiste();
+  if (p.id === 'tv') pularTvSeNaoExiste(sentido);
 }
 
 /** Versão da Play enxuta (PlayPolicy.Power.LIVE_TV_LISTS): sem contas de TV ao vivo, o passo some sozinho. */
-async function pularTvSeNaoExiste() {
+async function pularTvSeNaoExiste(sentido) {
   try {
     const r = await chamar('GET', '/api/tv/contas');
-    if (r.existe === false && PASSOS_PRIMEIRA[primeira.passo].id === 'tv') { primeira.passo++; mostrarPassoPrimeira(); }
+    if (r.existe === false && PASSOS_PRIMEIRA[primeira.passo].id === 'tv') { primeira.passo += sentido; mostrarPassoPrimeira(sentido); }
   } catch (_) { /* sem resposta: fica o passo, que tem Pular */ }
 }
 
@@ -100,6 +101,7 @@ function desenharPoderes(e) {
 }
 
 async function lerPoderes() {
+  if (document.visibilityState !== 'visible') return;   // celular no bolso: a TV não precisa responder a cada 3 s
   try {
     // fetch direto (sem o "ocupado" do chamar): é a consulta de fundo a cada 3 s.
     // Prazo menor que o intervalo de 3 s: com a TV travada no meio da resposta, os pedidos não se empilham.
@@ -148,6 +150,8 @@ function devolverServicos() {
 async function gravarPassoPrimeira() {
   const id = PASSOS_PRIMEIRA[primeira.passo].id;
   if (id === 'pin') {
+    // O PIN já foi criado e só faltou ler a TV: tentar de novo não cria outra vez (a TV recusa e a pessoa perdia o assistente).
+    if (primeira.pinCriado) { await prepararPassos(); return true; }
     const pin = $('primeiraPin').value;
     if (!pinValido(pin)) { mostrar($('erroPrimeira'), 'O PIN precisa ter de 6 a 12 números.'); return false; }
     if (pin !== $('primeiraPin2').value) { mostrar($('erroPrimeira'), 'Os dois PINs não são iguais. Digite de novo.'); $('primeiraPin2').value = ''; return false; }
@@ -158,6 +162,7 @@ async function gravarPassoPrimeira() {
       if (e.dados && /já tem PIN/.test(e.tecnico || '')) { $('telaPrimeira').hidden = true; mostrarEntrar('Esta TV já tem PIN: entre com ele.'); return false; }
       throw e;
     }
+    primeira.pinCriado = true;
     $('primeiraPin').value = ''; $('primeiraPin2').value = '';
     await prepararPassos();
     return true;
@@ -192,7 +197,7 @@ async function terminarPrimeira() {
   pararPoderes();
   devolverServicos();
   $('telaPrimeira').hidden = true;
-  await abrirPainel();
+  try { await abrirPainel(); } catch (e) { mostrarEntrar(textoErro(e)); return; }
   aviso('Pronto! A TV está configurada. O resto fica nas abas do painel.', 'ok');
 }
 
@@ -221,7 +226,7 @@ $('btnPrimeiraVoltar').addEventListener('click', () => {
   if (primeira.passo < 2) return;
   if (PASSOS_PRIMEIRA[primeira.passo].id === 'servicos') devolverServicos();
   primeira.passo--;
-  mostrarPassoPrimeira();
+  mostrarPassoPrimeira(-1);
 });
 $('btnIdiomaTv').addEventListener('click', async () => {
   try {
@@ -233,6 +238,7 @@ $('btnIdiomaTv').addEventListener('click', async () => {
 function iniciarPrimeira(codigo) {
   primeira.codigo = codigo;
   primeira.passo = 0;
+  primeira.pinCriado = false;
   $('telaEntrar').hidden = true;
   $('telaPainel').hidden = true;
   $('telaPrimeira').hidden = false;

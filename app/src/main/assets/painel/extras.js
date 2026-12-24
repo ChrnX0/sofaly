@@ -1111,7 +1111,7 @@ function desenharCasas(r) {
   }
   // Pergunta de novo só enquanto a ligação está aberta (código, espera ou números na tela).
   if (r.code || r.waiting || r.pending) {
-    if (!casasTimer) casasTimer = setInterval(() => { if ($('abaFamilia').hidden) pararCasas(); else carregarCasas().catch(() => {}); }, 3500);
+    if (!casasTimer) casasTimer = setInterval(() => { if ($('abaFamilia').hidden) pararCasas(); else if (document.visibilityState === 'visible') carregarCasas().catch(() => {}); }, 3500);
   } else pararCasas();
 }
 async function carregarCasas() { desenharCasas(await chamar('GET', '/api/houses')); }

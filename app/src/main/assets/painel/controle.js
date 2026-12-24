@@ -163,7 +163,8 @@ document.addEventListener('keydown', (ev) => {
   const tecla = ATALHOS_TECLADO[ev.key];
   if (!tecla) return;
   // Enter/espaço num botão focado já clicam nele: deixa o botão agir em vez de mandar a tecla duas vezes.
-  if ((ev.key === 'Enter' || ev.key === ' ') && el && el.tagName === 'BUTTON') return;
+  // O mesmo com link e com o título de uma parte que abre e fecha (summary).
+  if ((ev.key === 'Enter' || ev.key === ' ') && el && el.closest('button, a[href], summary')) return;
   ev.preventDefault();
   porNaFila({ tecla });
 });

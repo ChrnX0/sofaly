@@ -274,6 +274,8 @@ function mostrarEntrar(aviso) {
   mostrar($('avisoEntrar'), aviso || '');
   $('telaPainel').hidden = true;
   $('telaEntrar').hidden = false;
+  escondidosAbertos = false;   // quem entrar depois vê os apps ocultos fechados de novo
+  if (typeof desligarEventos === 'function') desligarEventos();   // ui.js (carrega depois deste): a TV só tem 2 vagas ao vivo
   const faixaTexto = $('faixaPedeTexto'); if (faixaTexto) faixaTexto.hidden = true;   // na tela de entrar não vale
   $('campoPin').value = '';
   $('campoPin').focus();
@@ -315,7 +317,12 @@ async function abrirPainel() {
   await scriptsProntos;
   $('telaEntrar').hidden = true;
   $('telaPainel').hidden = false;
-  await atualizarEstado();
+  try { await atualizarEstado(); } catch (e) {
+    // A TV não respondeu: painel sem abas nem dados não serve, e o motivo saía na tela de entrar, que estava escondida.
+    $('telaPainel').hidden = true;
+    $('telaEntrar').hidden = false;
+    throw e;
+  }
   mudarAba(location.hash.slice(1) || 'inicio', false);
 }
 
@@ -2390,19 +2397,26 @@ async function carregarSaude() {
   carregarObservador();   // em paralelo também: lê só memória e prefs da TV
   const status = $('statusSaude');
   const lista = $('listaMemoria');
+  const atual = novoPedido('saude');
   mostrar(status, '');
   try {
     const rapido = await chamar('GET', '/api/saude?rapido=1');   // os números na hora; a lista leva uns segundos
+    if (!atual()) return;
     desenharNumeros(rapido);
     desenharAcesso(rapido.acesso);
     // A última lista lida aparece na hora (a nova leva ~4 s com a TV dormindo) e é trocada quando chega.
     if (rapido.apps && rapido.apps.length) desenharPesados(lista, rapido.apps);
     else lista.replaceChildren(Object.assign(document.createElement('p'), { className: 'aviso', textContent: 'Lendo…' }));
     const s = await chamar('GET', '/api/saude');
+    if (!atual()) return;
     desenharNumeros(s);
     if (s.semShell) { lista.replaceChildren(); mostrar(status, 'O acesso avançado do Sofaly não respondeu: sem a lista de memória e sem liberar (a depuração sem fio está ligada?).'); return; }
     desenharPesados(lista, s.apps || []);
-  } catch (e) { mostrar(status, textoErro(e)); }
+  } catch (e) {
+    if (!atual()) return;
+    if (!lista.querySelector('.linha-registro')) lista.replaceChildren();   // tira o "Lendo…"
+    mostrar(status, textoErro(e));
+  }
 }
 
 /** Quem mais segura memória (lista da aba Saúde): a guardada no ?rapido=1 e a nova usam o mesmo desenho. */
@@ -2523,15 +2537,17 @@ const TEXTO_CAST = {
 };
 async function acompanharEnvio(status) {
   const atual = novoPedido('castEstado');   // um envio novo cancela o acompanhamento do anterior
+  let falha = null;
   for (let i = 0; i < 20; i++) {
     await new Promise(ok => setTimeout(ok, 2000));
     if (!atual()) return;
     let r;
-    try { r = await chamar('GET', '/api/cast/estado'); } catch (e) { continue; }
+    try { r = await chamar('GET', '/api/cast/estado'); falha = null; } catch (e) { falha = e; continue; }
     if (!atual()) return;
     const t = TEXTO_CAST[r.situacao];
     if (t) { mostrar(status, t); if (r.situacao !== 'tocando' || i >= 3) return; }
   }
+  if (falha) mostrar(status, textoErro(falha));   // a TV sumiu no meio: não fica "Enviando…" para sempre
 }
 
 /** Procura as TVs com Chromecast, mostra uma lista ao lado do item e manda o arquivo. [de] = "foto" ou "video". */
@@ -3269,6 +3285,7 @@ const TEXTO_RECONECTAR = {
 
 $('btnReconectarTv').addEventListener('click', async () => {
   const st = $('statusReconectar');
+  $('btnReconectarTv').disabled = true;   // dois toques abriam dois acompanhamentos, um apagando o texto do outro
   try {
     let r = await chamar('POST', '/api/roteador/reconectar');
     mostrar(st, TEXTO_RECONECTAR[r.estado] || r.estado);
@@ -3279,6 +3296,7 @@ $('btnReconectarTv').addEventListener('click', async () => {
       mostrar(st, (TEXTO_RECONECTAR[r.estado] || r.estado) + (r.estado === 'falhou' && r.detalhe ? `: ${(window.traduzirPainel && window.traduzirPainel(r.detalhe)) || r.detalhe}` : ''));
     }
   } catch (e) { mostrar(st, textoErro(e)); }
+  finally { $('btnReconectarTv').disabled = false; }
 });
 
 $('btnWifiTv').addEventListener('click', async () => {
@@ -4243,10 +4261,13 @@ function vazio(lista, texto) {
   const p = document.createElement('p'); p.className = 'aviso'; p.textContent = texto; lista.appendChild(p);
 }
 
+let ultimaRede = null;   // para redesenhar o gráfico quando a janela muda de tamanho, sem perguntar à TV
 async function carregarRede() {
+  const atual = novoPedido('rede');   // "7 dias" tocado antes de "24 h" responder: vale o último
   mostrar($('statusRede'), 'Carregando…');
   let r;
-  try { r = await chamar('GET', '/api/rede/historico?horas=' + horasRede); } catch (e) { mostrar($('statusRede'), textoErro(e)); return; }
+  try { r = await chamar('GET', '/api/rede/historico?horas=' + horasRede); } catch (e) { if (atual()) mostrar($('statusRede'), textoErro(e)); return; }
+  if (!atual()) return;
   // Resposta sem o formato esperado (TV em versão diferente, corpo vazio): mesma mensagem dos outros erros.
   if (!r || !Array.isArray(r.amostras) || !r.resumo || !Array.isArray(r.quedas)) {
     mostrar($('statusRede'), textoErro(new TypeError('resposta sem amostras'))); return;
@@ -4266,6 +4287,7 @@ async function carregarRede() {
     bloco('sinal médio do Wi-Fi', s.dbmMedio === null ? '—' : `${s.dbmMedio} dBm`),
     bloco('tempo medido', duracaoLegivel(s.coberturaMs)),
   );
+  ultimaRede = r;
   desenharGrafico(r);
 
   const lq = $('listaQuedas'); lq.replaceChildren();
@@ -4307,11 +4329,12 @@ function desenharGrafico(r) {
   // Fundo "sem dados" e a régua de horas.
   g.fillStyle = cor('--superficie2'); g.fillRect(0, base + 4, larg, 6);
   g.fillStyle = cor('--texto-fraco'); g.font = '11px system-ui, sans-serif'; g.textAlign = 'center';
-  const passo = horasRede > 24 ? 24 * 3600e3 : 3 * 3600e3;
+  const dias = r.agora - r.desde > 25 * 3600e3;   // do que veio na resposta, não do botão
+  const passo = dias ? 24 * 3600e3 : 3 * 3600e3;
   const primeiro = Math.ceil(r.desde / passo) * passo;
   for (let t = primeiro; t <= r.agora; t += passo) {
     const d = new Date(t);
-    const rot = horasRede > 24 ? d.toLocaleDateString(localPainel(), { weekday: 'short', day: '2-digit' }) : d.toLocaleTimeString(localPainel(), { hour: '2-digit', minute: '2-digit' });
+    const rot = dias ? d.toLocaleDateString(localPainel(), { weekday: 'short', day: '2-digit' }) : d.toLocaleTimeString(localPainel(), { hour: '2-digit', minute: '2-digit' });
     g.fillText(rot, Math.min(Math.max(x(t), 20), larg - 20), alt - 2);
   }
   const a = r.amostras;
@@ -4339,7 +4362,7 @@ for (const b of document.querySelectorAll('.periodo')) {
   });
 }
 $('btnAtualizarRede').addEventListener('click', () => carregarRede());
-window.addEventListener('resize', () => { if (abaAberta('rede')) carregarRede(); });
+window.addEventListener('resize', () => { if (ultimaRede && abaAberta('rede')) desenharGrafico(ultimaRede); });
 
 // ---------- início ----------
 
@@ -4498,7 +4521,8 @@ async function sofyIa() {
       modo.textContent = d.mode === 'stopped' ? 'Teto do mês atingido: a Sofy parou de perguntar à IA até o dia 1.'
         : d.mode === 'cheap' ? 'Já gasto 80% do teto: a Sofy usa só o modelo barato até o dia 1.' : '';
       modo.hidden = !modo.textContent;
-    } catch (e) { $('cartaoSofyIa').hidden = true; return; }
+    } catch (e) { $('cartaoSofyIa').hidden = true; delete prov.dataset.ligada; return; }   // tenta de novo na próxima visita
+    $('cartaoSofyIa').hidden = false;
     mostrar();
     prov.addEventListener('change', mostrar);
     // IA reserva: mesmo formulário, gravado com {backup:true}.
@@ -4568,9 +4592,16 @@ document.addEventListener('DOMContentLoaded', () => {
 // O contexto vem do próprio painel (título do cartão ou texto da linha), então não há texto novo para traduzir nas 26 línguas.
 // Roda de novo quando a página muda (linhas criadas depois) e é idempotente: o nome original fica em data-nome-base.
 function desambiguarNomes() {
+  const texto = (el) => (el.textContent || '').replace(/\s+/g, ' ').trim();
+  // Nome que veio do texto do botão: "Ligar" que virou "Desligar" perde o rótulo antigo e ganha outro abaixo.
+  for (const el of document.querySelectorAll('[data-nome-texto]')) {
+    if (el.dataset.nomeTexto === texto(el)) continue;
+    el.removeAttribute('aria-label');
+    delete el.dataset.nomeBase; delete el.dataset.nomeTexto;
+  }
   const nomeBase = (el) => el.dataset.nomeBase
     || el.getAttribute('aria-label')
-    || (el.textContent || '').replace(/\s+/g, ' ').trim()
+    || texto(el)
     || el.getAttribute('placeholder') || el.getAttribute('title') || '';
   const contexto = (el) => {
     const linha = el.closest('li, tr, .linha-registro');
@@ -4603,6 +4634,7 @@ function desambiguarNomes() {
       // Mesmo contexto em todos (dois "Voltar" no mesmo cartão): só o número os separa.
       const ctx = distintos ? ctxs[i] : (ctxs[i] ? ctxs[i] + ' ' : '') + (i + 1);
       if (!ctx || ctx.toLowerCase() === base.toLowerCase()) return;
+      if (!el.dataset.nomeBase && !el.hasAttribute('aria-label') && texto(el)) el.dataset.nomeTexto = texto(el);
       el.dataset.nomeBase = base;
       el.setAttribute('aria-label', base + ' – ' + ctx);
     });
