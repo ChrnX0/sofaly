@@ -24,6 +24,10 @@ import org.json.JSONObject
  *
  * Usa AlarmManager.setAlarmClock: é o tipo "despertador" do Android, que acorda o aparelho mesmo em standby.
  * Alarme à prova de falha (10/11/2026): cada [agendar] confere antes se o toque anterior se perdeu (AlarmeGarantia).
+ *
+ * Trava: tudo o que lê e grava a lista ou arma o toque roda em synchronized(AlarmeGarantia). Tela, painel e MCP mexem ao
+ * mesmo tempo, e sem ela um alarme sumia (24/12/2026). É a MESMA trava do AlarmeGarantia porque os dois se chamam: uma
+ * para cada um pararia os dois, um esperando o outro.
  */
 object Despertador {
     private const val TAG = "TvLauncher.Alarme"
@@ -70,11 +74,12 @@ object Despertador {
      * Desliga os alarmes [ids] sem reagendar: quem chama (AlarmeGarantia.conferir) já está no meio do agendar.
      * Usado para os alarmes de uma vez só que perderam a hora com a TV desligada (não podem ir para amanhã sozinhos).
      */
-    fun desligarSemAgendar(ctx: Context, ids: Set<Int>) =
+    fun desligarSemAgendar(ctx: Context, ids: Set<Int>) = synchronized(AlarmeGarantia) {
         gravar(ctx, listar(ctx).map { if (it.id in ids) it.copy(ativo = false) else it }, reagendar = false)
+    }
 
     /** Cria (id 0) ou substitui um alarme. Devolve o alarme salvo. */
-    fun salvar(ctx: Context, a: Alarme): Alarme {
+    fun salvar(ctx: Context, a: Alarme): Alarme = synchronized(AlarmeGarantia) {
         val lista = listar(ctx).toMutableList()
         val novo = if (a.id == 0) a.copy(id = (lista.maxOfOrNull { it.id } ?: 0) + 1) else a
         lista.removeAll { it.id == novo.id }
@@ -82,10 +87,10 @@ object Despertador {
         // Mexeu no alarme que estava na soneca (desligou, mudou a hora): a soneca dele não toca mais.
         if (a.id != 0) limparSonecaDe(ctx, novo.id)
         gravar(ctx, lista)
-        return novo
+        novo
     }
 
-    fun apagar(ctx: Context, id: Int) {
+    fun apagar(ctx: Context, id: Int) = synchronized(AlarmeGarantia) {
         // Sem isto a soneca do apagado tocaria no alarme novo que herdar o mesmo id (max + 1).
         limparSonecaDe(ctx, id)
         gravar(ctx, listar(ctx).filter { it.id != id })
@@ -97,7 +102,7 @@ object Despertador {
      * com ele (só um toque fica agendado no Android): também saem da soneca e, se eram de uma vez só, desligam. Antes o
      * segundo alarme das 7:00 nunca tocava e ficava ligado para sempre (caça 03/12/2026).
      */
-    fun tocou(ctx: Context, id: Int, previsto: Long = 0L) {
+    fun tocou(ctx: Context, id: Int, previsto: Long = 0L) = synchronized(AlarmeGarantia) {
         val lista = listar(ctx)
         val ids = setOf(id) + juntos(lista, sonecas(ctx), id, previsto).map { it.id }
         // Só a soneca destes: a de outro alarme (o das 7:00 na soneca, o das 7:05 parado) continua valendo.
@@ -120,7 +125,7 @@ object Despertador {
     fun juntos(ctx: Context, id: Int, previsto: Long): List<Alarme> = juntos(listar(ctx), sonecas(ctx), id, previsto)
 
     /** Soneca: o alarme [id] (e os que tocavam junto com ele, [previsto]) toca de novo daqui a [minutos]. */
-    fun soneca(ctx: Context, id: Int, minutos: Int = 10, previsto: Long = 0L) {
+    fun soneca(ctx: Context, id: Int, minutos: Int = 10, previsto: Long = 0L) = synchronized(AlarmeGarantia) {
         val em = System.currentTimeMillis() + minutos * 60_000L
         val ids = listOf(id) + juntos(listar(ctx), sonecas(ctx), id, previsto).map { it.id }
         gravarSonecas(ctx, sonecas(ctx) + ids.associateWith { em })
@@ -179,7 +184,9 @@ object Despertador {
     }
 
     /** (Re)agenda no Android o próximo toque. Sem nada para tocar, cancela o que houver. */
-    fun agendar(ctx: Context) {
+    fun agendar(ctx: Context) = synchronized(AlarmeGarantia) { agendarTravado(ctx) }
+
+    private fun agendarTravado(ctx: Context) {
         val am = ctx.getSystemService(AlarmManager::class.java) ?: return
         // Antes de trocar o próximo toque: o anterior passou sem tocar (TV desligada, reiniciou, relógio pulou)?
         // Toca já (até 15 min de atraso) ou avisa que não tocou. Ver AlarmeGarantia.

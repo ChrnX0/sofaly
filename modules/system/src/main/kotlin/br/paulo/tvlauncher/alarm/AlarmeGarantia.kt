@@ -54,13 +54,13 @@ object AlarmeGarantia {
     const val EXTRA_INEXATO = "alarme_inexato"
 
     /** O Despertador acabou de agendar [id] para [em] (0 = nada agendado); [inexato] = sem alarme exato. */
-    fun anotar(ctx: Context, id: Int, em: Long, inexato: Boolean = false) {
+    @Synchronized fun anotar(ctx: Context, id: Int, em: Long, inexato: Boolean = false) {
         ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putLong("devido_em", em).putInt("devido_id", id)
             .putBoolean("devido_inexato", inexato).apply()
     }
 
     /** A tela do alarme começou a tocar o toque previsto para [previsto]: está resolvido (não é "perdido"). */
-    fun marcarTocou(ctx: Context, previsto: Long) {
+    @Synchronized fun marcarTocou(ctx: Context, previsto: Long) {
         if (previsto <= 0) return
         val p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         p.edit().putLong("tocou_em", maxOf(previsto, p.getLong("tocou_em", 0)))
@@ -139,7 +139,7 @@ object AlarmeGarantia {
      * A tela do alarme recebeu um toque tarde demais (o relógio pulou para frente com o alarme agendado) e não tocou.
      * Avisa (se a conferência ainda não avisou deste toque), desliga o alarme se era de uma vez só e agenda o próximo.
      */
-    fun desistiuAtrasado(ctx: Context, id: Int, previsto: Long) {
+    @Synchronized fun desistiuAtrasado(ctx: Context, id: Int, previsto: Long) {
         val app = ctx.applicationContext
         val p = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val a = Despertador.listar(app).firstOrNull { it.id == id }

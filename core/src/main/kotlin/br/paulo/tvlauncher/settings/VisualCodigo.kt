@@ -30,7 +30,7 @@ object VisualCodigo {
 
     data class Visual(
         val tema: String? = null,
-        val texto: Int? = null,          // 100, 110 ou 120 (TamanhoTexto)
+        val texto: Int? = null,          // uma de TamanhoTexto.OPCOES
         val icones: String? = null,      // pacote do pacote de ícones ("" = nenhum)
         val corDoFundo: Boolean? = null,
         val brilho: Int? = null,
@@ -84,7 +84,7 @@ object VisualCodigo {
         fun bool(k: String) = if (j.has(k)) j.opt(k) as? Boolean else null
         return Visual(
             tema = j.optText("t", "").takeIf { it in TEMAS },
-            texto = int("x") { it in setOf(100, 110, 120) },
+            texto = int("x") { it in TamanhoTexto.OPCOES },
             icones = if (j.has("i")) j.optText("i").takeIf { it.isEmpty() || Regex("[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z0-9_]+)+").matches(it) } else null,
             corDoFundo = bool("c"),
             brilho = int("b") { it in -100..100 },
@@ -107,13 +107,15 @@ object VisualCodigo {
      * Como cabe: cada ajuste é uma escolha entre poucas (tema: 4; brilho: 201...). Tratando cada escolha como um "dígito" de
      * base própria, tudo vira um número só, menor que 2^50 ([paraNumero]). O número é gravado em base 32.
      *
-     * Erro de digitação: o que se grava é número × 1021 + 1. Na volta, o resto da divisão por 1021 tem de ser 1. Como 1021 é
+     * Erro de digitação: o que se grava é número × 1021 + 1. Na volta, o resto da divisão por 1021 tem de ser 1 (ou o
+     * [RESTO_MENOR]). Como 1021 é
      * primo, trocar UMA letra ou inverter duas vizinhas sempre muda o resto: a TV diz "código inválido", não aplica outro visual.
      *
      * Fica de fora o que não cabe: o pacote de ícones e o fundo por link (continuam no QR); a outra TV mantém os dela.
      */
     fun curto(v: Visual): String {
-        var n = paraNumero(v) * PRIMO + RESTO
+        val menor = v.texto in TEXTOS_MENORES
+        var n = paraNumero(v, if (menor) TEXTOS_MENORES else TEXTOS_CURTO) * PRIMO + (if (menor) RESTO_MENOR else RESTO)
         val c = CharArray(TAMANHO_CURTO)
         for (i in c.indices.reversed()) { c[i] = LETRAS[(n % 32).toInt()]; n /= 32 }
         return String(c).chunked(4).joinToString("-")
@@ -122,6 +124,13 @@ object VisualCodigo {
     private const val TAMANHO_CURTO = 12
     private const val PRIMO = 1021L
     private const val RESTO = 1L
+    /**
+     * O resto dos códigos com letra MENOR (80 e 90, que entraram no app depois do código curto): o mesmo "dígito" do texto
+     * passa a contar em [TEXTOS_MENORES]. Assim as bases não mudam e todo código já anotado abre o mesmo visual. Por que 35:
+     * nenhuma letra trocada nem inversão de vizinhas leva um código do resto 1 ao 35 (nem de volta), então o erro de
+     * digitação continua sendo recusado. TV antiga lê um destes como "código inválido", e não como outro visual.
+     */
+    private const val RESTO_MENOR = 35L
     /** Base 32 de Crockford: sem I, L, O e U, que se confundem com 1 e 0 na tela. Quem digitar O, I ou L é entendido. */
     private const val LETRAS = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
 
@@ -129,6 +138,7 @@ object VisualCodigo {
     // [FINO]. Senão um código já anotado abriria outro visual (VisualCodigoTest.curtoNaoMuda).
     private val TEMAS_CURTO = listOf("ESCURO", "GALERIA", "CEU", "MEU")
     private val TEXTOS_CURTO = listOf(100, 110, 120)
+    private val TEXTOS_MENORES = listOf(80, 90)
     val LETRAS_CURTO = listOf("roboto", "nunito", "atkinson", "lexend", "inter", "figtree", "outfit", "dmsans", "jakarta", "manrope",
         "rubik", "quicksand", "comfortaa", "fredoka", "spacegrotesk", "montserrat", "lora")
     private const val VAGAS_LETRA = 64
@@ -136,9 +146,9 @@ object VisualCodigo {
     /** O tamanho de cada "dígito", na ordem: posição 0 = ajuste ausente. */
     private val BASES: List<Int> = listOf(VAGAS_LETRA, TEMAS_CURTO.size + 1, TEXTOS_CURTO.size + 1, 3, 202, 202) + FINO.values.map { it + 1 }
 
-    private fun paraNumero(v: Visual): Long {
+    private fun paraNumero(v: Visual, textos: List<Int>): Long {
         val d = listOf(
-            LETRAS_CURTO.indexOf(v.letra) + 1, TEMAS_CURTO.indexOf(v.tema) + 1, TEXTOS_CURTO.indexOf(v.texto) + 1,
+            LETRAS_CURTO.indexOf(v.letra) + 1, TEMAS_CURTO.indexOf(v.tema) + 1, textos.indexOf(v.texto) + 1,
             when (v.corDoFundo) { null -> 0; false -> 1; true -> 2 },
             v.brilho?.takeIf { it in -100..100 }?.let { it + 101 } ?: 0, v.contraste?.takeIf { it in -100..100 }?.let { it + 101 } ?: 0,
         ) + FINO.map { (k, n) -> v.fino?.get(k)?.takeIf { it in 0 until n }?.let { it + 1 } ?: 0 }
@@ -150,13 +160,13 @@ object VisualCodigo {
             .replace('O', '0').replace('I', '1').replace('L', '1')
         if (t.length != TAMANHO_CURTO || t.any { it !in LETRAS }) return null
         val bruto = t.fold(0L) { n, c -> n * 32 + LETRAS.indexOf(c) }   // 12 x 5 = 60 bits: cabe num Long
-        if (bruto % PRIMO != RESTO) return null
+        val textos = when (bruto % PRIMO) { RESTO -> TEXTOS_CURTO; RESTO_MENOR -> TEXTOS_MENORES; else -> return null }
         var n = bruto / PRIMO
         val d = IntArray(BASES.size)
         for (i in d.indices.reversed()) { d[i] = (n % BASES[i]).toInt(); n /= BASES[i] }
         if (n != 0L) return null   // sobrou número: não saiu de [curto]
         return Visual(
-            letra = LETRAS_CURTO.getOrNull(d[0] - 1), tema = TEMAS_CURTO.getOrNull(d[1] - 1), texto = TEXTOS_CURTO.getOrNull(d[2] - 1),
+            letra = LETRAS_CURTO.getOrNull(d[0] - 1), tema = TEMAS_CURTO.getOrNull(d[1] - 1), texto = textos.getOrNull(d[2] - 1),
             corDoFundo = when (d[3]) { 0 -> null; 1 -> false; else -> true },
             brilho = (d[4] - 101).takeIf { d[4] > 0 }, contraste = (d[5] - 101).takeIf { d[5] > 0 },
             fino = FINO.keys.mapIndexedNotNull { i, k -> d[6 + i].takeIf { it > 0 }?.let { k to it - 1 } }.toMap().takeIf { it.isNotEmpty() },
