@@ -9,7 +9,7 @@ concurrency:
   group: prova-emulador
   cancel-in-progress: true
 env:
-  NOVO: v515317     # o release a provar
+  NOVO: v515535     # o release a provar
   ANTIGO: v513363   # o release instalado antes, na parte "cima"
 jobs:
   apks:

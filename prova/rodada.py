@@ -131,7 +131,9 @@ def apps_do_painel():
 if PARTE != 'semqr':
     parear(fp)
     n = ver('Agora não', 40); ok(n is not None, 'depois do QR abre o controle e oferece usar fora de casa'); tocar(n); time.sleep(2)
-    ok(tela('ControleActivity'), 'o controle abriu'); foto('controle')
+    ok(tela('ControleActivity'), 'o controle abriu')
+    if PARTE != 'cima': ok(ver('TV de teste', 10) is not None, 'depois do 1º QR o topo mostra o nome da TV, sem sair da tela: %s' % textos()[:4])
+    foto('controle')
 
 if PARTE == 'cima':
     tecla_na_tv('versão anterior: a tecla chega na TV')
@@ -157,7 +159,12 @@ if PARTE == 'controle':
     sombra(); foto('notificacao'); ok(ver('TV de teste') is not None, 'notificação com o nome da TV: %s' % textos()[:30])
     d = len(log()); tocar(ver('Vol +')); ok(chegou_log('TECLA volume+', 'A', d), 'notificação: Vol + chega na TV do título'); recolher()
     # TV fora do ar: a notificação diz por quê (o aviso é um toast; conferido pela foto)
-    desligar_tv(); sombra(); tocar(ver('Vol +')); time.sleep(1.2); foto('notificacao-sem-tv-1'); time.sleep(1); foto('notificacao-sem-tv-2'); recolher(); time.sleep(5)
+    desligar_tv(); sombra(); tocar(ver('Vol +')); viu = None
+    for k in range(40):   # o envio só desiste depois do prazo de conexão; o aviso é um toast (janela própria)
+        if 'Toast' in sh('shell', 'dumpsys', 'window', 'windows'):
+            viu = k; time.sleep(0.5); foto('notificacao-sem-tv'); break
+        time.sleep(0.5)
+    ok(viu is not None, 'notificação com a TV fora do ar: aparece um aviso na tela'); recolher(); time.sleep(5)
     ligar_tv()
     # duas TVs
     certificado('B'); ligar_tv('B'); parear(TVS['B']['fp'], 'B')
