@@ -1,11 +1,14 @@
 package br.paulo.tvlauncher.observer
 
-import android.content.Context
+import android.app.Activity
+import android.view.FrameMetrics
+import android.view.Window
 import br.paulo.tvlauncher.home.MovimentoAdaptativo
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
@@ -21,21 +24,57 @@ import org.robolectric.annotation.ConscryptMode
 class JuizDoMovimentoTest {
     private val app get() = RuntimeEnvironment.getApplication()
     private var rebaixou = 0
+    private companion object { const val BASE_NS = 1_000_000_000_000L }
 
     private fun campo(nome: String) = DesempenhoTv::class.java.getDeclaredField(nome).apply { isAccessible = true }
 
     @After fun limpar() {
         DesempenhoTv.aoPesado = null
         listOf("rodada", "lentos").forEach { campo(it).setInt(DesempenhoTv, 0) }
+        runCatching { campo("prontoNs").setLong(DesempenhoTv, 0L) }   // cada teste começa sem quadro anterior
     }
 
-    /** Uma rodada inteira de quadros muito lentos, como o sistema os entrega. */
-    private fun rodadaPesada() {
+    /** Um quadro como o sistema o entrega à HOME: pedido em [pedidoMs] e pronto [duracaoMs] depois. */
+    private fun quadro(pedidoMs: Long, duracaoMs: Long): FrameMetrics {
+        val indice = Class.forName("android.view.FrameMetrics\$Index")
+        fun em(nome: String) = indice.getDeclaredField(nome).apply { isAccessible = true }.getInt(null)
+        val m = FrameMetrics::class.java.getDeclaredConstructor().apply { isAccessible = true }.newInstance()
+        val tempos = FrameMetrics::class.java.getDeclaredField("mTimingData").apply { isAccessible = true }.get(m) as LongArray
+        val pedido = BASE_NS + pedidoMs * 1_000_000
+        tempos[em("INTENDED_VSYNC")] = pedido
+        tempos[em("VSYNC")] = pedido
+        tempos[em("FRAME_DEADLINE")] = pedido + 16_000_000
+        tempos[em("FRAME_COMPLETED")] = pedido + duracaoMs * 1_000_000
+        return m
+    }
+
+    /** Os quadros chegam pelo mesmo ouvinte que a HOME registra. */
+    private fun quadros(n: Int, cadaMs: Long, duracaoMs: Long) {
+        val a = Robolectric.buildActivity(Activity::class.java).setup().get()
+        DesempenhoTv.ligar(a)
+        val ouvinte = campo("ouvinte").get(DesempenhoTv) as Window.OnFrameMetricsAvailableListener
         campo("contarDesde").setLong(DesempenhoTv, 0L)
         DesempenhoTv.aoPesado = { rebaixou++ }
-        val julgar = DesempenhoTv::class.java.declaredMethods.first { it.name == "julgar" }.apply { isAccessible = true }
-        check(julgar.parameterTypes.last() == Context::class.java)
-        repeat(MovimentoAdaptativo.AMOSTRA) { julgar.invoke(DesempenhoTv, 500.0, 8_000, true, app) }
+        repeat(n) { ouvinte.onFrameMetricsAvailable(a.window, quadro(it * cadaMs, duracaoMs), 0) }
+        DesempenhoTv.desligar(a)
+    }
+
+    /** Uma rodada inteira de quadros muito lentos: meio segundo cada, um depois do outro. */
+    private fun rodadaPesada() = quadros(MovimentoAdaptativo.AMOSTRA, cadaMs = 500, duracaoMs = 500)
+
+    /**
+     * Sala, v515535, 25/12/2026: depois de fechar um menu, a descrição que rola seguia a 60 quadros por segundo exatos, mas
+     * cada quadro passava uma batida a mais na fila (40 ms do pedido à tela). Todos contavam como lentos.
+     */
+    @Test fun ritmoCertoComFilaCheiaNaoRebaixa() {
+        quadros(MovimentoAdaptativo.AMOSTRA, cadaMs = 17, duracaoMs = 40)
+        assertEquals("nenhuma imagem atrasou: o movimento fica como está", 0, rebaixou)
+    }
+
+    /** A imagem trocando só a cada 40 ms (25 por segundo) é lentidão de verdade, com fila ou sem fila. */
+    @Test fun ritmoLentoRebaixaMesmoComFila() {
+        quadros(MovimentoAdaptativo.AMOSTRA, cadaMs = 40, duracaoMs = 80)
+        assertEquals(1, rebaixou)
     }
 
     @Test fun lentidaoDeVerdadeRebaixa() {

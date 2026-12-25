@@ -36,7 +36,9 @@ object DesempenhoTv {
     // ---- juiz do movimento (MovimentoAdaptativo, 18/11/2026): rodadas de quadros; pesada = a HOME desce um degrau.
     /** O que fazer quando uma rodada sai pesada (roda NESTA thread de quadros: quem põe aqui manda para a tela). */
     @Volatile var aoPesado: (() -> Unit)? = null
-    /** Acima disto (ms) o quadro conta como lento: duas batidas da tela perdidas (ver MovimentoAdaptativo.limiteQuadroMs). */
+    /** Quando o último quadro da HOME ficou pronto (ns, relógio dos quadros): ver MovimentoAdaptativo.esperaMs. */
+    private var prontoNs = 0L
+    /** A tela esperou mais que isto (ms) pelo quadro: lento, duas batidas da tela perdidas (MovimentoAdaptativo.limiteQuadroMs). */
     @Volatile var limiteMs = MovimentoAdaptativo.limiteQuadroMs(60f)
     @Volatile private var contarDesde = 0L
     private var rodada = 0
@@ -82,11 +84,11 @@ object DesempenhoTv {
     /** A barra começou a animar uma troca de mundo que dura [ms]. */
     fun trocouMundo(ms: Long) { trocaAte = SystemClock.uptimeMillis() + ms }
 
-    private fun contarTroca(ms: Double, agora: Long, app: Context) {
+    private fun contarTroca(espera: Double, agora: Long, app: Context) {
         if (agora > trocaAte) return
         if (trocaQuadros == 0) { trocaInicio = agora; trocaDesde = System.currentTimeMillis() }
         trocaQuadros++
-        if (ms > limiteMs) trocaLentos++
+        if (espera > limiteMs) trocaLentos++
         if (trocaQuadros < TROCA_RODADA) return
         val pct = (trocaLentos * 100L / trocaQuadros).toInt()
         val aquecendo = Desempenho.aquecendo(trocaInicio, android.os.Process.getStartUptimeMillis())
@@ -123,17 +125,17 @@ object DesempenhoTv {
     /** `EXTRAS --es o rodadas`: as últimas rodadas, da mais nova para a mais velha. */
     fun rodadas(ctx: Context): String = RoundLog.json(prefs(ctx).getString("rodadas", null).orEmpty()).toString()
 
-    private fun julgar(ms: Double, issueUs: Int, perdeuPrazo: Boolean?, app: Context) {
+    private fun julgar(ms: Double, espera: Double, issueUs: Int, perdeuPrazo: Boolean?, app: Context) {
         if (SystemClock.uptimeMillis() < contarDesde) return   // montar a tela não conta
         val agora = SystemClock.uptimeMillis()
-        contarTroca(ms, agora, app)
+        contarTroca(espera, agora, app)
         if (obsQuadros == 0) { obsInicio = agora; obsDesde = System.currentTimeMillis(); obsSemTela = HdmiLink.read(app).noScreen }
         if (obsTrechoDesde == 0L) obsTrechoDesde = agora
         obsUltimoQuadro = agora
         if (obsQuadros < OBS_RODADA) obsIssue[obsQuadros] = issueUs
         obsQuadros++
-        if (ms > limiteMs) obsLentos++
-        if (ms > 2 * limiteMs) obsMuitoLentos++
+        if (espera > limiteMs) obsLentos++
+        if (espera > 2 * limiteMs) obsMuitoLentos++
         if (ms > obsPior) obsPior = ms
         if (perdeuPrazo != null) obsPerdidos = (obsPerdidos ?: 0) + if (perdeuPrazo) 1 else 0
         if (obsQuadros >= OBS_RODADA) {
@@ -172,7 +174,7 @@ object DesempenhoTv {
         val acao = aoPesado ?: return
         if (rodada == 0) rodadaDesde = System.currentTimeMillis()
         rodada++
-        if (ms > limiteMs) lentos++
+        if (espera > limiteMs) lentos++
         if (rodada < MovimentoAdaptativo.AMOSTRA) return
         val pesada = MovimentoAdaptativo.pesado(lentos, rodada)
         rodada = 0; lentos = 0
@@ -200,11 +202,15 @@ object DesempenhoTv {
         val o = Window.OnFrameMetricsAvailableListener { _, m, _ ->
             CompatibilidadeTv.quadroDaHome(app)   // relatório de compatibilidade: 1º quadro depois da tela acender
             RenderHint.quadro(m)   // CPU mais rápida para os quadros da HOME (Android 12+)
-            val ms = m.getMetric(FrameMetrics.TOTAL_DURATION) / 1_000_000.0
+            val duracao = m.getMetric(FrameMetrics.TOTAL_DURATION)
+            val ms = duracao / 1_000_000.0
+            val pedido = m.getMetric(FrameMetrics.INTENDED_VSYNC_TIMESTAMP)
+            val espera = MovimentoAdaptativo.esperaMs(pedido, duracao, prontoNs)
+            prontoNs = pedido + duracao
             val abriu = abriuEm
             val perdeuPrazo = if (android.os.Build.VERSION.SDK_INT < 31) null else m.getMetric(FrameMetrics.DEADLINE).let { prazo ->
                 if (prazo <= 0) null else m.getMetric(FrameMetrics.TOTAL_DURATION) > prazo }
-            julgar(ms, (m.getMetric(FrameMetrics.COMMAND_ISSUE_DURATION) / 1_000).toInt().coerceAtLeast(0), perdeuPrazo, app)
+            julgar(ms, espera, (m.getMetric(FrameMetrics.COMMAND_ISSUE_DURATION) / 1_000).toInt().coerceAtLeast(0), perdeuPrazo, app)
             synchronized(trava) {
                 parcial.quadro(ms)
                 if (abriu != 0L) {
