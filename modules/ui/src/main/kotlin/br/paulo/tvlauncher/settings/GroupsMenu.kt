@@ -11,9 +11,11 @@ import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
 import br.paulo.tvlauncher.ConfigLauncherActivity
+import br.paulo.tvlauncher.EntradasTv
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.LinhaCfg
 import br.paulo.tvlauncher.home.IconeCruz
+import br.paulo.tvlauncher.network.CasaHA
 import br.paulo.tvlauncher.resources.R
 
 /*
@@ -84,11 +86,19 @@ fun abasDoGrupo(g: Grupo): List<Int> = when (g) {
 }
 
 /**
+ * As abas de [abasDoGrupo] que têm linha do grupo NESTA TV. Cada aba a mais custa de 50 a 150 ms na Sala: num Chromecast,
+ * que não tem entrada HDMI, Assistir montava a de Aparência inteira para não aproveitar nada (v515535, 25/12/2026).
+ */
+fun ConfigLauncherActivity.abasNestaTv(g: Grupo): List<Int> = abasDoGrupo(g).filterNot {
+    (g == Grupo.ASSISTIR && it == 0 && !EntradasTv.existe(this)) || (g == Grupo.ROTINA && it == 8 && !CasaHA.configurado(this))
+}
+
+/**
  * O grupo [g] de uma linha, visto da [aba] onde ela nasce: se ele não monta essa aba, a linha fica no grupo da aba. Sem
  * isso ela sairia de um grupo sem entrar no outro: o assunto "Serviços de filmes e séries" da Ajuda tem o nome de um
  * ajuste de Assistir e não aparecia em nenhum dos dois.
  */
-internal fun grupoNaAba(g: Grupo?, aba: Int): Grupo = g?.takeIf { aba in abasDoGrupo(it) } ?: grupoPadraoDaAba(aba)
+internal fun ConfigLauncherActivity.grupoNaAba(g: Grupo?, aba: Int): Grupo = g?.takeIf { aba in abasNestaTv(it) } ?: grupoPadraoDaAba(aba)
 
 /**
  * O grupo de uma linha montada: pela chave do Extras, pelo título, ou null (fica com a vizinha de cima). Um texto solto só
@@ -141,6 +151,7 @@ private const val GRUPO_VALE_MS = 60_000L
  */
 internal fun ConfigLauncherActivity.esquecerGrupos() {
     gruposProntos.clear()
+    montagens.clear()
     montagem = null
     grupoMexido = true
 }
@@ -153,7 +164,10 @@ internal fun ConfigLauncherActivity.andarGrupo(g: Grupo): Boolean {
     gruposProntos.remove(g)?.let { p ->
         if (SystemClock.elapsedRealtime() - p.em < GRUPO_VALE_MS) { porGrupoNaTela(g, p); return true }
     }
-    val m = montagem?.takeIf { it.g == g && SystemClock.elapsedRealtime() - it.em < GRUPO_VALE_MS } ?: comecarGrupo(g).also { montagem = it }
+    // Quem passou adiante no meio continua daqui na volta: jogar os passos fora fazia cada passada rápida pelo menu montar
+    // tudo de novo, sem nunca terminar (Sala, v515535, 25/12/2026: 150 ms em todas as passadas).
+    val m = montagens[g]?.takeIf { SystemClock.elapsedRealtime() - it.em < GRUPO_VALE_MS } ?: comecarGrupo(g).also { montagens[g] = it }
+    montagem = m
     if (m.pronta) {
         val vistas = (0 until m.coluna.childCount).map { m.coluna.getChildAt(it) }
         m.coluna.removeAllViews()
@@ -171,14 +185,15 @@ private fun ConfigLauncherActivity.comecarGrupo(g: Grupo): MontagemGrupo {
     val coluna = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
     coluna.addView(Estilo.texto(this, Estilo.Papel.TITULO, getString(g.titulo)).apply { setPaddingRelative(dp(8), dp(4), 0, 0) })
     coluna.addView(Estilo.texto(this, Estilo.Papel.LEGENDA, getString(g.detalhe)).apply { setPaddingRelative(dp(8), dp(6), 0, dp(12)) })
-    return MontagemGrupo(g, abasDoGrupo(g), coluna)
+    return MontagemGrupo(g, abasNestaTv(g), coluna)
 }
 
 /** Troca o conteúdo da direita pelo grupo [p]; o que estava lá fica guardado se ninguém entrou nas opções. */
 private fun ConfigLauncherActivity.porGrupoNaTela(g: Grupo, p: GrupoPronto) {
     val antes = grupoMontado
     if (antes != null && antes != g && !grupoMexido && abaMontada != ConfigLauncherActivity.BUSCA)
-        gruposProntos[antes] = GrupoPronto((0 until conteudo.childCount).map { conteudo.getChildAt(it) }, ArrayList(secoesDaAba), abasDoGrupo(antes), grupoPintadoEm)
+        gruposProntos[antes] = GrupoPronto((0 until conteudo.childCount).map { conteudo.getChildAt(it) }, ArrayList(secoesDaAba), abasNestaTv(antes), grupoPintadoEm)
+    montagens.remove(g)
     montagem = null
     grupoMexido = false
     grupoMontado = g

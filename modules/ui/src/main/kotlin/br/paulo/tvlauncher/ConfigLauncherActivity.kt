@@ -214,6 +214,8 @@ class ConfigLauncherActivity : Activity() {
     internal var montandoGrupo = false
     /** O grupo sendo montado aos poucos fora da tela e os já montados, para passear pelo menu sem travar (GroupsMenu.kt). */
     internal var montagem: br.paulo.tvlauncher.settings.MontagemGrupo? = null
+    /** Os que ficaram no meio (a pessoa passou adiante): continuam de onde pararam. [montagem] é o deste passo. */
+    internal val montagens = HashMap<Grupo, br.paulo.tvlauncher.settings.MontagemGrupo>()
     internal val gruposProntos = HashMap<Grupo, br.paulo.tvlauncher.settings.GrupoPronto>()
     internal var grupoPintadoEm = 0L
     /** A pessoa entrou nas opções deste grupo: ele não é guardado (ver [esquecerGrupos]). */
