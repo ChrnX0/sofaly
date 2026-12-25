@@ -43,6 +43,19 @@ object MovimentoAdaptativo {
     /** Um quadro é lento quando perde duas batidas da tela (em 60 Hz, > 34,3 ms): aí o olho vê o tranco. */
     fun limiteQuadroMs(hz: Float): Float = 2000f / (if (hz in 20f..240f) hz else 60f) + 1f
 
+    /**
+     * Quanto a tela esperou por este quadro (ms): do pedido dele, ou da chegada do quadro anterior se ela foi depois, até ele
+     * ficar pronto. É isso que se compara com [limiteQuadroMs], e não a duração do quadro.
+     *
+     * Porquê: numa animação contínua, um tranco só (fechar um menu) deixa a fila de desenho com um quadro a mais, e dali em
+     * diante cada quadro fica pronto uma batida depois. Na Sala (v515535, 25/12/2026), a descrição do YouTube rolando a 60
+     * quadros por segundo exatos (17 ms entre um e outro, 0% de prazo perdido) tinha 40 ms de duração em todos: eram 100%
+     * "lentos", e alguns segundos assim baixavam o movimento da TV por 7 dias. Trancos e animação abaixo de
+     * uns 29 quadros por segundo passam do limite do mesmo jeito.
+     */
+    fun esperaMs(pedidoNs: Long, duracaoNs: Long, anteriorProntoNs: Long): Double =
+        (pedidoNs + duracaoNs - maxOf(pedidoNs, anteriorProntoNs)).coerceAtLeast(0L) / 1_000_000.0
+
     /** Rodada completa e lenta demais? */
     fun pesado(lentos: Int, total: Int): Boolean = total >= AMOSTRA && lentos * 100 >= total * LIMITE_PCT
 
