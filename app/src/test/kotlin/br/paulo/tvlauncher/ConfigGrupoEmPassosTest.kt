@@ -114,4 +114,37 @@ class ConfigGrupoEmPassosTest {
         assertNotSame("depois de entrar nas opções, monta com os valores de agora", guardada, conteudo(a).getChildAt(0))
         a.finish()
     }
+
+    /** Quantas vezes a tarefa do menu precisa rodar até [g] aparecer: uma por aba, uma para os arremates e uma para trocar. */
+    private fun passosAteAparecer(a: ConfigLauncherActivity, g: Grupo): Int {
+        val tarefa = campo(a, "trocarGrupo") as Runnable
+        a.itensGrupo[g]!!.requestFocus()
+        var n = 0
+        while (campo(a, "grupoMontado") != g) { tarefa.run(); assertTrue("não termina", ++n < 20) }
+        return n
+    }
+
+    /** Sala, v515535, 25/12/2026: passando rápido, os passos já feitos eram jogados fora e nenhum grupo terminava. */
+    @Test fun passarAdianteNoMeioNaoJogaForaOQueJaMontou() {
+        val a = abrir()
+        focar(a, Grupo.TELA_INICIAL)
+        val tarefa = campo(a, "trocarGrupo") as Runnable
+        a.itensGrupo[Grupo.SISTEMA]!!.requestFocus()
+        tarefa.run(); tarefa.run()   // duas das três abas
+        a.itensGrupo[Grupo.FAMILIA]!!.requestFocus()
+        tarefa.run()
+        assertEquals("falta uma aba, os arremates e a troca", 3, passosAteAparecer(a, Grupo.SISTEMA))
+        val retomadas = linhas(a)
+        a.abrirGrupo(Grupo.SISTEMA); esperar()
+        assertEquals("retomado ou montado de uma vez, as linhas são as mesmas", linhas(a), retomadas)
+        a.finish()
+    }
+
+    /** Sem entrada HDMI, a aba de Aparência não tem linha de Assistir: montá-la era só espera. */
+    @Test fun abaSemLinhaNestaTvNaoEMontada() {
+        val a = abrir()
+        focar(a, Grupo.TELA_INICIAL)
+        assertEquals("Assistir: duas abas, os arremates e a troca", 4, passosAteAparecer(a, Grupo.ASSISTIR))
+        a.finish()
+    }
 }

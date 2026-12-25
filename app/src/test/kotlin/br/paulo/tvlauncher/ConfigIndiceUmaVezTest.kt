@@ -15,6 +15,7 @@ import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.settings.ExtrasAbas
 import br.paulo.tvlauncher.settings.Grupo
 import br.paulo.tvlauncher.settings.abasDoGrupo
+import br.paulo.tvlauncher.settings.abasNestaTv
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -122,7 +123,7 @@ class ConfigIndiceUmaVezTest {
         val a = abrir()
         buscar(a, "tempo")
         val fora = indice(a)!!.filter { !it.extras && it.aba != 7 }   // 7 = Ajuda: são assuntos do manual, não ajustes
-            .mapNotNull { e -> doTitulo[e.titulo.trim()]?.takeIf { e.aba !in abasDoGrupo(it) }?.let { "${e.titulo}: aba ${e.aba}, $it" } }
+            .mapNotNull { e -> doTitulo[e.titulo.trim()]?.takeIf { e.aba !in a.abasNestaTv(it) }?.let { "${e.titulo}: aba ${e.aba}, $it" } }
         assertEquals("linhas em aba que o grupo delas não monta: complete abasDoGrupo", emptyList<String>(), fora)
         a.finish()
 
