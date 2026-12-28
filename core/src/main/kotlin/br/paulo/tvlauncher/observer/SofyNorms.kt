@@ -56,7 +56,7 @@ object SofyNorms {
         val past = b.days.filter { it.day < today.day }.takeLast(KEEP_DAYS)
         if (past.size < MIN_DAYS) return emptyList()
         val out = ArrayList<Finding>()
-        val keys = (past.flatMap { it.values.keys } + today.values.keys).toSortedSet()
+        val keys = (past.flatMap { it.values.keys } + today.values.keys).filter(::countedKey).toSortedSet()
         for (k in keys) {
             val hist = past.mapNotNull { value(it, k) }
             val x = value(today, k) ?: continue
@@ -133,8 +133,13 @@ object SofyNorms {
     /**
      * Fica de fora o aviso das lições da caça ("sofy.lesson_*"): elas são SOMBRA e de propósito não abrem caso no [SofyRepair].
      * Contadas aqui, um pico delas virava "fora do normal da casa" no Diário e um caso INCOHERENT (caça 02/12/2026).
+     * E as notas do placar dela ("sofy.score_*", #2428): ali ok = false é "errei o palpite" (um aviso que sumiu sozinho em
+     * menos de 10 min), não uma peça que falhou. Quem lê o placar é o [SofyScore] e o [SofyLimits].
      */
-    fun counted(e: SofyBus.Event) = !(e.source == SofyBus.Source.SOFY && e.kind.startsWith("lesson_"))
+    fun counted(e: SofyBus.Event) = countedKey(keyOf(e))
+    private val ABOUT_HERSELF = listOf("${OWN}lesson_", "${OWN}score_")
+    /** Vale também para a história já guardada: sem isto, a chave que parou de ser contada virava "peça parada" (SILENT). */
+    private fun countedKey(k: String) = ABOUT_HERSELF.none { k.startsWith(it) }
     fun countsOf(events: List<SofyBus.Event>, from: Long, to: Long): Map<String, Double> =
         events.filter { it.at in from until to && counted(it) }.groupingBy { keyOf(it) }.eachCount().mapValues { it.value.toDouble() }
 

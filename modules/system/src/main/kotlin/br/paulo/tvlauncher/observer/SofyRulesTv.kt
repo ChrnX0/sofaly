@@ -23,12 +23,7 @@ object SofyRulesTv {
     private fun vocabulary(ctx: Context): SofyPrivacy.Vocabulary {
         val lang = ctx.resources.configuration.locales[0].toLanguageTag()
         vocabulario?.let { if (it.first == lang) return it.second }
-        val todas = runCatching {
-            br.paulo.tvlauncher.resources.R.string::class.java.fields.mapNotNull { f ->
-                runCatching { ctx.getString(f.getInt(null)) }.getOrNull()
-            }
-        }.getOrDefault(emptyList())
-        return SofyPrivacy.Vocabulary(todas).also { vocabulario = lang to it }
+        return SofyPrivacy.Vocabulary(AppTexts.all(ctx)).also { vocabulario = lang to it }
     }
     fun rules(ctx: Context) = SofyRules.fromJson(prefs(ctx).getString(KEY, null))
 
