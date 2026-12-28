@@ -43,6 +43,24 @@ class AppTextsTest {
         assertEquals(SofyPrivacy.MASK, SofyPrivacy.line("Reunião com João Silva", v))
     }
 
+    /** Com o vocabulário inteiro (mais de 4 mil textos, muitos com argumento), nada da casa pode casar e passar. */
+    @Test fun nadaDaCasaEscapaComOVocabularioInteiro() {
+        val v = SofyPrivacy.Vocabulary(AppTexts.all(ctx))
+        val campos = R.string::class.java.fields.map { ctx.getString(it.getInt(null)) }
+        val segredos = listOf("Zuleica Quaresma", "zuleica.quaresma@exemplo.com", "RedeQuaresma", "192.168.77.153", "a4:7b:9d:ee:01:c2",
+            "fe80::a47b:9dff:feee:1c2", "2804:14c:1a:8f2::153")
+        val pistas = listOf("zuleica", "quaresma", "exemplo", "168.77", "7b:9d", "a47b", "14c:1a")
+        val furos = ArrayList<String>()
+        for (s in segredos) {
+            // Sozinho, no meio de outra linha, e no lugar de cada argumento de cada texto do app.
+            val linhas = listOf(s, "14:30 $s", "$s · sinal -59 dBm", "Wi-Fi\n$s") +
+                campos.filter { "%" in it }.map { it.replace(Regex("%(?:\\d+\\$)?s"), " " + Regex.escapeReplacement(s)).replace(Regex("%(?:\\d+\\$)?d"), "7") }
+            for (l in linhas) { val o = SofyPrivacy.line(l, v); if (pistas.any { it in o.lowercase() }) furos += "${o.takeLast(160)} <- ${l.takeLast(160)}" }
+        }
+        assertEquals("${furos.size} furos", emptyList<String>(), furos.take(8))
+        assertEquals("16:14:05", SofyPrivacy.line("16:14:05", v))
+    }
+
     @Test fun ninguemListaOsCamposDeR() {
         val proibido = Regex("""\bR\.\w+::class""")
         val achados = CodeSource.all().filter { it.isFile && it.name.endsWith(".kt") }.toList().flatMap { f ->
