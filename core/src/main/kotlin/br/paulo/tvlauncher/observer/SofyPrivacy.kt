@@ -23,6 +23,9 @@ object SofyPrivacy {
 
     private val FORMAT = Regex("%(?:\\d+\\$)?[-#+ 0,(]*\\d*(?:\\.\\d+)?[a-zA-Z%]")
     private val WORD = Regex("\\p{L}[\\p{L}\\p{M}]*")
+    /** Endereço da rede da casa (IPv4, MAC, IPv6): some inteiro, antes das palavras. Hora com segundos (16:14:05) fica. */
+    private val ADDRESS = Regex("(?<!\\d)\\d{1,3}(?:\\.\\d{1,3}){3}(?!\\d)|(?<![0-9a-fA-F:-])(?:(?:[0-9a-fA-F]{2}[:-]){5}[0-9a-fA-F]{2}|" +
+        "(?:[0-9a-fA-F]{1,4}:){3,7}[0-9a-fA-F]{0,4}(?::[0-9a-fA-F]{1,4})*|(?:[0-9a-fA-F]{1,4}:){1,6}(?::[0-9a-fA-F]{1,4}){1,6})")
     private val RUN = Regex("$MASK(?:[\\s'’·,.-]+$MASK)+")
 
     /** Um texto do app com argumentos ("Hoje, %s"): as partes fixas passam, o que entra no lugar do argumento é mascarado. */
@@ -58,9 +61,10 @@ object SofyPrivacy {
 
     /** Uma linha pronta para a IA: texto do app como está; argumentos e qualquer outra linha, com as palavras mascaradas. */
     fun line(text: String, v: Vocabulary): String {
-        val t = text.trim()
+        val whole = text.trim().replace('\n', ' ')
+        if (v.isOwn(whole)) return whole
+        val t = ADDRESS.replace(text.trim(), MASK)
         val flat = t.replace('\n', ' ')
-        if (v.isOwn(flat)) return flat
         val hit = v.template(t)
         // Caixa montada com vários textos (#2382): cada pedaço é reconhecido sozinho, senão "-57 dBm" e "297 medições em
         // 24 h" viravam números soltos e a IA acusava a tela certa. Um texto do app que já tem o separador vale inteiro.

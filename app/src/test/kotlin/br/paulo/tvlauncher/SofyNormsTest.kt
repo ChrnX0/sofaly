@@ -94,6 +94,18 @@ class SofyNormsTest {
         assertEquals(mapOf("count.sofy.self_defect.fail" to 1.0, "count.house.lesson_x.fail" to 1.0), SofyNorms.countsOf(ev, 0, 50))
     }
 
+    /** #2428 (Sala, 28/12/2026): 4 avisos que sumiram sozinhos viraram "4 hoje; o normal da casa é 0" e um caso. */
+    @Test fun notasDoPlacarDelaNaoSaoFalha() {
+        val ev = (1L..4L).map { SofyBus.Event(it, SofyBus.Source.SOFY, "score_tell", ok = false) } +
+            SofyBus.Event(5, SofyBus.Source.SOFY, "score_prewarm", ok = true) + SofyBus.Event(6, SofyBus.Source.NETWORK, "drop", ok = false)
+        val hoje = SofyNorms.countsOf(ev, 0, 50)
+        assertEquals(mapOf("count.network.drop.fail" to 1.0), hoje)
+        // A história e o dia pela metade gravados pela versão anterior ainda têm as notas: nem pico, nem "peça parada".
+        val b = book(*days(10) { mapOf("count.sofy.score_tell.fail" to 0.0, "count.sofy.score_prewarm.ok" to 3.0) })
+        assertEquals(emptyList<String>(), SofyNorms.check(b, Day(11, hoje)).map { it.id })
+        assertEquals(emptyList<String>(), SofyNorms.check(b, Day(11, mapOf("count.sofy.score_tell.fail" to 4.0))).map { it.id })
+    }
+
     @Test fun quebraDoNormalVaiParaAIAENaoParaFerramentaCega() {
         val c = SofyRepair.onSignal(emptyList(), SofyRepair.Signal(SofyRepair.Type.INCOHERENT, "norm:count.player.open.fail", 1)).single()
         assertEquals(listOf(SofyRepair.Tool.ASK_AI, SofyRepair.Tool.REPORT), SofyRepair.candidates(c))
