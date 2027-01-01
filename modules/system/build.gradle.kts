@@ -33,7 +33,7 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")   // JSON tipado (NuvemModels; refatoração G)
     implementation("androidx.annotation:annotation:1.11.0")
-    implementation("com.google.zxing:core:3.5.4")
+    implementation("com.google.zxing:core:3.6.0")
     // GpuTrim (02/12/2026, veio do :app): solta a memória de GPU da HOME por uma API escondida. Mesma versão do :app.
     implementation("org.lsposed.hiddenapibypass:hiddenapibypass:6.2")
     implementation("org.bouncycastle:bcprov-jdk15to18:1.87")
@@ -46,7 +46,7 @@ dependencies {
     // "Na rede" com mais protocolos (14/11/2026): FTP/FTPS (Apache Commons Net, Apache-2.0) e SFTP (JSch, fork mantido
     // por mwiede, licença BSD; sem dependências). NFS é código nosso (Nfs.kt), sem biblioteca.
     api("commons-net:commons-net:3.13.0")
-    api("com.github.mwiede:jsch:2.28.8")
+    api("com.github.mwiede:jsch:2.28.10")
 }
 
 // Relay do api.sofaly.tv (26/11/2026): a parte pura (criptografia, envelopes, WebSocket) mora em relay-core/ e é compilada

@@ -215,7 +215,7 @@ dependencies {
     // (media3/mlkit puxam a 1.7.3); declarar a MESMA versão deixa explícito sem crescer o APK.
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
     // QR code (login do Tailscale e endereço do MCP na tela da TV e no painel). Só o núcleo, sem câmera.
-    implementation("com.google.zxing:core:3.5.4")
+    implementation("com.google.zxing:core:3.6.0")
 
     // Player universal (06/11/2026): Media3 (ExoPlayer), o motor de vídeo do Google. "hls" = listas .m3u8, o formato
     // mais comum de canal ao vivo; .ts direto (Xtream) já vem no exoplayer. Sem o media3-ui: a tela é nossa (Views).
@@ -230,8 +230,8 @@ dependencies {
     // corrigido só na linha 4.x; GHSA-w33c no okio). Presentes no APK (strings "okhttp/3.0.0" no dex). Força a linha corrigida;
     // OkHttpPatchGateTest confere os dois arquivos. Teste na TV: ligar a tradução, baixar um modelo novo e traduzir uma legenda.
     constraints {
-        implementation("com.squareup.okhttp3:okhttp:4.12.0") { because("GHSA-3cqm-mf7h-prrj, GHSA-4hc2-jh7r-wrc3 (mlkit translate puxa 3.0.0)") }
-        implementation("com.squareup.okio:okio:3.9.1") { because("GHSA-w33c-445m-f8w7 (mlkit translate puxa 1.6.0)") }
+        implementation("com.squareup.okhttp3:okhttp:5.5.1") { because("GHSA-3cqm-mf7h-prrj, GHSA-4hc2-jh7r-wrc3 (mlkit translate puxa 3.0.0)") }
+        implementation("com.squareup.okio:okio:3.19.0") { because("GHSA-w33c-445m-f8w7 (mlkit translate puxa 1.6.0)") }
     }
     // Player completo (15/11/2026): FFmpeg (LGPL-2.1) e libass compilados por nós (nativo/compilar.sh), com cola própria
     // (nativo/cola + FfNativo.kt). Substitui a NextLib (GPL). As .so prontas ficam em nativo/libs (ver sourceSets abaixo).
